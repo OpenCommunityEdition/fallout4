@@ -197,7 +197,7 @@ void FUN_1427be450(FlagSource_1427be450* source, FlagTarget_1427be450* target)
 
 // @f4 0x1427be690
 namespace f4m_1427be690 {
-// src: BSShaderData::ApplyMaterialData calls this method by name in f4m_1427c4550.
+// src: PC_PDB_2019 void BSShaderData::SetupTexturesLightingShader(BSLightingShaderProperty*) (bsshaderdata.cpp:478)
 struct InterlockedWord4At8 {
     uint8_t precedingFields[8];
     volatile long value;

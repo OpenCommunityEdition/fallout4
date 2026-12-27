@@ -5,7 +5,7 @@
 
 // @f4 0x1427be6f0
 namespace f4m_1427be6f0 {
-// src: BSShaderData::ApplyMaterialData calls this method by name in f4m_1427c4550.
+// src: PC_PDB_2019 void BSShaderData::SetupDataLightingShader(BSLightingShaderProperty*) (bsshaderdata.cpp:627)
 // Applies a material description to a lighting shader property: builds the matching
 // lighting material type on the stack, hands it to the property, then copies the
 // shared material settings (alpha, colours, texture offsets and scales).
