@@ -6,6 +6,7 @@
 #include <stddef.h>
 #include <math.h>
 #include "MemoryManager.h"
+#include "NiObject.h"
 
 // @f4 0x141c4a170
 namespace f4m_141c4a170 {
@@ -105,13 +106,6 @@ public:
 
 class NiFloatData : public NiRefObject {};
 
-class NiObject
-{
-public:
-    virtual ~NiObject();
-    volatile long m_uiRefCount;         // 0x08
-};
-
 class NiInterpolator : public NiObject
 {
 public:
@@ -206,14 +200,6 @@ namespace f4m_141c4a310 {
 
 
 // Private stand-ins until include/ has the types.
-class NiObject
-{
-public:
-    virtual ~NiObject();
-
-    unsigned char unknown008[0x8];
-};
-
 // A key group as the NIF format describes it (src: nif.xml (NifTools), KeyGroup: Num Keys, Interpolation, Keys),
 // with the size in bytes of one key after them (our own words).
 struct KeyGroup
@@ -257,14 +243,6 @@ namespace f4m_141c4a330 {
 
 
 // Private stand-ins until include/ has the types.
-class NiObject
-{
-public:
-    virtual ~NiObject();
-
-    unsigned char unknown008[0x8];
-};
-
 // src: RTTI (BSTreadTransfInterpolator); its data field as the NIF format names it (src: nif.xml (NifTools), Data).
 class BSTreadTransfInterpolator : public NiObject
 {
@@ -286,14 +264,6 @@ namespace f4m_141c4a340 {
 
 
 // Private stand-ins until include/ has the types.
-class NiObject
-{
-public:
-    virtual ~NiObject();
-
-    unsigned char unknown008[0x8];
-};
-
 // A key group as the NIF format describes it (src: nif.xml (NifTools), KeyGroup: Num Keys, Interpolation, Keys),
 // with the size in bytes of one key after them (our own words).
 struct KeyGroup
@@ -337,14 +307,6 @@ namespace f4m_141c4a360 {
 
 
 // Private stand-ins until include/ has the types.
-class NiObject
-{
-public:
-    virtual ~NiObject();
-
-    unsigned char unknown008[0x8];
-};
-
 // A key group as the NIF format describes it (src: nif.xml (NifTools), KeyGroup: Num Keys, Interpolation, Keys),
 // with the size in bytes of one key after them (our own words).
 struct KeyGroup
@@ -698,24 +660,23 @@ namespace f4m_141c4a800 {
 // src: PC_PDB_2019 0x141c4a800
 class NiStream;
 
+// src: PC_PDB_2019 0x141c56420
 class NiFloatInterpController
 {
 public:
-    virtual bool RegisterStreamables(NiStream& kStream);
+    virtual void LoadBinary(NiStream& kStream);
 };
 
 class BSFrustumFOVController : public NiFloatInterpController
 {
 public:
-    virtual bool RegisterStreamables(NiStream& kStream);
+    virtual void LoadBinary(NiStream& kStream) override;
 };
 
-extern "C" bool FUN_141c56420(NiFloatInterpController* controller, NiStream& kStream);
-
 // src: PC_PDB_2019 0x141c4a800
-bool BSFrustumFOVController::RegisterStreamables(NiStream& kStream)
+void BSFrustumFOVController::LoadBinary(NiStream& kStream)
 {
-    return FUN_141c56420(this, kStream);
+    NiFloatInterpController::LoadBinary(kStream);
 }
 }   // namespace f4m_141c4a800
 
