@@ -18871,7 +18871,7 @@
 }
 ],
 "symbols":{
-"??1NiExtraData@f4m_1400371f0@@UEAA@XZ":"0x141b96670",
+"??1NiExtraData@@UEAA@XZ":"0x141b96670",
 "??_7BGSRetargetOnDeleteExtraData@f4m_1400371f0@@6B@":"0x142c4ba08",
 "?FUN_14081d450@IAnimationGraphManagerHolder@f4m_1400371f0@@QEAAX_N@Z":"0x14081d450",
 "?GetSmartPointer@?$BSPointerHandleManagerInterface@VTESObjectREFR@f4m_1400371f0@@VHandleManager@2@@f4m_1400371f0@@SA_NAEAV?$BSPointerHandle@VTESObjectREFR@f4m_1400371f0@@V?$BSUntypedPointerHandle@$0BF@$04@2@@2@AEAV?$NiPointer@VTESObjectREFR@f4m_1400371f0@@@2@@Z":"0x14000ab60"
@@ -104627,7 +104627,7 @@
 }
 ],
 "symbols":{
-"??1NiExtraData@f4m_1401b2410@@UEAA@XZ":"0x141b96670",
+"??1NiExtraData@@UEAA@XZ":"0x141b96670",
 "??_7ChildOrigin@BSConnectPoint@f4m_1401b2410@@6B@":"0x142c5cd88",
 "?DAT_1438cc980@f4m_1401b2410@@3VMemoryManager@1@A":"0x1438cc980",
 "?DAT_1438cce00@f4m_1401b2410@@3IA":"0x1438cce00",
