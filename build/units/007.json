@@ -520,7 +520,7 @@
 "symbols":{
 "??0BGSObjectInstance@f4m_140bc4c60@@QEAA@PEAVTESForm@1@PEAVTBO_InstanceData@1@@Z":"0x1402f7b50",
 "?DAT_145aa4388@f4m_140bc4c60@@3PEAVPlayerCharacter@1@EA":"0x145aa4388",
-"?FUN_14006b1f0@f4m_140bc4c60@@YAAEAVActorValue@1@XZ":"0x14006b1f0",
+"?FUN_14006b1f0@f4m_140bc4c60@@YAAEAVActorValue@@XZ":"0x14006b1f0",
 "?FUN_14006d1d0@f4m_140bc4c60@@YAMPEBVEffectItem@1@@Z":"0x14006d1d0",
 "?FUN_14006d290@f4m_140bc4c60@@YAHPEBVEffectItem@1@@Z":"0x14006d290",
 "?FUN_14006d2f0@f4m_140bc4c60@@YA_NPEAVEffectItem@1@@Z":"0x14006d2f0",
@@ -23847,7 +23847,7 @@
 "?DAT_145a69a68@f4m_140c3af30@@3PEAV?$EventSource@UPerkPointIncreaseEvent@f4m_140c3af30@@@BSTGlobalEvent@1@EA":"0x145a69a68",
 "?DAT_145a69a70@f4m_140c3af30@@3PADA":"0x145a69a70",
 "?DAT_145aa4388@f4m_140c3af30@@3PEAVPlayerCharacter@1@EA":"0x145aa4388",
-"?FUN_14006b1f0@f4m_140c3af30@@YAAEAVActorValue@1@XZ":"0x14006b1f0",
+"?FUN_14006b1f0@f4m_140c3af30@@YAAEAVActorValue@@XZ":"0x14006b1f0",
 "?FUN_1401a8a00@f4m_140c3af30@@YAXPEAX@Z":"0x1401a8a00",
 "?FUN_1403fa8d0@f4m_140c3af30@@YAIPEBVTESObjectREFR@@@Z":"0x1403fa8d0",
 "?FUN_1403fb380@f4m_140c3af30@@YAXPEAVTESObjectREFR@@PEAX@Z":"0x1403fb380",
