@@ -12,6 +12,7 @@
 
 // @f4 0x140c66130
 namespace f4m_140c66130 {
+// Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
 class MagicItem;
 
 namespace MagicSystem {
@@ -824,6 +825,7 @@ void MagicCaster::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 
 // @f4 0x140c66700
 namespace f4m_140c66700 {
+// Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
 class Actor;
 class BGSLoadFormBuffer;
 class BGSSaveFormBuffer;
