@@ -454,5 +454,5 @@ private:
     unsigned int uiFleeingMemberCount;  // 0x114
     unsigned int uiNonFleeingMemberCount;  // 0x118
     char cCombatMusicState;  // 0x11c
-    BSReadWriteLock Lock;  // 0x120
+    mutable BSReadWriteLock Lock;  // 0x120
 };

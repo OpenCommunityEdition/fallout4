@@ -83,8 +83,19 @@ public:
     };
     struct SourceTags {
         SourceTags();
-        bool HasMainTag();
-        void Assign(Scaleform::GFx::GFxPlaceObjectBase *);
+        bool HasMainTag() { return pMainTag != 0; }
+        void Assign(Scaleform::GFx::GFxPlaceObjectBase * pclassNameTag) {
+            pClassNameTag = pclassNameTag;
+            pCharIdTag = pclassNameTag;
+            pRatioTag = pclassNameTag;
+            pClipDepthTag = pclassNameTag;
+            pDepthTag = pclassNameTag;
+            pBlendModeTag = pclassNameTag;
+            pFiltersTag = pclassNameTag;
+            pCxFormTag = pclassNameTag;
+            pMatrixTag = pclassNameTag;
+            pMainTag = pclassNameTag;
+        }
         void Union(Scaleform::GFx::GFxPlaceObjectBase *);
         void Unpack(Scaleform::GFx::GFxPlaceObjectBase::UnpackedData &) const;
         Scaleform::GFx::GFxPlaceObjectBase * pMainTag;  // 0x0

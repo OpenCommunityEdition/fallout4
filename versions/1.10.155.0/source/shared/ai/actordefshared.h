@@ -27,6 +27,8 @@ enum ACTOR_STANCE {
     STANCE_COUNT,
 };
 
+inline bool IsCoverStance(ACTOR_STANCE aeStance) { return aeStance >= STANCE_COVER_VERY_LOW && aeStance <= STANCE_COVER_HIGH; }
+inline bool IsLowCoverStance(ACTOR_STANCE aeStance) { return aeStance >= STANCE_COVER_VERY_LOW && aeStance <= STANCE_COVER_LOW; }
 unsigned int GetStanceKey(ACTOR_STANCE aeStance, ACTOR_STANCE_MODIFIER aeModifier);
 
 class ActorStance {
@@ -38,7 +40,9 @@ public:
     ActorStance(unsigned int auiStanceKey) : ucStance(auiStanceKey), ucStanceModifier(auiStanceKey >> 8), bMirrored(false) {}
     ActorStance(ACTOR_STANCE aeStance, ACTOR_STANCE_MODIFIER aeStanceModifier, bool abMirrored)
         : ucStance(aeStance), ucStanceModifier(aeStanceModifier), bMirrored(abMirrored) {}
-    unsigned int QStanceKey() const;
+    unsigned int QStanceKey() const {
+        return GetStanceKey(static_cast<ACTOR_STANCE>(ucStance), static_cast<ACTOR_STANCE_MODIFIER>(ucStanceModifier));
+    }
     ACTOR_STANCE QStance() const { return static_cast<ACTOR_STANCE>(ucStance); }
     ACTOR_STANCE_MODIFIER QStanceModifier() const { return static_cast<ACTOR_STANCE_MODIFIER>(ucStanceModifier); }
     bool QMirrored() const { return bMirrored; }

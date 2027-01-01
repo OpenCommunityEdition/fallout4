@@ -45,8 +45,10 @@ public:
 
         int GetBarterQuantity() const {
             int iQuantity = 0;
-            for (auto it = StackQuantityMap.begin(); it != StackQuantityMap.end(); ++it)
-                iQuantity += it->Value;
+            StackQuantityMap.ForEach([&iQuantity](const unsigned int &, const int &aiCount) -> BSContainer::ForEachResult {
+                iQuantity += aiCount;
+                return BSContainer::Continue;
+            });
             return iQuantity;
         }
 

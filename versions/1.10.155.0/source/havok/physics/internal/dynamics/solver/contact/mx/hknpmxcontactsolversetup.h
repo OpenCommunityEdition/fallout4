@@ -2,6 +2,10 @@
 #include "havok/common/base/math/matrix/hkrotationf.h"
 #include "havok/common/base/math/vector/hkvector4f.h"
 
+struct hknpCdBody;
+struct hknpCdBodyBase;
+struct hknpManifoldCollisionCache;
+class hknpSolverSumVelocity;
 class hkSimdFloat32;
 class hknpBody;
 class hknpMaterial;

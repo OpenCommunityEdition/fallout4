@@ -1,5 +1,8 @@
 #pragma once
 
+class hkIntSpaceUtil;
+class hknpBodyQuality;
+class hknpSimulationThreadContext;
 class hkSimdFloat32;
 class hkVector4f;
 class hknpBody;

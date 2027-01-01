@@ -8,7 +8,7 @@ class NiRTTI;
 class BSTransformExtra : public NiExtraData {
 public:
     virtual const NiRTTI * GetRTTI() const { return &ms_RTTI; }
-    BSTransformExtra();
+    BSTransformExtra() : NiExtraData(TagS) {}
     static const BSFixedString & Tag() { return TagS; }
     NiTransform & QTransform() { return kTransform; }
     static const NiRTTI ms_RTTI;

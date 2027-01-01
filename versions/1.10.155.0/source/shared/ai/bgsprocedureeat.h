@@ -26,7 +26,7 @@ public:
 
 class BGSProcedureEatExecState : public BGSTypedItem<BGSProcedureEatExecState, IProcedureTreeExecState> {
 public:
-    BGSProcedureEatExecState();
+    BGSProcedureEatExecState() : pTargetFoodObject(0), uiTargetFoodType(0), bAteRealFood(false), bCreateFakeFood(true) {}
     virtual ~BGSProcedureEatExecState();
     virtual void CleanUp(BGSProcedureCleanUpContext & arContext);
     virtual void RecycleChildren();

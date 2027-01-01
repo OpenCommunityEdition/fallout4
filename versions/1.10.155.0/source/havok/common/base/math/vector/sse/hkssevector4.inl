@@ -113,36 +113,174 @@ __forceinline __m128 horizontalOr(const __m128 &v) {
     return _mm_or_ps(_mm_shuffle_ps(pairs, pairs, 0xb1), pairs);
 }
 
-// The modes are those of hkSimdFloat32.
 template <hkMathAccuracyMode A, hkMathDivByZeroMode D>
-struct unrollf_setReciprocal {
+struct unrollf_setReciprocal;
+
+template <hkMathAccuracyMode A>
+struct unrollf_setReciprocal<A, HK_DIV_IGNORE> {
     static __forceinline void apply(__m128 &self, const hkVector4f &a) {
-        using namespace hkSimdReal_AdvancedInterface;
-        self = quadReciprocalFixed<A, D>(a.m_quad);
+        switch (A) {
+        case HK_ACC_FULL:
+            self = _mm_div_ps(g_vectorfConstants[HK_QUADREAL_1], a.m_quad);
+            break;
+        case HK_ACC_23_BIT:
+            self = hkMath::quadReciprocal(a.m_quad);
+            break;
+        default:
+            self = _mm_rcp_ps(a.m_quad);
+            break;
+        }
+    }
+};
+
+template <hkMathAccuracyMode A>
+struct unrollf_setReciprocal<A, HK_DIV_SET_ZERO> {
+    static __forceinline void apply(__m128 &self, const hkVector4f &a) {
+        const __m128 equalsZero = _mm_cmpeq_ps(a.m_quad, _mm_setzero_ps());
+        unrollf_setReciprocal<A, HK_DIV_IGNORE>::apply(self, a);
+        self = _mm_andnot_ps(equalsZero, self);
+    }
+};
+
+template <hkMathAccuracyMode A>
+struct unrollf_setReciprocal<A, HK_DIV_SET_HIGH> {
+    static __forceinline void apply(__m128 &self, const hkVector4f &a) {
+        const __m128 equalsZero = _mm_cmpeq_ps(a.m_quad, _mm_setzero_ps());
+        const __m128 sign = _mm_castsi128_ps(_mm_slli_epi32(_mm_srli_epi32(_mm_castps_si128(a.m_quad), 31), 31));
+        const __m128 huge = _mm_xor_ps(_mm_set_ps1(1.8446725e+19f), sign);
+        unrollf_setReciprocal<A, HK_DIV_IGNORE>::apply(self, a);
+        self = _mm_or_ps(_mm_and_ps(huge, equalsZero), _mm_andnot_ps(equalsZero, self));
+    }
+};
+
+template <hkMathAccuracyMode A>
+struct unrollf_setReciprocal<A, HK_DIV_SET_MAX> {
+    static __forceinline void apply(__m128 &self, const hkVector4f &a) {
+        const __m128 equalsZero = _mm_cmpeq_ps(a.m_quad, _mm_setzero_ps());
+        const __m128 sign = _mm_castsi128_ps(_mm_slli_epi32(_mm_srli_epi32(_mm_castps_si128(a.m_quad), 31), 31));
+        const __m128 huge = _mm_xor_ps(_mm_set_ps1(3.40282e+38f), sign);
+        unrollf_setReciprocal<A, HK_DIV_IGNORE>::apply(self, a);
+        self = _mm_or_ps(_mm_and_ps(huge, equalsZero), _mm_andnot_ps(equalsZero, self));
+    }
+};
+
+// What is nearly 1 becomes 1.
+template <hkMathAccuracyMode A>
+struct unrollf_setReciprocal<A, HK_DIV_SET_ZERO_AND_ONE> {
+    static __forceinline void apply(__m128 &self, const hkVector4f &a) {
+        unrollf_setReciprocal<A, HK_DIV_SET_ZERO>::apply(self, a);
+        const __m128 one = g_vectorfConstants[HK_QUADREAL_1];
+        const __m128 isOne = _mm_cmple_ps(hkMath::quadFabs(_mm_sub_ps(self, one)), g_vectorfConstants[HK_QUADREAL_EPS]);
+        self = _mm_or_ps(_mm_andnot_ps(isOne, self), _mm_and_ps(isOne, one));
     }
 };
 
 template <hkMathAccuracyMode A, hkMathDivByZeroMode D>
-struct unrollf_setDiv {
+struct unrollf_setDiv;
+
+template <hkMathAccuracyMode A>
+struct unrollf_setDiv<A, HK_DIV_IGNORE> {
     static __forceinline void apply(__m128 &self, const hkVector4f &a, const hkVector4f &b) {
-        using namespace hkSimdReal_AdvancedInterface;
-        self = quadDivFixed<A, D>(a.m_quad, b.m_quad);
+        switch (A) {
+        case HK_ACC_FULL:
+            self = _mm_div_ps(a.m_quad, b.m_quad);
+            break;
+        case HK_ACC_23_BIT:
+            self = _mm_mul_ps(a.m_quad, hkMath::quadReciprocal(b.m_quad));
+            break;
+        default:
+            self = _mm_mul_ps(a.m_quad, _mm_rcp_ps(b.m_quad));
+            break;
+        }
+    }
+};
+
+template <hkMathAccuracyMode A>
+struct unrollf_setDiv<A, HK_DIV_SET_ZERO> {
+    static __forceinline void apply(__m128 &self, const hkVector4f &a, const hkVector4f &b) {
+        const __m128 equalsZero = _mm_cmpeq_ps(b.m_quad, _mm_setzero_ps());
+        unrollf_setDiv<A, HK_DIV_IGNORE>::apply(self, a, b);
+        self = _mm_andnot_ps(equalsZero, self);
+    }
+};
+
+template <hkMathAccuracyMode A>
+struct unrollf_setDiv<A, HK_DIV_SET_HIGH> {
+    static __forceinline void apply(__m128 &self, const hkVector4f &a, const hkVector4f &b) {
+        const __m128 equalsZero = _mm_cmpeq_ps(b.m_quad, _mm_setzero_ps());
+        const __m128 sign = _mm_castsi128_ps(_mm_slli_epi32(_mm_srli_epi32(_mm_castps_si128(a.m_quad), 31), 31));
+        const __m128 huge = _mm_xor_ps(_mm_set_ps1(1.8446725e+19f), sign);
+        unrollf_setDiv<A, HK_DIV_IGNORE>::apply(self, a, b);
+        self = _mm_or_ps(_mm_and_ps(huge, equalsZero), _mm_andnot_ps(equalsZero, self));
+    }
+};
+
+template <hkMathAccuracyMode A>
+struct unrollf_setDiv<A, HK_DIV_SET_MAX> {
+    static __forceinline void apply(__m128 &self, const hkVector4f &a, const hkVector4f &b) {
+        const __m128 equalsZero = _mm_cmpeq_ps(b.m_quad, _mm_setzero_ps());
+        const __m128 sign = _mm_castsi128_ps(_mm_slli_epi32(_mm_srli_epi32(_mm_castps_si128(a.m_quad), 31), 31));
+        const __m128 huge = _mm_xor_ps(_mm_set_ps1(3.40282e+38f), sign);
+        unrollf_setDiv<A, HK_DIV_IGNORE>::apply(self, a, b);
+        self = _mm_or_ps(_mm_and_ps(huge, equalsZero), _mm_andnot_ps(equalsZero, self));
     }
 };
 
 template <hkMathAccuracyMode A, hkMathNegSqrtMode S>
-struct unrollf_setSqrt {
+struct unrollf_setSqrt;
+
+template <hkMathAccuracyMode A>
+struct unrollf_setSqrt<A, HK_SQRT_IGNORE> {
     static __forceinline void apply(__m128 &self, const hkVector4f &a) {
-        using namespace hkSimdReal_AdvancedInterface;
-        self = quadSqrtFixed<A, S>(a.m_quad);
+        switch (A) {
+        case HK_ACC_FULL:
+            self = _mm_sqrt_ps(a.m_quad);
+            break;
+        case HK_ACC_23_BIT:
+            self = _mm_mul_ps(a.m_quad, hkMath::quadReciprocalSquareRoot(a.m_quad));
+            break;
+        default:
+            self = _mm_mul_ps(a.m_quad, _mm_rsqrt_ps(a.m_quad));
+            break;
+        }
+    }
+};
+
+template <hkMathAccuracyMode A>
+struct unrollf_setSqrt<A, HK_SQRT_SET_ZERO> {
+    static __forceinline void apply(__m128 &self, const hkVector4f &a) {
+        const __m128 equalsZero = _mm_cmple_ps(a.m_quad, _mm_setzero_ps());
+        unrollf_setSqrt<A, HK_SQRT_IGNORE>::apply(self, a);
+        self = _mm_andnot_ps(equalsZero, self);
     }
 };
 
 template <hkMathAccuracyMode A, hkMathNegSqrtMode S>
-struct unrollf_setSqrtInverse {
+struct unrollf_setSqrtInverse;
+
+template <hkMathAccuracyMode A>
+struct unrollf_setSqrtInverse<A, HK_SQRT_IGNORE> {
     static __forceinline void apply(__m128 &self, const hkVector4f &a) {
-        using namespace hkSimdReal_AdvancedInterface;
-        self = quadSqrtInverseFixed<A, S>(a.m_quad);
+        switch (A) {
+        case HK_ACC_FULL:
+            self = _mm_div_ps(g_vectorfConstants[HK_QUADREAL_1], _mm_sqrt_ps(a.m_quad));
+            break;
+        case HK_ACC_23_BIT:
+            self = hkMath::quadReciprocalSquareRoot(a.m_quad);
+            break;
+        default:
+            self = _mm_rsqrt_ps(a.m_quad);
+            break;
+        }
+    }
+};
+
+template <hkMathAccuracyMode A>
+struct unrollf_setSqrtInverse<A, HK_SQRT_SET_ZERO> {
+    static __forceinline void apply(__m128 &self, const hkVector4f &a) {
+        const __m128 equalsZero = _mm_cmple_ps(a.m_quad, _mm_setzero_ps());
+        unrollf_setSqrtInverse<A, HK_SQRT_IGNORE>::apply(self, a);
+        self = _mm_andnot_ps(equalsZero, self);
     }
 };
 

@@ -192,8 +192,8 @@ public:
     void SetMasterSave(bool);
     bool GetSaveLoadGame() { return bSaveLoadGame; }
     void SetSaveLoadGame(bool);
-    bool GetSaveLoad();
-    void SetSaveLoad(bool abNewbool);
+    bool GetSaveLoad() { return bSaveLoad; }
+    void SetSaveLoad(bool abNewbool) { bSaveLoad = abNewbool; }
     bool GetAutoSaving();
     void SetAutoSaving(bool);
     bool GetClearingData() { return bClearingData; }
@@ -206,11 +206,11 @@ public:
     void SetLoadingFiles(bool abNewbool) { bLoadingFiles = abNewbool; }
     bool GetLoadingFiles() { return bLoadingFiles; }
     bool GetGameSettingsLoaded() const;
-    void SetPromoteReferences(bool abNewbool);
-    bool QPromoteReferences() const;
-    void SetConstructingObject(bool abNewbool);
-    bool QConstructingObject() const;
-    bool QHotLoading() const;
+    void SetPromoteReferences(bool abNewbool) { bPromoteReferences = abNewbool; }
+    bool QPromoteReferences() const { return bPromoteReferences; }
+    void SetConstructingObject(bool abNewbool) { bConstructingObject = abNewbool; }
+    bool QConstructingObject() const { return bConstructingObject; }
+    bool QHotLoading() const { return bHotLoading; }
     void SortAllList();
     void FlushSoundBuffers();
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > CreateBarterContainer(TESObjectREFR *apVendor);
@@ -319,10 +319,10 @@ public:
     static const char *pVoiceArchivePreLangSuffixC;
     static const char *pVoiceArchivePostLangSuffixC;
 protected:
-    static bool bSaveLoad;
-    static bool bPromoteReferences;
-    static bool bConstructingObject;
-    static bool bHotLoading;
+    static __declspec(thread) bool bSaveLoad;
+    static __declspec(thread) bool bPromoteReferences;
+    static __declspec(thread) bool bConstructingObject;
+    static __declspec(thread) bool bHotLoading;
     static NiPointer<TESObjectREFR> spBarterContainer;
     TESObjectList *pObjectList;
     BSTArray<TESForm *, BSTArrayHeapAllocator> pFormArrayA[159];

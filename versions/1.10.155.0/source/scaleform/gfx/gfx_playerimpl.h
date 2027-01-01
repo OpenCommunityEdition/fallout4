@@ -166,7 +166,7 @@ public:
         ReturnValueHolder(Scaleform::GFx::ASStringManager *);
         ~ReturnValueHolder();
         char * PreAllocateBuffer(unsigned int);
-        void ResetPos();
+        void ResetPos() { StringArrayPos = 0; }
         void ResizeStringArray(unsigned int);
         char * CharBuffer;  // 0x0
         unsigned int CharBufferSize;  // 0x8

@@ -30,7 +30,12 @@ public:
     void SetTransTexture(int, NiTexture *);
     BSGeometry *GetCloudsGeo(int aiLayer) const { return spClouds[aiLayer]; }
     int GetNumLayers() const { return usNumLayers; }
-    void SetNumLayers(int aiNumLayers);
+    void SetNumLayers(int aiNumLayers) {
+        int inumLayers = aiNumLayers;
+        if (inumLayers > MAX_LAYERS)
+            inumLayers = MAX_LAYERS;
+        usNumLayers = inumLayers;
+    }
     void SetColor(int aiLayer, NiColor &aColor) { pColors[aiLayer] = aColor; }
     const NiColor &GetColor(int aiLayer) const { return pColors[aiLayer]; }
     void SetAlpha(int aiLayer, float afAlpha) { fAlpha[aiLayer] = afAlpha; }

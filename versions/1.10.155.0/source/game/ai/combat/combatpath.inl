@@ -1,4 +1,4 @@
-#include "bspathfinding/bspathing.h"
+#include "bspathfinding/bspathfind.h"
 #include "game/ai/actor.h"
 #include "game/ai/movement/pathingstreamsaveloadgame.h"
 

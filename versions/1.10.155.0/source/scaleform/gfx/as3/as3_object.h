@@ -309,6 +309,22 @@ public:
     virtual void Call(const Scaleform::GFx::AS3::Value &, Scaleform::GFx::AS3::Value &, unsigned int, const Scaleform::GFx::AS3::Value * const);
 };
 
+inline bool IsDisplayObjectContainer(BuiltinTraitsType type) {
+    return type >= Traits_DisplayObjectContainer;
+}
+
+inline bool IsInteractiveObject(BuiltinTraitsType type) {
+    return type == Traits_InteractiveObject || type >= Traits_DisplayObjectContainer;
+}
+
+inline bool IsSprite(BuiltinTraitsType type) {
+    return type == Traits_Sprite || type == Traits_MovieClip;
+}
+
+inline bool IsNulableType(BuiltinTraitsType type) {
+    return type >= Traits_Boolean && type <= Traits_Number;
+}
+
 }  // namespace AS3
 
 }  // namespace GFx

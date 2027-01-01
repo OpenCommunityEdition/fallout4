@@ -2,6 +2,7 @@
 #include "bscore/bsscraparray.h"
 #include "bscore/bstscraphashmap.h"
 #include "bsscript/bsscriptiobjectprocessor.h"
+#include "bsscript/bsscriptobjecttypeinfo.h"
 #include "bsscript/bsscripttypeinfo.h"
 #include "bssystem/bsfixedstring.h"
 #include "bssystem/bstsmartpointer.h"

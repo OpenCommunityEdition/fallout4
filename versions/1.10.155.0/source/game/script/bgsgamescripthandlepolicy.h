@@ -1,4 +1,5 @@
 #pragma once
+#include "bscore/bsautolock.h"
 #include "bscore/bsspinlock.h"
 #include "bscore/bsthashmap.h"
 #include "bsscript/bsscriptobject.h"
@@ -15,7 +16,7 @@ namespace GameScript {
 
 class HandlePolicy : public BSScript::IObjectHandlePolicy {
 public:
-    virtual ~HandlePolicy();
+    virtual ~HandlePolicy() {  }
     virtual bool HandleIsType(unsigned int auiType, unsigned __int64 auiHandle) const;
     virtual bool GetHandleType(unsigned __int64 auiHandle, unsigned int &aruiType) const;
     virtual bool IsHandleLoaded(unsigned __int64 auiHandle) const;
@@ -39,14 +40,17 @@ public:
     void GetInventoryObjOrFormFromHandle(unsigned __int64 ahCObj, TESObjectREFR *& arpContainer, unsigned short &arusUniqueID, TESForm *& arpForm);
     void GetInventoryObjFromHandle(unsigned __int64 ahCObj, TESObjectREFR *& arpContainer, unsigned short &arusUniqueID, TESObjectREFR *& arpInWorldREFR);
     void TemporaryPersistHandle(unsigned __int64 auiHandle);
-    unsigned int GetPersistCount() const;
+    unsigned int GetPersistCount() const {
+        BSAutoLock<BSSpinLock> kLock(kPersistLock);
+        return kPersistRefCount.QSize();
+    }
     void UpdatePersistence();
     void DropAllPersistenceData();
     void HandleSaveLoadRemap(unsigned int aOldFormID, unsigned int aNewFormID);
     unsigned int GetSaveRemappedFormID(unsigned int aSavedFormID) const;
     void DropSaveLoadRemapData();
 private:
-    BSSpinLock kPersistLock;
+    mutable BSSpinLock kPersistLock;
     BSTHashMap<unsigned __int64, unsigned int, BSTDefaultScatterTable> kPersistRefCount;
     BSTHashMap<unsigned __int64, bool, BSTDefaultScatterTable> kQueuedPromotes;
     BSSpinLock RemapLock;

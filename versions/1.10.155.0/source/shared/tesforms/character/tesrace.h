@@ -171,8 +171,14 @@ public:
     virtual ~TESRace();
     unsigned int GetModelLength(SEX aeSex) const;
     const char *GetModel(SEX aeSex, bool abChargen) const;
-    const TESModel *GetTESModel(SEX aeSex, bool abChargen) const;
-    TESModel *GetTESModel(SEX aeSex, bool abChargen);
+    const TESModel *GetTESModel(SEX aeSex, bool abChargen) const {
+        const TESModel *pretmodel = abChargen ? &pSkeletonChargenModel[aeSex] : &pSkeletonModel[aeSex];
+        return pretmodel->GetModelNameLength() ? pretmodel : &pSkeletonModel[SEX_MALE];
+    }
+    TESModel *GetTESModel(SEX aeSex, bool abChargen) {
+        TESModel *pretmodel = abChargen ? &pSkeletonChargenModel[aeSex] : &pSkeletonModel[aeSex];
+        return pretmodel->GetModelNameLength() ? pretmodel : &pSkeletonModel[SEX_MALE];
+    }
     virtual void InitializeData();
     virtual void ClearData();
     virtual bool Load(TESFile *apFile);
@@ -300,14 +306,14 @@ public:
     void SetDefaultFaceDetailsTextureSet(SEX aeSex, BGSTextureSet *apSet);
     static int GetHairColor(char aiIndex);
     static const char *GetHairColorName(char aiIndex);
-    const char *QHairColorLookupTexture() const;
+    const char *QHairColorLookupTexture() const { return HairColorLookupTexture.GetTextureName(); }
     const char *QHairColorLookupTextureExt() const;
     bool IsHeadPartInArray(BGSHeadPart *, SEX) const;
     TESModel *GetBodyTextureModel(SEX);
     void SetBodyTextureModel(SEX aeSex, const char *apFilename);
-    const char *QBehaviorGraph(SEX aeSex) const;
+    const char *QBehaviorGraph(SEX aeSex) const { return pBehaviorGraph[aeSex].GetModelName(); }
     const BSFixedString &QBehaviorGraphProjectName(SEX) const;
-    const BSFixedString &QRootBehaviorGraphName(SEX aeSex) const;
+    const BSFixedString &QRootBehaviorGraphName(SEX aeSex) const { return pRootBehaviorGraphName[aeSex]; }
     void InitializeRootBehaviorGraphNames();
     void StripFacegenTextures(NiAVObject *apObj);
     bool GetBodyTextureFileName(TESNPC *, BIPED_OBJECT, char *);
@@ -356,8 +362,10 @@ public:
     bool QCanUseEquipSlot(BGSEquipSlot *) const;
     void AddEquipSlot(BGSEquipSlot *apEquipSlot);
     void RemoveEquipSlot(BGSEquipSlot *apEquipSlot);
-    const BGSEquipSlot *GetEquipSlot(BGSEquipIndex aEquipIndex) const;
-    BGSEquipIndex GetEquipIndex(const BGSEquipSlot *apEquipSlot) const;
+    const BGSEquipSlot *GetEquipSlot(BGSEquipIndex aEquipIndex) const {
+        return aEquipIndex.QIndex() < EquipSlotArray.QSize() ? EquipSlotArray[aEquipIndex.QIndex()].pEquipSlot : 0;
+    }
+    BGSEquipIndex GetEquipIndex(const BGSEquipSlot *apEquipSlot) const { return Find(EquipSlotArray, apEquipSlot); }
     unsigned int GetEquipIndexCount() const;
     const BSFixedString &GetEquipSlotNode(BGSEquipIndex aEquipIndex) const;
     void SetUnarmedWeapon(TESObjectWEAP *apWeapon);
@@ -393,7 +401,9 @@ public:
     BGSCharacterMorph::FacialBoneRegion *GetFacialBoneRegion(unsigned int auiID) const;
     SEX GetFacialBoneRegionSex(unsigned int auiID) const;
     BGSCharacterMorph::FacialBoneRegion *GetFacialBoneRegionByIndex(SEX aeSex, unsigned int auiIndex) const;
-    unsigned int QFacialBoneRegionCount(SEX aeSex) const;
+    unsigned int QFacialBoneRegionCount(SEX aeSex) const {
+        return pFaceRelatedData[aeSex] && pFaceRelatedData[aeSex]->pFacialBoneRegionsA ? pFaceRelatedData[aeSex]->pFacialBoneRegionsA->QSize() : 0;
+    }
     bool RemoveFacialBoneRegion(unsigned int auiID);
     bool CalcFacialBoneTransform(BGSCharacterMorph::Transform &arResult, const BSFixedString &arcBone, unsigned int auiRegionID, const BGSCharacterMorph::Transform &arWeights, float aIntensity) const;
     unsigned int GetMorphGroupCount(SEX) const;
@@ -409,11 +419,19 @@ public:
     void GetFacialBoneRegionsFilename(SEX aeSex, char *apBuffer, unsigned __int64 auiBufferSize) const;
     BGSCharacterMorph::BONE_MODIFIER_MIN_MAX *GetBodyMorphBoneModifiers(SEX aeSex, const BSFixedString &arBoneName) const;
     BGSCharacterMorph::Preset *GetMorphPreset(unsigned int auiID) const;
-    NiPoint3 QNeckFatAdjustmentScales(SEX aeSex) const;
-    void SetNeckFatAdjustmentScales(SEX aeSex, const NiPoint3 &arkScales);
-    const BGSCharacterMorph::FacialBoneRegion *GetNeckFatFacialBoneRegion(SEX aeSex) const;
+    NiPoint3 QNeckFatAdjustmentScales(SEX aeSex) const {
+        return pFaceRelatedData[aeSex] ? pFaceRelatedData[aeSex]->kNeckFatAdjustmentScales : NiPoint3::ZERO;
+    }
+    void SetNeckFatAdjustmentScales(SEX aeSex, const NiPoint3 &arkScales) {
+        if (!pFaceRelatedData[aeSex])
+            pFaceRelatedData[aeSex] = new FaceRelatedData;
+        pFaceRelatedData[aeSex]->kNeckFatAdjustmentScales = arkScales;
+    }
+    const BGSCharacterMorph::FacialBoneRegion *GetNeckFatFacialBoneRegion(SEX aeSex) const {
+        return pFaceRelatedData[aeSex] ? pFaceRelatedData[aeSex]->pNeckFatFacialBoneRegion : 0;
+    }
     void SetWrinkleMapPath(SEX aSex, const char *apPath);
-    const char *GetWrinkleMapPath(SEX aSex) const;
+    const char *GetWrinkleMapPath(SEX aSex) const { return pFaceRelatedData[aSex] ? pFaceRelatedData[aSex]->WrinkleMapPath.QString() : 0; }
     float GetChatterMinValue() const;
     float GetChatterMaxValue() const;
     void SetChatterMinValue(float afMin);
@@ -422,7 +440,7 @@ public:
     const char *GetBipedObjectName(BIPED_OBJECT aiIndex) const;
     unsigned int GetBipedObjectCount();
     static const BSFixedString &QUnnamedBipedObjectString();
-    const ActorValueInfo *QBipedObjectCondition(BIPED_OBJECT aiIndex) const;
+    const ActorValueInfo *QBipedObjectCondition(BIPED_OBJECT aiIndex) const { return aiIndex < 32 ? pBipedObjectConditionA[aiIndex] : 0; }
     BGSTextureSet *GetFaceDetailsTextureSet(SEX aeSex, unsigned int auiIndex) const;
     BSTArray<BGSTextureSet *, BSTArrayHeapAllocator> *QFaceDetailsTextureSets(SEX aeSex) const;
     void SetFaceDetailsTextureSet(SEX aeSex, unsigned int auiIndex, BGSTextureSet *apTextureSet);

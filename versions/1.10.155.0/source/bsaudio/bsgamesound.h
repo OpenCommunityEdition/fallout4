@@ -1,4 +1,5 @@
 #pragma once
+#include "bsaudio/bsaudio.h"
 #include "bsaudio/bssoundmessagecontainers.h"
 #include "bscore/bstsmallarray.h"
 #include "bsresource/bsresourceid.h"

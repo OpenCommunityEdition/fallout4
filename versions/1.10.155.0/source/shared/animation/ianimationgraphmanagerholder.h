@@ -108,7 +108,7 @@ protected:
     void ClearAnimationGraphManager();
     bool SetAnimationGraphManager(const BSTSmartPointer<BSAnimationGraphManager, BSTSmartPointerIntrusiveRefCount> & aspAnimGraphMgr);
     bool SetAndReinitializeGraphManager(BSTSmartPointer<BSAnimationGraphManager, BSTSmartPointerIntrusiveRefCount> & aspAnimGraphMgr);
-    void ModifyInitialAnimationState();
+    void ModifyInitialAnimationState() { ModifyInitialAnimationStateImpl(false); }
 private:
     IAnimationGraphManagerHolder & operator=(const IAnimationGraphManagerHolder &);
     bool CreateAnimationGraph(const BSStaticStringT<260> & arProjectFilename, BSTSmartPointer<BShkbAnimationGraph, BSTSmartPointerIntrusiveRefCount> & aspGraph);

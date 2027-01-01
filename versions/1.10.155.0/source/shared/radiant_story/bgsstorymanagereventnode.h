@@ -7,7 +7,7 @@ class TESFile;
 class BGSStoryManagerEventNode : public BGSStoryManagerBranchNode {
 public:
     BGSStoryManagerEventNode();
-    virtual ~BGSStoryManagerEventNode();
+    virtual ~BGSStoryManagerEventNode() { BGSStoryManagerNodeBase::ClearData(); }
     virtual void InitializeData();
     virtual void ClearData();
     virtual bool Load(TESFile * apFile);

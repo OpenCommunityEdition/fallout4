@@ -6,7 +6,6 @@
 #include "bsmain/bspointerhandle.h"
 #include "bspathfinding/bspathingrequest.h"
 #include "bspathfinding/bspathingsolution.h"
-#include "bspathfinding/bsvirtualpathingnode.h"
 #include "bssystem/bstsmartpointer.h"
 #include "game/ai/aitimer.h"
 #include "game/ai/combat/combatdefs.h"
@@ -16,6 +15,11 @@
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "shared/misc/handlemanager.h"
+#include "shared/pathfinding/searches/pathingrequestfly.h"
+#include "shared/pathfinding/searches/pathingrequestflyaction.h"
+#include "shared/pathfinding/searches/pathingrequestflyhover.h"
+#include "shared/pathfinding/searches/pathingrequestflyland.h"
+#include "shared/pathfinding/searches/pathingrequestflyorbit.h"
 #include "shared/sharedenums.h"
 #include "shared/tesforms/world/bgsworldlocation.h"
 
@@ -171,7 +175,10 @@ public:
     template <class T> T *GetPathDestination() { return static_cast<T *>(GetPathDestination(T::GetClassType())); }
     virtual void SaveGame(BGSSaveGameBuffer *apSaveGameBuffer) const;
     virtual void LoadGame(BGSLoadGameBuffer *apLoadGameBuffer);
-    static unsigned int GetClassType();
+    static unsigned int GetClassType() {
+        static unsigned int uiclassType = CombatObjectBase::GenerateClassType("CombatPath");
+        return uiclassType;
+    }
 protected:
     void SetNormalizedSpeed(float afSpeed);
     void GetSpeedName(char *apSpeedName, unsigned int auiLength) const;
@@ -221,8 +228,8 @@ public:
 
     virtual unsigned int GetObjectType() const { return GetClassType(); }
     static unsigned int GetClassType() {
-        static unsigned int uiClassType = T::GetClassType() ^ U::GetClassType() ^ V::GetClassType();
-        return uiClassType;
+        static unsigned int uiclassType = T::GetClassType() ^ U::GetClassType() ^ V::GetClassType();
+        return uiclassType;
     }
 
     virtual unsigned int GetPathType() const { return T::GetClassType(); }
@@ -296,13 +303,19 @@ public:
 class CombatPathRequestStandard : public CombatPathRequest<CombatPathingRequestStandard> {
 public:
     static const char *GetRequestType();
-    static unsigned int GetClassType();
+    static unsigned int GetClassType() {
+        static unsigned int uiclassType = CombatObjectBase::GenerateClassType("CombatPathRequestStandard");
+        return uiclassType;
+    }
 };
 
 class CombatPathRequestMultiGoal : public CombatPathRequest<CombatPathingRequestMultiGoal> {
 public:
     static const char *GetRequestType();
-    static unsigned int GetClassType();
+    static unsigned int GetClassType() {
+        static unsigned int uiclassType = CombatObjectBase::GenerateClassType("CombatPathRequestMultiGoal");
+        return uiclassType;
+    }
 };
 
 class CombatPathRequestWeightedMultiGoal : public CombatPathRequestMultiGoal {
@@ -311,7 +324,10 @@ public:
     CombatPathRequestWeightedMultiGoal();
     void SetupRequest(CombatPath *);
     static const char *GetRequestType();
-    static unsigned int GetClassType();
+    static unsigned int GetClassType() {
+        static unsigned int uiclassType = CombatObjectBase::GenerateClassType("CombatPathRequestWeightedMultiGoal");
+        return uiclassType;
+    }
     void SaveGame(BGSSaveGameBuffer *apSaveGameBuffer) const;
     void LoadGame(BGSLoadGameBuffer *apLoadGameBuffer);
 protected:
@@ -324,13 +340,19 @@ public:
     bool Queue(CombatPath *apPath) { return Build(apPath); }
     bool Build(CombatPath *apPath);
     static const char *GetRequestType();
-    static unsigned int GetClassType();
+    static unsigned int GetClassType() {
+        static unsigned int uiclassType = CombatObjectBase::GenerateClassType("CombatPathRequestStraightPath");
+        return uiclassType;
+    }
 };
 
 class CombatPathRequestRotatePath : public CombatPathRequestStraightPath {
 public:
     static const char *GetRequestType();
-    static unsigned int GetClassType();
+    static unsigned int GetClassType() {
+        static unsigned int uiclassType = CombatObjectBase::GenerateClassType("CombatPathRequestRotatePath");
+        return uiclassType;
+    }
 };
 
 class CombatPathRequestFlight : public CombatPathRequestAdapter<PathingRequestFly> {
@@ -338,7 +360,10 @@ public:
     CombatPathRequestFlight();
     void SetupRequest(CombatPath *apPath);
     static const char *GetRequestType();
-    static unsigned int GetClassType();
+    static unsigned int GetClassType() {
+        static unsigned int uiclassType = CombatObjectBase::GenerateClassType("CombatPathRequestFlight");
+        return uiclassType;
+    }
 };
 
 class CombatPathRequestOrbit : public CombatPathRequestAdapter<PathingRequestFlyOrbit> {
@@ -347,7 +372,10 @@ public:
     CombatPathRequestOrbit();
     void SetupRequest(CombatPath *apPath);
     static const char *GetRequestType();
-    static unsigned int GetClassType();
+    static unsigned int GetClassType() {
+        static unsigned int uiclassType = CombatObjectBase::GenerateClassType("CombatPathRequestOrbit");
+        return uiclassType;
+    }
     void SaveGame(BGSSaveGameBuffer *apSaveGameBuffer) const;
     void LoadGame(BGSLoadGameBuffer *apLoadGameBuffer);
 protected:
@@ -360,7 +388,10 @@ public:
     CombatPathRequestLanding();
     void SetupRequest(CombatPath *apPath);
     static const char *GetRequestType();
-    static unsigned int GetClassType();
+    static unsigned int GetClassType() {
+        static unsigned int uiclassType = CombatObjectBase::GenerateClassType("CombatPathRequestLanding");
+        return uiclassType;
+    }
     void SaveGame(BGSSaveGameBuffer *apSaveGameBuffer) const;
     void LoadGame(BGSLoadGameBuffer *apLoadGameBuffer);
 protected:
@@ -376,7 +407,10 @@ public:
     CombatPathRequestHover();
     void SetupRequest(CombatPath *apPath);
     static const char *GetRequestType();
-    static unsigned int GetClassType();
+    static unsigned int GetClassType() {
+        static unsigned int uiclassType = CombatObjectBase::GenerateClassType("CombatPathRequestHover");
+        return uiclassType;
+    }
     void SaveGame(BGSSaveGameBuffer *apSaveGameBuffer) const;
     void LoadGame(BGSLoadGameBuffer *apLoadGameBuffer);
 protected:
@@ -389,7 +423,10 @@ public:
     CombatPathRequestFlyingAttack();
     void SetupRequest(CombatPath *apPath);
     static const char *GetRequestType();
-    static unsigned int GetClassType();
+    static unsigned int GetClassType() {
+        static unsigned int uiclassType = CombatObjectBase::GenerateClassType("CombatPathRequestFlyingAttack");
+        return uiclassType;
+    }
     void SaveGame(BGSSaveGameBuffer *apSaveGameBuffer) const;
     void LoadGame(BGSLoadGameBuffer *apLoadGameBuffer);
 protected:
@@ -418,9 +455,9 @@ public:
 
     static const char *GetRequestType() { return "CombatPathRequestGeneric"; }
     static unsigned int GetClassType() {
-        static unsigned int uiClassType =
+        static unsigned int uiclassType =
             CombatObjectBase::GenerateClassType("CombatPathRequestGeneric") ^ U::GetClassType() ^ T::GetClassType();
-        return uiClassType;
+        return uiclassType;
     }
 
     void SaveGame(BGSSaveGameBuffer *apSaveGameBuffer) const;
@@ -446,7 +483,10 @@ public:
 class CombatPathDestinationNone : public CombatPathDestination {
 public:
     void SetupRequest(CombatPath *apPath) const;
-    static unsigned int GetClassType();
+    static unsigned int GetClassType() {
+        static unsigned int uiclassType = CombatObjectBase::GenerateClassType("CombatPathDestinationNone");
+        return uiclassType;
+    }
 };
 
 class CombatPathDestinationLocation : public CombatPathDestination {
@@ -455,7 +495,10 @@ public:
     CombatPathDestinationLocation(const BGSWorldLocation &arWorldLoc, float afRadius) : Destination(arWorldLoc), fRadius(afRadius) {}
     void SetupRequest(CombatPath *apPath) const;
     void SetLocation(const BGSWorldLocation &arWorldLoc) { Destination = arWorldLoc; }
-    static unsigned int GetClassType();
+    static unsigned int GetClassType() {
+        static unsigned int uiclassType = CombatObjectBase::GenerateClassType("CombatPathDestinationLocation");
+        return uiclassType;
+    }
     void SaveGame(BGSSaveGameBuffer *apSaveGameBuffer) const;
     void LoadGame(BGSLoadGameBuffer *apLoadGameBuffer);
 protected:
@@ -469,7 +512,10 @@ public:
                                    float> > &arDestinationArray) : DestinationArray(arDestinationArray) {}
     CombatPathDestinationLocations() {}
     void SetupRequest(CombatPath *apPath) const;
-    static unsigned int GetClassType();
+    static unsigned int GetClassType() {
+        static unsigned int uiclassType = CombatObjectBase::GenerateClassType("CombatPathDestinationLocations");
+        return uiclassType;
+    }
     void SaveGame(BGSSaveGameBuffer *apSaveGameBuffer) const;
     void LoadGame(BGSLoadGameBuffer *apLoadGameBuffer);
 protected:
@@ -485,7 +531,10 @@ public:
     CombatPathDestinationRef() {}
     void SetupRequest(CombatPath *apPath);
     CombatPathDestination::UPDATE_RESULT Update(CombatPath *apPath);
-    static unsigned int GetClassType();
+    static unsigned int GetClassType() {
+        static unsigned int uiclassType = CombatObjectBase::GenerateClassType("CombatPathDestinationRef");
+        return uiclassType;
+    }
     void SaveGame(BGSSaveGameBuffer *apSaveGameBuffer) const;
     void LoadGame(BGSLoadGameBuffer *apLoadGameBuffer);
 protected:
@@ -500,7 +549,10 @@ public:
     CombatPathDestinationRefs() {}
     void SetupRequest(CombatPath *apPath);
     CombatPathDestination::UPDATE_RESULT Update(CombatPath *apPath);
-    static unsigned int GetClassType();
+    static unsigned int GetClassType() {
+        static unsigned int uiclassType = CombatObjectBase::GenerateClassType("CombatPathDestinationRefs");
+        return uiclassType;
+    }
     void SaveGame(BGSSaveGameBuffer *apSaveGameBuffer) const;
     void LoadGame(BGSLoadGameBuffer *apLoadGameBuffer);
 protected:
@@ -512,7 +564,10 @@ public:
     CombatPathDestinationActor(Actor *apActor, float afRadius);
     CombatPathDestinationActor() : fHeight(0.0f) {}
     void SetupRequest(CombatPath *apPath);
-    static unsigned int GetClassType();
+    static unsigned int GetClassType() {
+        static unsigned int uiclassType = CombatObjectBase::GenerateClassType("CombatPathDestinationActor");
+        return uiclassType;
+    }
     void SaveGame(BGSSaveGameBuffer *apSaveGameBuffer) const;
     void LoadGame(BGSLoadGameBuffer *apLoadGameBuffer);
 protected:
@@ -525,7 +580,10 @@ class CombatPathDestinationFollowActor : public CombatPathDestinationActor {
 public:
     CombatPathDestinationFollowActor(Actor *apActor, float afRadius);
     CombatPathDestinationFollowActor() : fAimHeading(0.0f) {}
-    static unsigned int GetClassType();
+    static unsigned int GetClassType() {
+        static unsigned int uiclassType = CombatObjectBase::GenerateClassType("CombatPathDestinationFollowActor");
+        return uiclassType;
+    }
     void SaveGame(BGSSaveGameBuffer *apSaveGameBuffer) const;
     void LoadGame(BGSLoadGameBuffer *apLoadGameBuffer);
 protected:
@@ -592,7 +650,10 @@ public:
     virtual unsigned int GetObjectType() const { return GetClassType(); }
     virtual unsigned int GetPathType() const { return GetClassType(); }
     virtual unsigned int GetRequestType() const { return GetClassType(); }
-    static unsigned int GetClassType();
+    static unsigned int GetClassType() {
+        static unsigned int uiclassType = CombatObjectBase::GenerateClassType("CombatAnimatedPath");
+        return uiclassType;
+    }
 protected:
     virtual CombatPathingRequest *GetRequest() const { return 0; }
     virtual BSPathingRequest *GetPathingRequest() const { return 0; }

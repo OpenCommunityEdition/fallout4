@@ -79,7 +79,11 @@ protected:
         pSequence = apSeq;
         uiSequenceIndex = auiIndex;
     }
-    void CopyTo(ActionOutput & arDest) const;
+    void CopyTo(ActionOutput &arDest) const {
+        arDest.SetAnimEvent(AnimEvent);
+        arDest.iResult = iResult;
+        arDest.SetSequence(pSequence, uiSequenceIndex);
+    }
 private:
     BSFixedString AnimEvent;  // 0x0
     BSFixedString TargetAnimEvent;  // 0x8
@@ -104,7 +108,10 @@ protected:
     BGSActionData();
 public:
     BGSActionData(ActionInput::ACTIONPRIORITY aePriority, TESObjectREFR * apRef, BGSAction * apAction, TESObjectREFR * apTargetRef, ActionInput::Data aActionData);
-    void CopyTo(BGSActionData & arDest) const;
+    void CopyTo(BGSActionData &arDest) const {
+        ActionInput::CopyTo(arDest);
+        ActionOutput::CopyTo(arDest);
+    }
     bool QOnlyGet() { return uiFlags & 1; }
     bool QOnlyRun() { return (uiFlags >> 1) & 1; }
     void OnlyGet() { uiFlags = 1; }

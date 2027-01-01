@@ -53,7 +53,7 @@ public:
     const NiPoint2 & QWindDirection() const;
     float QWindDirectionInDegrees() const;
     void SetWindDirectionFromDegrees(float);
-    void SetWindDirection(const NiPoint2 & arWindDir);
+    void SetWindDirection(const NiPoint2 &arWindDir) { kWindDir = arWindDir; }
     float GetWindMagnitude() const;
     void SetWindMagnitude(float afWindStrength);
     void SetTreeFlexibility(TESObjectTREE * apBaseTree, float afValue, BSTreeManager::etTreePart aeTreePart);

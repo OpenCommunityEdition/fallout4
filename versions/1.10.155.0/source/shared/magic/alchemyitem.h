@@ -76,12 +76,12 @@ public:
     virtual bool IsPoison() const { return GetData()->IsFlagSet(17); }
     void SetPoison(bool);
     void SetAddictionItem(SpellItem *apObject) { data.SetAddictionItem(apObject); }
-    SpellItem * QAddictionItem() const;
+    SpellItem *QAddictionItem() const { return data.QAddictionItem(); }
     void SetAddictionChance(float);
     float QAddictionChance() const { return data.QAddictionChance(); }
     void SetAddictionName(const char *);
     const char *QAddictionName() const { return data.QAddictionName().QString(); }
-    BGSSoundDescriptorForm * QConsumptionSound() const;
+    BGSSoundDescriptorForm *QConsumptionSound() const { return data.QConsumptionSound(); }
     void SetConsumptionSound(BGSSoundDescriptorForm *apObject) { data.SetConsumptionSound(apObject); }
     virtual const ActorValueInfo * GetAssociatedSkill() const;
 protected:

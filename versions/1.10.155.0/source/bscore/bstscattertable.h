@@ -10,7 +10,7 @@
 #define BS_FILE "g:\\_F4\\Code\\GameSln\\BSCore/BSTScatterTable.h"
 
 // Beta counts the changes of a table, to find iterators that are used after one.
-#ifdef BETAVERSION
+#ifdef F4_BETA
 #define SCATTER_TABLE_DEBUG(...) __VA_ARGS__
 #else
 #define SCATTER_TABLE_DEBUG(...)
@@ -213,6 +213,7 @@ public:
                 BSmemcpy(pHead, sizeof(EntryType), apEntry, sizeof(EntryType));
                 pHead->pNext = pTerminator;
                 --uiFree;
+                bResult = true;
             } else {
                 EntryType *pFree = GetNewEntry(apTable);
                 BSASSERT(387, pFree, "Should not fail to allocate while re-hashing");
@@ -230,9 +231,9 @@ public:
                     BSmemcpy(pHead, sizeof(EntryType), apEntry, sizeof(EntryType));
                     pHead->pNext = pTerminator;
                 }
+                bResult = true;
             }
             SCATTER_TABLE_DEBUG(++uiStamp;)
-            bResult = true;
         }
         return bResult;
     }
@@ -296,7 +297,7 @@ public:
             } else {
                 EntryType *pEntry = pHead;
                 do {
-                    BSASSERT(558, pEntry->pNext && (pEntry->pNext == pTerminator ||
+                    BSASSERT(550, pEntry->pNext && (pEntry->pNext == pTerminator ||
                                                    (pEntry->pNext >= apTable && static_cast<unsigned int>(pEntry->pNext - apTable) < uiSize)),
                              "Scatter table has been trashed!");
                     if (pEntry->QKey() == aKey) {
@@ -354,7 +355,6 @@ public:
                                 pFree->pNext = nullptr;
                             }
                             ++uiFree;
-                            break;
                         } else {
                             pEntry = pTerminator;
                         }
@@ -362,7 +362,7 @@ public:
                         pPrev = pEntry;
                         pEntry = pEntry->pNext;
                     }
-                } while (pEntry != pTerminator);
+                } while (!bResult && pEntry != pTerminator);
             }
             SCATTER_TABLE_DEBUG(uiStamp += bResult;)
         }
@@ -391,10 +391,10 @@ public:
         : uiSize(auiSize ? RoundUp(auiSize) : 0), uiFree(uiSize), uiLastFree(uiSize), pTerminator(QTerminatorAddr()) SCATTER_TABLE_DEBUG(, uiStamp(0)) {}
 
     void Swap(BSTScatterTableKernel &arRhs) {
-        std::swap(uiSize, arRhs.uiSize);
-        std::swap(uiFree, arRhs.uiFree);
-        std::swap(uiLastFree, arRhs.uiLastFree);
-        std::swap(pTerminator, arRhs.pTerminator);
+        std::swap(arRhs.uiSize, uiSize);
+        std::swap(arRhs.uiFree, uiFree);
+        std::swap(arRhs.uiLastFree, uiLastFree);
+        std::swap(arRhs.pTerminator, pTerminator);
     }
 
 protected:
@@ -404,7 +404,7 @@ protected:
     unsigned int uiFree;
     unsigned int uiLastFree;
     EntryType *pTerminator;
-#ifdef BETAVERSION
+#ifdef F4_BETA
     unsigned int uiStamp;
 #endif
 };
@@ -449,7 +449,7 @@ public:
 
         EntryType *pCurr;
         const EntryType *pEnd;
-#ifdef BETAVERSION
+#ifdef F4_BETA
         unsigned int uiStamp;
 #endif
     };
@@ -671,13 +671,21 @@ protected:
     }
 
     void GetValueImpl(const ConstIterator &aWhere, VT &aValue) const {
-        if (aWhere.pCurr)
+        BSASSERT(1370, pTable ? aWhere.pEnd == pTable + uiSize : aWhere.pEnd == nullptr, "Bad Table iterator end");
+        if (aWhere.pCurr) {
+            BSASSERT(1373, aWhere.pCurr >= pTable && aWhere.pCurr < pTable + uiSize, "Bad Table iterator curr");
+            BSASSERT(1375, aWhere.uiStamp == uiStamp, "Accessing using stale iterator");
             aValue = aWhere.pCurr->QValue();
+        }
     }
 
     void GetKeyImpl(const ConstIterator &aWhere, KT &aKey) const {
-        if (aWhere.pCurr)
+        BSASSERT(1388, pTable ? aWhere.pEnd == pTable + uiSize : aWhere.pEnd == nullptr, "Bad Table iterator end");
+        if (aWhere.pCurr) {
+            BSASSERT(1391, aWhere.pCurr >= pTable && aWhere.pCurr < pTable + uiSize, "Bad Table iterator curr");
+            BSASSERT(1393, aWhere.uiStamp == uiStamp, "Accessing using stale iterator");
             aKey = aWhere.pCurr->QKey();
+        }
     }
 
     void GetAtImpl(const ConstIterator &aWhere, KT &aKey, VT &aValue) const {
@@ -757,7 +765,7 @@ protected:
 
     void SwapImpl(BSTScatterTableBase &arOther) {
         BaseType::Swap(arOther);
-        std::swap(pTable, arOther.pTable);
+        std::swap(arOther.pTable, pTable);
     }
 
 private:

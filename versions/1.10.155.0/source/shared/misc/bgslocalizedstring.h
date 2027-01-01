@@ -52,13 +52,13 @@ public:
     ScrapStringBuffer(BGSLocalizedStrings::ScrapStringBuffer && amBuffer);
     ScrapStringBuffer(unsigned __int64 aByteSize, const char * apText);
     ScrapStringBuffer(unsigned __int64 amBuffer);
-    ScrapStringBuffer();
+    ScrapStringBuffer() : Offset(0) {}
 private:
     BGSLocalizedStrings::ScrapStringBuffer & operator=(const BGSLocalizedStrings::ScrapStringBuffer & amBuffer);
 public:
     BGSLocalizedStrings::ScrapStringBuffer & operator=(BGSLocalizedStrings::ScrapStringBuffer && amBuffer);
     const char * QString() const;
-    char * QBufPtr() const;
+    char *QBufPtr() const { return static_cast<char *>(Buffer.QPtr()); }
     void SetStartOffset(unsigned int aOffsetChars) { Offset = aOffsetChars; }
 private:
     MemoryManager::AutoScrapBuffer Buffer;  // 0x0

@@ -60,6 +60,10 @@ private:
     unsigned char Flags;  // 0x41
 };
 
+inline AvmInteractiveObj *ToAvmInteractiveObj(InteractiveObject *obj) {
+    return obj ? static_cast<AvmInteractiveObj *>(obj->GetAvmObjImpl()->ToAvmInteractiveObjBase()) : 0;
+}
+
 }  // namespace AS3
 
 }  // namespace GFx

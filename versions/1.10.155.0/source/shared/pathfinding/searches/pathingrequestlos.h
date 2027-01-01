@@ -25,8 +25,11 @@ public:
     const BSTArray<NiPoint3, BSTArrayHeapAllocator> &GetIgnoreLocations() const { return IgnoreLocations; }
     void SetIgnoreLocationRadius(float);
     float GetIgnoreLocationRadius() const { return fIgnoreLocationRadius; }
-    void SetSearchCenter(NiPoint3 aCenter, float afRadius);
-    NiPoint3 GetSearchCenter() const;
+    void SetSearchCenter(NiPoint3 aCenter, float afRadius) {
+        SearchCenter = aCenter;
+        fSearchCenterRadius = afRadius;
+    }
+    NiPoint3 GetSearchCenter() const { return SearchCenter; }
     float GetSearchCenterRadius() const { return fSearchCenterRadius; }
     virtual unsigned int GetType() const;
     static unsigned int GetClassType();

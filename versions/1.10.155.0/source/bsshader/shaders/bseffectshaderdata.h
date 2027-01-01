@@ -68,7 +68,7 @@ public:
     void SetAlpha(bool abAlpha);
     bool QAlpha() const;
     void SetNodeFilterFunction(bool (*apNodeFilterFunction)(const BSFixedString &));
-    bool (*QNodeFilterFunction())(const BSFixedString &) const;
+    bool (*QNodeFilterFunction() const)(const BSFixedString &);
 protected:
     bool (*pNodeFilterFunction)(const BSFixedString &);  // 0x8
     NiPointer<NiTexture> spBaseTexture;  // 0x10

@@ -44,11 +44,6 @@ enum CHECK_STRAIGHT_PATH {
 }  // namespace CheckStraightPath
 
 // A set of flags of type T.
-// A set of flags of type T.
-// A set of flags of type T.
-// A set of flags of type T.
-// A set of flags of type T.
-// A set of flags of type T.
 template <class T>
 class CombatFlagsT {
 public:

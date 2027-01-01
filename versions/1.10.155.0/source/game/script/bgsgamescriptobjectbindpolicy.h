@@ -23,14 +23,16 @@ namespace GameScript {
 class ObjectBindPolicy : public BSScript::ObjectBindPolicy {
 public:
     struct QueuedObject {
-        QueuedObject(const BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount> &akCreatedObject, const BSScript::MergedBoundScript &akBoundInfo);
+        QueuedObject(const BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount> &akCreatedObject, const BSScript::MergedBoundScript &akBoundInfo) {
+                        : kCreatedObject(akCreatedObject), kBoundInfo(akBoundInfo) {}
+        }
         BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount> kCreatedObject;
         BSScript::MergedBoundScript kBoundInfo;
     };
     class ResolveQueuedObjectFunctor {
         ResolveQueuedObjectFunctor(const ResolveQueuedObjectFunctor &);
     public:
-        ResolveQueuedObjectFunctor(unsigned __int64 akHandle, ObjectBindPolicy &arObjBindPolicy);
+        ResolveQueuedObjectFunctor(unsigned __int64 akHandle, ObjectBindPolicy &arObjBindPolicy) : kHandle(akHandle), rObjBindPolicy(arObjBindPolicy) {}
         BSContainer::ForEachResult operator()(const QueuedObject &arQueuedObj);
     private:
         ResolveQueuedObjectFunctor &operator=(const ResolveQueuedObjectFunctor &);
@@ -40,7 +42,7 @@ public:
     class ResolveObjectListFunctor {
         ResolveObjectListFunctor(const ResolveObjectListFunctor &arObjBindPolicy);
     public:
-        ResolveObjectListFunctor(ObjectBindPolicy &arObjBindPolicy);
+        ResolveObjectListFunctor(ObjectBindPolicy &arObjBindPolicy) : rObjBindPolicy(arObjBindPolicy) {}
         BSContainer::ForEachResult operator()(unsigned __int64 akHandle, const BSTSmallSharedArray<QueuedObject> &akList);
     private:
         ResolveObjectListFunctor &operator=(const ResolveObjectListFunctor &);
@@ -49,7 +51,7 @@ public:
     class InitQueuedObjects {
         InitQueuedObjects(const InitQueuedObjects &arObjBindPolicy);
     public:
-        InitQueuedObjects(ObjectBindPolicy &arObjBindPolicy);
+        InitQueuedObjects(ObjectBindPolicy &arObjBindPolicy) : rObjBindPolicy(arObjBindPolicy) {}
         BSContainer::ForEachResult operator()(unsigned __int64 akHandle);
     private:
         InitQueuedObjects &operator=(const InitQueuedObjects &);
@@ -63,7 +65,7 @@ public:
 private:
     ObjectBindPolicy(const ObjectBindPolicy &);
 public:
-    ObjectBindPolicy();
+    ObjectBindPolicy() : bResolveCalled(false), bIgnoringClear(false), bInitialLoadDone(false) {}
     void InitScripts(unsigned __int64 auiCObjHandle);
     void InitInventoryItemScripts(unsigned __int64 auiInventoryObj, unsigned __int64 auiBaseObj);
     void ResolveScriptProperties();
@@ -82,8 +84,8 @@ protected:
     virtual void ClearDiskLoadedBoundInfoImpl(unsigned __int64 auiCObjHandle);
     virtual void ClearAllBoundInfoImpl();
     virtual void PostBindObject(unsigned __int64 aCObjHandle) const;
-    virtual unsigned int GetExtraInfoSize(unsigned __int64) const;
-    virtual void WriteExtraInfo(unsigned __int64, const BSScript::IHandleReaderWriter &, BSStorage &) const;
+    virtual unsigned int GetExtraInfoSize(unsigned __int64) const { return 0; }
+    virtual void WriteExtraInfo(unsigned __int64, const BSScript::IHandleReaderWriter &, BSStorage &) const {  }
     virtual void ReadExtraInfo(unsigned __int64 auiCObjHandle, unsigned short ausHandleVersion, const BSScript::IHandleReaderWriter &akHandleReaderWriter, const BSStorage &akStorage);
     virtual bool IsIgnoringClear() const;
     virtual void ResolveProperties(unsigned __int64 auiCObjTarget, const BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount> &akObject, const BSScript::MergedBoundScript &akBoundScript, bool abPostSaveConstOnly);

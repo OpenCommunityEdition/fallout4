@@ -94,7 +94,7 @@ public:
         float fRadius;  // 0x0
     };
     typedef BSTArray<ObjectListItem, BSTArrayHeapAllocator> ObjectListItemArray;
-    BGSPackageDataObjectList();
+    BGSPackageDataObjectList() : fRadius(0.0f) { IterInterface.ObjList = this; }
     virtual ~BGSPackageDataObjectList() {}
     virtual void Copy(const IPackageData * apSource);
     virtual bool Compare(const IPackageData * apCompare) const;

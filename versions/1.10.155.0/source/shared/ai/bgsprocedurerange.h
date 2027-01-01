@@ -148,11 +148,14 @@ protected:
 
 class RangeFollowerInfo {
 public:
-    RangeFollowerInfo();
+    RangeFollowerInfo() : iGroup(0), fRelativeRowSpacing(0.0f), fAbsoluteRowSpacing(0.0f), fNormalizedSideOffset(1.0f) {}
     void SaveGame(BGSSaveGameBuffer * apSaveGameBuffer) const;
     void LoadGame(BGSLoadGameBuffer * apLoadGameBuffer);
-    bool QIsSet() const;
-    void Clear();
+    bool QIsSet() const { return fAbsoluteRowSpacing != 0.0f || fNormalizedSideOffset != 1.0f; }
+    void Clear() {
+        fAbsoluteRowSpacing = 0.0f;
+        fNormalizedSideOffset = 1.0f;
+    }
     AITimeStamp fExpiration;  // 0x0
     int iGroup;  // 0x4
     float fRelativeRowSpacing;  // 0x8

@@ -218,8 +218,15 @@ public:
     virtual ~DisplayObjectBase();
     void BindAvmObj(Scaleform::GFx::AvmDisplayObjBase *);
     bool HasAvmObject() const { return AvmObjOffset != 0; }
-    const Scaleform::GFx::AvmDisplayObjBase * GetAvmObjImpl() const;
-    Scaleform::GFx::AvmDisplayObjBase * GetAvmObjImpl();
+    // The object of ActionScript is in the same block of memory, AvmObjOffset * 4 bytes behind this one.
+    const Scaleform::GFx::AvmDisplayObjBase * GetAvmObjImpl() const {
+        return reinterpret_cast<const Scaleform::GFx::AvmDisplayObjBase *>(reinterpret_cast<const unsigned char *>(this) + (AvmObjOffset << 2));
+    }
+
+    Scaleform::GFx::AvmDisplayObjBase * GetAvmObjImpl() {
+        return reinterpret_cast<Scaleform::GFx::AvmDisplayObjBase *>(reinterpret_cast<unsigned char *>(this) + (AvmObjOffset << 2));
+    }
+
     void SetTopmostLevelFlag(bool);
     void ClearTopmostLevelFlag();
     Scaleform::GFx::ResourceId GetId() const;

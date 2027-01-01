@@ -19,7 +19,7 @@ struct PACK_CUSTOM_DATA;
 template <class T> struct BSTSmartPointerIntrusiveRefCount;
 
 struct PACK_CUSTOM_DATA {
-    PACK_CUSTOM_DATA();
+    PACK_CUSTOM_DATA() : iPackageDataCount(0), iTemplateParentFormID(0), iVersion(0) {}
     unsigned int iPackageDataCount;  // 0x0
     unsigned int iTemplateParentFormID;  // 0x4
     unsigned int iVersion;  // 0x8
@@ -34,7 +34,9 @@ public:
     virtual void InitItem(TESForm * apOwner);
     const IProcedureTreeItem * GetProcedureTree() const;
     bool HasNameMap() const;
-    void GetNameMap(BSTSmartPointer<BGSPackageDataNameMap, BSTSmartPointerIntrusiveRefCount> & arspNameMap) const;
+    void GetNameMap(BSTSmartPointer<BGSPackageDataNameMap, BSTSmartPointerIntrusiveRefCount> &arspNameMap) const {
+        arspNameMap = spNameMap;
+    }
     const BGSPackageDataList & QData() const { return Data; }
     const TESPackage *QTemplateParent() const { return pTemplateParent; }
     const char * GetName(const IPackageData * apPackData) const;

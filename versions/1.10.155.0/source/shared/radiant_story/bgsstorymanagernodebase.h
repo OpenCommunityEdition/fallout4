@@ -9,7 +9,7 @@ class TESFile;
 class BGSStoryManagerNodeBase : public BGSStoryManagerTreeForm {
 public:
     virtual unsigned int GetQuestsStarted() const = 0;
-    BGSStoryManagerNodeBase();
+    BGSStoryManagerNodeBase() { InitializeData(); }
     virtual ~BGSStoryManagerNodeBase() { ClearData(); }
     virtual void InitializeData();
     virtual void ClearData();
@@ -19,7 +19,7 @@ public:
     void SetIsRandom(bool);
     bool QWarnIfNoChildQuestStarted() const { return (iFlags & 2) ? true : false; }
     void SetWarnIfNoChildQuestStarted(bool);
-    bool QFlagSet(unsigned int aiFlag) const;
+    bool QFlagSet(unsigned int aiFlag) const { return (iFlags & (1 << aiFlag)) ? true : false; }
     void SetFlag(unsigned int aiFlag, bool abVal) {
         if (abVal)
             iFlags |= 1 << aiFlag;

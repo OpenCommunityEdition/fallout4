@@ -62,4 +62,16 @@ enum SoundID {
     ESSID_COUNT,
 };
 
+inline const SoundID QFirstCastingSoundID() { return ESSID_DRAWSHEATHE_LPM; }
+inline const SoundID QLastCastingSoundID() { return ESSID_CAST_LOOP; }
+
+inline bool IsSpellTypePermanent(SpellType aeType) {
+    return aeType == DISEASE || aeType == ABILITY || aeType == ADDICTION;
+}
+
 }  // namespace MagicSystem
+
+inline MagicSystem::CastingSource &operator++(MagicSystem::CastingSource &aeSource) {
+    aeSource = static_cast<MagicSystem::CastingSource>(aeSource + 1);
+    return aeSource;
+}

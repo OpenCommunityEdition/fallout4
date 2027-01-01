@@ -25,12 +25,12 @@ class StaticTextCharacter : public Scaleform::GFx::DisplayObject {
 public:
     class HighlightDesc : public Scaleform::NewOverrideBase<325> {
     public:
-        Scaleform::Render::Text::Highlighter & GetManager();
+        Scaleform::Render::Text::Highlighter & GetManager() { return HighlightManager; }
         bool IsEmpty() const;
         void Invalidate();
         void Validate();
         bool IsValid() const;
-        void SetSelectColor(const Scaleform::Render::Color &);
+        void SetSelectColor(const Scaleform::Render::Color & color) { HighlightManager.SetSelectColor(color); }
     private:
         Scaleform::Render::Text::Highlighter HighlightManager;  // 0x0
     };

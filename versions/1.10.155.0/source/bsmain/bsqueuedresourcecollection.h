@@ -107,11 +107,11 @@ private:
     unsigned int ProcessBusyHandles(const FunctorType &aFunctor) {
         unsigned int *curr = &BusyList;
         while (*curr != 0xffffffff) {
-            if (BSResource::QBusy(HandlesA[*curr].Handle) && !aFunctor(HandlesA[*curr].Handle)) {
-                curr = &HandlesA[*curr].NextBusy;
-            } else {
+            if (!BSResource::QBusy(HandlesA[*curr].Handle) || aFunctor(HandlesA[*curr].Handle)) {
                 *curr = HandlesA[*curr].NextBusy;
                 --uiBusyCount;
+            } else {
+                curr = &HandlesA[*curr].NextBusy;
             }
         }
         return uiBusyCount;

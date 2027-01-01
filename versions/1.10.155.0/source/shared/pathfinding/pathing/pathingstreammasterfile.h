@@ -1,4 +1,5 @@
 #pragma once
+#include "bscore/bscrc32.h"
 #include "bspathfinding/bspathingstream.h"
 
 class BSFixedString;
@@ -12,7 +13,12 @@ class PathingStreamMasterFileRead : public BSPathingStreamRead {
 public:
     PathingStreamMasterFileRead(char *apBuffer, TESFile *apFile) : pPointer(apBuffer), pFile(apFile) {}
     virtual unsigned int GetType() const;
-    static unsigned int GetClassType();
+    static unsigned int GetClassType() {
+        static unsigned int icrc = 0;
+        if (!icrc)
+            BSCRC32::GenerateCRC(icrc, "PathingStreamMasterFileRead");
+        return icrc;
+    }
 private:
     virtual bool DoRead(BSFixedString & arRetInt);
     virtual bool DoRead(float & arRetInt);
@@ -39,7 +45,12 @@ class MasterFilePathingStreamWriteToBuffer : public BSPathingStreamWrite {
 public:
     MasterFilePathingStreamWriteToBuffer(char *);
     virtual unsigned int GetType() const;
-    static unsigned int GetClassType();
+    static unsigned int GetClassType() {
+        static unsigned int icrc = 0;
+        if (!icrc)
+            BSCRC32::GenerateCRC(icrc, "MasterFilePathingStreamWriteToBuffer");
+        return icrc;
+    }
 private:
     virtual bool DoWrite(const BSFixedString & aInt);
     virtual bool DoWrite(float aInt);
@@ -63,7 +74,12 @@ public:
     MasterFilePathingStreamGetSize();
     unsigned int QSizeInBytes() const;
     virtual unsigned int GetType() const;
-    static unsigned int GetClassType();
+    static unsigned int GetClassType() {
+        static unsigned int icrc = 0;
+        if (!icrc)
+            BSCRC32::GenerateCRC(icrc, "MasterFilePathingStreamGetSize");
+        return icrc;
+    }
 private:
     virtual bool DoWrite(const BSFixedString & arText);
     virtual bool DoWrite(float arText);

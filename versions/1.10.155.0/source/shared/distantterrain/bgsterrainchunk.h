@@ -1,6 +1,7 @@
 #pragma once
 #include "bsmain/bstexturedb.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "gamebryo/corelibs/nimain/bsgeometry.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 
 namespace BGSBtrDB { struct DBTraits; }
@@ -81,7 +82,7 @@ public:
     bool GetAttached() { return bAttached; }
     void Attach();
     bool QWaterAttached() { return bWaterAttached; }
-    void SetWaterAttached(const bool bAttached);
+    void SetWaterAttached(const bool bAttached) { bWaterAttached = bAttached; }
     void OnLoadFinished();
     void Detach();
     NiTexture * GetTexture(const BGSTerrainChunk::ChunkTextureType aTexType);
@@ -90,7 +91,7 @@ public:
     static void SetMapMode(const bool abSet);
     static unsigned int GetCurrentChunkCount();
     static unsigned int GetManagerChunkCount(BGSTerrainManager * apManager);
-    bool QHidden();
+    bool QHidden() { return !spLandMesh || spLandMesh->GetAppCulled(); }
     void Hide();
     void Show();
     static bool QChunksAreLoaded();

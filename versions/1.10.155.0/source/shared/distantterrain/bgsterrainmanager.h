@@ -28,7 +28,7 @@ public:
         CELL_GRID_SHIFT,
     };
     struct CullState {
-        CullState();
+        CullState() : bCullRoot(false), bCullLand(false), bCullTrees(false), bCullObjects(false), bCullInstanced(false) {}
         bool bCullRoot;  // 0x0
         bool bCullLand;  // 0x1
         bool bCullTrees;  // 0x2
@@ -95,7 +95,7 @@ public:
     void AddFadeNode(BGSTerrainNode * apNode);
     void RemoveFadeNode(BGSTerrainNode * apNode);
     unsigned int QNodeCount() const;
-    unsigned int GetNextNodeNumber() const;
+    unsigned int GetNextNodeNumber() const { return uiNodeCount++; }
     void LockLOD(const unsigned int &, const unsigned int &);
     void UnlockLOD();
     bool QLockedLOD() { return bLockedLOD; }

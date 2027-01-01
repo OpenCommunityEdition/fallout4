@@ -1,8 +1,10 @@
 #pragma once
+#include "bscore/bscoremath.h"
 #include "bscore/bsthashmap.h"
 #include "bssystem/bsfixedstring.h"
 #include "bssystem/bstsmartpointer.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
+#include <float.h>
 
 class BSFixedString;
 class BSGeometrySegmentData;
@@ -20,19 +22,23 @@ namespace Json { class Value; }
 
 class BSGeometrySegmentFlagData {
 public:
-    BSGeometrySegmentFlagData(const BSGeometrySegmentFlagData &arOther);
-    BSGeometrySegmentFlagData();
-    void SetAllSegmentBoneNames(const BSFixedString &arBoneName);
-    void DisableAll();
+    BSGeometrySegmentFlagData(const BSGeometrySegmentFlagData &arOther) { *this = arOther; }
+    BSGeometrySegmentFlagData() : BaseBoneName(SegmentBoneDisabledC) {}
+
+    void SetAllSegmentBoneNames(const BSFixedString &arBoneName) {
+        BaseBoneName = arBoneName;
+        SegmentDeltas.Clear();
+    }
+    void DisableAll() { SetAllSegmentBoneNames(SegmentBoneDisabledC); }
     void EnableAll();
     void SetSegmentBoneName(const unsigned int aSegmentID, const BSFixedString &arBoneName);
     const char *GetSegmentBoneName(const unsigned int aSegmentID) const;
     bool GetAllSegmentsAreEnabled() const;
     bool GetDataIsDefault() const;
-    void DisableSegment(const unsigned int aSegmentID);
-    bool GetEnabled(const unsigned int aSegmentID) const;
+    void DisableSegment(const unsigned int aSegmentID) { SetSegmentBoneName(aSegmentID, SegmentBoneDisabledC); }
+    bool GetEnabled(const unsigned int aSegmentID) const { return SegmentBoneDisabledC != GetSegmentBoneName(aSegmentID); }
     bool GetAllSegmentsAreDisabled() const;
-    void SetBaseBoneName(const BSFixedString &arBoneName);
+    void SetBaseBoneName(const BSFixedString &arBoneName) { BaseBoneName = arBoneName; }
     void ApplyTo(BSGeometrySegmentData &arData) const;
     BSGeometrySegmentFlagData &operator=(const BSGeometrySegmentFlagData &arOther);
     void ReadFromJson(const Json::Value &arData);
@@ -44,6 +50,8 @@ private:
 };
 
 class BSGeometrySegmentSharedData : public BSIntrusiveRefCounted {
+    friend class BSGeometrySegmentData;
+
 public:
     struct PerSegmentSharedData {
         unsigned int uiUserIndex;
@@ -53,10 +61,24 @@ public:
 private:
     BSGeometrySegmentSharedData(const BSGeometrySegmentSharedData &);
 public:
-    BSGeometrySegmentSharedData(const unsigned int auiNumSegments, const unsigned int auiTotalNumSegments);
-    ~BSGeometrySegmentSharedData() {}
+    BSGeometrySegmentSharedData(const unsigned int auiNumSegments, const unsigned int auiTotalNumSegments)
+        : uiNumSegments(auiNumSegments), uiTotalNumSegments(auiTotalNumSegments), bProcessedCutOffsets(false) {
+        pSegmentStarts = new unsigned int[auiNumSegments];
+        pPerSegmentSharedData = new PerSegmentSharedData[auiTotalNumSegments];
+        ClearValidCutOffsets();
+    }
+    ~BSGeometrySegmentSharedData() {
+        delete[] pSegmentStarts;
+        delete[] pPerSegmentSharedData;
+    }
+
     void Clear();
-    void ClearValidCutOffsets();
+    void ClearValidCutOffsets() {
+        for (unsigned int i = 0; i < uiTotalNumSegments; ++i) {
+            for (unsigned int j = 0; j < 8; ++j)
+                pPerSegmentSharedData[i].fValidCutOffsets[j] = FLT_MAX;
+        }
+    }
     void SaveBinary(NiStream &kStream);
     void LoadBinary(NiStream &kStream);
     bool IsValid() const;
@@ -77,11 +99,21 @@ class BSGeometrySegmentData : public NiObject {
 public:
     class Segment {
     public:
-        Segment();
-        void SetDisabledCount(const unsigned char aucDisabledCount);
-        bool QEnabled() const;
-        bool Enable();
-        bool Disable();
+        Segment() : uiStartIndex(0), uiNumPrimitives(0), uiParentArrayIndex(~0u), uiChildCount(0), ucDisabledCount(0) {}
+
+        void SetDisabledCount(const unsigned char aucDisabledCount) { ucDisabledCount = aucDisabledCount; }
+        bool QEnabled() const { return ucDisabledCount == 0; }
+
+        // Whether the segment was disabled.
+        bool Enable() {
+            if (ucDisabledCount > 0) {
+                ucDisabledCount = 0;
+                return true;
+            }
+            return false;
+        }
+        bool Disable() { return ++ucDisabledCount != 0; }
+
         unsigned int uiStartIndex;
         unsigned int uiNumPrimitives;
         unsigned int uiParentArrayIndex;
@@ -118,7 +150,7 @@ public:
     void DisableRenderAll() { bIgnoreSegments = false; }
     void GetSubSegmentIndicesForBone(unsigned int auiSegmentIndex, const BSFixedString &arBoneName, BSTObjectArena<unsigned int, BSTObjectArenaScrapAlignAlloc<16>, 32> &arOutSubSegmentIndices) const;
     void GetSubSegmentIndicesForBoneName(unsigned int aSegmentIndex, const BSFixedString &arBoneName, BSTObjectArena<unsigned int, BSTObjectArenaScrapAlignAlloc<16>, 32> &arOutSubSegmentIndices, bool aAllowDefaultBipedPart) const;
-    unsigned int GetNumSegments() const;
+    unsigned int GetNumSegments() const { return bIgnoreSegments ? 1 : uiNumSegments; }
     void SetSegmentData(const unsigned int auiSegmentIndex, const unsigned int auiSubSegmentIndex, const unsigned int auiStartIndex, const unsigned int auiNumPrimitives);
     void SetSegmentEmpty(const unsigned int auiSegmentIndex, const unsigned int auiSubSegmentIndex);
     void SetAllSegmentsEmpty(const unsigned int auiSegmentIndex);
@@ -137,34 +169,80 @@ public:
     unsigned int GetSegmentIDFromTriIndex(unsigned int aTriIndex);
     unsigned int QTotalNumSegments() const;
     unsigned int QTotalNumPrimitives() const { return uiTotalNumPrimitives; }
-    bool ClampTotalNumPrimitives(unsigned int auiTriShapePrimitives);
+    bool ClampTotalNumPrimitives(unsigned int auiTriShapePrimitives) {
+        bool bClamped = false;
+        if (uiTotalNumPrimitives > auiTriShapePrimitives) {
+            bClamped = true;
+            uiTotalNumPrimitives = BSMIN(uiTotalNumPrimitives, auiTriShapePrimitives);
+        }
+        for (unsigned int i = 0; i < uiTotalNumSegments; ++i) {
+            Segment &rSegment = pSegments[i];
+            unsigned int uiEnd = rSegment.uiStartIndex + rSegment.uiNumPrimitives * 3;
+            if (uiEnd > auiTriShapePrimitives * 3) {
+                bClamped = true;
+                rSegment.uiNumPrimitives -= (uiEnd - auiTriShapePrimitives * 3) / 3;
+            }
+        }
+        return bClamped;
+    }
     void CalculateTotalNumPrimitives();
-    void SetProcessedCutOffsets(bool abProcessed);
-    bool QProcessedCutOffsets() const;
+    void SetProcessedCutOffsets(bool abProcessed) {
+        if (spSharedData)
+            spSharedData->bProcessedCutOffsets = abProcessed;
+    }
+    bool QProcessedCutOffsets() const { return spSharedData && spSharedData->bProcessedCutOffsets; }
     void SetValidCutOffset(const unsigned int auiSegmentIndex, const unsigned int auiSubSegmentIndex, const unsigned int auiEntry, const float afCutOffset) const;
     float GetValidCutOffset(const unsigned int auiSegmentIndex, const unsigned int auiSubSegmentIndex, const unsigned int auiEntry) const;
     float FindClosestValidCutOffset(const unsigned int auiSegmentIndex, const BSFixedString &arBoneName, const float afCutOffset) const;
     unsigned int FindFirstEmptyCutOffsetEntry(const unsigned int auiSegmentIndex, const unsigned int auiSubsegmentIndex);
-    void ClearAllValidCutOffsets() const;
+    void ClearAllValidCutOffsets() const {
+        if (spSharedData)
+            spSharedData->ClearValidCutOffsets();
+    }
     void UpdateDrawData();
     void ClearDrawData();
     void AddSegmentToDrawDataIfEnabled(const unsigned int auiArrayIndex);
     void AddRangeToDrawData(const unsigned int auiStartIndex, const unsigned int auiNumPrimitives);
     void MergeOverlappingDraws();
-    unsigned int QNumDraws() const;
-    void GetDrawData(const unsigned int auiDrawCallIndex, unsigned int &arStartIndex, unsigned int &arNumPrimitives) const;
+    unsigned int QNumDraws() const { return bIgnoreSegments && uiTotalNumPrimitives > 0 ? 1 : uiNumDraws; }
+    void GetDrawData(const unsigned int auiDrawCallIndex, unsigned int &arStartIndex, unsigned int &arNumPrimitives) const {
+        if (bIgnoreSegments) {
+            arStartIndex = 0;
+            arNumPrimitives = uiTotalNumPrimitives;
+        } else {
+            arStartIndex = pSegmentDrawData[auiDrawCallIndex].uiStartIndex;
+            arNumPrimitives = pSegmentDrawData[auiDrawCallIndex].uiNumPrimitives;
+        }
+    }
     void GetDebugColor(NiColorA &arOutDebugColor) const;
     void SetSegToZeroMap(unsigned int auiValue) { uiSegToZeroMap = auiValue; }
     unsigned int QSetToZeroMap() const;
     BSTSmartPointer<BSGeometrySegmentSharedData, BSTSmartPointerIntrusiveRefCount> &QSharedData() { return spSharedData; }
     void StoreSegmentState(BSGeometrySegmentFlagData &arFlagData);
-    bool IsGoodIndex(unsigned int aIndex);
+    bool IsGoodIndex(unsigned int aIndex) { return RemapIndex(aIndex) < GetNumSegments(); }
 private:
     BSGeometrySegmentData &operator=(const BSGeometrySegmentData &);
     void Init(const unsigned int auiNumSegments, unsigned int auiTotalPrimitives);
-    unsigned int RemapIndex(unsigned int auiIndex) const;
-    unsigned int ReverseRemapIndex(unsigned int auiIndex) const;
-    unsigned int GetArrayIndex(unsigned int auiSegmentIndex, unsigned int auiSubSegmentIndex) const;
+    unsigned int RemapIndex(unsigned int auiIndex) const { return auiIndex == uiSegToZeroMap ? 0 : auiIndex; }
+    unsigned int ReverseRemapIndex(unsigned int auiIndex) const { return auiIndex == 0 ? uiSegToZeroMap : auiIndex; }
+
+    // The place in pSegments. A sub segment of 255 stands for the segment itself.
+    unsigned int GetArrayIndex(unsigned int auiSegmentIndex, unsigned int auiSubSegmentIndex) const {
+        unsigned int uiResult = ~0u;
+        unsigned int uiSegment = RemapIndex(auiSegmentIndex);
+        if (uiSegment < uiNumSegments) {
+            if (spSharedData) {
+                unsigned int uiStart = spSharedData->pSegmentStarts[uiSegment];
+                if (auiSubSegmentIndex == 255)
+                    uiResult = uiStart;
+                else if (auiSubSegmentIndex < pSegments[uiStart].uiChildCount)
+                    uiResult = uiStart + auiSubSegmentIndex + 1;
+            } else if (auiSubSegmentIndex == 255) {
+                uiResult = uiSegment;
+            }
+        }
+        return uiResult;
+    }
     void RemoveEmptySubSegments();
 public:
     static const NiRTTI ms_RTTI;

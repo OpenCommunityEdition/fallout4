@@ -349,8 +349,8 @@ public:
     int GetDataX() const;
     int GetDataY() const;
     void GetDataXandY(int &arX, int &arY) const;
-    bool GetTransitionCell() const;
-    void SetTransitionCell(bool abVal);
+    bool GetTransitionCell() const { return CheckFormFlags(0x10); }
+    void SetTransitionCell(bool abVal) { SetFormFlags(0x10, abVal); }
     float GetWorldX() const;
     float GetWorldY() const;
     void GetWorldXandY(float &arX, float &arY) const;
@@ -423,8 +423,8 @@ public:
     BGSGodRays *GetGodRays() const;
     TESWaterForm *GetWaterType() const;
     void SetWaterType(TESWaterForm *apWater);
-    bool IsSkyCell() const;
-    void SetSkyCell(bool abVal);
+    bool IsSkyCell() const { return CheckFormFlags(0x2000); }
+    void SetSkyCell(bool abVal) { SetFormFlags(0x2000, abVal); }
     void CheckSkyCellActorsProcessLevel();
     static float QSkyCellRefProcessDistanceMult() { return 1e+01f; }
     bool GetInterior() const;
@@ -597,7 +597,7 @@ public:
     unsigned short QVisCalcDate() const { return usVisCalcDate; }
     unsigned short QPreCombineDate() const { return usPreCombineDate; }
     void ClearPreCalcedData();
-    bool QNoPreVis() const;
+    bool QNoPreVis() const { return CheckFormFlags(0x80); }
     static bool FindReferenceInFile(TESFile *apFile, unsigned int aiRefID);
     static bool FindLandDataInFile(TESFile *apFile);
     static void ClearOptimizationDataForCell(TESObjectCELL *apCell);
@@ -627,11 +627,23 @@ public:
     static void SaveRenderFailureData(TESObjectCELL::RENDER_FAILURE_DATA *apFailureData);
     static void LoadRenderFailureData(BSFile *apFile, BSSimpleList<TESObjectCELL::RENDER_FAILURE_DATA *> *apOutList);
     static void SaveBetaCommentData(TESObjectREFR *apRef, const NiPoint3 &arCameraPosition, const NiPoint3 &arCameraOrientation, BSStringT<char, -1, DynamicMemoryManagementPol> &aComment);
-    NiNode *GetChildNode(TESObjectCELL::CELLNODE aeIndex) const;
+    NiNode *GetChildNode(TESObjectCELL::CELLNODE aeIndex) const {
+        NiNode *pn = Get3D();
+        return pn ? static_cast<NiNode *>(pn->GetAt(aeIndex)) : 0;
+    }
     NiNode *ActorNode() const;
-    NiNode *MarkerNode() const;
-    NiNode *StaticNode() const;
-    NiNode *DynamicNode() const;
+    NiNode *MarkerNode() const {
+        NiNode *pn = Get3D();
+        return pn ? static_cast<NiNode *>(pn->GetAt(1)) : 0;
+    }
+    NiNode *StaticNode() const {
+        NiNode *pn = Get3D();
+        return pn ? static_cast<NiNode *>(pn->GetAt(3)) : 0;
+    }
+    NiNode *DynamicNode() const {
+        NiNode *pn = Get3D();
+        return pn ? static_cast<NiNode *>(pn->GetAt(4)) : 0;
+    }
     NiNode *GetLandNode(unsigned int aiQuad) const;
     NiNode *OcclusionPlaneNode() const;
     NiNode *LightMarkerNode() const;
@@ -651,7 +663,7 @@ public:
     bool GetAttached() const { return cCellState == 8; }
     bool GetDetaching() const;
     bool GetUnloading() const { return cCellState == 1; }
-    bool QSafeForEnumeration() const;
+    bool QSafeForEnumeration() const { return cCellState != 1 && cCellState != 2 && cCellState != 3; }
     bool GetCellDetached();
     void Detach(bool abDetachHavok, bool abDetachingDuringCellUnload);
     static BSSimpleList<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > > *GetAutoWaterReflectList();
@@ -707,7 +719,7 @@ public:
     bool HasPrecomputedVisibilityData() const;
     void ActivateAllSubmergedReferencesIslands();
     unsigned int HasRootVisibilityCellID() const;
-    unsigned int GetRootVisibilityCellID() const;
+    unsigned int GetRootVisibilityCellID() const { return RootVisibilityCellID != 0xFFFFFFFF ? RootVisibilityCellID : GetFormID(); }
     void SetRootVisibilityCellID(const unsigned int);
     void QueueGrassData();
     bool LoadGrassData();

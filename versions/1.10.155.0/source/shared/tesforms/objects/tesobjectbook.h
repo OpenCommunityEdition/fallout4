@@ -55,7 +55,20 @@ struct OBJ_BOOK {
         BOOKFLAG_COUNT,
     };
     bool IsFlagSet(OBJ_BOOK::Flag aeFlag) const;
-    void SetFlag(OBJ_BOOK::Flag aeFlag, bool abVal);
+    void SetFlag(OBJ_BOOK::Flag aeFlag, bool abVal) {
+        if (abVal) {
+            cFlags |= 1 << aeFlag;
+            if (IsTeachingFlag(aeFlag))
+                TurnOffTeachingFlagsExcept(aeFlag) {
+                    for (int eflag = 0; eflag < BOOKFLAG_COUNT; ++eflag) {
+                        if (IsTeachingFlag(static_cast<Flag>(eflag)) && eflag != aeException)
+                            SetFlag(static_cast<Flag>(eflag), false);
+                    }
+                }
+        } else {
+            cFlags &= ~(1 << aeFlag);
+        }
+    }
     static bool IsTeachingFlag(OBJ_BOOK::Flag aeFlag);
     void TurnOffTeachingFlagsExcept(OBJ_BOOK::Flag aeException);
     void LoadFrom(const BSStreamer::ScrapStreamer &arStreamer);
@@ -83,14 +96,14 @@ public:
     bool GetCantTake() const { return (Data.cFlags >> 1) & 1; }
     void SetCantTake(bool);
     bool GetAdvancesActorValue() const { return Data.cFlags & 1; }
-    void SetAdvancesActorValue(bool abVal);
+    void SetAdvancesActorValue(bool abVal) { Data.SetFlag(OBJ_BOOK::BOOKFLAG_ADVANCES_ACTOR_VALUE, abVal); }
     bool GetTeachesSpell() const { return (Data.cFlags >> 2) & 1; }
-    void SetTeachesSpell(bool abVal);
+    void SetTeachesSpell(bool abVal) { Data.SetFlag(OBJ_BOOK::BOOKFLAG_TEACHES_SPELL, abVal); }
     bool GetAddsPerk() const { return (Data.cFlags >> 4) & 1; }
-    void SetAddsPerk(bool abVal);
+    void SetAddsPerk(bool abVal) { Data.SetFlag(OBJ_BOOK::BOOKFLAG_ADDS_PERK, abVal); }
     bool GetHasBeenRead() const { return (Data.cFlags >> 3) & 1; }
     void SetHasBeenRead(bool abVal);
-    void SetDoesNotTeach();
+    void SetDoesNotTeach() { Data.TurnOffTeachingFlagsExcept(OBJ_BOOK::BOOKFLAG_COUNT); }
     bool CanBeOpened() const;
     TESObjectSTAT *QInventoryModel() const { return pInventoryModel; }
     unsigned int GetTextOffsetX() { return Data.uiTextOffsetX; }
@@ -101,7 +114,7 @@ public:
     virtual void SaveGame(BGSSaveFormBuffer *apSaveGameBuffer);
     virtual void LoadGame(BGSLoadFormBuffer *apLoadGameBuffer);
     void GetItemCardDescription(BSStringT<char, -1, DynamicMemoryManagementPol> &) const;
-    void GetText(BSStringT<char, -1, DynamicMemoryManagementPol> &arOutString) const;
+    void GetText(BSStringT<char, -1, DynamicMemoryManagementPol> &arOutString) const { GetDescription(arOutString, 0); }
 protected:
     OBJ_BOOK *GetData();
 public:

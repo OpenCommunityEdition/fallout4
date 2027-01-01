@@ -91,7 +91,7 @@ public:
     class TranslateInfo {
     public:
         TranslateInfo();
-        const wchar_t * GetKey() const;
+        const wchar_t * GetKey() const { return pKey; }
         bool IsKeyHtml() const;
         const char * GetInstanceName() const;
         void SetResult(const char *, unsigned __int64);

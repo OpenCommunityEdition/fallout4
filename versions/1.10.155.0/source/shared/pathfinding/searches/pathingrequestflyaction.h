@@ -24,7 +24,7 @@ public:
     virtual void Read(BSPathingStreamRead & arStream);
     void SetActionType(DEFAULT_OBJECT aeActionType) { eActionType = aeActionType; }
     DEFAULT_OBJECT QActionType() const { return eActionType; }
-    void SetTarget(const BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > & ahTarget);
+    void SetTarget(const BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > &ahTarget) { hTarget = ahTarget; }
     const BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > &QTarget() const { return hTarget; }
     void SetTargetLocation(const NiPoint3 &arLocation) {
         TargetLocation.x = arLocation.x;

@@ -61,16 +61,16 @@ public:
     struct MouseEntry {
         Scaleform::Render::Point<float> GetPosition() const;
         unsigned int GetMouseIndex() const;
-        bool IsButtonsStateChanged() const;
+        bool IsButtonsStateChanged() const { return ButtonsState != 0; }
         bool IsAnyButtonPressed() const;
         bool IsAnyButtonReleased() const;
         bool IsMoved() const;
-        bool IsLeftButton() const;
+        bool IsLeftButton() const { return ButtonsState & 1; }
         bool IsRightButton() const;
         bool IsMiddleButton() const;
         bool IsIndexedButton(unsigned int) const;
         bool AreButtons(unsigned int) const;
-        bool IsMouseWheel() const;
+        bool IsMouseWheel() const { return (Flags >> 5) & 1; }
         float PosX;  // 0x0
         float PosY;  // 0x4
         unsigned short ButtonsState;  // 0x8

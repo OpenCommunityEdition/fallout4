@@ -59,8 +59,8 @@ public:
     virtual bool Validate(BGSPackageDataValidationContext &) const;
     virtual const BSFixedString & QType() const;
     static const BSFixedString &QTypeS() { return kPackageDataBoolTypeName; }
-    void SetData(bool abData);
-    bool QData() const;
+    void SetData(bool abData) { SetUserFlag(abData); }
+    bool QData() const { return QUserFlag(); }
     virtual void SaveGame(BGSSaveFormBuffer * apSaveGameBuffer) const;
     virtual void LoadGame(BGSLoadFormBuffer * apLoadGameBuffer);
     virtual void InitLoadGame(BGSLoadFormBuffer *);

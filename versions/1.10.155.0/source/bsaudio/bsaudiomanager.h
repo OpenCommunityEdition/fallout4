@@ -155,9 +155,9 @@ public:
     void PrecacheDescriptor(const BSISoundDescriptor & arDescriptor, float afDistance, unsigned int auiUsageFlags, BSISoundDescriptor::ExtraResolutionData * apData);
     bool IsInCache(unsigned __int64 auiSoundHash) const;
     void SetNumericIDCallback(bool (*)(unsigned int, const BSISoundDescriptor *&));
-    bool (*GetNumericIDCallback())(unsigned int, const BSISoundDescriptor *&) const;
+    bool (*GetNumericIDCallback() const)(unsigned int, const BSISoundDescriptor *&);
     void SetNameIDCallback(bool (*)(const char *, const BSISoundDescriptor *&));
-    bool (*GetNameIDCallback())(const char *, const BSISoundDescriptor *&) const;
+    bool (*GetNameIDCallback() const)(const char *, const BSISoundDescriptor *&);
     void SetAudioCallbacks(BSAudioCallbacks aCallbacks);
     void SetSpeedOfSound(float afSpeedInUnitsPerSecond);
     static unsigned int OutstandingIOTasks();

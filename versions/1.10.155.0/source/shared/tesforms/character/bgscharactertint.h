@@ -21,13 +21,13 @@ namespace BGSCharacterTint {
 class Entries {
 public:
     Entries(unsigned int auiInitialSize);
-    ~Entries();
+    ~Entries() { Clear(); }
     void Add(BGSCharacterTint::Entry *apEntry, const BGSCharacterTint::Template::Groups *apSortTemplate);
-    void Clear();
+    void Clear() { ClearArray(EntriesA, true); }
     BGSCharacterTint::Entry *GetAt(unsigned int auiIndex) const;
     bool QEmpty() const;
     unsigned int QSize() const;
-    void RemoveAt(unsigned int auiIndex);
+    void RemoveAt(unsigned int auiIndex) { EntriesA.Remove(auiIndex); }
     void CopyFrom(const BGSCharacterTint::Entries &arEntries);
     BGSCharacterTint::Entry *GetEntryByID(unsigned short ausID) const;
     BGSCharacterTint::Entry *GetFirstEntryForSlot(const BGSCharacterTint::Template::Groups *apTemplate, BGSCharacterTint::EntrySlot aeSlot) const;
@@ -119,11 +119,11 @@ namespace Template {
 
 class Groups {
 public:
-    Groups();
+    Groups() {}
     ~Groups();
     BGSCharacterTint::Template::Group *AddGroup(const char *apName);
     BGSCharacterTint::Template::Entry *GetEntryByID(unsigned short ausID) const;
-    const BGSCharacterTint::Template::Group *GetGroup(unsigned int auiIndex) const;
+    const BGSCharacterTint::Template::Group *GetGroup(unsigned int auiIndex) const { return auiIndex < GroupsA.QSize() ? GroupsA[auiIndex] : 0; }
     BGSCharacterTint::Template::Group *GetGroup(const char *auiIndex) const;
     BGSCharacterTint::Template::Entry *GetFirstEntryForSlot(BGSCharacterTint::EntrySlot aeSlot) const;
     template <class Functor>

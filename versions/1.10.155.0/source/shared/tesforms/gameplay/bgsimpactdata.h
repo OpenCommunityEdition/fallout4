@@ -54,39 +54,39 @@ public:
     bool GetUseTextureSetDecalData() const { return Data.cFlags & 1; }
     void SetUseTextureSetDecalData(bool);
     void CopyDecalDataFromTextureSet();
-    float GetDecalMinWidth() const;
+    float GetDecalMinWidth() const { return DData.GetDecalMinWidth(); }
     void SetDecalMinWidth(float);
-    float GetDecalMaxWidth() const;
+    float GetDecalMaxWidth() const { return DData.GetDecalMaxWidth(); }
     void SetDecalMaxWidth(float);
-    float GetDecalMinHeight() const;
+    float GetDecalMinHeight() const { return DData.GetDecalMinHeight(); }
     void SetDecalMinHeight(float);
-    float GetDecalMaxHeight() const;
+    float GetDecalMaxHeight() const { return DData.GetDecalMaxHeight(); }
     void SetDecalMaxHeight(float);
-    float GetDecalDepth() const;
+    float GetDecalDepth() const { return DData.GetDecalDepth(); }
     void SetDecalDepth(float);
-    float GetDecalShininess() const;
+    float GetDecalShininess() const { return DData.GetDecalShininess(); }
     void SetDecalShininess(float);
     float GetDecalAngleThreshold() const { return Data.fAngleThreshold; }
     void SetDecalAngleThreshold(float);
     float GetPlacementRadius() const { return Data.fPlacementRadius; }
     void SetPlacementRadius(float);
-    bool HasParallaxShadows() const;
+    bool HasParallaxShadows() const { return DData.HasParallaxShadows(); }
     void SetParallaxShadows(bool);
-    bool GetAlphaBlending() const;
+    bool GetAlphaBlending() const { return DData.GetAlphaBlending(); }
     void SetAlphaBlending(bool);
     bool GetMultiplicativeBlending() const;
     void SetMultiplicativeBlending(bool);
-    bool GetAlphaTesting() const;
+    bool GetAlphaTesting() const { return DData.GetAlphaTesting(); }
     void SetAlphaTesting(bool);
-    float GetDecalParallaxScale() const;
+    float GetDecalParallaxScale() const { return DData.GetDecalParallaxScale(); }
     void SetDecalParallaxScale(float);
-    unsigned char GetDecalParallaxPasses() const;
+    unsigned char GetDecalParallaxPasses() const { return DData.GetDecalParallaxPasses(); }
     void SetDecalParallaxPasses(unsigned char);
     float GetEffectDuration() const { return Data.fEffectDuration; }
     void SetEffectDuration(float);
     BGSImpactData::ORIENTATION GetImpactOrientation() const { return Data.eOrient; }
     void SetImpactOrientation(BGSImpactData::ORIENTATION);
-    unsigned int GetDecalColor() const;
+    unsigned int GetDecalColor() const { return DData.GetDecalColor(); }
     void SetDecalColor(unsigned int);
     bool QDecalDoNotSubdivide() const;
     void SetDecalDoNotSubdivide(bool);

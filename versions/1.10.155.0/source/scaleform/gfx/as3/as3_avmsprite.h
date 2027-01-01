@@ -83,6 +83,10 @@ public:
     virtual const char * GetDefaultASClassName() const;
 };
 
+inline AvmSprite *ToAvmSprite(InteractiveObject *obj) {
+    return static_cast<AvmSprite *>(static_cast<AvmDisplayObj *>(obj->GetAvmObjImpl()));
+}
+
 }  // namespace AS3
 
 }  // namespace GFx

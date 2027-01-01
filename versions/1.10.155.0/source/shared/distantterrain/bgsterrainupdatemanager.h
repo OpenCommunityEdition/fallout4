@@ -53,7 +53,7 @@ public:
     BGSQueuedTerrainDowngrade(BGSTerrainNode * apNode);
     virtual bool QReady();
     virtual void Perform();
-    virtual bool CheckValid();
+    virtual bool CheckValid() { return QNode()->QState(BGSTerrainNode::LAND_SPLIT) && !QCancelled(); }
     virtual void Cancel();
     virtual BGSTerrainUpdateType::Type QUpdateType() { return BGSTerrainUpdateType::LAND_DOWNGRADE; }
 private:
@@ -96,7 +96,7 @@ public:
     BGSQueuedObjectDowngrade(BGSTerrainNode * apNode);
     virtual bool QReady();
     virtual void Perform();
-    virtual bool CheckValid();
+    virtual bool CheckValid() { return QNode()->QState(BGSTerrainNode::OBJECTS_SPLIT) && !QCancelled(); }
     virtual void Cancel();
     virtual BGSTerrainUpdateType::Type QUpdateType() { return BGSTerrainUpdateType::OBJECT_DOWNGRADE; }
 private:
@@ -125,7 +125,7 @@ public:
     bool RequestExistence(BGSTerrainNode * apNode, const BGSTerrainNode::CONTENT_TYPE & aeContentType);
     void ProcessUpdates();
     void CancelAllUpdates();
-    bool QPendingLoads() const;
+    bool QPendingLoads() const { return PendingUpdates.QSize() > 0; }
 private:
     bool RequestTerrainExistence(BGSTerrainNode * apNode);
     bool RequestObjectExistence(BGSTerrainNode * apNode);

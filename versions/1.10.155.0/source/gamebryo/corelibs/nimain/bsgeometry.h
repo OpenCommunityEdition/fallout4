@@ -106,7 +106,5 @@ protected:
     bool Registered;
 
 protected:
-    enum {
-        NEEDS_CUSTOM_RENDER_MASK = 0x400000000,
-    };
+    static const unsigned __int64 NEEDS_CUSTOM_RENDER_MASK = 0x400000000;
 };

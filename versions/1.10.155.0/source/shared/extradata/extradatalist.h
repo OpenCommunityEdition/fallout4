@@ -1,4 +1,5 @@
 #pragma once
+#include "bscore/bsautolock.h"
 #include "bscore/bsreadwritelock.h"
 #include "bsmain/iomanagerdef.h"
 #include "bssystem/bstsmartpointer.h"
@@ -383,7 +384,7 @@ public:
     unsigned char GetExtraType() const { return cEtype; }
     bool Compare(const BSExtraData *apCompare) const;
     void SetFlags(unsigned short ausFlags, bool abTF);
-    unsigned short GetFlags(unsigned short ausFlags) const;
+    unsigned short GetFlags(unsigned short ausFlags) const { return usFlags & ausFlags; }
 protected:
     void SetNext(BSExtraData *);
     BSExtraData *GetNext() const { return pNext; }
@@ -438,16 +439,37 @@ public:
     ExtraDataList();
     ~ExtraDataList();
     bool IsExtraListEmpty() const;
-    void RemoveAll(bool abDelete);
-    void RemoveAllDefault(bool abDelete);
+    void RemoveAll(bool abDelete) {
+        BSAutoLock<BSReadWriteLock, BSAutoLockWriteLockPolicy> l(ExtraRWLock);
+        ExtraData.RemoveAll(abDelete);
+    }
+    void RemoveAllDefault(bool abDelete) {
+        BSAutoLock<BSReadWriteLock, BSAutoLockWriteLockPolicy> l(ExtraRWLock);
+        ExtraData.RemoveAllDefault(abDelete);
+    }
     BSExtraData *AddExtra(BSExtraData *apExtra);
-    bool RemoveExtra(unsigned char acType);
-    void RemoveExtra(BSExtraData *apExtra, bool abDelete);
-    BSExtraData *UnlinkExtra(unsigned char acType);
+    bool RemoveExtra(unsigned char acType) {
+        BSAutoLock<BSReadWriteLock, BSAutoLockWriteLockPolicy> l(ExtraRWLock);
+        return ExtraData.RemoveExtra(acType);
+    }
+    void RemoveExtra(BSExtraData *apExtra, bool abDelete) {
+        BSAutoLock<BSReadWriteLock, BSAutoLockWriteLockPolicy> l(ExtraRWLock);
+        ExtraData.RemoveExtra(apExtra, abDelete);
+    }
+    BSExtraData *UnlinkExtra(unsigned char acType) {
+        BSAutoLock<BSReadWriteLock, BSAutoLockWriteLockPolicy> l(ExtraRWLock);
+        return ExtraData.UnlinkExtra(acType);
+    }
     void MoveExtraToList(BSExtraData *, BaseExtraList *);
-    BSExtraData *GetExtraData(unsigned char acType) const;
+    BSExtraData *GetExtraData(unsigned char acType) const {
+        BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> l(ExtraRWLock);
+        return ExtraData.GetExtraData(acType);
+    }
     unsigned int ItemsInList() const;
-    bool HasExtra(unsigned char acType) const;
+    bool HasExtra(unsigned char acType) const {
+        BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> l(ExtraRWLock);
+        return ExtraData.HasExtra(acType);
+    }
     static bool IsCopyableExtra(const BSExtraData *apExtra);
     void RemoveAllCopyableExtra(bool abDelete);
     void RemoveNonPersistentCellData();
@@ -1030,7 +1052,7 @@ public:
     BGSSoundOutput *GetSoundOutputOverride();
     ExtraDismemberedLimbs *AddDismembermentExtra();
     ExtraDismemberedLimbs *GetDismembermentExtra();
-    bool HasDismembermentExtra() const;
+    bool HasDismembermentExtra() const { return HasExtra(EXTRA_DISMEMBERED_LIMBS); }
     void RemoveDismembermentExtra();
     ExtraActorCause *GetActorCauseExtra() const;
     void SetActorCauseExtra(ActorCause *apActorCause);

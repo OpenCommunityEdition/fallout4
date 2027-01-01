@@ -6,6 +6,7 @@
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/physics/physics/dynamics/body/hknpbodyid.h"
 
+class hkLocalFrame;
 class hkStringPtr;
 class hknpBody;
 class hknpBodyManager;

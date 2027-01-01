@@ -36,7 +36,7 @@ public:
 private:
     Profiler(const Profiler &);
 public:
-    Profiler();
+    Profiler() {  }
     virtual ~Profiler();
     void DropAllRunningData();
     void GlobalProfiling(bool abProfile);

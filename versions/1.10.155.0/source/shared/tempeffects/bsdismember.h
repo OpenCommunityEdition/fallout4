@@ -7,6 +7,7 @@
 #include "bscore/bstlocklessqueue.h"
 #include "bscore/bstsingleton.h"
 #include "bsmain/bspointerhandle.h"
+#include "gamebryo/corelibs/nimain/niavobject.h"
 #include "gamebryo/corelibs/nimain/nicolor.h"
 #include "gamebryo/corelibs/nimain/niextradata.h"
 #include "gamebryo/corelibs/nimain/nipoint2.h"
@@ -59,7 +60,7 @@ enum FilterCutType {
 
 struct MeatCapData {
     struct EdgeIntersect {
-        EdgeIntersect();
+        EdgeIntersect() : uiIntersectedVert(0), uiNumIntersections(0) {}
         ~EdgeIntersect() {}
         unsigned __int64 uiTriID[64];  // 0x0
         unsigned short uiEdgeVert0;  // 0x200
@@ -244,8 +245,10 @@ public:
     virtual const NiRTTI *GetRTTI() const { return &ms_RTTI; }
     BSDismembermentLimbExtraData(const int aiValue, BSDismembermentLimbExtraData::GEOMETRY_TYPE aeGeometryType);
     virtual ~BSDismembermentLimbExtraData();
-    static const BSFixedString & Tag();
-    static BSDismembermentLimbExtraData * Find(const NiAVObject * apObject);
+    static const BSFixedString &Tag() { return sTag; }
+    static BSDismembermentLimbExtraData *Find(const NiAVObject *apObject) {
+        return apObject ? static_cast<BSDismembermentLimbExtraData *>(apObject->GetExtraData(sTag)) : 0;
+    }
     void SetGeometryType(BSDismembermentLimbExtraData::GEOMETRY_TYPE);
     int GetValue() const { return iValue; }
     BSDismembermentLimbExtraData::GEOMETRY_TYPE QGeometryType() const { return eGeometryType; }
@@ -262,8 +265,10 @@ public:
     virtual const NiRTTI *GetRTTI() const { return &ms_RTTI; }
     BSDismembermentExtraData();
     virtual ~BSDismembermentExtraData() {}
-    static const BSFixedString & Tag();
-    static BSDismembermentExtraData * Find(const NiAVObject * apObject);
+    static const BSFixedString &Tag() { return sTag; }
+    static BSDismembermentExtraData *Find(const NiAVObject *apObject) {
+        return apObject ? static_cast<BSDismembermentExtraData *>(apObject->GetExtraData(sTag)) : 0;
+    }
     void AddObjectForBodyPart(BGSBodyPartDefs::LIMB_ENUM aeBodyPart, NiAVObject * apObject);
     bool AnySeveredLimbObjectsForBodyPart(BGSBodyPartDefs::LIMB_ENUM aeBodyPart);
     void ClearAndDetachAllObjectsForBodyPart(BGSBodyPartDefs::LIMB_ENUM aeBodyPart);

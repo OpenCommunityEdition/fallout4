@@ -1,4 +1,7 @@
 #pragma once
+#include "bscore/bstarrayalg.h"
+#include "bscore/bsspinlock.h"
+#include "bscore/bsautolock.h"
 #include "shared/ai/actorcause.h"
 #include "bsanimation/bssubgraphdatatypes.h"
 #include "shared/animation/bgsanimationsubgraphdatasingleton.h"

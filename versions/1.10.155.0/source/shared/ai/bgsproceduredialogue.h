@@ -27,7 +27,8 @@ public:
 
 class BGSProcedureDialogueExecState : public BGSTypedItem<BGSProcedureDialogueExecState, IProcedureTreeExecState> {
 public:
-    BGSProcedureDialogueExecState();
+    BGSProcedureDialogueExecState()
+        : fEventWaitTimer(0.0f), hInitiatingActor(BSUntypedPointerHandle<21, 5>::hNull), hTargetActor(BSUntypedPointerHandle<21, 5>::hNull), bCompleted(false) {}
     virtual ~BGSProcedureDialogueExecState();
     virtual void RecycleChildren();
     void Process(BGSProcessContext & arContext);

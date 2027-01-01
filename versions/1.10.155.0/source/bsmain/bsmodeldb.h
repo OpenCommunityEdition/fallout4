@@ -205,9 +205,9 @@ public:
     bool IsSet() const { return pHead != 0; }
 
     void Swap(HandleListHead &arWith) {
-        HandleList *ptemp = pHead;
-        pHead = arWith.pHead;
-        arWith.pHead = ptemp;
+        HandleList *ptemp = arWith.pHead;
+        arWith.pHead = pHead;
+        pHead = ptemp;
     }
 
     const HandleType &GetHandle() const { return pHead->hHandle; }

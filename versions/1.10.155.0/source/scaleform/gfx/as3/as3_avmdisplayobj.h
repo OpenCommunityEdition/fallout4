@@ -141,6 +141,10 @@ private:
     Scaleform::Ptr<Scaleform::GFx::DrawingContext> pDrawing;  // 0xd0
 };
 
+inline AvmDisplayObj *ToAvmDisplayObj(DisplayObject *obj) {
+    return obj ? static_cast<AvmDisplayObj *>(obj->GetAvmObjImpl()) : 0;
+}
+
 }  // namespace AS3
 
 }  // namespace GFx

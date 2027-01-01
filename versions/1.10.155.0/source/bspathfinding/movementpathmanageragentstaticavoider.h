@@ -1,12 +1,12 @@
 #pragma once
 #include "bscore/bstsmallarray.h"
+#include "bspathfinding/bspathingavoidnode.h"
 #include "bspathfinding/imovementpathmanageragent.h"
 #include "bspathfinding/imovementstaticavoider.h"
 #include "bspathfinding/movementerror.h"
 #include "bssystem/bstsmartpointer.h"
 
 class BSFixedString;
-class BSPathingAvoidNode;
 class BSPathingRequest;
 class BSPathingSolution;
 class BSPathingStreamRead;

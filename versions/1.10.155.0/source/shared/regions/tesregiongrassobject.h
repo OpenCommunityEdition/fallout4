@@ -1,6 +1,7 @@
 #pragma once
 #include "shared/regions/tesregiondatadef.h"
 #include "shared/regions/tesregionobjectbase.h"
+#include "shared/tesforms/objects/tesgrass.h"
 
 class NiPoint3;
 class TESForm;
@@ -35,7 +36,7 @@ public:
     TESRegionGrassObject(TESGrass * apObject, TESLandTexture * apParent);
     virtual ~TESRegionGrassObject();
     virtual REGION_OBJECT_ID GetID() const { return REGION_OBJECT_GRASS_ID; }
-    virtual TESForm * GetObjectA() const;
+    virtual TESForm *GetObjectA() const { return pObject; }
     static TESRegionGrassObject::REGION_GRASS_OBJECT_VALID ValidObject(TESGrass * apObject);
 protected:
     TESGrass * pObject;  // 0x8

@@ -21,7 +21,7 @@ public:
     static unsigned int GetClassType();
     virtual void Write(BSPathingStreamWrite & arStream) const;
     virtual void Read(BSPathingStreamRead & arStream);
-    void SetLandingRef(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahLandingRef);
+    void SetLandingRef(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahLandingRef) { hLandingRef = ahLandingRef; }
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > QLandingRef() const { return hLandingRef; }
     void SetGroundLocation(const NiPoint3 & arLocation) {
         GroundLocation.x = arLocation.x;

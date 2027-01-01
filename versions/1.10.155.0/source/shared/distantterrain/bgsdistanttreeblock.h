@@ -126,7 +126,11 @@ private:
     static void AllocateStaticDataForTreeType(BGSDistantTreeBlock::TreeType & aType);
     void SetupInstanceVB(BGSDistantTreeBlock::TreeGroup & aGroup);
     BSDistantTreeShaderProperty * GetShaderPropertyByTreeFormID(const unsigned int);
-    BGSDistantTreeBlock::TreeType & QTreeType(const unsigned char & aucType);
+    BGSDistantTreeBlock::TreeType &QTreeType(const unsigned char &aucType) {
+        if (aucType >= TreeTypes.QSize())
+            return TreeTypes[0];
+        return TreeTypes[aucType];
+    }
     static BSTArray<BGSDistantTreeBlock::TreeType, BSTArrayHeapAllocator> TreeTypes;
     static NiPointer<NiAlphaProperty> spSharedAlpha;
     static unsigned int uiLevel;

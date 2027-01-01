@@ -188,13 +188,19 @@ public:
         T &rFunctor;
     };
     struct ListStagesAccess {
-        static unsigned int QKeyHash(const BSTArray<TESQuestStage *, BSTArrayHeapAllocator> &arListStages, unsigned int auiIndex);
+        static unsigned int QKeyHash(const BSTArray<TESQuestStage *, BSTArrayHeapAllocator> &arListStages, unsigned int auiIndex) {
+            return arListStages[auiIndex]->GetIndex();
+        }
     };
     struct ListObjectivesAccess {
-        static unsigned int QKeyHash(const BSTArray<BGSQuestObjective *, BSTArrayHeapAllocator> &arListObjectives, unsigned int auiIndex);
+        static unsigned int QKeyHash(const BSTArray<BGSQuestObjective *, BSTArrayHeapAllocator> &arListObjectives, unsigned int auiIndex) {
+            return arListObjectives[auiIndex]->GetIndex();
+        }
     };
     struct AliasesAccess {
-        static unsigned int QKeyHash(const BSTArray<BGSBaseAlias *, BSTArrayHeapAllocator> &arAliases, unsigned int auiIndex);
+        static unsigned int QKeyHash(const BSTArray<BGSBaseAlias *, BSTArrayHeapAllocator> &arAliases, unsigned int auiIndex) {
+            return arAliases[auiIndex]->QID();
+        }
     };
     class ClearAllSaidOnceInfosFunctor {
     public:
@@ -250,10 +256,10 @@ public:
     bool QWaitingOnStage() const { return (data.usFlags >> 7) & 1; }
     void SetWaitingOnStage(bool abVal);
     bool QWaitingOnPromote() const;
-    bool QIsStarting() const;
-    bool QIsStopping() const;
-    bool QIsStopped() const;
-    bool QRunning() const;
+    bool QIsStarting() const { return QEnabled() && (QWaitingOnPromote() || pStartEventData); }
+    bool QIsStopping() const { return !QEnabled() && QWaitingOnPromote(); }
+    bool QIsStopped() const { return !QEnabled() && !QWaitingOnPromote(); }
+    bool QRunning() const { return QEnabled() && !QWaitingOnPromote() && !pStartEventData; }
     bool QEnabled() const { return data.usFlags & 1; }
     void SetEnabled(bool abEnabled);
     bool QAddIdleToHello() const { return (data.usFlags >> 2) & 1; }

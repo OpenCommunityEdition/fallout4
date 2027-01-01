@@ -101,7 +101,10 @@ protected:
 
 struct WrinkleWeightData {
     WrinkleWeightData() : uiStartVertex(0), uiNumVerts(0), pfData(0) {}
-    ~WrinkleWeightData();
+    ~WrinkleWeightData() {
+        delete[] pfData;
+        pfData = 0;
+    }
     unsigned int uiStartVertex;  // 0x0
     unsigned int uiNumVerts;  // 0x4
     float * pfData;  // 0x8

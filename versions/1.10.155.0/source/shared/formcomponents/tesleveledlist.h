@@ -24,8 +24,8 @@ template <class T> class BSScrapArray;
 namespace BGSTypedFormValuePair { union SharedVal; }
 
 struct INSTANCE_FILTER {
-    INSTANCE_FILTER();
-    bool IsDefault() const;
+    INSTANCE_FILTER() : uiLevelOverride(0), cTierStartLevel(0), cAltLevelsPerTier(0), bEpic(false) {}
+    bool IsDefault() const { return uiLevelOverride == 0 && cTierStartLevel == 0 && cAltLevelsPerTier == 0 && KeywordChanceA.QEmpty(); }
     const INSTANCE_FILTER &operator=(const INSTANCE_FILTER &arSource);
     bool operator==(const INSTANCE_FILTER &arComp) const;
     void AddKeywordChance(BGSKeyword *apKeyword, unsigned int auiChance);
@@ -48,8 +48,8 @@ private:
 };
 
 struct CALCED_OBJECT {
-    CALCED_OBJECT(const CALCED_OBJECT &arCopy);
-    CALCED_OBJECT();
+    CALCED_OBJECT(const CALCED_OBJECT &arCopy) { *this = arCopy; }
+    CALCED_OBJECT() : pObject(0), pOverrideName(0), iCount(0) {}
     const CALCED_OBJECT &operator=(const CALCED_OBJECT &aC);
     TESBoundObject *pObject;
     const char *pOverrideName;
@@ -66,8 +66,9 @@ struct LEVELED_OBJECT_FILE {
 };
 
 struct LEVELED_OBJECT {
-    LEVELED_OBJECT(TESForm *apForm, unsigned short asCount, unsigned short asLevel, ContainerItemExtra *apItemExtra, unsigned char acChanceNone);
-    LEVELED_OBJECT();
+    LEVELED_OBJECT(TESForm *apForm, unsigned short asCount, unsigned short asLevel, ContainerItemExtra *apItemExtra, unsigned char acChanceNone)
+        : pForm(apForm), pItemExtra(apItemExtra), sCount(asCount), sLevel(asLevel), cChanceNone(acChanceNone) {}
+    LEVELED_OBJECT() : pForm(0), pItemExtra(0), sCount(1), sLevel(1), cChanceNone(0) {}
     ~LEVELED_OBJECT();
     void Swap(LEVELED_OBJECT &arObj);
     void CopyFrom(const LEVELED_OBJECT &arObj);
@@ -126,7 +127,11 @@ public:
     virtual void CopyComponent(BaseFormComponent *apCopyFC);
     virtual void InitComponent(TESForm *apOwner);
     static TESLeveledList *GetFormAsLeveledList(TESForm *apForm);
-    bool HasObject(unsigned int aiFormID);
+    bool HasObject(unsigned int aiFormID) {
+        return ForEachNonListFormRecursive([&aiFormID](TESForm *apForm) -> BSContainer::ForEachResult {
+                   return apForm->GetFormID() == aiFormID ? BSContainer::Stop : BSContainer::Continue;
+               }) == BSContainer::Stop;
+    }
     void RemoveAllScriptAddedLeveledObjects();
     void AddScriptAddedLeveledObject(TESForm *apOwner, unsigned short asLevel, unsigned short asCount, TESForm *apForm);
     void SaveGame(BGSSaveFormBuffer *apSaveGameBuffer);

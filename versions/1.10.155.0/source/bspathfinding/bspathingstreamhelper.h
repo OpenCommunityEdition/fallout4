@@ -131,7 +131,7 @@ struct Trait<BSTArray<T, Allocator> > {
 
 template <class T, int uiSize>
 struct Trait<BSTSmallArray<T, uiSize> > {
-    typedef typename BSTSmallArray<T, uiSize>::ParentType ArrayType;
+    typedef BSTArray<T, BSTSmallArrayHeapAllocator<sizeof(T) * uiSize> > ArrayType;
 
     static bool Write(BSPathingStreamWrite &arStream, const BSTSmallArray<T, uiSize> &arVal) {
         return Trait<ArrayType>::Write(arStream, arVal);

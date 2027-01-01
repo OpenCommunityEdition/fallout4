@@ -23,8 +23,8 @@ public:
     virtual void SaveGame(BGSSaveFormBuffer *) {}
     virtual void LoadGame(BGSLoadFormBuffer *) {}
     virtual void Revert(BGSLoadFormBuffer *) {}
-    TESCameraState(TESCamera & arCamera, unsigned int auiID);
-    virtual ~TESCameraState();
+    TESCameraState(TESCamera &arCamera, unsigned int auiID) : rCamera(arCamera), uiID(auiID) {}
+    virtual ~TESCameraState() {}
     unsigned int QID() { return uiID; }
 protected:
     TESCamera & rCamera;  // 0x18

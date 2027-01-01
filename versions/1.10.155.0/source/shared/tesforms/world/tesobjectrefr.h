@@ -1,4 +1,5 @@
 #pragma once
+#include "shared/misc/bgsinventorylist.h"
 #include "bscore/bsttuple.h"
 #include "bscore/bscoretypes.h"
 #include "bscore/bstarray.h"
@@ -399,7 +400,7 @@ public:
     virtual TESActorBase *GetTemplateActorBase() { return 0; }
     virtual void SetTemplateActorBase(TESActorBase *) {}
     virtual BSFaceGenNiNode *GetFaceNodeSkinned() { return 0; }
-    virtual BSFaceGenNiNode *GetFaceNode();
+    virtual BSFaceGenNiNode *GetFaceNode() { return GetFaceNodeSkinned(); }
     virtual bool ClampToGround();
     virtual bool DetachHavok(NiAVObject *ap3d);
     virtual void InitHavok();
@@ -409,7 +410,7 @@ public:
     virtual bool ShouldBackgroundClone() const;
     virtual bool IsReadyForAttach(const IO_TASK_PRIORITY &) const;
     virtual NiAVObject *Get3D() const;
-    virtual NiAVObject *Get3D(bool ar3DA) const;
+    virtual NiAVObject *Get3D(bool abFirstPerson) const { return Get3D(); }
     virtual NiAVObject *GetFullyLoaded3D() const;
     virtual bool Is3rdPersonVisible() const { return true; }
     virtual bool PopulateGraphProjectsToLoad(const NiAVObject *ap3D, BSScrapArray<BSStaticStringT<260> > &arProjectFilenameA) const;
@@ -450,7 +451,7 @@ public:
     virtual void SetMovementComplete(bool) {}
     virtual void Disable();
     virtual void ResetInventory(bool abLeveledOnly);
-    virtual NiAVObject *GetCurrent3D() const;
+    virtual NiAVObject *GetCurrent3D() const { return Get3D(); }
     virtual Explosion *IsExplosion() { return 0; }
     virtual const Explosion *IsExplosion() const { return 0; }
     virtual Projectile *IsProjectile() { return 0; }
@@ -498,7 +499,7 @@ public:
     void SetNoCollision(bool abNoCollide);
     bool GetNoCollision() const;
     void UpdateCachedAttractFormFlag();
-    bool QNoFavorAllowed() const;
+    bool QNoFavorAllowed() const { return CheckInGameFormFlags(16); }
     void SetNoFavorAllowed(bool abVal) { SetInGameFormFlags(16, abVal); }
     bool MoveToEditorLocation(TESForm *apLocationForm, bool abAllowUnloadedMove);
     BGSVoiceType *GetVoiceType() const;
@@ -535,7 +536,9 @@ public:
     virtual ENUM_FORM_ID GetSavedFormType() const;
     static ENUM_FORM_ID GetRefSavedFormTypeForBaseObject(TESBoundObject *apObject);
     static bool IsReferenceFormType(ENUM_FORM_ID aeFormType);
-    bool GetObjectNeverFades() const;
+    bool GetObjectNeverFades() const {
+        return data.pObjectReference && data.pObjectReference->GetFormType() == ACTI_ID && ((data.pObjectReference->GetFormFlags() >> 6) & 1);
+    }
     bool GetDroppedRef() const;
     void SetDroppedRef(bool abVal);
     bool GetCenterOnCreation() const;
@@ -574,7 +577,9 @@ public:
     virtual bool GetIgnoredBySandbox() const;
     void SetIgnoredBySandbox(bool abVal);
     void SetLODRespectsEnableState(bool abValue);
-    bool QLODRespectsEnableState() const;
+    bool QLODRespectsEnableState() const {
+        return data.pObjectReference && data.pObjectReference->GetFormType() == STAT_ID && ((GetFormFlags() >> 8) & 1);
+    }
     bool GetCanHaveOwner() const;
     bool GetTargeted();
     void SetTargeted(bool abVal);
@@ -584,10 +589,10 @@ public:
     bool GetVisibleDistant() const;
     void SetVisibleDistant(bool abVal);
     bool QVisibleDistantNonTree() const { return GetVisibleDistant(); }
-    virtual bool GetMustUpdate() const;
-    bool GetNoLandLighting() const;
-    bool GetNoWaterLighting() const;
-    bool QIsGroundPiece() const;
+    virtual bool GetMustUpdate() const { return GetObjectReference()->GetMustUpdate(); }
+    bool GetNoLandLighting() const { return CheckFormFlags(0x20000); }
+    bool GetNoWaterLighting() const { return CheckFormFlags(0x100); }
+    bool QIsGroundPiece() const { return CheckFormFlags(0x10); }
     void SetIsGroundPiece(bool abValue);
     bool GetMinUseDoor() const;
     bool HasTemp3D();
@@ -600,9 +605,9 @@ public:
     bool GetPermanentlyPersistent() const;
     void SetRefPersists(bool abVal);
     bool MustRefPersist(bool abCheckUserList);
-    bool GetRefOriginalPersistent() const;
+    bool GetRefOriginalPersistent() const { return CheckInGameFormFlags(64); }
     void SetRefOriginalPersistent(bool abVal) { SetInGameFormFlags(64, abVal); }
-    bool GetRefPermanentlyDeleted() const;
+    bool GetRefPermanentlyDeleted() const { return CheckInGameFormFlags(128); }
     void SetRefPermanentlyDeleted(bool abVal) { SetInGameFormFlags(128, abVal); }
     void RemoveParentsFromPersistentChildren();
     bool IsPromoted() const;
@@ -622,7 +627,7 @@ public:
     static bool IsNotWaterRef(TESObjectREFR *apRef, __int64 aiFilterData);
     bool IsMultiBoundRef();
     static bool IsMultiBoundRef(TESObjectREFR *apRef, __int64 aiFilterData);
-    static bool IsLight(TESObjectREFR *, __int64);
+    static bool IsLight(TESObjectREFR *apRef, __int64) { return apRef->data.pObjectReference && apRef->data.pObjectReference->GetFormType() == LIGH_ID; }
     void CheckAnimsNeedTransformUpdates(BSFadeNode &arRoot) const;
     static bool HasTimeControllers(NiAVObject *ap3D, bool abExcludeManagerControlled);
     static bool IsHavokStillActive(NiAVObject *ap3D);
@@ -655,7 +660,7 @@ public:
     virtual TESObjectREFR *IsReference() { return this; }
     bool Is3DCritical() const;
     bool IsWorkshopNPC() const;
-    bool HasKeywordDirect(const BGSKeyword *apKeyword) const;
+    bool HasKeywordDirect(const BGSKeyword *apKeyword) const { return HasKeyword(apKeyword, 0); }
     virtual bool HasKeyword(const BGSKeyword *apKeyword, const TBO_InstanceData *apData) const;
     bool HasEffectKeyword(BGSKeyword *apKeyword);
     virtual void CollectAllKeywords(BSScrapArray<const BGSKeyword *> &arOutKeywordA, const TBO_InstanceData *apData) const;
@@ -665,16 +670,16 @@ public:
     void PostKeywordsModified();
     void SetAttractionActive(BGSKeyword *apKeyword, bool abActive);
     const BGSKeyword *CheckKeywordAttraction(const TESObjectREFR &arCheckRef) const;
-    bool IsSkyMarker() const;
+    bool IsSkyMarker() const { return IsMarker() && ((GetFormFlags() >> 13) & 1); }
     bool IsFlightAvoidanceArea() const;
     bool IsDragonLandMarker() const;
     bool IsDragonCrashMarker() const;
-    ExtraDataList &QExtra();
-    const ExtraDataList &QExtra() const;
-    BSExtraData *GetExtraData(unsigned char aType) const;
-    bool QHasExtra(unsigned char aType) const;
-    void SetExtra(BSTSmartPointer<ExtraDataList, BSTSmartPointerIntrusiveRefCount> apExtraList);
-    void SetExtra(ExtraDataList *apExtraList);
+    ExtraDataList &QExtra() { return *spExtraList; }
+    const ExtraDataList &QExtra() const { return *spExtraList; }
+    BSExtraData *GetExtraData(unsigned char aType) const { return QExtra().GetExtraData(aType); }
+    bool QHasExtra(unsigned char aType) const { return QExtra().HasExtra(aType); }
+    void SetExtra(BSTSmartPointer<ExtraDataList, BSTSmartPointerIntrusiveRefCount> aspExtraList) { spExtraList = aspExtraList; }
+    void SetExtra(ExtraDataList *apExtraList) { spExtraList = apExtraList; }
     bool QIsUpright() const;
     bool HasUsedMarker() const;
     bool GetMarkerUsed(unsigned int aiMarkerIndex, bool abIgnoreReservations);
@@ -689,7 +694,7 @@ public:
     TESObjectREFR *GetWorldLocationMarkerRef() const;
     bool HasUsersOtherThan(Actor *apOtherThanThis, bool abIgnoreReservations) const;
     void FreeUpAllMarkers();
-    bool HasInteraction() const;
+    bool HasInteraction() const { return QExtra().HasExtra(EXTRA_ACTOR_INTERACTION); }
     bool GetInteraction(BSTSmartPointer<RefrInteraction, BSTSmartPointerIntrusiveRefCount> &arspOut) const;
     ExtraInteraction *GetInteractionExtra() const;
     template <class Functor>
@@ -800,11 +805,15 @@ public:
     void CalcLooseModRank();
     bool IsValidLeveledItemBase(const TESLevItem &arItem) const;
     float GetRawScale() const;
-    void SetRefScaleWithoutAffecting3D(float afScale);
+    void SetRefScaleWithoutAffecting3D(float afScale) { usRefScale = ConvertScale(afScale); }
     float GetScale() const;
     void SetScale(float afNewscale);
-    unsigned short ConvertScale(float afScale) const;
-    float ConvertScale(unsigned short afScale) const;
+    unsigned short ConvertScale(float afScale) const {
+        float fscale = afScale * 100.0f;
+        int iscale = static_cast<int>(fscale);
+        return iscale + (fscale - iscale >= 0.5f);
+    }
+    float ConvertScale(unsigned short ausScale) const { return ausScale * 0.01f; }
     void EnsureStartingPosition();
     bool CanBeMoved();
     bool IsDynamic() const;
@@ -885,7 +894,10 @@ public:
     const BGSEquipSlot *GetEquipSlot(BGSEquipIndex aEquipIndex) const;
     BGSEquipIndex GetEquipIndex(const BGSEquipSlot *apEquipSlot) const;
     void InitDefaultWorn(bool abWeapon, bool abAllowChanges);
-    void RemoveDefaultLeveledItems();
+    void RemoveDefaultLeveledItems() {
+        if (pInventoryList)
+            pInventoryList->RemoveDefaultLeveledItems();
+    }
     void RemoveAllItems(TESObjectREFR *apOtherContainer, ITEM_REMOVE_REASON aeReason);
     TESBoundObject *RemoveMostValuableItem(TESObjectREFR *apOtherContainer, bool abOwner, BGSKeyword *apIgnoreKeyword, bool abDog);
     void LoadObjectArray(const BSTSmartPointer<BipedAnim, BSTSmartPointerIntrusiveRefCount> &aspBipedAnim, BSTArray<BGSObjectInstance, BSTArrayHeapAllocator> &arObjectArray);
@@ -1058,15 +1070,24 @@ public:
     void PostAttach(bool abAnimCallback);
     bool Get3D(BSScrapArray<NiAVObject *> &ar3DA) const;
     void AddModelHandle(const BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>, BSResource::EntryDBTraits<BSModelDB::DBTraits, BSResource::EntryDB<BSModelDB::DBTraits> >::CArgs>, BSResource::EntryDB<BSModelDB::DBTraits> > &&aHandle);
-    void ClearModelHandles();
+    void ClearModelHandles() {
+        if (pLoadedData)
+            pLoadedData->HandleList.Clear();
+    }
     void RemoveModelHandle(BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>, BSResource::EntryDBTraits<BSModelDB::DBTraits, BSResource::EntryDB<BSModelDB::DBTraits> >::CArgs>, BSResource::EntryDB<BSModelDB::DBTraits> > &);
     bool Has3D() const { return pLoadedData != 0; }
     void SetLoadedDataFlag(unsigned int aiFlag, bool abValue);
     bool GetLoadedDataFlag(unsigned int aiFlag) const;
-    static void SetBackgroundLoadingRef(TESObjectREFR *apRef, NiAVObject *ap3D);
-    static void ClearBackgroundLoadingRef();
-    static TESObjectREFR *GetBackgroundLoadingRef();
-    static NiAVObject *GetBackgroundLoading3D();
+    static void SetBackgroundLoadingRef(TESObjectREFR *apRef, NiAVObject *ap3D) {
+        pBackgroundLoadingRef = apRef;
+        pBackgroundLoading3D = ap3D;
+    }
+    static void ClearBackgroundLoadingRef() {
+        pBackgroundLoadingRef = 0;
+        pBackgroundLoading3D = 0;
+    }
+    static TESObjectREFR *GetBackgroundLoadingRef() { return pBackgroundLoadingRef; }
+    static NiAVObject *GetBackgroundLoading3D() { return pBackgroundLoading3D; }
     bool GetRefSearchForLights() const;
     void SetRefSearchForLights(bool abVal);
     void InitHavokForPlaceableWater();
@@ -1153,7 +1174,7 @@ public:
     static bool IsAshPile(const TESForm &arForm);
     const char *GetBaseFullName() const;
     TESBoundObject *GetObjectReference() const { return data.pObjectReference; }
-    const NiPoint3A &GetAngleOnReference() const;
+    const NiPoint3A &GetAngleOnReference() const { return data.Angle; }
     const NiPoint3A &GetLocationOnReference() const { return data.Location; }
     TESBoundObject *GetOriginalObjectReference() const;
     BGSWorldLocation GetWorldLocation() const;
@@ -1173,7 +1194,7 @@ public:
     void SetLocationOnReferenceSimple(const NiPoint3A &arPoint);
     bool BuildPathToTarget(TESObjectREFR *apTargetRef, TeleportPath *apOutResultPath, bool abIgnoreLocks, bool abUseStraightLinePathing);
     bool IsActivationBlocked() const;
-    int GetCount() const;
+    int GetCount() const { return spExtraList->GetCount(); }
     bool ActivateRef(TESObjectREFR *apActionRef, TESBoundObject *apObjecttoGet, int aiCount, bool abDefaultProcessingOnly, bool abFromScript, bool abLooping);
     COMMAND_REFUSAL_TYPE CalculateWouldDoFavor(Actor *apActor);
     static void MoveRefToNewSpace(TESObjectREFR *apRef, TESObjectCELL *apInterior, TESWorldSpace *apWorld);
@@ -1233,22 +1254,22 @@ public:
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > GetHandle();
     bool QPredestroyed() const;
     void AttachEnchantmentVisuals(NiAVObject *ap3D, TESForm *apItemOverride, ExtraDataList *apExtra);
-    bool QWantsDelete() const;
+    bool QWantsDelete() const { return CheckInGameFormFlags(1); }
     void SetWantsDelete(bool abVal);
-    bool QForcedPersistent() const;
+    bool QForcedPersistent() const { return CheckInGameFormFlags(2); }
     void SetForcedPersistent(bool abVal) { SetInGameFormFlags(2, abVal); }
-    bool QHasAttachData() const;
+    bool QHasAttachData() const { return CheckInGameFormFlags(4); }
     void SetHasAttachData(bool abVal) { SetInGameFormFlags(4, abVal); }
-    bool QDragonCrashMarkerUsed() const;
+    bool QDragonCrashMarkerUsed() const { return CheckInGameFormFlags(16); }
     void SetDragonCrashMarkerUsed(bool);
     void AttachStaticAvoidNode(bool aAttach, float aRadius);
     bool IsSkyStaticRef() const;
     bool SetBoneCulled(const BSFixedString &arBoneNameC, bool abCull);
-    const BGSInventoryList *QInventoryList() const;
+    const BGSInventoryList *QInventoryList() const { return pInventoryList; }
     template <class Functor>
     void QuickSortInventoryList(const Functor &arFunctor) { pInventoryList->QuickSort(arFunctor); }
 protected:
-    bool QRespawnFlag() const;
+    bool QRespawnFlag() const { return !CheckFormFlags(0x40000000); }
     void SetRespawnFlag(bool);
     void InitCollisionObject(NiNode *, bool, NiCollisionGroup *);
     void NotifyObstacleManagerOn3DChange(NiAVObject *ap3D);
@@ -1264,8 +1285,8 @@ public:
     static SettingT<INISettingCollection> bPrimitivesOn;
     static const unsigned int uiTypeID = REFR_ID;
 protected:
-    static TESObjectREFR *pBackgroundLoadingRef;
-    static NiAVObject *pBackgroundLoading3D;
+    static __declspec(thread) TESObjectREFR *pBackgroundLoadingRef;
+    static __declspec(thread) NiAVObject *pBackgroundLoading3D;
 private:
     static TESObjectREFR *pPlayerRefr;
 protected:

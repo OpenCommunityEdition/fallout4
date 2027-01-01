@@ -22,7 +22,7 @@ public:
     public:
         PackedShape(Scaleform::MemoryHeap *);
     private:
-        Scaleform::ArrayDH<unsigned char, 2, Scaleform::ArrayDefaultPolicy> * getContainerPtr();
+        Scaleform::ArrayDH<unsigned char, 2, Scaleform::ArrayDefaultPolicy> * getContainerPtr() { return &Container; }
         Scaleform::ArrayDH<unsigned char, 2, Scaleform::ArrayDefaultPolicy> Container;  // 0x60
     };
     typedef Scaleform::Render::Matrix2x4<float> Matrix;

@@ -34,10 +34,10 @@ public:
     InventoryInterface::Handle & operator=(const unsigned int & arhAssignee);
     ~Handle();
     operator const unsigned int &() const;
-    bool operator==(const InventoryInterface::Handle & arhTest) const;
+    bool operator==(const InventoryInterface::Handle &arhTest) const { return uiID == arhTest.uiID; }
     void Invalidate();
 protected:
-    static unsigned int NextHandleID();
+    static unsigned int NextHandleID() { return uiNextHandleID++; }
 private:
     void ConstructHandle(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahItemOwner, unsigned int auiInventoryIndex);
 public:
@@ -48,7 +48,8 @@ private:
 };
 
 struct CountChangedEvent {
-    CountChangedEvent(unsigned int auiInventoryOwnerID, const unsigned int & arItem, int aiCount, int aiOldCount);
+    CountChangedEvent(unsigned int auiInventoryOwnerID, const unsigned int &arItem, int aiCount, int aiOldCount)
+        : uiInventoryOwnerID(auiInventoryOwnerID), uiItemID(arItem), iNewCount(aiCount), iOldCount(aiOldCount) {}
     unsigned int uiInventoryOwnerID;  // 0x0
     unsigned int uiItemID;  // 0x4
     int iNewCount;  // 0x8
@@ -65,7 +66,8 @@ struct FavoriteChangedEvent {
 class BGSInventoryInterface : public BSTSingletonSDM<BGSInventoryInterface, BSTSingletonSDMOpStaticBuffer>, public BSTEventSource<InventoryInterface::CountChangedEvent>, public BSTEventSource<InventoryInterface::FavoriteChangedEvent> {
 public:
     struct Agent {
-        Agent(const unsigned int & arHandleID, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahItemOwner, unsigned int auiListIndex);
+        Agent(const unsigned int &arHandleID, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahItemOwner, unsigned int auiListIndex)
+            : uiHandleID(arHandleID), hItemOwner(ahItemOwner), usListIndex(auiListIndex), usRefCount(1) {}
         bool operator==(const unsigned int &) const;
         unsigned int uiHandleID;  // 0x0
         BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hItemOwner;  // 0x4
@@ -73,7 +75,7 @@ public:
         unsigned short usRefCount;  // 0xa
     };
     struct EquippedItemData {
-        EquippedItemData();
+        EquippedItemData() : Obj(0, 0), uiStackCount(0), Slots(0), bEquipStateLocked(false), bShouldEquip(false) {}
         BGSObjectInstance Obj;  // 0x0
         unsigned int uiStackCount;  // 0x10
         BGSInventoryEquipSlots Slots;  // 0x14
@@ -109,7 +111,7 @@ public:
     void RemoveAllAgents(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahListOwner);
     void HandleItemRemoval(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahListOwner, unsigned int auiRemovedIndex, unsigned int auiMaxIndex);
 protected:
-    static BGSInventoryItem * MakeWritable(const BGSInventoryItem * apReadOnlyItem);
+    static BGSInventoryItem *MakeWritable(const BGSInventoryItem *apReadOnlyItem) { return const_cast<BGSInventoryItem *>(apReadOnlyItem); }
     void IncRefCount(const unsigned int & arHandleID);
     void DecRefCount(const unsigned int & arHandleID);
 private:

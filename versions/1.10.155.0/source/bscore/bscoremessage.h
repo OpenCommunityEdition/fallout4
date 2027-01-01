@@ -1,6 +1,8 @@
 #pragma once
-
-namespace BSCoreMessage { struct Event; }
+#include "bscore/bsassert.h"
+#include "bscore/bscoretypes.h"
+#include "bscore/bscriticalsection.h"
+#include "bscore/bstevent.h"
 
 enum WARNING_TYPES {
     WARN_DEFAULT,
@@ -59,26 +61,32 @@ enum MessageEventType {
 struct Event {
     union ParamType {
         union {
-            unsigned __int64 ui;  // 0x0
-            const void * p;  // 0x0
+            unsigned __int64 ui;
+            const void *p;
         };
     };
 private:
     Event(const BSCoreMessage::Event &);
 public:
-    Event(BSCoreMessage::MessageEventType aeType, const char * apMessage);
-    void SetParam(unsigned int auiIndex, const void * apValue);
+    Event(BSCoreMessage::MessageEventType aeType, const char *apMessage);
+    void SetParam(unsigned int auiIndex, const void *apValue);
     void SetParam(unsigned int auiIndex, unsigned __int64 apValue);
     BSCoreMessage::MessageEventType QType() const { return eType; }
-    const char * QMessage() const { return pMessage; }
-    void SetMessage(const char * apMessage);
+    const char *QMessage() const { return pMessage; }
+    void SetMessage(const char *apMessage);
     unsigned __int64 QParam(unsigned int auiIndex) const;
-    const void * QParamAsVP(unsigned int auiIndex) const;
+    const void *QParamAsVP(unsigned int auiIndex) const;
 private:
-    BSCoreMessage::Event & operator=(const BSCoreMessage::Event &);
-    const BSCoreMessage::MessageEventType eType;  // 0x0
-    const char * pMessage;  // 0x8
-    BSCoreMessage::Event::ParamType ParamA[3];  // 0x10
+    BSCoreMessage::Event &operator=(const BSCoreMessage::Event &);
+    const BSCoreMessage::MessageEventType eType;
+    const char *pMessage;
+    BSCoreMessage::Event::ParamType ParamA[3];
 };
 
 }  // namespace BSCoreMessage
+
+// Messages are sent where a spin lock could block for long.
+template <>
+struct BSTEventSourceLockTypeTraits<BSCoreMessage::Event> {
+    typedef BSCriticalSection LockType;
+};

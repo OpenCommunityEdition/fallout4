@@ -32,7 +32,7 @@ public:
 
     unsigned int QFile() const { return uiFile; }
     unsigned int QExt() const { return uiExt; }
-    unsigned __int64 QFileAndExt() const { return (static_cast<unsigned __int64>(uiExt) << 32) | uiFile; }
+    unsigned __int64 QFileAndExt() const { return static_cast<unsigned __int64>(uiFile) | (static_cast<unsigned __int64>(uiExt) << 32); }
 
     bool operator==(const FileID &aRhs) const { return QFileAndExt() == aRhs.QFileAndExt(); }
     bool operator!=(const FileID &aRhs) const { return !(*this == aRhs); }
@@ -63,7 +63,7 @@ public:
         return *this;
     }
 
-    bool operator==(const ID &aRhs) const { return (uiDir == aRhs.uiDir) & (QFileAndExt() == aRhs.QFileAndExt()); }
+    bool operator==(const ID &aRhs) const { return (QFileAndExt() == aRhs.QFileAndExt()) & (uiDir == aRhs.uiDir); }
     bool operator!=(const ID &aRhs) const { return !(*this == aRhs); }
 
     unsigned int QDir() const { return uiDir; }

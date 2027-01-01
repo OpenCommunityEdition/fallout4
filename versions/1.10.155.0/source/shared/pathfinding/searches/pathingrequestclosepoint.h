@@ -24,12 +24,22 @@ public:
     virtual void CopyTo(BSPathingRequest * apDest) const;
     void SetMinDistance(float afDistance) { fMinDistance = afDistance; }
     void SetMaxDistance(float afDistance) { fMaxDistance = afDistance; }
-    void SetPreferredTrisOnly(bool abPreferredTrisOnly);
-    void SetNonPreferredTrisOnly(bool aNonPreferredTrisOnly);
-    void SetMinDistanceLocation(const BSPathingLocation & arLoc);
+    void SetPreferredTrisOnly(bool abPreferredTrisOnly) {
+        bPreferredTrisOnly = abPreferredTrisOnly;
+        if (abPreferredTrisOnly)
+            NonPreferredTrisOnly = false;
+    }
+    void SetNonPreferredTrisOnly(bool aNonPreferredTrisOnly) {
+        NonPreferredTrisOnly = aNonPreferredTrisOnly;
+        if (aNonPreferredTrisOnly)
+            bPreferredTrisOnly = false;
+    }
+    void SetMinDistanceLocation(const BSPathingLocation &arLoc) { MinDistLoc = arLoc; }
     void SetStochasticGoalSearch(bool abStochastic) { bStochastic = abStochastic; }
     void SetSucceeded(bool abSucceeded) { bSucceeded = abSucceeded; }
-    void SetValidateGoalFunctor(const BSTSmartPointer<IValidateGoalFunctor, BSTSmartPointerIntrusiveRefCount> & aspFunctor);
+    void SetValidateGoalFunctor(const BSTSmartPointer<IValidateGoalFunctor, BSTSmartPointerIntrusiveRefCount> &aspFunctor) {
+        spValidGoalFunc = aspFunctor;
+    }
     float GetMinDistance() const { return fMinDistance; }
     float GetMaxDistance() const { return fMaxDistance; }
     bool GetPreferredTrisOnly() const { return bPreferredTrisOnly; }

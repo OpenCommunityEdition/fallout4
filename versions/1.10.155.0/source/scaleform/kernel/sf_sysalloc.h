@@ -1,4 +1,6 @@
 #pragma once
+#include <new>
+#include "scaleform/kernel/sf_types.h"
 
 namespace Scaleform { class SysAlloc; class SysAllocMalloc; }
 namespace Scaleform { namespace Heap { class MemVisitor; class SegVisitor; }}
@@ -7,7 +9,7 @@ namespace Scaleform {
 
 class SysAllocBase {
 protected:
-    virtual ~SysAllocBase();
+    virtual ~SysAllocBase() { }
     virtual bool initHeapEngine(const void * heapDesc) { return false; }
     virtual bool shutdownHeapEngine() { return true; }
 };
@@ -17,8 +19,8 @@ public:
     virtual void * Alloc(unsigned __int64, unsigned __int64) = 0;
     virtual void Free(void *, unsigned __int64, unsigned __int64) = 0;
     virtual void * Realloc(void *, unsigned __int64, unsigned __int64, unsigned __int64) = 0;
-    SysAlloc();
-    virtual ~SysAlloc();
+    SysAlloc() { }
+    virtual ~SysAlloc() { }
 protected:
     virtual bool initHeapEngine(const void *);
     virtual bool shutdownHeapEngine();
@@ -46,26 +48,49 @@ public:
     virtual unsigned __int64 GetUsedSpace() const { return 0; }
     virtual void VisitMem(Scaleform::Heap::MemVisitor *) const {}
     virtual void VisitSegments(Scaleform::Heap::SegVisitor *, unsigned __int64, unsigned __int64) const {}
-    SysAllocPaged();
-    virtual ~SysAllocPaged();
+    SysAllocPaged() { }
+    virtual ~SysAllocPaged() { }
 protected:
     virtual bool initHeapEngine(const void *);
     virtual bool shutdownHeapEngine();
 };
 
-template <class T, class U>
-class SysAllocBase_SingletonSupport : public U {
+// Keeps the only object of an allocator class in static memory, because there is no heap yet when it is made.
+template <class A, class B>
+class SysAllocBase_SingletonSupport : public B {
 public:
     struct SysAllocContainer {
-        // TODO SysAllocContainer: DEPENDENT SysAllocContainer()
-        // TODO Data: its type differs between instantiations, such as ?
-        // TODO Initialized: its type differs between instantiations, such as bool
+        SysAllocContainer() : Initialized(false) { }
+
+        // For an object of class A, which is not complete here.
+        UPInt Data[2];
+        bool Initialized;
     };
-    // TODO SysAllocBase_SingletonSupport: DEPENDENT SysAllocBase_SingletonSupport()
-    static U * InitSystemSingleton();
-    // TODO shutdownHeapEngine: DEPENDENT shutdownHeapEngine()
+
+    SysAllocBase_SingletonSupport() : pContainer(0) { }
+
+    static B *InitSystemSingleton() {
+        static SysAllocContainer Container;
+        Container.Initialized = true;
+
+        SysAllocBase_SingletonSupport<A, B> *presult = ::new ((void *)Container.Data) A;
+        presult->pContainer = &Container;
+        return presult;
+    }
+
+protected:
+    virtual bool shutdownHeapEngine() {
+        bool result = B::shutdownHeapEngine();
+        if (pContainer) {
+            pContainer->Initialized = false;
+            ((B *)this)->~B();
+            pContainer = 0;
+        }
+        return result;
+    }
+
 private:
-    Scaleform::SysAllocBase_SingletonSupport<Scaleform::SysAllocMalloc, Scaleform::SysAlloc>::SysAllocContainer * pContainer;
+    SysAllocContainer *pContainer;
 };
 
 class SysMemMapper {
@@ -75,7 +100,7 @@ public:
     virtual bool ReleaseAddrSpace(void *, unsigned __int64) = 0;
     virtual void * MapPages(void *, unsigned __int64) = 0;
     virtual bool UnmapPages(void *, unsigned __int64) = 0;
-    virtual ~SysMemMapper();
+    virtual ~SysMemMapper() { }
 };
 
 }  // namespace Scaleform

@@ -49,8 +49,9 @@ public:
     static void *operator new(size_t auiBytes) {
         ScrapHeap *pHeap = MemoryManager::Instance().GetThreadScrapHeap();
         ScrapHeap **ppMem = static_cast<ScrapHeap **>(pHeap->Allocate(auiBytes + sizeof(ScrapHeap *), sizeof(ScrapHeap *)));
-        *ppMem = pHeap;
-        return ppMem + 1;
+        if (ppMem)
+            *ppMem++ = pHeap;
+        return ppMem;
     }
     static void operator delete(void *apMem) {
         if (apMem) {

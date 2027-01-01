@@ -2,11 +2,13 @@
 #include "bsaudio/bssoundhandle.h"
 #include "bscore/bstarray.h"
 #include "bscore/bsttuple.h"
+#include "bsmain/bsmultiboundnode.h"
 #include "bsmain/bspointerhandle.h"
 #include "bsresource/bsresourceentrydb.h"
 #include "game/magic/referenceeffectcontrollers.h"
 #include "gamebryo/corelibs/nimain/nicolor.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
+#include "shared/tesforms/world/tesclimate.h"
 #include "shared/tesforms/world/tesweather.h"
 
 class Atmosphere;
@@ -104,7 +106,7 @@ public:
             Data.Second = 0;
         }
         bool operator==(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahRef) const { return Data.First == ahRef; }
-        BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > QRefrHandle() const;
+        BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > QRefrHandle() const { return Data.First; }
         bool IsValidForCurrentWeather() const { return Data.Second & 1; }
         bool IsValidForLastWeather() const { return (Data.Second >> 1) & 1; }
         void SetValidForCurrentWeather(bool abSetting) {

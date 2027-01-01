@@ -28,7 +28,7 @@ public:
     void Clear();
     bool Move(TESRegionPoint * apOldPointToFind, TESRegionPoint * apNewPoint, float afMaxDeltaFind, float afMaxDeltaSet);
     void MoveList(TESRegionPoint * apMove);
-    bool Find(const TESRegionPoint * apFind, float afMaxDelta) const;
+    bool Find(const TESRegionPoint *apFind, float afMaxDelta) const { return Find(const_cast<TESRegionPoint *>(apFind), afMaxDelta) != 0; }
     TESRegionPoint * Find(TESRegionPoint * apFind, float afMaxDelta) const;
     void RecalculateExtents();
     float GetMinX() const;

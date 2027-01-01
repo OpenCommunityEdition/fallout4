@@ -22,9 +22,15 @@ class QuestCallbackMgr : public BSTSingletonSDM<QuestCallbackMgr, BSTSingletonSD
 public:
     QuestCallbackMgr();
     virtual ~QuestCallbackMgr();
-    void WaitForQuestStart(unsigned int auiQuestFormID, unsigned int auiStackID, BSScript::IVirtualMachine *apVM);
-    void WaitForQuestStart(unsigned int auiQuestFormID, unsigned int auiStageToSet, unsigned int auiStackID, BSScript::IVirtualMachine *apVM);
-    void WaitForProcessEvent(unsigned int auiEventID, unsigned int auiStackID, BSScript::IVirtualMachine *apVM);
+    void WaitForQuestStart(unsigned int auiQuestFormID, unsigned int auiStackID, BSScript::IVirtualMachine *apVM) {
+        WaitForQuestStartImpl(auiQuestFormID, false, 0, auiStackID, apVM);
+    }
+    void WaitForQuestStart(unsigned int auiQuestFormID, unsigned int auiStageToSet, unsigned int auiStackID, BSScript::IVirtualMachine *apVM) {
+        WaitForQuestStartImpl(auiQuestFormID, true, auiStageToSet, auiStackID, apVM);
+    }
+    void WaitForProcessEvent(unsigned int auiEventID, unsigned int auiStackID, BSScript::IVirtualMachine *apVM) {
+        WaitForProcessEventImpl(auiEventID, auiStackID, apVM);
+    }
     bool WaitForQuestStage(unsigned int auiQuestFormID, unsigned int auiStageToWaitFor, unsigned int auiStackID, BSScript::IVirtualMachine *apVM);
     void ClearStageWait(unsigned int auiQuestFormID, unsigned int auiStageToWaitFor, unsigned int auiStackID);
     virtual BSEventNotifyControl ProcessEvent(const BGSEventProcessedEvent &, BSTEventSource<BGSEventProcessedEvent> *);

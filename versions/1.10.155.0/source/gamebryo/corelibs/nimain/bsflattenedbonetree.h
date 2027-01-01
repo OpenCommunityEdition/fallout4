@@ -20,17 +20,18 @@ class NiTransform;
 class NiUpdateData;
 template <class T, class U> struct BSTDefaultScatterTable;
 
+// A bone: either a node of its own (the index is then negative), or one of a BSFlattenedBoneTree.
 class BSFlattenedBoneRef {
 public:
     BSFlattenedBoneRef(const BSFlattenedBoneSmartRef &);
-    BSFlattenedBoneRef(NiAVObject *apObj, int aiBone);
-    BSFlattenedBoneRef();
+    BSFlattenedBoneRef(NiAVObject *apObj, int aiBone) : spBaseObj(apObj), iBone(aiBone) {}
+    BSFlattenedBoneRef() : iBone(-1) {}
     BSFlattenedBoneRef &operator=(const BSFlattenedBoneSmartRef &);
     bool QValid() const { return spBaseObj != 0; }
     NiAVObject *QBaseObject() const { return spBaseObj; }
-    int QBoneIndex() const;
-    bool QIsRealObject() const;
-    void SetBaseObject(NiAVObject *apObj);
+    int QBoneIndex() const { return iBone; }
+    bool QIsRealObject() const { return iBone < 0; }
+    void SetBaseObject(NiAVObject *apObj) { spBaseObj = apObj; }
     void SetBoneIndex(int aiBone) { iBone = aiBone; }
     NiAVObject *DemandBoneNode() const;
     const BSFixedString &GetName() const;
@@ -59,46 +60,60 @@ private:
     int iBone;
 };
 
+// The same, with a reference of its own to the object.
 class BSFlattenedBoneSmartRef {
 public:
-    BSFlattenedBoneSmartRef(const BSFlattenedBoneSmartRef &arOther);
-    BSFlattenedBoneSmartRef(const BSFlattenedBoneRef &arOther);
-    BSFlattenedBoneSmartRef(NiAVObject *, int);
-    BSFlattenedBoneSmartRef();
-    ~BSFlattenedBoneSmartRef() {}
+    BSFlattenedBoneSmartRef(const BSFlattenedBoneSmartRef &arOther) : BaseRef(arOther.BaseRef) { IncRef(); }
+    BSFlattenedBoneSmartRef(const BSFlattenedBoneRef &arOther) : BaseRef(arOther) { IncRef(); }
+    BSFlattenedBoneSmartRef(NiAVObject *apObj, int aiBone) : BaseRef(apObj, aiBone) { IncRef(); }
+    BSFlattenedBoneSmartRef() {}
+    ~BSFlattenedBoneSmartRef() { ClearRef(); }
+
     BSFlattenedBoneSmartRef &operator=(const BSFlattenedBoneSmartRef &);
     BSFlattenedBoneSmartRef &operator=(const BSFlattenedBoneRef &);
     void SetBaseObject(NiAVObject *);
-    bool QValid() const;
-    NiAVObject *QBaseObject() const;
-    int QBoneIndex() const;
-    bool QIsRealObject() const;
-    void SetBoneIndex(int);
-    NiAVObject *DemandBoneNode() const;
-    const BSFixedString &GetName() const;
-    unsigned int GetChildCount() const;
-    bool GetParent(BSFlattenedBoneSmartRef &) const;
-    bool GetParent(BSFlattenedBoneRef &) const;
-    void SetTranslate(float, float, float) const;
-    void SetTranslate(const NiPoint3 &) const;
-    const NiPoint3 &GetTranslate() const;
-    void SetRotate(const NiQuaternion &) const;
-    void SetRotate(float, float, float, float) const;
-    void SetRotate(const NiMatrix3 &) const;
-    void GetRotate(NiQuaternion &) const;
-    void GetRotate(float &, float &, float &, float &) const;
-    const NiMatrix3 &GetRotate() const;
-    void SetRotateAboutCenter(const NiMatrix3 &, const NiPoint3 &, const NiPoint3 &) const;
-    void SetScale(float) const;
-    float GetScale() const;
-    const NiTransform &GetLocalTransform() const;
-    const NiPoint3 &GetWorldTranslate() const;
-    const NiMatrix3 &GetWorldRotate() const;
-    float GetWorldScale() const;
-    const NiTransform &GetWorldTransform() const;
+    bool QValid() const { return BaseRef.QValid(); }
+    NiAVObject *QBaseObject() const { return BaseRef.QBaseObject(); }
+    int QBoneIndex() const { return BaseRef.QBoneIndex(); }
+    bool QIsRealObject() const { return BaseRef.QIsRealObject(); }
+    void SetBoneIndex(int aiBone) { BaseRef.SetBoneIndex(aiBone); }
+    NiAVObject *DemandBoneNode() const { return BaseRef.DemandBoneNode(); }
+    const BSFixedString &GetName() const { return BaseRef.GetName(); }
+    unsigned int GetChildCount() const { return BaseRef.GetChildCount(); }
+    bool GetParent(BSFlattenedBoneSmartRef &arOutParent) const { return BaseRef.GetParent(arOutParent); }
+    bool GetParent(BSFlattenedBoneRef &arOutParent) const { return BaseRef.GetParent(arOutParent); }
+    void SetTranslate(float afX, float afY, float afZ) const { BaseRef.SetTranslate(afX, afY, afZ); }
+    void SetTranslate(const NiPoint3 &arTranslate) const { BaseRef.SetTranslate(arTranslate); }
+    const NiPoint3 &GetTranslate() const { return BaseRef.GetTranslate(); }
+    void SetRotate(const NiQuaternion &arRotate) const { BaseRef.SetRotate(arRotate); }
+    void SetRotate(float afW, float afX, float afY, float afZ) const { BaseRef.SetRotate(afW, afX, afY, afZ); }
+    void SetRotate(const NiMatrix3 &arRotate) const { BaseRef.SetRotate(arRotate); }
+    void GetRotate(NiQuaternion &arRotate) const { BaseRef.GetRotate(arRotate); }
+    void GetRotate(float &arfW, float &arfX, float &arfY, float &arfZ) const { BaseRef.GetRotate(arfW, arfX, arfY, arfZ); }
+    const NiMatrix3 &GetRotate() const { return BaseRef.GetRotate(); }
+    void SetRotateAboutCenter(const NiMatrix3 &arRotate, const NiPoint3 &arCenter, const NiPoint3 &arTranslate) const { BaseRef.SetRotateAboutCenter(arRotate, arCenter, arTranslate); }
+    void SetScale(float afScale) const { BaseRef.SetScale(afScale); }
+    float GetScale() const { return BaseRef.GetScale(); }
+    const NiTransform &GetLocalTransform() const { return BaseRef.GetLocalTransform(); }
+    const NiPoint3 &GetWorldTranslate() const { return BaseRef.GetWorldTranslate(); }
+    const NiMatrix3 &GetWorldRotate() const { return BaseRef.GetWorldRotate(); }
+    float GetWorldScale() const { return BaseRef.GetWorldScale(); }
+    const NiTransform &GetWorldTransform() const { return BaseRef.GetWorldTransform(); }
 private:
-    void IncRef();
-    void ClearRef();
+    void IncRef() {
+        NiAVObject *pObj = BaseRef.QBaseObject();
+        if (pObj)
+            pObj->IncRefCount();
+    }
+
+    void ClearRef() {
+        NiAVObject *pObj = BaseRef.QBaseObject();
+        if (pObj) {
+            pObj->DecRefCount();
+            BaseRef.SetBaseObject(nullptr);
+        }
+    }
+
     BSFlattenedBoneRef BaseRef;
 };
 
@@ -161,10 +176,30 @@ public:
     virtual void UpdateTransformAndBounds(NiUpdateData &arData);
     virtual NiAVObject *GetObjectByName(const BSFixedString &arName);
     unsigned int QFlattenedBoneCount() { return iBoneCount; }
+
+    // Calls the functor with the tree and the index of each child bone, until it says that it is done.
+    template <class Functor>
+    BSContainer::ForEachResult ForEachChild(int aiBone, const Functor &aFunctor) const {
+        BSContainer::ForEachResult eResult = BSContainer::Continue;
+        const FlattenedBone &rBone = pBoneA[aiBone];
+        int iChildCount = rBone.uiChildCount;
+        if (iChildCount) {
+            short iChild = rBone.iFirstChild;
+            for (int i = 0; i < iChildCount; ++i) {
+                const FlattenedBone &rChild = pBoneA[iChild];
+                eResult = aFunctor(*this, iChild);
+                if (eResult == BSContainer::Stop)
+                    break;
+                iChild = rChild.iNextSibling;
+            }
+        }
+        return eResult;
+    }
+
     static BSFlattenedBoneTree *Find(NiAVObject *apRoot, int aDepth);
     static const BSFlattenedBoneTree *Find(const NiAVObject *apRoot, int aDepth);
     bool QDeferredAttaches() const { return m_uFlags.GetBit(DEFERRED_ATTACHES_MASK); }
-    void SetDeferredAttaches(bool abTF);
+    void SetDeferredAttaches(bool abTF) { m_uFlags.SetBit(abTF, DEFERRED_ATTACHES_MASK); }
 protected:
     BSFlattenedBoneTree(unsigned int auiNumChildren);
     void UpdateBoneArray();
@@ -178,7 +213,169 @@ protected:
     BSTHashMap<BSFixedString, int, BSTDefaultScatterTable> BoneMap;
 
 protected:
-    enum {
-        DEFERRED_ATTACHES_MASK = 0x4000000000000,
-    };
+    static const unsigned __int64 DEFERRED_ATTACHES_MASK = 0x4000000000000;
 };
+
+inline NiAVObject *BSFlattenedBoneRef::DemandBoneNode() const {
+    NiAVObject *pNode = spBaseObj;
+    if (iBone >= 0 && pNode) {
+        bool bDefer = false;
+        pNode = static_cast<BSFlattenedBoneTree *>(pNode)->GetOrCreateBoneNode(iBone, bDefer);
+    }
+    return pNode;
+}
+
+inline const BSFixedString &BSFlattenedBoneRef::GetName() const {
+    const BSFixedString &rEmpty = BSFixedString::QEmptyString();
+    if (spBaseObj) {
+        if (iBone >= 0)
+            return static_cast<const BSFlattenedBoneTree *>(QBaseObject())->GetBoneName(iBone);
+        return spBaseObj->GetName();
+    }
+    return rEmpty;
+}
+
+inline bool BSFlattenedBoneRef::GetParent(BSFlattenedBoneRef &arOutParent) const {
+    if (spBaseObj) {
+        if (iBone >= 0) {
+            arOutParent.SetBoneIndex(static_cast<const BSFlattenedBoneTree *>(QBaseObject())->GetBoneParent(iBone));
+            arOutParent.SetBaseObject(spBaseObj);
+            return true;
+        }
+        arOutParent.SetBoneIndex(-1);
+        arOutParent.SetBaseObject(spBaseObj->GetParent());
+        return arOutParent.QValid();
+    }
+    arOutParent.SetBoneIndex(-1);
+    arOutParent.SetBaseObject(nullptr);
+    return false;
+}
+
+inline void BSFlattenedBoneRef::SetRotate(const NiMatrix3 &arRotate) const {
+    if (spBaseObj) {
+        if (iBone >= 0)
+            static_cast<BSFlattenedBoneTree *>(QBaseObject())->SetBoneRotate(iBone, arRotate);
+        else
+            spBaseObj->SetRotate(arRotate);
+    }
+}
+
+inline const NiMatrix3 & BSFlattenedBoneRef::GetRotate() const {
+    if (spBaseObj) {
+        if (iBone >= 0)
+            return static_cast<const BSFlattenedBoneTree *>(QBaseObject())->GetBoneRotate(iBone);
+        return spBaseObj->GetRotate();
+    }
+    return NiMatrix3::IDENTITY;
+}
+
+inline const NiTransform & BSFlattenedBoneRef::GetLocalTransform() const {
+    if (spBaseObj) {
+        if (iBone >= 0)
+            return static_cast<const BSFlattenedBoneTree *>(QBaseObject())->GetBoneLocalTransform(iBone);
+        return spBaseObj->GetLocalTransform();
+    }
+    return NiTransform::IDENTITY;
+}
+
+inline const NiPoint3 & BSFlattenedBoneRef::GetWorldTranslate() const {
+    if (spBaseObj) {
+        if (iBone >= 0)
+            return static_cast<const BSFlattenedBoneTree *>(QBaseObject())->GetBoneWorldTranslate(iBone);
+        return spBaseObj->GetWorldTranslate();
+    }
+    return NiPoint3::ZERO;
+}
+
+inline const NiMatrix3 & BSFlattenedBoneRef::GetWorldRotate() const {
+    if (spBaseObj) {
+        if (iBone >= 0)
+            return static_cast<const BSFlattenedBoneTree *>(QBaseObject())->GetBoneWorldRotate(iBone);
+        return spBaseObj->GetWorldRotate();
+    }
+    return NiMatrix3::IDENTITY;
+}
+
+inline const NiTransform & BSFlattenedBoneRef::GetWorldTransform() const {
+    if (spBaseObj) {
+        if (iBone >= 0)
+            return static_cast<const BSFlattenedBoneTree *>(QBaseObject())->GetBoneWorldTransform(iBone);
+        return spBaseObj->GetWorldTransform();
+    }
+    return NiTransform::IDENTITY;
+}
+
+inline const BSFixedString &BSFlattenedBoneTree::GetBoneName(int aiBone) const {
+    return pBoneA[aiBone].Name;
+}
+
+inline int BSFlattenedBoneTree::GetBoneParent(int aiBone) const {
+    return pBoneA[aiBone].iParent;
+}
+
+// The bone whose world transform this is, or -1.
+inline int BSFlattenedBoneTree::RecoverBoneIndex(const NiTransform *apBoneWorldTransform) const {
+    size_t uiResult = ~0ull;
+    size_t uiAddress = reinterpret_cast<size_t>(apBoneWorldTransform);
+    size_t uiBones = reinterpret_cast<size_t>(pBoneA);
+    if (uiAddress >= uiBones && uiAddress < reinterpret_cast<size_t>(pBoneA + iBoneCount)) {
+        uiResult = (uiAddress - uiBones) / sizeof(FlattenedBone);
+        if (apBoneWorldTransform != &pBoneA[uiResult].World)
+            uiResult = ~0ull;
+    }
+    return static_cast<int>(uiResult);
+}
+
+inline void BSFlattenedBoneTree::SetBoneTranslate(int aiBone, float x, float y, float z) {
+    FlattenedBone &rBone = pBoneA[aiBone];
+    if (rBone.spGBNode)
+        rBone.spGBNode->SetTranslate(x, y, z);
+    else
+        rBone.Local.m_Translate = NiPoint3(x, y, z);
+}
+
+inline void BSFlattenedBoneTree::SetBoneRotate(int aiBone, const NiMatrix3 &kRot) {
+    FlattenedBone &rBone = pBoneA[aiBone];
+    if (rBone.spGBNode)
+        rBone.spGBNode->SetRotate(kRot);
+    else
+        rBone.Local.m_Rotate = kRot;
+}
+
+inline const NiMatrix3 & BSFlattenedBoneTree::GetBoneRotate(int aiBone) const {
+    const FlattenedBone &rBone = pBoneA[aiBone];
+    return rBone.spGBNode ? rBone.spGBNode->GetRotate() : rBone.Local.m_Rotate;
+}
+
+inline void BSFlattenedBoneTree::SetBoneScale(int aiBone, float fScale) {
+    FlattenedBone &rBone = pBoneA[aiBone];
+    if (rBone.spGBNode)
+        rBone.spGBNode->SetScale(fScale);
+    else
+        rBone.Local.m_fScale = fabs(fScale);
+}
+
+inline const NiTransform & BSFlattenedBoneTree::GetBoneLocalTransform(int aiBone) const {
+    const FlattenedBone &rBone = pBoneA[aiBone];
+    return rBone.spGBNode ? rBone.spGBNode->GetLocalTransform() : rBone.Local;
+}
+
+inline const NiPoint3 & BSFlattenedBoneTree::GetBoneWorldTranslate(int aiBone) const {
+    const FlattenedBone &rBone = pBoneA[aiBone];
+    return rBone.spGBNode ? rBone.spGBNode->GetWorldTranslate() : rBone.World.m_Translate;
+}
+
+inline const NiMatrix3 & BSFlattenedBoneTree::GetBoneWorldRotate(int aiBone) const {
+    const FlattenedBone &rBone = pBoneA[aiBone];
+    return rBone.spGBNode ? rBone.spGBNode->GetWorldRotate() : rBone.World.m_Rotate;
+}
+
+inline const NiTransform & BSFlattenedBoneTree::GetBoneWorldTransform(int aiBone) const {
+    const FlattenedBone &rBone = pBoneA[aiBone];
+    return rBone.spGBNode ? rBone.spGBNode->GetWorldTransform() : rBone.World;
+}
+
+inline void BSFlattenedBoneTree::AdjustBonesWorldTranslate(const NiPoint3 &arTrans) {
+    for (int i = 0; i < iBoneCount; ++i)
+        pBoneA[i].World.m_Translate += arTrans;
+}

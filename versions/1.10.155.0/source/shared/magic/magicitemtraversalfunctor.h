@@ -8,7 +8,7 @@ class MagicItemTraversalFunctor {
 public:
     virtual ~MagicItemTraversalFunctor() {}
     virtual BSContainer::ForEachResult operator()(EffectItem *) = 0;
-    MagicItemTraversalFunctor();
+    MagicItemTraversalFunctor() { memset(&result, 0, sizeof(result)); }
     int QIntResult() const { return result.i; }
     unsigned int QUIntResult() const { return result.i; }
     float QFloatResult() const { return result.f; }

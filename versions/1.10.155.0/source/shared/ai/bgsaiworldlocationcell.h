@@ -28,7 +28,7 @@ public:
     virtual float GetRadius() const { return 2.2e+09f; }
     virtual bool IsMobile() const { return false; }
     virtual bool GetPathingShouldOrientAtEnd() const { return false; }
-    virtual float GetPathingOrientAtEndTolerance() const;
+    virtual float GetPathingOrientAtEndTolerance() const { return FLT_MAX; }
     virtual bool GetWorldLocation(BGSWorldLocation & arWorldLocation) const;
     virtual bool IsSpherical() const;
     virtual bool GetPreferSoftPathing() const;

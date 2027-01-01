@@ -379,21 +379,25 @@ private:
 
 class TESFileCollection {
 public:
-    TESFileCollection();
-    ~TESFileCollection();
-    bool IsInCollection(TESFile *apFile) const;
-    void RemoveFile(TESFile *apFile);
-    void Clear();
-    unsigned int AddNormalFile(TESFile *apFile);
-    TESFile *GetNormalFile(unsigned int auiIndex) const;
-    unsigned int QNormalFileCount() const;
-    unsigned int AddSmallFile(TESFile *apFile);
-    TESFile *GetSmallFile(unsigned int auiIndex) const;
-    unsigned int QSmallFileCount() const;
+    TESFileCollection() {}
+    ~TESFileCollection() {}
+    bool IsInCollection(TESFile *apFile) const { return IsInArray(FileA, apFile) || IsInArray(SmallFileA, apFile); }
+    void RemoveFile(TESFile *apFile) {
+        if (!RemoveFirstEqual(FileA, apFile))
+            RemoveFirstEqual(SmallFileA, apFile);
+    }
+    void Clear() {
+        FileA.Clear();
+        SmallFileA.Clear();
+    }
+    unsigned int AddNormalFile(TESFile *apFile) { return FileA.Add(apFile); }
+    TESFile *GetNormalFile(unsigned int auiIndex) const { return FileA[auiIndex]; }
+    unsigned int QNormalFileCount() const { return FileA.QSize(); }
+    unsigned int AddSmallFile(TESFile *apFile) { return SmallFileA.Add(apFile); }
+    TESFile *GetSmallFile(unsigned int auiIndex) const { return SmallFileA[auiIndex]; }
+    unsigned int QSmallFileCount() const { return SmallFileA.QSize(); }
     TESFile *GetFileForID(unsigned int auiFormID) const;
-private:
 
-public:
     template <class Functor>
     BSContainer::ForEachResult ForEachNormalFile(const Functor &arFunc) const { return FileA.ForEach(arFunc); }
     template <class Functor>

@@ -22,7 +22,7 @@ struct RefAttachTechniqueInput : public BSAttachTechniques::AttachTechniqueInput
     bhkWorld *QHavokWorld() const { return pHavokWorld; }
     void SetCollisionGroup(unsigned int auiGroup) { uiCollisionGroup = auiGroup; }
     unsigned int QCollisionGroup() const { return uiCollisionGroup; }
-    void SetTechniqueSuffix(const BSFixedString & arSuffix);
+    void SetTechniqueSuffix(const BSFixedString &arSuffix) { TechniqueSuffix = arSuffix; }
     const BSFixedString &QTechniqueSuffix() const { return TechniqueSuffix; }
 protected:
     TESObjectREFR * pObject;  // 0x20

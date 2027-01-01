@@ -48,7 +48,7 @@ extern const BGSProcedureParamInfo kProcedureFollowToParamTypes[];
 
 class BGSProcedureFollowTo : public BGSProcedureTyped<BGSProcedureBase, kProcedureFollowToParamTypes> {
 public:
-    BGSProcedureFollowTo();
+    BGSProcedureFollowTo() : bProtectLeader(false) {}
     virtual ~BGSProcedureFollowTo() {}
     virtual unsigned int GetNumParamsExpected() const;
     virtual IProcedureTreeExecState * CreateExecState() const;

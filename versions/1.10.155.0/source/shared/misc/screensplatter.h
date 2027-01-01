@@ -1,5 +1,6 @@
 #pragma once
 #include "gamebryo/corelibs/nimain/niextradata.h"
+#include "gamebryo/corelibs/nimain/ninode.h"
 
 class BSFixedString;
 class NiCamera;

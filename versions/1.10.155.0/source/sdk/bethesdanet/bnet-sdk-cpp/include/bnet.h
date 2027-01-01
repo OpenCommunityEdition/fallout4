@@ -15,12 +15,19 @@ public:
         ErrorAlreadyInitialized,
         ErrorNoServersActivated,
     };
-    static BNet::ErrorCode Initialize(const Product &, Language, const ServerInfo &, const Callback<BNetError, HttpResponseInfo> &, const Callback<BNetErrorResult, EmptyStatus> &, const BNetOption &, const BNetServerOption &);
+    static BNet::ErrorCode Initialize(const Product &, Language, const ServerInfo &, const Callback<BNetError, HttpResponseInfo> &,
+        const Callback<BNetErrorResult, EmptyStatus> &, const BNetOption &, const BNetServerOption &);
     static BNet::ErrorCode Initialize(const Product &, Language, const char *, unsigned short);
-    static BNet::ErrorCode Initialize(const Product &, Language, const ServerInfo &, const Allocator &, const Callback<BNetError, HttpResponseInfo> &, const Callback<BNetErrorResult, EmptyStatus> *, void (*)(LoggerSeverity, LoggerChannel, const char *), bool (*)(const char *, const char *, const char *, int), unsigned int, bool);
-    static BNet::ErrorCode Initialize(const Product &, Language, const ServerInfo &, const Allocator &, const Callback<BNetError, HttpResponseInfo> &, const Callback<BNetErrorResult, EmptyStatus> &, void (*)(LoggerSeverity, LoggerChannel, const char *), bool (*)(const char *, const char *, const char *, int), unsigned int, bool);
-    static BNet::ErrorCode Initialize(const Product &, Language, const ServerInfo &, const Callback<BNetError, HttpResponseInfo> &, const Callback<BNetErrorResult, EmptyStatus> *, const BNetOption &);
-    static BNet::ErrorCode Initialize(const Product &, Language, const ServerInfo &, const Callback<BNetError, HttpResponseInfo> &, const Callback<BNetErrorResult, EmptyStatus> &, const BNetOption &);
+    static BNet::ErrorCode Initialize(const Product &, Language, const ServerInfo &, const Allocator &,
+        const Callback<BNetError, HttpResponseInfo> &, const Callback<BNetErrorResult, EmptyStatus> *, void (*)(LoggerSeverity,
+        LoggerChannel, const char *), bool (*)(const char *, const char *, const char *, int), unsigned int, bool);
+    static BNet::ErrorCode Initialize(const Product &, Language, const ServerInfo &, const Allocator &,
+        const Callback<BNetError, HttpResponseInfo> &, const Callback<BNetErrorResult, EmptyStatus> &, void (*)(LoggerSeverity,
+        LoggerChannel, const char *), bool (*)(const char *, const char *, const char *, int), unsigned int, bool);
+    static BNet::ErrorCode Initialize(const Product &, Language, const ServerInfo &, const Callback<BNetError, HttpResponseInfo> &,
+        const Callback<BNetErrorResult, EmptyStatus> *, const BNetOption &);
+    static BNet::ErrorCode Initialize(const Product &, Language, const ServerInfo &, const Callback<BNetError, HttpResponseInfo> &,
+        const Callback<BNetErrorResult, EmptyStatus> &, const BNetOption &);
     static bool IsInitialized();
     static void SetConfiguration(const char *, const char *);
     static void SetConfiguration(const char *, bool);
@@ -39,7 +46,8 @@ private:
     static void Log(const char *);
     static void InitializeCryptLibrary();
     static void TerminateCryptLibrary();
-    static BNet::ErrorCode DoInitialize(const Product &, Language, const ServerInfo &, const Callback<BNetError, HttpResponseInfo> &, const Callback<BNetErrorResult, EmptyStatus> *, const BNetOption &, const BNetServerOption &);
+    static BNet::ErrorCode DoInitialize(const Product &, Language, const ServerInfo &, const Callback<BNetError, HttpResponseInfo> &,
+        const Callback<BNetErrorResult, EmptyStatus> *, const BNetOption &, const BNetServerOption &);
 protected:
     static bool s_initialized;
 };

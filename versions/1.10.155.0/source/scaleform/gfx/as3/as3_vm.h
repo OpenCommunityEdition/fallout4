@@ -532,8 +532,8 @@ public:
     class Error {
     public:
         Error(Scaleform::GFx::AS3::VM::ErrorID, Scaleform::GFx::AS3::VM &);
-        const Scaleform::GFx::ASString & GetMessageA() const;
-        Scaleform::GFx::AS3::VM::ErrorID GetErrorID() const;
+        const Scaleform::GFx::ASString & GetMessageA() const { return Message; }
+        Scaleform::GFx::AS3::VM::ErrorID GetErrorID() const { return ID; }
     private:
         Scaleform::GFx::AS3::VM::ErrorID ID;  // 0x0
         Scaleform::GFx::ASString Message;  // 0x8
@@ -542,7 +542,7 @@ public:
     public:
         GCGuard(Scaleform::GFx::AS3::ASRefCountCollector &);
         ~GCGuard();
-        Scaleform::GFx::AS3::ASRefCountCollector & GetGC() const;
+        Scaleform::GFx::AS3::ASRefCountCollector & GetGC() const { return GC; }
         void ForceCollect();
     private:
         Scaleform::GFx::AS3::VM::GCGuard & operator=(const Scaleform::GFx::AS3::VM::GCGuard &);

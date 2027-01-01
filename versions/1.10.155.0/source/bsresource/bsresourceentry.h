@@ -13,8 +13,12 @@
 
 namespace BSResource {
 
+template <class Traits> class REntryCache;
+
 // What all entries of the databases have. Ctrl has the state of the resource and the number of references.
 struct EntryBase {
+    template <class Traits> friend class REntryCache;
+
 public:
     EntryBase();
     EntryBase(const ID &arID);

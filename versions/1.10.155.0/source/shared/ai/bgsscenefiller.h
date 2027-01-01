@@ -19,7 +19,7 @@ public:
         bool operator()(const BGSSceneFillerData & arData, BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ahHandle) const;
     };
     BGSSceneFillerData(BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> >, float, bool);
-    BGSSceneFillerData();
+    BGSSceneFillerData() : hActor(BSUntypedPointerHandle<21, 5>::hNull), LastOnScreenTime(0.0f), bSuspended(false) {}
     void SaveGame(BGSSaveGameBuffer * apSaveGameBuffer) const;
     void LoadGame(BGSLoadGameBuffer * apLoadGameBuffer);
 private:

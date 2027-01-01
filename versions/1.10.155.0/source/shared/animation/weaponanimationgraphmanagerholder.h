@@ -23,7 +23,7 @@ public:
     bool CreateWeaponManager(const char * apProjectPath, IAnimationGraphManagerHolder & arParentHolder, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahOwner);
     bool TargetWeaponManager(NiAVObject & ar3DToAnimate);
     void UpdateWeaponManager(const BSAnimationUpdateData & arUpdateData);
-    void DetachWeaponManager(IAnimationGraphManagerHolder & arParentHolder);
+    void DetachWeaponManager(IAnimationGraphManagerHolder &arParentHolder) { DetachWeaponManagerImpl(arParentHolder); }
     virtual BSEventNotifyControl ProcessEvent(const BSAnimationGraphEvent &, BSTEventSource<BSAnimationGraphEvent> *);
 private:
     virtual bool GetAnimationGraphManagerImpl(BSTSmartPointer<BSAnimationGraphManager, BSTSmartPointerIntrusiveRefCount> & arspAnimGraphMgr) const;

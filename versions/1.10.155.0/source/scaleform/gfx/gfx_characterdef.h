@@ -53,9 +53,13 @@ public:
     struct Frame {
         Frame(const Scaleform::GFx::TimelineDef::Frame &);
         Frame();
-        Scaleform::GFx::TimelineDef::Frame & operator=(const Scaleform::GFx::TimelineDef::Frame &);
+        Scaleform::GFx::TimelineDef::Frame & operator=(const Scaleform::GFx::TimelineDef::Frame & frame) {
+            pTagPtrList = frame.pTagPtrList;
+            TagCount = frame.TagCount;
+            return *this;
+        }
         void DestroyTags();
-        unsigned int GetTagCount() const;
+        unsigned int GetTagCount() const { return TagCount; }
         Scaleform::GFx::ExecuteTag * GetTag(unsigned int) const;
         Scaleform::GFx::ExecuteTag ** pTagPtrList;  // 0x0
         unsigned int TagCount;  // 0x8

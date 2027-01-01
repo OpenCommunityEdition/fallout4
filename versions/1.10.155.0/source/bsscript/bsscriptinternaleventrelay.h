@@ -43,9 +43,8 @@ public:
     class SaveRelayFunctor {
         SaveRelayFunctor(const SaveRelayFunctor &);
     public:
-        SaveRelayFunctor(BSStorage &arkStorage, const IVMSaveLoadInterface &akSaveLoadInterface) {
-                        : rkStorage(arkStorage), kSaveLoadInterface(akSaveLoadInterface), bSuccess(true) {}
-        }
+        SaveRelayFunctor(BSStorage &arkStorage, const IVMSaveLoadInterface &akSaveLoadInterface)
+            : rkStorage(arkStorage), kSaveLoadInterface(akSaveLoadInterface), bSuccess(true) {}
         bool QSuccess() const { return bSuccess; }
         BSContainer::ForEachResult operator()(const BSFixedString &asEventName, const BSTSmartPointer<TargetList, BSTSmartPointerIntrusiveRefCount> &apTargetList);
     private:

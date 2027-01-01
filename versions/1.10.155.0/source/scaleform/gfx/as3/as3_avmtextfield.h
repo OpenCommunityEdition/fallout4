@@ -67,6 +67,10 @@ public:
     void ProceedImageSubstitution(Scaleform::GFx::AS3::VM &, int, const Scaleform::GFx::AS3::Value &);
 };
 
+inline AvmTextField *ToAvmTextField(InteractiveObject *obj) {
+    return static_cast<AvmTextField *>(static_cast<AvmInteractiveObj *>(obj->GetAvmObjImpl()->ToAvmInteractiveObjBase()));
+}
+
 }  // namespace AS3
 
 }  // namespace GFx

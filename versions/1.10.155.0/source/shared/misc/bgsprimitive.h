@@ -1,4 +1,5 @@
 #pragma once
+#include "gamebryo/corelibs/nimain/nicolor.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 
@@ -43,10 +44,10 @@ public:
     void ClearGeometryData();
     bool Compare(BGSPrimitive * apCopy) const;
     BSFadeNode *GetNode() const { return spNode; }
-    NiPoint3 GetRadii() const;
+    NiPoint3 GetRadii() const { return Radii; }
     const NiPoint3 &QRadii() const { return Radii; }
     BGSPrimitive::PRIMITIVE_TYPE GetType() const { return eType; }
-    NiColorA GetColor() const;
+    NiColorA GetColor() const { return Color; }
 protected:
     BGSPrimitive();
     static NiColorA Color;
@@ -85,7 +86,7 @@ class BGSPrimitiveSphere : public BGSPrimitive {
 public:
     BGSPrimitiveSphere();
     virtual void SetColor(const NiColorA & aColor);
-    virtual void SetRadii(const NiPoint3 & aRadii);
+    virtual void SetRadii(const NiPoint3 &aRadii) { Radii.x = Radii.y = Radii.z = fabs(aRadii.x); }
     void SetRadius(float fRadius);
     float GetRadius() const;
     virtual bool IsInside(const NiPoint3 & aPoint) const;

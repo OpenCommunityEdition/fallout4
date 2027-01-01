@@ -61,9 +61,11 @@ class BGSPackageDataNameMap : public BSIntrusiveRefCounted {
 public:
     struct NameMapData {
         struct FindUIDFunctor {
-            bool operator()(const BGSPackageDataNameMap::NameMapData & arNameMapData, unsigned char acUID) const;
+            bool operator()(const BGSPackageDataNameMap::NameMapData &arNameMapData, unsigned char acUID) const {
+                return arNameMapData.ucUID == acUID;
+            }
         };
-        NameMapData();
+        NameMapData() : ucUID(-1), bPublic(true) {}
         BSFixedString strName;  // 0x0
         unsigned char ucUID;  // 0x8
         bool bPublic;  // 0x9

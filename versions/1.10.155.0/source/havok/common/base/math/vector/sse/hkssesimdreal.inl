@@ -267,137 +267,167 @@ inline void hkSimdFloat32::setFlipSign(const hkSimdFloat32 &a, const hkVector4fC
 
 namespace hkSimdReal_AdvancedInterface {
 
-// 1 / b with the accuracy that A asks for.
-template <hkMathAccuracyMode A>
-__forceinline __m128 quadReciprocalAcc(const __m128 &b);
-
-template <>
-__forceinline __m128 quadReciprocalAcc<HK_ACC_FULL>(const __m128 &b) {
-    return _mm_div_ps(g_vectorfConstants[HK_QUADREAL_1], b);
-}
-
-template <>
-__forceinline __m128 quadReciprocalAcc<HK_ACC_23_BIT>(const __m128 &b) {
-    return hkMath::quadReciprocal(b);
-}
-
-template <>
-__forceinline __m128 quadReciprocalAcc<HK_ACC_12_BIT>(const __m128 &b) {
-    return _mm_rcp_ps(b);
-}
-
-template <hkMathAccuracyMode A>
-__forceinline __m128 quadSqrtInverseAcc(const __m128 &a);
-
-template <>
-__forceinline __m128 quadSqrtInverseAcc<HK_ACC_FULL>(const __m128 &a) {
-    return _mm_div_ps(g_vectorfConstants[HK_QUADREAL_1], _mm_sqrt_ps(a));
-}
-
-template <>
-__forceinline __m128 quadSqrtInverseAcc<HK_ACC_23_BIT>(const __m128 &a) {
-    return hkMath::quadReciprocalSquareRoot(a);
-}
-
-template <>
-__forceinline __m128 quadSqrtInverseAcc<HK_ACC_12_BIT>(const __m128 &a) {
-    return _mm_rsqrt_ps(a);
-}
-
-template <hkMathAccuracyMode A>
-__forceinline __m128 quadSqrtAcc(const __m128 &a) {
-    return _mm_mul_ps(a, quadSqrtInverseAcc<A>(a));
-}
-
-template <>
-__forceinline __m128 quadSqrtAcc<HK_ACC_FULL>(const __m128 &a) {
-    return _mm_sqrt_ps(a);
-}
-
-template <hkMathAccuracyMode A>
-__forceinline __m128 quadDivAcc(const __m128 &a, const __m128 &b) {
-    return _mm_mul_ps(a, quadReciprocalAcc<A>(b));
-}
-
-template <>
-__forceinline __m128 quadDivAcc<HK_ACC_FULL>(const __m128 &a, const __m128 &b) {
-    return _mm_div_ps(a, b);
-}
-
-// a / b, and what takes the place of a division by 0. The large numbers have the sign of a.
 template <hkMathAccuracyMode A, hkMathDivByZeroMode D>
-__forceinline __m128 quadDivFixed(const __m128 &a, const __m128 &b) {
-    static_assert(D != HK_DIV_SET_ZERO_AND_ONE, "This mode is not written.");
-    if (D == HK_DIV_IGNORE) {
-        return quadDivAcc<A>(a, b);
-    }
-    const __m128 isZero = _mm_cmpeq_ps(b, _mm_setzero_ps());
-    const __m128 val = quadDivAcc<A>(a, b);
-    if (D == HK_DIV_SET_ZERO) {
-        return _mm_andnot_ps(isZero, val);
-    }
-    const __m128 sign = _mm_castsi128_ps(_mm_slli_epi32(_mm_srli_epi32(_mm_castps_si128(a), 31), 31));
-    const __m128 huge = _mm_xor_ps(_mm_set_ps1(D == HK_DIV_SET_HIGH ? 1.8446725e+19f : 3.40282e+38f), sign);
-    return _mm_or_ps(_mm_and_ps(huge, isZero), _mm_andnot_ps(isZero, val));
-}
+struct unrollf_setReciprocal;
 
-template <hkMathAccuracyMode A, hkMathDivByZeroMode D>
-__forceinline __m128 quadReciprocalFixed(const __m128 &b) {
-    static_assert(D != HK_DIV_SET_ZERO_AND_ONE, "This mode is not written.");
-    if (D == HK_DIV_IGNORE) {
-        return quadReciprocalAcc<A>(b);
-    }
-    const __m128 isZero = _mm_cmpeq_ps(b, _mm_setzero_ps());
-    const __m128 val = quadReciprocalAcc<A>(b);
-    if (D == HK_DIV_SET_ZERO) {
-        return _mm_andnot_ps(isZero, val);
-    }
-    const __m128 sign = _mm_castsi128_ps(_mm_slli_epi32(_mm_srli_epi32(_mm_castps_si128(b), 31), 31));
-    const __m128 huge = _mm_xor_ps(_mm_set_ps1(D == HK_DIV_SET_HIGH ? 1.8446725e+19f : 3.40282e+38f), sign);
-    return _mm_or_ps(_mm_and_ps(huge, isZero), _mm_andnot_ps(isZero, val));
-}
-
-// The root of what is not positive is 0 if it has to be something.
-template <hkMathAccuracyMode A, hkMathNegSqrtMode S>
-__forceinline __m128 quadSqrtFixed(const __m128 &a) {
-    if (S == HK_SQRT_IGNORE) {
-        return quadSqrtAcc<A>(a);
-    }
-    const __m128 val = quadSqrtAcc<A>(a);
-    return _mm_andnot_ps(_mm_cmple_ps(a, _mm_setzero_ps()), val);
-}
-
-template <hkMathAccuracyMode A, hkMathNegSqrtMode S>
-__forceinline __m128 quadSqrtInverseFixed(const __m128 &a) {
-    if (S == HK_SQRT_IGNORE) {
-        return quadSqrtInverseAcc<A>(a);
-    }
-    const __m128 val = quadSqrtInverseAcc<A>(a);
-    return _mm_andnot_ps(_mm_cmple_ps(a, _mm_setzero_ps()), val);
-}
-
-template <hkMathAccuracyMode A, hkMathDivByZeroMode D>
-struct unrollf_setReciprocal {
+template <hkMathAccuracyMode A>
+struct unrollf_setReciprocal<A, HK_DIV_IGNORE> {
     static __forceinline void apply(__m128 &self, const hkSimdFloat32 &a) {
-        self = quadReciprocalFixed<A, D>(a.m_real);
+        switch (A) {
+        case HK_ACC_FULL:
+            self = _mm_div_ps(g_vectorfConstants[HK_QUADREAL_1], a.m_real);
+            break;
+        case HK_ACC_23_BIT:
+            self = hkMath::quadReciprocal(a.m_real);
+            break;
+        default:
+            self = _mm_rcp_ps(a.m_real);
+            break;
+        }
+    }
+};
+
+template <hkMathAccuracyMode A>
+struct unrollf_setReciprocal<A, HK_DIV_SET_ZERO> {
+    static __forceinline void apply(__m128 &self, const hkSimdFloat32 &a) {
+        const __m128 equalsZero = _mm_cmpeq_ps(a.m_real, _mm_setzero_ps());
+        unrollf_setReciprocal<A, HK_DIV_IGNORE>::apply(self, a);
+        self = _mm_andnot_ps(equalsZero, self);
+    }
+};
+
+template <hkMathAccuracyMode A>
+struct unrollf_setReciprocal<A, HK_DIV_SET_HIGH> {
+    static __forceinline void apply(__m128 &self, const hkSimdFloat32 &a) {
+        const __m128 equalsZero = _mm_cmpeq_ps(a.m_real, _mm_setzero_ps());
+        const __m128 sign = _mm_castsi128_ps(_mm_slli_epi32(_mm_srli_epi32(_mm_castps_si128(a.m_real), 31), 31));
+        const __m128 huge = _mm_xor_ps(_mm_set_ps1(1.8446725e+19f), sign);
+        unrollf_setReciprocal<A, HK_DIV_IGNORE>::apply(self, a);
+        self = _mm_or_ps(_mm_and_ps(huge, equalsZero), _mm_andnot_ps(equalsZero, self));
+    }
+};
+
+template <hkMathAccuracyMode A>
+struct unrollf_setReciprocal<A, HK_DIV_SET_MAX> {
+    static __forceinline void apply(__m128 &self, const hkSimdFloat32 &a) {
+        const __m128 equalsZero = _mm_cmpeq_ps(a.m_real, _mm_setzero_ps());
+        const __m128 sign = _mm_castsi128_ps(_mm_slli_epi32(_mm_srli_epi32(_mm_castps_si128(a.m_real), 31), 31));
+        const __m128 huge = _mm_xor_ps(_mm_set_ps1(3.40282e+38f), sign);
+        unrollf_setReciprocal<A, HK_DIV_IGNORE>::apply(self, a);
+        self = _mm_or_ps(_mm_and_ps(huge, equalsZero), _mm_andnot_ps(equalsZero, self));
+    }
+};
+
+// What is nearly 1 becomes 1.
+template <hkMathAccuracyMode A>
+struct unrollf_setReciprocal<A, HK_DIV_SET_ZERO_AND_ONE> {
+    static __forceinline void apply(__m128 &self, const hkSimdFloat32 &a) {
+        unrollf_setReciprocal<A, HK_DIV_SET_ZERO>::apply(self, a);
+        const __m128 one = g_vectorfConstants[HK_QUADREAL_1];
+        const __m128 isOne = _mm_cmple_ps(hkMath::quadFabs(_mm_sub_ps(self, one)), g_vectorfConstants[HK_QUADREAL_EPS]);
+        self = _mm_or_ps(_mm_andnot_ps(isOne, self), _mm_and_ps(isOne, one));
     }
 };
 
 template <hkMathAccuracyMode A, hkMathDivByZeroMode D>
-struct unrollf_setDiv {
+struct unrollf_setDiv;
+
+template <hkMathAccuracyMode A>
+struct unrollf_setDiv<A, HK_DIV_IGNORE> {
     static __forceinline void apply(__m128 &self, const hkSimdFloat32 &a, const hkSimdFloat32 &b) {
-        self = quadDivFixed<A, D>(a.m_real, b.m_real);
+        switch (A) {
+        case HK_ACC_FULL:
+            self = _mm_div_ps(a.m_real, b.m_real);
+            break;
+        case HK_ACC_23_BIT:
+            self = _mm_mul_ps(a.m_real, hkMath::quadReciprocal(b.m_real));
+            break;
+        default:
+            self = _mm_mul_ps(a.m_real, _mm_rcp_ps(b.m_real));
+            break;
+        }
+    }
+};
+
+template <hkMathAccuracyMode A>
+struct unrollf_setDiv<A, HK_DIV_SET_ZERO> {
+    static __forceinline void apply(__m128 &self, const hkSimdFloat32 &a, const hkSimdFloat32 &b) {
+        const __m128 equalsZero = _mm_cmpeq_ps(b.m_real, _mm_setzero_ps());
+        unrollf_setDiv<A, HK_DIV_IGNORE>::apply(self, a, b);
+        self = _mm_andnot_ps(equalsZero, self);
+    }
+};
+
+template <hkMathAccuracyMode A>
+struct unrollf_setDiv<A, HK_DIV_SET_HIGH> {
+    static __forceinline void apply(__m128 &self, const hkSimdFloat32 &a, const hkSimdFloat32 &b) {
+        const __m128 equalsZero = _mm_cmpeq_ps(b.m_real, _mm_setzero_ps());
+        const __m128 sign = _mm_castsi128_ps(_mm_slli_epi32(_mm_srli_epi32(_mm_castps_si128(a.m_real), 31), 31));
+        const __m128 huge = _mm_xor_ps(_mm_set_ps1(1.8446725e+19f), sign);
+        unrollf_setDiv<A, HK_DIV_IGNORE>::apply(self, a, b);
+        self = _mm_or_ps(_mm_and_ps(huge, equalsZero), _mm_andnot_ps(equalsZero, self));
+    }
+};
+
+template <hkMathAccuracyMode A>
+struct unrollf_setDiv<A, HK_DIV_SET_MAX> {
+    static __forceinline void apply(__m128 &self, const hkSimdFloat32 &a, const hkSimdFloat32 &b) {
+        const __m128 equalsZero = _mm_cmpeq_ps(b.m_real, _mm_setzero_ps());
+        const __m128 sign = _mm_castsi128_ps(_mm_slli_epi32(_mm_srli_epi32(_mm_castps_si128(a.m_real), 31), 31));
+        const __m128 huge = _mm_xor_ps(_mm_set_ps1(3.40282e+38f), sign);
+        unrollf_setDiv<A, HK_DIV_IGNORE>::apply(self, a, b);
+        self = _mm_or_ps(_mm_and_ps(huge, equalsZero), _mm_andnot_ps(equalsZero, self));
     }
 };
 
 template <hkMathAccuracyMode A, hkMathNegSqrtMode S>
-struct unrollf_sqrt {
-    static __forceinline __m128 apply(const hkSimdFloat32 &self) { return quadSqrtFixed<A, S>(self.m_real); }
+struct unrollf_sqrt;
+
+template <hkMathAccuracyMode A>
+struct unrollf_sqrt<A, HK_SQRT_IGNORE> {
+    static __forceinline __m128 apply(const hkSimdFloat32 &self) {
+        switch (A) {
+        case HK_ACC_FULL:
+            return _mm_sqrt_ps(self.m_real);
+        case HK_ACC_23_BIT:
+            return _mm_mul_ps(self.m_real, hkMath::quadReciprocalSquareRoot(self.m_real));
+        default:
+            return _mm_mul_ps(self.m_real, _mm_rsqrt_ps(self.m_real));
+        }
+    }
+};
+
+template <hkMathAccuracyMode A>
+struct unrollf_sqrt<A, HK_SQRT_SET_ZERO> {
+    static __forceinline __m128 apply(const hkSimdFloat32 &self) {
+        const __m128 equalsZero = _mm_cmple_ps(self.m_real, _mm_setzero_ps());
+        return _mm_andnot_ps(equalsZero, unrollf_sqrt<A, HK_SQRT_IGNORE>::apply(self));
+    }
 };
 
 template <hkMathAccuracyMode A, hkMathNegSqrtMode S>
-struct unrollf_sqrtInverse {
-    static __forceinline __m128 apply(const hkSimdFloat32 &self) { return quadSqrtInverseFixed<A, S>(self.m_real); }
+struct unrollf_sqrtInverse;
+
+template <hkMathAccuracyMode A>
+struct unrollf_sqrtInverse<A, HK_SQRT_IGNORE> {
+    static __forceinline __m128 apply(const hkSimdFloat32 &self) {
+        switch (A) {
+        case HK_ACC_FULL:
+            return _mm_div_ps(g_vectorfConstants[HK_QUADREAL_1], _mm_sqrt_ps(self.m_real));
+        case HK_ACC_23_BIT:
+            return hkMath::quadReciprocalSquareRoot(self.m_real);
+        default:
+            return _mm_rsqrt_ps(self.m_real);
+        }
+    }
+};
+
+template <hkMathAccuracyMode A>
+struct unrollf_sqrtInverse<A, HK_SQRT_SET_ZERO> {
+    static __forceinline __m128 apply(const hkSimdFloat32 &self) {
+        const __m128 equalsZero = _mm_cmple_ps(self.m_real, _mm_setzero_ps());
+        return _mm_andnot_ps(equalsZero, unrollf_sqrtInverse<A, HK_SQRT_IGNORE>::apply(self));
+    }
 };
 
 // One number is read and written the same way whatever its alignment.

@@ -488,13 +488,14 @@ template <class Traits>
 ErrorCode EntryDBBase<Traits>::QueueToStreamer(const char *apNameText, EntryType *apEntry, unsigned int aPriority,
                                                const UserArgsType &arUserArgs) {
     CArgsType cargs(apNameText, arUserArgs);
-    ErrorCode eresult = EC_BUSY;
     unsigned int popPriority = aPriority ? aPriority - 1 : 0;
-    bool bdone = false;
+    ErrorCode eresult = EC_BUSY;
+    bool bdone = EStreamer.Request(apEntry, aPriority, cargs);
     while (!bdone) {
-        bdone = EStreamer.Request(apEntry, aPriority, cargs);
         // The queue is full: this thread loads what is more urgent, or else this entry itself.
-        if (!bdone && !PopIfSameOrBetter(popPriority, true)) {
+        if (PopIfSameOrBetter(popPriority, true)) {
+            bdone = EStreamer.Request(apEntry, aPriority, cargs);
+        } else {
             LoadEntryFromQueue(apEntry, cargs, false);
             eresult = (apEntry->QCtrl() & RS_MASK) == RS_AVAILABLE ? EC_NONE : EC_NOT_EXIST;
             bdone = true;
@@ -516,8 +517,8 @@ void EntryDBBase<Traits>::ReleaseEntry(EntryType *apEntry, unsigned int auiStep)
 
 template <class Traits>
 bool EntryDBBase<Traits>::LoadEntryFromQueue(EntryType *apEntry, const CArgsType &arArgs, bool abSkipIfBusy) {
-    const char *pnameText = arArgs.NameText;
     BSTSmartPointer<Stream> pcurr;
+    const char *pnameText = arArgs.NameText;
     bool bresult = false;
     LoadFromQueueAction eaction = LoadEntryFromQueueAction(pnameText, apEntry, pcurr, abSkipIfBusy);
     if (eaction == LFQA_RELEASE) {
@@ -645,8 +646,11 @@ bool EntryDBBase<Traits>::PopIfSameOrBetter(unsigned int aPriority, bool abSkipI
     CArgsType cargs;
     EntryType *pentry = EStreamer.PopRequestIfSameOrBetter(aPriority, cargs);
     bool bresult = pentry != 0;
-    while (pentry && !LoadEntryFromQueue(pentry, cargs, abSkipIfBusy))
-        pentry = EStreamer.PopRequestIfSameOrBetter(aPriority, cargs);
+    if (bresult && !LoadEntryFromQueue(pentry, cargs, abSkipIfBusy)) {
+        do {
+            pentry = EStreamer.PopRequestIfSameOrBetter(aPriority, cargs);
+        } while (pentry && !LoadEntryFromQueue(pentry, cargs, abSkipIfBusy));
+    }
     return bresult;
 }
 

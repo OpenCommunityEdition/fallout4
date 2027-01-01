@@ -20,7 +20,7 @@ public:
     virtual BGSStoryManagerTreeVisitor::VisitControl VisitQuestNode(BGSStoryManagerQuestNode &, bool) = 0;
     virtual BGSStoryManagerTreeVisitor::VisitControl VisitQuest(TESQuest &) = 0;
     virtual void Revert() = 0;
-    BGSStoryManagerTreeVisitor();
+    BGSStoryManagerTreeVisitor() : pTimer(0), iCurrentCursorDepth(-1), pLastQuestParent(0), iQueryID(0) {}
     PeriodicUpdateTimer * pTimer;  // 0x8
     int iCurrentCursorDepth;  // 0x10
     BGSStoryManagerQuestNode * pLastQuestParent;  // 0x18

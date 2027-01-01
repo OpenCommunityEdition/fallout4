@@ -1,6 +1,8 @@
 #pragma once
 #include "shared/regions/tesregiondatadef.h"
 #include "shared/regions/tesregionobjectbase.h"
+#include "shared/tesforms/objects/tesobject.h"
+#include "shared/tesforms/world/teslandtexture.h"
 
 class NiPoint3;
 class TESForm;
@@ -134,10 +136,10 @@ public:
     void SetSlopeMatch(bool);
     bool GetHasColoredVerts() const;
     void SetHasColoredVerts(bool);
-    unsigned char GetColorFalloff() const;
-    void SetColorFalloff(unsigned int aiIn);
+    unsigned char GetColorFalloff() const { return Data.dVertexColor >> 24; }
+    void SetColorFalloff(unsigned int aiIn) { Data.dVertexColor = (Data.dVertexColor | 0xff000000) & ((aiIn << 24) | 0xffffff); }
     unsigned int GetVertColor() const { return Data.dVertexColor & 0xFFFFFF; }
-    void SetVertColor(unsigned int adIN);
+    void SetVertColor(unsigned int adIN) { Data.dVertexColor = (Data.dVertexColor | 0xffffff) & (adIN | 0xff000000); }
     float GetDimension(bool abX, bool abY) const;
     void ConstrainData();
     bool Find(TESRegionObject * apObject, bool abSearchInChildren);

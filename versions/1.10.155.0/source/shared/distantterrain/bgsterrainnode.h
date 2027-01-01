@@ -94,7 +94,7 @@ public:
     bool QIsFading() const { return (uiNodeState & 0x38000) != 0; }
     void SetNeedsUpdate(const bool abUpdate);
     void SetNeedsTreeVisUpdate(const bool abUpdate);
-    bool QUseInvertedFadePattern() const;
+    bool QUseInvertedFadePattern() const { return !((uiNodeState & 0x8000) ? true : false); }
     BGSTerrainNode *QParent() { return pParent; }
     bool QHasChildren() { return pChildren != 0; }
     BGSTerrainNode *QChild(const unsigned int auiChild) { return pChildren ? &pChildren[auiChild] : 0; }
@@ -156,7 +156,7 @@ private:
     bool ShouldLoadTrees(const NiPoint3 & aViewPosition);
     float GetRangeSq(const NiPoint3 & aViewPosition);
     bool GetInRangeSq(const NiPoint3 & aViewPosition, float afRangeSq);
-    bool QHasGeometry();
+    bool QHasGeometry() { return (uiNodeState & 0x7f800000) <= 0x4000000; }
     NiPoint2 GetOffsetFromParent();
     bool CheckNodeVisible(TESObjectCELL * apCurrentCell, const bool abStrict);
     bool CheckBoxOnPositiveSideOfLine(const NiPoint2 & aLine0, const NiPoint2 & aLine1, const NiPoint2 * aCorners);

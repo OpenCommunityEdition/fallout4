@@ -1,11 +1,15 @@
 #pragma once
+#include <limits.h>
 #include "bsaudio/bssoundhandle.h"
 #include "bscore/bsautolock.h"
+#include "bscore/bscrc32.h"
 #include "bscore/bsreadwritelock.h"
 #include "bscore/bssimplelist.h"
 #include "bscore/bsspinlock.h"
+#include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
 #include "bscore/bsttuple.h"
+#include "bsmain/bsmodeldb.h"
 #include "bsmain/bspointerhandle.h"
 #include "bsmain/iomanagerdef.h"
 #include "bsresource/bsresourceentrydb.h"
@@ -24,6 +28,7 @@
 #include "shared/misc/bipedanimdef.h"
 #include "shared/misc/enums.h"
 #include "shared/misc/handlemanager.h"
+#include "shared/misc/lipsynchanimdb.h"
 #include "shared/sharedenums.h"
 #include "shared/tesforms/character/bgsbodypartdefs.h"
 #include "shared/tesforms/character/bgsequipindex.h"
@@ -147,9 +152,7 @@ template <class T> class NiPointer;
 template <class T> struct BSTSmartPointerIntrusiveRefCount;
 template <int T, int U> class BSUntypedPointerHandle;
 namespace AnimationSpeedInformationTypes { struct AnimationStateAdjustment; }
-namespace BSModelDB { struct DBTraits; }
 namespace BSResource { template <class T, class U> class Entry; template <class T, class U> class RHandleType; template <class T> class EntryDB; }
-namespace LipSynchAnimDB { struct DBTraits; }
 namespace Movement { struct MaxSpeeds; struct TypeData; }
 namespace MovementLargeDelta { struct IdleSelectionData; }
 
@@ -159,7 +162,7 @@ enum WEAPON_CULL_TYPE {
     WEAPON_CULL_WEAPON_SWITCH,
 };
 
-enum ArchetypePendingChangeType : unsigned char {
+enum class ArchetypePendingChangeType : unsigned char {
     None,
     Flavor,
     Archetype,
@@ -182,7 +185,7 @@ public:
 
 class EquippedItem {
 public:
-    EquippedItem() : Item(0, 0), pEquipSlot(0) {}
+    EquippedItem() : Item(0, 0), pEquipSlot(0), EquipIndex(UINT_MAX) {}
     EquippedItem(const BGSObjectInstance &arObject, const BGSEquipSlot *apEquipSlot, BGSEquipIndex aEquipIndex, EquippedItemData *apData)
         : Item(arObject), pEquipSlot(apEquipSlot), EquipIndex(aEquipIndex), spData(apData) {}
     const BGSObjectInstance & QItem() const { return Item; }
@@ -190,7 +193,7 @@ public:
     BGSEquipIndex QEquipIndex() const { return EquipIndex; }
     EquippedItemData *QData() const { return spData; }
     bool QValid() const { return Item.QObject() != 0; }
-    bool operator>(const EquippedItem &arItem) const { return EquipIndex > arItem.EquipIndex; }
+    bool operator>(const EquippedItem &arItem) const { return EquipIndex.QIndex() > arItem.EquipIndex.QIndex(); }
     void SaveGame(BGSSaveFormBuffer * apSaveGameBuffer) const;
     void LoadGame(BGSLoadFormBuffer * apLoadGameBuffer);
 protected:
@@ -227,7 +230,7 @@ public:
     virtual void LoadGame(BGSLoadFormBuffer * apLoadGameBuffer, const EquippedItem & arEquippedItem);
     virtual unsigned int GetObjectType() const;
     static unsigned int GetClassType() {
-        static unsigned int uitype = GenerateClassType("EquippedWeaponData");
+        static unsigned int uitype = BSCRC32::CRC("EquippedWeaponData");
         return uitype;
     }
 protected:
@@ -1268,7 +1271,7 @@ public:
         if (pHigh) {
             BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> knowledgeLock(QKnowledgeLock());
             QKnowledgeArray().ForEach([&](const BSTTuple<unsigned int, NiPointer<ActorKnowledge> > &arPair) -> BSContainer::ForEachResult {
-                return arFunctor(arPair.first, arPair.second);
+                return arFunctor(arPair.First, arPair.Second);
             });
         }
     }
@@ -1278,7 +1281,7 @@ public:
         if (pHigh) {
             BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> knowledgeLock(QKnowledgeLock());
             QKnowledgeArray().ForEach([&](const BSTTuple<unsigned int, NiPointer<ActorKnowledge> > &arPair) -> BSContainer::ForEachResult {
-                return arFunctor(arPair.first, arPair.second);
+                return arFunctor(arPair.First, arPair.Second);
             });
         }
     }

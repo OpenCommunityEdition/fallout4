@@ -64,7 +64,7 @@ public:
     BSGeometry *QDecalGeometry() const { return spDecalGeometry; }
     BSTriShape *QTargetGeometry() const { return spGeometry; }
     virtual TEMP_EFFECT_TYPE GetType() const { return TEMP_EFFECT_GEOMETRY_DECAL; }
-    void SetDecalParent(NiNode * apNode);
+    void SetDecalParent(NiNode *apNode) { spDecalParent = apNode; }
     void StartFading();
     const bool IsFading() const { return bFading; }
     static void SetParallelUpdateEnabled(bool);

@@ -18,8 +18,8 @@ public:
     public:
         FontResult();
         ~FontResult();
-        Scaleform::GFx::MovieDef * GetMovieDef() const;
-        Scaleform::GFx::FontResource * GetFontResource() const;
+        Scaleform::GFx::MovieDef * GetMovieDef() const { return pMovieDef; }
+        Scaleform::GFx::FontResource * GetFontResource() const { return pFontResource; }
     private:
         Scaleform::GFx::MovieDef * pMovieDef;  // 0x0
         Scaleform::GFx::FontResource * pFontResource;  // 0x8

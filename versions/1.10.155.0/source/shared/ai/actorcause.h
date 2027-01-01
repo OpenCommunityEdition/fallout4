@@ -1,4 +1,5 @@
 #pragma once
+#include "bscore/bscoremath.h"
 #include "bsmain/bspointerhandle.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 
@@ -33,7 +34,7 @@ public:
     static void InitLoadActorCausesList(BGSLoadGameBuffer *);
     static void RevertActorCausesList(BGSLoadGameBuffer *);
 protected:
-    void SetActor(BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ahActor);
+    void SetActor(BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ahActor) { hActor = ahActor; }
 private:
     BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > hActor;  // 0x0
     NiPoint3 kOrigin;  // 0x4

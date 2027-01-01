@@ -31,7 +31,7 @@ public:
     struct LineIdDiscriminant {
     };
     struct Line {
-@@        template <int N>
+        template <int N>
         hkHandle<unsigned int, 268435455, hkcdPlanarGeometryPrimitives::PlaneIdDiscriminant> getPlaneId() const;
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(Line);
         void set(hkHandle<unsigned int, 268435455, hkcdPlanarGeometryPrimitives::PlaneIdDiscriminant>, hkHandle<unsigned int, 268435455, hkcdPlanarGeometryPrimitives::PlaneIdDiscriminant>, hkHandle<unsigned int, 4294967295, LineIdDiscriminant>);

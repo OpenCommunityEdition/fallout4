@@ -1,4 +1,7 @@
 #pragma once
+#include <float.h>
+#include <limits.h>
+#include "bscore/bscrc32.h"
 #include "bscore/bstarray.h"
 #include "bsmain/bspointerhandle.h"
 #include "bspathfinding/bspathinglocation.h"
@@ -20,36 +23,71 @@ class BSPathingSolution;
 class BSPathingStart;
 class BSPathingStreamRead;
 class BSPathingStreamWrite;
-class BSTArrayHeapAllocator;
 class CombatNavmeshSearch;
 class CombatPathBuilder;
 class CombatPathingGoalPolicyMultiGoal;
 class CombatPathingGoalPolicyStandard;
 class CombatPathingLocationWeightedGoal;
 class CombatPathingRequest;
-class CombatPathingSearchArea;
 class CombatPathingSearchPolicyStandard;
-class NiPoint3;
 struct BSFastNavmeshTriLocation;
 struct BSNavmeshEdgeHandle;
 struct BSNavmeshTriLocation;
-template <class T, class U> class BSTArray;
 template <class T, class U> struct BSTTuple;
-template <class T, template <class> class U> class BSTSmartPointer;
-template <class T> struct BSTSmartPointerIntrusiveRefCount;
-template <int T, int U> class BSUntypedPointerHandle;
 namespace CombatMathUtilities { class GenericShape; }
 
+namespace CombatPathBuilderUtilities {
+template <class Request> unsigned int GetBuilderType(Request *apRequest);
+template <class Request>
+CombatPathBuilder *CreateBuilder(Request *apRequest, const BSTSmartPointer<BSPathingSolution> &arspSolution);
+}
+
+// The locations that a path may use. A shape can also be there only to be preferred.
 class CombatPathingSearchArea : public CombatObject, public CombatMathUtilities::ShapeCollection {
 public:
-    CombatPathingSearchArea(const CombatMathUtilities::GenericShape & arShape);
-    CombatPathingSearchArea();
-    bool CheckLocation(const NiPoint3 & arLocation, float afRadius) const;
-    bool CheckLocation(const NiPoint3 & arLocation) const;
-    bool CheckPreferredLocation(const NiPoint3 & arLocation, float afRadius) const;
-    CombatPathingSearchArea * Clone() const;
-    virtual void SaveGame(BGSSaveGameBuffer * apSaveGameBuffer) const;
-    virtual void LoadGame(BGSLoadGameBuffer * apLoadGameBuffer);
+    enum { PREFERRED_SHAPE = -128 };
+
+    CombatPathingSearchArea() {}
+    CombatPathingSearchArea(const CombatMathUtilities::GenericShape &arShape) { AddShape(arShape); }
+
+    bool CheckLocation(const NiPoint3 &arLocation) const {
+        CombatMathUtilities::Point point(arLocation);
+        return ForEachShape([&](const CombatMathUtilities::Shape &arShape) -> BSContainer::ForEachResult {
+            return arShape.QFlag(PREFERRED_SHAPE) || CombatMathUtilities::CheckIntersection(arShape,
+                                 point) != arShape.QFlag(CombatMathUtilities::Shape::NEGATIVE)
+                       ? BSContainer::Continue
+                       : BSContainer::Stop;
+        }) == BSContainer::Continue;
+    }
+
+    bool CheckLocation(const NiPoint3 &arLocation, float afRadius) const {
+        CombatMathUtilities::Sphere sphere(arLocation, afRadius);
+        return ForEachShape([&](const CombatMathUtilities::Shape &arShape) -> BSContainer::ForEachResult {
+            return arShape.QFlag(PREFERRED_SHAPE) || CombatMathUtilities::CheckIntersection(arShape,
+                                 sphere) != arShape.QFlag(CombatMathUtilities::Shape::NEGATIVE)
+                       ? BSContainer::Continue
+                       : BSContainer::Stop;
+        }) == BSContainer::Continue;
+    }
+
+    bool CheckPreferredLocation(const NiPoint3 &arLocation, float afRadius) const {
+        CombatMathUtilities::Sphere sphere(arLocation, afRadius);
+        return ForEachShape([&](const CombatMathUtilities::Shape &arShape) -> BSContainer::ForEachResult {
+            return !arShape.QFlag(PREFERRED_SHAPE) || CombatMathUtilities::CheckIntersection(arShape,
+                                  sphere) == arShape.QFlag(CombatMathUtilities::Shape::NEGATIVE)
+                       ? BSContainer::Continue
+                       : BSContainer::Stop;
+        }) == BSContainer::Stop;
+    }
+
+    CombatPathingSearchArea *Clone() const {
+        CombatPathingSearchArea *pclone = new CombatPathingSearchArea;
+        CopyTo(*pclone);
+        return pclone;
+    }
+
+    virtual void SaveGame(BGSSaveGameBuffer *apSaveGameBuffer) const;
+    virtual void LoadGame(BGSLoadGameBuffer *apLoadGameBuffer);
     virtual unsigned int GetObjectType() const;
     static unsigned int GetClassType() {
         static unsigned int uiclassType = CombatObjectBase::GenerateClassType("CombatPathingSearchArea");
@@ -84,68 +122,80 @@ public:
     virtual bool SetupSearch(CombatNavmeshSearch *);
     virtual bool StartSearch(CombatNavmeshSearch *);
     virtual bool FinishSearch(CombatNavmeshSearch *);
-    virtual void FinishedPath(const BSTSmartPointer<BSPathingSolution, BSTSmartPointerIntrusiveRefCount> & arspPath);
-    virtual void FinishedSearch(CombatNavmeshSearch * apSearch);
-    virtual void FinishedBuilding(CombatPathBuilder * apPathBuilder);
+    virtual void FinishedPath(const BSTSmartPointer<BSPathingSolution> &arspPath);
+    virtual void FinishedSearch(CombatNavmeshSearch *apSearch);
+    virtual void FinishedBuilding(CombatPathBuilder *apPathBuilder);
     virtual unsigned int GetBuilderType() const;
-    virtual CombatPathBuilder * CreateBuilder(const BSTSmartPointer<BSPathingSolution, BSTSmartPointerIntrusiveRefCount> &);
-    virtual void SaveGame(BGSSaveGameBuffer * apSaveGameBuffer) const;
-    virtual void LoadGame(BGSLoadGameBuffer * apLoadGameBuffer);
-    bool QFlag(int aFlags) const;
-    bool QFlags(int) const;
-    void SetFlag(int aFlags, bool abValue);
+    virtual CombatPathBuilder *CreateBuilder(const BSTSmartPointer<BSPathingSolution> &);
+    virtual void SaveGame(BGSSaveGameBuffer *apSaveGameBuffer) const;
+    virtual void LoadGame(BGSLoadGameBuffer *apLoadGameBuffer);
+    bool QFlag(int aFlags) const { return Flags.Check(aFlags); }
+    bool QFlags(int aFlags) const { return Flags.CheckAll(aFlags); }
+    void SetFlag(int aFlags, bool abValue) { Flags.Set(aFlags, abValue); }
     CombatPathingRequest();
     virtual ~CombatPathingRequest();
     virtual bool UpdateRequest();
-    bool QUpdating() const;
-    bool QRepathing() const;
-    bool QRebuilding() const;
+    bool QUpdating() const { return QFlag(BUILT); }
+    bool QRepathing() const { return QUpdating() && QFlag(FINISHED); }
+    bool QRebuilding() const { return QUpdating() && !QFlag(FINISHED); }
     float GetTargetHeight() const { return fTargetHeight; }
     void SetTargetHeight(float afValue) { fTargetHeight = afValue; }
-    CombatPathingRequest::SEARCH_TYPE QSearchType() const;
-    void SetSearchType(CombatPathingRequest::SEARCH_TYPE aeSearchType);
+    SEARCH_TYPE QSearchType() const { return static_cast<SEARCH_TYPE>(Flags.GetValue(SEARCH_TYPE_OFFSET, SEARCH_TYPE_MASK)); }
+    void SetSearchType(SEARCH_TYPE aeSearchType) { Flags.SetValue(SEARCH_TYPE_OFFSET, SEARCH_TYPE_MASK, aeSearchType); }
     float QSearchRadius() const { return fSearchRadius; }
     void SetSearchRadius(float afRadius) { fSearchRadius = afRadius; }
     float QSearchDistance() const { return fSearchDistance; }
     void SetSearchDistance(float afDistance) { fSearchDistance = afDistance; }
-    void SetActor(BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ahActor);
-    BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > QActor() const;
-    void AddAvoidNode(const BSPathingAvoidNode & arAvoidNode);
+    void SetActor(BSPointerHandle<Actor> ahActor) { hActor = ahActor; }
+    BSPointerHandle<Actor> QActor() const { return hActor; }
+    void AddAvoidNode(const BSPathingAvoidNode &arAvoidNode);
     float GetSpeed() const;
-    virtual void CopyTo(BSPathingRequest * apRequest) const;
-    static unsigned int GenerateClassType(const char * apString);
-    void SetUpdatingPath(const BSTSmartPointer<BSPathingSolution, BSTSmartPointerIntrusiveRefCount> & arspPath);
-    const BSTSmartPointer<BSPathingSolution, BSTSmartPointerIntrusiveRefCount> & QUpdatingPath() const { return spUpdatingPath; }
-    bool CheckLocation(const NiPoint3 & arLocation) const;
-    bool CheckLocationBlocked(const NiPoint3 & arLocation, float afRadius) const;
-    bool CheckGoalLocation(const NiPoint3 & arLocation, float afGoalRadius) const;
-    bool CheckLocationPreferred(const NiPoint3 & arLocation) const;
-    void AddAlternatePathStart(const BSPathingStart & arPathStart);
-    void AddAlternatePathStarts(const BSTArray<BSPathingStart, BSTArrayHeapAllocator> & arPathStartArray);
-    void AddSearchArea(const CombatPathingSearchArea * apSearchArea, unsigned short ausSearchAreaID);
-    void AddSearchArea(const CombatMathUtilities::GenericShape & arShape, unsigned short ausSearchAreaID, bool abAddUnique);
-    void AddPreferredSearchArea(const CombatMathUtilities::GenericShape & arShape, unsigned short ausSearchAreaID, bool abAddUnique);
+    virtual void CopyTo(BSPathingRequest *apRequest) const;
+    static unsigned int GenerateClassType(const char *apString) {
+        unsigned int uicrc = 0;
+        BSCRC32::GenerateCRC(uicrc, apString);
+        return uicrc;
+    }
+    void SetUpdatingPath(const BSTSmartPointer<BSPathingSolution> &arspPath);
+    const BSTSmartPointer<BSPathingSolution> &QUpdatingPath() const { return spUpdatingPath; }
+    bool CheckLocation(const NiPoint3 &arLocation) const {
+        return !spSearchArea || spSearchArea->CheckLocation(arLocation, GetActorRadius());
+    }
+    bool CheckLocationBlocked(const NiPoint3 &arLocation, float afRadius) const;
+    bool CheckGoalLocation(const NiPoint3 &arLocation, float afGoalRadius) const {
+        return CheckLocation(arLocation) && !CheckLocationBlocked(arLocation, afGoalRadius);
+    }
+    bool CheckLocationPreferred(const NiPoint3 &arLocation) const {
+        return spSearchArea && spSearchArea->CheckPreferredLocation(arLocation, GetActorRadius());
+    }
+    void AddAlternatePathStart(const BSPathingStart &arPathStart);
+    void AddAlternatePathStarts(const BSTArray<BSPathingStart> &arPathStartArray);
+    void AddSearchArea(const CombatPathingSearchArea *apSearchArea, unsigned short ausSearchAreaID);
+    void AddSearchArea(const CombatMathUtilities::GenericShape &arShape, unsigned short ausSearchAreaID, bool abAddUnique);
+    void AddPreferredSearchArea(const CombatMathUtilities::GenericShape &arShape, unsigned short ausSearchAreaID, bool abAddUnique);
     void RemoveSearchAreas(unsigned short ausSearchAreaID);
-    void SetSearchArea(CombatPathingSearchArea * apSearchArea);
-    const NiPointer<CombatPathingSearchArea> & QSearchArea() const { return spSearchArea; }
-    virtual void Write(BSPathingStreamWrite & arStream) const;
-    virtual void Read(BSPathingStreamRead & arStream);
+    void SetSearchArea(CombatPathingSearchArea *apSearchArea) { spSearchArea = apSearchArea; }
+    const NiPointer<CombatPathingSearchArea> &QSearchArea() const { return spSearchArea; }
+    virtual void Write(BSPathingStreamWrite &arStream) const;
+    virtual void Read(BSPathingStreamRead &arStream);
 protected:
-    BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > hActor;  // 0x140
-    CombatFlagsT<int> Flags;  // 0x144
-    float fTargetHeight;  // 0x148
-    float fSearchRadius;  // 0x14c
-    float fSearchDistance;  // 0x150
-    NiPointer<CombatPathingSearchArea> spSearchArea;  // 0x158
-    BSTSmartPointer<BSPathingSolution, BSTSmartPointerIntrusiveRefCount> spUpdatingPath;  // 0x160
+    BSPointerHandle<Actor> hActor;
+    CombatFlagsT<int> Flags;
+    float fTargetHeight;
+    float fSearchRadius;
+    float fSearchDistance;
+    NiPointer<CombatPathingSearchArea> spSearchArea;
+    BSTSmartPointer<BSPathingSolution> spUpdatingPath;
 };
 
 class CombatPathingRequestStandard : public CombatPathingRequest {
 public:
     typedef CombatPathingGoalPolicyStandard GoalPolicy;
     typedef CombatPathingSearchPolicyStandard SearchPolicy;
-    virtual unsigned int GetBuilderType() const;
-    virtual CombatPathBuilder * CreateBuilder(const BSTSmartPointer<BSPathingSolution, BSTSmartPointerIntrusiveRefCount> & arspSolution);
+    virtual unsigned int GetBuilderType() const { return CombatPathBuilderUtilities::GetBuilderType(this); }
+    virtual CombatPathBuilder *CreateBuilder(const BSTSmartPointer<BSPathingSolution> &arspSolution) {
+        return CombatPathBuilderUtilities::CreateBuilder(this, arspSolution);
+    }
     virtual unsigned int GetType() const;
     static unsigned int GetClassType() {
         static unsigned int uiclassType = GenerateClassType("CombatPathingRequestStandard");
@@ -155,88 +205,99 @@ public:
 
 class CombatPathingRequestAdapter : public CombatPathingRequest {
 public:
-    CombatPathingRequestAdapter(BSPathingRequest * apRequest);
-    CombatPathingRequestAdapter();
-    BSPathingRequest * GetAdaptedRequest();
-    virtual void CopyTo(BSPathingRequest * apRequest) const;
+    CombatPathingRequestAdapter() {}
+    CombatPathingRequestAdapter(BSPathingRequest *apRequest) {
+        spRequest = apRequest;
+        spRequest->BSPathingRequest::CopyTo(this);
+    }
+    BSPathingRequest *GetAdaptedRequest() { return spRequest.GetPtr(); }
+    virtual void CopyTo(BSPathingRequest *apRequest) const;
     virtual unsigned int GetType() const;
     static unsigned int GetClassType() {
         static unsigned int uiclassType = GenerateClassType("CombatPathingRequestAdapter");
         return uiclassType;
     }
-    virtual void SaveGame(BGSSaveGameBuffer * apSaveGameBuffer) const;
-    virtual void LoadGame(BGSLoadGameBuffer * apLoadGameBuffer);
+    virtual void SaveGame(BGSSaveGameBuffer *apSaveGameBuffer) const;
+    virtual void LoadGame(BGSLoadGameBuffer *apLoadGameBuffer);
 protected:
-    BSTSmartPointer<BSPathingRequest, BSTSmartPointerIntrusiveRefCount> spRequest;  // 0x168
+    BSTSmartPointer<BSPathingRequest> spRequest;
 };
 
 class CombatPathingLocationGoal {
 public:
-    CombatPathingLocationGoal(const BSPathingLocation & arLocation, float afRadius);
-    CombatPathingLocationGoal();
-    BSPathingLocation Location;  // 0x0
-    float fRadius;  // 0x30
+    CombatPathingLocationGoal() : fRadius(0.0f) {}
+    CombatPathingLocationGoal(const BSPathingLocation &arLocation, float afRadius) : Location(arLocation), fRadius(afRadius) {}
+    BSPathingLocation Location;
+    float fRadius;
 };
 
 class CombatPathingLocationWeightedGoal : public CombatPathingLocationGoal {
 public:
-    CombatPathingLocationWeightedGoal(const BSPathingLocation & arLocation, float afRadius, float afCost);
-    CombatPathingLocationWeightedGoal();
-    float fCost;  // 0x38
+    CombatPathingLocationWeightedGoal() : fCost(0.0f) {}
+    CombatPathingLocationWeightedGoal(const BSPathingLocation &arLocation, float afRadius, float afCost)
+        : CombatPathingLocationGoal(arLocation, afRadius), fCost(afCost) {}
+    float fCost;
 };
 
 class CombatPathingRequestMultiGoal : public CombatPathingRequest {
 public:
     typedef CombatPathingGoalPolicyMultiGoal GoalPolicy;
     typedef CombatPathingSearchPolicyStandard SearchPolicy;
-    CombatPathingRequestMultiGoal();
-    void AddGoal(const BSPathingLocation & arPathingLocation, float afRadius, float afCost);
-    void SetGoalCost(unsigned int auiIndex, float afCost);
+    CombatPathingRequestMultiGoal() : uiChosenGoal(UINT_MAX) {}
+    void AddGoal(const BSPathingLocation &arPathingLocation, float afRadius, float afCost) {
+        GoalArray.Add(arPathingLocation, afRadius, afCost);
+    }
+    void SetGoalCost(unsigned int auiIndex, float afCost) { GoalArray[auiIndex].fCost = afCost; }
     unsigned int QChosenGoal() const { return uiChosenGoal; }
-    virtual bool SetupSearch(CombatNavmeshSearch * apSearch);
-    virtual bool StartSearch(CombatNavmeshSearch * apSearch);
-    virtual bool FinishSearch(CombatNavmeshSearch * apSearch);
+    virtual bool SetupSearch(CombatNavmeshSearch *apSearch);
+    virtual bool StartSearch(CombatNavmeshSearch *apSearch);
+    virtual bool FinishSearch(CombatNavmeshSearch *apSearch);
     virtual unsigned int GetBuilderType() const;
-    virtual CombatPathBuilder * CreateBuilder(const BSTSmartPointer<BSPathingSolution, BSTSmartPointerIntrusiveRefCount> & arspSolution);
-    virtual void CopyTo(BSPathingRequest * apRequest) const;
+    virtual CombatPathBuilder *CreateBuilder(const BSTSmartPointer<BSPathingSolution> &arspSolution);
+    virtual void CopyTo(BSPathingRequest *apRequest) const;
     virtual unsigned int GetType() const;
     static unsigned int GetClassType() {
         static unsigned int uiclassType = GenerateClassType("CombatPathingRequestMultiGoal");
         return uiclassType;
     }
-    virtual void SaveGame(BGSSaveGameBuffer * apSaveGameBuffer) const;
-    virtual void LoadGame(BGSLoadGameBuffer * apLoadGameBuffer);
+    virtual void SaveGame(BGSSaveGameBuffer *apSaveGameBuffer) const;
+    virtual void LoadGame(BGSLoadGameBuffer *apLoadGameBuffer);
 protected:
-    BSTArray<CombatPathingLocationWeightedGoal, BSTArrayHeapAllocator> GoalArray;  // 0x168
-    BSTArray<BSFastNavmeshTriLocation, BSTArrayHeapAllocator> GoalLocationArray;  // 0x180
-    unsigned int uiChosenGoal;  // 0x198
+    BSTArray<CombatPathingLocationWeightedGoal> GoalArray;
+    BSTArray<BSFastNavmeshTriLocation> GoalLocationArray;
+    unsigned int uiChosenGoal;
 };
 
 class CombatPathingRequestBuilder {
 public:
-    bool BuildPath(const BSTSmartPointer<CombatPathingRequest, BSTSmartPointerIntrusiveRefCount> & arspRequest, const BSTSmartPointer<BSPathingSolution, BSTSmartPointerIntrusiveRefCount> & arspSolution) const;
+    bool BuildPath(const BSTSmartPointer<CombatPathingRequest> &arspRequest, const BSTSmartPointer<BSPathingSolution> &arspSolution) const;
 };
 
 class CombatPathingDebugData : public CombatObject {
 public:
     struct PathData {
-        BSTArray<BSTTuple<BSNavmeshTriLocation, BSNavmeshTriLocation>, BSTArrayHeapAllocator> TriangleArray;  // 0x0
-        BSTArray<BSNavmeshTriLocation, BSTArrayHeapAllocator> TrianglePathArray;  // 0x18
-        BSTArray<BSTTuple<BSTTuple<BSNavmeshTriLocation, BSNavmeshTriLocation>, BSTTuple<unsigned char, unsigned char> >, BSTArrayHeapAllocator> GoalArray;  // 0x30
-        BSTArray<BSNavmeshEdgeHandle, BSTArrayHeapAllocator> InvalidEdgeArray;  // 0x48
-        BSTSmartPointer<BSPathingSolution, BSTSmartPointerIntrusiveRefCount> spPath;  // 0x60
+        BSTArray<BSTTuple<BSNavmeshTriLocation, BSNavmeshTriLocation>> TriangleArray;
+        BSTArray<BSNavmeshTriLocation> TrianglePathArray;
+        BSTArray<BSTTuple<BSTTuple<BSNavmeshTriLocation, BSNavmeshTriLocation>, BSTTuple<unsigned char, unsigned char> >> GoalArray;
+        BSTArray<BSNavmeshEdgeHandle> InvalidEdgeArray;
+        BSTSmartPointer<BSPathingSolution> spPath;
     };
     typedef BSTTuple<BSNavmeshTriLocation, BSNavmeshTriLocation> TriangleData;
     typedef BSTTuple<BSTTuple<BSNavmeshTriLocation, BSNavmeshTriLocation>, BSTTuple<unsigned char, unsigned char> > GoalData;
-    CombatPathingDebugData(const BSFixedString & arName);
+    CombatPathingDebugData(const BSFixedString &arName);
     virtual ~CombatPathingDebugData();
-    virtual void SaveGame(BGSSaveGameBuffer * apSaveGameBuffer) const;
-    virtual void LoadGame(BGSLoadGameBuffer * apLoadGameBuffer);
+    virtual void SaveGame(BGSSaveGameBuffer *apSaveGameBuffer) const;
+    virtual void LoadGame(BGSLoadGameBuffer *apLoadGameBuffer);
     virtual unsigned int GetObjectType() const;
-    static unsigned int GetClassType();
+    static unsigned int GetClassType() {
+        static unsigned int uiclassType = CombatObjectBase::GenerateClassType("CombatPathingDebugData");
+        return uiclassType;
+    }
 protected:
-    BSTArray<CombatPathingDebugData::PathData *, BSTArrayHeapAllocator> PathDataArray;  // 0x10
-    BSTSmartPointer<CombatPathingRequest, BSTSmartPointerIntrusiveRefCount> spRequest;  // 0x28
-    CombatFlagsT<int> Flags;  // 0x30
-    BSFixedString Name;  // 0x38
+    BSTArray<CombatPathingDebugData::PathData *> PathDataArray;
+    BSTSmartPointer<CombatPathingRequest> spRequest;
+    CombatFlagsT<int> Flags;
+    BSFixedString Name;
 };
+
+#include "game/ai/combat/combatpathbuilder.h"

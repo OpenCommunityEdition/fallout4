@@ -4,6 +4,9 @@
 #include "bscore/bstevent.h"
 #include "bscore/bsthashmap.h"
 #include "bscore/bstsingleton.h"
+#include "bscore/memorycontexttracker.h"
+#include "bsscript/bsscriptivirtualmachine.h"
+#include "bsscript/bsscriptobject.h"
 #include "bssystem/bsfixedstring.h"
 #include "bssystem/bstsmartpointer.h"
 
@@ -21,14 +24,18 @@ namespace BSScript { class ErrorLogger; class IVMSaveLoadInterface; class IVirtu
 namespace GameScript { class AnimCallbackMgr; }
 namespace GameScript { namespace Internal { class AnimationCallbacks; class AnimationEventCallback; class CallbackList; class LatentAnimationCallback; }}
 
+#undef BS_FILE
+#define BS_FILE "g:\\_f4\\code\\gamesln\\game\\script\\eventhandlers\\BGSGameScriptAnimCallbackMgr.h"
+
 namespace GameScript {
 
 namespace Internal {
 
 class LatentAnimationCallback : public BSIntrusiveRefCounted {
 public:
-    LatentAnimationCallback(unsigned int auiRemainingEvents, unsigned int auiStackID, BSScript::IVirtualMachine *apVM);
-    LatentAnimationCallback();
+    LatentAnimationCallback(unsigned int auiRemainingEvents, unsigned int auiStackID, BSScript::IVirtualMachine *apVM)
+        : uiRemainingEvents(auiRemainingEvents), uiStackID(auiStackID), pVM(apVM) {}
+    LatentAnimationCallback() : uiRemainingEvents(0), uiStackID(0) {}
     void Send(bool abSuccess);
     bool Save(BSStorage &arkStorage) const;
     bool Load(const BSStorage &akStorage);
@@ -40,11 +47,12 @@ private:
 
 class AnimationEventCallback : public BSIntrusiveRefCounted {
 public:
-    AnimationEventCallback(const BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount> &apTargetObj, unsigned int auiSenderFormID, const BSFixedString &asEventName);
-    AnimationEventCallback(unsigned int auiSenderFormID, const BSFixedString &asEventName);
+    AnimationEventCallback(const BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount> &apTargetObj, unsigned int auiSenderFormID, const BSFixedString &asEventName)
+        : pTargetObj(apTargetObj), uiSenderFormID(auiSenderFormID), sEventName(asEventName) {}
+    AnimationEventCallback(unsigned int auiSenderFormID, const BSFixedString &asEventName) : uiSenderFormID(auiSenderFormID), sEventName(asEventName) {}
     void Send() const;
     void SendGraphDead() const;
-    void GetTargetObj(BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount> &arpObj);
+    void GetTargetObj(BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount> &arpObj) { arpObj = pTargetObj; }
     bool Save(const BSScript::IVMSaveLoadInterface &akSaveLoadInterface, BSStorage &arkStorage) const;
     bool Load(const BSScript::IVMSaveLoadInterface &aSaveLoadInterface, const BSStorage &aStorage, bool &arValidObject);
     void DumpEventInformationToLog(const char *apLinePrefix, unsigned __int64 aObject, const BSFixedString &aScriptName, BSScript::ErrorLogger &arLogger) const;
@@ -57,15 +65,27 @@ private:
 class CallbackList : public BSIntrusiveRefCounted {
     CallbackList(const CallbackList &auiSenderFormID);
 public:
-    CallbackList(unsigned int auiSenderFormID, const BSFixedString &asEventName);
-    CallbackList(unsigned int auiSenderFormID);
-    void AddLatent(const BSTSmartPointer<LatentAnimationCallback, BSTSmartPointerIntrusiveRefCount> &apCallback);
-    void AddEvent(const BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount> &apTargetObj);
-    void RemoveEvent(const BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount> &apTargetObj);
+    CallbackList(unsigned int auiSenderFormID, const BSFixedString &asEventName) : uiSenderFormID(auiSenderFormID), sEventName(asEventName) {}
+    CallbackList(unsigned int auiSenderFormID) : uiSenderFormID(auiSenderFormID) {}
+    void AddLatent(const BSTSmartPointer<LatentAnimationCallback, BSTSmartPointerIntrusiveRefCount> &apCallback) {
+        AutoMemContext tempMemContext(MC_VM_SYSTEM, true, BS_FILE, 95);
+        kLatentCallbacks.Add(apCallback);
+    }
+    void AddEvent(const BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount> &apTargetObj) {
+        BSTSmartPointer<AnimationEventCallback, BSTSmartPointerIntrusiveRefCount> pTemp;
+        if (!kEventCallbacks.GetAt(apTargetObj.GetPtr(), pTemp)) {
+            AutoMemContext tempMemContext(MC_VM_SYSTEM, true, BS_FILE, 106);
+            kEventCallbacks.SetAt(apTargetObj.GetPtr(), BSTSmartPointer<AnimationEventCallback, BSTSmartPointerIntrusiveRefCount>(new AnimationEventCallback(apTargetObj, uiSenderFormID, sEventName)));
+        }
+    }
+    void RemoveEvent(const BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount> &apTargetObj) {
+        AutoMemContext tempMemContext(MC_VM_SYSTEM, true, BS_FILE, 115);
+        kEventCallbacks.Remove(apTargetObj.GetPtr());
+    }
     void ReceivedEvent();
     void ReceivedGraphDead();
-    bool QEmpty() const;
-    const BSFixedString &QEventName() const;
+    bool QEmpty() const { return kLatentCallbacks.QEmpty() && kEventCallbacks.QSize() == 0; }
+    const BSFixedString &QEventName() const { return sEventName; }
     bool Save(const BSScript::IVMSaveLoadInterface &akSaveLoadInterface, BSStorage &arkStorage) const;
     bool Load(const BSScript::IVMSaveLoadInterface &aSaveLoadInterface, const BSStorage &aStorage, bool &arDataValid);
     void DumpEventInformationToLog(const char *apLinePrefix, unsigned __int64 aObject, const BSFixedString &aScriptName, BSScript::ErrorLogger &arLogger) const;
@@ -81,10 +101,10 @@ class AnimationCallbacks : public BSIntrusiveRefCounted, public BSTEventSink<BSA
     AnimationCallbacks(const AnimationCallbacks &);
 public:
     AnimationCallbacks(unsigned int auiFormID, const BSScrapArray<BSTEventSource<BSAnimationGraphEvent> *> &aEventSourcesA);
-    AnimationCallbacks();
+    AnimationCallbacks() : uiFormID(0) {}
     virtual ~AnimationCallbacks();
-    unsigned int QFormID() const;
-    bool QEmpty() const;
+    unsigned int QFormID() const { return uiFormID; }
+    bool QEmpty() const { return kCallbackList.QSize() == 0; }
     virtual BSEventNotifyControl ProcessEvent(const BSAnimationGraphEvent &, BSTEventSource<BSAnimationGraphEvent> *);
     void AddLatent(const BSFixedString &asEventName, const BSTSmartPointer<LatentAnimationCallback, BSTSmartPointerIntrusiveRefCount> &apCallback);
     void AddEvent(const BSFixedString &asEventName, const BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount> &apTargetObj);
@@ -105,13 +125,13 @@ private:
 class AnimCallbackMgr : public BSTSingletonSDM<AnimCallbackMgr, BSTSingletonSDMOpStaticBuffer> {
 public:
     struct AnimEvent {
-        AnimEvent(const AnimEvent &arOther);
-        AnimEvent(unsigned int auiFormID, const BSFixedString &asEventName);
+        AnimEvent(const AnimEvent &arOther) : uiFormID(arOther.uiFormID), sEventName(arOther.sEventName) {}
+        AnimEvent(unsigned int auiFormID, const BSFixedString &asEventName) : uiFormID(auiFormID), sEventName(asEventName) {}
         AnimEvent &operator=(const AnimEvent &);
         unsigned int uiFormID;
         BSFixedString sEventName;
     };
-    AnimCallbackMgr();
+    AnimCallbackMgr() {  }
     bool AddLatent(const BSTArray<AnimEvent, BSTArrayHeapAllocator> &akEvent, BSScript::IVirtualMachine *apVM, unsigned int auiStackID);
     bool AddLatent(const AnimEvent &akEvent, BSScript::IVirtualMachine *apVM, unsigned int auiStackID);
     bool AddEvent(const AnimEvent &akEvent, const BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount> &apTargetObj);

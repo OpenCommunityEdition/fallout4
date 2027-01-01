@@ -232,7 +232,7 @@ public:
     bool QDoesntBleed() const { return actorData.iActorBaseFlags & 0x10000; }
     void SetDoesntBleed(bool);
     bool QUseOppositeGenderAnimations() const { return (actorData.iActorBaseFlags >> 19) & 1; }
-    void SetUseOppositeGenderAnimations(bool abVal);
+    void SetUseOppositeGenderAnimations(bool abVal) { SetFlagBit(0x80000, abVal, true); }
     bool QDiffuseAlphaTest() const { return actorData.iActorBaseFlags & 0x1000000; }
     void SetDiffuseAlphaTest(bool);
     static float GetSexFaceOffset(SEX);
@@ -275,7 +275,18 @@ public:
     void InitNaked(const BSTSmartPointer<BipedAnim, BSTSmartPointerIntrusiveRefCount> &aspBipedAnim);
     bool InitWornObject(const BSTSmartPointer<BipedAnim, BSTSmartPointerIntrusiveRefCount> &aspBipedAnim, const BGSObjectInstance &arObject);
     void ReplaceRefModel(TESObjectREFR *apRef);
-    bool IsHeadPartInArray(BGSHeadPart *apPart) const;
+    bool IsHeadPartInArray(BGSHeadPart *apPart) const {
+        BGSHeadPart **pworkingHeadPartsA = pHeadPartsA;
+        unsigned int uiworkingNumHeadParts = uiNumHeadParts;
+        if (QUsingAlternateHeadPartList()) {
+            pworkingHeadPartsA = GetAlternateHeadPartList();
+            uiworkingNumHeadParts = GetAlternateHeadPartListSize();
+        }
+        bool bresult = false;
+        for (unsigned int i = 0; i < uiworkingNumHeadParts && !bresult; ++i)
+            bresult = pworkingHeadPartsA[i] == apPart;
+        return bresult;
+    }
     void ClearHeadParts(BGSHeadPart **&apHeadPartsA, unsigned int &auiNumHeadParts);
     void ClearHeadParts();
     void CopyHeadPartsFrom(const BSScrapArray<BGSHeadPart *> &arHeadParts);
@@ -319,7 +330,7 @@ public:
     unsigned int GetFileOffset();
     void ApplyChangesToTemplatedNPCs() const;
     TESPackage *ComputePackage(Actor *apActor, BGSListForm *apFormList);
-    const BGSCharacterTint::Entries *QTintingData() const;
+    const BGSCharacterTint::Entries *QTintingData() const { return pTintingData; }
     void FreeTintingData(bool abOnlyIfUnused);
     void SetTintingData(unsigned short ausID, float afValue, unsigned int auiColor);
     const BGSCharacterTint::Template::Groups *GetTintingTemplate() const;

@@ -190,11 +190,17 @@ public:
     BGSMusicType *GetMusicType();
     void SetMusicType(BGSMusicType *apType);
     const BGSLocalizedString &GetMapNameForLocation(const NiPoint3 &arWorldLoc) const;
-    static int GetKeyForCellCoord(int asX, int asY);
-    static void GetCellCoordForKey(unsigned int aiKey, int &arOutX, int &arOutY);
+    static int GetKeyForCellCoord(int asX, int asY) { return (asX << 16) | static_cast<unsigned short>(asY); }
+    static void GetCellCoordForKey(unsigned int aiKey, int &arOutX, int &arOutY) {
+        arOutX = static_cast<short>(aiKey >> 16);
+        arOutY = static_cast<short>(aiKey);
+    }
     static int GetKeyForWorldCoord(const NiPoint3 &aCoord);
     TESObjectCELL *GetCellFromWorldCoord(const NiPoint3 &aCoord) const;
-    TESObjectCELL *GetCellFromCellCoord(int aiX, int aiY) const;
+    TESObjectCELL *GetCellFromCellCoord(int aiX, int aiY) const {
+        int uikey = GetKeyForCellCoord(aiX, aiY);
+        return GetCellFromKey(uikey);
+    }
     TESObjectCELL *GetCellFromKey(unsigned int auiKey) const;
     TESObjectCELL *GetCellByIndex(unsigned int aiIndex) const;
     unsigned int GetCellCount() const;
@@ -267,8 +273,10 @@ protected:
     TESWorldSpace::OFFSET_DATA *GetOffsetData(TESFile *apFile);
     TESWorldSpace::OFFSET_DATA *CreateOffsetData(TESFile *apFile);
     void FreeOffsetData();
-    const TESWorldSpace::CellDims *GetMaxHeightCellDims() const;
-    const unsigned int *GetMaxHeightData() const;
+    const TESWorldSpace::CellDims *GetMaxHeightCellDims() const { return reinterpret_cast<const CellDims *>(pMaxHeightData); }
+    const unsigned int *GetMaxHeightData() const {
+        return pMaxHeightData ? reinterpret_cast<const unsigned int *>(pMaxHeightData + sizeof(CellDims)) : 0;
+    }
 public:
     // Calls aFunc(cell) for the persistent cell and then for the others, from apStartCell on if there is one.
     template <class Functor>

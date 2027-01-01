@@ -13,8 +13,8 @@ public:
     void AddChild(BGSStoryManagerNodeBase * apChild, int aiAtIndex, bool abUpdatePointers);
     bool RemoveChild(BGSStoryManagerNodeBase * apChild, bool abUpdatePointers);
     const BSTArray<BGSStoryManagerNodeBase *, BSTArrayHeapAllocator> &QChildren() const { return Children; }
-    virtual unsigned int QChildCount() const;
-    virtual BGSStoryManagerTreeForm * GetChild(unsigned int uiIndex) const;
+    virtual unsigned int QChildCount() const { return Children.QSize(); }
+    virtual BGSStoryManagerTreeForm *GetChild(unsigned int uiIndex) const { return Children[uiIndex]; }
     virtual void ClearData();
     virtual void InitItemImpl();
     virtual BGSStoryManagerTreeVisitor::VisitControl AcceptVisitor(BGSStoryManagerTreeVisitor & aVisitor);

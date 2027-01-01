@@ -1,4 +1,5 @@
 #pragma once
+#include "bscore/bscoremath.h"
 #include "bscore/bscoretypes.h"
 #include "shared/ai/packagedefs.h"
 #include "shared/ai/packageeventaction.h"
@@ -395,9 +396,9 @@ public:
     void SetDialogueSpeakerWalkTalk(bool);
     void SetDialogueSpeakerDistanceTalk(float);
     void SetDialogueSayToFlag(bool abSayto);
-    TESIdleForm * GetOnBeginIdle();
-    TESIdleForm * GetOnEndIdle();
-    TESIdleForm * GetOnChangeIdle();
+    TESIdleForm *GetOnBeginIdle() { return OnBegin.QIdle(); }
+    TESIdleForm *GetOnEndIdle() { return OnEnd.QIdle(); }
+    TESIdleForm *GetOnChangeIdle() { return OnChange.QIdle(); }
     TESTopicInfo * GetOnBeginTopicInfo(TESObjectREFR * apSpeaker) const;
     TESTopicInfo * GetOnEndTopicInfo(TESObjectREFR * apSpeaker) const;
     TESTopicInfo * GetOnChangeTopicInfo(TESObjectREFR * apSpeaker) const;

@@ -51,11 +51,13 @@ public:
     bool IsWorkInProgress() const { return m_isWip; }
     int GetTotalDownloadCount() const { return m_downloadCount; }
     int GetWeekDownloadCount() const { return m_weekDownloadCount; }
-    AsyncOperationProxy Download(const User &, unsigned char *, unsigned __int64, const Callback<UniquePtr<FileChunk>, HttpResponseInfo> &) const;
+    AsyncOperationProxy Download(const User &, unsigned char *, unsigned __int64,
+        const Callback<UniquePtr<FileChunk>, HttpResponseInfo> &) const;
     bool HasPreview() const { return m_urlPreview.size() != 0; }
     unsigned __int64 GetPreviewSize() const { return m_previewSize; }
     const char *GetUrlPreview() const { return m_urlPreview.c_str(); }
-    AsyncOperationProxy DownloadPreview(const User &, unsigned char *, unsigned __int64, const Callback<UniquePtr<FileChunk>, HttpResponseInfo> &) const;
+    AsyncOperationProxy DownloadPreview(const User &, unsigned char *, unsigned __int64,
+        const Callback<UniquePtr<FileChunk>, HttpResponseInfo> &) const;
     bool IsBrief() const { return m_isBrief; }
     const _impl::FixedVector<MediaImage, 10> &GetMediaImages() const { return m_mediaImages; }
     const MediaImage *FindMediaImage(const char *) const;

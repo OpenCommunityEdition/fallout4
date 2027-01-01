@@ -15,9 +15,11 @@ public:
     class Fragment : public BSIntrusiveRefCounted {
         Fragment(const Fragment &);
     public:
-        Fragment(const BSFixedString &asObjectName, const BSFixedString &asFunctionName);
-        const BSFixedString &QObjectName() const;
-        const BSFixedString &QFunctionName() const;
+        Fragment(const BSFixedString &asObjectName, const BSFixedString &asFunctionName) {
+                        : sObjectName(asObjectName), sFunctionName(asFunctionName) {}
+        }
+        const BSFixedString &QObjectName() const { return sObjectName; }
+        const BSFixedString &QFunctionName() const { return sFunctionName; }
     private:
         Fragment &operator=(const Fragment &);
         BSFixedString sObjectName;
@@ -75,7 +77,7 @@ public:
 private:
     FragmentSystem(const FragmentSystem &);
 public:
-    FragmentSystem();
+    FragmentSystem() {  }
     void SetQuestFragment(unsigned int auiQuestFormID, unsigned int auiStageID, unsigned int auiItemID, const BSFixedString &asObjectName, const BSFixedString &asFunctionName);
     bool GetQuestFragment(unsigned int auiQuestFormID, unsigned int auiStageID, unsigned int auiItemID, BSFixedString &arsObjectName, BSFixedString &arsFunctionName) const;
     void SetTopicInfoBeginFragment(unsigned int auiTopicInfoFormID, const BSFixedString &asObjectName, const BSFixedString &asFunctionName);

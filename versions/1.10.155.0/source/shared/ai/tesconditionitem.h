@@ -51,7 +51,7 @@ struct FUNCTION_DATA {
 };
 
 struct CONDITION_ITEM_DATA {
-    CONDITION_ITEM_DATA();
+    CONDITION_ITEM_DATA() : pGlobal(0), uiDataID(-1), iFlags(0), eObject(CIO_SELF) {}
     void Copy(const CONDITION_ITEM_DATA & arCopyFrom);
     bool Compare(const CONDITION_ITEM_DATA & arCompare) const;
     CONDITIONITEMOBJECT QObject() const { return static_cast<CONDITIONITEMOBJECT>(eObject); }
@@ -97,23 +97,28 @@ public:
     CONDITIONITEMOBJECT GetObjectA() const { return Data.QObject(); }
     void SetObject(CONDITIONITEMOBJECT aeCheck);
     SCRIPT_OUTPUT GetConditionFunction() const { return static_cast<SCRIPT_OUTPUT>(Data.FunctionData.iFunction); }
-    void SetConditionFunction(SCRIPT_OUTPUT aiFunc);
+    void SetConditionFunction(SCRIPT_OUTPUT aiFunc) {
+        memset(&Data.FunctionData, 0, sizeof(Data.FunctionData));
+        Data.FunctionData.iFunction = aiFunc;
+    }
     const FUNCTION_DATA & GetConditionFunctionData() const { return Data.FunctionData; }
     void SetDefaultDataForFunction(SCRIPT_OUTPUT aiFunc, TESForm * apCondOwner);
-    bool HasAliasParams() const;
+    bool HasAliasParams() const { return (Data.QFlags() & 2) != 0; }
     void SetHasAliasParams(bool abVal);
-    bool HasPackDataParams() const;
+    bool HasPackDataParams() const { return (Data.QFlags() & 8) != 0; }
     void SetHasPackDataParams(bool abVal);
-    bool GetSwapsSubjectAndTarget() const;
+    bool GetSwapsSubjectAndTarget() const { return (Data.QFlags() & 0x10) != 0; }
     void SetSwapsSubjectAndTarget(bool);
     CONDITION_PARAM_TYPE GetConditionParamType() const;
-    bool GetValueIsGlobal() const;
+    bool GetValueIsGlobal() const { return (Data.QFlags() & 4) != 0; }
     void SetValueIsGlobal(bool abIsGlobal);
     float GetComparisonValue() const;
     TESGlobal * GetComparisonValueGlobal() const;
     void SetComparisonValueFloat(float afValue);
     void SetComparisonValueGlobal(TESGlobal * apGlobal);
-    ENUM_COMPARISON_CONDITION GetComparisonCondition() const;
+    ENUM_COMPARISON_CONDITION GetComparisonCondition() const {
+        return static_cast<ENUM_COMPARISON_CONDITION>(static_cast<unsigned char>(Data.QFlags()) >> 5);
+    }
     void SetComparisonCondition(ENUM_COMPARISON_CONDITION aiCond);
     bool IsTrue(float aParamData) const;
     bool IsTrue(ConditionCheckParams & aParamData) const;

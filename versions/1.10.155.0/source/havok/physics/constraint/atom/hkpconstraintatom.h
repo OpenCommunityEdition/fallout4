@@ -1,4 +1,5 @@
 #pragma once
+#include "havok/common/base/math/symmetricmatrix/hksymmetricmatrix3.h"
 #include "havok/physics/constraint/data/hkpconstraintinfo.h"
 #include "havok/common/base/math/matrix/hkmatrix3f.h"
 #include "havok/common/base/math/matrix/hkrotationf.h"
@@ -78,7 +79,7 @@ private:
 protected:
     hkpConstraintAtom(AtomType type) : m_type(type) {}
 public:
-    hkpConstraintAtom(hkFinishLoadedObjectFlag f) : m_type(f) {}
+    hkpConstraintAtom(hkFinishLoadedObjectFlag f) {}
     AtomType getType() const;
     int isModifierType() const;
     static const hkInternalClassMember Members[];

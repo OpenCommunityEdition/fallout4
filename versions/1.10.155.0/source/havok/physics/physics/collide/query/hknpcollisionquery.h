@@ -56,9 +56,32 @@ struct hknpShapeQueryInfo {
 private:
     hknpShapeQueryInfo(const hknpShapeQueryInfo &source);
 public:
-    hknpShapeQueryInfo(const hknpShapeQueryInfo *source);
-    hknpShapeQueryInfo();
-    void setFromInfo(const hknpShapeQueryInfo &source);
+    hknpShapeQueryInfo(const hknpShapeQueryInfo *source) { setFromInfo(*source); }
+    hknpShapeQueryInfo() {
+        m_body = 0;
+        m_rootShape = 0;
+        m_parentShape = 0;
+        m_shapeToWorld = 0;
+        m_shapeKeyMask = 0;
+        m_shapeIsScaled = 0;
+        m_shapeScaleMode = 0;
+        m_shapeScale = hkVector4f::getConstant<HK_QUADREAL_1>();
+        m_shapeScaleOffset.setZero();
+        m_shapeConvexRadius = 0.0f;
+    }
+    void setFromInfo(const hknpShapeQueryInfo &source) {
+        m_body = source.m_body;
+        m_rootShape = source.m_rootShape;
+        m_parentShape = source.m_parentShape;
+        m_shapeKeyPath = source.m_shapeKeyPath;
+        m_shapeToWorld = source.m_shapeToWorld;
+        m_shapeKeyMask = 0;
+        m_shapeIsScaled = source.m_shapeIsScaled;
+        m_shapeScaleMode = source.m_shapeScaleMode;
+        m_shapeScale = source.m_shapeScale;
+        m_shapeScaleOffset = source.m_shapeScaleOffset;
+        m_shapeConvexRadius = source.m_shapeConvexRadius;
+    }
     void setFromBody(const hknpBody &);
 private:
     hknpShapeQueryInfo &operator=(const hknpShapeQueryInfo &);

@@ -46,8 +46,11 @@ public:
     static void InitSDM();
     static void KillSDM();
     static float GetSpeechDelay();
-    float GetMorphValue(unsigned int auiMorph) const;
-    void SetMorphValue(unsigned int auiMorph, float afValue);
+    float GetMorphValue(unsigned int auiMorph) const { return auiMorph < 54 ? CurrentMorphData[auiMorph] : -1.0f; }
+    void SetMorphValue(unsigned int auiMorph, float afValue) {
+        if (auiMorph < 54 && afValue >= 0.0f && afValue <= 1.0f)
+            CurrentSpeechMorphData[auiMorph] = afValue;
+    }
     void SetMorphValues(const float * afSourceValues);
     void ResetCurrentMorphs(float afTime);
     void ResetCurrentMorphsForDeath(float afTime);
@@ -66,7 +69,7 @@ public:
     bool Update(float afTime, bool abProceduralBlinking);
     void CopyDataForCharGen(BSFaceGenAnimationData * apOldData);
     void SetLipSynchAnimResource(BSResource::RHandleType<BSResource::Entry<LipSynchAnim *, BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits, BSResource::EntryDB<LipSynchAnimDB::DBTraits> >::CArgs>, BSResource::EntryDB<LipSynchAnimDB::DBTraits> > & hanim);
-    void SetSoundHandle(const BSSoundHandle aSoundHandle);
+    void SetSoundHandle(const BSSoundHandle aSoundHandle) { hCurrentSound = aSoundHandle; }
     const char * GetBlinkStateString();
     bool GetBlinkStatePreBlink() const { return eBlinkState == PreBlink; }
     float QBlinkTime() const { return fBlinkTime; }

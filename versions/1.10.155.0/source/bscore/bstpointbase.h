@@ -1,17 +1,17 @@
 #pragma once
-#include "bscore/bscoretypes.h"
+#include "bscore/bscoremath.h"
 
-template <class T> class BSTPoint2Base;
-template <class T> class BSTPoint3Base;
-template <class T> class BSTPoint4Base;
+template <class T>
+class BSTPoint4Base;
 
 template <class T>
 class BSTPoint2Base {
 public:
-    BSTPoint2Base(const BSTPoint2Base<T> & arPointBase);
-    BSTPoint2Base(T ax, T ay);
-    BSTPoint2Base();
-    BSTPoint2Base<T> & operator=(const BSTPoint2Base<T> & arPointBase);
+    BSTPoint2Base() {}
+    BSTPoint2Base(T ax, T ay) : x(ax), y(ay) {}
+    BSTPoint2Base(const BSTPoint2Base<T> &arPointBase);
+    BSTPoint2Base<T> &operator=(const BSTPoint2Base<T> &arPointBase);
+
     T x;
     T y;
 };
@@ -19,15 +19,17 @@ public:
 template <class T>
 class BSTPoint3Base {
 public:
-    BSTPoint3Base(const BSTPoint3Base<T> & arPointBase);
-    BSTPoint3Base(T ax, T ay, T az);
-    BSTPoint3Base();
-    BSTPoint3Base<T> & operator=(const BSTPoint3Base<T> & arPointBase);
+    BSTPoint3Base() {}
+    BSTPoint3Base(T ax, T ay, T az) : x(ax), y(ay), z(az) {}
+    BSTPoint3Base(const BSTPoint3Base<T> &arPointBase);
+    BSTPoint3Base<T> &operator=(const BSTPoint3Base<T> &arPointBase);
+
     T x;
     T y;
     T z;
 };
 
+// The calculations with points. A point type can have others, for instance with a faster square root.
 template <class T>
 class BSTPointDefaultOps {
 public:
@@ -35,28 +37,37 @@ public:
     typedef BSTPoint3Base<T> Point3Type;
     typedef BSTPoint4Base<T> Point4Type;
     typedef float TLength;
+
     static float SquareRoot(T aValue);
     static float ReciprocalSquareRoot(T aValue);
-    static void ComponentAdd(BSTPoint4Base<T> & arResult, const BSTPoint4Base<T> & arPoint1, const BSTPoint4Base<T> & arPoint2);
-    static void ComponentAdd(BSTPoint3Base<T> & arResult, const BSTPoint3Base<T> & arPoint1, const BSTPoint3Base<T> & arPoint2);
-    static void ComponentAdd(BSTPoint2Base<T> & arResult, const BSTPoint2Base<T> & arPoint1, const BSTPoint2Base<T> & arPoint2);
-    static void ComponentSub(BSTPoint4Base<T> & arResult, const BSTPoint4Base<T> & arPoint1, const BSTPoint4Base<T> & arPoint2);
-    static void ComponentSub(BSTPoint3Base<T> & arResult, const BSTPoint3Base<T> & arPoint1, const BSTPoint3Base<T> & arPoint2);
-    static void ComponentSub(BSTPoint2Base<T> & arResult, const BSTPoint2Base<T> & arPoint1, const BSTPoint2Base<T> & arPoint2);
-    static void ComponentMultiply(BSTPoint4Base<T> & arResult, const BSTPoint4Base<T> & arPoint, T aValue);
-    static void ComponentMultiply(BSTPoint4Base<T> & arResult, const BSTPoint4Base<T> & arPoint, const BSTPoint4Base<T> & aValue);
-    static void ComponentMultiply(BSTPoint3Base<T> & arResult, const BSTPoint3Base<T> & arPoint, T aValue);
-    static void ComponentMultiply(BSTPoint3Base<T> & arResult, const BSTPoint3Base<T> & arPoint, const BSTPoint3Base<T> & aValue);
-    static void ComponentMultiply(BSTPoint2Base<T> & arResult, const BSTPoint2Base<T> & arPoint, T aValue);
-    static void ComponentMultiply(BSTPoint2Base<T> & arResult, const BSTPoint2Base<T> & arPoint, const BSTPoint2Base<T> & aValue);
-    static void ComponentDiv(BSTPoint4Base<T> & arResult, const BSTPoint4Base<T> & arPoint, T aValue);
-    static void ComponentDiv(BSTPoint3Base<T> & arResult, const BSTPoint3Base<T> & arPoint, T aValue);
-    static void ComponentDiv(BSTPoint2Base<T> & arResult, const BSTPoint2Base<T> & arPoint, T aValue);
-    static T Dot(const BSTPoint4Base<T> & arPoint1, const BSTPoint4Base<T> & arPoint2);
-    static T Dot(const BSTPoint3Base<T> & arPoint1, const BSTPoint3Base<T> & arPoint2);
-    static T Dot(const BSTPoint2Base<T> & arPoint1, const BSTPoint2Base<T> & arPoint2);
-    static void Cross(BSTPoint4Base<T> &, const BSTPoint4Base<T> &, const BSTPoint4Base<T> &);
-    static void Cross(BSTPoint3Base<T> &, const BSTPoint3Base<T> &, const BSTPoint3Base<T> &);
-    static void UnitCross(BSTPoint4Base<T> &, const BSTPoint4Base<T> &, const BSTPoint4Base<T> &);
-    static void UnitCross(BSTPoint3Base<T> &, const BSTPoint3Base<T> &, const BSTPoint3Base<T> &);
+
+    static void ComponentAdd(Point4Type &arResult, const Point4Type &arPoint1, const Point4Type &arPoint2);
+    static void ComponentAdd(Point3Type &arResult, const Point3Type &arPoint1, const Point3Type &arPoint2);
+    static void ComponentAdd(Point2Type &arResult, const Point2Type &arPoint1, const Point2Type &arPoint2);
+
+    static void ComponentSub(Point4Type &arResult, const Point4Type &arPoint1, const Point4Type &arPoint2);
+    static void ComponentSub(Point3Type &arResult, const Point3Type &arPoint1, const Point3Type &arPoint2);
+    static void ComponentSub(Point2Type &arResult, const Point2Type &arPoint1, const Point2Type &arPoint2);
+
+    static void ComponentMultiply(Point4Type &arResult, const Point4Type &arPoint, T aValue);
+    static void ComponentMultiply(Point4Type &arResult, const Point4Type &arPoint, const Point4Type &aValue);
+    static void ComponentMultiply(Point3Type &arResult, const Point3Type &arPoint, T aValue);
+    static void ComponentMultiply(Point3Type &arResult, const Point3Type &arPoint, const Point3Type &aValue);
+    static void ComponentMultiply(Point2Type &arResult, const Point2Type &arPoint, T aValue);
+    static void ComponentMultiply(Point2Type &arResult, const Point2Type &arPoint, const Point2Type &aValue);
+
+    static void ComponentDiv(Point4Type &arResult, const Point4Type &arPoint, T aValue);
+    static void ComponentDiv(Point3Type &arResult, const Point3Type &arPoint, T aValue);
+    static void ComponentDiv(Point2Type &arResult, const Point2Type &arPoint, T aValue);
+
+    static T Dot(const Point4Type &arPoint1, const Point4Type &arPoint2);
+    static T Dot(const Point3Type &arPoint1, const Point3Type &arPoint2);
+    static T Dot(const Point2Type &arPoint1, const Point2Type &arPoint2);
+
+    static void Cross(Point4Type &arResult, const Point4Type &arPoint1, const Point4Type &arPoint2);
+    static void Cross(Point3Type &arResult, const Point3Type &arPoint1, const Point3Type &arPoint2);
+    static void UnitCross(Point4Type &arResult, const Point4Type &arPoint1, const Point4Type &arPoint2);
+    static void UnitCross(Point3Type &arResult, const Point3Type &arPoint1, const Point3Type &arPoint2);
 };
+
+#include "bscore/bstpointbase.inl"

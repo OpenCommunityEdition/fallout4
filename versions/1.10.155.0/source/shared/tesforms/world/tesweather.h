@@ -159,12 +159,12 @@ public:
     void SetPermanentAurora(bool);
     void SetAuroraFollowsSun(bool);
     MagicItem *CheckApplySpell(TESWeather::SpellContext aeContext, float afData) const;
-    MagicItem *GetSpell(TESWeather::SpellContext aeContext) const;
+    MagicItem *GetSpell(TESWeather::SpellContext aeContext) const { return aeContext < 2 ? WeatherSpellData[aeContext].pSpell : 0; }
     TESWeather();
     virtual ~TESWeather();
     unsigned int QNumCloudLayers() const;
     void SetNumCloudLayers(unsigned int);
-    const TESTexture *GetCloudTexture(int aiLayer) const;
+    const TESTexture *GetCloudTexture(int aiLayer) const { return &cloudTexture[aiLayer]; }
     float GetFogData(TESWeather::FogData aType) const;
     const TESWeather::WeatherSoundList *GetSoundList() const { return &soundList; }
     bool GetCloudLayerEnabled(unsigned int auiLayer) const;
@@ -176,10 +176,10 @@ public:
     void SetImageSpace(unsigned int auiTime, TESImageSpace *apImageSpace);
     BGSGodRays *GetGodRays(unsigned int auiTime) const;
     void SetGodRays(unsigned int, BGSGodRays *);
-    float GetWeatherData(TESWeather::WeatherData aeType, float fMax, float fMin) const;
-    unsigned char GetWeatherDataRaw(TESWeather::WeatherData aeType) const;
+    float GetWeatherData(TESWeather::WeatherData aeType, float fMax, float fMin) const { return ucWeatherData[aeType] / 255.0f * (fMax - fMin) + fMin; }
+    unsigned char GetWeatherDataRaw(TESWeather::WeatherData aeType) const { return ucWeatherData[aeType]; }
     void GetCloudLayerSpeed(unsigned int auiLayer, NiPoint2 *apOut, float fMax, float fMin) const;
-    unsigned int GetColor(TESWeather::ColorType aeColorType, TESWeather::ColorTime aeColorTime) const;
+    unsigned int GetColor(TESWeather::ColorType aeColorType, TESWeather::ColorTime aeColorTime) const { return uiColorData[aeColorType][aeColorTime]; }
     void SetColor(TESWeather::ColorType, TESWeather::ColorTime, unsigned int);
     float GetFogColorScale(TESWeather::ColorType aeColorType, TESWeather::ColorTime aeColorTime);
     void SetFogColorScale(TESWeather::ColorType, TESWeather::ColorTime, float);
@@ -189,7 +189,7 @@ public:
     unsigned int GetDirectionalAmbientLightingColor(TESWeather::ColorTime aeColorTime, BGSDirectionalAmbientLightingColors::ColorIndex aeAxis) const;
     void SetDirectionalAmbientLightingColor(TESWeather::ColorTime, BGSDirectionalAmbientLightingColors::ColorIndex, unsigned int);
     float GetAmbientFresnelPower(TESWeather::ColorTime aeColorTime) const;
-    const BGSShaderParticleGeometryData *QPrecipitationData() const;
+    const BGSShaderParticleGeometryData *QPrecipitationData() const { return pPrecipitationData; }
     BGSReferenceEffect *QReferenceEffect() const { return pReferenceEffect; }
     bool IsPleasant() const { return ucWeatherData[11] & 1; }
     bool IsCloudy() const { return (ucWeatherData[11] >> 1) & 1; }
@@ -197,8 +197,8 @@ public:
     bool IsSnow() const { return (ucWeatherData[11] >> 3) & 1; }
     bool QEnableRainOcclusion() const { return (ucWeatherData[11] >> 6) & 1; }
     bool QEnableHUDRain() const { return ucWeatherData[11] >> 7; }
-    bool QAurora() const;
-    const char *QAuroraModel() const;
+    bool QAurora() const { return Aurora.GetModelNameLength() != 0; }
+    const char *QAuroraModel() const { return Aurora.GetModelName(); }
     BGSLensFlare *QLensFlare() const { return pSunGlareLensFlare; }
     float QVolatilityMult() const { return fVolatilityMult; }
     float QVisibilityMult() const { return fVisibilityMult; }

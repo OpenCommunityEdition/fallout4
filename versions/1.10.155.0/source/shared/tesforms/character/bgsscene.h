@@ -239,8 +239,8 @@ public:
 protected:
     void SetField(unsigned int, unsigned int, unsigned int);
     unsigned int GetField(unsigned int, unsigned int) const;
-    void SetBit(bool bVal, unsigned int uMask) { SceneStateFlags.SetBit(bVal, uMask); }
-    bool GetBit(unsigned int uMask) const { return SceneStateFlags.GetBit(uMask); }
+    void SetBit(bool bVal, unsigned int uMask) { m_uFlags.SetBit(bVal, uMask); }
+    bool GetBit(unsigned int uMask) const { return m_uFlags.GetBit(uMask); }
 public:
     BGSScene();
     virtual ~BGSScene();
@@ -285,8 +285,8 @@ public:
     bool QShowAllTextInEditor() const;
     bool QSceneRepeats() const { return (uiFlags >> 3) & 1; }
     bool QSceneInterruptible() const { return (uiFlags >> 4) & 1; }
-    bool QPlayerDialogueScene() const;
-    bool QNoPlayerDialogueExit() const;
+    bool QPlayerDialogueScene() const { return pTemplateScene ? pTemplateScene->QPlayerDialogueScene() : (uiFlags >> 5) & 1; }
+    bool QNoPlayerDialogueExit() const { return pTemplateScene ? (pTemplateScene->uiFlags >> 6) & 1 : (uiFlags >> 6) & 1; }
     bool QRadioStationActive() const { return (uiFlags >> 7) & 1; }
     bool QBroadCastScene() const { return (uiFlags >> 8) & 1; }
     bool QPauseActorsCurrentSceneinDialogue() const;
@@ -301,12 +301,27 @@ public:
     void SetAllowDialogueCamera(bool);
     void SetNoFollowerIdleChatter(bool);
     float GetDialogueCameraDistance();
-    void SetDialogueCameraDistance(float afDistance);
+    void SetDialogueCameraDistance(float afDistance) {
+        if (afDistance <= 0.0f)
+            DialogueCameraDistanceOverrideMap.Remove(this);
+        else
+            DialogueCameraDistanceOverrideMap.SetAt(this, afDistance);
+    }
     float GetMaxDialogueDistanceRaw();
     float GetMaxDialogueDistance();
-    void SetMaxDialogueDistance(float afDistance);
+    void SetMaxDialogueDistance(float afDistance) {
+        if (afDistance <= 0.0f)
+            PlayerDialogueDistanceOverrideMap.Remove(this);
+        else
+            PlayerDialogueDistanceOverrideMap.SetAt(this, afDistance);
+    }
     float GetMaxDialogueFOV(float &afChangeRate);
-    void SetMaxDialogueFOV(float afFOV);
+    void SetMaxDialogueFOV(float afFOV) {
+        if (afFOV <= 0.0f)
+            PlayerDialogueFOVOverrideMap.Remove(this);
+        else
+            PlayerDialogueFOVOverrideMap.SetAt(this, afFOV);
+    }
     void GetQuestStages(unsigned short &arusBeginStage, unsigned short &arusEndStage) const;
     void SetQuestStages(unsigned short ausBeginStage, unsigned short ausEndStage);
     void ValidateQuestStage(unsigned short ausStageIndex, const char *asStageErrorName) const;

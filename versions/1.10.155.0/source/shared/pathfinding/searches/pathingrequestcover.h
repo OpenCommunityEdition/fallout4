@@ -29,7 +29,7 @@ public:
     void SetMaxCoverDistance(float afDistance) { fMaxCoverDistance = afDistance; }
     void SetMaxHeightChange(float afHeightChange) { fMaxHeightChange = afHeightChange; }
     void SetMaxResults(unsigned int aiResults) { iMaxResults = aiResults; }
-    NiPoint3 GetThreat() const;
+    NiPoint3 GetThreat() const { return Threat; }
     float GetCrouchHeight() const { return fActorCrouchHeight; }
     bool GetCanCrouch() const { return bCanCrouch; }
     float GetMaxCoverDistance() const { return fMaxCoverDistance; }

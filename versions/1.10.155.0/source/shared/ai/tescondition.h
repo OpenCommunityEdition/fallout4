@@ -73,7 +73,7 @@ public:
     static const char * GetComparisonConditionSymbol(ENUM_COMPARISON_CONDITION aiComp);
     static bool CheckValue(ENUM_COMPARISON_CONDITION aiCondition, float afVal1, float afVal2);
     bool IsEmpty() const { return pHead == 0; }
-    const TESConditionItem * const GetConditionItems() const;
+    const TESConditionItem *const GetConditionItems() const { return pHead; }
 protected:
     TESConditionItem * GetConditions() { return pHead; }
 private:

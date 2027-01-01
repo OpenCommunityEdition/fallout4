@@ -101,7 +101,12 @@ public:
             usFlags &= ~0x100;
     }
     SEX GetSex() const;
-    void SetSex(SEX aeSex);
+    void SetSex(SEX aeSex) {
+        if (aeSex == SEX_FEMALE)
+            usFlags |= 0x2000;
+        else
+            usFlags &= ~0x2000;
+    }
     virtual void UpdateDownwardPass(NiUpdateData & UpdateData, unsigned int auiFlags);
     void FixSkinInstances(NiNode * apRoot, BSTriShape * apTri, BSTScrapHashMap<BSFixedString, NiAVObject *> & arBoneMap, bool abWarnOnFail);
     void FixSkinInstances(NiNode * apRoot, BSTriShape * apTri, bool abWarnOnFail);

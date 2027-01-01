@@ -13,8 +13,8 @@ public:
     TESRegionPoint();
     float GetX() const { return Point.x; }
     float GetY() const { return Point.y; }
-    void SetX(const float afX);
-    void SetY(const float afY);
+    void SetX(const float afX) { Point.x = afX; }
+    void SetY(const float afY) { Point.y = afY; }
     const NiPoint2 & GetAsNiPoint2() const;
     NiPoint3 GetAsNiPoint3() const;
     TESRegionPoint & operator=(const NiPoint3 & aRP);

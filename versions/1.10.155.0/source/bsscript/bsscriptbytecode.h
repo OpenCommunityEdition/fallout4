@@ -1,9 +1,10 @@
 #pragma once
+#include <string.h>
 #include "bscore/bscoretypes.h"
+#include "bssystem/bsfixedstring.h"
 
 class BSBitReader;
 class BSBitWriter;
-class BSFixedString;
 class BSStorage;
 namespace BSScript { namespace ByteCode { class Argument; class PackedInstructionStream; }}
 namespace BSScript { namespace Internal { class ReadableStringTable; class WritableStringTable; }}

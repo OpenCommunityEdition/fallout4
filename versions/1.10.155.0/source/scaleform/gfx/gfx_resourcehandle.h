@@ -1,4 +1,5 @@
 #pragma once
+#include "scaleform/gfx/gfx_resource.h"
 #include "scaleform/kernel/sf_atomic.h"
 #include "scaleform/kernel/sf_refcount.h"
 
@@ -15,96 +16,195 @@ public:
         RH_Pointer,
         RH_Index,
     };
-    ResourceHandle(const Scaleform::GFx::ResourceHandle &);
-    ResourceHandle(Scaleform::GFx::ResourceHandle::HandleType, unsigned int);
-    ResourceHandle(Scaleform::GFx::Resource *);
-    ResourceHandle();
-    ~ResourceHandle();
-    Scaleform::GFx::ResourceHandle & operator=(const Scaleform::GFx::ResourceHandle &);
-    bool Equals(const Scaleform::GFx::ResourceHandle &) const;
-    bool IsNull() const;
+    ResourceHandle(const ResourceHandle &other) {
+        if (other.HType == RH_Pointer && other.pResource)
+            other.pResource->AddRef();
+        HType = other.HType;
+        pResource = other.pResource;
+    }
+    ResourceHandle(HandleType type, unsigned index) : HType(type), pResource(0) { BindIndex = index; }
+    ResourceHandle(Resource *resource) : HType(RH_Pointer), pResource(resource) {
+        if (pResource)
+            pResource->AddRef();
+    }
+    ResourceHandle() : HType(RH_Pointer), pResource(0) { }
+    ~ResourceHandle() {
+        if (HType == RH_Pointer && pResource)
+            pResource->Release();
+    }
+    ResourceHandle &operator=(const ResourceHandle &other) {
+        if (other.HType == RH_Pointer && other.pResource)
+            other.pResource->AddRef();
+        if (HType == RH_Pointer && pResource)
+            pResource->Release();
+        HType = other.HType;
+        pResource = other.pResource;
+        return *this;
+    }
+    bool Equals(const ResourceHandle &other) const { return HType == other.HType && pResource == other.pResource; }
+    bool IsNull() const { return HType == RH_Pointer && !pResource; }
     bool IsIndex() const { return HType == RH_Index; }
-    unsigned int GetBindIndex() const { return BindIndex; }
-    Scaleform::GFx::Resource * GetResourcePtr() const;
-    Scaleform::GFx::Resource * GetResource(const Scaleform::GFx::ResourceBinding *) const;
-    Scaleform::GFx::Resource * GetResourceAndBinding(Scaleform::GFx::ResourceBinding *, Scaleform::GFx::ResourceBinding **) const;
+    unsigned GetBindIndex() const { return BindIndex; }
+    Resource *GetResourcePtr() const { return HType == RH_Pointer ? pResource : 0; }
+    Resource *GetResource(const ResourceBinding *) const;
+    Resource *GetResourceAndBinding(ResourceBinding *, ResourceBinding **) const;
 protected:
-    Scaleform::GFx::ResourceHandle::HandleType HType;  // 0x0
+    ResourceHandle::HandleType HType;
     union {
-        unsigned int BindIndex;  // 0x8
-        Scaleform::GFx::Resource * pResource;  // 0x8
+        unsigned BindIndex;
+        Resource *pResource;
     };
 };
 
+// A handle of a resource of one type: the resource, or its number in the ResourceBinding of the movie.
 template <class T>
-class ResourcePtr : public Scaleform::GFx::ResourceHandle {
+class ResourcePtr : public ResourceHandle {
 public:
-    ResourcePtr(const Scaleform::GFx::ResourcePtr<T> &);
-    ResourcePtr(T *);
-    ResourcePtr();
-    Scaleform::GFx::ResourcePtr<T> & operator=(T *);
-    Scaleform::GFx::ResourcePtr<T> & operator=(const Scaleform::GFx::ResourcePtr<T> &);
-    bool operator==(const Scaleform::GFx::ResourcePtr<T> &) const;
-    bool operator!=(const Scaleform::GFx::ResourcePtr<T> &) const;
-    void SetFromHandle(const Scaleform::GFx::ResourceHandle &);
+    ResourcePtr() { }
+    ResourcePtr(T *resource) : ResourceHandle(resource) { }
+    ResourcePtr(const ResourcePtr<T> &other) : ResourceHandle(other) { }
+
+    ResourcePtr<T> &operator=(const ResourcePtr<T> &other) {
+        ResourceHandle::operator=(other);
+        return *this;
+    }
+
+    ResourcePtr<T> &operator=(T *resource) {
+        if (resource)
+            resource->AddRef();
+        if (HType == RH_Pointer && pResource)
+            pResource->Release();
+        HType = RH_Pointer;
+        pResource = resource;
+        return *this;
+    }
+
+    bool operator==(const ResourcePtr<T> &other) const { return Equals(other); }
+    bool operator!=(const ResourcePtr<T> &other) const { return !Equals(other); }
+
+    void SetFromHandle(const ResourceHandle &other) { ResourceHandle::operator=(other); }
 };
 
 struct ResourceBindData {
-    ResourceBindData(const Scaleform::GFx::ResourceBindData &);
-    ResourceBindData();
-    Scaleform::GFx::ResourceBindData & operator=(const Scaleform::GFx::ResourceBindData &);
-    Scaleform::Ptr<Scaleform::GFx::Resource> pResource;  // 0x0
-    Scaleform::GFx::ResourceBinding * pBinding;  // 0x8
+    ResourceBindData(const ResourceBindData &other) : pResource(other.pResource), pBinding(other.pBinding) { }
+    ResourceBindData() : pBinding(0) { }
+    ResourceBindData &operator=(const ResourceBindData &other) {
+        pResource = other.pResource;
+        pBinding = other.pBinding;
+        return *this;
+    }
+    Ptr<Resource> pResource;
+    ResourceBinding *pBinding;
 };
 
 class ResourceBinding {
 public:
-    ResourceBinding(Scaleform::MemoryHeap *);
+    ResourceBinding(MemoryHeap *);
     ~ResourceBinding();
     void Destroy();
-    void SetOwnerDefImpl(Scaleform::GFx::MovieDefImpl *);
-    Scaleform::GFx::MovieDefImpl * GetOwnerDefImpl() const;
-    Scaleform::GFx::MovieDefImpl * GetOwnerDefImplAddRef() const;
-    void SetBindData(unsigned int, const Scaleform::GFx::ResourceBindData &);
-    void GetResourceData_Locked(Scaleform::GFx::ResourceBindData *, unsigned int) const;
-    Scaleform::GFx::ResourceBindData GetResourceData(const Scaleform::GFx::ResourceHandle &);
-    void GetResourceData(Scaleform::GFx::ResourceBindData *, unsigned int) const;
-    unsigned int GetResourceCount() const;
+    void SetOwnerDefImpl(MovieDefImpl *defImpl) {
+        Lock::Locker lock(&ResourceLock);
+        pOwnerDefImpl = defImpl;
+    }
+    MovieDefImpl *GetOwnerDefImpl() const { return pOwnerDefImpl; }
+    MovieDefImpl *GetOwnerDefImplAddRef() const;
+    void SetBindData(unsigned, const ResourceBindData &);
+    void GetResourceData_Locked(ResourceBindData *, unsigned) const;
+    ResourceBindData GetResourceData(const ResourceHandle &handle) {
+        ResourceBindData data;
+        if (handle.IsIndex())
+            GetResourceData(&data, handle.GetBindIndex());
+        else {
+            data.pBinding = this;
+            data.pResource = handle.GetResourcePtr();
+        }
+        return data;
+    }
+    void GetResourceData(ResourceBindData *pdata, unsigned index) const {
+        if (Frozen && index < ResourceCount)
+            *pdata = pResources[index];
+        else
+            GetResourceData_Locked(pdata, index);
+    }
+    template <class T>
+    T *operator[](const ResourcePtr<T> &handle) const { return static_cast<T *>(handle.GetResource(this)); }
+
+    unsigned GetResourceCount() const { return ResourceCount; }
     void Freeze() { Frozen = true; }
 private:
-    Scaleform::MemoryHeap * pHeap;  // 0x0
-    volatile unsigned int ResourceCount;  // 0x8
-    Scaleform::GFx::ResourceBindData * volatile pResources;  // 0x10
-    Scaleform::Lock ResourceLock;  // 0x18
-    volatile bool Frozen;  // 0x40
+    MemoryHeap *pHeap;
+    volatile unsigned ResourceCount;
+    ResourceBindData *volatile pResources;
+    Lock ResourceLock;
+    volatile bool Frozen;
     union {
-        Scaleform::GFx::Resource * pOwnerDefRes;  // 0x48
-        Scaleform::GFx::MovieDefImpl * pOwnerDefImpl;  // 0x48
+        Resource *pOwnerDefRes;
+        MovieDefImpl *pOwnerDefImpl;
     };
 };
+
+inline Resource *ResourceHandle::GetResource(const ResourceBinding *pbinding) const {
+    if (HType == RH_Pointer)
+        return pResource;
+    ResourceBindData data;
+    pbinding->GetResourceData(&data, BindIndex);
+    return data.pResource;
+}
+
+inline Resource *ResourceHandle::GetResourceAndBinding(ResourceBinding *pbinding, ResourceBinding **presultBinding) const {
+    if (HType == RH_Pointer) {
+        *presultBinding = pbinding;
+        return pResource;
+    }
+    ResourceBindData data;
+    pbinding->GetResourceData(&data, BindIndex);
+    *presultBinding = data.pBinding;
+    return data.pResource;
+}
 
 class ResourceData {
 public:
     class DataInterface {
     public:
-        virtual ~DataInterface();
-        virtual void AddRef(void *);
-        virtual void Release(void *);
-        virtual bool CreateResource(void *, Scaleform::GFx::ResourceBindData *, Scaleform::GFx::LoadStates *, Scaleform::MemoryHeap *) const = 0;
+        virtual ~DataInterface() { }
+        virtual void AddRef(void *hdata) { static_cast<RefCountImpl *>(hdata)->AddRef(); }
+        virtual void Release(void *hdata) { static_cast<RefCountImpl *>(hdata)->Release(); }
+        virtual bool CreateResource(void *, ResourceBindData *, LoadStates *, MemoryHeap *) const = 0;
     };
-    typedef void * DataHandle;
-    ResourceData(const Scaleform::GFx::ResourceData &);
-    ResourceData(Scaleform::GFx::ResourceData::DataInterface *, void *);
-    ResourceData();
-    ~ResourceData();
-    Scaleform::GFx::ResourceData & operator=(const Scaleform::GFx::ResourceData &);
+    typedef void *DataHandle;
+    ResourceData(const ResourceData &src) : pInterface(src.pInterface), hData(src.hData) {
+        if (pInterface)
+            pInterface->AddRef(hData);
+    }
+    ResourceData(DataInterface *pinterface, void *hdata) {
+        if (pinterface)
+            pinterface->AddRef(hdata);
+        pInterface = pinterface;
+        hData = hdata;
+    }
+    ResourceData() : pInterface(0), hData(0) { }
+    ~ResourceData() {
+        if (pInterface)
+            pInterface->Release(hData);
+    }
+    ResourceData &operator=(const ResourceData &src) {
+        if (src.pInterface)
+            src.pInterface->AddRef(src.hData);
+        if (pInterface)
+            pInterface->Release(hData);
+        pInterface = src.pInterface;
+        hData = src.hData;
+        return *this;
+    }
     bool IsValid() const { return pInterface != 0; }
-    Scaleform::GFx::ResourceData::DataInterface * GetDataInterface() const;
-    void * GetData() const;
-    bool CreateResource(Scaleform::GFx::ResourceBindData *, Scaleform::GFx::LoadStates *, Scaleform::MemoryHeap *) const;
+    ResourceData::DataInterface *GetDataInterface() const { return pInterface; }
+    void *GetData() const { return hData; }
+    bool CreateResource(ResourceBindData *pdata, LoadStates *pls, MemoryHeap *pbindHeap) const {
+        return pInterface ? pInterface->CreateResource(hData, pdata, pls, pbindHeap) : false;
+    }
 protected:
-    Scaleform::GFx::ResourceData::DataInterface * pInterface;  // 0x0
-    void * hData;  // 0x8
+    ResourceData::DataInterface *pInterface;
+    void *hData;
 };
 
 }  // namespace GFx

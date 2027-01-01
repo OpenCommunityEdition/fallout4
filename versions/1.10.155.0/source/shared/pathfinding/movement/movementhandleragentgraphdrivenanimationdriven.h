@@ -19,7 +19,7 @@ public:
             TS_IN_FIRST_TRANSITION,
             TS_FIRST_TRANSITION_DONE,
         };
-        StateData();
+        StateData() : eTransitionState(static_cast<TRANSITION_STATE>(0)) {}
         MovementHandlerAgentGraphDrivenAnimationDriven::StateData::TRANSITION_STATE eTransitionState;  // 0x0
     };
     MovementHandlerAgentGraphDrivenAnimationDriven();

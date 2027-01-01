@@ -132,7 +132,7 @@ void nopShapeCast(hknpCollisionQueryContext *, const hknpShapeCastQuery &, const
 void _unwrapMaskedShape(const hknpShape *&shape, hknpShapeQueryInfo *shapeInfo) {
     const hknpMaskedShape *maskedShape = static_cast<const hknpMaskedShape *>(shape);
     shapeInfo->m_shapeKeyMask = maskedShape->getMask();
-    shape = maskedShape->m_shape;
+    shape = maskedShape->getCoreShape();
 }
 
 template <UnwrapMode MODE>
@@ -185,9 +185,7 @@ void unwrapMaskedShapeShapeCastFunc(hknpCollisionQueryContext *queryContext, con
 
 void _unwrapLodShape(const hknpShape *&shape, int levelOfDetail, hknpShapeQueryInfo *shapeInfo) {
     const hknpLodShape *lodShape = static_cast<const hknpLodShape *>(shape);
-    const int level = hkMath::min2(levelOfDetail, lodShape->m_numLevelsOfDetail - 1);
-    shapeInfo->m_shapeKeyPath.appendSubKey(level, lodShape->getNumShapeKeyBits());
-    shape = lodShape->getLodSubShape(level);
+    shape = lodShape->resolveLod(levelOfDetail, shapeInfo);
 }
 
 template <UnwrapMode MODE>
@@ -245,7 +243,7 @@ const hknpShape *unwrapScaledConvexShape(const hknpScaledConvexShape *scaledShap
         shapeInfo.m_shapeScale = scaledShape->getScale();
         shapeInfo.m_shapeScaleOffset = scaledShape->getTranslation();
     }
-    return scaledShape->getChildShape();
+    return scaledShape->getCoreShape();
 }
 
 template <UnwrapMode MODE>
@@ -307,10 +305,10 @@ struct hknpClosestPointFuncs {
         flippedQuery.m_body = targetShapeInfo.m_body;
 
         hknpFlippedGetClosestPointsQueryCollector flippedCollector(collector);
-        queryContext->swapTriangles();
+        hkMath::swap(queryContext->m_queryTriangle, queryContext->m_targetTriangle);
         FUNC(queryContext, flippedQuery, targetShapeInfo, query.m_shape, query.m_filterData, queryShapeInfo, targetToQuery,
              !queryAndTargetSwapped, &flippedCollector);
-        queryContext->swapTriangles();
+        hkMath::swap(queryContext->m_queryTriangle, queryContext->m_targetTriangle);
     }
 
     static void convexVsConvex(hknpCollisionQueryContext *queryContext, const hknpClosestPointsQuery &query,
@@ -322,7 +320,8 @@ struct hknpClosestPointFuncs {
                                  const hknpShapeQueryInfo &queryShapeInfo, const hknpShape *targetShape,
                                  const hknpQueryFilterData &targetShapeFilterData, const hknpShapeQueryInfo &targetShapeInfo,
                                  const hkTransformf &queryToTarget, bool queryAndTargetSwapped, hknpCollisionQueryCollector *collector) {
-        hknpCompressedMeshShapeUtil::getClosestPointsToConvex(queryContext, query, queryShapeInfo, targetShape,
+        hknpCompressedMeshShapeUtil::getClosestPointsToConvex(queryContext, query, queryShapeInfo,
+                                                              static_cast<const hknpCompressedMeshShape *>(targetShape),
                                                               targetShapeFilterData, targetShapeInfo, queryToTarget,
                                                               queryAndTargetSwapped, collector);
     }
@@ -331,7 +330,8 @@ struct hknpClosestPointFuncs {
                              const hknpShapeQueryInfo &queryShapeInfo, const hknpShape *targetShape,
                              const hknpQueryFilterData &targetShapeFilterData, const hknpShapeQueryInfo &targetShapeInfo,
                              const hkTransformf &queryToTarget, bool queryAndTargetSwapped, hknpCollisionQueryCollector *collector) {
-        hknpExternMeshShapeUtil::getClosestPointsToConvex(queryContext, query, queryShapeInfo, targetShape,
+        hknpExternMeshShapeUtil::getClosestPointsToConvex(queryContext, query, queryShapeInfo,
+                                                          static_cast<const hknpExternMeshShape *>(targetShape),
                                                           targetShapeFilterData, targetShapeInfo, queryToTarget,
                                                           queryAndTargetSwapped, collector);
     }
@@ -340,24 +340,30 @@ struct hknpClosestPointFuncs {
                               const hknpShapeQueryInfo &queryShapeInfo, const hknpShape *targetShape,
                               const hknpQueryFilterData &targetShapeFilterData, const hknpShapeQueryInfo &targetShapeInfo,
                               const hkTransformf &queryToTarget, bool queryAndTargetSwapped, hknpCollisionQueryCollector *collector) {
-        hknpHeightFieldShape::getClosestPointsImpl(queryContext, query, queryShapeInfo, targetShape, targetShapeFilterData,
-                                                   targetShapeInfo, queryToTarget, queryAndTargetSwapped, collector);
+        hknpHeightFieldShape::getClosestPointsImpl(queryContext, query, queryShapeInfo,
+                                                   static_cast<const hknpHeightFieldShape *>(targetShape),
+                                                   targetShapeFilterData, targetShapeInfo, queryToTarget,
+                                                   queryAndTargetSwapped, collector);
     }
 
     static void convexVsStaticCompound(hknpCollisionQueryContext *queryContext, const hknpClosestPointsQuery &query,
                                  const hknpShapeQueryInfo &queryShapeInfo, const hknpShape *targetShape,
                                  const hknpQueryFilterData &targetShapeFilterData, const hknpShapeQueryInfo &targetShapeInfo,
                                  const hkTransformf &queryToTarget, bool queryAndTargetSwapped, hknpCollisionQueryCollector *collector) {
-        hknpStaticCompoundShape::getClosestPointsImpl(queryContext, query, queryShapeInfo, targetShape, targetShapeFilterData,
-                                                      targetShapeInfo, queryToTarget, queryAndTargetSwapped, collector);
+        hknpStaticCompoundShape::getClosestPointsImpl(queryContext, query, queryShapeInfo,
+                                                      static_cast<const hknpStaticCompoundShape *>(targetShape),
+                                                      targetShapeFilterData, targetShapeInfo, queryToTarget,
+                                                      queryAndTargetSwapped, collector);
     }
 
     static void convexVsDynamicCompound(hknpCollisionQueryContext *queryContext, const hknpClosestPointsQuery &query,
                                   const hknpShapeQueryInfo &queryShapeInfo, const hknpShape *targetShape,
                                   const hknpQueryFilterData &targetShapeFilterData, const hknpShapeQueryInfo &targetShapeInfo,
                                   const hkTransformf &queryToTarget, bool queryAndTargetSwapped, hknpCollisionQueryCollector *collector) {
-        hknpDynamicCompoundShape::getClosestPointsImpl(queryContext, query, queryShapeInfo, targetShape, targetShapeFilterData,
-                                                       targetShapeInfo, queryToTarget, queryAndTargetSwapped, collector);
+        hknpDynamicCompoundShape::getClosestPointsImpl(queryContext, query, queryShapeInfo,
+                                                       static_cast<const hknpDynamicCompoundShape *>(targetShape),
+                                                       targetShapeFilterData, targetShapeInfo, queryToTarget,
+                                                       queryAndTargetSwapped, collector);
     }
 
     static void compressedMeshVsCompressedMesh(hknpCollisionQueryContext *queryContext, const hknpClosestPointsQuery &query,
@@ -365,9 +371,10 @@ struct hknpClosestPointFuncs {
                                          const hknpQueryFilterData &targetShapeFilterData, const hknpShapeQueryInfo &targetShapeInfo,
                                          const hkTransformf &queryToTarget, bool queryAndTargetSwapped,
                                          hknpCollisionQueryCollector *collector) {
-        hknpCompressedMeshShapeUtil::getClosestPointsToCompressedMesh(queryContext, query, queryShapeInfo, targetShape,
-                                                                      targetShapeFilterData, targetShapeInfo, queryToTarget,
-                                                                      queryAndTargetSwapped, collector);
+        hknpCompressedMeshShapeUtil::getClosestPointsToCompressedMesh(queryContext, query, queryShapeInfo,
+                                                                      static_cast<const hknpCompressedMeshShape *>(targetShape),
+                                                                          targetShapeFilterData, targetShapeInfo, queryToTarget,
+                                                                          queryAndTargetSwapped, collector);
     }
 
     static void heightFieldVsCompressedMesh(hknpCollisionQueryContext *queryContext, const hknpClosestPointsQuery &query,
@@ -375,7 +382,8 @@ struct hknpClosestPointFuncs {
                                       const hknpQueryFilterData &targetShapeFilterData, const hknpShapeQueryInfo &targetShapeInfo,
                                       const hkTransformf &queryToTarget, bool queryAndTargetSwapped,
                                       hknpCollisionQueryCollector *collector) {
-        hknpCompressedMeshShapeUtil::getClosestPointsToHeightfield(queryContext, query, queryShapeInfo, targetShape,
+        hknpCompressedMeshShapeUtil::getClosestPointsToHeightfield(queryContext, query, queryShapeInfo,
+                                                                   static_cast<const hknpCompressedMeshShape *>(targetShape),
                                                                    targetShapeFilterData, targetShapeInfo, queryToTarget,
                                                                    queryAndTargetSwapped, collector);
     }
@@ -384,7 +392,8 @@ struct hknpClosestPointFuncs {
                                    const hknpShapeQueryInfo &queryShapeInfo, const hknpShape *targetShape,
                                    const hknpQueryFilterData &targetShapeFilterData, const hknpShapeQueryInfo &targetShapeInfo,
                                    const hkTransformf &queryToTarget, bool queryAndTargetSwapped, hknpCollisionQueryCollector *collector) {
-        hknpHeightFieldShape::getClosestPointsToHeightfieldImpl(queryContext, query, queryShapeInfo, targetShape,
+        hknpHeightFieldShape::getClosestPointsToHeightfieldImpl(queryContext, query, queryShapeInfo,
+                                                                static_cast<const hknpHeightFieldShape *>(targetShape),
                                                                 targetShapeFilterData, targetShapeInfo, queryToTarget,
                                                                 queryAndTargetSwapped, collector);
     }
@@ -422,7 +431,7 @@ struct hknpCastShapeFuncs {
                         const hknpShapeQueryInfo &targetShapeInfo, const hkTransformf &queryToTarget, bool queryAndTargetSwapped,
                         hknpCollisionQueryCollector *collector, hknpCollisionQueryCollector *startPointCollector) {
         SHAPE::castShapeImpl(queryContext, query, queryShapeInfo, targetShape, targetShapeFilterData, targetShapeInfo,
-                             queryToTarget, queryAndTargetSwapped, collector, startPointCollector);
+                             queryAndTargetSwapped, collector, startPointCollector);
     }
 
     static void castShapeConvex(hknpCollisionQueryContext *queryContext, const hknpShapeCastQuery &query,
@@ -433,3 +442,18 @@ struct hknpCastShapeFuncs {
 };
 
 }  // namespace
+
+template <class FUNC>
+inline void hknpCollisionQueryDispatcherBase::DispatchTable<FUNC>::setFunction(const BaseType queryType, const BaseType targetType,
+                                                                               FUNC func,
+                                                                               unsigned int shapeMask) {
+    const unsigned int bothTypes = (1 << queryType) | (1 << targetType);
+    if ((bothTypes & shapeMask) == bothTypes) {
+        m_dispatchTable[queryType][targetType] = func;
+    }
+}
+
+template <class FUNC>
+inline FUNC hknpCollisionQueryDispatcherBase::DispatchTable<FUNC>::getFunction(const BaseType queryType, const BaseType targetType) const {
+    return m_dispatchTable[queryType][targetType];
+}

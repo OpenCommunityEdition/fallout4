@@ -49,6 +49,8 @@ public:
     virtual void InitLoadGame(BGSLoadFormBuffer *) = 0;
 };
 
+inline bool QValidLocation(const IAIWorldLocation *apLocation) { return apLocation && apLocation->IsValid(); }
+
 class AIWorldLocationContext {
     AIWorldLocationContext(const AIWorldLocationContext &);
 public:

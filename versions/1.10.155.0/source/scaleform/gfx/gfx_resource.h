@@ -111,7 +111,7 @@ public:
         virtual Scaleform::GFx::ResourceKey::KeyType GetKeyType(void *) const = 0;
         virtual unsigned __int64 GetHashCode(void *) const = 0;
         virtual bool KeyEquals(void *, const Scaleform::GFx::ResourceKey &) = 0;
-        virtual const char * GetFileURL(void *) const;
+        virtual const char * GetFileURL(void *) const { return 0; }
     };
     class HashOp {
     public:
@@ -221,7 +221,7 @@ public:
         };
         ResourceSlot(Scaleform::GFx::ResourceWeakLib *, const Scaleform::GFx::ResourceKey &);
         virtual ~ResourceSlot();
-        const Scaleform::GFx::ResourceKey & GetKey() const;
+        const Scaleform::GFx::ResourceKey & GetKey() const { return Key; }
         Scaleform::GFx::Resource * WaitForResolve();
         bool IsResolved() const;
         const char * GetError() const;
@@ -280,7 +280,7 @@ public:
             unsigned __int64 operator()(const Scaleform::GFx::ResourceKey &) const;
             unsigned __int64 operator()(const Scaleform::GFx::ResourceWeakLib::ResourceNode &) const;
         };
-        bool IsResource() const;
+        bool IsResource() const { return Type == Node_Resource; }
         bool operator==(const Scaleform::GFx::ResourceKey &) const;
         bool operator!=(const Scaleform::GFx::ResourceKey &) const;
         Scaleform::GFx::ResourceWeakLib::ResourceNode::NodeType Type;  // 0x0

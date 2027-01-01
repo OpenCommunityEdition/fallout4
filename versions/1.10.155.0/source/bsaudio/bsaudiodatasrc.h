@@ -1,14 +1,18 @@
 #pragma once
 #include "bscore/bscoretypes.h"
+#include "bscore/bstsmallarray.h"
 #include "bsresource/bsresourceconstants.h"
 #include "bsresource/bsresourceid.h"
 #include "bssystem/bstsmartpointer.h"
 
-class BSXAudio2DataSrc;
-template <class T, int U> class BSTSmallArray;
-template <class T> struct BSTSmartPointerIntrusiveRefCount;
 namespace BSExternalAudioIO { struct ExternalLoad; }
-namespace BSResource { class AsyncStream; class Stream; }
+
+namespace BSResource {
+class AsyncStream;
+class Stream;
+ErrorCode GetStream(const ID &arName, BSTSmartPointer<Stream> &arspStream);
+ErrorCode GetAsyncStream(const ID &arName, BSTSmartPointer<AsyncStream> &arspStream);
+}
 
 class BSAudioDataSrcBase : public BSIntrusiveRefCounted {
 public:
@@ -17,72 +21,119 @@ public:
         STREAM = 0x2000000,
         CONTAINS_INTERIOR_LOOP = 0x4000000,
     };
-    virtual ~BSAudioDataSrcBase();
+
     virtual unsigned int GetStorageSize() const = 0;
     virtual unsigned int GetDurationMS() const = 0;
     virtual unsigned int GetDecayMS() const = 0;
+
 protected:
-    void SetAsSample();
-    void SetAsStream();
-    void SetHasInteriorLoopData();
+    void SetAsSample() { uiFlags = (uiFlags & ~STREAM) | SAMPLE; }
+    void SetAsStream() { uiFlags = (uiFlags & ~SAMPLE) | STREAM; }
+    void SetHasInteriorLoopData() { uiFlags |= CONTAINS_INTERIOR_LOOP; }
+
 public:
-    BSAudioDataSrcBase();
-    bool QIsSample() const;
-    bool QIsStream() const;
-    bool QIsReady() const;
-    bool QContainsInteriorLoopData() const;
+    BSAudioDataSrcBase() : uiFlags(0) {}
+    virtual ~BSAudioDataSrcBase() {}
+
+    bool QIsSample() const { return (uiFlags & SAMPLE) != 0; }
+    bool QIsStream() const { return (uiFlags & STREAM) != 0; }
+    bool QIsReady() const { return (uiFlags & (SAMPLE | STREAM)) != 0; }
+    bool QContainsInteriorLoopData() const { return (uiFlags & CONTAINS_INTERIOR_LOOP) != 0; }
+
 protected:
-    unsigned int uiFlags;  // 0xc
+    unsigned int uiFlags;
 };
 
+// The data of a sound. T is the class of the platform, which derives from this one.
 template <class T>
 class BSAudioDataSrc : public BSAudioDataSrcBase {
 public:
-    template <class U, class V>
+    typedef BSTSmallArray<BSResource::ID, 3> AudioExtArray;
+
+protected:
+    static const AudioExtArray &QAudioExtensions() { return PlatformExtensionsA; }
+    static AudioExtArray &QAudioExtensionsInstance() { return PlatformExtensionsA; }
+
+    template <class Functor>
+    static void ForEachExt(Functor &arFunctor) {
+        PlatformExtensionsA.ForEach(arFunctor);
+    }
+
+public:
+    // Opens the first file of a name that exists with one of the extensions.
+    template <class Finder, class StreamPtr>
     class StreamFinder {
-        StreamFinder(const BSAudioDataSrc<BSXAudio2DataSrc>::StreamFinder<U, V> &);
+        StreamFinder(const StreamFinder<Finder, StreamPtr> &);
+
     public:
-        StreamFinder(const BSResource::ID & arName, V & arspStream);
-        BSContainer::ForEachResult operator()(const BSResource::ID & arExtID);
-        bool QFound() const;
-        unsigned int QFoundExt() const;
+        StreamFinder(const BSResource::ID &arName, StreamPtr &arspStream) : ErrCode(BSResource::EC_NOT_EXIST), rName(arName), rspStream(arspStream) {}
+
+        BSContainer::ForEachResult operator()(const BSResource::ID &arExtID) {
+            ErrCode = static_cast<Finder *>(this)->GetStream(BSResource::ID(rName.QDir(), rName.QFile(), arExtID.QExt()), rspStream);
+            if (QFound()) {
+                uiFoundExt = arExtID.QExt();
+                return BSContainer::Stop;
+            }
+            return BSContainer::Continue;
+        }
+
+        bool QFound() const { return ErrCode == BSResource::EC_NONE && rspStream; }
+        unsigned int QFoundExt() const { return uiFoundExt; }
+
     private:
-        BSAudioDataSrc<BSXAudio2DataSrc>::StreamFinder<U, V> & operator=(const BSAudioDataSrc<BSXAudio2DataSrc>::StreamFinder<U, V> &);
+        StreamFinder<Finder, StreamPtr> &operator=(const StreamFinder<Finder, StreamPtr> &);
+
         BSResource::ErrorCode ErrCode;
-        const BSResource::ID & rName;
-        V & rspStream;
+        const BSResource::ID &rName;
+        StreamPtr &rspStream;
         unsigned int uiFoundExt;
     };
-    class SyncStreamFinder : public BSAudioDataSrc<BSXAudio2DataSrc>::StreamFinder<BSAudioDataSrc<BSXAudio2DataSrc>::SyncStreamFinder, BSTSmartPointer<BSResource::Stream, BSTSmartPointerIntrusiveRefCount> > {
-        // TODO SyncStreamFinder: DEPENDENT SyncStreamFinder(const BSResource::ID &, BSTSmartPointer<BSResource::Stream, BSTSmartPointerIntrusiveRefCount> &)
+
+    class SyncStreamFinder : public StreamFinder<SyncStreamFinder, BSTSmartPointer<BSResource::Stream> > {
     public:
-        BSResource::ErrorCode GetStream(const BSResource::ID & arName, BSTSmartPointer<BSResource::Stream, BSTSmartPointerIntrusiveRefCount> & arStream);
+        SyncStreamFinder(const BSResource::ID &arName, BSTSmartPointer<BSResource::Stream> &arspStream)
+            : StreamFinder<SyncStreamFinder, BSTSmartPointer<BSResource::Stream> >(arName, arspStream) {}
+
+        BSResource::ErrorCode GetStream(const BSResource::ID &arName, BSTSmartPointer<BSResource::Stream> &arStream) {
+            return BSResource::GetStream(arName, arStream);
+        }
     };
-    class AsyncStreamFinder : public BSAudioDataSrc<BSXAudio2DataSrc>::StreamFinder<BSAudioDataSrc<BSXAudio2DataSrc>::AsyncStreamFinder, BSTSmartPointer<BSResource::AsyncStream, BSTSmartPointerIntrusiveRefCount> > {
-        // TODO AsyncStreamFinder: DEPENDENT AsyncStreamFinder(const BSResource::ID &, BSTSmartPointer<BSResource::AsyncStream, BSTSmartPointerIntrusiveRefCount> &)
+
+    class AsyncStreamFinder : public StreamFinder<AsyncStreamFinder, BSTSmartPointer<BSResource::AsyncStream> > {
     public:
-        BSResource::ErrorCode GetStream(const BSResource::ID & arName, BSTSmartPointer<BSResource::AsyncStream, BSTSmartPointerIntrusiveRefCount> & arStream);
+        AsyncStreamFinder(const BSResource::ID &arName, BSTSmartPointer<BSResource::AsyncStream> &arspStream)
+            : StreamFinder<AsyncStreamFinder, BSTSmartPointer<BSResource::AsyncStream> >(arName, arspStream) {}
+
+        BSResource::ErrorCode GetStream(const BSResource::ID &arName, BSTSmartPointer<BSResource::AsyncStream> &arStream) {
+            return BSResource::GetAsyncStream(arName, arStream);
+        }
     };
+
+    BSAudioDataSrc() : pExtPayload(nullptr) {}
+    virtual ~BSAudioDataSrc() {}
+
+    bool QueuedSyncOpen(const BSResource::ID &arFile) { return static_cast<T *>(this)->DoQueuedSyncOpen(arFile); }
+    bool StartAsyncOpen(const BSResource::ID &arFile) { return static_cast<T *>(this)->DoStartAsyncOpen(arFile); }
+    bool TestAsyncOpenReady() { return static_cast<T *>(this)->DoTestAsyncOpenReady(); }
+    bool FinishAsyncOpen() { return static_cast<T *>(this)->DoFinishAsyncOpen(); }
+
+    // A static object of this class makes the platform try the extension.
     struct SupportedAudioExtension {
-        // TODO SupportedAudioExtension: DEPENDENT SupportedAudioExtension(const BSAudioDataSrc<BSXAudio2DataSrc>::SupportedAudioExtension &)
-        // TODO SupportedAudioExtension: DEPENDENT SupportedAudioExtension(const DEPENDENT *)
-        // TODO QExt: DEPENDENT QExt()
+        SupportedAudioExtension(const char *apExt) : AudID(apExt) { QAudioExtensionsInstance().Add(AudID); }
+        SupportedAudioExtension(const SupportedAudioExtension &aOther) : AudID(aOther.AudID) {}
+
+        unsigned int QExt() const { return AudID.QExt(); }
+
     private:
-        BSAudioDataSrc<BSXAudio2DataSrc>::SupportedAudioExtension & operator=(const BSAudioDataSrc<BSXAudio2DataSrc>::SupportedAudioExtension &);
+        SupportedAudioExtension &operator=(const SupportedAudioExtension &);
+
     public:
         const BSResource::ID AudID;
     };
-    // TODO typedef BSTSmallArray<BSResource::ID, DEPENDENT> AudioExtArray
-    // TODO QAudioExtensions: const BSTSmallArray<BSResource::ID, DEPENDENT> & QAudioExtensions()
-    // TODO QAudioExtensionsInstance: BSTSmallArray<BSResource::ID, DEPENDENT> & QAudioExtensionsInstance()
-    // TODO BSAudioDataSrc: DEPENDENT BSAudioDataSrc()
-    // TODO ~BSAudioDataSrc: DEPENDENT ~BSAudioDataSrc()
-    // TODO QueuedSyncOpen: DEPENDENT QueuedSyncOpen(const BSResource::ID &)
-    // TODO StartAsyncOpen: DEPENDENT StartAsyncOpen(const BSResource::ID &)
-    // TODO TestAsyncOpenReady: DEPENDENT TestAsyncOpenReady()
-    // TODO FinishAsyncOpen: DEPENDENT FinishAsyncOpen()
+
 protected:
-    static BSTSmallArray<BSResource::ID, DEPENDENT> PlatformExtensionsA;
-    BSTSmartPointer<BSResource::AsyncStream, BSTSmartPointerIntrusiveRefCount> spAsyncStream;
-    BSExternalAudioIO::ExternalLoad * pExtPayload;
+    static AudioExtArray PlatformExtensionsA;
+
+    BSTSmartPointer<BSResource::AsyncStream> spAsyncStream;
+    BSExternalAudioIO::ExternalLoad *pExtPayload;
 };

@@ -110,8 +110,8 @@ public:
     class Item {
     public:
         Item();
-        long GetKeyInd() const;
-        long GetValueInd() const;
+        long GetKeyInd() const { return KeyInd; }
+        long GetValueInd() const { return ValueInd; }
     private:
         long KeyInd;  // 0x0
         long ValueInd;  // 0x4
@@ -535,11 +535,11 @@ public:
     public:
         ExceptionInfo(unsigned long, unsigned long, unsigned long, unsigned long, unsigned long);
         ExceptionInfo();
-        unsigned long GetFrom() const;
-        unsigned long GetTo() const;
-        unsigned long GetTargetPos() const;
-        unsigned long GetExceptionTypeInd() const;
-        unsigned long GetVariableNameInd() const;
+        unsigned long GetFrom() const { return from; }
+        unsigned long GetTo() const { return to; }
+        unsigned long GetTargetPos() const { return target; }
+        unsigned long GetExceptionTypeInd() const { return exc_type_ind; }
+        unsigned long GetVariableNameInd() const { return var_name_ind; }
     private:
         unsigned long from;  // 0x0
         unsigned long to;  // 0x4

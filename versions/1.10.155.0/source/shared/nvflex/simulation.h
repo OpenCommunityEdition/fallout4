@@ -44,7 +44,7 @@ public:
     };
     Simulation();
     ~Simulation();
-    FlexSolver * getSolver() const;
+    FlexSolver *getSolver() const { return solver; }
     int & activePhases(int);
     NiPoint3 & activePosition(int);
     NiPoint3 & activeVelocities(int);

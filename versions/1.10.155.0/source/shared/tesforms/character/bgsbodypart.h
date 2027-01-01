@@ -80,7 +80,7 @@ public:
     float GetDamageMult() const { return Data.fDamageMult; }
     unsigned char GetHealthPercent() const { return Data.cHealthPercent; }
     unsigned char GetToHitChance() const { return Data.cToHitChance; }
-    const ActorValueInfo *QActorValue() const;
+    const ActorValueInfo *QActorValue() const { return Data.pActorValue; }
     const char *GetNodeName() const { return NodeName.QString(); }
     const BSFixedString &QNodeName() const { return NodeName; }
     const char *GetTargetName() const;
@@ -94,7 +94,7 @@ public:
     unsigned char GetExplosionChance() const { return Data.cExplosionChance; }
     BGSExplosion *GetExplosion() const { return Data.pExplosion; }
     TESModel *GetExplosionSpecialDebris() { return &ExplosionSpecialDebris; }
-    const BGSDebris *GetExplosionGenericDebris();
+    const BGSDebris *GetExplosionGenericDebris() { return Data.pExplosionGenericDebris; }
     unsigned char GetExplosionGenericDebrisCount() const { return Data.cExplosionGenericDebrisCount; }
     float GetExplosionGenericDebrisScale() const { return Data.fExplosionGenericDebrisScale; }
     float GetExplosionSpecialDebrisScale() const { return Data.fExplosionSpecialDebrisScale; }
@@ -102,14 +102,14 @@ public:
     unsigned char GetExplosionDecalCount() const { return Data.cExplosionDecalCount; }
     unsigned char GetNonLethalDismembermentChance() const { return Data.ucNonLethalDismembermentChance; }
     BGSExplosion *GetDismemberExplosion() { return Data.pDismemberExplosion; }
-    const BGSDebris *GetDismemberGenericDebris();
+    const BGSDebris *GetDismemberGenericDebris() { return Data.pDismemberGenericDebris; }
     unsigned char GetDismemberGenericDebrisCount() const { return Data.cDismemberGenericDebrisCount; }
     float GetDismemberGenericDebrisScale() const { return Data.fDismemberGenericDebrisScale; }
     BGSImpactDataSet *GetDismemberImpactDataSet() { return Data.pDismemberImpactDataSet; }
     unsigned char GetDismemberDecalCount() const { return Data.cDismemberDecalCount; }
     unsigned char GetGeometrySegmentIndex() const { return Data.cGeometrySegmentIndex; }
     BGSExplosion *GetOnCrippleExplosion() { return Data.pOnCrippleExplosion; }
-    const BGSDebris *GetOnCrippleGenericDebris();
+    const BGSDebris *GetOnCrippleGenericDebris() { return Data.pOnCrippleGenericDebris; }
     unsigned char GetOnCrippleGenericDebrisCount() const { return Data.cOnCrippleGenericDebrisCount; }
     float GetOnCrippleGenericDebrisScale() const { return Data.fOnCrippleGenericDebrisScale; }
     BGSImpactDataSet *GetOnCrippleImpactDataSet() { return Data.pOnCrippleImpactDataSet; }
@@ -138,9 +138,9 @@ public:
     void SetBloodImpactMaterial(BGSMaterialType *);
     BGSMaterialType *QOnCrippleBloodImpactMaterial() const { return pOnCrippleBloodImpactMaterial; }
     void SetOnCrippleBloodImpactMaterial(BGSMaterialType *);
-    const BGSTextureSet *QMeatCapTextureSet() const;
+    const BGSTextureSet *QMeatCapTextureSet() const { return pMeatCapTextureSet; }
     void SetMeatCapTextureSet(BGSTextureSet *);
-    const BGSTextureSet *QMeatCollarTextureSet() const;
+    const BGSTextureSet *QMeatCollarTextureSet() const { return pMeatCollarTextureSet; }
     void SetMeatCollarTextureSet(BGSTextureSet *);
     static void HideLimb(unsigned char auIndex, NiAVObject *apObj);
     static void HideOnCrippleGeometry(unsigned int auIndex, NiAVObject *apObj);

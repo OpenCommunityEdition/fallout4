@@ -1,4 +1,6 @@
 #pragma once
+#include "havok/common/base/math/functions/hkmathfuncs.h"
+#include "havok/physics/physics/collide/query/hknpcollisionquery.h"
 #include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/common/base/types/geometry/aabb/hkaabb.h"
@@ -59,7 +61,11 @@ public:
     hknpLodShape(hkFinishLoadedObjectFlag);
     hknpLodShape(const hkArray<hknpShape *, hkContainerHeapAllocator> &, const hkArray<LevelOfDetailInfo, hkContainerHeapAllocator> &);
     virtual ~hknpLodShape();
-    const hknpShape *resolveLod(int levelOfDetail, hknpShapeQueryInfo *queryInfo) const;
+    const hknpShape *resolveLod(int levelOfDetail, hknpShapeQueryInfo *queryInfo) const {
+        const int level = hkMath::min2(levelOfDetail, m_numLevelsOfDetail - 1);
+        queryInfo->m_shapeKeyPath.appendSubKey(level, m_numShapeKeyBits);
+        return getLodSubShape(level);
+    }
     virtual hknpShapeType::Enum getType() const;
     virtual void calcAabb(const hkTransformf &, hkAabb &) const;
     virtual int calcSize() const;
@@ -71,7 +77,7 @@ public:
     virtual void castRayImpl(hknpCollisionQueryContext *, const hknpRayCastQuery &, const hknpQueryFilterData &, const hknpShapeQueryInfo &, hknpCollisionQueryCollector *) const;
     virtual hkResult buildSurfaceGeometry(const hknpShape::BuildSurfaceGeometryConfig &, hkGeometry *) const;
 protected:
-    const hknpShape *getLodSubShape(int levelOfDetail) const;
+    const hknpShape *getLodSubShape(int levelOfDetail) const { return m_shapes[levelOfDetail]; }
 public:
     static const hkInternalClassMember Members[];
     int m_numLevelsOfDetail;

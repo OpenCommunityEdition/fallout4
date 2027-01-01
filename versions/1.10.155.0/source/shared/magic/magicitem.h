@@ -86,7 +86,7 @@ public:
     virtual bool GetNoAbsorb() const;
     virtual bool GetNoDualCastModifications() const;
     virtual bool GetSkillUsageData(MagicItem::SkillUsageData &) const;
-    virtual bool IsPoison() const;
+    virtual bool IsPoison() const { return GetSpellType() == MagicSystem::POISON; }
     virtual bool IsMedicine() const { return false; }
     virtual void AdjustCost(float &, Actor *) const;
     virtual float GetChargeTime() const { return 0.0f; }
@@ -110,8 +110,13 @@ public:
     void SetFlag(unsigned int, bool);
     void SetCostOverride(int);
     int GetCostOverride() const { return GetData()->QCostOverride(); }
-    virtual bool IsAutoCalc() const;
-    bool UsesFixedCastDuration(float * apfCastDurationOut) const;
+    virtual bool IsAutoCalc() const { return !GetData()->IsFlagSet(0); }
+    bool UsesFixedCastDuration(float *apfCastDurationOut) const {
+        float fduration = GetFixedCastDuration();
+        if (apfCastDurationOut)
+            *apfCastDurationOut = fduration;
+        return fduration > 0.0f;
+    }
     bool CanBeTrap();
     bool IsSelfTargetedOnly();
     bool IsTouchTargetedOnly();
@@ -162,7 +167,7 @@ public:
     EffectItem *QEffect(unsigned int ai) const { return listOfEffects[ai]; }
     void Traverse(MagicItemTraversalFunctor & arFunctor) const;
     static void CheckItemCost(EffectItem * apItem, MagicSystem::Delivery aeDelivery, bool abAreaOnly, EffectItem *& arpCostliestItem, int & ariMaxCost);
-    bool UsesProjectile() const;
+    bool UsesProjectile() const { return GetDelivery() == MagicSystem::AIMED; }
     bool ShouldAdjustEffects() const;
 protected:
     static int iSummonedCreatureLoadedCount;

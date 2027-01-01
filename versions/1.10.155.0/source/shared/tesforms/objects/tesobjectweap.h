@@ -65,7 +65,7 @@ public:
         RangedData();
         void LoadFrom(const BSStreamer::ScrapStreamer &arStreamer);
         bool operator==(const TESObjectWEAP::RangedData &arCompare) const;
-        bool operator!=(const TESObjectWEAP::RangedData &arCompare) const;
+        bool operator!=(const TESObjectWEAP::RangedData &arCompare) const { return !(*this == arCompare); }
         BGSProjectile *pOverrideProjectile;
         float fFireSeconds;
         float fFiringRumbleLeftMotorStrength;
@@ -184,11 +184,11 @@ public:
     virtual void InitItemImpl();
     void CopyHelper(TESObjectWEAP *apCopy);
     void CopyFromTemplate();
-    virtual TESFile *GetDescriptionOwnerFile() const;
+    virtual TESFile *GetDescriptionOwnerFile() const { return pTemplate ? pTemplate->GetFile(-1) : GetFile(-1); }
     virtual TBO_InstanceData *CreateInstanceData(const TBO_InstanceData *apCopyFrom) const;
     virtual BGSKeyword *GetDefaultKeyword() const;
-    const TESObjectWEAP::InstanceData &QWeaponData() const;
-    virtual const TESObjectWEAP::InstanceData *GetBaseInstanceData() const;
+    const TESObjectWEAP::InstanceData &QWeaponData() const { return WeaponData; }
+    virtual const TESObjectWEAP::InstanceData *GetBaseInstanceData() const { return &WeaponData; }
     virtual BGSEquipSlot *GetEquipSlot(const TBO_InstanceData *apData) const;
     unsigned short QAttackDamage(const TESObjectWEAP::InstanceData *apData) const;
     void SetAttackDamage(unsigned short ausDamage);
@@ -230,13 +230,21 @@ public:
     float GetAttackTime(const TESObjectWEAP::InstanceData *apData) const;
     float GetFireSeconds(const TESObjectWEAP::InstanceData *apData) const;
     void SetFireSeconds(float afVal);
-    float GetFireTime(const TESObjectWEAP::InstanceData *apData) const;
+    float GetFireTime(const TESObjectWEAP::InstanceData *apData) const {
+        float fval = GetFireSeconds(apData);
+        return fval / GetSpeed(apData);
+    }
     float GetReloadSeconds(const TESObjectWEAP::InstanceData *apData) const;
     void SetReloadSeconds(float afSeconds);
-    float GetReloadTime(const TESObjectWEAP::InstanceData *apData) const;
+    float GetReloadTime(const TESObjectWEAP::InstanceData *apData) const {
+        float fval = GetReloadSeconds(apData);
+        return fval / GetReloadSpeed(apData);
+    }
     float GetBoltChargeSeconds(const TESObjectWEAP::InstanceData *apData) const;
     void SetBoltChargeSeconds(float afSeconds);
-    float GetBoltChargeTime(const TESObjectWEAP::InstanceData *apData) const;
+    float GetBoltChargeTime(const TESObjectWEAP::InstanceData *apData) const {
+        return GetBoltChargeSeconds(apData) / GetSpeed(apData);
+    }
     float GetSightedTransitionSeconds(const TESObjectWEAP::InstanceData *apData) const;
     void SetSightedTransitionSeconds(float afSeconds);
     unsigned char GetNumProjectiles(const TESObjectWEAP::InstanceData *apData) const;
@@ -310,8 +318,23 @@ public:
     bool IsTwoHandedWeapon() const;
     static bool IsOneHandedWeapon(WEAPON_TYPE aeType);
     bool IsOneHandedWeapon() const;
-    static bool IsMeleeWeapon(WEAPON_TYPE aeType);
-    bool IsMeleeWeapon() const;
+    static bool IsMeleeWeapon(WEAPON_TYPE aeType) {
+        bool bresult = false;
+        switch (aeType) {
+        case WEAPON_NONE:
+        case WEAPON_HAND_TO_HAND:
+        case WEAPON_ONE_HAND_SWORD:
+        case WEAPON_ONE_HAND_DAGGER:
+        case WEAPON_ONE_HAND_AXE:
+        case WEAPON_ONE_HAND_MACE:
+        case WEAPON_TWO_HAND_SWORD:
+        case WEAPON_TWO_HAND_AXE:
+            bresult = true;
+            break;
+        }
+        return bresult;
+    }
+    bool IsMeleeWeapon() const { return IsMeleeWeapon(static_cast<WEAPON_TYPE>(WeaponData.eType)); }
     bool IsRangedWeapon() const { return WeaponData.eType - 7 <= 2; }
     bool IsGunWeapon() const { return (WeaponData.eType - 7 & 0xFD) == 0; }
     bool IsVariablePowerWeapon(const TESObjectWEAP::InstanceData *apData) const;
@@ -385,7 +408,7 @@ public:
     float QSecondaryDamage(const TESObjectWEAP::InstanceData *apData) const;
     void SetSecondaryDamage(float afDamage);
     static float CalculateAttackDamage(const TESObjectWEAP::InstanceData &arData, const TESAmmo *apAmmo);
-    float CalculateAttackDamage(const TESAmmo *apAmmo) const;
+    float CalculateAttackDamage(const TESAmmo *apAmmo) const { return CalculateAttackDamage(WeaponData, apAmmo); }
     float GetShotsPerSecond(const TESObjectWEAP::InstanceData *apInstanceData) const;
     MELEE_ATTACK_SPEED GetMeleeAttackSpeed() const;
     void SetMeleeAttackSpeed(MELEE_ATTACK_SPEED aSpeed);

@@ -1,4 +1,5 @@
 #pragma once
+#include "gamebryo/corelibs/nimain/niquaternion.h"
 #include "havok/common/base/types/geometry/hkgeometry.h"
 #include "havok/source/physics/physics/dynamics/body/hknpbodyid.h"
 
@@ -32,7 +33,7 @@ struct Triangle {
 };
 
 struct Quaternion {
-    Quaternion(const NiQuaternion & q);
+    Quaternion(const NiQuaternion &q) : x(q.m_fX), y(q.m_fY), z(q.m_fZ), w(q.m_fW) {}
     Quaternion(const NVFlex::Quaternion &q) : x(q.x), y(q.y), z(q.z), w(q.w) {}
     Quaternion(float _x, float _y, float _z, float _w) : x(_x), y(_y), z(_z), w(_w) {}
     Quaternion() : x(0.0f), y(0.0f), z(0.0f), w(0.0f) {}
@@ -41,5 +42,9 @@ struct Quaternion {
     float z;  // 0x8
     float w;  // 0xc
 };
+
+inline Quaternion operator+(const Quaternion &a, const Quaternion &b) { return Quaternion(a.x + b.x, a.y + b.y, a.z + b.z, a.w + b.w); }
+inline Quaternion operator-(const Quaternion &a, const Quaternion &b) { return Quaternion(a.x - b.x, a.y - b.y, a.z - b.z, a.w - b.w); }
+inline Quaternion operator*(const Quaternion &q, float s) { return Quaternion(q.x * s, q.y * s, q.z * s, q.w * s); }
 
 }  // namespace NVFlex

@@ -20,7 +20,7 @@ public:
     static unsigned int GetClassType();
     virtual void Write(BSPathingStreamWrite & arStream) const;
     virtual void Read(BSPathingStreamRead & arStream);
-    void SetRef(const BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > & ahRef);
+    void SetRef(const BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > &ahRef) { hRef = ahRef; }
     const BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > & QRef() const { return hRef; }
     void SetIdle(const TESIdleForm * apIdle) { pIdle = apIdle; }
     const TESIdleForm * QIdle() const { return pIdle; }

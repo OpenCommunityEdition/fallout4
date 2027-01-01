@@ -92,15 +92,15 @@ public:
     unsigned char GetCurrentMinorVersion();
 
     bool SetGlobalAllowChanges(bool abValue) {
-        bool bPrevious = (iGlobalFlags & GLOBAL_DISALLOW_CHANGES) == 0;
-        if (abValue)
-            iGlobalFlags &= ~GLOBAL_DISALLOW_CHANGES;
-        else
+        bool bPrevious = (iGlobalFlags & GLOBAL_DISALLOW_CHANGES) ? false : true;
+        if (!abValue)
             iGlobalFlags |= GLOBAL_DISALLOW_CHANGES;
+        else
+            iGlobalFlags &= ~GLOBAL_DISALLOW_CHANGES;
         return bPrevious;
     }
 
-    bool GetGlobalAllowChanges() const { return (iGlobalFlags & GLOBAL_DISALLOW_CHANGES) == 0; }
+    bool GetGlobalAllowChanges() const { return (iGlobalFlags & GLOBAL_DISALLOW_CHANGES) ? false : true; }
 
     void SetDeferInitForms(bool abValue) {
         if (abValue)
@@ -109,7 +109,7 @@ public:
             iGlobalFlags &= ~GLOBAL_DEFER_INIT_FORMS;
     }
 
-    bool GetDeferInitForms() const { return (iGlobalFlags & GLOBAL_DEFER_INIT_FORMS) != 0; }
+    bool GetDeferInitForms() const { return (iGlobalFlags & GLOBAL_DEFER_INIT_FORMS) ? true : false; }
 
     void SetSaveGameLoading(bool abValue) {
         if (abValue)
@@ -118,7 +118,7 @@ public:
             iGlobalFlags &= ~GLOBAL_SAVEGAME_LOADING;
     }
 
-    bool GetSaveGameLoading() const { return (iGlobalFlags & GLOBAL_SAVEGAME_LOADING) != 0; }
+    bool GetSaveGameLoading() const { return (iGlobalFlags & GLOBAL_SAVEGAME_LOADING) ? true : false; }
 
     void SetSaveGameSaving(bool abValue) {
         if (abValue)
@@ -127,7 +127,7 @@ public:
             iGlobalFlags &= ~GLOBAL_SAVEGAME_SAVING;
     }
 
-    bool GetSaveGameSaving() const { return (iGlobalFlags & GLOBAL_SAVEGAME_SAVING) != 0; }
+    bool GetSaveGameSaving() const { return (iGlobalFlags & GLOBAL_SAVEGAME_SAVING) ? true : false; }
 
     void SetInitingForms(bool abValue) {
         if (abValue)
@@ -136,7 +136,7 @@ public:
             iGlobalFlags &= ~GLOBAL_INITING_FORMS;
     }
 
-    bool GetInitingForms() const { return (iGlobalFlags & GLOBAL_INITING_FORMS) != 0; }
+    bool GetInitingForms() const { return (iGlobalFlags & GLOBAL_INITING_FORMS) ? true : false; }
 
     void SetPositioningPlayerCharacter(bool abValue) {
         if (abValue)
@@ -145,7 +145,7 @@ public:
             iGlobalFlags &= ~GLOBAL_POSITIONING_PLAYER;
     }
 
-    bool GetPositioningPlayerCharacter() const { return (iGlobalFlags & GLOBAL_POSITIONING_PLAYER) != 0; }
+    bool GetPositioningPlayerCharacter() const { return (iGlobalFlags & GLOBAL_POSITIONING_PLAYER) ? true : false; }
 
     void SetPlayerLocationInvalid(bool abValue) {
         if (abValue)
@@ -154,18 +154,18 @@ public:
             iGlobalFlags &= ~GLOBAL_PLAYER_LOCATION_INVALID;
     }
 
-    bool GetPlayerLocationInvalid() const { return (iGlobalFlags & GLOBAL_PLAYER_LOCATION_INVALID) != 0; }
+    bool GetPlayerLocationInvalid() const { return (iGlobalFlags & GLOBAL_PLAYER_LOCATION_INVALID) ? true : false; }
 
     bool SetThreadAllowChanges(bool abValue) {
-        bool bPrevious = (iThreadSpecificFlags & THREAD_SPECIFIC_DISALLOW_CHANGES) == 0;
-        if (abValue)
-            iThreadSpecificFlags &= ~THREAD_SPECIFIC_DISALLOW_CHANGES;
-        else
+        bool bPrevious = (iThreadSpecificFlags & THREAD_SPECIFIC_DISALLOW_CHANGES) ? false : true;
+        if (!abValue)
             iThreadSpecificFlags |= THREAD_SPECIFIC_DISALLOW_CHANGES;
+        else
+            iThreadSpecificFlags &= ~THREAD_SPECIFIC_DISALLOW_CHANGES;
         return bPrevious;
     }
 
-    bool GetThreadAllowChanges() const { return (iThreadSpecificFlags & THREAD_SPECIFIC_DISALLOW_CHANGES) == 0; }
+    bool GetThreadAllowChanges() const { return (iThreadSpecificFlags & THREAD_SPECIFIC_DISALLOW_CHANGES) ? false : true; }
 
     void SetLoadingMovedRefs(bool abValue) {
         if (abValue)
@@ -174,7 +174,7 @@ public:
             iThreadSpecificFlags &= ~THREAD_SPECIFIC_LOADING_MOVED_REFS;
     }
 
-    bool GetLoadingMovedRefs() const { return (iThreadSpecificFlags & THREAD_SPECIFIC_LOADING_MOVED_REFS) != 0; }
+    bool GetLoadingMovedRefs() const { return (iThreadSpecificFlags & THREAD_SPECIFIC_LOADING_MOVED_REFS) ? true : false; }
 
     void SetReconstructingForms(bool abValue) {
         if (abValue)
@@ -183,10 +183,10 @@ public:
             iThreadSpecificFlags &= ~THREAD_SPECIFIC_RECONSTRUCTING_FORMS;
     }
 
-    bool GetReconstructingForms() const { return (iThreadSpecificFlags & THREAD_SPECIFIC_RECONSTRUCTING_FORMS) != 0; }
+    bool GetReconstructingForms() const { return (iThreadSpecificFlags & THREAD_SPECIFIC_RECONSTRUCTING_FORMS) ? true : false; }
 
     bool SetLoadingSaveData(bool abValue) {
-        bool bPrevious = (iThreadSpecificFlags & THREAD_SPECIFIC_LOADING_SAVE_DATA) != 0;
+        bool bPrevious = (iThreadSpecificFlags & THREAD_SPECIFIC_LOADING_SAVE_DATA) ? true : false;
         if (abValue)
             iThreadSpecificFlags |= THREAD_SPECIFIC_LOADING_SAVE_DATA;
         else
@@ -194,7 +194,7 @@ public:
         return bPrevious;
     }
 
-    bool GetLoadingSaveData() const { return (iThreadSpecificFlags & THREAD_SPECIFIC_LOADING_SAVE_DATA) != 0; }
+    bool GetLoadingSaveData() const { return (iThreadSpecificFlags & THREAD_SPECIFIC_LOADING_SAVE_DATA) ? true : false; }
     bool GetAllowChanges() const { return GetThreadAllowChanges() && GetGlobalAllowChanges(); }
     void ClearSubBuffersForForm(TESForm *apForm);
     void QueueMoveToEditorLocation(TESObjectREFR &arRef);

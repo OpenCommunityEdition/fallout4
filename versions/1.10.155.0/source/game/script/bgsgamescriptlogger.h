@@ -12,7 +12,7 @@ class Logger : public BSScript::ErrorLogger {
 protected:
     Logger(const Logger &);
 public:
-    Logger(const char *asLogName, const char *asLogFolder);
+    Logger(const char *asLogName, const char *asLogFolder) : BSScript::ErrorLogger(asLogName), sLogFolder(asLogFolder), pLog(0) {}
     virtual ~Logger();
     void Flush();
 protected:

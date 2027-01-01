@@ -17,7 +17,7 @@ namespace CombatMathUtilities { class Box; }
 class BGSObjectVisibilityManager : public TESForm, public BSTSingletonImplicit<BGSObjectVisibilityManager> {
 public:
     struct ObjectVisibilityData {
-        ObjectVisibilityData(const NiPoint3 & arMin, const NiPoint3 & arMax);
+        ObjectVisibilityData(const NiPoint3 &arMin, const NiPoint3 &arMax) : Min(arMin), Max(arMax) {}
         void SaveTo(BSStreamer::ScrapStreamer &) const;
         void LoadFrom(const BSStreamer::ScrapStreamer & arStreamer);
         NiPoint3 Min;  // 0x0

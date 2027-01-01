@@ -34,7 +34,7 @@ private:
 public:
     bool SaveToFile(const char * apFilename, unsigned int auiNumTargets, bool abCompress, bool abFacegenDefault) const;
     unsigned int GetNumFrames() const { return iNumFrames; }
-    float GetLength() const;
+    float GetLength() const { return iNumFrames / 30.0f; }
     bool IsOldVersion() const;
     bool GetPhonemesForTime(float afTime, float * apDest, unsigned int auiNumChannels, SEX aeSex);
     BSExternalAudioIO::ExternalLoad * QVoiceData() { return &VoiceData; }

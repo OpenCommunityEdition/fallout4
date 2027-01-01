@@ -1,28 +1,30 @@
 #pragma once
+#include "bscore/bsassert.h"
 #include "bscore/bscoretypes.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
+#include "bscore/bstarrayalg.h"
 #include "bscore/bstscraphashmap.h"
+#include "bscore/memorycontexttracker.h"
 #include "bscore/memorymanager.h"
 #include "bsscript/bsscriptbytecode.h"
 #include "bsscript/bsscriptifunction.h"
 #include "bsscript/bsscriptpropertytypeinfo.h"
 #include "bssystem/bsfixedstring.h"
 
-class BSFixedString;
 class BSStorage;
 class BSTArrayHeapAllocator;
 class ScrapHeap;
-template <class T, class U> class BSTArray;
-template <class T, class U> class BSTScrapHashMap;
 template <class T, template <class> class U> class BSTSmartPointer;
-template <class T> class BSScrapArray;
 template <class T> class BSTThreadScrapFunction;
 template <class T> struct BSTSmartPointerIntrusiveRefCount;
 namespace BSScript { class ErrorLogger; }
 namespace BSScript { namespace ByteCode { class Argument; }}
 namespace BSScript { namespace Internal { class ReadableStringTable; class StackIndexMap; class VDescTable; class WritableStringTable; }}
 namespace BSScript { namespace UnlinkedTypes { class Function; class InstructionBuilder; class InstructionStream; struct DebugInfo; struct FunctionDebugInfo; struct ObjStruct; struct ObjVariable; struct Object; struct Property; struct PropertyGroupInfo; struct StructOrderInfo; }}
+
+#undef BS_FILE
+#define BS_FILE "g:\\_f4\\code\\gamesln\\bsscript\\BSScriptUnlinkedTypes.h"
 
 namespace BSScript {
 
@@ -126,7 +128,7 @@ public:
 private:
     Function(const Function &);
 public:
-    Function() : bNative(false), bStatic(false), eFunctionType(IFunction::NORMAL), uiUserFlags(0) {}
+    Function() : bNative(false), bStatic(false), eFunctionType(IFunction::FT_NORMAL), uiUserFlags(0), FunctionCode(0) {}
 
     void Swap(Function &arOther) {
         BSSwap(sReturnType, arOther.sReturnType);
@@ -268,7 +270,7 @@ struct FunctionDebugInfo {
 private:
     FunctionDebugInfo(const FunctionDebugInfo &);
 public:
-    FunctionDebugInfo() : eFunctionType(IFunction::NORMAL) {}
+    FunctionDebugInfo() : eFunctionType(IFunction::FT_NORMAL) {}
     void Clear(bool);
 
     void Swap(FunctionDebugInfo &arOther) {

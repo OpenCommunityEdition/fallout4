@@ -12,7 +12,8 @@ namespace bnet {
 class UgcCreationInfo {
 public:
     typedef _impl::FixedString<128> ProductNameStringT;
-    UgcCreationInfo(const char *, const char *, const char *, const _impl::FixedVector<_impl::FixedString<64>, 40> &, Language, const char *, const _impl::FixedVector<Platform, 10> &);
+    UgcCreationInfo(const char *, const char *, const char *, const _impl::FixedVector<_impl::FixedString<64>, 40> &, Language,
+        const char *, const _impl::FixedVector<Platform, 10> &);
     UgcCreationInfo(const char *title, const char *description, Platform platform)
         : m_title(title), m_description(description), m_notesSet(false), m_langSet(false), m_lang(LanguageEnumToString(Language::ENGLISH)),
           m_productNameSet(false) {

@@ -10,6 +10,7 @@
 #include "shared/magic/effectarchetype.h"
 #include "shared/magic/magicsystemdefs.h"
 #include "shared/misc/bgslocalizedstring.h"
+#include "shared/tesforms/world/bgsreferenceeffect.h"
 
 class ActorValueInfo;
 class BGSArtObject;
@@ -65,7 +66,8 @@ public:
         ACCUMULATE = 0x40000000,
     };
     struct EffectSettingData {
-        EffectSettingData();
+        EffectSettingData()
+            : iFlags(0), fBaseCost(0.0f), pAssociatedForm(0), pAssociatedSkill(0), pResistVariable(0), iNumCounterEffects(0), pLight(0), fTaperWeight(0.0f), pEffectShader(0), pEnchantEffect(0), iMinimumSkill(0), iSpellmakingArea(0), fSpellmakingChargeTime(0.0f), fTaperCurve(0.0f), fTaperDuration(0.0f), fSecondaryAVWeight(0.0f), eArchetype(EffectArchetypes::VALUE_MODIFIER), pPrimaryAV(0), pProjectileBase(0), pExplosion(0), eCastingType(MagicSystem::CASTING_COUNT), eDelivery(MagicSystem::DELIVERY_COUNT), pSecondaryAV(0), pCastingArt(0), pHitEffectArt(0), pImpactDataSet(0), fSkillUsageMult(0.0f), pDualCastData(0), fDualCastScale(1.0f), pEnchantEffectArt(0), pHitVisuals(0), pEnchantVisuals(0), pEquipAbility(0), pImageSpaceMod(0), pPerk(0), eCastingSoundLevel(static_cast<SOUND_LEVEL>(1)), fAIScore(0.0f), fAIDelayTime(0.0f) {}
         unsigned int iFlags;  // 0x0
         float fBaseCost;  // 0x4
         TESForm * pAssociatedForm;  // 0x8
@@ -122,7 +124,7 @@ public:
 
     template <class Functor>
     static void ForEachCastingSound(Functor &arFunctor) {
-        for (int i = 0; i <= 4; ++i)
+        for (int i = MagicSystem::QFirstCastingSoundID(); i <= MagicSystem::QLastCastingSoundID(); ++i)
             arFunctor(static_cast<MagicSystem::SoundID>(i));
     }
 
@@ -147,7 +149,7 @@ public:
     bool IsBarrierEffect() const { return (data.iFlags >> 25) & 1; }
     bool CreatesProjectileOnLocation() const { return data.eDelivery == MagicSystem::TARGET_LOCATION && data.pProjectileBase; }
     bool IsSummonCreatureEffect() const { return EffectArchetypes::GetAssociatedFormType(data.eArchetype) == NPC__ID; }
-    const BGSLocalizedString & GetEffectName() const;
+    const BGSLocalizedString &GetEffectName() const { return GetFullNameString(); }
     void SetEffectName(const char * apEffectName);
     float QBaseCost() const { return data.fBaseCost; }
     void SetBaseCost(float afBaseCost) { data.fBaseCost = afBaseCost; }
@@ -187,11 +189,23 @@ public:
     void SetLight(TESObjectLIGH *);
     TESImageSpaceModifier *QImageSpaceMod() const { return data.pImageSpaceMod; }
     void SetImageSpaceMod(TESImageSpaceModifier *);
-    TESEffectShader * QEffectShader() const;
+    TESEffectShader *QEffectShader() const {
+        if (data.pHitVisuals)
+            return data.pHitVisuals->QEffectShader();
+        return data.pEffectShader;
+    }
     void SetEffectShader(TESEffectShader *);
-    TESEffectShader * QEnchantEffectShader() const;
+    TESEffectShader *QEnchantEffectShader() const {
+        if (data.pEnchantVisuals)
+            return data.pEnchantVisuals->QEffectShader();
+        return data.pEnchantEffect;
+    }
     void SetEnchantEffectShader(TESEffectShader *);
-    BGSArtObject * QEnchantEffectArt() const;
+    BGSArtObject *QEnchantEffectArt() const {
+        if (data.pEnchantVisuals)
+            return data.pEnchantVisuals->QArtObject();
+        return data.pEnchantEffectArt;
+    }
     void SetEnchantEffectArt(BGSArtObject *);
     void SetProjectile(BGSProjectile * apProjectile);
     BGSProjectile *QProjectile() const { return data.pProjectileBase; }
@@ -206,7 +220,11 @@ public:
     virtual const char * GetObjectTypeName() const;
     BGSArtObject *QCastingArt() const { return data.pCastingArt; }
     void SetCastingArt(BGSArtObject *);
-    BGSArtObject * QHitEffectArt() const;
+    BGSArtObject *QHitEffectArt() const {
+        if (data.pHitVisuals)
+            return data.pHitVisuals->QArtObject();
+        return data.pHitEffectArt;
+    }
     void SetHitEffectArt(BGSArtObject *);
     BGSReferenceEffect *QHitVisuals() const { return data.pHitVisuals; }
     BGSReferenceEffect * QEnchantVisuals() const;
@@ -246,7 +264,7 @@ public:
     const char *QMagicItemDescription() const { return strMagicItemDescription.QString(); }
     void SetMagicItemDescription(const char *);
     bool CheckConditions(TESObjectREFR * apEffectTarget, TESObjectREFR * apSpellCaster);
-    bool HasConditions() const;
+    bool HasConditions() const { return !Conditions.IsEmpty(); }
     void SetCastingSoundLevel(SOUND_LEVEL aeLevel) { data.eCastingSoundLevel = aeLevel; }
     SOUND_LEVEL QCastingSoundLevel() const { return data.eCastingSoundLevel; }
     void SetAIScore(float afValue) { data.fAIScore = afValue; }

@@ -1,24 +1,24 @@
 #pragma once
 #include "bssystem/bsfixedstring.h"
+#include "gamebryo/corelibs/nianimation/bsanimnote.h"
+#include "gamebryo/corelibs/nianimation/niblendinterpolator.h"
+#include "gamebryo/corelibs/nianimation/niinterpcontroller.h"
+#include "gamebryo/corelibs/nianimation/nistringpalette.h"
+#include "gamebryo/corelibs/nianimation/nitextkeyextradata.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "gamebryo/corelibs/nimain/nitimecontroller.h"
+#include <float.h>
 
-class BSAnimNote;
 class NiAVObject;
 class NiAVObjectPalette;
-class NiBlendInterpolator;
 class NiCloningProcess;
 class NiControllerManager;
 class NiControllerSequence;
-class NiInterpController;
-class NiInterpolator;
 class NiObjectNET;
 class NiRTTI;
 class NiSequence;
 class NiStream;
-class NiStringPalette;
-class NiTextKeyExtraData;
 class NiTextKeyMatch;
 template <class T> class NiTObjectArray;
 

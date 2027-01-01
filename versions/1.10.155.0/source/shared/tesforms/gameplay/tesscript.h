@@ -99,7 +99,7 @@ public:
     virtual bool Load(TESFile *pFile);
     SCRIPT_HEADER *GetHeader() { return &m_header; }
     char *GetText() { return m_text; }
-    unsigned int GetTextLength() const;
+    unsigned int GetTextLength() const { return m_text ? strlen(m_text) : 0; }
     void SetText(const char *newText);
     char *GetCompiledData() { return m_data; }
     ScriptLocals *CloneLocals();
@@ -2002,7 +2002,7 @@ protected:
     void ClearAllReferenceObjects();
     Script &ClearVariableList(const Script &);
 private:
-    static TESForm *pCrimeVictim;
+    static __declspec(thread) TESForm *pCrimeVictim;
     static BSCriticalSection ScriptRefListCrit;
     static BSSimpleList<TESObjectREFR *> ReferencesToEnable;
     static BSSimpleList<TESObjectREFR *> ReferencesToDisable;
@@ -2015,11 +2015,11 @@ private:
     static ScriptLocals *pLastScriptLocals;
     static unsigned int iLastRefSearchIndex;
     static SCRIPT_REFERENCED_OBJECT *pLastRefObject;
-    static const TESQuest *pScopeQuest;
-    static const BGSStoryEvent *pScopeEvent;
-    static Actor *pScopeActor;
-    static TESObjectREFR *pScopeRef;
-    static const BGSPackageDataList *pScopePackageDataList;
+    static __declspec(thread) const TESQuest *pScopeQuest;
+    static __declspec(thread) const BGSStoryEvent *pScopeEvent;
+    static __declspec(thread) Actor *pScopeActor;
+    static __declspec(thread) TESObjectREFR *pScopeRef;
+    static __declspec(thread) const BGSPackageDataList *pScopePackageDataList;
     SCRIPT_HEADER m_header;
     char *m_text;
     char *m_data;

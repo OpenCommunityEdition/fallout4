@@ -21,8 +21,8 @@ public:
     void Save();
     void Copy(const BGSDirectionalAmbientLightingColors & aCopy);
     bool Compare(const BGSDirectionalAmbientLightingColors & aComp);
-    unsigned int QColor(BGSDirectionalAmbientLightingColors::ColorIndex aeColor) const;
-    void SetColor(BGSDirectionalAmbientLightingColors::ColorIndex aeColor, unsigned int auiColor);
+    unsigned int QColor(BGSDirectionalAmbientLightingColors::ColorIndex aeColor) const { return uiColorValuesA[aeColor]; }
+    void SetColor(BGSDirectionalAmbientLightingColors::ColorIndex aeColor, unsigned int auiColor) { uiColorValuesA[aeColor] = auiColor; }
     void SetFresnel(float afFresnel) {}
     float QFresnel() const { return fFresnelPower; }
 protected:

@@ -47,7 +47,8 @@ public:
         };
         ActivationCompletionInfo(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahActor, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahTarget, BGSProcedureActivateExecState::ActivationCompletionInfo::TYPE aeType)
             : hActor(ahActor), hTarget(ahTarget), eType(aeType) {}
-        ActivationCompletionInfo();
+        ActivationCompletionInfo()
+            : hActor(BSUntypedPointerHandle<21, 5>::hNull), hTarget(BSUntypedPointerHandle<21, 5>::hNull), eType(COMPLETION_ATTACH) {}
         void SaveGame(BGSSaveFormBuffer * apSaveGameBuffer);
         void LoadGame(BGSLoadFormBuffer * apLoadGameBuffer);
         BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hActor;  // 0x0

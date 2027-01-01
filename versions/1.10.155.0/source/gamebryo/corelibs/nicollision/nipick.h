@@ -1,12 +1,11 @@
 #pragma once
 #include "gamebryo/corelibs/nimain/nicolor.h"
+#include "gamebryo/corelibs/nimain/ninode.h"
 #include "gamebryo/corelibs/nimain/nipoint2.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "gamebryo/corelibs/nimain/nitarray.h"
-
-class NiAVObject;
-class NiNode;
+#include <new>
 
 class NiPick {
 public:
@@ -102,7 +101,7 @@ public:
     void ClearResultsArray(bool bDeallocateRecords);
     const Results &GetResults() const;
     Results &GetResults() { return m_pickResults; }
-    Record *Add(NiAVObject *pkObject) { return m_pickResults.AddNew(pkObject); }
+    Record *Add(NiAVObject *pkObject);
     unsigned int GetSize();
     Record *GetLastAddedRecord();
 protected:

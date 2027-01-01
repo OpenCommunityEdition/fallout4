@@ -27,7 +27,7 @@ public:
         FLAG_END,
     };
     struct GameData {
-        GameData();
+        GameData() : usKnownEffectFlags(0), usPlayerUses(0) {}
         unsigned short usKnownEffectFlags;  // 0x0
         unsigned short usPlayerUses;  // 0x2
     };
@@ -37,12 +37,12 @@ public:
     virtual void ClearData();
     virtual void InitItemImpl();
     virtual BGSKeyword * GetDefaultKeyword() const;
-    virtual bool IsFood() const;
+    virtual bool IsFood() const { return GetData()->IsFlagSet(1); }
     virtual MagicSystem::SpellType GetSpellType() const { return MagicSystem::WORTCRAFT; }
     virtual MagicSystem::CastingType GetCastingType() const { return MagicSystem::FIRE_AND_FORGET; }
     virtual MagicSystem::Delivery GetDelivery() const { return MagicSystem::SELF; }
     virtual unsigned int GetMaxEffectCount() const { return 4; }
-    bool GetIngredientEffectLearned(unsigned int aiEffectIndex) const;
+    bool GetIngredientEffectLearned(unsigned int aiEffectIndex) const { return (gamedata.usKnownEffectFlags & (1 << aiEffectIndex)) != 0; }
     unsigned short QKnownEffectFlags() const { return gamedata.usKnownEffectFlags; }
     void SetIngredientEffectLearned(unsigned int aiEffectIndex);
     void LearnAllIngredientEffects();

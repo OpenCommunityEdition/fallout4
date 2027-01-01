@@ -26,9 +26,13 @@ namespace BSSkin { class Instance; }
 
 class BSFaceGenModelMeshData : public BSIntrusiveRefCounted {
 public:
-    const BSTSmartPointer<BSFaceGenDB::TRI::TriData, BSTSmartPointerIntrusiveRefCount> & GetTri() const;
-    BSFaceGenMorphData * QMorphData() const;
-    const FffTriFileDataS & QTriData() const;
+    const BSTSmartPointer<BSFaceGenDB::TRI::TriData, BSTSmartPointerIntrusiveRefCount> &GetTri() const { return hTri->QData(); }
+    BSFaceGenMorphData *QMorphData() const {
+        if (hTri && hTri->QData())
+            return hTri->QData()->QMorphData();
+        return 0;
+    }
+    const FffTriFileDataS &QTriData() const { return hTri->QData()->QData(); }
 private:
     BSFaceGenModelMeshData(const BSFaceGenModelMeshData &);
 public:

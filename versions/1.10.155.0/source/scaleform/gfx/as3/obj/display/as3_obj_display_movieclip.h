@@ -67,7 +67,7 @@ public:
         void Set(Scaleform::MemoryHeap *, unsigned int, unsigned int, const Scaleform::GFx::AS3::Instances::fl_display::MovieClip::FrameScript::Descr *);
         const Scaleform::GFx::AS3::Instances::fl_display::MovieClip::FrameScript::Descr * Get(unsigned int);
         void Clear();
-        bool IsEmpty() const;
+        bool IsEmpty() const { return DescrCnt == 0; }
         void ForEachChild_GC(Scaleform::GFx::AS3::RefCountCollector<328> *, void (*)(Scaleform::GFx::AS3::RefCountCollector<328> *, const Scaleform::GFx::AS3::RefCountBaseGC<328> **)) const;
     private:
         unsigned char * pData;  // 0x0

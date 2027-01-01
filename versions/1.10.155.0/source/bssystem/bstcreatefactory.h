@@ -19,8 +19,11 @@ public:
     typedef BSTFactoryManager<T, IBSTCreator<U>, V, ::BSTSingletonImplicit> BSTFactoryType;
 
     static U *Create(const T &arIdentifier) {
+        U *pRet = nullptr;
         const IBSTCreator<U> *pCreator = BSTFactoryType::QInstance().GetFactory(arIdentifier);
-        return pCreator ? pCreator->Create() : nullptr;
+        if (pCreator)
+            pRet = pCreator->Create();
+        return pRet;
     }
 
     static void Destroy(const T &arIdentifier, const U *apCreatedObject) {

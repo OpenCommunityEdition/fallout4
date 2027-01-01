@@ -14,7 +14,7 @@ public:
         SEQUENCE,
         RUN_AGAIN,
     };
-    BGSAnimationSequencer();
+    BGSAnimationSequencer() : uiNumSequences(0) {}
     ~BGSAnimationSequencer();
     static bool EvaluateSequence(BGSActionData & arData);
     static BGSActionData * TriggerNextAnim(const BSAnimationGraphEvent & arEventC, BSTEventSource<BSAnimationGraphEvent> * apSource);

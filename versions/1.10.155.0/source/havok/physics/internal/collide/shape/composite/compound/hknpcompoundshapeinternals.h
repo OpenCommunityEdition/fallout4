@@ -10,6 +10,8 @@
 #include "havok/physics/physics/collide/query/collector/hknpcollisionquerycollector.h"
 #include "havok/physics/physics/collide/shape/composite/compound/hknpcompoundshape.h"
 
+struct hkcdRay;
+class hknpDynamicCompoundShape;
 class hkAabb;
 class hkClass;
 class hkFinishLoadedObjectFlag;

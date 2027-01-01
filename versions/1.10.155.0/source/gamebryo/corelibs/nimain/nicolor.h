@@ -40,7 +40,7 @@ public:
     }
 
     void GetRGB(unsigned int *auiOut) const {
-        *auiOut = ((((unsigned char)(b * 255.0f) << 8) | (unsigned char)(g * 255.0f)) << 8) | (unsigned char)(r * 255.0f);
+        *auiOut = (unsigned char)(r * 255.0f) | (((unsigned char)(g * 255.0f) | ((unsigned char)(b * 255.0f) << 8)) << 8);
     }
 
     void ExtractFlashRGB(unsigned int);
@@ -170,13 +170,13 @@ public:
     }
 
     void GetRGBA(unsigned int *auiOut, float afAlpha) const {
-        *auiOut = ((((((unsigned int)(afAlpha * 255.0f) << 8) | (unsigned char)(b * 255.0f)) << 8) | (unsigned char)(g * 255.0f)) << 8) |
-                  (unsigned char)(r * 255.0f);
+        *auiOut = (unsigned char)(r * 255.0f) |
+                  (((unsigned char)(g * 255.0f) | (((unsigned char)(b * 255.0f) | ((unsigned int)(afAlpha * 255.0f) << 8)) << 8)) << 8);
     }
 
     void GetRGBA(unsigned int *auiOut) const {
-        *auiOut = ((((((unsigned int)(a * 255.0f) << 8) | (unsigned char)(b * 255.0f)) << 8) | (unsigned char)(g * 255.0f)) << 8) |
-                  (unsigned char)(r * 255.0f);
+        *auiOut = (unsigned char)(r * 255.0f) |
+                  (((unsigned char)(g * 255.0f) | (((unsigned char)(b * 255.0f) | ((unsigned int)(a * 255.0f) << 8)) << 8)) << 8);
     }
 
     NiColorA &operator+=(const NiColorA &c) {

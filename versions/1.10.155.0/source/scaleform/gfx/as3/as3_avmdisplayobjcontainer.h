@@ -69,6 +69,10 @@ public:
     virtual bool GetObjectsUnderPoint(Scaleform::ArrayDH<Scaleform::Ptr<Scaleform::GFx::DisplayObjectBase>, 2, Scaleform::ArrayDefaultPolicy> *, const Scaleform::Render::Point<float> &) const;
 };
 
+inline AvmDisplayObjContainer *ToAvmDisplayObjContainer(DisplayObjContainer *obj) {
+    return obj ? static_cast<AvmDisplayObjContainer *>(obj->GetAvmObjImpl()->ToAvmDispContainerBase()) : 0;
+}
+
 }  // namespace AS3
 
 }  // namespace GFx

@@ -7,6 +7,7 @@
 #include "bscore/bsthread.h"
 #include "bscore/bstlocklessqueue.h"
 #include "bsgraphics/bsgraphicsresourcecache.h"
+#include "bsgraphics/win32/bsgraphicsrenderer_win32.h"
 
 struct DeferredRequestQueue;
 namespace BSGraphics { class Buffer; class StructuredBuffer; class Texture; struct DeferredTextureCopyInfo; struct ImmutableConstantBuffer; }

@@ -6,6 +6,7 @@
 #include "havok/common/base/thread/criticalsection/hkcriticalsection.h"
 #include "havok/geometry/internal/types/hkcdfouraabb.h"
 
+struct hkcdRay;
 class hkAabb;
 class hkClass;
 class hkFinishLoadedObjectFlag;

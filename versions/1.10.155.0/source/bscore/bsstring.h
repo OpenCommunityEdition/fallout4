@@ -2,6 +2,7 @@
 #include "bscore/bscoremath.h"
 #include "bscore/bscoretypes.h"
 #include "bscore/bscoreutils.h"
+#include "bscore/win32/bsstring_win32.h"
 #include <ctype.h>
 #include <stdarg.h>
 #include <stdio.h>

@@ -31,15 +31,26 @@ struct hknpCommandDispatchType {
     };
 };
 
+// The mask of the first N bits of a key.
+extern const unsigned int hknpShapeKeyPath_usedBitsMaskTable[];
+
 struct hknpShapeKeyPath {
     hknpShapeKeyPath(unsigned int, int);
-    hknpShapeKeyPath();
+    hknpShapeKeyPath() : m_key(0xFFFFFFFF), m_size(0) {}
     void reset() {
         m_key = 0xFFFFFFFF;
         m_size = 0;
     }
-    void appendSubKey(unsigned int subkey, int sizeInBits);
-    unsigned int makeKey(unsigned int subkey, int sizeInBits) const;
+    void appendSubKey(unsigned int subkey, int sizeInBits) {
+        m_key = makeKey(subkey, sizeInBits);
+        m_size += sizeInBits;
+    }
+    unsigned int makeKey(unsigned int subkey, int sizeInBits) const {
+        const int size = m_size + sizeInBits;
+        const unsigned int shiftedSubkey = ((subkey + 1) << (32 - size)) - 1;
+        const unsigned int maskedOldKey = m_key & hknpShapeKeyPath_usedBitsMaskTable[m_size];
+        return shiftedSubkey | maskedOldKey;
+    }
     unsigned int getKey() const;
     void setFromKey(unsigned int, int);
     void setUnusedBits();
@@ -140,7 +151,7 @@ struct hknpCollisionCacheDestructReason {
 struct hknpQueryFilterData {
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hknpQueryFilterData);
     hknpQueryFilterData(const hknpBody &);
-    hknpQueryFilterData();
+    hknpQueryFilterData() : m_materialId(hknpMaterialId::invalid()), m_collisionFilterInfo(0), m_userData(0) {}
     void setFromBody(const hknpBody &body);
     hknpMaterialId m_materialId;
     hkPadSpu<unsigned int> m_collisionFilterInfo;

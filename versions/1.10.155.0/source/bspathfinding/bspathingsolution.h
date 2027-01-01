@@ -1,6 +1,7 @@
 #pragma once
 #include "bscore/bstarray.h"
 #include "bscore/bstsmallarray.h"
+#include "bspathfinding/bsvirtualpathingnode.h"
 #include "bssystem/bstsmartpointer.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 
@@ -15,7 +16,6 @@ class BSPathingSpline;
 class BSPathingStreamRead;
 class BSPathingStreamWrite;
 class BSTArrayHeapAllocator;
-class BSVirtualPathingNode;
 class IDebugText;
 class NiPoint3;
 class NiPoint3A;

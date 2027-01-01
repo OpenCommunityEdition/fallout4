@@ -9,7 +9,7 @@ template <class T> struct BSTSmartPointerIntrusiveRefCount;
 
 class BGSDeferredPathHelper {
 public:
-    BGSDeferredPathHelper();
+    BGSDeferredPathHelper() : bWaitingForPathResult(false) {}
     bool BuildDeferredPath(Actor & arActor, BSTSmartPointer<BSPathingRequest, BSTSmartPointerIntrusiveRefCount> & arspRequest, float afPredictionLookAheadTime, bool abForceBuild);
     bool CheckAndSetDeferredPath(Actor & arActor);
     bool CheckAndReturnDeferredPath(BSTSmartPointer<BSPathingSolution, BSTSmartPointerIntrusiveRefCount> & aspSolution);

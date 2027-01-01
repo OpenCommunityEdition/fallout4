@@ -147,7 +147,7 @@ public:
 
 private:
     EntryType **Search(const ID &arID, const EntryType *const apTombstone) const;
-    static void AddToFreshTable(EntryType **appTable, unsigned int auiTableSize, EntryType *apEntry);
+    static void AddToFreshTable(EntryType **appTable, unsigned int aTableSize, EntryType *apEntry);
     void RemoveTombstones();
 
     static const unsigned int COUNT_MASK = 0x7fffffff;
@@ -173,40 +173,52 @@ void REntryCache<Traits>::ForEachImpl(const FunctorType &arFunctor) const {
 
 template <class Traits>
 typename REntryCache<Traits>::EntryType *REntryCache<Traits>::AcquireIfAvailImpl(const ID &arID) const {
-    EntryType *pResult = 0;
-    EntryType **ppEntry = Search(arID, QTombstone());
-    if (ppEntry && *ppEntry && *ppEntry != QTombstone() && (*ppEntry)->QNameID() == arID)
-        pResult = (*ppEntry)->ReplicateIfAvailable();
-    return pResult;
+    EntryType *presult = 0;
+    EntryType **ppresult = Search(arID, QTombstone());
+    if (ppresult) {
+        EntryType *pentry = *ppresult;
+        if (pentry && pentry != QTombstone() && pentry->NameID == arID)
+            presult = pentry->ReplicateIfAvailable();
+    }
+    return presult;
 }
 
 template <class Traits>
 typename REntryCache<Traits>::EntryType *REntryCache<Traits>::AcquireIfAvailOrBusyImpl(const ID &arID) const {
-    EntryType *pResult = 0;
-    EntryType **ppEntry = Search(arID, QTombstone());
-    if (ppEntry && *ppEntry && *ppEntry != QTombstone() && (*ppEntry)->QNameID() == arID)
-        pResult = (*ppEntry)->ReplicateIfAvailableOrBusy();
-    return pResult;
+    EntryType *presult = 0;
+    EntryType **ppresult = Search(arID, QTombstone());
+    if (ppresult) {
+        EntryType *pentry = *ppresult;
+        if (pentry && pentry != QTombstone() && pentry->NameID == arID)
+            presult = pentry->ReplicateIfAvailableOrBusy();
+    }
+    return presult;
 }
 
 template <class Traits>
 typename REntryCache<Traits>::EntryType *REntryCache<Traits>::AcquireIfExistImpl(const ID &arID) const {
-    EntryType *pResult = 0;
-    EntryType **ppEntry = Search(arID, QTombstone());
-    if (ppEntry && *ppEntry && *ppEntry != QTombstone() && (*ppEntry)->QNameID() == arID) {
-        pResult = (*ppEntry)->Replicate();
-        _mm_mfence();
+    EntryType *presult = 0;
+    EntryType **ppresult = Search(arID, QTombstone());
+    if (ppresult) {
+        EntryType *pentry = *ppresult;
+        if (pentry && pentry != QTombstone() && pentry->NameID == arID) {
+            presult = pentry->Replicate();
+            _mm_mfence();
+        }
     }
-    return pResult;
+    return presult;
 }
 
 template <class Traits>
 ResourceState REntryCache<Traits>::PollStateImpl(const ID &arID) const {
-    ResourceState eResult = RS_NOT_SEEN;
-    EntryType **ppEntry = Search(arID, QTombstone());
-    if (ppEntry && *ppEntry && *ppEntry != QTombstone() && (*ppEntry)->QNameID() == arID)
-        eResult = static_cast<ResourceState>((*ppEntry)->QCtrl() & RS_MASK);
-    return eResult;
+    ResourceState eresult = RS_NOT_SEEN;
+    EntryType **ppresult = Search(arID, QTombstone());
+    if (ppresult) {
+        EntryType *pentry = *ppresult;
+        if (pentry && pentry != QTombstone() && pentry->NameID == arID)
+            eresult = static_cast<ResourceState>(pentry->QCtrl() & RS_MASK);
+    }
+    return eresult;
 }
 
 template <class Traits>
@@ -240,8 +252,8 @@ void REntryCache<Traits>::ForEach(const FunctorType &arFunctor) {
 template <class Traits>
 template <class FunctorType>
 typename REntryCache<Traits>::EntryType *REntryCache<Traits>::Acquire(const ID &arID, const FunctorType &arFunctor) {
-    BSSafeSleep sleeper;
     EntryType *presult = 0;
+    BSSafeSleep sleeper;
     do {
         AcquireReadCtrl(sleeper);
         EntryType **ppresult = Search(arID, QTombstone());
@@ -291,7 +303,7 @@ typename REntryCache<Traits>::EntryType *REntryCache<Traits>::Acquire(const ID &
                 TableSize = uinewSize;
                 ppTable = ppnewTable;
                 unsigned int uinewMax = uinewSize * 2 / 3;
-                MaxActive = uinewMax > 16 ? uinewMax : 16;
+                MaxActive = uinewMax < 16 ? 16 : uinewMax;
                 ++Active;
                 ++Misses;
                 TombstoneCount = 0;
@@ -331,8 +343,8 @@ typename REntryCache<Traits>::EntryType *REntryCache<Traits>::AcquireIfExist(con
 
 template <class Traits>
 typename REntryCache<Traits>::EntryType *REntryCache<Traits>::AcquireFresh(const ID &arID) {
-    BSSafeSleep sleeper;
     EntryType *presult = 0;
+    BSSafeSleep sleeper;
     do {
         AcquireReadCtrl(sleeper);
         EntryType **ppresult = Search(arID, QTombstone());
@@ -377,7 +389,7 @@ template <class FunctorType>
 EntryCacheTryReleaseResult REntryCache<Traits>::TryRelease(EntryType *apEntry, const FunctorType &arIsReleasable, bool abWaitLock) {
     BSSafeSleep sleeper;
     EntryCacheTryReleaseResult eresult = ECTRR_NO_LOCK;
-    for (;;) {
+    do {
         if (Ctrl.CAS(0, WRITE_MARK) == 0) {
             _mm_mfence();
             eresult = ECTRR_NO_RELEASE;
@@ -402,12 +414,11 @@ EntryCacheTryReleaseResult REntryCache<Traits>::TryRelease(EntryType *apEntry, c
                 } while (--toexamine);
             }
             ReleaseWriteCtrl();
-            break;
+            abWaitLock = false;
+        } else if (abWaitLock) {
+            sleeper.Sleep();
         }
-        if (!abWaitLock)
-            break;
-        sleeper.Sleep();
-    }
+    } while (abWaitLock);
     return eresult;
 }
 
@@ -449,43 +460,43 @@ void REntryCache<Traits>::Clear() {
 // The place of the entry with this name, or else the place where it can go; 0 if the table is full.
 template <class Traits>
 typename REntryCache<Traits>::EntryType **REntryCache<Traits>::Search(const ID &arID, const EntryType *const apTombstone) const {
-    EntryType **ppResult = 0;
-    unsigned int uiMask = TableSize - 1;
-    unsigned int uiIndex = arID.QFile() & uiMask;
-    unsigned int uiLeft = TableSize;
+    unsigned int toexamine = TableSize;
+    unsigned int mask = TableSize - 1;
+    unsigned int index = arID.QFile() & mask;
+    EntryType **ppresult = 0;
     do {
-        EntryType **ppEntry = ppTable + uiIndex;
-        if (!*ppEntry) {
-            if (!ppResult)
-                ppResult = ppEntry;
-            uiLeft = 1;
-        } else if (*ppEntry == apTombstone) {
-            if (!ppResult)
-                ppResult = ppEntry;
-            uiIndex = (uiIndex * 5 + 1) & uiMask;
-        } else if ((*ppEntry)->QNameID() == arID) {
-            ppResult = ppEntry;
-            uiLeft = 1;
+        EntryType **ppentry = ppTable + index;
+        if (!*ppentry) {
+            if (!ppresult)
+                ppresult = ppentry;
+            toexamine = 1;
+        } else if (*ppentry == apTombstone) {
+            if (!ppresult)
+                ppresult = ppentry;
+            index = (index * 5 + 1) & mask;
+        } else if ((*ppentry)->NameID == arID) {
+            ppresult = ppentry;
+            toexamine = 1;
         } else {
-            uiIndex = (uiIndex * 5 + 1) & uiMask;
+            index = (index * 5 + 1) & mask;
         }
-    } while (--uiLeft);
-    return ppResult;
+    } while (--toexamine);
+    return ppresult;
 }
 
 template <class Traits>
-void REntryCache<Traits>::AddToFreshTable(EntryType **appTable, unsigned int auiTableSize, EntryType *apEntry) {
-    unsigned int uiMask = auiTableSize - 1;
-    unsigned int uiIndex = apEntry->QNameID().QFile() & uiMask;
-    unsigned int uiLeft = uiMask;
+void REntryCache<Traits>::AddToFreshTable(EntryType **appTable, unsigned int aTableSize, EntryType *apEntry) {
+    unsigned int mask = aTableSize - 1;
+    unsigned int index = apEntry->NameID.QFile() & mask;
+    unsigned int toexamine = mask;
     do {
-        if (!appTable[uiIndex]) {
-            appTable[uiIndex] = apEntry;
-            uiLeft = 1;
+        if (!appTable[index]) {
+            appTable[index] = apEntry;
+            toexamine = 1;
         } else {
-            uiIndex = (uiIndex * 5 + 1) & uiMask;
+            index = (index * 5 + 1) & mask;
         }
-    } while (--uiLeft);
+    } while (--toexamine);
 }
 
 template <class Traits>

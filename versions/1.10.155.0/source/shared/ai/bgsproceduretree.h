@@ -85,7 +85,7 @@ public:
     };
     typedef BSTArrayConstIterator<IProcedureTreeItem *> TreeItemIter;
     virtual void AddChild(IProcedureTreeItem * apChild);
-    BGSProcedureTreeBranch();
+    BGSProcedureTreeBranch() : uiFlags(0) {}
     virtual ~BGSProcedureTreeBranch();
     virtual void Copy(const IProcedureTreeItem * apCopy, TESForm * apOwner);
     virtual void Load(TESFile * apFile);
@@ -136,7 +136,7 @@ class BGSProcedureTreeSequence : public BGSTypedItem<BGSProcedureTreeSequence, B
 
 class BGSProcedureTreeSequenceExecState : public BGSTypedItem<BGSProcedureTreeSequenceExecState, BGSProcedureTreeOneChildExecState> {
 public:
-    BGSProcedureTreeSequenceExecState();
+    BGSProcedureTreeSequenceExecState() : iNodeIndex(0) {}
     virtual unsigned int QNodeIndex() const { return iNodeIndex; }
     void SetNodeIndex(unsigned int aiNodeIndex) { iNodeIndex = aiNodeIndex; }
     virtual void SaveGame(BGSSaveFormBuffer * apSaveGameBuffer, CustomActorPackageData * apCustomData);
@@ -152,7 +152,7 @@ class BGSProcedureTreeStacked : public BGSTypedItem<BGSProcedureTreeStacked, BGS
 
 class BGSProcedureTreeStackedExecState : public BGSTypedItem<BGSProcedureTreeStackedExecState, BGSProcedureTreeOneChildExecState> {
 public:
-    BGSProcedureTreeStackedExecState();
+    BGSProcedureTreeStackedExecState() : iNodeIndex(0) {}
     virtual unsigned int QNodeIndex() const { return iNodeIndex; }
     void SetNodeIndex(unsigned int aiNodeIndex) { iNodeIndex = aiNodeIndex; }
     virtual void SaveGame(BGSSaveFormBuffer * apSaveGameBuffer, CustomActorPackageData * apCustomData);
@@ -164,7 +164,7 @@ private:
 
 class BGSProcedureTreeSimultaneous : public BGSTypedItem<BGSProcedureTreeSimultaneous, BGSProcedureTreeBranch> {
 public:
-    BGSProcedureTreeSimultaneous();
+    BGSProcedureTreeSimultaneous() : pFlagOverrides(0), bRequireAllChildrenToComplete(false) {}
     virtual void Process(BGSProcessContext & arContext) const;
     virtual const BGSPackageFlagOverrides *GetFlagOverrides() const { return pFlagOverrides; }
     virtual void SetFlagOverrides(BGSPackageFlagOverrides * apOverrides);
@@ -213,7 +213,7 @@ private:
 class BGSProcedureTreeRandom : public BGSTypedItem<BGSProcedureTreeRandom, BGSProcedureTreeBranch> {
 public:
     virtual void Process(BGSProcessContext & arContext) const;
-    BGSProcedureTreeRandom();
+    BGSProcedureTreeRandom() : bTryEachBeforeRepeating(true) {}
     virtual IProcedureTreeExecState * CreateExecState() const;
 private:
     bool bTryEachBeforeRepeating;  // 0x30
