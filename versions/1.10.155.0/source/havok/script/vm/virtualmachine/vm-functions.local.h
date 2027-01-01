@@ -10,6 +10,9 @@
 
 namespace hkbInternal {
 
+// What a function of C returns when it has yielded. Otherwise it is the number of results.
+const int HKS_YIELD = -234325;
+
 class HksFixedHeapSettings;
 struct hksInstruction;
 
@@ -186,6 +189,7 @@ void hksi_luaL_addchar(luaL_Buffer *, char);
 void hksi_luaL_addlstring(luaL_Buffer *, const char *, unsigned __int64);
 void hksi_luaL_addstring(luaL_Buffer *, const char *);
 void hksi_luaL_addvalue(luaL_Buffer *);
+int hksi_luaL_error(lua_State *, const char *, ...);
 int hksi_luaL_argerror(lua_State *, int, const char *);
 void hksi_luaL_buffinit(lua_State *, luaL_Buffer *);
 void hksi_luaL_pushresult(luaL_Buffer *);
@@ -295,5 +299,10 @@ void hks_newstruct(lua_State *, const char *, int);
 int hksi_hks_structid(lua_State *, int);
 int hks_structid(lua_State *, int);
 void hksi_hks_createstruct(lua_State *, const StructProto *);
+
+// interpreter.cpp
+namespace hks {
+template <int SHARING_MODE> int execute(lua_State *, const hksInstruction *, int);
+}
 
 }  // namespace hkbInternal

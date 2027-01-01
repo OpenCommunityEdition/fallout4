@@ -8,7 +8,6 @@
 class BGSAction;
 class BGSActionData;
 class BSFixedString;
-class BSTArrayHeapAllocator;
 class IDLE_ANIM_ROOT;
 class NiAVObject;
 class NiFormArray;
@@ -43,7 +42,7 @@ public:
         GTQ_THIRD,
         GTQ_FIRST,
     };
-    typedef BSTArray<TESIdleForm *, BSTArrayHeapAllocator> IdleFormArray;
+    typedef BSTArray<TESIdleForm *> IdleFormArray;
     typedef BSTArrayIterator<TESIdleForm *> IdleFormIterator;
     TESIdleManager();
     ~TESIdleManager();
@@ -67,10 +66,13 @@ public:
     TESIdleForm *GetIdleToPlay(TESObjectREFR *apActionRef, TESObjectREFR *apTargetRef, const BGSAction *apAction);
     TESIdleForm *GetIdleToPlay(BGSActionData *apActionData);
     bool HasAction(const TESObjectREFR *apActionRef, const BGSAction *apAction);
-    bool CollectIdles(TESObjectREFR &arActionRef, TESObjectREFR *apTargetRef, const BGSAction &arAction, BSScrapArray<const TESIdleForm *> &arIdleArray);
+    bool CollectIdles(TESObjectREFR &arActionRef, TESObjectREFR *apTargetRef, const BGSAction &arAction,
+                      BSScrapArray<const TESIdleForm *> &arIdleArray);
     bool CollectIdles(TESObjectREFR &, const BGSAction &, BSScrapArray<const TESIdleForm *> &);
     bool CollectIdles(BGSActionData &arActionData, BSScrapArray<const TESIdleForm *> &arIdleArray);
-    static bool CollectActionIdlesForRoot(unsigned int auiAction, const IDLE_ANIM_ROOT &arRoot, const TESObjectREFR *apActionRef, const TESObjectREFR *apActivatedRef, BSScrapArray<const TESIdleForm *> &arOutArray, const EVENT_COLLECT_FILTER *apFilterData, const bool abIgnoreConditionsC);
+    static bool CollectActionIdlesForRoot(unsigned int auiAction, const IDLE_ANIM_ROOT &arRoot, const TESObjectREFR *apActionRef,
+                                          const TESObjectREFR *apActivatedRef, BSScrapArray<const TESIdleForm *> &arOutArray,
+                                          const EVENT_COLLECT_FILTER *apFilterData, const bool abIgnoreConditionsC);
     static const BGSActionData *QCurrentActionData() { return pCurrentActionData; }
 private:
     static void GetBehaviorGraphNameForForm(TESForm *apForm, BSFixedString &aOutName, const NiAVObject *ap3d);
@@ -78,5 +80,5 @@ private:
     TESIdleForm *GetIdleForSequence(BGSActionData *apActionData, TESObjectREFR *apRef, TESObjectREFR *apTarget);
     static __declspec(thread) const BGSActionData *pCurrentActionData;
     BSTCaseInsensitiveStringMap<IDLE_ANIM_ROOT *> IdleArrayMap;
-    BSTArray<TESIdleForm *, BSTArrayHeapAllocator> LoadedIdleArray;
+    BSTArray<TESIdleForm *> LoadedIdleArray;
 };

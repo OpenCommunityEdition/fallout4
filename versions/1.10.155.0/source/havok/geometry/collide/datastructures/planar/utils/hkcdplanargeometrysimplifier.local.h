@@ -12,7 +12,7 @@
 struct hkContainerHeapAllocator;
 template <class T, T U, class V> struct hkHandle;
 template <class T> class hkLocalArray;
-namespace hkcdPlanarGeometryPrimitives { class PlaneIdDiscriminant; }
+namespace hkcdPlanarGeometryPrimitives { struct PlaneIdDiscriminant; }
 namespace hkndPlanarSimplificationImpl { struct EdgePolyPair; struct PolyMtlPair; }
 
 namespace hkndPlanarSimplificationImpl {

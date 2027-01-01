@@ -145,9 +145,11 @@ public:
     static void HideLimb(unsigned char auIndex, NiAVObject *apObj);
     static void HideOnCrippleGeometry(unsigned int auIndex, NiAVObject *apObj);
     static void ShowLimb(unsigned char auIndex, NiAVObject *apObj);
-    static void HideShowMeatcap(NiAVObject *apObj, unsigned int aiShowIndex, unsigned int aiShowSubindex, bool abDisableOthers, bool abRecurse);
+    static void HideShowMeatcap(NiAVObject *apObj, unsigned int aiShowIndex, unsigned int aiShowSubindex, bool abDisableOthers,
+                                bool abRecurse);
     void RemoveOnCrippleArtObject(Actor *apActor);
-    void QueueModels(BSAutoQueuedResourceCollection<AnimationSystemUtils::TESModelAndAnimationHandles> &arQueued, IO_TASK_PRIORITY aePriority, QueuedFile *apParent);
+    void QueueModels(BSAutoQueuedResourceCollection<AnimationSystemUtils::TESModelAndAnimationHandles> &arQueued,
+                     IO_TASK_PRIORITY aePriority, QueuedFile *apParent);
     void TestHavokLayer();
 protected:
     BSFixedString NodeName;

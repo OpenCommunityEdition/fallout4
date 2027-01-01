@@ -17,7 +17,7 @@ struct UIShaderColors {
         F_VerticalGradient = 4,
         F_UseAlphaForDropshadow = 8,
     };
-    UIShaderColors();
+    UIShaderColors() : BackgroundQuad(0.0f, 0.0f, 0.0f, 0.0f), ColorBrightness(1.0f), EnabledStates(0) {}
     bool HasAnyFXEnabled() const;
     bool HasBackgroundQuad() const { return EnabledStates & 1; }
     bool HasColorEffects() const { return ((static_cast<unsigned int>(EnabledStates) >> 1) & 1) != 0; }

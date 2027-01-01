@@ -107,7 +107,7 @@ __forceinline void hkQuaternionf::setMulInverse(const hkQuaternionf &q0, const h
     xyz.setCross(q1Imag, q0Imag);
     xyz.subMul(q0.getRealPart(), q1Imag);
     xyz.addMul(q1.getRealPart(), q0Imag);
-    const hkSimdFloat32 w = q0.m_vec.dot<4>(q1.m_vec);
+    const hkSimdFloat32 w = q0Imag.dot<4>(q1Imag);
     m_vec.setXYZ_W(xyz, w);
 }
 
@@ -118,7 +118,7 @@ __forceinline void hkQuaternionf::setInverseMul(const hkQuaternionf &q0, const h
     xyz.setCross(q1Imag, q0Imag);
     xyz.addMul(q0.getRealPart(), q1Imag);
     xyz.subMul(q1.getRealPart(), q0Imag);
-    const hkSimdFloat32 w = q0.m_vec.dot<4>(q1.m_vec);
+    const hkSimdFloat32 w = q0Imag.dot<4>(q1Imag);
     m_vec.setXYZ_W(xyz, w);
 }
 

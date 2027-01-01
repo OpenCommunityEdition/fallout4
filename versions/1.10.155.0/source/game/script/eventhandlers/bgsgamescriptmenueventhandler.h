@@ -65,11 +65,11 @@ public:
 private:
     MenuEventHandler &operator=(const MenuEventHandler &);
     BSTSmartPointer<BSScript::IVirtualMachine> pVM;
-    BSSpinLock MenuOpenCloseLock;
+    mutable BSSpinLock MenuOpenCloseLock;
     BSTHashMap<BSFixedString, BSTSmartPointer<Internal::EventRegistrationObjectList>, BSTDefaultScatterTable> MenuOpenCloseEvents;
-    BSSpinLock LooksMenuEventLock;
+    mutable BSSpinLock LooksMenuEventLock;
     BSTArray<BSTSmartPointer<BSScript::Object>> LooksMenuEventListeners;
-    BSSpinLock TutorialEventLock;
+    mutable BSSpinLock TutorialEventLock;
     BSTHashMap<BSFixedString, BSTSmartPointer<Internal::EventRegistrationObjectList>, BSTDefaultScatterTable> TutorialEventListeners;
 };
 

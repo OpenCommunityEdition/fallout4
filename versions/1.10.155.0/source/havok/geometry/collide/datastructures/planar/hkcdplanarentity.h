@@ -13,7 +13,7 @@ class hkcdPlanarGeometryPlanesCollection;
 struct hkGeometry;
 struct hkInternalClassMember;
 template <class T, T U, class V> struct hkHandle;
-namespace hkcdPlanarGeometryPrimitives { class PlaneIdDiscriminant; }
+namespace hkcdPlanarGeometryPrimitives { struct PlaneIdDiscriminant; }
 
 class hkcdPlanarEntityDebugger : public hkReferencedObject {
 public:

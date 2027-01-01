@@ -1,4 +1,5 @@
 #pragma once
+#include "bscore/bsstring.h"
 #include "shared/tesforms/character/bgsquestobjective.h"
 
 class BGSInstancedQuestObjective;
@@ -6,8 +7,6 @@ class BGSLoadFormBuffer;
 class BGSQuestObjective;
 class BGSSaveFormBuffer;
 class TESQuest;
-template <class T, int U, template <class, int> class V> class BSStringT;
-template <class T, int U> class DynamicMemoryManagementPol;
 
 class BGSInstancedQuestObjective {
 public:
@@ -23,7 +22,7 @@ public:
     void SetInstanceID(unsigned int auiID) { uiInstanceID = auiID; }
     TESQuest *QOwner() const { return pObjective->GetOwner(); }
     unsigned short QIndex() const { return pObjective->QIndex(); }
-    void GetDisplayText(BSStringT<char, -1, DynamicMemoryManagementPol> &arReturnText) const;
+    void GetDisplayText(BSString &arReturnText) const;
     bool CheckState(QUEST_OBJECTIVE_STATE aeState) const { return eInstanceState == aeState; }
     bool QCompleted() const { return eInstanceState == QOS_COMPLETED || eInstanceState == QOS_COMPLETED_DISPLAYED; }
     bool QFailed() const { return eInstanceState == QOS_FAILED || eInstanceState == QOS_FAILED_DISPLAYED; }

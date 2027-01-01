@@ -7,7 +7,7 @@
 
 class hkcdPlanarGeometry;
 class hkcdPlanarSolid;
-namespace hkcdPlanarGeometryPrimitives { class PlaneIdDiscriminant; }
+namespace hkcdPlanarGeometryPrimitives { struct PlaneIdDiscriminant; }
 
 class hkcdConvexCellsTree2D : public hkcdConvexCellsTree<hkcdPlanarGeometryPolygonCollection::Polygon, hkHandle<unsigned int, 0, hkcdPlanarGeometryPolygonCollection::PolygonIdDiscriminant>, hkcdPlanarGeometry> {
 public:
@@ -18,7 +18,7 @@ public:
     void buildFromSolid(hkcdPlanarSolid *);
     void splitCell(hkcdPlanarSolid *, hkHandle<unsigned int, 0, hkcdPlanarGeometryPolygonCollection::PolygonIdDiscriminant>, hkHandle<unsigned int, 268435455, hkcdPlanarGeometryPrimitives::PlaneIdDiscriminant>, hkHandle<unsigned int, 0, hkcdPlanarGeometryPolygonCollection::PolygonIdDiscriminant> &, hkHandle<unsigned int, 0, hkcdPlanarGeometryPolygonCollection::PolygonIdDiscriminant> &);
     hkHandle<unsigned int, 268435455, hkcdPlanarGeometryPrimitives::PlaneIdDiscriminant> getSupportPlaneId() const;
-    void setSupportPlaneId(hkHandle<unsigned int, 268435455, hkcdPlanarGeometryPrimitives::PlaneIdDiscriminant>);
+    void setSupportPlaneId(hkHandle<unsigned int, 268435455, hkcdPlanarGeometryPrimitives::PlaneIdDiscriminant> planeId) { m_supportPlaneId = planeId; }
 protected:
     static const hkcdPlanarGeometryPlanesCollection::Bounds s_polyBounds[6][4];
     hkHandle<unsigned int, 268435455, hkcdPlanarGeometryPrimitives::PlaneIdDiscriminant> m_supportPlaneId;

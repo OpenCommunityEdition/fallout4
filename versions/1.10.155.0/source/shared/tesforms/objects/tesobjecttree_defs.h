@@ -4,7 +4,6 @@
 #include "gamebryo/corelibs/nimain/nimatrix3.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 
-class BSTArrayHeapAllocator;
 class NiMatrix3;
 struct BoneData;
 
@@ -32,6 +31,6 @@ struct BoneData {
 
 struct BaseTreeData : public BSIntrusiveRefCounted {
     BaseTreeData(unsigned int auiBranches) : kBranchBoneData(auiBranches, auiBranches) {}
-    BSTArray<BoneData, BSTArrayHeapAllocator> kBranchBoneData;
-    BSTArray<NiMatrix3, BSTArrayHeapAllocator> kParentWorldBoneRotations;
+    BSTArray<BoneData> kBranchBoneData;
+    BSTArray<NiMatrix3> kParentWorldBoneRotations;
 };

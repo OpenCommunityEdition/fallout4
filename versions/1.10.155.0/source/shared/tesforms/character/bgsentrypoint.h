@@ -194,7 +194,8 @@ public:
     static const char *GetEntryPointName(BGSEntryPoint::ENTRY_POINT aeEntryPoint) { return EntryPoints[aeEntryPoint].pEntryPointName; }
     static BGSEntryPoint::EntryPointParameters *GetEntryPointParameters(BGSEntryPoint::ENTRY_POINT);
     static unsigned char GetEntryPointFunctionType(BGSEntryPoint::ENTRY_POINT);
-    static void SetConditionParams(BGSEntryPoint::ENTRY_POINT aeEntryPoint, ConditionCheckParams &arParams, BGSObjectInstance **apFilterForms);
+    static void SetConditionParams(BGSEntryPoint::ENTRY_POINT aeEntryPoint, ConditionCheckParams &arParams,
+                                   BGSObjectInstance **apFilterForms);
 protected:
     static BGSEntryPoint::EntryPoint EntryPoints[158];
 };

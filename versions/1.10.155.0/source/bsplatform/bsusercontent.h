@@ -52,7 +52,7 @@ public:
     class ReleaseNote {
     public:
         ReleaseNote(const bnet::UgcReleaseNote & arReleaseNote);
-        ReleaseNote();
+        ReleaseNote() : iVersion(0) {}
         const char *QDescription() const { return sDescription.QString(); }
         const char *QVersionName() const { return sVersionName.QString(); }
         const char *QPublishedDate() const { return sPublished.QString(); }

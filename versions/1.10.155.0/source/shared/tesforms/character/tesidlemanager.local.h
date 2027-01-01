@@ -25,7 +25,8 @@ namespace {
 class ObjectEventFinder {
     ObjectEventFinder(const ObjectEventFinder &);
 public:
-    ObjectEventFinder(const TESObjectREFR *, const TESObjectREFR *, BSScrapArray<const TESIdleForm *> &, const EVENT_COLLECT_FILTER *, const bool);
+    ObjectEventFinder(const TESObjectREFR *, const TESObjectREFR *, BSScrapArray<const TESIdleForm *> &, const EVENT_COLLECT_FILTER *,
+                      const bool);
     BSContainer::ForEachResult operator()(const TESIdleForm *) const;
     bool QSuccess() const;
 private:

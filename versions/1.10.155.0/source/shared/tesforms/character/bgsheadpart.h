@@ -14,7 +14,6 @@ class BGSColorForm;
 class BGSHeadPart;
 class BGSListForm;
 class BGSTextureSet;
-class BSTArrayHeapAllocator;
 class TESFile;
 class TESRace;
 template <class T> class BSScrapArray;
@@ -40,7 +39,7 @@ public:
         ChargenMorph,
         MorphCount,
     };
-    typedef BSTArray<BGSHeadPart *, BSTArrayHeapAllocator> HeadPartArray;
+    typedef BSTArray<BGSHeadPart *> HeadPartArray;
     typedef BSScrapArray<BGSHeadPart *> ScrapHeadPartArray;
     BGSHeadPart();
     virtual ~BGSHeadPart();
@@ -95,7 +94,7 @@ public:
     const BSFixedString &QFormEditorIDFixedString() const { return cFormEditorID; }
 #endif
 protected:
-    void CopyExtraPartsTo(BSTArray<BGSHeadPart *, BSTArrayHeapAllocator> &arExtraParts);
+    void CopyExtraPartsTo(BSTArray<BGSHeadPart *> &arExtraParts);
 public:
     template <class Functor>
     void ForEachExtraHeadPart(const Functor &t) { ExtraParts.ForEach(t); }
@@ -104,7 +103,7 @@ public:
 protected:
     char cFlags;
     BGSHeadPart::HeadPartType eType;
-    BSTArray<BGSHeadPart *, BSTArrayHeapAllocator> ExtraParts;
+    BSTArray<BGSHeadPart *> ExtraParts;
     BGSTextureSet *pTextureSet;
     TESModel ChargenModel;
     TESModelTri MorphsA[3];

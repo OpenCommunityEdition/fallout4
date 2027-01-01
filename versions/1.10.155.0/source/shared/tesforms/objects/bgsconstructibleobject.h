@@ -1,4 +1,5 @@
 #pragma once
+#include "bscore/bstarray.h"
 #include "bscore/bsttuple.h"
 #include "shared/ai/tescondition.h"
 #include "shared/formcomponents/bgspickupputdownsounds.h"
@@ -10,7 +11,6 @@ class BGSArtObject;
 class BGSConstructibleObject;
 class BGSInventoryList;
 class BGSKeyword;
-class BSTArrayHeapAllocator;
 class TESBoundObject;
 class TESFile;
 class TESFurniture;
@@ -34,7 +34,7 @@ public:
     virtual void ClearData();
     virtual bool Load(TESFile *apFile);
     virtual void InitItemImpl();
-    BSTArray<BSTTuple<TESForm *, BGSTypedFormValuePair::SharedVal>, BSTArrayHeapAllocator> *QRequiredItems() const {
+    BSTArray<BSTTuple<TESForm *, BGSTypedFormValuePair::SharedVal> > *QRequiredItems() const {
         return pRequiredItemA;
     }
     const TESCondition &QConditions() const { return Conditions; }
@@ -48,12 +48,21 @@ public:
     bool CanBeCreatedOnWorkbench(TESFurniture *apBench, bool abCheckConditions) const;
     bool PlayerPassesConditions() const;
     unsigned int CalcPlayerAptitudeForItem() const;
-    void CalcRequiredItemListForTier(BSTArray<BSTTuple<TESForm *, BGSTypedFormValuePair::SharedVal>, BSTArrayHeapAllocator> *&arpRequiredItemA, unsigned int auiTier) const;
-    bool RefHasRequiredItems(TESObjectREFR &arRef, BSScrapArray<BSTTuple<TESBoundObject *, unsigned int> > *apOutItemA, bool aRepairing) const;
-    static bool RefHasRequiredItems(BSTArray<BSTTuple<TESForm *, BGSTypedFormValuePair::SharedVal>, BSTArrayHeapAllocator> *apRequiredItemA, TESObjectREFR &arRef, BSScrapArray<BSTTuple<TESBoundObject *, unsigned int> > *apOutItemA, bool aRepairing);
-    static bool ListHasRequiredItems(BSTArray<BSTTuple<TESForm *, BGSTypedFormValuePair::SharedVal>, BSTArrayHeapAllocator> *apRequiredItemA, const BGSInventoryList &arList, BSScrapArray<BSTTuple<TESBoundObject *, unsigned int> > *apOutItemA, bool aRepairing);
-    bool RequiredItemArrayHasItem(unsigned int auiItemIndex, const BSScrapArray<BSTTuple<TESBoundObject *, unsigned int> > *apOutItemA, unsigned int *apiOutNeedsMore) const;
-    static bool RequiredItemArrayHasItem(BSTArray<BSTTuple<TESForm *, BGSTypedFormValuePair::SharedVal>, BSTArrayHeapAllocator> *apRequiredItemA, unsigned int auiItemIndex, const BSScrapArray<BSTTuple<TESBoundObject *, unsigned int> > *apOutItemA, unsigned int *apiOutNeedsMore);
+    void CalcRequiredItemListForTier(BSTArray<BSTTuple<TESForm *, BGSTypedFormValuePair::SharedVal> > *&arpRequiredItemA,
+                                     unsigned int auiTier) const;
+    bool RefHasRequiredItems(TESObjectREFR &arRef, BSScrapArray<BSTTuple<TESBoundObject *, unsigned int> > *apOutItemA,
+                             bool aRepairing) const;
+    static bool RefHasRequiredItems(BSTArray<BSTTuple<TESForm *, BGSTypedFormValuePair::SharedVal> > *apRequiredItemA, TESObjectREFR &arRef,
+                                    BSScrapArray<BSTTuple<TESBoundObject *, unsigned int> > *apOutItemA, bool aRepairing);
+    static bool ListHasRequiredItems(BSTArray<BSTTuple<TESForm *, BGSTypedFormValuePair::SharedVal> > *apRequiredItemA,
+                                     const BGSInventoryList &arList, BSScrapArray<BSTTuple<TESBoundObject *, unsigned int> > *apOutItemA,
+                                     bool aRepairing);
+    bool RequiredItemArrayHasItem(unsigned int auiItemIndex, const BSScrapArray<BSTTuple<TESBoundObject *, unsigned int> > *apOutItemA,
+                                  unsigned int *apiOutNeedsMore) const;
+    static bool RequiredItemArrayHasItem(BSTArray<BSTTuple<TESForm *, BGSTypedFormValuePair::SharedVal> > *apRequiredItemA,
+                                         unsigned int auiItemIndex,
+                                         const BSScrapArray<BSTTuple<TESBoundObject *, unsigned int> > *apOutItemA,
+                                         unsigned int *apiOutNeedsMore);
     static BGSConstructibleObject *FindRecipe(const TESForm *apForm);
     bool HasFilterKeyword(BGSKeyword *apKeyword) const { return FilterKeywordA.HasKeyword(apKeyword); }
     bool QUnfiltered() const { return FilterKeywordA.QSize() == 0; }
@@ -65,7 +74,7 @@ public:
 
     static const unsigned int uiTypeID = COBJ_ID;
 protected:
-    BSTArray<BSTTuple<TESForm *, BGSTypedFormValuePair::SharedVal>, BSTArrayHeapAllocator> *pRequiredItemA;
+    BSTArray<BSTTuple<TESForm *, BGSTypedFormValuePair::SharedVal> > *pRequiredItemA;
     TESCondition Conditions;
     TESForm *pCreatedItem;
     BGSKeyword *pBenchKeyword;

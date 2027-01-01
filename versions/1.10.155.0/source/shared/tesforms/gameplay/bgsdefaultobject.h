@@ -1,9 +1,9 @@
 #pragma once
+#include "bscore/bstarray.h"
 #include "bssystem/bsfixedstring.h"
 #include "shared/formcomponents/tesform.h"
 
 class BGSDefaultObject;
-class BSTArrayHeapAllocator;
 class TESFile;
 template <class T, class U> class BSTArray;
 
@@ -46,7 +46,7 @@ public:
     template <class T>
     T *QFormT() const { return static_cast<T *>(pForm); }
 private:
-    static BSTArray<BGSDefaultObject *, BSTArrayHeapAllocator> *pAllObjectsA;
+    static BSTArray<BGSDefaultObject *> *pAllObjectsA;
     TESForm *pForm;
     unsigned char eType;
 #ifndef BETAVERSION

@@ -1,17 +1,16 @@
 #pragma once
+#include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
 #include "bscore/bstscattertable.h"
 #include "bscore/bsthashmap.h"
 #include "bssystem/bsfixedstring.h"
 
 class BGSBaseAlias;
-class BSTArrayHeapAllocator;
 class TESFile;
 class TESForm;
 class TESQuest;
 template <class T, class U, template <class, class> class V> class BSTHashMap;
 template <class T, class U> class BSTArray;
-template <class T, class U> struct BSTDefaultScatterTable;
 
 class BGSBaseAlias {
 public:
@@ -51,7 +50,8 @@ public:
     virtual BGSBaseAlias *GetLinkedAlias() const = 0;
     BGSBaseAlias(TESQuest *apQuest, unsigned int aiID, const BSFixedString &aName)
         : AliasName(aName), pOwningQuest(apQuest), uiAliasID(aiID), uiFlags(0), eFillType(0) {}
-    BGSBaseAlias(TESQuest *apQuest, unsigned int aiID) : AliasName(static_cast<const char *>(0)), pOwningQuest(apQuest), uiAliasID(aiID), uiFlags(0), eFillType(0) {}
+    BGSBaseAlias(TESQuest *apQuest, unsigned int aiID)
+        : AliasName(static_cast<const char *>(0)), pOwningQuest(apQuest), uiAliasID(aiID), uiFlags(0), eFillType(0) {}
     BGSBaseAlias() : AliasName(static_cast<const char *>(0)), pOwningQuest(0), uiAliasID(uiInvalidAliasIDC), uiFlags(0), eFillType(0) {}
     unsigned int QFillType() const { return eFillType; }
     unsigned int QID() const { return uiAliasID; }
@@ -59,35 +59,35 @@ public:
     TESQuest *QOwningQuest() const { return pOwningQuest; }
     const BSFixedString &QName() const { return AliasName; }
     void SetName(const BSFixedString &aName) { AliasName = aName; }
-    bool QReservesForm() const { return uiFlags & 1; }
-    bool QOptional() const { return (uiFlags >> 1) & 1; }
-    bool QSceneOptional() const { return (uiFlags >> 24) & 1; }
-    bool QQuestObject() const { return (uiFlags >> 2) & 1; }
-    bool QAllowReuse() const { return (uiFlags >> 3) & 1; }
-    bool QAllowDead() const { return (uiFlags >> 4) & 1; }
-    bool QAllowDisabled() const { return (uiFlags >> 7) & 1; }
-    bool QEssential() const { return (uiFlags >> 6) & 1; }
-    bool QProtected() const { return (uiFlags >> 10) & 1; }
-    bool QLoadedOnly() const { return (uiFlags >> 5) & 1; }
-    bool QStoreName() const { return (uiFlags >> 8) & 1; }
-    bool QUsesNames() const { return (uiFlags >> 14) & 1; }
-    bool QAllowReserved() const { return (uiFlags >> 9) & 1; }
-    bool QAllowDestroyed() const { return (uiFlags >> 12) & 1; }
-    bool QFindClosestToPlayer() const { return (uiFlags >> 13) & 1; }
-    bool QIsForcedFromAlias() const { return (uiFlags >> 11) & 1; }
-    bool QInitiallyDisabled() const { return (uiFlags >> 15) & 1; }
-    bool QAllowCleared() const { return (uiFlags >> 16) & 1; }
-    bool QClearNameOnRemove() const { return (uiFlags >> 17) & 1; }
-    bool QActorsOnly() const { return (uiFlags >> 18) & 1; }
-    bool QTransient() const { return (uiFlags >> 19) & 1; }
-    bool QExternallyLinked() const { return (uiFlags >> 20) & 1; }
-    bool QNoPickPocket() const { return (uiFlags >> 21) & 1; }
-    bool QDataAlias() const { return (uiFlags >> 22) & 1; }
+    bool QReservesForm() const { return uiFlags & ALIAS_RESERVES; }
+    bool QOptional() const { return (uiFlags & ALIAS_OPTIONAL) != 0; }
+    bool QSceneOptional() const { return (uiFlags & ALIAS_SCENEOPTIONAL) != 0; }
+    bool QQuestObject() const { return (uiFlags & ALIAS_QUESTOBJECT) != 0; }
+    bool QAllowReuse() const { return (uiFlags & ALIAS_ALLOWREUSE) != 0; }
+    bool QAllowDead() const { return (uiFlags & ALIAS_ALLOWDEAD) != 0; }
+    bool QAllowDisabled() const { return (uiFlags & ALIAS_ALLOWDISABLED) != 0; }
+    bool QEssential() const { return (uiFlags & ALIAS_ESSENTIAL) != 0; }
+    bool QProtected() const { return (uiFlags & ALIAS_PROTECTED) != 0; }
+    bool QLoadedOnly() const { return (uiFlags & ALIAS_LOADEDONLY) != 0; }
+    bool QStoreName() const { return (uiFlags & ALIAS_STORENAME) != 0; }
+    bool QUsesNames() const { return (uiFlags & ALIAS_USESNAMES) != 0; }
+    bool QAllowReserved() const { return (uiFlags & ALIAS_ALLOWRESERVED) != 0; }
+    bool QAllowDestroyed() const { return (uiFlags & ALIAS_ALLOWDESTROYED) != 0; }
+    bool QFindClosestToPlayer() const { return (uiFlags & ALIAS_FINDPLAYERCLOSEST) != 0; }
+    bool QIsForcedFromAlias() const { return (uiFlags & ALIAS_FORCEDFROMALIAS) != 0; }
+    bool QInitiallyDisabled() const { return (uiFlags & ALIAS_INITIALLYDISABLED) != 0; }
+    bool QAllowCleared() const { return (uiFlags & ALIAS_ALLOWCLEARED) != 0; }
+    bool QClearNameOnRemove() const { return (uiFlags & ALIAS_CLEARNAMEONREMOVE) != 0; }
+    bool QActorsOnly() const { return (uiFlags & ALIAS_ACTORSONLY) != 0; }
+    bool QTransient() const { return (uiFlags & ALIAS_TRANSIENT) != 0; }
+    bool QExternallyLinked() const { return (uiFlags & ALIAS_EXTERNALLINK) != 0; }
+    bool QNoPickPocket() const { return (uiFlags & ALIAS_NOPICKPOCKET) != 0; }
+    bool QDataAlias() const { return (uiFlags & ALIAS_DATAALIAS) != 0; }
     void SetIsForcedFromAlias(bool abVal) {
         if (abVal)
-            uiFlags |= 0x800;
+            uiFlags |= ALIAS_FORCEDFROMALIAS;
         else
-            uiFlags &= ~0x800;
+            uiFlags &= ~ALIAS_FORCEDFROMALIAS;
     }
     unsigned int QForceToAlias() const {
         unsigned int uialias = uiInvalidAliasIDC;
@@ -96,14 +96,14 @@ public:
     }
     void RemoveFromLinkedExternalMap() {
         DetachFromAlias(GetLinkedAlias());
-        BSTArray<BGSBaseAlias *, BSTArrayHeapAllocator> *plinks;
+        BSTArray<BGSBaseAlias *> *plinks;
         if (AllLinkedExternalMap.GetAt(this, plinks) && plinks) {
             AllLinkedExternalMap.Remove(this);
             delete plinks;
         }
     }
     void UpdateLinkedAliases() const {
-        BSTArray<BGSBaseAlias *, BSTArrayHeapAllocator> *plinks = 0;
+        BSTArray<BGSBaseAlias *> *plinks = 0;
         AllLinkedExternalMap.GetAt(this, plinks);
         if (plinks) {
             plinks->ForEach([](BGSBaseAlias *apAlias) -> BSContainer::ForEachResult {
@@ -115,10 +115,10 @@ public:
     }
     void LinkToAlias(BGSBaseAlias *apAlias) {
         if (apAlias) {
-            BSTArray<BGSBaseAlias *, BSTArrayHeapAllocator> *plinks = 0;
+            BSTArray<BGSBaseAlias *> *plinks = 0;
             AllLinkedExternalMap.GetAt(apAlias, plinks);
             if (!plinks) {
-                plinks = new BSTArray<BGSBaseAlias *, BSTArrayHeapAllocator>;
+                plinks = new BSTArray<BGSBaseAlias *>;
                 AllLinkedExternalMap.SetAt(apAlias, plinks);
             }
             AddUnique(*plinks, this);
@@ -127,7 +127,7 @@ public:
     }
     void DetachFromAlias(BGSBaseAlias *apAlias) {
         if (apAlias) {
-            BSTArray<BGSBaseAlias *, BSTArrayHeapAllocator> *plinks = 0;
+            BSTArray<BGSBaseAlias *> *plinks = 0;
             AllLinkedExternalMap.GetAt(apAlias, plinks);
             if (plinks) {
                 RemoveFirstEqual(*plinks, this);
@@ -151,8 +151,8 @@ public:
     static const unsigned int uiPlayerAliasIDC = 0xFFFFFFFE;
     static const unsigned int uiTypeID = 160;
 protected:
-    static BSTHashMap<const BGSBaseAlias *, unsigned int, BSTDefaultScatterTable> AllForceIntoMap;
-    static BSTHashMap<const BGSBaseAlias *, BSTArray<BGSBaseAlias *, BSTArrayHeapAllocator> *, BSTDefaultScatterTable> AllLinkedExternalMap;
+    static BSTHashMap<const BGSBaseAlias *, unsigned int> AllForceIntoMap;
+    static BSTHashMap<const BGSBaseAlias *, BSTArray<BGSBaseAlias *> *> AllLinkedExternalMap;
     BSFixedString AliasName;
     TESQuest *pOwningQuest;
     unsigned int uiAliasID;

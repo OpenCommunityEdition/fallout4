@@ -13,16 +13,13 @@
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "shared/tesforms/world/tesobjectcell.h"
 
-class BSTArrayHeapAllocator;
 class BShkbAnimationGraph;
 class NiNode;
 class TESObjectREFR;
 struct BSTObjectArenaHeapAlloc;
 template <class T, class U> class BSPointerHandle;
-template <class T, class U> struct BSTDefaultScatterTable;
 template <class T> class NiPointer;
 template <class T> struct BSTSingletonSDMOpStaticBuffer;
-template <int T, int U> class BSUntypedPointerHandle;
 namespace BSJobs { class JobList; }
 
 namespace {
@@ -55,11 +52,11 @@ class QueuedAttachData {
 public:
     QueuedAttachData(TESObjectREFR &, const bool);
     void Clear() const;
-    bool QRefMatches(const BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > &) const;
+    bool QRefMatches(const BSPointerHandle<TESObjectREFR> &) const;
     void PerformAttach(const NiPointer<NiNode> &, void (*)(TESObjectREFR &, NiNode *, bool)) const;
 private:
     bool VerifyChildHasNotMoved() const;
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hChildRef;
+    BSPointerHandle<TESObjectREFR> hChildRef;
     bool RunMultiboundTest;
 };
 
@@ -74,7 +71,7 @@ public:
     void PerformAttaches() const;
 private:
     QueuedNodeAttaches &operator=(const QueuedNodeAttaches &);
-    static bool FindAttachData(const QueuedAttachData &, const BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > &);
+    static bool FindAttachData(const QueuedAttachData &, const BSPointerHandle<TESObjectREFR> &);
     const NiPointer<NiNode> spParentNode;
     void (*pAttachFunc)(TESObjectREFR &, NiNode *, bool);
     BSTObjectArena<QueuedAttachData, BSTObjectArenaHeapAlloc, 128> ChildrenToAttach;
@@ -95,10 +92,11 @@ private:
     void ClearImpl();
     void QueueAttachImpl(const NiPointer<NiNode> &, TESObjectREFR &, const bool);
     void UnqueueAttachImpl(TESObjectREFR &, NiPointer<NiNode> &);
-    static bool FindAttachList(const std::unique_ptr<QueuedNodeAttaches, std::default_delete<QueuedNodeAttaches> > &, const NiPointer<NiNode> &);
+    static bool FindAttachList(const std::unique_ptr<QueuedNodeAttaches, std::default_delete<QueuedNodeAttaches> > &,
+                               const NiPointer<NiNode> &);
     static void RunCellAttachJob(void *);
-    BSTArray<std::unique_ptr<QueuedNodeAttaches, std::default_delete<QueuedNodeAttaches> >, BSTArrayHeapAllocator> QueuedAttaches;
-    BSTHashMap<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >, unsigned int, BSTDefaultScatterTable> QueuedReferenceMap;
+    BSTArray<std::unique_ptr<QueuedNodeAttaches, std::default_delete<QueuedNodeAttaches> > > QueuedAttaches;
+    BSTHashMap<BSPointerHandle<TESObjectREFR>, unsigned int> QueuedReferenceMap;
     BSNonReentrantSpinLock DataLock;
 };
 

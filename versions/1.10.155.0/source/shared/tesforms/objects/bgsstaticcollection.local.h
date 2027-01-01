@@ -15,9 +15,9 @@ class QueuedBGSStaticCollection : public TESModelDB::TESQueuedHandles {
 public:
     QueuedBGSStaticCollection(IO_TASK_PRIORITY, QueuedFile *);
     virtual ~QueuedBGSStaticCollection();
-    void SetCollectionHandle(BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>, BSResource::EntryDBTraits<BSModelDB::DBTraits, BSResource::EntryDB<BSModelDB::DBTraits> >::CArgs>, BSResource::EntryDB<BSModelDB::DBTraits> > &&);
+    void SetCollectionHandle(BSResource::EntryDB<BSModelDB::DBTraits>::HandleType &&);
 private:
-    BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>, BSResource::EntryDBTraits<BSModelDB::DBTraits, BSResource::EntryDB<BSModelDB::DBTraits> >::CArgs>, BSResource::EntryDB<BSModelDB::DBTraits> > hCollectionHandle;
+    BSResource::EntryDB<BSModelDB::DBTraits>::HandleType hCollectionHandle;
 };
 
 }

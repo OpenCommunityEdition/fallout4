@@ -7,7 +7,6 @@
 class BGSLoadFormBuffer;
 class BGSSaveFormBuffer;
 class BGSScene;
-class BSTArrayHeapAllocator;
 class TESFile;
 class TESQuest;
 struct STARTSCENEACTIONDATA;
@@ -37,7 +36,7 @@ public:
     virtual bool Load(TESFile *apFile);
     virtual void ClearData();
     virtual void Copy(BGSSceneAction *apCopy);
-    const BSTArray<STARTSCENEACTIONDATA *, BSTArrayHeapAllocator> &QSceneArray() const;
+    const BSTArray<STARTSCENEACTIONDATA *> &QSceneArray() const;
     unsigned int QSceneCount() const;
     virtual SCENE_ACTION_TYPE GetActionType() const;
     void SetRunEndEarly(bool);
@@ -55,7 +54,7 @@ public:
     virtual void SaveGame(BGSSaveFormBuffer *apSaveGameBuffer);
     virtual void Revert(BGSLoadFormBuffer *apLoadGameBuffer);
 protected:
-    BSTArray<STARTSCENEACTIONDATA *, BSTArrayHeapAllocator> ScenesA;
+    BSTArray<STARTSCENEACTIONDATA *> ScenesA;
     BGSScene *pScene;
     unsigned short usSceneStartPhase;
     bool bEndSceneSayGreeting;

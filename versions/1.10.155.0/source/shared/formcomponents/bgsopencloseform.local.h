@@ -6,14 +6,13 @@ class NiObjectNET;
 class NiRTTI;
 class NiUpdateData;
 class TESObjectREFR;
-template <int T, int U> class BSUntypedPointerHandle;
 
 namespace {
 
 class BSAutoCloseController : public NiTimeController {
 public:
     virtual const NiRTTI *GetRTTI() const;
-    BSAutoCloseController(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >);
+    BSAutoCloseController(BSPointerHandle<TESObjectREFR>);
     virtual ~BSAutoCloseController();
     void ResetTime();
     virtual void Update(NiUpdateData &);
@@ -23,7 +22,7 @@ protected:
 public:
     static const NiRTTI ms_RTTI;
 private:
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hRef;
+    BSPointerHandle<TESObjectREFR> hRef;
     float fTimer;
 };
 

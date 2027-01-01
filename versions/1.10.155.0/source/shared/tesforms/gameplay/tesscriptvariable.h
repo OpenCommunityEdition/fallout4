@@ -4,7 +4,6 @@
 class TESFile;
 struct SCRIPT_LOCAL;
 struct ScriptVariable;
-template <class T, int U> class DynamicMemoryManagementPol;
 
 struct SCRIPT_LOCAL {
     SCRIPT_LOCAL(SCRIPT_LOCAL *apCopy) {
@@ -24,5 +23,5 @@ struct ScriptVariable {
     bool Compare(ScriptVariable *apCompare);
     void Load(TESFile *apFile);
     SCRIPT_LOCAL data;
-    BSStringT<char, -1, DynamicMemoryManagementPol> cName;
+    BSString cName;
 };

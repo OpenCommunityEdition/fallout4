@@ -1,8 +1,8 @@
 #pragma once
+#include "bspathfinding/bspathingavoidnode.h"
 #include "bspathfinding/bspathingsearcharearestrictions.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 
-class BSPathingAvoidNodeArray;
 class BSPathingRestrictions;
 class BSPathingStreamRead;
 class BSPathingStreamWrite;
@@ -10,8 +10,8 @@ class BSPathingStreamWrite;
 class BSPathingRestrictions {
 public:
     BSPathingRestrictions(const BSPathingRestrictions &);
-    BSPathingRestrictions();
-    ~BSPathingRestrictions();
+    BSPathingRestrictions() {}
+    ~BSPathingRestrictions() {}
     BSPathingRestrictions & operator=(const BSPathingRestrictions & arRestrictions);
     void Write(BSPathingStreamWrite & arStream) const;
     void Read(BSPathingStreamRead & arStream);

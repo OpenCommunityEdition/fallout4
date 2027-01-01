@@ -3,8 +3,8 @@
 #include "bsshader/imagespaceeffectparam.h"
 #include "gamebryo/corelibs/nimain/nicolor.h"
 #include "gamebryo/corelibs/nimain/nitarray.h"
+#include "gamebryo/corelibs/nimain/nitexture.h"
 
-class NiTexture;
 template <class T> class NiPointer;
 
 class ImageSpaceShaderParam : public ImageSpaceEffectParam {
@@ -18,8 +18,8 @@ public:
     void SetPixelConstant(int aiIndex, float * apSrc, int aiLength);
     void SetPixelConstant(int aiIndex, float afVal0, float afVal1, float afVal2, float afVal3);
     void SetPixelConstant(int aiIndex, float * apfVal);
-    float * GetVertexConstant(int aiIndex);
-    float * GetPixelConstant(int aiIndex);
+    float * GetVertexConstant(int aiIndex) { return &pfVertexConstantGroup[aiIndex * 4]; }
+    float * GetPixelConstant(int aiIndex) { return &pfPixelConstantGroup[aiIndex * 4]; }
     void SetDispatchValues(unsigned int auiDispatchX, unsigned int auiDispatchY) {
         uiDispatchX = auiDispatchX;
         uiDispatchY = auiDispatchY;

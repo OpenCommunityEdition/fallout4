@@ -114,7 +114,8 @@ public:
         DOF_BACK,
         DOF_NONE,
     };
-    ImageSpaceModifierInstanceDOF(float afStrength, ImageSpaceModifierInstanceDOF::DepthOfFieldMode aMode, float afDistance, float afRange, float afVignetteRadius, float afVignetteStrength, NiAVObject *apTarget, float afDuration);
+    ImageSpaceModifierInstanceDOF(float afStrength, ImageSpaceModifierInstanceDOF::DepthOfFieldMode aMode, float afDistance, float afRange,
+                                  float afVignetteRadius, float afVignetteStrength, NiAVObject *apTarget, float afDuration);
     virtual void Apply();
     virtual void PrintInfo(char *apBuffer);
     void SetDistance(float afDistance) { kData.fDataA[14] = afDistance; }
@@ -123,19 +124,25 @@ public:
     float GetFocalRange() const;
     void SetVignetteStr(float);
     void SetVignetteRad(float);
-    static ImageSpaceModifierInstanceDOF *Trigger(NiAVObject *apTarget, ImageSpaceModifierInstanceDOF::DepthOfFieldMode aMode, float afStrength, float afDuration);
-    static ImageSpaceModifierInstanceDOF *Trigger(float afDistance, float afRange, float afVignetteRadius, float afVignetteStrength, ImageSpaceModifierInstanceDOF::DepthOfFieldMode aMode, float afStrength, float afDuration);
+    static ImageSpaceModifierInstanceDOF *Trigger(NiAVObject *apTarget, ImageSpaceModifierInstanceDOF::DepthOfFieldMode aMode,
+                                                  float afStrength, float afDuration);
+    static ImageSpaceModifierInstanceDOF *Trigger(float afDistance, float afRange, float afVignetteRadius, float afVignetteStrength,
+                                                  ImageSpaceModifierInstanceDOF::DepthOfFieldMode aMode, float afStrength,
+                                                  float afDuration);
 protected:
     ImageSpaceModData kData;
 };
 
 class ImageSpaceModifierInstanceRB : public ImageSpaceModifierInstanceTemp {
 public:
-    ImageSpaceModifierInstanceRB(float afStrength, NiAVObject *apTarget, float afDuration, float afRampup, float afStart, float afRampdown, float afDownStart, const NiPoint2 &aCenter);
+    ImageSpaceModifierInstanceRB(float afStrength, NiAVObject *apTarget, float afDuration, float afRampup, float afStart, float afRampdown,
+                                 float afDownStart, const NiPoint2 &aCenter);
     virtual void Apply();
     virtual void PrintInfo(char *apBuffer);
-    static ImageSpaceModifierInstanceRB *Trigger(float afStrength, float afRampup, float afStart, float afRampdown, float afDownStart, const NiPoint2 &apTarget, float afDuration);
-    static ImageSpaceModifierInstanceRB *Trigger(float afStrength, float afRampup, float afStart, float afRampdown, float afDownStart, NiAVObject *apTarget, float afDuration);
+    static ImageSpaceModifierInstanceRB *Trigger(float afStrength, float afRampup, float afStart, float afRampdown, float afDownStart,
+                                                 const NiPoint2 &apTarget, float afDuration);
+    static ImageSpaceModifierInstanceRB *Trigger(float afStrength, float afRampup, float afStart, float afRampdown, float afDownStart,
+                                                 NiAVObject *apTarget, float afDuration);
 protected:
     ImageSpaceModData kData;
 };

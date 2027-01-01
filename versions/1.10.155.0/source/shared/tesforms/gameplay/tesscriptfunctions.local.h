@@ -1,4 +1,6 @@
 #pragma once
+#include "bscore/bstarray.h"
+#include "bsmain/bspointerhandle.h"
 #include "bsanimation/bsanimationgraphvisitation.h"
 #include "bscore/bscoretypes.h"
 #include "bscore/bsscraparray.h"
@@ -9,7 +11,6 @@
 
 class Actor;
 class BGSInventoryItem;
-class BSTArrayHeapAllocator;
 class BShkbAnimationGraph;
 class ExtraDataList;
 class ScriptLocals;
@@ -20,9 +21,7 @@ class hkbNode;
 struct CALCED_OBJECT;
 template <class T, class U> class BSPointerHandle;
 template <class T, class U> class BSTArray;
-template <class T, int U> class DynamicMemoryManagementPol;
 template <class T> class BSScrapArray;
-template <int T, int U> class BSUntypedPointerHandle;
 
 namespace {
 
@@ -43,12 +42,12 @@ struct AddToRemoveAFunctor {
 private:
     AddToRemoveAFunctor(const AddToRemoveAFunctor &);
 public:
-    AddToRemoveAFunctor(BSTArray<TESForm *, BSTArrayHeapAllocator> &);
+    AddToRemoveAFunctor(BSTArray<TESForm *> &);
     BSContainer::ForEachResult operator()(TESForm *);
 private:
     AddToRemoveAFunctor &operator=(const AddToRemoveAFunctor &);
 public:
-    BSTArray<TESForm *, BSTArrayHeapAllocator> &rRemoveA;
+    BSTArray<TESForm *> &rRemoveA;
 };
 
 struct CheckFlagFunctor {
@@ -87,7 +86,7 @@ public:
     BSContainer::ForEachResult operator()(const BGSInventoryItem &arItem);
     BSContainer::ForEachResult operator()(const ExtraDataList &arItem);
 private:
-    BSStringT<char, -1, DynamicMemoryManagementPol> OutfitString;
+    BSString OutfitString;
     Actor *pActor;
     int iFlags;
 };
@@ -117,7 +116,7 @@ struct SetAnimationGraphVarFunctor {
 struct ModifyMapMarkerFunctor {
     ModifyMapMarkerFunctor();
     BSContainer::ForEachResult operator()(TESForm *);
-    BSScrapArray<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > > MarkersA;
+    BSScrapArray<BSPointerHandle<TESObjectREFR> > MarkersA;
     int iShowAll;
     int iTurnOn;
     int iEnableTravel;

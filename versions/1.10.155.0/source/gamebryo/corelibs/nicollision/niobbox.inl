@@ -3,19 +3,11 @@ inline const NiOBBRoot *NiOBBox::GetRoot() const {
 }
 
 inline NiOBBox::NiOBBox(NiOBBRoot *pRoot) : m_center(NiPoint3::ZERO), m_wCenter(NiPoint3::ZERO), m_pRoot(pRoot) {
-    for (int i = 0; i < 9; i++) {
-        ((float *)m_basis)[i] = 0.0f;
-    }
+    memset(m_basis, 0, sizeof(m_basis));
 
-    for (int i = 0; i < 3; i++) {
-        m_extent[i] = 0.0f;
-    }
+    memset(m_extent, 0, sizeof(m_extent));
 
-    for (int i = 0; i < 9; i++) {
-        ((float *)m_wBasis)[i] = 0.0f;
-    }
+    memset(m_wBasis, 0, sizeof(m_wBasis));
 
-    for (int i = 0; i < 3; i++) {
-        m_wExtent[i] = 0.0f;
-    }
+    memset(m_wExtent, 0, sizeof(m_wExtent));
 }

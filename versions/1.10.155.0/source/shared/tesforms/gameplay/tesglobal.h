@@ -4,7 +4,6 @@
 
 class BSFixedString;
 class TESFile;
-template <class T, int U> class DynamicMemoryManagementPol;
 
 class TESGlobal : public TESForm {
 public:
@@ -24,7 +23,7 @@ public:
     static const unsigned int uiTypeID = GLOB_ID;
 private:
 #ifndef BETAVERSION
-    BSStringT<char, -1, DynamicMemoryManagementPol> cFormEditorID;
+    BSString cFormEditorID;
 #endif
     float fValue;
 };

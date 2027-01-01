@@ -11,7 +11,6 @@
 #define BS_FILE "g:\\_f4\\code\\gamesln\\shared\\tesforms\\world\\BGSShaderParticleGeometryData.h"
 
 class BSGeometry;
-class BSTArrayHeapAllocator;
 class NiCamera;
 class NiPoint2;
 class NiPoint3;
@@ -87,11 +86,12 @@ public:
     }
     static unsigned int QDefaultBoxSize() { return 0x1000; }
     void CreateShaderGeometry(float afWindMagnitude, float afWindAngle, NiPointer<BSGeometry> &aspOutGeom) const;
-    static void UpdateShaderGeometry(BSGeometry *apGeometry, NiCamera *apCamera, float afTime, float afCubeSize, float afDensity, float afWindMagnitude, float afWindAngle);
+    static void UpdateShaderGeometry(BSGeometry *apGeometry, NiCamera *apCamera, float afTime, float afCubeSize, float afDensity,
+                                     float afWindMagnitude, float afWindAngle);
     static void GetWindVector(float afWindMagnitude, float afWindAngle, NiPoint3 &arWindVectorOut);
     static const unsigned int uiTypeID = SPGD_ID;
 protected:
-    BSTArray<SETTING_VALUE, BSTArrayHeapAllocator> Data;
+    BSTArray<SETTING_VALUE> Data;
     TESTexture rParticleTexture;
     BSFixedString MaterialName;
 };

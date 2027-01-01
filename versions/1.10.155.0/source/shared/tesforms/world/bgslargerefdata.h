@@ -1,14 +1,13 @@
 #pragma once
+#include "bscore/bstarray.h"
 #include "bscore/bstscattertable.h"
 #include "bscore/bsthashmap.h"
 
-class BSTArrayHeapAllocator;
 class QueuedPromoteLargeReferencesTask;
 class TESFile;
 class TESObjectCELL;
 class TESObjectREFR;
 template <class T, class U> class BSTArray;
-template <class T, class U> struct BSTDefaultScatterTable;
 template <class T> class NiPointer;
 
 class BGSLargeRefData {
@@ -31,6 +30,6 @@ public:
     void DemoteLargeRefsForCell(TESObjectCELL *apCell);
     void ClearPromoteTask(TESObjectCELL *apCell);
 private:
-    BSTHashMap<unsigned int, BSTArray<BGSLargeRefData::REF_CELL_DATA, BSTArrayHeapAllocator> *, BSTDefaultScatterTable> CellOverlappingRefMap;
-    BSTHashMap<unsigned int, NiPointer<QueuedPromoteLargeReferencesTask>, BSTDefaultScatterTable> CellPromoteTaskMap;
+    BSTHashMap<unsigned int, BSTArray<BGSLargeRefData::REF_CELL_DATA> *> CellOverlappingRefMap;
+    BSTHashMap<unsigned int, NiPointer<QueuedPromoteLargeReferencesTask> > CellPromoteTaskMap;
 };

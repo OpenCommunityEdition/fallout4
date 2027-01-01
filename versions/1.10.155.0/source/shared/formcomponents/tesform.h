@@ -29,7 +29,6 @@ class TESForm;
 class TESObjectREFR;
 struct FORM;
 struct FORM_GROUP;
-template <class T, class U> struct BSTDefaultScatterTable;
 template <class T, int U, int V, int W> class ConcreteObjectFormFactory;
 template <class T, int U> class ConcreteFormFactory;
 namespace BGSMod { namespace Property { class BridgeI; }}
@@ -149,7 +148,7 @@ public:
             unsigned __int64 uiForm;
         };
     };
-    struct AllFormsByEditorID : public BSTHashMap<BSFixedString, TESForm *, BSTDefaultScatterTable> {
+    struct AllFormsByEditorID : public BSTHashMap<BSFixedString, TESForm *> {
         AllFormsByEditorID(unsigned int auiSize) : AllFormsByEditorIDBase(auiSize) {}
         AllFormsByEditorID();
         ~AllFormsByEditorID() { Clear(true); }
@@ -161,14 +160,14 @@ public:
     struct DefaultFormIDResolver {
         T *operator()(unsigned int &auiID) { return dynamic_cast<T *>(GetFormByNumericID(auiID)); }
     };
-    typedef BSTHashMap<BSFixedString, TESForm *, BSTDefaultScatterTable> AllFormsByEditorIDBase;
-    typedef BSTHashMap<unsigned int, TESForm *, BSTDefaultScatterTable> AllFormsByID;
+    typedef BSTHashMap<BSFixedString, TESForm *> AllFormsByEditorIDBase;
+    typedef BSTHashMap<unsigned int, TESForm *> AllFormsByID;
     virtual void InitializeData();
     virtual void ClearData();
     virtual bool Load(TESFile *) { return true; }
     virtual bool LoadPartial(TESFile *) { return true; }
     virtual bool LoadEdit(TESFile *apFile) { return Load(apFile); }
-    virtual TESForm *CreateDuplicateForm(bool abCreateEditorID, BSTHashMap<TESForm *, TESForm *, BSTDefaultScatterTable> *apCopyMap);
+    virtual TESForm *CreateDuplicateForm(bool abCreateEditorID, BSTHashMap<TESForm *, TESForm *> *apCopyMap);
     virtual bool AddChange(int aiChangeFlags);
     virtual void RemoveChange(int aiChangeFlags);
     virtual bool FindInFileFast(TESFile *);
@@ -271,7 +270,8 @@ public:
     static void CompressSaveBuffer();
     void LoadData(TESFile *apFile, void *apData, unsigned short asSize);
     unsigned int GetDataSizeAdded();
-    static void MakeUniqueEditorID(char *apBuf, unsigned int auiBufSize, bool abIncludeDuplicate, const char *apBaseID, unsigned int auiMinCounterDigits);
+    static void MakeUniqueEditorID(char *apBuf, unsigned int auiBufSize, bool abIncludeDuplicate, const char *apBaseID,
+                                   unsigned int auiMinCounterDigits);
     void ForceChange(int aiChangeFlags);
     void InitItem();
     static ENUM_FORM_ID GetFormTypeByNumericID(unsigned int aiSearchID);
@@ -461,7 +461,7 @@ public:
     static TESForm::InitItemFunctor InitItemFunc;
     static bool bFormIDsBashed;
     static BSReadWriteLock AllFormsMapLock;
-    static BSTHashMap<unsigned int, TESForm *, BSTDefaultScatterTable> *pAllForms;
+    static BSTHashMap<unsigned int, TESForm *> *pAllForms;
     static BSReadWriteLock AllFormsEditorIDMapLock;
     static TESForm::AllFormsByEditorID *pAllFormsByEditorID;
 private:
@@ -501,21 +501,21 @@ union SharedVal {
     };
 };
 
-unsigned int GetFormValue(BSTArray<BSTTuple<TESForm *, SharedVal>, BSTArrayHeapAllocator> *apPairs, const TESForm *apForm);
+unsigned int GetFormValue(BSTArray<BSTTuple<TESForm *, SharedVal> > *apPairs, const TESForm *apForm);
 
 // Calls arFunc(form, value) for the pairs until it returns Stop.
 template <class Functor>
-void ForEachPair(const Functor &arFunc, const BSTArray<BSTTuple<TESForm *, SharedVal>, BSTArrayHeapAllocator> *apPairs) {
+void ForEachPair(const Functor &arFunc, const BSTArray<BSTTuple<TESForm *, SharedVal> > *apPairs) {
     if (apPairs) {
         for (const BSTTuple<TESForm *, SharedVal> &pair : *apPairs) {
-            if (arFunc(pair.First, pair.Second) == BSContainer::Stop)
+            if (arFunc(pair.First, pair.Second.i) == BSContainer::Stop)
                 break;
         }
     }
 }
 
 template <class Functor>
-void ForEachPairFloat(const Functor &arFunc, BSTArray<BSTTuple<TESForm *, SharedVal>, BSTArrayHeapAllocator> *apPairs) {
+void ForEachPairFloat(const Functor &arFunc, BSTArray<BSTTuple<TESForm *, SharedVal> > *apPairs) {
     if (apPairs) {
         for (BSTTuple<TESForm *, SharedVal> &pair : *apPairs) {
             if (arFunc(pair.First, pair.Second.f) == BSContainer::Stop)

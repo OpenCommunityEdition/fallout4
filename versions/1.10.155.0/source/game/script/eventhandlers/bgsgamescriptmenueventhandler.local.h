@@ -1,5 +1,6 @@
 #pragma once
 #include "bscore/bstset.h"
+#include "bsscript/bsscriptobject.h"
 #include "bssystem/bstsmartpointer.h"
 
 class BGSMessage;
@@ -26,11 +27,14 @@ namespace Internal {
 class EventRegistrationObjectList : public BSIntrusiveRefCounted {
     EventRegistrationObjectList(const EventRegistrationObjectList &);
 public:
-    EventRegistrationObjectList();
+    EventRegistrationObjectList() {}
     void AddRegistration(const BSTSmartPointer<BSScript::Object> &apObjToRegister);
     void RemoveRegistration(const BSTSmartPointer<BSScript::Object> &apObjToUnregister);
-    void RemoveAllRegistrations(const BSTSmartPointer<BSScript::Object> &apObjToUnregister);
-    bool QEmpty() const;
+    void RemoveAllRegistrations(const BSTSmartPointer<BSScript::Object> &apObjToUnregister) {
+        RegistrationSet.RemoveElement(apObjToUnregister);
+    }
+
+    bool QEmpty() const { return RegistrationSet.QSize() == 0; }
     void HandleEvent(BSScript::IVirtualMachine &aVM, const BSFixedString &arMenuName, const BGSMessage *abOpening);
     void HandleEvent(BSScript::IVirtualMachine &aVM, const BSFixedString &arMenuName, bool abOpening);
     bool Save(const BSScript::IVMSaveLoadInterface &, const BSScript::IHandleReaderWriter &, BSStorage &) const;

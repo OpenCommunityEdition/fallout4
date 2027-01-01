@@ -25,7 +25,7 @@ public:
     ImageSpaceLUTData *GetImageSpaceLUTData(ImageSpaceLUTData *apData);
 #ifdef BETAVERSION
 protected:
-    BSStringT<char, -1, DynamicMemoryManagementPol> strName;
+    BSString strName;
 public:
 #endif
     ImageSpaceBaseData Data;

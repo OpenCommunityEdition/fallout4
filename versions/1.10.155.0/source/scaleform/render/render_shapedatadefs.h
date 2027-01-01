@@ -1,5 +1,6 @@
 #pragma once
 #include "scaleform/kernel/sf_refcount.h"
+#include "scaleform/render/render_gradients.h"
 #include "scaleform/render/render_image.h"
 #include "scaleform/render/render_matrix2x4.h"
 
@@ -95,8 +96,11 @@ enum StrokeStyleFlags {
 };
 
 struct ComplexFill : public Scaleform::RefCountBase<Scaleform::Render::ComplexFill, 71> {
-    ComplexFill(const Scaleform::Render::ComplexFill &);
-    ComplexFill();
+    ComplexFill() : BindIndex(~0u) { }
+    ComplexFill(const ComplexFill &other) :
+        pImage(other.pImage), pGradient(other.pGradient), ImageMatrix(other.ImageMatrix), FillMode(other.FillMode),
+        BindIndex(other.BindIndex) { }
+
     Scaleform::Ptr<Scaleform::Render::Image> pImage;  // 0x10
     Scaleform::Ptr<Scaleform::Render::GradientData> pGradient;  // 0x18
     Scaleform::Render::Matrix2x4<float> ImageMatrix;  // 0x20
@@ -138,8 +142,18 @@ public:
     virtual void Rewind() const {}
     virtual Scaleform::Render::ShapePathType ReadPathInfo(Scaleform::Render::ShapePosInfo *, float *, unsigned int *) const = 0;
     virtual Scaleform::Render::PathEdgeType ReadEdge(Scaleform::Render::ShapePosInfo *, float *) const = 0;
-    virtual void SkipPathData(Scaleform::Render::ShapePosInfo *) const;
-    unsigned int CountPathEdges(Scaleform::Render::ShapePosInfo *) const;
+    virtual void SkipPathData(ShapePosInfo *pos) const {
+        float coord[Edge_MaxCoord];
+        while (ReadEdge(pos, coord) != Edge_EndPath) {
+        }
+    }
+    unsigned CountPathEdges(ShapePosInfo *pos) const {
+        float coord[Edge_MaxCoord];
+        unsigned count = 0;
+        while (ReadEdge(pos, coord) != Edge_EndPath)
+            count++;
+        return count;
+    }
 };
 
 }  // namespace Render

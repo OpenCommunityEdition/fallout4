@@ -25,7 +25,8 @@ public:
     virtual void LoadGame(BGSLoadFormBuffer *apLoadGameBuffer);
     virtual void Revert(BGSLoadFormBuffer *apLoadGameBuffer);
 private:
-    void CalculateCurrentForm(MagicSystem::School aeSchool, unsigned short asLevel, TESForm *&apOutForm, unsigned short &asOutCount, bool abRecurse);
+    void CalculateCurrentForm(MagicSystem::School aeSchool, unsigned short asLevel, TESForm *&apOutForm, unsigned short &asOutCount,
+                              bool abRecurse);
 public:
     static const unsigned int uiTypeID = LVSP_ID;
 };

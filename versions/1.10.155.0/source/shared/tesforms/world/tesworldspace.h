@@ -1,4 +1,6 @@
 #pragma once
+#include "bscore/bstobjectarena.h"
+#include "bsmain/bspointerhandle.h"
 #include "bscore/bsautolock.h"
 #include "bscore/bstscattertable.h"
 #include "bscore/bsstring.h"
@@ -27,7 +29,6 @@ class BSFixedString;
 class BSMultiBoundNode;
 class BSPortalGraph;
 class BSSpinLock;
-class BSTArrayHeapAllocator;
 class NiNode;
 class NiPoint3;
 class TESClimate;
@@ -41,11 +42,8 @@ struct BSTObjectArenaScrapAlloc;
 struct WORLD_MAP_DATA;
 template <class T, class U, int V> class BSTObjectArena;
 template <class T, class U> class BSPointerHandle;
-template <class T, class U> struct BSTDefaultScatterTable;
-template <class T, int U> class DynamicMemoryManagementPol;
 template <class T> class BSScrapArray;
 template <class T> class BSSimpleList;
-template <int T, int U> class BSUntypedPointerHandle;
 
 struct WORLD_MAP_DATA {
     unsigned int iUsableWidth;
@@ -95,7 +93,8 @@ public:
     };
     struct OFFSET_DATA {
         OFFSET_DATA()
-            : pCellFileOffsets(0), pCellFileSizes(0), OffsetMinCoords(FLT_MAX, FLT_MAX), OffsetMaxCoords(-FLT_MAX, -FLT_MAX), iFileOffset(0) {}
+            : pCellFileOffsets(0), pCellFileSizes(0), OffsetMinCoords(FLT_MAX, FLT_MAX), OffsetMaxCoords(-FLT_MAX, -FLT_MAX),
+              iFileOffset(0) {}
         ~OFFSET_DATA() {
             delete[] pCellFileOffsets;
             delete[] pCellFileSizes;
@@ -114,7 +113,7 @@ public:
     virtual const char *GetFormEditorID() const;
     virtual bool SetFormEditorID(const char *apEditorID);
 #endif
-    virtual TESForm *CreateDuplicateForm(bool abCreateEditorID, BSTHashMap<TESForm *, TESForm *, BSTDefaultScatterTable> *apCopyMap);
+    virtual TESForm *CreateDuplicateForm(bool abCreateEditorID, BSTHashMap<TESForm *, TESForm *> *apCopyMap);
     virtual bool Load(TESFile *apFile);
     virtual bool LoadPartial(TESFile *apFile);
     virtual void InitItemImpl();
@@ -234,10 +233,10 @@ public:
     void ClearPortalGraph();
     void AttachPortalGraph();
     void DetachPortalGraph();
-    BSTHashMap<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >, NiPointer<BSMultiBoundNode>, BSTDefaultScatterTable> *QMultiboundRefMap() {
+    BSTHashMap<BSPointerHandle<TESObjectREFR>, NiPointer<BSMultiBoundNode> > *QMultiboundRefMap() {
         return pMultiboundRefMap;
     }
-    BSTHashMap<BSMultiBoundNode *, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >, BSTDefaultScatterTable> *QRefMultiboundMap() {
+    BSTHashMap<BSMultiBoundNode *, BSPointerHandle<TESObjectREFR> > *QRefMultiboundMap() {
         return pRefMultiboundMap;
     }
     void AttachMultiBoundNodes();
@@ -254,12 +253,12 @@ public:
     TESObjectCELL *CreatePersistentCell();
     void AssignPersistentRefsToCells();
     void AssignPersistentRefsToCell(TESObjectCELL *apCell);
-    void BuildTeleportDoorList(BSTObjectArena<TESObjectREFR *, BSTObjectArenaScrapAlloc, 32> &arOutArray) const;
-    unsigned int FindTeleportDoorsForLocation(const NiPoint3 &arLocation, float aRadius, BSTObjectArena<TESObjectREFR *, BSTObjectArenaScrapAlloc, 32> &arRetDoors) const;
-    void BuildMapMarkerList(BSScrapArray<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > > &arOutArray, bool abLocalOnly);
-    void BuildMapMarkerList(BSTArray<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >, BSTArrayHeapAllocator> &arOutArray, bool abLocalOnly);
-    void AddMapMarkersToList(BSScrapArray<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > > &arOutArray);
-    void AddMapMarkersToList(BSTArray<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >, BSTArrayHeapAllocator> &arOutArray);
+    void BuildTeleportDoorList(BSTObjectArena<TESObjectREFR *> &arOutArray) const;
+    unsigned int FindTeleportDoorsForLocation(const NiPoint3 &arLocation, float aRadius, BSTObjectArena<TESObjectREFR *> &arRetDoors) const;
+    void BuildMapMarkerList(BSScrapArray<BSPointerHandle<TESObjectREFR> > &arOutArray, bool abLocalOnly);
+    void BuildMapMarkerList(BSTArray<BSPointerHandle<TESObjectREFR> > &arOutArray, bool abLocalOnly);
+    void AddMapMarkersToList(BSScrapArray<BSPointerHandle<TESObjectREFR> > &arOutArray);
+    void AddMapMarkersToList(BSTArray<BSPointerHandle<TESObjectREFR> > &arOutArray);
     BGSLocation *GetLocationForWorldCoord(const NiPoint3 &aCoord) const;
     void SetLocationForCellKey(unsigned int auiKey, BGSLocation *apLoc);
     void AddToSky(TESObjectREFR *apRef);
@@ -268,16 +267,20 @@ public:
     static void PutAllFullLODRefsInSky();
     static void SaveAllSkyCellIDs(BGSSaveGameBuffer *apSaveGameBuffer);
     static void LoadAllSkyCellIDs(BGSLoadGameBuffer *apLoadGameBuffer);
-    void CalcCurrentVisitableDims(short &auiOutMinX, short &auiOutMinY, short &auiOutMaxX, short &auiOutMaxY, bool abReachableOnly, int aiCellsBeyondBorder) const;
+    void CalcCurrentVisitableDims(short &auiOutMinX, short &auiOutMinY, short &auiOutMaxX, short &auiOutMaxY, bool abReachableOnly,
+                                  int aiCellsBeyondBorder) const;
     static int QMinLowResMaxHeight();
     void LoadLowResMaxHeightData();
     void ReleaseLowResMaxHeightData();
     bool QHasMaxHeightData() const;
     bool GetMaxHeightAtPoint(const NiPoint3 &aPoint, float &afOutMaxHeight) const;
     bool GetFlightMaxHeightAtPoint(const NiPoint3 &aPoint, float afRadius, float &afOutMaxHeight) const;
-    void FindQualifyingFlightMaxHeightLocationsFromPoint(const NiPoint3 &arPointC, const float afEntityRadiusC, const float afRadiusMinC, const float afRadiusMaxC, const float afHeightMaxC, BSScrapArray<NiPoint3> &arLocationsA) const;
+    void FindQualifyingFlightMaxHeightLocationsFromPoint(const NiPoint3 &arPointC, const float afEntityRadiusC, const float afRadiusMinC,
+                                                         const float afRadiusMaxC, const float afHeightMaxC,
+                                                         BSScrapArray<NiPoint3> &arLocationsA) const;
     int RemoveDuplicateReferences();
-    void EnumReferencesCloseToPoint(const NiPoint3 &aPoint1, float afRadius1, const NiPoint3 &aPoint2, float afRadius2, bool (*apfnEnumFunc)(TESObjectREFR *, __int64), __int64 aiEnumData);
+    void EnumReferencesCloseToPoint(const NiPoint3 &aPoint1, float afRadius1, const NiPoint3 &aPoint2, float afRadius2,
+                                    bool (*apfnEnumFunc)(TESObjectREFR *, __int64), __int64 aiEnumData);
     virtual bool IsParentForm();
     virtual bool IsFormTypeChild(unsigned char aeType);
     static bool IsFormTypeWorldChild(unsigned char aeType);
@@ -301,8 +304,8 @@ public:
         BSContainer::ForEachResult eresult = BSContainer::Continue;
         if (GetPersistentCell())
             eresult = aFunc(GetPersistentCell());
-        BSTHashMap<int, TESObjectCELL *, BSTDefaultScatterTable>::Iterator end = CellMap.end();
-        BSTHashMap<int, TESObjectCELL *, BSTDefaultScatterTable>::Iterator curr = CellMap.begin();
+        BSTHashMap<int, TESObjectCELL *>::Iterator end = CellMap.end();
+        BSTHashMap<int, TESObjectCELL *>::Iterator curr = CellMap.begin();
         if (apStartCell) {
             while (curr != end && eresult == BSContainer::Continue) {
                 TESObjectCELL *pcell = 0;
@@ -349,7 +352,7 @@ public:
         for (int ix = istartx; ix < iendx && eres == BSContainer::Continue; ++ix) {
             for (int iy = istarty; iy < iendy && eres == BSContainer::Continue; ++iy) {
                 unsigned int uicellkey = GetKeyForCellCoord(ix, iy);
-                BSTArray<NiPointer<TESObjectREFR>, BSTArrayHeapAllocator> *prefarray;
+                BSTArray<NiPointer<TESObjectREFR> > *prefarray;
                 if (FixedPersistentRefMap.GetAt(uicellkey, prefarray) && prefarray)
                     eres = prefarray->ForEach(aFunc);
             }
@@ -362,7 +365,7 @@ public:
 protected:
     static BSSpinLock PersistentDataLock;
     static int iMinLowResMaxHeight;
-    BSTHashMap<int, TESObjectCELL *, BSTDefaultScatterTable> CellMap;
+    BSTHashMap<int, TESObjectCELL *> CellMap;
     TESObjectCELL *pPersistentCell;
     BGSTerrainManager *pTerrainManager;
     TESClimate *pClimate;
@@ -370,15 +373,15 @@ protected:
     unsigned short sParentUseFlags;
     unsigned char cWorldFlags;
     TESWorldSpace::ShortPoint FixedCenter;
-    BSTHashMap<unsigned int, BSTArray<NiPointer<TESObjectREFR>, BSTArrayHeapAllocator> *, BSTDefaultScatterTable> FixedPersistentRefMap;
-    BSTArray<NiPointer<TESObjectREFR>, BSTArrayHeapAllocator> MobilePersistentRefs;
-    BSTHashMap<unsigned int, BSSimpleList<TESObjectREFR *> *, BSTDefaultScatterTable> OverlappedMultiboundMap;
+    BSTHashMap<unsigned int, BSTArray<NiPointer<TESObjectREFR> > *> FixedPersistentRefMap;
+    BSTArray<NiPointer<TESObjectREFR> > MobilePersistentRefs;
+    BSTHashMap<unsigned int, BSSimpleList<TESObjectREFR *> *> OverlappedMultiboundMap;
     TESObjectCELL *pSkyCell;
-    BSTHashMap<unsigned int, BGSLocation *, BSTDefaultScatterTable> LocationMap;
-    BSTArray<TESObjectREFR *, BSTArrayHeapAllocator> TeleportDoorCache;
+    BSTHashMap<unsigned int, BGSLocation *> LocationMap;
+    BSTArray<TESObjectREFR *> TeleportDoorCache;
     NiPointer<BSPortalGraph> spPortalGraph;
-    BSTHashMap<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >, NiPointer<BSMultiBoundNode>, BSTDefaultScatterTable> *pMultiboundRefMap;
-    BSTHashMap<BSMultiBoundNode *, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >, BSTDefaultScatterTable> *pRefMultiboundMap;
+    BSTHashMap<BSPointerHandle<TESObjectREFR>, NiPointer<BSMultiBoundNode> > *pMultiboundRefMap;
+    BSTHashMap<BSMultiBoundNode *, BSPointerHandle<TESObjectREFR> > *pRefMultiboundMap;
     NiPointer<NiNode> spMultiboundNode;
     NiPointer<NiNode> spPortalSharedNode;
     TESWorldSpace *pParentWorld;
@@ -393,7 +396,7 @@ protected:
     NiPoint2 MaximumCoords;
     NiTMap<TESFile *, TESWorldSpace::OFFSET_DATA *> OffsetDataMap;
 #ifndef BETAVERSION
-    BSStringT<char, -1, DynamicMemoryManagementPol> cEditorID;
+    BSString cEditorID;
 #endif
     float fDefaultLandHeight;
     float fDefaultWaterHeight;

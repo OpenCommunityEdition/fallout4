@@ -27,7 +27,10 @@ public:
     virtual void CreatePixelShader(unsigned int);
 #endif
     static void CreateSkyQuad(NiPointer<BSTriShape> &);
-    static void SetCloudTexCoordOffset(unsigned short ausCloudLayer, NiPoint2 * apOffset);
+    static void SetCloudTexCoordOffset(unsigned short ausCloudLayer, NiPoint2 * apOffset) {
+        if (ausCloudLayer < 32)
+            pCloudTexCoordOffset[ausCloudLayer] += *apOffset;
+    }
     static void ResetCloudTexcoordOffsets();
     static void SetSunBrightness(float);
     static void SetSkyBrightness(float);

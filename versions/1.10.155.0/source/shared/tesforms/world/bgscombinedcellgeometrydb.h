@@ -1,4 +1,5 @@
 #pragma once
+#include "bssystem/bstsmartpointer.h"
 #include "bsshader/bsfadenode.h"
 #include "bscore/bstscattertable.h"
 #include "bscore/bsthashmap.h"
@@ -14,10 +15,8 @@ class BSFixedString;
 class BSGeometry;
 class NiNode;
 class QueuedFile;
-template <class T, class U> struct BSTDefaultScatterTable;
 template <class T, int U> class BSTSmallArray;
 template <class T, template <class> class U> class BSTSmartPointer;
-template <class T> struct BSTSmartPointerIntrusiveRefCount;
 namespace BGSCombinedCellGeometryDB { class Data; class LoadTask; }
 namespace BGSCombinedCellGeometryDB { namespace ModelDB { class QueuedHandles; struct DBTraits; }}
 namespace BSResource { class Stream; struct ID; template <class T, class U> class Entry; template <class T, class U> class RHandleType; template <class T> class EntryDB; }
@@ -71,7 +70,9 @@ struct DBTraits {
         NiPointer<NiNode> spNode;
         NiPointer<BGSCombinedCellGeometryDB::LoadTask> spOwner;
     };
-    static void Create(BSTSmartPointer<BSResource::Stream, BSTSmartPointerIntrusiveRefCount> &arspStream, const char *apNameText, const BGSCombinedCellGeometryDB::ModelDB::DBTraits::ArgsType &aArgs, BGSCombinedCellGeometryDB::ModelDB::DBTraits::StorageType &arStorage);
+    static void Create(BSTSmartPointer<BSResource::Stream> &arspStream, const char *apNameText,
+                       const BGSCombinedCellGeometryDB::ModelDB::DBTraits::ArgsType &aArgs,
+                       BGSCombinedCellGeometryDB::ModelDB::DBTraits::StorageType &arStorage);
     static void Destroy(BGSCombinedCellGeometryDB::ModelDB::DBTraits::StorageType &arStorage);
     static bool IsReleasable(const BSResource::ID &, const BGSCombinedCellGeometryDB::ModelDB::DBTraits::StorageType &);
 };
@@ -83,20 +84,22 @@ public:
     };
     typedef BSTSmallArray<BSQueuedResourceCollection<BSResource::EntryDB<BGSCombinedCellGeometryDB::ModelDB::DBTraits>, 2>::HandleEntry, 2> ContainerType;
     typedef BSQueuedResourceCollection<BSResource::EntryDB<BGSCombinedCellGeometryDB::ModelDB::DBTraits>, 2> BaseType;
-    typedef BSResource::RHandleType<BSResource::Entry<BGSCombinedCellGeometryDB::ModelDB::DBTraits::StorageType, BSResource::EntryDBTraits<BGSCombinedCellGeometryDB::ModelDB::DBTraits, BSResource::EntryDB<BGSCombinedCellGeometryDB::ModelDB::DBTraits> >::CArgs>, BSResource::EntryDB<BGSCombinedCellGeometryDB::ModelDB::DBTraits> > HandleType;
+    typedef BSResource::EntryDB<BGSCombinedCellGeometryDB::ModelDB::DBTraits>::HandleType HandleType;
 private:
     QueuedHandles(const BGSCombinedCellGeometryDB::ModelDB::QueuedHandles &);
 public:
     QueuedHandles(IO_TASK_PRIORITY aePriority, QueuedFile *apParent);
     virtual ~QueuedHandles();
-    BSResource::ErrorCode AddRequest(const BSResource::ID &apNameText, const BGSCombinedCellGeometryDB::ModelDB::DBTraits::ArgsType &arArgs);
+    BSResource::ErrorCode AddRequest(const BSResource::ID &apNameText,
+                                     const BGSCombinedCellGeometryDB::ModelDB::DBTraits::ArgsType &arArgs);
     BSResource::ErrorCode AddRequest(const char *apNameText, const BGSCombinedCellGeometryDB::ModelDB::DBTraits::ArgsType &arArgs);
     virtual bool GetDescription(char *apDescription, unsigned int aiSize) const;
 protected:
     virtual void DoOnChildrenFinished();
 private:
     BGSCombinedCellGeometryDB::ModelDB::QueuedHandles &operator=(const BGSCombinedCellGeometryDB::ModelDB::QueuedHandles &);
-    virtual void OnErrorImpl(const BSResource::RHandleType<BSResource::Entry<BGSCombinedCellGeometryDB::ModelDB::DBTraits::StorageType, BSResource::EntryDBTraits<BGSCombinedCellGeometryDB::ModelDB::DBTraits, BSResource::EntryDB<BGSCombinedCellGeometryDB::ModelDB::DBTraits> >::CArgs>, BSResource::EntryDB<BGSCombinedCellGeometryDB::ModelDB::DBTraits> > &, const BSFixedString &, BSResource::ErrorCode);
+    virtual void OnErrorImpl(const BSResource::EntryDB<BGSCombinedCellGeometryDB::ModelDB::DBTraits>::HandleType &, const BSFixedString &,
+                             BSResource::ErrorCode);
 };
 
 }  // namespace ModelDB
@@ -109,8 +112,8 @@ public:
     bool GetRootNode(unsigned int aKey, NiPointer<NiNode> &arOutNode) const { return KeyToRootNodeMap.GetAt(aKey, arOutNode); }
 private:
     Data(unsigned int aKeyCount);
-    BSTHashMap<BSGeometry *, NiPointer<BSFadeNode>, BSTDefaultScatterTable> CloneMap;
-    BSTHashMap<unsigned int, NiPointer<NiNode>, BSTDefaultScatterTable> KeyToRootNodeMap;
+    BSTHashMap<BSGeometry *, NiPointer<BSFadeNode> > CloneMap;
+    BSTHashMap<unsigned int, NiPointer<NiNode> > KeyToRootNodeMap;
     NiPointer<NiNode> PhysicsNode;
 };
 
@@ -118,7 +121,8 @@ struct DBTraits {
     struct ArgsType {
     };
     typedef BGSCombinedCellGeometryDB::Data *StorageType;
-    static void Create(BSTSmartPointer<BSResource::Stream, BSTSmartPointerIntrusiveRefCount> &, const char *, const BGSCombinedCellGeometryDB::DBTraits::ArgsType &, BGSCombinedCellGeometryDB::Data *&);
+    static void Create(BSTSmartPointer<BSResource::Stream> &, const char *, const BGSCombinedCellGeometryDB::DBTraits::ArgsType &,
+                       BGSCombinedCellGeometryDB::Data *&);
     static void Destroy(BGSCombinedCellGeometryDB::Data *&arpData);
     static bool IsReleasable(const BSResource::ID &, BGSCombinedCellGeometryDB::Data *const &);
 };

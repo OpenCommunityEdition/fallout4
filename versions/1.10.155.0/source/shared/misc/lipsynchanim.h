@@ -44,6 +44,11 @@ public:
     float * GetModifierFrame(int aiFrame);
     float GetModifierValue(BS_FACEGEN_MODIFIER aeModifier) const;
     float GetPhonemeValue(OC3Ent::Face::FxPhoneme aePhoneme) const;
+#ifdef BETAVERSION
+    unsigned int QCurrentFrame() const { return iCurrentFrame; }
+    bool QReportPCapScaleWarning() const { return bReportPCapScaleWarning; }
+    void SetReportPCapScaleWarning() { bReportPCapScaleWarning = true; }
+#endif
 private:
     int QStartingFrame() const { return iStartingFrame; }
     float GetStartingDelay() const {

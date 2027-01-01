@@ -3,6 +3,7 @@
 #include "havok/common/base/math/vector/hkintvector.h"
 #include "havok/common/base/math/vector/hkvector4d.h"
 #include "havok/common/base/memory/router/hkmemoryrouter.h"
+#include "havok/common/base/types/hkhandle.h"
 
 class hkClass;
 class hkFinishLoadedObjectFlag;
@@ -11,6 +12,9 @@ template <int T> class hkSimdInt;
 namespace hkcdPlanarGeometryPrimitives { struct Plane; }
 
 namespace hkcdPlanarGeometryPrimitives {
+
+struct PlaneIdDiscriminant {
+};
 
 struct Plane {
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(Plane);
@@ -22,7 +26,7 @@ struct Plane {
     const hkVector4d &getApproxEquation() const { return m_dEqn; }
     void setExactEquation(const hkInt64Vector4 &, const hkSimdInt<128> &, bool);
     void setOpposite(const hkcdPlanarGeometryPrimitives::Plane &);
-    unsigned int isEqual(const hkcdPlanarGeometryPrimitives::Plane &) const;
+    unsigned int isEqual(const hkcdPlanarGeometryPrimitives::Plane &other) const;
     void computeApproxEquation();
 protected:
     hkVector4d &accessApproxEquation() { return m_dEqn; }
@@ -56,3 +60,5 @@ enum PlaneIdConstants {
 };
 
 }  // namespace hkcdPlanarGeometryPrimitives
+
+#include "havok/geometry/collide/datastructures/planar/primitives/hkcdplanargeometryprimitives.inl"

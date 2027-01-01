@@ -1,11 +1,11 @@
 #pragma once
+#include "bscore/bstarray.h"
 #include "bscore/bsttuple.h"
 #include "bscore/bscoretypes.h"
 
 class BGSComponent;
 class BGSConstructibleObject;
 class BGSInventoryItem;
-class BSTArrayHeapAllocator;
 class TESBoundObject;
 class TESForm;
 template <class T, class U> class BSTArray;
@@ -27,7 +27,8 @@ private:
 class ComponentFinder {
     ComponentFinder(const ComponentFinder &);
 public:
-    ComponentFinder(BGSComponent *, unsigned int, BSScrapArray<BSTTuple<TESBoundObject *, unsigned int> > *, BSTArray<BSTTuple<TESForm *, BGSTypedFormValuePair::SharedVal>, BSTArrayHeapAllocator> *);
+    ComponentFinder(BGSComponent *, unsigned int, BSScrapArray<BSTTuple<TESBoundObject *, unsigned int> > *,
+                    BSTArray<BSTTuple<TESForm *, BGSTypedFormValuePair::SharedVal> > *);
     BSContainer::ForEachResult operator()(const BGSInventoryItem &);
     unsigned int QStillNeeded() const;
     bool QHasRequired() const;
@@ -36,7 +37,7 @@ private:
     ComponentFinder &operator=(const ComponentFinder &);
     BGSComponent *pSearchComp;
     BSScrapArray<BSTTuple<TESBoundObject *, unsigned int> > *pOutItemsA;
-    BSTArray<BSTTuple<TESForm *, BGSTypedFormValuePair::SharedVal>, BSTArrayHeapAllocator> *pRequiredItemsA;
+    BSTArray<BSTTuple<TESForm *, BGSTypedFormValuePair::SharedVal> > *pRequiredItemsA;
     unsigned int uiRequiredCount;
     unsigned int uiStillNeeded;
     bool EvaluatingScrapItems;

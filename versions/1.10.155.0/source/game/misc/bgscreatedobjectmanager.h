@@ -5,6 +5,7 @@
 #include "bscore/bstset.h"
 #include "bscore/bstsingleton.h"
 #include "bssystem/bstsmartpointer.h"
+#include "shared/magic/alchemyitem.h"
 
 class AlchemyItem;
 class BGSCreatedObjectManager;

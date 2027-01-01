@@ -19,7 +19,7 @@ public:
     virtual void CreateVertexShader(unsigned int);
     virtual void CreatePixelShader(unsigned int);
 #endif
-    static void SetFOVAdjust(float afAdjust);
+    static void SetFOVAdjust(float afAdjust) { fFOVAdjust = afAdjust; }
     static unsigned int GetTechniqueID(unsigned int auiPass);
 protected:
     void GeometrySetupConstantWorldViewProj(unsigned int auiCurrentTechnique, BSGraphics::ConstantGroup * apPerGeomVS, const NiTransform & aWorld);

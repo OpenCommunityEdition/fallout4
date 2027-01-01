@@ -9,7 +9,6 @@ class NiColorInterpolator;
 class NiFloatInterpolator;
 class TESFile;
 class TESImageSpaceModifier;
-template <class T, int U> class DynamicMemoryManagementPol;
 
 class TESImageSpaceModifier : public TESForm {
 public:
@@ -146,10 +145,10 @@ protected:
     NiPointer<NiFloatInterpolator> DepthOfFieldVignetteStrengthInterpolator;
     NiPointer<NiFloatInterpolator> MotionBlurStrengthInterpolator;
 #ifdef BETAVERSION
-    BSStringT<char, -1, DynamicMemoryManagementPol> strName;
+    BSString strName;
 #endif
 private:
 #ifndef BETAVERSION
-    BSStringT<char, -1, DynamicMemoryManagementPol> cFormEditorID;
+    BSString cFormEditorID;
 #endif
 };

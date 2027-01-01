@@ -1,4 +1,5 @@
 #pragma once
+#include "bscore/bstarray.h"
 #include "bscore/bsttuple.h"
 #include "bscore/bscoretypes.h"
 #include "bscore/bsstring.h"
@@ -7,14 +8,12 @@
 class BGSMaterialType;
 class BSFixedString;
 class BSMagicShaderParticles;
-class BSTArrayHeapAllocator;
 class NiAVObject;
 class TESForm;
 struct BGSRefAliasInstanceData;
 struct OWNERSHIP_DATA;
 template <class T, class U> class BSTArray;
 template <class T, class U> struct BSTTuple;
-template <class T, int U> class DynamicMemoryManagementPol;
 namespace TESObjectREFRDef { class IAliasFunctor; }
 
 namespace {
@@ -54,18 +53,18 @@ struct BaseNameParserFunc {
     BaseNameParserFunc(const char *);
     const char *operator()(const char *, const char *, const char *);
 protected:
-    BSStringT<char, -1, DynamicMemoryManagementPol> ReturnText;
+    BSString ReturnText;
 };
 
 struct TextPairParserFunc {
 protected:
     TextPairParserFunc(const TextPairParserFunc &);
 public:
-    TextPairParserFunc(const BSTArray<BSTTuple<BSFixedString, TESForm *>, BSTArrayHeapAllocator> &);
+    TextPairParserFunc(const BSTArray<BSTTuple<BSFixedString, TESForm *> > &);
     const char *operator()(const char *, const char *, const char *);
 protected:
     TextPairParserFunc &operator=(const TextPairParserFunc &);
-    const BSTArray<BSTTuple<BSFixedString, TESForm *>, BSTArrayHeapAllocator> &rPairArray;
+    const BSTArray<BSTTuple<BSFixedString, TESForm *> > &rPairArray;
 };
 
 }

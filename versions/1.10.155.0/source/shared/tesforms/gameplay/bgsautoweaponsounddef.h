@@ -10,7 +10,6 @@ namespace Json { class Value; }
 
 class BGSSoundDescriptorForm;
 class BSSoundHandle;
-class BSTArrayHeapAllocator;
 class TESFile;
 class TESForm;
 class TESObjectWEAP;
@@ -36,7 +35,8 @@ public:
     BGSAutoWeaponSoundDef();
     virtual ~BGSAutoWeaponSoundDef();
     static unsigned int GetTypeS();
-    static void GetAutoWeaponSoundHandle(BSSoundHandle &arhOutput, const BGSSoundDescriptorForm &arDescriptor, float afDist, unsigned int auiFlags, const BGSObjectInstanceT<TESObjectWEAP> &arWeapon);
+    static void GetAutoWeaponSoundHandle(BSSoundHandle &arhOutput, const BGSSoundDescriptorForm &arDescriptor, float afDist,
+                                         unsigned int auiFlags, const BGSObjectInstanceT<TESObjectWEAP> &arWeapon);
     virtual void InitItem(TESForm *apOwner);
     virtual void Load(TESFile *apFile);
 #ifdef BETAVERSION
@@ -48,11 +48,13 @@ protected:
     virtual float DoGetMaxAudibleDistance() const;
     virtual bool DoGetIsLoop() const;
     virtual bool DoHasChildForm(const TESForm *apFormToLookFor, unsigned int auiRecursionLimit) const;
-    virtual bool DoResolve(BSISoundDescriptor::Resolution &arResolution, float afDistance, BSISoundDescriptor::ExtraResolutionData *apData) const;
-    virtual bool DoMultiResolve(BSScrapArray<BSISoundDescriptor::Resolution> &arResolutionA, BSISoundDescriptor::ExtraResolutionData *apData) const;
+    virtual bool DoResolve(BSISoundDescriptor::Resolution &arResolution, float afDistance,
+                           BSISoundDescriptor::ExtraResolutionData *apData) const;
+    virtual bool DoMultiResolve(BSScrapArray<BSISoundDescriptor::Resolution> &arResolutionA,
+                                BSISoundDescriptor::ExtraResolutionData *apData) const;
     virtual bool DoAudibilityTest(float afDistance) const;
     virtual bool DoGetMultiResolves() const;
 private:
     BGSSoundDescriptorForm *pBaseDescriptor;
-    BSTArray<BGSAutoWeaponSoundDef::RateOfFireData, BSTArrayHeapAllocator> RateDataA;
+    BSTArray<BGSAutoWeaponSoundDef::RateOfFireData> RateDataA;
 };

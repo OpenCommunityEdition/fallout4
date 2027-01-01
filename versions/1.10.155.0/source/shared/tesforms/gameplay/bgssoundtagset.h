@@ -7,7 +7,6 @@
 
 class BGSSoundDescriptorForm;
 class TESFile;
-template <class T, class U> struct BSTDefaultScatterTable;
 
 class BGSSoundTagSet : public TESForm {
 public:
@@ -21,7 +20,7 @@ public:
         BSFixedString sTag;
         unsigned int uiDescriptorFormID;
     };
-    typedef BSTHashMap<BSFixedString, BGSSoundDescriptorForm *, BSTDefaultScatterTable> SoundTagMap;
+    typedef BSTHashMap<BSFixedString, BGSSoundDescriptorForm *> SoundTagMap;
     BGSSoundTagSet();
     virtual ~BGSSoundTagSet();
     BGSSoundDescriptorForm *LookupTag(const BSFixedString &arTag);
@@ -31,5 +30,5 @@ public:
     static const ENUM_FORM_ID eTypeIDC = STAG_ID;
     static const unsigned int uiTypeID = STAG_ID;
 private:
-    BSTHashMap<BSFixedString, BGSSoundDescriptorForm *, BSTDefaultScatterTable> SoundTags;
+    BSTHashMap<BSFixedString, BGSSoundDescriptorForm *> SoundTags;
 };

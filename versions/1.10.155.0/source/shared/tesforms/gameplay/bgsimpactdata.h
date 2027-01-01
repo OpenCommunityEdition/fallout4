@@ -109,7 +109,8 @@ public:
     void SetResultOverride(ImpactResult);
     float GetMaxFootstepParticleDist() const;
     bool HasMaxFootstepParticleDist() const;
-    static void CalculateOrientationVector(BGSImpactData::ORIENTATION aeOrientation, const NiPoint3A &arProjectileMovement, const NiPoint3A &arSurfaceNormal, bool abBackface, NiPoint3A &arOrientationVec);
+    static void CalculateOrientationVector(BGSImpactData::ORIENTATION aeOrientation, const NiPoint3A &arProjectileMovement,
+                                           const NiPoint3A &arSurfaceNormal, bool abBackface, NiPoint3A &arOrientationVec);
 protected:
     BGSImpactData::IMPACT_DATA_DATA Data;
     BGSTextureSet *pDecalTextureSet;

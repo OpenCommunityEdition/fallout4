@@ -80,7 +80,7 @@ public:
     virtual void ReloadShaders(BSIStream * apStream);
     void Load(BSIStream * apStream);
     static BSGraphics::Texture * QBSGraphicsTexture(NiTexture * apTexture);
-    static BSGraphics::Texture ** QBSGraphicsTexturePtr(NiTexture * apTexture);
+    static BSGraphics::Texture ** QBSGraphicsTexturePtr(NiTexture * apTexture) { return apTexture ? apTexture->QRendererTexturePtr() : 0; }
 protected:
     void DeleteShaders();
     bool BeginTechnique(unsigned int auiVsID, unsigned int auiHsID, unsigned int auiDsID, unsigned int auiPsID);

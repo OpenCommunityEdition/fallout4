@@ -22,7 +22,9 @@ class TESCombatStyle;
 class TESForm;
 class TESObjectREFR;
 
-class TESActorBase : public TESBoundAnimObject, public TESActorBaseData, public TESContainer, public TESSpellList, public TESAIForm, public TESFullName, public ActorValueOwner, public BGSDestructibleObjectForm, public BGSSkinForm, public BGSKeywordForm, public BGSAttackDataForm, public BGSPerkRankArray, public BGSPropertySheet {
+class TESActorBase : public TESBoundAnimObject, public TESActorBaseData, public TESContainer, public TESSpellList, public TESAIForm,
+        public TESFullName, public ActorValueOwner, public BGSDestructibleObjectForm, public BGSSkinForm, public BGSKeywordForm,
+        public BGSAttackDataForm, public BGSPerkRankArray, public BGSPropertySheet {
 public:
     virtual bool GetHasPLSpecTex() const { return false; }
     virtual TESCombatStyle *GetCombatStyle() { return 0; }

@@ -5,7 +5,6 @@
 
 class BSIAudioEffectParameters;
 class BSIAudioEffectVisitorBase;
-class BSTArrayHeapAllocator;
 class TESFile;
 
 class BGSAudioEffectChain : public TESForm, public BSIAudioEffectChain {
@@ -18,5 +17,5 @@ public:
     virtual bool Load(TESFile *apFile);
 protected:
     virtual void ForEachEffectImpl(const BSIAudioEffectVisitorBase &arVisitor) const;
-    BSTArray<BSIAudioEffectParameters *, BSTArrayHeapAllocator> EffectA;
+    BSTArray<BSIAudioEffectParameters *> EffectA;
 };

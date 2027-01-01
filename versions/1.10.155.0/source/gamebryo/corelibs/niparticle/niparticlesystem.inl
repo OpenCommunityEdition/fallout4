@@ -37,17 +37,15 @@ inline unsigned int NiParticleSystem::GetModifierCount() const {
 }
 
 inline NiPSysModifier *NiParticleSystem::GetModifierAt(unsigned int uiIndex) {
-    if (uiIndex < m_kModifierList.GetSize()) {
-        void *kPos = m_kModifierList.GetHeadPos();
-        unsigned int uiCurrent = 0;
+    if (uiIndex >= m_kModifierList.GetSize())
+        return 0;
 
-        while (kPos) {
-            NiPSysModifier *pkModifier = m_kModifierList.GetNext(kPos);
-
-            if (uiCurrent++ == uiIndex) {
-                return pkModifier;
-            }
-        }
+    unsigned int uiCount = 0;
+    void *kIter = m_kModifierList.GetHeadPos();
+    while (kIter) {
+        NiPSysModifier *pkModifier = m_kModifierList.GetNext(kIter);
+        if (uiCount++ == uiIndex)
+            return pkModifier;
     }
 
     return 0;

@@ -181,8 +181,8 @@ public:
     float QUVScale1() const { return Data.UVScaleA[1]; }
     float QUVScale2() const { return Data.UVScaleA[2]; }
     float QNoiseFalloff0() const { return Data.NoiseFalloff[0]; }
-    float QNoiseFalloff1() const;
-    float QNoiseFalloff2() const;
+    float QNoiseFalloff1() const { return Data.NoiseFalloff[1]; }
+    float QNoiseFalloff2() const { return Data.NoiseFalloff[2]; }
     float QSiltAmount() const { return Data.SiltAmount; }
     unsigned int QLightSiltColor() const { return Data.LightSiltColor; }
     void SetLightSiltColor(unsigned int, unsigned int, unsigned int);

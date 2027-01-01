@@ -4,7 +4,6 @@
 
 class BGSFootstep;
 class BSFixedString;
-class BSTArrayHeapAllocator;
 class TESFile;
 
 class BGSFootstepSet : public TESForm {
@@ -17,5 +16,5 @@ public:
     virtual bool Load(TESFile *apFile);
     virtual void InitItemImpl();
 private:
-    BSTArray<BGSFootstep *, BSTArrayHeapAllocator> EntriesA[5];
+    BSTArray<BGSFootstep *> EntriesA[5];
 };

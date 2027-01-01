@@ -9,8 +9,6 @@
 #include "shared/tesforms/character/bgsheadpart.h"
 
 class BGSTextureSet;
-class BSTArrayHeapAllocator;
-template <class T, class U> struct BSTDefaultScatterTable;
 namespace BGSCharacterMorph { struct BoneBaseScales; struct Group; struct Preset; struct Slider; struct Transform; struct TransformMinMax; }
 namespace BSStreamer { class ScrapStreamer; }
 
@@ -62,8 +60,8 @@ struct Group {
     Group(const BGSCharacterMorph::Group &);
     Group() : usPresetMaskID(0xFFFF) {}
     BSFixedString Name;
-    BSTArray<BGSCharacterMorph::Preset, BSTArrayHeapAllocator> PresetsA;
-    BSTArray<unsigned int, BSTArrayHeapAllocator> SlidersA;
+    BSTArray<BGSCharacterMorph::Preset> PresetsA;
+    BSTArray<unsigned int> SlidersA;
     unsigned short usPresetMaskID;
 };
 
@@ -92,7 +90,8 @@ struct Transform {
 };
 
 struct TransformMinMax {
-    void CalcWeightedTransform(BGSCharacterMorph::Transform &arResult, const BGSCharacterMorph::Transform &arWeights, float aIntensity) const;
+    void CalcWeightedTransform(BGSCharacterMorph::Transform &arResult, const BGSCharacterMorph::Transform &arWeights,
+                               float aIntensity) const;
     void operator=(const BGSCharacterMorph::TransformMinMax &);
     BGSCharacterMorph::Transform Minima;
     BGSCharacterMorph::Transform Maxima;
@@ -101,7 +100,8 @@ struct TransformMinMax {
 class FacialBoneRegion {
 public:
     FacialBoneRegion(unsigned int auiID)
-        : AssociatedTintSlot(static_cast<BGSCharacterTint::EntrySlot>(26)), eAssociatedHeadPartType(static_cast<BGSHeadPart::HeadPartType>(10)), uiID(auiID) {}
+        : AssociatedTintSlot(static_cast<BGSCharacterTint::EntrySlot>(26)),
+          eAssociatedHeadPartType(static_cast<BGSHeadPart::HeadPartType>(10)), uiID(auiID) {}
     const char *QName() const { return Name.QString(); }
     void SetName(const char *apName) { Name.SetString(apName); }
     BGSLocalizedString &QNameAsLocalizedString() { return Name; }
@@ -112,14 +112,14 @@ public:
     BGSHeadPart::HeadPartType QAssociatedHeadPartType() const { return eAssociatedHeadPartType; }
     void SetAssociatedHeadPartType(BGSHeadPart::HeadPartType aeType) { eAssociatedHeadPartType = aeType; }
     unsigned int QID() const { return uiID; }
-    const BSTHashMap<BSFixedString, BGSCharacterMorph::TransformMinMax *, BSTDefaultScatterTable> &QBoneMinMaxMap() const {
+    const BSTHashMap<BSFixedString, BGSCharacterMorph::TransformMinMax *> &QBoneMinMaxMap() const {
         return BoneMinMaxMap;
     }
     BGSCharacterMorph::Transform &QDefaultTransform() { return DefaultTransform; }
     void AddBone(const BSFixedString &arcBone);
     void RemoveAllBones() { BoneMinMaxMap.Clear(false); }
     void RemoveBone(const BSFixedString &);
-    const BSTArray<unsigned int, BSTArrayHeapAllocator> &QAssociatedMorphSliders() const { return AssociatedMorphSlidersA; }
+    const BSTArray<unsigned int> &QAssociatedMorphSliders() const { return AssociatedMorphSlidersA; }
     void AddAssociatedMorphSlider(unsigned int auiID) { AssociatedMorphSlidersA.Add(auiID); }
     unsigned int GetEffectiveAxes() const;
 private:
@@ -128,8 +128,8 @@ private:
     BSFixedString cAssociatedMorphGroupName;
     BGSCharacterTint::EntrySlot AssociatedTintSlot;
     BGSHeadPart::HeadPartType eAssociatedHeadPartType;
-    BSTHashMap<BSFixedString, BGSCharacterMorph::TransformMinMax *, BSTDefaultScatterTable> BoneMinMaxMap;
-    BSTArray<unsigned int, BSTArrayHeapAllocator> AssociatedMorphSlidersA;
+    BSTHashMap<BSFixedString, BGSCharacterMorph::TransformMinMax *> BoneMinMaxMap;
+    BSTArray<unsigned int> AssociatedMorphSlidersA;
     const unsigned int uiID;
 };
 

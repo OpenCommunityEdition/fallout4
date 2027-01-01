@@ -151,4 +151,16 @@ struct Rect {
     unsigned __int64 h;  // 0x18
 };
 
+bool IsValid(DXGI_FORMAT fmt);
+bool IsCompressed(DXGI_FORMAT fmt);
+bool IsPacked(DXGI_FORMAT fmt);
+bool IsVideo(DXGI_FORMAT fmt);
+bool IsSRGB(DXGI_FORMAT fmt);
+bool IsTypeless(DXGI_FORMAT fmt);
+unsigned __int64 ComputeScanlines(DXGI_FORMAT fmt, unsigned __int64 height);
+long SaveToDDSFile(const Image &image, unsigned long flags, const wchar_t *szFile);
+long SaveToDDSFile(const Image *images, unsigned __int64 nimages, const TexMetadata &metadata, unsigned long flags, const wchar_t *szFile);
+
 }  // namespace DirectX
+
+#include "bsgraphics/win32/directxtex/directxtex.inl"

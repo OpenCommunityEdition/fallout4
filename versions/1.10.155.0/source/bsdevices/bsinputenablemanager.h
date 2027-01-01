@@ -237,7 +237,7 @@ public:
     void GetDebugName(BSFixedString & arsDebugName) const { BSInputEnableManager::QInstance().GetLayerDebugName(uiLayerID, arsDebugName); }
     void Reset() const;
     void IncRef() { BSAtomicIncrement(uiRefCount); }
-    unsigned int DecRef() { return BSAtomicDecrement(uiRefCount); }
+    unsigned int DecRef();
     bool QInUse() const { return uiRefCount > 1; }
 private:
     BSInputEnableLayer(const BSInputEnableLayer & auiLayerID);

@@ -56,7 +56,8 @@ public:
         if (pdef)
             arFunc(pdef);
     }
-    static void ModKeywords(TBO_InstanceData &arData, const BGSMod::Property::Mod &arMod, const TESBoundObject *apObj, unsigned char acRank);
+    static void ModKeywords(TBO_InstanceData &arData, const BGSMod::Property::Mod &arMod, const TESBoundObject *apObj,
+                            unsigned char acRank);
 private:
     bool ContainsKeyword(const BGSKeyword *apKW) const {
         bool bfound = false;

@@ -18,7 +18,7 @@ class hknpBodyQuality;
 class hknpCollideTimers;
 class hknpCollisionCacheManager;
 class hknpInternalCollideSharedData;
-class hknpLinkUniqueId;
+struct hknpLinkUniqueId;
 class hknpMaterial;
 class hknpSimulationContext;
 class hknpSimulationThreadContext;

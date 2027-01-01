@@ -1,4 +1,5 @@
 #pragma once
+#include "bscore/bstobjectarena.h"
 #include "bsaudio/bsisoundoutputmodel.h"
 #include "bscore/bsassert.h"
 #include "shared/formcomponents/tesform.h"
@@ -57,7 +58,7 @@ public:
         };
         DynamicAttenuationCharacteristics();
         virtual float GetMaxDistance() const;
-        virtual void GetAttenCurve(BSTObjectArena<BSISoundOutputModel::BSAttenuationCurvePoint, BSTObjectArenaScrapAlloc, 32> &arAttenCurveA) const;
+        virtual void GetAttenCurve(BSTObjectArena<BSISoundOutputModel::BSAttenuationCurvePoint> &arAttenCurveA) const;
         virtual float GetVolumeFromDistance(float afDistance) const;
         bool QUsesFadeInCurve() const { return 0.0f != Data.fFadeInEnd; }
         bool operator!=(const BGSSoundOutput::DynamicAttenuationCharacteristics &) const;

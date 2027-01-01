@@ -11,7 +11,6 @@ class TESFile;
 class TESForm;
 class TESLevItem;
 class TESObjectREFR;
-template <class T, int U> class DynamicMemoryManagementPol;
 
 class BGSEntryPointFunction {
 public:
@@ -49,29 +48,50 @@ public:
         BGSEntryPointFunction::ENTRY_POINT_FUNCTION_TYPE eFunctionType;
         void (*pFunction)(TESObjectREFR *, BGSEntryPointFunction::ENTRY_POINT_FUNCTION_TYPE, unsigned char, void **, void *);
     };
-    static void ExecuteFunction(BGSEntryPointFunction::ENTRY_POINT_FUNCTION aeFunction, TESObjectREFR *apPerkOwner, BGSEntryPointFunction::ENTRY_POINT_FUNCTION_TYPE aeFunctionType, unsigned char acArgumentCount, void **apFunctionArgument, void *apData);
+    static void ExecuteFunction(BGSEntryPointFunction::ENTRY_POINT_FUNCTION aeFunction, TESObjectREFR *apPerkOwner,
+                                BGSEntryPointFunction::ENTRY_POINT_FUNCTION_TYPE aeFunctionType, unsigned char acArgumentCount,
+                                void **apFunctionArgument, void *apData);
     static unsigned int GetArgumentCount(BGSEntryPointFunction::ENTRY_POINT_FUNCTION_TYPE aeFunctionType) {
         return EntryPointFunctionTypeArgumentCount[aeFunctionType];
     }
     static const char *GetFunctionName(BGSEntryPointFunction::ENTRY_POINT_FUNCTION);
     static BGSEntryPointFunction::ENTRY_POINT_FUNCTION_TYPE GetFunctionType(BGSEntryPointFunction::ENTRY_POINT_FUNCTION);
 protected:
-    static bool CheckFunctionArguments(BGSEntryPointFunction::ENTRY_POINT_FUNCTION_TYPE aeExpectedFunctionType, unsigned char acExpectedFunctionData, TESObjectREFR *apPerkOwner, BGSEntryPointFunction::ENTRY_POINT_FUNCTION_TYPE aeFunctionType, unsigned char acArgumentCount, void **apFunctionArgument, void *apData);
-    static void SetValueFunction(TESObjectREFR *apPerkOwner, BGSEntryPointFunction::ENTRY_POINT_FUNCTION_TYPE aeFunctionType, unsigned char acArgumentCount, void **apFunctionArgument, void *apData);
-    static void AddValueFunction(TESObjectREFR *apPerkOwner, BGSEntryPointFunction::ENTRY_POINT_FUNCTION_TYPE aeFunctionType, unsigned char acArgumentCount, void **apFunctionArgument, void *apData);
-    static void MultiplyValueFunction(TESObjectREFR *apPerkOwner, BGSEntryPointFunction::ENTRY_POINT_FUNCTION_TYPE aeFunctionType, unsigned char acArgumentCount, void **apFunctionArgument, void *apData);
-    static void AddRangeToValueFunction(TESObjectREFR *apPerkOwner, BGSEntryPointFunction::ENTRY_POINT_FUNCTION_TYPE aeFunctionType, unsigned char acArgumentCount, void **apFunctionArgument, void *apData);
-    static void AddActorValueMultFunction(TESObjectREFR *apPerkOwner, BGSEntryPointFunction::ENTRY_POINT_FUNCTION_TYPE aeFunctionType, unsigned char acArgumentCount, void **apFunctionArgument, void *apData);
-    static void SetToActorValueMultFunction(TESObjectREFR *apPerkOwner, BGSEntryPointFunction::ENTRY_POINT_FUNCTION_TYPE aeFunctionType, unsigned char acArgumentCount, void **apFunctionArgument, void *apData);
-    static void MultiplyActorValueMultFunction(TESObjectREFR *apPerkOwner, BGSEntryPointFunction::ENTRY_POINT_FUNCTION_TYPE aeFunctionType, unsigned char acArgumentCount, void **apFunctionArgument, void *apData);
-    static void MultiplyOnePlusActorValueMultFunction(TESObjectREFR *apPerkOwner, BGSEntryPointFunction::ENTRY_POINT_FUNCTION_TYPE aeFunctionType, unsigned char acArgumentCount, void **apFunctionArgument, void *apData);
-    static void AbsoluteValueFunction(TESObjectREFR *apPerkOwner, BGSEntryPointFunction::ENTRY_POINT_FUNCTION_TYPE aeFunctionType, unsigned char acArgumentCount, void **apFunctionArgument, void *apData);
-    static void NegativeAbsoluteValueFunction(TESObjectREFR *apPerkOwner, BGSEntryPointFunction::ENTRY_POINT_FUNCTION_TYPE aeFunctionType, unsigned char acArgumentCount, void **apFunctionArgument, void *apData);
-    static void AddLeveledListToTargetFunction(TESObjectREFR *apPerkOwner, BGSEntryPointFunction::ENTRY_POINT_FUNCTION_TYPE aeFunctionType, unsigned char acArgumentCount, void **apFunctionArgument, void *apData);
-    static void AddActivateChoiceFunction(TESObjectREFR *apPerkOwner, BGSEntryPointFunction::ENTRY_POINT_FUNCTION_TYPE aeFunctionType, unsigned char acArgumentCount, void **apFunctionArgument, void *apData);
-    static void SelectSpellFunction(TESObjectREFR *apPerkOwner, BGSEntryPointFunction::ENTRY_POINT_FUNCTION_TYPE aeFunctionType, unsigned char acArgumentCount, void **apFunctionArgument, void *apData);
-    static void SetBooleanGraphVariableFunction(TESObjectREFR *apPerkOwner, BGSEntryPointFunction::ENTRY_POINT_FUNCTION_TYPE aeFunctionType, unsigned char acArgumentCount, void **apFunctionArgument, void *apData);
-    static void SetTextFunction(TESObjectREFR *apPerkOwner, BGSEntryPointFunction::ENTRY_POINT_FUNCTION_TYPE aeFunctionType, unsigned char acArgumentCount, void **apFunctionArgument, void *apData);
+    static bool CheckFunctionArguments(BGSEntryPointFunction::ENTRY_POINT_FUNCTION_TYPE aeExpectedFunctionType,
+                                       unsigned char acExpectedFunctionData, TESObjectREFR *apPerkOwner,
+                                       BGSEntryPointFunction::ENTRY_POINT_FUNCTION_TYPE aeFunctionType, unsigned char acArgumentCount,
+                                       void **apFunctionArgument, void *apData);
+    static void SetValueFunction(TESObjectREFR *apPerkOwner, BGSEntryPointFunction::ENTRY_POINT_FUNCTION_TYPE aeFunctionType,
+                                 unsigned char acArgumentCount, void **apFunctionArgument, void *apData);
+    static void AddValueFunction(TESObjectREFR *apPerkOwner, BGSEntryPointFunction::ENTRY_POINT_FUNCTION_TYPE aeFunctionType,
+                                 unsigned char acArgumentCount, void **apFunctionArgument, void *apData);
+    static void MultiplyValueFunction(TESObjectREFR *apPerkOwner, BGSEntryPointFunction::ENTRY_POINT_FUNCTION_TYPE aeFunctionType,
+                                      unsigned char acArgumentCount, void **apFunctionArgument, void *apData);
+    static void AddRangeToValueFunction(TESObjectREFR *apPerkOwner, BGSEntryPointFunction::ENTRY_POINT_FUNCTION_TYPE aeFunctionType,
+                                        unsigned char acArgumentCount, void **apFunctionArgument, void *apData);
+    static void AddActorValueMultFunction(TESObjectREFR *apPerkOwner, BGSEntryPointFunction::ENTRY_POINT_FUNCTION_TYPE aeFunctionType,
+                                          unsigned char acArgumentCount, void **apFunctionArgument, void *apData);
+    static void SetToActorValueMultFunction(TESObjectREFR *apPerkOwner, BGSEntryPointFunction::ENTRY_POINT_FUNCTION_TYPE aeFunctionType,
+                                            unsigned char acArgumentCount, void **apFunctionArgument, void *apData);
+    static void MultiplyActorValueMultFunction(TESObjectREFR *apPerkOwner, BGSEntryPointFunction::ENTRY_POINT_FUNCTION_TYPE aeFunctionType,
+                                               unsigned char acArgumentCount, void **apFunctionArgument, void *apData);
+    static void MultiplyOnePlusActorValueMultFunction(TESObjectREFR *apPerkOwner,
+                                                      BGSEntryPointFunction::ENTRY_POINT_FUNCTION_TYPE aeFunctionType,
+                                                      unsigned char acArgumentCount, void **apFunctionArgument, void *apData);
+    static void AbsoluteValueFunction(TESObjectREFR *apPerkOwner, BGSEntryPointFunction::ENTRY_POINT_FUNCTION_TYPE aeFunctionType,
+                                      unsigned char acArgumentCount, void **apFunctionArgument, void *apData);
+    static void NegativeAbsoluteValueFunction(TESObjectREFR *apPerkOwner, BGSEntryPointFunction::ENTRY_POINT_FUNCTION_TYPE aeFunctionType,
+                                              unsigned char acArgumentCount, void **apFunctionArgument, void *apData);
+    static void AddLeveledListToTargetFunction(TESObjectREFR *apPerkOwner, BGSEntryPointFunction::ENTRY_POINT_FUNCTION_TYPE aeFunctionType,
+                                               unsigned char acArgumentCount, void **apFunctionArgument, void *apData);
+    static void AddActivateChoiceFunction(TESObjectREFR *apPerkOwner, BGSEntryPointFunction::ENTRY_POINT_FUNCTION_TYPE aeFunctionType,
+                                          unsigned char acArgumentCount, void **apFunctionArgument, void *apData);
+    static void SelectSpellFunction(TESObjectREFR *apPerkOwner, BGSEntryPointFunction::ENTRY_POINT_FUNCTION_TYPE aeFunctionType,
+                                    unsigned char acArgumentCount, void **apFunctionArgument, void *apData);
+    static void SetBooleanGraphVariableFunction(TESObjectREFR *apPerkOwner, BGSEntryPointFunction::ENTRY_POINT_FUNCTION_TYPE aeFunctionType,
+                                                unsigned char acArgumentCount, void **apFunctionArgument, void *apData);
+    static void SetTextFunction(TESObjectREFR *apPerkOwner, BGSEntryPointFunction::ENTRY_POINT_FUNCTION_TYPE aeFunctionType,
+                                unsigned char acArgumentCount, void **apFunctionArgument, void *apData);
     static BGSEntryPointFunction::EntryPointFunction EntryPointFunctions[16];
     static unsigned int EntryPointFunctionTypeArgumentCount[7];
 };
@@ -101,7 +121,8 @@ public:
     unsigned short GetID() const;
     void SetParentPerk(BGSPerk *apParent);
     BGSPerk *GetParentPerk() const;
-    static BGSEntryPointFunctionData *CreateFunctionDataOfType(BGSEntryPointFunctionData::ENTRY_POINT_FUNCTION_DATA aeFunctionDataType, BGSPerk *apParent, unsigned short ausID);
+    static BGSEntryPointFunctionData *CreateFunctionDataOfType(BGSEntryPointFunctionData::ENTRY_POINT_FUNCTION_DATA aeFunctionDataType,
+                                                               BGSPerk *apParent, unsigned short ausID);
 protected:
     BGSEntryPointFunctionData(BGSPerk *apParent, unsigned short aID) : pParent(apParent), ID(aID) {}
     BGSEntryPointFunctionData();
@@ -188,10 +209,10 @@ public:
         return BGSEntryPointFunctionData::BOOLEAN_GRAPH_VARIABLE;
     }
     virtual void ApplyOnAdd(TESForm *apOwner, BGSPerkEntry *apPerkEntry);
-    const BSStringT<char, -1, DynamicMemoryManagementPol> &QVariable() const { return cVariable; }
+    const BSString &QVariable() const { return cVariable; }
 private:
     virtual bool LoadImpl(TESFile *apFile);
-    BSStringT<char, -1, DynamicMemoryManagementPol> cVariable;
+    BSString cVariable;
 };
 
 class BGSEntryPointFunctionDataText : public BGSEntryPointFunctionData {

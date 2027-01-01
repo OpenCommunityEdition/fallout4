@@ -6,7 +6,6 @@
 #include "shared/formcomponents/bgspreloadable.h"
 #include "shared/formcomponents/tesform.h"
 
-class BSTArrayHeapAllocator;
 class NiAVObject;
 class NiPoint3;
 class QueuedFile;
@@ -29,9 +28,9 @@ struct BGSDebrisData {
     void SetHasCollisionData(bool);
     bool GetHasCollisionData() { return cFlags & 1; }
     void TestHavokLayer();
-    BSTArray<BSResource::ID, BSTArrayHeapAllocator> TextureIDA;
-    BSTArray<BSResource::ID, BSTArrayHeapAllocator> MaterialIDA;
-    BSTArray<unsigned int, BSTArrayHeapAllocator> AddOnsA;
+    BSTArray<BSResource::ID> TextureIDA;
+    BSTArray<BSResource::ID> MaterialIDA;
+    BSTArray<unsigned int> AddOnsA;
     char *pFileName;
     unsigned char uiNumTexturesSRGB;
     char cPercentage;
@@ -44,14 +43,16 @@ public:
     virtual ~BGSDebris();
     virtual void InitializeData();
     BSSimpleList<BGSDebrisData *> *GetData() { return &DataList; }
-    void SpawnDebris(TESObjectCELL *apCell, const NiPoint3 &arLocation, unsigned int auiNumParticles, float afScale, TESObjectREFR *apSourceRef) const;
+    void SpawnDebris(TESObjectCELL *apCell, const NiPoint3 &arLocation, unsigned int auiNumParticles, float afScale,
+                     TESObjectREFR *apSourceRef) const;
     static bool TestHavokLayer(NiAVObject *apFilename);
     static void TestHavokLayer(const char *apFilename);
     void TestHavokLayer();
     virtual void ClearData();
     virtual bool Load(TESFile *apFile);
 private:
-    virtual void QueueModelsImpl(BSAutoQueuedResourceCollection<AnimationSystemUtils::TESModelAndAnimationHandles> &, IO_TASK_PRIORITY, QueuedFile *, const TBO_InstanceData *);
+    virtual void QueueModelsImpl(BSAutoQueuedResourceCollection<AnimationSystemUtils::TESModelAndAnimationHandles> &, IO_TASK_PRIORITY,
+                                 QueuedFile *, const TBO_InstanceData *);
     bool AddDebrisData(BGSDebrisData *apDebrisData);
     BGSDebrisData *AddDebrisData(char acPercentage, const char *apFileName, char acFlags);
     void RemoveDebrisData(BGSDebrisData *apDebrisData);

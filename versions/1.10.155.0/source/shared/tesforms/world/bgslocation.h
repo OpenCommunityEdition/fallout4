@@ -20,7 +20,6 @@ class BGSLocationRefType;
 class BGSMusicType;
 class BGSSaveFormBuffer;
 class BGSSaveGameBuffer;
-class BSTArrayHeapAllocator;
 class QueuedPromoteLocationReferencesTask;
 class TESFaction;
 class TESFile;
@@ -32,10 +31,8 @@ struct SpecialRefMetaData;
 struct UniqueNPCData;
 struct UnloadedRefData;
 template <class T, class U, template <class, class> class V> class BSTHashMap;
-template <class T, class U> struct BSTDefaultScatterTable;
 template <class T, class U> struct BSTTuple;
 template <class T> class BSScrapArray;
-template <int T, int U> class BSUntypedPointerHandle;
 namespace BSStreamer { class ScrapStreamer; }
 
 namespace LocationCleared {
@@ -130,7 +127,7 @@ public:
         bool bInverse;
     };
     struct EnableParentData {
-        BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hParent;
+        BSPointerHandle<TESObjectREFR> hParent;
         bool bInverse;
     };
     BGSLocation();
@@ -141,14 +138,17 @@ public:
     virtual void InitItemImpl();
     virtual bool FindInFileFast(TESFile *apFile);
     BGSLocation *QParentLoc() const { return pParentLoc; }
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > QWorldLocaMarkerRef() const { return hWorldLocMarker; }
+    BSPointerHandle<TESObjectREFR> QWorldLocaMarkerRef() const { return hWorldLocMarker; }
     float QWorldLocaMarkerRadius() const { return fWorldLocRadius; }
     float QActorFadeMult() const { return fActorFadeMult; }
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > QHorseLocaMarkerRef() const { return hHorseLocMarker; }
+    BSPointerHandle<TESObjectREFR> QHorseLocaMarkerRef() const { return hHorseLocMarker; }
     BGSEncounterZone *GetEncounterZone(bool abCheckParents) const;
     void SetEncounterZone(BGSEncounterZone *apZone) { pZone = apZone; }
     BGSLocation *FindLocationWithKeyword(const BGSKeyword *apKeyword);
     bool QLocationCleared() const { return bCleared; }
+#ifdef BETAVERSION
+    unsigned int QColor() const { return uiColor; }
+#endif
     void SetLocationCleared(bool abVal);
     bool QLocationEverCleared() const { return bEverCleared; }
     void Reset();
@@ -156,7 +156,7 @@ public:
     unsigned int GetBossCount() const;
     BGSMusicType *GetMusicType() const;
     void SetMusicType(BGSMusicType *);
-    bool LoadPersistentRefChunk(BSTArray<UnloadedRefData, BSTArrayHeapAllocator> &aOutArray);
+    bool LoadPersistentRefChunk(BSTArray<UnloadedRefData> &aOutArray);
     void LoadLocation();
     void HandleLocationLoad();
     void UnloadLocation();
@@ -167,7 +167,8 @@ public:
     bool IsRefAtLocation(const TESObjectREFR *apRef, bool abEditorLoc) const;
     float GetKeywordData(BGSKeyword *apKeyword) const;
     void SetKeywordData(BGSKeyword *apKeyword, float afVal);
-    unsigned int GetRefTypeFlagValueCount(BGSLocationRefType *apType, SpecialRefMetaData::FLAG aeFlag, bool abVal, unsigned int *apOutTypeCount, bool abIgnoreDisabled);
+    unsigned int GetRefTypeFlagValueCount(BGSLocationRefType *apType, SpecialRefMetaData::FLAG aeFlag, bool abVal,
+                                          unsigned int *apOutTypeCount, bool abIgnoreDisabled);
     bool CheckLocationCleared(unsigned int auiCurrentTime, bool abForceCheck);
     void OutputSpecialRefData() const;
     void AddSpecialRef(TESObjectREFR *apRef);
@@ -183,13 +184,13 @@ public:
     static void SetRefMetaDataFlag(unsigned int auiRefID, SpecialRefMetaData::FLAG aeFlag, bool abVal);
     static void SetRefMetaDataSeenTime(unsigned int auiRefID, unsigned int auiVal);
     static TESFaction *GetUnreportedCrimeFactionForRef(TESObjectREFR *apRef);
-    static void SetPluginLocData(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahRef, unsigned int auiLocID);
-    static unsigned int GetPluginLocData(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahRef);
+    static void SetPluginLocData(BSPointerHandle<TESObjectREFR> ahRef, unsigned int auiLocID);
+    static unsigned int GetPluginLocData(BSPointerHandle<TESObjectREFR> ahRef);
     static void AddLocationLink(const BGSLocation &arLoc1, const BGSLocation &arLoc2, const BGSKeyword &arKey);
     static void RemoveLocationLink(const BGSLocation &arLoc1, const BGSLocation &arLoc2, const BGSKeyword &arKey);
     static bool AreLocationsLinked(const BGSLocation &arLoc1, const BGSLocation &arLoc2, const BGSKeyword &arKey);
     static void CollectLinkedLocations(const BGSLocation &arLoc, const BGSKeyword &arKey, BSScrapArray<BGSLocation *> &arOutArray);
-    static void GetLinkedLocations(const BGSKeyword &arKey, BSTArray<BSTTuple<unsigned int, unsigned int>, BSTArrayHeapAllocator> &arOutArray);
+    static void GetLinkedLocations(const BGSKeyword &arKey, BSTArray<BSTTuple<unsigned int, unsigned int> > &arOutArray);
     static void SaveGameStaticData(BGSSaveGameBuffer *apSaveGameBuffer);
     static void LoadGameStaticData(BGSLoadGameBuffer *apLoadGameBuffer);
     static void RevertStaticData(BGSLoadGameBuffer *);
@@ -198,15 +199,15 @@ public:
     virtual void LoadGame(BGSLoadFormBuffer *apLoadGameBuffer);
     virtual void Revert(BGSLoadFormBuffer *apLoadGameBuffer);
 protected:
-    static void CollectDisableDataForRef(TESObjectREFR *, BSTArray<unsigned int, BSTArrayHeapAllocator> &, BSTArray<BGSLocation::FileEnableParentData, BSTArrayHeapAllocator> &);
+    static void CollectDisableDataForRef(TESObjectREFR *, BSTArray<unsigned int> &, BSTArray<BGSLocation::FileEnableParentData> &);
 public:
     static const unsigned int uiTypeID = LCTN_ID;
 protected:
-    static BSTHashMap<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >, unsigned int, BSTDefaultScatterTable> PluginLocData;
-    static BSTHashMap<unsigned int, BGSLocation::EnableParentData, BSTDefaultScatterTable> EnableParentMap;
-    static BSTHashMap<unsigned int, BSTArray<BSTTuple<unsigned int, unsigned int>, BSTArrayHeapAllocator> *, BSTDefaultScatterTable> LocLinkMap;
-    static BSTHashMap<unsigned int, bool, BSTDefaultScatterTable> InitDisableMap;
-    static BSTHashMap<unsigned int, SpecialRefMetaData, BSTDefaultScatterTable> MetaDataMap;
+    static BSTHashMap<BSPointerHandle<TESObjectREFR>, unsigned int> PluginLocData;
+    static BSTHashMap<unsigned int, BGSLocation::EnableParentData> EnableParentMap;
+    static BSTHashMap<unsigned int, BSTArray<BSTTuple<unsigned int, unsigned int> > *> LocLinkMap;
+    static BSTHashMap<unsigned int, bool> InitDisableMap;
+    static BSTHashMap<unsigned int, SpecialRefMetaData> MetaDataMap;
     BGSLocation *pParentLoc;
 #ifdef BETAVERSION
     unsigned int uiColor;
@@ -214,10 +215,10 @@ protected:
     TESFaction *pUnreportedCrimeFaction;
     BGSMusicType *pMusicType;
     BGSEncounterZone *pZone;
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hWorldLocMarker;
+    BSPointerHandle<TESObjectREFR> hWorldLocMarker;
     float fWorldLocRadius;
     float fActorFadeMult;
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hHorseLocMarker;
+    BSPointerHandle<TESObjectREFR> hHorseLocMarker;
 public:
     template <class Functor>
     BSContainer::ForEachResult ForEachUniqueNPC(Functor &aVisitor) const {
@@ -273,16 +274,16 @@ public:
     void ForEachNewSpecialRef(const Functor &arFunc) const { NewSpecialRefsA.ForEach(arFunc); }
 
 private:
-    BSTArray<SpecialRefData, BSTArrayHeapAllocator> SpecialRefsA;
-    BSTArray<UniqueNPCData, BSTArrayHeapAllocator> UniqueNPCsA;
+    BSTArray<SpecialRefData> SpecialRefsA;
+    BSTArray<UniqueNPCData> UniqueNPCsA;
     OverrideData *pOverrideData;
-    BSTArray<unsigned int, BSTArrayHeapAllocator> NewUnloadedRefsA;
-    BSTArray<BSTTuple<BGSLocationRefType *, unsigned int>, BSTArrayHeapAllocator> NewSpecialRefsA;
+    BSTArray<unsigned int> NewUnloadedRefsA;
+    BSTArray<BSTTuple<BGSLocationRefType *, unsigned int> > NewSpecialRefsA;
     NiPointer<QueuedPromoteLocationReferencesTask> spPromoteRefsTask;
-    BSTArray<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >, BSTArrayHeapAllocator> PromotedRefsArray;
+    BSTArray<BSPointerHandle<TESObjectREFR> > PromotedRefsArray;
     volatile int iLoadedCount;
     unsigned int uiFileOffset;
-    BSTArray<BGSLocation::KEYWORD_DATA, BSTArrayHeapAllocator> KeywordDataA;
+    BSTArray<BGSLocation::KEYWORD_DATA> KeywordDataA;
     BSSpinLock LocLoadedLock;
     unsigned int uiLastChecked;
     bool bCleared;

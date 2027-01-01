@@ -85,7 +85,7 @@ struct IdleSelectionData {
     bool operator==(const MovementLargeDelta::IdleSelectionData & arEnums) const {
         return FromState.eFromSpeed == arEnums.FromState.eFromSpeed && FromState.eFromDirection == arEnums.FromState.eFromDirection && ToState.eToSpeed == arEnums.ToState.eToSpeed && ToState.eToDirection == arEnums.ToState.eToDirection;
     }
-    bool operator!=(const MovementLargeDelta::IdleSelectionData & arEnums) const;
+    bool operator!=(const MovementLargeDelta::IdleSelectionData & arEnums) const { return !(*this == arEnums); }
     bool QHasChange() const { return FromState.eFromSpeed != ToState.eToSpeed || FromState.eFromDirection != ToState.eToDirection; }
     void Endian();
     void Clear();

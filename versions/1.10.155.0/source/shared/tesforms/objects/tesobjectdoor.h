@@ -1,4 +1,6 @@
 #pragma once
+#include "bscore/bsstring.h"
+#include "bsmain/bspointerhandle.h"
 #include "bscore/bstarray.h"
 #include "shared/formcomponents/bgsdestructibleobjectform.h"
 #include "shared/formcomponents/bgskeywordform.h"
@@ -14,7 +16,6 @@
 
 class Actor;
 class BGSSoundDescriptorForm;
-class BSTArrayHeapAllocator;
 class DoorLock;
 class NiAVObject;
 class TESBoundObject;
@@ -24,10 +25,7 @@ class TESObjectCELL;
 class TESObjectDOOR;
 class TESObjectREFR;
 template <class T, class U> class BSPointerHandle;
-template <class T, int U, template <class, int> class V> class BSStringT;
-template <class T, int U> class DynamicMemoryManagementPol;
 template <class T> class NiPointer;
-template <int T, int U> class BSUntypedPointerHandle;
 
 namespace DoorLockpick {
 
@@ -39,7 +37,9 @@ struct Event {
 
 }  // namespace DoorLockpick
 
-class TESObjectDOOR : public TESBoundAnimObject, public TESFullName, public BGSModelMaterialSwap, public TESMagicCasterForm, public TESMagicTargetForm, public BGSDestructibleObjectForm, public BGSOpenCloseForm, public BGSKeywordForm, public BGSNativeTerminalForm {
+class TESObjectDOOR : public TESBoundAnimObject, public TESFullName, public BGSModelMaterialSwap, public TESMagicCasterForm,
+        public TESMagicTargetForm, public BGSDestructibleObjectForm, public BGSOpenCloseForm, public BGSKeywordForm,
+        public BGSNativeTerminalForm {
 public:
     TESObjectDOOR();
     virtual ~TESObjectDOOR();
@@ -53,26 +53,26 @@ public:
     void SetCloseSound(BGSSoundDescriptorForm *);
     BGSSoundDescriptorForm *QLoopSound() { return pLoopSound; }
     void SetLoopSound(BGSSoundDescriptorForm *);
-    bool QAutomaticDoor() const { return (cFlags >> 1) & 1; }
+    bool QAutomaticDoor() const { return (cFlags & DOOR_AUTOMATIC) != 0; }
     void SetAutomaticDoor(bool);
     bool QHidden() const;
     void SetHidden(bool);
-    bool QMinimalUse() const { return (cFlags >> 3) & 1; }
+    bool QMinimalUse() const { return (cFlags & DOOR_MINIMALUSE) != 0; }
     void SetMinimalUse(bool abVal) {
         if (abVal)
-            cFlags |= 0x8;
+            cFlags |= DOOR_MINIMALUSE;
         else
-            cFlags &= ~0x8;
+            cFlags &= ~DOOR_MINIMALUSE;
     }
-    bool QSlidingDoor() const { return (cFlags >> 4) & 1; }
+    bool QSlidingDoor() const { return (cFlags & DOOR_SLIDING) != 0; }
     void SetSlidingDoor(bool);
-    bool QDoNotOpenInCombatSearch() const { return (cFlags >> 5) & 1; }
+    bool QDoNotOpenInCombatSearch() const { return (cFlags & DOOR_DONOTOPENINCOMBATSEARCH) != 0; }
     void SetDoNotOpenInCombatSearch(bool);
-    bool QHideToText() const { return (cFlags >> 6) & 1; }
+    bool QHideToText() const { return (cFlags & DOOR_NOTOTEXT) != 0; }
     void SetHideToText(bool);
     virtual bool Activate(TESObjectREFR *, TESObjectREFR *, TESBoundObject *, int);
-    virtual bool GetActivateText(TESObjectREFR *apItemActivated, BSStringT<char, -1, DynamicMemoryManagementPol> &arstrResultString);
-    void HandlePlayerTeleport(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahActivatedDoor);
+    virtual bool GetActivateText(TESObjectREFR *apItemActivated, BSString &arstrResultString);
+    void HandlePlayerTeleport(BSPointerHandle<TESObjectREFR> ahActivatedDoor);
     virtual COMMAND_REFUSAL_TYPE CalculateDoFavor(Actor *apActor, bool abOwned, TESObjectREFR *apItemActivated, float afMoralityMult) const;
     virtual void HandleOpenStart(TESObjectREFR *, TESObjectREFR *, bool);
     virtual void HandleOpenFinish(TESObjectREFR *apItemActivated, TESObjectREFR *apActionRef);
@@ -115,5 +115,5 @@ private:
     BGSSoundDescriptorForm *pLoopSound;
     unsigned char cFlags;
 protected:
-    BSTArray<TESForm *, BSTArrayHeapAllocator> RandomTeleports;
+    BSTArray<TESForm *> RandomTeleports;
 };

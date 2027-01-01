@@ -1,8 +1,9 @@
 #pragma once
+#include "bsresource/bsresourceconstants.h"
 #include "bssystem/bstsmartpointer.h"
 
 template <class T> struct BSTSmartPointerIntrusiveRefCount;
-namespace BSResource { class Location; class Stream; struct ArchiveRegisteredEvent; struct ID; struct NameFoundEvent; }
+namespace BSResource { class AsyncStream; class Location; class Stream; struct ArchiveRegisteredEvent; struct ID; struct NameFoundEvent; }
 
 namespace BSResource {
 
@@ -42,5 +43,9 @@ public:
     virtual ~ArchiveFoundStreamCB() {}
     virtual void operator()(const char *, const char *, const BSResource::ID &) = 0;
 };
+
+// Opens the file with this name, from an archive or from the folder.
+ErrorCode GetStream(const ID &arName, BSTSmartPointer<Stream> &arspStream);
+ErrorCode GetAsyncStream(const ID &arName, BSTSmartPointer<AsyncStream> &arspStream);
 
 }  // namespace BSResource

@@ -40,6 +40,10 @@ public:
     CombatBehaviorTreeNode *FindChild(const BSFixedString &arID) const;
     unsigned int FindChildIndex(const BSFixedString &arID) const;
 
+    // Calls the functor for this node and for everything below it.
+    template <class Functor>
+    void Visit(Functor &arFunctor) const;
+
     static const BSFixedString &GetClassType();
 
 protected:

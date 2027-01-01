@@ -1,4 +1,6 @@
 #pragma once
+#include "bscore/bstarray.h"
+#include "bsmain/bspointerhandle.h"
 #include "bscore/bscoretypes.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 
@@ -15,7 +17,6 @@ template <class T> class BSScrapArray;
 template <class T> class SettingT;
 template <class T> struct CallFunctorForEachDragonMarkerInRefPtrArray;
 template <class T> struct CallFunctorForEachPerchInRefPtrArray;
-template <int T, int U> class BSUntypedPointerHandle;
 
 namespace {
 
@@ -23,7 +24,7 @@ class FlightAvoidAreaCheckFunctor {
     FlightAvoidAreaCheckFunctor(const FlightAvoidAreaCheckFunctor &);
 public:
     FlightAvoidAreaCheckFunctor(const NiPoint3 &, const float, float &);
-    BSContainer::ForEachResult operator()(const BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > &) const;
+    BSContainer::ForEachResult operator()(const BSPointerHandle<TESObjectREFR> &) const;
 private:
     FlightAvoidAreaCheckFunctor &operator=(const FlightAvoidAreaCheckFunctor &);
     const NiPoint3 &rPos;
@@ -67,7 +68,8 @@ template <class T>
 struct CallFunctorForEachDragonMarkerInRefPtrArray {
     // TODO CallFunctorForEachDragonMarkerInRefPtrArray: DEPENDENT CallFunctorForEachDragonMarkerInRefPtrArray(T &)
     CallFunctorForEachDragonMarkerInRefPtrArray<T> &operator=(CallFunctorForEachDragonMarkerInRefPtrArray<T> &);
-    // TODO operator(): BSContainer::ForEachResult operator()(const DEPENDENT, const BSTArray<NiPointer<TESObjectREFR>, BSTArrayHeapAllocator> *)
+    // TODO operator(): BSContainer::ForEachResult operator()(const DEPENDENT, const BSTArray<NiPointer<TESObjectREFR>,
+    // BSTArrayHeapAllocator> *)
     T &Functor;
 };
 
@@ -92,7 +94,8 @@ template <class T>
 struct CallFunctorForEachPerchInRefPtrArray {
     // TODO CallFunctorForEachPerchInRefPtrArray: DEPENDENT CallFunctorForEachPerchInRefPtrArray(T &)
     CallFunctorForEachPerchInRefPtrArray<T> &operator=(CallFunctorForEachPerchInRefPtrArray<T> &);
-    // TODO operator(): BSContainer::ForEachResult operator()(const DEPENDENT, const BSTArray<NiPointer<TESObjectREFR>, BSTArrayHeapAllocator> *)
+    // TODO operator(): BSContainer::ForEachResult operator()(const DEPENDENT, const BSTArray<NiPointer<TESObjectREFR>,
+    // BSTArrayHeapAllocator> *)
     T &Functor;
 };
 
@@ -113,26 +116,26 @@ struct AddMapMarkersFunctor {
 private:
     AddMapMarkersFunctor(const AddMapMarkersFunctor &);
 public:
-    AddMapMarkersFunctor(TESWorldSpace *, BSTArray<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >, BSTArrayHeapAllocator> &);
+    AddMapMarkersFunctor(TESWorldSpace *, BSTArray<BSPointerHandle<TESObjectREFR> > &);
     BSContainer::ForEachResult operator()(TESForm *);
 private:
     AddMapMarkersFunctor &operator=(const AddMapMarkersFunctor &);
 public:
     TESWorldSpace *pParent;
-    BSTArray<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >, BSTArrayHeapAllocator> &rBuiltList;
+    BSTArray<BSPointerHandle<TESObjectREFR> > &rBuiltList;
 };
 
 struct AddMapMarkersScrapFunctor {
 private:
     AddMapMarkersScrapFunctor(const AddMapMarkersScrapFunctor &);
 public:
-    AddMapMarkersScrapFunctor(TESWorldSpace *, BSScrapArray<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > > &);
+    AddMapMarkersScrapFunctor(TESWorldSpace *, BSScrapArray<BSPointerHandle<TESObjectREFR> > &);
     BSContainer::ForEachResult operator()(TESForm *);
 private:
     AddMapMarkersScrapFunctor &operator=(const AddMapMarkersScrapFunctor &);
 public:
     TESWorldSpace *pParent;
-    BSScrapArray<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > > &rBuiltList;
+    BSScrapArray<BSPointerHandle<TESObjectREFR> > &rBuiltList;
 };
 
 struct ZoneData {

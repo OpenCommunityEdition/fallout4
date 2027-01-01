@@ -53,7 +53,8 @@ struct BGSExplosionData {
     STAGGER_MAGNITUDE eStaggerMagnitude;
 };
 
-class BGSExplosion : public TESBoundObject, public TESFullName, public TESModel, public TESEnchantableForm, public BGSPreloadable, public TESImageSpaceModifiableForm {
+class BGSExplosion : public TESBoundObject, public TESFullName, public TESModel, public TESEnchantableForm, public BGSPreloadable,
+        public TESImageSpaceModifiableForm {
 public:
     enum KnockDownMode {
         KNOCKS_DOWN_ACTORS_NEVER,
@@ -133,7 +134,8 @@ public:
     bool GetHandlesMagicFindTargets() const { return (Data.uiFlags >> 7) & 1; }
     void TestHavokLayer();
 private:
-    virtual void QueueModelsImpl(BSAutoQueuedResourceCollection<AnimationSystemUtils::TESModelAndAnimationHandles> &, IO_TASK_PRIORITY, QueuedFile *, const TBO_InstanceData *);
+    virtual void QueueModelsImpl(BSAutoQueuedResourceCollection<AnimationSystemUtils::TESModelAndAnimationHandles> &, IO_TASK_PRIORITY,
+                                 QueuedFile *, const TBO_InstanceData *);
 public:
     static const unsigned int uiTypeID = EXPL_ID;
 private:

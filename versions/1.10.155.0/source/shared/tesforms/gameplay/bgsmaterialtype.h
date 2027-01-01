@@ -10,7 +10,6 @@ class BGSImpactDataSet;
 class BGSMaterialType;
 class TESFile;
 template <class T, class U, template <class, class> class V> class BSTHashMap;
-template <class T, class U> struct BSTDefaultScatterTable;
 
 class BGSMaterialType : public TESForm {
 public:
@@ -50,7 +49,7 @@ protected:
 public:
     static const unsigned int uiTypeID = MATT_ID;
 protected:
-    static BSTHashMap<unsigned int, BGSMaterialType *, BSTDefaultScatterTable> MaterialIDMap;
+    static BSTHashMap<unsigned int, BGSMaterialType *> MaterialIDMap;
     TESModel BreakableFXModel;
     BGSMaterialType *pParentType;
     BGSImpactDataSet *pHavokImpactDataSet;

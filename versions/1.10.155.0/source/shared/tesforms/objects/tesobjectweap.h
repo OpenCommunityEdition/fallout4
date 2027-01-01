@@ -1,4 +1,5 @@
 #pragma once
+#include "bscore/bstarray.h"
 #include "bscore/bsttuple.h"
 #include "bsmain/iomanagerdef.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
@@ -35,7 +36,6 @@ class BGSSoundDescriptorForm;
 class BGSTextureSet;
 class BGSZoomData;
 class BSFixedString;
-class BSTArrayHeapAllocator;
 class EnchantmentItem;
 class NiAVObject;
 class Projectile;
@@ -61,7 +61,10 @@ namespace BSStreamer { class ScrapStreamer; }
 
 extern const char *weaponTypeString[];
 
-class TESObjectWEAP : public TESBoundObject, public TESFullName, public BGSModelMaterialSwap, public TESIcon, public TESEnchantableForm, public BGSDestructibleObjectForm, public BGSEquipType, public BGSPreloadable, public BGSMessageIcon, public BGSPickupPutdownSounds, public BGSBlockBashData, public BGSKeywordForm, public TESDescription, public BGSInstanceNamingRulesForm {
+class TESObjectWEAP : public TESBoundObject, public TESFullName, public BGSModelMaterialSwap, public TESIcon,
+        public TESEnchantableForm, public BGSDestructibleObjectForm, public BGSEquipType, public BGSPreloadable,
+        public BGSMessageIcon, public BGSPickupPutdownSounds, public BGSBlockBashData, public BGSKeywordForm, public TESDescription,
+        public BGSInstanceNamingRulesForm {
 public:
     struct RangedData {
         RangedData();
@@ -101,10 +104,10 @@ public:
         virtual BGSBlockBashData *GetBlockBashData() const;
         virtual void CreateBlockBashData();
         virtual void DeleteBlockBashData();
-        virtual BSTArray<EnchantmentItem *, BSTArrayHeapAllocator> *GetEnchantmentArray() const;
+        virtual BSTArray<EnchantmentItem *> *GetEnchantmentArray() const;
         virtual void CreateEnchantmentArray();
         virtual void DeleteEnchantmentArray();
-        virtual BSTArray<BGSMaterialSwap *, BSTArrayHeapAllocator> *GetMaterialSwapArray() const;
+        virtual BSTArray<BGSMaterialSwap *> *GetMaterialSwapArray() const;
         virtual void CreateMaterialSwapArray();
         virtual void DeleteMaterialSwapArray();
         virtual float GetWeight() const;
@@ -136,10 +139,10 @@ public:
         BGSAimModel *pAimModel;
         BGSZoomData *pZoomData;
         TESObjectWEAP::RangedData *pRangedData;
-        BSTArray<EnchantmentItem *, BSTArrayHeapAllocator> *pEnchantments;
-        BSTArray<BGSMaterialSwap *, BSTArrayHeapAllocator> *pMaterialSwapA;
-        BSTArray<BSTTuple<TESForm *, BGSTypedFormValuePair::SharedVal>, BSTArrayHeapAllocator> *pDamageTypesA;
-        BSTArray<BSTTuple<TESForm *, BGSTypedFormValuePair::SharedVal>, BSTArrayHeapAllocator> *pActorValuesA;
+        BSTArray<EnchantmentItem *> *pEnchantments;
+        BSTArray<BGSMaterialSwap *> *pMaterialSwapA;
+        BSTArray<BSTTuple<TESForm *, BGSTypedFormValuePair::SharedVal> > *pDamageTypesA;
+        BSTArray<BSTTuple<TESForm *, BGSTypedFormValuePair::SharedVal> > *pActorValuesA;
         float fAttackSeconds;
         float fReloadSpeed;
         float fSpeed;
@@ -259,7 +262,8 @@ public:
     bool IsEmbeddedWeapon() const { return (WeaponData.uiFlags >> 19) & 1; }
     void SetEmbeddedWeapon(bool);
     BGSMod::Attachment::Mod *QEmbeddedWeaponMod() const { return pEmbeddedWeaponMod; }
-    static TESObjectWEAP *FindEmbeddedWeaponForModAndEquipSlot(BGSMod::Attachment::Mod *apMod, BGSEquipSlot *apSlot, BSScrapArray<TESObjectWEAP *> *apAllMatchingA);
+    static TESObjectWEAP *FindEmbeddedWeaponForModAndEquipSlot(BGSMod::Attachment::Mod *apMod, BGSEquipSlot *apSlot,
+                                                               BSScrapArray<TESObjectWEAP *> *apAllMatchingA);
     unsigned int GetAccuracyBonus(const TESObjectWEAP::InstanceData *apData) const {
         return apData ? apData->cAccuracyBonus : WeaponData.cAccuracyBonus;
     }
@@ -310,7 +314,8 @@ public:
         return fval / GetReloadSpeed(apData);
     }
     float GetBoltChargeSeconds(const TESObjectWEAP::InstanceData *apData) const {
-        return apData && apData->pRangedData ? apData->pRangedData->fBoltChargeSeconds : (WeaponData.pRangedData ? WeaponData.pRangedData->fBoltChargeSeconds : 0.0f);
+        return apData &&
+               apData->pRangedData ? apData->pRangedData->fBoltChargeSeconds : (WeaponData.pRangedData ? WeaponData.pRangedData->fBoltChargeSeconds : 0.0f);
     }
     void SetBoltChargeSeconds(float afSeconds);
     float GetBoltChargeTime(const TESObjectWEAP::InstanceData *apData) const {
@@ -494,7 +499,9 @@ public:
         return bresult;
     }
     bool IsMeleeWeapon() const { return IsMeleeWeapon(static_cast<WEAPON_TYPE>(WeaponData.eType)); }
-    bool IsRangedWeapon() const { return (WeaponData.eType == WEAPON_BOW || WeaponData.eType == WEAPON_STAFF || WeaponData.eType == WEAPON_GUN) ? true : false; }
+    bool IsRangedWeapon() const {
+        return (WeaponData.eType == WEAPON_BOW || WeaponData.eType == WEAPON_STAFF || WeaponData.eType == WEAPON_GUN) ? true : false;
+    }
     bool IsGunWeapon() const { return WeaponData.eType == WEAPON_BOW || WeaponData.eType == WEAPON_GUN; }
     bool IsVariablePowerWeapon(const TESObjectWEAP::InstanceData *apData) const {
         return WeaponData.eType == 7 || (apData != 0 ? apData->fFullPowerSeconds : WeaponData.fFullPowerSeconds) > 0.0f;
@@ -515,7 +522,12 @@ public:
     bool GetIsPlayable(const TESObjectWEAP::InstanceData *apData) const {
         return !(apData ? ((apData->uiFlags & 0x100000) ? true : false) : ((WeaponData.uiFlags & 0x100000) ? true : false));
     }
-    void SetIsPlayable(bool abVal);
+    void SetIsPlayable(bool abVal) {
+        if (!abVal)
+            WeaponData.uiFlags |= 0x100000;
+        else
+            WeaponData.uiFlags &= ~0x100000;
+    }
     bool GetIsPlayerOnly(const TESObjectWEAP::InstanceData *apData) const {
         return apData ? ((apData->uiFlags & 0x1) ? true : false) : ((WeaponData.uiFlags & 0x1) ? true : false);
     }
@@ -687,12 +699,14 @@ public:
     MELEE_ATTACK_SPEED GetMeleeAttackSpeed() const;
     void SetMeleeAttackSpeed(MELEE_ATTACK_SPEED aSpeed);
     static const char *GetMeleeAttackSpeedLabel(MELEE_ATTACK_SPEED aSpeed);
-    static void Fire(const BGSObjectInstanceT<TESObjectWEAP> &arWeapon, TESObjectREFR *apSource, BGSEquipIndex aEquipIndex, TESAmmo *apAmmo, AlchemyItem *apPoison);
+    static void Fire(const BGSObjectInstanceT<TESObjectWEAP> &arWeapon, TESObjectREFR *apSource, BGSEquipIndex aEquipIndex, TESAmmo *apAmmo,
+                     AlchemyItem *apPoison);
     void SetupBowData(const TESObjectWEAP::RangedData &);
     virtual unsigned int GetFilledSlotsImpl() const;
     virtual float GetDesirability(TBO_InstanceData *apInstanceData, const TESForm *apUser) const;
 private:
-    virtual void QueueModelsImpl(BSAutoQueuedResourceCollection<AnimationSystemUtils::TESModelAndAnimationHandles> &arQueued, IO_TASK_PRIORITY aePriority, QueuedFile *apParent, const TBO_InstanceData *apData);
+    virtual void QueueModelsImpl(BSAutoQueuedResourceCollection<AnimationSystemUtils::TESModelAndAnimationHandles> &arQueued,
+                                 IO_TASK_PRIORITY aePriority, QueuedFile *apParent, const TBO_InstanceData *apData);
     static bool AutomaticWeaponCombinationS;
 public:
     static const unsigned int uiTypeID = WEAP_ID;
@@ -719,7 +733,8 @@ private:
 class WeaponFiredEvent {
     WeaponFiredEvent(const WeaponFiredEvent &);
 public:
-    WeaponFiredEvent(const BGSObjectInstanceT<TESObjectWEAP> &arWeapon, const NiPointer<TESObjectREFR> &aspShooter, const BSScrapArray<NiPointer<Projectile> > &arLaunchedProjectileA);
+    WeaponFiredEvent(const BGSObjectInstanceT<TESObjectWEAP> &arWeapon, const NiPointer<TESObjectREFR> &aspShooter,
+                     const BSScrapArray<NiPointer<Projectile> > &arLaunchedProjectileA);
     ~WeaponFiredEvent();
 private:
     WeaponFiredEvent &operator=(const WeaponFiredEvent &);

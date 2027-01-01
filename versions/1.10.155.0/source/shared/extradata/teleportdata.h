@@ -13,7 +13,6 @@ class TESObjectCELL;
 class TESObjectREFR;
 class TESWorldSpace;
 template <class T> class NiPointer;
-template <int T, int U> class BSUntypedPointerHandle;
 
 class DoorTeleportData {
 public:
@@ -24,7 +23,7 @@ public:
     };
     DoorTeleportData();
     ~DoorTeleportData();
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > QLinkedDoor() const { return hLinkedDoor; }
+    BSPointerHandle<TESObjectREFR> QLinkedDoor() const { return hLinkedDoor; }
     void GetLinkedDoorPtr(NiPointer<TESObjectREFR> &arDoor) const;
     const NiPoint3 &GetTeleportPosition();
     const NiPoint3 &GetTeleportRotation();
@@ -55,10 +54,10 @@ public:
     void SaveGame(BGSSaveGameBuffer *apSaveGameBuffer);
     void LoadGame(BGSLoadGameBuffer *apLoadGameBuffer);
     void InitLoadGame(BGSLoadGameBuffer *);
-    void SetLinkedDoor(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahDoor) { hLinkedDoor = ahDoor; }
+    void SetLinkedDoor(BSPointerHandle<TESObjectREFR> ahDoor) { hLinkedDoor = ahDoor; }
 private:
     TESObjectCELL *pTransitionCell;
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hLinkedDoor;
+    BSPointerHandle<TESObjectREFR> hLinkedDoor;
     NiPoint3 position;
     NiPoint3 rotation;
     unsigned char cFlags;

@@ -47,7 +47,7 @@ class LoadDataT {
     LoadDataT(const BGSMod::Attachment::LoadDataT<iStackSize> &);
 
 public:
-    typedef BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>, BSResource::EntryDBTraits<BSModelDB::DBTraits, BSResource::EntryDB<BSModelDB::DBTraits> >::CArgs>, BSResource::EntryDB<BSModelDB::DBTraits> > ModelHandle;
+    typedef BSResource::EntryDB<BSModelDB::DBTraits>::HandleType ModelHandle;
 
     LoadDataT(TESObjectREFR *apOwner, NiNode *apParent, const BSModelDB::DBTraits::ArgsType &arArgs,
               BSModelDB::HandleListHead *apHandleList)
@@ -157,7 +157,7 @@ public:
     bool QChildrenExclusive() const { return bChildrenExclusive; }
     void SetChildrenExclusive(bool abTF) { bChildrenExclusive = abTF; }
     bool CanBeUsedOnForm(TESForm *apForm, const ExtraDataList &arExtra) const;
-    bool HasAttachParent(BGSKeyword *apAttachPoint) const;
+    bool HasAttachParent(BGSKeyword *apAttachPoint) const { return AttachParents.HasKeyword(apAttachPoint); }
     const BGSAttachParentArray &QAttachParents() const { return AttachParents; }
     bool HasFilterKeyword(BGSKeyword *apKeyword) const { return FilterKeywords.HasKeyword(apKeyword); }
     unsigned int GetFilterChance(const INSTANCE_FILTER &arFilter, const BGSMod::Attachment::Mod *apParentMod, bool &arbOutDefault) const;
@@ -175,7 +175,8 @@ public:
     static void FindModsForLooseMod(TESObjectMISC *apLooseMod, BSScrapArray<BGSMod::Attachment::Mod *> &arModA);
     static unsigned char CalculateModRank(TESForm *apForm, BGSMod::Attachment::Mod &arMod, const INSTANCE_FILTER &arFilter, bool abEpic);
     static const char *GetRankSuffix(unsigned int auiRank);
-    unsigned int Queue(BSAutoQueuedResourceCollection<TESModelDB::TESQueuedHandles> &arQueue, BSModelDB::DBTraits::ArgsType &arArgs, bool aForPlayer);
+    unsigned int Queue(BSAutoQueuedResourceCollection<TESModelDB::TESQueuedHandles> &arQueue, BSModelDB::DBTraits::ArgsType &arArgs,
+                       bool aForPlayer);
     unsigned int Queue(TESModelDB::TESQueuedHandles &arQueue, BSModelDB::DBTraits::ArgsType &arArgs, bool aForPlayer) const;
     NiNode *Demand3D(BGSMod::Attachment::LoadData &arData, bool abHighResLODModel, bool abFirstPerson) const;
 private:

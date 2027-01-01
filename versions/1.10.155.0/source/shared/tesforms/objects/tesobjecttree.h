@@ -1,4 +1,5 @@
 #pragma once
+#include "bscore/bsstring.h"
 #include "shared/formcomponents/bgsmodelmaterialswap.h"
 #include "shared/formcomponents/tesfullname.h"
 #include "shared/formcomponents/tesproduceform.h"
@@ -9,8 +10,6 @@ class NiAVObject;
 class TESFile;
 class TESObjectREFR;
 struct BaseTreeData;
-template <class T, int U, template <class, int> class V> class BSStringT;
-template <class T, int U> class DynamicMemoryManagementPol;
 
 class TESObjectTREE : public TESBoundObject, public BGSModelMaterialSwap, public TESFullName, public TESProduceForm {
 public:
@@ -54,7 +53,7 @@ public:
     virtual bool Load(TESFile *apFile);
     virtual void InitializeData();
     virtual bool Activate(TESObjectREFR *, TESObjectREFR *, TESBoundObject *, int);
-    virtual bool GetActivateText(TESObjectREFR *apItemActivated, BSStringT<char, -1, DynamicMemoryManagementPol> &arstrResultString);
+    virtual bool GetActivateText(TESObjectREFR *apItemActivated, BSString &arstrResultString);
     virtual bool ReplaceModel();
     virtual void OnRemove3D(NiAVObject *ap3D);
     virtual void OnCheckModels();

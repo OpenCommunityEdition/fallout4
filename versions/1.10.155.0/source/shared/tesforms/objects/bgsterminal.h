@@ -12,7 +12,6 @@ class BGSLoadFormBuffer;
 class BGSNote;
 class BGSSaveFormBuffer;
 class BGSTerminal;
-class BSTArrayHeapAllocator;
 class TESBoundObject;
 class TESFile;
 class TESObjectREFR;
@@ -57,26 +56,26 @@ public:
         MenuItem();
         ~MenuItem();
         bool IsFlagSet(BGSTerminal::MenuItem::Flag aeFlag) const { return (1 << aeFlag) & ucFlags; }
-        bool ReturnsToTopLevel() const { return ucFlags & 1; }
+        bool ReturnsToTopLevel() const { return ucFlags & (1 << TMIFLAG_BACK_TO_TOP); }
         void SetReturnsToTopLevel(bool);
-        bool ForcesRedraw() const { return (ucFlags >> 1) & 1; }
+        bool ForcesRedraw() const { return (ucFlags & (1 << TMIFLAG_REDRAW)) != 0; }
         void SetForceRedraw(bool);
-        bool QResultIsSubmenu() const { return (ucFlags >> 2) & 1; }
-        bool QResultIsText() const { return (ucFlags >> 3) & 1; }
-        bool QResultIsImage() const { return (ucFlags >> 4) & 1; }
-        bool QResultIsHolotape() const { return (ucFlags >> 5) & 1; }
-        BGSTerminal *GetSubMenu() const { return (ucFlags & 0x4) ? unSelectionResult.pSubMenu : 0; }
+        bool QResultIsSubmenu() const { return (ucFlags & (1 << TMIFLAG_SUBMENU)) != 0; }
+        bool QResultIsText() const { return (ucFlags & (1 << TMIFLAG_TEXT)) != 0; }
+        bool QResultIsImage() const { return (ucFlags & (1 << TMIFLAG_IMAGE)) != 0; }
+        bool QResultIsHolotape() const { return (ucFlags & (1 << TMIFLAG_HOLOTAPE)) != 0; }
+        BGSTerminal *GetSubMenu() const { return (ucFlags & (1 << TMIFLAG_SUBMENU)) ? unSelectionResult.pSubMenu : 0; }
         const char *GetDisplayText() const {
-            return (ucFlags & 0x8) != 0 && unSelectionResult.pDisplayText ? unSelectionResult.pDisplayText->QString() : 0;
+            return (ucFlags & (1 << TMIFLAG_TEXT)) != 0 && unSelectionResult.pDisplayText ? unSelectionResult.pDisplayText->QString() : 0;
         }
         BGSLocalizedString *GetDisplayText_BGSLS() const;
         TESTexture *GetDisplayImage() const {
-            if ((ucFlags & 0x10) != 0)
+            if ((ucFlags & (1 << TMIFLAG_IMAGE)) != 0)
                 return reinterpret_cast<TESTexture *>(unSelectionResult.pSubMenu);
             return 0;
         }
         BGSNote *GetHolotape() const {
-            if ((ucFlags & 0x20) != 0)
+            if ((ucFlags & (1 << TMIFLAG_HOLOTAPE)) != 0)
                 return reinterpret_cast<BGSNote *>(unSelectionResult.pSubMenu);
             return 0;
         }
@@ -140,8 +139,8 @@ public:
 public:
     static const unsigned int uiTypeID = TERM_ID;
 protected:
-    BSTArray<BGSTerminal::BodyTextItem, BSTArrayHeapAllocator> BodyTextItemA;
-    BSTArray<BGSTerminal::MenuItem, BSTArrayHeapAllocator> MenuItemA;
+    BSTArray<BGSTerminal::BodyTextItem> BodyTextItemA;
+    BSTArray<BGSTerminal::MenuItem> MenuItemA;
     BGSLocalizedString HeaderTextOverride;
     BGSLocalizedString WelcomeText;
 };

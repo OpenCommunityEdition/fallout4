@@ -60,3 +60,5 @@ private:
     BSSemaphore SendEndSemaphore;
     volatile bool bShouldCleanConnection;
 };
+
+#include "bscompanion/bscompanionservice.inl"

@@ -11,7 +11,6 @@ class TESBoundObject;
 class TESForm;
 class TESObjectREFR;
 class TESQuest;
-template <class T> struct BSTSmartPointerIntrusiveRefCount;
 namespace BSScript { class IVirtualMachine; class ObjectTypeInfo; }
 
 namespace {
@@ -19,15 +18,16 @@ namespace {
 class FindAliasWithScript : public TESObjectREFRDef::IAliasFunctor {
     FindAliasWithScript(const FindAliasWithScript &);
 public:
-    FindAliasWithScript(const TESQuest *, const BSTSmartPointer<BSScript::ObjectTypeInfo, BSTSmartPointerIntrusiveRefCount> &, const BSFixedString &, const BSTSmartPointer<BSScript::IVirtualMachine, BSTSmartPointerIntrusiveRefCount> &);
+    FindAliasWithScript(const TESQuest *, const BSTSmartPointer<BSScript::ObjectTypeInfo> &, const BSFixedString &,
+                        const BSTSmartPointer<BSScript::IVirtualMachine> &);
     bool GetFound(float &) const;
     virtual BSContainer::ForEachResult operator()(const BGSRefAlias &);
 private:
     FindAliasWithScript &operator=(const FindAliasWithScript &);
     const TESQuest *pScopeQuest;
-    BSTSmartPointer<BSScript::ObjectTypeInfo, BSTSmartPointerIntrusiveRefCount> pScriptType;
+    BSTSmartPointer<BSScript::ObjectTypeInfo> pScriptType;
     BSFixedString sVarName;
-    BSTSmartPointer<BSScript::IVirtualMachine, BSTSmartPointerIntrusiveRefCount> pVM;
+    BSTSmartPointer<BSScript::IVirtualMachine> pVM;
     float fFoundValue;
     bool bFoundAlias;
 };

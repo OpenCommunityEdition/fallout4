@@ -23,7 +23,8 @@ struct TESObjectSTATData {
     float fLeafFrequency;
 };
 
-class TESObjectSTAT : public TESBoundObject, public BGSModelMaterialSwap, public BGSPropertySheet, public BGSForcedLocRefType, public BGSNavmeshableObject {
+class TESObjectSTAT : public TESBoundObject, public BGSModelMaterialSwap, public BGSPropertySheet, public BGSForcedLocRefType,
+        public BGSNavmeshableObject {
 public:
     TESObjectSTAT();
     virtual ~TESObjectSTAT();

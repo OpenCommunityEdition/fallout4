@@ -1,4 +1,5 @@
 #pragma once
+#include "bscore/bsstring.h"
 #include "bscore/memorycontexttracker.h"
 #include "bssystem/bsfixedstring.h"
 #include "shared/formcomponents/baseformcomponent.h"
@@ -11,13 +12,11 @@ class TESFile;
 class TESForm;
 class TESObjectREFR;
 class TESTexture;
-template <class T, int U, template <class, int> class V> class BSStringT;
-template <class T, int U> class DynamicMemoryManagementPol;
 
 class TESTexture : public BaseFormComponent {
 public:
     virtual unsigned int GetMaxAllowedSize() { return 0; }
-    virtual const char *GetAsNormalFile(BSStringT<char, -1, DynamicMemoryManagementPol> &aOutFilename) const;
+    virtual const char *GetAsNormalFile(BSString &aOutFilename) const;
     virtual const char *GetDefaultPath() const;
     TESTexture();
     virtual ~TESTexture();
@@ -36,8 +35,8 @@ public:
         TextureName << apTextureName;
     }
     static void GetAsNormalFile(const char *aOutFilename, char *apTextureName);
-    static const char *GetAsNormalFile(BSStringT<char, -1, DynamicMemoryManagementPol> &aOutFilename, const char *apTextureName);
-    static const char *NormalFileToRegularFile(BSStringT<char, -1, DynamicMemoryManagementPol> &aOutFilename, const char *apTextureName);
+    static const char *GetAsNormalFile(BSString &aOutFilename, const char *apTextureName);
+    static const char *NormalFileToRegularFile(BSString &aOutFilename, const char *apTextureName);
     static void GetAsSkinFile(const char *apTextureName, char *apSkinTextureName);
     static bool IsTextureChunk(CHUNK_ID aChunk);
     static void LoadTextureChunk(TESTexture *apTexture, TESFile *apFile);

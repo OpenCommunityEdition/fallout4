@@ -200,7 +200,7 @@ public:
 
     template <class Functor>
     void ForEachItem(const Functor &arFunc) const {
-        ItemEntries.ForEach([&arFunc](const int &, ItemEntry *const &arpEntry) -> BSContainer::ForEachResult { return arFunc(arpEntry); });
+        SortedItems.ForEach([&arFunc](const PipboyObject *apItem) -> BSContainer::ForEachResult { return arFunc(apItem); });
     }
 
     unsigned int GetIndexFromObjectID(unsigned int aValueID) const;

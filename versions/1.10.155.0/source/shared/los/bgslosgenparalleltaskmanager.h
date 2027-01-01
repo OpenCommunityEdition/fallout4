@@ -17,8 +17,8 @@ template <class T>
 class BGSLOSGenParallelTaskDelegate : public BGSLOSGenParallelTask {
 public:
     typedef void (T::*MemberFunction)();
-    BGSLOSGenParallelTaskDelegate(T *apClass, void (T::*apMemberFunction)());
-    virtual void RunTask();
+    BGSLOSGenParallelTaskDelegate(T *apClass, void (T::*apMemberFunction)()) : pClass(apClass), pFunction(apMemberFunction) {}
+    virtual void RunTask() { (pClass->*pFunction)(); }
 protected:
     T *pClass;
     void (T::*pFunction)();
@@ -38,6 +38,11 @@ class BGSLOSGenParallelTaskManager {
 public:
     BGSLOSGenParallelTaskManager();
     ~BGSLOSGenParallelTaskManager();
+
+    // Every thread runs the function, and the caller waits until all have finished.
+    template <class T>
+    void RunParallelTask(T *apClass, void (T::*apMemberFunction)()) const;
+
 protected:
     BSTArray<BGSLOSGenParallelTaskThread *, BSTArrayHeapAllocator> ThreadArray;
 };
@@ -52,3 +57,5 @@ protected:
     const BGSLOSGenParallelTaskManager *pParallelTaskManager;
     volatile int iTaskIndex;
 };
+
+#include "shared/los/bgslosgenparalleltaskmanager.inl"

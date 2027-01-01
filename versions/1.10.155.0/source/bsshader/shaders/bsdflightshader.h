@@ -33,9 +33,12 @@ public:
     BSGeometry * QSphereShape() const;
     BSGeometry * QHemisphereShape() const;
     BSGeometry * QBoxShape() const;
-    static unsigned int QOrthoFilter();
+    static unsigned int QOrthoFilter() { return uiOrthoFilter; }
     static unsigned int QNonOrthoFilter();
-    static void SetFilter(unsigned int auiOrtho, unsigned int auiNonOrtho);
+    static void SetFilter(unsigned int auiOrtho, unsigned int auiNonOrtho) {
+        uiOrthoFilter = BSMIN(auiOrtho, 5u);
+        uiNonOrthoFilter = BSMIN(auiNonOrtho, 3u);
+    }
     static BSDFLightShader * pInstance;
 protected:
     static const unsigned int TECHNIQUE_COUNT;

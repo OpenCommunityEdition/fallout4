@@ -3,22 +3,22 @@
 #include "bspathfinding/bspathingactorattributes.h"
 #include "bspathfinding/bspathingavoidnode.h"
 #include "bspathfinding/bspathinggoal.h"
+#include "bspathfinding/bspathinglockdata.h"
 #include "bspathfinding/bspathingrestrictions.h"
 #include "bspathfinding/bspathingsearchparameters.h"
 #include "bspathfinding/bspathingstart.h"
+#include "bspathfinding/imovementparameters.h"
 #include "bspathfinding/movementactoravoidanceparameters.h"
 #include "bssystem/bstsmartpointer.h"
 #include "gamebryo/corelibs/nimain/nipoint2.h"
 
 class BSPathingAvoidNodeArray;
 class BSPathingLocation;
-class BSPathingLockData;
 class BSPathingRequest;
 class BSPathingStreamRead;
 class BSPathingStreamWrite;
 class BSTArrayHeapAllocator;
 class IDebugText;
-class IMovementParameters;
 class IPathBuilderTracker;
 class NiPoint3;
 struct BSPathSmootherRayCastParams;
@@ -57,13 +57,23 @@ public:
     static void InitSDM();
     static void KillSDM();
     static unsigned int GetClassType();
-    bool QRequiresHavok() const;
-    void SetRequiresHavok(bool abRH);
-    bool QProcessSynchronously() const;
+    bool QRequiresHavok() const { return SearchParameters.QFlag(BSPathingSearchParameters::REQUIRES_HAVOK); }
+    void SetRequiresHavok(bool abRH) {
+        if (abRH)
+            SearchParameters.SetFlag(BSPathingSearchParameters::REQUIRES_HAVOK);
+        else
+            SearchParameters.ClearFlag(BSPathingSearchParameters::REQUIRES_HAVOK);
+    }
+    bool QProcessSynchronously() const { return SearchParameters.QFlag(BSPathingSearchParameters::PROCESS_SYNCHRONOUSLY); }
     void SetProcessSynchronously(bool aRH);
     bool QAllowUnattachedCell() const;
-    void SetAllowUnattachedCell(bool aAllowUnattachedCell);
-    bool QMustQueue() const;
+    void SetAllowUnattachedCell(bool aAllowUnattachedCell) {
+        if (aAllowUnattachedCell)
+            SearchParameters.SetFlag(BSPathingSearchParameters::ALLOW_UNATTACHED_CELL);
+        else
+            SearchParameters.ClearFlag(BSPathingSearchParameters::ALLOW_UNATTACHED_CELL);
+    }
+    bool QMustQueue() const { return SearchParameters.QFlag(BSPathingSearchParameters::MUST_QUEUE); }
     void SetMustQueue(bool abRH);
     void SetOrigin(const BSPathingLocation & arOrigin) { Start.SetLocation(arOrigin); }
     BSPathingLocation & GetOrigin() { return Start.QLocation(); }
@@ -100,7 +110,9 @@ public:
     float GetGoalZDelta() const { return Goal.QZDelta(); }
     void SetTargetRadius(float afTargetRadius);
     float GetTargetRadius() const { return Goal.QGoalRadius(); }
-    void SetCenterRadius(const NiPoint3 & arCenter, float afOriginRadius);
+    void SetCenterRadius(const NiPoint3 & arCenter, float afOriginRadius) {
+        Restrictions.AreaRestrictions = BSPathingSearchAreaRestrictions(arCenter, afOriginRadius);
+    }
     float GetCenterRadius() const {
         if (Restrictions.AreaRestrictions.fRadius == FLT_MAX)
             return 0.0f;
@@ -118,7 +130,7 @@ public:
     bool HasGoalAngleToFace() const { return (Goal.QLocation().QClientByte() & 0xC) == 4; }
     void SetNormalizedSpeedAtGoal(float afSpeed) { Goal.SetNormalizedSpeedAtGoal(afSpeed); }
     float QNormalizedSpeedAtGoal() const { return Goal.QNormalizedSpeedAtGoal(); }
-    void SetStartsMoving(bool aStartsMoving);
+    void SetStartsMoving(bool aStartsMoving) { Start.SetStartsMoving(aStartsMoving); }
     bool QStartsMoving() const { return ((Start.QLocation().QClientByte() >> 3) & 1) != 0; }
     NiPointer<BSPathingAvoidNodeArray> & GetAvoidNodeArray() { return Restrictions.spAvoidNodeArray; }
     const NiPointer<BSPathingAvoidNodeArray> & GetAvoidNodeArray() const { return Restrictions.spAvoidNodeArray; }
@@ -127,50 +139,88 @@ public:
     unsigned char QTraversalFlags() const { return ActorAttributes.QTraversalFlags(); }
     void SetTraversalFlags(const unsigned char aucTraversalFlags);
     bool GetAllowIncompletePath() const { return SearchParameters.QFlag(BSPathingSearchParameters::ALLOW_INCOMPLETE_PATH); }
-    void SetAllowIncompletePath(bool abAllow);
+    void SetAllowIncompletePath(bool abAllow) {
+        if (abAllow)
+            SearchParameters.SetFlag(BSPathingSearchParameters::ALLOW_INCOMPLETE_PATH);
+        else
+            SearchParameters.ClearFlag(BSPathingSearchParameters::ALLOW_INCOMPLETE_PATH);
+    }
     bool QUsePreferredPath() const;
     void SetUsePreferredPath(bool abUsePreferredPath);
-    bool QAvoidPreferredPath() const;
-    void SetAvoidPreferredPath(bool abAvoidPreferredPath);
+    bool QAvoidPreferredPath() const { return SearchParameters.QFlag(BSPathingSearchParameters::AVOID_PREFERRED_PATH); }
+    void SetAvoidPreferredPath(bool abAvoidPreferredPath) {
+        if (abAvoidPreferredPath)
+            SearchParameters.SetFlag(BSPathingSearchParameters::AVOID_PREFERRED_PATH);
+        else
+            SearchParameters.ClearFlag(BSPathingSearchParameters::AVOID_PREFERRED_PATH);
+    }
     float GetPreferredTriangleCost() const;
     void SetPreferredTriangleCost(float aCost) { SearchParameters.fPreferredCostFactor = aCost; }
     bool GetSoftGoalRadius() const;
-    void SetSoftGoalRadius(bool abUseSoft);
+    void SetSoftGoalRadius(bool abUseSoft) {
+        Goal.SetRadiusType(abUseSoft ? BSPathingGoal::GOAL_RADIUS_SOFT : BSPathingGoal::GOAL_RADIUS_HARD);
+    }
     bool GetGoalHeightFixed() const;
     void SetGoalHeightFixed(bool abIsHeightFixed);
-    bool QCantOpenDoors() const;
+    bool QCantOpenDoors() const { return ActorAttributes.QLockHandlingType() == BSPathingActorAttributes::LOCK_HANDLING_CANT_OPEN; }
     void SetCantOpenDoors(bool abCantOpenDoors);
     bool GetCanWalk() const { return (ActorAttributes.QTraversalFlags() & BSPathingActorAttributes::CAN_WALK) != 0; }
     void SetCanWalk(bool);
     bool GetCanSwim() const { return ((ActorAttributes.QTraversalFlags() >> 1) & 1) != 0; }
-    void SetCanSwim(bool abCanSwim);
+    void SetCanSwim(bool abCanSwim) {
+        if (abCanSwim)
+            ActorAttributes.SetTraversalFlag(BSPathingActorAttributes::CAN_SWIM);
+        else
+            ActorAttributes.ClearTraversalFlag(BSPathingActorAttributes::CAN_SWIM);
+    }
     bool GetCanFly() const { return ((ActorAttributes.QTraversalFlags() >> 2) & 1) != 0; }
     void SetCanFly(bool);
     bool GetCanFloat() const { return ((ActorAttributes.QTraversalFlags() >> 3) & 1) != 0; }
     void SetCanFloat(bool);
     bool GetCanJump() const { return ((ActorAttributes.QTraversalFlags() >> 5) & 1) != 0; }
-    void SetCanJump(bool abCanJump);
+    void SetCanJump(bool abCanJump) {
+        if (abCanJump)
+            ActorAttributes.SetTraversalFlag(BSPathingActorAttributes::CAN_JUMP);
+        else
+            ActorAttributes.ClearTraversalFlag(BSPathingActorAttributes::CAN_JUMP);
+    }
     bool GetWaitIfPlayerWaits() const;
     void SetWaitIfPlayerWaits(bool abAbort);
-    void SetInitialPathHeading(float afInitialPathHeading);
-    void ClearInitialPathHeading();
+    void SetInitialPathHeading(float afInitialPathHeading) {
+        Start.SetTangent(afInitialPathHeading);
+        Start.SetTangentType(BSPathingStart::START_TANGENT_SET);
+    }
+    void ClearInitialPathHeading() {
+        Start.SetTangentType(BSPathingStart::START_TANGENT_NONE);
+        Start.SetTangent(FLT_MAX);
+    }
     bool GetFirstTangentUsesHeading() const { return (Start.QLocation().QClientByte() & 3) == 1; }
     float GetInitialPathHeading() const { return Start.QTangent(); }
-    bool GetGoDirectIfPathingFails() const;
+    bool GetGoDirectIfPathingFails() const { return SearchParameters.QFlag(BSPathingSearchParameters::GO_DIRECT_IF_PATHING_FAILS); }
     void SetGoDirectIfPathingFails(bool);
-    bool GetCanShortcut() const;
+    bool GetCanShortcut() const { return SearchParameters.QFlag(BSPathingSearchParameters::CAN_SHORTCUT); }
     void SetCanShortcut(bool);
-    bool GetIgnoreSmoothingIfFails() const;
+    bool GetIgnoreSmoothingIfFails() const { return SearchParameters.QFlag(BSPathingSearchParameters::IGNORE_SMOOTHING_IF_FAILS); }
     void SetIgnoreSmoothingIfFails(bool abIgnoreSmoothingIfFails);
-    bool GetResolveGoalToClosestValidLoc() const;
-    void SetResolveGoalToClosestValidLoc(bool aResolveGoal);
+    bool GetResolveGoalToClosestValidLoc() const { return SearchParameters.QFlag(BSPathingSearchParameters::RESOLVE_GOAL_TO_CLOSEST); }
+    void SetResolveGoalToClosestValidLoc(bool aResolveGoal) {
+        if (aResolveGoal)
+            SearchParameters.SetFlag(BSPathingSearchParameters::RESOLVE_GOAL_TO_CLOSEST);
+        else
+            SearchParameters.ClearFlag(BSPathingSearchParameters::RESOLVE_GOAL_TO_CLOSEST);
+    }
     bool GetIgnoreLocks() const;
-    void SetIgnoreLocks(bool abIgnoreLocks);
+    void SetIgnoreLocks(bool abIgnoreLocks) {
+        ActorAttributes.SetLockHandlingType(
+            abIgnoreLocks ? BSPathingActorAttributes::LOCK_HANDLING_IGNORE : BSPathingActorAttributes::LOCK_HANDLING_USE_LOCK_DATA);
+    }
     unsigned short GetRetryCount() const { return SearchParameters.uiRetryCount; }
     void SetRetryCount(unsigned short);
     bool GetFailIfGoalOccupied() const;
     void SetFailIfGoalOccupied(bool);
-    void SetDefaultParameters(const BSTSmartPointer<IMovementParameters, BSTSmartPointerIntrusiveRefCount> & aspParameters);
+    void SetDefaultParameters(const BSTSmartPointer<IMovementParameters, BSTSmartPointerIntrusiveRefCount> & aspParameters) {
+        spDefaultParameters = aspParameters;
+    }
     const BSTSmartPointer<IMovementParameters, BSTSmartPointerIntrusiveRefCount> & QDefaultParameters() const {
         return spDefaultParameters;
     }
@@ -192,13 +242,13 @@ public:
     void SetPathBuilderTracker(IPathBuilderTracker & arBuilderTracker);
     IPathBuilderTracker & GetPathBuilderTracker() const;
     bool IsValid() const;
-    void SetDisableRepathing(bool abDisable);
+    void SetDisableRepathing(bool abDisable) { ActorAttributes.SetDisableRepathing(abDisable); }
     bool QDisableRepathing() const { return ActorAttributes.QDisableRepathing(); }
-    void SetStaticPathing(bool abIsStatic);
+    void SetStaticPathing(bool abIsStatic) { ActorAttributes.SetStaticPathing(abIsStatic); }
     bool QStaticPathing() const { return ActorAttributes.QStaticPathing(); }
     void SetSkipRepathRestrictions(bool abSkip);
     bool QSkipRepathRestrictions() const { return ActorAttributes.QSkipRepathRestrictions(); }
-    void SetAllowWarpOnConsecutiveFailure(bool abAllow);
+    void SetAllowWarpOnConsecutiveFailure(bool abAllow) { ActorAttributes.SetAllowWarpOnConsecutiveFailure(abAllow); }
     bool QAllowWarpOnConsecutiveFailure() const { return ActorAttributes.QAllowWarpOnConsecutiveFailure(); }
     void SetPathAsLargeCreature(bool abLarge);
     bool GetLargeCreature() const;

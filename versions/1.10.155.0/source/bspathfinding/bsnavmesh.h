@@ -7,6 +7,8 @@
 #include "bspathfinding/bsnavmeshgrid.h"
 #include "bspathfinding/bsnavmeshtriangle.h"
 #include "bspathfinding/bsnavmeshvertex.h"
+#include "bspathfinding/bspathinglockdata.h"
+#include "bspathfinding/imovementparameters.h"
 #include "bssystem/bstsmartpointer.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 
@@ -47,8 +49,10 @@ template <class T> struct BSTSmartPointerIntrusiveRefCount;
 namespace BSNavMeshInternal { struct FIEResult; struct FSIEResult; }
 
 struct BSNavmeshWaypoint {
-    bool operator==(const BSNavmeshWaypoint & arOther) const;
-    bool operator!=(const BSNavmeshWaypoint & arOther) const;
+    bool operator==(const BSNavmeshWaypoint & arOther) const {
+        return usTriangleIndex == arOther.usTriangleIndex && (Position - arOther.Position).SqrLength() < 0.01f;
+    }
+    bool operator!=(const BSNavmeshWaypoint & arOther) const { return !(*this == arOther); }
     void Write(BSPathingStreamWrite & arStream) const;
     void Read(BSPathingStreamRead & arStream);
     static const float fRadiusSC;

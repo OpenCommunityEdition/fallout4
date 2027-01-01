@@ -154,13 +154,15 @@ public:
     unsigned char QBoneDepth() const { return Data.ucBoneDepth; }
     void SetBoneDepth(unsigned char);
     BSEffectShaderData *CreateEffectShaderData(NiAVObject *apObject, NiTexture *apTex, NiTexture *apBlockOutTex, NiTexture *apPaletteTex);
-    void ResetEffectShaderData(BSEffectShaderData &arData, NiAVObject *apObject, NiTexture *apTex, NiTexture *apBlockOutTex, NiTexture *apPaletteTex);
+    void ResetEffectShaderData(BSEffectShaderData &arData, NiAVObject *apObject, NiTexture *apTex, NiTexture *apBlockOutTex,
+                               NiTexture *apPaletteTex);
     unsigned int StartEffectShader(NiAVObject *apObject, BSEffectShaderData *apEffectShaderData, bool abBloodGeometry);
     void StopEffectShader(NiAVObject *apObject, BSEffectShaderData *apEffectShaderData);
     void AnimateEffectShader(BSEffectShaderData *apData, float afTimeDelta, float afAlphaTime, float afTime, bool abFade);
     float AnimateFillEffectAlpha(float afCurrentAlpha, float afTimeDelta, float afTime, bool abFade);
     float AnimateEdgeEffectAlpha(float afCurrentAlpha, float afTimeDelta, float afTime, bool abFade);
-    float AnimateValue(float afCurrentValue, float afTimeDelta, float afTime, bool abFade, float afFadeIn, float afFadeOut, float afFullTime, float afFullValue, float afPersistentValue, float afMinFadeRate);
+    float AnimateValue(float afCurrentValue, float afTimeDelta, float afTime, bool abFade, float afFadeIn, float afFadeOut,
+                       float afFullTime, float afFullValue, float afPersistentValue, float afMinFadeRate);
     float CalculateEdgeEffectPulse(float afTime) const;
     float CalculateFillEffectPulse(float afTime) const;
     float GetFullEffectTime() const;

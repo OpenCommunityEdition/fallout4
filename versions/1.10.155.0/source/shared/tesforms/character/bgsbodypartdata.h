@@ -32,7 +32,8 @@ public:
     void TestHavokLayer();
     static void GenerateDefaultBodyPartData();
 private:
-    virtual void QueueModelsImpl(BSAutoQueuedResourceCollection<AnimationSystemUtils::TESModelAndAnimationHandles> &, IO_TASK_PRIORITY, QueuedFile *, const TBO_InstanceData *);
+    virtual void QueueModelsImpl(BSAutoQueuedResourceCollection<AnimationSystemUtils::TESModelAndAnimationHandles> &, IO_TASK_PRIORITY,
+                                 QueuedFile *, const TBO_InstanceData *);
 public:
     // Calls arFunctor(part) until it returns false.
     template <class Functor>

@@ -1,8 +1,9 @@
 #pragma once
+#include <float.h>
+#include "bspathfinding/bspathinglockdata.h"
 #include "bssystem/bstsmartpointer.h"
 
 class BSPathingActorAttributes;
-class BSPathingLockData;
 class BSPathingStreamRead;
 class BSPathingStreamWrite;
 template <class T> struct BSTSmartPointerIntrusiveRefCount;
@@ -33,8 +34,9 @@ public:
         CAN_JUMP = 32,
     };
     BSPathingActorAttributes(const BSPathingActorAttributes &);
-    BSPathingActorAttributes();
-    ~BSPathingActorAttributes();
+    BSPathingActorAttributes() :
+        fRadius(FLT_MAX), fHeight(FLT_MAX), fFloatHeight(0.0f), uiData(LOCK_HANDLING_IGNORE), ucTraversalFlags(CAN_WALK | CAN_SWIM) {}
+    ~BSPathingActorAttributes() {}
     const BSPathingActorAttributes & operator=(const BSPathingActorAttributes & arAttributes);
     void Write(BSPathingStreamWrite & arStream) const;
     void Read(BSPathingStreamRead & arStream);
@@ -54,7 +56,10 @@ public:
     void SetHeight(float afHeight) { fHeight = afHeight; }
     void SetFloatHeight(float afFloatHeight) { fFloatHeight = afFloatHeight; }
     void SetLockData(BSPathingActorAttributes::LOCK_HANDLING_TYPE aeType, const BSTSmartPointer<BSPathingLockData,
-                     BSTSmartPointerIntrusiveRefCount> & aspLock);
+                     BSTSmartPointerIntrusiveRefCount> & aspLock) {
+        SetLockHandlingType(aeType);
+        spLockData = aspLock;
+    }
     const BSTSmartPointer<BSPathingLockData, BSTSmartPointerIntrusiveRefCount> & QLockData() const { return spLockData; }
     BSPathingActorAttributes::LOCK_HANDLING_TYPE QLockHandlingType() const {
         return static_cast<BSPathingActorAttributes::LOCK_HANDLING_TYPE>(uiData & 0xC);
@@ -68,9 +73,9 @@ public:
     void ClearFlag(BSPathingActorAttributes::ATTRIBUTE aeFlag) { uiData &= ~aeFlag; }
     unsigned char QTraversalFlags() const { return ucTraversalFlags; }
     void SetTraversalFlags(const unsigned char aucTraversalFlags);
-    bool QTraversalFlag(const BSPathingActorAttributes::TRAVERSAL_TYPE aeFlag) const;
-    void SetTraversalFlag(const BSPathingActorAttributes::TRAVERSAL_TYPE aeFlag);
-    void ClearTraversalFlag(const BSPathingActorAttributes::TRAVERSAL_TYPE aeFlag);
+    bool QTraversalFlag(const BSPathingActorAttributes::TRAVERSAL_TYPE aeFlag) const { return (ucTraversalFlags & aeFlag) != 0; }
+    void SetTraversalFlag(const BSPathingActorAttributes::TRAVERSAL_TYPE aeFlag) { ucTraversalFlags |= aeFlag; }
+    void ClearTraversalFlag(const BSPathingActorAttributes::TRAVERSAL_TYPE aeFlag) { ucTraversalFlags &= ~aeFlag; }
     void SetDisableRepathing(bool abDisable) {
         if (abDisable)
             uiData |= 0x100;

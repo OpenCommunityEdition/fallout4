@@ -19,7 +19,7 @@ struct hkGeometry;
 struct hkInternalClassMember;
 struct hkQTransform;
 template <class T, T U, class V> struct hkHandle;
-namespace hkcdPlanarGeometryPrimitives { class PlaneIdDiscriminant; }
+namespace hkcdPlanarGeometryPrimitives { struct PlaneIdDiscriminant; }
 
 class hkcdPlanarGeometry : public hkcdPlanarEntity {
 public:
@@ -65,14 +65,14 @@ public:
     void recomputeVerticesCache(int);
     void transformVerticesCache(const hkQTransform &, bool);
     void copyVerticesCacheFrom(const hkcdPlanarGeometry &);
-    const hkcdPlanarGeometryPlanesCollection *getPlanesCollection() const;
-    hkcdPlanarGeometryPlanesCollection *accessPlanesCollection();
+    const hkcdPlanarGeometryPlanesCollection *getPlanesCollection() const { return m_planes; }
+    hkcdPlanarGeometryPlanesCollection *accessPlanesCollection() { return m_planes; }
     hkHandle<unsigned int, 0, hkcdPlanarGeometryPolygonCollection::PolygonIdDiscriminant> addPolygon(hkHandle<unsigned int, 268435455, hkcdPlanarGeometryPrimitives::PlaneIdDiscriminant>, unsigned int, int);
-    const hkcdPlanarGeometryPolygonCollection::Polygon &getPolygon(hkHandle<unsigned int, 0, hkcdPlanarGeometryPolygonCollection::PolygonIdDiscriminant>) const;
-    hkcdPlanarGeometryPolygonCollection::Polygon &accessPolygon(hkHandle<unsigned int, 0, hkcdPlanarGeometryPolygonCollection::PolygonIdDiscriminant>);
-    int getNumBoundaryPlanes(hkHandle<unsigned int, 0, hkcdPlanarGeometryPolygonCollection::PolygonIdDiscriminant>) const;
-    const hkcdPlanarGeometryPolygonCollection &getPolygons() const;
-    hkcdPlanarGeometryPolygonCollection &accessPolygons();
+    const hkcdPlanarGeometryPolygonCollection::Polygon &getPolygon(hkHandle<unsigned int, 0, hkcdPlanarGeometryPolygonCollection::PolygonIdDiscriminant> polygonId) const { return m_polys->getPolygon(polygonId); }
+    hkcdPlanarGeometryPolygonCollection::Polygon &accessPolygon(hkHandle<unsigned int, 0, hkcdPlanarGeometryPolygonCollection::PolygonIdDiscriminant> polygonId) { return m_polys->accessPolygon(polygonId); }
+    int getNumBoundaryPlanes(hkHandle<unsigned int, 0, hkcdPlanarGeometryPolygonCollection::PolygonIdDiscriminant> polygonId) const { return m_polys->getNumBoundaryPlanes(polygonId); }
+    const hkcdPlanarGeometryPolygonCollection &getPolygons() const { return *m_polys; }
+    hkcdPlanarGeometryPolygonCollection &accessPolygons() { return *m_polys; }
     void setPolygons(hkcdPlanarGeometryPolygonCollection *);
     static const hkInternalClassMember Members[];
 protected:

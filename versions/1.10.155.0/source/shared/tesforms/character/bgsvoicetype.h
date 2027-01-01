@@ -5,7 +5,6 @@
 
 class BGSVoiceType;
 class TESFile;
-template <class T, int U> class DynamicMemoryManagementPol;
 
 struct VOICE_TYPE_DATA {
     void Endian();
@@ -34,6 +33,6 @@ public:
 private:
     VOICE_TYPE_DATA Data;
 #ifndef BETAVERSION
-    BSStringT<char, -1, DynamicMemoryManagementPol> cFormEditorID;
+    BSString cFormEditorID;
 #endif
 };

@@ -1,4 +1,5 @@
 #pragma once
+#include <intrin.h>
 #include "bscore/bstarray.h"
 
 // An array that several owners share: the last DecRefCount deletes it.
@@ -14,10 +15,10 @@ public:
         m_uiRefCount = 0;
     }
 
-    void IncRefCount() { InterlockedIncrement(&m_uiRefCount); }
+    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<volatile long *>(&m_uiRefCount)); }
 
     void DecRefCount() {
-        if (InterlockedDecrement(&m_uiRefCount) == 0)
+        if (_InterlockedDecrement(reinterpret_cast<volatile long *>(&m_uiRefCount)) == 0)
             delete this;
     }
 

@@ -1,4 +1,5 @@
 #pragma once
+#include "bsmain/bspointerhandle.h"
 #include "shared/tesforms/objects/tesobject.h"
 #include "bssystem/bstsmartpointer.h"
 
@@ -12,8 +13,6 @@ class TESForm;
 class TESObjectREFR;
 template <class T, class U> class BSPointerHandle;
 template <class T> class BGSObjectInstanceT;
-template <class T> struct BSTSmartPointerIntrusiveRefCount;
-template <int T, int U> class BSUntypedPointerHandle;
 
 class BGSObjectInstance {
 public:
@@ -21,7 +20,7 @@ public:
     BGSObjectInstance(TESForm *apObject, TBO_InstanceData *apInstanceData = nullptr);
     TESForm *QObject() const { return pObject; }
     const TBO_InstanceData *QInstanceData() const { return spInstanceData.GetPtr(); }
-    const BSTSmartPointer<TBO_InstanceData, BSTSmartPointerIntrusiveRefCount> &QInstanceDataPtr() const { return spInstanceData; }
+    const BSTSmartPointer<TBO_InstanceData> &QInstanceDataPtr() const { return spInstanceData; }
     bool IsValid() const { return pObject != 0; }
     BGSObjectInstance &operator=(const BGSObjectInstance &arCopy);
     bool operator==(const BGSObjectInstance &arObjectInstance) const {
@@ -41,13 +40,13 @@ public:
     bool operator!=(T *apObject) const { return apObject != pObject; }
     void SaveGame(BGSSaveFormBuffer *apSaveGameBuffer) const;
     void SaveGame(BGSSaveGameBuffer *apSaveGameBuffer, TESObjectREFR *apRef, bool abIgnoreFailure) const;
-    void SaveGame(BGSSaveGameBuffer *apSaveGameBuffer, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahRef) const;
+    void SaveGame(BGSSaveGameBuffer *apSaveGameBuffer, BSPointerHandle<TESObjectREFR> ahRef) const;
     void LoadGame(BGSLoadFormBuffer *apLoadGameBuffer);
     void LoadGame(BGSLoadGameBuffer *apLoadGameBuffer, TESObjectREFR *ahRef);
-    void LoadGame(BGSLoadGameBuffer *apLoadGameBuffer, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahRef);
+    void LoadGame(BGSLoadGameBuffer *apLoadGameBuffer, BSPointerHandle<TESObjectREFR> ahRef);
 protected:
     TESForm *pObject;
-    BSTSmartPointer<TBO_InstanceData, BSTSmartPointerIntrusiveRefCount> spInstanceData;
+    BSTSmartPointer<TBO_InstanceData> spInstanceData;
 };
 
 template <class T>

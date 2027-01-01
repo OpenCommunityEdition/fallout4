@@ -8,7 +8,6 @@ class BGSQuestInstanceText;
 class TESForm;
 class TESGlobal;
 class TESQuest;
-template <class T, int U> class DynamicMemoryManagementPol;
 
 struct QuestInstanceDataCollectFunc {
 private:
@@ -63,5 +62,5 @@ struct InstanceDataParserFunc {
     const char *operator()(const char *apTag, const char *apSubTag, const char *apLabel);
     const TESQuest *pQuest;
     const BGSQuestInstanceText *pTextData;
-    BSStringT<char, -1, DynamicMemoryManagementPol> ValueString;
+    BSString ValueString;
 };

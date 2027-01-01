@@ -31,13 +31,13 @@ enum CELLREFITER {
 };
 
 struct CollectedObjectData {
-    typedef BSTObjectArena<NiPointer<BSTriShape>, BSTObjectArenaScrapAlloc, 32> TriArrayType;
-    typedef BSTObjectArena<NiPointer<NiAVObject>, BSTObjectArenaScrapAlloc, 32> HavokArrayType;
-    typedef BSTObjectArena<NiPointer<BSLeafAnimNode>, BSTObjectArenaScrapAlloc, 32> LeafAnimArrayType;
+    typedef BSTObjectArena<NiPointer<BSTriShape> > TriArrayType;
+    typedef BSTObjectArena<NiPointer<NiAVObject> > HavokArrayType;
+    typedef BSTObjectArena<NiPointer<BSLeafAnimNode> > LeafAnimArrayType;
     CollectedObjectData();
-    BSTObjectArena<NiPointer<BSTriShape>, BSTObjectArenaScrapAlloc, 32> TriArray;
-    BSTObjectArena<NiPointer<NiAVObject>, BSTObjectArenaScrapAlloc, 32> HavokArray;
-    BSTObjectArena<NiPointer<BSLeafAnimNode>, BSTObjectArenaScrapAlloc, 32> LeafAnimArray;
+    BSTObjectArena<NiPointer<BSTriShape> > TriArray;
+    BSTObjectArena<NiPointer<NiAVObject> > HavokArray;
+    BSTObjectArena<NiPointer<BSLeafAnimNode> > LeafAnimArray;
 };
 
 struct CollectedObjectEntry {
@@ -96,7 +96,8 @@ struct BuildTeleportDoorsA {
 private:
     BuildTeleportDoorsA(const BuildTeleportDoorsA &);
 public:
-    BuildTeleportDoorsA(const NiPoint3 &, float, const NiPoint3 &, float, bool (*)(TESObjectREFR *, __int64), __int64, BSScrapArray<TESObjectREFR *> &, const NiTList<TESObjectCELL *> &, float &, TESWorldSpace *, NiPoint3 &);
+    BuildTeleportDoorsA(const NiPoint3 &, float, const NiPoint3 &, float, bool (*)(TESObjectREFR *, __int64), __int64,
+                        BSScrapArray<TESObjectREFR *> &, const NiTList<TESObjectCELL *> &, float &, TESWorldSpace *, NiPoint3 &);
     BSContainer::ForEachResult operator()(NiPointer<TESObjectREFR> &) const;
     bool QStop() const;
     TESWorldSpace *QExteriorWorld() const;

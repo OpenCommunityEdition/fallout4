@@ -57,7 +57,7 @@ public:
     void Update();
     NiNode *QDebugGeometry() const;
     void CreateDebugGeometry();
-    static bool QInitialized();
+    static bool QInitialized() { return pInstance ? true : false; }
     void PrintLine(const char *apMessage, ...) const;
     void StartGeneration();
     void EndGeneration();

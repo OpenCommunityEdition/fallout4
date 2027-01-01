@@ -20,7 +20,6 @@
 #define BS_FILE "g:\\_f4\\code\\gamesln\\shared\\fileio\\TESFile.h"
 
 class BSFixedString;
-class BSTArrayHeapAllocator;
 class TESBitArrayFile;
 class TESFile;
 class TESForm;
@@ -30,17 +29,14 @@ struct FORM;
 struct FORM_GROUP;
 template <class T, class U> class BSTArray;
 template <class T, class U> class NiTMap;
-template <class T, class U> struct BSTDefaultScatterTable;
-template <class T, int U> class DynamicMemoryManagementPol;
-template <class T> struct BSTSmartPointerIntrusiveRefCount;
 
 class TESPageCache : public BSTSingletonExplicit<TESPageCache> {
 public:
     TESPageCache(unsigned int aPageCount);
     ~TESPageCache();
-    const BSTSmartPointer<BSFile::PageCache, BSTSmartPointerIntrusiveRefCount> &QCache() const;
+    const BSTSmartPointer<BSFile::PageCache> &QCache() const;
 private:
-    BSTSmartPointer<BSFile::PageCache, BSTSmartPointerIntrusiveRefCount> spCache;
+    BSTSmartPointer<BSFile::PageCache> spCache;
 };
 
 struct FORM {
@@ -107,7 +103,7 @@ public:
         unsigned int uiTempOffset;
         unsigned int uiInteriorOffset;
     };
-    typedef BSTHashMap<unsigned int, TESFile *, BSTDefaultScatterTable> ThreadFileMap;
+    typedef BSTHashMap<unsigned int, TESFile *> ThreadFileMap;
     typedef BSSystemFile::Info FileDataType;
     TESFile(const char *ppath, const char *pfilename, unsigned int auiBufferSize, NiFile::OpenMode accessmode, TESFile *apParentFile);
     ~TESFile();
@@ -138,8 +134,8 @@ public:
     void GetCreateTime(_SYSTEMTIME *ptime) const;
     void GetLastWriteTime(_FILETIME *ft) const;
     void GetLastWriteTime(_SYSTEMTIME *ft) const;
-    BSStringT<char, -1, DynamicMemoryManagementPol> *GetCreator();
-    BSStringT<char, -1, DynamicMemoryManagementPol> *GetSummary();
+    BSString *GetCreator();
+    BSString *GetSummary();
     bool MastersChecked(BSSimpleList<TESFile *> *pFileList);
     bool GenIndexTable(BSSimpleList<TESFile *> *pFileList, bool showerror);
     TESFile *GetIndexFile(unsigned int index);
@@ -340,14 +336,14 @@ public:
     static TESFile *GetFileForTempID(unsigned int aiID);
     void RemoveFromOwnedIDMap();
 protected:
-    static BSTHashMap<unsigned int, ENUM_FORM_ID, BSTDefaultScatterTable> TransientFormTypeMap;
+    static BSTHashMap<unsigned int, ENUM_FORM_ID> TransientFormTypeMap;
     static NiTMap<unsigned int, TESFile *> *pOwnedTempIDMap;
     static unsigned int iOwnerFileCount;
     TES_RETURN_CODE m_lastError;
     TESFile *pThreadSafeParent;
-    BSTHashMap<unsigned int, TESFile *, BSTDefaultScatterTable> ThreadSafeFileMap;
+    BSTHashMap<unsigned int, TESFile *> ThreadSafeFileMap;
 private:
-    BSTSmartPointer<BSFile::PageCache, BSTSmartPointerIntrusiveRefCount> spPageCache;
+    BSTSmartPointer<BSFile::PageCache> spPageCache;
     BSFile *m_pLockedFile;
     BSFile *m_pFile;
     TESBitArrayFile *pFormUserDataBitArray;
@@ -383,13 +379,13 @@ private:
     _FILETIME DeletedFormTime;
     unsigned char cCompileIndex;
     unsigned short sSmallFileCompileIndex;
-    BSStringT<char, -1, DynamicMemoryManagementPol> cCreatedBy;
-    BSStringT<char, -1, DynamicMemoryManagementPol> cSummary;
+    BSString cCreatedBy;
+    BSString cSummary;
     char *pDecompressedFormBuffer;
     unsigned int iDecompressedFormBufferSize;
     void *pReservedDecompressionBuffer;
     unsigned int iReservedDecompressionBufferSize;
-    BSTArray<TESFile::InteriorCellOffsetDataStruct, BSTArrayHeapAllocator> *pInteriorCellOffsetData;
+    BSTArray<TESFile::InteriorCellOffsetDataStruct> *pInteriorCellOffsetData;
 };
 
 class TESFileCollection {
@@ -435,6 +431,6 @@ public:
     }
 
 private:
-    BSTArray<TESFile *, BSTArrayHeapAllocator> FileA;
-    BSTArray<TESFile *, BSTArrayHeapAllocator> SmallFileA;
+    BSTArray<TESFile *> FileA;
+    BSTArray<TESFile *> SmallFileA;
 };

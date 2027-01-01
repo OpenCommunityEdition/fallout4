@@ -1,4 +1,7 @@
 #pragma once
+#include "bscore/bstobjectarena.h"
+#include "bscore/bstarray.h"
+#include "bsmain/bspointerhandle.h"
 #include "shared/misc/handlemanager.h"
 #include "bscore/bstscattertable.h"
 #include "bscore/bsthashmap.h"
@@ -49,7 +52,6 @@ class BSOcclusionShape;
 class BSPortal;
 class BSSoundHandle;
 class BSSpinLock;
-class BSTArrayHeapAllocator;
 class BaseExtraList;
 class BipedAnim;
 class CellHfCollision;
@@ -143,14 +145,11 @@ template <class T, class U, int V> class BSTObjectArena;
 template <class T, class U, template <class, class> class V> class BSTHashMap;
 template <class T, class U> class BSPointerHandle;
 template <class T, class U> class BSTArray;
-template <class T, class U> struct BSTDefaultScatterTable;
 template <class T, int U> class BSTSmallArray;
 template <class T, template <class> class U> class BSTSmartPointer;
 template <class T> class BSScrapArray;
 template <class T> class BSSimpleList;
 template <class T> class NiPointer;
-template <class T> struct BSTSmartPointerIntrusiveRefCount;
-template <int T, int U> class BSUntypedPointerHandle;
 namespace BGSMod { namespace Attachment { class Mod; }}
 namespace BGSWaterCollisionManager { class BGSWaterUpdateI; }
 namespace BSCurrent { class ActionArray; }
@@ -494,14 +493,14 @@ public:
     bool CompareListForUI(const ExtraDataList &arCompare) const;
     void Load(TESFile *apFile, TESForm *apOwner);
     void InitItem(TESForm *apOwner);
-    ExtraAnimGraphManager *SetAnimationGraphManager(const BSTSmartPointer<BSAnimationGraphManager, BSTSmartPointerIntrusiveRefCount> &arspAnimationGraphManager);
+    ExtraAnimGraphManager *SetAnimationGraphManager(const BSTSmartPointer<BSAnimationGraphManager> &arspAnimationGraphManager);
     void AddScriptedAnimDependentRefr(TESObjectREFR &arRefr);
     ExtraStartingPosition *SetStartingPositionPtr(TESObjectREFR *apObject);
     void AddCulledBone(const BSFixedString &aCulledBoneC, const BSFixedString &arParentBoneC);
     void RemoveCulledBone();
     void RemoveCulledBone(const BSFixedString &aCulledBoneC);
     void RemoveCulledBonesForParent(const BSFixedString &arParentBoneC);
-    ExtraBiped *SetBipedPtr(const BSTSmartPointer<BipedAnim, BSTSmartPointerIntrusiveRefCount> &aspBiped);
+    ExtraBiped *SetBipedPtr(const BSTSmartPointer<BipedAnim> &aspBiped);
     ExtraLight *SetLight(const REFR_LIGHT &arLightData);
     ExtraLock *SetLockPtr(REFR_LOCK *apLock);
     ExtraTeleport *SetTeleportPtr(DoorTeleportData *apTeleport);
@@ -530,11 +529,12 @@ public:
     void SetActivateLoopSound(const BSSoundHandle &afSound);
     void SetSeedIndex(unsigned char aiSeed);
     void SetPackageStartLocation(TESWorldSpace *apWorld, TESObjectCELL *apIntCell, const NiPoint3 &aPt, float afzrotation);
-    void SetReferenceHandles(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahOrigRef, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahContRef);
-    void SetOriginalReferenceHandle(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahOrigRef);
-    void SetContainerReferenceHandle(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahContRef);
-    void SetPackageExtra(TESPackage *apPack, int aiIndex, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahRef, bool abcomplete, bool abactivated, bool abDoneOnce);
-    void SetPackageExtraTarget(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahRef);
+    void SetReferenceHandles(BSPointerHandle<TESObjectREFR> ahOrigRef, BSPointerHandle<TESObjectREFR> ahContRef);
+    void SetOriginalReferenceHandle(BSPointerHandle<TESObjectREFR> ahOrigRef);
+    void SetContainerReferenceHandle(BSPointerHandle<TESObjectREFR> ahContRef);
+    void SetPackageExtra(TESPackage *apPack, int aiIndex, BSPointerHandle<TESObjectREFR> ahRef, bool abcomplete, bool abactivated,
+                         bool abDoneOnce);
+    void SetPackageExtraTarget(BSPointerHandle<TESObjectREFR> ahRef);
     void SetPackageExtraIndex(int aiIndex);
     void SetTrespassPackageExtra(TrespassPackage *apPack);
     void AddToPlayerCrimeList(Crime *, float);
@@ -550,12 +550,12 @@ public:
     void UpdateDistantData(TESObjectLAND *apLand, const NiPoint3 &aCoord);
     void SetLastFinishedSequence(const char *apSequenceName);
     void SetOutfitItemExtra(BGSOutfit *apOutfit);
-    void AddFollower(BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ahActor, float afIntendedFollowDistance);
+    void AddFollower(BSPointerHandle<Actor> ahActor, float afIntendedFollowDistance);
     void AddFollowersUnchecked(ExtraFollower *apFollowerExtra);
-    bool HasFollower(const BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > &ahActor) const;
+    bool HasFollower(const BSPointerHandle<Actor> &ahActor) const;
     ExtraFollower *GetFollowerExtra();
     void RemoveFollowerExtra();
-    void RemoveFollower(BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ahActor);
+    void RemoveFollower(BSPointerHandle<Actor> ahActor);
     ExtraTextDisplayData *GetTextData() const;
     ExtraTextDisplayData *UnlinkTextData();
     void SetTextData(BGSMessage *apDisplayNameText, TESQuest *apOwnerQuest, unsigned int auiOwnerInstance);
@@ -571,7 +571,8 @@ public:
     bool GetKeywordOverride(const BGSKeyword &arKeyword, bool &arKeywordAdded) const;
     void ApplyKeywordOverrides(BSScrapArray<const BGSKeyword *> &arOutKeywords) const;
     bool ApplyKeywordOverrides(const BGSKeyword &arKeyword, bool aAlreadyFound) const;
-    void SetDisplayNameFromInstanceData(BGSObjectInstanceExtra *pinstextra, TESBoundObject *apObject, const BSTSmartPointer<TBO_InstanceData, BSTSmartPointerIntrusiveRefCount> &spdata);
+    void SetDisplayNameFromInstanceData(BGSObjectInstanceExtra *pinstextra, TESBoundObject *apObject,
+                                        const BSTSmartPointer<TBO_InstanceData> &spdata);
     BGSMod::Attachment::Mod *GetLegendaryMod() const;
     unsigned int IncTransCellCount();
     unsigned int DecTransCellCount();
@@ -589,16 +590,16 @@ public:
     int AddFriendHit();
     int GetFriendHitCount();
     void RemoveFriendHitsExtra();
-    void SetHeadTrackTargetExtra(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahRef);
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > GetHeadTrackTargetExtra();
+    void SetHeadTrackTargetExtra(BSPointerHandle<TESObjectREFR> ahRef);
+    BSPointerHandle<TESObjectREFR> GetHeadTrackTargetExtra();
     void SetRefractionPropertyExtra(bool abflag, float afRefractionPower);
     ExtraRefractionProperty *GetRefractionPropertyExtra();
-    void SetOriginalReferenceExtra(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahRef);
+    void SetOriginalReferenceExtra(BSPointerHandle<TESObjectREFR> ahRef);
     void RemoveOriginalReferenceExtra();
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > GetOriginalReference() const;
-    bool GetAnimationGraphManager(BSTSmartPointer<BSAnimationGraphManager, BSTSmartPointerIntrusiveRefCount> &arReturnedAnimGraphManager) const;
+    BSPointerHandle<TESObjectREFR> GetOriginalReference() const;
+    bool GetAnimationGraphManager(BSTSmartPointer<BSAnimationGraphManager> &arReturnedAnimGraphManager) const;
     FILE_POS_ROT *GetStartingPosition();
-    const BSTSmartPointer<BipedAnim, BSTSmartPointerIntrusiveRefCount> &GetBiped() const;
+    const BSTSmartPointer<BipedAnim> &GetBiped() const;
     bool GetLight(REFR_LIGHT &aLightOut) const;
     REFR_LOCK *GetLock() const;
     RADIO_DATA *GetRadioData() const;
@@ -638,14 +639,14 @@ public:
     void GetActivateLoopSound(BSSoundHandle &result) const;
     unsigned char GetSeedIndex();
     WORLD_LOCATION *GetPackageStartLocation();
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > GetOriginalReferenceHandle() const;
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > GetContainerReferenceHandle() const;
+    BSPointerHandle<TESObjectREFR> GetOriginalReferenceHandle() const;
+    BSPointerHandle<TESObjectREFR> GetContainerReferenceHandle() const;
     TESPackage *GetPackageExtra() const;
     bool GetPackageExtraComplete();
     bool GetPackageExtraActivate();
     TrespassPackage *GetTrespassPackage();
     int GetPackageExtraIndex();
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > GetPackageExtraTarget();
+    BSPointerHandle<TESObjectREFR> GetPackageExtraTarget();
     BSSimpleList<Crime *> *GetPlayerCrimeList();
     unsigned int GetExtraLevelItemFormID() const;
     TESObjectCELL *GetPersistentCell() const;
@@ -659,8 +660,8 @@ public:
     void CheckRemoveRunOnceDayPackage(char acday);
     bool IsInRunOnceDayPackageList(TESPackage *apPackage);
     NiPoint3 GetDistantDataNormal();
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > GetEnableStateParent() const;
-    void SetEnableStateParent(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahParent);
+    BSPointerHandle<TESObjectREFR> GetEnableStateParent() const;
+    void SetEnableStateParent(BSPointerHandle<TESObjectREFR> ahParent);
     bool IsEnableStateInverse() const;
     void SetEnableStateInverse(bool abVal);
     bool ShouldPopInWhenEnabledByParent();
@@ -668,31 +669,31 @@ public:
     bool ShouldPopOutWhenDisabledByParent();
     void SetPopOutWhenDisabledByParent(bool abVal);
     void SetEnableStateParentFlags(unsigned char acFlags);
-    BSSimpleList<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > > *GetEnableStateChildren();
-    void AddEnableStateChild(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahChild);
-    void RemoveEnableStateChild(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahChild);
+    BSSimpleList<BSPointerHandle<TESObjectREFR> > *GetEnableStateChildren();
+    void AddEnableStateChild(BSPointerHandle<TESObjectREFR> ahChild);
+    void RemoveEnableStateChild(BSPointerHandle<TESObjectREFR> ahChild);
     void GetAttachRef(NiPointer<TESObjectREFR> &arspOutRef) const;
-    void SetAttachRef(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahRef);
-    BSSimpleList<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > > *GetAttachRefChildren() const;
+    void SetAttachRef(BSPointerHandle<TESObjectREFR> ahRef);
+    BSSimpleList<BSPointerHandle<TESObjectREFR> > *GetAttachRefChildren() const;
     bool GetAttachNodeInitialTransform(NiTransform &arOutTrans) const;
     void SetAttachNodeInitialTransform(const NiTransform &arTrans);
-    void AddAttachRefChild(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahChild);
-    void RemoveAttachRefChild(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahChild);
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > GetItemDropper() const;
-    void SetItemDropper(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahDropper);
-    BSSimpleList<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > > *GetDroppedItemList();
+    void AddAttachRefChild(BSPointerHandle<TESObjectREFR> ahChild);
+    void RemoveAttachRefChild(BSPointerHandle<TESObjectREFR> ahChild);
+    BSPointerHandle<TESObjectREFR> GetItemDropper() const;
+    void SetItemDropper(BSPointerHandle<TESObjectREFR> ahDropper);
+    BSSimpleList<BSPointerHandle<TESObjectREFR> > *GetDroppedItemList();
     void RemoveDroppedItemList();
     void AddDroppedItem(TESObjectREFR *apItem);
-    void RemoveDroppedItem(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahItem);
+    void RemoveDroppedItem(BSPointerHandle<TESObjectREFR> ahItem);
     // Calls arFunc(reference) for the dropped items that still exist, and takes the others out of the list.
     template <class Functor>
     void ForEachDroppedItem(const Functor &arFunc) {
         BSSimpleList<BSPointerHandle<TESObjectREFR> > *plist = GetDroppedItemList();
         while (plist && !plist->IsEmpty()) {
             BSPointerHandle<TESObjectREFR> href = plist->GetItem();
-            BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR> > spref(href);
+            BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > spref(href);
             if (spref) {
-                arFunc(spref);
+                arFunc(*spref);
                 plist = plist->GetNext();
             } else {
                 plist->RemoveHead();
@@ -714,8 +715,8 @@ public:
     TESLevItem *GetLeveledItemBase() const;
     void SetLeveledItemBase(TESLevItem *apItem);
     ExtraMissingRefIDs *GetOrCreateMissingIDExtra();
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > GetAshPileRef();
-    void SetAshPileRef(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahRef);
+    BSPointerHandle<TESObjectREFR> GetAshPileRef();
+    void SetAshPileRef(BSPointerHandle<TESObjectREFR> ahRef);
     TESObjectREFR *GetLinkedRef(BGSKeyword *apKeyword, bool abWarn) const;
     template <class Functor>
     void ForEachLocRefType(const Functor &arFunc) {
@@ -775,8 +776,8 @@ public:
         }
     }
     bool GetIsLinkedTo(TESObjectREFR *apRef, BGSKeyword **appByKeyword) const;
-    void AddLinkedRefChild(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahChild, BGSKeyword *apKeyword);
-    void RemoveLinkedRefChild(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahChild, BGSKeyword *apKeyword);
+    void AddLinkedRefChild(BSPointerHandle<TESObjectREFR> ahChild, BGSKeyword *apKeyword);
+    void RemoveLinkedRefChild(BSPointerHandle<TESObjectREFR> ahChild, BGSKeyword *apKeyword);
     void SetLinkedRefData(TESObjectREFR *apRef, BGSKeyword *apKeyword, bool aIsFormID);
     void SetLinkedRefsTransient(bool abVal);
     void CleanUpLinkedRefs(TESObjectREFR *apOwner, bool abRemoveFromChildren);
@@ -823,8 +824,8 @@ public:
     void RemoveActivateRefChild(TESObjectREFR *apChild);
     void SetActivateChildrenTimer(float afTimer);
     float GetActivateChildrenTimer();
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > GetOpenCloseActivateRef();
-    void SetOpenCloseActivateRef(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahRef);
+    BSPointerHandle<TESObjectREFR> GetOpenCloseActivateRef();
+    void SetOpenCloseActivateRef(BSPointerHandle<TESObjectREFR> ahRef);
     ExtraSayToTopicInfo *GetSayToExtra() const;
     void GetLevCreaMultiplier(float &afOutMult, LeveledListAllBelowForce &aeOutAllBelowForce);
     int GetLevCreaModifier() const;
@@ -848,10 +849,10 @@ public:
     unsigned int GetPoisonDoses();
     bool GetSpellEffectLight(REFR_LIGHT &aLightOut) const;
     ExtraLight *SetSpellEffectLight(const REFR_LIGHT &arLightData);
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > GetSpawnContainer() const;
-    void SetSpawnContainer(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahCont);
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > GetAcousticParent() const;
-    void SetAcousticParent(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > aParentSpace);
+    BSPointerHandle<TESObjectREFR> GetSpawnContainer() const;
+    void SetSpawnContainer(BSPointerHandle<TESObjectREFR> ahCont);
+    BSPointerHandle<TESObjectREFR> GetAcousticParent() const;
+    void SetAcousticParent(BSPointerHandle<TESObjectREFR> aParentSpace);
     BGSEncounterZone *GetEncounterZone() const;
     void SetEncounterZone(BGSEncounterZone *apZone);
     BGSLocation *GetLocation() const;
@@ -872,22 +873,22 @@ public:
     void SetPortal(BSPortal *apPortal);
     BSMultiBoundRoom *GetRoom();
     void SetRoom(BSMultiBoundRoom *apRoom);
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > GetLinkedPlaneRef(int aiEdge);
-    void SetLinkedPlaneRef(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahRef, int aiEdge);
+    BSPointerHandle<TESObjectREFR> GetLinkedPlaneRef(int aiEdge);
+    void SetLinkedPlaneRef(BSPointerHandle<TESObjectREFR> ahRef, int aiEdge);
     OcclusionPlaneLinkedRefData *GetOcclusionPlaneLinkedRefData();
     void SetOcclusionPlaneLinkedRefData(OcclusionPlaneLinkedRefData *apData);
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > GetPortalLinkedRoomRef(int aiWhich);
-    void SetPortalLinkedRoomRef(int aiWhich, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahRef);
-    BSSimpleList<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > > *GetRoomLinkedRoomRefList();
-    void AddRoomLinkedRoomRef(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahRef);
-    BSSimpleList<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > > *GetRoomLinkedPortalRefList();
-    void AddRoomLinkedPortalRef(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahRef);
-    void RemoveRoomLinkedPortalRef(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahRef);
-    void RemoveRoomLinkedRoomRef(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahRef);
-    bool GetRoomIsLinked(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahRef);
+    BSPointerHandle<TESObjectREFR> GetPortalLinkedRoomRef(int aiWhich);
+    void SetPortalLinkedRoomRef(int aiWhich, BSPointerHandle<TESObjectREFR> ahRef);
+    BSSimpleList<BSPointerHandle<TESObjectREFR> > *GetRoomLinkedRoomRefList();
+    void AddRoomLinkedRoomRef(BSPointerHandle<TESObjectREFR> ahRef);
+    BSSimpleList<BSPointerHandle<TESObjectREFR> > *GetRoomLinkedPortalRefList();
+    void AddRoomLinkedPortalRef(BSPointerHandle<TESObjectREFR> ahRef);
+    void RemoveRoomLinkedPortalRef(BSPointerHandle<TESObjectREFR> ahRef);
+    void RemoveRoomLinkedRoomRef(BSPointerHandle<TESObjectREFR> ahRef);
+    bool GetRoomIsLinked(BSPointerHandle<TESObjectREFR> ahRef);
     bool GetRoomIsMaster();
     void SetRoomIsMaster(bool abValue);
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > GetMasterRoom();
+    BSPointerHandle<TESObjectREFR> GetMasterRoom();
     BGSLightingTemplate *GetRoomLightingTemplate() const;
     TESImageSpace *GetRoomImageSpace() const;
     void SetRoomLightingTemplate(BGSLightingTemplate *apLightingTemplate);
@@ -912,10 +913,10 @@ public:
     float GetLightSpotNearClip() const;
     void SetLightVolumetricIntensity(float afVolumetricIntensity);
     float GetLightVolumetricIntensity() const;
-    BSTArray<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >, BSTArrayHeapAllocator> *GetReflectedRefs();
-    BSTArray<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >, BSTArrayHeapAllocator> *GetReflectorRefs();
-    void SetReflectedByRef(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahRef, bool abValue);
-    void SetReflectsRef(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahRef, bool abValue);
+    BSTArray<BSPointerHandle<TESObjectREFR> > *GetReflectedRefs();
+    BSTArray<BSPointerHandle<TESObjectREFR> > *GetReflectorRefs();
+    void SetReflectedByRef(BSPointerHandle<TESObjectREFR> ahRef, bool abValue);
+    void SetReflectsRef(BSPointerHandle<TESObjectREFR> ahRef, bool abValue);
     void RemoveAllReflectedByRefs();
     BSSimpleList<TESObjectREFR *> *GetWaterLightRefs();
     BSSimpleList<TESObjectREFR *> *GetLitWaterRefs();
@@ -940,7 +941,7 @@ public:
     DialogueItem *GetExtraSayToTopicDialogueItem();
     TESTopicInfo *GetExtraSayToTopicInfo();
     void SetExtraSayToTopicSoundID(unsigned int aSoundID);
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > GetCurrentPlaceableWater();
+    BSPointerHandle<TESObjectREFR> GetCurrentPlaceableWater();
     bool SetPatrolRefInUse(TESObjectREFR *apUser);
     bool GetPatrolRefCanBeUsedBy(const TESObjectREFR *apUser);
     ExtraFollowerSwimBreadcrumbs *GetOrCreateExtraFollowerSwimBreadcrumbs();
@@ -1034,7 +1035,8 @@ public:
     NiPoint3 GetStartingLocation(TESObjectREFR *apObject);
     NiPoint3 *GetStartingAnglePtr(TESObjectREFR *apObject);
     NiPoint3 *GetStartingLocationPtr(TESObjectREFR *apObject);
-    const NiPoint3 &SetStartingLocation(TESObjectREFR *apObject, const NiPoint3 &arNewLocation, const NiPoint3 &arNewAngle, BGSLocation *apLocation);
+    const NiPoint3 &SetStartingLocation(TESObjectREFR *apObject, const NiPoint3 &arNewLocation, const NiPoint3 &arNewAngle,
+                                        BGSLocation *apLocation);
     void SetStartingWorldOrCell(TESForm *apWorldOrCell);
     void SetStartingWorldOrCellForRef(TESObjectREFR *apRef);
     TESForm *GetStartingWorldOrCell();
@@ -1087,12 +1089,12 @@ public:
     float GetFavorCost() const;
     void GetUniqueID(unsigned short &ausOutUniqueID, unsigned int &auiOutBaseID) const;
     void SetUniqueID(unsigned short ausUniqueID, unsigned int auiBaseID);
-    void SetHorse(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahRef);
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > GetHorse() const;
-    void SetForcedLandingMarker(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahRef);
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > GetForcedLandingMarker();
-    void SetForcedTarget(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahRef);
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > GetForcedTarget();
+    void SetHorse(BSPointerHandle<TESObjectREFR> ahRef);
+    BSPointerHandle<TESObjectREFR> GetHorse() const;
+    void SetForcedLandingMarker(BSPointerHandle<TESObjectREFR> ahRef);
+    BSPointerHandle<TESObjectREFR> GetForcedLandingMarker();
+    void SetForcedTarget(BSPointerHandle<TESObjectREFR> ahRef);
+    BSPointerHandle<TESObjectREFR> GetForcedTarget();
     void AddAttachedArrow3D(NiPointer<NiAVObject> &arsp3D, BGSProjectile *apSource);
     void RemoveAttachedArrow3D();
     void SetAlphaCutoff(unsigned char aucCutoff, unsigned char aucOriginalCutoff);
@@ -1101,7 +1103,7 @@ public:
     void SetExtraFlag(EXTRA_FLAGS_ENUM aeFlag, bool abValue);
     bool GetExtraFlag(EXTRA_FLAGS_ENUM aeFlag) const;
     ExtraAliasInstanceArray *GetExtraAliasInstanceArray() const;
-    void AddAliasToExtraInstanceArray(TESQuest *apQuest, const BGSRefAlias *apAlias, const BSTArray<TESPackage *, BSTArrayHeapAllocator> *apPackageArrayA);
+    void AddAliasToExtraInstanceArray(TESQuest *apQuest, const BGSRefAlias *apAlias, const BSTArray<TESPackage *> *apPackageArrayA);
     void RemoveAliasFromExtraInstanceArray(const BGSRefAlias *apAlias);
     void RemoveExtraAliasInstanceArray();
     void PrinttoDebugTextAliasInstancePackageLists(IDebugText *apDebugText);
@@ -1127,20 +1129,20 @@ public:
     void RemoveWaterEnvMap();
     bool GetGIDBuffer(unsigned char *&arpOutBuffer, unsigned int &arOutBufferSize);
     void FreeGIDBuffer();
-    BSTArray<CellGrassData *, BSTArrayHeapAllocator> *GetGrassHandleArray(bool abMustExist);
+    BSTArray<CellGrassData *> *GetGrassHandleArray(bool abMustExist);
     void ClearGrassHandleArray();
     void SetAddGrassTask(AddCellGrassTask *apTask);
     void GetAddGrassTask(NiPointer<AddCellGrassTask> &arTask);
     void RemoveAddGrassTask();
-    void SetInteraction(const BSTSmartPointer<RefrInteraction, BSTSmartPointerIntrusiveRefCount> &arspInteraction);
-    void GetInteraction(BSTSmartPointer<RefrInteraction, BSTSmartPointerIntrusiveRefCount> &arspOut) const;
+    void SetInteraction(const BSTSmartPointer<RefrInteraction> &arspInteraction);
+    void GetInteraction(BSTSmartPointer<RefrInteraction> &arspOut) const;
     void RevertInteraction(Actor *apActor);
-    void AddInteraction(const BSTSmartPointer<RefrInteraction, BSTSmartPointerIntrusiveRefCount> &arspInteraction);
-    void RemoveInteractionByRider(const BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > &arRiderHandle);
+    void AddInteraction(const BSTSmartPointer<RefrInteraction> &arspInteraction);
+    void RemoveInteractionByRider(const BSPointerHandle<Actor> &arRiderHandle);
     void CreatePowerArmorExtraData();
     void DestroyPowerArmorExtraData();
-    bool SetPowerArmorHandle(const BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > &arPowerArmorFurnitureHandle);
-    bool GetPowerArmorHandle(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > &arPowerArmorFurnitureHandle) const;
+    bool SetPowerArmorHandle(const BSPointerHandle<TESObjectREFR> &arPowerArmorFurnitureHandle);
+    bool GetPowerArmorHandle(BSPointerHandle<TESObjectREFR> &arPowerArmorFurnitureHandle) const;
     void SetPowerArmorCollisionGroup(const unsigned int auiPowerArmorCollisionGroup);
     bool GetPowerArmorCollisionGroup(unsigned int &arArmorCollisionGroup) const;
     void SetPowerArmorRace(TESRace *pRace);
@@ -1161,25 +1163,29 @@ public:
     void SetWaterCurrentZoneAngularVelocity(const NiPoint3 &arVelocity);
     void GetWaterCurrentZoneLinearVelocity(NiPoint3 &arVelocity) const;
     void GetWaterCurrentZoneAngularVelocity(NiPoint3 &arVelocity) const;
-    void AddGroupConstraint(int aiConstraintType, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahEntityB, const BSFixedString &arAttachNodeNameA, const BSFixedString &arAttachNodeNameB, const NiPoint3 &arConstraintOffsetA, const NiPoint3 &arConstraintOffsetB, unsigned int auiOriginalCollisionGroupB, float afDynamicMassScaleB);
+    void AddGroupConstraint(int aiConstraintType, BSPointerHandle<TESObjectREFR> ahEntityB, const BSFixedString &arAttachNodeNameA,
+                            const BSFixedString &arAttachNodeNameB, const NiPoint3 &arConstraintOffsetA,
+                            const NiPoint3 &arConstraintOffsetB, unsigned int auiOriginalCollisionGroupB, float afDynamicMassScaleB);
     bool GetBendableSplineInfo(float *apfThickness, float *apfSlack, NiPoint3 *apHalfExtents, bool *apDetachedEnd) const;
     void SetBendableSplineInfo(const float *apThickness, const float *apSlack, const NiPoint3 *apHalfExtents, const bool *apDetachedEnd);
     void CopyBendableSplineInfo(const TESObjectREFR &arSource);
     void SetMaterialSwap(BGSMaterialSwap *apSwap);
     BGSMaterialSwap *GetMaterialSwap() const;
-    void SetInputEnableLayer(const BSTSmartPointer<BSInputEnableLayer, BSTSmartPointerIntrusiveRefCount> &apLayer);
-    void GetInputEnableLayer(BSTSmartPointer<BSInputEnableLayer, BSTSmartPointerIntrusiveRefCount> &arpLayer) const;
-    void SetDirectAtTarget(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahTarget);
-    void GetDirectAtTarget(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > &arhTarget) const;
+    void SetInputEnableLayer(const BSTSmartPointer<BSInputEnableLayer> &apLayer);
+    void GetInputEnableLayer(BSTSmartPointer<BSInputEnableLayer> &arpLayer) const;
+    void SetDirectAtTarget(BSPointerHandle<TESObjectREFR> ahTarget);
+    void GetDirectAtTarget(BSPointerHandle<TESObjectREFR> &arhTarget) const;
     float GetProjectedDecalWidthScale() const;
     float GetProjectedDecalHeightScale() const;
     void SetProjectedDecalWidthScale(float afScale);
     void SetProjectedDecalHeightScale(float afScale);
-    void SetSavedDynamicIdles(const BSFixedString &arProjectNameC, const BSTObjectArena<BSFixedString, BSTObjectArenaScrapAlloc, 32> &arSavedIdleFilenameAC);
-    bool GetSavedDynamicIdles(BSFixedString &arProjectName, BSTObjectArena<BSFixedString, BSTObjectArenaScrapAlloc, 32> &arSavedIdleFilenameA) const;
-    void SetSavedUnrecoverableSubgraphs(const BSTObjectArena<SubGraphData, BSTObjectArenaScrapAlloc, 32> &arSavedActiveButReleasedSubgraphAC, const BSTObjectArena<SubGraphData, BSTObjectArenaScrapAlloc, 32> &arLoadedButToBeReplacedBehaviorRootAC);
-    bool GetSavedUnrecoverableSubgraphs(BSTObjectArena<SubGraphData, BSTObjectArenaScrapAlloc, 32> &arSavedActiveButReleasedSubgraphA, BSTObjectArena<SubGraphData, BSTObjectArenaScrapAlloc, 32> &arLoadedButToBeReplacedBehaviorRootA) const;
-    void SetSavedActiveButReleasedSubgraphHandles(const BSTObjectArena<SubgraphHandle, BSTObjectArenaScrapAlloc, 32> &arSavedActiveButReleasedSubgraphHandleAC);
+    void SetSavedDynamicIdles(const BSFixedString &arProjectNameC, const BSTObjectArena<BSFixedString> &arSavedIdleFilenameAC);
+    bool GetSavedDynamicIdles(BSFixedString &arProjectName, BSTObjectArena<BSFixedString> &arSavedIdleFilenameA) const;
+    void SetSavedUnrecoverableSubgraphs(const BSTObjectArena<SubGraphData> &arSavedActiveButReleasedSubgraphAC,
+                                        const BSTObjectArena<SubGraphData> &arLoadedButToBeReplacedBehaviorRootAC);
+    bool GetSavedUnrecoverableSubgraphs(BSTObjectArena<SubGraphData> &arSavedActiveButReleasedSubgraphA,
+                                        BSTObjectArena<SubGraphData> &arLoadedButToBeReplacedBehaviorRootA) const;
+    void SetSavedActiveButReleasedSubgraphHandles(const BSTObjectArena<SubgraphHandle> &arSavedActiveButReleasedSubgraphHandleAC);
     bool GetSavedActiveButReleasedSubgraphHandles(BSTSmallArray<SubgraphHandle, 2> &arSavedActiveButReleasedSubgraphHandleA) const;
     void ClearUnrecoverableSubgraphs();
     bool QAttractionKeywordIgnored(const BGSKeyword *apKeyword) const;
@@ -1205,8 +1211,8 @@ public:
     }
     void SetOverrideVoiceType(BGSVoiceType *apVoiceType);
     BGSVoiceType *GetOverrideVoiceType() const;
-    BSTHashMap<BSFixedString, NiPoint3, BSTDefaultScatterTable> *GetBoneScaleMap() const;
-    void SetBoneScaleMap(BSTHashMap<BSFixedString, NiPoint3, BSTDefaultScatterTable> *apMap);
+    BSTHashMap<BSFixedString, NiPoint3> *GetBoneScaleMap() const;
+    void SetBoneScaleMap(BSTHashMap<BSFixedString, NiPoint3> *apMap);
     void SaveGame(BGSSaveFormBuffer *apSaveGameBuffer) const;
     void LoadGame(BGSLoadFormBuffer *apLoadGameBuffer);
     void InitLoadGame(BGSLoadFormBuffer *apLoadGameBuffer);
@@ -1215,7 +1221,7 @@ public:
     void RevertUnsavedExtra(BGSLoadFormBuffer *apLoadGameBuffer);
     void VerifyExtraData() const;
     BSReadWriteLock &QReadWriteLock() const { return ExtraRWLock; }
-    void SetFXPickNodes(BSTObjectArena<NiAVObject *, BSTObjectArenaScrapAlloc, 32> *apNodes);
+    void SetFXPickNodes(BSTObjectArena<NiAVObject *> *apNodes);
 protected:
     void ClearLinkedRefs();
     void AddLinkedRefChildren(TESObjectREFR *apOwner);

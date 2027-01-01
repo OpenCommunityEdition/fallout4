@@ -24,7 +24,8 @@ public:
     char *InfixToPostfix(char *apInfix, unsigned int &auiSize);
     unsigned int GetNextToken(char **appInput, char *apToken, EXPRESSION_OPERATORS &aeOperator, bool abEndian, char **apScriptData);
     EXPRESSION_OPERATORS GetOperator(char *apOperator);
-    float Eval(const char *sptr, TESObjectREFR *apFunctionOwner, TESObjectREFR *apContainer, Script *script, ScriptLocals *scriptLocals, int postfixSize, bool abEndian);
+    float Eval(const char *sptr, TESObjectREFR *apFunctionOwner, TESObjectREFR *apContainer, Script *script, ScriptLocals *scriptLocals,
+               int postfixSize, bool abEndian);
     EXPRESSION_ERROR ExpressionError() { return m_ExpressionError; }
 private:
     EXPRESSION_ERROR m_ExpressionError;

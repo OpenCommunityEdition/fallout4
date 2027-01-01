@@ -15,6 +15,17 @@ public:
     virtual const char * GetFormEditorID() const;
     const BGSRegisteredStoryEvent *QEvent() const { return pEvent; }
     void SetEvent(const BGSRegisteredStoryEvent *apEvent) { pEvent = apEvent; }
+#ifdef BETAVERSION
+    TESQuest *QDebugQuest() const { return pDebugQuest; }
+    void SetDebugQuest(TESQuest *apQuest, unsigned int auiCount) {
+        pDebugQuest = apQuest;
+        uiDebugCount = auiCount;
+    }
+    void DecDebugQuest() {
+        if (--uiDebugCount == 0)
+            pDebugQuest = 0;
+    }
+#endif
 protected:
 #ifdef BETAVERSION
     TESQuest * pDebugQuest;  // 0x68

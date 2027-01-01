@@ -40,7 +40,10 @@ enum SCENE_INFO_DATA {
 };
 
 struct SCENE_INFO_DATA_STRUCT {
-    SCENE_INFO_DATA_STRUCT();
+    SCENE_INFO_DATA_STRUCT() {
+        for (unsigned int i = 0; i < 17; ++i)
+            pData[i] = 0;
+    }
     unsigned int pData[17];  // 0x0
 };
 

@@ -1,4 +1,5 @@
 #pragma once
+#include "bsmain/bspointerhandle.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 
 class BSMultiBound;
@@ -9,7 +10,6 @@ class NiNode;
 class TESFile;
 class TESObjectREFR;
 template <class T, class U> class BSPointerHandle;
-template <int T, int U> class BSUntypedPointerHandle;
 
 class MultiBoundMarkerData {
 public:
@@ -27,9 +27,9 @@ public:
     static const NiPoint3 &GetDefaultHalfExtents() { return DefHalfExtents; }
     static const NiColorA &GetDrawColor();
     static NiNode *DrawMultiBound(MultiBoundMarkerData *apBound);
-    static BSMultiBound *CreateMultiBoundForRef(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahRef);
-    static BSMultiBoundRoom *CreateRoomForRef(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahRef);
-    static bool MultiBoundIntersectsCell(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahRef, int aiCellX, int aiCellY);
+    static BSMultiBound *CreateMultiBoundForRef(BSPointerHandle<TESObjectREFR> ahRef);
+    static BSMultiBoundRoom *CreateRoomForRef(BSPointerHandle<TESObjectREFR> ahRef);
+    static bool MultiBoundIntersectsCell(BSPointerHandle<TESObjectREFR> ahRef, int aiCellX, int aiCellY);
 protected:
     static NiPoint3 DefHalfExtents;
     static NiColorA DrawColor;

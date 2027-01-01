@@ -10,7 +10,6 @@ struct ConditionCheckParams;
 struct SCRIPT_LINE;
 struct SCRIPT_PARAMETER;
 struct SCRIPT_REFERENCED_OBJECT;
-template <class T, int U> class DynamicMemoryManagementPol;
 
 enum PREFERRED_POSITION {
     PP_FIRST,
@@ -1607,7 +1606,8 @@ struct SCRIPT_FUNCTION {
     bool bReferenceFunction;
     unsigned short sParamCount;
     SCRIPT_PARAMETER *pParameters;
-    bool (*pExecuteFunction)(const SCRIPT_PARAMETER *, const char *, TESObjectREFR *, TESObjectREFR *, Script *, ScriptLocals *, float &, unsigned int &);
+    bool (*pExecuteFunction)(const SCRIPT_PARAMETER *, const char *, TESObjectREFR *, TESObjectREFR *, Script *, ScriptLocals *, float &,
+                             unsigned int &);
     bool (*pCompileFunction)(const unsigned short, const SCRIPT_PARAMETER *, SCRIPT_LINE *, ScriptCompileData *);
     bool (*pConditionFunction)(ConditionCheckParams &, void *, void *, float &);
     bool bEditorFilter;
@@ -1621,7 +1621,7 @@ struct SCRIPT_REFERENCED_OBJECT {
         uiVariableID = apCopy->uiVariableID;
     }
     SCRIPT_REFERENCED_OBJECT() : pForm(0), uiVariableID(0) {}
-    BSStringT<char, -1, DynamicMemoryManagementPol> cEditorID;
+    BSString cEditorID;
     TESForm *pForm;
     unsigned int uiVariableID;
 };

@@ -1,9 +1,11 @@
 #pragma once
+#include <float.h>
 #include <math.h>
 
 const float NI_PI = 3.1415926535897932f;
 const float NI_TWO_PI = 2.0f * NI_PI;
 const float NI_HALF_PI = 0.5f * NI_PI;
+const float NI_INFINITY = FLT_MAX;
 
 const unsigned int NI_TRIG_TABLE_SIZE = 512;
 extern float s_fSinTableA[NI_TRIG_TABLE_SIZE];

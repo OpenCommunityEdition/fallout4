@@ -7,7 +7,7 @@
 
 struct hkContainerHeapAllocator;
 namespace hkcdBspImpl { struct MatPoly; struct StackEntry; }
-namespace hkcdPlanarGeometryPrimitives { class PlaneIdDiscriminant; }
+namespace hkcdPlanarGeometryPrimitives { struct PlaneIdDiscriminant; }
 
 namespace hkcdBspImpl {
 

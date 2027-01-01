@@ -10,7 +10,6 @@
 class BGSColorForm;
 class BGSLoadFormBuffer;
 class BGSSaveFormBuffer;
-class BSTArrayHeapAllocator;
 class TESFile;
 class TESForm;
 namespace BGSCharacterTint { class Entries; class Entry; class MaskEntry; class PaletteEntry; class TextureSetEntry; }
@@ -31,18 +30,21 @@ public:
     void RemoveAt(unsigned int auiIndex) { EntriesA.Remove(auiIndex); }
     void CopyFrom(const BGSCharacterTint::Entries &arEntries);
     BGSCharacterTint::Entry *GetEntryByID(unsigned short ausID) const;
-    BGSCharacterTint::Entry *GetFirstEntryForSlot(const BGSCharacterTint::Template::Groups *apTemplate, BGSCharacterTint::EntrySlot aeSlot) const;
+    BGSCharacterTint::Entry *GetFirstEntryForSlot(const BGSCharacterTint::Template::Groups *apTemplate,
+                                                  BGSCharacterTint::EntrySlot aeSlot) const;
     void MakeContiguous(const BGSCharacterTint::Template::Groups *apGroups);
     void MakeMinimal(const BGSCharacterTint::Template::Groups *apTemplate);
     void SetEntryData(const BGSCharacterTint::Template::Groups &arTemplate, unsigned short ausID, float afValue, unsigned int auiColor);
     void Sort(const BGSCharacterTint::Template::Groups *apTemplate);
-    void LoadGame(const BGSCharacterTint::Template::Groups *apTemplate, BGSLoadFormBuffer *apLoadGameBuffer, unsigned int aNumEntriesToLoad);
+    void LoadGame(const BGSCharacterTint::Template::Groups *apTemplate, BGSLoadFormBuffer *apLoadGameBuffer,
+                  unsigned int aNumEntriesToLoad);
     void SaveGame(const BGSCharacterTint::Template::Groups &arTemplate, BGSSaveFormBuffer *apSaveGameBuffer) const;
     void SaveToBuffer(const BGSCharacterTint::Template::Groups &arTemplate, BSStreamer::ScrapStreamer &arStreamer) const;
-    void LoadFromBuffer(const BGSCharacterTint::Template::Groups *apTemplate, const BSStreamer::ScrapStreamer &arStreamer, unsigned int aNumEntries);
-    const BSTArray<BGSCharacterTint::Entry *, BSTArrayHeapAllocator> &QEntries() const { return EntriesA; }
+    void LoadFromBuffer(const BGSCharacterTint::Template::Groups *apTemplate, const BSStreamer::ScrapStreamer &arStreamer,
+                        unsigned int aNumEntries);
+    const BSTArray<BGSCharacterTint::Entry *> &QEntries() const { return EntriesA; }
 protected:
-    BSTArray<BGSCharacterTint::Entry *, BSTArrayHeapAllocator> EntriesA;
+    BSTArray<BGSCharacterTint::Entry *> EntriesA;
 };
 
 class Entry {
@@ -124,7 +126,9 @@ public:
     ~Groups();
     BGSCharacterTint::Template::Group *AddGroup(const char *apName);
     BGSCharacterTint::Template::Entry *GetEntryByID(unsigned short ausID) const;
-    const BGSCharacterTint::Template::Group *GetGroup(unsigned int auiIndex) const { return auiIndex < GroupsA.QSize() ? GroupsA[auiIndex] : 0; }
+    const BGSCharacterTint::Template::Group *GetGroup(unsigned int auiIndex) const {
+        return auiIndex < GroupsA.QSize() ? GroupsA[auiIndex] : 0;
+    }
     BGSCharacterTint::Template::Group *GetGroup(const char *auiIndex) const;
     BGSCharacterTint::Template::Entry *GetFirstEntryForSlot(BGSCharacterTint::EntrySlot aeSlot) const;
     template <class Functor>
@@ -136,7 +140,7 @@ public:
     void Clear();
     unsigned int QSize() const { return GroupsA.QSize(); }
 private:
-    BSTArray<BGSCharacterTint::Template::Group *, BSTArrayHeapAllocator> GroupsA;
+    BSTArray<BGSCharacterTint::Template::Group *> GroupsA;
 };
 
 class Entry {
@@ -231,7 +235,7 @@ public:
     void SetBlendOp(unsigned int, BGSCharacterTint::BlendOp);
     void SetValue(unsigned int, float);
     void RemoveNullColorValues();
-    const BSTArray<BGSCharacterTint::Template::Palette::ColorValue, BSTArrayHeapAllocator> &QColorValues() const { return ColorValuesA; }
+    const BSTArray<BGSCharacterTint::Template::Palette::ColorValue> &QColorValues() const { return ColorValuesA; }
     virtual void InitItem(TESForm *apOwnerForm);
     virtual void CopyData(const BGSCharacterTint::Template::Entry &arCopy);
     virtual void LoadImpl(TESFile *apFile);
@@ -239,7 +243,7 @@ private:
     BGSCharacterTint::Template::Palette &operator=(const BGSCharacterTint::Template::Palette &);
     BSFixedString cMaskTextureName;
     unsigned int uiDefaultIndex;
-    BSTArray<BGSCharacterTint::Template::Palette::ColorValue, BSTArrayHeapAllocator> ColorValuesA;
+    BSTArray<BGSCharacterTint::Template::Palette::ColorValue> ColorValuesA;
 };
 
 class TextureSet : public BGSCharacterTint::Template::Entry {
@@ -278,17 +282,18 @@ public:
     void SetChargenIndex(unsigned int);
     unsigned int QChargenIndex() const { return ChargenIndex; }
     const BGSLocalizedString &QNameAsLocalizedString() const;
-    const BSTArray<BGSCharacterTint::Template::Entry *, BSTArrayHeapAllocator> &QEntriesA() const { return EntriesA; }
+    const BSTArray<BGSCharacterTint::Template::Entry *> &QEntriesA() const { return EntriesA; }
     const unsigned int QEntryCount() const { return EntriesA.QSize(); }
     template <class Functor>
     BSContainer::ForEachResult ForEachEntry(const Functor &arFunctor) { return EntriesA.ForEach(arFunctor); }
-    BGSCharacterTint::Template::Entry *AddEntry(BGSCharacterTint::EntrySlot aeSlot, unsigned short ausID, TESForm *apOwner, const char *apName);
+    BGSCharacterTint::Template::Entry *AddEntry(BGSCharacterTint::EntrySlot aeSlot, unsigned short ausID, TESForm *apOwner,
+                                                const char *apName);
     void Load(TESFile *apFile, TESForm *apOwner);
 private:
     BGSLocalizedString Name;
     unsigned int ID;
     unsigned int ChargenIndex;
-    BSTArray<BGSCharacterTint::Template::Entry *, BSTArrayHeapAllocator> EntriesA;
+    BSTArray<BGSCharacterTint::Template::Entry *> EntriesA;
 };
 
 }  // namespace Template

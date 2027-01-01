@@ -317,8 +317,10 @@ inline NiPoint3 NiPoint3::Cross(const NiPoint3 &pt) const {
 
 inline NiPoint3 NiPoint3::UnitCross(const NiPoint3 &pt) const {
     NiPoint3 cross(y * pt.z - z * pt.y, z * pt.x - x * pt.z, x * pt.y - y * pt.x);
-    cross.Unitize();
-    return cross;
+    float fLength = cross.Length();
+    if (fLength > 1e-06f)
+        return cross / fLength;
+    return NiPoint3(0.0f, 0.0f, 0.0f);
 }
 
 inline void NiPoint3::UnitizeVector(NiPoint3 &v) {

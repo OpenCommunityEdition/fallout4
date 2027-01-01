@@ -54,7 +54,7 @@ public:
         S3DParams.DisplayAspectRatio = arStereoParams.DisplayAspectRatio;
         S3DParams.EyeSeparationCm = arStereoParams.EyeSeparationCm;
     }
-    virtual const Scaleform::Render::StereoParams & GetParams();
+    virtual const StereoParams &GetParams() { return S3DParams; }
     virtual void GetStereoProj(const Scaleform::Render::Matrix4x4<float> &, float, Scaleform::Render::Matrix4x4<float> *, Scaleform::Render::Matrix4x4<float> *, float) const;
 protected:
     Scaleform::Render::StereoParams S3DParams;  // 0x10
@@ -133,7 +133,7 @@ struct HALInitParams {
 
 class BeginDisplayData : public Scaleform::ListNode<Scaleform::Render::BeginDisplayData> {
 public:
-    BeginDisplayData(const Scaleform::Render::Color &, const Scaleform::Render::Viewport &);
+    BeginDisplayData(const Color &backgroundColor, const Viewport &vp) : BackgroundColor(backgroundColor), VP(vp) { }
     BeginDisplayData();
     Scaleform::Render::Color BackgroundColor;  // 0x10
     Scaleform::Render::Viewport VP;  // 0x14
@@ -187,8 +187,8 @@ public:
         StencilOp_Count,
     };
     struct Stats {
-        Stats();
-        void Clear();
+        Stats() : Primitives(0), Meshes(0), Triangles(0), Masks(0), RTChanges(0), Filters(0) { }
+        void Clear() { Primitives = Meshes = Triangles = Masks = RTChanges = Filters = 0; }
         unsigned int Primitives;  // 0x0
         unsigned int Meshes;  // 0x4
         unsigned int Triangles;  // 0x8
@@ -205,7 +205,7 @@ public:
         Scaleform::Render::HAL::BlendFactor DestAlpha;  // 0x14
     };
     struct HALBlendState {
-        HALBlendState();
+        HALBlendState() : Mode(Blend_None), SourceAc(false), ForceAc(false), BlendEnable(false) { }
         Scaleform::Render::BlendMode Mode;  // 0x0
         bool SourceAc;  // 0x4
         bool ForceAc;  // 0x5
@@ -294,7 +294,7 @@ protected:
     virtual void initMatrices();
     virtual bool shutdownHAL();
 public:
-    virtual bool IsInitialized() const;
+    virtual bool IsInitialized() const { return (HALState & HS_ModeSet) != 0; }
     virtual bool BeginFrame();
     virtual void EndFrame();
     virtual void FinishFrame();
@@ -303,13 +303,13 @@ public:
     virtual bool EndScene();
     virtual void beginDisplay(Scaleform::Render::BeginDisplayData *);
     virtual void endDisplay();
-    virtual void SetUserMatrix(const Scaleform::Render::Matrix2x4<float> &);
-    virtual void SetUserMatrix(const Scaleform::Render::Matrix2x4<float> &, const Scaleform::Render::Matrix2x4<float> &);
+    virtual void SetUserMatrix(const Matrix2x4<float> &user) { Matrices->SetUserMatrix(user); }
+    virtual void SetUserMatrix(const Matrix2x4<float> &user, const Matrix2x4<float> &user3D) { Matrices->SetUserMatrix(user, user3D); }
     virtual void CalcHWViewMatrix(unsigned int, Scaleform::Render::Matrix2x4<float> *, const Scaleform::Render::Rect<int> &, int, int);
-    virtual Scaleform::Render::Matrix2x4<float> GetOrientationMatrix() const;
+    virtual Matrix2x4<float> GetOrientationMatrix() const { return Matrices->Orient2D; }
     virtual void updateViewport() = 0;
     virtual void clearSolidRectangle(const Scaleform::Render::Rect<int> &, Scaleform::Render::Color, bool) = 0;
-    virtual Scaleform::Render::RenderBufferManager * GetRenderBufferManager() const;
+    virtual RenderBufferManager *GetRenderBufferManager() const { return pRenderBufferManager; }
     virtual Scaleform::Render::RenderTarget * GetDefaultRenderTarget();
     virtual Scaleform::Render::RenderTarget * CreateRenderTarget(Scaleform::Render::Texture *, bool) = 0;
     virtual Scaleform::Render::RenderTarget * CreateTempRenderTarget(const Scaleform::Render::Size<unsigned long> &, bool) = 0;
@@ -319,9 +319,9 @@ public:
     virtual bool createDefaultRenderBuffer() = 0;
     virtual void destroyRenderBuffers();
     virtual Scaleform::Render::PrimitiveFill * CreatePrimitiveFill(const Scaleform::Render::PrimitiveFillData &);
-    virtual bool IsPrepassRequired() const;
-    virtual void SetDisplayPass(Scaleform::Render::DisplayPass);
-    virtual Scaleform::Render::DisplayPass GetDisplayPass() const;
+    virtual bool IsPrepassRequired() const { return false; }
+    virtual void SetDisplayPass(DisplayPass pass) { CurrentPass = pass; }
+    virtual DisplayPass GetDisplayPass() const { return CurrentPass; }
     virtual void DrawBundleEntries(Scaleform::Render::BundleIterator, Scaleform::Render::Renderer2DImpl *);
     virtual void Draw(const Scaleform::Render::RenderQueueItem &);
     virtual void DrawProcessedPrimitive(Scaleform::Render::Primitive *, Scaleform::Render::PrimitiveBatch *, Scaleform::Render::PrimitiveBatch *) = 0;
@@ -334,43 +334,54 @@ public:
     virtual void applyBlendModeEnable(bool);
 protected:
     virtual void applyBlendModeImpl(Scaleform::Render::BlendMode, bool, bool) = 0;
-    virtual void applyBlendModeEnableImpl(bool);
-    virtual bool shouldRenderTargetBlend(const Scaleform::Render::BlendPrimitive *) const;
+    virtual void applyBlendModeEnableImpl(bool) { }
+    virtual bool shouldRenderTargetBlend(const BlendPrimitive *) const { return true; }
 public:
-    virtual bool IsRasterModeSupported(Scaleform::Render::HAL::RasterModeType) const;
+    virtual bool IsRasterModeSupported(RasterModeType) const { return true; }
     virtual void PrepareCacheable(Scaleform::Render::CacheablePrimitive *, bool);
     virtual void PushFilters(Scaleform::Render::FilterPrimitive *);
     virtual void PopFilters();
-    virtual void drawUncachedFilter(const Scaleform::Render::HAL::FilterStackEntry &);
-    virtual void drawCachedFilter(Scaleform::Render::FilterPrimitive *);
+    virtual void drawUncachedFilter(const FilterStackEntry &) { }
+    virtual void drawCachedFilter(FilterPrimitive *) { }
     virtual unsigned int DrawableCommandGetFlags(const Scaleform::Render::DICommand *) const;
-    virtual void DrawableCxform(Scaleform::Render::Texture **, const Scaleform::Render::Matrix2x4<float> *, const Scaleform::Render::Cxform *);
-    virtual void DrawableCompare(Scaleform::Render::Texture **, const Scaleform::Render::Matrix2x4<float> *);
-    virtual void DrawableCopyChannel(Scaleform::Render::Texture **, const Scaleform::Render::Matrix2x4<float> *, const Scaleform::Render::Matrix4x4<float> *);
-    virtual void DrawableMerge(Scaleform::Render::Texture **, const Scaleform::Render::Matrix2x4<float> *, const Scaleform::Render::Matrix4x4<float> *);
-    virtual void DrawableCopyPixels(Scaleform::Render::Texture **, const Scaleform::Render::Matrix2x4<float> *, const Scaleform::Render::Matrix2x4<float> &, bool, bool);
-    virtual void DrawablePaletteMap(Scaleform::Render::Texture **, const Scaleform::Render::Matrix2x4<float> *, const Scaleform::Render::Matrix2x4<float> &, unsigned int, const unsigned long *);
-    virtual void DrawableCopyback(Scaleform::Render::Texture *, const Scaleform::Render::Matrix2x4<float> &, const Scaleform::Render::Matrix2x4<float> &, unsigned int);
+    virtual void DrawableCxform(Texture **, const Matrix2x4<float> *, const Cxform *) { }
+    virtual void DrawableCompare(Texture **, const Matrix2x4<float> *) { }
+    virtual void DrawableCopyChannel(Texture **, const Matrix2x4<float> *, const Matrix4x4<float> *) { }
+    virtual void DrawableMerge(Texture **, const Matrix2x4<float> *, const Matrix4x4<float> *) { }
+    virtual void DrawableCopyPixels(Texture **, const Matrix2x4<float> *, const Matrix2x4<float> &, bool, bool) { }
+    virtual void DrawablePaletteMap(Texture **, const Matrix2x4<float> *, const Matrix2x4<float> &, unsigned, const UInt32 *) { }
+    virtual void DrawableCopyback(Texture *, const Matrix2x4<float> &, const Matrix2x4<float> &, unsigned) { }
     virtual void GetStats(Scaleform::Render::HAL::Stats *, bool);
     virtual Scaleform::Render::RenderEvent & GetEvent(Scaleform::Render::EventType);
     virtual Scaleform::Render::TextureManager * GetTextureManager() const = 0;
     virtual Scaleform::Render::MeshCache & GetMeshCache() = 0;
-    virtual Scaleform::Render::RQCacheInterface & GetRQCacheInterface();
-    virtual Scaleform::Render::RenderQueueProcessor & GetRQProcessor();
-    virtual Scaleform::Render::RenderSync * GetRenderSync();
+    virtual RQCacheInterface &GetRQCacheInterface() { return QueueProcessor.GetQueueCachesRef(); }
+    virtual RenderQueueProcessor &GetRQProcessor() { return QueueProcessor; }
+    virtual RenderSync *GetRenderSync() { return 0; }
     virtual void MapVertexFormat(Scaleform::Render::PrimitiveFillType, const Scaleform::Render::VertexFormat *, const Scaleform::Render::VertexFormat **, const Scaleform::Render::VertexFormat **, const Scaleform::Render::VertexFormat **, unsigned int) = 0;
     virtual unsigned int GetMaximumBatchCount(Scaleform::Render::Primitive *) = 0;
-    virtual void SetStereoImpl(Scaleform::Render::StereoImplBase *);
-    virtual void SetStereoParams(Scaleform::Render::StereoParams);
-    virtual void SetStereoDisplay(Scaleform::Render::StereoDisplay, bool);
-    virtual float GetViewportScaling() const;
+    virtual void SetStereoImpl(StereoImplBase *pstereoImpl) { Matrices->S3DImpl = pstereoImpl; }
+    virtual void SetStereoParams(StereoParams params) {
+        if (params.DisplayWidthCm == 0) {
+            // the width of a screen of this diagonal, in inches, to centimeters
+            float diag = sqrtf(1.0f / params.DisplayAspectRatio / params.DisplayAspectRatio + 1.0f);
+            params.DisplayWidthCm = params.DisplayDiagInches / diag * 2.54f;
+        }
+        if (Matrices->S3DImpl)
+            Matrices->S3DImpl->SetParams(params);
+    }
+    virtual void SetStereoDisplay(StereoDisplay display, bool) {
+        Matrices->S3DDisplay = display;
+        Matrices->UVPOChanged = true;
+    }
+    virtual float GetViewportScaling() const { return -1.0f; }
     virtual void PushUserData(const Scaleform::Render::UserDataState::Data *);
     virtual void PopUserData();
-    virtual bool shouldRenderFilters(const Scaleform::Render::FilterPrimitive *) const;
+    virtual bool shouldRenderFilters(const FilterPrimitive *) const { return true; }
 protected:
     virtual void drawScreenQuad() = 0;
-    virtual void profilerApplyUniform(Scaleform::Render::ProfilerUniform, unsigned int, float *);
-    virtual void profilerDrawCacheablePrimArea(const Scaleform::Render::CacheablePrimitive *);
+    virtual void profilerApplyUniform(ProfilerUniform, unsigned, float *) { }
+    virtual void profilerDrawCacheablePrimArea(const CacheablePrimitive *) { }
     virtual void applyDepthStencilMode(Scaleform::Render::HAL::DepthStencilMode, unsigned int) = 0;
     virtual bool checkDepthStencilBufferCaps() = 0;
     virtual void drawMaskClearRectangles(const Scaleform::Render::MatrixPoolImpl::HMatrix *, unsigned __int64);
@@ -382,33 +393,49 @@ public:
     HAL(Scaleform::Render::ThreadCommandQueue *);
     void BeginDisplay(Scaleform::Render::Color, const Scaleform::Render::Viewport &);
     void EndDisplay();
-    void Draw(Scaleform::Render::RenderQueueItem::Interface *, void *);
+    void Draw(RenderQueueItem::Interface *pinterface, void *pdata) { Draw(RenderQueueItem(pinterface, pdata)); }
     void applyBlendMode(const Scaleform::Render::HAL::HALBlendState &);
     void applyBlendMode(Scaleform::Render::BlendMode, bool, bool);
 protected:
     Scaleform::Render::BlendMode getLastBlendModeOrDefault() const;
 public:
     void SetRasterMode(Scaleform::Render::HAL::RasterModeType);
-    Scaleform::Render::ProfileViews & GetProfiler();
-    void AddNotify(Scaleform::Render::HALNotify *);
-    void RemoveNotify(Scaleform::Render::HALNotify *);
+    ProfileViews &GetProfiler() { return Profiler; }
+    void AddNotify(HALNotify *pnotify) { NotifyList.PushBack(pnotify); }
+    void RemoveNotify(HALNotify *pnotify) { pnotify->RemoveNode(); }
     void PushView3D(const Scaleform::Render::Matrix3x4<float> &);
     void PushProj3D(const Scaleform::Render::Matrix4x4<float> &);
     void PopView3D();
     void PopProj3D();
-    void SetFullViewRect(const Scaleform::Render::Rect<int> &);
+    void SetFullViewRect(const Rect<int> &rect) {
+        Matrices->ViewRectOriginal = rect;
+        Matrices->UVPOChanged = true;
+    }
     const Scaleform::Render::Matrix3x4<float> & GetView3D() const;
     const Scaleform::Render::Matrix4x4<float> & GetProj3D() const;
-    Scaleform::Render::MatrixState * GetMatrices() const;
-    unsigned int GetHALState() const;
+    MatrixState *GetMatrices() const { return Matrices; }
+    unsigned GetHALState() const { return HALState; }
     unsigned long GetConfigFlags() const;
     void * GetRenderThreadId() const;
-    Scaleform::Render::ThreadCommandQueue * GetThreadCommandQueue() const;
+    ThreadCommandQueue *GetThreadCommandQueue() const { return pRTCommandQueue; }
 protected:
-    void notifyHandlers(Scaleform::Render::HALNotifyType);
+    void notifyHandlers(HALNotifyType type) {
+        HALNotify *pnotify = NotifyList.GetFirst();
+        while (!NotifyList.IsNull(pnotify)) {
+            HALNotify *pnext = NotifyList.GetNext(pnotify);
+            pnotify->OnHALEvent(type);
+            pnotify = pnext;
+        }
+    }
     void checkState_EmitWarnings(unsigned int, const char *);
-    bool checkState(unsigned int, const char *);
-    Scaleform::Render::HAL * getThis();
+    bool checkState(unsigned requiredState, const char *pfunctionName) {
+        if ((HALState & requiredState) != requiredState) {
+            checkState_EmitWarnings(requiredState, pfunctionName);
+            return false;
+        }
+        return true;
+    }
+    HAL *getThis() { return this; }
     void applyRasterMode(Scaleform::Render::HAL::RasterModeType);
 public:
     static Scaleform::Render::HAL::BlendModeDescriptor BlendModeTable[20];

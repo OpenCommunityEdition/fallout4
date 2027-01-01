@@ -16,7 +16,8 @@ class BGSTerminal;
 class TESFile;
 class TESObjectREFR;
 
-class BGSNote : public TESBoundObject, public TESWeightForm, public TESValueForm, public TESModel, public TESFullName, public TESIcon, public BGSPickupPutdownSounds {
+class BGSNote : public TESBoundObject, public TESWeightForm, public TESValueForm, public TESModel, public TESFullName,
+        public TESIcon, public BGSPickupPutdownSounds {
 public:
     BGSNote();
     virtual ~BGSNote();

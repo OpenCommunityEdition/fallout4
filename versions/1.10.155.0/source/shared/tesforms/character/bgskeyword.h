@@ -1,4 +1,5 @@
 #pragma once
+#include "bscore/bstarray.h"
 #include "bscore/bscoremessage.h"
 #include "bssystem/bsbasicstreamer.h"
 #include "bscore/memorymanager.h"
@@ -7,7 +8,6 @@
 
 class BGSAttractionRule;
 class BGSKeyword;
-class BSTArrayHeapAllocator;
 class TESFile;
 class TESForm;
 template <class T, class U> class BSTArray;
@@ -75,7 +75,7 @@ public:
     static const unsigned int InvalidTypedKeywordIndexC = 0xFFFF;
     static const unsigned int uiTypeID = KYWD_ID;
 protected:
-    static BSTArray<BGSKeyword *, BSTArrayHeapAllocator> pTypedKeywordsA[19];
+    static BSTArray<BGSKeyword *> pTypedKeywordsA[19];
 private:
 #ifndef BETAVERSION
     BSFixedString cFormEditorID;
@@ -94,7 +94,9 @@ public:
     BGSTypedKeywordValue() { Clear(); }
     void Clear() { KeywordIndex = BGSKeyword::InvalidTypedKeywordIndexC; }
     BGSKeyword *GetKeyword() const { return BGSKeyword::GetTypedKeywordByIndex(static_cast<BGSKeyword::KeywordType>(T), KeywordIndex); }
-    void SetKeyword(BGSKeyword *apKeyword) { KeywordIndex = BGSKeyword::GetIndexForTypedKeyword(apKeyword, static_cast<BGSKeyword::KeywordType>(T)); }
+    void SetKeyword(BGSKeyword *apKeyword) {
+        KeywordIndex = BGSKeyword::GetIndexForTypedKeyword(apKeyword, static_cast<BGSKeyword::KeywordType>(T));
+    }
     void Load(unsigned int auiID, TESForm *apOwner) {
         BGSKeyword *pkeyword = reinterpret_cast<BGSKeyword *>(static_cast<size_t>(auiID));
         TESForm::InitItemT(pkeyword, auiID, apOwner);

@@ -3,7 +3,6 @@
 #include "shared/tesforms/gameplay/bgsmusictrack.h"
 
 class BSIMusicTrack;
-class BSTArrayHeapAllocator;
 class TESFile;
 class TESForm;
 
@@ -36,7 +35,7 @@ private:
     }
 
     static const unsigned char ucMaxLayerCountC = 3;
-    BSTArray<BSIMusicTrack *, BSTArrayHeapAllocator> pLayersA[3];
+    BSTArray<BSIMusicTrack *> pLayersA[3];
     int pPlayingIndexA[3];
     float fDuration;
     float fFadeOutTime;

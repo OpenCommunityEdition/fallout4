@@ -1,4 +1,5 @@
 #pragma once
+#include "bscore/bsstring.h"
 #include "bscore/bscoretypes.h"
 #include "bscore/bstarray.h"
 #include "bssystem/bsfixedstring.h"
@@ -15,7 +16,6 @@ class BGSObjectInstance;
 class BGSPerk;
 class BGSPerkEntry;
 class BGSSoundDescriptorForm;
-class BSTArrayHeapAllocator;
 class SpellItem;
 class TESCondition;
 class TESFile;
@@ -25,8 +25,6 @@ class TESQuest;
 struct ConditionCheckParams;
 struct PerkEntrySaveData;
 struct PerkRankData;
-template <class T, int U, template <class, int> class V> class BSStringT;
-template <class T, int U> class DynamicMemoryManagementPol;
 namespace BSStreamer { class ScrapStreamer; }
 
 namespace PerkAdded {
@@ -56,7 +54,8 @@ struct PerkEntrySaveData {
 
 class BGSPerkEntry {
 public:
-    virtual bool CheckConditionFilters(unsigned int aiNumFilterForms, BGSObjectInstance **apFilterForms, ConditionCheckParams &arConditionParams) {
+    virtual bool CheckConditionFilters(unsigned int aiNumFilterForms, BGSObjectInstance **apFilterForms,
+                                       ConditionCheckParams &arConditionParams) {
         return false;
     }
     virtual unsigned char GetFunction() { return 0; }
@@ -128,7 +127,8 @@ public:
     BGSEntryPointPerkEntry();
     virtual ~BGSEntryPointPerkEntry();
     virtual PERK_ENTRY_TYPE GetType() const { return PERK_ENTRY_TYPE_ENTRY_POINT; }
-    virtual bool CheckConditionFilters(unsigned int aiNumFilterForms, BGSObjectInstance **apFilterForms, ConditionCheckParams &arConditionParams);
+    virtual bool CheckConditionFilters(unsigned int aiNumFilterForms, BGSObjectInstance **apFilterForms,
+                                       ConditionCheckParams &arConditionParams);
     virtual unsigned char GetFunction() { return Data.cFunction; }
     virtual void *GetFunctionData() { return pFunctionData; }
     virtual void ClearData();
@@ -240,13 +240,13 @@ public:
     void RevertPerk(Actor *apActor, unsigned char acRank);
     void RemovePerk(Actor *apActor);
     void AddPerkEntryPoints(Actor *apActor, unsigned char acRank);
-    void BuildDescriptionString(BSStringT<char, -1, DynamicMemoryManagementPol> &arOutText) const;
+    void BuildDescriptionString(BSString &arOutText) const;
     void GetSPECIALForPerk(ActorValueInfo *&arSPECIALInfo, unsigned int &aSPECIALValue) const;
     static const unsigned int uiTypeID = PERK_ID;
 protected:
     PerkData Data;
     TESCondition PerkConditions;
-    BSTArray<BGSPerkEntry *, BSTArrayHeapAllocator> PerkEntries;
+    BSTArray<BGSPerkEntry *> PerkEntries;
     BGSPerk *pNextPerk;
     BGSSoundDescriptorForm *pSound;
     BSFixedStringCS SWFFile;

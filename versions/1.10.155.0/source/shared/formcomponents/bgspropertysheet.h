@@ -1,10 +1,10 @@
 #pragma once
+#include "bscore/bstarray.h"
 #include "bscore/bsttuple.h"
 #include "shared/formcomponents/baseformcomponent.h"
 
 class ActorValueInfo;
 class BGSPropertySheet;
-class BSTArrayHeapAllocator;
 class TESFile;
 class TESForm;
 template <class T, class U> class BSTArray;
@@ -27,5 +27,5 @@ public:
     virtual void InitComponent(TESForm *apOwner);
     static const unsigned int uiComponentType = 'SRPC';
 private:
-    BSTArray<BSTTuple<TESForm *, BGSTypedFormValuePair::SharedVal>, BSTArrayHeapAllocator> *pProperties;
+    BSTArray<BSTTuple<TESForm *, BGSTypedFormValuePair::SharedVal> > *pProperties;
 };

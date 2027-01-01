@@ -24,8 +24,10 @@ public:
 #endif
 protected:
     virtual bool DoAudibilityTest(float afDistance) const;
-    virtual bool DoResolve(BSISoundDescriptor::Resolution &arResolution, float afDistance, BSISoundDescriptor::ExtraResolutionData *apData) const;
-    virtual bool DoMultiResolve(BSScrapArray<BSISoundDescriptor::Resolution> &arResolutionA, BSISoundDescriptor::ExtraResolutionData *apData) const;
+    virtual bool DoResolve(BSISoundDescriptor::Resolution &arResolution, float afDistance,
+                           BSISoundDescriptor::ExtraResolutionData *apData) const;
+    virtual bool DoMultiResolve(BSScrapArray<BSISoundDescriptor::Resolution> &arResolutionA,
+                                BSISoundDescriptor::ExtraResolutionData *apData) const;
     virtual bool DoGetMultiResolves() const;
 public:
     static const unsigned int uiTypeID = SNDR_ID;

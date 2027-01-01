@@ -6,7 +6,6 @@
 
 class BGSLoadFormBuffer;
 class BGSSaveFormBuffer;
-class BSTArrayHeapAllocator;
 class TESFile;
 
 class BGSListForm : public TESForm {
@@ -83,7 +82,7 @@ public:
 
     static const unsigned int uiTypeID = FLST_ID;
 protected:
-    BSTArray<TESForm *, BSTArrayHeapAllocator> ArrayOfForms;
-    BSTArray<unsigned int, BSTArrayHeapAllocator> *pScriptAddedTempFormA;
+    BSTArray<TESForm *> ArrayOfForms;
+    BSTArray<unsigned int> *pScriptAddedTempFormA;
     unsigned int iScriptAddedFormCount;
 };

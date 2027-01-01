@@ -41,7 +41,9 @@ public:
             return ExtensionIndex() != arHash.ExtensionIndex();
         if (CRC() < arHash.CRC())
             return -1;
-        if (CRC() > arHash.CRC() || Length() != arHash.Length())
+        if (CRC() > arHash.CRC())
+            return 1;
+        if (Length() != arHash.Length())
             return 1;
         return ExtensionIndex() != arHash.ExtensionIndex();
     }

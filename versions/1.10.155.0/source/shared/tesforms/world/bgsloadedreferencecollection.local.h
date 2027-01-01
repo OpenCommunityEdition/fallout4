@@ -1,10 +1,10 @@
 #pragma once
+#include "bsmain/bspointerhandle.h"
 #include "bscore/bscoretypes.h"
 
 class NiPoint3;
 class TESObjectREFR;
 template <class T, class U> class BSPointerHandle;
-template <int T, int U> class BSUntypedPointerHandle;
 
 namespace {
 
@@ -15,7 +15,7 @@ private:
 public:
     RunEnumRefsFunc(const NiPoint3 &, float, const NiPoint3 &, float, bool (*)(TESObjectREFR *, __int64), __int64);
     ~RunEnumRefsFunc();
-    BSContainer::ForEachResult operator()(unsigned int, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >);
+    BSContainer::ForEachResult operator()(unsigned int, BSPointerHandle<TESObjectREFR>);
 private:
     const RunEnumRefsFunc &operator=(const RunEnumRefsFunc &);
     const NiPoint3 &Point1;
@@ -33,7 +33,7 @@ private:
 public:
     RunEnumRefsSimplifiedFunc(const NiPoint3 &, float, bool (*)(TESObjectREFR *, __int64), __int64);
     ~RunEnumRefsSimplifiedFunc();
-    BSContainer::ForEachResult operator()(unsigned int, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >);
+    BSContainer::ForEachResult operator()(unsigned int, BSPointerHandle<TESObjectREFR>);
 private:
     const RunEnumRefsSimplifiedFunc &operator=(const RunEnumRefsSimplifiedFunc &);
     const NiPoint3 &Point;

@@ -21,7 +21,6 @@ class BGSLensFlare;
 class BGSReferenceEffect;
 class BGSShaderParticleGeometryData;
 class BGSSoundDescriptorForm;
-class BSTArrayHeapAllocator;
 class MagicItem;
 class NiPoint2;
 class TESFile;
@@ -192,7 +191,9 @@ public:
         return auiTime < 8 ? pGodRaysA[auiTime] : 0;
     }
     void SetGodRays(unsigned int, BGSGodRays *);
-    float GetWeatherData(TESWeather::WeatherData aeType, float fMax, float fMin) const { return ucWeatherData[aeType] / 255.0f * (fMax - fMin) + fMin; }
+    float GetWeatherData(TESWeather::WeatherData aeType, float fMax, float fMin) const {
+        return ucWeatherData[aeType] / 255.0f * (fMax - fMin) + fMin;
+    }
     unsigned char GetWeatherDataRaw(TESWeather::WeatherData aeType) const { return ucWeatherData[aeType]; }
     void GetCloudLayerSpeed(unsigned int auiLayer, NiPoint2 *apOut, float fMax, float fMin) const {
         unsigned char ucspeedY = 51;
@@ -206,7 +207,9 @@ public:
         apOut->x = ucspeedX / 254.0f * (fMax - fMin) + fMin;
         apOut->y = ucspeedY / 254.0f * (fMax - fMin) + fMin;
     }
-    unsigned int GetColor(TESWeather::ColorType aeColorType, TESWeather::ColorTime aeColorTime) const { return uiColorData[aeColorType][aeColorTime]; }
+    unsigned int GetColor(TESWeather::ColorType aeColorType, TESWeather::ColorTime aeColorTime) const {
+        return uiColorData[aeColorType][aeColorTime];
+    }
     void SetColor(TESWeather::ColorType, TESWeather::ColorTime, unsigned int);
     float GetFogColorScale(TESWeather::ColorType aeColorType, TESWeather::ColorTime aeColorTime) {
         unsigned int uiindex = 0;
@@ -234,7 +237,8 @@ public:
     unsigned int GetCloudColor(unsigned int auiLayer, TESWeather::ColorTime aeColorTime) const;
     void SetCloudColor(unsigned int auiLayer, TESWeather::ColorTime aeColorTime, unsigned int auiColor);
     float GetCloudAlpha(unsigned int auiLayer, TESWeather::ColorTime aeColorTime) const;
-    unsigned int GetDirectionalAmbientLightingColor(TESWeather::ColorTime aeColorTime, BGSDirectionalAmbientLightingColors::ColorIndex aeAxis) const {
+    unsigned int GetDirectionalAmbientLightingColor(TESWeather::ColorTime aeColorTime,
+                                                    BGSDirectionalAmbientLightingColors::ColorIndex aeAxis) const {
         return DirectionalAmbientLightingColors[aeColorTime].QColor(aeAxis);
     }
     void SetDirectionalAmbientLightingColor(TESWeather::ColorTime, BGSDirectionalAmbientLightingColors::ColorIndex, unsigned int);
@@ -280,7 +284,7 @@ protected:
     float FogColorScales[4][8];
     TESWeather::SpellData WeatherSpellData[2];
     TESWeather::WeatherSoundList soundList;
-    BSTArray<TESObjectSTAT *, BSTArrayHeapAllocator> SkyStaticsA;
+    BSTArray<TESObjectSTAT *> SkyStaticsA;
     unsigned int uiNumCloudLayers;
     TESImageSpace *pImageSpace[8];
     BGSGodRays *pGodRaysA[8];
@@ -292,6 +296,6 @@ protected:
     BGSShaderParticleGeometryData *pPrecipitationData;
     BGSReferenceEffect *pReferenceEffect;
 #ifdef BETAVERSION
-    BSStringT<char, -1, DynamicMemoryManagementPol> strName;
+    BSString strName;
 #endif
 };

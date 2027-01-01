@@ -34,7 +34,7 @@ public:
     void Clear();
     void FindOcclusionData();
     bool QInitialized() const { return pOcclusionArray ? true : false; }
-    unsigned char *QOcclusionColumn(int aiX, int aiY) const;
+    unsigned char *QOcclusionColumn(int aiX, int aiY) const { return pOcclusionArray[aiX][aiY]; }
     const BSTPoint3<int, BSTPointDefaultOps<int> > &QDimensions() const;
     bool Debug(const char *apInput);
     void CreateDebugGeometry(BSGeometryConstructor &arConstructor) const;

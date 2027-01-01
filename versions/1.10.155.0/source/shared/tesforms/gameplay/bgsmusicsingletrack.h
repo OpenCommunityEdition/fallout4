@@ -7,7 +7,6 @@
 #include "bssystem/bsfixedstring.h"
 #endif
 
-class BSTArrayHeapAllocator;
 class TESFile;
 
 class BGSMusicSingleTrack : public BGSMusicTrack {
@@ -40,7 +39,7 @@ private:
 #endif
     BSResource::ID TrackID;
     BSResource::ID FinaleID;
-    BSTArray<float, BSTArrayHeapAllocator> CuePointsA;
+    BSTArray<float> CuePointsA;
     unsigned int uiNextCuePoint;
     unsigned int uiLoopsRemaining;
     unsigned int uiLastKnownPlaybackPosition;

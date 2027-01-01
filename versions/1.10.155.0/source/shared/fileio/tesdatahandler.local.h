@@ -16,7 +16,6 @@ class TESForm;
 class TESObjectCELL;
 class TESObjectREFR;
 template <class T> class BSTEventSource;
-template <int T, int U> class BSUntypedPointerHandle;
 namespace BSResource { namespace Archive2 { struct ClearRegistryEvent; }}
 
 namespace {
@@ -53,7 +52,8 @@ protected:
 };
 
 struct ArchiveClearRegistrationListener : public BSTEventSink<BSResource::Archive2::ClearRegistryEvent> {
-    virtual BSEventNotifyControl ProcessEvent(const BSResource::Archive2::ClearRegistryEvent &, BSTEventSource<BSResource::Archive2::ClearRegistryEvent> *);
+    virtual BSEventNotifyControl ProcessEvent(const BSResource::Archive2::ClearRegistryEvent &,
+                                              BSTEventSource<BSResource::Archive2::ClearRegistryEvent> *);
 };
 
 struct ObjectCountHelper : public IFormFactory::IFactoryVisitor {
@@ -105,11 +105,11 @@ public:
     BarterFindFunctor(TESObjectREFR &arRef);
     BSContainer::ForEachResult operator()(const BGSInventoryItem &arItem);
     BSContainer::ForEachResult operator()(const ExtraDataList &arItem);
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > GetOriginalReference(const BGSInventoryItem &arItem);
+    BSPointerHandle<TESObjectREFR> GetOriginalReference(const BGSInventoryItem &arItem);
     bool QFound() const;
 private:
     BarterFindFunctor &operator=(const BarterFindFunctor &);
     TESObjectREFR &rRef;
     bool bFound;
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hOriginalRef;
+    BSPointerHandle<TESObjectREFR> hOriginalRef;
 };

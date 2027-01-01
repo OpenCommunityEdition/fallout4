@@ -15,7 +15,7 @@ public:
     struct TableType : public BSTScatterTable<T, U, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy, BSTScatterTableHeapAllocator, 256> {
         typedef BSTScatterTable<T, U, ::BSTScatterTableDefaultKVStorage, ::BSTScatterTableDefaultHashPolicy, ::BSTScatterTableHeapAllocator, 256>
             BaseType;
-        TableType(unsigned int auiSize) : BaseType(auiSize) {}
+        TableType(unsigned int) {}
         TableType() {}
     };
     typedef BSTHashMap<NiObject *, NiObject *, TableType> CloneMapType;

@@ -51,6 +51,9 @@ public:
     void Build();
 #endif
     void ClearGeometryData();
+#ifdef BETAVERSION
+    BSGeometry *GetGeometry() const { return spGeometry; }
+#endif
     bool Compare(BGSPrimitive * apCopy) const;
     BSFadeNode *GetNode() const { return spNode; }
     NiPoint3 GetRadii() const { return Radii; }

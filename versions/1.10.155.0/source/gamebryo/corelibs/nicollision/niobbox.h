@@ -1,5 +1,6 @@
 #pragma once
 #include "gamebryo/corelibs/nimain/nipoint3.h"
+#include <string.h>
 
 class NiOBBRoot;
 class NiOBBox;

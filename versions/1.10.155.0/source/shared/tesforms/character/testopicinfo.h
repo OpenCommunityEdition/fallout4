@@ -1,4 +1,6 @@
 #pragma once
+#include "bscore/bsstring.h"
+#include "bsmain/bspointerhandle.h"
 #include "shared/tesforms/character/tesresponse.h"
 #include "bscore/bsassert.h"
 #include "shared/ai/tescondition.h"
@@ -28,9 +30,6 @@ struct FORM;
 struct FORM_GROUP;
 struct TOPIC_INFO_DATA;
 template <class T, class U> class BSPointerHandle;
-template <class T, int U, template <class, int> class V> class BSStringT;
-template <class T, int U> class DynamicMemoryManagementPol;
-template <int T, int U> class BSUntypedPointerHandle;
 
 struct TOPIC_INFO_DATA {
     unsigned short usFlags;
@@ -114,58 +113,58 @@ public:
     TESCondition *GetInfoConditions() { return &objConditions; }
     const TESCondition *GetInfoConditionsC() const;
     void SetInfoConditions(TESCondition *);
-    void GetInfoDisplayText(BSStringT<char, -1, DynamicMemoryManagementPol> &aString, bool abFirstOnly);
+    void GetInfoDisplayText(BSString &aString, bool abFirstOnly);
     TESTopic *GetOwnerTopic() const { return pParentTopic; }
     void SetOwnerTopic(TESTopic *apTopic) { pParentTopic = apTopic; }
-    bool IsPlayerAddress() const { return m_Data.usFlags & 0x100; }
+    bool IsPlayerAddress() const { return m_Data.usFlags & TIF_PLAYERADDRESS; }
     void SetPlayerAddress(bool);
-    bool QGroupTracksData() const { return m_Data.usFlags & 0x100; }
+    bool QGroupTracksData() const { return m_Data.usFlags & TIF_GROUPTRACKSDATA; }
     void SetGroupTracksData(bool abVal) {
         if (GetHasSpokenFlag()) {
             if (abVal)
-                m_Data.usFlags |= 0x100;
+                m_Data.usFlags |= TIF_GROUPTRACKSDATA;
             else
-                m_Data.usFlags &= ~0x100;
+                m_Data.usFlags &= ~TIF_GROUPTRACKSDATA;
         }
     }
-    bool IsRandom() const { return (m_Data.usFlags & 0x2) ? true : false; }
+    bool IsRandom() const { return (m_Data.usFlags & TIF_RANDOM) ? true : false; }
     void SetRandom(bool abVal) {
         if (abVal)
-            m_Data.usFlags |= 0x2;
+            m_Data.usFlags |= TIF_RANDOM;
         else
-            m_Data.usFlags &= ~0x2;
+            m_Data.usFlags &= ~TIF_RANDOM;
     }
-    bool IsRandomEnd() const { return (m_Data.usFlags & 0x20) ? true : false; }
+    bool IsRandomEnd() const { return (m_Data.usFlags & TIF_RANDOM_END) ? true : false; }
     void SetRandomEnd(bool abVal) {
         if (abVal)
-            m_Data.usFlags |= 0x20;
+            m_Data.usFlags |= TIF_RANDOM_END;
         else
-            m_Data.usFlags &= ~0x20;
+            m_Data.usFlags &= ~TIF_RANDOM_END;
     }
-    bool IsSayOnce() const { return (m_Data.usFlags & 0x4) ? true : false; }
+    bool IsSayOnce() const { return (m_Data.usFlags & TIF_SAYONCE) ? true : false; }
     void SetSayOnce(bool);
-    bool IsInfoRefusal() const { return (m_Data.usFlags & 0x10) ? true : false; }
+    bool IsInfoRefusal() const { return (m_Data.usFlags & TIF_INFOREFUSAL) ? true : false; }
     void SetInfoRefusal(bool);
-    bool QGroupForceRandom() const { return (m_Data.usFlags & 0x200) ? true : false; }
+    bool QGroupForceRandom() const { return (m_Data.usFlags & TIF_GROUPFORCERANDOM) ? true : false; }
     void SetGroupForceRandom(bool);
-    bool QCanMoveWhileGreeting() const { return (m_Data.usFlags & 0x400) ? true : false; }
+    bool QCanMoveWhileGreeting() const { return (m_Data.usFlags & TIF_CANMOVEWHILEGREETING) ? true : false; }
     void SetCanMoveWhileGreeting(bool);
-    bool QHasLipFile() const { return (m_Data.usFlags & 0x800) ? false : true; }
+    bool QHasLipFile() const { return (m_Data.usFlags & TIF_NOLIPFILE) ? false : true; }
     void SetHasLipFile(bool);
-    bool QDoAllBeforeRepeating() const { return (m_Data.usFlags & 0x800) ? false : true; }
+    bool QDoAllBeforeRepeating() const { return (m_Data.usFlags & TIF_GROUPDONTDOALL) ? false : true; }
     void SetDoAllBeforeRepeating(bool);
     bool CheckChildInfoSaid(const TESTopicInfo &arInfo);
     void SetChildInfoSaid(const TESTopicInfo &arInfo);
     void ClearChildInfoSaidData();
     bool QHasCustomOutputModel() const {
-        return ((m_Data.usFlags & 0x2000) ? true : false) || (pDataInfo && ((pDataInfo->m_Data.usFlags & 0x2000) ? true : false));
+        return ((m_Data.usFlags & TIF_CUSTOMSOUNDOUTPUT) ? true : false) || (pDataInfo && ((pDataInfo->m_Data.usFlags & TIF_CUSTOMSOUNDOUTPUT) ? true : false));
     }
-    bool QOwnsCustomOutputModel() const { return (m_Data.usFlags >> 13) & 1; }
+    bool QOwnsCustomOutputModel() const { return (m_Data.usFlags & TIF_CUSTOMSOUNDOUTPUT) != 0; }
     void SetOwnsCustomOutputModel(bool abVal) {
         if (abVal)
-            m_Data.usFlags |= 0x2000;
+            m_Data.usFlags |= TIF_CUSTOMSOUNDOUTPUT;
         else
-            m_Data.usFlags &= ~0x2000;
+            m_Data.usFlags &= ~TIF_CUSTOMSOUNDOUTPUT;
     }
     float QTimeUntilReset() const { return m_Data.usTimeUntilReset / 65535.0f; }
     bool QHasTimeUntilReset() const { return m_Data.usTimeUntilReset != 0 || pResetGlobal; }
@@ -175,27 +174,27 @@ public:
     }
     TESGlobal *QResetGlobal() const { return pResetGlobal; }
     void SetResetGlobal(TESGlobal *apGlobal) { pResetGlobal = apGlobal; }
-    bool QStartSceneOnEnd() const { return m_Data.usFlags & 1; }
+    bool QStartSceneOnEnd() const { return m_Data.usFlags & TIF_STARTSCENEONEND; }
     void SetStartSceneOnEnd(bool);
-    bool QEndRunningScene() const { return (m_Data.usFlags >> 6) & 1; }
+    bool QEndRunningScene() const { return (m_Data.usFlags & TIF_ENDRUNNINGSCENE) != 0; }
     void SetEndRunningScene(bool);
-    bool QForceGreetforScene() const { return (m_Data.usFlags >> 7) & 1; }
+    bool QForceGreetforScene() const { return (m_Data.usFlags & TIF_ISFORCEGREET) != 0; }
     void SetForceGreetforScene(bool);
-    bool QHasSaidOnceBeforeRepeat() const { return (m_Data.usFlags & 0x8000) ? true : false; }
+    bool QHasSaidOnceBeforeRepeat() const { return (m_Data.usFlags & TIF_ALREADYSAID_DO_ALL_BEFORE_REPEATING) ? true : false; }
     void SetHasSaidOnceBeforeRepeat(bool abVal) {
         if (abVal)
-            m_Data.usFlags |= 0x8000;
+            m_Data.usFlags |= TIF_ALREADYSAID_DO_ALL_BEFORE_REPEATING;
         else
-            m_Data.usFlags &= ~0x8000;
+            m_Data.usFlags &= ~TIF_ALREADYSAID_DO_ALL_BEFORE_REPEATING;
     }
-    bool QHasPlayerHeardAlready() const { return (m_Data.usFlags & 0x4000) ? true : false; }
+    bool QHasPlayerHeardAlready() const { return (m_Data.usFlags & TIF_DIALOGUE_INFO_SAID) ? true : false; }
     void SetHasPlayerHeardAlready(bool abVal);
-    bool QRequirePlayerActivation() const { return (m_Data.usFlags & 0x8) ? true : false; }
+    bool QRequirePlayerActivation() const { return (m_Data.usFlags & TIF_REQUIRE_PLAYER_ACTIVATION) ? true : false; }
     void SetRequirePlayerActivation(bool abVal) {
         if (abVal)
-            m_Data.usFlags |= 0x8;
+            m_Data.usFlags |= TIF_REQUIRE_PLAYER_ACTIVATION;
         else
-            m_Data.usFlags &= ~0x8;
+            m_Data.usFlags &= ~TIF_REQUIRE_PLAYER_ACTIVATION;
     }
     SUBTITLE_PRIORITY QSubtitlePriority() const { return static_cast<SUBTITLE_PRIORITY>(ucSubtitlePriority); }
     void SetSubtitlePriority(SUBTITLE_PRIORITY aePriority) { ucSubtitlePriority = aePriority; }
@@ -233,8 +232,8 @@ public:
     bool CheckCondition(TESObjectREFR *apActionRef, TESObjectREFR *apTargetRef);
     void HyperLinkCompile(const char *);
     void RemoveHyperLinks();
-    BGSScene *RunResult(TOPIC_INFO_RESULT_SCRIPT aeScript, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahRef, bool abSkipSceneStart);
-    BGSScene *StartSceneOnEnd(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahRef);
+    BGSScene *RunResult(TOPIC_INFO_RESULT_SCRIPT aeScript, BSPointerHandle<TESObjectREFR> ahRef, bool abSkipSceneStart);
+    BGSScene *StartSceneOnEnd(BSPointerHandle<TESObjectREFR> ahRef);
     bool SaidOnce() { return bSaidOnce; }
     void SetAllSaidTrackingData();
     void ResetSaidOnceFlags();
@@ -244,7 +243,8 @@ public:
     static void RevertStaticData(BGSLoadGameBuffer *);
     virtual void LoadGame(BGSLoadFormBuffer *apLoadGameBuffer);
     virtual void Revert(BGSLoadFormBuffer *apLoadGameBuffer);
-    static bool GetPlayerAddressDataForName(const BSFixedString &arPlayerName, BSFixedStringCS &arOutDisplayName, BSFixedString &arOutFileName);
+    static bool GetPlayerAddressDataForName(const BSFixedString &arPlayerName, BSFixedStringCS &arOutDisplayName,
+                                            BSFixedString &arOutFileName);
 protected:
     ResponseListWrapper *GetResponseList(ResponseListWrapper *apList);
     void ClearResponseList();

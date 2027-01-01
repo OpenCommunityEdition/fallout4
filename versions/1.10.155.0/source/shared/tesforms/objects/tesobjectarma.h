@@ -1,4 +1,5 @@
 #pragma once
+#include "bssystem/bstsmartpointer.h"
 #include "bscore/bstscattertable.h"
 #include "bscore/bsthashmap.h"
 #include "bscore/bstarray.h"
@@ -13,7 +14,6 @@ class BGSFootstepSet;
 class BGSListForm;
 class BGSTextureSet;
 class BSFixedString;
-class BSTArrayHeapAllocator;
 class BipedAnim;
 class NiPoint3;
 class TESFile;
@@ -24,10 +24,8 @@ class TESObjectREFR;
 class TESRace;
 struct OBJ_ARMA_OLD;
 template <class T, class U, template <class, class> class V> class BSTHashMap;
-template <class T, class U> struct BSTDefaultScatterTable;
 template <class T, template <class> class U> class BSTSmartPointer;
 template <class T> class BGSObjectInstanceT;
-template <class T> struct BSTSmartPointerIntrusiveRefCount;
 
 struct OBJ_ARMA_OLD {
     unsigned char cPriority;
@@ -75,7 +73,7 @@ public:
     virtual bool Load(TESFile *apFile);
     bool UseModel(TESRace *apRace);
     virtual void InitItemImpl();
-    void AddToBiped(const BGSObjectInstanceT<TESObjectARMO> &arArmor, const BSTSmartPointer<BipedAnim, BSTSmartPointerIntrusiveRefCount> &aspBiped, SEX aeSex);
+    void AddToBiped(const BGSObjectInstanceT<TESObjectARMO> &arArmor, const BSTSmartPointer<BipedAnim> &aspBiped, SEX aeSex);
     TESModel *GetBipedTESModel(SEX aSex);
     static TESModel *GetBipedTESModel(TESForm *apObj, TESObjectREFR *apRef);
     TESModel *GetBipedTESModel1stPerson(SEX aSex);
@@ -86,7 +84,7 @@ public:
     bool ImportBoneScaleModifiers(SEX aeSex, bool aClearIfNotFound);
     void SetPriority(SEX, unsigned char);
     unsigned char GetPriority(SEX aeSex) const { return data.cPriorityA[aeSex]; }
-    const BSTHashMap<BSFixedString, NiPoint3, BSTDefaultScatterTable> *QScaleModifiers(SEX aeSex) const { return pScaleModifiers[aeSex]; }
+    const BSTHashMap<BSFixedString, NiPoint3> *QScaleModifiers(SEX aeSex) const { return pScaleModifiers[aeSex]; }
     void SetWeaponAdjust(float);
     float QWeaponAdjust() const;
     void UpdateRangeValues();
@@ -110,8 +108,8 @@ protected:
     BGSModelMaterialSwap bipedModel1stPerson[2];
     BGSTextureSet *pSkinTexturesA[2];
     BGSListForm *pSkinTextureSwapListsA[2];
-    BSTArray<TESRace *, BSTArrayHeapAllocator> AdditionalRaces;
+    BSTArray<TESRace *> AdditionalRaces;
     BGSFootstepSet *pFootstepSet;
     BGSArtObject *pArtObject;
-    BSTHashMap<BSFixedString, NiPoint3, BSTDefaultScatterTable> *pScaleModifiers[2];
+    BSTHashMap<BSFixedString, NiPoint3> *pScaleModifiers[2];
 };

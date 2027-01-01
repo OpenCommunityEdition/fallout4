@@ -100,9 +100,8 @@ const T &BSPointerListBase<T>::GetNext(void *&arpPos) const {
 
 template <class T>
 const T &BSPointerListBase<T>::GetPrev(void *&arpPos) const {
-    BSListItem<T> *pkItem = static_cast<BSListItem<T> *>(arpPos);
-    const T &rElement = pkItem->m_element;
-    arpPos = pkItem->m_pkPrev;
+    const T &rElement = static_cast<BSListItem<T> *>(arpPos)->m_element;
+    arpPos = static_cast<BSListItem<T> *>(arpPos)->m_pkPrev;
     return rElement;
 }
 

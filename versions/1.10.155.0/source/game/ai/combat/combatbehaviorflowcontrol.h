@@ -280,7 +280,7 @@ protected:
     CombatBehaviorWaitForEventBase(CombatBehaviorWaitForEventBase<T, U> &);
 
 public:
-    CombatBehaviorWaitForEventBase(CombatFlagsT<int> aFlags) : Flags(aFlags) {}
+    CombatBehaviorWaitForEventBase(CombatFlagsT<int> aFlags = SUCCESS | FAILURE) : Flags(aFlags) {}
     void Enter();
     void Update();
     void ProcessEvent(const U &arEvent);

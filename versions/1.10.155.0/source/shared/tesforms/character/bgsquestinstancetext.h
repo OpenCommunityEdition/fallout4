@@ -1,17 +1,15 @@
 #pragma once
+#include "bscore/bsstring.h"
 #include "bscore/bstarray.h"
 
 class BGSBaseAlias;
 class BGSLoadFormBuffer;
 class BGSQuestInstanceText;
 class BGSSaveFormBuffer;
-class BSTArrayHeapAllocator;
 class TESForm;
 class TESGlobal;
 class TESObjectREFR;
 class TESQuest;
-template <class T, int U, template <class, int> class V> class BSStringT;
-template <class T, int U> class DynamicMemoryManagementPol;
 
 class BGSQuestInstanceText {
 public:
@@ -41,12 +39,12 @@ public:
     bool UpdateValueForGlobal(const TESGlobal *apGlobal);
     void UpdateValueForAlias(const BGSBaseAlias *apAlias, const TESQuest *apQuest);
     void SetJournalText(unsigned short ausStage, unsigned char aucStageItem);
-    void GetJournalText(const TESQuest *apQuest, BSStringT<char, -1, DynamicMemoryManagementPol> &arOutText) const;
-    static void ParseString(BSStringT<char, -1, DynamicMemoryManagementPol> &aInOutText, const TESQuest *apQuest, unsigned int auiInstanceID);
+    void GetJournalText(const TESQuest *apQuest, BSString &arOutText) const;
+    static void ParseString(BSString &aInOutText, const TESQuest *apQuest, unsigned int auiInstanceID);
 private:
     unsigned int uiID;
-    BSTArray<BGSQuestInstanceText::StringData, BSTArrayHeapAllocator> StringDataA;
-    BSTArray<BGSQuestInstanceText::GlobalValueData, BSTArrayHeapAllocator> ValueDataA;
+    BSTArray<BGSQuestInstanceText::StringData> StringDataA;
+    BSTArray<BGSQuestInstanceText::GlobalValueData> ValueDataA;
     unsigned short usJournalStage;
     unsigned char ucJournalStageItem;
 };

@@ -1,7 +1,16 @@
 #include <string.h>
 #include <typeinfo>
 #include <windows.h>
+#include "bscore/bsassert.h"
+#include "bscore/bscoremessage.h"
 #include "bscore/bsstring.h"
+
+template <class Functor>
+void CombatBehaviorTreeNode::Visit(Functor &arFunctor) const {
+    arFunctor(this);
+    for (unsigned int i = 0; i < uiChildCount; i++)
+        pChildArray[i]->Visit(arFunctor);
+}
 
 template <class T>
 void CombatBehaviorTreeNodeObjectBase<T>::Exit(CombatBehaviorThread *apThread) const {
@@ -29,6 +38,13 @@ void CombatBehaviorTreeNodeObjectBase<T>::LoadGame(CombatBehaviorThread *apThrea
     apThread->QStack()->template Allocate<T>();
     apThread->QStack()->template GetObjectA<T>(apThread->QStackPosition())->LoadGame(apLoadGameBuffer);
 }
+
+#ifdef BETAVERSION
+template <class T>
+void CombatBehaviorTreeNodeObjectBase<T>::DisplayDebugText(const CombatBehaviorThread *apThread, const CombatDebugText &arDebugText) const {
+    apThread->QStack()->template GetObjectA<T>(apThread->QStackPosition())->DisplayDebugText(arDebugText);
+}
+#endif
 
 template <class T>
 void CombatBehaviorTreeNodeObject<T>::Enter(CombatBehaviorThread *apThread) const {
@@ -104,6 +120,9 @@ void CombatBehaviorTreeConditionalNode<T>::Enter(CombatBehaviorThread *apThread)
 
 template <class T>
 bool CombatBehaviorTreeConditionalNode<T>::Validate(const CombatBehaviorTreeNode *apNode) const {
+    if (apNode->QChildCount() != 1)
+        BSWARNING(WARN_COMBAT, "Conditional node '%s' has %u children", this->GetDisplayName(), apNode->QChildCount());
+
     return apNode->QChildCount() == 1;
 }
 
@@ -150,6 +169,9 @@ void CombatBehaviorTreeCreateContextNode<T>::Exit(CombatBehaviorThread *apThread
 
 template <class T>
 bool CombatBehaviorTreeCreateContextNode<T>::Validate(const CombatBehaviorTreeNode *apNode) const {
+    if (apNode->QChildCount() != 1)
+        BSWARNING(WARN_COMBAT, "Create context node '%s' has %u children", this->GetDisplayName(), apNode->QChildCount());
+
     return apNode->QChildCount() == 1;
 }
 

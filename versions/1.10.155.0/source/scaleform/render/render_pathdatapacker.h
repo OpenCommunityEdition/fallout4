@@ -267,19 +267,19 @@ template <class ContainerType>
 unsigned PathDataEncoder<ContainerType>::WriteLine(int x, int y) {
     if (x >= MinSInt6 && x <= MaxSInt6 && y >= MinSInt6 && y <= MaxSInt6) {
         WriteChar(char((x << 4) | Edge_L6));
-        WriteChar(char((y << 2) | ((x >> 4) & 0x03)));
+        WriteChar(char(((x >> 4) & 0x03) | (y << 2)));
         return 2;
     }
     if (x >= MinSInt10 && x <= MaxSInt10 && y >= MinSInt10 && y <= MaxSInt10) {
         WriteChar(char((x << 4) | Edge_L10));
-        WriteChar(char((y << 6) | ((x >> 4) & 0x3F)));
+        WriteChar(char(((x >> 4) & 0x3F) | (y << 6)));
         WriteChar(char(y >> 2));
         return 3;
     }
     if (x >= MinSInt14 && x <= MaxSInt14 && y >= MinSInt14 && y <= MaxSInt14) {
         WriteChar(char((x << 4) | Edge_L14));
         WriteChar(char(x >> 4));
-        WriteChar(char((y << 2) | ((x >> 12) & 0x03)));
+        WriteChar(char(((x >> 12) & 0x03) | (y << 2)));
         WriteChar(char(y >> 6));
         return 4;
     }
@@ -287,7 +287,7 @@ unsigned PathDataEncoder<ContainerType>::WriteLine(int x, int y) {
     WriteChar(char(x >> 4));
     WriteChar(char(x >> 12));
     WriteChar(char(x >> 20));
-    WriteChar(char((y << 2) | ((x >> 28) & 0x03)));
+    WriteChar(char(((x >> 28) & 0x03) | (y << 2)));
     WriteChar(char(y >> 6));
     WriteChar(char(y >> 14));
     WriteChar(char(y >> 22));
@@ -313,7 +313,7 @@ unsigned PathDataEncoder<ContainerType>::WriteQuad(int cx, int cy, int ax, int a
 
     if (minCoord >= MinSInt5 && maxCoord <= MaxSInt5) {
         WriteChar(char((cx << 4) | Edge_C5));
-        WriteChar(char(((cx >> 4) & 0x01) | ((cy << 1) & 0x3E) | (ax << 6)));
+        WriteChar(char(((((cx >> 4) & 0x01) | (cy << 1)) & 0x3F) | (ax << 6)));
         WriteChar(char(((ax >> 2) & 0x07) | (ay << 3)));
         return 3;
     }

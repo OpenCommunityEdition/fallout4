@@ -1,10 +1,10 @@
 #pragma once
+#include "bscore/bstarray.h"
 #include "bssystem/bsfixedstring.h"
 #include "shared/formcomponents/baseformcomponent.h"
 #include "shared/formcomponents/tesformdef.h"
 
 class BGSModelMaterialSwap;
-class BSTArrayHeapAllocator;
 class QueuedFile;
 class TESFile;
 class TESForm;
@@ -43,17 +43,22 @@ public:
     static bool IsModelChunk(CHUNK_ID aChunk);
     static void LoadModelChunk(TESModel *apModel, TESFile *apFile);
     static void LoadModelChildDataChunk(TESModel *apModel, TESFile *apFile);
-    static void LoadModelChildDataChunkIntoArrays(BSResource::ID *&arpTexturesA, unsigned char &aruiTexturesCount, unsigned char &aruiNumTexturesSRGB, unsigned int *&arpAddOnsA, unsigned char &aruiAddonsCount, BSResource::ID *&arpMaterialsA, unsigned char &arMaterialsCount, TESFile *apFile);
-    static void LoadModelChildDataChunkIntoArrays(BSTArray<BSResource::ID, BSTArrayHeapAllocator> &arTextureA, unsigned char &aruiNumTexturesSRGB, BSTArray<unsigned int, BSTArrayHeapAllocator> &arAddOnsA, BSTArray<BSResource::ID, BSTArrayHeapAllocator> &arMaterialsA, TESFile *apFile);
+    static void LoadModelChildDataChunkIntoArrays(BSResource::ID *&arpTexturesA, unsigned char &aruiTexturesCount,
+                                                  unsigned char &aruiNumTexturesSRGB, unsigned int *&arpAddOnsA,
+                                                  unsigned char &aruiAddonsCount, BSResource::ID *&arpMaterialsA,
+                                                  unsigned char &arMaterialsCount, TESFile *apFile);
+    static void LoadModelChildDataChunkIntoArrays(BSTArray<BSResource::ID> &arTextureA, unsigned char &aruiNumTexturesSRGB,
+                                                  BSTArray<unsigned int> &arAddOnsA, BSTArray<BSResource::ID> &arMaterialsA,
+                                                  TESFile *apFile);
     bool GetFacebonesModelAvailability();
     char QFlags();
     void SetFlags(char acFlags) { cFlags = acFlags; }
-    bool QHasFacebonesData() { return cFlags & 1; }
+    bool QHasFacebonesData() { return cFlags & MF_HAS_FACEBONES_DATA; }
     void SetHasFacebonesData(bool abValue) {
         if (abValue)
-            cFlags |= 0x1;
+            cFlags |= MF_HAS_FACEBONES_DATA;
         else
-            cFlags &= ~0x1;
+            cFlags &= ~MF_HAS_FACEBONES_DATA;
     }
     unsigned char GetSkinFlags() { return cFlags & 0xE; }
     void SetSkinFlags(unsigned char);

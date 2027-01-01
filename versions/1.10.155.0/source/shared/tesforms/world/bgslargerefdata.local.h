@@ -1,9 +1,9 @@
 #pragma once
+#include "bscore/bstarray.h"
 #include "bscore/bscoretypes.h"
 #include "shared/misc/bgsdynamicpersistencemanager.h"
 #include "shared/tesforms/world/bgslargerefdata.h"
 
-class BSTArrayHeapAllocator;
 class TESForm;
 class TESObjectCELL;
 class TESObjectREFR;
@@ -20,7 +20,7 @@ public:
 class OverlapRefDataRemoverFunc {
 public:
     OverlapRefDataRemoverFunc(unsigned int auiRefID);
-    BSContainer::ForEachResult operator()(BSTArray<BGSLargeRefData::REF_CELL_DATA, BSTArrayHeapAllocator> *apSearchArray);
+    BSContainer::ForEachResult operator()(BSTArray<BGSLargeRefData::REF_CELL_DATA> *apSearchArray);
 private:
     unsigned int uiRemoveRefID;
 };

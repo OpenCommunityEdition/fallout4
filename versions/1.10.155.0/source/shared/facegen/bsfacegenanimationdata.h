@@ -51,7 +51,9 @@ public:
         if (auiMorph < 54 && afValue >= 0.0f && afValue <= 1.0f)
             CurrentSpeechMorphData[auiMorph] = afValue;
     }
-    void SetMorphValues(const float * afSourceValues);
+    void SetMorphValues(const float *afSourceValues) {
+        memcpy_s(CurrentSpeechMorphData, sizeof(CurrentSpeechMorphData), afSourceValues, sizeof(CurrentSpeechMorphData));
+    }
     void ResetCurrentMorphs(float afTime);
     void ResetCurrentMorphsForDeath(float afTime);
     bool GetChangedLastUpdate() const { return bChangedLastUpdate; }
@@ -74,9 +76,14 @@ public:
     bool GetBlinkStatePreBlink() const { return eBlinkState == PreBlink; }
     float QBlinkTime() const { return fBlinkTime; }
     void ForceBlink() { fBlinkTime = 0; }
+#ifdef BETAVERSION
+    void DisableEmotionalStates() { bFaceEmotionalStateEnabled = false; }
+    void EnableEmotionalStates() { bFaceEmotionalStateEnabled = true; }
+    void ForceSpeechCopy() { bSpeechIsForced = true; }
+#endif
     float QLidsFollowingEyes() { return fLidsFollowingEyes; }
-    float GetSpeechMorphValue(unsigned int auiMorph) const;
-    float GetEmotionalMorphValue(unsigned int auiMorph) const;
+    float GetSpeechMorphValue(unsigned int auiMorph) const { return auiMorph < 54 ? CurrentSpeechMorphData[auiMorph] : -1.0f; }
+    float GetEmotionalMorphValue(unsigned int auiMorph) const { return auiMorph < 54 ? CurrentEmotionalStateData[auiMorph] : -1.0f; }
     static const NiRTTI ms_RTTI;
 protected:
     float CurrentMorphData[54];  // 0x18

@@ -4,7 +4,6 @@
 
 class BGSSoundDescriptorForm;
 class TESForm;
-template <class T> struct BSTScatterTableDefaultHashPolicy;
 
 namespace {
 
@@ -12,12 +11,12 @@ class ResolveDescriptorFormsFunctor {
     ResolveDescriptorFormsFunctor(const ResolveDescriptorFormsFunctor &);
 public:
     ResolveDescriptorFormsFunctor(TESForm *);
-    void SwapResults(BSTSet<BGSSoundDescriptorForm *, BSTScatterTableDefaultHashPolicy> &);
+    void SwapResults(BSTSet<BGSSoundDescriptorForm *> &);
     BSContainer::ForEachResult operator()(BGSSoundDescriptorForm *);
 private:
     ResolveDescriptorFormsFunctor &operator=(const ResolveDescriptorFormsFunctor &);
     TESForm *pOwner;
-    BSTSet<BGSSoundDescriptorForm *, BSTScatterTableDefaultHashPolicy> kResolvedForms;
+    BSTSet<BGSSoundDescriptorForm *> kResolvedForms;
 };
 
 class AudibilityTestFunctor {

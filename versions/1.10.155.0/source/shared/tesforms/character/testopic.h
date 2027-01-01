@@ -1,4 +1,5 @@
 #pragma once
+#include "bscore/bstarray.h"
 #include "bscore/bsthashmap.h"
 #include "bscore/bstscattertable.h"
 #include "bssystem/bsfixedstring.h"
@@ -10,7 +11,6 @@
 class BGSDialogueBranch;
 class BGSKeyword;
 class BGSScene;
-class BSTArrayHeapAllocator;
 class DialogueItem;
 class TESFile;
 class TESObjectREFR;
@@ -22,7 +22,6 @@ struct FORM;
 struct FORM_GROUP;
 template <class T, class U, template <class, class> class V> class BSTHashMap;
 template <class T, class U> class BSTArray;
-template <class T, class U> struct BSTDefaultScatterTable;
 template <class T> class BSScrapArray;
 template <class T> class BSSimpleList;
 
@@ -140,15 +139,22 @@ public:
         else
             AllTopicInSceneMap.SetAt(this, apScene);
     }
-    DialogueItem *CreateDialogueItem(TESObjectREFR *apSpeaker, TESObjectREFR *apTarget, TESTopicInfo *apInfo, TESTopic *apPreviousTopic, BSSimpleList<DialogueItem *> *apConversationList);
-    bool InitDialogueItem(DialogueItem &arOutItem, TESObjectREFR *apSpeaker, TESObjectREFR *apTarget, TESTopicInfo *apInfo, TESTopic *apPreviousTopic, BSSimpleList<DialogueItem *> *apConversationList);
+    DialogueItem *CreateDialogueItem(TESObjectREFR *apSpeaker, TESObjectREFR *apTarget, TESTopicInfo *apInfo, TESTopic *apPreviousTopic,
+                                     BSSimpleList<DialogueItem *> *apConversationList);
+    bool InitDialogueItem(DialogueItem &arOutItem, TESObjectREFR *apSpeaker, TESObjectREFR *apTarget, TESTopicInfo *apInfo,
+                          TESTopic *apPreviousTopic, BSSimpleList<DialogueItem *> *apConversationList);
 protected:
-    static TESTopicInfo *GetMatchingInfo(const TESTopic *abDispositionFailure, bool &apSpeaker, TESObjectREFR *apTarget, TESObjectREFR *abIsConversation, bool apPreviousTopic, TESTopic *apConversationList, BSSimpleList<DialogueItem *> *apAllowedInfoGroup);
+    static TESTopicInfo *GetMatchingInfo(const TESTopic *abDispositionFailure, bool &apSpeaker, TESObjectREFR *apTarget,
+                                         TESObjectREFR *abIsConversation, bool apPreviousTopic, TESTopic *apConversationList,
+                                         BSSimpleList<DialogueItem *> *apAllowedInfoGroup);
 public:
-    TESTopicInfo *GetMatchingInfo(bool &abDispositionFailure, TESObjectREFR *apSpeaker, TESObjectREFR *apTarget, bool abIsConversation, TESTopic *apPreviousTopic, BSSimpleList<DialogueItem *> *apConversationList, TESTopicInfo *apAllowedInfoGroup) const;
+    TESTopicInfo *GetMatchingInfo(bool &abDispositionFailure, TESObjectREFR *apSpeaker, TESObjectREFR *apTarget, bool abIsConversation,
+                                  TESTopic *apPreviousTopic, BSSimpleList<DialogueItem *> *apConversationList,
+                                  TESTopicInfo *apAllowedInfoGroup) const;
     TESTopicInfo *GetMatchingInfo(bool &abDispositionFailure, TESObjectREFR *apSpeaker, TESObjectREFR *apTarget) const;
     TESTopicInfo *GetMatchingInfo(TESObjectREFR *apSpeaker, TESObjectREFR *apTarget) const;
-    bool GetAllMatchingInfos(BSTArray<TESTopicInfo *, BSTArrayHeapAllocator> *apAddToArray, bool &abDispositionFailure, TESObjectREFR *apSpeaker, TESObjectREFR *apTarget, bool abIsConversation, TESTopic *apPreviousTopic) const;
+    bool GetAllMatchingInfos(BSTArray<TESTopicInfo *> *apAddToArray, bool &abDispositionFailure, TESObjectREFR *apSpeaker,
+                             TESObjectREFR *apTarget, bool abIsConversation, TESTopic *apPreviousTopic) const;
     CHARISMA_CHALLENGE_SUCCESS GetTopicChallangeSuccess();
     void ResetChallengeInfos();
     static void ResetAllTopics();
@@ -174,8 +180,12 @@ public:
     static void InitSDM();
     static void KillSDM();
 private:
-    TESTopicInfo *GetMatchingInfoHelper(TESQuest *apQuest, bool &abDispositionFailure, TESObjectREFR *apSpeaker, TESObjectREFR *apTarget, bool abIsConversation, TESTopic *apPreviousTopic, BSSimpleList<DialogueItem *> *apConversationList, TESTopicInfo *apAllowedInfoGroup) const;
-    bool GetAllMatchingInfosHelper(BSTArray<TESTopicInfo *, BSTArrayHeapAllocator> *apAddToArray, bool &abDispositionFailure, TESObjectREFR *apSpeaker, TESObjectREFR *apTarget, bool abIsConversation, TESTopic *apPreviousTopic, TESTopicInfo *apAllowedInfoGroup) const;
+    TESTopicInfo *GetMatchingInfoHelper(TESQuest *apQuest, bool &abDispositionFailure, TESObjectREFR *apSpeaker, TESObjectREFR *apTarget,
+                                        bool abIsConversation, TESTopic *apPreviousTopic, BSSimpleList<DialogueItem *> *apConversationList,
+                                        TESTopicInfo *apAllowedInfoGroup) const;
+    bool GetAllMatchingInfosHelper(BSTArray<TESTopicInfo *> *apAddToArray, bool &abDispositionFailure, TESObjectREFR *apSpeaker,
+                                   TESObjectREFR *apTarget, bool abIsConversation, TESTopic *apPreviousTopic,
+                                   TESTopicInfo *apAllowedInfoGroup) const;
     void Compact(bool abForceReallocate);
     void InsertTopicInfoAt(unsigned int auiIndex, TESTopicInfo *apInfo);
     void InsertTopicInfosAt(unsigned int auiIndex, BSScrapArray<TESTopicInfo *> &arInsertA);
@@ -204,9 +214,9 @@ private:
     static const unsigned int AUDIO_HIGHLIGHT_NEVER = 2;
     static const unsigned int AUDIO_HIGHLIGHT_DIALOGUE = 4;
     static const unsigned int AUDIO_HIGHLIGHT_INTERESTING = 6;
-    static BSTArray<TESQuest *, BSTArrayHeapAllocator> QuestsImplementingDialogueSubtypesA[125];
+    static BSTArray<TESQuest *> QuestsImplementingDialogueSubtypesA[125];
     static bool bShowConversationStats;
-    static BSTHashMap<const TESTopic *, BGSScene *, BSTDefaultScatterTable> AllTopicInSceneMap;
+    static BSTHashMap<const TESTopic *, BGSScene *> AllTopicInSceneMap;
     DIALOGUE_DATA m_Data;
     unsigned int m_uiPriorityAndJournalIndex;
     BGSDialogueBranch *pOwnerBranch;

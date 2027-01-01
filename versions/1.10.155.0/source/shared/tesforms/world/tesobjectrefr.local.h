@@ -1,4 +1,5 @@
 #pragma once
+#include "bsmain/bspointerhandle.h"
 #include "bscore/bstscattertable.h"
 #include "bscore/bsttuple.h"
 #include "bscore/bscoretypes.h"
@@ -57,12 +58,9 @@ struct CALCED_OBJECT;
 struct INSTANCE_FILTER;
 template <class T, class U> class BSPointerHandle;
 template <class T, class U> class NiTMap;
-template <class T, class U> struct BSTDefaultScatterTable;
 template <class T, class U> struct BSTTuple;
 template <class T, template <class> class U> class BSTSmartPointer;
 template <class T> class BSScrapArray;
-template <class T> struct BSTSmartPointerIntrusiveRefCount;
-template <int T, int U> class BSUntypedPointerHandle;
 
 namespace {
 
@@ -95,7 +93,7 @@ namespace {
 
 struct BGSHavokSaveData {
     BGSHavokSaveData();
-    BSTObjectArena<bhkNPCollisionObject *, BSTObjectArenaScrapAlloc, 32> TraversedCollisionObjectsA;
+    BSTObjectArena<bhkNPCollisionObject *> TraversedCollisionObjectsA;
     const TESObjectREFR *pRef;
     NiAVObject *pObj3D;
     bhkNPCollisionObject *pCollisionRoot;
@@ -187,7 +185,7 @@ public:
 namespace {
 
 struct SAttach {
-    static NiTMap<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > > &QAttachMap();
+    static NiTMap<BSPointerHandle<TESObjectREFR>, BSPointerHandle<TESObjectREFR> > &QAttachMap();
 };
 
 }
@@ -261,8 +259,8 @@ private:
 class InitWornFunctor {
     InitWornFunctor(const InitWornFunctor &);
 public:
-    InitWornFunctor(TESObjectREFR &arRef, const BSTSmartPointer<BipedAnim, BSTSmartPointerIntrusiveRefCount> &arspBipedAnim, ENUM_FORM_ID aeFormType);
-    InitWornFunctor(TESObjectREFR &arRef, const BSTSmartPointer<BipedAnim, BSTSmartPointerIntrusiveRefCount> &arspBipedAnim);
+    InitWornFunctor(TESObjectREFR &arRef, const BSTSmartPointer<BipedAnim> &arspBipedAnim, ENUM_FORM_ID aeFormType);
+    InitWornFunctor(TESObjectREFR &arRef, const BSTSmartPointer<BipedAnim> &arspBipedAnim);
     bool ItemQualifies(const BGSInventoryItem &arItem);
     BSContainer::ForEachResult operator()(const BGSInventoryItem &arItem);
     BSContainer::ForEachResult operator()(const BGSInventoryItem::Stack &arItem);
@@ -270,7 +268,7 @@ public:
 private:
     InitWornFunctor &operator=(const InitWornFunctor &);
     TESObjectREFR &rRef;
-    const BSTSmartPointer<BipedAnim, BSTSmartPointerIntrusiveRefCount> &rspBipedAnim;
+    const BSTSmartPointer<BipedAnim> &rspBipedAnim;
     ENUM_FORM_ID eTargetFormType;
     ENUM_FORM_ID eCurrentFormType;
     TESBoundObject *pCurrentObj;
@@ -297,7 +295,7 @@ public:
     BSContainer::ForEachResult operator()(const ExtraDataList &arItem);
     unsigned short FindUnusedID() const;
 private:
-    BSTHashMap<unsigned short, bool, BSTDefaultScatterTable> UsedIDMap;
+    BSTHashMap<unsigned short, bool> UsedIDMap;
 };
 
 class AddWornItemFunctor : public TESObjectREFR::HandleOutfitItemsFunctor {
@@ -384,7 +382,8 @@ class AddAliasContainerListFunctor {
     AddAliasContainerListFunctor(const AddAliasContainerListFunctor &);
 public:
     AddAliasContainerListFunctor(TESObjectREFR &arRef, TESQuest *apQuest, unsigned int auiAliasID);
-    void AddAliasContainerObject(TESBoundObject *apObject, int aiCount, ContainerItemExtra *apItemExtra, TESQuest *apQuest, unsigned int auiAliasID, const INSTANCE_FILTER *apInstanceFilter);
+    void AddAliasContainerObject(TESBoundObject *apObject, int aiCount, ContainerItemExtra *apItemExtra, TESQuest *apQuest,
+                                 unsigned int auiAliasID, const INSTANCE_FILTER *apInstanceFilter);
     BSContainer::ForEachResult operator()(ContainerObject *apContainerObj);
 private:
     AddAliasContainerListFunctor &operator=(const AddAliasContainerListFunctor &);

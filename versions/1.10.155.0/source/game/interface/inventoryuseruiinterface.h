@@ -259,7 +259,7 @@ protected:
                 typedef BSTTuple<const BGSInventoryItem::Stack *, InventoryUserUIInterfaceEntry::StackIndexArray> StackGroup;
                 BSScrapArray<StackGroup> ProcessedStacksA;
                 unsigned short usStackID = 0;
-                arItem.ForEachStack([&ProcessedStacksA, &usStackID, &arItem, &arValidationFunc](const BGSInventoryItem::Stack &arStack)
+                arItem.ForEachStack([&ProcessedStacksA, &usStackID, &arValidationFunc, &arItem](const BGSInventoryItem::Stack &arStack)
                                         -> BSContainer::ForEachResult {
                     bool bHandled = false;
                     for (auto &rGroup : ProcessedStacksA) {

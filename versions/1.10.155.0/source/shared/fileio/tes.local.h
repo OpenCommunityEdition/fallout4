@@ -1,4 +1,5 @@
 #pragma once
+#include "bsmain/bspointerhandle.h"
 #ifdef BETAVERSION
 #include "bssystem/bsfixedstring.h"
 #endif
@@ -9,7 +10,6 @@
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 
 class BGSKeyword;
-class BSTArrayHeapAllocator;
 class TESBoundObject;
 class TESForm;
 class TESLandTexture;
@@ -19,7 +19,6 @@ struct CellAttachDetachEvent;
 template <class T, class U> class BSPointerHandle;
 template <class T> class BSScrapArray;
 template <class T> class NiPointer;
-template <int T, int U> class BSUntypedPointerHandle;
 namespace CellAttachDetachEventSource { struct CellAttachDetachEventSourceSingleton; }
 
 namespace CellAttachDetachEventSource {
@@ -65,7 +64,7 @@ private:
 
 struct GatherQueuedRefFunctor {
     BSContainer::ForEachResult operator()(TESObjectREFR *) const;
-    BSTArray<TESObjectREFR *, BSTArrayHeapAllocator> Array;
+    BSTArray<TESObjectREFR *> Array;
 };
 
 struct RunCellTestFunctor {
@@ -81,7 +80,7 @@ private:
     FilterReferencesOfBaseObject(const FilterReferencesOfBaseObject<T> &);
     // TODO FilterReferencesOfBaseObject: void FilterReferencesOfBaseObject(const TESBoundObject &, DEPENDENT &)
 public:
-    BSContainer::ForEachResult operator()(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >) const;
+    BSContainer::ForEachResult operator()(BSPointerHandle<TESObjectREFR>) const;
     BSContainer::ForEachResult operator()(TESObjectREFR *) const;
 private:
     const FilterReferencesOfBaseObject<T> &operator=(const FilterReferencesOfBaseObject<T> &);
@@ -93,7 +92,8 @@ template <class T>
 struct FilterReferencesOfAnyBaseObjectOfSet {
 private:
     FilterReferencesOfAnyBaseObjectOfSet(const FilterReferencesOfAnyBaseObjectOfSet<T> &);
-    // TODO FilterReferencesOfAnyBaseObjectOfSet: void FilterReferencesOfAnyBaseObjectOfSet(const BSScrapArray<TESBoundObject *> &, DEPENDENT &)
+    // TODO FilterReferencesOfAnyBaseObjectOfSet: void FilterReferencesOfAnyBaseObjectOfSet(const BSScrapArray<TESBoundObject *> &,
+    // DEPENDENT &)
 public:
     BSContainer::ForEachResult operator()(NiPointer<TESObjectREFR> &) const;
 private:
@@ -143,7 +143,8 @@ private:
 
 #ifdef BETAVERSION
 struct FileLoadData {
-    FileLoadData(const BSFixedString &arName, const BSFixedString &arSourceName, unsigned __int64 auiOffset, unsigned int auiSize, unsigned int auiThreadID);
+    FileLoadData(const BSFixedString &arName, const BSFixedString &arSourceName, unsigned __int64 auiOffset, unsigned int auiSize,
+                 unsigned int auiThreadID);
     BSFixedString Name;
     BSFixedString SourceName;
     unsigned __int64 uiOffset;

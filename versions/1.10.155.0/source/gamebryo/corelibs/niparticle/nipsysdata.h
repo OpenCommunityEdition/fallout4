@@ -42,7 +42,7 @@ public:
     void SetData(NiParticleInfo *);
     void SetRotationSpeedsData(float *);
     static const NiRTTI ms_RTTI;
-    static const unsigned short INVALID_PARTICLE;
+    static const unsigned short INVALID_PARTICLE = 0xffff;
 protected:
     NiParticleInfo *m_pkParticleInfo;
     float *m_pfRotationSpeeds;

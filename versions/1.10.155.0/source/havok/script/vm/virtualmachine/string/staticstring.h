@@ -60,7 +60,7 @@ public:
     void initialize(hkbInternal::lua_State *);
     hkbInternal::HksObject &getStringObject(int aiValue) { return m_objects[aiValue]; }
     hkbInternal::hks::InternString * getInternString(int);
-    hkbInternal::HksObject getRegister(int);
+    hkbInternal::HksObject getRegister(int index) { return m_objects[index]; }
     static const hkbInternal::hks::InternString s_strings[41];
     hkbInternal::HksObject m_objects[41];  // 0x0
 };

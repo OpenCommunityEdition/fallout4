@@ -10,7 +10,6 @@
 class BGSAcousticSpace;
 class BGSGodRays;
 class BGSMusicType;
-class BSTArrayHeapAllocator;
 class CellHfCollision;
 class NiNode;
 class SeenData;
@@ -20,8 +19,6 @@ class TESRegion;
 class TESRegionList;
 class TESWaterForm;
 class bhkWorld;
-template <class T, class U> struct BSTDefaultScatterTable;
-template <class T> struct BSTScatterTableDefaultHashPolicy;
 
 class ExtraCell3D : public BSExtraData {
 public:
@@ -47,9 +44,9 @@ public:
         KeyA.Clear(true);
         CombinedRefIDMap.Clear(false);
     }
-    BSTHashMap<unsigned int, unsigned int, BSTDefaultScatterTable> CombinedRefIDMap;
-    BSTArray<unsigned int, BSTArrayHeapAllocator> KeyA;
-    BSTSet<TESObjectREFR *, BSTScatterTableDefaultHashPolicy> CombinedRefSet;
+    BSTHashMap<unsigned int, unsigned int> CombinedRefIDMap;
+    BSTArray<unsigned int> KeyA;
+    BSTSet<TESObjectREFR *> CombinedRefSet;
 };
 
 class ExtraPreVisRefs : public BSExtraData {
@@ -58,7 +55,7 @@ public:
     void Clear() {
         PreVisRefIDSet.Clear(false);
     }
-    BSTSet<unsigned int, BSTScatterTableDefaultHashPolicy> PreVisRefIDSet;
+    BSTSet<unsigned int> PreVisRefIDSet;
 };
 
 class ExtraRegionList : public BSExtraData {

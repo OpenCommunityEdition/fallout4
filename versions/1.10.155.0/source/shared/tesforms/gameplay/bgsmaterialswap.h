@@ -7,7 +7,6 @@
 class TBO_InstanceData;
 class TESBoundObject;
 class TESFile;
-template <class T, class U> struct BSTDefaultScatterTable;
 namespace BGSMod { namespace Property { class Mod; }}
 
 class BGSMaterialSwap : public TESForm {
@@ -27,12 +26,13 @@ public:
     void SetIsCustomSwap(bool);
     float GetColorRemappingIndex(const BSFixedString &arcBaseMaterial) const;
     void SetColorRemappingIndex(const BSFixedString &arcBaseMaterial, float afIndex);
-    static void ModMaterialSwaps(TBO_InstanceData &arData, const BGSMod::Property::Mod &arMod, const TESBoundObject *apObj, unsigned char acRank);
+    static void ModMaterialSwaps(TBO_InstanceData &arData, const BGSMod::Property::Mod &arMod, const TESBoundObject *apObj,
+                                 unsigned char acRank);
 
     template <class Functor>
     void ForEachSwap(const Functor &arFunctor) const { SwapMap.ForEach(arFunctor); }
 
     static const unsigned int uiTypeID = MSWP_ID;
 protected:
-    BSTHashMap<BSFixedString, BGSMaterialSwap::Entry, BSTDefaultScatterTable> SwapMap;
+    BSTHashMap<BSFixedString, BGSMaterialSwap::Entry> SwapMap;
 };

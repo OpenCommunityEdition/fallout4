@@ -59,7 +59,8 @@ public:
     static void GetAudioQuestTopicCombined(const TESTopic *apTopic, char *apOutBuffer, unsigned int auiBufferSize);
     void GetAudioFilename(char *apDest, const TESTopic *apOwnerTopic, const TESTopicInfo *apOwnerInfo, bool abIncludeQuestAndTopic) const;
     bool GetAudioFullPath(char *apDest, BGSVoiceType *apVoiceType, TESTopic *apOwnerTopic, TESTopicInfo *apOwnerInfo);
-    FileFinder::FILE_LOCATION GetAudioFullPath(char *, const BGSVoiceType *, const TESTopic *, const TESTopicInfo *, bool, bool, const char *) const;
+    FileFinder::FILE_LOCATION GetAudioFullPath(char *, const BGSVoiceType *, const TESTopic *, const TESTopicInfo *, bool, bool,
+                                               const char *) const;
     unsigned int GetResponseID() const { return Data.ucResponseID; }
     void SetResponseID(unsigned char);
     BGSKeyword *GetAnimFaceArchType() const;
@@ -94,7 +95,8 @@ public:
     void SetStopOnSceneEnd(bool abFlag);
     void KillSDM();
 protected:
-    bool TestAudioFullPath(char *apDest, const char *apDirPath, const char *apMPFileName, const char *apVoiceTypeName, const char *apFileName, const char *apFileExt);
+    bool TestAudioFullPath(char *apDest, const char *apDirPath, const char *apMPFileName, const char *apVoiceTypeName,
+                           const char *apFileName, const char *apFileExt);
 public:
     static SettingT<INISettingCollection> sFileTypeGame;
     static SettingT<INISettingCollection> sFileTypeSource;

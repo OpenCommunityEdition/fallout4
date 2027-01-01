@@ -64,7 +64,7 @@ private:
 public:
     hkbInternal::hks::InternString * internHashed(hkbInternal::lua_State *, const char *, unsigned __int64, unsigned int);
 
-    hkbInternal::hks::InternString * intern(hkbInternal::lua_State * state, const char * string, unsigned __int64 length) {
+    __forceinline hkbInternal::hks::InternString * intern(hkbInternal::lua_State * state, const char * string, unsigned __int64 length) {
         return internHashed(state, string, length, stringHash(string, length));
     }
 
@@ -90,9 +90,9 @@ public:
     hkbInternal::hks::StringPinner * m_pinnedStrings;  // 0x10
 };
 
-inline unsigned int lookup3Rotate(unsigned int value, int bits) { return (value << bits) | (value >> (32 - bits)); }
+__forceinline unsigned int lookup3Rotate(unsigned int value, int bits) { return (value << bits) | (value >> (32 - bits)); }
 
-inline void lookup3Mix(unsigned int & a, unsigned int & b, unsigned int & c) {
+__forceinline void lookup3Mix(unsigned int & a, unsigned int & b, unsigned int & c) {
     a -= c; a ^= lookup3Rotate(c, 4); c += b;
     b -= a; b ^= lookup3Rotate(a, 6); a += c;
     c -= b; c ^= lookup3Rotate(b, 8); b += a;
@@ -101,7 +101,7 @@ inline void lookup3Mix(unsigned int & a, unsigned int & b, unsigned int & c) {
     c -= b; c ^= lookup3Rotate(b, 4); b += a;
 }
 
-inline void lookup3Final(unsigned int & a, unsigned int & b, unsigned int & c) {
+__forceinline void lookup3Final(unsigned int & a, unsigned int & b, unsigned int & c) {
     c ^= b; c -= lookup3Rotate(b, 14);
     a ^= c; a -= lookup3Rotate(c, 11);
     b ^= a; b -= lookup3Rotate(a, 25);
@@ -116,25 +116,25 @@ __forceinline unsigned int stringHash(const char * string, unsigned __int64 leng
     unsigned int a, b, c;
     a = b = c = 0x6b6f7265 + static_cast<unsigned int>(length);
     unsigned __int64 left = length < 31 ? length : 31;
-    const unsigned int * k = reinterpret_cast<const unsigned int *>(string);
     if (left > 12) {
-        a += k[0];
-        b += k[1];
-        c += k[2];
+        a += reinterpret_cast<const unsigned int *>(string)[0];
+        b += reinterpret_cast<const unsigned int *>(string)[1];
+        c += reinterpret_cast<const unsigned int *>(string)[2];
         lookup3Mix(a, b, c);
         left -= 12;
-        k += 3;
-        if (left > 12) {
-            a += k[0];
-            b += k[1];
-            c += k[2];
-            lookup3Mix(a, b, c);
-            left -= 12;
-            k += 3;
-        }
+        string += 12;
+    }
+    if (left > 12) {
+        a += reinterpret_cast<const unsigned int *>(string)[0];
+        b += reinterpret_cast<const unsigned int *>(string)[1];
+        c += reinterpret_cast<const unsigned int *>(string)[2];
+        lookup3Mix(a, b, c);
+        left -= 12;
+        string += 12;
     }
 
-    const unsigned char * k8 = reinterpret_cast<const unsigned char *>(k);
+    const unsigned char * k8 = reinterpret_cast<const unsigned char *>(string);
+    const unsigned int * k = reinterpret_cast<const unsigned int *>(string);
     switch (left) {
     case 12: c += k[2]; b += k[1]; a += k[0]; break;
     case 11: c += static_cast<unsigned int>(k8[10]) << 8;
@@ -148,7 +148,7 @@ __forceinline unsigned int stringHash(const char * string, unsigned __int64 leng
     case 3: a += static_cast<unsigned int>(k8[2]) << 8;
     case 2: a += static_cast<unsigned int>(k8[1]) << 16;
     case 1: a += static_cast<unsigned int>(k8[0]) << 24; break;
-    case 0: break;
+    case 0: return c;
     }
     lookup3Final(a, b, c);
     return c;

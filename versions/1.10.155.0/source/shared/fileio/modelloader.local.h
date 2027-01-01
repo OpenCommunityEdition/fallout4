@@ -21,13 +21,13 @@ class TESObjectREFR;
 template <class T, class U> class BSPointerHandle;
 template <class T, class U> class BSPointerHandleManagerInterface;
 template <class T> class NiPointer;
-template <int T, int U> class BSUntypedPointerHandle;
 namespace BSModelDB { struct DBTraits; }
 namespace BSResource { template <class T, class U> class Entry; template <class T> class EntryDB; }
 
 class QueuedHead : public BSFaceGenPendingHeadData {
 public:
-    QueuedHead(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahActor, bool abChargen, bool abPrepareForShaders, bool abUpdateBodyTint, IO_TASK_PRIORITY aePriority, QueuedFile *apParent);
+    QueuedHead(BSPointerHandle<TESObjectREFR> ahActor, bool abChargen, bool abPrepareForShaders, bool abUpdateBodyTint,
+               IO_TASK_PRIORITY aePriority, QueuedFile *apParent);
 private:
     virtual bool TryCompleteTask();
     virtual void DoOnTaskFinished();
@@ -49,7 +49,7 @@ private:
 
 class QueuedTree : public QueuedReference {
 public:
-    QueuedTree(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahRef, IO_TASK_PRIORITY aePriority);
+    QueuedTree(BSPointerHandle<TESObjectREFR> ahRef, IO_TASK_PRIORITY aePriority);
     virtual void QueueModels();
     virtual bool BackgroundClone();
     virtual void DoAttach();
@@ -58,7 +58,7 @@ public:
 
 class QueuedActor : public QueuedReference {
 public:
-    QueuedActor(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahRef, IO_TASK_PRIORITY aePriority);
+    QueuedActor(BSPointerHandle<TESObjectREFR> ahRef, IO_TASK_PRIORITY aePriority);
 protected:
     virtual void DoRequestHandles();
     virtual void QueueModels();
@@ -66,7 +66,7 @@ protected:
 
 class QueuedCharacter : public QueuedActor {
 public:
-    QueuedCharacter(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahRef, IO_TASK_PRIORITY aePriority);
+    QueuedCharacter(BSPointerHandle<TESObjectREFR> ahRef, IO_TASK_PRIORITY aePriority);
     virtual bool BackgroundClone();
     virtual void FinishAttach();
     void AttachHeadParts();
@@ -81,21 +81,23 @@ public:
 protected:
     virtual void QueueModels();
     virtual bool BackgroundClone();
-    BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>, BSResource::EntryDBTraits<BSModelDB::DBTraits, BSResource::EntryDB<BSModelDB::DBTraits> >::CArgs>, BSResource::EntryDB<BSModelDB::DBTraits> > hFirstPersonSkeletonModel;
+    BSResource::EntryDB<BSModelDB::DBTraits>::HandleType hFirstPersonSkeletonModel;
 };
 
 namespace {
 
 struct CancelRefData {
-    CancelRefData(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >, const BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > &, const NiPointer<QueuedReference> &);
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hRef;
+    CancelRefData(BSPointerHandle<TESObjectREFR>,
+                  const BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > &,
+                  const NiPointer<QueuedReference> &);
+    BSPointerHandle<TESObjectREFR> hRef;
     BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > spRef;
     NiPointer<QueuedReference> spTask;
 };
 
 struct PriorityUpdater {
     PriorityUpdater(TESObjectCELL *);
-    BSContainer::ForEachResult operator()(const BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > &, const NiPointer<QueuedReference> &) const;
+    BSContainer::ForEachResult operator()(const BSPointerHandle<TESObjectREFR> &, const NiPointer<QueuedReference> &) const;
     TESObjectCELL *pCritical;
 };
 

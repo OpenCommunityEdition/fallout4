@@ -1,4 +1,5 @@
 #pragma once
+#include "bscore/bstarray.h"
 #include "shared/formcomponents/tesform.h"
 #include "bscore/bsttuple.h"
 #include "bscore/bsscraparray.h"
@@ -9,7 +10,6 @@
 class BGSKeyword;
 class BGSLoadFormBuffer;
 class BGSSaveFormBuffer;
-class BSTArrayHeapAllocator;
 class ContainerItemExtra;
 class TESBoundObject;
 class TESForm;
@@ -67,7 +67,8 @@ struct LEVELED_OBJECT_FILE {
 };
 
 struct LEVELED_OBJECT {
-    LEVELED_OBJECT(TESForm *apForm, unsigned short asCount, unsigned short asLevel, ContainerItemExtra *apItemExtra, unsigned char acChanceNone)
+    LEVELED_OBJECT(TESForm *apForm, unsigned short asCount, unsigned short asLevel, ContainerItemExtra *apItemExtra,
+                   unsigned char acChanceNone)
         : pForm(apForm), pItemExtra(apItemExtra), sCount(asCount), sLevel(asLevel), cChanceNone(acChanceNone) {}
     LEVELED_OBJECT() : pForm(0), pItemExtra(0), sCount(1), sLevel(1), cChanceNone(0) {}
     ~LEVELED_OBJECT();
@@ -115,17 +116,22 @@ public:
     unsigned char QLeveledListSize() const { return ucBaseListCount; }
     unsigned char QScriptAddedListSize() const { return ucScriptListCount; }
     unsigned int QMaxListIndex() const { return 255; }
-    BSTArray<BSTTuple<TESForm *, BGSTypedFormValuePair::SharedVal>, BSTArrayHeapAllocator> *QKeywordChanceData() const {
+    BSTArray<BSTTuple<TESForm *, BGSTypedFormValuePair::SharedVal> > *QKeywordChanceData() const {
         return pKeywordChanceA;
     }
     void AddKeywordChancesToInstanceFilter(INSTANCE_FILTER &arFilter) const;
     void FreeLeveledList();
-    LEVELED_OBJECT *AddLeveledObject(unsigned short asLevel, unsigned short asCount, unsigned char acChanceNone, TESForm *apForm, ContainerItemExtra *apExtra);
-    void CalculateCurrentFormList(unsigned short asLevel, unsigned short asCount, BSScrapArray<CALCED_OBJECT> &arOutCont, LeveledListAllBelowForce aeAllBelowForce, bool abClampToPlayer, INSTANCE_FILTER *apInstanceFilter, const char *apOverrideName);
+    LEVELED_OBJECT *AddLeveledObject(unsigned short asLevel, unsigned short asCount, unsigned char acChanceNone, TESForm *apForm,
+                                     ContainerItemExtra *apExtra);
+    void CalculateCurrentFormList(unsigned short asLevel, unsigned short asCount, BSScrapArray<CALCED_OBJECT> &arOutCont,
+                                  LeveledListAllBelowForce aeAllBelowForce, bool abClampToPlayer, INSTANCE_FILTER *apInstanceFilter,
+                                  const char *apOverrideName);
     void CalculateCurrentFormListForRef(TESObjectREFR *apRef, BSScrapArray<CALCED_OBJECT> &arOutCont, bool abLegendary);
     void RemoveArrayIndices(const BSScrapArray<unsigned char> &arIndices);
     void AppendPointerToScriptAddedList(LEVELED_OBJECT *apObj);
-    static TESLeveledList *AddCalcedObject(BSScrapArray<CALCED_OBJECT> &arCont, TESBoundObject *apObject, int aiCount, const ContainerItemExtra *apExtra, const INSTANCE_FILTER *apInstanceFilter, const char *apOverrideName);
+    static TESLeveledList *AddCalcedObject(BSScrapArray<CALCED_OBJECT> &arCont, TESBoundObject *apObject, int aiCount,
+                                           const ContainerItemExtra *apExtra, const INSTANCE_FILTER *apInstanceFilter,
+                                           const char *apOverrideName);
     static void MultiplyCounts(BSScrapArray<CALCED_OBJECT> &arCont, int aiCount);
     static void CombineCalcedObjects(BSScrapArray<CALCED_OBJECT> &arCont, const BSScrapArray<CALCED_OBJECT> &arInCont);
     virtual void CopyComponent(BaseFormComponent *apCopyFC);
@@ -144,7 +150,9 @@ public:
 protected:
     const LEVELED_OBJECT *GetLeveledList() const { return pLeveledListA; }
     LEVELED_OBJECT *GetLeveledList() { return pLeveledListA; }
-    void CalculateCurrentForm(unsigned short asLevel, TESForm *&apOutForm, unsigned short &asOutCount, ContainerItemExtra *&apOutExtra, INSTANCE_FILTER &arOutInstanceFilter, bool abRecurse, LeveledListAllBelowForce aeAllBelowForce, bool abEpicLoot, bool abClampToPlayer);
+    void CalculateCurrentForm(unsigned short asLevel, TESForm *&apOutForm, unsigned short &asOutCount, ContainerItemExtra *&apOutExtra,
+                              INSTANCE_FILTER &arOutInstanceFilter, bool abRecurse, LeveledListAllBelowForce aeAllBelowForce,
+                              bool abEpicLoot, bool abClampToPlayer);
     void AllocateNewLeveledListArray(unsigned char auiCount) {
         if (!pLeveledListA) {
             pLeveledListA = new LEVELED_OBJECT[auiCount];
@@ -172,7 +180,7 @@ public:
     static const unsigned int uiComponentType = 'LVLC';
 protected:
     TESGlobal *pChanceGlobal;
-    BSTArray<BSTTuple<TESForm *, BGSTypedFormValuePair::SharedVal>, BSTArrayHeapAllocator> *pKeywordChanceA;
+    BSTArray<BSTTuple<TESForm *, BGSTypedFormValuePair::SharedVal> > *pKeywordChanceA;
     LEVELED_OBJECT *pLeveledListA;
     LEVELED_OBJECT **pScriptAddedListA;
     unsigned char ucScriptListCount;

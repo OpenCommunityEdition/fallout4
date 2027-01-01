@@ -1,4 +1,7 @@
 #pragma once
+#include "bscore/bsthashmap.h"
+#include "bscore/bsstring.h"
+#include "bsmain/bspointerhandle.h"
 #include "shared/tesforms/objects/tesobjectstat.h"
 #include "bsmain/xinisetting.h"
 #include "shared/misc/bgsinventorylist.h"
@@ -69,7 +72,6 @@ class BSLight;
 class BSMultiBound;
 class BSMultiBoundRoom;
 class BSSoundHandle;
-class BSTArrayHeapAllocator;
 class BShkbAnimationGraph;
 class BipedAnim;
 class DialogueItem;
@@ -146,18 +148,13 @@ struct REFR_LOCK;
 struct hknpBodyId;
 template <class T, class U, template <class, class> class V> class BSTHashMap;
 template <class T, class U> class BSPointerHandle;
-template <class T, class U> struct BSTDefaultScatterTable;
 template <class T, class U> struct BSTTuple;
-template <class T, int U, template <class, int> class V> class BSStringT;
-template <class T, int U> class DynamicMemoryManagementPol;
 template <class T> class BGSObjectInstanceT;
 template <class T> class BSScrapArray;
 template <class T> class BSSimpleList;
 template <class T> class NiPointer;
 template <class T> class SettingT;
-template <class T> struct BSTSmartPointerIntrusiveRefCount;
 template <class T> struct ForEachReferenceFunc;
-template <int T, int U> class BSUntypedPointerHandle;
 template <int T> class BSStaticStringT;
 namespace ActorValueEvents { struct ActorValueChangedEvent; }
 namespace BGSInventoryListEvent { struct Event; }
@@ -254,12 +251,17 @@ class TESObjectSTAT;
 extern TESObjectSTAT *pBoundMarker;
 extern TESObjectSTAT *pRoomMarker;
 
-class TESObjectREFR : public TESForm, public BSHandleRefObject, public BSTEventSink<BSActiveGraphIfInactiveEvent>, public BSTEventSink<BSAnimationGraphEvent>, public BSTEventSink<BGSInventoryListEvent::Event>, public IAnimationGraphManagerHolder, public IKeywordFormBase, public ActorValueOwner, public BSTEventSource<ActorValueEvents::ActorValueChangedEvent> {
+class TESObjectREFR : public TESForm, public BSHandleRefObject, public BSTEventSink<BSActiveGraphIfInactiveEvent>,
+        public BSTEventSink<BSAnimationGraphEvent>, public BSTEventSink<BGSInventoryListEvent::Event>,
+        public IAnimationGraphManagerHolder, public IKeywordFormBase, public ActorValueOwner,
+        public BSTEventSource<ActorValueEvents::ActorValueChangedEvent> {
 public:
     struct RemoveItemData {
         typedef BSTSmallArray<unsigned int, 4> StackData;
-        RemoveItemData(TESBoundObject *apObject, int aiNumber, ITEM_REMOVE_REASON aeReason, unsigned int auiStackID, TESObjectREFR *apOtherCont, const NiPoint3 *apDropLoc, const NiPoint3 *apRotate)
-            : pObject(apObject), iNumber(aiNumber), eReason(aeReason), pOtherContainer(apOtherCont), pDropLoc(apDropLoc), pRotate(apRotate) {
+        RemoveItemData(TESBoundObject *apObject, int aiNumber, ITEM_REMOVE_REASON aeReason, unsigned int auiStackID,
+                       TESObjectREFR *apOtherCont, const NiPoint3 *apDropLoc, const NiPoint3 *apRotate)
+            : pObject(apObject), iNumber(aiNumber), eReason(aeReason), pOtherContainer(apOtherCont), pDropLoc(apDropLoc),
+              pRotate(apRotate) {
             if (auiStackID != 0xFFFFFFFF)
                 StackDataA.Add(auiStackID);
         }
@@ -311,16 +313,18 @@ public:
         HandleOutfitItemsFunctor(const TESObjectREFR::HandleOutfitItemsFunctor &);
     public:
         HandleOutfitItemsFunctor(unsigned int auiOutfitID, TESObjectREFR &arInventoryOwner)
-            : uiStackIndex(0), uiOutfitID(auiOutfitID), pCurrentObject(0), rInventoryOwner(arInventoryOwner), SetSecondDataFn(SetSecondDataAsStackIndex) {}
+            : uiStackIndex(0), uiOutfitID(auiOutfitID), pCurrentObject(0), rInventoryOwner(arInventoryOwner),
+              SetSecondDataFn(SetSecondDataAsStackIndex) {}
         BSContainer::ForEachResult operator()(const ExtraDataList &arItem);
         void HandleCollectedItems();
         static void SetSecondDataAsExtraData(ExtraDataList &, unsigned int, TESObjectREFR::HandleOutfitItemsFunctor::SecondData &);
-        static void SetSecondDataAsStackIndex(ExtraDataList &, unsigned int auiStackID, TESObjectREFR::HandleOutfitItemsFunctor::SecondData &arSecondData) {
+        static void SetSecondDataAsStackIndex(ExtraDataList &, unsigned int auiStackID,
+                                              TESObjectREFR::HandleOutfitItemsFunctor::SecondData &arSecondData) {
             arSecondData.uiStackID = auiStackID;
         }
     protected:
         TESObjectREFR::HandleOutfitItemsFunctor &operator=(const TESObjectREFR::HandleOutfitItemsFunctor &);
-        BSTArray<BSTTuple<TESBoundObject *, TESObjectREFR::HandleOutfitItemsFunctor::SecondData>, BSTArrayHeapAllocator> OutfitObjectCollectionA;
+        BSTArray<BSTTuple<TESBoundObject *, TESObjectREFR::HandleOutfitItemsFunctor::SecondData> > OutfitObjectCollectionA;
         unsigned int uiStackIndex;
         unsigned int uiOutfitID;
         TESBoundObject *pCurrentObject;
@@ -367,7 +371,8 @@ public:
     };
     virtual void Predestroy();
     virtual void PreModelLoaderQueueing();
-    virtual bool GetEditorLocation(NiPoint3 &arOriginalLocation, NiPoint3 &arOriginalAngle, TESForm *&arpLocationForm, TESForm *apLocationForm);
+    virtual bool GetEditorLocation(NiPoint3 &arOriginalLocation, NiPoint3 &arOriginalAngle, TESForm *&arpLocationForm,
+                                   TESForm *apLocationForm);
     virtual BGSLocation *GetEditorLocation() const;
     virtual bool IsTalking() const;
     virtual void ForceEditorLocation(BGSLocation *apLocation);
@@ -400,20 +405,23 @@ public:
     virtual NiPoint3 GetStartingLocation();
     virtual void SetStartingPosition(const NiPoint3 &aposition);
     virtual void UpdateRefLight(float afDelta);
-    virtual BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > RemoveItem(TESObjectREFR::RemoveItemData &arData);
+    virtual BSPointerHandle<TESObjectREFR> RemoveItem(TESObjectREFR::RemoveItemData &arData);
     virtual void AddWornOutfitImpl(BGSOutfit *, bool);
-    virtual bool AddWornItem(TESBoundObject *apObject, BSTSmartPointer<ExtraDataList, BSTSmartPointerIntrusiveRefCount> aspExtra, int aiNumber, bool abForceEquip, BGSEquipIndex aEquipIndex);
+    virtual bool AddWornItem(TESBoundObject *apObject, BSTSmartPointer<ExtraDataList> aspExtra, int aiNumber, bool abForceEquip,
+                             BGSEquipIndex aEquipIndex);
     virtual void DoTrap(TrapEntry *, TargetEntry *);
     virtual void DoTrap(TrapData &);
     virtual void SetEquipStateLocked(TESBoundObject *apObject, bool abLock);
-    virtual void SendContainerChangedEvent(const TESObjectREFR *apOldContainer, const TESObjectREFR *apNewContainer, const TESBoundObject *apBaseObject, int aiCount, unsigned int auiReferenceFormID, unsigned short ausUniqueID) const;
+    virtual void SendContainerChangedEvent(const TESObjectREFR *apOldContainer, const TESObjectREFR *apNewContainer,
+                                           const TESBoundObject *apBaseObject, int aiCount, unsigned int auiReferenceFormID,
+                                           unsigned short ausUniqueID) const;
     virtual void UnequipArmorFromSlot(BIPED_OBJECT, bool);
     virtual void RemoveAllObjectsWorn();
     virtual void PostRemoveWornObject(const BGSObjectInstance &, const BGSEquipSlot *);
     virtual void Set3DUpdateFlag(RESET_3D_FLAGS);
     virtual void ClearAll3DUpdateFlags();
     virtual float AdjustItemWeight(TESBoundObject &, const BGSInventoryItem::Stack &, float, bool *);
-    virtual void AddObjecttoContainer(TESBoundObject *, BSTSmartPointer<ExtraDataList, BSTSmartPointerIntrusiveRefCount>, int, TESObjectREFR *, ITEM_REMOVE_REASON);
+    virtual void AddObjecttoContainer(TESBoundObject *, BSTSmartPointer<ExtraDataList>, int, TESObjectREFR *, ITEM_REMOVE_REASON);
     virtual NiPoint3 GetLookingAtLocation() const;
     virtual MagicCaster *GetMagicCaster(MagicSystem::CastingSource);
     virtual MagicTarget *GetMagicTarget();
@@ -455,10 +463,10 @@ private:
 public:
     virtual void UpdateAnimation(float afDelta);
     virtual void CollectPickNodes() {}
-    virtual const BSTSmartPointer<BipedAnim, BSTSmartPointerIntrusiveRefCount> &GetBiped() const;
-    virtual const BSTSmartPointer<BipedAnim, BSTSmartPointerIntrusiveRefCount> &GetBiped(bool abFirstPerson) const;
-    virtual const BSTSmartPointer<BipedAnim, BSTSmartPointerIntrusiveRefCount> &GetCurrentBiped() const;
-    virtual void SetBiped(const BSTSmartPointer<BipedAnim, BSTSmartPointerIntrusiveRefCount> &aspBiped);
+    virtual const BSTSmartPointer<BipedAnim> &GetBiped() const;
+    virtual const BSTSmartPointer<BipedAnim> &GetBiped(bool abFirstPerson) const;
+    virtual const BSTSmartPointer<BipedAnim> &GetCurrentBiped() const;
+    virtual void SetBiped(const BSTSmartPointer<BipedAnim> &aspBiped);
     virtual void AttachWeapon(const BGSObjectInstanceT<TESObjectWEAP> &arWeapon, BGSEquipIndex aEquipIndex);
     virtual void RemoveWeapon(const BGSObjectInstanceT<TESObjectWEAP> &, BGSEquipIndex, bool);
     virtual void CreateInventoryList(const TESContainer *apContainer);
@@ -494,7 +502,7 @@ protected:
     virtual void InitDefaultWornImpl(bool abWeapon, bool abAllowChanges);
     virtual bool HasKeywordHelper(const BGSKeyword *apKeyword, const TBO_InstanceData *apData) const;
 public:
-    TESObjectREFR(BSTSmartPointer<ExtraDataList, BSTSmartPointerIntrusiveRefCount> aspExtra);
+    TESObjectREFR(BSTSmartPointer<ExtraDataList> aspExtra);
     TESObjectREFR();
 private:
     TESObjectREFR(const TESObjectREFR &aspExtra);
@@ -509,7 +517,7 @@ public:
     bool QIsPlayer() const { return this == pPlayerRefr; }
     virtual void InitializeData();
     virtual void ClearData();
-    virtual TESForm *CreateDuplicateForm(bool, BSTHashMap<TESForm *, TESForm *, BSTDefaultScatterTable> *);
+    virtual TESForm *CreateDuplicateForm(bool, BSTHashMap<TESForm *, TESForm *> *);
     virtual bool Load(TESFile *apFile);
     virtual void InitItemImpl();
     bool SortsBeforeRef(TESObjectREFR *apRef);
@@ -524,7 +532,8 @@ public:
     void SetNoFavorAllowed(bool abVal) { SetInGameFormFlags(16, abVal); }
     bool MoveToEditorLocation(TESForm *apLocationForm, bool abAllowUnloadedMove);
     BGSVoiceType *GetVoiceType() const;
-    bool VoiceSoundFunction(BSSoundHandle &arOutHandle, TESTopic *apTopic, Actor *apTarget, const BGSSoundOutput *apOutputModel, const BGSSoundCategory *apCategory);
+    bool VoiceSoundFunction(BSSoundHandle &arOutHandle, TESTopic *apTopic, Actor *apTarget, const BGSSoundOutput *apOutputModel,
+                            const BGSSoundCategory *apCategory);
     TESTopicInfo *GetTopicInfoForPlayerGreeting();
     static void SayToCallBack(void *apRef, bool abSucceeded);
     static void SoundFileCallBack(void *, bool);
@@ -553,12 +562,13 @@ public:
     static void SaveControllerManager(NiControllerManager *apManager, BGSSaveGameBuffer *apSaveGameBuffer, float afTime);
     static bool LoadControllerManager(NiControllerManager *apManager, BGSLoadFormBuffer *apLoadGameBuffer, float afTime);
     static unsigned int GetLightingObjectType(NiAVObject *ap3D);
-    static BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > CreateReference(unsigned char aeType, bool abadd);
+    static BSPointerHandle<TESObjectREFR> CreateReference(unsigned char aeType, bool abadd);
     virtual ENUM_FORM_ID GetSavedFormType() const;
     static ENUM_FORM_ID GetRefSavedFormTypeForBaseObject(TESBoundObject *apObject);
     static bool IsReferenceFormType(ENUM_FORM_ID aeFormType);
     bool GetObjectNeverFades() const {
-        return data.pObjectReference && data.pObjectReference->GetFormType() == ACTI_ID && ((data.pObjectReference->GetFormFlags() & 0x40) ? true : false);
+        return data.pObjectReference && data.pObjectReference->GetFormType() == ACTI_ID &&
+               ((data.pObjectReference->GetFormFlags() & 0x40) ? true : false);
     }
     bool GetDroppedRef() const;
     void SetDroppedRef(bool abVal);
@@ -614,7 +624,7 @@ public:
     bool GetNoLandLighting() const { return CheckFormFlags(0x20000); }
     bool GetNoWaterLighting() const { return CheckFormFlags(0x100); }
     bool QIsGroundPiece() const { return CheckFormFlags(0x10); }
-    void SetIsGroundPiece(bool abValue);
+    void SetIsGroundPiece(bool abValue) { SetFormFlags(0x10, abValue); }
     bool GetMinUseDoor() const;
     bool HasTemp3D();
     void SetHasTemp3D(bool abVal);
@@ -648,7 +658,9 @@ public:
     static bool IsNotWaterRef(TESObjectREFR *apRef, __int64 aiFilterData);
     bool IsMultiBoundRef() { return data.pObjectReference == pBoundMarker || data.pObjectReference == pRoomMarker; }
     static bool IsMultiBoundRef(TESObjectREFR *apRef, __int64 aiFilterData);
-    static bool IsLight(TESObjectREFR *apRef, __int64) { return apRef->data.pObjectReference ? apRef->data.pObjectReference->GetFormType() == LIGH_ID : false; }
+    static bool IsLight(TESObjectREFR *apRef, __int64) {
+        return apRef->data.pObjectReference ? apRef->data.pObjectReference->GetFormType() == LIGH_ID : false;
+    }
     void CheckAnimsNeedTransformUpdates(BSFadeNode &arRoot) const;
     static bool HasTimeControllers(NiAVObject *ap3D, bool abExcludeManagerControlled);
     static bool IsHavokStillActive(NiAVObject *ap3D);
@@ -699,12 +711,12 @@ public:
     const ExtraDataList &QExtra() const { return *spExtraList.GetPtr(); }
     BSExtraData *GetExtraData(unsigned char aType) const { return QExtra().GetExtraData(aType); }
     bool QHasExtra(unsigned char aType) const { return QExtra().HasExtra(aType); }
-    void SetExtra(BSTSmartPointer<ExtraDataList, BSTSmartPointerIntrusiveRefCount> aspExtraList) { spExtraList = aspExtraList; }
+    void SetExtra(BSTSmartPointer<ExtraDataList> aspExtraList) { spExtraList = aspExtraList; }
     void SetExtra(ExtraDataList *apExtraList) { spExtraList = apExtraList; }
     bool QIsUpright() const;
     bool HasUsedMarker() const;
     bool GetMarkerUsed(unsigned int aiMarkerIndex, bool abIgnoreReservations);
-    BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > GetMarkerUser(unsigned int aiMarkerIndex, bool abIgnoreReservations) const;
+    BSPointerHandle<Actor> GetMarkerUser(unsigned int aiMarkerIndex, bool abIgnoreReservations) const;
     bool SetMarkerUsed(unsigned int aiMarkerIndex, Actor &arActor, bool abVal, bool abIgnoreReservations);
     bool SetMarkerReserved(unsigned int aiMarkerIndex, Actor *apActor, bool abVal, bool abAllowOverwriting);
     bool HasFreeMarker(bool abIgnoreReservations);
@@ -716,7 +728,7 @@ public:
     bool HasUsersOtherThan(Actor *apOtherThanThis, bool abIgnoreReservations) const;
     void FreeUpAllMarkers();
     bool HasInteraction() const { return QExtra().HasExtra(EXTRA_ACTOR_INTERACTION); }
-    bool GetInteraction(BSTSmartPointer<RefrInteraction, BSTSmartPointerIntrusiveRefCount> &arspOut) const;
+    bool GetInteraction(BSTSmartPointer<RefrInteraction> &arspOut) const;
     ExtraInteraction *GetInteractionExtra() const;
     template <class Functor>
     void ForEachInteraction(Functor aFunc) const {
@@ -788,7 +800,7 @@ public:
     BGSEncounterZone *GetEncounterZone() const;
     BGSEncounterZone *GetLocationEncounterZone() const;
     void SetEncounterZone(BGSEncounterZone *apZone);
-    void AddQuestAlias(TESQuest *apQuest, const BGSRefAlias *apAlias, const BSTArray<TESPackage *, BSTArrayHeapAllocator> *apPackArrayA);
+    void AddQuestAlias(TESQuest *apQuest, const BGSRefAlias *apAlias, const BSTArray<TESPackage *> *apPackArrayA);
     void RemoveQuestAlias(const BGSRefAlias *apRefAlias);
     void AddAliasInventory(TESContainer *apContainer, TESQuest *apQuest, unsigned int auiAliasID);
     bool HasAlias() const;
@@ -798,9 +810,9 @@ public:
     void SetCurrentSceneActionComplete(SCENE_ACTION_TYPE aeType);
     void SetSceneDialogueActionsComplete();
     void SetSayToTopicInfo(DialogueItem *apItem, const BGSSoundOutput *apSoundoutput, const BGSSoundCategory *apCategory);
-    DialogueItem *GetSayToDialogueItem() { return spExtraList->GetExtraSayToTopicDialogueItem(); }
+    DialogueItem *GetSayToDialogueItem() { return QExtra().GetExtraSayToTopicDialogueItem(); }
     void SetSayToTopic(TESTopic *apTopic);
-    TESTopic *GetSayToTopic() { return spExtraList->GetExtraSayToTopic(); }
+    TESTopic *GetSayToTopic() { return QExtra().GetExtraSayToTopic(); }
     bool IsAnOwner(const Actor *apTestOwner, bool abUseFaction, bool abRequiresOwner) const;
     int GetValue() const;
     DoorTeleportData *AddTeleport();
@@ -857,10 +869,11 @@ public:
     void SetActionAndRef(OBJECT_ACTION aeType, TESObjectREFR *apRefIn);
     TESObjectREFR *GetActionRef();
     void AddReferenceItem(TESObjectREFR *apObject, int aiNumber);
-    void AddBoundObjectItem(TESBoundObject *apObject, BSTSmartPointer<ExtraDataList, BSTSmartPointerIntrusiveRefCount> aspExtra, int aiNumber, TESObjectREFR *apOldContainer);
+    void AddBoundObjectItem(TESBoundObject *apObject, BSTSmartPointer<ExtraDataList> aspExtra, int aiNumber, TESObjectREFR *apOldContainer);
     void RemoveStolenItems(TESObjectREFR *apOtherContainer);
     void UniqueIDUpdate(TESObjectREFR *apDroppedRef, int aiNumberDropped) const;
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > DropItemIntoWorld(TESBoundObject *apObject, int ainumber, TESObjectREFR *apCreatedRef, const NiPoint3 *apPoint, const NiPoint3 *apRotate, ExtraDataList *apExtra);
+    BSPointerHandle<TESObjectREFR> DropItemIntoWorld(TESBoundObject *apObject, int ainumber, TESObjectREFR *apCreatedRef,
+                                                     const NiPoint3 *apPoint, const NiPoint3 *apRotate, ExtraDataList *apExtra);
     unsigned int GetGoldAmount() const;
     void PayGoldToContainer(TESObjectREFR *apRef, int aiAmount);
     void RemoveOutfitItems(BGSOutfit *apOutfit);
@@ -872,17 +885,22 @@ public:
     void RegisterInventoryEventSink(BSTEventSink<BGSInventoryListEvent::Event> *apSink);
     void UnregisterInventoryEventSink(BSTEventSink<BGSInventoryListEvent::Event> *apSink);
     const char *GetInventoryDisplayFullName(TESBoundObject *apObject, unsigned int auiStackID) const;
-    void FindAndWriteStackDataForInventoryItem(BGSInventoryItem::StackDataCompareFunctor &arCompareFunc, BGSInventoryItem::StackDataWriteFunctor &arWriteFunc, bool abAlwaysContinue);
-    void FindAndWriteStackDataForInventoryItem(TESBoundObject *apObject, BGSInventoryItem::StackDataCompareFunctor &arCompareFunc, BGSInventoryItem::StackDataWriteFunctor &arWriteFunc, bool (*apfObjCompFn)(TESBoundObject *, TESBoundObject *), bool abAlwaysContinue);
+    void FindAndWriteStackDataForInventoryItem(BGSInventoryItem::StackDataCompareFunctor &arCompareFunc,
+                                               BGSInventoryItem::StackDataWriteFunctor &arWriteFunc, bool abAlwaysContinue);
+    void FindAndWriteStackDataForInventoryItem(TESBoundObject *apObject, BGSInventoryItem::StackDataCompareFunctor &arCompareFunc,
+                                               BGSInventoryItem::StackDataWriteFunctor &arWriteFunc,
+                                               bool (*apfObjCompFn)(TESBoundObject *, TESBoundObject *), bool abAlwaysContinue);
     unsigned int GetInventoryObjectCount(const TESBoundObject *apObject) const;
     int GetInventoryCount(bool abPlayableCount, bool abEquippedCount) const;
     unsigned int GetInventoryItemCount() const;
     bool CanUnequipObject(const BGSObjectInstance &arObject, const BGSEquipSlot *apEquipSlot) const;
     bool IsObjectStackEquipped(TESBoundObject *apObject, unsigned int auiStackID) const;
     unsigned short FindNextUniqueID() const;
-    void SendContainerChangedEvent(const ExtraDataList *apExtra, TESObjectREFR *apOldContainer, const TESObjectREFR *apNewContainer, TESBoundObject *apBaseObject, int aiCount) const;
+    void SendContainerChangedEvent(const ExtraDataList *apExtra, TESObjectREFR *apOldContainer, const TESObjectREFR *apNewContainer,
+                                   TESBoundObject *apBaseObject, int aiCount) const;
     void AddTemporaryInventoryItem(BGSInventoryItem &arItem);
-    void AddInventoryItem(TESBoundObject *apObj, BSTSmartPointer<ExtraDataList, BSTSmartPointerIntrusiveRefCount> aspExtra, unsigned int auiCount, TESObjectREFR *apOldContainer, const INSTANCE_FILTER *apInstanceFilter, const TESObjectREFR *apOverrideRef);
+    void AddInventoryItem(TESBoundObject *apObj, BSTSmartPointer<ExtraDataList> aspExtra, unsigned int auiCount,
+                          TESObjectREFR *apOldContainer, const INSTANCE_FILTER *apInstanceFilter, const TESObjectREFR *apOverrideRef);
     void RemoveTemporaryInventoryItems();
     bool RemoveInventoryRef(TESObjectREFR *apRemoveRef, TESObjectREFR *apAddToCont, bool abDropInWorld);
     bool HasInventoryChanges() const { return pInventoryList != 0; }
@@ -896,11 +914,11 @@ public:
     void RemoveAllFromLeveledItem(TESForm *apLeveledItem);
     bool InitInventoryIfRequired(bool abIgnoreContainerExtraData);
     void InitScripts();
-    void InitWorn(const BSTSmartPointer<BipedAnim, BSTSmartPointerIntrusiveRefCount> &aspBipedAnim);
-    void InitFavorites(const BSTSmartPointer<BipedAnim, BSTSmartPointerIntrusiveRefCount> &aspBipedAnim, ENUM_FORM_ID aeFormType);
+    void InitWorn(const BSTSmartPointer<BipedAnim> &aspBipedAnim);
+    void InitFavorites(const BSTSmartPointer<BipedAnim> &aspBipedAnim, ENUM_FORM_ID aeFormType);
     void InitFromContainerExtra();
     void SetItemOwnership(TESBoundObject *apObject, unsigned int auiStackID, TESForm *apOwner);
-    void SetItemOriginalReference(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahOriginalRef, bool abOverwrite, TESForm *apSpecificForm);
+    void SetItemOriginalReference(BSPointerHandle<TESObjectREFR> ahOriginalRef, bool abOverwrite, TESForm *apSpecificForm);
     unsigned int FindInventoryItemIndex(TESBoundObject *apObject) const;
     const BGSInventoryItem *GetInventoryItemAt(unsigned int auiIndex) const;
     const BGSInventoryItem *GetInventoryItem(const TESBoundObject *apObject) const;
@@ -921,14 +939,16 @@ public:
     }
     void RemoveAllItems(TESObjectREFR *apOtherContainer, ITEM_REMOVE_REASON aeReason);
     TESBoundObject *RemoveMostValuableItem(TESObjectREFR *apOtherContainer, bool abOwner, BGSKeyword *apIgnoreKeyword, bool abDog);
-    void LoadObjectArray(const BSTSmartPointer<BipedAnim, BSTSmartPointerIntrusiveRefCount> &aspBipedAnim, BSTArray<BGSObjectInstance, BSTArrayHeapAllocator> &arObjectArray);
+    void LoadObjectArray(const BSTSmartPointer<BipedAnim> &aspBipedAnim, BSTArray<BGSObjectInstance> &arObjectArray);
     void FixDisplayedHeadParts(BSFaceGenNiNode *apFaceNode, bool abAllowDismembered, bool abEnableAllSegments);
     void SetTorchTimer(float afTime) const;
     BGSObjectInstanceT<TESObjectARMO> GetBestArmor(BIPED_OBJECT aeBodyPart, bool abUseCanNotWear) const;
     TESAmmo *GetBestAmmo(unsigned int *apuiCount) const;
-    BGSObjectInstanceT<TESObjectWEAP> GetBestWeapon(COMBAT_WEAPON_TYPE aeType, WEAPON_TYPE aeWeaponType, bool abUseCanNotWear, float *apfScore) const;
+    BGSObjectInstanceT<TESObjectWEAP> GetBestWeapon(COMBAT_WEAPON_TYPE aeType, WEAPON_TYPE aeWeaponType, bool abUseCanNotWear,
+                                                    float *apfScore) const;
     TESObjectLIGH *GetBestLight() const;
-    unsigned int GetKeywordItemCount(const BGSKeyword *apKeyword, ENUM_FORM_ID aeFilterType, bool abEquippedOnly, BSScrapArray<TESForm *> *apOutObjects) const;
+    unsigned int GetKeywordItemCount(const BGSKeyword *apKeyword, ENUM_FORM_ID aeFilterType, bool abEquippedOnly,
+                                     BSScrapArray<TESForm *> *apOutObjects) const;
     bool WornHasKeyword(BGSKeyword *apKeyword) const;
     bool GetItemCount(unsigned int &arRetVal, TESForm *apItem, bool abCountComponents);
     void GetComponentItems(BGSComponent *apComponent, BSScrapArray<TESForm *> &arOutObjects) const;
@@ -943,7 +963,8 @@ public:
     virtual void RestoreActorValue(const ActorValueInfo &arInfo, float afAmount);
     virtual float GetModifier(ACTOR_VALUE_MODIFIER aeModifier, const ActorValueInfo &arInfo) const;
     TESContainer *HasContainer() const;
-    // Calls arFunctor(item) for what the reference has in its inventory, or for what its base object contains when it has no inventory of its own.
+    // Calls arFunctor(item) for what the reference has in its inventory, or for what its base object contains when it has no inventory of
+    // its own.
     template <class Functor>
     void ForEachInventoryItem(Functor &arFunctor, bool abSkipIfOriginalContainer = false) const {
         if (HasInventoryChanges()) {
@@ -964,7 +985,8 @@ public:
         }
     }
 
-    // Calls arFunctor(item) for what the reference has in its inventory, or for what its base object contains when it has no inventory of its own.
+    // Calls arFunctor(item) for what the reference has in its inventory, or for what its base object contains when it has no inventory of
+    // its own.
     template <class Functor>
     void ForEachInventoryItem(const Functor &arFunctor, bool abSkipIfOriginalContainer = false) const {
         if (HasInventoryChanges()) {
@@ -1017,14 +1039,14 @@ public:
     bool InvalidatesPreCalcDataForCell(TESObjectCELL *apCell) const;
     MultiBoundMarkerData *GetMultiBoundData();
     const NiPoint3 &GetMultiBoundHalfExtent();
-    static BSMultiBound *GetMultiBound(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahRef);
+    static BSMultiBound *GetMultiBound(BSPointerHandle<TESObjectREFR> ahRef);
     void FreeMultiBound();
-    static BSMultiBoundRoom *GetMultiBoundRoom(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahRef);
+    static BSMultiBoundRoom *GetMultiBoundRoom(BSPointerHandle<TESObjectREFR> ahRef);
     void FreeMultiBoundRoom();
     TESObjectREFR *GetMultiBoundRef() const;
     void SetMultiBoundRef(TESObjectREFR *apRef);
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > GetSpawnContainer() const;
-    void SetSpawnContainer(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahCont);
+    BSPointerHandle<TESObjectREFR> GetSpawnContainer() const;
+    void SetSpawnContainer(BSPointerHandle<TESObjectREFR> ahCont);
     BGSLocationRefType *GetBaseLocationRefType() const;
     template <class Functor>
     void ForEachLocRefType(const Functor &arFunc) {
@@ -1034,7 +1056,7 @@ public:
     }
     BGSLocationRefType *GetFirstLocationRefType() const;
     bool HasLocationRefType(BGSLocationRefType *apType) const;
-    const BSTArray<BGSLocationRefType *, BSTArrayHeapAllocator> *GetLocRefTypeArray() const;
+    const BSTArray<BGSLocationRefType *> *GetLocRefTypeArray() const;
     void DrawLocRefTypeMarker(bool);
     static void CleanUpNewSpecialRef(TESObjectREFR &arRef);
     bool CheckUsesExternalEmittance();
@@ -1045,18 +1067,18 @@ public:
     bool AreRefLinksCircular();
     TESObjectREFR *GetLinkedRef(BGSKeyword *apKeyword) const;
     void SetLinkedRef(TESObjectREFR *apRef, BGSKeyword *apKeyword);
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > GetAcousticParent() const;
-    void SetAcousticParent(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > aParentSpace);
+    BSPointerHandle<TESObjectREFR> GetAcousticParent() const;
+    void SetAcousticParent(BSPointerHandle<TESObjectREFR> aParentSpace);
     bool CheckActivateParentLoop();
     bool IsActivatingChildren();
     void InitChildActivates(TESObjectREFR *apActionRef);
     bool UpdateChildActivates();
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > GetEnableStateParent() const;
-    void SetEnableStateParent(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahParent, bool abRemoveFromOldParent);
+    BSPointerHandle<TESObjectREFR> GetEnableStateParent() const;
+    void SetEnableStateParent(BSPointerHandle<TESObjectREFR> ahParent, bool abRemoveFromOldParent);
     bool GetEnableStateInverse() const;
     void SetEnableStateInverse(bool abVal);
     bool CheckEnableParentLoop();
-    BSSimpleList<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > > *GetEnableStateChildList();
+    BSSimpleList<BSPointerHandle<TESObjectREFR> > *GetEnableStateChildList();
     void UpdateEnableStateChildrenFlagsRecursive();
     void AttachToParentRef3D();
     void DetachFromParentRef3D();
@@ -1090,7 +1112,7 @@ public:
     bool TracksLoadEvents() const;
     void PostAttach(bool abAnimCallback);
     bool Get3D(BSScrapArray<NiAVObject *> &ar3DA) const;
-    void AddModelHandle(const BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>, BSResource::EntryDBTraits<BSModelDB::DBTraits, BSResource::EntryDB<BSModelDB::DBTraits> >::CArgs>, BSResource::EntryDB<BSModelDB::DBTraits> > &&aHandle) {
+    void AddModelHandle(const BSResource::EntryDB<BSModelDB::DBTraits>::HandleType &&aHandle) {
         if (pLoadedData)
             pLoadedData->HandleList.Add(std::move(aHandle));
     }
@@ -1098,7 +1120,7 @@ public:
         if (pLoadedData)
             pLoadedData->HandleList.Clear();
     }
-    void RemoveModelHandle(BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>, BSResource::EntryDBTraits<BSModelDB::DBTraits, BSResource::EntryDB<BSModelDB::DBTraits> >::CArgs>, BSResource::EntryDB<BSModelDB::DBTraits> > &);
+    void RemoveModelHandle(BSResource::EntryDB<BSModelDB::DBTraits>::HandleType &);
     bool Has3D() const { return pLoadedData != 0; }
     void SetLoadedDataFlag(unsigned int aiFlag, bool abValue) {
         if (pLoadedData) {
@@ -1163,18 +1185,19 @@ protected:
     void InitAnimation();
     bool InitKFAnimation(NiNode &arNodeForAnim);
     bool IsEditorMarker() const;
-    bool UpdateWeaponAnimations(const BSTSmartPointer<BipedAnim, BSTSmartPointerIntrusiveRefCount> &aspBipedAnim, const BSAnimationUpdateData &arUpdateData);
+    bool UpdateWeaponAnimations(const BSTSmartPointer<BipedAnim> &aspBipedAnim, const BSAnimationUpdateData &arUpdateData);
     void ReleaseAllAnimSounds();
     virtual bool PopulateGraphNodesToTarget(BSScrapArray<NiAVObject *> &arNodesToAnimate) const;
-    virtual bool ConstructAnimationGraph(BSTSmartPointer<BShkbAnimationGraph, BSTSmartPointerIntrusiveRefCount> &aspAnimGraph);
-    virtual void PostChangeAnimationManager(const BSTSmartPointer<BSAnimationGraphManager, BSTSmartPointerIntrusiveRefCount> &arspNewAnimGraphMgr, const BSTSmartPointer<BSAnimationGraphManager, BSTSmartPointerIntrusiveRefCount> &arspOldAnimGraphMgr);
+    virtual bool ConstructAnimationGraph(BSTSmartPointer<BShkbAnimationGraph> &aspAnimGraph);
+    virtual void PostChangeAnimationManager(const BSTSmartPointer<BSAnimationGraphManager> &arspNewAnimGraphMgr,
+                                            const BSTSmartPointer<BSAnimationGraphManager> &arspOldAnimGraphMgr);
     virtual void EventSuccessfullyProcessed();
     virtual void ModifyInitialAnimationStateImpl(const bool abAllowWhileLoading);
     static void SetPlayerRefr(TESObjectREFR *apPlayer) { pPlayerRefr = apPlayer; }
 private:
-    virtual bool SetAnimationGraphManagerImpl(const BSTSmartPointer<BSAnimationGraphManager, BSTSmartPointerIntrusiveRefCount> &arspAnimGraphMgr);
-    virtual bool GetAnimationGraphManagerImpl(BSTSmartPointer<BSAnimationGraphManager, BSTSmartPointerIntrusiveRefCount> &arspAnimGraphMgr) const;
-    virtual bool SetupAnimEventSinks(const BSTSmartPointer<BShkbAnimationGraph, BSTSmartPointerIntrusiveRefCount> &arspAnimGraph);
+    virtual bool SetAnimationGraphManagerImpl(const BSTSmartPointer<BSAnimationGraphManager> &arspAnimGraphMgr);
+    virtual bool GetAnimationGraphManagerImpl(BSTSmartPointer<BSAnimationGraphManager> &arspAnimGraphMgr) const;
+    virtual bool SetupAnimEventSinks(const BSTSmartPointer<BShkbAnimationGraph> &arspAnimGraph);
     virtual void DoFailedToLoadGraph() const;
     bool GetAnimationGraphPath(const NiAVObject &ar3D, BSStaticStringT<260> &arstrPath) const;
     bool IsAnimationGraphInactive();
@@ -1185,7 +1208,8 @@ public:
     void UpdateAnimation();
     void UpdateAnimation_Controllers(float afDelta);
     void UpdateAnimation_GraphManager(float afDelta);
-    void SetDismembered(BGSBodyPartDefs::LIMB_ENUM aeLimb, const BGSObjectInstance &arDeathObject, BGSBodyPartDefs::CAUSE_OF_DEATH aeDeath, BGSBodyPartDefs::LIMB_ENUM aeLastHitLimb, bool abExplodedLimb, const BSFixedString &arSeverRoot, float afOffset);
+    void SetDismembered(BGSBodyPartDefs::LIMB_ENUM aeLimb, const BGSObjectInstance &arDeathObject, BGSBodyPartDefs::CAUSE_OF_DEATH aeDeath,
+                        BGSBodyPartDefs::LIMB_ENUM aeLastHitLimb, bool abExplodedLimb, const BSFixedString &arSeverRoot, float afOffset);
     void SetLimbRemoved(BGSBodyPartDefs::LIMB_ENUM aeLimb, bool abRemoved);
     bool GetDismembered(BGSBodyPartDefs::LIMB_ENUM aeLimb);
     void SetDismembermentAppliedTo3D(BGSBodyPartDefs::LIMB_ENUM aeLimb);
@@ -1208,7 +1232,7 @@ public:
     void SetTextData(BGSMessage *apDisplayName, TESQuest *apOwnerQuest, unsigned int auiInstanceID);
     const char *GetDisplayFullName();
     bool HasDisplayFullName() const;
-    bool GetActivateText(BSStringT<char, -1, DynamicMemoryManagementPol> &arstrResultString);
+    bool GetActivateText(BSString &arstrResultString);
     static bool IsAshPile(const TESForm &arForm);
     const char *GetBaseFullName() const;
     TESBoundObject *GetObjectReference() const { return data.pObjectReference; }
@@ -1232,8 +1256,9 @@ public:
     void SetLocationOnReferenceSimple(const NiPoint3A &arPoint) { data.Location = arPoint; }
     bool BuildPathToTarget(TESObjectREFR *apTargetRef, TeleportPath *apOutResultPath, bool abIgnoreLocks, bool abUseStraightLinePathing);
     bool IsActivationBlocked() const;
-    int GetCount() const { return spExtraList->GetCount(); }
-    bool ActivateRef(TESObjectREFR *apActionRef, TESBoundObject *apObjecttoGet, int aiCount, bool abDefaultProcessingOnly, bool abFromScript, bool abLooping);
+    int GetCount() const { return QExtra().GetCount(); }
+    bool ActivateRef(TESObjectREFR *apActionRef, TESBoundObject *apObjecttoGet, int aiCount, bool abDefaultProcessingOnly,
+                     bool abFromScript, bool abLooping);
     COMMAND_REFUSAL_TYPE CalculateWouldDoFavor(Actor *apActor);
     static void MoveRefToNewSpace(TESObjectREFR *apRef, TESObjectCELL *apInterior, TESWorldSpace *apWorld);
     void Enable(bool aResetInventory);
@@ -1302,11 +1327,11 @@ public:
     bool IsInWater() const { return GetRelevantWaterHeight() > data.Location.z; }
     bool QUnderwater();
     void SetUnderwater(bool abVal);
-    void FindOverlappedCells(BSTArray<TESObjectCELL *, BSTArrayHeapAllocator> &arOutArray);
+    void FindOverlappedCells(BSTArray<TESObjectCELL *> &arOutArray);
     bool UpdateMultiboundShapeTransformsRecursive(NiAVObject *apObject);
     LOADED_REF_DATA *GetLoadedData() const { return pLoadedData; }
-    TBO_InstanceData *GetInstanceData() const { return spExtraList->GetInstanceData(); }
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > GetHandle();
+    TBO_InstanceData *GetInstanceData() const { return QExtra().GetInstanceData(); }
+    BSPointerHandle<TESObjectREFR> GetHandle();
     bool QPredestroyed() const { return bPredestroyed; }
     void AttachEnchantmentVisuals(NiAVObject *ap3D, TESForm *apItemOverride, ExtraDataList *apExtra);
     bool QWantsDelete() const { return CheckInGameFormFlags(1); }
@@ -1349,7 +1374,7 @@ protected:
     OBJ_REFR data;
     LOADED_REF_DATA *pLoadedData;
     BGSInventoryList *pInventoryList;
-    BSTSmartPointer<ExtraDataList, BSTSmartPointerIntrusiveRefCount> spExtraList;
+    BSTSmartPointer<ExtraDataList> spExtraList;
     unsigned short usRefScale;
     unsigned char eModelState;
     bool bPredestroyed;

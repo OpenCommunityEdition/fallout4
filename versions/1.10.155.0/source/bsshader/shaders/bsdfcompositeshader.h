@@ -23,7 +23,7 @@ public:
     unsigned int GetShaderDeclFromID(unsigned int auiID);
     virtual void GetTechniqueName(unsigned int auiTechniqueID, char * apBuffer, unsigned int auiBufferSize);
     static unsigned int GetTechniqueCount();
-    static void SetDirectionalFogPower(float afVal);
+    static void SetDirectionalFogPower(float afVal) { DirectionalFogPower = afVal; }
     BSTriShape * QScreenTriShape() const;
 protected:
     virtual unsigned int GetBonesVertexConstant() const;

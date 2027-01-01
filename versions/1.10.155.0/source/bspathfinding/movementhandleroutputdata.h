@@ -21,7 +21,11 @@ struct MovementData {
         fMovementSpeed = arData.fMovementSpeed;
         return *this;
     }
-    void Clear();
+    void Clear() {
+        MovementRotation = NiPoint3::ZERO;
+        RotationSpeed = NiPoint3::ZERO;
+        fMovementSpeed = 0.0f;
+    }
     NiPoint3A MovementRotation;  // 0x0
     NiPoint3A RotationSpeed;  // 0x10
     float fMovementSpeed;  // 0x20
@@ -38,7 +42,10 @@ struct MovementHandlerOutputDataSmallDelta : public MovementData {
         fTimeDelta = arData.fTimeDelta;
         return *this;
     }
-    void Clear();
+    void Clear() {
+        MovementData::Clear();
+        fTimeDelta = 0.0f;
+    }
     float fTimeDelta;  // 0x30
 };
 

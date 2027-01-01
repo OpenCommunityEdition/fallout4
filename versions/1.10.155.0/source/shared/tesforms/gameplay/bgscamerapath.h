@@ -1,4 +1,5 @@
 #pragma once
+#include "bscore/bsthashmap.h"
 #include "bscore/bssimplelist.h"
 #include "shared/ai/tescondition.h"
 #include "shared/formcomponents/tesform.h"
@@ -9,7 +10,6 @@ class NiFormArray;
 class TESFile;
 class TESObjectREFR;
 template <class T, class U, template <class, class> class V> class BSTHashMap;
-template <class T, class U> struct BSTDefaultScatterTable;
 
 struct PATH_PARENT_IDS {
     unsigned int iparentID;
@@ -33,7 +33,7 @@ public:
     virtual ~BGSCameraPath();
     virtual void InitializeData();
     virtual void ClearData();
-    virtual TESForm *CreateDuplicateForm(bool abCreateEditorID, BSTHashMap<TESForm *, TESForm *, BSTDefaultScatterTable> *apCopyMap);
+    virtual TESForm *CreateDuplicateForm(bool abCreateEditorID, BSTHashMap<TESForm *, TESForm *> *apCopyMap);
     virtual bool Load(TESFile *apFile);
     virtual void InitItemImpl();
     bool InitParents(bool abForcePrevOnNext);

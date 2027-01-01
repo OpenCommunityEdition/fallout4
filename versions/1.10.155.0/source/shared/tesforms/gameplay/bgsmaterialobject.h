@@ -6,7 +6,6 @@
 #include "shared/formcomponents/tesform.h"
 #include "shared/formcomponents/tesmodel.h"
 
-class BSTArrayHeapAllocator;
 class TESFile;
 
 class BGSMaterialObject : public TESForm, public TESModel, public BSMaterialObject {
@@ -33,5 +32,5 @@ public:
     void LoadPropertiesFromFileData();
     static void ReleaseAllProperties();
 private:
-    BSTArray<BGSMaterialObject::FILE_DATA, BSTArrayHeapAllocator> FileDataA;
+    BSTArray<BGSMaterialObject::FILE_DATA> FileDataA;
 };

@@ -14,7 +14,7 @@ class hkcdPlanarSolid;
 struct hkContainerHeapAllocator;
 struct hkGeometry;
 template <class T, class U> class hkArray;
-namespace hkcdPlanarGeometryPrimitives { class PlaneIdDiscriminant; }
+namespace hkcdPlanarGeometryPrimitives { struct PlaneIdDiscriminant; }
 
 class hkcdConvexCellsTree3D : public hkcdConvexCellsTree<hkcdConvexCellsCollection::Cell, hkHandle<unsigned int, 0, hkcdConvexCellsCollection::CellIdDiscriminant>, hkcdConvexCellsCollection> {
 public:
@@ -51,8 +51,8 @@ public:
     void collectUsedPlaneIds(hkBitField &, bool) const;
     void enableConnectivityCollection(bool);
     bool hasManifoldCells() const { return m_buildCellConnectivity; }
-    const hkcdConvexCellsCollection::Cell &getCell(hkHandle<unsigned int, 0, hkcdConvexCellsCollection::CellIdDiscriminant>) const;
-    hkcdConvexCellsCollection::Cell &accessCell(hkHandle<unsigned int, 0, hkcdConvexCellsCollection::CellIdDiscriminant>);
+    const hkcdConvexCellsCollection::Cell &getCell(hkHandle<unsigned int, 0, hkcdConvexCellsCollection::CellIdDiscriminant> cellId) const { return m_cells->getCell(cellId); }
+    hkcdConvexCellsCollection::Cell &accessCell(hkHandle<unsigned int, 0, hkcdConvexCellsCollection::CellIdDiscriminant> cellId) { return m_cells->accessCell(cellId); }
     int getNumBoundaryPlanes(hkHandle<unsigned int, 0, hkcdConvexCellsCollection::CellIdDiscriminant>) const;
     void createSplittingPolygon(hkHandle<unsigned int, 268435455, hkcdPlanarGeometryPrimitives::PlaneIdDiscriminant>, hkHandle<unsigned int, 268435455, hkcdPlanarGeometryPrimitives::PlaneIdDiscriminant> *) const;
 protected:

@@ -8,7 +8,6 @@ class BGSMovementType;
 class BSFixedString;
 class TESFile;
 template <class T, class U, template <class, class> class V> class BSTHashMap;
-template <class T, class U> struct BSTDefaultScatterTable;
 namespace Movement { struct MaxSpeeds; }
 
 class BGSMovementType : public TESForm {
@@ -35,6 +34,6 @@ public:
     static BGSMovementType *GetDefaultMovementType(BGSMovementType::BaseMoveType aeType);
     static const char *pBaseMoveTypeNames[4];
 protected:
-    static BSTHashMap<BSFixedString, BGSMovementType *, BSTDefaultScatterTable> MovementTypeMap;
+    static BSTHashMap<BSFixedString, BGSMovementType *> MovementTypeMap;
     Movement::TypeData MovementTypeData;
 };

@@ -1,12 +1,11 @@
 #pragma once
+#include "bscore/bsstring.h"
 #include "bsmain/xinisetting.h"
 #include "shared/formcomponents/tesmodel.h"
 #include "shared/tesforms/objects/tesobject.h"
 
 class INISettingCollection;
 class TESFile;
-template <class T, int U, template <class, int> class V> class BSStringT;
-template <class T, int U> class DynamicMemoryManagementPol;
 template <class T> class SettingT;
 
 class TESGrass : public TESBoundObject, public TESModel {
@@ -85,7 +84,7 @@ public:
     static float GetWaveOffsetRange() { return 1.75f; }
     virtual void InitializeData();
     virtual bool Load(TESFile *apFile);
-    static void GetTextForWaterState(TESGrass::GRASS_WATER_STATE aState, BSStringT<char, -1, DynamicMemoryManagementPol> &aOutString);
+    static void GetTextForWaterState(TESGrass::GRASS_WATER_STATE aState, BSString &aOutString);
 protected:
     static SettingT<INISettingCollection> fWaveOffsetRange;
     TESGrass::GRASS_DATA Data;

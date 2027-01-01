@@ -10,7 +10,6 @@ class BGSSaveFormBuffer;
 class TESFile;
 class TESNPC;
 template <class T, class U, template <class, class> class V> class BSTHashMap;
-template <class T, class U> struct BSTDefaultScatterTable;
 
 class BGSRelationship : public TESForm {
 public:
@@ -65,7 +64,7 @@ public:
     static const char *pRelationshipText[9];
     static int iNumericValueForRelationShip[9];
 protected:
-    static BSTHashMap<unsigned __int64, BGSRelationship *, BSTDefaultScatterTable> RelationshipMap;
+    static BSTHashMap<unsigned __int64, BGSRelationship *> RelationshipMap;
     TESNPC *pNPC1;
     TESNPC *pNPC2;
     BGSAssociationType *pAssocType;

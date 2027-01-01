@@ -1,11 +1,11 @@
 #pragma once
+#include "bssystem/bstsmartpointer.h"
 #include "bscore/bscoretypes.h"
 #include "shared/tesforms/character/bgsentrypoint.h"
 
 class Actor;
 class BShkbAnimationGraph;
 template <class T, template <class> class U> class BSTSmartPointer;
-template <class T> struct BSTSmartPointerIntrusiveRefCount;
 
 namespace {
 
@@ -17,7 +17,7 @@ struct OldActivateChoiceData {
 class ApplyOnAddAnimationGraphVisitor {
 public:
     ApplyOnAddAnimationGraphVisitor(Actor *, BGSEntryPoint::ENTRY_POINT);
-    BSContainer::ForEachResult operator()(const BSTSmartPointer<BShkbAnimationGraph, BSTSmartPointerIntrusiveRefCount> &);
+    BSContainer::ForEachResult operator()(const BSTSmartPointer<BShkbAnimationGraph> &);
 private:
     Actor *pOwner;
     BGSEntryPoint::ENTRY_POINT eEntryPoint;

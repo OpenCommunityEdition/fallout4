@@ -1,10 +1,10 @@
 #pragma once
 #include "bscore/bstarray.h"
 #include "bscore/bstsmallindexscattertable.h"
+#include "bsshader/bsrenderpass.h"
 
 class BSBatchRenderer;
 class BSGeometry;
-class BSRenderPass;
 class BSShader;
 class BSShaderMaterial;
 class BSTArrayHeapAllocator;
@@ -23,9 +23,27 @@ enum BATCHRENDERER_CREATION_MODE {
 
 struct PersistentPassList {
     PersistentPassList() : pHead(0), pTail(0) {}
-    void RemoveHeadUnchecked();
-    void AddFront(BSRenderPass * apRenderPass);
-    void AddBack(BSRenderPass * apRenderPass);
+    void RemoveHeadUnchecked() {
+        pHead = pHead->GetPassGroupNext();
+        if (!pHead)
+            pTail = 0;
+    }
+    void AddFront(BSRenderPass * apRenderPass) {
+        if (!pHead)
+            pTail = apRenderPass;
+        apRenderPass->SetPassGroupNext(pHead);
+        pHead = apRenderPass;
+    }
+    void AddBack(BSRenderPass * apRenderPass) {
+        if (!pHead) {
+            pHead = apRenderPass;
+            pTail = apRenderPass;
+        } else {
+            pTail->SetPassGroupNext(apRenderPass);
+            pTail = apRenderPass;
+        }
+        apRenderPass->SetPassGroupNext(0);
+    }
     void Clear() {
         pHead = 0;
         pTail = 0;
@@ -72,7 +90,10 @@ public:
         PassGroup() : pPassHead(0), uiPassEnum(0), usNextPassGroup(0xFFFF), usCommandBufferPasses(0xFFFF) {}
         ~PassGroup() {}
         void Clear(bool abReportNotEmpty, bool abFreePasses);
-        void AddUnsorted(BSRenderPass * apRenderPass);
+        void AddUnsorted(BSRenderPass * apRenderPass) {
+            apRenderPass->SetPassGroupNext(pPassHead);
+            pPassHead = apRenderPass;
+        }
         BSRenderPass * GetHead() const { return pPassHead; }
         unsigned int QPassEnum() const { return uiPassEnum; }
         void SetPassEnum(unsigned int auiPassEnum) { uiPassEnum = auiPassEnum; }
@@ -87,7 +108,9 @@ public:
         unsigned short usCommandBufferPasses;  // 0xe
     };
     struct RenderPassMapAccess {
-        static unsigned int QKeyHash(const BSTArray<BSBatchRenderer::PassGroup, BSTArrayHeapAllocator> & arGroupA, unsigned int auiIndex);
+        static unsigned int QKeyHash(const BSTArray<BSBatchRenderer::PassGroup, BSTArrayHeapAllocator> & arGroupA, unsigned int auiIndex) {
+            return arGroupA[auiIndex].QPassEnum();
+        }
     };
     struct SimpleListCache {
         SimpleListCache() : pHead(0) {}
@@ -135,17 +158,27 @@ public:
             ucGroup = static_cast<unsigned char>(auiGroup);
         }
         ~GeometryGroup();
-        bool GetFlag(unsigned int auiFlag);
-        void SetFlag(unsigned int auiFlag, bool abSetFlag);
+        bool GetFlag(unsigned int auiFlag) { return (ucFlags & (1 << (auiFlag & 7))) > 0; }
+        void SetFlag(unsigned int auiFlag, bool abSetFlag) {
+            if (abSetFlag)
+                ucFlags |= 1 << (auiFlag & 7);
+            else
+                ucFlags &= ~(1 << (auiFlag & 7));
+        }
         float QDepth() const { return fDepth; }
         void SetDepth(float afDepth) { fDepth = afDepth; }
         unsigned int QCount() const { return uiCount; }
         void RegisterPass(BSRenderPass * apRenderPass, bool abAddToFront, bool abAutoClearPasses);
-        void RemoveHead();
+        void RemoveHead() {
+            if (PassList.pHead) {
+                --uiCount;
+                PassList.RemoveHeadUnchecked();
+            }
+        }
         void ClearPasses(int aiShader);
         void ClearAndFreePasses(int aiShader);
         void Render(bool abAlphaPass);
-        BSGeometry * GetGeom();
+        BSGeometry * GetGeom() { return PassList.pHead ? PassList.pHead->pGeometry : 0; }
         PersistentPassList * GetPassList() { return &PassList; }
         BSBatchRenderer * GetBatchRenderer() { return pBatchRenderer; }
         static const unsigned int NUM_FLAG_BITS;
@@ -157,7 +190,9 @@ public:
         unsigned char ucGroup;  // 0x21
     };
     struct CommandBufferPassesMapAccess {
-        static unsigned int QKeyHash(const BSTArray<BSBatchRenderer::CommandBufferPassesDataEntry, BSTArrayHeapAllocator> & arEntryA, unsigned int auiIndex);
+        static unsigned int QKeyHash(const BSTArray<BSBatchRenderer::CommandBufferPassesDataEntry, BSTArrayHeapAllocator> & arEntryA, unsigned int auiIndex) {
+            return static_cast<unsigned int>(arEntryA[auiIndex].uiGroupAndPass) + static_cast<unsigned int>(arEntryA[auiIndex].uiGroupAndPass >> 32);
+        }
     };
     typedef BSTSmallIndexScatterTableTraits<BSTArray<BSBatchRenderer::PassGroup, BSTArrayHeapAllocator>, BSBatchRenderer::RenderPassMapAccess> RenderPassMapTraits;
     typedef BSTSmallIndexScatterTable<BSTSmallIndexScatterTableTraits<BSTArray<BSBatchRenderer::PassGroup, BSTArrayHeapAllocator>, BSBatchRenderer::RenderPassMapAccess> > RenderPassMapType;

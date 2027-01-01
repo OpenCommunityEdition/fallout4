@@ -26,7 +26,7 @@ public:
     virtual void CreatePixelShader(unsigned int);
 #endif
     static unsigned int GetTechniqueCount();
-    BSTriShape * QScreenTriShape() const;
+    BSTriShape * QScreenTriShape() const { return spScreenTriShape; }
     static BSFaceCustomizationShader * pInstance;
     static BSGraphics::Texture * pmaskTexA;
     static BSGraphics::Texture * pdiffuseTexA;

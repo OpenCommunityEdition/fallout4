@@ -1,4 +1,5 @@
 #pragma once
+#include "bsmain/bspointerhandle.h"
 #include "shared/ai/tescondition.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/formcomponents/tesimagespacemodifiableform.h"
@@ -10,7 +11,6 @@ class NiPoint3;
 class TESFile;
 class TESObjectREFR;
 template <class T, class U> class BSPointerHandle;
-template <int T, int U> class BSUntypedPointerHandle;
 
 class BGSCameraShot : public TESForm, public TESModel, public TESImageSpaceModifiableForm {
 public:
@@ -101,7 +101,8 @@ public:
     void SetNearTargetDistance(float afVal) { Data.fNearTargetDistance = afVal; }
     unsigned int QFlags() const { return Data.iFlags; }
     void SetFlags(unsigned int auiNewFlags) { Data.iFlags = auiNewFlags; }
-    void InitCamera(TESObjectREFR *apAttackerRef, TESObjectREFR *apTargetRef, float afPlaybackTimer, BGSCameraShot::CAM_USER aeCamUser, float afTargetOffscreenBorder, float afTargetOffscreenSpring);
+    void InitCamera(TESObjectREFR *apAttackerRef, TESObjectREFR *apTargetRef, float afPlaybackTimer, BGSCameraShot::CAM_USER aeCamUser,
+                    float afTargetOffscreenBorder, float afTargetOffscreenSpring);
     bool IsInitialized() const;
     void FreeCamera();
     void SetCameraLocation(NiAVObject *apLocation);
@@ -112,7 +113,7 @@ public:
     NiPoint3 GetTargetPos();
     NiAVObject *GetLocationNode() const;
     NiAVObject *GetTargetNode() const;
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > GetAttackerRef() const;
+    BSPointerHandle<TESObjectREFR> GetAttackerRef() const;
     NiAVObject *GetImagespaceTarget() const;
     static const NiPoint3 &QCurrentCameraPos();
     static float QCurrentLocationSpring();

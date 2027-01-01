@@ -23,7 +23,7 @@ public:
 private:
     MovementAvoidBoxResultSignal(const MovementAvoidBoxResultSignal &);
 public:
-    MovementAvoidBoxResultSignal();
+    MovementAvoidBoxResultSignal() : eState(0) {}
     ~MovementAvoidBoxResultSignal() {}
     void Get(MovementAvoidBoxResultSignal::Result &);
     bool TryGet(MovementAvoidBoxResultSignal::Result & arRetValue);

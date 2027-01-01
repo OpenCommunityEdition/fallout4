@@ -58,14 +58,14 @@ struct BSLensFlareSpriteData {
 class BSLensFlareSpriteRenderData : public NiRefObject {
 public:
     virtual void StartTextureLoad();
-    void SetTextureName(const BSFixedString & name);
+    void SetTextureName(const BSFixedString & name) { TextureName = name; }
     NiPointer<NiTexture> & GetLoadedTexture();
     void FinishTextureLoad();
     void ClearTexture();
     bool IsFlagSet(BSLensFlareSpriteData::Flags) const;
     void SetFlag(BSLensFlareSpriteData::Flags aeFlag, bool abValue);
     BSLensFlareSpriteData * GetData();
-    const BSLensFlareSpriteData & QData() const;
+    const BSLensFlareSpriteData & QData() const { return Data; }
 protected:
     BSLensFlareSpriteData Data;  // 0x10
     BSFixedString TextureName;  // 0x38

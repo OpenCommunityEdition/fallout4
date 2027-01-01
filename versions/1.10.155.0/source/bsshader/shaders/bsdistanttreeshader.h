@@ -18,8 +18,8 @@ public:
     virtual void CreateVertexShader(unsigned int);
     virtual void CreatePixelShader(unsigned int);
 #endif
-    static void SetTextureAtlas(NiTexture * apAtlas);
-    static NiTexture * QTextureAtlas();
+    static void SetTextureAtlas(NiTexture * apAtlas) { spTextureAtlas = apAtlas; }
+    static NiTexture * QTextureAtlas() { return spTextureAtlas; }
     static unsigned int GetTechniqueID(unsigned int auiPass);
 protected:
     void Shutdown();

@@ -1,4 +1,5 @@
 #pragma once
+#include "bscore/bsstring.h"
 #include "shared/formcomponents/bgsdestructibleobjectform.h"
 #include "shared/formcomponents/bgsforcedlocreftype.h"
 #include "shared/formcomponents/bgskeywordform.h"
@@ -25,8 +26,6 @@ class TESFile;
 class TESForm;
 class TESObjectREFR;
 class TESWaterForm;
-template <class T, int U, template <class, int> class V> class BSStringT;
-template <class T, int U> class DynamicMemoryManagementPol;
 namespace BSStreamer { class ScrapStreamer; }
 namespace TESObjectACTIDefs { struct RadioReceiverData; }
 
@@ -34,7 +33,8 @@ namespace TESObjectACTIDefs {
 
 struct RadioReceiverData {
     RadioReceiverData(float afFreq, float afVolume, BGSSoundOutput *apOutputOverride, bool abActive, bool aNoStatic)
-        : pOutputOverride(apOutputOverride), fFrequency(afFreq), fVolume(afVolume > 1.0f ? 1.0f : afVolume < 0.0f ? 0.0f : afVolume), bActive(abActive), NoStatic(aNoStatic) {}
+        : pOutputOverride(apOutputOverride), fFrequency(afFreq), fVolume(afVolume > 1.0f ? 1.0f : afVolume < 0.0f ? 0.0f : afVolume),
+          bActive(abActive), NoStatic(aNoStatic) {}
     RadioReceiverData() : pOutputOverride(0), fFrequency(0.0f), fVolume(1.0f), bActive(true), NoStatic(false) {}
     bool operator==(const TESObjectACTIDefs::RadioReceiverData &arOther) const {
         return pOutputOverride == arOther.pOutputOverride && fFrequency == arOther.fFrequency && fVolume == arOther.fVolume && bActive == arOther.bActive &&
@@ -51,7 +51,9 @@ struct RadioReceiverData {
 
 }  // namespace TESObjectACTIDefs
 
-class TESObjectACTI : public TESBoundAnimObject, public TESFullName, public BGSModelMaterialSwap, public TESMagicTargetForm, public BGSDestructibleObjectForm, public BGSOpenCloseForm, public BGSKeywordForm, public BGSPropertySheet, public BGSForcedLocRefType, public BGSNativeTerminalForm, public BGSNavmeshableObject {
+class TESObjectACTI : public TESBoundAnimObject, public TESFullName, public BGSModelMaterialSwap, public TESMagicTargetForm,
+        public BGSDestructibleObjectForm, public BGSOpenCloseForm, public BGSKeywordForm, public BGSPropertySheet,
+        public BGSForcedLocRefType, public BGSNativeTerminalForm, public BGSNavmeshableObject {
 public:
     enum ActiFlags {
         AF_NO_DISPLACEMENT = 1,
@@ -89,7 +91,7 @@ public:
     virtual bool IsHeadtrackMarker() const { return (GetFormFlags() & 0x400) ? true : false; }
     virtual bool Activate(TESObjectREFR *apItemActivated, TESObjectREFR *apActionRef, TESBoundObject *apObjecttoGet, int aicount);
     bool GetActivateOverrideText(BGSLocalizedString &arOutString) const;
-    virtual bool GetActivateText(TESObjectREFR *apItemActivated, BSStringT<char, -1, DynamicMemoryManagementPol> &arstrResultString);
+    virtual bool GetActivateText(TESObjectREFR *apItemActivated, BSString &arstrResultString);
     virtual COMMAND_REFUSAL_TYPE CalculateDoFavor(Actor *apActor, bool abOwned, TESObjectREFR *apItemActivated, float afMoralityMult) const;
     virtual void SaveGame(BGSSaveFormBuffer *apSaveGameBuffer);
     virtual void LoadGame(BGSLoadFormBuffer *apLoadGameBuffer);
@@ -105,24 +107,24 @@ public:
             uiFlags &= ~aeFlag;
     }
     virtual bool IsWater() const;
-    bool QIsProceduralWater() const { return (uiFlags >> 2) & 1; }
+    bool QIsProceduralWater() const { return (uiFlags & AF_IS_PROCEDURAL_WATER) != 0; }
     void SetIsProceduralWater(bool abSet) {
         if (abSet)
-            uiFlags |= 0x4;
+            uiFlags |= AF_IS_PROCEDURAL_WATER;
         else
-            uiFlags &= ~0x4;
+            uiFlags &= ~AF_IS_PROCEDURAL_WATER;
     }
-    bool QIsLODWater() const { return (uiFlags >> 3) & 1; }
+    bool QIsLODWater() const { return (uiFlags & AF_IS_LOD_WATER) != 0; }
     void SetIsLODWater(bool abSet) {
         if (abSet)
-            uiFlags |= 0x8;
+            uiFlags |= AF_IS_LOD_WATER;
         else
-            uiFlags &= ~0x8;
+            uiFlags &= ~AF_IS_LOD_WATER;
     }
-    bool QNoDisplacement() const { return uiFlags & 1; }
+    bool QNoDisplacement() const { return uiFlags & AF_NO_DISPLACEMENT; }
     void SetNoDisplacement(bool);
-    virtual bool GetIgnoredBySandbox() const { return (uiFlags >> 1) & 1; }
-    bool QIsRadio() const { return (uiFlags >> 4) & 1; }
+    virtual bool GetIgnoredBySandbox() const { return (uiFlags & AF_NO_SANDBOX) != 0; }
+    bool QIsRadio() const { return (uiFlags & AF_IS_A_RADIO) != 0; }
     void SetIsRadio(bool);
     void QReceiverData(TESObjectACTIDefs::RadioReceiverData &arOutData) const;
     float QRadioFrequency() const;

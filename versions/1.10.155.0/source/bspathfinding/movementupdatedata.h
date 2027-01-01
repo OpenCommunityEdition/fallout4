@@ -23,7 +23,7 @@ public:
     const MovementHandlerOutputDataSmallDelta & QHandlerOutputData() const;
     MovementHandlerOutputDataSmallDelta & QHandlerOutputData();
     const MovementTweenerOutputData & QTweenerOutputData() const;
-    MovementTweenerOutputData & QTweenerOutputData();
+    MovementTweenerOutputData & QTweenerOutputData() { return TweenerOutputData; }
 private:
     const MovementUpdateDataSmallDelta & operator=(const MovementUpdateDataSmallDelta &);
     MovementPathManagerUpdateData PathManagerUpdateData;  // 0x0

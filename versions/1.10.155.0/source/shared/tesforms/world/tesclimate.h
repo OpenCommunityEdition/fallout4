@@ -74,6 +74,6 @@ protected:
     TESTexture txSkyObjects[2];
     unsigned char ucData[6];
 #ifdef BETAVERSION
-    BSStringT<char, -1, DynamicMemoryManagementPol> strName;
+    BSString strName;
 #endif
 };

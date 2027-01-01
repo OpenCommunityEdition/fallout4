@@ -1,5 +1,7 @@
 #pragma once
 #include "bscore/bstarray.h"
+#include "bsshader/bsfadenode.h"
+#include "bsshader/bsshadermaterial.h"
 #include "bsshader/bsshaderproperty.h"
 #include "bsshader/shaders/bsparticleshaderemitter.h"
 #include "gamebryo/corelibs/nimain/nicolor.h"
@@ -25,8 +27,16 @@ public:
     BSGeometry * QGeometry() const;
     virtual BSShaderProperty::RenderPassArray * GetRenderPasses(BSGeometry *, unsigned int, BSShaderAccumulator *);
     BSParticleShaderCubeEmitter * GetEnvCube() const { return pCubeEmitter; }
-    BSParticleShaderSnowEmitter * GetEnvCubeSnow() const;
-    BSParticleShaderRainEmitter * GetEnvCubeRain() const;
+    BSParticleShaderSnowEmitter * GetEnvCubeSnow() const {
+        return pCubeEmitter && pCubeEmitter->QType() == BSParticleShaderEmitter::EMIT_ENVCUBESNOW ?
+            static_cast<BSParticleShaderSnowEmitter *>(pCubeEmitter) :
+            0;
+    }
+    BSParticleShaderRainEmitter * GetEnvCubeRain() const {
+        return pCubeEmitter && pCubeEmitter->QType() == BSParticleShaderEmitter::EMIT_ENVCUBERAIN ?
+            static_cast<BSParticleShaderRainEmitter *>(pCubeEmitter) :
+            0;
+    }
     virtual NiTexture * GetBaseTexture() const;
 #ifdef BETAVERSION
     virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *pkStrings);

@@ -5,7 +5,6 @@
 
 class BGSSoundCategory;
 class TESFile;
-template <class T, class U> struct BSTDefaultScatterTable;
 namespace BSStreamer { class ScrapStreamer; }
 
 class BGSSoundCategorySnapshot : public TESForm {
@@ -30,6 +29,6 @@ public:
     static const unsigned char ucHighestPrioritySC = 0;
     static const unsigned char ucLowestPrioritySC = 100;
 private:
-    BSTHashMap<BGSSoundCategory *, float, BSTDefaultScatterTable> CategoryMultM;
+    BSTHashMap<BGSSoundCategory *, float> CategoryMultM;
     unsigned char ucPriority;
 };

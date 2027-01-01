@@ -264,7 +264,9 @@ public:
                 return BSstricmp(pThisString, arString);
             return BSstrcmp(pThisString, arString);
         }
-        return pString != nullptr;
+        if (pString)
+            return 1;
+        return 0;
     }
 
     void MakeUpper() {

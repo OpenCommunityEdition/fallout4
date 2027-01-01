@@ -107,7 +107,6 @@ struct WorkshopNPCTransferEvent;
 template <class T, class U> class BSPointerHandleManagerInterface;
 template <class T, template <class> class U> class BSTSmartPointer;
 template <class T> class NiPointer;
-template <class T> struct BSTSmartPointerIntrusiveRefCount;
 namespace BGSMod { namespace Attachment { class Mod; }}
 namespace REFREventCallbacks { class IEventCallback; class IEventCallbackFactory; template <class T> class ConcreteEventCallbackFactory; }
 template <class T> class BSTEventSink;
@@ -123,13 +122,13 @@ protected:
     virtual const BSFixedString &GetType() const = 0;
     virtual bool Load(const BSStorage &);
 public:
-    static bool LoadAndCreate(const BSStorage &akStorage, BSTSmartPointer<REFREventCallbacks::IEventCallback, BSTSmartPointerIntrusiveRefCount> &arpNewCallback);
+    static bool LoadAndCreate(const BSStorage &akStorage, BSTSmartPointer<REFREventCallbacks::IEventCallback> &arpNewCallback);
 };
 
 class IEventCallbackFactory {
 public:
     virtual ~IEventCallbackFactory();
-    virtual void Create(BSTSmartPointer<REFREventCallbacks::IEventCallback, BSTSmartPointerIntrusiveRefCount> &) const = 0;
+    virtual void Create(BSTSmartPointer<REFREventCallbacks::IEventCallback> &) const = 0;
     virtual const char *GetCallbackType() const = 0;
     virtual REFREventCallbacks::IEventCallbackFactory *GetNext() const = 0;
     virtual void SetNext(REFREventCallbacks::IEventCallbackFactory *) = 0;
@@ -149,7 +148,7 @@ public:
         RegisterFactory(this);
     }
     virtual ~ConcreteEventCallbackFactory() { UnregisterFactory(this); }
-    virtual void Create(BSTSmartPointer<REFREventCallbacks::IEventCallback, BSTSmartPointerIntrusiveRefCount> &apNewObj) const { apNewObj = new T; }
+    virtual void Create(BSTSmartPointer<REFREventCallbacks::IEventCallback> &apNewObj) const { apNewObj = new T; }
     virtual const char *GetCallbackType() const { return pType; }
     virtual REFREventCallbacks::IEventCallbackFactory *GetNext() const { return pNext; }
     virtual void SetNext(REFREventCallbacks::IEventCallbackFactory *apFactory) {
@@ -181,7 +180,8 @@ struct HolotapeChatterEvent {
 private:
     HolotapeChatterEvent(const HolotapeChatterEvent &);
 public:
-    HolotapeChatterEvent(const NiPointer<TESObjectREFR> &aspRef, const NiPointer<TESObjectREFR> &aspTapeRef, const char *apChatter, float afNumericData, unsigned int auiTapeBaseID, unsigned short ausTapeUniqueID)
+    HolotapeChatterEvent(const NiPointer<TESObjectREFR> &aspRef, const NiPointer<TESObjectREFR> &aspTapeRef, const char *apChatter,
+                         float afNumericData, unsigned int auiTapeBaseID, unsigned short ausTapeUniqueID)
         : spRef(aspRef), strChatter(apChatter), fNumericData(afNumericData), spTapeRef(aspTapeRef), uiTapeBaseID(auiTapeBaseID),
           usTapeUniqueID(ausTapeUniqueID) {}
 private:
@@ -199,8 +199,10 @@ struct HolotapePlayEvent {
 private:
     HolotapePlayEvent(const HolotapePlayEvent &);
 public:
-    HolotapePlayEvent(TESObjectREFR *apHolotapeOriginalRef, TESObjectREFR *apTerminal, unsigned int auiHolotapeBaseID, unsigned short ausHolotapeRefID)
-        : spHolotapeOriginalRef(apHolotapeOriginalRef), spTerminal(apTerminal), uiHolotapeBaseID(auiHolotapeBaseID), usHolotapeRefID(ausHolotapeRefID) {}
+    HolotapePlayEvent(TESObjectREFR *apHolotapeOriginalRef, TESObjectREFR *apTerminal, unsigned int auiHolotapeBaseID,
+                      unsigned short ausHolotapeRefID)
+        : spHolotapeOriginalRef(apHolotapeOriginalRef), spTerminal(apTerminal), uiHolotapeBaseID(auiHolotapeBaseID),
+          usHolotapeRefID(ausHolotapeRefID) {}
 private:
     HolotapePlayEvent &operator=(const HolotapePlayEvent &);
 public:
@@ -214,12 +216,13 @@ struct TerminalMenuItemRunEvent {
 private:
     TerminalMenuItemRunEvent(const TerminalMenuItemRunEvent &);
 public:
-    TerminalMenuItemRunEvent(unsigned int auiTerminalFormID, unsigned short ausMenuItemID, TESObjectREFR &arTargetRef, const BSTSmartPointer<REFREventCallbacks::IEventCallback, BSTSmartPointerIntrusiveRefCount> &arspCallback)
+    TerminalMenuItemRunEvent(unsigned int auiTerminalFormID, unsigned short ausMenuItemID, TESObjectREFR &arTargetRef,
+                             const BSTSmartPointer<REFREventCallbacks::IEventCallback> &arspCallback)
         : spCallback(arspCallback), rTargetRef(arTargetRef), uiTerminalFormID(auiTerminalFormID), usMenuItemID(ausMenuItemID) {}
 private:
     TerminalMenuItemRunEvent &operator=(const TerminalMenuItemRunEvent &);
 public:
-    BSTSmartPointer<REFREventCallbacks::IEventCallback, BSTSmartPointerIntrusiveRefCount> spCallback;
+    BSTSmartPointer<REFREventCallbacks::IEventCallback> spCallback;
     TESObjectREFR &rTargetRef;
     unsigned int uiTerminalFormID;
     unsigned short usMenuItemID;
@@ -255,7 +258,8 @@ struct TESActiveEffectApplyRemoveEvent {
 private:
     TESActiveEffectApplyRemoveEvent(const TESActiveEffectApplyRemoveEvent &);
 public:
-    TESActiveEffectApplyRemoveEvent(const NiPointer<TESObjectREFR> &ahCaster, const NiPointer<TESObjectREFR> &ahTarget, unsigned short ausActiveEffectUniqueID, bool abIsApplied)
+    TESActiveEffectApplyRemoveEvent(const NiPointer<TESObjectREFR> &ahCaster, const NiPointer<TESObjectREFR> &ahTarget,
+                                    unsigned short ausActiveEffectUniqueID, bool abIsApplied)
         : hCaster(ahCaster), hTarget(ahTarget), usActiveEffectUniqueID(ausActiveEffectUniqueID), bIsApplied(abIsApplied) {}
 private:
     TESActiveEffectApplyRemoveEvent &operator=(const TESActiveEffectApplyRemoveEvent &);
@@ -357,8 +361,10 @@ struct TESContainerChangedEvent {
 private:
     TESContainerChangedEvent(const TESContainerChangedEvent &);
 public:
-    TESContainerChangedEvent(unsigned int auiOldContainerFormID, unsigned int auiNewContainerFormID, unsigned int auiBaseObjFormID, int aiItemCount, unsigned int auiReferenceFormID, unsigned short ausUniqueID)
-        : uiOldContainerFormID(auiOldContainerFormID), uiNewContainerFormID(auiNewContainerFormID), uiBaseObjFormID(auiBaseObjFormID), iItemCount(aiItemCount), uiReferenceFormID(auiReferenceFormID), usUniqueID(ausUniqueID) {}
+    TESContainerChangedEvent(unsigned int auiOldContainerFormID, unsigned int auiNewContainerFormID, unsigned int auiBaseObjFormID,
+                             int aiItemCount, unsigned int auiReferenceFormID, unsigned short ausUniqueID)
+        : uiOldContainerFormID(auiOldContainerFormID), uiNewContainerFormID(auiNewContainerFormID), uiBaseObjFormID(auiBaseObjFormID),
+          iItemCount(aiItemCount), uiReferenceFormID(auiReferenceFormID), usUniqueID(ausUniqueID) {}
 private:
     TESContainerChangedEvent &operator=(const TESContainerChangedEvent &);
 public:
@@ -437,8 +443,10 @@ struct TESEquipEvent {
 private:
     TESEquipEvent(const TESEquipEvent &);
 public:
-    TESEquipEvent(const NiPointer<TESObjectREFR> &ahActor, unsigned int auiBaseObjectFormID, unsigned short ausUniqueID, unsigned int auiOriginalRefrFormID, bool abEquipped)
-        : hActor(ahActor), uiBaseObjectFormID(auiBaseObjectFormID), uiOriginalRefrFormID(auiOriginalRefrFormID), usUniqueID(ausUniqueID), bEquipped(abEquipped) {}
+    TESEquipEvent(const NiPointer<TESObjectREFR> &ahActor, unsigned int auiBaseObjectFormID, unsigned short ausUniqueID,
+                  unsigned int auiOriginalRefrFormID, bool abEquipped)
+        : hActor(ahActor), uiBaseObjectFormID(auiBaseObjectFormID), uiOriginalRefrFormID(auiOriginalRefrFormID), usUniqueID(ausUniqueID),
+          bEquipped(abEquipped) {}
 private:
     TESEquipEvent &operator=(const TESEquipEvent &);
 public:
@@ -476,7 +484,8 @@ struct TESCommandModeCompleteCommandEvent {
 private:
     TESCommandModeCompleteCommandEvent(const TESCommandModeCompleteCommandEvent &);
 public:
-    TESCommandModeCompleteCommandEvent(const NiPointer<TESObjectREFR> &ahSubject, const NiPointer<TESObjectREFR> &ahTarget, int aiCommandValue)
+    TESCommandModeCompleteCommandEvent(const NiPointer<TESObjectREFR> &ahSubject, const NiPointer<TESObjectREFR> &ahTarget,
+                                       int aiCommandValue)
         : hSubject(ahSubject), hTarget(ahTarget), iCommand(aiCommandValue) {}
 private:
     TESCommandModeCompleteCommandEvent &operator=(const TESCommandModeCompleteCommandEvent &);
@@ -553,7 +562,8 @@ struct TESFurnitureEvent {
 private:
     TESFurnitureEvent(const TESFurnitureEvent &);
 public:
-    TESFurnitureEvent(const NiPointer<TESObjectREFR> &ahActor, const NiPointer<TESObjectREFR> &ahTarget, TESFurnitureEvent::FurnitureEventType aeEventType)
+    TESFurnitureEvent(const NiPointer<TESObjectREFR> &ahActor, const NiPointer<TESObjectREFR> &ahTarget,
+                      TESFurnitureEvent::FurnitureEventType aeEventType)
         : hActor(ahActor), hTargetFurniture(ahTarget), eType(aeEventType) {}
 private:
     TESFurnitureEvent &operator=(const TESFurnitureEvent &);
@@ -579,8 +589,10 @@ class TESHitEvent {
     TESHitEvent(const TESHitEvent &arHitData);
 public:
     TESHitEvent(const HitData &arHitData) : HitData(arHitData), uiSourceFormID(0), uiProjectileFormID(0), bUsesHitData(true) {}
-    TESHitEvent(const NiPointer<TESObjectREFR> &aspTarget, const NiPointer<TESObjectREFR> &aspCause, unsigned int auiSourceFormID, unsigned int auiProjectileFormID, const BSFixedString &arMaterial)
-        : spTarget(aspTarget), spCause(aspCause), Material(arMaterial), uiSourceFormID(auiSourceFormID), uiProjectileFormID(auiProjectileFormID), bUsesHitData(false) {}
+    TESHitEvent(const NiPointer<TESObjectREFR> &aspTarget, const NiPointer<TESObjectREFR> &aspCause, unsigned int auiSourceFormID,
+                unsigned int auiProjectileFormID, const BSFixedString &arMaterial)
+        : spTarget(aspTarget), spCause(aspCause), Material(arMaterial), uiSourceFormID(auiSourceFormID),
+          uiProjectileFormID(auiProjectileFormID), bUsesHitData(false) {}
     TESObjectREFR *GetTarget() const;
     TESObjectREFR *GetCause() const;
     const BSFixedString &GetMaterial() const;
@@ -590,8 +602,12 @@ public:
     bool QUsesHitData() const { return bUsesHitData; }
     bool GetPowerAttack() const { return bUsesHitData && HitData.IsFlagSet(::HitData::HD_POWER_ATTACK); }
     bool GetSneakAttack() const { return bUsesHitData && HitData.IsFlagSet(::HitData::HD_SNEAK_ATTACK); }
-    bool GetBashAttack() const { return bUsesHitData && HitData.IsFlagSet(static_cast< ::HitData::Flag>(::HitData::HD_BASH | ::HitData::HD_TIMED_BASH)); }
-    bool GetHitBlocked() const { return bUsesHitData && HitData.IsFlagSet(static_cast< ::HitData::Flag>(::HitData::HD_BLOCKED | ::HitData::HD_BLOCK_WITH_WEAPON)); }
+    bool GetBashAttack() const {
+        return bUsesHitData && HitData.IsFlagSet(static_cast< ::HitData::Flag>(::HitData::HD_BASH | ::HitData::HD_TIMED_BASH));
+    }
+    bool GetHitBlocked() const {
+        return bUsesHitData && HitData.IsFlagSet(static_cast< ::HitData::Flag>(::HitData::HD_BLOCKED | ::HitData::HD_BLOCK_WITH_WEAPON));
+    }
 private:
     TESHitEvent &operator=(const TESHitEvent &);
     HitData HitData;
@@ -677,7 +693,8 @@ struct TESMagicEffectApplyEvent {
 private:
     TESMagicEffectApplyEvent(const TESMagicEffectApplyEvent &);
 public:
-    TESMagicEffectApplyEvent(const NiPointer<TESObjectREFR> &ahTarget, const NiPointer<TESObjectREFR> &ahCaster, unsigned int auiMagicEffectFormID)
+    TESMagicEffectApplyEvent(const NiPointer<TESObjectREFR> &ahTarget, const NiPointer<TESObjectREFR> &ahCaster,
+                             unsigned int auiMagicEffectFormID)
         : hTarget(ahTarget), hCaster(ahCaster), uiMagicEffectFormID(auiMagicEffectFormID) {}
 private:
     TESMagicEffectApplyEvent &operator=(const TESMagicEffectApplyEvent &);
@@ -691,7 +708,8 @@ struct TESMagicWardHitEvent {
 private:
     TESMagicWardHitEvent(const TESMagicWardHitEvent &);
 public:
-    TESMagicWardHitEvent(const NiPointer<TESObjectREFR> &aspTarget, const NiPointer<TESObjectREFR> &aspCaster, unsigned int auiSpellFormID, unsigned int auiStatus)
+    TESMagicWardHitEvent(const NiPointer<TESObjectREFR> &aspTarget, const NiPointer<TESObjectREFR> &aspCaster, unsigned int auiSpellFormID,
+                         unsigned int auiStatus)
         : spTarget(aspTarget), spCaster(aspCaster), uiSpellFormID(auiSpellFormID), uiStatus(auiStatus) {}
 private:
     TESMagicWardHitEvent &operator=(const TESMagicWardHitEvent &);
@@ -755,7 +773,8 @@ struct TESPackageEvent {
 private:
     TESPackageEvent(const TESPackageEvent &);
 public:
-    TESPackageEvent(unsigned int auiPackageFormID, const NiPointer<TESObjectREFR> &ahActorRef, TESPackageEvent::PackageEventType aeEventType)
+    TESPackageEvent(unsigned int auiPackageFormID, const NiPointer<TESObjectREFR> &ahActorRef,
+                    TESPackageEvent::PackageEventType aeEventType)
         : hActorRef(ahActorRef), uiPackageFormID(auiPackageFormID), eType(aeEventType) {}
 private:
     TESPackageEvent &operator=(const TESPackageEvent &);
@@ -769,7 +788,8 @@ struct TESPerkEntryRunEvent {
 private:
     TESPerkEntryRunEvent(const TESPerkEntryRunEvent &);
 public:
-    TESPerkEntryRunEvent(unsigned int auiPerkFormID, unsigned short ausPerkEntryID, const NiPointer<TESObjectREFR> &apTargetRef, const NiPointer<TESObjectREFR> &apPerkOwner)
+    TESPerkEntryRunEvent(unsigned int auiPerkFormID, unsigned short ausPerkEntryID, const NiPointer<TESObjectREFR> &apTargetRef,
+                         const NiPointer<TESObjectREFR> &apPerkOwner)
         : pTargetRef(apTargetRef), pPerkOwner(apPerkOwner), uiPerkFormID(auiPerkFormID), usPerkEntryID(ausPerkEntryID) {}
 private:
     TESPerkEntryRunEvent &operator=(const TESPerkEntryRunEvent &);
@@ -806,12 +826,13 @@ struct TESQuestStageEvent {
 private:
     TESQuestStageEvent(const TESQuestStageEvent &);
 public:
-    TESQuestStageEvent(unsigned int auiQuestFormID, unsigned short ausStageID, unsigned char aucItemID, const BSTSmartPointer<REFREventCallbacks::IEventCallback, BSTSmartPointerIntrusiveRefCount> &apCallback)
+    TESQuestStageEvent(unsigned int auiQuestFormID, unsigned short ausStageID, unsigned char aucItemID,
+                       const BSTSmartPointer<REFREventCallbacks::IEventCallback> &apCallback)
         : pCallback(apCallback), uiQuestFormID(auiQuestFormID), usStageID(ausStageID), ucItemID(aucItemID) {}
 private:
     TESQuestStageEvent &operator=(const TESQuestStageEvent &);
 public:
-    BSTSmartPointer<REFREventCallbacks::IEventCallback, BSTSmartPointerIntrusiveRefCount> pCallback;
+    BSTSmartPointer<REFREventCallbacks::IEventCallback> pCallback;
     unsigned int uiQuestFormID;
     unsigned short usStageID;
     unsigned char ucItemID;
@@ -875,7 +896,8 @@ struct TESSceneEvent {
 private:
     TESSceneEvent(const TESSceneEvent &);
 public:
-    TESSceneEvent(unsigned int auiSceneFormID, TESSceneEvent::SceneEventType aeEventType, unsigned short ausQuestStageID, const BSTSmartPointer<REFREventCallbacks::IEventCallback, BSTSmartPointerIntrusiveRefCount> &apCallback)
+    TESSceneEvent(unsigned int auiSceneFormID, TESSceneEvent::SceneEventType aeEventType, unsigned short ausQuestStageID,
+                  const BSTSmartPointer<REFREventCallbacks::IEventCallback> &apCallback)
         : uiSceneFormID(auiSceneFormID), eType(aeEventType), usQuestStageID(ausQuestStageID), pCallback(apCallback) {}
 private:
     TESSceneEvent &operator=(const TESSceneEvent &);
@@ -883,15 +905,17 @@ public:
     unsigned int uiSceneFormID;
     TESSceneEvent::SceneEventType eType;
     unsigned short usQuestStageID;
-    BSTSmartPointer<REFREventCallbacks::IEventCallback, BSTSmartPointerIntrusiveRefCount> pCallback;
+    BSTSmartPointer<REFREventCallbacks::IEventCallback> pCallback;
 };
 
 struct TESSceneActionEvent {
 private:
     TESSceneActionEvent(const TESSceneActionEvent &);
 public:
-    TESSceneActionEvent(unsigned int auiSceneFormID, unsigned int auiActionID, unsigned int auiQuestFormID, unsigned int auiRefAliasID, unsigned short ausQuestStageID, const BSTSmartPointer<REFREventCallbacks::IEventCallback, BSTSmartPointerIntrusiveRefCount> &apCallback)
-        : uiSceneFormID(auiSceneFormID), uiActionID(auiActionID), uiQuestFormID(auiQuestFormID), uiRefAliasID(auiRefAliasID), usQuestStageID(ausQuestStageID), pCallback(apCallback) {}
+    TESSceneActionEvent(unsigned int auiSceneFormID, unsigned int auiActionID, unsigned int auiQuestFormID, unsigned int auiRefAliasID,
+                        unsigned short ausQuestStageID, const BSTSmartPointer<REFREventCallbacks::IEventCallback> &apCallback)
+        : uiSceneFormID(auiSceneFormID), uiActionID(auiActionID), uiQuestFormID(auiQuestFormID), uiRefAliasID(auiRefAliasID),
+          usQuestStageID(ausQuestStageID), pCallback(apCallback) {}
 private:
     TESSceneActionEvent &operator=(const TESSceneActionEvent &);
 public:
@@ -900,7 +924,7 @@ public:
     unsigned int uiQuestFormID;
     unsigned int uiRefAliasID;
     unsigned short usQuestStageID;
-    BSTSmartPointer<REFREventCallbacks::IEventCallback, BSTSmartPointerIntrusiveRefCount> pCallback;
+    BSTSmartPointer<REFREventCallbacks::IEventCallback> pCallback;
 };
 
 struct TESScenePhaseEvent {
@@ -911,8 +935,10 @@ struct TESScenePhaseEvent {
 private:
     TESScenePhaseEvent(const TESScenePhaseEvent &);
 public:
-    TESScenePhaseEvent(unsigned int auiSceneFormID, unsigned int auiPhaseIndex, TESScenePhaseEvent::ScenePhaseEventType aeEventType, unsigned short ausQuestStageID, const BSTSmartPointer<REFREventCallbacks::IEventCallback, BSTSmartPointerIntrusiveRefCount> &apCallback)
-        : uiSceneFormID(auiSceneFormID), uiPhaseIndex(auiPhaseIndex), eType(aeEventType), usQuestStageID(ausQuestStageID), pCallback(apCallback) {}
+    TESScenePhaseEvent(unsigned int auiSceneFormID, unsigned int auiPhaseIndex, TESScenePhaseEvent::ScenePhaseEventType aeEventType,
+                       unsigned short ausQuestStageID, const BSTSmartPointer<REFREventCallbacks::IEventCallback> &apCallback)
+        : uiSceneFormID(auiSceneFormID), uiPhaseIndex(auiPhaseIndex), eType(aeEventType), usQuestStageID(ausQuestStageID),
+          pCallback(apCallback) {}
 private:
     TESScenePhaseEvent &operator=(const TESScenePhaseEvent &);
 public:
@@ -920,7 +946,7 @@ public:
     unsigned int uiPhaseIndex;
     TESScenePhaseEvent::ScenePhaseEventType eType;
     unsigned short usQuestStageID;
-    BSTSmartPointer<REFREventCallbacks::IEventCallback, BSTSmartPointerIntrusiveRefCount> pCallback;
+    BSTSmartPointer<REFREventCallbacks::IEventCallback> pCallback;
 };
 
 struct TESSellEvent {
@@ -984,13 +1010,15 @@ struct TESTopicInfoEvent {
 private:
     TESTopicInfoEvent(const TESTopicInfoEvent &);
 public:
-    TESTopicInfoEvent(unsigned int auiTopicInfoFormID, const NiPointer<TESObjectREFR> &ahSpeakerRef, TESTopicInfoEvent::TopicInfoEventType aeEventType, unsigned short ausStage, const BSTSmartPointer<REFREventCallbacks::IEventCallback, BSTSmartPointerIntrusiveRefCount> &apCallback)
+    TESTopicInfoEvent(unsigned int auiTopicInfoFormID, const NiPointer<TESObjectREFR> &ahSpeakerRef,
+                      TESTopicInfoEvent::TopicInfoEventType aeEventType, unsigned short ausStage,
+                      const BSTSmartPointer<REFREventCallbacks::IEventCallback> &apCallback)
         : hSpeakerRef(ahSpeakerRef), pCallback(apCallback), uiTopicInfoFormID(auiTopicInfoFormID), eType(aeEventType), usStage(ausStage) {}
 private:
     TESTopicInfoEvent &operator=(const TESTopicInfoEvent &);
 public:
     NiPointer<TESObjectREFR> hSpeakerRef;
-    BSTSmartPointer<REFREventCallbacks::IEventCallback, BSTSmartPointerIntrusiveRefCount> pCallback;
+    BSTSmartPointer<REFREventCallbacks::IEventCallback> pCallback;
     unsigned int uiTopicInfoFormID;
     TESTopicInfoEvent::TopicInfoEventType eType;
     unsigned short usStage;
@@ -1030,7 +1058,9 @@ struct TESTrapHitEvent : public TESTriggerEvent {
 private:
     TESTrapHitEvent(const TESTrapHitEvent &);
 public:
-    TESTrapHitEvent(TESTrapHitEvent::TrapHitEventType aeEventType, const NiPointer<TESObjectREFR> &ahTrap, const NiPointer<TESObjectREFR> &ahActionRef, const hkVector4f &arTrapVelocity, const hkVector4f &arTrapLocation, unsigned int aeMaterial, bool abInitialHit, hknpMotionPropertiesId::Preset aeMotionType)
+    TESTrapHitEvent(TESTrapHitEvent::TrapHitEventType aeEventType, const NiPointer<TESObjectREFR> &ahTrap,
+                    const NiPointer<TESObjectREFR> &ahActionRef, const hkVector4f &arTrapVelocity, const hkVector4f &arTrapLocation,
+                    unsigned int aeMaterial, bool abInitialHit, hknpMotionPropertiesId::Preset aeMotionType)
         : TESTriggerEvent(ahTrap, ahActionRef), eEventType(aeEventType), trapVelocity(arTrapVelocity), trapLocation(arTrapLocation),
           eMaterial(aeMaterial), eMotionType(aeMotionType), bInitialHit(abInitialHit) {}
 private:
@@ -1074,8 +1104,10 @@ struct TESUniqueIDChangeEvent {
 private:
     TESUniqueIDChangeEvent(const TESUniqueIDChangeEvent &);
 public:
-    TESUniqueIDChangeEvent(unsigned short ausOldUniqueID, unsigned int auiOldBaseID, unsigned short ausNewUniqueID, unsigned int auiNewBaseID, unsigned int auiObjectID)
-        : uiOldBaseID(auiOldBaseID), uiNewBaseID(auiNewBaseID), uiObjectID(auiObjectID), usOldUniqueID(ausOldUniqueID), usNewUniqueID(ausNewUniqueID) {}
+    TESUniqueIDChangeEvent(unsigned short ausOldUniqueID, unsigned int auiOldBaseID, unsigned short ausNewUniqueID,
+                           unsigned int auiNewBaseID, unsigned int auiObjectID)
+        : uiOldBaseID(auiOldBaseID), uiNewBaseID(auiNewBaseID), uiObjectID(auiObjectID), usOldUniqueID(ausOldUniqueID),
+          usNewUniqueID(ausNewUniqueID) {}
 private:
     TESUniqueIDChangeEvent &operator=(const TESUniqueIDChangeEvent &);
 public:
@@ -1293,7 +1325,8 @@ struct WorkshopNPCTransferEvent {
 private:
     WorkshopNPCTransferEvent(const WorkshopNPCTransferEvent &);
 public:
-    WorkshopNPCTransferEvent(BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > &aspWNPCRef, const BGSLocation *apLocation, const BGSKeyword *apActionKW)
+    WorkshopNPCTransferEvent(BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > &aspWNPCRef,
+                             const BGSLocation *apLocation, const BGSKeyword *apActionKW)
         : spWNPCRef(aspWNPCRef), pLocation(apLocation), pActionKW(apActionKW) {}
 private:
     WorkshopNPCTransferEvent &operator=(const WorkshopNPCTransferEvent &);

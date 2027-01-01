@@ -1,4 +1,5 @@
 #pragma once
+#include "bscore/bsstring.h"
 #include "bscore/bstarray.h"
 #include "shared/formcomponents/bgsattachparentarray.h"
 #include "shared/sharedenums.h"
@@ -8,7 +9,6 @@
 class Actor;
 class BGSKeyword;
 class BSFurnitureMarker;
-class BSTArrayHeapAllocator;
 class NiAVObject;
 class NiPoint3;
 class TESBoundObject;
@@ -16,8 +16,6 @@ class TESContainer;
 class TESFile;
 class TESForm;
 class TESObjectREFR;
-template <class T, int U, template <class, int> class V> class BSStringT;
-template <class T, int U> class DynamicMemoryManagementPol;
 template <class T> class NiPointer;
 
 struct WorkbenchData {
@@ -93,7 +91,7 @@ public:
     void SetAssociatedForm(TESForm *);
     virtual bool LoopingActivate(TESObjectREFR *apItemActivated, TESObjectREFR *apActionRef);
     virtual bool Activate(TESObjectREFR *, TESObjectREFR *, TESBoundObject *, int);
-    virtual bool GetActivateText(TESObjectREFR *apItemActivated, BSStringT<char, -1, DynamicMemoryManagementPol> &arstrResultString);
+    virtual bool GetActivateText(TESObjectREFR *apItemActivated, BSString &arstrResultString);
     NiPoint3 GetMarkerTargetOffset(unsigned int, float);
     float GetMarkerHeadingOffset(unsigned int);
     static void ServeTime(char acButtonPressed);
@@ -133,13 +131,13 @@ public:
     static const unsigned int uiTypeID = FURN_ID;
 protected:
 #ifdef BETAVERSION
-    BSTArray<unsigned int, BSTArrayHeapAllocator> uiMarkerPropertiesA;
+    BSTArray<unsigned int> uiMarkerPropertiesA;
     TESModel MarkerModel;
 #endif
-    BSTArray<TESFurniture::EntryPointData, BSTArrayHeapAllocator> EntryPointDataArray;
+    BSTArray<TESFurniture::EntryPointData> EntryPointDataArray;
     BGSAttachParentArray AttachParents;
     WorkbenchData WBData;
     unsigned int iFurnFlags;
     TESForm *pAssociatedForm;
-    BSTArray<BSFurnitureMarker, BSTArrayHeapAllocator> MarkersArray;
+    BSTArray<BSFurnitureMarker> MarkersArray;
 };

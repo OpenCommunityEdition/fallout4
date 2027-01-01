@@ -42,7 +42,9 @@ struct AMMO_SAVE_DATA {
     unsigned int uiHealth;
 };
 
-class TESAmmo : public TESBoundObject, public TESFullName, public BGSModelMaterialSwap, public TESIcon, public BGSMessageIcon, public TESValueForm, public BGSDestructibleObjectForm, public BGSPickupPutdownSounds, public TESDescription, public BGSKeywordForm, public TESWeightForm {
+class TESAmmo : public TESBoundObject, public TESFullName, public BGSModelMaterialSwap, public TESIcon, public BGSMessageIcon,
+        public TESValueForm, public BGSDestructibleObjectForm, public BGSPickupPutdownSounds, public TESDescription,
+        public BGSKeywordForm, public TESWeightForm {
 public:
     TESAmmo();
     virtual ~TESAmmo();

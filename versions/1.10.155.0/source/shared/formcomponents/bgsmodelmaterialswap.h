@@ -22,7 +22,8 @@ public:
     static void LoadColorRemappingIndexChunk(BGSModelMaterialSwap *apModel, TESFile *apFile);
     virtual void InitComponent(TESForm *apOwner);
     virtual void CopyComponent(BaseFormComponent *apCopyFC);
-    static void SwapMaterials(NiAVObject *ap3D, const BGSModelMaterialSwap *apBaseSwap, const BGSMaterialSwap *apOverrideSwap, const TBO_InstanceData *apInstData, BSTextureDB::QueuedHandles *apRequestOnlyTask);
+    static void SwapMaterials(NiAVObject *ap3D, const BGSModelMaterialSwap *apBaseSwap, const BGSMaterialSwap *apOverrideSwap,
+                              const TBO_InstanceData *apInstData, BSTextureDB::QueuedHandles *apRequestOnlyTask);
     void SwapMaterials(NiAVObject *ap3D) const;
     static bool HasMaterialSwap(TESForm *apForm, TESObjectREFR *apRequester);
     void SetMaterialSwapForm(BGSMaterialSwap *apSwap) { pSwapForm = apSwap; }
@@ -30,7 +31,8 @@ public:
     void SetColorRemappingIndex(float afIndex) { fColorRemappingIndex = afIndex; }
     float QColorRemappingIndex() const { return fColorRemappingIndex; }
     virtual BGSModelMaterialSwap *GetAsModelMaterialSwap() { return this; }
-    static void Apply(NiAVObject *ap3D, const BGSMaterialSwap *apSwap, float afBaseColorRemappingIndex, float afColorRemappingIndexOverride, BSTextureDB::QueuedHandles *apRequestOnlyTask);
+    static void Apply(NiAVObject *ap3D, const BGSMaterialSwap *apSwap, float afBaseColorRemappingIndex, float afColorRemappingIndexOverride,
+                      BSTextureDB::QueuedHandles *apRequestOnlyTask);
     static unsigned int CountMaterials(NiAVObject *ap3D);
     static const unsigned int uiComponentType = 'SMMC';
     BGSMaterialSwap *pSwapForm;

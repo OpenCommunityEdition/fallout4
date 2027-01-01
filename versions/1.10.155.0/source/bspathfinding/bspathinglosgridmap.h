@@ -1,11 +1,13 @@
 #pragma once
+#include "bscore/bscoremath.h"
 #include "bscore/bsreadwritelock.h"
 #include "bscore/bstarray.h"
 #include "bscore/bsthashmap.h"
+#include "bspathfinding/bsnavmeshinfo.h"
 #include "bspathfinding/bspathinglocation.h"
+#include "bspathfinding/imovementparameters.h"
 
 class BSNavmesh;
-class BSNavmeshInfo;
 class BSPathingLOSGrid;
 class BSPathingLOSGridCell;
 class BSPathingLOSGridMap;
@@ -42,8 +44,8 @@ public:
     float GetSightRadius() const { return fSightRadius; }
     bool IsLocationSeen(const BSPathingLocation & arLocation) const;
     bool SetLocationSeen(const BSPathingLocation & arLocation, bool abSeen);
-    void IncRef();
-    unsigned int DecRef();
+    void IncRef() { BSAtomicIncrement(iRefCount); }
+    unsigned int DecRef() { return BSAtomicDecrement(iRefCount); }
 protected:
     bool Setup(const BSTObjectArena<BSTSmartPointer<BSNavmesh, BSTSmartPointerIntrusiveRefCount>, BSTObjectArenaScrapAlloc, 32> & aNavMeshes);
     BSTHashMap<unsigned int, BSPathingLOSGrid *, BSTDefaultScatterTable> NavMeshToLOSGridMap;  // 0x8
@@ -71,7 +73,11 @@ public:
     void CopyTo(BSPathingLOSGrid & arCopy) const;
     bool SetLOSMapFromSeenTriangles(BSTSmartPointer<BSPathingLOSMap, BSTSmartPointerIntrusiveRefCount> & aspLOSMap);
     bool SetSeenTrianglesFromLOSMap(BSTSmartPointer<BSPathingLOSMap, BSTSmartPointerIntrusiveRefCount> & aspLOSMap);
-    bool GetNavMesh(BSTSmartPointer<BSNavmesh, BSTSmartPointerIntrusiveRefCount> & spRetNavMesh) const;
+    bool GetNavMesh(BSTSmartPointer<BSNavmesh, BSTSmartPointerIntrusiveRefCount> & spRetNavMesh) const {
+        if (!pNavMeshInfo)
+            return false;
+        return pNavMeshInfo->GetNavMesh(spRetNavMesh);
+    }
     bool IsLocationSeen(const BSPathingLocation & arLocation) const;
     bool SetLocationSeen(const BSPathingLocation & arLocation, bool abSeen);
 private:

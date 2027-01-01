@@ -4,7 +4,7 @@
 #include "havok/geometry/collide/datastructures/planar/geometry/hkcdvertexgeometry.h"
 
 class hkcdPlanarGeometryPlanesCollection;
-namespace hkcdPlanarGeometryPrimitives { class PlaneIdDiscriminant; struct Plane; }
+namespace hkcdPlanarGeometryPrimitives { struct PlaneIdDiscriminant; struct Plane; }
 namespace hkcdVertexGeometryImpl { struct VertexLinePair; struct VertexPlanePair; struct VertexPlanePairLess; }
 
 namespace hkcdVertexGeometryImpl {

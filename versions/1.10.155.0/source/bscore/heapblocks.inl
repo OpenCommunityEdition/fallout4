@@ -64,10 +64,7 @@ inline void HeapBlock::SetFreeHead(bool abFreeHead) {
     BSASSERT(241, (uiMemSize & FREE_MARKER) != 0, "Block is not free!");
     BSASSERT(242, (uiMemSize & SIZE_MASK) >= sizeof(HeapBlockFreeHead) - sizeof(HeapBlock),
              "Block is not big enough to be a free list head. Use a simple linked list.");
-    if (abFreeHead)
-        uiMemSize |= FREE_HEAD_MARKER;
-    else
-        uiMemSize &= ~FREE_HEAD_MARKER;
+    uiMemSize = abFreeHead ? uiMemSize | FREE_HEAD_MARKER : uiMemSize & ~FREE_HEAD_MARKER;
 }
 
 inline bool HeapBlock::IsFreeHead() const { return (uiMemSize & (FREE_HEAD_MARKER | FREE_MARKER)) == (FREE_HEAD_MARKER | FREE_MARKER); }

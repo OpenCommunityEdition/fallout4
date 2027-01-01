@@ -22,10 +22,10 @@ public:
     virtual void CreatePixelShader(unsigned int);
 #endif
     static void ComputeScreenSpaceLightLoc(NiCamera * apCamera);
-    static void SetFlareOffsetScale(float afScale);
-    static void SetFlareMult(float afFlareMult);
-    static void SetGlobalAlpha(float afAlpha);
-    static float QGlobalAlpha();
+    static void SetFlareOffsetScale(float afScale) { fFlareOffsetScale = afScale; }
+    static void SetFlareMult(float afFlareMult) { fFlareMult = afFlareMult; }
+    static void SetGlobalAlpha(float afAlpha) { fGlobalAlpha = afAlpha; }
+    static float QGlobalAlpha() { return fGlobalAlpha; }
     static unsigned int GetTechniqueID(unsigned int auiPass);
 protected:
     static unsigned int GetTechniqueCount();

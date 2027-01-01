@@ -1,4 +1,5 @@
 #pragma once
+#include "bscore/bsthashmap.h"
 #include "bsmain/xinisetting.h"
 #include <directxpackedvector.h>
 #include <windows.h>
@@ -10,7 +11,6 @@
 #include "shared/formcomponents/tesform.h"
 
 class BSGeometry;
-class BSTArrayHeapAllocator;
 class BSTriShape;
 class INISettingCollection;
 class NiBound;
@@ -33,7 +33,6 @@ struct LANDS8;
 struct OBJ_LAND;
 struct hknpBSMaterialProperties;
 template <class T, class U, template <class, class> class V> class BSTHashMap;
-template <class T, class U> struct BSTDefaultScatterTable;
 template <class T> class SettingT;
 template <class T> class hkRefPtr;
 
@@ -126,7 +125,7 @@ public:
         unsigned char pPercentArrays[4][289][12];
         unsigned char pColors[4][289][3];
         CHAR_NORM pNormals[4][289];
-        BSTArray<hkRefPtr<const hknpShape>, BSTArrayHeapAllocator> SaveLoadHfDataA;
+        BSTArray<hkRefPtr<const hknpShape> > SaveLoadHfDataA;
         NiPointer<BSTriShape> spGeom[4];
         NiPointer<BSTriShape> spBorder;
         NiPoint2 HeightExtents;
@@ -140,7 +139,7 @@ public:
     };
     TESObjectLAND();
     virtual ~TESObjectLAND();
-    virtual TESForm *CreateDuplicateForm(bool abCreateEditorID, BSTHashMap<TESForm *, TESForm *, BSTDefaultScatterTable> *apCopyMap);
+    virtual TESForm *CreateDuplicateForm(bool abCreateEditorID, BSTHashMap<TESForm *, TESForm *> *apCopyMap);
     virtual bool Load(TESFile *pFile);
     virtual void SetFormID(unsigned int aiID, bool abUpdateFile);
     virtual void ClearData();
@@ -168,7 +167,8 @@ public:
     void AdjustTextureArrays();
     void ClearAllTextures();
     void ReplaceTextureUsage(unsigned char, TESLandTexture *, TESLandTexture *);
-    static void RemoveTextureFromArrays(unsigned char acBlock, unsigned short asRemoveIndex, TESObjectLAND::LoadedLandData *apLoadedData, bool abUpdatePercents);
+    static void RemoveTextureFromArrays(unsigned char acBlock, unsigned short asRemoveIndex, TESObjectLAND::LoadedLandData *apLoadedData,
+                                        bool abUpdatePercents);
     void RemoveTextureFromArrays(unsigned char acBlock, unsigned short asRemoveIndex, bool abUpdatePercents);
     void SetNewDefaultTexture(unsigned char acBlock, unsigned short asNewDefaultIndex);
     void AddTexturePercent(unsigned char acBlock, unsigned short asVertIndex, TESLandTexture *apTexture, float afPercent);
@@ -193,7 +193,8 @@ public:
     void SetGoodNormals(bool abVal);
     bool LoadVertices(bool abLoad3D, bool abCreateHavokData);
     bool LoadVerticesIntoArrays();
-    bool CopyDataIntoArrays(float *, CHAR_NORM *, unsigned char (*)[289][3], TESLandTexture **, TESLandTexture ***, unsigned char (*)[289][12], OBJ_LAND *);
+    bool CopyDataIntoArrays(float *, CHAR_NORM *, unsigned char (*)[289][3], TESLandTexture **, TESLandTexture ***,
+                            unsigned char (*)[289][12], OBJ_LAND *);
     bool UnLoadVertices();
     void Attach3D(bool abCreateHavokData);
     void Detach3D();
@@ -219,7 +220,8 @@ public:
     void SetColorA(int aiBlock, int index, const NiColorA &arColor);
     BSGeometry *GetGeometry(const unsigned int arPoint);
     BSGeometry *GetGeometry(const NiPoint3 &arPoint);
-    void GetLandData(const COORD_DATA &arData, float &arHeight, NiPoint3 &arLandNormal, NiPoint3 &arFaceNormal, NiColorA &arLandColor) const;
+    void GetLandData(const COORD_DATA &arData, float &arHeight, NiPoint3 &arLandNormal, NiPoint3 &arFaceNormal,
+                     NiColorA &arLandColor) const;
     bool GetLandNormal(const COORD_DATA &aCoord, NiPoint3 &aNormal, NiPoint3 &aFaceNormal);
     bool GetLandNormal(const NiPoint3 &aCoord, NiPoint3 &aNormal, NiPoint3 &aFaceNormal);
     bool VertexInRect(tagRECT *apRect, const NiPoint3 &aPoint);
@@ -240,7 +242,8 @@ public:
     static const char *QDefaultLandDiffuseTexture();
     static const char *QDefaultLandNormalTexture();
     static const char *QDefaultLandSpecularTexture();
-    void CreateCellHfCollision(float *apHeights, unsigned short *apShapeTags, hknpBSMaterialProperties *apMaterialProperties, unsigned int auiSize, bool abForce);
+    void CreateCellHfCollision(float *apHeights, unsigned short *apShapeTags, hknpBSMaterialProperties *apMaterialProperties,
+                               unsigned int auiSize, bool abForce);
     void MarkLandForHiRes();
     bool IsLandMarkedHiRes() const;
 protected:

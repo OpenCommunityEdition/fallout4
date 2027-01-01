@@ -7,7 +7,6 @@
 class BGSLoadFormBuffer;
 class BGSSaveFormBuffer;
 class BGSVoiceType;
-class BSTArrayHeapAllocator;
 class GameSettingCollection;
 class TESActorBase;
 class TESActorBaseData;
@@ -59,7 +58,7 @@ public:
     };
     virtual void CopyFromTemplateForms(TESActorBase **appForceTemplateA) {}
     virtual bool GetIsGhost() const { return (actorData.iActorBaseFlags & 0x20000000) ? true : false; }
-    virtual bool GetInvulnerable() const { return (actorData.iActorBaseFlags & 0x80000000) ? true : false; }
+    virtual bool GetInvulnerable() const { return (actorData.iActorBaseFlags &static_cast<int>(0x80000000)) != 0; }
     TESActorBaseData();
     virtual ~TESActorBaseData();
     static unsigned int GetComponentType();
@@ -142,7 +141,7 @@ public:
     char GetFactionRank(const TESFaction *apFactionC, bool abPC) const;
     void SetFactionRank(TESFaction *apFaction, char acRank);
     bool IsInCombatantFaction() const;
-    const BSTArray<FACTION_RANK, BSTArrayHeapAllocator> &GetFactionRanks() const { return FactionsA; }
+    const BSTArray<FACTION_RANK> &GetFactionRanks() const { return FactionsA; }
     void SetVoiceType(BGSVoiceType *apVoiceType);
     BGSVoiceType *GetVoiceType() const { return pVoiceType; }
     void AddFormChange(int aiChangeFlags);
@@ -157,7 +156,7 @@ public:
 protected:
     void ClearFactions();
     void CopyFactions(const TESActorBaseData &arCopyFrom);
-    BSTArray<FACTION_RANK, BSTArrayHeapAllocator> &GetFactionRanksP();
+    BSTArray<FACTION_RANK> &GetFactionRanksP();
 public:
     static const unsigned int uiComponentType = 'DBAC';
     static const char *pAlignmentNames[5];
@@ -177,5 +176,5 @@ protected:
     TESGlobal *pLegendChance;
     TESForm *pLegendTemplate;
 private:
-    BSTArray<FACTION_RANK, BSTArrayHeapAllocator> FactionsA;
+    BSTArray<FACTION_RANK> FactionsA;
 };

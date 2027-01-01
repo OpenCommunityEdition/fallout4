@@ -1,4 +1,5 @@
 #pragma once
+#include "bssystem/bstsmartpointer.h"
 #include "bscore/bstscattertable.h"
 #include "bscore/bscoremath.h"
 #include "bscore/bscriticalsection.h"
@@ -23,19 +24,16 @@
 
 class BSFadeNode;
 class BSGeometry;
-class BSTArrayHeapAllocator;
 class BSTriShape;
 class ExtraCombinedRefs;
 class NiNode;
 class QueuedFile;
 class TESObjectCELL;
 class TESWorldSpace;
-template <class T, class U> struct BSTDefaultScatterTable;
 template <class T, template <class> class U> class BSTSmartPointer;
 template <class T> class BSTEventSource;
 template <class T> class NiPointer;
 template <class T> struct BSTSingletonSDMOpStaticBuffer;
-template <class T> struct BSTSmartPointerIntrusiveRefCount;
 namespace BGSCombinedCellGeometryDB { class CDX; class CDXInfoKey; class Data; class LoadTask; class Unpacker; struct DBTraits; }
 namespace BSBTreeFile { template <class T, class U, int V> struct PGFSEDL; }
 namespace BSPrecomputedVisibility { class CellVisibilityData; }
@@ -68,7 +66,8 @@ public:
     static BGSCombinedCellGeometryDB::CDXInfoKey::ResourceType ExtToType(unsigned int aExt);
     static unsigned int TypeToExt(unsigned int aType);
     CDXInfoKey(const BGSCombinedCellGeometryDB::CDXInfoKey &aRhs);
-    CDXInfoKey(const BGSCombinedCellGeometryDB::CDXInfoKey &aCellKey, BGSCombinedCellGeometryDB::CDXInfoKey::ResourceType aeType, unsigned int aDir, unsigned int aFile);
+    CDXInfoKey(const BGSCombinedCellGeometryDB::CDXInfoKey &aCellKey, BGSCombinedCellGeometryDB::CDXInfoKey::ResourceType aeType,
+               unsigned int aDir, unsigned int aFile);
     CDXInfoKey(const TESObjectCELL &aRhs);
     CDXInfoKey(const BGSCombinedCellGeometryDB::CDXInfoKey &aCellKey, const BSResource::ID &aResourceID);
     CDXInfoKey(unsigned int, int, int, bool, const BSResource::ID &);
@@ -108,7 +107,8 @@ private:
     unsigned __int64 LowBits;
 };
 
-class CDX : public BSTEventSink<BSResource::Archive2::ClearRegistryEvent>, public BSTSingletonSDM<BGSCombinedCellGeometryDB::CDX, BSTSingletonSDMOpStaticBuffer> {
+class CDX : public BSTEventSink<BSResource::Archive2::ClearRegistryEvent>,
+        public BSTSingletonSDM<BGSCombinedCellGeometryDB::CDX, BSTSingletonSDMOpStaticBuffer> {
 public:
     class Pager : public BSBTreeFile::MemoryPager {
     public:
@@ -142,11 +142,13 @@ public:
     virtual ~CDX();
     void Register(const char *apNameText, unsigned __int64 aTESFileIndex);
     bool BatchRequest(unsigned int, int, int, bool, IO_TASK_PRIORITY, BGSCombinedCellGeometryDB::LoadTask *);
-    bool BatchRequest(const BGSCombinedCellGeometryDB::CDXInfoKey &aCellKey, IO_TASK_PRIORITY aePriority, BGSCombinedCellGeometryDB::LoadTask *apLoadTask);
+    bool BatchRequest(const BGSCombinedCellGeometryDB::CDXInfoKey &aCellKey, IO_TASK_PRIORITY aePriority,
+                      BGSCombinedCellGeometryDB::LoadTask *apLoadTask);
     bool GetHasDataForCell(const BGSCombinedCellGeometryDB::CDXInfoKey &aCellKey);
     bool GetHasDataForCell(const BGSCombinedCellGeometryDB::CDXInfoKey &aCellKey, BSBTreeFile::BPTree<BGSCombinedCellGeometryDB::CDX::Pager, BSBTreeFile::PGFSEDL<BGSCombinedCellGeometryDB::CDXInfoKey, BGSCombinedCellGeometryDB::CDXInfoKey, 4096>, 3>::Cursor &aCursor);
     void PreloadGrid(unsigned int aFormID, int aStartCellX, int aStartCellY, TESWorldSpace *apWorldSpace, IO_TASK_PRIORITY aePriority);
-    virtual BSEventNotifyControl ProcessEvent(const BSResource::Archive2::ClearRegistryEvent &, BSTEventSource<BSResource::Archive2::ClearRegistryEvent> *);
+    virtual BSEventNotifyControl ProcessEvent(const BSResource::Archive2::ClearRegistryEvent &,
+                                              BSTEventSource<BSResource::Archive2::ClearRegistryEvent> *);
 private:
     static const unsigned short PageBitsC = 12;
     static const unsigned short PageSizeC = 4096;
@@ -180,10 +182,10 @@ public:
 private:
     bool TryFinish();
     virtual bool GetDescription(char *apDescription, unsigned int aiSize) const;
-    BSTHashMap<BSGeometry *, NiPointer<BSFadeNode>, BSTDefaultScatterTable> CloneMap;
-    BSTArray<unsigned int, BSTArrayHeapAllocator> KeyA;
+    BSTHashMap<BSGeometry *, NiPointer<BSFadeNode> > CloneMap;
+    BSTArray<unsigned int> KeyA;
     BSResource::RHandleType<BSResource::Entry<BGSCombinedCellGeometryDB::Data *, BSResource::EntryDBTraits<BGSCombinedCellGeometryDB::DBTraits, BSResource::EntryDB<BGSCombinedCellGeometryDB::DBTraits> >::CArgs>, BSResource::EntryDB<BGSCombinedCellGeometryDB::DBTraits> > hData;
-    BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVisibilityData, BSTSmartPointerIntrusiveRefCount>, BSResource::EntryDBTraits<BSPrecomputedVisibility::BSVisDB::DBTraits, BSResource::EntryDB<BSPrecomputedVisibility::BSVisDB::DBTraits> >::CArgs>, BSResource::EntryDB<BSPrecomputedVisibility::BSVisDB::DBTraits> > hVis;
+    BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVisibilityData>, BSResource::EntryDBTraits<BSPrecomputedVisibility::BSVisDB::DBTraits, BSResource::EntryDB<BSPrecomputedVisibility::BSVisDB::DBTraits> >::CArgs>, BSResource::EntryDB<BSPrecomputedVisibility::BSVisDB::DBTraits> > hVis;
     BSNonReentrantSpinLock CloneMapLock;
     BSTAtomicValue<unsigned int> QueuedTasks;
     BSTAtomicValue<unsigned int> CompletedTasks;

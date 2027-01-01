@@ -32,14 +32,12 @@ struct QueueData;
 template <class T, class U, template <class, class> class V, class W, class X, int Y> struct BSTScatterTableTraits;
 template <class T, class U, template <class, class> class V> struct BSTScatterTableEntry;
 template <class T, class U> class BSPointerHandle;
-template <class T, class U> struct BSTDefaultScatterTable;
 template <class T, class U> struct BSTScatterTableDefaultKVStorage;
 template <class T> class BSSimpleList;
 template <class T> class NiPointer;
 template <class T> struct BSTScatterTableDefaultHashPolicy;
 template <class T> struct BSTScatterTableHeapAllocator;
 template <class T> struct BSTSingletonSDMOpStaticBuffer;
-template <int T, int U> class BSUntypedPointerHandle;
 
 class QueuedModel : public TESModelDB::TESQueuedHandles {
 protected:
@@ -65,10 +63,10 @@ public:
 protected:
     virtual bool BackgroundClone();
 public:
-    QueuedReference(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahRef, IO_TASK_PRIORITY aePriority);
+    QueuedReference(BSPointerHandle<TESObjectREFR> ahRef, IO_TASK_PRIORITY aePriority);
     virtual ~QueuedReference();
     virtual bool Process();
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > QReference() const { return hRef; }
+    BSPointerHandle<TESObjectREFR> QReference() const { return hRef; }
     NiAVObject *GetCloned3D() { return spCloned3D; }
     NiAVObject *GetRequestedHandle3D(unsigned int auiIndex) const;
     virtual bool GetDescription(char *apDescription, unsigned int auiBufferSize) const;
@@ -89,7 +87,7 @@ public:
     static const unsigned int uiMostExpectedProjectsToLoad = 2;
 protected:
     BSStaticStringT<260> ProjectToLoadA[2];
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hRef;
+    BSPointerHandle<TESObjectREFR> hRef;
     NiPointer<NiAVObject> spCloned3D;
     NiPointer<AttachDistant3DTask> spAttachDistant3DTask;
     unsigned int WaitCount;
@@ -163,11 +161,12 @@ public:
         const ENUM_LOD_MULT eLODFadeMult;
         bool bUseFirstPersonModelIfAvailable;
     };
-    typedef BSTScatterTableBase<BSTScatterTableTraits<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >, NiPointer<QueuedReference>, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > >, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >, NiPointer<QueuedReference>, BSTScatterTableDefaultKVStorage> >, 8> >::Iterator QueuedReferencesMapIterator;
+    typedef BSTScatterTableBase<BSTScatterTableTraits<BSPointerHandle<TESObjectREFR>, NiPointer<QueuedReference>, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSPointerHandle<TESObjectREFR> >, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSPointerHandle<TESObjectREFR>, NiPointer<QueuedReference>, BSTScatterTableDefaultKVStorage> >, 8> >::Iterator QueuedReferencesMapIterator;
     ModelLoader();
     ~ModelLoader();
     void OutputModelMapContents(NiBinaryStream *apFile, unsigned int auiMinReferences);
-    void QueueHead(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahActor, NiPointer<QueuedHead> &aspQueuedHead, IO_TASK_PRIORITY aePriority, QueuedFile *apParent);
+    void QueueHead(BSPointerHandle<TESObjectREFR> ahActor, NiPointer<QueuedHead> &aspQueuedHead, IO_TASK_PRIORITY aePriority,
+                   QueuedFile *apParent);
     void QueueReference(TESObjectREFR *apRef, IO_TASK_PRIORITY aePriority, bool abAllowQueueReferenceQueuing);
     void QueueFaceGenFile(const char *, IO_TASK_PRIORITY, QueuedFile *, IO_FILE_INDEX);
     void QueueEGMFile(TESModel *, IO_TASK_PRIORITY, QueuedFile *, int);
@@ -189,7 +188,7 @@ public:
     void DisplayDebugLoadingText();
     void Shutdown();
     void AddBackgroundProcessTask(IOTask *apTask) { pBackgroundProcessThread->AddTask(apTask); }
-    void RemoveReferenceFromMap(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahRef);
+    void RemoveReferenceFromMap(BSPointerHandle<TESObjectREFR> ahRef);
     bool IsProcessing() const;
     unsigned int GetBackgroundProcessingCount() { return pBackgroundProcessThread->GetTotalCount(); }
     unsigned int GetQueuedReferenceCount() const;
@@ -209,11 +208,11 @@ public:
     void SetThreadAffinityEnabled(bool aEnabled);
 private:
     void DebugMessage(const char *apMessage, ...);
-    void CancelReferenceHelper(TESObjectREFR *apRef, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahRef, QueuedReference *apTask);
+    void CancelReferenceHelper(TESObjectREFR *apRef, BSPointerHandle<TESObjectREFR> ahRef, QueuedReference *apTask);
     static __declspec(thread) unsigned int uiTextureLoadLevel;
     static bool bRemoveReferencesFromMap;
-    BSTHashMap<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >, NiPointer<QueuedReference>, BSTDefaultScatterTable> QueuedReferences;
-    BSTHashMap<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >, NiPointer<QueuedReference>, BSTDefaultScatterTable> DelayedQueue;
+    BSTHashMap<BSPointerHandle<TESObjectREFR>, NiPointer<QueuedReference> > QueuedReferences;
+    BSTHashMap<BSPointerHandle<TESObjectREFR>, NiPointer<QueuedReference> > DelayedQueue;
     BSReadWriteLock LockReferences;
     IOManager::ProcessQueue AttachDistant3DTaskQueue;
     BackgroundProcessThread *pBackgroundProcessThread;

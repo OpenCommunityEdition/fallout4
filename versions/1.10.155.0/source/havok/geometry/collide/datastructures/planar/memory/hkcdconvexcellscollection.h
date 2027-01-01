@@ -4,21 +4,25 @@
 #include "havok/geometry/collide/datastructures/planar/memory/hkcdplanargeometryprimitivescollection.h"
 
 template <class T, T U, class V> struct hkHandle;
-namespace hkcdPlanarGeometryPrimitives { class PlaneIdDiscriminant; }
+namespace hkcdPlanarGeometryPrimitives { struct PlaneIdDiscriminant; }
 
 class hkcdConvexCellsCollection : public hkcdPlanarGeometryPrimitives::Collection<28> {
 public:
     struct CellIdDiscriminant {
     };
+    typedef hkHandle<unsigned int, 0, CellIdDiscriminant> CellId;
+    typedef hkHandle<unsigned int, 268435455, hkcdPlanarGeometryPrimitives::PlaneIdDiscriminant> PlaneId;
+    typedef hkHandle<unsigned int, 0, hkcdPlanarGeometryPolygonCollection::PolygonIdDiscriminant> PolygonId;
     enum Labels {
         CELL_UNKNOWN,
         CELL_EMPTY,
         CELL_SOLID,
     };
     struct Cell {
+        friend class hkcdConvexCellsCollection;
         bool isLeaf() const { return (m_flags >> 2) & 1; }
-        hkHandle<unsigned int, 0, hkcdPlanarGeometryPolygonCollection::PolygonIdDiscriminant> getBoundaryPolygonId(int) const;
-        void setBoundaryPolygonId(int, hkHandle<unsigned int, 0, hkcdPlanarGeometryPolygonCollection::PolygonIdDiscriminant>);
+        PolygonId getBoundaryPolygonId(int) const;
+        void setBoundaryPolygonId(int, PolygonId);
         Labels getLabel() const;
         void setLabel(Labels);
         int isEmpty() const { return m_flags & 1; }
@@ -54,18 +58,17 @@ public:
         unsigned int m_userData;
         unsigned int m_flags;
     };
-    typedef hkHandle<unsigned int, 0, CellIdDiscriminant> CellId;
-    typedef hkHandle<unsigned int, 268435455, hkcdPlanarGeometryPrimitives::PlaneIdDiscriminant> PlaneId;
-    typedef hkHandle<unsigned int, 0, hkcdPlanarGeometryPolygonCollection::PolygonIdDiscriminant> PolygonId;
     HK_DECLARE_CLASS_ALLOCATOR(hkcdConvexCellsCollection);
-    hkcdConvexCellsCollection();
-    const Cell &getCell(hkHandle<unsigned int, 0, CellIdDiscriminant>) const;
-    Cell &accessCell(hkHandle<unsigned int, 0, CellIdDiscriminant>);
-    int getNumBoundaryPolygons(hkHandle<unsigned int, 0, CellIdDiscriminant>) const;
-    hkHandle<unsigned int, 0, CellIdDiscriminant> allocCell(int);
-    void freeCell(hkHandle<unsigned int, 0, CellIdDiscriminant>);
-    hkHandle<unsigned int, 0, CellIdDiscriminant> getFirstCellId() const;
-    hkHandle<unsigned int, 0, CellIdDiscriminant> getLastCellId() const;
-    hkHandle<unsigned int, 0, CellIdDiscriminant> getNextCellId(hkHandle<unsigned int, 0, CellIdDiscriminant>) const;
-    hkHandle<unsigned int, 0, CellIdDiscriminant> getPrevCellId(hkHandle<unsigned int, 0, CellIdDiscriminant>) const;
+    hkcdConvexCellsCollection() { clear(); }
+    const Cell &getCell(CellId cellId) const;
+    Cell &accessCell(CellId cellId);
+    int getNumBoundaryPolygons(CellId cellId) const;
+    CellId allocCell(int numBoundaryPolygons);
+    void freeCell(CellId cellId);
+    CellId getFirstCellId() const;
+    CellId getLastCellId() const;
+    CellId getNextCellId(CellId cellId) const;
+    CellId getPrevCellId(CellId cellId) const;
 };
+
+#include "havok/geometry/collide/datastructures/planar/memory/hkcdconvexcellscollection.inl"

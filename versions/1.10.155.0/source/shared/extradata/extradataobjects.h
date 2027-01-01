@@ -1,4 +1,6 @@
 #pragma once
+#include "bscore/bsstring.h"
+#include "bscore/bsuint128.h"
 #include "bsshader/bslight.h"
 #include "gamebryo/corelibs/nimain/nilight.h"
 #include "bscore/bstscattertable.h"
@@ -80,7 +82,6 @@ class BSMultiBoundRoom;
 class BSOcclusionShape;
 class BSPortal;
 class BSSpinLock;
-class BSTArrayHeapAllocator;
 class BSUInt128;
 class BShkbAnimationGraph;
 class BipedAnim;
@@ -185,16 +186,12 @@ template <class T, class U, int V> class BSTObjectArena;
 template <class T, class U, template <class, class> class V> class BSTHashMap;
 template <class T, class U> class BSPointerHandle;
 template <class T, class U> class BSTArray;
-template <class T, class U> struct BSTDefaultScatterTable;
 template <class T, class U> struct BSTTuple;
-template <class T, int U, template <class, int> class V> class BSStringT;
-template <class T, int U> class DynamicMemoryManagementPol;
 template <class T, template <class> class U> class BSTSmartPointer;
 template <class T> class BSScrapArray;
 template <class T> class BSSimpleList;
 template <class T> class SettingT;
 template <class T> struct BSTSmartPointerGamebryoRefCount;
-template <class T> struct BSTSmartPointerIntrusiveRefCount;
 template <int T, int U> class BSUntypedPointerHandle;
 namespace BGSWaterCollisionManager { class BGSWaterUpdateI; }
 namespace BSCurrent { class Action; class ActionArray; }
@@ -206,16 +203,16 @@ namespace TESObjectREFRDef { class IAliasFunctor; }
 
 class ExtraAnimGraphManager : public BSExtraData {
 public:
-    ExtraAnimGraphManager(const BSTSmartPointer<BSAnimationGraphManager, BSTSmartPointerIntrusiveRefCount> &arspAnimGraphMgr);
+    ExtraAnimGraphManager(const BSTSmartPointer<BSAnimationGraphManager> &arspAnimGraphMgr);
     virtual ~ExtraAnimGraphManager();
-    bool QAnimationGraphManager(BSTSmartPointer<BSAnimationGraphManager, BSTSmartPointerIntrusiveRefCount> &arReturnedAnimGraphMgr) const;
-    void SetAnimationGraphManager(const BSTSmartPointer<BSAnimationGraphManager, BSTSmartPointerIntrusiveRefCount> &arspAnimGraphMgr);
+    bool QAnimationGraphManager(BSTSmartPointer<BSAnimationGraphManager> &arReturnedAnimGraphMgr) const;
+    void SetAnimationGraphManager(const BSTSmartPointer<BSAnimationGraphManager> &arspAnimGraphMgr);
     float QAnimatedRefTimer() const { return fAnimatedRefMapTimer; }
     void SetAnimatedRefTimer(const float afTimerC) { fAnimatedRefMapTimer = afTimerC; }
     bool QForceUpdateOnce() const { return bForceUpdateOnce; }
     void SetForceUpdateOnce(const bool abForceUpdateOnceC) { bForceUpdateOnce = abForceUpdateOnceC; }
 private:
-    BSTSmartPointer<BSAnimationGraphManager, BSTSmartPointerIntrusiveRefCount> spAnimGraphMgr;
+    BSTSmartPointer<BSAnimationGraphManager> spAnimGraphMgr;
     float fAnimatedRefMapTimer;
     bool bForceUpdateOnce;
 };
@@ -224,7 +221,7 @@ class DismemberedLimb {
 public:
     DismemberedLimb()
         : fOffset(0.0f), cLimb(0), bLimbExploded(false), bObjectArrayIdentical(false), bLimbRemoved(false), bDisintegrationEffect(false) {}
-    BSTArray<BGSObjectInstance, BSTArrayHeapAllocator> ObjectArray;
+    BSTArray<BGSObjectInstance> ObjectArray;
     BSFixedString DismemberRoot;
     float fOffset;
     unsigned char cLimb;
@@ -242,7 +239,8 @@ public:
     bool QAppliedTo3D(BGSBodyPartDefs::LIMB_ENUM aeLimb) const { return (AppliedTo3D & (1 << aeLimb)) != 0; }
     void SetAppliedTo3D(BGSBodyPartDefs::LIMB_ENUM aeLimb) { AppliedTo3D |= 1 << aeLimb; }
     void ClearAppliedTo3D() { AppliedTo3D = 0; }
-    void Dismember(TESObjectREFR *apRef, BGSBodyPartDefs::LIMB_ENUM aeLimb, bool abExplodedLimb, const BSFixedString &arSeverRoot, float afOffset);
+    void Dismember(TESObjectREFR *apRef, BGSBodyPartDefs::LIMB_ENUM aeLimb, bool abExplodedLimb, const BSFixedString &arSeverRoot,
+                   float afOffset);
     void RemoveLimb(BGSBodyPartDefs::LIMB_ENUM aeLimb, bool abRemoved);
     unsigned int GetDismemberedLimbCount() const { return DismemberedLimbs.QSize(); }
     DismemberedLimb *GetDismemberedLimb(BGSBodyPartDefs::LIMB_ENUM aiIndex) const;
@@ -260,7 +258,7 @@ public:
     unsigned short sLimbs;
     unsigned short AppliedTo3D;
     bool bEaten;
-    BSTArray<DismemberedLimb *, BSTArrayHeapAllocator> DismemberedLimbs;
+    BSTArray<DismemberedLimb *> DismemberedLimbs;
     TESForm *pDeathObject;
     BGSBodyPartDefs::CAUSE_OF_DEATH eCauseofDeath;
     BGSBodyPartDefs::LIMB_ENUM eLastHitLimb;
@@ -277,14 +275,14 @@ public:
     void RemoveCulledBonesForParent(const BSFixedString &arParentBoneC);
     void SaveGame(BGSSaveFormBuffer *apSaveGameBuffer);
     void LoadGame(BGSLoadFormBuffer *apLoadGameBuffer);
-    BSTArray<BSTTuple<BSFixedString, BSFixedString>, BSTArrayHeapAllocator> CulledBoneA;
+    BSTArray<BSTTuple<BSFixedString, BSFixedString> > CulledBoneA;
 };
 
 class ExtraBiped : public BSExtraData {
 public:
-    ExtraBiped(const BSTSmartPointer<BipedAnim, BSTSmartPointerIntrusiveRefCount> &aspBiped);
+    ExtraBiped(const BSTSmartPointer<BipedAnim> &aspBiped);
     virtual ~ExtraBiped();
-    BSTSmartPointer<BipedAnim, BSTSmartPointerIntrusiveRefCount> spBiped;
+    BSTSmartPointer<BipedAnim> spBiped;
 };
 
 struct REFR_LIGHT {
@@ -304,17 +302,17 @@ class ExtraFollower : public BSExtraData {
 public:
     struct FollowerInfo {
         bool operator==(const ExtraFollower::FollowerInfo &) const;
-        BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > hActor;
+        BSPointerHandle<Actor> hActor;
         float fIntendedFollowDistance;
     };
     struct Compare {
-        bool operator()(const ExtraFollower::FollowerInfo &arThis, const BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > &arThat) const {
+        bool operator()(const ExtraFollower::FollowerInfo &arThis, const BSPointerHandle<Actor> &arThat) const {
             return arThis.hActor == arThat;
         }
     };
     ExtraFollower() : BSExtraData(EXTRA_FOLLOWER) {}
     void RemoveNonFollowers(Actor &arLeader);
-    BSTArray<ExtraFollower::FollowerInfo, BSTArrayHeapAllocator> ActorFollowerArray;
+    BSTArray<ExtraFollower::FollowerInfo> ActorFollowerArray;
 };
 
 enum LOCK_LEVEL {
@@ -340,8 +338,13 @@ struct REFR_LOCK {
     void SetLocked(bool abLocked);
     bool IsBroken() const;
     static bool IsInaccessible(LOCK_LEVEL aeLevel);
-    bool QLeveled() const { return (cFlags & 4) >> 2; }
-    void SetLeveled(bool abLeveled);
+    bool QLeveled() const { return (cFlags & 0x4) != 0; }
+    void SetLeveled(bool abLeveled) {
+        if (abLeveled)
+            cFlags |= 4;
+        else
+            cFlags &= ~4;
+    }
     static LOCK_LEVEL NumericValueToEnum(int aiVal);
     static unsigned char EnumToNumericValue(LOCK_LEVEL aeVal);
     unsigned char cBaseLevel;
@@ -380,7 +383,7 @@ public:
 class ExtraOpenCloseActivateRef : public BSExtraData {
 public:
     ExtraOpenCloseActivateRef() : BSExtraData(EXTRA_OPENCLOSEACTIVATE_REF) {}
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hActivateRef;
+    BSPointerHandle<TESObjectREFR> hActivateRef;
 };
 
 class ExtraTeleport : public BSExtraData {
@@ -444,13 +447,13 @@ public:
 
 class ExtraOriginalReference : public BSExtraData {
 public:
-    ExtraOriginalReference(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahRef) : BSExtraData(32), hReference(ahRef) {}
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > QReference() const { return hReference; }
+    ExtraOriginalReference(BSPointerHandle<TESObjectREFR> ahRef) : BSExtraData(32), hReference(ahRef) {}
+    BSPointerHandle<TESObjectREFR> QReference() const { return hReference; }
 protected:
-    void SetReference(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahRef) { hReference = ahRef; }
+    void SetReference(BSPointerHandle<TESObjectREFR> ahRef) { hReference = ahRef; }
 private:
     virtual bool CompareImpl(const BSExtraData &arCompare) const;
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hReference;
+    BSPointerHandle<TESObjectREFR> hReference;
 };
 
 struct OWNERSHIP_DATA {
@@ -467,11 +470,7 @@ struct OWNERSHIP_DATA {
 
 class ExtraOwnership : public BSExtraData {
 public:
-    ExtraOwnership() : BSExtraData(EXTRA_OWNERSHIP) {
-        Data.pOwner = 0;
-        Data.uiRefOwnerID = 0;
-        Data.bNoCrime = false;
-    }
+    ExtraOwnership() : BSExtraData(EXTRA_OWNERSHIP) {}
     void Load(TESFile *apFile);
     void SetOwner(TESForm *apOwner);
     void SetOwnerFormID(unsigned int aiOwner);
@@ -598,7 +597,7 @@ public:
 class ExtraCachedScale : public BSExtraData {
 public:
     ExtraCachedScale(float af3DScale, float afRefScale) : BSExtraData(176), f3DScale(af3DScale), fRefScale(afRefScale) {}
-    ExtraCachedScale() : BSExtraData(EXTRA_CACHED_SCALE), f3DScale(0.0f), fRefScale(0.0f) {}
+    ExtraCachedScale() : BSExtraData(EXTRA_CACHED_SCALE), f3DScale(1.0f), fRefScale(1.0f) {}
     float f3DScale;
     float fRefScale;
 };
@@ -644,15 +643,15 @@ public:
 class ExtraReferenceHandles : public BSExtraData {
 public:
     ExtraReferenceHandles() : BSExtraData(EXTRA_REFERENCE_HANDLE) {}
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > QOriginalReference() const { return hOriginalRef; }
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > QContainerReference() const { return hContainerRef; }
+    BSPointerHandle<TESObjectREFR> QOriginalReference() const { return hOriginalRef; }
+    BSPointerHandle<TESObjectREFR> QContainerReference() const { return hContainerRef; }
 protected:
-    void SetOrigReference(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahRef) { hOriginalRef = ahRef; }
-    void SetContReference(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahRef) { hContainerRef = ahRef; }
+    void SetOrigReference(BSPointerHandle<TESObjectREFR> ahRef) { hOriginalRef = ahRef; }
+    void SetContReference(BSPointerHandle<TESObjectREFR> ahRef) { hContainerRef = ahRef; }
 private:
     virtual bool CompareImpl(const BSExtraData &arCompare) const;
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hOriginalRef;
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hContainerRef;
+    BSPointerHandle<TESObjectREFR> hOriginalRef;
+    BSPointerHandle<TESObjectREFR> hContainerRef;
 };
 
 class ExtraMasterFileCell : public BSExtraData {
@@ -679,11 +678,12 @@ public:
 
 class ExtraPackage : public BSExtraData {
 public:
-    ExtraPackage(TESPackage *apPack, int aiIndex, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahTarget, bool abcomplete, bool abactivated, bool abdoneonce);
+    ExtraPackage(TESPackage *apPack, int aiIndex, BSPointerHandle<TESObjectREFR> ahTarget, bool abcomplete, bool abactivated,
+                 bool abdoneonce);
     ExtraPackage();
     TESPackage *pPack;
     int iindex;
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hTarget;
+    BSPointerHandle<TESObjectREFR> hTarget;
     bool bActionComplete;
     bool bActivated;
     bool bDoneOnce;
@@ -750,7 +750,7 @@ struct MarkerUsedData {
     MarkerUsedData(unsigned int auiMarkerIndex, Actor *apActor, float afSeconds);
     MarkerUsedData();
     static const float fNeverExpire;
-    BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > hActorinMarker;
+    BSPointerHandle<Actor> hActorinMarker;
     unsigned int uiMarkerId;
     AITimeStamp Expiration;
 };
@@ -761,9 +761,9 @@ public:
     bool HasUsedMarker() const;
     bool GetMarkerUsed(unsigned int auiMarkerIndex) const;
     void SetMarkerUsed(unsigned int auiMarkerIndex, Actor &arActor, bool abVal);
-    BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > GetMarkerUser(unsigned int auiMarkerIndex) const;
+    BSPointerHandle<Actor> GetMarkerUser(unsigned int auiMarkerIndex) const;
 private:
-    BSTArray<MarkerUsedData, BSTArrayHeapAllocator> UsedMarkerArray;
+    BSTArray<MarkerUsedData> UsedMarkerArray;
 };
 
 class ExtraReservedMarkers : public BSExtraData {
@@ -772,9 +772,9 @@ public:
     bool GetMarkerReserved(unsigned int auiMarkerIndex) const;
     void SetMarkerReserved(unsigned int auiMarkerIndex, Actor *apActor, bool abVal);
     bool IsMarkerReserved(unsigned int auiMarkerIndex) const;
-    BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > GetMarkerReserver(unsigned int auiMarkerIndex) const;
+    BSPointerHandle<Actor> GetMarkerReserver(unsigned int auiMarkerIndex) const;
 private:
-    BSTArray<MarkerUsedData, BSTArrayHeapAllocator> ReservedMarkerArray;
+    BSTArray<MarkerUsedData> ReservedMarkerArray;
 };
 
 struct RunOncePackage {
@@ -806,21 +806,21 @@ struct EnableStateParentFileData {
 class ExtraEnableStateParent : public BSExtraData {
 public:
     ExtraEnableStateParent();
-    bool IsInverse() { return cFlags & 1; }
+    bool IsInverse() { return (cFlags & 0x1) ? true : false; }
     void SetInverse(bool abVal) {
         if (abVal)
             cFlags |= 1;
         else
             cFlags &= ~0x1;
     }
-    bool ShouldPopIn() { return (cFlags >> 1) & 1; }
+    bool ShouldPopIn() { return (cFlags & 0x2) ? true : false; }
     void SetPopIn(bool abVal) {
         if (abVal)
             cFlags |= 2;
         else
             cFlags &= ~0x2;
     }
-    bool ShouldPopOut() { return (cFlags >> 2) & 1; }
+    bool ShouldPopOut() { return (cFlags & 0x4) ? true : false; }
     void SetPopOut(bool abVal) {
         if (abVal)
             cFlags |= 4;
@@ -831,14 +831,14 @@ private:
     virtual bool CompareImpl(const BSExtraData &arCompare) const;
 public:
     unsigned char cFlags;
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hParent;
+    BSPointerHandle<TESObjectREFR> hParent;
 };
 
 class ExtraEnableStateChildren : public BSExtraData {
 public:
     ExtraEnableStateChildren();
     virtual ~ExtraEnableStateChildren();
-    BSSimpleList<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > > ChildList;
+    BSSimpleList<BSPointerHandle<TESObjectREFR> > ChildList;
 };
 
 class ExtraAttachRef : public BSExtraData {
@@ -847,14 +847,14 @@ public:
 private:
     virtual bool CompareImpl(const BSExtraData &arCompare) const;
 public:
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hAttachRef;
+    BSPointerHandle<TESObjectREFR> hAttachRef;
 };
 
 class ExtraAttachRefChildren : public BSExtraData {
 public:
     ExtraAttachRefChildren() : BSExtraData(EXTRA_ATTACH_REF_CHILDREN) { InitTransform.m_fScale = -1.0f; }
     NiTransform InitTransform;
-    BSSimpleList<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > > ChildList;
+    BSSimpleList<BSPointerHandle<TESObjectREFR> > ChildList;
 };
 
 class ExtraRandomTeleportMarker : public BSExtraData {
@@ -869,7 +869,7 @@ public:
 class ExtraAshPileRef : public BSExtraData {
 public:
     ExtraAshPileRef();
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hAshPileRef;
+    BSPointerHandle<TESObjectREFR> hAshPileRef;
 };
 
 class ExtraLocationRefType : public BSExtraData {
@@ -878,7 +878,7 @@ public:
 private:
     virtual bool CompareImpl(const BSExtraData &arCompare) const;
 public:
-    BSTArray<BGSLocationRefType *, BSTArrayHeapAllocator> LocRefTypeA;
+    BSTArray<BGSLocationRefType *> LocRefTypeA;
 };
 
 class ExtraLeveledItemBase : public BSExtraData {
@@ -896,7 +896,9 @@ public:
         typedef BSUInt128 LargeInt;
         LinkedRef(BGSKeyword *apKeyword, TESObjectREFR *apREFR) : pKeyword(apKeyword), pREFR(apREFR) {}
         LinkedRef() : pKeyword(0), pREFR(0) {}
-        bool operator>(const ExtraLinkedRef::LinkedRef &arRight) const;
+        bool operator>(const ExtraLinkedRef::LinkedRef &arRight) const {
+            return pREFR == arRight.pREFR ? pKeyword > arRight.pKeyword : pREFR > arRight.pREFR;
+        }
         bool operator==(const ExtraLinkedRef::LinkedRef &arRight) const { return pKeyword == arRight.pKeyword && pREFR == arRight.pREFR; }
         bool IsTransient() const;
         BGSKeyword *pKeyword;
@@ -933,7 +935,7 @@ protected:
 class ExtraLinkedRefChildren : public BSExtraData {
 public:
     struct LinkedRefChild {
-        LinkedRefChild(BGSKeyword *apKeyword, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahREFR) :
+        LinkedRefChild(BGSKeyword *apKeyword, BSPointerHandle<TESObjectREFR> ahREFR) :
             pKeyword(apKeyword),
             hREFR(ahREFR) {
         }
@@ -942,7 +944,7 @@ public:
             return pKeyword == arRight.pKeyword && hREFR == arRight.hREFR;
         }
         BGSKeyword *pKeyword;
-        BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hREFR;
+        BSPointerHandle<TESObjectREFR> hREFR;
     };
     ExtraLinkedRefChildren();
     virtual ~ExtraLinkedRefChildren();
@@ -962,12 +964,12 @@ public:
     void Load(TESFile *apFile);
     void SaveGame(BGSSaveFormBuffer *apSaveGameBuffer);
     void LoadGame(BGSLoadFormBuffer *apLoadGameBuffer);
-    BSTArray<ExtraPowerLinks::Element, BSTArrayHeapAllocator> PowerLinksA;
+    BSTArray<ExtraPowerLinks::Element> PowerLinksA;
 };
 
 struct REF_ACTIVATE_DATA {
-    REF_ACTIVATE_DATA();
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hActivateRef;
+    REF_ACTIVATE_DATA() : fActivateDelay(0.0f) {}
+    BSPointerHandle<TESObjectREFR> hActivateRef;
     float fActivateDelay;
 };
 
@@ -1008,7 +1010,7 @@ public:
 private:
     virtual bool CompareImpl(const BSExtraData &arCompare) const;
 public:
-    BSTArray<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >, BSTArrayHeapAllocator> RefList;
+    BSTArray<BSPointerHandle<TESObjectREFR> > RefList;
 };
 
 class ExtraReflectorRefs : public BSExtraData {
@@ -1023,7 +1025,7 @@ public:
 private:
     virtual bool CompareImpl(const BSExtraData &arCompare) const;
 public:
-    BSTArray<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >, BSTArrayHeapAllocator> RefList;
+    BSTArray<BSPointerHandle<TESObjectREFR> > RefList;
 };
 
 class ExtraWaterLightRefs : public BSExtraData {
@@ -1118,7 +1120,7 @@ public:
 private:
     virtual bool CompareImpl(const BSExtraData &arCompare) const;
 public:
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hContainer;
+    BSPointerHandle<TESObjectREFR> hContainer;
 };
 
 class ExtraAcousticParent : public BSExtraData {
@@ -1128,7 +1130,7 @@ public:
 private:
     virtual bool CompareImpl(const BSExtraData &arCompare) const;
 public:
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ParentSpace;
+    BSPointerHandle<TESObjectREFR> ParentSpace;
 };
 
 class ExtraEmittanceSource : public BSExtraData {
@@ -1205,14 +1207,14 @@ public:
 class ExtraItemDropper : public BSExtraData {
 public:
     ExtraItemDropper();
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hDropper;
+    BSPointerHandle<TESObjectREFR> hDropper;
 };
 
 class ExtraDroppedItemList : public BSExtraData {
 public:
     ExtraDroppedItemList();
     virtual ~ExtraDroppedItemList();
-    BSSimpleList<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > > DroppedItemList;
+    BSSimpleList<BSPointerHandle<TESObjectREFR> > DroppedItemList;
 };
 
 class ExtraSavedAnimation : public BSExtraData {
@@ -1237,18 +1239,18 @@ public:
     void AddHit();
     int GetHitCount();
     void RemoveOldHits();
-    BSTArray<AITimeStamp, BSTArrayHeapAllocator> Hits;
+    BSTArray<AITimeStamp> Hits;
 };
 
 class ExtraHeadingTarget : public BSExtraData {
 public:
-    ExtraHeadingTarget(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahTarget) : BSExtraData(69), hTarget(ahTarget) {}
+    ExtraHeadingTarget(BSPointerHandle<TESObjectREFR> ahTarget) : BSExtraData(69), hTarget(ahTarget) {}
     ExtraHeadingTarget() : BSExtraData(EXTRA_HEAD_TRACK_TARGET) {}
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > QTarget() const { return hTarget; }
+    BSPointerHandle<TESObjectREFR> QTarget() const { return hTarget; }
 protected:
-    void SetTarget(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahTarget) { hTarget = ahTarget; }
+    void SetTarget(BSPointerHandle<TESObjectREFR> ahTarget) { hTarget = ahTarget; }
 private:
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hTarget;
+    BSPointerHandle<TESObjectREFR> hTarget;
 };
 
 class ExtraRefractionProperty : public BSExtraData {
@@ -1302,7 +1304,7 @@ struct BGSAwakeSoundData {
     };
     BGSAwakeSoundData() : uiSoundFormID(0), fVolume(1.0f), eState(ASD_PLAYING) {}
     bool ShouldSave() const { return 1.0f > fVolume || eState != ASD_PLAYING; }
-    bool IsDefault() const { return !hSound.IsValid() && fVolume == 1.0f && eState == ASD_PLAYING; }
+    bool IsDefault() const { return hSound.GetID() == 0xFFFFFFFF && fVolume == 1.0f && eState == ASD_PLAYING; }
     BSSoundHandle hSound;
     unsigned int uiSoundFormID;
     float fVolume;
@@ -1367,8 +1369,9 @@ struct NAVMESH_PORTAL {
 
 class ExtraNavMeshPortal : public BSExtraData {
 public:
-    ExtraNavMeshPortal(NAVMESH_PORTAL apPortal);
-    ExtraNavMeshPortal(NavMesh *apNavMesh, unsigned short aiTriIndex);
+    ExtraNavMeshPortal(NAVMESH_PORTAL apPortal) : BSExtraData(EXTRA_NAVMESH_PORTAL), Portal(apPortal) {}
+    ExtraNavMeshPortal(NavMesh *apNavMesh, unsigned short aiTriIndex)
+        : BSExtraData(EXTRA_NAVMESH_PORTAL), Portal(apNavMesh, aiTriIndex) {}
     ExtraNavMeshPortal();
     NAVMESH_PORTAL Portal;
 };
@@ -1412,12 +1415,12 @@ public:
     void SetCrimeFaction(TESFaction *apFaction) { pCrimeFaction = apFaction; }
     void ClearCrimeFaction() { bRemoveCrimeFaction = true; }
     bool IsCrimeFactionCleared() const { return bRemoveCrimeFaction; }
-    void AddFactionChanges(const BSTArray<FACTION_RANK, BSTArrayHeapAllocator> &arOther);
-    BSTArray<FACTION_RANK, BSTArrayHeapAllocator> &QFactionChanges() { return FactionChangesA; }
-    const BSTArray<FACTION_RANK, BSTArrayHeapAllocator> &QFactionChanges() const { return FactionChangesA; }
+    void AddFactionChanges(const BSTArray<FACTION_RANK> &arOther);
+    BSTArray<FACTION_RANK> &QFactionChanges() { return FactionChangesA; }
+    const BSTArray<FACTION_RANK> &QFactionChanges() const { return FactionChangesA; }
     bool bRemoveCrimeFaction;
 private:
-    BSTArray<FACTION_RANK, BSTArrayHeapAllocator> FactionChangesA;
+    BSTArray<FACTION_RANK> FactionChangesA;
     TESFaction *pCrimeFaction;
 };
 
@@ -1525,8 +1528,8 @@ enum LINKED_PLANE_EDGE {
 
 class OcclusionPlaneLinkedRefData {
 public:
-    OcclusionPlaneLinkedRefData();
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hLinkedRefs[4];
+    OcclusionPlaneLinkedRefData() {}
+    BSPointerHandle<TESObjectREFR> hLinkedRefs[4];
 };
 
 class ExtraOcclusionPlaneRefData : public BSExtraData {
@@ -1535,7 +1538,8 @@ public:
     ExtraOcclusionPlaneRefData() : BSExtraData(EXTRA_OCCLUSION_PLANE_REF_DATA) {}
     virtual ~ExtraOcclusionPlaneRefData() { Clear(); }
     void Clear() {
-        delete pData;
+        if (pData)
+            delete pData;
         pData = 0;
     }
     void SetOcclusionPlaneLinkedRefData(OcclusionPlaneLinkedRefData *apData) { pData = apData; }
@@ -1547,9 +1551,9 @@ public:
 
 class PortalLinkedRefData {
 public:
-    PortalLinkedRefData();
+    PortalLinkedRefData() {}
     static const unsigned int LinkedRefCountC = 2;
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hLinkedRefs[2];
+    BSPointerHandle<TESObjectREFR> hLinkedRefs[2];
 };
 
 class ExtraPortalRefData : public BSExtraData {
@@ -1558,7 +1562,8 @@ public:
     ExtraPortalRefData() : BSExtraData(EXTRA_PORTAL_REF_DATA), pData(0) {}
     virtual ~ExtraPortalRefData() { Clear(); }
     void Clear() {
-        delete pData;
+        if (pData)
+            delete pData;
         pData = 0;
     }
     void SetPortalLinkedRefData(PortalLinkedRefData *apData) { pData = apData; }
@@ -1571,8 +1576,8 @@ public:
 class RoomRefData {
 public:
     RoomRefData() : cMaster(0), pLightingTemplate(0), pImageSpace(0) {}
-    BSSimpleList<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > > PortalList;
-    BSSimpleList<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > > RoomList;
+    BSSimpleList<BSPointerHandle<TESObjectREFR> > PortalList;
+    BSSimpleList<BSPointerHandle<TESObjectREFR> > RoomList;
     unsigned char cMaster;
     BGSLightingTemplate *pLightingTemplate;
     TESImageSpace *pImageSpace;
@@ -1648,7 +1653,7 @@ protected:
 private:
     virtual bool CompareImpl(const BSExtraData &arCompare) const;
 protected:
-    BSTArray<ExtraGuardedRefData::GuardInfo, BSTArrayHeapAllocator> Guards;
+    BSTArray<ExtraGuardedRefData::GuardInfo> Guards;
 };
 
 class SayOnceTopicInfos {
@@ -1678,7 +1683,7 @@ public:
     void SetDialogueItem(DialogueItem *);
     void SetSoundID(unsigned int aiId) { SoundID = aiId; }
     void SetSoundHandle(const BSSoundHandle &);
-    void SetLipHandle(const BSResource::RHandleType<BSResource::Entry<LipSynchAnim *, BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits, BSResource::EntryDB<LipSynchAnimDB::DBTraits> >::CArgs>, BSResource::EntryDB<LipSynchAnimDB::DBTraits> > &);
+    void SetLipHandle(const BSResource::EntryDB<LipSynchAnimDB::DBTraits>::HandleType &);
     TESTopic *pTopic;
     DialogueItem *pItem;
     BGSDialogueBranch *pExclusiveBranch;
@@ -1691,7 +1696,7 @@ public:
     bool bVoiceDone;
     unsigned int SoundID;
     NiControllerSequence *pTalkingSequence;
-    BSResource::RHandleType<BSResource::Entry<LipSynchAnim *, BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits, BSResource::EntryDB<LipSynchAnimDB::DBTraits> >::CArgs>, BSResource::EntryDB<LipSynchAnimDB::DBTraits> > hLipFile;
+    BSResource::EntryDB<LipSynchAnimDB::DBTraits>::HandleType hLipFile;
 };
 
 class ExtraIgnoredBySandbox : public BSExtraData {
@@ -1725,22 +1730,22 @@ private:
 };
 
 struct BGSRefAliasInstanceData {
-    BGSRefAliasInstanceData(TESQuest *apQuest, const BGSRefAlias *apAlias, const BSTArray<TESPackage *, BSTArrayHeapAllocator> *apInstancePackagesA);
+    BGSRefAliasInstanceData(TESQuest *apQuest, const BGSRefAlias *apAlias, const BSTArray<TESPackage *> *apInstancePackagesA);
     BGSRefAliasInstanceData();
     ~BGSRefAliasInstanceData();
     void LoadGame(BGSLoadFormBuffer *apLoadGameBuffer);
     void SaveGame(BGSSaveFormBuffer *apSaveGameBuffer) const;
     TESQuest *pQuest;
     const BGSRefAlias *pAlias;
-    const BSTArray<TESPackage *, BSTArrayHeapAllocator> *pInstancedPackagesA;
+    const BSTArray<TESPackage *> *pInstancedPackagesA;
 };
 
 class ExtraAliasInstanceArray : public BSExtraData {
 public:
     ExtraAliasInstanceArray();
     virtual ~ExtraAliasInstanceArray();
-    BSTArray<BGSRefAliasInstanceData, BSTArrayHeapAllocator> &QAliasArray() { return pAliasArrayA; }
-    void AddAlias(TESQuest *apQuest, const BGSRefAlias *apAlias, const BSTArray<TESPackage *, BSTArrayHeapAllocator> *apPackArrayA);
+    BSTArray<BGSRefAliasInstanceData> &QAliasArray() { return pAliasArrayA; }
+    void AddAlias(TESQuest *apQuest, const BGSRefAlias *apAlias, const BSTArray<TESPackage *> *apPackArrayA);
     void RemoveAlias(const BGSRefAlias *apAlias);
     void ForEachAlias(TESObjectREFRDef::IAliasFunctor &arkFunctor);
     bool IsEmpty() const { return pAliasArrayA.QSize() == 0; }
@@ -1761,7 +1766,7 @@ public:
     unsigned int GetAliasID(TESQuest *apQuest) const;
 private:
     static int PrioritySortFunc(const BGSRefAliasInstanceData &arAlias1, const BGSRefAliasInstanceData &arAlias2);
-    BSTArray<BGSRefAliasInstanceData, BSTArrayHeapAllocator> pAliasArrayA;
+    BSTArray<BGSRefAliasInstanceData> pAliasArrayA;
     BSReadWriteLock AliasArrayLock;
 };
 
@@ -1779,7 +1784,7 @@ public:
     }
 protected:
     static BSSpinLock Lock;
-    BSTArray<TESForm *, BSTArrayHeapAllocator> PromotedRefOwners;
+    BSTArray<TESForm *> PromotedRefOwners;
 };
 
 class ExtraLargeRefOwnerCells : public BSExtraData {
@@ -1802,7 +1807,7 @@ public:
     }
 protected:
     static BSSpinLock Lock;
-    BSTArray<TESForm *, BSTArrayHeapAllocator> OwnerCellsA;
+    BSTArray<TESForm *> OwnerCellsA;
 };
 
 class ExtraAnimationSequencer : public BSExtraData {
@@ -1846,17 +1851,7 @@ struct ExtraLightDataStruct {
 class ExtraLightData : public BSExtraData {
 public:
     ExtraLightData(float, float, float, float, float, float);
-    ExtraLightData() : BSExtraData(EXTRA_LIGHT_DATA) {
-        Data.fFOV = ExtraLightDataStruct::fDefaultFOV;
-        Data.fFade = ExtraLightDataStruct::fDefaultFade;
-        Data.fEndDistanceCap = ExtraLightDataStruct::fDefaultEndDistanceCap;
-        Data.fShadowDepthBias = ExtraLightDataStruct::fDefaultShadowDepthBias;
-        Data.fSpotNearClip = ExtraLightDataStruct::fDefaultSpotNearClip;
-        Data.fVolumetricLightIntensity = ExtraLightDataStruct::fDefaultVolumetricLightIntensity;
-    }
-    bool IsDefault() const {
-        return ExtraLightDataStruct::fDefaultFOV == Data.fFOV && ExtraLightDataStruct::fDefaultFade == Data.fFade && ExtraLightDataStruct::fDefaultEndDistanceCap == Data.fEndDistanceCap && ExtraLightDataStruct::fDefaultShadowDepthBias == Data.fShadowDepthBias && ExtraLightDataStruct::fDefaultSpotNearClip == Data.fSpotNearClip && ExtraLightDataStruct::fDefaultVolumetricLightIntensity == Data.fVolumetricLightIntensity;
-    }
+    ExtraLightData() : BSExtraData(EXTRA_LIGHT_DATA) {}
 private:
     virtual bool CompareImpl(const BSExtraData &arCompare) const;
 public:
@@ -1880,7 +1875,7 @@ public:
 
 class ExtraHeadTrackingWeight : public BSExtraData {
 public:
-    ExtraHeadTrackingWeight() : BSExtraData(EXTRA_HEADTRACKING_WEIGHT), fWeight(0.0f) {}
+    ExtraHeadTrackingWeight() : BSExtraData(EXTRA_HEADTRACKING_WEIGHT), fWeight(1.0f) {}
 private:
     virtual bool CompareImpl(const BSExtraData &arCompare) const;
 public:
@@ -1959,20 +1954,21 @@ public:
     ExtraTextDisplayData(BGSMessage *apMessage, TESQuest *apQuest, unsigned int auiInstance)
         : BSExtraData(EXTRA_TEXTDISPLAY_DATA), pDisplayNameText(apMessage), pOwnerQuest(apQuest), uiOwnerInstance(auiInstance),
           pTextPairA(0), usCustomNameLength(0) {}
-    static void ParseDisplayName(BSStringT<char, -1, DynamicMemoryManagementPol> &arOutString, const BGSMessage &arDisplayName, const TESBoundObject *apBaseObject, const TESQuest *apOwnerQuest, unsigned int auiOwnerInstance);
+    static void ParseDisplayName(BSString &arOutString, const BGSMessage &arDisplayName, const TESBoundObject *apBaseObject,
+                                 const TESQuest *apOwnerQuest, unsigned int auiOwnerInstance);
     const BSFixedStringCS &GetDisplayName(TESBoundObject *apBaseObject);
     void ClearCachedName();
     void SetCustomName(ExtraTextDisplayData &apName);
     void SetCustomName(const char *apName);
     bool QCustomName() const { return !pDisplayNameText && !pOwnerQuest && uiOwnerInstance == 0xFFFFFFFE; }
     bool QCanHaveCustomName() const { return !pDisplayNameText && !pOwnerQuest; }
-    void ReplaceTagsInString(BSStringT<char, -1, DynamicMemoryManagementPol> &arInOutString) const;
+    void ReplaceTagsInString(BSString &arInOutString) const;
     void SetTextPair(const BSFixedString &arString, TESForm *apForm);
     const TESForm *GetTextPairValue(const BSFixedString &arString) const;
     void LoadGame(BGSLoadFormBuffer *apLoadGameBuffer);
     void SaveGame(BGSSaveFormBuffer *apSaveGameBuffer);
 protected:
-    void BuildDisplayName(BSStringT<char, -1, DynamicMemoryManagementPol> &arOutString, TESBoundObject *apBaseObject) const;
+    void BuildDisplayName(BSString &arOutString, TESBoundObject *apBaseObject) const;
     void StripCustomNameSuffix();
 private:
     virtual bool CompareImpl(const BSExtraData &arCompare) const;
@@ -1982,7 +1978,7 @@ public:
     TESQuest *pOwnerQuest;
     unsigned int uiOwnerInstance;
 protected:
-    BSTArray<BSTTuple<BSFixedString, TESForm *>, BSTArrayHeapAllocator> *pTextPairA;
+    BSTArray<BSTTuple<BSFixedString, TESForm *> > *pTextPairA;
     unsigned short usCustomNameLength;
 };
 
@@ -2008,7 +2004,7 @@ public:
         bool IsExpired() const;
         bool IsVisible() const;
         bool IsFadingOut() const;
-        unsigned __int64 GetClockTicksElapsed() const;
+        unsigned __int64 GetClockTicksElapsed() const { return GetTickCount64() - uiTimeStamp; }
         void FadeOut();
         void SaveGame(BGSSaveFormBuffer *apSaveGameBuffer) const;
         void LoadGame(BGSLoadFormBuffer *apLoadGameBuffer);
@@ -2033,7 +2029,7 @@ public:
     void FinishLoadGame(NiAVObject *ap3DRoot);
 private:
     virtual bool CompareImpl(const BSExtraData &arCompare) const;
-    BSTArray<ExtraAttachedArrows3D::DataItem, BSTArrayHeapAllocator> DataArray;
+    BSTArray<ExtraAttachedArrows3D::DataItem> DataArray;
     unsigned short usNextStorage;
     unsigned short usOldestStorage;
 };
@@ -2050,27 +2046,27 @@ public:
 
 class ExtraHorse : public BSExtraData {
 public:
-    ExtraHorse(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > aHorse) : BSExtraData(123), hHorseRef(aHorse) {}
+    ExtraHorse(BSPointerHandle<TESObjectREFR> aHorse) : BSExtraData(123), hHorseRef(aHorse) {}
 private:
     virtual bool CompareImpl(const BSExtraData &arCompare) const;
 public:
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hHorseRef;
+    BSPointerHandle<TESObjectREFR> hHorseRef;
 };
 
 class ExtraForcedTarget : public BSExtraData {
 public:
-    ExtraForcedTarget(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahTarget) : BSExtraData(157), hTarget(ahTarget) {}
+    ExtraForcedTarget(BSPointerHandle<TESObjectREFR> ahTarget) : BSExtraData(157), hTarget(ahTarget) {}
     ExtraForcedTarget() : BSExtraData(EXTRA_FORCED_TARGET) {}
     virtual ~ExtraForcedTarget() {}
 private:
     virtual bool CompareImpl(const BSExtraData &arCompare) const;
 public:
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hTarget;
+    BSPointerHandle<TESObjectREFR> hTarget;
 };
 
 class ExtraForcedLandingMarker : public BSExtraData {
 public:
-    ExtraForcedLandingMarker(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahLandingMarker) :
+    ExtraForcedLandingMarker(BSPointerHandle<TESObjectREFR> ahLandingMarker) :
         BSExtraData(164),
         hLandingMarker(ahLandingMarker) {
     }
@@ -2079,7 +2075,7 @@ public:
 private:
     virtual bool CompareImpl(const BSExtraData &arCompare) const;
 public:
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hLandingMarker;
+    BSPointerHandle<TESObjectREFR> hLandingMarker;
 };
 
 class ExtraUniqueID : public BSExtraData {
@@ -2117,15 +2113,18 @@ public:
         SPLINE,
     };
     ExtraRefrPath();
-    void SetupTranslation(const NiPoint3 &arStartPos, const NiPoint3 &arStartEuler, const NiPoint3 &arGoalPos, const NiPoint3 &arGoalEuler, float afSpeed, float afMaxRotSpeed);
-    void SetupSpline(const NiPoint3 &arStartPos, const NiPoint3 &arStartEuler, const NiPoint3 &arGoalPos, const NiPoint3 &arGoalEuler, float afTangentMagnitude, float afSpeed, float afMaxRotSpeed);
-    bool ComputeNextPosition(const NiPoint3 &arCurEuler, float afTime, NiPoint3 &arOutPosition, NiPoint3 &arOutEuler, bool &arbOutSendAlmostDoneEvent);
+    void SetupTranslation(const NiPoint3 &arStartPos, const NiPoint3 &arStartEuler, const NiPoint3 &arGoalPos, const NiPoint3 &arGoalEuler,
+                          float afSpeed, float afMaxRotSpeed);
+    void SetupSpline(const NiPoint3 &arStartPos, const NiPoint3 &arStartEuler, const NiPoint3 &arGoalPos, const NiPoint3 &arGoalEuler,
+                     float afTangentMagnitude, float afSpeed, float afMaxRotSpeed);
+    bool ComputeNextPosition(const NiPoint3 &arCurEuler, float afTime, NiPoint3 &arOutPosition, NiPoint3 &arOutEuler,
+                             bool &arbOutSendAlmostDoneEvent);
     void LoadGame(BGSLoadFormBuffer *apLoadGameBuffer);
     void SaveGame(BGSSaveFormBuffer *apSaveGameBuffer) const;
-    const NiPoint3 &QStartPos() const;
-    const NiPoint3 &QGoalPos() const;
-    const NiPoint3 &QStartEuler() const;
-    const NiPoint3 &QGoalEuler() const;
+    const NiPoint3 &QStartPos() const { return StartPos; }
+    const NiPoint3 &QGoalPos() const { return GoalPos; }
+    const NiPoint3 &QStartEuler() const { return StartEuler; }
+    const NiPoint3 &QGoalEuler() const { return GoalEuler; }
 private:
     NiPoint3 StartPos;
     NiPoint3 StartTangent;
@@ -2160,20 +2159,20 @@ struct CellGrassData {
     unsigned __int64 uiGrassTypeKey;
     BSFixedString GrassModelKey;
     NiPointer<BSInstanceTriShape> pTriShape;
-    BSTArray<unsigned int, BSTArrayHeapAllocator> HandleA;
+    BSTArray<unsigned int> HandleA;
 };
 
 class ExtraCellGrassData : public BSExtraData {
 public:
     ExtraCellGrassData();
-    BSTArray<CellGrassData *, BSTArrayHeapAllocator> GrassHandleA;
+    BSTArray<CellGrassData *> GrassHandleA;
     NiPointer<AddCellGrassTask> spAddGrassTask;
 };
 
 class ExtraInteraction : public BSExtraData {
     ExtraInteraction(const ExtraInteraction &arspInteraction);
 public:
-    ExtraInteraction(const BSTSmartPointer<RefrInteraction, BSTSmartPointerIntrusiveRefCount> &arspInteraction);
+    ExtraInteraction(const BSTSmartPointer<RefrInteraction> &arspInteraction);
     bool ShouldSave(TESObjectREFR *apRef);
     void SaveGame(BGSSaveFormBuffer *apSaveGameBuffer);
     static void LoadGame(BGSLoadFormBuffer *apLoadGameBuffer);
@@ -2188,7 +2187,7 @@ private:
     ExtraInteraction &operator=(const ExtraInteraction &);
 public:
     static BSSpinLock Lock;
-    BSTArray<BSTSmartPointer<RefrInteraction, BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator> InteractionsA;
+    BSTArray<BSTSmartPointer<RefrInteraction> > InteractionsA;
 };
 
 class ExtraWaterData : public BSExtraData {
@@ -2198,17 +2197,19 @@ public:
 private:
     virtual bool CompareImpl(const BSExtraData &arCompare) const;
 public:
-    BSTSmartPointer<BGSWaterCollisionManager::BGSWaterUpdateI, BSTSmartPointerIntrusiveRefCount> spWater;
+    BSTSmartPointer<BGSWaterCollisionManager::BGSWaterUpdateI> spWater;
     BSCurrent::ActionArray *pCurrentArray;
 };
 
 class ExtraWaterCurrentZoneData : public BSExtraData {
 public:
-    ExtraWaterCurrentZoneData() : BSExtraData(EXTRA_WATER_CURRENT_ZONE_DATA) {}
+    ExtraWaterCurrentZoneData()
+        : BSExtraData(EXTRA_WATER_CURRENT_ZONE_DATA), pCellAction(0), pAffectedCell(0), kAngularVelocity(NiPoint3::ZERO),
+          kLinearVelocity(NiPoint3::ZERO) {}
 private:
     virtual bool CompareImpl(const BSExtraData &arCompare) const;
 public:
-    BSTHashMap<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >, BSCurrent::Action *, BSTDefaultScatterTable> ReferenceToActionMap;
+    BSTHashMap<BSPointerHandle<TESObjectREFR>, BSCurrent::Action *> ReferenceToActionMap;
     BSCurrent::Action *pCellAction;
     TESObjectCELL *pAffectedCell;
     NiPoint3 kAngularVelocity;
@@ -2217,7 +2218,9 @@ public:
 
 class ExtraGroupConstraint : public BSExtraData {
 public:
-    ExtraGroupConstraint(int aiConstraintType, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahEntityB, const BSFixedString &arAttachNodeNameA, const BSFixedString &arAttachNodeNameB, const NiPoint3 &arConstraintOffsetA, const NiPoint3 &arConstraintOffsetB, unsigned int auiOriginalCollisionGroupB, float afDynamicMassScaleB);
+    ExtraGroupConstraint(int aiConstraintType, BSPointerHandle<TESObjectREFR> ahEntityB, const BSFixedString &arAttachNodeNameA,
+                         const BSFixedString &arAttachNodeNameB, const NiPoint3 &arConstraintOffsetA, const NiPoint3 &arConstraintOffsetB,
+                         unsigned int auiOriginalCollisionGroupB, float afDynamicMassScaleB);
     ExtraGroupConstraint();
     void LoadGame(BGSLoadFormBuffer *apLoadGameBuffer);
     void SaveGame(BGSSaveFormBuffer *apSaveGameBuffer) const;
@@ -2225,7 +2228,7 @@ public:
     void Revert(TESObjectREFR *apRef);
     void ConfigureConstraint(TESObjectREFR *, bool);
     int iConstraintType;
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hEntityB;
+    BSPointerHandle<TESObjectREFR> hEntityB;
     BSFixedString AttachNodeNameA;
     BSFixedString AttachNodeNameB;
     NiPoint3 ConstraintOffsetA;
@@ -2242,10 +2245,10 @@ public:
     void SaveGame(BGSSaveFormBuffer *apSaveGameBuffer) const;
     void Revert(TESObjectREFR &arRef);
     void FinishLoadGame(TESObjectREFR &arRef);
-    void AddScriptedDependentManager(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > &arHandle);
-    bool RemoveScriptedDependentManager(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > &arHandle);
+    void AddScriptedDependentManager(BSPointerHandle<TESObjectREFR> &arHandle);
+    bool RemoveScriptedDependentManager(BSPointerHandle<TESObjectREFR> &arHandle);
 private:
-    BSTArray<BSTTuple<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >, unsigned int>, BSTArrayHeapAllocator> DependentManagerA;
+    BSTArray<BSTTuple<BSPointerHandle<TESObjectREFR>, unsigned int> > DependentManagerA;
 };
 
 class ExtraRaceData : public BSExtraData {
@@ -2305,7 +2308,7 @@ public:
     void SaveGame(BGSSaveGameBuffer *apSaveGameBuffer) const;
 private:
     virtual bool CompareImpl(const BSExtraData &arCompare) const;
-    BSTArray<BSTTuple<const BGSKeyword *, bool>, BSTArrayHeapAllocator> Overrides;
+    BSTArray<BSTTuple<const BGSKeyword *, bool> > Overrides;
     BSReadWriteLock KeywordLock;
 };
 
@@ -2315,7 +2318,7 @@ public:
     ExtraInstanceData();
     void Copy(const ExtraInstanceData *apCopy);
     const TESBoundObject *pBase;
-    BSTSmartPointer<TBO_InstanceData, BSTSmartPointerIntrusiveRefCount> spData;
+    BSTSmartPointer<TBO_InstanceData> spData;
 };
 
 class ExtraMaterialSwap : public BSExtraData {
@@ -2337,7 +2340,7 @@ public:
 private:
     ExtraPowerArmor &operator=(const ExtraPowerArmor &);
 public:
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hArmorFurniture;
+    BSPointerHandle<TESObjectREFR> hArmorFurniture;
     unsigned int uiArmorFurnitureCollisionGroup;
     TESRace *pArmorRace;
     char cState;
@@ -2362,7 +2365,7 @@ private:
     ExtraInputEnableLayer &operator=(const ExtraInputEnableLayer &);
     virtual bool CompareImpl(const BSExtraData &arCompare) const;
 public:
-    BSTSmartPointer<BSInputEnableLayer, BSTSmartPointerIntrusiveRefCount> pLayer;
+    BSTSmartPointer<BSInputEnableLayer> pLayer;
 };
 
 class ExtraDirectAtTarget : public BSExtraData {
@@ -2374,7 +2377,7 @@ public:
 private:
     ExtraDirectAtTarget &operator=(const ExtraDirectAtTarget &);
 public:
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hTarget;
+    BSPointerHandle<TESObjectREFR> hTarget;
 };
 
 class ExtraProjectedDecalData : public BSExtraData {
@@ -2391,11 +2394,8 @@ public:
 private:
     ExtraProjectedDecalData(const ExtraProjectedDecalData &);
 public:
-    ExtraProjectedDecalData() : BSExtraData(EXTRA_PROJECTED_DECAL_DATA) {
-        Data.fHeightScale = 0.0f;
-        Data.fWidthScale = 0.0f;
-    }
-    bool GetIsDefault() const;
+    ExtraProjectedDecalData() : BSExtraData(EXTRA_PROJECTED_DECAL_DATA) {}
+    bool GetIsDefault() const { return Data.GetIsDefault(); }
 private:
     ExtraProjectedDecalData &operator=(const ExtraProjectedDecalData &);
     virtual bool CompareImpl(const BSExtraData &arCompare) const;
@@ -2441,13 +2441,7 @@ class ExtraRadioReceiver : public BSExtraData {
     ExtraRadioReceiver(const ExtraRadioReceiver &arData);
 public:
     ExtraRadioReceiver(const TESObjectACTIDefs::RadioReceiverData &arData) : BSExtraData(192), Data(arData) {}
-    ExtraRadioReceiver() : BSExtraData(EXTRA_RADIO_RECEIVER) {
-        Data.pOutputOverride = 0;
-        Data.fFrequency = 0.0f;
-        Data.fVolume = 0.0f;
-        Data.bActive = true;
-        Data.NoStatic = false;
-    }
+    ExtraRadioReceiver() : BSExtraData(EXTRA_RADIO_RECEIVER) {}
     void SaveGame(BGSSaveFormBuffer *apSaveGameBuffer);
     void LoadGame(BGSLoadFormBuffer *apLoadGameBuffer);
 private:
@@ -2459,16 +2453,17 @@ public:
 
 class ExtraRadioRepeater : public BSExtraData {
 public:
-    ExtraRadioRepeater(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >, float, float, bool);
+    ExtraRadioRepeater(BSPointerHandle<TESObjectREFR>, float, float, bool);
     ExtraRadioRepeater()
-        : BSExtraData(EXTRA_RADIO_REPEATER), TransmitterToRepeat(BSUntypedPointerHandle<21, 5>::hNull), InnerRadius(0.0f), OuterRadius(0.0f), UnlimitedRange(false) {}
+        : BSExtraData(EXTRA_RADIO_REPEATER), TransmitterToRepeat(BSUntypedPointerHandle<21, 5>::hNull), InnerRadius(0.0f),
+          OuterRadius(0.0f), UnlimitedRange(false) {}
     void SaveGame(BGSSaveFormBuffer *apSaveGameBuffer);
     void LoadGame(BGSLoadFormBuffer *apLoadGameBuffer);
     void FinishLoadGame(TESObjectREFR &arRef);
 private:
     virtual bool CompareImpl(const BSExtraData &arCompare) const;
 public:
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > TransmitterToRepeat;
+    BSPointerHandle<TESObjectREFR> TransmitterToRepeat;
     float InnerRadius;
     float OuterRadius;
     bool UnlimitedRange;
@@ -2491,7 +2486,7 @@ public:
         BSFixedString NodeName;
         unsigned int DescriptorID;
     };
-    typedef BSTSmartPointer<ExtraAnimSounds::SoundData, BSTSmartPointerIntrusiveRefCount> SoundDataSmartPtr;
+    typedef BSTSmartPointer<ExtraAnimSounds::SoundData> SoundDataSmartPtr;
 private:
     ExtraAnimSounds(const ExtraAnimSounds &);
 public:
@@ -2502,7 +2497,7 @@ private:
     ExtraAnimSounds &operator=(const ExtraAnimSounds &);
     virtual bool CompareImpl(const BSExtraData &arCompare) const;
 public:
-    BSTHashMap<BSFixedString, BSTSmartPointer<ExtraAnimSounds::SoundData, BSTSmartPointerIntrusiveRefCount>, BSTDefaultScatterTable> SoundsMap;
+    BSTHashMap<BSFixedString, BSTSmartPointer<ExtraAnimSounds::SoundData> > SoundsMap;
 };
 
 class ExtraRefWeaponSounds : public BSExtraData {
@@ -2550,19 +2545,19 @@ private:
     bool Initialize(NiAVObject &ar3d);
     void BreakOffBody(bhkNPCollisionObject &arColObj) const;
     ExtraObjectBreakable &operator=(const ExtraObjectBreakable &);
-    BSTArray<float, BSTArrayHeapAllocator> BodyHealthA;
+    BSTArray<float> BodyHealthA;
 };
 
 class ExtraObjectSavedDynamicIdles : public BSExtraData {
     ExtraObjectSavedDynamicIdles(const ExtraObjectSavedDynamicIdles &);
 public:
     ExtraObjectSavedDynamicIdles() : BSExtraData(EXTRA_SAVED_DYNAMIC_IDLES) {}
-    void StoreSavedIdles(const BSFixedString &arProjectName, const BSTObjectArena<BSFixedString, BSTObjectArenaScrapAlloc, 32> &arSavedIdleA);
+    void StoreSavedIdles(const BSFixedString &arProjectName, const BSTObjectArena<BSFixedString> &arSavedIdleA);
     const BSFixedString &QProjectName() const { return ProjectName; }
-    const BSTArray<BSFixedString, BSTArrayHeapAllocator> &QSavedIdleA() const { return SavedIdleA; }
+    const BSTArray<BSFixedString> &QSavedIdleA() const { return SavedIdleA; }
 private:
     ExtraObjectSavedDynamicIdles &operator=(const ExtraObjectSavedDynamicIdles &);
-    BSTArray<BSFixedString, BSTArrayHeapAllocator> SavedIdleA;
+    BSTArray<BSFixedString> SavedIdleA;
     BSFixedString ProjectName;
 };
 
@@ -2570,8 +2565,9 @@ class ExtraObjectSavedUnrecoverableSubgraphs : public BSExtraData {
     ExtraObjectSavedUnrecoverableSubgraphs(const ExtraObjectSavedUnrecoverableSubgraphs &);
 public:
     ExtraObjectSavedUnrecoverableSubgraphs() : BSExtraData(EXTRA_SAVED_UNRECOVERABLE_SUBGRAPHS) {}
-    void StoreSavedUnrecoverableSubgraphs(const BSTObjectArena<SubGraphData, BSTObjectArenaScrapAlloc, 32> &arSavedActiveButReleasedSubgraphAC, const BSTObjectArena<SubGraphData, BSTObjectArenaScrapAlloc, 32> &arLoadedButToBeReplacedBehaviorRootAC);
-    void StoreSavedActiveButReleasedSubgraphHandles(const BSTObjectArena<SubgraphHandle, BSTObjectArenaScrapAlloc, 32> &arSavedActiveButReleasedSubgraphHandleAC);
+    void StoreSavedUnrecoverableSubgraphs(const BSTObjectArena<SubGraphData> &arSavedActiveButReleasedSubgraphAC,
+                                          const BSTObjectArena<SubGraphData> &arLoadedButToBeReplacedBehaviorRootAC);
+    void StoreSavedActiveButReleasedSubgraphHandles(const BSTObjectArena<SubgraphHandle> &arSavedActiveButReleasedSubgraphHandleAC);
     const BSTSmallArray<SubGraphData, 1> &QSavedActiveButReleasedSubgraphs() const { return SavedActiveButReleasedSubgraphA; }
     const BSTSmallArray<SubgraphHandle, 1> &QSavedActiveButReleasedSubgraphHandles() const { return SavedActiveButReleasedSubgraphHandleA; }
     const BSTSmallArray<SubGraphData, 1> &QSavedLoadedButToBeReplacedSubgraphs() const { return SavedLoadedButToBeReplacedSubgraphA; }
@@ -2591,13 +2587,13 @@ public:
 private:
     ExtraIgnoredAttractKeywords &operator=(const ExtraIgnoredAttractKeywords &);
 public:
-    BSTArray<const BGSKeyword *, BSTArrayHeapAllocator> IgnoredKeywordsA;
+    BSTArray<const BGSKeyword *> IgnoredKeywordsA;
 };
 
 class ExtraInteriorLODWorldspace : public BSExtraData {
     ExtraInteriorLODWorldspace(const ExtraInteriorLODWorldspace &);
 public:
-    ExtraInteriorLODWorldspace() : BSExtraData(EXTRA_INTERIOR_LOD_WORLDSPACE) {}
+    ExtraInteriorLODWorldspace() : BSExtraData(EXTRA_INTERIOR_LOD_WORLDSPACE), pWorldSpace(0), kOffset(NiPoint3::ZERO) {}
     void LoadFrom(const BSStreamer::ScrapStreamer &arStreamer);
     virtual bool CompareImpl(const BSExtraData &arCompare) const;
 private:
@@ -2611,11 +2607,11 @@ class ExtraBoneScaleMap : public BSExtraData {
     ExtraBoneScaleMap(const ExtraBoneScaleMap &);
 public:
     ExtraBoneScaleMap() : BSExtraData(EXTRA_ACTOR_BONE_SCALE_MAP), pMap(0) {}
-    virtual ~ExtraBoneScaleMap();
+    virtual ~ExtraBoneScaleMap() { delete pMap; }
 private:
     ExtraBoneScaleMap &operator=(const ExtraBoneScaleMap &);
 public:
-    BSTHashMap<BSFixedString, NiPoint3, BSTDefaultScatterTable> *pMap;
+    BSTHashMap<BSFixedString, NiPoint3> *pMap;
 };
 
 class ExtraFXPickNodes : public BSExtraData {
@@ -2625,10 +2621,10 @@ public:
 private:
     ExtraFXPickNodes &operator=(const ExtraFXPickNodes &);
 public:
-    BSTArray<NiAVObject *, BSTArrayHeapAllocator> kFXPickNodesA;
-    BSTArray<bool, BSTArrayHeapAllocator> bHitWaterA;
-    BSTArray<float, BSTArrayHeapAllocator> fHitFractionA;
-    BSTArray<float, BSTArrayHeapAllocator> fPickDistance;
+    BSTArray<NiAVObject *> kFXPickNodesA;
+    BSTArray<bool> bHitWaterA;
+    BSTArray<float> fHitFractionA;
+    BSTArray<float> fPickDistance;
 };
 
 class ExtraAnimGraphPreload : public BSExtraData, public SimpleAnimationGraphManagerHolder {
@@ -2640,25 +2636,25 @@ public:
     bool IsFinishedLoading();
     void ReloadWeaponGraph(Actor &arActor);
 private:
-    virtual bool ConstructAnimationGraph(BSTSmartPointer<BShkbAnimationGraph, BSTSmartPointerIntrusiveRefCount> &aspAnimGraph);
+    virtual bool ConstructAnimationGraph(BSTSmartPointer<BShkbAnimationGraph> &aspAnimGraph);
     virtual void BackgroundTaskFinishedLoading();
     void ReleaseInitialSubgraphs();
     void ReleaseFurnitureSubgraph();
 public:
-    BSTArray<BSTSmallArray<SubgraphHandle, 2>, BSTArrayHeapAllocator> SubGraphHandleA;
-    BSTObjectArena<BSTTuple<BSTTuple<BSFixedString, bool>, SubgraphIdentifier>, BSTObjectArenaHeapAlloc, 32> DefaultIdleManagerRootsA;
-    BSTObjectArena<BSTTuple<BSTTuple<BSFixedString, bool>, SubgraphIdentifier>, BSTObjectArenaHeapAlloc, 32> WeaponIdleManagerRootsA;
-    BSTObjectArena<BSTTuple<BSTTuple<BSFixedString, bool>, SubgraphIdentifier>, BSTObjectArenaHeapAlloc, 32> FurnitureIdleManagerRootsA;
+    BSTArray<BSTSmallArray<SubgraphHandle, 2> > SubGraphHandleA;
+    BSTObjectArena<BSTTuple<BSTTuple<BSFixedString, bool>, SubgraphIdentifier>, BSTObjectArenaHeapAlloc> DefaultIdleManagerRootsA;
+    BSTObjectArena<BSTTuple<BSTTuple<BSFixedString, bool>, SubgraphIdentifier>, BSTObjectArenaHeapAlloc> WeaponIdleManagerRootsA;
+    BSTObjectArena<BSTTuple<BSTTuple<BSFixedString, bool>, SubgraphIdentifier>, BSTObjectArenaHeapAlloc> FurnitureIdleManagerRootsA;
     BSTSmallArray<SubgraphIdentifier, 2> DefaultSubGraphID;
     BSTSmallArray<SubgraphIdentifier, 2> WeaponSubGraphID;
     BSTSmallArray<SubgraphIdentifier, 2> FurnitureSubGraphID;
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hFurniture;
+    BSPointerHandle<TESObjectREFR> hFurniture;
     bool bInitialGraphsSet;
     bool bFurnitureGraphSet;
     bool bUse;
 private:
     TESRace *pRace;
-    BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > hActor;
+    BSPointerHandle<Actor> hActor;
     bool bTaskCompleted;
 };
 
@@ -2669,7 +2665,7 @@ public:
         OVERRIDE_TRUE,
         OVERRIDE_FALSE,
     };
-    ExtraEssentialProtected() : BSExtraData(EXTRA_ESSENTIAL_PROTECTED) {}
+    ExtraEssentialProtected() : BSExtraData(EXTRA_ESSENTIAL_PROTECTED), Essential(OVERRIDE_NONE), Protected(OVERRIDE_NONE) {}
     void SetEssential(ExtraEssentialProtected::Status aStatus) { Essential = aStatus; }
     ExtraEssentialProtected::Status QEssential() const { return Essential; }
     void SetProtected(ExtraEssentialProtected::Status aStatus) { Protected = aStatus; }

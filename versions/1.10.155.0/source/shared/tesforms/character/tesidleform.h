@@ -1,4 +1,5 @@
 #pragma once
+#include "bscore/bsthashmap.h"
 #include "shared/misc/niformarray.h"
 #include "bscore/bsstring.h"
 #include "bssystem/bsfixedstring.h"
@@ -12,9 +13,7 @@ class TESObjectREFR;
 struct ConditionCheckParams;
 struct IDLE_REPLAY_DELAY;
 template <class T, class U, template <class, class> class V> class BSTHashMap;
-template <class T, class U> struct BSTDefaultScatterTable;
 template <class T, int U> class BSTSmallArray;
-template <class T, int U> class DynamicMemoryManagementPol;
 
 struct IDLE_REPLAY_DELAY {
     const TESIdleForm *pIdleForm;
@@ -39,7 +38,7 @@ public:
     virtual ~TESIdleForm();
     virtual void InitializeData();
     virtual void ClearData();
-    virtual TESForm *CreateDuplicateForm(bool abCreateEditorID, BSTHashMap<TESForm *, TESForm *, BSTDefaultScatterTable> *apCopyMap);
+    virtual TESForm *CreateDuplicateForm(bool abCreateEditorID, BSTHashMap<TESForm *, TESForm *> *apCopyMap);
     virtual bool Load(TESFile *apFile);
     virtual void InitItemImpl();
     bool InitParents(bool abForcePrevOnNext);
@@ -137,6 +136,6 @@ protected:
     BSFixedString AnimEventName;
     BSFixedString AnimFileName;
 #ifndef BETAVERSION
-    BSStringT<char, -1, DynamicMemoryManagementPol> cFormEditorID;
+    BSString cFormEditorID;
 #endif
 };

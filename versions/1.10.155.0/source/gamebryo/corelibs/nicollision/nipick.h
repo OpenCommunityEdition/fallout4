@@ -6,6 +6,7 @@
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "gamebryo/corelibs/nimain/nitarray.h"
 #include <new>
+#include <string.h>
 
 class NiPick {
 public:

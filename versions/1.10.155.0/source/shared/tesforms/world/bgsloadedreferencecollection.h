@@ -18,8 +18,6 @@ class NiPoint3;
 class TESBoundObject;
 class TESObjectREFR;
 template <class T, class U> class BSPointerHandle;
-template <class T, class U> struct BSTDefaultScatterTable;
-template <int T, int U> class BSUntypedPointerHandle;
 
 class LoadedReferenceMap {
 public:
@@ -53,7 +51,7 @@ public:
 
 private:
     mutable BSReadWriteLock Lock;
-    BSTHashMap<unsigned int, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >, BSTDefaultScatterTable> ReferenceMap;
+    BSTHashMap<unsigned int, BSPointerHandle<TESObjectREFR> > ReferenceMap;
 };
 
 enum FIND_OBJECT_FLAGS {
@@ -66,9 +64,9 @@ enum FIND_OBJECT_FLAGS {
 class FindObjectIterator {
 public:
     struct ObjectData {
-        ObjectData(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahRef, const BGSObjectInstance &arObject, float afDistanceSquared)
+        ObjectData(BSPointerHandle<TESObjectREFR> ahRef, const BGSObjectInstance &arObject, float afDistanceSquared)
             : hRef(ahRef), Object(arObject), fDistanceSquared(afDistanceSquared) {}
-        BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hRef;
+        BSPointerHandle<TESObjectREFR> hRef;
         BGSObjectInstance Object;
         float fDistanceSquared;
     };
@@ -81,8 +79,8 @@ public:
 protected:
     ENUM_FORM_ID eFormType;
     TESBoundObject *pObject;
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hActivatingRef;
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hCurrentRef;
+    BSPointerHandle<TESObjectREFR> hActivatingRef;
+    BSPointerHandle<TESObjectREFR> hCurrentRef;
     float fCurrentDistanceSquared;
     BSScrapArray<FindObjectIterator::ObjectData> ObjectArray;
     NiPoint3 SearchCenter;
@@ -112,9 +110,12 @@ public:
     LoadedReferenceMap *GetPoweredItemsMap() { return &PoweredItemsMap; }
     LoadedReferenceMap *GetDestructibleObjectsMap() { return &DestructibleObjectsMap; }
     void GatherObjects(FindObjectIterator &arIterator, unsigned int auiFindFlags);
-    void EnumTeleportDoorsCloseToPoint(const NiPoint3 &aPoint1, float afRadius1, const NiPoint3 &aPoint2, float afRadius2, bool (*apfnEnumFunc)(TESObjectREFR *, __int64), __int64 aiEnumData) const;
-    void EnumIdleMarkersCloseToPoint(const NiPoint3 &aPoint, float afRadius, bool (*apfnEnumFunc)(TESObjectREFR *, __int64), __int64 aiEnumData) const;
-    void EnumFurnitureCloseToPoint(const NiPoint3 &aPoint, float afRadius, bool (*apfnEnumFunc)(TESObjectREFR *, __int64), __int64 aiEnumData) const;
+    void EnumTeleportDoorsCloseToPoint(const NiPoint3 &aPoint1, float afRadius1, const NiPoint3 &aPoint2, float afRadius2,
+                                       bool (*apfnEnumFunc)(TESObjectREFR *, __int64), __int64 aiEnumData) const;
+    void EnumIdleMarkersCloseToPoint(const NiPoint3 &aPoint, float afRadius, bool (*apfnEnumFunc)(TESObjectREFR *, __int64),
+                                     __int64 aiEnumData) const;
+    void EnumFurnitureCloseToPoint(const NiPoint3 &aPoint, float afRadius, bool (*apfnEnumFunc)(TESObjectREFR *, __int64),
+                                   __int64 aiEnumData) const;
 protected:
     LoadedReferenceMap ItemsMap;
     LoadedReferenceMap WeaponsMap;

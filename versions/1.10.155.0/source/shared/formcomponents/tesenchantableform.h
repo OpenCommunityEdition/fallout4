@@ -33,7 +33,7 @@ public:
         if (pEF) {
             if (!apData && apExtra)
                 apData = apExtra->GetInstanceData();
-            const BSTArray<EnchantmentItem *, BSTArrayHeapAllocator> *pencharray = apData ? apData->GetEnchantmentArray() : 0;
+            const BSTArray<EnchantmentItem *> *pencharray = apData ? apData->GetEnchantmentArray() : 0;
             if (pencharray)
                 pencharray->ForEach(arFunc);
             EnchantmentItem *pench = pEF->pFormEnchanting;

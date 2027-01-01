@@ -146,7 +146,8 @@ public:
 protected:
     HUDMenuOverlayBaseT(const HUDMenuOverlayBase::InitParams &arParams);
     virtual ~HUDMenuOverlayBaseT();
-    virtual BSEventNotifyControl ProcessEvent(const nsUIDebug::OverlayEventT<T> &arEvent, BSTEventSource<nsUIDebug::OverlayEventT<T> > *apSource);
+    virtual BSEventNotifyControl ProcessEvent(const nsUIDebug::OverlayEventT<T> &arEvent,
+                                              BSTEventSource<nsUIDebug::OverlayEventT<T> > *apSource);
     void DisplayMessageLog(const BSTObjectArena<BSStaticStringT<384>, BSTObjectArenaHeapAlloc, 64> &arMessages);
     bool ShowLineNumbers;
 };

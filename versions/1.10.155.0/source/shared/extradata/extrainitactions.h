@@ -36,8 +36,10 @@ public:
         }
     }
 protected:
-    static void Append(std::unique_ptr<InitActionI, std::default_delete<InitActionI> > &arHead, std::unique_ptr<InitActionI, std::default_delete<InitActionI> > aAction);
-    static void Prepend(std::unique_ptr<InitActionI, std::default_delete<InitActionI> > &arHead, std::unique_ptr<InitActionI, std::default_delete<InitActionI> > aAction);
+    static void Append(std::unique_ptr<InitActionI, std::default_delete<InitActionI> > &arHead,
+                       std::unique_ptr<InitActionI, std::default_delete<InitActionI> > aAction);
+    static void Prepend(std::unique_ptr<InitActionI, std::default_delete<InitActionI> > &arHead,
+                        std::unique_ptr<InitActionI, std::default_delete<InitActionI> > aAction);
     static void Remove(std::unique_ptr<InitActionI, std::default_delete<InitActionI> > &arHead, InitActionI *apAction);
     void SetNext(std::unique_ptr<InitActionI, std::default_delete<InitActionI> > aAction) { upNext = std::move(aAction); }
 private:

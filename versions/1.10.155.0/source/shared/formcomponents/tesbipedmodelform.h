@@ -1,4 +1,5 @@
 #pragma once
+#include "bscore/bsstring.h"
 #include "shared/formcomponents/baseformcomponent.h"
 #include "shared/formcomponents/bgsmessageicon.h"
 #include "shared/formcomponents/bgsmodelmaterialswap.h"
@@ -9,8 +10,6 @@
 class TESBipedModelForm;
 class TESForm;
 class TESObjectREFR;
-template <class T, int U, template <class, int> class V> class BSStringT;
-template <class T, int U> class DynamicMemoryManagementPol;
 
 class TESBipedModelForm : public BaseFormComponent {
 public:
@@ -34,7 +33,7 @@ public:
     const char *GetIconDefaultPath() { return inventoryIcon[0].GetDefaultPath(); }
     const char *GetMessageIconDefaultPath();
     void SetWorldModel(SEX aeSex, const char *apModelName);
-    static void CalcFemaleFilename(const char *apMaleFilename, BSStringT<char, -1, DynamicMemoryManagementPol> &aOutFemaleFilename);
+    static void CalcFemaleFilename(const char *apMaleFilename, BSString &aOutFemaleFilename);
     static const unsigned int uiComponentType = 'FMBC';
 protected:
     BGSModelMaterialSwap worldModel[2];

@@ -1,4 +1,5 @@
 #pragma once
+#include "bscore/bstobjectarena.h"
 #include "shared/tesforms/objects/bgsmod_property.h"
 #include "bscore/bsttuple.h"
 #include "bscore/bsassert.h"
@@ -23,7 +24,7 @@ namespace BGSMod {
 namespace Attachment {
 
 struct Instance {
-    Instance(BGSMod::Attachment::Mod *apMod);
+    Instance(BGSMod::Attachment::Mod *apMod) : pMod(apMod), ucIndex(0), bOptional(false), bChildrenExclusive(false) {}
     void Init(TESForm *apOwner);
     bool Compare(const BGSMod::Attachment::Instance &arComp) const;
     void Save(BSStreamer::ScrapStreamer &arStream) const;
@@ -83,8 +84,12 @@ public:
     Container(const BGSMod::Container::Data &arCopy);
     Container() : BSTDataBuffer<2, BSDataBufferHeapAllocator>(0) {}
     void Set(const BGSMod::Container::Data &arData);
-    void CollectAttachments(const INSTANCE_FILTER &arFilter, BSScrapArray<BGSMod::Attachment::Instance> &arOutModA, BSScrapArray<const BGSKeyword *> &arOutParentA, BSScrapArray<BSTTuple<const BGSKeyword *, unsigned int> > &arUsedParentsA) const;
-    static BSTDataBuffer<1, BSDataBufferHeapAllocator> *MakeInstance(const BSScrapArray<const BGSMod::Container *> &arContA, BSTObjectArena<BGSMod::Attachment::Instance, BSTObjectArenaScrapAlloc, 32> *apModsA, TESForm *apParentForm, const INSTANCE_FILTER &arFilter);
+    void CollectAttachments(const INSTANCE_FILTER &arFilter, BSScrapArray<BGSMod::Attachment::Instance> &arOutModA,
+                            BSScrapArray<const BGSKeyword *> &arOutParentA,
+                            BSScrapArray<BSTTuple<const BGSKeyword *, unsigned int> > &arUsedParentsA) const;
+    static BSTDataBuffer<1, BSDataBufferHeapAllocator> *MakeInstance(const BSScrapArray<const BGSMod::Container *> &arContA,
+                                                                     BSTObjectArena<BGSMod::Attachment::Instance> *apModsA,
+                                                                     TESForm *apParentForm, const INSTANCE_FILTER &arFilter);
     BGSMod::Attachment::Instance *Attachments(unsigned int &arCount) const {
         return GetBuffer<BGSMod::Attachment::Instance>(0, arCount);
     }

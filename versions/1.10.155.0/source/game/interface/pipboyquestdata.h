@@ -41,13 +41,15 @@ public:
 
     template <class Functor>
     void ForEachObjective(unsigned int auiQuestFormID, unsigned int auiInstanceID, const Functor &arFunc) const {
-        ForEachQuest([&auiQuestFormID, &auiInstanceID, &arFunc](const PipboyObject *apQuest) {
-            if (*apQuest->GetPrimitiveMember<unsigned int>(FormIDKeySC) == auiQuestFormID &&
-                *apQuest->GetPrimitiveMember<unsigned int>(InstanceKeySC) == auiInstanceID) {
+        ForEachQuest([&auiQuestFormID, &auiInstanceID, &arFunc](const PipboyObject *apQuest) -> BSContainer::ForEachResult {
+            if (auiQuestFormID == *apQuest->GetPrimitiveMember<unsigned int>(FormIDKeySC) &&
+                auiInstanceID == *apQuest->GetPrimitiveMember<unsigned int>(InstanceKeySC)) {
                 const PipboyArray *pObjectives = apQuest->GetMember<PipboyArray>(ObjectiveArrayKeySC);
                 for (int i = pObjectives->GetSize() - 1; i >= 0; --i)
                     arFunc(pObjectives->GetElement<PipboyObject>(i));
+                return BSContainer::Stop;
             }
+            return BSContainer::Continue;
         });
     }
 

@@ -77,7 +77,9 @@ struct OBJ_LIGH {
     float GodrayNearClipDistance;
 };
 
-class TESObjectLIGH : public TESBoundAnimObject, public BGSModelMaterialSwap, public TESIcon, public BGSMessageIcon, public TESWeightForm, public TESValueForm, public BGSDestructibleObjectForm, public BGSEquipType, public BGSPropertySheet, public BGSOpenCloseForm, public BGSKeywordForm {
+class TESObjectLIGH : public TESBoundAnimObject, public BGSModelMaterialSwap, public TESIcon, public BGSMessageIcon,
+        public TESWeightForm, public TESValueForm, public BGSDestructibleObjectForm, public BGSEquipType, public BGSPropertySheet,
+        public BGSOpenCloseForm, public BGSKeywordForm {
 public:
     struct InstanceData : public TBO_InstanceData {
     };
@@ -121,57 +123,57 @@ public:
     void SetFallOffExponent(float);
     float GetFOV() { return data.fFOV; }
     void SetFOV(float);
-    bool GetDynamic() const { return data.flags & 1; }
+    bool GetDynamic() const { return data.flags & LF_DYNAMIC; }
     void SetDynamic(bool abVal) {
         if (abVal)
-            data.flags |= 0x1;
+            data.flags |= LF_DYNAMIC;
         else
-            data.flags &= ~0x1;
+            data.flags &= ~LF_DYNAMIC;
     }
-    bool GetCanCarry() const { return (data.flags >> 1) & 1; }
+    bool GetCanCarry() const { return (data.flags & LF_CAN_CARRY) != 0; }
     void SetCanCarry(bool);
     bool GetNegative() const;
     void SetNegative(bool);
     bool GetDeepCopy() const;
     void SetDeepCopy(bool);
-    bool GetOffByDefault() const { return (data.flags >> 5) & 1; }
+    bool GetOffByDefault() const { return (data.flags & LF_OFF_BY_DEFAULT) != 0; }
     void SetOffByDefault(bool abVal) {
         if (abVal)
-            data.flags |= 0x20;
+            data.flags |= LF_OFF_BY_DEFAULT;
         else
-            data.flags &= ~0x20;
+            data.flags &= ~LF_OFF_BY_DEFAULT;
     }
     bool GetShowRadius() const;
     void SetShowRadius(bool);
-    bool GetFlicker() const { return (data.flags >> 3) & 1; }
+    bool GetFlicker() const { return (data.flags & LF_FLICKER) != 0; }
     void SetFlicker(bool);
-    bool GetFlickerSlow() const { return (data.flags >> 6) & 1; }
+    bool GetFlickerSlow() const { return (data.flags & LF_FLICKER_SLOW) != 0; }
     void SetFlickerSlow(bool);
-    bool GetPulse() const { return (data.flags >> 7) & 1; }
+    bool GetPulse() const { return (data.flags & LF_PULSE) != 0; }
     void SetPulse(bool);
-    bool GetPulseSlow() const { return (data.flags >> 8) & 1; }
+    bool GetPulseSlow() const { return (data.flags & LF_PULSE_SLOW) != 0; }
     void SetPulseSlow(bool);
-    bool GetSpotShadow() const { return (data.flags >> 10) & 1; }
+    bool GetSpotShadow() const { return (data.flags & LF_SPOT_SHADOW) != 0; }
     void SetSpotShadow(bool);
-    bool GetHemiShadow() const { return (data.flags >> 11) & 1; }
+    bool GetHemiShadow() const { return (data.flags & LF_HEMI_SHADOW) != 0; }
     void SetHemiShadow(bool);
-    bool GetOmniShadow() const { return (data.flags >> 12) & 1; }
+    bool GetOmniShadow() const { return (data.flags & LF_OMNI_SHADOW) != 0; }
     void SetOmniShadow(bool);
-    bool GetPortalStrict() const { return (data.flags >> 13) & 1; }
+    bool GetPortalStrict() const { return (data.flags & LF_PORTAL_STRICT) != 0; }
     void SetPortalStrict(bool);
-    bool GetSpotNonShadow() const { return (data.flags >> 14) & 1; }
+    bool GetSpotNonShadow() const { return (data.flags & LF_SPOT) != 0; }
     void SetSpotNonShadow(bool);
     bool GetBoxNonShadow() const;
     void SetBoxNonShadow(bool);
-    bool GetSpecular() const { return !((data.flags >> 15) & 1); }
+    bool GetSpecular() const { return !((data.flags & LF_NO_SPECULAR) != 0); }
     void SetSpecular(bool);
-    bool GetAttenuationOnly() const { return (data.flags & 0x10000) != 0; }
+    bool GetAttenuationOnly() const { return (data.flags & LF_ATTEN_ONLY) != 0; }
     void SetAttenuationOnly(bool);
-    bool GetIgnoreRoughness() const { return (data.flags >> 18) & 1; }
+    bool GetIgnoreRoughness() const { return (data.flags & LF_NO_ROUGHNESS) != 0; }
     void SetIgnoreRoughness(bool);
-    bool GetIgnoreRim() const { return (data.flags >> 19) & 1; }
+    bool GetIgnoreRim() const { return (data.flags & LF_NO_RIM) != 0; }
     void SetIgnoreRim(bool);
-    bool GetAmbientOnly() const { return (data.flags >> 20) & 1; }
+    bool GetAmbientOnly() const { return (data.flags & LF_AMBIENT_ONLY) != 0; }
     void SetAmbientOnly(bool);
     float QGodRayNearClipDistance() const { return data.GodrayNearClipDistance; }
     void SetGodRayNearClipDistance(float);
@@ -181,7 +183,8 @@ public:
     void SetGodRays(BGSGodRays *);
     bool GetShadow() const;
     bool GetNoFlicker() const {
-        return !((data.flags & 0x8) ? true : false) && !((data.flags & 0x40) ? true : false) && !((data.flags & 0x80) ? true : false) && !((data.flags & 0x100) ? true : false);
+        return !((data.flags & LF_FLICKER) ? true : false) && !((data.flags & LF_FLICKER_SLOW) ? true : false) && !((data.flags & LF_PULSE) ? true : false) &&
+               !((data.flags & LF_PULSE_SLOW) ? true : false);
     }
     void SetNoFlicker();
     const char *GetFlickerEffectText();
@@ -189,7 +192,8 @@ public:
     static void SwitchLight(TESObjectREFR &arLight, bool abOff);
     virtual void HandleOpenStart(TESObjectREFR *, TESObjectREFR *, bool);
     virtual void HandleCloseStart(TESObjectREFR *, TESObjectREFR *, bool);
-    NiLight *GenDynamic(TESObjectREFR *apRequester, NiAVObject *apModel, bool abForceDynamic, bool abUseLightRadius, bool abAffectRequesterOnly, NiPointer<BSLight> *apBSLightOut, float afShadowDepthBias, bool abForceShadowsOff);
+    NiLight *GenDynamic(TESObjectREFR *apRequester, NiAVObject *apModel, bool abForceDynamic, bool abUseLightRadius,
+                        bool abAffectRequesterOnly, NiPointer<BSLight> *apBSLightOut, float afShadowDepthBias, bool abForceShadowsOff);
     static NiNode *GetLightAttachNode(NiAVObject *apModel);
     static void StopParticlesRecursive(NiNode *pNode);
     void FixGravity(const NiPoint3 &);

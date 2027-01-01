@@ -1,4 +1,6 @@
 #pragma once
+#include "bscore/bsstring.h"
+#include "bscore/bstarray.h"
 #include "bsmain/nishortpoint3.h"
 #include "bssystem/bstsmartpointer.h"
 #include "shared/formcomponents/bgsmod_template.h"
@@ -15,7 +17,6 @@ class BGSObjectInstanceExtra;
 class BGSSoundDescriptorForm;
 class BGSVoiceType;
 class BSFixedString;
-class BSTArrayHeapAllocator;
 class EnchantmentItem;
 class NiAVObject;
 class NiMatrix3;
@@ -27,11 +28,8 @@ class TESObjectREFR;
 class TESWaterForm;
 template <class T, class U> class BSTArray;
 template <class T, int U, int V, int W> class ConcreteBoundObjectFormFactory;
-template <class T, int U, template <class, int> class V> class BSStringT;
-template <class T, int U> class DynamicMemoryManagementPol;
 template <class T, template <class> class U> class BSTSmartPointer;
 template <class T> class NiPointer;
-template <class T> struct BSTSmartPointerIntrusiveRefCount;
 namespace BGSMod { namespace Property { class BridgeI; class Mod; }}
 
 class TESObject : public TESForm {
@@ -85,10 +83,10 @@ public:
     virtual BGSBlockBashData *GetBlockBashData() const;
     virtual void DeleteBlockBashData();
     virtual void CreateBlockBashData();
-    virtual BSTArray<EnchantmentItem *, BSTArrayHeapAllocator> *GetEnchantmentArray() const;
+    virtual BSTArray<EnchantmentItem *> *GetEnchantmentArray() const;
     virtual void DeleteEnchantmentArray();
     virtual void CreateEnchantmentArray();
-    virtual BSTArray<BGSMaterialSwap *, BSTArrayHeapAllocator> *GetMaterialSwapArray() const;
+    virtual BSTArray<BGSMaterialSwap *> *GetMaterialSwapArray() const;
     virtual void DeleteMaterialSwapArray();
     virtual void CreateMaterialSwapArray();
     virtual float GetWeight() const;
@@ -117,7 +115,7 @@ public:
     virtual BGSSoundDescriptorForm *GetSoundForTag(const BSFixedString &arTag) const;
     virtual void Clone3D(TESObjectREFR *apRequester, NiPointer<NiAVObject> &arsp3d);
     virtual bool ReplaceModel(const char *pfilename);
-    virtual bool GetActivateText(TESObjectREFR *apItemActivated, BSStringT<char, -1, DynamicMemoryManagementPol> &arstrResultString);
+    virtual bool GetActivateText(TESObjectREFR *apItemActivated, BSString &arstrResultString);
     virtual COMMAND_REFUSAL_TYPE CalculateDoFavor(Actor *, bool, TESObjectREFR *, float) const;
     virtual void HandleRemoveItemFromContainer(TESObjectREFR *) {}
     virtual void OnRemove3D(NiAVObject *) {}
@@ -127,8 +125,8 @@ public:
     TESBoundObject();
     virtual ~TESBoundObject();
     virtual bool IsBoundObject() const { return true; }
-    void ApplyMods(BSTSmartPointer<TBO_InstanceData, BSTSmartPointerIntrusiveRefCount> &arDest, const BGSMod::Property::Mod *aModA, unsigned int auiCount) const;
-    void ApplyMods(BSTSmartPointer<TBO_InstanceData, BSTSmartPointerIntrusiveRefCount> &arDest, const BGSObjectInstanceExtra *apExtra) const;
+    void ApplyMods(BSTSmartPointer<TBO_InstanceData> &arDest, const BGSMod::Property::Mod *aModA, unsigned int auiCount) const;
+    void ApplyMods(BSTSmartPointer<TBO_InstanceData> &arDest, const BGSObjectInstanceExtra *apExtra) const;
     static const BGSMod::Property::BridgeI *GetPropertyBridge(unsigned char aucType) {
         IFormFactory * pFormFactory = IFormFactory::GetFormFactory(aucType);
         if (pFormFactory)
@@ -143,8 +141,11 @@ public:
     }
     void SetBoundMinMax(NiAVObject *apData3D);
     void CopyBoundData(TESBoundObject *apCopy);
-    bool CalcBoundingBox(NiAVObject *pObject, NiPoint3 *pMin, NiPoint3 *pMax, const NiPoint3 &rPos, const NiMatrix3 &rRot, const float &rfScale);
-    static void CalcBoundingBoxRecursive(NiAVObject *apObject, NiPoint3 *apMin, NiPoint3 *apMax, bool &abHitTriBasedGeom, bool &abHitParticlesGeom, const NiPoint3 &arPos, const NiMatrix3 &arRot, float afScale, bool abAllowMarkers);
+    bool CalcBoundingBox(NiAVObject *pObject, NiPoint3 *pMin, NiPoint3 *pMax, const NiPoint3 &rPos, const NiMatrix3 &rRot,
+                         const float &rfScale);
+    static void CalcBoundingBoxRecursive(NiAVObject *apObject, NiPoint3 *apMin, NiPoint3 *apMax, bool &abHitTriBasedGeom,
+                                         bool &abHitParticlesGeom, const NiPoint3 &arPos, const NiMatrix3 &arRot, float afScale,
+                                         bool abAllowMarkers);
     NiPoint3 GetBoundMin() const;
     NiPoint3 GetBoundMax() const;
     float GetBoundSize() const;

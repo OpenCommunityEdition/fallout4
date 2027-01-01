@@ -1,4 +1,5 @@
 #pragma once
+#include "bsmain/bspointerhandle.h"
 #include "bsmain/xinisetting.h"
 #include "gamebryo/corelibs/nimain/niavobject.h"
 #include "bscore/bsttuple.h"
@@ -36,7 +37,6 @@ class BGSMaterialType;
 class BGSSaveGameBuffer;
 class BSCullingProcess;
 class BSGeometry;
-class BSTArrayHeapAllocator;
 class GridCellArray;
 class GridDistantArray;
 class INISettingCollection;
@@ -72,7 +72,6 @@ template <class T, class U> struct BSTTuple;
 template <class T> class BSScrapArray;
 template <class T> class BSTEventSource;
 template <class T> class SettingT;
-template <int T, int U> class BSUntypedPointerHandle;
 namespace BSJobs { class JobList; }
 namespace BSResource { namespace Archive2 { class StreamOpenedEvent; }}
 namespace LoadingStatusChanged { struct Event; }
@@ -226,7 +225,7 @@ public:
             }
             return eres;
         }
-        BSContainer::ForEachResult operator()(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > apRef) const;
+        BSContainer::ForEachResult operator()(BSPointerHandle<TESObjectREFR> apRef) const;
     private:
         const TES::FilterRefsByRadius<T> &operator=(const TES::FilterRefsByRadius<T> &);
         const T &rFunc;
@@ -257,6 +256,9 @@ public:
     NiNode *GetLODWaterRoot();
     GridCell *GetGridCell(unsigned int aix, unsigned int aiy) { return pGridCellA->Get(aix, aiy); }
     NiDirectionalLight *GetLight();
+#ifdef BETAVERSION
+    BSTempNodeManager *GetTempNodeManager() const { return pTempNodeManager; }
+#endif
     NiFogProperty *GetFog();
     TESObjectCELL *GetCurrentCell();
     GridCellArray *GetGridCellA() { return pGridCellA; }
@@ -289,7 +291,8 @@ public:
     bool IsCellLoaded(TESObjectCELL *apCell, bool abIgnorebuffered);
     void MoveInteriorCellToBufferPosition(TESObjectCELL *apCell, unsigned int auiIndex);
     void GetLoadedAreaRect(tagRECT &aOutRect, float afOffsetInside);
-    TESObjectCELL *LineIntersectsLoadedCells(const NiPoint3 &aStartPt, const NiPoint3 &aEndPt, NiPoint3 &aOutputIntersectPt, float afOffsetInside);
+    TESObjectCELL *LineIntersectsLoadedCells(const NiPoint3 &aStartPt, const NiPoint3 &aEndPt, NiPoint3 &aOutputIntersectPt,
+                                             float afOffsetInside);
     static bool LineVsRect(const tagRECT &aTestRect, const NiPoint3 &aStartPt, const NiPoint3 &aEndPt, NiPoint3 &aOutputIntersectPt);
     TESObjectCELL *GetInterior() const { return pInteriorCell; }
     void SetInterior(TESObjectCELL *apCell) { pInteriorCell = apCell; }
@@ -314,13 +317,18 @@ public:
     void SetTestAllCellsCallback(void (*apfnCallback)(TESObjectCELL *, void *, void *)) { pfnTACCallbackFunc = apfnCallback; }
     void SetTestAllCellsCallbackData(void *);
     void SetTestAllCellsRegionFilter(TESRegion *);
-    void TestAllCells(short aiControl, unsigned short aMode, unsigned short aCurrentSet, unsigned short aTotalSets, const char *apCellListFile, const char *apSpecifiedWorld);
+    void TestAllCells(short aiControl, unsigned short aMode, unsigned short aCurrentSet, unsigned short aTotalSets,
+                      const char *apCellListFile, const char *apSpecifiedWorld);
     void ReportCellResults(short aControl, bool aIsInitialCall, bool aDiagnostics);
     void TestSubmergedObjects();
     bool CellTestRunning() { return bRunningCellTests != false || bRunningCellTests2 != false; }
     bool CellTestRunning2() { return bRunningCellTests2; }
     bool CellGraphicsTestRunning();
     bool CellListGraphicsTestRunning() { return bRunningCellListGraphicsTests; }
+#ifdef BETAVERSION
+    unsigned __int64 QCellCaptureStartTime() { return CellCaptureStartTime; }
+    void SetCellCaptureStartTime(unsigned __int64 auiTime) { CellCaptureStartTime = auiTime; }
+#endif
     bool SumbergedObjectTestRunning();
     void SetCellTestRunning(bool);
     void SetCellTestRunning2(bool);
@@ -329,7 +337,8 @@ public:
     void BuildCountString(NiNode *apRoot);
     int GetFaceCount(NiNode *apRoot, bool abCountculled);
     int GetLightCount(NiNode *apRoot);
-    void CreateTextureImage(const char *apfilename, NiPointer<NiTexture> &aspSourceTexture, bool abNoFileOK, bool abArchiveOnly, bool abSRGB);
+    void CreateTextureImage(const char *apfilename, NiPointer<NiTexture> &aspSourceTexture, bool abNoFileOK, bool abArchiveOnly,
+                            bool abSRGB);
     void WriteTextureImage(NiTexture *, const char *, _D3DXIMAGE_FILEFORMAT);
 protected:
     void LoadGridCell(int aiGridX, int aiGridY, int aiCellX, int aiCellY);
@@ -404,7 +413,7 @@ public:
     void LoadGame(BGSLoadGameBuffer *apLoadGameBuffer);
     void FinishLoadGame(BGSLoadGameBuffer *);
     void Revert(BGSLoadGameBuffer *);
-    bool IsHandleInQueuedRefArray(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahRef);
+    bool IsHandleInQueuedRefArray(BSPointerHandle<TESObjectREFR> ahRef);
     void InitGridCellArray(bool abInitStatics);
     void InitExteriorBuffer();
     int GetCurrentGridX() { return iCurrentGridX; }
@@ -417,8 +426,8 @@ public:
     TESObjectCELL *GetExteriorBufferCellByIndex(unsigned int aiIndex) { return pExteriorBuffer[aiIndex]; }
     unsigned int GetInteriorBufferSize() const;
     TESObjectCELL *GetInteriorBufferCellByIndex(unsigned int aiIndex) { return pInteriorBuffer[aiIndex]; }
-    static const BSTArray<TESObjectCELL *, BSTArrayHeapAllocator> &QTransitionCellA();
-    static const BSTArray<TESObjectCELL *, BSTArrayHeapAllocator> &QPreloadedExtCellA();
+    static const BSTArray<TESObjectCELL *> &QTransitionCellA();
+    static const BSTArray<TESObjectCELL *> &QPreloadedExtCellA();
     void QueueReferencesForAttachedCells();
     void UpdateFadeNodesForAttachedCells();
     void PreloadAddonNodes();
@@ -456,15 +465,25 @@ public:
     static bool QLoadingMenuOpen() { return bLoadingMenuOpen; }
     static bool QLoadingMenuDisabled();
     static void DisableLoadingMenu(bool abDisable) { bLoadingMenuDisabled = abDisable; }
-    virtual BSEventNotifyControl ProcessEvent(const BSResource::Archive2::StreamOpenedEvent &, BSTEventSource<BSResource::Archive2::StreamOpenedEvent> *);
+    virtual BSEventNotifyControl ProcessEvent(const BSResource::Archive2::StreamOpenedEvent &,
+                                              BSTEventSource<BSResource::Archive2::StreamOpenedEvent> *);
     virtual BSEventNotifyControl ProcessEvent(const PositionPlayerEvent &, BSTEventSource<PositionPlayerEvent> *);
-    bool FindClosestReferenceOfBaseObjectWithinRadius(const TESBoundObject &arBaseObject, const NiPoint3 &arCenter, float afRadius, NiPointer<TESObjectREFR> &aspOutRef) const;
-    bool FindRandomReferenceOfBaseObjectWithinRadius(const TESBoundObject &arBaseObject, const NiPoint3 &arCenter, float afRadius, NiPointer<TESObjectREFR> &aspOutRef) const;
-    bool CollectAllReferencesOfAnyBaseObjectOfSetWithinRadius(const BSScrapArray<TESBoundObject *> &arBaseObjectsA, const NiPoint3 &arCenter, float afRadius, BSScrapArray<NiPointer<TESObjectREFR> > &arOutRefsA) const;
-    bool CollectAllReferencesWithKeywordsWithinRadius(const BSScrapArray<BGSKeyword *> &arKeywordA, const NiPoint3 &arCenter, float afRadius, BSScrapArray<NiPointer<TESObjectREFR> > &arOutRefsA) const;
-    bool FindClosestReferenceOfAnyBaseObjectOfSetWithinRadius(const BSScrapArray<TESBoundObject *> &arBaseObjectsA, const NiPoint3 &arCenter, float afRadius, NiPointer<TESObjectREFR> &aspOutRef) const;
-    bool FindRandomReferenceOfAnyBaseObjectOfSetWithinRadius(const BSScrapArray<TESBoundObject *> &arBaseObjectsA, const NiPoint3 &arCenter, float afRadius, NiPointer<TESObjectREFR> &aspOutRef) const;
-    bool FindClosestReferenceWithKeywordsWithinRadius(const BSScrapArray<BGSKeyword *> &arKeywordA, const NiPoint3 &arCenter, float afRadius, NiPointer<TESObjectREFR> &aspOutRef) const;
+    bool FindClosestReferenceOfBaseObjectWithinRadius(const TESBoundObject &arBaseObject, const NiPoint3 &arCenter, float afRadius,
+                                                      NiPointer<TESObjectREFR> &aspOutRef) const;
+    bool FindRandomReferenceOfBaseObjectWithinRadius(const TESBoundObject &arBaseObject, const NiPoint3 &arCenter, float afRadius,
+                                                     NiPointer<TESObjectREFR> &aspOutRef) const;
+    bool CollectAllReferencesOfAnyBaseObjectOfSetWithinRadius(const BSScrapArray<TESBoundObject *> &arBaseObjectsA,
+                                                              const NiPoint3 &arCenter, float afRadius,
+                                                              BSScrapArray<NiPointer<TESObjectREFR> > &arOutRefsA) const;
+    bool CollectAllReferencesWithKeywordsWithinRadius(const BSScrapArray<BGSKeyword *> &arKeywordA, const NiPoint3 &arCenter,
+                                                      float afRadius, BSScrapArray<NiPointer<TESObjectREFR> > &arOutRefsA) const;
+    bool FindClosestReferenceOfAnyBaseObjectOfSetWithinRadius(const BSScrapArray<TESBoundObject *> &arBaseObjectsA,
+                                                              const NiPoint3 &arCenter, float afRadius,
+                                                              NiPointer<TESObjectREFR> &aspOutRef) const;
+    bool FindRandomReferenceOfAnyBaseObjectOfSetWithinRadius(const BSScrapArray<TESBoundObject *> &arBaseObjectsA, const NiPoint3 &arCenter,
+                                                             float afRadius, NiPointer<TESObjectREFR> &aspOutRef) const;
+    bool FindClosestReferenceWithKeywordsWithinRadius(const BSScrapArray<BGSKeyword *> &arKeywordA, const NiPoint3 &arCenter,
+                                                      float afRadius, NiPointer<TESObjectREFR> &aspOutRef) const;
     const NiPointer<LoadedAreaBound> &QLoadedAreaBound() const { return spLoadedAreaBound; }
 protected:
     bool AllCellsInGridLoaded();
@@ -650,7 +669,7 @@ protected:
     float fCell_delta_x;
     float fCell_delta_y;
     TESWorldSpace *pWorldSpace;
-    BSTArray<BSTTuple<TESActorBase *, unsigned short>, BSTArrayHeapAllocator> DeadCount;
+    BSTArray<BSTTuple<TESActorBase *, unsigned short> > DeadCount;
     NiPointer<QueuedFile> spPreloadedAddonNodes;
     NiPointer<NiTexture> BloodDecalPreload1;
     NiPointer<QueuedFile> spPreloadedForms;
@@ -659,7 +678,7 @@ protected:
     unsigned int iPlaceableWaterCount;
     NavMeshInfoMap *pNavMeshInfoMap;
 #ifdef BETAVERSION
-    BSTArray<FileLoadData, BSTArrayHeapAllocator> *pTrackFileLoadingArray;
+    BSTArray<FileLoadData> *pTrackFileLoadingArray;
 #endif
     NiPointer<LoadedAreaBound> spLoadedAreaBound;
 };

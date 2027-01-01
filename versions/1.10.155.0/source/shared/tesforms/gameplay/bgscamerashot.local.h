@@ -10,7 +10,6 @@
 class NiAVObject;
 class NiNode;
 class TESObjectREFR;
-template <int T, int U> class BSUntypedPointerHandle;
 namespace BSModelDB { struct DBTraits; }
 namespace BSResource { template <class T, class U> class Entry; template <class T> class EntryDB; }
 
@@ -32,8 +31,8 @@ public:
     NiAVObject *pPrevLocationNode;
     NiPointer<NiAVObject> spTargetNode;
     NiAVObject *pPrevTargetNode;
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hAttackerRef;
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hTargetRef;
+    BSPointerHandle<TESObjectREFR> hAttackerRef;
+    BSPointerHandle<TESObjectREFR> hTargetRef;
     NiPointer<NiNode> spCameraNode;
     NiPointer<NiAVObject> spImagespaceTarget;
     BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>, BSResource::EntryDBTraits<BSModelDB::DBTraits, BSResource::EntryDB<BSModelDB::DBTraits> >::CArgs>, BSResource::EntryDB<BSModelDB::DBTraits> > hCameraHandle;

@@ -1,4 +1,6 @@
 #pragma once
+#include "bscore/bstobjectarena.h"
+#include "bscore/bsstring.h"
 #include "shared/extradata/extradatalist.h"
 #include "shared/misc/xgamesetting.h"
 #include "gamebryo/corelibs/nimain/ninode.h"
@@ -38,7 +40,6 @@ class BSInstanceTriShape;
 class BSMultiBoundNode;
 class BSNonReentrantSpinLock;
 class BSPortalGraph;
-class BSTArrayHeapAllocator;
 class CellHfCollision;
 class DECAL_CREATION_DATA;
 class ExtraDataList;
@@ -84,18 +85,12 @@ template <class T, class U, int V> class BSTObjectArena;
 template <class T, class U, template <class, class> class V> class BSTHashMap;
 template <class T, class U> class BSPointerHandle;
 template <class T, class U> class BSTScrapHashMap;
-template <class T, class U> struct BSTDefaultScatterTable;
-template <class T, int U, template <class, int> class V> class BSStringT;
-template <class T, int U> class DynamicMemoryManagementPol;
 template <class T> class BSScrapArray;
 template <class T> class BSScrapList;
 template <class T> class BSSimpleList;
 template <class T> class BSTScrapSet;
 template <class T> class NiPointer;
 template <class T> class SettingT;
-template <class T> struct BSTScatterTableDefaultHashPolicy;
-template <class T> struct BSTSmartPointerIntrusiveRefCount;
-template <int T, int U> class BSUntypedPointerHandle;
 namespace BGSWaterCollisionManager { class AutoWater; class BGSWaterUpdateI; }
 namespace BSJobs { class JobList; }
 namespace BSPrecomputedVisibility { class CellVisibilityData; }
@@ -113,9 +108,9 @@ struct RunAnimationsParams {
 namespace CELLJobs {
 
 struct AnimatedRefJobData {
-    AnimatedRefJobData(float afTime, const BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > aHandle, NiAVObject *ap3D, bool abAllowTransformUpdates);
+    AnimatedRefJobData(float afTime, const BSPointerHandle<TESObjectREFR> aHandle, NiAVObject *ap3D, bool abAllowTransformUpdates);
     NiPointer<NiAVObject> sp3D;
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hRef;
+    BSPointerHandle<TESObjectREFR> hRef;
     float fTime;
     unsigned int uiFlags;
     bool bAllowTransformUpdates;
@@ -236,7 +231,7 @@ public:
     struct IDecalRefFunctor {
         virtual ~IDecalRefFunctor();
         virtual BSContainer::ForEachResult operator()(TESObjectREFR *ahRef) const = 0;
-        BSContainer::ForEachResult operator()(const BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > &ahRef) const;
+        BSContainer::ForEachResult operator()(const BSPointerHandle<TESObjectREFR> &ahRef) const;
     };
     struct RENDER_DATA {
         RENDER_DATA();
@@ -286,11 +281,11 @@ public:
     };
     typedef void (*RENDERTEST_CALLBACK)(TESObjectCELL::RENDER_FAILURE_DATA *, void *);
     typedef BSSimpleList<TESObjectCELL::RENDER_FAILURE_DATA *> RenderFailureList;
-    typedef BSTObjectArena<NiPointer<TESObjectREFR>, BSTObjectArenaScrapAlloc, 32> DetachHelperRefrContainerType;
+    typedef BSTObjectArena<NiPointer<TESObjectREFR> > DetachHelperRefrContainerType;
     TESObjectCELL();
     virtual ~TESObjectCELL();
     virtual void ClearData();
-    virtual TESForm *CreateDuplicateForm(bool, BSTHashMap<TESForm *, TESForm *, BSTDefaultScatterTable> *);
+    virtual TESForm *CreateDuplicateForm(bool, BSTHashMap<TESForm *, TESForm *> *);
     virtual bool Load(TESFile *apFile);
     virtual void InitItemImpl();
     void InitItem(BGSLoadFormBuffer &arBuffer);
@@ -324,7 +319,8 @@ public:
 #endif
     virtual void GetFormDetailedString(char *apDest, unsigned int auiSize) const;
     static const char *GetDefaultCellName() { return sDefaultCellName.String(); }
-    static void GetOverlappedCells(const NiPoint3 &arBoundsMin, const NiPoint3 &arBoundsMax, BSTObjectArena<TESObjectCELL *, BSTObjectArenaScrapAlloc, 32> &arOUTOverlappingCellsA);
+    static void GetOverlappedCells(const NiPoint3 &arBoundsMin, const NiPoint3 &arBoundsMax,
+                                   BSTObjectArena<TESObjectCELL *> &arOUTOverlappingCellsA);
 private:
     const EXTERIOR_DATA *GetExteriorData() const;
     EXTERIOR_DATA *GetExteriorData();
@@ -407,10 +403,10 @@ public:
     void ReleaseLand();
     NavMeshArray *GetNavMeshArray();
     void SetNavMeshArray(NavMeshArray *apNavMeshArray);
-    bool AddNavmesh(const BSTSmartPointer<NavMesh, BSTSmartPointerIntrusiveRefCount> &arspNewMesh);
-    bool ReplaceNavmeshByID(const unsigned int auiOldNavmeshID, const BSTSmartPointer<NavMesh, BSTSmartPointerIntrusiveRefCount> &arspNewMesh);
-    bool RemoveNavmesh(const BSTSmartPointer<NavMesh, BSTSmartPointerIntrusiveRefCount> &arspOldMesh);
-    bool ReplaceNavmesh(const BSTSmartPointer<NavMesh, BSTSmartPointerIntrusiveRefCount> &arspOldMesh, const BSTSmartPointer<NavMesh, BSTSmartPointerIntrusiveRefCount> &arspNewMesh);
+    bool AddNavmesh(const BSTSmartPointer<NavMesh> &arspNewMesh);
+    bool ReplaceNavmeshByID(const unsigned int auiOldNavmeshID, const BSTSmartPointer<NavMesh> &arspNewMesh);
+    bool RemoveNavmesh(const BSTSmartPointer<NavMesh> &arspOldMesh);
+    bool ReplaceNavmesh(const BSTSmartPointer<NavMesh> &arspOldMesh, const BSTSmartPointer<NavMesh> &arspNewMesh);
     void AttachToWorld(NiNode *apRoot);
     void AttachToPortalGraph();
     NiNode *Load3D();
@@ -451,7 +447,7 @@ public:
     TESRegionList *GetRegionList(bool abCreateIfNotFound);
     void SetRegionList(TESRegionList *apList);
     float GetExteriorWaterHeight();
-    bool GetWaterHeight(const NiPoint3 &arPos, float &arHeight, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > *aphOutWaterRef);
+    bool GetWaterHeight(const NiPoint3 &arPos, float &arHeight, BSPointerHandle<TESObjectREFR> *aphOutWaterRef);
     void SetWaterHeight(float afWaterHeight);
     BGSMusicType *GetMusicType();
     void SetMusicType(BGSMusicType *apType);
@@ -513,7 +509,7 @@ public:
     static bool CheckRefWants3D(const TESObjectCELL *apCell, const TESObjectREFR *apRef);
     void QueueReferences(bool abHighPriorityOnly);
     void UpdateFadeNodes();
-    const BSTSet<TESObjectREFR *, BSTScatterTableDefaultHashPolicy> *GetCombinedRefSet() const;
+    const BSTSet<TESObjectREFR *> *GetCombinedRefSet() const;
     void ForEachDecalRef(TESObjectCELL::IDecalRefFunctor &arFunctor) const;
     bool HasReferences() const { return ReferencesA.QSize() != 0; }
     bool HasUndeletedReferences() const;
@@ -521,19 +517,21 @@ public:
     bool ContainsReference(const NiPointer<TESObjectREFR> &aspRef) const;
     void CollectRefCounts(bool abCountDeleted, unsigned int &aiOutAll, unsigned int *apOutCounts);
     void ClearRefList();
-    void RemoveReference(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > apRef);
+    void RemoveReference(BSPointerHandle<TESObjectREFR> apRef);
     void RemoveReference(TESObjectREFR *apRef);
-    void AddReference(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > apRef, bool abOnTop);
+    void AddReference(BSPointerHandle<TESObjectREFR> apRef, bool abOnTop);
     void AddReference(TESObjectREFR *apRef, bool abOnTop);
     void AttachReference3D(TESObjectREFR *apRef, bool abOnTop, bool abQueueAttach);
     bool QHasMaxHeightData() const;
     bool GetMaxHeightAtPoint(const NiPoint3 &aPoint, float &afOutMaxHeight) const;
-    void FindQualifyingMaxHeightLocationsFromPoint(const NiPoint3 &arPointC, const float afRadiusMinC, const float afRadiusMaxC, const float afHeightMaxC, BSScrapArray<NiPoint3> &arLocationsA) const;
+    void FindQualifyingMaxHeightLocationsFromPoint(const NiPoint3 &arPointC, const float afRadiusMinC, const float afRadiusMaxC,
+                                                   const float afHeightMaxC, BSScrapArray<NiPoint3> &arLocationsA) const;
     bool GetMaxHeight(float &arHeightOut) const;
     void BuildCollectedObjectsForRefs();
     void FillNodeToPortalGraphRefMap(BSTScrapHashMap<NiNode *, TESObjectREFR *> &arNodeToPortalGraphRefMap);
     static unsigned int QNonOccluderCombinedObjectBit();
-    unsigned int CalcCollectedObjectKeyForRef(const TESObjectREFR &arRef, const BSTScrapHashMap<NiNode *, TESObjectREFR *> &arNodeToPortalGraphRefMap);
+    unsigned int CalcCollectedObjectKeyForRef(const TESObjectREFR &arRef,
+                                              const BSTScrapHashMap<NiNode *, TESObjectREFR *> &arNodeToPortalGraphRefMap);
     unsigned int GetCombinedObjectLevelsXY() const;
     unsigned int GetCombinedObjectLevelsZ() const;
     static void QueueAttachChild(TESObjectREFR *apRef, NiNode *apParent, bool aMultiboundTest);
@@ -544,28 +542,28 @@ public:
     static void PerformQueuedLoadedRefArrayOperations();
     static void QueueMovingRefOperation(TESObjectREFR *apRef, bool abAdd);
     void AddAnimatedRef(TESObjectREFR *apRef);
-    void RemoveAnimatedRef(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahRef, TESObjectREFR &arRef, bool abCheckQueue);
+    void RemoveAnimatedRef(BSPointerHandle<TESObjectREFR> ahRef, TESObjectREFR &arRef, bool abCheckQueue);
     void KillRefVelocities(TESObjectREFR &arRef);
     void UpdateAnimatedRefs(float) const;
-    void AddFlickeringLight(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahRef);
+    void AddFlickeringLight(BSPointerHandle<TESObjectREFR> ahRef);
     unsigned int GetNumAnimatedRefs() const;
-    void AddEmittanceRef(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahRef);
-    void RemoveEmittanceRef(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahRef);
+    void AddEmittanceRef(BSPointerHandle<TESObjectREFR> ahRef);
+    void RemoveEmittanceRef(BSPointerHandle<TESObjectREFR> ahRef);
     void AddSkyActorRef(Actor *apActor);
     void RemoveSkyActorRef(Actor *apActor);
-    void AddActivatingRef(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahRef);
-    void RemoveActivatingRef(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahRef);
-    void RemoveFlightAvoidArea(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahRef);
-    void AddWaterRef(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahRef);
-    void RemoveWaterRef(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahRef);
+    void AddActivatingRef(BSPointerHandle<TESObjectREFR> ahRef);
+    void RemoveActivatingRef(BSPointerHandle<TESObjectREFR> ahRef);
+    void RemoveFlightAvoidArea(BSPointerHandle<TESObjectREFR> ahRef);
+    void AddWaterRef(BSPointerHandle<TESObjectREFR> ahRef);
+    void RemoveWaterRef(BSPointerHandle<TESObjectREFR> ahRef);
     void RemoveAutoWaterFromWaterCollisionManager();
-    bool AddDecalRef(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahRef);
-    void RemoveDecalRef(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahRef);
+    bool AddDecalRef(BSPointerHandle<TESObjectREFR> ahRef);
+    void RemoveDecalRef(BSPointerHandle<TESObjectREFR> ahRef);
     void UpdateAllDecals();
     void ApplyAllDecals();
-    BSSimpleList<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > > *GetWaterRefList();
-    BSMultiBoundNode *AddMultiBoundRef(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahRef, bool abIsOverlapped);
-    BSMultiBoundNode *GetMultiBoundNode(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahRef);
+    BSSimpleList<BSPointerHandle<TESObjectREFR> > *GetWaterRefList();
+    BSMultiBoundNode *AddMultiBoundRef(BSPointerHandle<TESObjectREFR> ahRef, bool abIsOverlapped);
+    BSMultiBoundNode *GetMultiBoundNode(BSPointerHandle<TESObjectREFR> ahRef);
     BSMultiBoundNode *FindParentMultiBoundNode(TESObjectREFR *apRef);
     void AttachMultiBoundNodes();
     void SetDecalsQueued(bool abQueued);
@@ -588,8 +586,8 @@ public:
     void SetWaterObjectsDisabled(bool abDisabled);
     void ClearWaterObjects();
     void ClearReference3D();
-    void AddMapMarkersToList(BSScrapArray<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > > &arOutArray);
-    void AddMapMarkersToList(BSTArray<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >, BSTArrayHeapAllocator> &arOutArray);
+    void AddMapMarkersToList(BSScrapArray<BSPointerHandle<TESObjectREFR> > &arOutArray);
+    void AddMapMarkersToList(BSTArray<BSPointerHandle<TESObjectREFR> > &arOutArray);
     void AttachLights(bool abAttach);
     unsigned int GetLightCount();
     void UpdateReferences3DandProcess();
@@ -599,12 +597,15 @@ public:
     void UpdateActivateParents();
     void AssignPersistentRefsToCellsInWorld(TESWorldSpace *apWorld);
     void AssignPersistentRefsToCell(TESObjectCELL *apCell);
-    void AddFurnitureToList(BSSimpleList<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > > *);
+    void AddFurnitureToList(BSSimpleList<BSPointerHandle<TESObjectREFR> > *);
     void AddReferenceSimple(TESObjectREFR *apRef);
-    static bool EnumReferencesCloseToPointFromInterior(TESObjectCELL *apStartInt, const NiPoint3 &aPoint1, float afRadius1, const NiPoint3 &aPoint2, float afRadius2, bool (*apfnEnumFunc)(TESObjectREFR *, __int64), __int64 aiEnumData);
-    bool EnumReferencesCloseToPoint(const NiPoint3 &aPoint1, float afRadius1, const NiPoint3 &aPoint2, float afRadius2, bool (*apfnEnumFunc)(TESObjectREFR *, __int64), __int64 aiEnumData);
-    void BuildTeleportDoorList(BSTObjectArena<TESObjectREFR *, BSTObjectArenaScrapAlloc, 32> &arOutArray);
-    unsigned int FindTeleportDoorsForLocation(const NiPoint3 &arLocation, float afRadius, BSTObjectArena<TESObjectREFR *, BSTObjectArenaScrapAlloc, 32> &arRetDoors);
+    static bool EnumReferencesCloseToPointFromInterior(TESObjectCELL *apStartInt, const NiPoint3 &aPoint1, float afRadius1,
+                                                       const NiPoint3 &aPoint2, float afRadius2,
+                                                       bool (*apfnEnumFunc)(TESObjectREFR *, __int64), __int64 aiEnumData);
+    bool EnumReferencesCloseToPoint(const NiPoint3 &aPoint1, float afRadius1, const NiPoint3 &aPoint2, float afRadius2,
+                                    bool (*apfnEnumFunc)(TESObjectREFR *, __int64), __int64 aiEnumData);
+    void BuildTeleportDoorList(BSTObjectArena<TESObjectREFR *> &arOutArray);
+    unsigned int FindTeleportDoorsForLocation(const NiPoint3 &arLocation, float afRadius, BSTObjectArena<TESObjectREFR *> &arRetDoors);
     void BuildLocalMapDoorList(BSScrapList<NiPointer<TESObjectREFR> > &arDoors);
     TESObjectREFR *GetFirstRefr(TESObject *apObjectID, bool abSkipDeleted);
     TESObjectREFR *GetFirstRefr(char *apObjectID, bool abSkipDeleted);
@@ -626,9 +627,9 @@ public:
     static unsigned int GetHoursToRespawnCellCleared();
     bool GetLocationCleared();
     static bool CheckShouldReset(unsigned int auiCurrentTime, unsigned int auiLastSeenTime, bool abCleared);
-    void GetLocalMapTexturePath(BSStringT<char, -1, DynamicMemoryManagementPol> &aString);
-    void GetExteriorLocalMapTextureName(BSStringT<char, -1, DynamicMemoryManagementPol> &aString);
-    void GetInteriorLocalMapTextureName(BSStringT<char, -1, DynamicMemoryManagementPol> &aString);
+    void GetLocalMapTexturePath(BSString &aString);
+    void GetExteriorLocalMapTextureName(BSString &aString);
+    void GetInteriorLocalMapTextureName(BSString &aString);
     bool LineSegmentIntersectsCell(const NiPoint3 &aStartPt, const NiPoint3 &aEndPt);
     float GetDistanceFromPoint(const NiPoint3 &aPos);
     float GetScaleBasedOnLocation(TESRegionPoint *apTest, REGION_DATA_ID aID, TESRegionObjectBase *apObjectBase);
@@ -669,11 +670,13 @@ public:
     static void SetLoadingTempData(bool abVal);
     static void RenderTestCell(TESObjectCELL *apCell, TESObjectCELL::RENDER_TEST_DATA *apTestData, NiPoint3 *apTestCoord);
     static bool RenderTestPos(TESObjectCELL *apCell, const NiPoint3 &aTestPos, TESObjectCELL::RENDER_TEST_DATA *apTestData);
-    static bool RenderTestPosRot(TESObjectCELL *apCell, const NiPoint3 &aTestPos, const NiMatrix3 &aTestRot, TESObjectCELL::RENDER_TEST_DATA *apTestData);
+    static bool RenderTestPosRot(TESObjectCELL *apCell, const NiPoint3 &aTestPos, const NiMatrix3 &aTestRot,
+                                 TESObjectCELL::RENDER_TEST_DATA *apTestData);
     static void DefaultRenderTestCallback(TESObjectCELL::RENDER_FAILURE_DATA *, void *);
     static void SaveRenderFailureData(TESObjectCELL::RENDER_FAILURE_DATA *apFailureData);
     static void LoadRenderFailureData(BSFile *apFile, BSSimpleList<TESObjectCELL::RENDER_FAILURE_DATA *> *apOutList);
-    static void SaveBetaCommentData(TESObjectREFR *apRef, const NiPoint3 &arCameraPosition, const NiPoint3 &arCameraOrientation, BSStringT<char, -1, DynamicMemoryManagementPol> &aComment);
+    static void SaveBetaCommentData(TESObjectREFR *apRef, const NiPoint3 &arCameraPosition, const NiPoint3 &arCameraOrientation,
+                                    BSString &aComment);
     NiNode *GetChildNode(TESObjectCELL::CELLNODE aeIndex) const {
         NiNode *pn = Get3D();
         return pn && aeIndex < pn->GetArrayCount() ? static_cast<NiNode *>(pn->GetAt(aeIndex)) : 0;
@@ -712,7 +715,7 @@ public:
     bool QSafeForEnumeration() const { return cCellState != 1 && cCellState != 2 && cCellState != 3; }
     bool GetCellDetached() { return bCellDetached; }
     void Detach(bool abDetachHavok, bool abDetachingDuringCellUnload);
-    static BSSimpleList<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > > *GetAutoWaterReflectList();
+    static BSSimpleList<BSPointerHandle<TESObjectREFR> > *GetAutoWaterReflectList();
     static BSNonReentrantSpinLock *GetAutoWaterListLock();
     void InitHavok();
     void UpdateHavokCamera(NiCamera *apCamera);
@@ -747,21 +750,21 @@ public:
     void IncQueuedDistantRefCount(TESObjectREFR *apRef);
     void DecQueuedDistantRefCount(TESObjectREFR *apRef);
     void AttachObjectToMultibounds(TESObjectREFR *ahRef, bool aForceRoomTest, bool aMultipleRoomTest);
-    void AttachObjectToMultibounds(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahRef, bool aForceRoomTest, bool aMultipleRoomTest);
+    void AttachObjectToMultibounds(BSPointerHandle<TESObjectREFR> ahRef, bool aForceRoomTest, bool aMultipleRoomTest);
     void CullChildrenOfMultibounds(bool abCull, TESObjectCELL::CELL_CULL_NODE aeAsProxyForNode);
     BSPortalGraph *GetPortalGraph() const;
     void SetPortalGraph(BSPortalGraph *apPortalGraph);
     BSPortalGraph *CreatePortalGraph();
     void ClearPortalGraph();
-    BSTHashMap<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >, NiPointer<BSMultiBoundNode>, BSTDefaultScatterTable> *GetMultiboundRefMap();
-    BSTHashMap<BSMultiBoundNode *, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >, BSTDefaultScatterTable> *GetRefMultiboundMap();
+    BSTHashMap<BSPointerHandle<TESObjectREFR>, NiPointer<BSMultiBoundNode> > *GetMultiboundRefMap();
+    BSTHashMap<BSMultiBoundNode *, BSPointerHandle<TESObjectREFR> > *GetRefMultiboundMap();
     void SetLightingTemplate(BGSLightingTemplate *apTemplate);
     BGSLightingTemplate *GetLightingTemplate() const;
     unsigned int GetLightingTemplateInheritanceFlags();
     bool GetLightingTemplateInheritanceFlag(unsigned int aiFlag) const;
     void SetLightingTemplateInheritanceFlag(unsigned int aiFlag, bool abVal);
     BGSTerrainVisibilityData *GetVisibilityData();
-    void GetPrecomputedVisibilityData(BSTSmartPointer<BSPrecomputedVisibility::CellVisibilityData, BSTSmartPointerIntrusiveRefCount> &arspOUTVisibilityData);
+    void GetPrecomputedVisibilityData(BSTSmartPointer<BSPrecomputedVisibility::CellVisibilityData> &arspOUTVisibilityData);
     bool HasPrecomputedVisibilityData() const;
     void ActivateAllSubmergedReferencesIslands();
     unsigned int HasRootVisibilityCellID() const;
@@ -769,7 +772,7 @@ public:
     void SetRootVisibilityCellID(const unsigned int);
     void QueueGrassData();
     bool LoadGrassData();
-    BSTArray<CellGrassData *, BSTArrayHeapAllocator> *GetGrassHandleArray(bool abCreate) {
+    BSTArray<CellGrassData *> *GetGrassHandleArray(bool abCreate) {
         return QExtra().GetGrassHandleArray(abCreate);
     }
     CellGrassData *GetGrassData(BSInstanceTriShape *apTriShape);
@@ -785,18 +788,24 @@ public:
     void DetachHavokForReferences();
     void DetachHavokForActors();
 private:
-    bool GetWaterHeightForLoadedData(LOADED_CELL_DATA *apLoadedData, bhkWorld *apWorld, const NiPoint3 &arPos, float &arHeight, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > *aphOutWaterRef) const;
+    bool GetWaterHeightForLoadedData(LOADED_CELL_DATA *apLoadedData, bhkWorld *apWorld, const NiPoint3 &arPos, float &arHeight,
+                                     BSPointerHandle<TESObjectREFR> *aphOutWaterRef) const;
     LOADED_CELL_DATA *GetLoadedData() { return pLoadedData; }
     void SaveReferences(TESFile *);
     void AttachToWorldRefHelper(const NiPointer<TESObjectREFR> &arspRef, bool abPreLoading) const;
-    void DetachRefHelper(const NiPointer<TESObjectREFR> &arspRef, BSTObjectArena<NiPointer<TESObjectREFR>, BSTObjectArenaScrapAlloc, 32> &arOutObstaclesToRemove, BSTObjectArena<NiPointer<TESObjectREFR>, BSTObjectArenaScrapAlloc, 32> &arOutDoorsToRemove) const;
-    bool AttachObjectToRoom(TESObjectREFR *apRef, NiAVObject *apRef3D, TESObjectREFR *apBoundRef, bool &arFoundRoom, bool aMultipleRoomTest);
-    bool AttemptNearbyRoomAttach(TESObjectREFR *apRef, NiAVObject *apRef3D, BSTScrapSet<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > > &arMultiboundsExamined, bool &arFoundRoom);
-    bool AttemptMultiboundRefMapAttach(TESObjectREFR *apRef, NiAVObject *apRef3D, bool aFindMultibound, bool aForceRoomTest, bool aMultipleRoomTest, BSTScrapSet<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > > &arMultiboundsExamined, bool &arFoundRoom);
+    void DetachRefHelper(const NiPointer<TESObjectREFR> &arspRef, BSTObjectArena<NiPointer<TESObjectREFR> > &arOutObstaclesToRemove,
+                         BSTObjectArena<NiPointer<TESObjectREFR> > &arOutDoorsToRemove) const;
+    bool AttachObjectToRoom(TESObjectREFR *apRef, NiAVObject *apRef3D, TESObjectREFR *apBoundRef, bool &arFoundRoom,
+                            bool aMultipleRoomTest);
+    bool AttemptNearbyRoomAttach(TESObjectREFR *apRef, NiAVObject *apRef3D,
+                                 BSTScrapSet<BSPointerHandle<TESObjectREFR> > &arMultiboundsExamined, bool &arFoundRoom);
+    bool AttemptMultiboundRefMapAttach(TESObjectREFR *apRef, NiAVObject *apRef3D, bool aFindMultibound, bool aForceRoomTest,
+                                       bool aMultipleRoomTest, BSTScrapSet<BSPointerHandle<TESObjectREFR> > &arMultiboundsExamined,
+                                       bool &arFoundRoom);
     void PerformCellNodeAttach(TESObjectREFR *apRef, NiNode *apParent, bool aMultiboundTest);
     static void PerformCellNodeAttachHelper(TESObjectREFR &aRef, NiNode *apParent, bool aMultiboundTest);
-    void AddMovingRef(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahRef);
-    void RemoveMovingRef(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahRef);
+    void AddMovingRef(BSPointerHandle<TESObjectREFR> ahRef);
+    void RemoveMovingRef(BSPointerHandle<TESObjectREFR> ahRef);
     void CellRefLockEnter();
     void CellRefLockLeave();
     void CreateLoadedData();
@@ -846,7 +855,7 @@ public:
 
     template <class Functor>
     void ForEachCombinedRef(const Functor &arFunctor) const {
-        const BSTSet<TESObjectREFR *, BSTScatterTableDefaultHashPolicy> *pcombinedRefSet = GetCombinedRefSet();
+        const BSTSet<TESObjectREFR *> *pcombinedRefSet = GetCombinedRefSet();
         if (pcombinedRefSet) {
             pcombinedRefSet->ForEach([&](TESObjectREFR *apRef) -> BSContainer::ForEachResult {
                 arFunctor(apRef);
@@ -878,7 +887,7 @@ private:
     static float fLodFadeInThreshold;
     static float fLodFadeOutThreshold;
     static bool bLoadingTempData;
-    static BSSimpleList<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > > AutoWaterReflectList;
+    static BSSimpleList<BSPointerHandle<TESObjectREFR> > AutoWaterReflectList;
     static BSNonReentrantSpinLock AutoWaterListLock;
     static const unsigned int uiMAX_CELL_NAME_LENGTH = 33;
     static const unsigned int sMaxHeightXYGranularity = 128;
@@ -891,7 +900,7 @@ private:
     unsigned char cCellState;
     bool bAutoWaterLoaded;
     bool bCellDetached;
-    BSTSmartPointer<ExtraDataList, BSTSmartPointerIntrusiveRefCount> spExtraList;
+    BSTSmartPointer<ExtraDataList> spExtraList;
     union {
         void *pCellData;
         EXTERIOR_DATA *pCellDataExterior;
@@ -900,9 +909,9 @@ private:
     TESObjectLAND *pCellLand;
     float fWaterHeight;
     NavMeshArray *pNavMeshes;
-    BSTArray<NiPointer<TESObjectREFR>, BSTArrayHeapAllocator> ReferencesA;
-    BSTSmartPointer<BGSWaterCollisionManager::AutoWater, BSTSmartPointerIntrusiveRefCount> spAutoWater;
-    BSTSet<BSTSmartPointer<BGSWaterCollisionManager::BGSWaterUpdateI, BSTSmartPointerIntrusiveRefCount>, BSTScatterTableDefaultHashPolicy> WaterSet;
+    BSTArray<NiPointer<TESObjectREFR> > ReferencesA;
+    BSTSmartPointer<BGSWaterCollisionManager::AutoWater> spAutoWater;
+    BSTSet<BSTSmartPointer<BGSWaterCollisionManager::BGSWaterUpdateI> > WaterSet;
     BSSpinLock kSpinLock;
     union {
         TESWorldSpace *pWorldSpace;
@@ -910,7 +919,7 @@ private:
     };
     LOADED_CELL_DATA *pLoadedData;
     BGSLightingTemplate *pLightingTemplate;
-    BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVisibilityData, BSTSmartPointerIntrusiveRefCount>, BSResource::EntryDBTraits<BSPrecomputedVisibility::BSVisDB::DBTraits, BSResource::EntryDB<BSPrecomputedVisibility::BSVisDB::DBTraits> >::CArgs>, BSResource::EntryDB<BSPrecomputedVisibility::BSVisDB::DBTraits> > hVisibilityData;
+    BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVisibilityData>, BSResource::EntryDBTraits<BSPrecomputedVisibility::BSVisDB::DBTraits, BSResource::EntryDB<BSPrecomputedVisibility::BSVisDB::DBTraits> >::CArgs>, BSResource::EntryDB<BSPrecomputedVisibility::BSVisDB::DBTraits> > hVisibilityData;
     unsigned int RootVisibilityCellID;
     unsigned short usVisCalcDate;
     unsigned short usPreCombineDate;

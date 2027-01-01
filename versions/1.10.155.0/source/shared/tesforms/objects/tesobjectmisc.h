@@ -1,4 +1,5 @@
 #pragma once
+#include "bscore/bstarray.h"
 #include "bscore/bsttuple.h"
 #include "shared/formcomponents/bgsdestructibleobjectform.h"
 #include "shared/formcomponents/bgsfeatureditemmessage.h"
@@ -17,7 +18,6 @@ class BGSComponent;
 class BGSKeyword;
 class BGSLoadFormBuffer;
 class BGSSaveFormBuffer;
-class BSTArrayHeapAllocator;
 class TESFile;
 class TESForm;
 template <class T, class U> class BSTArray;
@@ -25,7 +25,9 @@ template <class T, class U> struct BSTTuple;
 namespace BGSMod { namespace Attachment { class Mod; }}
 namespace BGSTypedFormValuePair { union SharedVal; }
 
-class TESObjectMISC : public TESBoundObject, public TESFullName, public BGSModelMaterialSwap, public TESIcon, public TESValueForm, public TESWeightForm, public BGSDestructibleObjectForm, public BGSMessageIcon, public BGSPickupPutdownSounds, public BGSKeywordForm, public BGSFeaturedItemMessage {
+class TESObjectMISC : public TESBoundObject, public TESFullName, public BGSModelMaterialSwap, public TESIcon, public TESValueForm,
+        public TESWeightForm, public BGSDestructibleObjectForm, public BGSMessageIcon, public BGSPickupPutdownSounds,
+        public BGSKeywordForm, public BGSFeaturedItemMessage {
 protected:
     virtual void SaveImpl() {}
     virtual void LoadImpl(TESFile *, CHUNK_ID) {}
@@ -36,7 +38,7 @@ public:
     virtual bool Load(TESFile *apFile);
     virtual void InitItemImpl();
     static bool IsLockpick(TESForm *apForm);
-    BSTArray<BSTTuple<TESForm *, BGSTypedFormValuePair::SharedVal>, BSTArrayHeapAllocator> *QComponentData() const {
+    BSTArray<BSTTuple<TESForm *, BGSTypedFormValuePair::SharedVal> > *QComponentData() const {
         return pComponentDataA;
     }
     unsigned char GetDisplayIndex(BGSComponent *apComponent) const;
@@ -73,6 +75,6 @@ public:
 
     static const unsigned int uiTypeID = MISC_ID;
 protected:
-    BSTArray<BSTTuple<TESForm *, BGSTypedFormValuePair::SharedVal>, BSTArrayHeapAllocator> *pComponentDataA;
+    BSTArray<BSTTuple<TESForm *, BGSTypedFormValuePair::SharedVal> > *pComponentDataA;
     unsigned char *pDisplayIndexA;
 };

@@ -4,7 +4,6 @@
 
 class ActorValueInfo;
 class BGSEquipSlot;
-class BSTArrayHeapAllocator;
 class TESFile;
 
 class BGSEquipSlot : public TESForm {
@@ -87,7 +86,7 @@ public:
         return eresult;
     }
 protected:
-    BSTArray<BGSEquipSlot *, BSTArrayHeapAllocator> ParentSlotA;
+    BSTArray<BGSEquipSlot *> ParentSlotA;
     unsigned int uiFlags;
     ActorValueInfo *pConditionActorValue;
 };

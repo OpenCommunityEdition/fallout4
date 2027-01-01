@@ -7,9 +7,7 @@
 class BGSKeyword;
 class BGSSoundDescriptorForm;
 class TESFile;
-template <class T, class U> struct BSTDefaultScatterTable;
 template <class T> class BSScrapArray;
-template <class T> struct BSTScatterTableDefaultHashPolicy;
 namespace BSStreamer { class ScrapStreamer; }
 
 class BGSSoundKeywordMapping : public TESForm {
@@ -25,7 +23,7 @@ public:
     virtual ~BGSSoundKeywordMapping();
     const BGSSoundDescriptorForm *QDescriptor() const { return pDescriptor; }
     const BGSSoundDescriptorForm *QExteriorTail() const { return pExteriorTail; }
-    const BSTSet<BGSKeyword *, BSTScatterTableDefaultHashPolicy> &QKeywordSet() const;
+    const BSTSet<BGSKeyword *> &QKeywordSet() const;
     const BGSSoundDescriptorForm *QVATSDescriptor() const { return pVATSDescriptor; }
     float QVATSDescriptorThreshold() const { return fVATSDescThreshold; }
     const BGSSoundDescriptorForm *GetReverbDescriptor(unsigned int auiReverbClass) const;
@@ -35,8 +33,8 @@ public:
     virtual bool Load(TESFile *apFile);
     virtual void InitItemImpl();
 protected:
-    BSTSet<BGSKeyword *, BSTScatterTableDefaultHashPolicy> KeywordSet;
-    BSTHashMap<unsigned int, BGSSoundDescriptorForm *, BSTDefaultScatterTable> ReverbDescMap;
+    BSTSet<BGSKeyword *> KeywordSet;
+    BSTHashMap<unsigned int, BGSSoundDescriptorForm *> ReverbDescMap;
     BGSSoundDescriptorForm *pDescriptor;
     BGSSoundDescriptorForm *pExteriorTail;
     BGSSoundDescriptorForm *pVATSDescriptor;

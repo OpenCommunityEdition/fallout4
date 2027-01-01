@@ -4,7 +4,7 @@
 #include "havok/geometry/collide/datastructures/planar/memory/hkcdplanargeometrypolygoncollection.h"
 
 namespace hkcdOperandImpl { struct SrcPoly; }
-namespace hkcdPlanarGeometryPrimitives { class PlaneIdDiscriminant; }
+namespace hkcdPlanarGeometryPrimitives { struct PlaneIdDiscriminant; }
 
 namespace hkcdOperandImpl {
 

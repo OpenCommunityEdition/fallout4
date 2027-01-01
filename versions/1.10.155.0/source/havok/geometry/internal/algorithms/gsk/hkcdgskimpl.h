@@ -27,7 +27,7 @@ public:
         BUILD_NO_SUPPORT,
         BUILD_POS_SUPPORT,
     };
-    class ShapeInterface {
+    struct ShapeInterface {
     public:
         virtual ~ShapeInterface() {}
         virtual void getSupportingVertices(const void *, const hkVector4f &, const void *, const hkTransformf &, hkcdVertex *, hkcdVertex *, hkVector4f *) const = 0;

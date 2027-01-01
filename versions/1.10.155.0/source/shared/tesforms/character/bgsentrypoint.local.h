@@ -11,7 +11,8 @@ namespace {
 
 class HandleEntryPointVisitor : public PerkEntryVisitor {
 public:
-    HandleEntryPointVisitor(Actor *, BGSEntryPointFunction::ENTRY_POINT_FUNCTION_TYPE, unsigned char, unsigned char, BGSObjectInstance **, void **);
+    HandleEntryPointVisitor(Actor *, BGSEntryPointFunction::ENTRY_POINT_FUNCTION_TYPE, unsigned char, unsigned char, BGSObjectInstance **,
+                            void **);
     virtual BSContainer::ForEachResult operator()(BGSPerkEntry *);
 private:
     Actor *pPerkOwner;

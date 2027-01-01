@@ -3,7 +3,6 @@
 #include "shared/formcomponents/tesform.h"
 #include "shared/formcomponents/tesformdef.h"
 
-class BSTArrayHeapAllocator;
 class TESFile;
 
 class BGSOutfit : public TESForm {
@@ -20,5 +19,5 @@ public:
 
     static const unsigned int uiTypeID = OTFT_ID;
 protected:
-    BSTArray<TESForm *, BSTArrayHeapAllocator> OutfitItemA;
+    BSTArray<TESForm *> OutfitItemA;
 };

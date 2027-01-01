@@ -14,20 +14,11 @@ struct NativeMagic {
 
 // Where some mipmaps of a texture are in its data file.
 struct ChunkDesc {
-    ChunkDesc() : uiDataFileOffset(0), uiSize(0), uiUncompressedSize(0), usMipFirst(0), usMipLast(0) {}
-    ChunkDesc(const ChunkDesc &arRhs) :
-        uiDataFileOffset(arRhs.uiDataFileOffset), uiSize(arRhs.uiSize), uiUncompressedSize(arRhs.uiUncompressedSize),
-        usMipFirst(arRhs.usMipFirst), usMipLast(arRhs.usMipLast) {}
-    ~ChunkDesc() {}
+    ChunkDesc();
+    ChunkDesc(const ChunkDesc &arRhs);
+    ~ChunkDesc();
 
-    const ChunkDesc &operator=(const ChunkDesc &arRhs) {
-        uiDataFileOffset = arRhs.uiDataFileOffset;
-        uiSize = arRhs.uiSize;
-        uiUncompressedSize = arRhs.uiUncompressedSize;
-        usMipFirst = arRhs.usMipFirst;
-        usMipLast = arRhs.usMipLast;
-        return *this;
-    }
+    const ChunkDesc &operator=(const ChunkDesc &arRhs);
 
     unsigned __int64 uiDataFileOffset;
     unsigned int uiSize;
@@ -39,23 +30,14 @@ struct ChunkDesc {
 
 // What is the same for the textures of all platforms. The chunks are at usChunkOffset from here.
 struct TextureDescHeader {
-    TextureDescHeader(unsigned short ausChunkOffset) : ucDataFileIndex(0), ucChunkCount(0), usChunkOffset(ausChunkOffset) {}
-    TextureDescHeader(const TextureDescHeader &arRhs) :
-        ID(arRhs.ID), ucDataFileIndex(arRhs.ucDataFileIndex), ucChunkCount(arRhs.ucChunkCount), usChunkOffset(arRhs.usChunkOffset) {}
-    ~TextureDescHeader() {}
+    TextureDescHeader(unsigned short ausChunkOffset);
+    TextureDescHeader(const TextureDescHeader &arRhs);
+    ~TextureDescHeader();
 
-    const TextureDescHeader &operator=(const TextureDescHeader &arRhs) {
-        ID = arRhs.ID;
-        ucDataFileIndex = arRhs.ucDataFileIndex;
-        ucChunkCount = arRhs.ucChunkCount;
-        usChunkOffset = arRhs.usChunkOffset;
-        return *this;
-    }
+    const TextureDescHeader &operator=(const TextureDescHeader &arRhs);
 
-    ChunkDesc *QChunkA() { return reinterpret_cast<ChunkDesc *>(reinterpret_cast<char *>(this) + usChunkOffset); }
-    const ChunkDesc *QChunkA() const {
-        return reinterpret_cast<const ChunkDesc *>(reinterpret_cast<const char *>(this) + usChunkOffset);
-    }
+    ChunkDesc *QChunkA();
+    const ChunkDesc *QChunkA() const;
 
     BSResource::ID ID;
     unsigned char ucDataFileIndex;

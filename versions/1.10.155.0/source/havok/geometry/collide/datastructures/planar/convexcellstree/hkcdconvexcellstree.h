@@ -18,10 +18,10 @@ public:
     hkcdConvexCellsTree(const hkcdConvexCellsTree<CELL, CELL_ID, CELL_COLLECTION> &);
     hkcdConvexCellsTree(CELL_COLLECTION *, hkcdPlanarGeometry *);
     hkcdConvexCellsTree(hkcdPlanarGeometry *);
-    const CELL_COLLECTION *getCells() const;
-    CELL_COLLECTION *accessCells();
-    const hkcdPlanarGeometry *getGeometry() const;
-    hkcdPlanarGeometry *accessGeometry();
+    const CELL_COLLECTION *getCells() const { return m_cells; }
+    CELL_COLLECTION *accessCells() { return m_cells; }
+    const hkcdPlanarGeometry *getGeometry() const { return m_mesh; }
+    hkcdPlanarGeometry *accessGeometry() { return m_mesh; }
 protected:
     hkRefPtr<CELL_COLLECTION> m_cells;
     hkRefPtr<hkcdPlanarGeometry> m_mesh;

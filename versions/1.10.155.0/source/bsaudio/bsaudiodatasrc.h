@@ -1,18 +1,12 @@
 #pragma once
 #include "bscore/bscoretypes.h"
 #include "bscore/bstsmallarray.h"
+#include "bsresource/bsresource.h"
 #include "bsresource/bsresourceconstants.h"
 #include "bsresource/bsresourceid.h"
 #include "bssystem/bstsmartpointer.h"
 
 namespace BSExternalAudioIO { struct ExternalLoad; }
-
-namespace BSResource {
-class AsyncStream;
-class Stream;
-ErrorCode GetStream(const ID &arName, BSTSmartPointer<Stream> &arspStream);
-ErrorCode GetAsyncStream(const ID &arName, BSTSmartPointer<AsyncStream> &arspStream);
-}
 
 class BSAudioDataSrcBase : public BSIntrusiveRefCounted {
 public:

@@ -11,7 +11,6 @@ class NiRTTI;
 class NiUpdateData;
 class TESObjectREFR;
 class bhkNPCollisionObject;
-template <int T, int U> class BSUntypedPointerHandle;
 namespace TESObjectREFRSync { class REFRSyncController; }
 
 namespace TESObjectREFRSync {
@@ -27,17 +26,20 @@ public:
 private:
     REFRSyncController();
 public:
-    REFRSyncController(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahSource, NiAVObject *apSourceObject, bhkNPCollisionObject *apSource, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahTarget, NiAVObject *apTarget, const NiTransform &arTrans, bool abSyncTranslation);
+    REFRSyncController(BSPointerHandle<TESObjectREFR> ahSource, NiAVObject *apSourceObject, bhkNPCollisionObject *apSource,
+                       BSPointerHandle<TESObjectREFR> ahTarget, NiAVObject *apTarget, const NiTransform &arTrans, bool abSyncTranslation);
     virtual ~REFRSyncController();
     virtual void Update(NiUpdateData &arUpdateData);
     virtual bool TargetIsRequiredType() const;
     NiAVObject *GetAVTarget() const;
-    static TESObjectREFRSync::REFRSyncController *Add(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahTarget, NiAVObject *apTarget, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahSource, NiAVObject *apSource, const NiTransform &arOffsetC, bool abSyncRigidBody, bool abSyncTranslation);
+    static TESObjectREFRSync::REFRSyncController *Add(BSPointerHandle<TESObjectREFR> ahTarget, NiAVObject *apTarget,
+                                                      BSPointerHandle<TESObjectREFR> ahSource, NiAVObject *apSource,
+                                                      const NiTransform &arOffsetC, bool abSyncRigidBody, bool abSyncTranslation);
     static bool Remove(NiAVObject *apTarget);
     static const NiRTTI ms_RTTI;
 protected:
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hTarget;
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hSource;
+    BSPointerHandle<TESObjectREFR> hTarget;
+    BSPointerHandle<TESObjectREFR> hSource;
     NiPointer<NiAVObject> spSourceObject;
     NiPointer<bhkNPCollisionObject> spSource;
     NiTransform ExtraTrans;

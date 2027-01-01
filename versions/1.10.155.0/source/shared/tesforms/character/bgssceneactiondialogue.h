@@ -15,13 +15,10 @@ class BGSScene;
 class BGSSceneActionDialogue;
 class BGSSoundOutput;
 class BSInputEnableLayer;
-class BSTArrayHeapAllocator;
 class TESFile;
 class TESTopic;
 struct FOVDATA;
 template <class T, class U, template <class, class> class V> class BSTHashMap;
-template <class T, class U> struct BSTDefaultScatterTable;
-template <class T> struct BSTSmartPointerIntrusiveRefCount;
 
 struct FOVDATA {
     FOVDATA() : fFOV(0.0f), fChangeRate(0.0f) {}
@@ -32,13 +29,14 @@ struct FOVDATA {
 class BGSSceneActionDialogue : public BGSSceneAction {
 public:
     BGSSceneActionDialogue()
-        : pTopic(0), fMaxLoopTime(10.0f), fMinLoopTime(1.0f), fCurrentLoopTimer(0.0f), pAnimFaceArchType(0), pSubtypeKeyword(0), pOutputModel(0), iHeadTargetValue(0), fHeadTrackChangeTimer(0.0f) {}
+        : pTopic(0), fMaxLoopTime(10.0f), fMinLoopTime(1.0f), fCurrentLoopTimer(0.0f), pAnimFaceArchType(0), pSubtypeKeyword(0),
+          pOutputModel(0), iHeadTargetValue(0), fHeadTrackChangeTimer(0.0f) {}
     virtual ~BGSSceneActionDialogue() { PlayerDialogueFOVOverrideMap.Remove(this); }
     virtual bool Load(TESFile *apFile);
     virtual void InitItem(BGSScene *apParentScene);
     static void KillSDM();
     virtual void Copy(BGSSceneAction *apCopy);
-    void CopyHeadTrackArray(BSTArray<unsigned int, BSTArrayHeapAllocator> &aiCopyTo);
+    void CopyHeadTrackArray(BSTArray<unsigned int> &aiCopyTo);
     BGSSoundOutput *QSoundOutputModel() const { return pOutputModel; }
     void SetSoundOutputModel(BGSSoundOutput *apModel) { pOutputModel = apModel; }
     virtual void OnDelete();
@@ -117,16 +115,16 @@ public:
     virtual void InitLoadGame(BGSScene *, BGSLoadFormBuffer *);
     virtual float GetActionPercentDone(const BGSScene *apParentScene);
 protected:
-    static BSTHashMap<BGSSceneActionDialogue *, FOVDATA, BSTDefaultScatterTable> PlayerDialogueFOVOverrideMap;
+    static BSTHashMap<BGSSceneActionDialogue *, FOVDATA> PlayerDialogueFOVOverrideMap;
     TESTopic *pTopic;
     float fMaxLoopTime;
     float fMinLoopTime;
-    BSTArray<unsigned int, BSTArrayHeapAllocator> iHeadTrackTargetA;
+    BSTArray<unsigned int> iHeadTrackTargetA;
     float fCurrentLoopTimer;
     BGSKeyword *pAnimFaceArchType;
     BGSKeyword *pSubtypeKeyword;
     BGSSoundOutput *pOutputModel;
-    BSTSmartPointer<BSInputEnableLayer, BSTSmartPointerIntrusiveRefCount> pInputLayer;
+    BSTSmartPointer<BSInputEnableLayer> pInputLayer;
     unsigned int iHeadTargetValue;
     float fHeadTrackChangeTimer;
 };

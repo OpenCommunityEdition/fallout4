@@ -14,7 +14,6 @@ struct SCRIPT_PARAMETER;
 struct SCRIPT_REFERENCED_OBJECT;
 struct SCRIPT_WORD;
 struct ScriptVariable;
-template <class T, int U> class DynamicMemoryManagementPol;
 
 struct SCRIPT_WORD {
     SCRIPT_WORD() {
@@ -71,7 +70,7 @@ public:
     const char *input;
     unsigned int uiInputOffset;
     COMPILER_NAME eCompilerIndex;
-    BSStringT<char, -1, DynamicMemoryManagementPol> cScriptName;
+    BSString cScriptName;
     SCRIPT_ERROR eLastError;
     bool bIsPartialScript;
     unsigned int uiLastLineNumber;
@@ -91,11 +90,15 @@ public:
     ~ScriptCompiler();
     bool CompilePartialScript(Script *apScript, TESObjectREFR *apOwnerObject, COMPILER_NAME index, bool abOnLoad);
     bool CompileFullScript(Script *apScript, COMPILER_NAME index);
-    static bool StandardCompile(const unsigned short asParamCount, const SCRIPT_PARAMETER *apParameters, SCRIPT_LINE *apScriptLine, ScriptCompileData *apCompileData);
+    static bool StandardCompile(const unsigned short asParamCount, const SCRIPT_PARAMETER *apParameters, SCRIPT_LINE *apScriptLine,
+                                ScriptCompileData *apCompileData);
     static bool MessageBoxCompile(const unsigned short, const SCRIPT_PARAMETER *, SCRIPT_LINE *, ScriptCompileData *, bool, bool);
-    static bool MessageBoxCompile(const unsigned short asParamCount, const SCRIPT_PARAMETER *apParameters, SCRIPT_LINE *apScriptLine, ScriptCompileData *apCompileData);
-    static bool MessageCompile(const unsigned short asParamCount, const SCRIPT_PARAMETER *apParameters, SCRIPT_LINE *apScriptLine, ScriptCompileData *apCompileData);
-    static bool OldMessageCompile(const unsigned short asParamCount, const SCRIPT_PARAMETER *apParameters, SCRIPT_LINE *apScriptLine, ScriptCompileData *apCompileData);
+    static bool MessageBoxCompile(const unsigned short asParamCount, const SCRIPT_PARAMETER *apParameters, SCRIPT_LINE *apScriptLine,
+                                  ScriptCompileData *apCompileData);
+    static bool MessageCompile(const unsigned short asParamCount, const SCRIPT_PARAMETER *apParameters, SCRIPT_LINE *apScriptLine,
+                               ScriptCompileData *apCompileData);
+    static bool OldMessageCompile(const unsigned short asParamCount, const SCRIPT_PARAMETER *apParameters, SCRIPT_LINE *apScriptLine,
+                                  ScriptCompileData *apCompileData);
     static bool IsValidVariableName(const char *apVarName);
     static void ScriptError(ScriptCompileData *apCompileData, const char *text, ...);
     static SCRIPT_FUNCTION *GetFunctionDef(SCRIPT_OUTPUT aeExpression);
@@ -109,11 +112,13 @@ protected:
     int CountIfLines(ScriptCompileData *apCompileData, SCRIPT_LINE *apStartingLine);
     int CountVariablesNeeded();
     int CountButtonsNeeded();
-    unsigned int ReplaceVariablesAndFunctions(ScriptCompileData *apCompileData, const SCRIPT_LINE *apScriptLine, char *apPostfix, char *apExpLine);
+    unsigned int ReplaceVariablesAndFunctions(ScriptCompileData *apCompileData, const SCRIPT_LINE *apScriptLine, char *apPostfix,
+                                              char *apExpLine);
     void VerifyParameters(SCRIPT_FUNCTION *apFunctionArray, int aiCount);
     static bool GetFunction(SCRIPT_WORD *apWord);
     ANIM_GROUP_ENUM GetAnimGroup(char *);
-    static int GetNextWord(ScriptCompileData *apCompileData, SCRIPT_WORD *apNextWord, const char *apExpLine, unsigned int &auiLineOffset, bool abAllowVariable, bool abAllowUnknownRef);
+    static int GetNextWord(ScriptCompileData *apCompileData, SCRIPT_WORD *apNextWord, const char *apExpLine, unsigned int &auiLineOffset,
+                           bool abAllowVariable, bool abAllowUnknownRef);
     static void SkipWhiteSpace(const char *apExpLine, unsigned int &auiLineOffset);
     static bool CheckQuotes(const char *apExpLine, const unsigned int auiLineOffset);
     static bool CheckParentheses(const char *apExpLine, const unsigned int auiLineOffset);

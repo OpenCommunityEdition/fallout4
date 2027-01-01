@@ -99,7 +99,7 @@ public:
     void Revert();
     void Load(TESFile * apFile);
     void InitItem(TESForm * apOwner);
-    unsigned int QNumPowerGrids() const;
+    unsigned int QNumPowerGrids() const { return PowerGridA.QSize(); }
 
     template <class Functor>
     void ForEachPowerGrid(const Functor &arVisitor) const {

@@ -1,4 +1,5 @@
 #pragma once
+#include "bssystem/bstsmartpointer.h"
 #include "bscore/bsassert.h"
 #include "bscore/bstarray.h"
 #include "shared/formcomponents/baseformcomponent.h"
@@ -9,7 +10,6 @@
 #define BS_FILE "g:\\_f4\\code\\gamesln\\shared\\tesforms\\objects\\../../FormComponents/BGSMod_Template.h"
 
 class BGSKeyword;
-class BSTArrayHeapAllocator;
 class ExtraDataList;
 class TBO_InstanceData;
 class TESBoundObject;
@@ -18,7 +18,6 @@ class TESForm;
 class TESObjectREFR;
 struct INSTANCE_FILTER;
 template <class T, template <class> class U> class BSTSmartPointer;
-template <class T> struct BSTSmartPointerIntrusiveRefCount;
 namespace BGSMod { namespace Attachment { struct Instance; }}
 namespace BGSMod { namespace Template { class Item; class Items; }}
 namespace BSStreamer { class ScrapStreamer; }
@@ -189,7 +188,7 @@ private:
 
 class Items : public BaseFormComponent {
 public:
-    typedef BSTArray<BGSMod::Template::Item *, BSTArrayHeapAllocator> ItemArray;
+    typedef BSTArray<BGSMod::Template::Item *> ItemArray;
     Items() {}
     virtual ~Items();
     virtual unsigned int GetFormComponentType() const { return 'TJBO'; }
@@ -204,14 +203,15 @@ public:
     BGSMod::Template::Item *GetItem(unsigned int auiIndex) const { return ItemA[auiIndex]; }
     BGSMod::Template::Item *operator[](unsigned int) const;
     static bool CreateInstanceDataForReference(TESObjectREFR *apRef, const INSTANCE_FILTER *apInstanceFilter, bool abUseDefault);
-    static bool CreateInstanceDataForObjectAndExtra(TESBoundObject &arObject, ExtraDataList &arExtra, const INSTANCE_FILTER *apInstanceFilter, bool abUseDefault);
+    static bool CreateInstanceDataForObjectAndExtra(TESBoundObject &arObject, ExtraDataList &arExtra,
+                                                    const INSTANCE_FILTER *apInstanceFilter, bool abUseDefault);
 
     template <class Functor>
     void ForEachItem(const Functor &arFunctor) const { ItemA.ForEach(arFunctor); }
 
     static const unsigned int uiComponentType = 'TJBO';
 protected:
-    BSTArray<BGSMod::Template::Item *, BSTArrayHeapAllocator> ItemA;
+    BSTArray<BGSMod::Template::Item *> ItemA;
 };
 
 namespace Utility {
@@ -221,7 +221,7 @@ public:
     virtual bool GetPossibleOnly() = 0;
     virtual void Row_Prepare() = 0;
     virtual void Row_HandleAttachment(const BGSMod::Attachment::Instance *) = 0;
-    virtual bool Row_CreateInstanceData(const TESBoundObject &, BSTSmartPointer<TBO_InstanceData, BSTSmartPointerIntrusiveRefCount> &) = 0;
+    virtual bool Row_CreateInstanceData(const TESBoundObject &, BSTSmartPointer<TBO_InstanceData> &) = 0;
     virtual void Row_Process(const BGSMod::Template::Item *, bool) = 0;
     CollectItemFunctor(unsigned int);
     unsigned int GetLevel();

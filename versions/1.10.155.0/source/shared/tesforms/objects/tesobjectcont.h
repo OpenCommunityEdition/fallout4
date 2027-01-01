@@ -1,4 +1,5 @@
 #pragma once
+#include "bscore/bsstring.h"
 #include "shared/formcomponents/bgsdestructibleobjectform.h"
 #include "shared/formcomponents/bgsforcedlocreftype.h"
 #include "shared/formcomponents/bgskeywordform.h"
@@ -20,15 +21,15 @@ class BGSSoundDescriptorForm;
 class TESBoundObject;
 class TESFile;
 class TESObjectREFR;
-template <class T, int U, template <class, int> class V> class BSStringT;
-template <class T, int U> class DynamicMemoryManagementPol;
 
 struct CONT_DATA {
     void Endian();
     char cContFlags;
 };
 
-class TESObjectCONT : public TESBoundAnimObject, public TESContainer, public TESFullName, public BGSModelMaterialSwap, public TESWeightForm, public TESMagicCasterForm, public TESMagicTargetForm, public BGSDestructibleObjectForm, public BGSOpenCloseForm, public BGSKeywordForm, public BGSForcedLocRefType, public BGSPropertySheet, public BGSNativeTerminalForm {
+class TESObjectCONT : public TESBoundAnimObject, public TESContainer, public TESFullName, public BGSModelMaterialSwap,
+        public TESWeightForm, public TESMagicCasterForm, public TESMagicTargetForm, public BGSDestructibleObjectForm,
+        public BGSOpenCloseForm, public BGSKeywordForm, public BGSForcedLocRefType, public BGSPropertySheet, public BGSNativeTerminalForm {
 public:
     enum Flags {
         RESPAWN = 2,
@@ -55,7 +56,7 @@ public:
     void SetContainsOnlyList(BGSListForm *);
     bool CanActivate(TESObjectREFR *apItemActivated, TESObjectREFR *apActionRef, bool abAllowLockpicking);
     virtual bool Activate(TESObjectREFR *apItemActivated, TESObjectREFR *apActionRef, TESBoundObject *apObjecttoGet, int aicount);
-    virtual bool GetActivateText(TESObjectREFR *apItemActivated, BSStringT<char, -1, DynamicMemoryManagementPol> &arstrResultString);
+    virtual bool GetActivateText(TESObjectREFR *apItemActivated, BSString &arstrResultString);
     virtual void HandleOpenStart(TESObjectREFR *, TESObjectREFR *, bool);
     virtual void HandleCloseStart(TESObjectREFR *, TESObjectREFR *, bool);
     virtual void HandleOpenFinish(TESObjectREFR *apItemActivated, TESObjectREFR *apActionRef);

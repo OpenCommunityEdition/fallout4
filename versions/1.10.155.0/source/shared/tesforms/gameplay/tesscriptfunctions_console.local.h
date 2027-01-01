@@ -1,4 +1,5 @@
 #pragma once
+#include "bsmain/bspointerhandle.h"
 #include "bscore/bscoretypes.h"
 #include "bscore/bstscrapfunction.h"
 #include "bssystem/bsfixedstring.h"
@@ -26,8 +27,6 @@ template <class T, class U> class BSPointerHandle;
 template <class T, template <class> class U> class BSTSmartPointer;
 template <class T> class BSScrapArray;
 template <class T> class NiPointer;
-template <class T> struct BSTSmartPointerIntrusiveRefCount;
-template <int T, int U> class BSUntypedPointerHandle;
 template <int T> class BSStaticStringT;
 namespace BSScript { class IVirtualMachine; class Object; class ObjectTypeInfo; class PropertyGroupInfo; }
 
@@ -35,13 +34,15 @@ namespace {
 
 class PrintPapyrusObjectsToConsole {
 public:
-    PrintPapyrusObjectsToConsole(const BSTSmartPointer<BSScript::IVirtualMachine, BSTSmartPointerIntrusiveRefCount> &);
+    PrintPapyrusObjectsToConsole(const BSTSmartPointer<BSScript::IVirtualMachine> &);
     bool QPrintedObjects() const;
     BSContainer::ForEachResult operator()(BSScript::Object *);
 private:
-    bool PrintPapyrusPropertyGroupToConsole(const BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount> &, const BSTSmartPointer<BSScript::ObjectTypeInfo, BSTSmartPointerIntrusiveRefCount> &, const BSTSmartPointer<BSScript::PropertyGroupInfo, BSTSmartPointerIntrusiveRefCount> &, BSScrapArray<BSFixedString> &) const;
-    bool PrintPapyrusVariableToConsole(const BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount> &, const BSTSmartPointer<BSScript::ObjectTypeInfo, BSTSmartPointerIntrusiveRefCount> &, unsigned int, const BSFixedString &) const;
-    BSTSmartPointer<BSScript::IVirtualMachine, BSTSmartPointerIntrusiveRefCount> pvm;
+    bool PrintPapyrusPropertyGroupToConsole(const BSTSmartPointer<BSScript::Object> &, const BSTSmartPointer<BSScript::ObjectTypeInfo> &,
+                                            const BSTSmartPointer<BSScript::PropertyGroupInfo> &, BSScrapArray<BSFixedString> &) const;
+    bool PrintPapyrusVariableToConsole(const BSTSmartPointer<BSScript::Object> &, const BSTSmartPointer<BSScript::ObjectTypeInfo> &,
+                                       unsigned int, const BSFixedString &) const;
+    BSTSmartPointer<BSScript::IVirtualMachine> pvm;
     bool bPrintedObj;
 };
 
@@ -56,18 +57,18 @@ public:
 private:
     PrintPapyrusObjectsOnAliasToConsole &operator=(const PrintPapyrusObjectsOnAliasToConsole &);
     BSTThreadScrapFunction<void __cdecl(void)> CallerHeader;
-    BSTSmartPointer<BSScript::IVirtualMachine, BSTSmartPointerIntrusiveRefCount> spVM;
+    BSTSmartPointer<BSScript::IVirtualMachine> spVM;
     const char *PapyrusVarAndScriptName;
 };
 
 class PrintPapyrusObjectsOnMagicEffectToConsole {
     PrintPapyrusObjectsOnMagicEffectToConsole(const PrintPapyrusObjectsOnMagicEffectToConsole &);
 public:
-    PrintPapyrusObjectsOnMagicEffectToConsole(const BSTSmartPointer<BSScript::IVirtualMachine, BSTSmartPointerIntrusiveRefCount> &, const char *);
-    BSContainer::ForEachResult operator()(const BSTSmartPointer<ActiveEffect, BSTSmartPointerIntrusiveRefCount> &);
+    PrintPapyrusObjectsOnMagicEffectToConsole(const BSTSmartPointer<BSScript::IVirtualMachine> &, const char *);
+    BSContainer::ForEachResult operator()(const BSTSmartPointer<ActiveEffect> &);
 private:
     PrintPapyrusObjectsOnMagicEffectToConsole &operator=(const PrintPapyrusObjectsOnMagicEffectToConsole &);
-    BSTSmartPointer<BSScript::IVirtualMachine, BSTSmartPointerIntrusiveRefCount> pvm;
+    BSTSmartPointer<BSScript::IVirtualMachine> pvm;
     const char *sPapyrusVarAndScriptName;
 };
 
@@ -89,10 +90,10 @@ private:
 
 class SetPapyrusVarFunctor {
 public:
-    SetPapyrusVarFunctor(const BSTSmartPointer<BSScript::IVirtualMachine, BSTSmartPointerIntrusiveRefCount> &, char *, const char *);
+    SetPapyrusVarFunctor(const BSTSmartPointer<BSScript::IVirtualMachine> &, char *, const char *);
     BSContainer::ForEachResult operator()(BSScript::Object *) const;
 private:
-    BSTSmartPointer<BSScript::IVirtualMachine, BSTSmartPointerIntrusiveRefCount> pvm;
+    BSTSmartPointer<BSScript::IVirtualMachine> pvm;
     BSFixedString strVar;
     const char *pValue;
 };
@@ -104,7 +105,7 @@ struct ClearDetectionStateFunctor {
 };
 
 struct ClearDetectionStatesFunctor {
-    bool operator()(BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ahActor);
+    bool operator()(BSPointerHandle<Actor> ahActor);
 };
 
 namespace {
@@ -141,7 +142,7 @@ struct AddSpellFunctor {
 };
 
 struct OverlayDisplayFunctor {
-    BSContainer::ForEachResult operator()(const BSTSmartPointer<BSGUIOverlay, BSTSmartPointerIntrusiveRefCount> &);
+    BSContainer::ForEachResult operator()(const BSTSmartPointer<BSGUIOverlay> &);
 };
 
 }

@@ -1,4 +1,5 @@
 #pragma once
+#include "bscore/bsstring.h"
 #include "shared/formcomponents/bgsdestructibleobjectform.h"
 #include "shared/formcomponents/bgsfeatureditemmessage.h"
 #include "shared/formcomponents/bgskeywordform.h"
@@ -23,8 +24,6 @@ class TESObjectBOOK;
 class TESObjectREFR;
 class TESObjectSTAT;
 struct OBJ_BOOK;
-template <class T, int U, template <class, int> class V> class BSStringT;
-template <class T, int U> class DynamicMemoryManagementPol;
 namespace BSStreamer { class ScrapStreamer; }
 
 namespace BooksRead {
@@ -89,7 +88,9 @@ struct OBJ_BOOK {
     unsigned int uiTextOffsetY;
 };
 
-class TESObjectBOOK : public TESBoundObject, public TESFullName, public BGSModelMaterialSwap, public TESIcon, public TESValueForm, public TESWeightForm, public TESDescription, public BGSDestructibleObjectForm, public BGSMessageIcon, public BGSPickupPutdownSounds, public BGSKeywordForm, public BGSFeaturedItemMessage {
+class TESObjectBOOK : public TESBoundObject, public TESFullName, public BGSModelMaterialSwap, public TESIcon, public TESValueForm,
+        public TESWeightForm, public TESDescription, public BGSDestructibleObjectForm, public BGSMessageIcon,
+        public BGSPickupPutdownSounds, public BGSKeywordForm, public BGSFeaturedItemMessage {
 public:
     TESObjectBOOK();
     virtual ~TESObjectBOOK();
@@ -125,12 +126,12 @@ public:
     unsigned int GetTextOffsetX() { return Data.uiTextOffsetX; }
     unsigned int GetTextOffsetY() { return Data.uiTextOffsetY; }
     virtual bool Activate(TESObjectREFR *, TESObjectREFR *, TESBoundObject *, int);
-    virtual bool GetActivateText(TESObjectREFR *apItemActivated, BSStringT<char, -1, DynamicMemoryManagementPol> &arstrResultString);
+    virtual bool GetActivateText(TESObjectREFR *apItemActivated, BSString &arstrResultString);
     bool Read(TESObjectREFR *apActionRef);
     virtual void SaveGame(BGSSaveFormBuffer *apSaveGameBuffer);
     virtual void LoadGame(BGSLoadFormBuffer *apLoadGameBuffer);
-    void GetItemCardDescription(BSStringT<char, -1, DynamicMemoryManagementPol> &) const;
-    void GetText(BSStringT<char, -1, DynamicMemoryManagementPol> &arOutString) const { GetDescription(arOutString, 0); }
+    void GetItemCardDescription(BSString &) const;
+    void GetText(BSString &arOutString) const { GetDescription(arOutString, 0); }
 protected:
     OBJ_BOOK *GetData();
 public:

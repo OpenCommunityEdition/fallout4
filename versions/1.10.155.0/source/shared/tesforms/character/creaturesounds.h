@@ -4,7 +4,6 @@
 class BGSKeyword;
 class BGSSoundDescriptorForm;
 class BSFixedString;
-class BSTArrayHeapAllocator;
 class CreatureSounds;
 class TESFile;
 class TESNPC;
@@ -30,6 +29,6 @@ public:
     void SetStopLoopWhenUnconscious(bool);
     static const BSFixedString &QAwakeTag();
 private:
-    BSTArray<CREATURE_SOUND, BSTArrayHeapAllocator> ConsciousLoopsA;
+    BSTArray<CREATURE_SOUND> ConsciousLoopsA;
     bool StopLoopWhenUnconscious;
 };

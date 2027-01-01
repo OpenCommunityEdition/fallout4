@@ -49,7 +49,8 @@ public:
     public:
         typedef void (*PropSetFunc)(T &, const BGSMod::Property::Mod &, const TESBoundObject *, unsigned char);
         typedef bool (*PropGetFunc)(const T &, BGSMod::Filter::Value &);
-        Entry(const char *apName, SettingT<GameSettingCollection> *apDisplayName, SettingT<GameSettingCollection> *apDisplayScale, PropSetFunc apSetFunc, PropGetFunc apGetFunc, bool abHigherIsBad)
+        Entry(const char *apName, SettingT<GameSettingCollection> *apDisplayName, SettingT<GameSettingCollection> *apDisplayScale,
+              PropSetFunc apSetFunc, PropGetFunc apGetFunc, bool abHigherIsBad)
             : pSetFunc(apSetFunc), pGetFunc(apGetFunc), pName(apName), pDisplayName(apDisplayName), pDisplayScale(apDisplayScale),
               bHigherIsBad(abHigherIsBad) {}
         const char *QName() const { return pName; }

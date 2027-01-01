@@ -3,14 +3,13 @@
 #include "shared/misc/bgslocalizedstring.h"
 
 class BGSQuestObjective;
-class BSTArrayHeapAllocator;
 class QuestTargetArray;
 class TESFile;
 class TESQuest;
 class TESQuestTarget;
 template <class T> class BSScrapArray;
 
-class QuestTargetArray : public BSTArray<TESQuestTarget *, BSTArrayHeapAllocator> {
+class QuestTargetArray : public BSTArray<TESQuestTarget *> {
 public:
     QuestTargetArray(const BSScrapArray<TESQuestTarget *> &arSource);
     bool CheckRepath();

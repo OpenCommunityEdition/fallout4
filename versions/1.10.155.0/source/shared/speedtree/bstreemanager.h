@@ -61,6 +61,14 @@ public:
     BSTreeNode * QTree(unsigned int aiTreeIdx) const { return kSkinnedTreeList.GetAt(aiTreeIdx); }
     float QLastUpdateTime() const { return fLastUpdateTime; }
     float QLodDist() const;
+#ifdef BETAVERSION
+    unsigned int QActiveTreeCount() const { return uiRenderedTreeCount; }
+    unsigned int QActiveLODTreeCount() const { return uiRenderedLODTreeCount; }
+    unsigned int QActiveShadowTreeCount() const { return uiRenderedShadowTreeCount; }
+    unsigned int QActiveShadowLODTreeCount() const { return uiRenderedShadowLODTreeCount; }
+    unsigned int QNumTreesUpdated() const { return uiNumTreesUpdated; }
+    unsigned int QNumSkinnedTreesUpdated() const { return uiNumSkinnedTreesUpdated; }
+#endif
 protected:
     static SettingT<INISettingCollection> bEnableTrees;
     static SettingT<INISettingCollection> bEnableTreeAnimations;

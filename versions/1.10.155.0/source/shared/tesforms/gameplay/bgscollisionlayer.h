@@ -5,7 +5,6 @@
 #include "shared/formcomponents/tesform.h"
 
 class BGSCollisionLayer;
-class BSTArrayHeapAllocator;
 class TESFile;
 
 class BGSCollisionLayer : public TESForm, public TESDescription {
@@ -34,5 +33,5 @@ private:
     unsigned int uiDebugColor;
     unsigned int uiFlags;
     BSFixedString Name;
-    BSTArray<BGSCollisionLayer *, BSTArrayHeapAllocator> CollidesWithA;
+    BSTArray<BGSCollisionLayer *> CollidesWithA;
 };

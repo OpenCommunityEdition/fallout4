@@ -27,7 +27,6 @@ class BGSSceneActionPlayerDialogue;
 class BGSSceneActionStartScene;
 class BGSScenePhase;
 class BGSSoundDescriptorForm;
-class BSTArrayHeapAllocator;
 class TBO_InstanceData;
 class TESFile;
 class TESObjectREFR;
@@ -40,9 +39,7 @@ struct FORM_GROUP;
 struct FindInfosForSceneFunctor;
 struct SCENE_QUESTSTAGEDATA;
 template <class T, class U, template <class, class> class V> class BSTHashMap;
-template <class T, class U> struct BSTDefaultScatterTable;
 template <class T> class BSScrapArray;
-template <int T, int U> class BSUntypedPointerHandle;
 
 struct FindInfosForSceneFunctor {
     FindInfosForSceneFunctor(const FindInfosForSceneFunctor &);
@@ -217,7 +214,8 @@ public:
     class FindCenterPointFunctor {
     public:
         FindCenterPointFunctor(BGSScene *apParentScene)
-            : pParentScene(apParentScene), MinLocation(FLT_MAX, FLT_MAX, FLT_MAX), MaxLocation(FLT_MIN, FLT_MIN, FLT_MIN), usCount(0), bIgnoreParentScene(false) {}
+            : pParentScene(apParentScene), MinLocation(FLT_MAX, FLT_MAX, FLT_MAX), MaxLocation(FLT_MIN, FLT_MIN, FLT_MIN), usCount(0),
+              bIgnoreParentScene(false) {}
         BSContainer::ForEachResult operator()(unsigned int auiAliasID);
         BGSScene *pParentScene;
         NiPoint3 MinLocation;
@@ -281,18 +279,18 @@ public:
     bool GetUsesAlias(unsigned int aiID) const;
     BGSSceneAction *GetActionFromID(unsigned int aiUniqueID) const;
     bool ComputeSceneActorFlagValue(const TESObjectREFR *apRef, SCENE_ACTOR_FLAG aeFlag) const;
-    const BSTArray<BGSScenePhase *, BSTArrayHeapAllocator> &QPhases() const { return PhasesA; }
+    const BSTArray<BGSScenePhase *> &QPhases() const { return PhasesA; }
     BGSScenePhase *QPhase(unsigned int auiIndex) const { return auiIndex < PhasesA.QSize() ? PhasesA[auiIndex] : 0; }
-    const BSTArray<BGSSceneAction *, BSTArrayHeapAllocator> &QActions() const { return ActionsA; }
+    const BSTArray<BGSSceneAction *> &QActions() const { return ActionsA; }
     TESQuest *QParentQuest() const { return pParentQuest; }
     void SetParentQuest(TESQuest *apQuest) { pParentQuest = apQuest; }
     BGSScene *QTemplateScene() const { return pTemplateScene; }
     void SetTemplateScene(BGSScene *);
     void CopyInheritedPhasesAndActions();
-    const BSTArray<unsigned int, BSTArrayHeapAllocator> &GetActors() const;
+    const BSTArray<unsigned int> &GetActors() const;
     unsigned int GetActorCount() const;
-    const BSTArray<unsigned int, BSTArrayHeapAllocator> &GetActorFlags() const;
-    const BSTArray<unsigned int, BSTArrayHeapAllocator> &GetActorProgressionFlags() const;
+    const BSTArray<unsigned int> &GetActorFlags() const;
+    const BSTArray<unsigned int> &GetActorProgressionFlags() const;
     bool QFlagIsSet(BGSScene::Flag aeFlag) const { return uiFlags & (1 << aeFlag); }
     void SetFlag(BGSScene::Flag aeFlag, bool abValue) {
         if (abValue)
@@ -300,44 +298,48 @@ public:
         else
             uiFlags &= ~(1 << aeFlag);
     }
-    bool QStartsEnabled() const { return (uiFlags & 0x1) ? true : false; }
-    bool QStopsQuest() const { return (uiFlags & 0x2) ? true : false; }
+    bool QStartsEnabled() const { return (uiFlags & (1 << BeginOnQuestStart)) ? true : false; }
+    bool QStopsQuest() const { return (uiFlags & (1 << StopQuestOnEnd)) ? true : false; }
     bool QShowAllTextInEditor() const;
-    bool QSceneRepeats() const { return (uiFlags & 0x8) ? true : false; }
-    bool QSceneInterruptible() const { return (uiFlags & 0x10) ? true : false; }
-    bool QPlayerDialogueScene() const { return pTemplateScene ? pTemplateScene->QPlayerDialogueScene() : ((uiFlags & 0x20) ? true : false); }
-    bool QNoPlayerDialogueExit() const { return pTemplateScene ? ((pTemplateScene->uiFlags & 0x40) ? true : false) : ((uiFlags & 0x40) ? true : false); }
-    bool QRadioStationActive() const { return (uiFlags & 0x80) ? true : false; }
-    bool QBroadCastScene() const { return (uiFlags & 0x100) ? true : false; }
+    bool QSceneRepeats() const { return (uiFlags & (1 << Repeats)) ? true : false; }
+    bool QSceneInterruptible() const { return (uiFlags & (1 << Interruptible)) ? true : false; }
+    bool QPlayerDialogueScene() const {
+        return pTemplateScene ? pTemplateScene->QPlayerDialogueScene() : ((uiFlags & (1 << PlayerDialogue)) ? true : false);
+    }
+    bool QNoPlayerDialogueExit() const {
+        return pTemplateScene ? ((pTemplateScene->uiFlags & (1 << NoPlayerExitDialogue)) ? true : false) : ((uiFlags & (1 << NoPlayerExitDialogue)) ? true : false);
+    }
+    bool QRadioStationActive() const { return (uiFlags & (1 << PlayerRadioStation)) ? true : false; }
+    bool QBroadCastScene() const { return (uiFlags & (1 << BroadCastScene)) ? true : false; }
     bool QPauseActorsCurrentSceneinDialogue() const;
     bool QAllowDialogueCamera() const {
-        return QPlayerDialogueScene() ? !((uiFlags & 0x800) ? true : false) : ((uiFlags & 0x800) ? true : false);
+        return QPlayerDialogueScene() ? !((uiFlags & (1 << AllowDialogueCamera)) ? true : false) : ((uiFlags & (1 << AllowDialogueCamera)) ? true : false);
     }
-    bool QNoFollowerIdleChatter() const { return (uiFlags & 0x1000) ? true : false; }
-    bool QLookAhead() const { return (uiFlags & 0x400) ? true : false; }
+    bool QNoFollowerIdleChatter() const { return (uiFlags & (1 << NoFollowerIdleChatter)) ? true : false; }
+    bool QLookAhead() const { return (uiFlags & (1 << LookAhead)) ? true : false; }
     void SetLookAhead(bool abFlag) {
         if (abFlag)
-            uiFlags |= 0x400;
+            uiFlags |= (1 << LookAhead);
         else
-            uiFlags &= ~0x400;
+            uiFlags &= ~(1 << LookAhead);
     }
     void SetSceneInterruptible(bool abFlag) {
         if (abFlag)
-            uiFlags |= 0x10;
+            uiFlags |= (1 << Interruptible);
         else
-            uiFlags &= ~0x10;
+            uiFlags &= ~(1 << Interruptible);
     }
     void SetRadioStationActive(bool abFlag) {
         if (abFlag)
-            uiFlags |= 0x80;
+            uiFlags |= (1 << PlayerRadioStation);
         else
-            uiFlags &= ~0x80;
+            uiFlags &= ~(1 << PlayerRadioStation);
     }
     void SetBroadCastScene(bool abFlag) {
         if (abFlag)
-            uiFlags |= 0x100;
+            uiFlags |= (1 << BroadCastScene);
         else
-            uiFlags &= ~0x100;
+            uiFlags &= ~(1 << BroadCastScene);
     }
     void SetPauseActorsCurrentSceneinDialogue(bool);
     void SetAllowDialogueCamera(bool);
@@ -427,9 +429,9 @@ public:
     bool QSceneJumpActive() const;
     static void ScriptCallback(unsigned int auiSceneId);
     unsigned int QCurrentPhase() const { return iCurrentActivePhase; }
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > GetLastSpeaker();
+    BSPointerHandle<TESObjectREFR> GetLastSpeaker();
     void SetLastSpeakerID(unsigned int aiValue);
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > GetLastTarget();
+    BSPointerHandle<TESObjectREFR> GetLastTarget();
     void SetLastTarget(TESObjectREFR *apRef) {
         if (QAllowDialogueCamera() || QPlayerDialogueScene())
             hTargetRef = apRef->GetHandle();
@@ -473,17 +475,17 @@ protected:
 public:
     static const unsigned int uiTypeID = SCEN_ID;
 protected:
-    static BSTHashMap<BGSScene *, float, BSTDefaultScatterTable> DialogueCameraDistanceOverrideMap;
-    static BSTHashMap<BGSScene *, float, BSTDefaultScatterTable> PlayerDialogueDistanceOverrideMap;
-    static BSTHashMap<BGSScene *, float, BSTDefaultScatterTable> PlayerDialogueFOVOverrideMap;
-    static BSTHashMap<const BGSScene *, BGSKeywordForm *, BSTDefaultScatterTable> AllKeywordDataMap;
-    static BSTHashMap<const BGSScene *, SCENE_QUESTSTAGEDATA, BSTDefaultScatterTable> AllQuestStageDataMap;
+    static BSTHashMap<BGSScene *, float> DialogueCameraDistanceOverrideMap;
+    static BSTHashMap<BGSScene *, float> PlayerDialogueDistanceOverrideMap;
+    static BSTHashMap<BGSScene *, float> PlayerDialogueFOVOverrideMap;
+    static BSTHashMap<const BGSScene *, BGSKeywordForm *> AllKeywordDataMap;
+    static BSTHashMap<const BGSScene *, SCENE_QUESTSTAGEDATA> AllQuestStageDataMap;
     NiTFlags<unsigned int, BGSScene> m_uFlags;
-    BSTArray<BGSScenePhase *, BSTArrayHeapAllocator> PhasesA;
-    BSTArray<unsigned int, BSTArrayHeapAllocator> ActorsA;
-    BSTArray<unsigned int, BSTArrayHeapAllocator> ActorFlagsA;
-    BSTArray<unsigned int, BSTArrayHeapAllocator> ActorProgressionFlagsA;
-    BSTArray<BGSSceneAction *, BSTArrayHeapAllocator> ActionsA;
+    BSTArray<BGSScenePhase *> PhasesA;
+    BSTArray<unsigned int> ActorsA;
+    BSTArray<unsigned int> ActorFlagsA;
+    BSTArray<unsigned int> ActorProgressionFlagsA;
+    BSTArray<BGSSceneAction *> ActionsA;
     TESQuest *pParentQuest;
     BGSScene *pTemplateScene;
     unsigned int uiFlags;
@@ -493,6 +495,6 @@ protected:
     unsigned int iStartPhase;
     float fRandomSceneTimer;
     float fMaxREFDistanceCenter;
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hTargetRef;
+    BSPointerHandle<TESObjectREFR> hTargetRef;
     bool bShouldNotRotateToTrack;
 };

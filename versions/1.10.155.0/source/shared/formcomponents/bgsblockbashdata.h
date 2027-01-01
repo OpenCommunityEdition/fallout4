@@ -22,8 +22,10 @@ public:
     void SetImpactDataSet(BGSImpactDataSet *apSet) { pBlockBashImpactDataSet = apSet; }
     void SetBlockMaterial(BGSMaterialType *apMat) { pAltBlockMaterialType = apMat; }
     static const BGSBlockBashData *GetBlockBashDataForForm(TESForm *apForm, const TBO_InstanceData *apData);
-    static void ModBlockBashImpactData(TBO_InstanceData &arData, const BGSMod::Property::Mod &arMod, const TESBoundObject *apObj, unsigned char acRank);
-    static void ModBlockBashMaterial(TBO_InstanceData &arData, const BGSMod::Property::Mod &arMod, const TESBoundObject *apObj, unsigned char acRank);
+    static void ModBlockBashImpactData(TBO_InstanceData &arData, const BGSMod::Property::Mod &arMod, const TESBoundObject *apObj,
+                                       unsigned char acRank);
+    static void ModBlockBashMaterial(TBO_InstanceData &arData, const BGSMod::Property::Mod &arMod, const TESBoundObject *apObj,
+                                     unsigned char acRank);
     static const unsigned int uiComponentType = 'DBBC';
 protected:
     BGSImpactDataSet *pBlockBashImpactDataSet;

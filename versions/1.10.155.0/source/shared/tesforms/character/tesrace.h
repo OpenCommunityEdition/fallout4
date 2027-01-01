@@ -49,7 +49,6 @@ class BGSMaterialType;
 class BGSSoundDescriptorForm;
 class BGSTextureSet;
 class BGSVoiceType;
-class BSTArrayHeapAllocator;
 class GameSettingCollection;
 class IKeywordFormBase;
 class NiAVObject;
@@ -64,7 +63,6 @@ class TESRace;
 struct EquipSlotData;
 struct IDLE_CHATTER_VALUE;
 struct RACE_DATA;
-template <class T, class U> struct BSTDefaultScatterTable;
 template <class T> class BSAutoQueuedResourceCollection;
 template <class T> class BSScrapArray;
 template <class T> class SettingT;
@@ -138,7 +136,8 @@ struct EquipSlotData {
     BSFixedString EquipSlotNode;
 };
 
-class TESRace : public TESForm, public TESFullName, public TESDescription, public TESSpellList, public BGSSkinForm, public BGSBipedObjectForm, public BGSKeywordForm, public BGSAttackDataForm, public BGSPropertySheet, public BGSPreloadable {
+class TESRace : public TESForm, public TESFullName, public TESDescription, public TESSpellList, public BGSSkinForm,
+        public BGSBipedObjectForm, public BGSKeywordForm, public BGSAttackDataForm, public BGSPropertySheet, public BGSPreloadable {
 public:
     struct MOVEMENT_SPEED_OVERRIDE {
         MOVEMENT_SPEED_OVERRIDE() : pMoveType(0), OverrideData() { memset(&OverrideData, 0, sizeof(OverrideData)); }
@@ -149,28 +148,30 @@ public:
     };
     struct FaceRelatedData {
         FaceRelatedData()
-            : pTintingTemplate(0), pFaceDetailsTextureSetsA(0), pDefaultFaceDetailsTextureSet(0), pPresetNPCsA(0), pAvailableHairColorsA(0), pDefaultHairColor(0), pHeadPartsA(0), pMorphGroupsA(0), pFacialBoneRegionsA(0), pNeckFatFacialBoneRegion(0), kNeckFatAdjustmentScales(NiPoint3::ZERO) {}
+            : pTintingTemplate(0), pFaceDetailsTextureSetsA(0), pDefaultFaceDetailsTextureSet(0), pPresetNPCsA(0),
+              pAvailableHairColorsA(0), pDefaultHairColor(0), pHeadPartsA(0), pMorphGroupsA(0), pFacialBoneRegionsA(0),
+              pNeckFatFacialBoneRegion(0), kNeckFatAdjustmentScales(NiPoint3::ZERO) {}
         ~FaceRelatedData();
         void InitItem(TESForm *apOwnerForm, SEX aeSex);
         void ValidateData(TESForm *apOwnerForm, SEX aeSex);
         bool GetHasData();
         BGSCharacterTint::Template::Groups *pTintingTemplate;
-        BSTArray<BGSTextureSet *, BSTArrayHeapAllocator> *pFaceDetailsTextureSetsA;
+        BSTArray<BGSTextureSet *> *pFaceDetailsTextureSetsA;
         BGSTextureSet *pDefaultFaceDetailsTextureSet;
-        BSTArray<TESNPC *, BSTArrayHeapAllocator> *pPresetNPCsA;
-        BSTArray<BGSColorForm *, BSTArrayHeapAllocator> *pAvailableHairColorsA;
+        BSTArray<TESNPC *> *pPresetNPCsA;
+        BSTArray<BGSColorForm *> *pAvailableHairColorsA;
         BGSColorForm *pDefaultHairColor;
-        BSTArray<BGSHeadPart *, BSTArrayHeapAllocator> *pHeadPartsA;
-        BSTArray<BGSCharacterMorph::Group *, BSTArrayHeapAllocator> *pMorphGroupsA;
-        BSTArray<BGSCharacterMorph::FacialBoneRegion *, BSTArrayHeapAllocator> *pFacialBoneRegionsA;
+        BSTArray<BGSHeadPart *> *pHeadPartsA;
+        BSTArray<BGSCharacterMorph::Group *> *pMorphGroupsA;
+        BSTArray<BGSCharacterMorph::FacialBoneRegion *> *pFacialBoneRegionsA;
         BGSCharacterMorph::FacialBoneRegion *pNeckFatFacialBoneRegion;
         NiPoint3 kNeckFatAdjustmentScales;
         BSFixedString WrinkleMapPath;
     };
     struct BodyMorphData {
         ~BodyMorphData();
-        BSTHashMap<BSFixedString, BGSCharacterMorph::BoneBaseScales *, BSTDefaultScatterTable> BoneBaseScales;
-        BSTHashMap<BSFixedString, BGSCharacterMorph::BONE_MODIFIER_MIN_MAX *, BSTDefaultScatterTable> BoneModifiers;
+        BSTHashMap<BSFixedString, BGSCharacterMorph::BoneBaseScales *> BoneBaseScales;
+        BSTHashMap<BSFixedString, BGSCharacterMorph::BONE_MODIFIER_MIN_MAX *> BoneModifiers;
     };
     typedef BSScrapArray<BGSHeadPart *> ScrapHeadPartArray;
     TESRace();
@@ -189,8 +190,8 @@ public:
     virtual void ClearData();
     virtual bool Load(TESFile *apFile);
     virtual void InitItemImpl();
-    BSTHashMap<BSFixedString, BGSCharacterMorph::BoneBaseScales *, BSTDefaultScatterTable> *GetBoneBaseScales(SEX aeSex) const;
-    const BSTHashMap<BSFixedString, BGSCharacterMorph::BoneBaseScales *, BSTDefaultScatterTable> *GetBoneBaseScalesC(SEX) const;
+    BSTHashMap<BSFixedString, BGSCharacterMorph::BoneBaseScales *> *GetBoneBaseScales(SEX aeSex) const;
+    const BSTHashMap<BSFixedString, BGSCharacterMorph::BoneBaseScales *> *GetBoneBaseScalesC(SEX) const;
     const NiPoint3 &GetWeight(SEX aeSex) const;
     RACE_DATA *GetData();
     float GetHeight(SEX aeSex) const {
@@ -305,13 +306,13 @@ public:
     void SetDefaultHeadPart(SEX aeSex, unsigned int auiIndex, BGSHeadPart *apHeadPart);
     void RemoveDefaultHeadPart(SEX aeSex, BGSHeadPart *apPart);
     bool GetHasDefaultHeadPart(SEX aeSex, BGSHeadPart *apPart);
-    BSTArray<BGSColorForm *, BSTArrayHeapAllocator> *QAvailableHairColors(SEX aeSex) const {
+    BSTArray<BGSColorForm *> *QAvailableHairColors(SEX aeSex) const {
         if (pFaceRelatedData[aeSex])
             return pFaceRelatedData[aeSex]->pAvailableHairColorsA;
         return 0;
     }
     void AddAvailableHairColor(SEX aeSex, BGSColorForm *apColor);
-    BSTArray<TESNPC *, BSTArrayHeapAllocator> *QAvailableHeadPresets(SEX aeSex) const {
+    BSTArray<TESNPC *> *QAvailableHeadPresets(SEX aeSex) const {
         if (pFaceRelatedData[aeSex])
             return pFaceRelatedData[aeSex]->pPresetNPCsA;
         return 0;
@@ -378,7 +379,7 @@ public:
     void SetCorpseOpenSound(BGSSoundDescriptorForm *apOpenSound) { pCorpseOpenSound = apOpenSound; }
     BGSSoundDescriptorForm *QCorpseCloseSound() { return pCorpseCloseSound; }
     void SetCorpseCloseSound(BGSSoundDescriptorForm *apCloseSound) { pCorpseCloseSound = apCloseSound; }
-    const BSTArray<EquipSlotData, BSTArrayHeapAllocator> &QEquipSlotArray() const { return EquipSlotArray; }
+    const BSTArray<EquipSlotData> &QEquipSlotArray() const { return EquipSlotArray; }
     bool QCanUseEquipSlot(BGSEquipSlot *) const;
     void AddEquipSlot(BGSEquipSlot *apEquipSlot);
     void RemoveEquipSlot(BGSEquipSlot *apEquipSlot);
@@ -388,7 +389,8 @@ public:
     BGSEquipIndex GetEquipIndex(const BGSEquipSlot *apEquipSlot) const { return Find(EquipSlotArray, apEquipSlot); }
     unsigned int GetEquipIndexCount() const { return EquipSlotArray.QSize(); }
     const BSFixedString &GetEquipSlotNode(BGSEquipIndex aEquipIndex) const {
-        return aEquipIndex.QIndex() < EquipSlotArray.QSize() ? EquipSlotArray[aEquipIndex.QIndex()].EquipSlotNode : BSFixedString::QEmptyString();
+        return aEquipIndex.QIndex() < EquipSlotArray.QSize() ? EquipSlotArray[aEquipIndex.QIndex()].EquipSlotNode
+               : BSFixedString::QEmptyString();
     }
     void SetUnarmedWeapon(TESObjectWEAP *apWeapon);
     TESObjectWEAP *QUnarmedWeapon() const { return pUnarmedWeapon; }
@@ -403,7 +405,7 @@ public:
         return uicount == 0 && ((Data.iFlags & 0x2) ? true : false) ? uicount + 43 : uicount;
     }
     const BSFixedString &GetPhonemeString(unsigned int) const;
-    const BSTArray<BSFixedString, BSTArrayHeapAllocator> &GetPhonemeNames() const { return pPhonemeTargetsA; }
+    const BSTArray<BSFixedString> &GetPhonemeNames() const { return pPhonemeTargetsA; }
     bool QNoKnockedDowns() const { return (Data.iFlags & 0x400000) != 0; }
     bool QCantOpenDoors() const { return (Data.iFlags & 0x100000) != 0; }
     bool QAllowPCDialogue() const { return (Data.iFlags & 0x200000) != 0; }
@@ -429,10 +431,12 @@ public:
     SEX GetFacialBoneRegionSex(unsigned int auiID) const;
     BGSCharacterMorph::FacialBoneRegion *GetFacialBoneRegionByIndex(SEX aeSex, unsigned int auiIndex) const;
     unsigned int QFacialBoneRegionCount(SEX aeSex) const {
-        return pFaceRelatedData[aeSex] && pFaceRelatedData[aeSex]->pFacialBoneRegionsA ? pFaceRelatedData[aeSex]->pFacialBoneRegionsA->QSize() : 0;
+        return pFaceRelatedData[aeSex] &&
+               pFaceRelatedData[aeSex]->pFacialBoneRegionsA ? pFaceRelatedData[aeSex]->pFacialBoneRegionsA->QSize() : 0;
     }
     bool RemoveFacialBoneRegion(unsigned int auiID);
-    bool CalcFacialBoneTransform(BGSCharacterMorph::Transform &arResult, const BSFixedString &arcBone, unsigned int auiRegionID, const BGSCharacterMorph::Transform &arWeights, float aIntensity) const;
+    bool CalcFacialBoneTransform(BGSCharacterMorph::Transform &arResult, const BSFixedString &arcBone, unsigned int auiRegionID,
+                                 const BGSCharacterMorph::Transform &arWeights, float aIntensity) const;
     unsigned int GetMorphGroupCount(SEX) const;
     const BGSCharacterMorph::Group *GetOwnerMorphGroupForPreset(SEX aeSex, unsigned int aPresetID) const;
     const BGSCharacterMorph::Group *GetOwnerMorphGroupForPreset(unsigned int auiPresetID) const;
@@ -441,7 +445,8 @@ public:
     bool ImportBodyMorphBoneModifiers(SEX aeSex, bool aClearIfNotFound);
     void GetBodyMorphBoneModifierFilename(SEX aeSex, char *apBuffer, unsigned __int64 auiBufferSize) const;
     bool ImportBodyMorphBoneBaseScales(SEX aeSex, bool aClearIfNotFound);
-    void GetBodyMorphBoneBaseScalesFilename(SEX aeSex, BGSCharacterMorph::WeightComponent aeComponent, char *apBuffer, unsigned __int64 auiBufferSize) const;
+    void GetBodyMorphBoneBaseScalesFilename(SEX aeSex, BGSCharacterMorph::WeightComponent aeComponent, char *apBuffer,
+                                            unsigned __int64 auiBufferSize) const;
     bool ReadFacialBoneRegions(SEX aeSex);
     void GetFacialBoneRegionsFilename(SEX aeSex, char *apBuffer, unsigned __int64 auiBufferSize) const;
     BGSCharacterMorph::BONE_MODIFIER_MIN_MAX *GetBodyMorphBoneModifiers(SEX aeSex, const BSFixedString &arBoneName) const;
@@ -489,13 +494,15 @@ public:
             AllIdleChatterMinMaxMap.SetAt(this, value);
         }
     }
-    const BSFixedString &GetBipedObjectNameFixedString(BIPED_OBJECT aiIndex) const;
-    const char *GetBipedObjectName(BIPED_OBJECT aiIndex) const;
+    const BSFixedString &GetBipedObjectNameFixedString(BIPED_OBJECT aiIndex) const {
+        return aiIndex < 32 && cBipedObjectNameA[aiIndex].QLength() ? cBipedObjectNameA[aiIndex] : strUnknownBipedObjectName;
+    }
+    const char *GetBipedObjectName(BIPED_OBJECT aiIndex) const { return GetBipedObjectNameFixedString(aiIndex).QString(); }
     unsigned int GetBipedObjectCount();
     static const BSFixedString &QUnnamedBipedObjectString() { return strUnknownBipedObjectName; }
     const ActorValueInfo *QBipedObjectCondition(BIPED_OBJECT aiIndex) const { return aiIndex >= 32 ? 0 : pBipedObjectConditionA[aiIndex]; }
     BGSTextureSet *GetFaceDetailsTextureSet(SEX aeSex, unsigned int auiIndex) const;
-    BSTArray<BGSTextureSet *, BSTArrayHeapAllocator> *QFaceDetailsTextureSets(SEX aeSex) const {
+    BSTArray<BGSTextureSet *> *QFaceDetailsTextureSets(SEX aeSex) const {
         if (pFaceRelatedData[aeSex])
             return pFaceRelatedData[aeSex]->pFaceDetailsTextureSetsA;
         return 0;
@@ -514,7 +521,8 @@ public:
     }
     virtual bool SetFormEditorID(const char *apEditorID);
 #endif
-    void GetAttackAnimationArray(SEX aeSex, const IKeywordFormBase *apActor, const BSScrapArray<const IKeywordFormBase *> &arEquipmentArray, BSScrapArray<InteractionUtils::InteractionCombatData> &arAttackAnimationArray) const;
+    void GetAttackAnimationArray(SEX aeSex, const IKeywordFormBase *apActor, const BSScrapArray<const IKeywordFormBase *> &arEquipmentArray,
+                                 BSScrapArray<InteractionUtils::InteractionCombatData> &arAttackAnimationArray) const;
     float CalculateMeleeAttackTime(const TESObjectWEAP *apWeapon) const;
     static void ValidateRaceAnimationData();
     void ValidateAnimationData() const;
@@ -527,7 +535,8 @@ private:
     bool GetMovementTypeSpeedOverrides(const BGSMovementType *apMoveType, Movement::MaxSpeeds &arOutSpeeds) const;
     void SetMovementTypeSpeedOverrides(BGSMovementType *apMoveType, const Movement::MaxSpeeds *apSpeeds);
     TESRace::FaceRelatedData *QFaceRelatedData(SEX);
-    virtual void QueueModelsImpl(BSAutoQueuedResourceCollection<AnimationSystemUtils::TESModelAndAnimationHandles> &, IO_TASK_PRIORITY, QueuedFile *, const TBO_InstanceData *);
+    virtual void QueueModelsImpl(BSAutoQueuedResourceCollection<AnimationSystemUtils::TESModelAndAnimationHandles> &, IO_TASK_PRIORITY,
+                                 QueuedFile *, const TBO_InstanceData *);
 public:
     template <class Functor>
     void ForEachHeadPart(const Functor &t, SEX aeSex) const {
@@ -575,7 +584,7 @@ public:
     static const unsigned int uiTypeID = RACE_ID;
 private:
     static BSFixedString strUnknownBipedObjectName;
-    static BSTHashMap<const TESRace *, IDLE_CHATTER_VALUE, BSTDefaultScatterTable> AllIdleChatterMinMaxMap;
+    static BSTHashMap<const TESRace *, IDLE_CHATTER_VALUE> AllIdleChatterMinMaxMap;
 protected:
     TESModel pSkeletonModel[2];
     TESModel pSkeletonChargenModel[2];
@@ -602,15 +611,15 @@ private:
     BGSSoundDescriptorForm *pCorpseCloseSound;
     BSFixedString cBipedObjectNameA[32];
     ActorValueInfo *pBipedObjectConditionA[32];
-    BSTArray<EquipSlotData, BSTArrayHeapAllocator> EquipSlotArray;
+    BSTArray<EquipSlotData> EquipSlotArray;
     unsigned int uiValidEquipTypes;
     TESObjectWEAP *pUnarmedWeapon;
     TESRace *pMorphRace;
     TESRace *pArmorParentRace;
     TESQuest *pDialogueQuest;
-    BSTArray<TESRace::MOVEMENT_SPEED_OVERRIDE, BSTArrayHeapAllocator> SpeedOverrideA;
-    BSTArray<BSFixedString, BSTArrayHeapAllocator> pPhonemeTargetsA;
-    BSTHashMap<unsigned int, BGSCharacterMorph::Slider *, BSTDefaultScatterTable> MorphSliders;
+    BSTArray<TESRace::MOVEMENT_SPEED_OVERRIDE> SpeedOverrideA;
+    BSTArray<BSFixedString> pPhonemeTargetsA;
+    BSTHashMap<unsigned int, BGSCharacterMorph::Slider *> MorphSliders;
     BGSMovementType *pBaseMoveTypesA[4];
     TESRace::FaceRelatedData *pFaceRelatedData[2];
     TESRace::BodyMorphData *pBodyMorphData[2];

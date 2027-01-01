@@ -1,4 +1,5 @@
 #pragma once
+#include "bssystem/bstsmartpointer.h"
 
 class ContainerItemExtra;
 class ExtraDataList;
@@ -9,7 +10,6 @@ class TESForm;
 class TESGlobal;
 class TESNPC;
 template <class T, template <class> class U> class BSTSmartPointer;
-template <class T> struct BSTSmartPointerIntrusiveRefCount;
 
 struct CONTAINER_ITEM_EXTRA {
     unsigned int iOwnerID;
@@ -39,7 +39,7 @@ public:
     void SetOwnerFactionRank(int aiRank);
     float QHealthPercent() const { return fHealthMult; }
     static bool CanFormHaveHealthData(TESForm *apForm);
-    void AddToExtraDataList(BSTSmartPointer<ExtraDataList, BSTSmartPointerIntrusiveRefCount> aspExtra, TESBoundObject *apBaseObject) const;
+    void AddToExtraDataList(BSTSmartPointer<ExtraDataList> aspExtra, TESBoundObject *apBaseObject) const;
     void AdjustHealthPercent(float afHealthPerc);
 protected:
     TESForm *pOwnerForm;

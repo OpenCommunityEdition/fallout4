@@ -8,7 +8,6 @@ class Actor;
 class BGSLoadFormBuffer;
 class BGSSaveFormBuffer;
 class BGSScene;
-class BSTArrayHeapAllocator;
 class TESFile;
 class TESPackage;
 
@@ -28,7 +27,7 @@ public:
     virtual void Copy(BGSSceneAction *apCopy);
     bool QHoldPackageNextScene() const { return (iFlags & 0x80) ? true : false; }
     void SetHoldPackageNextScene(bool);
-    const BSTArray<TESPackage *, BSTArrayHeapAllocator> &QPackageArray() const;
+    const BSTArray<TESPackage *> &QPackageArray() const;
     virtual void StartAction(BGSScene *apParentScene);
     virtual void EndAction(BGSScene *);
     virtual void UpdateAction(BGSScene *apParentScene);
@@ -41,5 +40,5 @@ public:
 protected:
     TESPackage *QPackageAt(unsigned int aiIndex) const { return PackagesA[aiIndex]; }
     unsigned int iCurrentPackIndex;
-    BSTArray<TESPackage *, BSTArrayHeapAllocator> PackagesA;
+    BSTArray<TESPackage *> PackagesA;
 };

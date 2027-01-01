@@ -1,16 +1,16 @@
 #pragma once
 #include "bscore/bsnonreentrantspinlock.h"
+#include "bsshader/bsfadenode.h"
+#include "bsshader/bsshadermaterial.h"
 #include "gamebryo/corelibs/nimain/nishadeproperty.h"
 
 class BSEffectShaderData;
-class BSFadeNode;
 class BSFixedString;
 class BSGeometry;
 class BSLight;
 class BSRenderPass;
 class BSShader;
 class BSShaderAccumulator;
-class BSShaderMaterial;
 class BSShaderProperty;
 class BSShaderPropertyLightData;
 class NiAVObject;
@@ -74,9 +74,9 @@ public:
     };
     class ForEachVisitor {
     public:
-        virtual ~ForEachVisitor();
+        virtual ~ForEachVisitor() {}
         virtual int operator()(NiTexture *) = 0;
-        ForEachVisitor();
+        ForEachVisitor() {}
     };
     class RenderPassArray {
     public:
@@ -224,7 +224,7 @@ public:
     float GetMeshLODFadeAlpha() const;
     void SetFadeNode(BSFadeNode * apFadeNode) { pFadeNode = apFadeNode; }
     const BSFadeNode * QFadeNode() const { return pFadeNode; }
-    BSFadeNode * GetFadeNode() const;
+    BSFadeNode * GetFadeNode() const { return pFadeNode == BSFadeNode::spNullFadeNode ? 0 : pFadeNode; }
     float GetFadeNodeLODLevel() const;
     void SetLODFade(float afLODFade) { fLODFade = afLODFade; }
     const BSEffectShaderData * QEffectShaderData() const { return pEffectData; }
@@ -239,10 +239,13 @@ public:
     void SetPreRegisteredMaterial(BSShaderMaterial * apMaterial);
     const BSShaderMaterial * QMaterial() const { return pMaterial; }
     BSShaderMaterial * GetWritableMaterial() { return pMaterial; }
-    const NiPoint2 & QTexCoordOffset() const;
+    const NiPoint2 & QTexCoordOffset() const { return pMaterial->QTexCoordOffset(); }
     void SetTexCoordOffset(const NiPoint2 & aOffset);
     const NiPoint2 & QTexCoordScale() const;
-    void SetTexCoordScale(const NiPoint2 & aScale);
+    void SetTexCoordScale(const NiPoint2 & aScale) {
+        pMaterial->kTexCoordScale[0] = aScale;
+        pMaterial->kTexCoordScale[1] = aScale;
+    }
     static void ToggleMotionBlurRecurse(NiAVObject * apObject);
     static void SetMotionBlurRecurse(NiAVObject * apObject, bool abMotionBlur);
     static bool SetFlagRecurse(NiAVObject * apObject, BSShaderProperty::EShaderPropertyFlag aeFlag, bool abEnable, bool abLightingShaderOnly, BSShaderProperty::EShaderPropertyFlag aDontSetFlag);

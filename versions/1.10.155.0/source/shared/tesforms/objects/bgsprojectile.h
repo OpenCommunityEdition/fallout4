@@ -1,4 +1,5 @@
 #pragma once
+#include "bscore/bsstring.h"
 #include "bshavok/bhkcollisionfilterdefs.h"
 #include "bsmain/iomanagerdef.h"
 #include "shared/formcomponents/bgsdestructibleobjectform.h"
@@ -21,8 +22,6 @@ class TESObjectLIGH;
 class TESObjectREFR;
 class TESObjectWEAP;
 struct BGSProjectileData;
-template <class T, int U, template <class, int> class V> class BSStringT;
-template <class T, int U> class DynamicMemoryManagementPol;
 template <class T> class BGSObjectInstanceT;
 template <class T> class BSAutoQueuedResourceCollection;
 template <class T> class NiPointer;
@@ -95,20 +94,20 @@ public:
     virtual void ClearData();
     virtual void Clone3D(TESObjectREFR *apRequester, NiPointer<NiAVObject> &arsp3d, bool aDeepCopy);
     virtual void UnClone3D(TESObjectREFR *apRequester);
-    bool GetHitScan() const { return (Data.iFlags & 0x1) ? true : false; }
-    bool GetHasExplosion() const { return (Data.iFlags & 0x2) ? true : false; }
-    bool GetHasExplosionAltTrigger() const { return (Data.iFlags & 0x4) ? true : false; }
-    bool GetHasMuzzleFlash() const { return (Data.iFlags & 0x8) ? true : false; }
-    bool GetCanTurnOff() const { return (Data.iFlags & 0x20) ? true : false; }
-    bool GetCanPickup() const { return (Data.iFlags & 0x40) ? true : false; }
+    bool GetHitScan() const { return (Data.iFlags & HITSCAN) ? true : false; }
+    bool GetHasExplosion() const { return (Data.iFlags & EXPLOSION) ? true : false; }
+    bool GetHasExplosionAltTrigger() const { return (Data.iFlags & EXPLOSION_ALT_TRIGGER) ? true : false; }
+    bool GetHasMuzzleFlash() const { return (Data.iFlags & MUZZLE_FlASH) ? true : false; }
+    bool GetCanTurnOff() const { return (Data.iFlags & CAN_TURN_OFF) ? true : false; }
+    bool GetCanPickup() const { return (Data.iFlags & CAN_PICKUP) ? true : false; }
     bool GetSupersonic() const;
-    bool GetPinsLimbs() const { return (Data.iFlags & 0x100) ? true : false; }
-    bool GetPassThroughSmTransp() const { return (Data.iFlags & 0x200) ? true : false; }
-    bool GetDisableCombatAimCorrection() const { return (Data.iFlags & 0x400) ? true : false; }
-    bool GetPenetratesGeometry() const { return (Data.iFlags & 0x800) ? true : false; }
-    bool GetContinuousUpdate() const { return (Data.iFlags & 0x1000) ? true : false; }
-    bool GetSeeksTarget() const { return (Data.iFlags & 0x2000) ? true : false; }
-    float GetGravity() const { return ((Data.iFlags & 0x20000) ? true : false) ? 1.0f : Data.fGravity; }
+    bool GetPinsLimbs() const { return (Data.iFlags & PINS_LIMBS) ? true : false; }
+    bool GetPassThroughSmTransp() const { return (Data.iFlags & PASS_SM_TRANSPARENT) ? true : false; }
+    bool GetDisableCombatAimCorrection() const { return (Data.iFlags & DISABLE_COMBAT_AIM_CORRECTION) ? true : false; }
+    bool GetPenetratesGeometry() const { return (Data.iFlags & PENETRATES_GEOMETRY) ? true : false; }
+    bool GetContinuousUpdate() const { return (Data.iFlags & CONTINUOUS_UPDATE) ? true : false; }
+    bool GetSeeksTarget() const { return (Data.iFlags & SEEKS_TARGET) ? true : false; }
+    float GetGravity() const { return ((Data.iFlags & MOTION_GRENADE) ? true : false) ? 1.0f : Data.fGravity; }
     float GetSpeed() const { return Data.fSpeed; }
     float QRange() const { return Data.fRange; }
     unsigned char GetTracerFrequency() const { return Data.ucTracerFrequency; }
@@ -119,7 +118,7 @@ public:
     float GetMuzzleFlashDuration() const { return Data.fMuzzleFlashDuration; }
     BGSExplosion *GetExplosion() const { return Data.pExplosionType; }
     TESModel &GetMuzzleFlashModel() { return MuzzleFlashModel; }
-    BGSProjectile::BGSProjectileFlags GetMotionType() const { return static_cast<BGSProjectileFlags>(Data.iFlags & 0x7F0000); }
+    BGSProjectile::BGSProjectileFlags GetMotionType() const { return static_cast<BGSProjectileFlags>(Data.iFlags & MOTIONTYPES); }
     BGSSoundDescriptorForm *GetActiveSound() const { return Data.pActiveSoundLoop; }
     BGSSoundDescriptorForm *GetCountdownSound() const { return Data.pCountdownSound; }
     BGSSoundDescriptorForm *GetDeactivateSound() const { return Data.pDeactivateSound; }
@@ -181,15 +180,16 @@ public:
     bool IsFlagSet(BGSProjectile::BGSProjectileFlags aeFlag) const { return (Data.iFlags & aeFlag) != 0; }
     void SetFlag(BGSProjectile::BGSProjectileFlags aeFlag, bool abValue);
     ENUM_FORM_ID GetProjectileRefFormType();
-    bool IsMine() const { return ((Data.iFlags & 0x4) ? true : false) && Data.fExplosionProximity > 0.0f; }
-    bool IsGrenade() const { return ((Data.iFlags & 0x4) ? true : false) && Data.fExplosionTimer > 0.0f; }
+    bool IsMine() const { return ((Data.iFlags & EXPLOSION_ALT_TRIGGER) ? true : false) && Data.fExplosionProximity > 0.0f; }
+    bool IsGrenade() const { return ((Data.iFlags & EXPLOSION_ALT_TRIGGER) ? true : false) && Data.fExplosionTimer > 0.0f; }
     static bool UsesCollisionRadius(BGSProjectile::BGSProjectileFlags aeMotionFlag);
     int GetSoundLevelValue() const;
     virtual bool Activate(TESObjectREFR *apItemActivated, TESObjectREFR *apActionRef, TESBoundObject *apObjecttoGet, int aiCount);
-    virtual bool GetActivateText(TESObjectREFR *apItemActivated, BSStringT<char, -1, DynamicMemoryManagementPol> &arstrResultString);
+    virtual bool GetActivateText(TESObjectREFR *apItemActivated, BSString &arstrResultString);
     unsigned int GetPreCloneCount(const BGSObjectInstanceT<TESObjectWEAP> &arSourceWeapon);
 private:
-    virtual void QueueModelsImpl(BSAutoQueuedResourceCollection<AnimationSystemUtils::TESModelAndAnimationHandles> &, IO_TASK_PRIORITY, QueuedFile *, const TBO_InstanceData *);
+    virtual void QueueModelsImpl(BSAutoQueuedResourceCollection<AnimationSystemUtils::TESModelAndAnimationHandles> &, IO_TASK_PRIORITY,
+                                 QueuedFile *, const TBO_InstanceData *);
 public:
     static const unsigned int uiTypeID = PROJ_ID;
 private:

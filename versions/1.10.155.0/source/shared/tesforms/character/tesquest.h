@@ -1,4 +1,5 @@
 #pragma once
+#include "bscore/bstobjectarena.h"
 #include "shared/tesforms/character/bgsbasealias.h"
 #include "shared/tesforms/character/bgsquestobjective.h"
 #include "shared/tesforms/character/tesqueststage.h"
@@ -36,7 +37,6 @@ class BGSSaveFormBuffer;
 class BGSSaveGameBuffer;
 class BGSScene;
 class BGSStoryEvent;
-class BSTArrayHeapAllocator;
 class PeriodicUpdateTimer;
 class QuestTargetArray;
 class QueuedPromoteQuestTask;
@@ -54,11 +54,9 @@ struct BSTObjectArenaScrapAlloc;
 struct QUEST_DATA;
 struct SpecialRefData;
 template <class T, class U, int V> class BSTObjectArena;
-template <class T, class U> struct BSTDefaultScatterTable;
 template <class T, class U> struct BSTSmallIndexScatterTableTraits;
 template <class T, class U> struct BSTTuple;
 template <class T, int U> class BSTSmallArray;
-template <class T, int U> class DynamicMemoryManagementPol;
 template <class T> class BSScrapArray;
 template <class T> class BSSimpleList;
 template <int T, int U> class BSUntypedPointerHandle;
@@ -162,11 +160,13 @@ public:
     class GetAllMatchingInfosFunctor {
     public:
         GetAllMatchingInfosFunctor()
-            : pDialogueTopicInfoArray(0), hActor(BSUntypedPointerHandle<21, 5>::hNull), hTarget(BSUntypedPointerHandle<21, 5>::hNull), bIsConversation(false), pPrevTopic(0), pInfo(0), bDipFailure(false), eType(DIALOGUE_TYPE_COUNT), eSubtype(DST_COUNT), pBranch(0), pKeyword(0), bDone(false) {}
+            : pDialogueTopicInfoArray(0), hActor(BSUntypedPointerHandle<21, 5>::hNull), hTarget(BSUntypedPointerHandle<21, 5>::hNull),
+              bIsConversation(false), pPrevTopic(0), pInfo(0), bDipFailure(false), eType(DIALOGUE_TYPE_COUNT), eSubtype(DST_COUNT),
+              pBranch(0), pKeyword(0), bDone(false) {}
         BSContainer::ForEachResult operator()(TESTopic *apTopic);
-        BSTArray<TESTopicInfo *, BSTArrayHeapAllocator> *pDialogueTopicInfoArray;
-        BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hActor;
-        BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hTarget;
+        BSTArray<TESTopicInfo *> *pDialogueTopicInfoArray;
+        BSPointerHandle<TESObjectREFR> hActor;
+        BSPointerHandle<TESObjectREFR> hTarget;
         bool bIsConversation;
         TESTopic *pPrevTopic;
         TESTopicInfo *pInfo;
@@ -182,7 +182,7 @@ public:
         ForEachTopicFunctor(const TESQuest::ForEachTopicFunctor<T> &arFunctor);
     public:
         ForEachTopicFunctor(T &arFunctor) : rFunctor(arFunctor) {}
-        BSContainer::ForEachResult operator()(BGSDialogueBranch *, BSTArray<TESTopic *, BSTArrayHeapAllocator> *apArray) const {
+        BSContainer::ForEachResult operator()(BGSDialogueBranch *, BSTArray<TESTopic *> *apArray) const {
             if (apArray)
                 apArray->ForEach(rFunctor);
             return BSContainer::Continue;
@@ -192,17 +192,17 @@ public:
         T &rFunctor;
     };
     struct ListStagesAccess {
-        static unsigned int QKeyHash(const BSTArray<TESQuestStage *, BSTArrayHeapAllocator> &arListStages, unsigned int auiIndex) {
+        static unsigned int QKeyHash(const BSTArray<TESQuestStage *> &arListStages, unsigned int auiIndex) {
             return arListStages[auiIndex]->GetIndex();
         }
     };
     struct ListObjectivesAccess {
-        static unsigned int QKeyHash(const BSTArray<BGSQuestObjective *, BSTArrayHeapAllocator> &arListObjectives, unsigned int auiIndex) {
+        static unsigned int QKeyHash(const BSTArray<BGSQuestObjective *> &arListObjectives, unsigned int auiIndex) {
             return arListObjectives[auiIndex]->QIndex();
         }
     };
     struct AliasesAccess {
-        static unsigned int QKeyHash(const BSTArray<BGSBaseAlias *, BSTArrayHeapAllocator> &arAliases, unsigned int auiIndex) {
+        static unsigned int QKeyHash(const BSTArray<BGSBaseAlias *> &arAliases, unsigned int auiIndex) {
             return arAliases[auiIndex]->QID();
         }
     };
@@ -213,7 +213,7 @@ public:
     class ClearArraysFunctor {
     public:
         ClearArraysFunctor() {}
-        BSContainer::ForEachResult operator()(BGSDialogueBranch *apBranch, BSTArray<TESTopic *, BSTArrayHeapAllocator> *apArray) const;
+        BSContainer::ForEachResult operator()(BGSDialogueBranch *apBranch, BSTArray<TESTopic *> *apArray) const;
     };
     class ContainsDialogueOfSubtypeFunctor {
     public:
@@ -225,9 +225,9 @@ public:
         BGSDialogueBranch *pBranch;
         DIALOGUE_SUBTYPE eSubtype;
     };
-    typedef BSTSmallIndexScatterTable<BSTSmallIndexScatterTableTraits<BSTArray<TESQuestStage *, BSTArrayHeapAllocator>, TESQuest::ListStagesAccess> > StageTableType;
-    typedef BSTSmallIndexScatterTable<BSTSmallIndexScatterTableTraits<BSTArray<BGSQuestObjective *, BSTArrayHeapAllocator>, TESQuest::ListObjectivesAccess> > ObjectiveTableType;
-    typedef BSTSmallIndexScatterTable<BSTSmallIndexScatterTableTraits<BSTArray<BGSBaseAlias *, BSTArrayHeapAllocator>, TESQuest::AliasesAccess> > AliasesTableType;
+    typedef BSTSmallIndexScatterTable<BSTSmallIndexScatterTableTraits<BSTArray<TESQuestStage *>, TESQuest::ListStagesAccess> > StageTableType;
+    typedef BSTSmallIndexScatterTable<BSTSmallIndexScatterTableTraits<BSTArray<BGSQuestObjective *>, TESQuest::ListObjectivesAccess> > ObjectiveTableType;
+    typedef BSTSmallIndexScatterTable<BSTSmallIndexScatterTableTraits<BSTArray<BGSBaseAlias *>, TESQuest::AliasesAccess> > AliasesTableType;
     TESQuest();
     virtual ~TESQuest();
     virtual void InitializeData();
@@ -251,11 +251,11 @@ public:
     void OnObjectiveDisplayed();
     void SetAllObjectivesComplete();
     void SetAllObjectivesFailed();
-    void GetObjectiveORBlock(BSTObjectArena<BGSQuestObjective *, BSTObjectArenaScrapAlloc, 32> &arArray, BGSQuestObjective *apObjective);
+    void GetObjectiveORBlock(BSTObjectArena<BGSQuestObjective *> &arArray, BGSQuestObjective *apObjective);
     void ResetAllSpeechChallenges();
     void AddScene(BGSScene *apScene);
     void RemoveScene(BGSScene *apScene);
-    const BSTArray<BGSScene *, BSTArrayHeapAllocator> &QScenes() const;
+    const BSTArray<BGSScene *> &QScenes() const;
     unsigned int GetPriority() const { return data.ucPriority; }
     void SetPriority(unsigned char);
     bool QWaitingOnStage() const { return (data.usFlags >> 7) & 1; }
@@ -351,7 +351,8 @@ public:
     bool SetStage(unsigned short ausIndex);
     void FindCurrentStage();
     bool IsStageDone(unsigned short ausIndex);
-    static void GetQuestLog(BSSimpleList<TESQuestStageItem *> *apListToFill, TESQuest *apQuest, bool abShowCompleted, bool abNewestFirst, bool abShowAll);
+    static void GetQuestLog(BSSimpleList<TESQuestStageItem *> *apListToFill, TESQuest *apQuest, bool abShowCompleted, bool abNewestFirst,
+                            bool abShowAll);
     unsigned int GetCurrentStage();
     void ResetQuest();
     void StartEnabledScenes();
@@ -365,8 +366,10 @@ protected:
     void RunActiveScenes();
 public:
     virtual BGSStoryManagerTreeVisitor::VisitControl AcceptVisitor(BGSStoryManagerTreeVisitor &aVisitor);
-    void UpdateCurrentTargets(BSScrapArray<TESQuestTarget *> &arTargetArray, const BSTArray<BGSInstancedQuestObjective, BSTArrayHeapAllocator> &arPlayerObjectives, bool abRepath);
-    void UpdateCurrentTargets(QuestTargetArray &arTargetArray, const BSTArray<BGSInstancedQuestObjective, BSTArrayHeapAllocator> &arPlayerObjectives, bool abRepath);
+    void UpdateCurrentTargets(BSScrapArray<TESQuestTarget *> &arTargetArray, const BSTArray<BGSInstancedQuestObjective> &arPlayerObjectives,
+                              bool abRepath);
+    void UpdateCurrentTargets(QuestTargetArray &arTargetArray, const BSTArray<BGSInstancedQuestObjective> &arPlayerObjectives,
+                              bool abRepath);
 #ifndef BETAVERSION
     virtual unsigned int GetFormEditorIDLength() const { return cFormEditorID.QLength(); }
     virtual const char *GetFormEditorID() const { return cFormEditorID.QString() ? cFormEditorID.QString() : ""; }
@@ -403,7 +406,7 @@ public:
     void ClearAliases();
     void ClearPartialAliasFill();
     void ClearRefAlias(const BGSRefAlias *apAlias);
-    void StoreRefHandleInAlias(unsigned int auiAliasID, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahRef);
+    void StoreRefHandleInAlias(unsigned int auiAliasID, BSPointerHandle<TESObjectREFR> ahRef);
     void ForceRefIntoAlias(unsigned int auiAliasID, TESObjectREFR *apRef);
     void ClearRefCollectionAlias(const BGSRefCollectionAlias &arAlias);
     void AddRefToCollectionAlias(const BGSRefCollectionAlias &arAlias, TESObjectREFR &arRef);
@@ -414,7 +417,8 @@ public:
     void ClearLocAlias(const BGSLocAlias *apAlias);
     void ForceLocIntoAlias(unsigned int auiAliasID, BGSLocation *apLoc);
     static bool CanLocBeAlias(BGSLocation *apLoc, bool abAllowReserved, bool abAllowCleared);
-    static bool CanRefBeAlias(const SpecialRefData &apRef, bool abAllowDead, bool abAllowDisabled, bool abAllowReserved, bool abAllowDestroyed);
+    static bool CanRefBeAlias(const SpecialRefData &apRef, bool abAllowDead, bool abAllowDisabled, bool abAllowReserved,
+                              bool abAllowDestroyed);
     static bool CanRefBeAlias(TESObjectREFR *apRef, bool abAllowDead, bool abAllowDisabled, bool abAllowReserved, bool abAllowDestroyed);
     static bool IsFormReserved(unsigned int auiFormID);
     static void ReleaseAllReservedForms();
@@ -424,15 +428,15 @@ public:
     bool QPartiallyFilled() const { return this == pCurrPartialQuest; }
     bool QAlreadyRun() const { return bAlreadyRun; }
     void SetAlreadyRun(bool abRun) { bAlreadyRun = abRun; }
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > GetAliasCollectionRef(unsigned int auiAliasID, int aiIndex) const;
-    void SwapAliasedRefs(BGSRefAlias &arAlias, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahOldRef, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahNewRef);
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > GetAliasedRef(unsigned int aiAliasID) const;
-    bool IsAliasedRef(unsigned int auiAliasID, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahRef) const;
+    BSPointerHandle<TESObjectREFR> GetAliasCollectionRef(unsigned int auiAliasID, int aiIndex) const;
+    void SwapAliasedRefs(BGSRefAlias &arAlias, BSPointerHandle<TESObjectREFR> ahOldRef, BSPointerHandle<TESObjectREFR> ahNewRef);
+    BSPointerHandle<TESObjectREFR> GetAliasedRef(unsigned int aiAliasID) const;
+    bool IsAliasedRef(unsigned int auiAliasID, BSPointerHandle<TESObjectREFR> ahRef) const;
     BGSLocation *GetAliasedLoc(unsigned int aiAliasID) const;
     unsigned int GetFormIDAliasID(unsigned int aiFormID) const;
     static TESObjectREFR *GetAliasTestCharacter();
     static NiPointer<TESObjectREFR> GetGoodLocationsTestCharacter();
-    static BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > GetAliasTestCharacterHandle();
+    static BSPointerHandle<TESObjectREFR> GetAliasTestCharacterHandle();
     static void DestroyAliasTestCharacter();
     static void ClearConditionalAliasStateData();
     const BGSQuestInstanceText *GetInstanceData(unsigned int auiInstanceID) const;
@@ -440,11 +444,13 @@ public:
     unsigned int QCurrentInstanceID() const { return uiCurrentInstanceID; }
     bool HasJournalEntry() const;
     void SetCurrentJournalText(unsigned short ausStage, unsigned char aucStageItem);
-    void GetCurrentJournalText(BSStringT<char, -1, DynamicMemoryManagementPol> &arOutString) const;
-    void GetJournalTextForInstance(BSStringT<char, -1, DynamicMemoryManagementPol> &arOutString, unsigned int auiInstance) const;
-    void GetJournalTextForStageItem(BSStringT<char, -1, DynamicMemoryManagementPol> &arOutString, unsigned short ausStage, unsigned char aucStageItem) const;
+    void GetCurrentJournalText(BSString &arOutString) const;
+    void GetJournalTextForInstance(BSString &arOutString, unsigned int auiInstance) const;
+    void GetJournalTextForStageItem(BSString &arOutString, unsigned short ausStage, unsigned char aucStageItem) const;
     bool GetAllMatchingInfos(TESQuest::GetAllMatchingInfosFunctor &arMatcher);
-    bool GetAllMatchingInfos(DIALOGUE_TYPE aeType, DIALOGUE_SUBTYPE aeSubtype, TESObjectREFR *apActor, TESObjectREFR *apTarget, BSTArray<TESTopicInfo *, BSTArrayHeapAllocator> *apTopicInfoArray, bool abIsConversation, TESTopic *apPrevTopic, BGSDialogueBranch *apBranch, BGSKeyword *apKeyword);
+    bool GetAllMatchingInfos(DIALOGUE_TYPE aeType, DIALOGUE_SUBTYPE aeSubtype, TESObjectREFR *apActor, TESObjectREFR *apTarget,
+                             BSTArray<TESTopicInfo *> *apTopicInfoArray, bool abIsConversation, TESTopic *apPrevTopic,
+                             BGSDialogueBranch *apBranch, BGSKeyword *apKeyword);
     static void LoadAllChildDataForAllQuests();
     void LoadAllChildData();
     void LoadAllChildDataFromFile(TESFile *apFile, BSScrapArray<TESForm *> &arLoadedFormsA);
@@ -455,8 +461,8 @@ public:
     void RemoveTopic(TESTopic *apTopic);
     void AddBranch(DIALOGUE_TYPE aeType, BGSDialogueBranch *apBranch);
     void RemoveBranch(DIALOGUE_TYPE aeType, BGSDialogueBranch *apBranch);
-    BSTArray<TESTopic *, BSTArrayHeapAllocator> *GetTopicArray(DIALOGUE_TYPE aeType, BGSDialogueBranch *apBranch);
-    const BSTHashMap<BGSDialogueBranch *, BSTArray<TESTopic *, BSTArrayHeapAllocator> *, BSTDefaultScatterTable> &QBranchedDialogue(DIALOGUE_TYPE) const;
+    BSTArray<TESTopic *> *GetTopicArray(DIALOGUE_TYPE aeType, BGSDialogueBranch *apBranch);
+    const BSTHashMap<BGSDialogueBranch *, BSTArray<TESTopic *> *> &QBranchedDialogue(DIALOGUE_TYPE) const;
     TESTopic *GetContainsDialogueOfSubtype(DIALOGUE_SUBTYPE aeSubtype, BGSDialogueBranch *apBranch);
     TESTopic *GetContainsKeywordDialogue(BGSKeyword *apKeyword, BGSDialogueBranch *apBranch);
     float QCompletionXP() const;
@@ -471,24 +477,26 @@ public:
     void InitSearchTables();
 private:
     void AddObjectiveSorted(BGSQuestObjective *apObjective);
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > FindRefsForAlias(BGSRefAlias *apAlias, BSTSmallArray<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >, 1> *apOutRefCollA, const BGSStoryEvent *apTriggerEvent, PeriodicUpdateTimer *apTimer, bool &arbTimedOut) const;
+    BSPointerHandle<TESObjectREFR> FindRefsForAlias(BGSRefAlias *apAlias, BSTSmallArray<BSPointerHandle<TESObjectREFR>, 1> *apOutRefCollA,
+                                                    const BGSStoryEvent *apTriggerEvent, PeriodicUpdateTimer *apTimer,
+                                                    bool &arbTimedOut) const;
     bool CheckIsRefAlreadyAliased(unsigned int auiFormID) const;
     bool CheckIsLocAlreadyAliased(BGSLocation *apLoc) const;
     unsigned int GetAliasIndex(const BGSBaseAlias &auiAliasID) const;
     unsigned int GetAliasIndex(unsigned int auiAliasID) const;
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > DoGetAliasedRef(unsigned int auiAliasID) const;
+    BSPointerHandle<TESObjectREFR> DoGetAliasedRef(unsigned int auiAliasID) const;
     BGSRefAlias *GetRefAliasAt(unsigned int auiAliasIndex) const;
     BGSRefCollectionAlias *GetRefCollAliasAt(unsigned int) const;
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > GetAliasedRefAt(unsigned int auiAliasIndex, unsigned int auiIndex) const;
+    BSPointerHandle<TESObjectREFR> GetAliasedRefAt(unsigned int auiAliasIndex, unsigned int auiIndex) const;
     void RemoveAliasedRefAt(unsigned int auiAliasIndex, unsigned int auiIndex);
     void RemoveAliasedRefAtFast(unsigned int auiAliasIndex, unsigned int auiIndex);
-    bool RemoveAliasedRefAtIfExist(unsigned int auiAliasIndex, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahRef);
-    void AddAliasedRefAt(unsigned int auiAliasIndex, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahRef);
-    bool AddUniqueAliasedRefAt(unsigned int auiAliasIndex, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahRef);
-    void ReplaceAliasedRefAt(unsigned int auiAliasIndex, unsigned int auiIndex, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahRef);
+    bool RemoveAliasedRefAtIfExist(unsigned int auiAliasIndex, BSPointerHandle<TESObjectREFR> ahRef);
+    void AddAliasedRefAt(unsigned int auiAliasIndex, BSPointerHandle<TESObjectREFR> ahRef);
+    bool AddUniqueAliasedRefAt(unsigned int auiAliasIndex, BSPointerHandle<TESObjectREFR> ahRef);
+    void ReplaceAliasedRefAt(unsigned int auiAliasIndex, unsigned int auiIndex, BSPointerHandle<TESObjectREFR> ahRef);
     void ClearAliasAtIndex(unsigned int auiAliasIndex);
     void OnLocAliasRemoved(BGSLocation *apLoc, const BGSLocAlias &arAlias);
-    void SwapAliasedRefsAt(unsigned int auiAliasIndex, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahOldRef, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahNewRef);
+    void SwapAliasedRefsAt(unsigned int auiAliasIndex, BSPointerHandle<TESObjectREFR> ahOldRef, BSPointerHandle<TESObjectREFR> ahNewRef);
 public:
     template <class Functor>
     void ForEachTextGlobal(Functor &arFunc) const {
@@ -549,7 +557,7 @@ public:
         BSContainer::ForEachResult eresult = BSContainer::Continue;
         for (unsigned int i = 0; eresult == BSContainer::Continue && i < BRANCHED_DIALOGUE_TYPE_COUNT; ++i) {
             BranchedDialogueA[i].ForEach(
-                [&](BGSDialogueBranch *, BSTArray<TESTopic *, BSTArrayHeapAllocator> *apArray) -> BSContainer::ForEachResult {
+                [&](BGSDialogueBranch *, BSTArray<TESTopic *> *apArray) -> BSContainer::ForEachResult {
                     if (apArray) {
                         apArray->ForEach([&](TESTopic *apTopic) -> BSContainer::ForEachResult {
                             eresult = apTopic->VisitTopicInfos(arFunctor);
@@ -575,21 +583,21 @@ public:
 public:
     static BGSRefAlias *pPlayerDefaultAlias;
 protected:
-    static BSTHashMap<unsigned int, unsigned int, BSTDefaultScatterTable> ReservedFormMap;
+    static BSTHashMap<unsigned int, unsigned int> ReservedFormMap;
     static NiPointer<TESObjectREFR> pLocationsTestCharacter;
     static TESObjectREFR *pAliasTestCharacter;
-    static BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hAliasTestCharacter;
+    static BSPointerHandle<TESObjectREFR> hAliasTestCharacter;
     static TESQuest *pCurrPartialQuest;
     static unsigned int uiCurrPartialAliasIdx;
 public:
     static const unsigned int uiTypeID = QUST_ID;
 protected:
-    BSTArray<BGSQuestInstanceText *, BSTArrayHeapAllocator> InstanceDataA;
+    BSTArray<BGSQuestInstanceText *> InstanceDataA;
     unsigned int uiCurrentInstanceID;
-    BSTArray<BSTTuple<TESFile *, unsigned int>, BSTArrayHeapAllocator> FileOffsetA;
-    BSTArray<BGSBaseAlias *, BSTArrayHeapAllocator> pAliasesA;
-    BSTHashMap<unsigned int, BGSLocation *, BSTDefaultScatterTable> pAliasedLocMap;
-    BSTArray<BSTSmallArray<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >, 1>, BSTArrayHeapAllocator> hAliasedHandlesA;
+    BSTArray<BSTTuple<TESFile *, unsigned int> > FileOffsetA;
+    BSTArray<BGSBaseAlias *> pAliasesA;
+    BSTHashMap<unsigned int, BGSLocation *> pAliasedLocMap;
+    BSTArray<BSTSmallArray<BSPointerHandle<TESObjectREFR>, 1> > hAliasedHandlesA;
     BSReadWriteLock AliasAccessLock;
     BGSLocation *pNonDormantLocation;
     TESGlobal *pQuestCompleteXPGlobal;
@@ -597,26 +605,26 @@ protected:
 private:
     QUEST_DATA data;
     unsigned int uiEventID;
-    BSTArray<TESQuestStage *, BSTArrayHeapAllocator> m_listStages;
-    BSTArray<BGSQuestObjective *, BSTArrayHeapAllocator> m_listObjectives;
-    BSTSmallIndexScatterTable<BSTSmallIndexScatterTableTraits<BSTArray<TESQuestStage *, BSTArrayHeapAllocator>, TESQuest::ListStagesAccess> > StageTable;
-    BSTSmallIndexScatterTable<BSTSmallIndexScatterTableTraits<BSTArray<BGSQuestObjective *, BSTArrayHeapAllocator>, TESQuest::ListObjectivesAccess> > ObjectiveTable;
-    BSTSmallIndexScatterTable<BSTSmallIndexScatterTableTraits<BSTArray<BGSBaseAlias *, BSTArrayHeapAllocator>, TESQuest::AliasesAccess> > AliasesTable;
+    BSTArray<TESQuestStage *> m_listStages;
+    BSTArray<BGSQuestObjective *> m_listObjectives;
+    BSTSmallIndexScatterTable<BSTSmallIndexScatterTableTraits<BSTArray<TESQuestStage *>, TESQuest::ListStagesAccess> > StageTable;
+    BSTSmallIndexScatterTable<BSTSmallIndexScatterTableTraits<BSTArray<BGSQuestObjective *>, TESQuest::ListObjectivesAccess> > ObjectiveTable;
+    BSTSmallIndexScatterTable<BSTSmallIndexScatterTableTraits<BSTArray<BGSBaseAlias *>, TESQuest::AliasesAccess> > AliasesTable;
     TESCondition objConditions;
     TESCondition StoryManagerConditions;
-    BSTHashMap<BGSDialogueBranch *, BSTArray<TESTopic *, BSTArrayHeapAllocator> *, BSTDefaultScatterTable> BranchedDialogueA[2];
-    BSTArray<TESTopic *, BSTArrayHeapAllocator> TopicsA[6];
-    BSTArray<BGSScene *, BSTArrayHeapAllocator> ScenesA;
-    BSTArray<TESGlobal *, BSTArrayHeapAllocator> *pTextGlobalA;
+    BSTHashMap<BGSDialogueBranch *, BSTArray<TESTopic *> *> BranchedDialogueA[2];
+    BSTArray<TESTopic *> TopicsA[6];
+    BSTArray<BGSScene *> ScenesA;
+    BSTArray<TESGlobal *> *pTextGlobalA;
     unsigned int uiTotalRefsAliased;
     unsigned short usCurrentStage;
     bool bAlreadyRun;
 #ifndef BETAVERSION
-    BSStringT<char, -1, DynamicMemoryManagementPol> cFormEditorID;
+    BSString cFormEditorID;
 #endif
     const BGSStoryEvent *pStartEventData;
     NiPointer<QueuedPromoteQuestTask> spPromoteTask;
-    BSTArray<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >, BSTArrayHeapAllocator> PromotedRefsArray;
+    BSTArray<BSPointerHandle<TESObjectREFR> > PromotedRefsArray;
 };
 
 struct QUEST_DATA_PERSIST {

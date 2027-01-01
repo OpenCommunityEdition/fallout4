@@ -7,7 +7,6 @@ namespace Json { class Value; }
 #endif
 
 class BGSSoundOutput;
-class BSTArrayHeapAllocator;
 class TESCondition;
 class TESFile;
 class TESForm;
@@ -81,7 +80,8 @@ protected:
     virtual unsigned int DoGetType() const;
     virtual bool DoAudibilityTest(float afDistance) const;
     virtual bool DoResolve(BSISoundDescriptor::Resolution &, float, BSISoundDescriptor::ExtraResolutionData *) const;
-    virtual bool DoMultiResolve(BSScrapArray<BSISoundDescriptor::Resolution> &arResolutionA, BSISoundDescriptor::ExtraResolutionData *apData) const;
+    virtual bool DoMultiResolve(BSScrapArray<BSISoundDescriptor::Resolution> &arResolutionA,
+                                BSISoundDescriptor::ExtraResolutionData *apData) const;
     virtual bool DoGetMultiResolves() const;
     unsigned char QBigRumbleSend() const { return static_cast<unsigned char>(uiFlags >> 28) & 0xF; }
     unsigned char QSmallRumbleSend() const { return uiFlags >> 24 & 0xF; }
@@ -95,7 +95,7 @@ protected:
     static const unsigned int uiRumbleMaskC = 0xFF000000;
     static const unsigned char ucMaxRumbleSend = 15;
     static const unsigned char ucMaxSidechainSend = 255;
-    BSTArray<BSResource::ID, BSTArrayHeapAllocator> FileA;
+    BSTArray<BSResource::ID> FileA;
     BGSStandardSoundDef::SoundPlaybackCharacteristics Playback;
     TESCondition *pConditions;
     BGSSoundOutput *pOutputModel;

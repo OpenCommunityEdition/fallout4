@@ -37,6 +37,10 @@ public:
     void SetMinDistanceLocation(const BSPathingLocation &arLoc) { MinDistLoc = arLoc; }
     void SetStochasticGoalSearch(bool abStochastic) { bStochastic = abStochastic; }
     void SetSucceeded(bool abSucceeded) { bSucceeded = abSucceeded; }
+#ifdef BETAVERSION
+    void IncPointsTried() { ++iPointsTried; }
+    unsigned int QPointsTried() const { return iPointsTried; }
+#endif
     void SetValidateGoalFunctor(const BSTSmartPointer<IValidateGoalFunctor, BSTSmartPointerIntrusiveRefCount> &aspFunctor) {
         spValidGoalFunc = aspFunctor;
     }

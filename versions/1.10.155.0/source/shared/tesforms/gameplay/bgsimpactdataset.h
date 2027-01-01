@@ -11,7 +11,6 @@ class BGSMaterialType;
 class QueuedFile;
 class TBO_InstanceData;
 class TESFile;
-template <class T, class U> struct BSTDefaultScatterTable;
 template <class T> class BSAutoQueuedResourceCollection;
 namespace AnimationSystemUtils { class TESModelAndAnimationHandles; }
 
@@ -33,10 +32,11 @@ public:
     BGSImpactData *GetImpactData(const BGSMaterialType *apType);
     void TestHavokLayer();
 private:
-    virtual void QueueModelsImpl(BSAutoQueuedResourceCollection<AnimationSystemUtils::TESModelAndAnimationHandles> &, IO_TASK_PRIORITY, QueuedFile *, const TBO_InstanceData *);
+    virtual void QueueModelsImpl(BSAutoQueuedResourceCollection<AnimationSystemUtils::TESModelAndAnimationHandles> &, IO_TASK_PRIORITY,
+                                 QueuedFile *, const TBO_InstanceData *);
 public:
     static const unsigned int uiTypeID = IPDS_ID;
 protected:
     static BGSImpactDataSet *pDefaultImpactDataSet;
-    BSTHashMap<const BGSMaterialType *, BGSImpactData *, BSTDefaultScatterTable> ImpactMap;
+    BSTHashMap<const BGSMaterialType *, BGSImpactData *> ImpactMap;
 };

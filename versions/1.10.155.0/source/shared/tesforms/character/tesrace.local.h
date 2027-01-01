@@ -21,7 +21,7 @@ struct LoadedSubGraphData {
     BSScrapArray<BGSKeyword *> ActorKeywordA;
     BSScrapArray<BGSKeyword *> TargetKeywordsA;
     BSFixedString cGraphName;
-    BSTObjectArena<BSFixedString, BSTObjectArenaScrapAlloc, 32> AnimationPathsA;
+    BSTObjectArena<BSFixedString> AnimationPathsA;
 };
 
 }

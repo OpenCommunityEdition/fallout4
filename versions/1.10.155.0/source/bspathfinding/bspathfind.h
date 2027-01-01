@@ -4,7 +4,9 @@
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstsingleton.h"
+#include "bspathfinding/bspathinglockdata.h"
 #include "bspathfinding/bspathingnodegenerator.h"
+#include "bspathfinding/imovementparameters.h"
 #include "bspathfinding/itrianglepathsplitter.h"
 #include "bspathfinding/bspathingrequest.h"
 #include "bspathfinding/bspathingsolution.h"
@@ -19,7 +21,6 @@ class BSPathingDoor;
 class BSPathingLOSGridMap;
 class BSPathingLOSMap;
 class BSPathingLocation;
-class BSPathingLockData;
 class BSPathingNode;
 class BSTArrayHeapAllocator;
 class IPathBuilderFactoryBase;
@@ -79,7 +80,7 @@ struct FindTriangleForLocationFilterCheckDeltaZ : public FindTriangleForLocation
     virtual bool IsValidTri(const NiPoint3 & aLocation, const BSNavmesh & arNavMesh, unsigned short aiTri, const NiPoint3 & aPointOnTri);
     float QMaxDistanceAbove() const { return fMaxDistAbove; }
     float QMaxDistanceBelow() const;
-    void SetMaxDistanceAbove(const float aMaxDistAbove);
+    void SetMaxDistanceAbove(const float aMaxDistAbove) { fMaxDistAbove = aMaxDistAbove; }
     void SetMaxDistanceBelow(const float);
 private:
     float fMaxDistAbove;  // 0x8
@@ -117,7 +118,7 @@ public:
         FIND_CLOSEST_EDGES_OK,
     };
     struct CheckLineOfSightFilter {
-        virtual ~CheckLineOfSightFilter();
+        virtual ~CheckLineOfSightFilter() {}
         virtual bool CanCrossEdge(const BSFastNavmeshEdgeHandle &, const BSFastNavmeshEdgeHandle &) = 0;
     };
     enum TELEPORT_DOOR_PATH_RESTRICTION {
@@ -135,7 +136,7 @@ public:
     struct EdgeFoundVisitor {
         virtual ~EdgeFoundVisitor();
         virtual BSContainer::ForEachResult operator()(BSNavmesh *, unsigned short, int) = 0;
-        EdgeFoundVisitor();
+        EdgeFoundVisitor() {}
     };
     virtual ~BSPathing();
     virtual const BSTArray<BSNavmeshInfo *, BSTArrayHeapAllocator> * GetPotentialNavMeshInfoForLocation(const BSPathingCell &) = 0;

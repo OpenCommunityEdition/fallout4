@@ -23,7 +23,7 @@ public:
     virtual void CreateVertexShader(unsigned int);
     virtual void CreatePixelShader(unsigned int);
 #endif
-    static void SetDirectionalFogPower(float afVal);
+    static void SetDirectionalFogPower(float afVal) { DirectionalFogPower = afVal; }
 protected:
     void Shutdown();
     void GeometrySetupConstantWorldViewProj(BSGraphics::ConstantGroup * apPerGeometryVS, const NiTransform & aWorld);

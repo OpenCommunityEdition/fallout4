@@ -7,7 +7,6 @@ class Actor;
 class BGSKeyword;
 class BGSScene;
 class BGSSoundOutput;
-class BSTArrayHeapAllocator;
 class TESFile;
 class TESTopic;
 
@@ -20,7 +19,7 @@ public:
     BGSSoundOutput *QSoundOutputModel() const { return pOutputModel; }
     void SetSoundOutputModel(BGSSoundOutput *apModel) { pOutputModel = apModel; }
     virtual void Copy(BGSSceneAction *apCopy);
-    void CopyHeadTrackArray(BSTArray<unsigned int, BSTArrayHeapAllocator> &aiCopyTo);
+    void CopyHeadTrackArray(BSTArray<unsigned int> &aiCopyTo);
     void SetHeadTrack(unsigned int);
     unsigned int GetHeadTrackID(unsigned int) const;
     bool QHeadtrackPlayer() const { return (iFlags & 0x20000) ? true : false; }
@@ -59,7 +58,7 @@ public:
     TESTopic *pResponseTopicsA[4];
     BGSKeyword *pResponseSubtypeKeywordsA[4];
     BGSSoundOutput *pOutputModel;
-    BSTArray<unsigned int, BSTArrayHeapAllocator> iHeadTrackTargetA;
+    BSTArray<unsigned int> iHeadTrackTargetA;
     unsigned int iHeadTargetValue;
     float fHeadTrackChangeTimer;
     TESTopic *pCurrentTopic;

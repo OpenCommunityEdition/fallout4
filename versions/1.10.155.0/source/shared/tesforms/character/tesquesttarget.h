@@ -10,13 +10,11 @@
 
 class BGSKeyword;
 class BSActorPathingMessageQueue;
-class BSTArrayHeapAllocator;
 class TESFile;
 class TESForm;
 class TESObjectREFR;
 class TESQuest;
 struct ConditionCheckParams;
-template <class T> struct BSTSmartPointerIntrusiveRefCount;
 template <int T, int U> class BSUntypedPointerHandle;
 namespace BSStreamer { class ScrapStreamer; }
 
@@ -30,12 +28,15 @@ struct QUEST_TARGET_FILEDATA {
 class TESQuestTarget {
 public:
     struct REF_DATA {
-        REF_DATA() : hReference(BSUntypedPointerHandle<21, 5>::hNull) { ForceRebuildQueued = false; }
-        BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > GetReference(bool abAllowPickUpActor) const;
-        BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > GetTrackingRef() const;
+        REF_DATA() : hReference(BSUntypedPointerHandle<21, 5>::hNull) {
+            spPathMessageQueue = 0;
+            ForceRebuildQueued = false;
+        }
+        BSPointerHandle<TESObjectREFR> GetReference(bool abAllowPickUpActor) const;
+        BSPointerHandle<TESObjectREFR> GetTrackingRef() const;
         TeleportPath _TeleportPath;
-        BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hReference;
-        BSTSmartPointer<BSActorPathingMessageQueue, BSTSmartPointerIntrusiveRefCount> spPathMessageQueue;
+        BSPointerHandle<TESObjectREFR> hReference;
+        BSTSmartPointer<BSActorPathingMessageQueue> spPathMessageQueue;
         bool ForceRebuildQueued;
     };
     TESQuestTarget();
@@ -66,5 +67,5 @@ protected:
     TESCondition objConditions;
     unsigned int uiTargetAlias;
     BGSKeyword *pKeyword;
-    BSTArray<TESQuestTarget::REF_DATA *, BSTArrayHeapAllocator> TargetA;
+    BSTArray<TESQuestTarget::REF_DATA *> TargetA;
 };

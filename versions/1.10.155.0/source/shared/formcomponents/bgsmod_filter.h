@@ -1,4 +1,5 @@
 #pragma once
+#include "bscore/bstarray.h"
 #include "bscore/bsassert.h"
 #include "bscore/bsttuple.h"
 #include "bscore/bsstring.h"
@@ -14,13 +15,11 @@
 #define BS_FILE "g:\\_f4\\code\\gamesln\\shared\\tesforms\\objects\\../../FormComponents/BGSMod_Filter.h"
 #endif
 
-class BSTArrayHeapAllocator;
 class TBO_InstanceData;
 class TESFile;
 class TESForm;
 template <class T, class U> class BSTArray;
 template <class T, class U> struct BSTTuple;
-template <class T, int U> class DynamicMemoryManagementPol;
 namespace BGSMod { namespace Filter { class Data; }}
 namespace BGSMod { namespace Property { class BridgeI; }}
 namespace BGSTypedFormValuePair { union SharedVal; }
@@ -59,7 +58,7 @@ union TypeUnion {
         const char *c;
         float f;
         int i;
-        BSTArray<BSTTuple<TESForm *, BGSTypedFormValuePair::SharedVal>, BSTArrayHeapAllocator> *ppairs;
+        BSTArray<BSTTuple<TESForm *, BGSTypedFormValuePair::SharedVal> > *ppairs;
     };
 };
 
@@ -67,7 +66,7 @@ class Value {
 public:
     Value(unsigned int) : eOP(BGSMod::Filter::OP_NONE) { uValue.c = 0; }
     void CheckType(BGSMod::Filter::OP aeType) const { BSASSERT(118, eOP == aeType, "Type error"); }
-    void Set(BSTArray<BSTTuple<TESForm *, BGSTypedFormValuePair::SharedVal>, BSTArrayHeapAllocator> *aiValue) {
+    void Set(BSTArray<BSTTuple<TESForm *, BGSTypedFormValuePair::SharedVal> > *aiValue) {
         eOP = BGSMod::Filter::OP_PAIRS;
         uValue.ppairs = aiValue;
     }
@@ -99,7 +98,7 @@ public:
         CheckType(BGSMod::Filter::OP_STRING);
         return uValue.c;
     }
-    operator BSTArray<BSTTuple<TESForm *, BGSTypedFormValuePair::SharedVal>, BSTArrayHeapAllocator> *() const {
+    operator BSTArray<BSTTuple<TESForm *, BGSTypedFormValuePair::SharedVal> > *() const {
         CheckType(BGSMod::Filter::OP_PAIRS);
         return uValue.ppairs;
     }
@@ -125,7 +124,7 @@ public:
     void Set(const char *);
     static const unsigned int uiComponentType = 'IFMC';
 private:
-    BSStringT<char, -1, DynamicMemoryManagementPol> cBuffer;
+    BSString cBuffer;
 };
 
 struct TestInput {

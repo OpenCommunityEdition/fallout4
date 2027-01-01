@@ -1,4 +1,5 @@
 #pragma once
+#include "bsmain/bspointerhandle.h"
 #include "bscore/bscoretypes.h"
 #include "bscore/bstarray.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
@@ -16,7 +17,6 @@ class BGSLocation;
 class BGSLocationRefType;
 class BGSQuestObjective;
 class BGSRefAlias;
-class BSTArrayHeapAllocator;
 class PeriodicUpdateTimer;
 class TESCondition;
 class TESForm;
@@ -34,7 +34,6 @@ template <class T, class U> class BSPointerHandle;
 template <class T, class U> class BSTArray;
 template <class T> class BSScrapArray;
 template <class T> class NiPointer;
-template <int T, int U> class BSUntypedPointerHandle;
 
 namespace {
 
@@ -46,7 +45,7 @@ struct TextDataClearFunc {
 
 struct BGSLocationReferenceIDArray {
     BGSLocation *pLocation;
-    BSTArray<unsigned int, BSTArrayHeapAllocator> ReferenceIDArray;
+    BSTArray<unsigned int> ReferenceIDArray;
 };
 
 class QueuedPromoteQuestTask : public QueuedPromoteReferencesTask {
@@ -59,7 +58,7 @@ public:
     virtual void PostProcess();
 protected:
     TESQuest *pQuest;
-    BSTArray<BGSLocationReferenceIDArray, BSTArrayHeapAllocator> LocationReferencesArray;
+    BSTArray<BGSLocationReferenceIDArray> LocationReferencesArray;
 };
 
 class FindUnloadedDataForSpecialRefVisitor {
@@ -83,10 +82,10 @@ struct UNLOADED_NPC_DATA {
 
 class FindUnloadedUniqueNPCRefsForAliasVisitor {
 public:
-    FindUnloadedUniqueNPCRefsForAliasVisitor(BSTArray<UNLOADED_NPC_DATA, BSTArrayHeapAllocator> *, BGSRefAlias *, BGSLocation *, const TESQuest *);
+    FindUnloadedUniqueNPCRefsForAliasVisitor(BSTArray<UNLOADED_NPC_DATA> *, BGSRefAlias *, BGSLocation *, const TESQuest *);
     BSContainer::ForEachResult operator()(const UniqueNPCData &);
 private:
-    BSTArray<UNLOADED_NPC_DATA, BSTArrayHeapAllocator> *pGoodRefArray;
+    BSTArray<UNLOADED_NPC_DATA> *pGoodRefArray;
     BGSRefAlias *pAlias;
     const TESQuest *pQuest;
     BGSLocation *pThisLoc;
@@ -96,10 +95,10 @@ private:
 
 class FindUnloadedSpecialRefsForRefTypeVisitor {
 public:
-    FindUnloadedSpecialRefsForRefTypeVisitor(BSTArray<SpecialRefData, BSTArrayHeapAllocator> *, BGSRefAlias *);
+    FindUnloadedSpecialRefsForRefTypeVisitor(BSTArray<SpecialRefData> *, BGSRefAlias *);
     BSContainer::ForEachResult operator()(const SpecialRefData &);
 private:
-    BSTArray<SpecialRefData, BSTArrayHeapAllocator> *pGoodDataArray;
+    BSTArray<SpecialRefData> *pGoodDataArray;
     const BGSLocationRefType *pRefType;
     const BGSRefAlias *pAlias;
     bool bAllowDead;
@@ -114,17 +113,17 @@ public:
     void SetEvalData(const TESCondition *, const TESQuest *, bool, bool, bool, bool);
     BSContainer::ForEachResult operator()(TESObjectREFR *) const;
     virtual BSContainer::ForEachResult operator()(BGSKeyword *, TESObjectREFR *) const;
-    BSContainer::ForEachResult operator()(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >) const;
+    BSContainer::ForEachResult operator()(BSPointerHandle<TESObjectREFR>) const;
     void Clear();
     bool QTimedOut() const;
     void ReGetTimedOutRef(NiPointer<TESObjectREFR> &);
     bool QContinued() const;
     void ClearContinued();
     void SetTimer(PeriodicUpdateTimer *);
-    void SetOutputArray(BSTArray<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >, BSTArrayHeapAllocator> *);
+    void SetOutputArray(BSTArray<BSPointerHandle<TESObjectREFR> > *);
 private:
     ConditionCheckParams ParamData;
-    BSTArray<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >, BSTArrayHeapAllocator> *pGoodDataArray;
+    BSTArray<BSPointerHandle<TESObjectREFR> > *pGoodDataArray;
     PeriodicUpdateTimer *pTimer;
     const TESCondition *pConditions;
     TESObjectREFR *pTimeOutRef;
@@ -141,8 +140,8 @@ struct FindRefConditionalStateData {
     void Reset();
     void Clear();
     CheckRefAgainstConditionsFunc ConditionChecker;
-    BSTArray<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >, BSTArrayHeapAllocator> GoodLoadedRefs;
-    BSTArray<UNLOADED_NPC_DATA, BSTArrayHeapAllocator> GoodUnloadedRefs;
+    BSTArray<BSPointerHandle<TESObjectREFR> > GoodLoadedRefs;
+    BSTArray<UNLOADED_NPC_DATA> GoodUnloadedRefs;
     BGSLocation *pTimeOutLoc;
     bool bCheckedLoaded;
     bool bCheckedUnloaded;
@@ -152,14 +151,15 @@ struct FindRefConditionalStateData {
 
 struct SharedConditionCache {
     TESCondition *pConditions;
-    BSTArray<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >, BSTArrayHeapAllocator> ValidLoadedRefA;
-    BSTArray<UNLOADED_NPC_DATA, BSTArrayHeapAllocator> ValidUnloadedRefA;
+    BSTArray<BSPointerHandle<TESObjectREFR> > ValidLoadedRefA;
+    BSTArray<UNLOADED_NPC_DATA> ValidUnloadedRefA;
 };
 
 template <class T>
 struct ForEachWorldSpaceFunctor {
     // TODO ForEachWorldSpaceFunctor: DEPENDENT ForEachWorldSpaceFunctor(const ForEachWorldSpaceFunctor<T> &)
-    // TODO ForEachWorldSpaceFunctor: DEPENDENT ForEachWorldSpaceFunctor(CheckRefAgainstConditionsFunc *, DEPENDENT, DEPENDENT, TESWorldSpace *)
+    // TODO ForEachWorldSpaceFunctor: DEPENDENT ForEachWorldSpaceFunctor(CheckRefAgainstConditionsFunc *, DEPENDENT, DEPENDENT,
+    // TESWorldSpace *)
     BSContainer::ForEachResult operator()(TESForm *);
 protected:
     ForEachWorldSpaceFunctor<T> &operator=(const ForEachWorldSpaceFunctor<T> &);
@@ -259,7 +259,7 @@ private:
     ActorDialogueChecker();
 public:
     ActorDialogueChecker(TESQuest *);
-    BSContainer::ForEachResult operator()(BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> >);
+    BSContainer::ForEachResult operator()(BSPointerHandle<Actor>);
     bool QSafe() const;
 private:
     TESQuest *pTestQuest;

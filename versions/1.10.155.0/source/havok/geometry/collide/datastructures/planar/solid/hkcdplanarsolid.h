@@ -22,7 +22,7 @@ struct hkContainerHeapAllocator;
 struct hkInternalClassMember;
 template <class T> struct hkDefaultFreeListArrayOperations;
 namespace hkTrait { template <bool B> struct TraitBool; }
-namespace hkcdPlanarGeometryPrimitives { class PlaneIdDiscriminant; }
+namespace hkcdPlanarGeometryPrimitives { struct PlaneIdDiscriminant; }
 
 class hkcdPlanarSolid : public hkcdPlanarEntity {
 public:
@@ -39,13 +39,13 @@ public:
     struct Node {
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(Node);
         static const hkClass &staticClass();
-        Node(hkFinishLoadedObjectFlag);
-        Node();
+        Node(hkFinishLoadedObjectFlag) {}
+        Node() : m_parent(-1), m_typeAndFlags(NODE_TYPE_FREE) {}
         bool isAllocated() const { return m_typeAndFlags != 15; }
         void clear() { m_typeAndFlags = 15; }
         static void setEmpty(Node &, unsigned int);
         static unsigned int getNext(const Node &);
-        void setChildId(int, hkHandle<unsigned int, 4294967295, NodeIdDiscriminant>);
+        void setChildId(int i, hkHandle<unsigned int, 4294967295, NodeIdDiscriminant> childId) { (&m_left)[i] = childId; }
         static const hkInternalClassMember Members[];
         hkHandle<unsigned int, 4294967295, NodeIdDiscriminant> m_parent;
         hkHandle<unsigned int, 4294967295, NodeIdDiscriminant> m_left;
@@ -58,18 +58,28 @@ public:
     struct NodeStorage : public hkReferencedObject {
         HK_DECLARE_CLASS_ALLOCATOR(NodeStorage);
         static const hkClass &staticClass();
-        NodeStorage(hkFinishLoadedObjectFlag);
-        NodeStorage(const NodeStorage &);
-        NodeStorage();
+        NodeStorage(hkFinishLoadedObjectFlag flag) : hkReferencedObject(flag), m_storage(flag), m_firstFreeNodeId(flag) {}
+        NodeStorage(const NodeStorage &other) : m_firstFreeNodeId(other.m_firstFreeNodeId) { m_storage.append(other.m_storage.begin(), other.m_storage.getSize()); }
+        NodeStorage() : m_firstFreeNodeId(-1) {}
         virtual ~NodeStorage() {}
-        const Node &getNode(hkHandle<unsigned int, 4294967295, NodeIdDiscriminant>) const;
-        Node &accessNode(hkHandle<unsigned int, 4294967295, NodeIdDiscriminant>);
+        const Node &getNode(hkHandle<unsigned int, 4294967295, NodeIdDiscriminant> nodeId) const { return m_storage[nodeId.value()]; }
+        Node &accessNode(hkHandle<unsigned int, 4294967295, NodeIdDiscriminant> nodeId) { return m_storage[nodeId.value()]; }
         hkHandle<unsigned int, 4294967295, NodeIdDiscriminant> allocate();
         void clear();
-        int getCapacity() const;
-        void release(hkHandle<unsigned int, 4294967295, NodeIdDiscriminant>);
-        void swapStorage(hkArray<Node, hkContainerHeapAllocator> &);
-        void compact();
+        int getCapacity() const { return m_storage.getSize(); }
+        void release(hkHandle<unsigned int, 4294967295, NodeIdDiscriminant> nodeId) {
+            m_storage[nodeId.value()].m_nextFreeNodeId = m_firstFreeNodeId;
+            m_storage[nodeId.value()].clear();
+            m_firstFreeNodeId = nodeId;
+        }
+        void swapStorage(hkArray<Node, hkContainerHeapAllocator> &storage) {
+            m_storage.swap(storage);
+            m_firstFreeNodeId = hkHandle<unsigned int, 4294967295, NodeIdDiscriminant>(-1);
+        }
+        void compact() {
+            m_storage.optimizeCapacity(0, 1);
+            m_firstFreeNodeId = hkHandle<unsigned int, 4294967295, NodeIdDiscriminant>(-1);
+        }
         static const hkInternalClassMember Members[];
     protected:
         hkArray<Node, hkContainerHeapAllocator> m_storage;
@@ -78,7 +88,7 @@ public:
     struct ArraySlot {
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(ArraySlot);
         char operator==(const hkTrait::TraitBool<1> &) const;
-        ArraySlot();
+        ArraySlot() {}
         unsigned int m_offset;
         unsigned int m_size;
     };
@@ -86,13 +96,25 @@ public:
     };
     struct ArrayMgr : public hkcdPlanarGeometryPrimitives::Collection<28> {
         HK_DECLARE_CLASS_ALLOCATOR(ArrayMgr);
-        ArrayMgr();
-        hkHandle<unsigned int, 4294967295, ArrayIdDiscriminant> allocArraySlot();
-        ArraySlot &getArraySlot(hkHandle<unsigned int, 4294967295, ArrayIdDiscriminant>);
-        hkHandle<unsigned int, 0, hkcdPlanarGeometryPolygonCollection::PolygonIdDiscriminant> getPolygonId(hkHandle<unsigned int, 4294967295, ArrayIdDiscriminant>, int);
+        ArrayMgr() { clear(); }
+        hkHandle<unsigned int, 4294967295, ArrayIdDiscriminant> allocArraySlot() {
+            const hkHandle<unsigned int, 4294967295, ArrayIdDiscriminant> arrayId = m_arrays.allocate();
+            ArraySlot &slot = m_arrays[arrayId];
+            slot.m_offset = 0;
+            slot.m_size = 0;
+            return arrayId;
+        }
+        ArraySlot &getArraySlot(hkHandle<unsigned int, 4294967295, ArrayIdDiscriminant> arrayId) { return m_arrays[arrayId]; }
+        hkHandle<unsigned int, 0, hkcdPlanarGeometryPolygonCollection::PolygonIdDiscriminant> getPolygonId(hkHandle<unsigned int, 4294967295, ArrayIdDiscriminant> arrayId, int i) { return hkHandle<unsigned int, 0, hkcdPlanarGeometryPolygonCollection::PolygonIdDiscriminant>(m_storage[m_arrays[arrayId].m_offset + i] & 0x1FFFFFFF); }
         void allocArrayStorage(hkHandle<unsigned int, 4294967295, ArrayIdDiscriminant>, const hkArray<hkHandle<unsigned int, 0, hkcdPlanarGeometryPolygonCollection::PolygonIdDiscriminant>, hkContainerHeapAllocator> &);
         void allocArrayStorage(hkHandle<unsigned int, 4294967295, ArrayIdDiscriminant>, const hkHandle<unsigned int, 0, hkcdPlanarGeometryPolygonCollection::PolygonIdDiscriminant> *, int);
-        void freeArray(hkHandle<unsigned int, 4294967295, ArrayIdDiscriminant>);
+        void freeArray(hkHandle<unsigned int, 4294967295, ArrayIdDiscriminant> arrayId) {
+            const ArraySlot &slot = m_arrays[arrayId];
+            if (slot.m_offset) {
+                blockFree(slot.m_offset, slot.m_size);
+            }
+            m_arrays.release(arrayId);
+        }
         void reset();
     protected:
         hkFreeListArray<ArraySlot, hkHandle<unsigned int, 4294967295, ArrayIdDiscriminant>, 128, hkDefaultFreeListArrayOperations<ArraySlot> > m_arrays;
@@ -127,23 +149,32 @@ public:
     int computeNumNodesWithLabel(unsigned int) const;
     int computeNumLeafNodes() const;
     void dbgPrint() const;
-    const Node &getNode(hkHandle<unsigned int, 4294967295, NodeIdDiscriminant>) const;
-    Node &accessNode(hkHandle<unsigned int, 4294967295, NodeIdDiscriminant>);
-    const NodeStorage *getNodes() const;
-    NodeStorage *accessNodes();
-    hkcdPlanarGeometryPlanesCollection *accessPlanesCollection();
-    const hkcdPlanarGeometryPlanesCollection *getPlanesCollection() const;
-    bool isValid() const;
-    bool isEmpty() const;
+    const Node &getNode(hkHandle<unsigned int, 4294967295, NodeIdDiscriminant> nodeId) const { return m_nodes->getNode(nodeId); }
+    Node &accessNode(hkHandle<unsigned int, 4294967295, NodeIdDiscriminant> nodeId) { return m_nodes->accessNode(nodeId); }
+    const NodeStorage *getNodes() const { return m_nodes; }
+    NodeStorage *accessNodes() { return m_nodes; }
+    hkcdPlanarGeometryPlanesCollection *accessPlanesCollection() { return const_cast<hkcdPlanarGeometryPlanesCollection *>(m_planes.val()); }
+    const hkcdPlanarGeometryPlanesCollection *getPlanesCollection() const { return m_planes; }
+    bool isValid() const { return m_rootNodeId.isValid(); }
+    bool isEmpty() const { return m_rootNodeId.isValid() && getNode(m_rootNodeId).m_typeAndFlags == NODE_TYPE_OUT; }
     bool isInternal(hkHandle<unsigned int, 4294967295, NodeIdDiscriminant>) const;
     hkHandle<unsigned int, 4294967295, NodeIdDiscriminant> createInsideNode(hkHandle<unsigned int, 4294967295, NodeIdDiscriminant>);
     hkHandle<unsigned int, 4294967295, NodeIdDiscriminant> createOutsideNode(hkHandle<unsigned int, 4294967295, NodeIdDiscriminant>);
     hkHandle<unsigned int, 4294967295, NodeIdDiscriminant> createUnknownNode(hkHandle<unsigned int, 4294967295, NodeIdDiscriminant>);
-    const hkHandle<unsigned int, 4294967295, NodeIdDiscriminant> getRootNodeId() const;
-    NodeTypes getNodeLabel(hkHandle<unsigned int, 4294967295, NodeIdDiscriminant>) const;
+    const hkHandle<unsigned int, 4294967295, NodeIdDiscriminant> getRootNodeId() const { return m_rootNodeId; }
+    NodeTypes getNodeLabel(hkHandle<unsigned int, 4294967295, NodeIdDiscriminant> nodeId) const { return static_cast<NodeTypes>(getNode(nodeId).m_typeAndFlags); }
     hkHandle<unsigned int, 4294967295, NodeIdDiscriminant> createNode(hkHandle<unsigned int, 268435455, hkcdPlanarGeometryPrimitives::PlaneIdDiscriminant>, hkHandle<unsigned int, 4294967295, NodeIdDiscriminant>, hkHandle<unsigned int, 4294967295, NodeIdDiscriminant>);
-    void setRootNode(hkHandle<unsigned int, 4294967295, NodeIdDiscriminant>);
-    bool canCollapse(hkHandle<unsigned int, 4294967295, NodeIdDiscriminant>) const;
+    void setRootNode(hkHandle<unsigned int, 4294967295, NodeIdDiscriminant> nodeId) { m_rootNodeId = nodeId; }
+    // Both children are leaves with the same label.
+    bool canCollapse(hkHandle<unsigned int, 4294967295, NodeIdDiscriminant> nodeId) const {
+        if (!nodeId.isValid()) {
+            return false;
+        }
+        const Node &node = getNode(nodeId);
+        const unsigned int leftLabel = getNode(node.m_left).m_typeAndFlags;
+        const unsigned int rightLabel = getNode(node.m_right).m_typeAndFlags;
+        return leftLabel == rightLabel && (leftLabel == NODE_TYPE_IN || leftLabel == NODE_TYPE_OUT);
+    }
 protected:
     int pickSplittingPlane(const hkcdPlanarGeometry &, hkPseudoRandomGenerator &, const hkHandle<unsigned int, 268435455, hkcdPlanarGeometryPrimitives::PlaneIdDiscriminant> *, int, const hkHandle<unsigned int, 0, hkcdPlanarGeometryPolygonCollection::PolygonIdDiscriminant> *, int);
 public:

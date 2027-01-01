@@ -9,14 +9,12 @@ class BGSKeyword;
 class BGSListForm;
 class BGSLocation;
 class BGSLocationRefType;
-class BSTArrayHeapAllocator;
 struct SpecialRefData;
 struct UnloadedRefData;
-template <class T> struct BSTScatterTableDefaultHashPolicy;
 
 struct OverrideData {
-    BSTArray<UnloadedRefData, BSTArrayHeapAllocator> AddedDataA;
-    BSTSet<unsigned int, BSTScatterTableDefaultHashPolicy> RemovedDataSet;
+    BSTArray<UnloadedRefData> AddedDataA;
+    BSTSet<unsigned int> RemovedDataSet;
 };
 
 class QueuedPromoteLocationReferencesTask : public QueuedPromoteReferencesTask {
@@ -31,7 +29,8 @@ protected:
 class RefTypeFlagCheckCounter {
     RefTypeFlagCheckCounter();
 public:
-    RefTypeFlagCheckCounter(BGSLocation *apLoc, BGSListForm *apTypeList, BGSLocationRefType *apType, SpecialRefMetaData::FLAG aeFlag, bool abValue, bool abIgnoreDisabled);
+    RefTypeFlagCheckCounter(BGSLocation *apLoc, BGSListForm *apTypeList, BGSLocationRefType *apType, SpecialRefMetaData::FLAG aeFlag,
+                            bool abValue, bool abIgnoreDisabled);
     BSContainer::ForEachResult operator()(const SpecialRefData &aData);
     unsigned int QFoundCount();
     unsigned int QTotalCount();

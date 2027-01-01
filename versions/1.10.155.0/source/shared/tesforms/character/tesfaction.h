@@ -27,7 +27,6 @@ struct FACTION_DATA;
 struct FACTION_VENDOR_DATA;
 struct RANK_DATA;
 template <class T, class U, template <class, class> class V> class BSTHashMap;
-template <class T, class U> struct BSTDefaultScatterTable;
 namespace BSStreamer { class ScrapStreamer; }
 
 struct FACTION_RANK {
@@ -215,7 +214,7 @@ protected:
 public:
     static const unsigned int uiTypeID = FACT_ID;
 protected:
-    BSTHashMap<const TESNPC *, unsigned int, BSTDefaultScatterTable> *pCrimeGoldMap;
+    BSTHashMap<const TESNPC *, unsigned int> *pCrimeGoldMap;
     FACTION_DATA data;
     FACTION_CRIME_DATA CrimeData;
     FACTION_VENDOR_DATA VendorData;

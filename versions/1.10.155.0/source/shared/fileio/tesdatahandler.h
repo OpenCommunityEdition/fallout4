@@ -1,4 +1,5 @@
 #pragma once
+#include "bsmain/bspointerhandle.h"
 #include "shared/extradata/extradatalist.h"
 #include "bscore/bstarrayalg.h"
 #include <functional>
@@ -18,7 +19,6 @@ class BGSObjectInstanceExtra;
 class BGSPrimitive;
 class BSFixedString;
 class BSFixedStringCS;
-class BSTArrayHeapAllocator;
 class ExtraDataList;
 class NiAVObject;
 class NiPoint3;
@@ -42,8 +42,6 @@ template <class T, class U> class BSPointerHandle;
 template <class T> class BSScrapArray;
 template <class T> class NiPointer;
 template <class T> struct BSTSingletonSDMOpStaticBuffer;
-template <class T> struct BSTSmartPointerIntrusiveRefCount;
-template <int T, int U> class BSUntypedPointerHandle;
 namespace BSResource { namespace Archive2 { class RegisteredEvent; }}
 namespace BSStaticTriShapeDB { struct PSGRegisteredEvent; }
 
@@ -73,8 +71,14 @@ struct BGSHotloadCompletedEvent {
 
 struct NEW_REFR_DATA {
     virtual void HandlePre3D(TESObjectREFR &) {}
-    NEW_REFR_DATA(TESBoundObject *apObject, const NiPoint3 &aLocation, const NiPoint3 &aDirection, TESObjectCELL *apInterior, TESWorldSpace *apWorld, TESObjectREFR *apReference, BGSPrimitive *apAddPrimitive, void *apAdditionalData, bool abForcePersist, bool abClearStillLoadingFlag, ExtraDataList *apExtra, INSTANCE_FILTER *apInstanceFilter, bool abInitiallyDisabled)
-        : kLocation(aLocation), kDirection(aDirection), pObject(apObject), pInterior(apInterior), pWorld(apWorld), pReference(apReference), pAddPrimitive(apAddPrimitive), pAdditionalData(apAdditionalData), spExtra(apExtra), pInstanceFilter(apInstanceFilter), pModExtra(0), uiMaxLevel(0), bForcePersist(abForcePersist), bClearStillLoadingFlag(abClearStillLoadingFlag), bInitializeScripts(true), bInitiallyDisabled(abInitiallyDisabled) {}
+    NEW_REFR_DATA(TESBoundObject *apObject, const NiPoint3 &aLocation, const NiPoint3 &aDirection, TESObjectCELL *apInterior,
+                  TESWorldSpace *apWorld, TESObjectREFR *apReference, BGSPrimitive *apAddPrimitive, void *apAdditionalData,
+                  bool abForcePersist, bool abClearStillLoadingFlag, ExtraDataList *apExtra, INSTANCE_FILTER *apInstanceFilter,
+                  bool abInitiallyDisabled)
+        : kLocation(aLocation), kDirection(aDirection), pObject(apObject), pInterior(apInterior), pWorld(apWorld), pReference(apReference),
+          pAddPrimitive(apAddPrimitive), pAdditionalData(apAdditionalData), spExtra(apExtra), pInstanceFilter(apInstanceFilter),
+          pModExtra(0), uiMaxLevel(0), bForcePersist(abForcePersist), bClearStillLoadingFlag(abClearStillLoadingFlag),
+          bInitializeScripts(true), bInitiallyDisabled(abInitiallyDisabled) {}
     NEW_REFR_DATA();
     const NEW_REFR_DATA &operator=(const NEW_REFR_DATA &);
     NiPoint3 kLocation;
@@ -85,7 +89,7 @@ struct NEW_REFR_DATA {
     TESObjectREFR *pReference;
     BGSPrimitive *pAddPrimitive;
     void *pAdditionalData;
-    BSTSmartPointer<ExtraDataList, BSTSmartPointerIntrusiveRefCount> spExtra;
+    BSTSmartPointer<ExtraDataList> spExtra;
     INSTANCE_FILTER *pInstanceFilter;
     BGSObjectInstanceExtra *pModExtra;
     unsigned short uiMaxLevel;
@@ -95,13 +99,16 @@ struct NEW_REFR_DATA {
     bool bInitiallyDisabled;
 };
 
-class TESDataHandler : public BSTEventSource<BGSHotloadCompletedEvent>, public BSTSingletonSDM<TESDataHandler, BSTSingletonSDMOpStaticBuffer> {
+class TESDataHandler : public BSTEventSource<BGSHotloadCompletedEvent>,
+        public BSTSingletonSDM<TESDataHandler, BSTSingletonSDMOpStaticBuffer> {
 public:
     struct ArchiveRegistrationListener : public BSTEventSink<BSResource::Archive2::RegisteredEvent> {
-        virtual BSEventNotifyControl ProcessEvent(const BSResource::Archive2::RegisteredEvent &, BSTEventSource<BSResource::Archive2::RegisteredEvent> *);
+        virtual BSEventNotifyControl ProcessEvent(const BSResource::Archive2::RegisteredEvent &,
+                                                  BSTEventSource<BSResource::Archive2::RegisteredEvent> *);
     };
     struct PSGRegistrationListener : public BSTEventSink<BSStaticTriShapeDB::PSGRegisteredEvent> {
-        virtual BSEventNotifyControl ProcessEvent(const BSStaticTriShapeDB::PSGRegisteredEvent &, BSTEventSource<BSStaticTriShapeDB::PSGRegisteredEvent> *);
+        virtual BSEventNotifyControl ProcessEvent(const BSStaticTriShapeDB::PSGRegisteredEvent &,
+                                                  BSTEventSource<BSStaticTriShapeDB::PSGRegisteredEvent> *);
     };
     TESDataHandler();
     ~TESDataHandler();
@@ -118,9 +125,12 @@ public:
     void GetObjectCounts();
     void UpdateAutoCalcNPCs();
     void GenerateDefaultObjects();
-    void EnumReferencesCloseToPoint(TESObjectCELL *apPoint1Cell, const NiPoint3 &aPoint1, float afRadius1, const NiPoint3 &aPoint2, float afRadius2, bool (*apfnEnumFunc)(TESObjectREFR *, __int64), __int64 aiEnumData);
-    void EnumReferencesCloseToPoint(const NiPoint3 &aPoint1, float afRadius1, const NiPoint3 &aPoint2, float afRadius2, bool (*apfnEnumFunc)(TESObjectREFR *, __int64), __int64 aiEnumData);
-    void EnumReferencesCloseToRef(TESObjectREFR *apRef, float afRadius1, const NiPoint3 &aPoint2, float afRadius2, bool (*apfnEnumFunc)(TESObjectREFR *, __int64), __int64 aiEnumData);
+    void EnumReferencesCloseToPoint(TESObjectCELL *apPoint1Cell, const NiPoint3 &aPoint1, float afRadius1, const NiPoint3 &aPoint2,
+                                    float afRadius2, bool (*apfnEnumFunc)(TESObjectREFR *, __int64), __int64 aiEnumData);
+    void EnumReferencesCloseToPoint(const NiPoint3 &aPoint1, float afRadius1, const NiPoint3 &aPoint2, float afRadius2,
+                                    bool (*apfnEnumFunc)(TESObjectREFR *, __int64), __int64 aiEnumData);
+    void EnumReferencesCloseToRef(TESObjectREFR *apRef, float afRadius1, const NiPoint3 &aPoint2, float afRadius2,
+                                  bool (*apfnEnumFunc)(TESObjectREFR *, __int64), __int64 aiEnumData);
     TESObjectList *GetObjectList();
     BSSimpleList<TESFile *> *GetFileList() { return &listFiles; }
     NiTList<TESForm *> *GetBadFormList();
@@ -149,15 +159,21 @@ public:
     TESWorldSpace *GetWorldSpaceForCell(const TESObjectCELL *apCell);
     void UnloadCell(TESObjectCELL *apCell);
     void UnloadCell(short aiX, short aiY, TESWorldSpace *apWorldSpace);
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > CreateReferenceInLoadedArea(TESBoundObject *apObject, const NiPoint3 &aLocation, const NiPoint3 &aDirection, bool abCalcLocation, BGSPrimitive *apAddPrimitive, void *apAdditionalData);
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > CreateReferenceAtLocation(NEW_REFR_DATA &arData);
+    BSPointerHandle<TESObjectREFR> CreateReferenceInLoadedArea(TESBoundObject *apObject, const NiPoint3 &aLocation,
+                                                               const NiPoint3 &aDirection, bool abCalcLocation,
+                                                               BGSPrimitive *apAddPrimitive, void *apAdditionalData);
+    BSPointerHandle<TESObjectREFR> CreateReferenceAtLocation(NEW_REFR_DATA &arData);
     TESObjectCELL *SelectCell(NiPoint3 location, bool *cellCreated, TESWorldSpace *apWorldSpace);
     bool AssignToCell(TESObjectCELL *apCell, TESObjectREFR *apRef);
     bool PlaceInExterior(TESObjectREFR *apRef, TESWorldSpace *apWorldSpace);
     void RemoveDuplicateReferences();
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > CreateProjectileAtLocation(TESBoundObject *apObject, const NiPoint3 &aLocation, const NiPoint3 &aDirection, TESObjectCELL *apInterior, TESWorldSpace *apWorld);
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > CreateExplosionAtLocation(TESBoundObject *apObject, const NiPoint3 &aLocation, const NiPoint3 &aDirection, TESObjectCELL *apInterior, TESWorldSpace *apWorld);
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > CreateHazardAtLocation(TESBoundObject *apObject, const NiPoint3 &aLocation, TESObjectCELL *apInterior, TESWorldSpace *apWorld, bool abForcePersist);
+    BSPointerHandle<TESObjectREFR> CreateProjectileAtLocation(TESBoundObject *apObject, const NiPoint3 &aLocation,
+                                                              const NiPoint3 &aDirection, TESObjectCELL *apInterior,
+                                                              TESWorldSpace *apWorld);
+    BSPointerHandle<TESObjectREFR> CreateExplosionAtLocation(TESBoundObject *apObject, const NiPoint3 &aLocation,
+                                                             const NiPoint3 &aDirection, TESObjectCELL *apInterior, TESWorldSpace *apWorld);
+    BSPointerHandle<TESObjectREFR> CreateHazardAtLocation(TESBoundObject *apObject, const NiPoint3 &aLocation, TESObjectCELL *apInterior,
+                                                          TESWorldSpace *apWorld, bool abForcePersist);
     TESFile *GetListFile(unsigned int pname);
     TESFile *GetListFile(const char *pname);
     bool RemoveListFile(TESFile *apFile);
@@ -216,7 +232,7 @@ public:
     bool QHotLoading() const { return bHotLoading; }
     void SortAllList();
     void FlushSoundBuffers();
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > CreateBarterContainer(TESObjectREFR *apVendor);
+    BSPointerHandle<TESObjectREFR> CreateBarterContainer(TESObjectREFR *apVendor);
     void ClearBarterContainer();
     static bool FillBarterContainer(TESObjectREFR *apRef, __int64 aiFilterData);
     static TESObjectREFR *GetBarterContainer() { return spBarterContainer; }
@@ -230,23 +246,29 @@ public:
     template <class Functor>
     void ForEachFormOfType(ENUM_FORM_ID aeType, Functor &arFunc) {
         for (TESForm *pform : pFormArrayA[aeType]) {
-            if (pform && arFunc(pform) == BSContainer::Stop)
-                break;
+            if (pform) {
+                BSContainer::ForEachResult result = arFunc(pform);
+                if (result == BSContainer::Stop)
+                    break;
+            }
         }
     }
 
     template <class Functor>
     void ForEachFormOfType(ENUM_FORM_ID aeType, const Functor &arFunc) {
         for (TESForm *pform : pFormArrayA[aeType]) {
-            if (pform && arFunc(pform) == BSContainer::Stop)
-                break;
+            if (pform) {
+                BSContainer::ForEachResult result = arFunc(pform);
+                if (result == BSContainer::Stop)
+                    break;
+            }
         }
     }
 
     // The same for a class of forms, which the functor gets as what they are.
     template <class T, class Functor>
     void ForEachFormOfTypeT(const Functor &arFunc) {
-        BSTArray<TESForm *, BSTArrayHeapAllocator> &rformA = pFormArrayA[T::uiTypeID];
+        BSTArray<TESForm *> &rformA = pFormArrayA[T::uiTypeID];
         for (TESForm *pform : rformA) {
             if (pform) {
                 BSContainer::ForEachResult result = arFunc(static_cast<T *>(pform));
@@ -328,7 +350,7 @@ protected:
     static __declspec(thread) bool bHotLoading;
     static NiPointer<TESObjectREFR> spBarterContainer;
     TESObjectList *pObjectList;
-    BSTArray<TESForm *, BSTArrayHeapAllocator> pFormArrayA[159];
+    BSTArray<TESForm *> pFormArrayA[159];
     TESRegionList *pRegionList;
     NiTPrimitiveArray<TESObjectCELL *> arrayInteriorCells;
     NiTPrimitiveArray<BGSAddonNode *> arrayAddonNodes;
@@ -337,7 +359,7 @@ protected:
     TESFile *pActiveFile;
     BSSimpleList<TESFile *> listFiles;
     TESFileCollection CompiledFileCollection;
-    BSTArray<unsigned int, BSTArrayHeapAllocator> ReleasedFormIDArray;
+    BSTArray<unsigned int> ReleasedFormIDArray;
     bool bMasterSave;
     bool bBlockSave;
     bool bSaveLoadGame;
@@ -363,5 +385,6 @@ struct TESDataHandlerPostBuildFileListEvent {
     TESDataHandler *pHandler;
 };
 
-class TESDataHandlerPostBuildFileListSource : public BSTEventSource<TESDataHandlerPostBuildFileListEvent>, public BSTSingletonExplicit<TESDataHandlerPostBuildFileListSource> {
+class TESDataHandlerPostBuildFileListSource : public BSTEventSource<TESDataHandlerPostBuildFileListEvent>,
+        public BSTSingletonExplicit<TESDataHandlerPostBuildFileListSource> {
 };

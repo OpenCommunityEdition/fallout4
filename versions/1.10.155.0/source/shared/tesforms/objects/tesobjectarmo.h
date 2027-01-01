@@ -1,4 +1,5 @@
 #pragma once
+#include "bssystem/bstsmartpointer.h"
 #include "bscore/bsttuple.h"
 #include "bscore/bstarray.h"
 #include "shared/formcomponents/bgsattachparentarray.h"
@@ -22,7 +23,6 @@
 class ActorValueInfo;
 class BGSKeyword;
 class BGSMaterialSwap;
-class BSTArrayHeapAllocator;
 class BipedAnim;
 class EnchantmentItem;
 class TESFile;
@@ -34,10 +34,12 @@ template <class T, class U> struct BSTTuple;
 template <class T, template <class> class U> class BSTSmartPointer;
 template <class T> class BGSObjectInstanceT;
 template <class T> class BSSimpleList;
-template <class T> struct BSTSmartPointerIntrusiveRefCount;
 namespace BGSTypedFormValuePair { union SharedVal; }
 
-class TESObjectARMO : public TESBoundObject, public TESFullName, public TESRaceForm, public TESEnchantableForm, public BGSDestructibleObjectForm, public BGSPickupPutdownSounds, public TESBipedModelForm, public BGSEquipType, public BGSBipedObjectForm, public BGSBlockBashData, public BGSKeywordForm, public TESDescription, public BGSInstanceNamingRulesForm {
+class TESObjectARMO : public TESBoundObject, public TESFullName, public TESRaceForm, public TESEnchantableForm,
+        public BGSDestructibleObjectForm, public BGSPickupPutdownSounds, public TESBipedModelForm, public BGSEquipType,
+        public BGSBipedObjectForm, public BGSBlockBashData, public BGSKeywordForm, public TESDescription,
+        public BGSInstanceNamingRulesForm {
 public:
     struct InstanceData : public TBO_InstanceData {
         InstanceData();
@@ -51,10 +53,10 @@ public:
         virtual BGSBlockBashData *GetBlockBashData() const;
         virtual void CreateBlockBashData();
         virtual void DeleteBlockBashData();
-        virtual BSTArray<EnchantmentItem *, BSTArrayHeapAllocator> *GetEnchantmentArray() const;
+        virtual BSTArray<EnchantmentItem *> *GetEnchantmentArray() const;
         virtual void CreateEnchantmentArray();
         virtual void DeleteEnchantmentArray();
-        virtual BSTArray<BGSMaterialSwap *, BSTArrayHeapAllocator> *GetMaterialSwapArray() const;
+        virtual BSTArray<BGSMaterialSwap *> *GetMaterialSwapArray() const;
         virtual void CreateMaterialSwapArray();
         virtual void DeleteMaterialSwapArray();
         virtual float GetWeight() const;
@@ -69,12 +71,12 @@ public:
         template <class Functor>
         void ForEachActorValue(const Functor &arFunc) const { BGSTypedFormValuePair::ForEachPair(arFunc, pActorValuesA); }
 
-        BSTArray<EnchantmentItem *, BSTArrayHeapAllocator> *pEnchantments;
-        BSTArray<BGSMaterialSwap *, BSTArrayHeapAllocator> *pMaterialSwapA;
+        BSTArray<EnchantmentItem *> *pEnchantments;
+        BSTArray<BGSMaterialSwap *> *pMaterialSwapA;
         BGSBlockBashData *pBlockBashData;
         BGSKeywordForm *pKeywords;
-        BSTArray<BSTTuple<TESForm *, BGSTypedFormValuePair::SharedVal>, BSTArrayHeapAllocator> *pDamageTypesA;
-        BSTArray<BSTTuple<TESForm *, BGSTypedFormValuePair::SharedVal>, BSTArrayHeapAllocator> *pActorValuesA;
+        BSTArray<BSTTuple<TESForm *, BGSTypedFormValuePair::SharedVal> > *pDamageTypesA;
+        BSTArray<BSTTuple<TESForm *, BGSTypedFormValuePair::SharedVal> > *pActorValuesA;
         float fWeight;
         float fColorRemappingIndex;
         unsigned int uiValue;
@@ -103,7 +105,7 @@ public:
         float fWeight;
         unsigned int uiHealth;
     };
-    typedef BSTArray<TESObjectARMO::ArmorAddon, BSTArrayHeapAllocator> ArmorModelArray;
+    typedef BSTArray<TESObjectARMO::ArmorAddon> ArmorModelArray;
     virtual TBO_InstanceData *CreateInstanceData(const TBO_InstanceData *apCopyFrom) const;
     virtual const TESObjectARMO::InstanceData *GetBaseInstanceData() const { return &data; }
     TESObjectARMO();
@@ -116,9 +118,10 @@ public:
     void CopyFromTemplate();
     virtual TESFile *GetDescriptionOwnerFile() const { return pTemplate ? pTemplate->GetFile(-1) : GetFile(-1); }
     virtual void InitItemImpl();
-    static void AddToBiped(const BGSObjectInstanceT<TESObjectARMO> &arArmor, TESRace *apRace, const BSTSmartPointer<BipedAnim, BSTSmartPointerIntrusiveRefCount> &aspBiped, SEX aeSex, unsigned short auiIndex);
+    static void AddToBiped(const BGSObjectInstanceT<TESObjectARMO> &arArmor, TESRace *apRace, const BSTSmartPointer<BipedAnim> &aspBiped,
+                           SEX aeSex, unsigned short auiIndex);
     void BuildDefaultModelList(BSSimpleList<const char *> &arList, SEX aeSex);
-    const BSTArray<TESObjectARMO::ArmorAddon, BSTArrayHeapAllocator> *GetModelArray() const { return &ModelArray; }
+    const BSTArray<TESObjectARMO::ArmorAddon> *GetModelArray() const { return &ModelArray; }
     bool UseArmor(TESRace *apRace);
     bool UseModel(TESRace *apRace, int aiIndex);
     bool GetShield(BIPED_OBJECT aeShieldObject) const;
@@ -148,7 +151,7 @@ public:
     static const unsigned int uiTypeID = ARMO_ID;
 protected:
     TESObjectARMO::InstanceData data;
-    BSTArray<TESObjectARMO::ArmorAddon, BSTArrayHeapAllocator> ModelArray;
+    BSTArray<TESObjectARMO::ArmorAddon> ModelArray;
     TESObjectARMO *pTemplate;
     BGSAttachParentArray AttachParents;
 };

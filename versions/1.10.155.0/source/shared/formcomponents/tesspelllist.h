@@ -46,14 +46,16 @@ public:
     bool HasLeveledSpell(TESLevSpell *apSpell) const;
     unsigned int QLeveledSpellCount() const;
     bool HasShout(TESShout *apShout) const;
-    unsigned int QShoutCount() const;
+    unsigned int QShoutCount() const { return pSpellData ? pSpellData->uiNumShouts : 0; }
     SpellItem *GetSpellItem(unsigned int auiIndex) const {
         return pSpellData ? auiIndex < pSpellData->uiNumSpells ? pSpellData->pSpellsA[auiIndex] : 0 : 0;
     }
     TESLevSpell *GetLeveledSpell(unsigned int auiIndex) const {
         return pSpellData ? auiIndex < pSpellData->uiNumLevSpells ? pSpellData->pLevSpellsA[auiIndex] : 0 : 0;
     }
-    TESShout *GetShout(unsigned int auiIndex) const;
+    TESShout *GetShout(unsigned int auiIndex) const {
+        return pSpellData && auiIndex < pSpellData->uiNumShouts ? pSpellData->pShoutsA[auiIndex] : 0;
+    }
     void SaveGame(BGSSaveFormBuffer *apSaveGameBuffer);
     void LoadGame(BGSLoadFormBuffer *apLoadGameBuffer);
 protected:

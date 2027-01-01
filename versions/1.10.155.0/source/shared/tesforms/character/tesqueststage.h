@@ -6,7 +6,6 @@
 #include "bscore/bsstring.h"
 #endif
 
-class BSTArrayHeapAllocator;
 class TESFile;
 class TESForm;
 class TESQuest;
@@ -67,7 +66,7 @@ public:
 public:
     static const unsigned short usInvalidStageIndexC;
 private:
-    BSTArray<TESQuestStageItem *, BSTArrayHeapAllocator> ListStageItemsA;
+    BSTArray<TESQuestStageItem *> ListStageItemsA;
     QUEST_STAGE_DATA m_Data;
 };
 
@@ -102,7 +101,7 @@ private:
     BGSLocalizedStringDL LogEntry;
     unsigned char m_Data;
 #ifdef BETAVERSION
-    BSStringT<char, -1, DynamicMemoryManagementPol> cNotes;
+    BSString cNotes;
 #endif
     unsigned char ucIndex;
     bool m_bHasLogEntry;

@@ -1,4 +1,5 @@
 #pragma once
+#include "bscore/bsstring.h"
 #include "bscore/bstarray.h"
 #include "shared/formcomponents/bgskeywordform.h"
 #include "shared/formcomponents/tesform.h"
@@ -8,12 +9,9 @@
 class BGSInstanceNamingRules;
 class BGSLoadFormBuffer;
 class BGSSaveFormBuffer;
-class BSTArrayHeapAllocator;
 class TBO_InstanceData;
 class TESBoundObject;
 class TESFile;
-template <class T, int U, template <class, int> class V> class BSStringT;
-template <class T, int U> class DynamicMemoryManagementPol;
 
 class BGSInstanceNamingRules : public TESForm {
 public:
@@ -56,7 +54,7 @@ public:
         unsigned short usIndex;
         bool bRevert;
     };
-    class RuleSet : public BSTArray<BGSInstanceNamingRules::RuleData, BSTArrayHeapAllocator> {
+    class RuleSet : public BSTArray<BGSInstanceNamingRules::RuleData> {
     public:
         unsigned int InsertNewData(unsigned short ausNewDataIndex);
     };
@@ -68,7 +66,7 @@ public:
     virtual void Copy(TESForm *apCopy);
     static void Export();
     ENUM_FORM_ID QFormType() const { return eType; }
-    bool GenerateName(const TESBoundObject &arObj, TBO_InstanceData *apInstanceData, BSStringT<char, -1, DynamicMemoryManagementPol> &arOut) const;
+    bool GenerateName(const TESBoundObject &arObj, TBO_InstanceData *apInstanceData, BSString &arOut) const;
     void MergeWith(const BGSInstanceNamingRules &arSourceForm);
     virtual void SaveGame(BGSSaveFormBuffer *apSaveGameBuffer);
     virtual void LoadGame(BGSLoadFormBuffer *apLoadGameBuffer);
@@ -86,5 +84,5 @@ public:
 private:
     ENUM_FORM_ID eType;
     BGSInstanceNamingRules::RuleSet pRuleSetA[10];
-    BSTArray<const BGSInstanceNamingRules *, BSTArrayHeapAllocator> MergeSourceA;
+    BSTArray<const BGSInstanceNamingRules *> MergeSourceA;
 };

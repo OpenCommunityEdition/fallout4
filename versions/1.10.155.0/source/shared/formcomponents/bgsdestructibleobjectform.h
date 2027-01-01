@@ -1,4 +1,5 @@
 #pragma once
+#include "bscore/bstarray.h"
 #include "bscore/bsttuple.h"
 #include "bsmain/iomanagerdef.h"
 #include "bsmain/queuedfiles.h"
@@ -12,7 +13,6 @@ class BGSDebris;
 class BGSDestructibleObjectForm;
 class BGSExplosion;
 class BGSModelMaterialSwap;
-class BSTArrayHeapAllocator;
 class DestructibleObjectData;
 class DestructibleObjectStage;
 class IDebugText;
@@ -52,15 +52,15 @@ public:
     void CreateReplacementModel();
     void Copy(DestructibleObjectStage *apCopy);
     void CheckReplacementModel();
-    bool GetCapDamage() { return (cFlags & 1) ? true : false; }
+    bool GetCapDamage() { return (cFlags & FLAG_CAP_DAMAGE) ? true : false; }
     void SetCapDamage(bool);
-    bool GetDisableObject() { return (cFlags & 0x2) ? true : false; }
+    bool GetDisableObject() { return (cFlags & FLAG_DISABLE_OBJECT) ? true : false; }
     void SetDisableObject(bool);
-    bool GetDestroyObject() { return (cFlags & 0x4) ? true : false; }
+    bool GetDestroyObject() { return (cFlags & FLAG_DESTROY_OBJECT) ? true : false; }
     void SetDestroyObject(bool);
-    bool GetIgnoreExternalDamage() { return (cFlags & 0x8) ? true : false; }
+    bool GetIgnoreExternalDamage() { return (cFlags & FLAG_IGNORE_EXTERNAL_DAMAGE) ? true : false; }
     void SetIgnoreExternalDamage(bool);
-    bool GetBecomesDynamic() { return (cFlags & 0x10) ? true : false; }
+    bool GetBecomesDynamic() { return (cFlags & FLAG_BECOMES_DYNAMIC) ? true : false; }
     void SetBecomesDynamic(bool);
     unsigned int GetSequenceNameLength() const;
     const char *QSequenceName() const;
@@ -96,7 +96,7 @@ public:
     unsigned char cNumStages;
     unsigned char cFlags;
     DestructibleObjectStage **pStagesArray;
-    BSTArray<BSTTuple<TESForm *, BGSTypedFormValuePair::SharedVal>, BSTArrayHeapAllocator> *pDamageTypesA;
+    BSTArray<BSTTuple<TESForm *, BGSTypedFormValuePair::SharedVal> > *pDamageTypesA;
     volatile int iReplacementModelRefCount;
     NiPointer<QueuedFile> spPreloadedReplacementModels;
 };
@@ -146,32 +146,34 @@ public:
     static int GetModelSwapIndex(TESForm *apForm, TESModel *apModelSwap);
     static TESModel *GetModelSwap(TESForm *apForm, int aiModelSwapIndex);
     bool HasValidStages();
-    bool GetTargetableInVATS() { return pData && (pData->cFlags & 0x1) > 0; }
+    bool GetTargetableInVATS() { return pData && (pData->cFlags & DOB_TARGETABLEINVATS) > 0; }
     void SetTargetableInVATS(bool);
-    bool GetLargeActorDestroys() { return pData && (pData->cFlags & 0x2) > 0; }
+    bool GetLargeActorDestroys() { return pData && (pData->cFlags & DOB_LARGE_ACTOR_DESTROYS) > 0; }
     void SetLargeActorDestroys(bool);
-    bool GetHasExplosion() { return pData && (pData->cFlags & 0x80) > 0; }
+    bool GetHasExplosion() { return pData && (pData->cFlags & DOB_HAS_EXPLOSION) > 0; }
     void SetHasExplosion(bool abValue) {
         if (pData) {
             if (abValue)
-                pData->cFlags |= 0x80;
+                pData->cFlags |= DOB_HAS_EXPLOSION;
             else
-                pData->cFlags &= ~0x80;
+                pData->cFlags &= ~DOB_HAS_EXPLOSION;
         }
     }
     unsigned int GetMaxHealth(TESObjectREFR *apRef);
     void DamageObject(TESObjectREFR *apRef, const ActorValueInfo *arDamageType, float afDamage, bool abSelfDamage);
     void DamageObject(TESObjectREFR *apRef, const BGSDamageType &arDamageType, float afDamage, bool abSelfDamage);
     void DamageObject(TESObjectREFR *apRef, float afDamage, bool abSelfDamage);
-    unsigned int SpawnExplosionsAtBlastNodes(NiAVObject *apRoot, BGSExplosion *apExplosion, unsigned int aiStageIndex, TESObjectREFR *apRef);
-    void FindBlastNodes(NiAVObject *apRoot, unsigned int aiStageIndex, BSTArray<NiNode *, BSTArrayHeapAllocator> &arNodeArray);
-    unsigned int SpawnDebrisAtDebrisNodes(NiAVObject *apRoot, BGSDebris *apDebris, unsigned int aiStageIndex, TESObjectREFR *apRef, unsigned int aiNumParticles);
-    void FindDebrisNodes(NiAVObject *apRoot, unsigned int aiStageIndex, BSTArray<NiNode *, BSTArrayHeapAllocator> &arNodeArray);
+    unsigned int SpawnExplosionsAtBlastNodes(NiAVObject *apRoot, BGSExplosion *apExplosion, unsigned int aiStageIndex,
+                                             TESObjectREFR *apRef);
+    void FindBlastNodes(NiAVObject *apRoot, unsigned int aiStageIndex, BSTArray<NiNode *> &arNodeArray);
+    unsigned int SpawnDebrisAtDebrisNodes(NiAVObject *apRoot, BGSDebris *apDebris, unsigned int aiStageIndex, TESObjectREFR *apRef,
+                                          unsigned int aiNumParticles);
+    void FindDebrisNodes(NiAVObject *apRoot, unsigned int aiStageIndex, BSTArray<NiNode *> &arNodeArray);
     static void UpdateDamageStageNodes(NiAVObject *apRoot, unsigned int aiStageIndex);
-    void FindDamageStageNodes(NiAVObject *apRoot, unsigned int aiStageIndex, BSTArray<NiNode *, BSTArrayHeapAllocator> &arNodeArray);
+    void FindDamageStageNodes(NiAVObject *apRoot, unsigned int aiStageIndex, BSTArray<NiNode *> &arNodeArray);
     bool UpdateCurrentDamageStage(TESObjectREFR *apRef, bool abForceUpdate);
     void ApplyTerminalDamage(TESObjectREFR *apRef);
-    void FindModelSwapNodes(NiAVObject *apRoot, BSTArray<NiNode *, BSTArrayHeapAllocator> &arNodeArray);
+    void FindModelSwapNodes(NiAVObject *apRoot, BSTArray<NiNode *> &arNodeArray);
     static void UpdateDestructibleObjects();
     static void RemoveDestructibleObject(TESObjectREFR *apRef);
     static int CalcDestructionStage(TESObjectREFR *apRef);
@@ -180,10 +182,14 @@ public:
     void PreloadReplacementModels(TESBoundObject *apObject);
     void UnloadReplacementModels();
     static bool IsDangerousObject(TESForm *apForm);
-    float CalculateDangerousExplosionDamage(unsigned char apRef, float afRequiredRadius, float afRequiredDamage, BGSExplosion **apOutExplosion);
-    static float CalculateDangerousExplosionDamage(TESObjectREFR *apRef, float afRequiredRadius, float afRequiredDamage, BGSExplosion **apOutExplosion);
-    float CalculateDangerousExplosionTerminalTime(unsigned char acCurrentHealthPercentage, float afRequiredRadius, float afRequiredDamage, BGSExplosion **apOutExplosion, bool *apOutIsObjectBeingDestroyed);
-    static bool CalculateDangerousExplosionResults(TESObjectREFR &arRef, float afDPS, float afTime, BSScrapArray<BSTTuple<BGSExplosion *, float> > &arExplosionArray);
+    float CalculateDangerousExplosionDamage(unsigned char apRef, float afRequiredRadius, float afRequiredDamage,
+                                            BGSExplosion **apOutExplosion);
+    static float CalculateDangerousExplosionDamage(TESObjectREFR *apRef, float afRequiredRadius, float afRequiredDamage,
+                                                   BGSExplosion **apOutExplosion);
+    float CalculateDangerousExplosionTerminalTime(unsigned char acCurrentHealthPercentage, float afRequiredRadius, float afRequiredDamage,
+                                                  BGSExplosion **apOutExplosion, bool *apOutIsObjectBeingDestroyed);
+    static bool CalculateDangerousExplosionResults(TESObjectREFR &arRef, float afDPS, float afTime,
+                                                   BSScrapArray<BSTTuple<BGSExplosion *, float> > &arExplosionArray);
     void DisplayDebugText(IDebugText *apDebugText, TESObjectREFR *apRef);
     void DisplayNodeDebugText(IDebugText *apDebugText, TESObjectREFR *apRef);
     static unsigned int GetSelfDamage(TESObjectREFR *apRef, float afHealth);

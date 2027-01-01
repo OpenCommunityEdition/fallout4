@@ -1,10 +1,10 @@
 #pragma once
 #include "bscore/bsthashmap.h"
 #include "bspathfinding/bsnavmeshdef.h"
+#include "bspathfinding/bspathinglockdata.h"
 #include "bspathfinding/ipathsmootherraycast.h"
 #include "bssystem/bstsmartpointer.h"
 
-class BSPathingLockData;
 class EdgeFilterFunctor;
 class NiPoint3;
 class PathSmootherActorWidthCast;
@@ -48,7 +48,8 @@ private:
 class EdgeFilterFunctor {
     EdgeFilterFunctor(const EdgeFilterFunctor &);
 public:
-    EdgeFilterFunctor(const unsigned char aucTraversalFlags, const BSTSmartPointer<BSPathingLockData, BSTSmartPointerIntrusiveRefCount> & arspActorLockData, bool aIgnoreLocks);
+    EdgeFilterFunctor(const unsigned char aucTraversalFlags, const BSTSmartPointer<BSPathingLockData, BSTSmartPointerIntrusiveRefCount> & arspActorLockData, bool aIgnoreLocks) :
+        spActorLockData(arspActorLockData), ucTraversalFlags(aucTraversalFlags), IgnoreLocks(aIgnoreLocks) {}
     bool operator()(const BSFastNavmeshEdgeLocation & arSource, const BSFastNavmeshEdgeHandle & arDest, const EDGE_EXTRA_INFO_TYPE aEdgeType);
 private:
     const EdgeFilterFunctor & operator=(const EdgeFilterFunctor &);
@@ -72,7 +73,8 @@ public:
 private:
     PathSmootherActorWidthCast(const PathSmootherActorWidthCast &);
 public:
-    PathSmootherActorWidthCast(const BSPathSmootherRayCastParams & arParams, float afRadius, IPathSmootherRayCast & arCostComputingRaycast);
+    PathSmootherActorWidthCast(const BSPathSmootherRayCastParams & arParams, float afRadius, IPathSmootherRayCast & arCostComputingRaycast) :
+        SmoothingParams(arParams), rCostComputingRaycast(arCostComputingRaycast), fRadius(afRadius) {}
     bool CheckArcAgainstNavMesh(const BSFastNavmeshEdgeLocation & arEntryLocation, const Sphere & arSphere, const AngleSinCosArc & arArc, BSFastNavmeshEdgeLocation & arReturnLocation) const;
     bool DoubleCheckArcAgainstNavMesh(const BSFastNavmeshEdgeLocation & arEntryLocation, const Sphere & arSphere, const AngleSinCosArc & arArc) const;
     bool TripleCheckSegmentAgainstNavMesh(const BSFastNavmeshEdgeLocation & arStartLocation, const NiPoint3 & arEndLocation, BSFastNavmeshEdgeLocation & arReturnLocation, bool abStartNode, bool abGoalNode, bool abIgnoreLeft, bool abIgnoreRight, bool abAllowExtraRaycasts, float & arfRetCost) const;

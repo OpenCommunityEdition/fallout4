@@ -14,7 +14,8 @@ class TESTopic;
 class BGSSceneActionRadio : public BGSSceneAction {
 public:
     BGSSceneActionRadio()
-        : pTopic(0), pSound(0), pOutputModel(0), pSubtypeKeyword(0), pTopicSound(0), fSoundDuration(-1.0f), uiSoundID(0xFFFFFFFF), bSoundDone(false), pCurrentTopic(0), fFailTimer(0.0f) {}
+        : pTopic(0), pSound(0), pOutputModel(0), pSubtypeKeyword(0), pTopicSound(0), fSoundDuration(-1.0f), uiSoundID(0xFFFFFFFF),
+          bSoundDone(false), pCurrentTopic(0), fFailTimer(0.0f) {}
     virtual bool Load(TESFile *apFile);
     virtual void InitItem(BGSScene *apParentScene);
     BGSSoundOutput *QSoundOutputModel() const;

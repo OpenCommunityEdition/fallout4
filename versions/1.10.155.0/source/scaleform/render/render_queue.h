@@ -20,7 +20,11 @@ public:
         }
         bool operator==(const Scaleform::Render::RenderQueue::Iterator &) const;
         bool operator!=(const Scaleform::Render::RenderQueue::Iterator &arIterator) const { return QueuePos != arIterator.QueuePos; }
-        void operator++();
+            friend class RenderQueue;
+        void operator++() {
+            QueuePos++;
+            QueuePos = QueuePos == pQueue->QueueSize ? 0 : QueuePos;
+        }
         Scaleform::Render::RenderQueueItem * GetItem() const { return &pQueue->pQueue[QueuePos]; }
         bool IsAtTail() const;
         bool IsAtHead() const;
@@ -33,11 +37,15 @@ public:
     bool Initialize(unsigned __int64);
     void Shutdown();
     Scaleform::Render::RenderQueueItem * ReserveHead();
-    void AdvanceHead();
+    void AdvanceHead() {
+        QueueHead++;
+        QueueHead = QueueHead == QueueSize ? 0 : QueueHead;
+        HeadReserved = false;
+    }
     Scaleform::Render::RenderQueueItem * GetTailItem() { return &pQueue[QueueTail]; }
     void AdvanceTail();
-    Scaleform::Render::RenderQueue::Iterator GetHead();
-    Scaleform::Render::RenderQueue::Iterator GetTail();
+    Iterator GetHead() { return Iterator(this, QueueHead); }
+    Iterator GetTail() { return Iterator(this, QueueTail); }
 private:
     unsigned int QueueSize;  // 0x0
     Scaleform::Render::RenderQueueItem * pQueue;  // 0x8
@@ -78,7 +86,7 @@ public:
     RenderQueueProcessor(Scaleform::Render::RenderQueue &, Scaleform::Render::HAL *);
     ~RenderQueueProcessor();
     Scaleform::Render::HAL * GetHAL() const { return pHAL; }
-    Scaleform::Render::MeshCache * GetMeshCache() const;
+    MeshCache *GetMeshCache() const { return (MeshCache *)Caches.GetCache(Cache_Mesh); }
     void BeginFrame();
     void Flush();
     void ProcessQueue(Scaleform::Render::RenderQueueProcessor::QueueProcessMode);
@@ -95,7 +103,10 @@ public:
     Scaleform::Render::RQCacheInterface & GetQueueCachesRef() { return Caches; }
 private:
     void drawProcessedPrimitives();
-    void resetBufferItems();
+    void resetBufferItems() {
+        PrepareItemBuffer.ClearItem();
+        EmitItemBuffer.ClearItem();
+    }
     void operator=(const Scaleform::Render::RenderQueueProcessor &);
     Scaleform::Render::HAL * pHAL;  // 0x0
     Scaleform::Render::RQCacheInterface Caches;  // 0x8
