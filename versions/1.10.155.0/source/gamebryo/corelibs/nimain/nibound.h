@@ -40,6 +40,10 @@ public:
         float m_fRadius;
         int m_iRadiusAsInt;
     };
+#ifdef BETAVERSION
+public:
+    char *GetViewerString(const char *pPrefix) const;
+#endif
 };
 
 #include "gamebryo/corelibs/nimain/nibound.inl"

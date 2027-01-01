@@ -1,4 +1,5 @@
 #pragma once
+#include "game/ai/movement/debug/movementdebugtypes.h"
 #include "game/debug/overlay/debugvariableviewer.h"
 #include "game/debug/overlay/debugvariableviewert.h"
 #include "bscore/bsscraparray.h"

@@ -16,6 +16,7 @@ namespace Scaleform { namespace GFx { namespace AS3 { namespace Instances { name
 namespace Scaleform { namespace GFx { namespace AS3 { namespace Instances { namespace fl_geom { class Point; }}}}}
 namespace Scaleform { namespace Render { class DisplacementMapFilter; }}
 
+namespace Scaleform { namespace GFx { namespace AS3 { namespace ClassTraits { namespace fl_filters { class DisplacementMapFilter; }}}}}
 namespace Scaleform {
 
 namespace GFx {

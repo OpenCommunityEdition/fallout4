@@ -136,6 +136,11 @@ protected:
     unsigned short m_usNumVertices;
     unsigned short m_usNumTriangles;
     bool m_bAuxCallbacks;
+#ifdef BETAVERSION
+protected:
+    char *GetViewerString(const char *pcPrefix, NiCollisionData::CollisionMode eMode);
+    char *GetViewerString(const char *pcPrefix, NiCollisionData::PropagationMode eMode);
+#endif
 };
 
 #include "gamebryo/corelibs/nicollision/nicollisiondata.inl"

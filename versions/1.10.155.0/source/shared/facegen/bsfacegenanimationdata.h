@@ -11,6 +11,10 @@
 #include "sdk/facefx/fxsdk/inc/fxphonemeenum.h"
 #include "shared/facegen/bsfacegendef.h"
 #endif
+#ifdef BETAVERSION
+class Actor;
+class IDebugText;
+#endif
 
 class BSFaceGenAnimationData;
 class LipSynchAnim;
@@ -116,5 +120,9 @@ protected:
 public:
     float GetModifierValue(BS_FACEGEN_MODIFIER aeModifier) const;
     float GetPhonemeValue(OC3Ent::Face::FxPhoneme aePhoneme) const;
+#endif
+#ifdef BETAVERSION
+public:
+    void DisplayFaceAnimDebugText(IDebugText &arDebugText, Actor *apActor);
 #endif
 };

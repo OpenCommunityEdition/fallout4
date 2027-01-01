@@ -19,6 +19,7 @@ namespace Scaleform { namespace GFx { namespace AS3 { namespace Instances { name
 namespace Scaleform { namespace GFx { namespace AS3 { namespace Instances { namespace fl_events { class AccelerometerEvent; class Event; class EventDispatcher; class FocusEvent; class GeolocationEvent; class IOErrorEvent; class KeyboardEvent; class MouseEvent; class NetStatusEvent; class ProgressEvent; class StatusEvent; }}}}}
 namespace Scaleform { namespace GFx { namespace AS3 { namespace Instances { namespace fl_gfx { class GamePadAnalogEvent; class MouseCursorEvent; }}}}}
 
+namespace Scaleform { namespace GFx { namespace AS3 { namespace ClassTraits { namespace fl_events { class EventDispatcher; }}}}}
 namespace Scaleform {
 
 namespace GFx {
@@ -176,6 +177,7 @@ class EventDispatcher : public Scaleform::GFx::AS3::Class {
 public:
     typedef Scaleform::GFx::AS3::Classes::fl_events::EventDispatcher SelfType;
     typedef Scaleform::GFx::AS3::Classes::fl_events::EventDispatcher ClassType;
+    friend class Scaleform::GFx::AS3::ClassTraits::fl_events::EventDispatcher;
 private:
     static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo() { return Scaleform::GFx::AS3::fl_events::EventDispatcherTI; }
     EventDispatcher(Scaleform::GFx::AS3::ClassTraits::Traits &);

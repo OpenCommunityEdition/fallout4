@@ -6,6 +6,6 @@ class hkpBSMaterial : public hkpMeshMaterial {
 public:
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkpBSMaterial);
     hkpBSMaterial(unsigned int, unsigned int);
-    hkpBSMaterial();
+    hkpBSMaterial() : uiMaterialCRC(0) {}
     unsigned int uiMaterialCRC;
 };

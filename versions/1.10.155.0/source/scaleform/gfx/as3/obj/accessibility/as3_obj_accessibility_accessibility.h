@@ -9,6 +9,7 @@ namespace Scaleform { namespace GFx { namespace AS3 { namespace Classes { namesp
 namespace Scaleform { namespace GFx { namespace AS3 { namespace InstanceTraits { namespace fl { class Object; }}}}}
 namespace Scaleform { namespace GFx { namespace AS3 { namespace Instances { namespace fl { class Object; }}}}}
 
+namespace Scaleform { namespace GFx { namespace AS3 { namespace ClassTraits { namespace fl_accessibility { class Accessibility; }}}}}
 namespace Scaleform {
 
 namespace GFx {
@@ -47,6 +48,7 @@ class Accessibility : public Scaleform::GFx::AS3::Class {
 public:
     typedef Scaleform::GFx::AS3::Classes::fl_accessibility::Accessibility SelfType;
     typedef Scaleform::GFx::AS3::Classes::fl_accessibility::Accessibility ClassType;
+    friend class Scaleform::GFx::AS3::ClassTraits::fl_accessibility::Accessibility;
 private:
     static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo() { return Scaleform::GFx::AS3::fl_accessibility::AccessibilityTI; }
     Accessibility(Scaleform::GFx::AS3::ClassTraits::Traits &);

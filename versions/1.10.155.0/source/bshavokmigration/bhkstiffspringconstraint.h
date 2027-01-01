@@ -29,9 +29,12 @@ class bhkStiffSpringConstraint : public bhkConstraint {
 public:
     virtual const NiRTTI *GetRTTI() const { return &ms_RTTI; }
     bhkStiffSpringConstraint(const hkStiffSpringConstraintCinfo &);
-    bhkStiffSpringConstraint();
+    bhkStiffSpringConstraint() { ++iCount; }
     virtual ~bhkStiffSpringConstraint();
-    hkStiffSpringConstraintCinfo &GetCinfo();
+    hkStiffSpringConstraintCinfo &GetCinfo() {
+        bool bc;
+        return static_cast<hkStiffSpringConstraintCinfo &>(CreateCinfo(bc));
+    }
     static NiObject *CreateObject();
     virtual NiObject *CreateClone(NiCloningProcess &arCloneData);
     virtual hkSerializableCinfo &CreateCinfo(bool &arCreated);

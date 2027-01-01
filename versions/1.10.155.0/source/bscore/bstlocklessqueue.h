@@ -194,12 +194,18 @@ public:
         return static_cast<unsigned int>(apObj - ObjectA);
     }
 
+private:
+    // Only the two classes below make one.
+    template <class U, int N>
+    friend class ObjSingleProdCons;
+    template <class U, int N, int Sync>
+    friend class ObjMultiProdCons;
+
     ObjQueueBase() : Queued(PtrQueue()), Free(PtrQueue()) {
         for (int i = 0; i < Size; ++i)
             Free.Add(&ObjectA[i]);
     }
 
-private:
     T ObjectA[Size];
     PtrQueue Queued;
     PtrQueue Free;

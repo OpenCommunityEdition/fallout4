@@ -4,6 +4,7 @@
 #include "bscore/bsscraparray.h"
 #include "bscore/bsspinlock.h"
 #include "bscore/bstarray.h"
+#include "bscore/bstarrayalg.h"
 #include "bscore/bsthashmap.h"
 #include "bscore/bstscattertable.h"
 #include "bscore/bsttuple.h"

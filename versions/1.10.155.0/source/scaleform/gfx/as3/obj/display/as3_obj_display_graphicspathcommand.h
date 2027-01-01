@@ -9,6 +9,7 @@ namespace Scaleform { namespace GFx { namespace AS3 { namespace Classes { namesp
 namespace Scaleform { namespace GFx { namespace AS3 { namespace InstanceTraits { namespace fl { class Object; }}}}}
 namespace Scaleform { namespace GFx { namespace AS3 { namespace Instances { namespace fl { class Object; }}}}}
 
+namespace Scaleform { namespace GFx { namespace AS3 { namespace ClassTraits { namespace fl_display { class GraphicsPathCommand; }}}}}
 namespace Scaleform {
 
 namespace GFx {
@@ -48,6 +49,7 @@ class GraphicsPathCommand : public Scaleform::GFx::AS3::Class {
 public:
     typedef Scaleform::GFx::AS3::Classes::fl_display::GraphicsPathCommand SelfType;
     typedef Scaleform::GFx::AS3::Classes::fl_display::GraphicsPathCommand ClassType;
+    friend class Scaleform::GFx::AS3::ClassTraits::fl_display::GraphicsPathCommand;
 private:
     static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo() { return Scaleform::GFx::AS3::fl_display::GraphicsPathCommandTI; }
     GraphicsPathCommand(Scaleform::GFx::AS3::ClassTraits::Traits &);

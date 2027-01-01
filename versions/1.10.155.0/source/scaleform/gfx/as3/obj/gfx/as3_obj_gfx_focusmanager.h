@@ -11,6 +11,7 @@ namespace Scaleform { namespace GFx { namespace AS3 { namespace InstanceTraits {
 namespace Scaleform { namespace GFx { namespace AS3 { namespace Instances { namespace fl { class Object; }}}}}
 namespace Scaleform { namespace GFx { namespace AS3 { namespace Instances { namespace fl_display { class DisplayObjectContainer; class InteractiveObject; class Sprite; }}}}}
 
+namespace Scaleform { namespace GFx { namespace AS3 { namespace ClassTraits { namespace fl_gfx { class FocusManager; }}}}}
 namespace Scaleform {
 
 namespace GFx {
@@ -69,6 +70,7 @@ public:
     };
     typedef Scaleform::GFx::AS3::Classes::fl_gfx::FocusManager SelfType;
     typedef Scaleform::GFx::AS3::Classes::fl_gfx::FocusManager ClassType;
+    friend class Scaleform::GFx::AS3::ClassTraits::fl_gfx::FocusManager;
 private:
     static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo() { return Scaleform::GFx::AS3::fl_gfx::FocusManagerTI; }
     FocusManager(Scaleform::GFx::AS3::ClassTraits::Traits &);

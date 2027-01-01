@@ -15,6 +15,7 @@ namespace Scaleform { namespace GFx { namespace AS3 { namespace Instances { name
 namespace Scaleform { namespace GFx { namespace AS3 { namespace Instances { namespace fl_vec { class Vector_double; class Vector_int; class Vector_object; }}}}}
 namespace Scaleform { namespace Render { struct ComplexFill; }}
 
+namespace Scaleform { namespace GFx { namespace AS3 { namespace ClassTraits { namespace fl_display { class Graphics; }}}}}
 namespace Scaleform {
 
 namespace GFx {

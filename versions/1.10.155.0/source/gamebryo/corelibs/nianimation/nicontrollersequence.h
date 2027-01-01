@@ -246,6 +246,10 @@ protected:
     NiPointer<BSAnimNote> *spAnimNotesA;
     unsigned short usNumNotes;
     bool bRemovableObjects;
+#ifdef BETAVERSION
+public:
+    static char *GetViewerString(const char *apPrefix, NiControllerSequence::AnimState aeState);
+#endif
 };
 
 #include "gamebryo/corelibs/nianimation/nicontrollersequence.inl"

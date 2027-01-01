@@ -12,6 +12,7 @@ namespace Scaleform { namespace GFx { namespace AS3 { namespace InstanceTraits {
 namespace Scaleform { namespace GFx { namespace AS3 { namespace Instances { namespace fl { class Array; class Object; }}}}}
 namespace Scaleform { namespace GFx { namespace AS3 { namespace Instances { namespace fl_text { class StyleSheet; class TextFormat; }}}}}
 
+namespace Scaleform { namespace GFx { namespace AS3 { namespace ClassTraits { namespace fl_text { class StyleSheet; }}}}}
 namespace Scaleform {
 
 namespace GFx {

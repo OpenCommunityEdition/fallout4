@@ -12,6 +12,7 @@ namespace Scaleform { namespace GFx { namespace AS3 { namespace InstanceTraits {
 namespace Scaleform { namespace GFx { namespace AS3 { namespace InstanceTraits { namespace fl { class String; }}}}}
 namespace Scaleform { namespace GFx { namespace AS3 { namespace Instances { namespace fl { class Array; class Object; }}}}}
 
+namespace Scaleform { namespace GFx { namespace AS3 { namespace ClassTraits { namespace fl { class String; }}}}}
 namespace Scaleform {
 
 namespace GFx {
@@ -99,6 +100,7 @@ public:
     };
     typedef Scaleform::GFx::AS3::Classes::fl::String SelfType;
     typedef Scaleform::GFx::AS3::Classes::fl::String ClassType;
+    friend class Scaleform::GFx::AS3::ClassTraits::fl::String;
 private:
     static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo() { return Scaleform::GFx::AS3::fl::StringTI; }
     String(Scaleform::GFx::AS3::ClassTraits::Traits &);

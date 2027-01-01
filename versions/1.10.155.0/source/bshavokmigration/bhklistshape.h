@@ -1,6 +1,7 @@
 #pragma once
 #include "bshavokmigration/bhkshapecollection.h"
 #include "havok/common/base/container/array/hkarray.h"
+#include "havok/physics2012/collide/shape/compound/collection/list/hkplistshape.h"
 
 class NiCloningProcess;
 class NiColor;
@@ -11,14 +12,13 @@ class NiStream;
 class bhkSerializable;
 class bhkShape;
 class hkSerializableCinfo;
-class hkpListShape;
 class hkpShape;
 struct hkContainerHeapAllocator;
 template <class T> class NiTPrimitiveArray;
 
 class hkListShapeCinfo : public hkShapeCollectionCinfo {
 public:
-    hkListShapeCinfo();
+    hkListShapeCinfo() {}
     void WriteCInfo(NiStream &arStream) const;
     hkArray<hkpShape *, hkContainerHeapAllocator> m_childShapes;
     hkArray<unsigned int, hkContainerHeapAllocator> m_childShapeFilterInfo;
@@ -31,20 +31,23 @@ public:
     virtual bool RegisterStreamables(NiStream &arStream);
     virtual void SaveBinary(NiStream &arStream);
     static NiObject *CreateObject();
-    virtual const NiRTTI *GetRTTI() const;
+    virtual const NiRTTI *GetRTTI() const { return &ms_RTTI; }
     virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *apStrings);
     bhkListShape(const hkListShapeCinfo &);
-    bhkListShape();
+    bhkListShape() : bContainsChildWithContainer(false) { ++iCount; }
     virtual ~bhkListShape();
-    hkpListShape *Gethk() const;
-    hkpListShape *operator*() const;
-    hkListShapeCinfo &GetCinfo();
+    hkpListShape *Gethk() const { return static_cast<hkpListShape *>(phkObject); }
+    hkpListShape *operator*() const { return Gethk(); }
+    hkListShapeCinfo &GetCinfo() {
+        bool bc;
+        return static_cast<hkListShapeCinfo &>(CreateCinfo(bc));
+    }
     virtual NiObject *CreateClone(NiCloningProcess &arCloneData);
     bool QChildContainer() const;
     virtual hkSerializableCinfo &CreateCinfo(bool &arCreated);
     virtual void KillCinfo(bool abCreated);
     virtual void Init(const hkSerializableCinfo &arInfo);
-    virtual unsigned int QCinfoSize() const;
+    virtual unsigned int QCinfoSize() const { return sizeof(hkListShapeCinfo); }
     virtual int LoadCInfo(NiStream &arStream);
     virtual void CopyMembers(bhkSerializable *apDest, NiCloningProcess &arCloneData);
     virtual bool WriteCInfo(NiStream &arStream);

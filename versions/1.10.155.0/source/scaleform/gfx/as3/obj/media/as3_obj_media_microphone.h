@@ -9,6 +9,7 @@ namespace Scaleform { namespace GFx { namespace AS3 { namespace Classes { namesp
 namespace Scaleform { namespace GFx { namespace AS3 { namespace InstanceTraits { namespace fl_events { class EventDispatcher; }}}}}
 namespace Scaleform { namespace GFx { namespace AS3 { namespace Instances { namespace fl_events { class EventDispatcher; }}}}}
 
+namespace Scaleform { namespace GFx { namespace AS3 { namespace ClassTraits { namespace fl_media { class Microphone; }}}}}
 namespace Scaleform {
 
 namespace GFx {
@@ -47,6 +48,7 @@ class Microphone : public Scaleform::GFx::AS3::Class {
 public:
     typedef Scaleform::GFx::AS3::Classes::fl_media::Microphone SelfType;
     typedef Scaleform::GFx::AS3::Classes::fl_media::Microphone ClassType;
+    friend class Scaleform::GFx::AS3::ClassTraits::fl_media::Microphone;
 private:
     static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo() { return Scaleform::GFx::AS3::fl_media::MicrophoneTI; }
     Microphone(Scaleform::GFx::AS3::ClassTraits::Traits &);

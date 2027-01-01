@@ -1,5 +1,6 @@
 #pragma once
 #include "bshavokmigration/bhkshapecollection.h"
+#include "bshavokmigration/hkpackednitristripsshape.h"
 
 class NiCloningProcess;
 class NiColor;
@@ -10,8 +11,6 @@ class NiRTTI;
 class NiStream;
 class bhkSerializable;
 class hkNiTriStripsShapeCinfo;
-class hkPackedNiTriStripsShape;
-class hkPackedNiTriStripsShapeCinfo;
 class hkSerializableCinfo;
 class hkpShape;
 template <class T> class NiTPrimitiveArray;
@@ -23,22 +22,25 @@ public:
     virtual bool RegisterStreamables(NiStream &arStream);
     virtual void SaveBinary(NiStream &arStream);
     virtual bool IsEqual(NiObject *apObject);
-    virtual const NiRTTI *GetRTTI() const;
+    virtual const NiRTTI *GetRTTI() const { return &ms_RTTI; }
     virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *apStrings);
     bhkPackedNiTriStripsShape(const hkNiTriStripsShapeCinfo &);
     bhkPackedNiTriStripsShape(const hkPackedNiTriStripsShapeCinfo &);
-    bhkPackedNiTriStripsShape();
+    bhkPackedNiTriStripsShape() { ++iCount; }
     virtual ~bhkPackedNiTriStripsShape();
-    hkPackedNiTriStripsShape *Gethk() const;
-    hkPackedNiTriStripsShape *operator*() const;
-    hkPackedNiTriStripsShapeCinfo &GetCinfo();
+    hkPackedNiTriStripsShape *Gethk() const { return static_cast<hkPackedNiTriStripsShape *>(phkObject); }
+    hkPackedNiTriStripsShape *operator*() const { return Gethk(); }
+    hkPackedNiTriStripsShapeCinfo &GetCinfo() {
+        bool bc;
+        return static_cast<hkPackedNiTriStripsShapeCinfo &>(CreateCinfo(bc));
+    }
     static NiObject *CreateObject();
     virtual NiObject *CreateClone(NiCloningProcess &arCloneData);
     virtual void CopyMembers(bhkSerializable *apDest, NiCloningProcess &arCloneData);
     virtual hkSerializableCinfo &CreateCinfo(bool &arCreated);
     void Init(const hkNiTriStripsShapeCinfo &arInfo);
     virtual void Init(const hkSerializableCinfo &arInfo);
-    virtual unsigned int QCinfoSize() const;
+    virtual unsigned int QCinfoSize() const { return sizeof(hkPackedNiTriStripsShapeCinfo); }
     virtual int LoadCInfo(NiStream &arStream);
     virtual void KillCinfo(bool abCreated);
     virtual bool WriteCInfo(NiStream &arStream);

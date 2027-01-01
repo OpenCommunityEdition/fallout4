@@ -29,4 +29,8 @@ public:
     static float GetActionPointsRestoreRate();
     static bool IsAttackAction(ActionPoints::Action aeAction);
     static bool IsMeleeAttackAction(ActionPoints::Action aeAction);
+#ifdef BETAVERSION
+public:
+    static const char *GetActionPointsString(ActionPoints::Action aeAction);
+#endif
 };

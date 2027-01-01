@@ -33,4 +33,8 @@ private:
     TESIdleForm * pIdle;  // 0x0
     PACK_EVENT_ACTION_TYPE eType;  // 0x8
     BGSTopicSubtypeUnion TopicSubtypeUnion;  // 0xc
+#ifdef BETAVERSION
+public:
+    const char *GetDebugName() const;
+#endif
 };

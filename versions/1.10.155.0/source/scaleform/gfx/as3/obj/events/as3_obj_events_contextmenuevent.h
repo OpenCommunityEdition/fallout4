@@ -9,6 +9,7 @@ namespace Scaleform { namespace GFx { namespace AS3 { namespace Classes { namesp
 namespace Scaleform { namespace GFx { namespace AS3 { namespace InstanceTraits { namespace fl_events { class Event; }}}}}
 namespace Scaleform { namespace GFx { namespace AS3 { namespace Instances { namespace fl_events { class Event; }}}}}
 
+namespace Scaleform { namespace GFx { namespace AS3 { namespace ClassTraits { namespace fl_events { class ContextMenuEvent; }}}}}
 namespace Scaleform {
 
 namespace GFx {
@@ -48,6 +49,7 @@ class ContextMenuEvent : public Scaleform::GFx::AS3::Class {
 public:
     typedef Scaleform::GFx::AS3::Classes::fl_events::ContextMenuEvent SelfType;
     typedef Scaleform::GFx::AS3::Classes::fl_events::ContextMenuEvent ClassType;
+    friend class Scaleform::GFx::AS3::ClassTraits::fl_events::ContextMenuEvent;
 private:
     static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo() { return Scaleform::GFx::AS3::fl_events::ContextMenuEventTI; }
     ContextMenuEvent(Scaleform::GFx::AS3::ClassTraits::Traits &);

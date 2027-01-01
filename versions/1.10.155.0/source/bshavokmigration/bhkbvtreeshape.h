@@ -1,5 +1,6 @@
 #pragma once
 #include "bshavokmigration/bhkshape.h"
+#include "havok/physics2012/collide/shape/compound/tree/hkpbvtreeshape.h"
 
 class NiCloningProcess;
 class NiColor;
@@ -8,30 +9,32 @@ class NiRTTI;
 class NiStream;
 class bhkSerializable;
 class bhkShapeCollection;
-class hkpBvTreeShape;
 class hkpShape;
 class hkpShapeCollection;
 template <class T> class NiTPrimitiveArray;
 
 struct hkBvTreeShapeCinfo : public hkShapeCinfo {
-    hkBvTreeShapeCinfo();
+    hkBvTreeShapeCinfo() : m_shapeCollection(0) {}
     void WriteCInfo(NiStream &arStream) const;
     const hkpShapeCollection *m_shapeCollection;
 };
 
 class bhkBvTreeShape : public bhkShape {
 public:
-    virtual const NiRTTI *GetRTTI() const;
+    virtual const NiRTTI *GetRTTI() const { return &ms_RTTI; }
     virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *apStrings);
     virtual void LoadBinary(NiStream &arStream);
     virtual void LinkObject(NiStream &arStream);
     virtual bool RegisterStreamables(NiStream &arStream);
     virtual void SaveBinary(NiStream &arStream);
-    bhkBvTreeShape();
-    hkpBvTreeShape *Gethk() const;
-    hkpBvTreeShape *operator*() const;
+    bhkBvTreeShape() { ++iCount; }
+    hkpBvTreeShape *Gethk() const { return static_cast<hkpBvTreeShape *>(phkObject); }
+    hkpBvTreeShape *operator*() const { return Gethk(); }
     virtual ~bhkBvTreeShape();
-    hkBvTreeShapeCinfo &GetCinfo();
+    hkBvTreeShapeCinfo &GetCinfo() {
+        bool bc;
+        return static_cast<hkBvTreeShapeCinfo &>(CreateCinfo(bc));
+    }
     virtual void CopyMembers(bhkSerializable *apDest, NiCloningProcess &arCloneData);
     virtual bool WriteCInfo(NiStream &arStream);
     virtual void BuildDisplayGeometry(NiNode *apNode, const NiColor &arDefColor);

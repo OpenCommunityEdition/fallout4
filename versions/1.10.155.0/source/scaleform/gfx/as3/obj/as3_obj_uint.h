@@ -11,6 +11,7 @@ namespace Scaleform { namespace GFx { namespace AS3 { namespace InstanceTraits {
 namespace Scaleform { namespace GFx { namespace AS3 { namespace InstanceTraits { namespace fl { class uint; }}}}}
 namespace Scaleform { namespace GFx { namespace AS3 { namespace Instances { namespace fl { class Object; }}}}}
 
+namespace Scaleform { namespace GFx { namespace AS3 { namespace ClassTraits { namespace fl { class uint; }}}}}
 namespace Scaleform {
 
 namespace GFx {
@@ -80,6 +81,7 @@ class uint : public Scaleform::GFx::AS3::Class {
 public:
     typedef Scaleform::GFx::AS3::Classes::fl::uint SelfType;
     typedef Scaleform::GFx::AS3::Classes::fl::uint ClassType;
+    friend class Scaleform::GFx::AS3::ClassTraits::fl::uint;
 private:
     static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo() { return Scaleform::GFx::AS3::fl::uintTI; }
     uint(Scaleform::GFx::AS3::ClassTraits::Traits &);

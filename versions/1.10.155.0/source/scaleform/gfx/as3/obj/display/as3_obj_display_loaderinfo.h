@@ -17,6 +17,7 @@ namespace Scaleform { namespace GFx { namespace AS3 { namespace Instances { name
 namespace Scaleform { namespace GFx { namespace AS3 { namespace Instances { namespace fl_system { class ApplicationDomain; }}}}}
 namespace Scaleform { namespace GFx { namespace AS3 { namespace Instances { namespace fl_utils { class ByteArray; }}}}}
 
+namespace Scaleform { namespace GFx { namespace AS3 { namespace ClassTraits { namespace fl_display { class LoaderInfo; }}}}}
 namespace Scaleform {
 
 namespace GFx {
@@ -192,6 +193,7 @@ public:
     };
     typedef Scaleform::GFx::AS3::Classes::fl_display::LoaderInfo SelfType;
     typedef Scaleform::GFx::AS3::Classes::fl_display::LoaderInfo ClassType;
+    friend class Scaleform::GFx::AS3::ClassTraits::fl_display::LoaderInfo;
 private:
     static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo() { return Scaleform::GFx::AS3::fl_display::LoaderInfoTI; }
     LoaderInfo(Scaleform::GFx::AS3::ClassTraits::Traits &);

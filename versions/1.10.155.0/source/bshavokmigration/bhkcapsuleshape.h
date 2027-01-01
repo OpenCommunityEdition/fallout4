@@ -1,6 +1,7 @@
 #pragma once
 #include "bshavokmigration/bhkconvexshape.h"
 #include "bshavokmigration/bhkmigrationconvert.h"
+#include "havok/physics2012/collide/shape/convex/capsule/hkpcapsuleshape.h"
 
 class NiCloningProcess;
 class NiColor;
@@ -15,13 +16,12 @@ class hkSerializableCinfo;
 class hkSphere;
 class hkTransformf;
 class hkVector4f;
-class hkpCapsuleShape;
 class hkpShape;
 struct hkGeometry;
 template <class T> class NiTPrimitiveArray;
 
 struct hkCapsuleShapeCinfo : public hkConvexShapeCinfo {
-    hkCapsuleShapeCinfo();
+    hkCapsuleShapeCinfo() { m_vertexB.set(1.0f, 0.0f, 0.0f, 0.0f); }
     void Scale(float afScale);
     void WriteCInfo(NiStream &) const;
     __declspec(align(16)) bhkVector4 m_vertexA;
@@ -30,16 +30,19 @@ struct hkCapsuleShapeCinfo : public hkConvexShapeCinfo {
 
 class bhkCapsuleShape : public bhkConvexShape {
 public:
-    virtual const NiRTTI *GetRTTI() const;
+    virtual const NiRTTI *GetRTTI() const { return &ms_RTTI; }
     virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *apStrings);
     bhkCapsuleShape(const hkVector4f &arVA, const hkVector4f &arVB, float afRad);
     bhkCapsuleShape(const NiPoint3 &arVA, const NiPoint3 &arVB, float afRad);
     bhkCapsuleShape(const hkCapsuleShapeCinfo &);
-    bhkCapsuleShape();
+    bhkCapsuleShape() { ++iCount; }
     virtual ~bhkCapsuleShape();
-    hkpCapsuleShape *Gethk() const;
-    hkpCapsuleShape *operator*() const;
-    hkCapsuleShapeCinfo &GetCinfo();
+    hkpCapsuleShape *Gethk() const { return static_cast<hkpCapsuleShape *>(phkObject); }
+    hkpCapsuleShape *operator*() const { return Gethk(); }
+    hkCapsuleShapeCinfo &GetCinfo() {
+        bool bc;
+        return static_cast<hkCapsuleShapeCinfo &>(CreateCinfo(bc));
+    }
     static NiObject *CreateObject();
     virtual NiObject *CreateClone(NiCloningProcess &arCloneData);
     virtual void CopyMembers(bhkSerializable *apDest, NiCloningProcess &arCloneData);
@@ -47,7 +50,7 @@ public:
     virtual void KillCinfo(bool abCreated);
     void Init(const hkVector4f &arTop, const hkVector4f &arBottom, float afRad);
     virtual void Init(const hkSerializableCinfo &arInfo);
-    virtual unsigned int QCinfoSize() const;
+    virtual unsigned int QCinfoSize() const { return sizeof(hkCapsuleShapeCinfo); }
     virtual void LoadBinary(NiStream &arStream);
     virtual void SaveBinary(NiStream &arStream);
     virtual void BuildDisplayGeometry(NiNode *apNode, const NiColor &arDefColor);

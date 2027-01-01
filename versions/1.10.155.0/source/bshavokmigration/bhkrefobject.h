@@ -24,7 +24,7 @@ public:
     virtual ~bhkRefObject();
     void SethkObjectNoRemove(hkReferencedObject *aphkObject);
     hkReferencedObject *GethkObject() const { return phkObject; }
-    hkReferencedObject *operator*() const;
+    hkReferencedObject *operator*() const { return phkObject; }
     int GetReferenceCount() const;
     static const NiRTTI ms_RTTI;
 protected:

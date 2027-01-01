@@ -16,6 +16,7 @@ namespace Scaleform { namespace GFx { namespace AS3 { namespace InstanceTraits {
 namespace Scaleform { namespace GFx { namespace AS3 { namespace InstanceTraits { namespace fl { class Namespace; }}}}}
 namespace Scaleform { namespace GFx { namespace AS3 { namespace Instances { namespace fl { class Namespace; }}}}}
 
+namespace Scaleform { namespace GFx { namespace AS3 { namespace ClassTraits { namespace fl { class Namespace; }}}}}
 namespace Scaleform {
 
 namespace GFx {
@@ -137,6 +138,7 @@ class Namespace : public Scaleform::GFx::AS3::Class {
 public:
     typedef Scaleform::GFx::AS3::Classes::fl::Namespace SelfType;
     typedef Scaleform::GFx::AS3::Classes::fl::Namespace ClassType;
+    friend class Scaleform::GFx::AS3::ClassTraits::fl::Namespace;
 private:
     static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo() { return Scaleform::GFx::AS3::fl::NamespaceTI; }
     Namespace(Scaleform::GFx::AS3::ClassTraits::Traits &);

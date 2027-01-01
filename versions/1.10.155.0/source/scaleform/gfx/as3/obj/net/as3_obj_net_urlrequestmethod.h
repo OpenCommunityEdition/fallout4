@@ -12,6 +12,7 @@ namespace Scaleform { namespace GFx { namespace AS3 { namespace Instances { name
 // windows.h
 #undef DELETE
 
+namespace Scaleform { namespace GFx { namespace AS3 { namespace ClassTraits { namespace fl_net { class URLRequestMethod; }}}}}
 namespace Scaleform {
 
 namespace GFx {
@@ -51,6 +52,7 @@ class URLRequestMethod : public Scaleform::GFx::AS3::Class {
 public:
     typedef Scaleform::GFx::AS3::Classes::fl_net::URLRequestMethod SelfType;
     typedef Scaleform::GFx::AS3::Classes::fl_net::URLRequestMethod ClassType;
+    friend class Scaleform::GFx::AS3::ClassTraits::fl_net::URLRequestMethod;
 private:
     static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo() { return Scaleform::GFx::AS3::fl_net::URLRequestMethodTI; }
     URLRequestMethod(Scaleform::GFx::AS3::ClassTraits::Traits &);

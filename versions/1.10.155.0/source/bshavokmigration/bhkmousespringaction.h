@@ -2,6 +2,7 @@
 #include "bshavok/bhkallocator.h"
 #include "bshavokmigration/bhkmigrationconvert.h"
 #include "bshavokmigration/bhkunaryaction.h"
+#include "havok/physics2012/utilities/actions/mousespring/hkpmousespringaction.h"
 
 class NiCloningProcess;
 class NiObject;
@@ -11,12 +12,15 @@ class NiStream;
 class hkSerializableCinfo;
 class hkVector4f;
 class hkpAction;
-class hkpMouseSpringAction;
 template <class T> class NiTPrimitiveArray;
 
 struct hkMouseSpringActionCinfo : public hkUnaryActionCinfo {
     BHK_DECLARE_ALIGNED_ALLOCATOR();
-    hkMouseSpringActionCinfo();
+    hkMouseSpringActionCinfo() :
+        m_springDamping(0.5f),
+        m_springElasticity(0.3f),
+        m_maxRelativeForce(250.0f),
+        m_objectDamping(0.95f) {}
     void WriteCInfo(NiStream &arStream) const;
     bhkVector4 m_positionInRbLocal;
     bhkVector4 m_mousePositionInWorld;
@@ -28,20 +32,23 @@ struct hkMouseSpringActionCinfo : public hkUnaryActionCinfo {
 
 class bhkMouseSpringAction : public bhkUnaryAction {
 public:
-    virtual const NiRTTI *GetRTTI() const;
+    virtual const NiRTTI *GetRTTI() const { return &ms_RTTI; }
     virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *apStrings);
     bhkMouseSpringAction(const hkMouseSpringActionCinfo &arInfo);
-    bhkMouseSpringAction();
+    bhkMouseSpringAction() { ++iCount; }
     virtual ~bhkMouseSpringAction();
-    hkpMouseSpringAction *Gethk() const;
-    hkpMouseSpringAction *operator*() const;
-    hkMouseSpringActionCinfo &GetCinfo();
+    hkpMouseSpringAction *Gethk() const { return static_cast<hkpMouseSpringAction *>(phkObject); }
+    hkpMouseSpringAction *operator*() const { return Gethk(); }
+    hkMouseSpringActionCinfo &GetCinfo() {
+        bool bc;
+        return static_cast<hkMouseSpringActionCinfo &>(CreateCinfo(bc));
+    }
     static NiObject *CreateObject();
     virtual NiObject *CreateClone(NiCloningProcess &arCloneData);
     virtual hkSerializableCinfo &CreateCinfo(bool &arCreated);
     virtual void KillCinfo(bool abCreated);
     virtual void Init(const hkSerializableCinfo &arInfo);
-    virtual unsigned int QCinfoSize() const;
+    virtual unsigned int QCinfoSize() const { return sizeof(hkMouseSpringActionCinfo); }
     virtual void LoadBinary(NiStream &arStream);
     virtual void SaveBinary(NiStream &arStream);
     virtual bool WriteCInfo(NiStream &arStream);

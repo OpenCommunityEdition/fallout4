@@ -73,6 +73,11 @@ protected:
     NiPointer<BSLines> spFrame;  // 0x30
 #endif
     NiPointer<BSFadeNode> spNode;  // 0x18
+#ifdef BETAVERSION
+public:
+    NiPoint3 GetBoundMin() const;
+    NiPoint3 GetBoundMax() const;
+#endif
 };
 
 class BGSPrimitivePlane : public BGSPrimitive {

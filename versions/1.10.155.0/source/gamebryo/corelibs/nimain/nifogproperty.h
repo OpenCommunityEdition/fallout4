@@ -74,6 +74,10 @@ protected:
         FOG_FUNCTION_MASK = 0x6,
         FOG_FUNCTION_POS = 1,
     };
+#ifdef BETAVERSION
+public:
+    static char *GetViewerString(const char *pcPrefix, NiFogProperty::FogFunction eFunc);
+#endif
 };
 
 #include "gamebryo/corelibs/nimain/nifogproperty.inl"

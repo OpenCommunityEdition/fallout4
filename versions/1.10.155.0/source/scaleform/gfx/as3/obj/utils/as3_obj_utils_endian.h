@@ -9,6 +9,7 @@ namespace Scaleform { namespace GFx { namespace AS3 { namespace Classes { namesp
 namespace Scaleform { namespace GFx { namespace AS3 { namespace InstanceTraits { namespace fl { class Object; }}}}}
 namespace Scaleform { namespace GFx { namespace AS3 { namespace Instances { namespace fl { class Object; }}}}}
 
+namespace Scaleform { namespace GFx { namespace AS3 { namespace ClassTraits { namespace fl_utils { class Endian; }}}}}
 namespace Scaleform {
 
 namespace GFx {
@@ -48,6 +49,7 @@ class Endian : public Scaleform::GFx::AS3::Class {
 public:
     typedef Scaleform::GFx::AS3::Classes::fl_utils::Endian SelfType;
     typedef Scaleform::GFx::AS3::Classes::fl_utils::Endian ClassType;
+    friend class Scaleform::GFx::AS3::ClassTraits::fl_utils::Endian;
 private:
     static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo() { return Scaleform::GFx::AS3::fl_utils::EndianTI; }
     Endian(Scaleform::GFx::AS3::ClassTraits::Traits &);

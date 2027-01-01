@@ -9,6 +9,7 @@ namespace Scaleform { namespace GFx { namespace AS3 { namespace InstanceTraits {
 namespace Scaleform { namespace GFx { namespace AS3 { namespace InstanceTraits { namespace fl_media { class SoundTransform; }}}}}
 namespace Scaleform { namespace GFx { namespace AS3 { namespace Instances { namespace fl_media { class SoundTransform; }}}}}
 
+namespace Scaleform { namespace GFx { namespace AS3 { namespace ClassTraits { namespace fl_media { class SoundTransform; }}}}}
 namespace Scaleform {
 
 namespace GFx {

@@ -1,5 +1,8 @@
 #pragma once
 
+// What a method that exists only by name tells the one who watches the movie.
+#define WARN_NOT_IMPLEMENTED(method) GetVM().GetUI().Output(FlashUI::Output_Warning, "The method " method "() is not implemented\n")
+
 namespace Scaleform {
 
 namespace GFx {

@@ -46,4 +46,8 @@ protected:
     void Signal(unsigned int auiThread, unsigned int auiStage);
 private:
     void TestRange(unsigned int auiThread) const {}
+#ifdef BETAVERSION
+public:
+    unsigned int GetCurrentStage(unsigned int auiThread) const;
+#endif
 };

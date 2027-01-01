@@ -60,7 +60,7 @@ public:
 
 class CombatPathingGoalPolicyFindPotentialCoverLocations : public CombatPathingGoalPolicy {
 public:
-    CombatPathingGoalPolicyFindPotentialCoverLocations(CombatCoverSearch *apCoverSearch);
+    CombatPathingGoalPolicyFindPotentialCoverLocations(CombatCoverSearch *apCoverSearch = nullptr);
     void Setup(CombatNavmeshSearch *apSearch);
     bool IsGoal(const CombatNavmeshSearchNode &arNode);
     void FinishSearch(CombatNavmeshSearch *);

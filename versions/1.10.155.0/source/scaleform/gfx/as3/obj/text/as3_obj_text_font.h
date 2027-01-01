@@ -14,6 +14,7 @@ namespace Scaleform { namespace GFx { namespace AS3 { namespace Instances { name
 namespace Scaleform { namespace GFx { namespace AS3 { namespace Instances { namespace fl_text { class Font; }}}}}
 namespace Scaleform { namespace Render { class Font; }}
 
+namespace Scaleform { namespace GFx { namespace AS3 { namespace ClassTraits { namespace fl_text { class Font; }}}}}
 namespace Scaleform {
 
 namespace GFx {
@@ -124,6 +125,7 @@ public:
     };
     typedef Scaleform::GFx::AS3::Classes::fl_text::Font SelfType;
     typedef Scaleform::GFx::AS3::Classes::fl_text::Font ClassType;
+    friend class Scaleform::GFx::AS3::ClassTraits::fl_text::Font;
 private:
     static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo() { return Scaleform::GFx::AS3::fl_text::FontTI; }
     Font(Scaleform::GFx::AS3::ClassTraits::Traits &);

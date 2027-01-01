@@ -31,9 +31,12 @@ class bhkPrismaticConstraint : public bhkConstraint {
 public:
     virtual const NiRTTI *GetRTTI() const { return &ms_RTTI; }
     bhkPrismaticConstraint(const hkPrismaticConstraintCinfo &);
-    bhkPrismaticConstraint();
+    bhkPrismaticConstraint() { ++iCount; }
     virtual ~bhkPrismaticConstraint();
-    hkPrismaticConstraintCinfo &GetCinfo();
+    hkPrismaticConstraintCinfo &GetCinfo() {
+        bool bc;
+        return static_cast<hkPrismaticConstraintCinfo &>(CreateCinfo(bc));
+    }
     static NiObject *CreateObject();
     virtual NiObject *CreateClone(NiCloningProcess &arCloneData);
     virtual hkSerializableCinfo &CreateCinfo(bool &arCreated);

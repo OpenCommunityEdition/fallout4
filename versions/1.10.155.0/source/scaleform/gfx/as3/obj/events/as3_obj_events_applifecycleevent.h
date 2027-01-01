@@ -13,6 +13,7 @@ namespace Scaleform { namespace GFx { namespace AS3 { namespace InstanceTraits {
 namespace Scaleform { namespace GFx { namespace AS3 { namespace Instances { namespace fl { class Object; }}}}}
 namespace Scaleform { namespace GFx { namespace AS3 { namespace Instances { namespace fl_events { class AppLifecycleEvent; }}}}}
 
+namespace Scaleform { namespace GFx { namespace AS3 { namespace ClassTraits { namespace fl_events { class AppLifecycleEvent; }}}}}
 namespace Scaleform {
 
 namespace GFx {
@@ -111,6 +112,7 @@ class AppLifecycleEvent : public Scaleform::GFx::AS3::Class {
 public:
     typedef Scaleform::GFx::AS3::Classes::fl_events::AppLifecycleEvent SelfType;
     typedef Scaleform::GFx::AS3::Classes::fl_events::AppLifecycleEvent ClassType;
+    friend class Scaleform::GFx::AS3::ClassTraits::fl_events::AppLifecycleEvent;
 private:
     static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo() { return Scaleform::GFx::AS3::fl_events::AppLifecycleEventTI; }
     AppLifecycleEvent(Scaleform::GFx::AS3::ClassTraits::Traits &);

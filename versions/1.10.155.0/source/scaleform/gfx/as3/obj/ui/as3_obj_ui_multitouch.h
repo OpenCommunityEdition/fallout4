@@ -11,6 +11,7 @@ namespace Scaleform { namespace GFx { namespace AS3 { namespace InstanceTraits {
 namespace Scaleform { namespace GFx { namespace AS3 { namespace Instances { namespace fl { class Object; }}}}}
 namespace Scaleform { namespace GFx { namespace AS3 { namespace Instances { namespace fl_vec { class Vector_String; }}}}}
 
+namespace Scaleform { namespace GFx { namespace AS3 { namespace ClassTraits { namespace fl_ui { class Multitouch; }}}}}
 namespace Scaleform {
 
 namespace GFx {
@@ -59,6 +60,7 @@ public:
     };
     typedef Scaleform::GFx::AS3::Classes::fl_ui::Multitouch SelfType;
     typedef Scaleform::GFx::AS3::Classes::fl_ui::Multitouch ClassType;
+    friend class Scaleform::GFx::AS3::ClassTraits::fl_ui::Multitouch;
 private:
     static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo() { return Scaleform::GFx::AS3::fl_ui::MultitouchTI; }
     Multitouch(Scaleform::GFx::AS3::ClassTraits::Traits &);

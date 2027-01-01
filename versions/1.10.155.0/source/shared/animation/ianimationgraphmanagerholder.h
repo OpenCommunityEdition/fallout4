@@ -89,6 +89,20 @@ public:
             spmanager->ForEachAnimationGraph(arFunctor);
     }
 
+    template <class Functor>
+    void VisitActiveGraph(Functor &arFunctor) {
+        BSTSmartPointer<BSAnimationGraphManager, BSTSmartPointerIntrusiveRefCount> spmanager;
+        if (GetAnimationGraphManager(spmanager))
+            spmanager->VisitActiveGraph(arFunctor);
+    }
+
+    template <class Functor>
+    void VisitActiveGraph(const Functor &arFunctor) {
+        BSTSmartPointer<BSAnimationGraphManager, BSTSmartPointerIntrusiveRefCount> spmanager;
+        if (GetAnimationGraphManager(spmanager))
+            spmanager->VisitActiveGraph(arFunctor);
+    }
+
     bool SetGraphVariable(const BSFixedString & arVariable, const NiQuaternion & arValue);
     bool SetGraphVariable(const BSFixedString & arVariable, const NiPoint3 & arValue);
     bool SetGraphVariable(const BSFixedString & arVariable, float arValue);

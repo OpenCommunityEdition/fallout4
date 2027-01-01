@@ -10,6 +10,7 @@ namespace Scaleform { namespace GFx { namespace AS3 { namespace InstanceTraits {
 namespace Scaleform { namespace GFx { namespace AS3 { namespace Instances { namespace fl { class Object; }}}}}
 namespace Scaleform { namespace GFx { namespace AS3 { namespace Instances { namespace fl_display { class InteractiveObject; }}}}}
 
+namespace Scaleform { namespace GFx { namespace AS3 { namespace ClassTraits { namespace fl_gfx { class InteractiveObjectEx; }}}}}
 namespace Scaleform {
 
 namespace GFx {
@@ -56,6 +57,7 @@ public:
     };
     typedef Scaleform::GFx::AS3::Classes::fl_gfx::InteractiveObjectEx SelfType;
     typedef Scaleform::GFx::AS3::Classes::fl_gfx::InteractiveObjectEx ClassType;
+    friend class Scaleform::GFx::AS3::ClassTraits::fl_gfx::InteractiveObjectEx;
 private:
     static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo() { return Scaleform::GFx::AS3::fl_gfx::InteractiveObjectExTI; }
     InteractiveObjectEx(Scaleform::GFx::AS3::ClassTraits::Traits &);

@@ -525,4 +525,8 @@ public:
     void PrintActiveActionsForActor(TESObjectREFR *, IDebugText *);
     static BGSScene *pDebugScene;
 #endif
+#ifdef BETAVERSION
+public:
+    void PrintActorInfo();
+#endif
 };

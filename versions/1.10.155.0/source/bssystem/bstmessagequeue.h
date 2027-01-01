@@ -1,4 +1,5 @@
 #pragma once
+#include "bscore/bscoretypes.h"
 #include "bscore/bstfreelist.h"
 #include "bscore/bstlocklessqueue.h"
 #include "bscore/scrapheap.h"
@@ -237,8 +238,9 @@ template <class Functor>
 void BSTCommonLLMessageQueue<T>::ForEach(Functor &aFunctor) const {
     while (!this->TryLock())
         ;
-    for (ElemType *pElem = pHead; pElem; pElem = pElem->pNext)
-        aFunctor(pElem->Elem());
+    ElemType *pElem = pHead;
+    while (pElem && aFunctor(pElem->Elem()) == BSContainer::Continue)
+        pElem = pElem->pNext;
     this->Unlock();
 }
 

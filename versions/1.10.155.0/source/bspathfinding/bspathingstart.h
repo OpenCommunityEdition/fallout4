@@ -27,11 +27,11 @@ public:
     BSPathingStart(const BSPathingLocation & arLocation, BSPathingStart::START_TANGENT_TYPE aeType = START_TANGENT_NONE, float aTangent = FLT_MAX) :
         Location(arLocation), Tangent(aTangent) {
         SetTangentType(aeType);
-        BSASSERT(52, aTangent == FLT_MAX || QTangentType() == START_TANGENT_SET, "Tangent angle set, but type doesn't support it");
+        BSASSERT(52, FLT_MAX == aTangent || QTangentType() == START_TANGENT_SET, "Tangent angle set, but type doesn't support it");
     }
     BSPathingStart(BSPathingStart::START_TANGENT_TYPE aeType = START_TANGENT_NONE, float aTangent = FLT_MAX) : Tangent(aTangent) {
         SetTangentType(aeType);
-        BSASSERT(45, aTangent == FLT_MAX || QTangentType() == START_TANGENT_SET, "Tangent angle set, but type doesn't support it");
+        BSASSERT(45, FLT_MAX == aTangent || QTangentType() == START_TANGENT_SET, "Tangent angle set, but type doesn't support it");
     }
     ~BSPathingStart() {}
     const BSPathingStart & operator=(const BSPathingStart & arStart) {

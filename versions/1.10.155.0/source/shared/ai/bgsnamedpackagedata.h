@@ -74,6 +74,10 @@ private:
     unsigned char * pUIDsA;  // 0x8
     unsigned short uiDataSize;  // 0x10
     unsigned char ucNextUID;  // 0x12
+#ifdef BETAVERSION
+public:
+    void RenderDebugInfo(IDebugText *apDebugText, Actor *apActor, TESForm *apParentForm, const BSTSmartPointer<BGSPackageDataNameMap> &arspNameMap) const;
+#endif
 };
 
 class BGSPackageDataNameMap : public BSIntrusiveRefCounted {

@@ -188,4 +188,8 @@ protected:
     unsigned char cChanceNone;
     unsigned char cLLFlags;
     unsigned char cMaxUseAllCount;
+#ifdef BETAVERSION
+public:
+    bool ListContainsFormIDRecursive(unsigned int auiFormID) const;
+#endif
 };

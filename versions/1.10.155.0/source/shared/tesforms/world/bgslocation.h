@@ -290,4 +290,8 @@ private:
     bool bCleared;
     bool bEverCleared;
     BSReadWriteLock kLocker;
+#ifdef BETAVERSION
+public:
+    void SetColor(unsigned int);
+#endif
 };

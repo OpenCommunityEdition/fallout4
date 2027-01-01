@@ -61,6 +61,10 @@ protected:
         MODE_MASK = 0x7,
         MODE_POS = 0,
     };
+#ifdef BETAVERSION
+public:
+    static char *GetViewerString(const char *pcPrefix, NiBillboardNode::FaceMode eMode);
+#endif
 };
 
 #include "gamebryo/corelibs/nimain/nibillboardnode.inl"

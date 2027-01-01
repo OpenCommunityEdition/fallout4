@@ -11,6 +11,7 @@ namespace Scaleform { namespace GFx { namespace AS3 { namespace InstanceTraits {
 namespace Scaleform { namespace GFx { namespace AS3 { namespace InstanceTraits { namespace fl { class int_; }}}}}
 namespace Scaleform { namespace GFx { namespace AS3 { namespace Instances { namespace fl { class Object; }}}}}
 
+namespace Scaleform { namespace GFx { namespace AS3 { namespace ClassTraits { namespace fl { class int_; }}}}}
 namespace Scaleform {
 
 namespace GFx {
@@ -80,6 +81,7 @@ class int_ : public Scaleform::GFx::AS3::Class {
 public:
     typedef Scaleform::GFx::AS3::Classes::fl::int_ SelfType;
     typedef Scaleform::GFx::AS3::Classes::fl::int_ ClassType;
+    friend class Scaleform::GFx::AS3::ClassTraits::fl::int_;
 private:
     static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo() { return Scaleform::GFx::AS3::fl::int_TI; }
     int_(Scaleform::GFx::AS3::ClassTraits::Traits &);

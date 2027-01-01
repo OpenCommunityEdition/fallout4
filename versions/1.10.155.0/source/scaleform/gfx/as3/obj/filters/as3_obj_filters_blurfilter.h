@@ -11,6 +11,7 @@ namespace Scaleform { namespace GFx { namespace AS3 { namespace InstanceTraits {
 namespace Scaleform { namespace GFx { namespace AS3 { namespace Instances { namespace fl_filters { class BlurFilter; }}}}}
 namespace Scaleform { namespace Render { class BlurFilter; }}
 
+namespace Scaleform { namespace GFx { namespace AS3 { namespace ClassTraits { namespace fl_filters { class BlurFilter; }}}}}
 namespace Scaleform {
 
 namespace GFx {

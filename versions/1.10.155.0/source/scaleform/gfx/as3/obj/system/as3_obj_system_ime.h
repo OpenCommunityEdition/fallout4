@@ -10,6 +10,7 @@ namespace Scaleform { namespace GFx { namespace AS3 { namespace Classes { namesp
 namespace Scaleform { namespace GFx { namespace AS3 { namespace InstanceTraits { namespace fl_events { class EventDispatcher; }}}}}
 namespace Scaleform { namespace GFx { namespace AS3 { namespace Instances { namespace fl_events { class EventDispatcher; }}}}}
 
+namespace Scaleform { namespace GFx { namespace AS3 { namespace ClassTraits { namespace fl_system { class IME; }}}}}
 namespace Scaleform {
 
 namespace GFx {
@@ -58,6 +59,7 @@ public:
     };
     typedef Scaleform::GFx::AS3::Classes::fl_system::IME SelfType;
     typedef Scaleform::GFx::AS3::Classes::fl_system::IME ClassType;
+    friend class Scaleform::GFx::AS3::ClassTraits::fl_system::IME;
 private:
     static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo() { return Scaleform::GFx::AS3::fl_system::IMETI; }
     IME(Scaleform::GFx::AS3::ClassTraits::Traits &);

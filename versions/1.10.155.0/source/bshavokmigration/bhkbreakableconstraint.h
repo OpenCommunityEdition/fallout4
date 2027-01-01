@@ -13,7 +13,7 @@ template <class T> class NiTPrimitiveArray;
 
 class ahkpBreakableConstraintData : public hkpBreakableConstraintData {
 public:
-    ahkpBreakableConstraintData();
+    ahkpBreakableConstraintData() {}
     void SetChild(hkpConstraintData *apData);
     hkpConstraintData *GetChild() { return m_constraintData; }
 };
@@ -37,9 +37,12 @@ class bhkBreakableConstraint : public bhkConstraint {
 public:
     virtual const NiRTTI *GetRTTI() const { return &ms_RTTI; }
     bhkBreakableConstraint(const hkBreakableConstraintCinfo &);
-    bhkBreakableConstraint();
+    bhkBreakableConstraint() { ++iCount; }
     virtual ~bhkBreakableConstraint();
-    hkBreakableConstraintCinfo &GetCinfo();
+    hkBreakableConstraintCinfo &GetCinfo() {
+        bool bc;
+        return static_cast<hkBreakableConstraintCinfo &>(CreateCinfo(bc));
+    }
     virtual NiObject *CreateClone(NiCloningProcess &arCloneData);
     virtual hkSerializableCinfo &CreateCinfo(bool &arCreated);
     virtual void KillCinfo(bool abCreated);

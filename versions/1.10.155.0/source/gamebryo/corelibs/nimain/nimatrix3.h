@@ -130,6 +130,10 @@ public:
 #endif
 protected:
     NiPoint4 m_pEntry[3];
+#ifdef BETAVERSION
+public:
+    char *GetViewerString(const char *pPrefix) const;
+#endif
 };
 
 #include "gamebryo/corelibs/nimain/nimatrix3.inl"

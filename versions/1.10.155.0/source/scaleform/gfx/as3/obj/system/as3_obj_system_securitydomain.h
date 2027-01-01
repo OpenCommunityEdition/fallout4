@@ -10,6 +10,7 @@ namespace Scaleform { namespace GFx { namespace AS3 { namespace InstanceTraits {
 namespace Scaleform { namespace GFx { namespace AS3 { namespace InstanceTraits { namespace fl_system { class SecurityDomain; }}}}}
 namespace Scaleform { namespace GFx { namespace AS3 { namespace Instances { namespace fl_system { class SecurityDomain; }}}}}
 
+namespace Scaleform { namespace GFx { namespace AS3 { namespace ClassTraits { namespace fl_system { class SecurityDomain; }}}}}
 namespace Scaleform {
 
 namespace GFx {
@@ -93,6 +94,7 @@ public:
     };
     typedef Scaleform::GFx::AS3::Classes::fl_system::SecurityDomain SelfType;
     typedef Scaleform::GFx::AS3::Classes::fl_system::SecurityDomain ClassType;
+    friend class Scaleform::GFx::AS3::ClassTraits::fl_system::SecurityDomain;
 private:
     static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo() { return Scaleform::GFx::AS3::fl_system::SecurityDomainTI; }
     SecurityDomain(Scaleform::GFx::AS3::ClassTraits::Traits &);

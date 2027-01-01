@@ -13,6 +13,7 @@ namespace Scaleform { namespace GFx { namespace AS3 { namespace InstanceTraits {
 namespace Scaleform { namespace GFx { namespace AS3 { namespace InstanceTraits { namespace fl_utils { class ByteArray; }}}}}
 namespace Scaleform { namespace GFx { namespace AS3 { namespace Instances { namespace fl_utils { class ByteArray; }}}}}
 
+namespace Scaleform { namespace GFx { namespace AS3 { namespace ClassTraits { namespace fl_utils { class ByteArray; }}}}}
 namespace Scaleform {
 
 namespace GFx {
@@ -300,6 +301,7 @@ public:
     };
     typedef Scaleform::GFx::AS3::Classes::fl_utils::ByteArray SelfType;
     typedef Scaleform::GFx::AS3::Classes::fl_utils::ByteArray ClassType;
+    friend class Scaleform::GFx::AS3::ClassTraits::fl_utils::ByteArray;
 private:
     static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo() { return Scaleform::GFx::AS3::fl_utils::ByteArrayTI; }
     ByteArray(Scaleform::GFx::AS3::ClassTraits::Traits &);

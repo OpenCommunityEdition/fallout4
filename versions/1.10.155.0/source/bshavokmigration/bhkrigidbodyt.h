@@ -3,6 +3,7 @@
 #include "bshavokmigration/bhkrigidbody.h"
 #include "havok/common/base/math/quaternion/hkquaternionf.h"
 #include "havok/common/base/math/vector/hkvector4f.h"
+#include "havok/physics2012/dynamics/entity/hkprigidbody.h"
 
 class NiAVObject;
 class NiCloningProcess;
@@ -15,7 +16,6 @@ class NiStream;
 class bhkSerializable;
 class hkSerializableCinfo;
 class hkTransformf;
-class hkpRigidBody;
 class hkpRigidBodyCinfo;
 class hkpWorldObject;
 struct bhkRigidBodyCinfo;
@@ -23,16 +23,19 @@ template <class T> class NiTPrimitiveArray;
 
 class bhkRigidBodyT : public bhkRigidBody {
 public:
-    virtual const NiRTTI *GetRTTI() const;
+    virtual const NiRTTI *GetRTTI() const { return &ms_RTTI; }
     virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *apStrings);
     BHK_DECLARE_ALIGNED_ALLOCATOR();
     bhkRigidBodyT(bhkRigidBody *apBody);
     bhkRigidBodyT(const bhkRigidBodyCinfo &apBody);
-    bhkRigidBodyT();
+    bhkRigidBodyT() { ++iCount; }
     virtual ~bhkRigidBodyT();
-    hkpRigidBody *Gethk() const;
-    hkpRigidBody *operator*() const;
-    bhkRigidBodyCinfo &GetCinfo();
+    hkpRigidBody *Gethk() const { return static_cast<hkpRigidBody *>(phkObject); }
+    hkpRigidBody *operator*() const { return Gethk(); }
+    bhkRigidBodyCinfo &GetCinfo() {
+        bool bc;
+        return static_cast<bhkRigidBodyCinfo &>(CreateCinfo(bc));
+    }
     static NiObject *CreateObject();
     virtual NiObject *CreateClone(NiCloningProcess &arCloneData);
     void CopyMembers(bhkSerializable *pDest, NiCloningProcess &arCloneData);

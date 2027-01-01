@@ -1,6 +1,10 @@
 #pragma once
 #include "bsaudio/bsireverbtype.h"
 #include "shared/formcomponents/tesform.h"
+#ifdef BETAVERSION
+#include "bscore/bstarray.h"
+class BSFixedStringCS;
+#endif
 
 class TESFile;
 
@@ -45,4 +49,8 @@ public:
 protected:
     BGSReverbParameters::ReverbParams Data;
     unsigned int uiReverbClass;
+#ifdef BETAVERSION
+public:
+    static const BSTArray<BSFixedStringCS> &QReverbClassNames();
+#endif
 };

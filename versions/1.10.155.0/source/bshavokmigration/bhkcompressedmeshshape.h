@@ -115,7 +115,7 @@ public:
     virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *apStrings);
     bhkCompressedMeshShape(const hkpCompressedMeshShapeCinfo &);
     bhkCompressedMeshShape(NiAVObject &, unsigned int);
-    bhkCompressedMeshShape();
+    bhkCompressedMeshShape() {}
     virtual ~bhkCompressedMeshShape();
     hkpCompressedMeshShape *Gethk() const { return static_cast<hkpCompressedMeshShape *>(phkObject); }
     hkpCompressedMeshShape *operator*() const { return static_cast<hkpCompressedMeshShape *>(phkObject); }

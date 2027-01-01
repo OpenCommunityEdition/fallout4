@@ -2,6 +2,7 @@
 #include "bshavok/bhkallocator.h"
 #include "bshavokmigration/bhkmigrationconvert.h"
 #include "bshavokmigration/bhkphantom.h"
+#include "havok/physics2012/dynamics/phantom/hkpshapephantom.h"
 
 class NiPoint3;
 class NiRTTI;
@@ -13,27 +14,29 @@ class hkVector4f;
 class hkpCdBodyPairCollector;
 class hkpCdPointCollector;
 class hkpShape;
-class hkpShapePhantom;
 class hkpWorldObject;
 struct hkpLinearCastInput;
 template <class T> class NiTPrimitiveArray;
 
 struct hkShapePhantomCinfo : public hkPhantomCinfo {
     BHK_DECLARE_ALIGNED_ALLOCATOR();
-    hkShapePhantomCinfo();
+    hkShapePhantomCinfo() { m_transform.setIdentity(); }
     void WriteCInfo(NiStream &arStream) const;
     __declspec(align(16)) bhkTransform m_transform;
 };
 
 class bhkShapePhantom : public bhkPhantom {
 public:
-    virtual const NiRTTI *GetRTTI() const;
+    virtual const NiRTTI *GetRTTI() const { return &ms_RTTI; }
     virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *apStrings);
-    bhkShapePhantom();
+    bhkShapePhantom() { ++iCount; }
     virtual ~bhkShapePhantom();
-    hkpShapePhantom *Gethk() const;
-    hkpShapePhantom *operator*() const;
-    hkShapePhantomCinfo &GetCinfo();
+    hkpShapePhantom *Gethk() const { return static_cast<hkpShapePhantom *>(phkObject); }
+    hkpShapePhantom *operator*() const { return Gethk(); }
+    hkShapePhantomCinfo &GetCinfo() {
+        bool bc;
+        return static_cast<hkShapePhantomCinfo &>(CreateCinfo(bc));
+    }
     static bhkShapePhantom *Getbhk(const hkpWorldObject *);
     void SetShape(hkpShape *);
     void SetShape(bhkShape *);

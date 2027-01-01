@@ -53,7 +53,7 @@ public:
     virtual bool QKeyframe();
     virtual bool QIncludedInSkeleton() const;
     virtual void SetDebugDisplay(bool abTF);
-    virtual const NiRTTI *GetRTTI() const;
+    virtual const NiRTTI *GetRTTI() const { return &ms_RTTI; }
     void CopyMembers(bhkNiCollisionObject *apDest, NiCloningProcess &arCloneData);
     virtual void LoadBinary(NiStream &arStream);
     virtual void LinkObject(NiStream &arStream);

@@ -13,6 +13,7 @@ namespace Scaleform { namespace GFx { namespace AS3 { namespace InstanceTraits {
 namespace Scaleform { namespace GFx { namespace AS3 { namespace InstanceTraits { namespace fl { class Object; }}}}}
 namespace Scaleform { namespace GFx { namespace AS3 { namespace Instances { namespace fl { class Object; }}}}}
 
+namespace Scaleform { namespace GFx { namespace AS3 { namespace ClassTraits { namespace fl { class Object; }}}}}
 namespace Scaleform {
 
 namespace GFx {
@@ -118,6 +119,7 @@ class Object : public Scaleform::GFx::AS3::Class {
 public:
     typedef Scaleform::GFx::AS3::Classes::fl::Object SelfType;
     typedef Scaleform::GFx::AS3::Classes::fl::Object ClassType;
+    friend class Scaleform::GFx::AS3::ClassTraits::fl::Object;
 private:
     virtual void SetupSlotValues(Scaleform::GFx::AS3::Classes::fl::Object &) const;
     static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo() { return Scaleform::GFx::AS3::fl::ObjectTI; }

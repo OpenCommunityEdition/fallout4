@@ -35,6 +35,10 @@ private:
 
 bool IsInContainer(const FormOrInventoryObj &akObj);
 bool IsInContainer(const RefrOrInventoryObj &akObj);
+BSScript::Variable CreateVarFromValue(const FormOrInventoryObj &aValue, BSScript::IVirtualMachine &arVM);
+BSScript::Variable CreateVarFromValue(const RefrOrInventoryObj &aValue, BSScript::IVirtualMachine &arVM);
+void BindCObject(const BSTSmartPointer<BSScript::Object> &apScriptObj, const FormOrInventoryObj &aCObj, BSScript::IVirtualMachine &arVM);
+void BindCObject(const BSTSmartPointer<BSScript::Object> &apScriptObj, const RefrOrInventoryObj &aCObj, BSScript::IVirtualMachine &arVM);
 
 }  // namespace GameScript
 
@@ -79,9 +83,13 @@ struct TypeTraits<GameScript::FormOrInventoryObj> {
                                                                     arVM) : GameScript::FormOrInventoryObj();
     }
 
-    static Variable CreateVarFromValue(const GameScript::FormOrInventoryObj &akValue, IVirtualMachine &arVM);
+    static Variable CreateVarFromValue(const GameScript::FormOrInventoryObj &akValue, IVirtualMachine &arVM) {
+        return GameScript::CreateVarFromValue(akValue, arVM);
+    }
     static void BindCObject(const BSTSmartPointer<Object> &apScriptObj, const GameScript::FormOrInventoryObj &akCObj,
-                            IVirtualMachine &arVM);
+                            IVirtualMachine &arVM) {
+        GameScript::BindCObject(apScriptObj, akCObj, arVM);
+    }
 };
 
 template <>
@@ -123,9 +131,13 @@ struct TypeTraits<GameScript::RefrOrInventoryObj> {
                                                                     arVM) : GameScript::RefrOrInventoryObj();
     }
 
-    static Variable CreateVarFromValue(const GameScript::RefrOrInventoryObj &akValue, IVirtualMachine &arVM);
+    static Variable CreateVarFromValue(const GameScript::RefrOrInventoryObj &akValue, IVirtualMachine &arVM) {
+        return GameScript::CreateVarFromValue(akValue, arVM);
+    }
     static void BindCObject(const BSTSmartPointer<Object> &apScriptObj, const GameScript::RefrOrInventoryObj &akCObj,
-                            IVirtualMachine &arVM);
+                            IVirtualMachine &arVM) {
+        GameScript::BindCObject(apScriptObj, akCObj, arVM);
+    }
 };
 
 }  // namespace BSScript

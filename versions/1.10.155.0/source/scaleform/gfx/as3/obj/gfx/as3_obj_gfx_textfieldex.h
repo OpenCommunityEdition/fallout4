@@ -12,6 +12,7 @@ namespace Scaleform { namespace GFx { namespace AS3 { namespace Instances { name
 namespace Scaleform { namespace GFx { namespace AS3 { namespace Instances { namespace fl_display { class BitmapData; }}}}}
 namespace Scaleform { namespace GFx { namespace AS3 { namespace Instances { namespace fl_text { class TextField; }}}}}
 
+namespace Scaleform { namespace GFx { namespace AS3 { namespace ClassTraits { namespace fl_gfx { class TextFieldEx; }}}}}
 namespace Scaleform {
 
 namespace GFx {
@@ -77,6 +78,7 @@ public:
     };
     typedef Scaleform::GFx::AS3::Classes::fl_gfx::TextFieldEx SelfType;
     typedef Scaleform::GFx::AS3::Classes::fl_gfx::TextFieldEx ClassType;
+    friend class Scaleform::GFx::AS3::ClassTraits::fl_gfx::TextFieldEx;
 private:
     static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo() { return Scaleform::GFx::AS3::fl_gfx::TextFieldExTI; }
     TextFieldEx(Scaleform::GFx::AS3::ClassTraits::Traits &);

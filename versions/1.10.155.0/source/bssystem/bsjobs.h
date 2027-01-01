@@ -40,6 +40,20 @@ public:
     static void WaitForAll();
 protected:
     JobListLocal *pJob;
+#ifdef BETAVERSION
+public:
+    void SetCheckSyncs(bool abTF);
+    unsigned int GetNumExecutedJobs() const;
+    unsigned int GetNumSyncs() const;
+    unsigned __int64 GetSubmitTimeMicroSec() const;
+    unsigned __int64 GetStartTimeMicroSec() const;
+    unsigned __int64 GetFinishTimeMicroSec() const;
+    unsigned __int64 GetWaitTimeMicroSec() const;
+    unsigned __int64 GetTotalProcessingTimeMicroSec() const;
+    unsigned __int64 GetTotalWastedTimeMicroSec() const;
+    unsigned __int64 GetUnitProcessingTimeMicroSec(int aiUnit) const;
+    unsigned __int64 GetUnitWastedTimeMicroSec(int aiUnit) const;
+#endif
 };
 
 }

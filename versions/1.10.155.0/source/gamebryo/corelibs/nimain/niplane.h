@@ -33,6 +33,10 @@ public:
     void SaveBinary(NiStream &stream);
     NiPoint3 m_kNormal;
     float m_fConstant;
+#ifdef BETAVERSION
+public:
+    char *GetViewerString(const char *pPrefix) const;
+#endif
 };
 
 #include "gamebryo/corelibs/nimain/niplane.inl"

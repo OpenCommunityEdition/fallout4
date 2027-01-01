@@ -1,14 +1,14 @@
 #pragma once
 #include "bshavokmigration/bhksphererepshape.h"
+#include "havok/physics2012/collide/shape/convex/hkpconvexshape.h"
 
 class NiRTTI;
 class NiStream;
-class hkpConvexShape;
 class hkpShape;
 template <class T> class NiTPrimitiveArray;
 
 struct hkConvexShapeCinfo : public hkSphereRepShapeCinfo {
-    hkConvexShapeCinfo();
+    hkConvexShapeCinfo() : m_radius(fDefaultRadiusSC) {}
     void Scale(float afScale);
     void WriteCInfo(NiStream &arStream) const;
     static const float fDefaultRadiusSC;
@@ -18,13 +18,16 @@ struct hkConvexShapeCinfo : public hkSphereRepShapeCinfo {
 
 class bhkConvexShape : public bhkSphereRepShape {
 public:
-    virtual const NiRTTI *GetRTTI() const;
+    virtual const NiRTTI *GetRTTI() const { return &ms_RTTI; }
     virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *apStrings);
-    bhkConvexShape();
-    hkpConvexShape *Gethk() const;
-    hkpConvexShape *operator*() const;
+    bhkConvexShape() { ++iCount; }
+    hkpConvexShape *Gethk() const { return static_cast<hkpConvexShape *>(phkObject); }
+    hkpConvexShape *operator*() const { return Gethk(); }
     virtual ~bhkConvexShape();
-    hkConvexShapeCinfo &GetCinfo();
+    hkConvexShapeCinfo &GetCinfo() {
+        bool bc;
+        return static_cast<hkConvexShapeCinfo &>(CreateCinfo(bc));
+    }
     virtual void LoadBinary(NiStream &arStream);
     virtual void SaveBinary(NiStream &arStream);
     float GetRadius();

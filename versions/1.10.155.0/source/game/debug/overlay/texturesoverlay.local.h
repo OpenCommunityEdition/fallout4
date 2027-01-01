@@ -1,4 +1,5 @@
 #pragma once
+#include "gamebryo/corelibs/nimain/nitexture.h"
 #include "bscore/bscoretypes.h"
 #include "bscore/bstarray.h"
 #include "bscore/bsthashmap.h"

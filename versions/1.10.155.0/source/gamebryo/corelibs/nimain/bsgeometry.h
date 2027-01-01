@@ -175,4 +175,8 @@ protected:
     static const unsigned __int64 NEEDS_CUSTOM_RENDER_MASK = 0x400000000;
     static const unsigned __int64 STREAM0_MASK = 0x100000000000;
     static const unsigned __int64 STREAM1_MASK = 0x40000000000000;
+#ifdef BETAVERSION
+public:
+    static unsigned int QGeometryCount();
+#endif
 };

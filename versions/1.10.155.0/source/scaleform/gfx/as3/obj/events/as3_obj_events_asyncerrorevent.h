@@ -12,6 +12,7 @@ namespace Scaleform { namespace GFx { namespace AS3 { namespace InstanceTraits {
 namespace Scaleform { namespace GFx { namespace AS3 { namespace Instances { namespace fl { class Error; }}}}}
 namespace Scaleform { namespace GFx { namespace AS3 { namespace Instances { namespace fl_events { class AsyncErrorEvent; }}}}}
 
+namespace Scaleform { namespace GFx { namespace AS3 { namespace ClassTraits { namespace fl_events { class AsyncErrorEvent; }}}}}
 namespace Scaleform {
 
 namespace GFx {
@@ -102,6 +103,7 @@ class AsyncErrorEvent : public Scaleform::GFx::AS3::Class {
 public:
     typedef Scaleform::GFx::AS3::Classes::fl_events::AsyncErrorEvent SelfType;
     typedef Scaleform::GFx::AS3::Classes::fl_events::AsyncErrorEvent ClassType;
+    friend class Scaleform::GFx::AS3::ClassTraits::fl_events::AsyncErrorEvent;
 private:
     static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo() { return Scaleform::GFx::AS3::fl_events::AsyncErrorEventTI; }
     AsyncErrorEvent(Scaleform::GFx::AS3::ClassTraits::Traits &);

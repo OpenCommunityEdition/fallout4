@@ -5,6 +5,9 @@ class NiStream;
 
 class NiColor {
 public:
+#ifdef BETAVERSION
+    char *GetViewerString(const char *pPrefix) const;
+#endif
     NiColor() : r(0.0f), g(0.0f), b(0.0f) {}
     NiColor(float fR, float fG, float fB) : r(fR), g(fG), b(fB) {}
 
@@ -314,6 +317,10 @@ public:
     float g;
     float b;
     float a;
+#ifdef BETAVERSION
+public:
+    char *GetViewerString(const char *pPrefix) const;
+#endif
 };
 
 inline NiColor operator*(float fScalar, const NiColor &c) { return c * fScalar; }

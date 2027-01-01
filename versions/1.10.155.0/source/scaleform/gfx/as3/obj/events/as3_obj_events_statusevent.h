@@ -11,6 +11,7 @@ namespace Scaleform { namespace GFx { namespace AS3 { namespace InstanceTraits {
 namespace Scaleform { namespace GFx { namespace AS3 { namespace InstanceTraits { namespace fl_events { class StatusEvent; }}}}}
 namespace Scaleform { namespace GFx { namespace AS3 { namespace Instances { namespace fl_events { class StatusEvent; }}}}}
 
+namespace Scaleform { namespace GFx { namespace AS3 { namespace ClassTraits { namespace fl_events { class StatusEvent; }}}}}
 namespace Scaleform {
 
 namespace GFx {
@@ -123,6 +124,7 @@ class StatusEvent : public Scaleform::GFx::AS3::Class {
 public:
     typedef Scaleform::GFx::AS3::Classes::fl_events::StatusEvent SelfType;
     typedef Scaleform::GFx::AS3::Classes::fl_events::StatusEvent ClassType;
+    friend class Scaleform::GFx::AS3::ClassTraits::fl_events::StatusEvent;
 private:
     static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo() { return Scaleform::GFx::AS3::fl_events::StatusEventTI; }
     StatusEvent(Scaleform::GFx::AS3::ClassTraits::Traits &);

@@ -13,6 +13,7 @@ namespace Scaleform { namespace GFx { namespace AS3 { namespace InstanceTraits {
 namespace Scaleform { namespace GFx { namespace AS3 { namespace InstanceTraits { namespace fl { class Date; }}}}}
 namespace Scaleform { namespace GFx { namespace AS3 { namespace Instances { namespace fl { class Date; }}}}}
 
+namespace Scaleform { namespace GFx { namespace AS3 { namespace ClassTraits { namespace fl { class Date; }}}}}
 namespace Scaleform {
 
 namespace GFx {
@@ -425,6 +426,7 @@ public:
     };
     typedef Scaleform::GFx::AS3::Classes::fl::Date SelfType;
     typedef Scaleform::GFx::AS3::Classes::fl::Date ClassType;
+    friend class Scaleform::GFx::AS3::ClassTraits::fl::Date;
 private:
     static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo() { return Scaleform::GFx::AS3::fl::DateTI; }
     Date(Scaleform::GFx::AS3::ClassTraits::Traits &);

@@ -22,9 +22,12 @@ class bhkPointToPathConstraint : public bhkConstraint {
 public:
     virtual const NiRTTI *GetRTTI() const { return &ms_RTTI; }
     bhkPointToPathConstraint(const hkPointToPathConstraintCinfo &);
-    bhkPointToPathConstraint();
+    bhkPointToPathConstraint() { ++iCount; }
     virtual ~bhkPointToPathConstraint();
-    hkPointToPathConstraintCinfo &GetCinfo();
+    hkPointToPathConstraintCinfo &GetCinfo() {
+        bool bc;
+        return static_cast<hkPointToPathConstraintCinfo &>(CreateCinfo(bc));
+    }
     static NiObject *CreateObject();
     virtual NiObject *CreateClone(NiCloningProcess &arCloneData);
     virtual hkSerializableCinfo &CreateCinfo(bool &arCreated);

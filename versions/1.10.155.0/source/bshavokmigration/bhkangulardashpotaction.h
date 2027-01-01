@@ -1,6 +1,7 @@
 #pragma once
 #include "bshavokmigration/bhkbinaryaction.h"
 #include "bshavokmigration/bhkmigrationconvert.h"
+#include "havok/physics2012/utilities/actions/angulardashpot/hkpangulardashpotaction.h"
 
 class NiCloningProcess;
 class NiObject;
@@ -10,11 +11,10 @@ class NiStream;
 class hkQuaternionf;
 class hkSerializableCinfo;
 class hkpAction;
-class hkpAngularDashpotAction;
 template <class T> class NiTPrimitiveArray;
 
 struct hkAngularDashpotActionCinfo : public hkBinaryActionCinfo {
-    hkAngularDashpotActionCinfo();
+    hkAngularDashpotActionCinfo() : m_strength(0.1f), m_damping(0.01f) { m_rotation = hkQuaternionf::getIdentity(); }
     void WriteCInfo(NiStream &arStream) const;
     __declspec(align(16)) bhkVector4 m_rotation;
     float m_strength;
@@ -23,21 +23,24 @@ struct hkAngularDashpotActionCinfo : public hkBinaryActionCinfo {
 
 class bhkAngularDashpotAction : public bhkBinaryAction {
 public:
-    virtual const NiRTTI *GetRTTI() const;
+    virtual const NiRTTI *GetRTTI() const { return &ms_RTTI; }
     virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *apStrings);
     bhkAngularDashpotAction(const hkAngularDashpotActionCinfo &);
-    bhkAngularDashpotAction();
+    bhkAngularDashpotAction() { ++iCount; }
     virtual ~bhkAngularDashpotAction();
-    hkpAngularDashpotAction *Gethk() const;
-    hkpAngularDashpotAction *operator*() const;
-    hkAngularDashpotActionCinfo &GetCinfo();
+    hkpAngularDashpotAction *Gethk() const { return static_cast<hkpAngularDashpotAction *>(phkObject); }
+    hkpAngularDashpotAction *operator*() const { return Gethk(); }
+    hkAngularDashpotActionCinfo &GetCinfo() {
+        bool bc;
+        return static_cast<hkAngularDashpotActionCinfo &>(CreateCinfo(bc));
+    }
     static NiObject *CreateObject();
     virtual NiObject *CreateClone(NiCloningProcess &arCloneData);
     static bhkAngularDashpotAction *Getbhk(const hkpAction *);
     virtual hkSerializableCinfo &CreateCinfo(bool &arCreated);
     virtual void KillCinfo(bool abCreated);
     virtual void Init(const hkSerializableCinfo &arInfo);
-    virtual unsigned int QCinfoSize() const;
+    virtual unsigned int QCinfoSize() const { return sizeof(hkAngularDashpotActionCinfo); }
     virtual void LoadBinary(NiStream &arStream);
     virtual void SaveBinary(NiStream &arStream);
     virtual bool WriteCInfo(NiStream &arStream);

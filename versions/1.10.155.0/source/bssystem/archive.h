@@ -105,6 +105,14 @@ protected:
     static bool bTrackFileEntryLoading;
     static BSTArray<BSFileEntry *, BSTArrayHeapAllocator> *pFileEntryTrackingArray;
 #endif
+#ifdef BETAVERSION
+public:
+    static bool GetTrackFileEntryLoading();
+    static void SetTrackFileEntryLoading(bool);
+    static void TrackFileEntryLoad(BSFileEntry *apFileEntry);
+    static void ClearFileEntryTracking();
+    static void OutputFileEntryTracking(char *apCellName, unsigned int aiCellID);
+#endif
 };
 
 class Archive : public BSArchive, public BSFile, public NiRefObject {

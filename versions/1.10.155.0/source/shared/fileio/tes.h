@@ -438,6 +438,9 @@ public:
     void UnPreloadForms();
     void SetupTemporaryParticleCache();
     void AddTemporaryParticleObjectToCache(NiAVObject *apObject);
+#ifdef BETAVERSION
+    void AddTempDebugObject(NiAVObject *apObject, float afTime);
+#endif
     unsigned int GetUnusedCachedParticleObject(NiAVObject *apModel, NiPointer<NiAVObject> &arInstance);
     void CleanupTemporaryParticleCache();
     static bool GetSelectivePurgeUnusedOnFastTravel() { return bSelectivePurgeUnusedOnFastTravel.Bool(); }
@@ -681,6 +684,12 @@ protected:
     BSTArray<FileLoadData> *pTrackFileLoadingArray;
 #endif
     NiPointer<LoadedAreaBound> spLoadedAreaBound;
+#ifdef BETAVERSION
+public:
+    void StartFileLoadTracking();
+    void EndFileLoadTracking();
+    void OutputFileLoadTrackingData(char *apCellName, unsigned int aiCellID);
+#endif
 };
 
 #ifdef BETAVERSION

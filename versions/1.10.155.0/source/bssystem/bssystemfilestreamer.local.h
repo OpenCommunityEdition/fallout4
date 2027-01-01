@@ -262,6 +262,10 @@ private:
     volatile bool bRun;
     volatile bool bEnabled;
     volatile bool bSignaledForWait;
+#ifdef BETAVERSION
+public:
+    void QueryEntryTouch(BSTArray<unsigned __int64> &arTouchA);
+#endif
 };
 
 }

@@ -1,5 +1,6 @@
 #pragma once
 #include "bshavokmigration/bhkconvexshape.h"
+#include "havok/physics2012/collide/shape/convex/sphere/hkpsphereshape.h"
 
 class NiCloningProcess;
 class NiColor;
@@ -9,11 +10,10 @@ class NiRTTI;
 class bhkSerializable;
 class hkSerializableCinfo;
 class hkpShape;
-class hkpSphereShape;
 template <class T> class NiTPrimitiveArray;
 
 struct hkSphereShapeCinfo : public hkConvexShapeCinfo {
-    hkSphereShapeCinfo();
+    hkSphereShapeCinfo() {}
 };
 
 class bhkSphereShape : public bhkConvexShape {
@@ -22,10 +22,10 @@ public:
     virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *apStrings);
     bhkSphereShape(float, bool);
     bhkSphereShape(const hkSphereShapeCinfo &arInfo);
-    bhkSphereShape();
+    bhkSphereShape() { ++iCount; }
     virtual ~bhkSphereShape();
-    hkpSphereShape *Gethk() const;
-    hkpSphereShape *operator*() const;
+    hkpSphereShape *Gethk() const { return static_cast<hkpSphereShape *>(phkObject); }
+    hkpSphereShape *operator*() const { return Gethk(); }
     hkSphereShapeCinfo &GetCinfo() {
         bool bResult;
         return static_cast<hkSphereShapeCinfo &>(CreateCinfo(bResult));

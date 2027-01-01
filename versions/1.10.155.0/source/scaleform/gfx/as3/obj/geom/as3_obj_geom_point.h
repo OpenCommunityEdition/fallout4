@@ -11,6 +11,7 @@ namespace Scaleform { namespace GFx { namespace AS3 { namespace InstanceTraits {
 namespace Scaleform { namespace GFx { namespace AS3 { namespace InstanceTraits { namespace fl_geom { class Point; }}}}}
 namespace Scaleform { namespace GFx { namespace AS3 { namespace Instances { namespace fl_geom { class Point; }}}}}
 
+namespace Scaleform { namespace GFx { namespace AS3 { namespace ClassTraits { namespace fl_geom { class Point; }}}}}
 namespace Scaleform {
 
 namespace GFx {
@@ -133,6 +134,7 @@ public:
     };
     typedef Scaleform::GFx::AS3::Classes::fl_geom::Point SelfType;
     typedef Scaleform::GFx::AS3::Classes::fl_geom::Point ClassType;
+    friend class Scaleform::GFx::AS3::ClassTraits::fl_geom::Point;
 private:
     static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo() { return Scaleform::GFx::AS3::fl_geom::PointTI; }
     Point(Scaleform::GFx::AS3::ClassTraits::Traits &);

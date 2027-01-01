@@ -122,6 +122,11 @@ private:
 #ifdef BETAVERSION
     char cFileNameA[256];
 #endif
+#ifdef BETAVERSION
+public:
+    void SetFileName(const char *apcFileName);
+    const char *GetFileName() const;
+#endif
 };
 
 class BSSystemFileAsyncFunctor {

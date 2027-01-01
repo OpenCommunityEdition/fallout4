@@ -3,6 +3,9 @@
 #include "bspathfinding/bsfastnavmeshlocation.h"
 #include "bssystem/bstsmartpointer.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
+#ifdef BETAVERSION
+class NiNode;
+#endif
 
 class PathingRequestClosePoint;
 struct BSFastNavmeshEdgeHandle;
@@ -31,4 +34,8 @@ private:
     float fDistanceUpperBound;  // 0x1b8
     NavmeshSearchClosePointFilters * pFilters;  // 0x1c0
     bool bAllowWater;  // 0x1c8
+#ifdef BETAVERSION
+public:
+    void DrawSearch(int aiWhich, NiPointer<NiNode> &aspNode);
+#endif
 };

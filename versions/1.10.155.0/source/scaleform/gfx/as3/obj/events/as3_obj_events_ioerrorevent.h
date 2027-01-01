@@ -11,6 +11,7 @@ namespace Scaleform { namespace GFx { namespace AS3 { namespace InstanceTraits {
 namespace Scaleform { namespace GFx { namespace AS3 { namespace InstanceTraits { namespace fl_events { class IOErrorEvent; }}}}}
 namespace Scaleform { namespace GFx { namespace AS3 { namespace Instances { namespace fl_events { class Event; class IOErrorEvent; }}}}}
 
+namespace Scaleform { namespace GFx { namespace AS3 { namespace ClassTraits { namespace fl_events { class IOErrorEvent; }}}}}
 namespace Scaleform {
 
 namespace GFx {
@@ -111,6 +112,7 @@ class IOErrorEvent : public Scaleform::GFx::AS3::Class {
 public:
     typedef Scaleform::GFx::AS3::Classes::fl_events::IOErrorEvent SelfType;
     typedef Scaleform::GFx::AS3::Classes::fl_events::IOErrorEvent ClassType;
+    friend class Scaleform::GFx::AS3::ClassTraits::fl_events::IOErrorEvent;
 private:
     static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo() { return Scaleform::GFx::AS3::fl_events::IOErrorEventTI; }
     IOErrorEvent(Scaleform::GFx::AS3::ClassTraits::Traits &);

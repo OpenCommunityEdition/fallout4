@@ -22,9 +22,12 @@ class bhkGenericConstraint : public bhkConstraint {
 public:
     virtual const NiRTTI *GetRTTI() const { return &ms_RTTI; }
     bhkGenericConstraint(const hkGenericConstraintCinfo &);
-    bhkGenericConstraint();
+    bhkGenericConstraint() { ++iCount; }
     virtual ~bhkGenericConstraint();
-    hkGenericConstraintCinfo &GetCinfo();
+    hkGenericConstraintCinfo &GetCinfo() {
+        bool bc;
+        return static_cast<hkGenericConstraintCinfo &>(CreateCinfo(bc));
+    }
     static NiObject *CreateObject();
     virtual NiObject *CreateClone(NiCloningProcess &arCloneData);
     virtual hkSerializableCinfo &CreateCinfo(bool &arCreated);

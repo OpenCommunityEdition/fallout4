@@ -14,7 +14,7 @@ template <class T, class U> class hkArray;
 template <class T> class NiTPrimitiveArray;
 
 struct __declspec(align(16)) hkSimpleShapePhantomCinfo : public hkShapePhantomCinfo {
-    hkSimpleShapePhantomCinfo();
+    hkSimpleShapePhantomCinfo() {}
 };
 
 class bhkSimpleShapePhantom : public bhkShapePhantom {
@@ -22,7 +22,7 @@ public:
     virtual const NiRTTI *GetRTTI() const { return &ms_RTTI; }
     virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *apStrings);
     bhkSimpleShapePhantom(const hkSimpleShapePhantomCinfo &);
-    bhkSimpleShapePhantom();
+    bhkSimpleShapePhantom() { ++iCount; }
     virtual ~bhkSimpleShapePhantom();
     hkpSimpleShapePhantom *Gethk() const { return static_cast<hkpSimpleShapePhantom *>(phkObject); }
     hkpSimpleShapePhantom *operator*() const { return static_cast<hkpSimpleShapePhantom *>(phkObject); }

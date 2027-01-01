@@ -102,4 +102,10 @@ private:
     bool m_bHasLogEntry;
     TESQuest *m_pOwner;
     TESQuestStage *pOwningStage;
+#ifdef BETAVERSION
+public:
+    unsigned __int64 GetNotesLength() const;
+    const char *GetNotes() const;
+    void SetNotes(const char *apNotes);
+#endif
 };

@@ -32,11 +32,12 @@ class ProcessQueuePolicyBase {
     typedef typename QueuePolicy::ItemType ItemType;
     enum { iProcessQueueSize = 2048 };
 
-    virtual bool ProcessItemImpl(const ItemType &aItem, ItemType &arProcessedItem) = 0;
+protected:
+    virtual bool ProcessItemImpl(const ItemType &aItem, ItemType &arProcessedItem) const = 0;
 
 public:
     bool Push(const ItemType &aItem);
-    ProcessResult ProcessNow(const ItemType &aItem, ItemType &arProcessedItem);
+    ProcessResult ProcessNow(const ItemType &aItem, ItemType &arProcessedItem) const;
     ProcessResult PopProcessedItem(ItemType &arItem);
     bool HasItems() const;
     unsigned int ItemCount() const;
@@ -156,8 +157,10 @@ class ReferenceHandleProcessPolicy : public ProcessQueuePolicyBase<QueuePolicy> 
 public:
     ReferenceHandleProcessPolicy();
 
+protected:
+    virtual bool ProcessItemImpl(const typename QueuePolicy::ItemType &aItem, typename QueuePolicy::ItemType &arProcessedItem) const;
+
 private:
-    virtual bool ProcessItemImpl(const typename QueuePolicy::ItemType &aItem, typename QueuePolicy::ItemType &arProcessedItem);
     ReferenceHandleProcessPolicy<QueuePolicy> &operator=(const ReferenceHandleProcessPolicy<QueuePolicy> &);
 };
 
@@ -168,8 +171,10 @@ class TempEffectProcessPolicy : public ProcessQueuePolicyBase<QueuePolicy> {
 public:
     TempEffectProcessPolicy();
 
+protected:
+    virtual bool ProcessItemImpl(const typename QueuePolicy::ItemType &aItem, typename QueuePolicy::ItemType &arProcessedItem) const;
+
 private:
-    virtual bool ProcessItemImpl(const typename QueuePolicy::ItemType &aItem, typename QueuePolicy::ItemType &arProcessedItem);
     TempEffectProcessPolicy<QueuePolicy> &operator=(const TempEffectProcessPolicy<QueuePolicy> &);
 };
 
@@ -189,9 +194,22 @@ private:
     QueueWithOverflow<typename QueuePolicy::ItemType, QueuePolicy::iQueueSize> ItemQueue;
 };
 
+typedef CleanupQueue<AnimationQueuePolicy, DoNothingCleanupPolicy, DoNothingProcessPolicy, DoNothingPostCleanupPolicy> AnimationQueue;
+typedef CleanupQueue<BaseObjectQueuePolicy, FormPointerCleanupPolicy, DoNothingProcessPolicy, DoNothingPostCleanupPolicy> BaseObjectQueue;
+typedef CleanupQueue<ReferenceQueuePolicy, ReferenceHandleCleanupPolicy, ReferenceHandleProcessPolicy, QueuePostCleanupPolicy> ReferenceQueue;
+typedef CleanupQueue<Actor3DQueuePolicy, DoNothingCleanupPolicy, DoNothingProcessPolicy, DoNothingPostCleanupPolicy> Actor3DQueue;
+typedef CleanupQueue<BipedAnimQueuePolicy, DoNothingCleanupPolicy, DoNothingProcessPolicy, DoNothingPostCleanupPolicy> BipedAnimQueue;
+typedef CleanupQueue<TempEffectQueuePolicy, DoNothingCleanupPolicy, TempEffectProcessPolicy, DoNothingPostCleanupPolicy> TempEffectQueue;
+typedef CleanupQueue<QueuedFileQueuePolicy, DoNothingCleanupPolicy, DoNothingProcessPolicy, DoNothingPostCleanupPolicy> QueuedFileQueue;
+typedef CleanupQueue<CloneReserverQueuePolicy, DoNothingCleanupPolicy, DoNothingProcessPolicy, DoNothingPostCleanupPolicy> CloneReserverQueue;
+typedef CleanupQueue<MuzzleFlashQueuePolicy, PointerCleanupPolicy, DoNothingProcessPolicy, DoNothingPostCleanupPolicy> MuzzleFlashQueue;
+typedef CleanupQueue<MovieResourceQueuePolicy, MovieResourceCleanupPolicy, DoNothingProcessPolicy, QueuePostCleanupPolicy> MovieResourceQueue;
+
 class DDQueueCollection : public BSTSingletonSDM<DDQueueCollection, BSTSingletonSDMOpStaticBuffer>,
         public BSTEventSink<PositionPlayerEvent>, public BSTEventSource<DeferredDeleter::QueueStatusEvent>, private IDDQueueCollection {
 public:
+    using BSTSingletonSDM<DDQueueCollection, ::BSTSingletonSDMOpStaticBuffer>::QInstance;
+
     DDQueueCollection();
     void Add(const MovieResource &);
     void Add(const MuzzleFlash *);

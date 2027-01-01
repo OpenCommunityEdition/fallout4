@@ -11,6 +11,7 @@ namespace Scaleform { namespace GFx { namespace AS3 { namespace Instances { name
 namespace Scaleform { namespace GFx { namespace AS3 { namespace Instances { namespace fl_display { class NativeMenu; }}}}}
 namespace Scaleform { namespace GFx { namespace AS3 { namespace Instances { namespace fl_ui { class ContextMenu; class ContextMenuBuiltInItems; }}}}}
 
+namespace Scaleform { namespace GFx { namespace AS3 { namespace ClassTraits { namespace fl_ui { class ContextMenu; }}}}}
 namespace Scaleform {
 
 namespace GFx {

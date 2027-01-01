@@ -12,6 +12,7 @@ namespace Scaleform { namespace GFx { namespace AS3 { namespace InstanceTraits {
 namespace Scaleform { namespace GFx { namespace AS3 { namespace InstanceTraits { namespace fl { class Error; }}}}}
 namespace Scaleform { namespace GFx { namespace AS3 { namespace Instances { namespace fl { class Error; }}}}}
 
+namespace Scaleform { namespace GFx { namespace AS3 { namespace ClassTraits { namespace fl { class Error; }}}}}
 namespace Scaleform {
 
 namespace GFx {
@@ -126,6 +127,7 @@ public:
     };
     typedef Scaleform::GFx::AS3::Classes::fl::Error SelfType;
     typedef Scaleform::GFx::AS3::Classes::fl::Error ClassType;
+    friend class Scaleform::GFx::AS3::ClassTraits::fl::Error;
 private:
     static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo() { return Scaleform::GFx::AS3::fl::ErrorTI; }
     Error(Scaleform::GFx::AS3::ClassTraits::Traits &);

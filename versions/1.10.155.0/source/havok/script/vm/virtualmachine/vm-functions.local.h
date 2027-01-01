@@ -131,7 +131,7 @@ const char * threadGetStatus(lua_State *, lua_State *);
 namespace hks {
 void regexCheckPredefinedSets();
 rg_state * parse_pattern(lua_State *, const char *, unsigned __int64, int, char *);
-int rg_find(rg_state *, const char *, unsigned __int64, unsigned __int64, unsigned __int64 *, unsigned __int64 *, RegexCapture *);
+int rg_find(rg_state *, const char *, unsigned __int64, const unsigned __int64, unsigned __int64 *, unsigned __int64 *, RegexCapture *);
 }
 
 // luastatedebuginstance.cpp

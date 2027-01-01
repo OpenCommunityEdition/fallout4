@@ -16,6 +16,8 @@ namespace Scaleform { namespace GFx { namespace AS3 { namespace InstanceTraits {
 namespace Scaleform { namespace GFx { namespace AS3 { namespace Instances { class CheckTypeTF; class Function; class FunctionBase; class ThunkFunction; }}}}
 namespace Scaleform { namespace GFx { namespace AS3 { namespace Instances { namespace fl { class GlobalObject; class GlobalObjectScript; }}}}}
 
+namespace Scaleform { namespace GFx { namespace AS3 { namespace ClassTraits { namespace fl { class FunctionBase; }}}}}
+namespace Scaleform { namespace GFx { namespace AS3 { namespace ClassTraits { namespace fl { class Function; }}}}}
 namespace Scaleform {
 
 namespace GFx {

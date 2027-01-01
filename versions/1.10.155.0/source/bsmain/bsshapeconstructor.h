@@ -201,10 +201,25 @@ protected:
 #ifdef BETAVERSION
 template <class T>
 class BSSupported2DShapeConstructor : public BSShapeConstructor {
-    // TODO BSSupported2DShapeConstructor: DEPENDENT BSSupported2DShapeConstructor(const T &)
-    // TODO CreateTriangleData: DEPENDENT CreateTriangleData(BSScrapArray<NiPoint3> &, BSScrapArray<NiColorA> &, BSScrapArray<DEPENDENT> &)
-    // TODO CreateWireData: DEPENDENT CreateWireData(BSScrapArray<NiPoint3> &, BSScrapArray<NiColorA> &, BSScrapArray<DEPENDENT> &)
-    // TODO operator=: DEPENDENT operator=(const BSSupported2DShapeConstructor<T> &)
+public:
+    BSSupported2DShapeConstructor(const T &arFunctor) : rFunctor(arFunctor) {}
+
+    virtual bool CreateTriangleData(BSScrapArray<NiPoint3> &arVertexArray, BSScrapArray<NiColorA> &arColorArray, BSScrapArray<unsigned short> &arIndicesArray) {
+        BSDiskConstructor diskConstructor(1.0f, 90);
+        diskConstructor.CreateTriangleData(arVertexArray, arColorArray, arIndicesArray);
+        for (unsigned int i = 0; i < arVertexArray.QSize(); i++)
+            rFunctor(arVertexArray[i]);
+        return true;
+    }
+
+    virtual bool CreateWireData(BSScrapArray<NiPoint3> &arVertexArray, BSScrapArray<NiColorA> &arColorArray, BSScrapArray<unsigned char> &arBoolArray) {
+        BSCircleConstructor circleConstructor(1.0f, 90);
+        circleConstructor.CreateWireData(arVertexArray, arColorArray, arBoolArray);
+        for (unsigned int i = 0; i < arVertexArray.QSize(); i++)
+            rFunctor(arVertexArray[i]);
+        return true;
+    }
+
 protected:
     const T &rFunctor;
 };
@@ -214,9 +229,22 @@ protected:
 template <class T, class U>
 class BSModifiedShapeConstructor : public BSShapeConstructor {
 public:
-    BSModifiedShapeConstructor(T &arShapeConstructor, const U &arFunctor);
-    virtual bool CreateTriangleData(BSScrapArray<NiPoint3> &arVertexArray, BSScrapArray<NiColorA> &arColorArray, BSScrapArray<unsigned short> &arIndicesArray);
-    virtual bool CreateWireData(BSScrapArray<NiPoint3> &arVertexArray, BSScrapArray<NiColorA> &arColorArray, BSScrapArray<unsigned char> &arBoolArray);
+    BSModifiedShapeConstructor(T &arShapeConstructor, const U &arFunctor) : rShapeConstructor(arShapeConstructor), rFunctor(arFunctor) {}
+
+    virtual bool CreateTriangleData(BSScrapArray<NiPoint3> &arVertexArray, BSScrapArray<NiColorA> &arColorArray, BSScrapArray<unsigned short> &arIndicesArray) {
+        rShapeConstructor.CreateTriangleData(arVertexArray, arColorArray, arIndicesArray);
+        for (unsigned int i = 0; i < arVertexArray.QSize(); i++)
+            rFunctor(arVertexArray[i]);
+        return true;
+    }
+
+    virtual bool CreateWireData(BSScrapArray<NiPoint3> &arVertexArray, BSScrapArray<NiColorA> &arColorArray, BSScrapArray<unsigned char> &arBoolArray) {
+        rShapeConstructor.CreateWireData(arVertexArray, arColorArray, arBoolArray);
+        for (unsigned int i = 0; i < arVertexArray.QSize(); i++)
+            rFunctor(arVertexArray[i]);
+        return true;
+    }
+
 protected:
     void operator=(const BSModifiedShapeConstructor<T, U> &);
     BSShapeConstructor &rShapeConstructor;

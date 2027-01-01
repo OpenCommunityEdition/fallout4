@@ -13,6 +13,7 @@ namespace Scaleform { namespace GFx { namespace AS3 { namespace Instances { name
 namespace Scaleform { namespace GFx { namespace AS3 { namespace Instances { namespace fl_display { class DisplayObject; }}}}}
 namespace Scaleform { namespace GFx { namespace AS3 { namespace Instances { namespace fl_geom { class Rectangle; }}}}}
 
+namespace Scaleform { namespace GFx { namespace AS3 { namespace ClassTraits { namespace fl_gfx { class Extensions; }}}}}
 namespace Scaleform {
 
 namespace GFx {
@@ -70,6 +71,7 @@ public:
     };
     typedef Scaleform::GFx::AS3::Classes::fl_gfx::Extensions SelfType;
     typedef Scaleform::GFx::AS3::Classes::fl_gfx::Extensions ClassType;
+    friend class Scaleform::GFx::AS3::ClassTraits::fl_gfx::Extensions;
 private:
     static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo() { return Scaleform::GFx::AS3::fl_gfx::ExtensionsTI; }
     Extensions(Scaleform::GFx::AS3::ClassTraits::Traits &);

@@ -807,9 +807,13 @@ __forceinline const hkSimdFloat32 hkVector4f::getComponent() const {
 }
 
 __forceinline const hkSimdFloat32 hkVector4f::getComponent(const int i) const {
-    hkVector4fComparison mask;
-    mask.set(hkVector4fComparison::getMaskForComponent(i));
-    return hkSimdFloat32::convert(hkVector4_AdvancedInterface::horizontalOr(_mm_and_ps(mask.m_mask, m_quad)));
+    hkVector4fComparison cmp;
+    cmp.set(hkVector4fComparison::getMaskForComponent(i));
+    const __m128 selected = _mm_and_ps(m_quad, cmp.m_mask);
+    const __m128 zwxy = _mm_shuffle_ps(selected, selected, _MM_SHUFFLE(1, 0, 3, 2));
+    const __m128 selected2 = _mm_or_ps(selected, zwxy);
+    const __m128 yxwz = _mm_shuffle_ps(selected2, selected2, _MM_SHUFFLE(2, 3, 0, 1));
+    return hkSimdFloat32::convert(_mm_or_ps(selected2, yxwz));
 }
 
 template <>

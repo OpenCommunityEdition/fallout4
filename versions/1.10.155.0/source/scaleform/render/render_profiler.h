@@ -187,6 +187,10 @@ protected:
     unsigned int AvailableFlags;  // 0xf4
 #endif
     Scaleform::Render::ProfileModifier PMDefault;  // 0x8
+#ifdef BETAVERSION
+public:
+    ProfileViews();
+#endif
 };
 
 template <class T>

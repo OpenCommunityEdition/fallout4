@@ -2,6 +2,7 @@
 #include "bshavok/bhkallocator.h"
 #include "bshavokmigration/bhkmigrationconvert.h"
 #include "bshavokmigration/bhkshape.h"
+#include "havok/physics2012/collide/shape/misc/transform/hkptransformshape.h"
 
 class NiCloningProcess;
 class NiColor;
@@ -13,12 +14,11 @@ class bhkSerializable;
 class hkSerializableCinfo;
 class hkTransformf;
 class hkpShape;
-class hkpTransformShape;
 template <class T> class NiTPrimitiveArray;
 
 struct hkTransformShapeCinfo : public hkShapeCinfo {
     BHK_DECLARE_ALIGNED_ALLOCATOR();
-    hkTransformShapeCinfo();
+    hkTransformShapeCinfo() : m_childShape(0) { m_transform.setIdentity(); }
     void Scale(float afScale);
     void WriteCInfo(NiStream &arStream) const;
     const hkpShape *m_childShape;
@@ -32,19 +32,22 @@ public:
     virtual bool RegisterStreamables(NiStream &arStream);
     virtual void SaveBinary(NiStream &arStream);
     static NiObject *CreateObject();
-    virtual const NiRTTI *GetRTTI() const;
+    virtual const NiRTTI *GetRTTI() const { return &ms_RTTI; }
     virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *apStrings);
     bhkTransformShape(const hkTransformShapeCinfo &);
-    bhkTransformShape();
+    bhkTransformShape() { ++iCount; }
     virtual ~bhkTransformShape();
-    hkpTransformShape *Gethk() const;
-    hkpTransformShape *operator*() const;
-    hkTransformShapeCinfo &GetCinfo();
+    hkpTransformShape *Gethk() const { return static_cast<hkpTransformShape *>(phkObject); }
+    hkpTransformShape *operator*() const { return Gethk(); }
+    hkTransformShapeCinfo &GetCinfo() {
+        bool bc;
+        return static_cast<hkTransformShapeCinfo &>(CreateCinfo(bc));
+    }
     virtual NiObject *CreateClone(NiCloningProcess &arCloneData);
     virtual hkSerializableCinfo &CreateCinfo(bool &arCreated);
     virtual void KillCinfo(bool abCreated);
     virtual void Init(const hkSerializableCinfo &arInfo);
-    virtual unsigned int QCinfoSize() const;
+    virtual unsigned int QCinfoSize() const { return sizeof(hkTransformShapeCinfo); }
     virtual void CopyMembers(bhkSerializable *apDest, NiCloningProcess &arCloneData);
     virtual bool WriteCInfo(NiStream &arStream);
     virtual bool CanShare(NiCloningProcess &arCloneData) const;

@@ -131,7 +131,10 @@ protected:
 
 public:
     IDDQueueCollection() {}
-    ~IDDQueueCollection() { BSASSERT(467, QueuesToPumpA.QEmpty(), "Precondition: Should have removed all queues by now!"); }
+    ~IDDQueueCollection() {
+        BSASSERT(467, QueuesToPumpA.QEmpty(), "Precondition: Should have removed all queues by now!");
+        QueuesToPumpA.Clear(true);
+    }
 
     void RegisterQueue(IGCQueue &arQueueToAdd);
     void UnregisterQueue(IGCQueue &arQueueToRemove);

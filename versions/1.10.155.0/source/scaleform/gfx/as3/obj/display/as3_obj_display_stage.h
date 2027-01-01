@@ -15,6 +15,7 @@ namespace Scaleform { namespace GFx { namespace AS3 { namespace Instances { name
 namespace Scaleform { namespace GFx { namespace AS3 { namespace Instances { namespace fl_geom { class Rectangle; }}}}}
 namespace Scaleform { namespace GFx { namespace AS3 { namespace Instances { namespace fl_text { class TextSnapshot; }}}}}
 
+namespace Scaleform { namespace GFx { namespace AS3 { namespace ClassTraits { namespace fl_display { class Stage; }}}}}
 namespace Scaleform {
 
 namespace GFx {
@@ -260,6 +261,7 @@ public:
     };
     typedef Scaleform::GFx::AS3::Classes::fl_display::Stage SelfType;
     typedef Scaleform::GFx::AS3::Classes::fl_display::Stage ClassType;
+    friend class Scaleform::GFx::AS3::ClassTraits::fl_display::Stage;
 private:
     static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo() { return Scaleform::GFx::AS3::fl_display::StageTI; }
     Stage(Scaleform::GFx::AS3::ClassTraits::Traits &);

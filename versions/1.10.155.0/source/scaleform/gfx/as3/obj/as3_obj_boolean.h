@@ -10,6 +10,7 @@ namespace Scaleform { namespace GFx { namespace AS3 { namespace InstanceTraits {
 namespace Scaleform { namespace GFx { namespace AS3 { namespace InstanceTraits { namespace fl { class Boolean; }}}}}
 namespace Scaleform { namespace GFx { namespace AS3 { namespace Instances { namespace fl { class Object; }}}}}
 
+namespace Scaleform { namespace GFx { namespace AS3 { namespace ClassTraits { namespace fl { class Boolean; }}}}}
 namespace Scaleform {
 
 namespace GFx {
@@ -73,6 +74,7 @@ class Boolean : public Scaleform::GFx::AS3::Class {
 public:
     typedef Scaleform::GFx::AS3::Classes::fl::Boolean SelfType;
     typedef Scaleform::GFx::AS3::Classes::fl::Boolean ClassType;
+    friend class Scaleform::GFx::AS3::ClassTraits::fl::Boolean;
 private:
     static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo() { return Scaleform::GFx::AS3::fl::BooleanTI; }
     Boolean(Scaleform::GFx::AS3::ClassTraits::Traits &);

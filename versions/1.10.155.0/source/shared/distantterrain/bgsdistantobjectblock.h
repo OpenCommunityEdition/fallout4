@@ -3,6 +3,9 @@
 #include "bsmain/bstexturedb.h"
 #include "bsresource/bsresourceentrydb.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
+#ifdef BETAVERSION
+class BGSTerrainManager;
+#endif
 
 namespace BGSBtoDB { struct DBTraits; }
 
@@ -105,4 +108,9 @@ private:
     bool bDoneLoading;  // 0x28
     bool bAttached;  // 0x29
     bool bPrepared;  // 0x2a
+#ifdef BETAVERSION
+public:
+    static bool DumpLoadedBlockInfo(BGSTerrainManager *apManager);
+    static void CheckBlockDistances();
+#endif
 };

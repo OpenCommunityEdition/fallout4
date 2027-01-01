@@ -1,6 +1,8 @@
 #pragma once
 #include "bshavokmigration/bhkconvexshape.h"
 #include "havok/common/base/container/array/hkarray.h"
+#include "havok/common/base/math/vector/hkvector4f.h"
+#include "havok/physics2012/collide/shape/convex/convexvertices/hkpconvexverticesshape.h"
 
 class NiCloningProcess;
 class NiColor;
@@ -11,15 +13,13 @@ class NiRTTI;
 class NiStream;
 class bhkSerializable;
 class hkSerializableCinfo;
-class hkVector4f;
-class hkpConvexVerticesShape;
 class hkpShape;
 struct hkContainerHeapAllocator;
 template <class T, class U> class hkArray;
 template <class T> class NiTPrimitiveArray;
 
 struct hkConvexVerticesShapeCinfo : public hkConvexShapeCinfo {
-    hkConvexVerticesShapeCinfo();
+    hkConvexVerticesShapeCinfo() {}
     void Scale(float afScale);
     void WriteCInfo(NiStream &arStream) const;
     hkArray<hkVector4f, hkContainerHeapAllocator> m_vertices;
@@ -28,21 +28,24 @@ struct hkConvexVerticesShapeCinfo : public hkConvexShapeCinfo {
 
 class bhkConvexVerticesShape : public bhkConvexShape {
 public:
-    virtual const NiRTTI *GetRTTI() const;
+    virtual const NiRTTI *GetRTTI() const { return &ms_RTTI; }
     virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *apStrings);
     bhkConvexVerticesShape(const hkConvexVerticesShapeCinfo &arInfo);
-    bhkConvexVerticesShape();
+    bhkConvexVerticesShape() { ++iCount; }
     virtual ~bhkConvexVerticesShape();
-    hkpConvexVerticesShape *Gethk() const;
-    hkpConvexVerticesShape *operator*() const;
-    hkConvexVerticesShapeCinfo &GetCinfo();
+    hkpConvexVerticesShape *Gethk() const { return static_cast<hkpConvexVerticesShape *>(phkObject); }
+    hkpConvexVerticesShape *operator*() const { return Gethk(); }
+    hkConvexVerticesShapeCinfo &GetCinfo() {
+        bool bc;
+        return static_cast<hkConvexVerticesShapeCinfo &>(CreateCinfo(bc));
+    }
     static NiObject *CreateObject();
     virtual NiObject *CreateClone(NiCloningProcess &arCloneData);
     virtual void CopyMembers(bhkSerializable *apDest, NiCloningProcess &arCloneData);
     virtual hkSerializableCinfo &CreateCinfo(bool &arCreated);
     virtual void KillCinfo(bool abCreated);
     virtual void Init(const hkSerializableCinfo &arInfo);
-    virtual unsigned int QCinfoSize() const;
+    virtual unsigned int QCinfoSize() const { return sizeof(hkConvexVerticesShapeCinfo); }
     virtual int LoadCInfo(NiStream &arStream);
     virtual bool WriteCInfo(NiStream &arStream);
     virtual void BuildDisplayGeometry(NiNode *apNode, const NiColor &arDefColor);

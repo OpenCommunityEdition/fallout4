@@ -29,9 +29,12 @@ class bhkHingeConstraint : public bhkConstraint {
 public:
     virtual const NiRTTI *GetRTTI() const { return &ms_RTTI; }
     bhkHingeConstraint(const hkHingeConstraintCinfo &arInfo);
-    bhkHingeConstraint();
+    bhkHingeConstraint() { ++iCount; }
     virtual ~bhkHingeConstraint();
-    hkHingeConstraintCinfo &GetCinfo();
+    hkHingeConstraintCinfo &GetCinfo() {
+        bool bc;
+        return static_cast<hkHingeConstraintCinfo &>(CreateCinfo(bc));
+    }
     static NiObject *CreateObject();
     virtual NiObject *CreateClone(NiCloningProcess &arCloneData);
     virtual hkSerializableCinfo &CreateCinfo(bool &arCreated);

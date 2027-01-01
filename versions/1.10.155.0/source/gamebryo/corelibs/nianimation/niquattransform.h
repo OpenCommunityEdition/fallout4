@@ -84,4 +84,8 @@ public:
     NiPoint3 m_kTranslate;
     NiQuaternion m_kRotate;
     float m_fScale;
+#ifdef BETAVERSION
+public:
+    void GetViewerStrings(NiTPrimitiveArray<const char *> *pkStrings);
+#endif
 };

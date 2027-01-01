@@ -1,5 +1,6 @@
 #pragma once
 #include "bshavokmigration/bhkshapecollection.h"
+#include "bshavokmigration/hknitristripsshape.h"
 
 class NiAVObject;
 class NiCloningProcess;
@@ -13,9 +14,6 @@ class NiTriShape;
 class NiTriStrips;
 class NiTriStripsData;
 class bhkSerializable;
-class hkNiTriStripsData;
-class hkNiTriStripsShape;
-class hkNiTriStripsShapeCinfo;
 class hkSerializableCinfo;
 class hkpShape;
 template <class T> class NiTPrimitiveArray;
@@ -27,21 +25,24 @@ public:
     virtual bool RegisterStreamables(NiStream &arStream);
     virtual void SaveBinary(NiStream &arStream);
     virtual bool IsEqual(NiObject *apObject);
-    virtual const NiRTTI *GetRTTI() const;
+    virtual const NiRTTI *GetRTTI() const { return &ms_RTTI; }
     virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *apStrings);
     bhkNiTriStripsShape(const hkNiTriStripsShapeCinfo &);
     bhkNiTriStripsShape(NiAVObject *, int);
-    bhkNiTriStripsShape();
+    bhkNiTriStripsShape() { ++iCount; }
     virtual ~bhkNiTriStripsShape();
-    hkNiTriStripsShape *Gethk() const;
-    hkNiTriStripsShape *operator*() const;
-    hkNiTriStripsShapeCinfo &GetCinfo();
+    hkNiTriStripsShape *Gethk() const { return static_cast<hkNiTriStripsShape *>(phkObject); }
+    hkNiTriStripsShape *operator*() const { return Gethk(); }
+    hkNiTriStripsShapeCinfo &GetCinfo() {
+        bool bc;
+        return static_cast<hkNiTriStripsShapeCinfo &>(CreateCinfo(bc));
+    }
     static NiObject *CreateObject();
     virtual NiObject *CreateClone(NiCloningProcess &arCloneData);
     virtual void CopyMembers(bhkSerializable *apDest, NiCloningProcess &arCloneData);
     virtual hkSerializableCinfo &CreateCinfo(bool &arCreated);
     virtual void Init(const hkSerializableCinfo &arInfo);
-    virtual unsigned int QCinfoSize() const;
+    virtual unsigned int QCinfoSize() const { return sizeof(hkNiTriStripsShapeCinfo); }
     virtual int LoadCInfo(NiStream &arStream);
     virtual void KillCinfo(bool abCreated);
     virtual bool WriteCInfo(NiStream &arStream);

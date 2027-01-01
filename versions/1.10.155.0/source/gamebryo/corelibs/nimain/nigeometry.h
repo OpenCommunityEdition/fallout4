@@ -131,6 +131,10 @@ protected:
 #ifdef BETAVERSION
     unsigned int uiContext;
 #endif
+#ifdef BETAVERSION
+public:
+    static unsigned int QGeometryCount();
+#endif
 };
 
 #include "gamebryo/corelibs/nimain/nigeometry.inl"

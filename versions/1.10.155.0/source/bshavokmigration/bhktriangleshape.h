@@ -1,6 +1,7 @@
 #pragma once
 #include "bshavokmigration/bhkconvexshape.h"
 #include "bshavokmigration/bhkmigrationconvert.h"
+#include "havok/physics2012/collide/shape/convex/triangle/hkptriangleshape.h"
 
 class NiCloningProcess;
 class NiObject;
@@ -10,11 +11,10 @@ class bhkSerializable;
 class hkSerializableCinfo;
 class hkVector4f;
 class hkpShape;
-class hkpTriangleShape;
 template <class T> class NiTPrimitiveArray;
 
 struct hkTriangleShapeCinfo : public hkConvexShapeCinfo {
-    hkTriangleShapeCinfo();
+    hkTriangleShapeCinfo() {}
     void Scale(float afScale);
     __declspec(align(16)) bhkVector4 m_vertexA;
     bhkVector4 m_vertexB;
@@ -23,21 +23,24 @@ struct hkTriangleShapeCinfo : public hkConvexShapeCinfo {
 
 class bhkTriangleShape : public bhkConvexShape {
 public:
-    virtual const NiRTTI *GetRTTI() const;
+    virtual const NiRTTI *GetRTTI() const { return &ms_RTTI; }
     virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *apStrings);
     bhkTriangleShape(const hkTriangleShapeCinfo &);
-    bhkTriangleShape();
+    bhkTriangleShape() { ++iCount; }
     virtual ~bhkTriangleShape();
-    hkpTriangleShape *Gethk() const;
-    hkpTriangleShape *operator*() const;
-    hkTriangleShapeCinfo &GetCinfo();
+    hkpTriangleShape *Gethk() const { return static_cast<hkpTriangleShape *>(phkObject); }
+    hkpTriangleShape *operator*() const { return Gethk(); }
+    hkTriangleShapeCinfo &GetCinfo() {
+        bool bc;
+        return static_cast<hkTriangleShapeCinfo &>(CreateCinfo(bc));
+    }
     static NiObject *CreateObject();
     virtual NiObject *CreateClone(NiCloningProcess &arCloneData);
     virtual void CopyMembers(bhkSerializable *apDest, NiCloningProcess &arCloneData);
     virtual hkSerializableCinfo &CreateCinfo(bool &arCreated);
     virtual void KillCinfo(bool abCreated);
     virtual void Init(const hkSerializableCinfo &arInfo);
-    virtual unsigned int QCinfoSize() const;
+    virtual unsigned int QCinfoSize() const { return sizeof(hkTriangleShapeCinfo); }
     virtual void LoadBinary(NiStream &arStream);
     virtual void SaveBinary(NiStream &arStream);
     static bhkTriangleShape *Getbhk(const hkpShape *);

@@ -11,6 +11,7 @@ namespace Scaleform { namespace GFx { namespace AS3 { namespace InstanceTraits {
 namespace Scaleform { namespace GFx { namespace AS3 { namespace InstanceTraits { namespace fl { class Number; }}}}}
 namespace Scaleform { namespace GFx { namespace AS3 { namespace Instances { namespace fl { class Object; }}}}}
 
+namespace Scaleform { namespace GFx { namespace AS3 { namespace ClassTraits { namespace fl { class Number; }}}}}
 namespace Scaleform {
 
 namespace GFx {
@@ -81,6 +82,7 @@ class Number : public Scaleform::GFx::AS3::Class {
 public:
     typedef Scaleform::GFx::AS3::Classes::fl::Number SelfType;
     typedef Scaleform::GFx::AS3::Classes::fl::Number ClassType;
+    friend class Scaleform::GFx::AS3::ClassTraits::fl::Number;
 private:
     static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo() { return Scaleform::GFx::AS3::fl::NumberTI; }
     Number(Scaleform::GFx::AS3::ClassTraits::Traits &);

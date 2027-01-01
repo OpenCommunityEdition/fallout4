@@ -11,6 +11,7 @@ namespace Scaleform { namespace GFx { namespace AS3 { namespace InstanceTraits {
 namespace Scaleform { namespace GFx { namespace AS3 { namespace InstanceTraits { namespace fl_events { class GestureEvent; }}}}}
 namespace Scaleform { namespace GFx { namespace AS3 { namespace Instances { namespace fl_events { class GestureEvent; }}}}}
 
+namespace Scaleform { namespace GFx { namespace AS3 { namespace ClassTraits { namespace fl_events { class GestureEvent; }}}}}
 namespace Scaleform {
 
 namespace GFx {
@@ -181,6 +182,7 @@ class GestureEvent : public Scaleform::GFx::AS3::Class {
 public:
     typedef Scaleform::GFx::AS3::Classes::fl_events::GestureEvent SelfType;
     typedef Scaleform::GFx::AS3::Classes::fl_events::GestureEvent ClassType;
+    friend class Scaleform::GFx::AS3::ClassTraits::fl_events::GestureEvent;
 private:
     static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo() { return Scaleform::GFx::AS3::fl_events::GestureEventTI; }
     GestureEvent(Scaleform::GFx::AS3::ClassTraits::Traits &);

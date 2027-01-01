@@ -523,6 +523,9 @@ public:
     void AddReference(BSPointerHandle<TESObjectREFR> apRef, bool abOnTop);
     void AddReference(TESObjectREFR *apRef, bool abOnTop);
     void AttachReference3D(TESObjectREFR *apRef, bool abOnTop, bool abQueueAttach);
+#ifdef BETAVERSION
+    void AttachDebugGeometry(NiAVObject *apObject);
+#endif
     bool QHasMaxHeightData() const;
     bool GetMaxHeightAtPoint(const NiPoint3 &aPoint, float &afOutMaxHeight) const;
     void FindQualifyingMaxHeightLocationsFromPoint(const NiPoint3 &arPointC, const float afRadiusMinC, const float afRadiusMaxC,
@@ -926,6 +929,19 @@ private:
     unsigned int RootVisibilityCellID;
     unsigned short usVisCalcDate;
     unsigned short usPreCombineDate;
+#ifdef BETAVERSION
+public:
+    void SetDataXandY(int aiX, int aiY);
+    void RevertCombinedObjectArt();
+    void DrawMaxHeightData(bool abDraw);
+    void TintObjectCombinationGroups(bool abTint);
+    bool RefInMovingList(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahRef);
+    bool ToggleCollisionGeometry();
+    void ShowWaterCurrentGeometry(bool abShow) const;
+    void SetCollisionGeometryDisplay(bool abTF);
+    void SetActorCollisionGeometry(bool abTF);
+    void ShowPrimitives(bool abShow);
+#endif
 };
 
 struct CellAttachDetachEvent {

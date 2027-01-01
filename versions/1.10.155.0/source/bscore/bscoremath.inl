@@ -111,7 +111,7 @@ inline float GetAngleDelta(float afFrom, float afTo) {
     return fDelta * fSign;
 }
 
-inline bool BSCloseTo(float afLeft, float afRight, float afTolerance) { return BSAbs(afLeft - afRight) <= afTolerance; }
+inline bool BSCloseTo(float afLeft, float afRight, float afTolerance = 0.01f) { return BSAbs(afLeft - afRight) <= afTolerance; }
 
 template <class T>
 inline int BSCompare(T aLeft, T aRight) {

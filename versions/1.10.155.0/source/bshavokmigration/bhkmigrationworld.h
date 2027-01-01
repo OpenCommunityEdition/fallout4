@@ -82,7 +82,10 @@ public:
     virtual ~bhkMigrationWorld();
     ahkpWorld *GetahkpWorld() const { return (ahkpWorld *)GethkWorld(); }
     ahkpWorld *operator*() const { return (ahkpWorld *)GethkWorld(); }
-    bhkWorldCinfo &GetCinfo();
+    bhkWorldCinfo &GetCinfo() {
+        bool bc;
+        return static_cast<bhkWorldCinfo &>(CreateCinfo(bc));
+    }
     virtual void SethkObject(hkReferencedObject *aphkObject);
     virtual hkSerializableCinfo &CreateCinfo(bool &arCreated);
     virtual void KillCinfo(bool abCreated);

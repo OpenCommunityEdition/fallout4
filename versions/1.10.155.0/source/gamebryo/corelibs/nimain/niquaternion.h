@@ -62,6 +62,11 @@ public:
     float m_fX;
     float m_fY;
     float m_fZ;
+#ifdef BETAVERSION
+public:
+    bool isNormalized() const;
+    char *GetViewerString(const char *pcPrefix) const;
+#endif
 };
 
 #include "gamebryo/corelibs/nimain/niquaternion.inl"

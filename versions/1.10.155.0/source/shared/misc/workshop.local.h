@@ -22,6 +22,9 @@
 #include "havok/source/physics/physics/collide/query/collector/hknpclosesthitcollector.h"
 #include "havok/source/physics/physics/dynamics/body/hknpbodyid.h"
 #include "shared/misc/workshop.h"
+#ifdef BETAVERSION
+class IDebugText;
+#endif
 
 class BGSConstructibleObject;
 class BGSLoadFormBuffer;
@@ -227,6 +230,11 @@ private:
     BSTArray<unsigned int, BSTArrayHeapAllocator> CurrentlyPoweredA;  // 0x50
     float fCapacity;  // 0x68
     float fLoad;  // 0x6c
+#ifdef BETAVERSION
+public:
+    void PrintDebugText();
+    void RenderDebugText(IDebugText *apDebugText, int aiSubPage, TESObjectREFR *apReference);
+#endif
 };
 
 }  // namespace PowerUtils

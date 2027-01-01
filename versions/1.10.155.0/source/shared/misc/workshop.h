@@ -287,6 +287,7 @@ public:
     unsigned short uiColumn;  // 0x46
     bool bSelected;  // 0x48
 };
+unsigned int AdjustComponentCount(bool abRepair, unsigned int auiCount);
 void RegisterForBuildableAreaEvent(BSTEventSink<BuildableAreaEvent> *apSink);
 void RegisterForItemDestroyed(BSTEventSink<ItemDestroyedEvent> *apSink);
 void RegisterForItemGrabbed(BSTEventSink<ItemGrabbedEvent> *apSink);

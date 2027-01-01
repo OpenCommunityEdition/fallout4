@@ -29,9 +29,12 @@ class bhkWheelConstraint : public bhkConstraint {
 public:
     virtual const NiRTTI *GetRTTI() const { return &ms_RTTI; }
     bhkWheelConstraint(const hkWheelConstraintCinfo &);
-    bhkWheelConstraint();
+    bhkWheelConstraint() { ++iCount; }
     virtual ~bhkWheelConstraint();
-    hkWheelConstraintCinfo &GetCinfo();
+    hkWheelConstraintCinfo &GetCinfo() {
+        bool bc;
+        return static_cast<hkWheelConstraintCinfo &>(CreateCinfo(bc));
+    }
     static NiObject *CreateObject();
     virtual NiObject *CreateClone(NiCloningProcess &arCloneData);
     virtual hkSerializableCinfo &CreateCinfo(bool &arCreated);

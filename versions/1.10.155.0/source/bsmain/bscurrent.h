@@ -1,4 +1,5 @@
 #pragma once
+#include <directxmath.h>
 #include <xmmintrin.h>
 
 namespace BSCurrent { class Action; class Point; class Velocities; }
@@ -74,10 +75,15 @@ public:
     Action(const BSCurrent::Velocities &arVelocities, const __m128 &arSphere);
     Action(const BSCurrent::Velocities &arVelocities);
     static unsigned int QSize(BSCurrent::Action::TYPE aeType) { return Size[aeType]; }
-    unsigned int GetSize() const;
+    unsigned int GetSize() const { return QSize(GetType()); }
     void SetUseNormal(bool);
     void SetFalloff(float);
-    BSCurrent::Action::TYPE GetType() const;
+    // The type is in the last element of the first parameter.
+    BSCurrent::Action::TYPE GetType() const {
+        BSCurrent::Action::TYPE etype;
+        DirectX::XMStoreInt(reinterpret_cast<unsigned int *>(&etype), DirectX::XMVectorSplatW(ParamA[0]));
+        return etype;
+    }
     const BSCurrent::Action *GetNext() const;
     bool TestAndApply(const BSCurrent::Point &arPoint, BSCurrent::Velocities &arAccum) const;
     void Clear();

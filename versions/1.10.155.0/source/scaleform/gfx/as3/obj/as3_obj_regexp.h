@@ -15,6 +15,7 @@ namespace Scaleform { namespace GFx { namespace AS3 { namespace InstanceTraits {
 namespace Scaleform { namespace GFx { namespace AS3 { namespace InstanceTraits { namespace fl { class RegExp; }}}}}
 namespace Scaleform { namespace GFx { namespace AS3 { namespace Instances { namespace fl { class RegExp; }}}}}
 
+namespace Scaleform { namespace GFx { namespace AS3 { namespace ClassTraits { namespace fl { class RegExp; }}}}}
 namespace Scaleform {
 
 namespace GFx {
@@ -156,6 +157,7 @@ class RegExp : public Scaleform::GFx::AS3::Class {
 public:
     typedef Scaleform::GFx::AS3::Classes::fl::RegExp SelfType;
     typedef Scaleform::GFx::AS3::Classes::fl::RegExp ClassType;
+    friend class Scaleform::GFx::AS3::ClassTraits::fl::RegExp;
 private:
     static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo() { return Scaleform::GFx::AS3::fl::RegExpTI; }
     RegExp(Scaleform::GFx::AS3::ClassTraits::Traits &);

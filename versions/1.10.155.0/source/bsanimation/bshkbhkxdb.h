@@ -87,6 +87,16 @@ public:
 #endif
 };
 
+}  // namespace BShkbHkxDB
+
+namespace BShkbHkxDBUtils {
+
+const BSFixedString &QhkxDBDataName();
+
+}  // namespace BShkbHkxDBUtils
+
+namespace BShkbHkxDB {
+
 struct DBTraits {
     class ArgsType {
     public:
@@ -96,7 +106,7 @@ struct DBTraits {
             if (pLoadedToken)
                 *pLoadedToken = false;
         }
-        ArgsType() : pLoadedToken(0) {}
+        ArgsType() : pLoadedToken(0), DBDataType(BShkbHkxDBUtils::QhkxDBDataName()) {}
         ~ArgsType() {}
         const BShkbHkxDB::DBTraits::ArgsType & operator=(const BShkbHkxDB::DBTraits::ArgsType & aRhs) {
             pLoadedToken = aRhs.pLoadedToken;

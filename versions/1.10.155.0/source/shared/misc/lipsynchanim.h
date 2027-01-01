@@ -3,6 +3,11 @@
 #include "sdk/facefx/fxsdk/inc/fxphonemeenum.h"
 #include "shared/facegen/bsfacegendef.h"
 #include "shared/tesforms/character/tesnpcdef.h"
+#ifdef BETAVERSION
+class BSSoundHandle;
+class IDebugText;
+class TESObjectREFR;
+#endif
 
 class BSIStream;
 class BSOStream;
@@ -74,5 +79,9 @@ private:
     BSExternalAudioIO::ExternalLoad VoiceData;  // 0x30
 #ifdef BETAVERSION
     bool bReportPCapScaleWarning;  // 0x50
+#endif
+#ifdef BETAVERSION
+public:
+    void DisplayDebugText(IDebugText &arDebugText, BSSoundHandle ahCurrentSound, TESObjectREFR *apRef);
 #endif
 };

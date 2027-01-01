@@ -379,6 +379,10 @@ private:
     static BSCriticalSection InventoryCS;
     TESBoundObject * pObject;  // 0x0
     BSTSmartPointer<BGSInventoryItem::Stack, BSTSmartPointerIntrusiveRefCount> spStackData;  // 0x8
+#ifdef BETAVERSION
+public:
+    void RecalcInstanceData() const;
+#endif
 };
 
 namespace BGSInventoryItemEvent {

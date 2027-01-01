@@ -1,5 +1,6 @@
 #pragma once
 #include "bshavokmigration/bhkunaryaction.h"
+#include "bshavokmigration/hkpstickycontactaction.h"
 #include "gamebryo/corelibs/nimain/nirefobject.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 
@@ -10,7 +11,6 @@ class NiStream;
 class bhkSerializable;
 class hkSerializableCinfo;
 class hkpAction;
-class hkpStickyContactAction;
 template <class T> class NiTPrimitiveArray;
 
 class StickyRandomProperties {
@@ -51,8 +51,8 @@ public:
     bhkStickyContactAction(const hkStickyContactActionCinfo &arInfo);
     bhkStickyContactAction();
     virtual ~bhkStickyContactAction();
-    hkpStickyContactAction *Gethk() const;
-    hkpStickyContactAction *operator*() const;
+    hkpStickyContactAction *Gethk() const { return static_cast<hkpStickyContactAction *>(phkObject); }
+    hkpStickyContactAction *operator*() const { return Gethk(); }
     hkStickyContactActionCinfo &GetCinfo() {
         bool bResult;
         return static_cast<hkStickyContactActionCinfo &>(CreateCinfo(bResult));

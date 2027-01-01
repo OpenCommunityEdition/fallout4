@@ -33,9 +33,12 @@ public:
     virtual void SaveBinary(NiStream &arStream);
     virtual bool IsEqual(NiObject *apObject);
     bhkConstraintChain(const hkConstraintChainCinfo &);
-    bhkConstraintChain();
+    bhkConstraintChain() { ++iCount; }
     virtual ~bhkConstraintChain();
-    hkConstraintChainCinfo &GetCinfo();
+    hkConstraintChainCinfo &GetCinfo() {
+        bool bc;
+        return static_cast<hkConstraintChainCinfo &>(CreateCinfo(bc));
+    }
     virtual void KillCinfo(bool abCreated);
     virtual unsigned int QCinfoSize() const { return 56; }
     virtual void Init(const hkSerializableCinfo &arInfo);

@@ -3,6 +3,7 @@
 #include "bshavokmigration/bhkserializable.h"
 #include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/types/hkbasetypes.h"
+#include "havok/physics2012/dynamics/world/hkpworldobject.h"
 
 class CMigrationFilter;
 class NiAVObject;
@@ -16,7 +17,6 @@ class bhkShape;
 class hkpCollidable;
 class hkpShape;
 class hkpWorld;
-class hkpWorldObject;
 struct hkContainerHeapAllocator;
 struct hkSimplePropertyValue;
 template <class T> class NiTPrimitiveArray;
@@ -34,7 +34,11 @@ public:
         unsigned int m_key;
         unsigned int m_value;
     };
-    hkWorldObjectCinfo();
+    hkWorldObjectCinfo() {
+        m_collisionFilterInfo = 0;
+        m_shape = 0;
+        m_broadPhaseType = BROAD_PHASE_PHANTOM;
+    }
     CMigrationFilter &GetCFilter();
     void WriteCInfo(NiStream &arStream) const;
     unsigned int m_collisionFilterInfo;
@@ -60,17 +64,20 @@ public:
     virtual bool ForceAdd(bhkMigrationWorld *apWorld);
     virtual NiAVObject *CreateDisplayGeometry(NiNode *apNode);
     virtual void DestroyDisplayGeometry();
-    virtual const NiRTTI *GetRTTI() const;
+    virtual const NiRTTI *GetRTTI() const { return &ms_RTTI; }
     virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *apStrings);
     virtual void LoadBinary(NiStream &arStream);
     virtual void LinkObject(NiStream &arStream);
     virtual bool RegisterStreamables(NiStream &arStream);
     virtual void SaveBinary(NiStream &arStream);
-    bhkWorldObject();
+    bhkWorldObject() : iFlags(0), uiUnderwaterCount(0), uiWaterProcessingFrameCount(0) { ++iCount; }
     virtual ~bhkWorldObject();
-    hkpWorldObject *Gethk() const;
-    hkpWorldObject *operator*() const;
-    hkWorldObjectCinfo &GetCinfo();
+    hkpWorldObject *Gethk() const { return static_cast<hkpWorldObject *>(phkObject); }
+    hkpWorldObject *operator*() const { return Gethk(); }
+    hkWorldObjectCinfo &GetCinfo() {
+        bool bc;
+        return static_cast<hkWorldObjectCinfo &>(CreateCinfo(bc));
+    }
     const hkpCollidable *GetCollidable() const;
     hkpCollidable *GetCollidableRw();
     CMigrationFilter GetCollisionFilter() const;

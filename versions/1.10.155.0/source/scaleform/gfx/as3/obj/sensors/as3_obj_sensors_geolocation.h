@@ -11,6 +11,7 @@ namespace Scaleform { namespace GFx { namespace AS3 { namespace InstanceTraits {
 namespace Scaleform { namespace GFx { namespace AS3 { namespace InstanceTraits { namespace fl_sensors { class Geolocation; }}}}}
 namespace Scaleform { namespace GFx { namespace AS3 { namespace Instances { namespace fl_sensors { class Geolocation; }}}}}
 
+namespace Scaleform { namespace GFx { namespace AS3 { namespace ClassTraits { namespace fl_sensors { class Geolocation; }}}}}
 namespace Scaleform {
 
 namespace GFx {
@@ -83,6 +84,7 @@ public:
     };
     typedef Scaleform::GFx::AS3::Classes::fl_sensors::Geolocation SelfType;
     typedef Scaleform::GFx::AS3::Classes::fl_sensors::Geolocation ClassType;
+    friend class Scaleform::GFx::AS3::ClassTraits::fl_sensors::Geolocation;
 private:
     static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo();
     Geolocation(Scaleform::GFx::AS3::ClassTraits::Traits &);

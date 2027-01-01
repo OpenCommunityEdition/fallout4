@@ -4614,4 +4614,8 @@ private:
     TESQuest *pParentQuest;
     BSSimpleList<SCRIPT_REFERENCED_OBJECT *> listRefObjects;
     BSSimpleList<ScriptVariable *> listVariables;
+#ifdef BETAVERSION
+public:
+    static void ValidateScriptSharedData();
+#endif
 };

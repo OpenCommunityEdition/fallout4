@@ -25,7 +25,12 @@ struct hkConstraintCinfo : public hkSerializableCinfo {
     virtual void SaveBinary(NiStream &arStream);
     virtual unsigned int CreateData() { return 0; }
     virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *apStrings);
-    hkConstraintCinfo();
+    hkConstraintCinfo() {
+        pData = 0;
+        ePriority = hkpConstraintInstance::PRIORITY_PSI;
+        pEntityA = 0;
+        pEntityB = 0;
+    }
     void SetData(hkpConstraintData *apData);
     hkpConstraintData *GetData() const { return pData; }
     void SetEntities(bhkEntity *apEntityA, bhkEntity *apEntityB);
@@ -78,7 +83,10 @@ public:
     hkpConstraintInstance *operator*() const { return static_cast<hkpConstraintInstance *>(phkObject); }
     virtual ~bhkConstraint();
     void ReleasehkConstraint();
-    hkConstraintCinfo &GetCinfo();
+    hkConstraintCinfo &GetCinfo() {
+        bool bc;
+        return static_cast<hkConstraintCinfo &>(CreateCinfo(bc));
+    }
     virtual const hkpWorld *GethkWorld() const;
     virtual hkpWorld *GethkWorldRw() const;
     virtual void SethkObject(hkReferencedObject *aphkObject);

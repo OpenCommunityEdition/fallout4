@@ -16,7 +16,7 @@ __forceinline hkVector4ComparisonMask::Mask hkVector4fComparison::getMaskForComp
 }
 
 __forceinline void hkVector4fComparison::set(hkVector4ComparisonMask::Mask m) {
-    m_mask = *reinterpret_cast<const __m128 *>(&hkVector4Comparison_maskTable[m << 2]);
+    m_mask = _mm_load_ps(reinterpret_cast<const float *>(&hkVector4Comparison_maskTable[m << 2]));
 }
 
 template <int M>

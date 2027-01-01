@@ -16,7 +16,10 @@ public:
     bhkGroupConstraint(const hkConstraintCinfo &arInfo);
     bhkGroupConstraint();
     virtual ~bhkGroupConstraint();
-    hkConstraintCinfo &GetCinfo();
+    hkConstraintCinfo &GetCinfo() {
+        bool bc;
+        return static_cast<hkConstraintCinfo &>(CreateCinfo(bc));
+    }
     static NiObject *CreateObject();
     virtual NiObject *CreateClone(NiCloningProcess &arCloneData);
     virtual hkSerializableCinfo &CreateCinfo(bool &arCreated);

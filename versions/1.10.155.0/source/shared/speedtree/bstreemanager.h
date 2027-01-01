@@ -97,4 +97,8 @@ protected:
     unsigned int uiRenderedShadowTreeCount;  // 0x8c
     unsigned int uiRenderedShadowLODTreeCount;  // 0x90
 #endif
+#ifdef BETAVERSION
+public:
+    void ClearRenderStats();
+#endif
 };

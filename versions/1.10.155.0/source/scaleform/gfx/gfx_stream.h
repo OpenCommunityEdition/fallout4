@@ -145,6 +145,10 @@ private:
     unsigned char * pBuffer;  // 0x60
     unsigned int BufferSize;  // 0x68
     unsigned char BuiltinBuffer[512];  // 0x6c
+#ifdef BETAVERSION
+public:
+    void LogBytes(unsigned int);
+#endif
 };
 
 }  // namespace GFx

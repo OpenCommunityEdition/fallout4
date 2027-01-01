@@ -9,6 +9,9 @@ class NiTransform;
 
 class NiPoint3 {
 public:
+#ifdef BETAVERSION
+    char *GetViewerString(const char *pPrefix) const;
+#endif
     NiPoint3() {}
     NiPoint3(const NiPoint3 &arOther) : x(arOther.x), y(arOther.y), z(arOther.z) {}
     NiPoint3(float fX, float fY, float fZ);

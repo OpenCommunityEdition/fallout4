@@ -14,7 +14,7 @@ template <class T> class NiTPrimitiveArray;
 
 class bhkPCollisionObject : public bhkNiCollisionObject {
 public:
-    virtual const NiRTTI *GetRTTI() const;
+    virtual const NiRTTI *GetRTTI() const { return &ms_RTTI; }
     virtual NiObject *CreateClone(NiCloningProcess &arCloneData);
     void CopyMembers(bhkPCollisionObject *apDest, NiCloningProcess &arCloneData);
     virtual void LoadBinary(NiStream &arStream);
@@ -23,7 +23,7 @@ public:
     virtual void SaveBinary(NiStream &arStream);
     static NiObject *CreateObject();
     bhkPCollisionObject(NiAVObject *);
-    bhkPCollisionObject();
+    bhkPCollisionObject() {}
     bhkAabbPhantom *GetPhantom();
     virtual void hktoNiTransform();
     virtual void NitohkTransform();

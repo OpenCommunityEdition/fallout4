@@ -1,5 +1,6 @@
 #pragma once
 #include "bshavokmigration/bhkaction.h"
+#include "havok/physics2012/dynamics/action/hkpunaryaction.h"
 
 class NiCloningProcess;
 class NiObject;
@@ -10,29 +11,31 @@ class bhkRigidBody;
 class bhkSerializable;
 class hkpAction;
 class hkpRigidBody;
-class hkpUnaryAction;
 template <class T> class NiTPrimitiveArray;
 
 struct hkUnaryActionCinfo : public hkActionCinfo {
-    hkUnaryActionCinfo();
+    hkUnaryActionCinfo() : m_body(0) {}
     void WriteCInfo(NiStream &arStream) const;
     hkpRigidBody *m_body;
 };
 
 class bhkUnaryAction : public bhkAction {
 public:
-    virtual const NiRTTI *GetRTTI() const;
+    virtual const NiRTTI *GetRTTI() const { return &ms_RTTI; }
     virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *apStrings);
     virtual void LoadBinary(NiStream &arStream);
     virtual void LinkObject(NiStream &arStream);
     virtual bool RegisterStreamables(NiStream &arStream);
     virtual void SaveBinary(NiStream &arStream);
     virtual bool IsEqual(NiObject *apObject);
-    bhkUnaryAction();
+    bhkUnaryAction() { ++iCount; }
     virtual ~bhkUnaryAction();
-    hkpUnaryAction *Gethk() const;
-    hkpUnaryAction *operator*() const;
-    hkUnaryActionCinfo &GetCinfo();
+    hkpUnaryAction *Gethk() const { return static_cast<hkpUnaryAction *>(phkObject); }
+    hkpUnaryAction *operator*() const { return Gethk(); }
+    hkUnaryActionCinfo &GetCinfo() {
+        bool bc;
+        return static_cast<hkUnaryActionCinfo &>(CreateCinfo(bc));
+    }
     hkpRigidBody *GethkRigidBody();
     bhkRigidBody *GetRigidBody();
     static bhkUnaryAction *Getbhk(const hkpAction *);

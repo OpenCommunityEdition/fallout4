@@ -18,6 +18,7 @@ namespace Scaleform { namespace Render { template <class T> class Point; }}
 #undef CONTEXT_MENU
 #undef DOUBLE_CLICK
 
+namespace Scaleform { namespace GFx { namespace AS3 { namespace ClassTraits { namespace fl_events { class MouseEvent; }}}}}
 namespace Scaleform {
 
 namespace GFx {
@@ -193,6 +194,7 @@ class MouseEvent : public Scaleform::GFx::AS3::Class {
 public:
     typedef Scaleform::GFx::AS3::Classes::fl_events::MouseEvent SelfType;
     typedef Scaleform::GFx::AS3::Classes::fl_events::MouseEvent ClassType;
+    friend class Scaleform::GFx::AS3::ClassTraits::fl_events::MouseEvent;
 private:
     static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo() { return Scaleform::GFx::AS3::fl_events::MouseEventTI; }
     MouseEvent(Scaleform::GFx::AS3::ClassTraits::Traits &);

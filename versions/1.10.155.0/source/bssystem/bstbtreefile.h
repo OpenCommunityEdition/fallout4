@@ -1289,6 +1289,12 @@ private:
     unsigned int uiWrites;
 #endif
     bool bValid;
+#ifdef BETAVERSION
+public:
+    unsigned int QSeeks() const;
+    unsigned int QReads() const;
+    unsigned int QWrites() const;
+#endif
 };
 
 class PageInfoTable {
@@ -1322,6 +1328,10 @@ private:
     unsigned int uiCacheHits;
     unsigned int uiCacheMisses;
     unsigned __int64 uiTotalSearchTime;
+#endif
+#ifdef BETAVERSION
+public:
+    unsigned __int64 QTotalSearchTime() const;
 #endif
 };
 
@@ -1399,6 +1409,10 @@ private:
     unsigned int uiPageSize;
 #ifdef BETAVERSION
     unsigned int uiActivePages;
+#endif
+#ifdef BETAVERSION
+public:
+    unsigned int QActivePages() const;
 #endif
 };
 

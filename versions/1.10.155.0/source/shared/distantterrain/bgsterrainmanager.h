@@ -4,6 +4,9 @@
 #include "gamebryo/corelibs/nimain/ninode.h"
 #include "gamebryo/corelibs/nimain/nipoint2.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
+#ifdef BETAVERSION
+class BSCullingProcess;
+#endif
 
 class BGSDistantTreeBlock;
 class BGSPrimitive;
@@ -183,4 +186,8 @@ private:
     unsigned int LoadedRectUpdateDelay;  // 0xd4
     NiPoint3 InteriorAdjustedOffset;  // 0xd8
     BSTArray<BGSTerrainNode *, BSTArrayHeapAllocator> FadeNodeA;  // 0xe8
+#ifdef BETAVERSION
+public:
+    void AddMultiBoundDebugLines(BSCullingProcess *apCullingProcess);
+#endif
 };

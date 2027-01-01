@@ -11,6 +11,7 @@ namespace Scaleform { namespace GFx { namespace AS3 { namespace InstanceTraits {
 namespace Scaleform { namespace GFx { namespace AS3 { namespace Instances { namespace fl_events { class Event; }}}}}
 namespace Scaleform { namespace GFx { namespace AS3 { namespace Instances { namespace fl_gfx { class MouseEventEx; }}}}}
 
+namespace Scaleform { namespace GFx { namespace AS3 { namespace ClassTraits { namespace fl_gfx { class MouseEventEx; }}}}}
 namespace Scaleform {
 
 namespace GFx {
@@ -100,6 +101,7 @@ class MouseEventEx : public Scaleform::GFx::AS3::Class {
 public:
     typedef Scaleform::GFx::AS3::Classes::fl_gfx::MouseEventEx SelfType;
     typedef Scaleform::GFx::AS3::Classes::fl_gfx::MouseEventEx ClassType;
+    friend class Scaleform::GFx::AS3::ClassTraits::fl_gfx::MouseEventEx;
 private:
     static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo() { return Scaleform::GFx::AS3::fl_gfx::MouseEventExTI; }
     MouseEventEx(Scaleform::GFx::AS3::ClassTraits::Traits &);

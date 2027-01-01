@@ -1,12 +1,12 @@
 #pragma once
 #include "bscore/bstarray.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
+#include "havok/common/base/math/qstransform/hkqstransformf.h"
 
 class BSFixedString;
 class BSTArrayHeapAllocator;
 class NiRTTI;
 class NiStream;
-class hkQsTransformf;
 class hkaSkeleton;
 
 class bhkPoseArray : public NiObject {
@@ -14,7 +14,7 @@ public:
     class bhkPose {
     public:
         bhkPose(const BSTArray<hkQsTransformf, BSTArrayHeapAllocator> &);
-        bhkPose();
+        bhkPose() {}
         ~bhkPose();
         const BSTArray<hkQsTransformf, BSTArrayHeapAllocator> &QBoneTransfA() const;
         void LoadBinary(NiStream &arStream);
@@ -22,7 +22,7 @@ public:
     protected:
         BSTArray<hkQsTransformf, BSTArrayHeapAllocator> BoneTransfA;
     };
-    virtual const NiRTTI *GetRTTI() const;
+    virtual const NiRTTI *GetRTTI() const { return &ms_RTTI; }
     virtual void LoadBinary(NiStream &arStream);
     virtual void LinkObject(NiStream &arStream);
     virtual bool RegisterStreamables(NiStream &arStream);

@@ -12,6 +12,7 @@ namespace Scaleform { namespace GFx { namespace AS3 { namespace InstanceTraits {
 namespace Scaleform { namespace GFx { namespace AS3 { namespace InstanceTraits { namespace fl_events { class StageOrientationEvent; }}}}}
 namespace Scaleform { namespace GFx { namespace AS3 { namespace Instances { namespace fl_events { class StageOrientationEvent; }}}}}
 
+namespace Scaleform { namespace GFx { namespace AS3 { namespace ClassTraits { namespace fl_events { class StageOrientationEvent; }}}}}
 namespace Scaleform {
 
 namespace GFx {
@@ -114,6 +115,7 @@ class StageOrientationEvent : public Scaleform::GFx::AS3::Class {
 public:
     typedef Scaleform::GFx::AS3::Classes::fl_events::StageOrientationEvent SelfType;
     typedef Scaleform::GFx::AS3::Classes::fl_events::StageOrientationEvent ClassType;
+    friend class Scaleform::GFx::AS3::ClassTraits::fl_events::StageOrientationEvent;
 private:
     static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo() { return Scaleform::GFx::AS3::fl_events::StageOrientationEventTI; }
     StageOrientationEvent(Scaleform::GFx::AS3::ClassTraits::Traits &);

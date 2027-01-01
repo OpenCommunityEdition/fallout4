@@ -34,6 +34,11 @@
 #include "shared/tesforms/character/bgsmovementtype.h"
 #include "shared/tesforms/character/tesnpcdef.h"
 #include "shared/tesforms/objects/tesobjectweapdef.h"
+#ifdef BETAVERSION
+#include "bscore/bstobjectarena.h"
+class BSFixedString;
+struct BSTObjectArenaScrapAlloc;
+#endif
 
 class ActorValueInfo;
 class BGSArtObject;
@@ -211,7 +216,7 @@ public:
     bool GetTiltFrontBack() const { return (Data.iFlags & 0x8) != 0; }
     bool GetTiltLeftRight() const { return (Data.iFlags & 0x10) != 0; }
     bool DoesSwim() const { return (Data.iFlags & 0x40) != 0; }
-    bool FightsInWater() const { return !((Data.iFlags & 0x40) ? true : false) ? false : ((Data.iFlags & 0x800) == 0); }
+    bool FightsInWater() const { return !DoesSwim() ? false : ((Data.iFlags & 0x800) ? false : true); }
     bool GoesOverWater() const { return ((Data.iFlags & 0x80) ? true : false) || ((Data.uiFlags2 & 0x4) ? true : false); }
     bool DoesWalk() const { return (Data.iFlags & 0x100) != 0; }
     bool DoesFly() const { return (Data.iFlags & 0x80) != 0; }
@@ -628,4 +633,8 @@ private:
     TESRace::BodyMorphData *pBodyMorphData[2];
     TESTexture HairColorLookupTexture;
     TESTexture HairColorLookupTextureExt;
+#ifdef BETAVERSION
+public:
+    void GetMorphGroupNames(SEX aeSex, BSTObjectArena<BSFixedString, BSTObjectArenaScrapAlloc, 32> &arNamesA) const;
+#endif
 };

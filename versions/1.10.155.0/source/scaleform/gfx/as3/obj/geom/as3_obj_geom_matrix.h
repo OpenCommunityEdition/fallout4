@@ -12,6 +12,7 @@ namespace Scaleform { namespace GFx { namespace AS3 { namespace InstanceTraits {
 namespace Scaleform { namespace GFx { namespace AS3 { namespace Instances { namespace fl_geom { class Matrix; class Point; }}}}}
 namespace Scaleform { namespace Render { template <class T> class Matrix2x4; }}
 
+namespace Scaleform { namespace GFx { namespace AS3 { namespace ClassTraits { namespace fl_geom { class Matrix; }}}}}
 namespace Scaleform {
 
 namespace GFx {

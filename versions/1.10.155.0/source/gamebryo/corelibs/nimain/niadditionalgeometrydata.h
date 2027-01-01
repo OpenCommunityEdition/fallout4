@@ -69,6 +69,10 @@ public:
         unsigned char m_uiStride;
         unsigned int m_uiTotalSize;
         unsigned int m_uiBlockOffset;
+#ifdef BETAVERSION
+    public:
+        void GetViewerStrings(NiTPrimitiveArray<const char *> *pkStrings);
+#endif
     };
     class NiAGDDataBlock {
     public:
@@ -83,6 +87,10 @@ public:
         bool m_bOwnData;
         bool m_bBSHeap;
         bool m_bIsTempData;
+#ifdef BETAVERSION
+    public:
+        void GetViewerStrings(NiTPrimitiveArray<const char *> *pkStrings);
+#endif
     };
     virtual const NiRTTI *GetRTTI() const { return &ms_RTTI; }
     virtual void LoadBinary(NiStream &kStream);

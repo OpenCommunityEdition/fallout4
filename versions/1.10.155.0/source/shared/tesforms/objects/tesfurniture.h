@@ -5,6 +5,9 @@
 #include "shared/sharedenums.h"
 #include "shared/tesforms/objects/tesobject.h"
 #include "shared/tesforms/objects/tesobjectacti.h"
+#ifdef BETAVERSION
+class NiNode;
+#endif
 
 class Actor;
 class BGSKeyword;
@@ -140,4 +143,11 @@ protected:
     unsigned int iFurnFlags;
     TESForm *pAssociatedForm;
     BSTArray<BSFurnitureMarker> MarkersArray;
+#ifdef BETAVERSION
+public:
+    static void DoVisualization(TESObjectREFR *apRef, bool abCull);
+    static void UnVisualize(NiAVObject *apObject);
+    void Visualize(NiAVObject *apObject, TESObjectREFR *apRefr);
+    void CreateEntryPointMarkerNode(NiPointer<NiAVObject> &arspOutMarker, const BSFurnitureMarker &arMarker, TESObjectREFR *apRefr, NiPointer<NiNode> spMarkerNode);
+#endif
 };

@@ -14,6 +14,7 @@ namespace Scaleform { namespace GFx { namespace AS3 { namespace Instances { name
 // windows.h
 #undef ERROR
 
+namespace Scaleform { namespace GFx { namespace AS3 { namespace ClassTraits { namespace fl_events { class ErrorEvent; }}}}}
 namespace Scaleform {
 
 namespace GFx {
@@ -110,6 +111,7 @@ class ErrorEvent : public Scaleform::GFx::AS3::Class {
 public:
     typedef Scaleform::GFx::AS3::Classes::fl_events::ErrorEvent SelfType;
     typedef Scaleform::GFx::AS3::Classes::fl_events::ErrorEvent ClassType;
+    friend class Scaleform::GFx::AS3::ClassTraits::fl_events::ErrorEvent;
 private:
     static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo() { return Scaleform::GFx::AS3::fl_events::ErrorEventTI; }
     ErrorEvent(Scaleform::GFx::AS3::ClassTraits::Traits &);

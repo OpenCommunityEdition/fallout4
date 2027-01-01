@@ -22,6 +22,9 @@
 #include "scaleform/kernel/sf_refcount.h"
 #include "shared/ai/actionpoints.h"
 #include "shared/misc/vatseffectcontrol.h"
+#ifdef BETAVERSION
+class IDebugText;
+#endif
 
 class BGSBodyPart;
 class BSInputEnableLayer;
@@ -309,6 +312,10 @@ private:
     bool bPlayerCoverPeeking;
 #ifdef BETAVERSION
     DebugInfo DebugData;
+#endif
+#ifdef BETAVERSION
+public:
+    void DisplayDebugText(IDebugText &arDebugText);
 #endif
 };
 

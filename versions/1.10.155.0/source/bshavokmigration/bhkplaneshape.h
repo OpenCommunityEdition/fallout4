@@ -35,7 +35,7 @@ public:
     virtual const NiRTTI *GetRTTI() const { return &ms_RTTI; }
     virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *apStrings);
     bhkPlaneShape(const hkPlaneShapeCinfo &);
-    bhkPlaneShape();
+    bhkPlaneShape() { ++iCount; }
     virtual ~bhkPlaneShape();
     ahkpPlaneShape *Gethk() const { return static_cast<ahkpPlaneShape *>(phkObject); }
     ahkpPlaneShape *operator*() const { return static_cast<ahkpPlaneShape *>(phkObject); }

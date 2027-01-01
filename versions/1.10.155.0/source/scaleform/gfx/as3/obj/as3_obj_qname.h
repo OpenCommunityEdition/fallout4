@@ -14,6 +14,7 @@ namespace Scaleform { namespace GFx { namespace AS3 { namespace InstanceTraits {
 namespace Scaleform { namespace GFx { namespace AS3 { namespace InstanceTraits { namespace fl { class QName; }}}}}
 namespace Scaleform { namespace GFx { namespace AS3 { namespace Instances { namespace fl { class Namespace; class QName; }}}}}
 
+namespace Scaleform { namespace GFx { namespace AS3 { namespace ClassTraits { namespace fl { class QName; }}}}}
 namespace Scaleform {
 
 namespace GFx {
@@ -127,6 +128,7 @@ class QName : public Scaleform::GFx::AS3::Class {
 public:
     typedef Scaleform::GFx::AS3::Classes::fl::QName SelfType;
     typedef Scaleform::GFx::AS3::Classes::fl::QName ClassType;
+    friend class Scaleform::GFx::AS3::ClassTraits::fl::QName;
 private:
     static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo() { return Scaleform::GFx::AS3::fl::QNameTI; }
     QName(Scaleform::GFx::AS3::ClassTraits::Traits &);

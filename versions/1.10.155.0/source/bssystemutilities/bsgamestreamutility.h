@@ -30,4 +30,8 @@ protected:
     bool FakeInstallEnabled;  // 0x14
     unsigned int FakeInstallETA;  // 0x18
 #endif
+#ifdef BETAVERSION
+protected:
+    float CalculateFakeProgress();
+#endif
 };

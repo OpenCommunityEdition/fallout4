@@ -31,7 +31,7 @@ public:
         BLENDPOS_POS = 256,
         ALWAYSBLEND_POS = 512,
     };
-    virtual const NiRTTI *GetRTTI() const;
+    virtual const NiRTTI *GetRTTI() const { return &ms_RTTI; }
     virtual NiObject *CreateClone(NiCloningProcess &arCloneData);
     void CopyMembers(bhkBlendCollisionObject *apDest, NiCloningProcess &arCloneData);
     virtual void LoadBinary(NiStream &arStream);

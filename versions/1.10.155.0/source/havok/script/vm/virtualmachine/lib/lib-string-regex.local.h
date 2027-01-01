@@ -16,13 +16,13 @@ namespace {
 
 class SafePattern {
 public:
-    SafePattern(const char *, const unsigned __int64);
+    SafePattern(const char * pattern, const unsigned __int64 length) : m_patternCurrent(pattern), m_patternEnd(pattern + length) {}
     char operator*();
     bool nextCharIs(char);
     void operator++();
     bool isFinished() const;
-    bool oneCharLeft() const;
-    operator hkbInternal::hks::state_type();
+    bool oneCharLeft() const { return m_patternCurrent + 1 == m_patternEnd; }
+    operator hkbInternal::hks::state_type() { return static_cast<hkbInternal::hks::state_type>(static_cast<unsigned char>(*m_patternCurrent)); }
     bool wasUsedCorrectly();
 private:
     const char * m_patternCurrent;  // 0x0

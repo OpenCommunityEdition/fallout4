@@ -18,7 +18,7 @@ template <class T> class NiTPrimitiveArray;
 
 class __declspec(align(16)) hkCachingShapePhantomCinfo : public hkShapePhantomCinfo {
 public:
-    hkCachingShapePhantomCinfo();
+    hkCachingShapePhantomCinfo() {}
 };
 
 class bhkCachingShapePhantom : public bhkShapePhantom {
@@ -26,11 +26,14 @@ public:
     virtual const NiRTTI *GetRTTI() const { return &ms_RTTI; }
     virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *apStrings);
     bhkCachingShapePhantom(const hkCachingShapePhantomCinfo &);
-    bhkCachingShapePhantom();
+    bhkCachingShapePhantom() { ++iCount; }
     virtual ~bhkCachingShapePhantom();
-    hkpCachingShapePhantom *Gethk() const;
-    hkpCachingShapePhantom *operator*() const;
-    hkCachingShapePhantomCinfo &GetCinfo();
+    hkpCachingShapePhantom *Gethk() const { return static_cast<hkpCachingShapePhantom *>(phkObject); }
+    hkpCachingShapePhantom *operator*() const { return Gethk(); }
+    hkCachingShapePhantomCinfo &GetCinfo() {
+        bool bc;
+        return static_cast<hkCachingShapePhantomCinfo &>(CreateCinfo(bc));
+    }
     static NiObject *CreateObject();
     virtual NiObject *CreateClone(NiCloningProcess &arCloneData);
     hkArray<hkpCachingShapePhantom::CollisionDetail, hkContainerHeapAllocator> &GetCollisionDetails();

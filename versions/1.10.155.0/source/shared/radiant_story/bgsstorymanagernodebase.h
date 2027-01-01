@@ -38,4 +38,8 @@ protected:
     unsigned int iMaxQuests;  // 0x38
     unsigned int iFlags;  // 0x3c
     TESCondition Conditions;  // 0x40
+#ifdef BETAVERSION
+public:
+    unsigned int FindScopeEvent() const;
+#endif
 };

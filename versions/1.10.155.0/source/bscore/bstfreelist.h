@@ -50,18 +50,20 @@ private:
 
 public:
     bool Allocate(ElemType *&apResult) {
-        if (!DoAllocate(apResult))
-            return false;
-        apResult->ConstructElem();
-        return true;
+        if (DoAllocate(apResult)) {
+            apResult->ConstructElem();
+            return true;
+        }
+        return false;
     }
 
     template <class P0>
     bool Allocate(ElemType *&apResult, P0 aP0) {
-        if (!DoAllocate(apResult))
-            return false;
-        apResult->ConstructElem(aP0);
-        return true;
+        if (DoAllocate(apResult)) {
+            apResult->ConstructElem(aP0);
+            return true;
+        }
+        return false;
     }
 
     void Deallocate(ElemType *&apElem) {
@@ -76,7 +78,7 @@ protected:
     void Init(unsigned int auiNumElem, ElemType *apElem) {
         pFree = apElem;
         Lock();
-        for (unsigned int i = auiNumElem - 1; i; --i) {
+        for (unsigned int i = 0; i < auiNumElem - 1; ++i) {
             apElem->pNext = apElem + 1;
             ++apElem;
         }

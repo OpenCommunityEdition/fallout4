@@ -1,5 +1,6 @@
 #pragma once
 #include <windows.h>
+#include "bscore/win32/bsmemoryutility_win32.inl"
 #include "bsresource/bsresourceconstants.h"
 
 template <class T, template <class> class U> class BSTSmartPointer;
@@ -11,10 +12,8 @@ namespace BSResource {
 struct Info {
     Info() :
         uiFileSize(0) {
-        ModifyTime.dwLowDateTime = 0;
-        ModifyTime.dwHighDateTime = 0;
-        CreateTime.dwLowDateTime = 0;
-        CreateTime.dwHighDateTime = 0;
+        BSmemset(&ModifyTime, 0, sizeof(ModifyTime));
+        BSmemset(&CreateTime, 0, sizeof(CreateTime));
     }
     _FILETIME ModifyTime;
     _FILETIME CreateTime;

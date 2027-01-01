@@ -42,6 +42,9 @@ private:
     bool Result;
 };
 
+// The number of arguments of a method that takes any number of them
+#define SF_AS3_VARARGNUM 0xFFF
+
 enum TCodeType {
     CT_Method,
     CT_Get,

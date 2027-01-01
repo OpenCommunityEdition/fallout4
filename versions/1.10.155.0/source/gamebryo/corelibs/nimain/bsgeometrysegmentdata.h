@@ -6,6 +6,9 @@
 #include "bssystem/bstsmartpointer.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include <float.h>
+#ifdef BETAVERSION
+#include "bscore/bsscraparray.h"
+#endif
 
 #undef BS_FILE
 #define BS_FILE "g:\\_f4\\code\\gamesln\\gamebryo\\corelibs\\nimain\\BSGeometrySegmentData.h"
@@ -51,6 +54,12 @@ public:
 private:
     BSTHashMap<unsigned int, BSFixedString, BSTDefaultScatterTable> SegmentDeltas;
     BSFixedString BaseBoneName;
+#ifdef BETAVERSION
+public:
+    bool ConvertFromBipedPartsToBoneNames(const char *apSSFName, const BSTHashMap<BSFixedString, unsigned char> &CollisionFilterMap);
+    void GetUsedBoneNames(BSScrapArray<BSFixedString> &arBones);
+    void WriteToJson(Json::Value &arData) const;
+#endif
 };
 
 class BSGeometrySegmentSharedData : public BSIntrusiveRefCounted {
@@ -130,6 +139,10 @@ public:
         unsigned int uiChildCount;
     private:
         unsigned char ucDisabledCount;
+#ifdef BETAVERSION
+    public:
+        void GetViewerStrings(NiTPrimitiveArray<const char *> *apStrings);
+#endif
     };
     struct DrawData {
         unsigned int uiStartIndex;

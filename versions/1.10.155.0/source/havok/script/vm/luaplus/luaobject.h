@@ -6,6 +6,9 @@ namespace hkbInternal { namespace LuaPlus { class LuaObject; class LuaStackObjec
 
 namespace hkbInternal {
 
+float hks_obj_tonumber(lua_State *, const HksObject *);
+const char * hks_obj_tolstring(lua_State *, HksObject *, unsigned __int64 *);
+
 namespace LuaPlus {
 
 class LuaObject {
@@ -54,9 +57,9 @@ public:
     const char * TypeName() const;
     bool GetBoolean() const;
     int GetInteger() const;
-    float GetNumber() const;
+    float GetNumber() const { return hks_obj_tonumber(reinterpret_cast<lua_State *>(m_state), &m_object); }
     float GetFloat() const;
-    const char * GetString();
+    const char * GetString() { return hks_obj_tolstring(reinterpret_cast<lua_State *>(m_state), &m_object, 0); }
     void * GetLightUserData() const;
     const void * GetLuaPointer() const;
     void * GetUserData() const;

@@ -32,9 +32,12 @@ class bhkRagdollLimitsConstraint : public bhkConstraint {
 public:
     virtual const NiRTTI *GetRTTI() const { return &ms_RTTI; }
     bhkRagdollLimitsConstraint(const hkRagdollLimitsConstraintCinfo &);
-    bhkRagdollLimitsConstraint();
+    bhkRagdollLimitsConstraint() { ++iCount; }
     virtual ~bhkRagdollLimitsConstraint();
-    hkRagdollLimitsConstraintCinfo &GetCinfo();
+    hkRagdollLimitsConstraintCinfo &GetCinfo() {
+        bool bc;
+        return static_cast<hkRagdollLimitsConstraintCinfo &>(CreateCinfo(bc));
+    }
     static NiObject *CreateObject();
     virtual NiObject *CreateClone(NiCloningProcess &arCloneData);
     virtual hkSerializableCinfo &CreateCinfo(bool &arCreated);

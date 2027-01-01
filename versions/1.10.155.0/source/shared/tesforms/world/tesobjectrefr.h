@@ -1381,6 +1381,13 @@ protected:
     unsigned short usRefScale;
     unsigned char eModelState;
     bool bPredestroyed;
+#ifdef BETAVERSION
+public:
+    bool CheckControllersDontTargetRoot3D(const NiNode &arNodeToTest);
+    void SetComments(const char *apComments);
+    const char *GetComments() const;
+    void ShowPrimitive(bool abShow);
+#endif
 };
 
 template <class T>

@@ -221,6 +221,10 @@ protected:
     bool bReadyForShutdown;  // 0xcc
     bool bWantsStranger;  // 0xcd
     mutable BSSpinLock kSpinLock;  // 0xd0
+#ifdef BETAVERSION
+public:
+    void DrawPath(const unsigned int) const;
+#endif
 };
 
 namespace VATSEvents {

@@ -133,4 +133,8 @@ private:
     unsigned char cFlags;
     unsigned char cOriginalFlags;
     unsigned short sType;
+#ifdef BETAVERSION
+public:
+    static const char *QMarkerTypeName(MARKER_TYPE aeMarkerType);
+#endif
 };

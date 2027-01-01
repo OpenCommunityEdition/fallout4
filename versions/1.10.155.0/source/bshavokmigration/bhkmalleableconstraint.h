@@ -36,9 +36,12 @@ class bhkMalleableConstraint : public bhkConstraint {
 public:
     virtual const NiRTTI *GetRTTI() const { return &ms_RTTI; }
     bhkMalleableConstraint(const hkMalleableConstraintCinfo &arInfo);
-    bhkMalleableConstraint();
+    bhkMalleableConstraint() { ++iCount; }
     virtual ~bhkMalleableConstraint();
-    hkMalleableConstraintCinfo &GetCinfo();
+    hkMalleableConstraintCinfo &GetCinfo() {
+        bool bc;
+        return static_cast<hkMalleableConstraintCinfo &>(CreateCinfo(bc));
+    }
     virtual NiObject *CreateClone(NiCloningProcess &arCloneData);
     virtual hkSerializableCinfo &CreateCinfo(bool &arCreated);
     virtual void KillCinfo(bool abCreated);

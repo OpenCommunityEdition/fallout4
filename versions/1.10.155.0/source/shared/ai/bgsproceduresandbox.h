@@ -8,6 +8,10 @@
 #include "shared/ai/bgstypeditem.h"
 #include "shared/misc/bgsinteractionutils.h"
 #include "shared/sharedenums.h"
+#ifdef BETAVERSION
+class IDebugText;
+class NiNode;
+#endif
 
 class Actor;
 class BGSLoadFormBuffer;
@@ -260,5 +264,13 @@ private:
     bool bSceneFiller;  // 0xeb
 #ifdef BETAVERSION
     bool bSuspendWarningsForUnreachableTargets;  // 0xec
+#endif
+#ifdef BETAVERSION
+public:
+    void CreateDebugDrawing();
+    void RenderSandBoxInfo(IDebugText *apDebugText, Actor *apActor);
+    static void SetDebugDrawNode(NiNode *apNode);
+    static void UpdateDebugDrawing();
+    static void RemoveDebugDrawing();
 #endif
 };

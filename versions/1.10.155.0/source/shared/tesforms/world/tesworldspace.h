@@ -414,4 +414,8 @@ protected:
     unsigned char LvlDataCellWidthY;
     unsigned char *pLvlDataCellA;
     unsigned char *pMaxHeightData;
+#ifdef BETAVERSION
+public:
+    void DrawMaxHeightData(bool abDraw, const NiPoint3 &arPoint, float afRadius);
+#endif
 };

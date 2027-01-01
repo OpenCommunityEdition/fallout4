@@ -30,9 +30,12 @@ class bhkBallAndSocketConstraint : public bhkConstraint {
 public:
     virtual const NiRTTI *GetRTTI() const { return &ms_RTTI; }
     bhkBallAndSocketConstraint(const hkBallAndSocketConstraintCinfo &arInfo);
-    bhkBallAndSocketConstraint();
+    bhkBallAndSocketConstraint() { ++iCount; }
     virtual ~bhkBallAndSocketConstraint();
-    hkBallAndSocketConstraintCinfo &GetCinfo();
+    hkBallAndSocketConstraintCinfo &GetCinfo() {
+        bool bc;
+        return static_cast<hkBallAndSocketConstraintCinfo &>(CreateCinfo(bc));
+    }
     static NiObject *CreateObject();
     virtual NiObject *CreateClone(NiCloningProcess &arCloneData);
     virtual hkSerializableCinfo &CreateCinfo(bool &arCreated);

@@ -109,4 +109,10 @@ protected:
     bool bWarnToLeave;  // 0x6b
     bool bProtectLeader;  // 0x6c
     bool TargetNotFollowingPath;  // 0x6d
+#ifdef BETAVERSION
+protected:
+    void CreateRequestDebugGeometry();
+    void CreateNextPathDebugGeometry();
+    void ClearDebugGeometry();
+#endif
 };

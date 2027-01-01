@@ -30,9 +30,12 @@ class bhkFixedConstraint : public bhkGenericConstraint {
 public:
     virtual const NiRTTI *GetRTTI() const { return &ms_RTTI; }
     bhkFixedConstraint(const hkFixedConstraintCinfo &arInfo);
-    bhkFixedConstraint();
+    bhkFixedConstraint() { ++iCount; }
     virtual ~bhkFixedConstraint();
-    hkFixedConstraintCinfo &GetCinfo();
+    hkFixedConstraintCinfo &GetCinfo() {
+        bool bc;
+        return static_cast<hkFixedConstraintCinfo &>(CreateCinfo(bc));
+    }
     static NiObject *CreateObject();
     virtual NiObject *CreateClone(NiCloningProcess &arCloneData);
     static bhkConstraint *FixConstraint(bhkConstraint *apConstraint, float afStrength, bool abConstrainAngularDOF);

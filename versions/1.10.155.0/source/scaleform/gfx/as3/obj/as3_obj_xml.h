@@ -17,6 +17,7 @@ namespace Scaleform { namespace GFx { namespace AS3 { namespace InstanceTraits {
 namespace Scaleform { namespace GFx { namespace AS3 { namespace InstanceTraits { namespace fl { class XML; }}}}}
 namespace Scaleform { namespace GFx { namespace AS3 { namespace Instances { namespace fl { class Array; class Namespace; class Object; class QName; class XML; class XMLAttr; class XMLComment; class XMLElement; class XMLList; class XMLProcInstr; class XMLText; }}}}}
 
+namespace Scaleform { namespace GFx { namespace AS3 { namespace ClassTraits { namespace fl { class XML; }}}}}
 namespace Scaleform {
 
 namespace GFx {
@@ -327,6 +328,7 @@ public:
     };
     typedef Scaleform::GFx::AS3::Classes::fl::XML SelfType;
     typedef Scaleform::GFx::AS3::Classes::fl::XML ClassType;
+    friend class Scaleform::GFx::AS3::ClassTraits::fl::XML;
 private:
     static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo() { return Scaleform::GFx::AS3::fl::XMLTI; }
     XML(Scaleform::GFx::AS3::ClassTraits::Traits &);

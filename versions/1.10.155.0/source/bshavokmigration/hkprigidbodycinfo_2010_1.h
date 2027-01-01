@@ -30,7 +30,31 @@ public:
         SOLVER_DEACTIVATION_MAX,
     };
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkpRigidBodyCinfo_2010_1);
-    hkpRigidBodyCinfo_2010_1();
+    hkpRigidBodyCinfo_2010_1() {
+        m_rotation.setIdentity();
+        m_collisionFilterInfo = 0;
+        m_shape = 0;
+        m_localFrame = 0;
+        m_collisionResponse = hkpMaterial::RESPONSE_SIMPLE_CONTACT;
+        m_contactPointCallbackDelay = 0xffff;
+        m_mass = 1.0f;
+        m_linearDamping = 0.0f;
+        m_angularDamping = 0.05f;
+        m_gravityFactor = 1.0f;
+        m_friction = 0.5f;
+        m_restitution = 0.4f;
+        m_maxLinearVelocity = 200.0f;
+        m_maxAngularVelocity = 200.0f;
+        m_allowedPenetrationDepth = -1.0f;
+        m_motionType = hkpMotion::MOTION_DYNAMIC;
+        m_enableDeactivation = true;
+        m_solverDeactivation = SOLVER_DEACTIVATION_LOW;
+        m_qualityType = static_cast<hkpCollidableQualityType>(255);
+        m_autoRemoveLevel = 0;
+        m_responseModifierFlags = 0;
+        m_numShapeKeysInContactPointProperties = 0;
+        m_forceCollideOntoPpu = false;
+    }
     void setMassProperties(const hkMassProperties &);
     void setTransform(const hkTransformf &);
     unsigned int m_collisionFilterInfo;

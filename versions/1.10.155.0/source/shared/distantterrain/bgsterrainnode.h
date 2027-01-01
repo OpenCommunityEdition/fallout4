@@ -4,6 +4,9 @@
 #include "shared/distantterrain/bgsdistantobjectblock.h"
 #include "shared/distantterrain/bgsdistanttreeblock.h"
 #include "shared/distantterrain/bgsterrainchunk.h"
+#ifdef BETAVERSION
+class BSCullingProcess;
+#endif
 
 #undef BS_FILE
 #define BS_FILE "g:\\_f4\\code\\gamesln\\shared\\distantterrain\\BGSTerrainNode.h"
@@ -187,4 +190,8 @@ private:
     short sBaseCellX;  // 0x48
     short sBaseCellY;  // 0x4a
     float fFade;  // 0x4c
+#ifdef BETAVERSION
+public:
+    void AddMultiBoundDebugLines(BSCullingProcess *apCullingProcess);
+#endif
 };

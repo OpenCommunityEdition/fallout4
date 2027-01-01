@@ -1,4 +1,5 @@
 #pragma once
+#include "bsgraphics/bsgraphicsrenderer.h" // the map of the techniques reads the ID of a shader
 #include "bsgraphics/bsgraphicstypes.h"
 #include "bsshader/bsshadermanager.h"
 #include "bsshader/bsshadertechniqueidmap.h"

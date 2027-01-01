@@ -1,5 +1,6 @@
 #pragma once
 #include "havok/common/base/math/quaternion/hkquaternionf.h"
+#include "havok/common/base/math/symmetricmatrix/hksymmetricmatrix3.h"
 #include "havok/common/base/math/vector/hkvector4f.h"
 #include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/physics/constraint/data/hkpconstraintinfo.h"
@@ -204,3 +205,5 @@ public:
     hkVector4f m_comBinWorld;
     hkQuaternionf m_coreQworldB;
 };
+
+#include "havok/physics/constraintsolver/jacobian/hkpstableschemas.inl"

@@ -93,6 +93,23 @@ protected:
     unsigned int uiFrameCount;
     const char *pStageName;
 #endif
+#ifdef BETAVERSION
+public:
+    unsigned int QIterCount() const;
+    unsigned int QIterTotal() const;
+    unsigned int QProcessedCount() const;
+    unsigned int QFrameCount() const;
+    const char *QStageName() const;
+    static unsigned int QObjectTotal();
+    static unsigned int QTextureTotal();
+    static unsigned int QTaskTotal(unsigned int);
+    static unsigned int QCurrentStageIndex();
+    static unsigned int QStageCount();
+    static TextureUpdateStage *GetStage(unsigned int);
+protected:
+    static void AddObjects(unsigned int auiObjects);
+    static void AddTextures(unsigned int);
+#endif
 };
 
 class ProcessObjects : public TextureUpdateStage, public BSShaderProperty::ForEachVisitor {

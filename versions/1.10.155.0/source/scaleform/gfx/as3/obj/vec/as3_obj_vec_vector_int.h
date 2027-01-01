@@ -15,6 +15,7 @@ namespace Scaleform { namespace GFx { namespace AS3 { namespace InstanceTraits {
 namespace Scaleform { namespace GFx { namespace AS3 { namespace Instances { namespace fl { class Array; }}}}}
 namespace Scaleform { namespace GFx { namespace AS3 { namespace Instances { namespace fl_vec { class Vector_int; }}}}}
 
+namespace Scaleform { namespace GFx { namespace AS3 { namespace ClassTraits { namespace fl_vec { class Vector_int; }}}}}
 namespace Scaleform {
 
 namespace GFx {
@@ -194,6 +195,7 @@ class Vector_int : public Scaleform::GFx::AS3::Class {
 public:
     typedef Scaleform::GFx::AS3::Classes::fl_vec::Vector_int SelfType;
     typedef Scaleform::GFx::AS3::Classes::fl_vec::Vector_int ClassType;
+    friend class Scaleform::GFx::AS3::ClassTraits::fl_vec::Vector_int;
 private:
     static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo() { return Scaleform::GFx::AS3::fl_vec::Vector_intTI; }
     Vector_int(Scaleform::GFx::AS3::ClassTraits::Traits &);

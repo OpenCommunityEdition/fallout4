@@ -88,6 +88,10 @@ public:
     float fDecalLifetime;  // 0xdc
     bool bDynamic;  // 0xe0
     bool bUseGbufferNormal;  // 0xe1
+#ifdef BETAVERSION
+public:
+    bool Equal(const DECAL_CREATION_DATA &) const;
+#endif
 };
 
 class BGSDecalManager : public BSTSingletonSDM<BGSDecalManager, BSTSingletonSDMOpStaticBuffer> {

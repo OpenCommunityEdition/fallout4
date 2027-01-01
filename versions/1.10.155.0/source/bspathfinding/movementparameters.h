@@ -7,8 +7,11 @@ class BSPathingStreamWrite;
 
 class MovementParameters : public IMovementParameters {
 public:
-    MovementParameters(const float afMaxSpeedC, const float afAccelerationC, const float afDecelerationC, const NiPoint3 & arMaxRotationSpeedMultC, const float afAngleAccelerationC);
-    MovementParameters();
+    MovementParameters(const float afMaxSpeedC, const float afAccelerationC, const float afDecelerationC,
+                       const NiPoint3 &arMaxRotationSpeedMultC, const float afAngleAccelerationC)
+        : MaxRotationSpeedMult(arMaxRotationSpeedMultC), fMaxSpeed(afMaxSpeedC), fAcceleration(afAccelerationC),
+          fDeceleration(afDecelerationC), fAngleAcceleration(afAngleAccelerationC) {}
+    MovementParameters() : MaxRotationSpeedMult(-1.0f, -1.0f, -1.0f), fMaxSpeed(-1.0f), fAcceleration(-1.0f), fDeceleration(-1.0f), fAngleAcceleration(-1.0f) {}
     virtual ~MovementParameters() {}
     virtual float GetMaxSpeed() const { return fMaxSpeed; }
     virtual float GetAcceleration() const { return fAcceleration; }

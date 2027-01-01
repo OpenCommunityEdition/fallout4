@@ -13,6 +13,7 @@ namespace Scaleform { namespace GFx { namespace AS3 { namespace InstanceTraits {
 namespace Scaleform { namespace GFx { namespace AS3 { namespace Instances { namespace fl { class Object; }}}}}
 namespace Scaleform { namespace GFx { namespace AS3 { namespace Instances { namespace fl_external { class ExtensionContext; }}}}}
 
+namespace Scaleform { namespace GFx { namespace AS3 { namespace ClassTraits { namespace fl_external { class ExtensionContext; }}}}}
 namespace Scaleform {
 
 namespace GFx {
@@ -116,6 +117,7 @@ public:
     };
     typedef Scaleform::GFx::AS3::Classes::fl_external::ExtensionContext SelfType;
     typedef Scaleform::GFx::AS3::Classes::fl_external::ExtensionContext ClassType;
+    friend class Scaleform::GFx::AS3::ClassTraits::fl_external::ExtensionContext;
 private:
     static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo() { return Scaleform::GFx::AS3::fl_external::ExtensionContextTI; }
     ExtensionContext(Scaleform::GFx::AS3::ClassTraits::Traits &);

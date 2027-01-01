@@ -112,6 +112,7 @@ public:
     };
 private:
     void ClearList(GlobalLocations::Entry *&);
+    template <class T> BSResource::ErrorCode Traverse(const char *apPath, T &arFunctor);
     GlobalLocations(const GlobalLocations &);
 public:
     GlobalLocations();
@@ -147,6 +148,7 @@ public:
     virtual ~LocationTree();
 private:
     LocationTree & operator=(const LocationTree &);
+    template <class T> BSResource::ErrorCode Traverse(const char *apPath, T &arFunctor);
     virtual BSResource::ErrorCode DoCreateStream(const char *, BSTSmartPointer<BSResource::Stream, BSTSmartPointerIntrusiveRefCount> &, BSResource::Location *&, bool, BSResource::LocationTraverser *);
     virtual BSResource::ErrorCode DoCreateAsyncStream(const char *, BSTSmartPointer<BSResource::AsyncStream, BSTSmartPointerIntrusiveRefCount> &, BSResource::Location *&, bool, BSResource::LocationTraverser *);
     virtual BSResource::ErrorCode DoDelete(const char *);
@@ -163,6 +165,7 @@ public:
     virtual ~GlobalPaths();
 private:
     void MakeName(BSFixedString &, const char *);
+    template <class T> BSResource::ErrorCode Traverse(const char *apPath, T &arFunctor);
 public:
     void AddPath(const char *);
     void RemovePath(const char *);

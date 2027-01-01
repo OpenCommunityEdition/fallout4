@@ -26,6 +26,12 @@ public:
     __int64 End(__int64 aTime);
     BSPerfBudget::Category *AddSubCategory(const char *apName);
     BSPerfBudget::TYPE QType() const;
+
+    template <class Functor>
+    void ForEachSubCategory(Functor aFunc) const {
+        SubCategoryM.ForEach(aFunc);
+    }
+
 private:
     static unsigned int uiIDCounter;
     const char *pName;
@@ -45,7 +51,7 @@ public:
     void Push(BSPerfBudget::Category *apValue);
     BSPerfBudget::Category *Pop();
     void DropAll();
-    static const unsigned int uiStackSizeC;
+    static const unsigned int uiStackSizeC = 32;
 private:
     BSPerfBudget::Category *CatA[32];
     unsigned int uiCount;
@@ -109,6 +115,14 @@ public:
     };
 private:
     void RemoveOldestFrame();
+
+    // The place in the ring buffer that comes auiCount objects after apCurrent.
+    template <class T>
+    const T *NextMemPoint(const T *apCurrent, unsigned int auiCount) {
+        apCurrent += auiCount;
+        return reinterpret_cast<const unsigned char *>(apCurrent) >= pBuffer + uiBufferSize ? reinterpret_cast<const T *>(pBuffer) : apCurrent;
+    }
+
     BSPerfBudget::DataCollection::_FrameInfo *NextFrame();
     unsigned char *AllocSpace(unsigned int auiSize);
     virtual BSEventNotifyControl ProcessEvent(const BSPerfBudget::FrameCaptured &, BSTEventSource<BSPerfBudget::FrameCaptured> *);
@@ -119,8 +133,8 @@ public:
     DataCollection(const BSPerfBudget::TYPE aeTypeC);
     virtual ~DataCollection();
 private:
-    static const unsigned int uiMinBufferSizeC;
-    static const unsigned int uiOverflowC;
+    static const unsigned int uiMinBufferSizeC = 16384;
+    static const unsigned int uiOverflowC = 50;
     static unsigned int uiBufferSize;
     BSPerfBudget::TYPE eType;
     unsigned char *pBuffer;

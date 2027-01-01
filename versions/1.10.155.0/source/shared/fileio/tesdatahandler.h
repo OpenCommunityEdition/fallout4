@@ -371,6 +371,11 @@ protected:
 #ifdef BETAVERSION
     char cDeferredHotLoadPluginName[260];
 #endif
+#ifdef BETAVERSION
+public:
+    void SetDeferredHotLoadPluginName(const char *apPluginName);
+    void UpdateDeferredHotLoading();
+#endif
 };
 
 struct TESDataHandlerPostBuildFileListEvent {

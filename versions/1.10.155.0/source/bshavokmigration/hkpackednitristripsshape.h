@@ -47,8 +47,7 @@ public:
         paTriData(0),
         paVertData(0),
         paCompressedVertData(0),
-        paSubPartData(0) {
-    }
+        paSubPartData(0) {}
     virtual ~hkPackedNiTriStripsData();
     static const NiRTTI ms_RTTI;
     unsigned int uiKeyCount;

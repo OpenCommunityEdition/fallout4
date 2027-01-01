@@ -11,6 +11,7 @@ namespace Scaleform { namespace GFx { namespace AS3 { namespace InstanceTraits {
 namespace Scaleform { namespace GFx { namespace AS3 { namespace Instances { namespace fl_filters { class DropShadowFilter; }}}}}
 namespace Scaleform { namespace Render { class ShadowFilter; }}
 
+namespace Scaleform { namespace GFx { namespace AS3 { namespace ClassTraits { namespace fl_filters { class DropShadowFilter; }}}}}
 namespace Scaleform {
 
 namespace GFx {

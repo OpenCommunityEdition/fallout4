@@ -18,6 +18,7 @@ namespace Scaleform { namespace GFx { namespace AS3 { namespace Instances { name
 namespace Scaleform { namespace GFx { namespace AS3 { namespace Instances { namespace fl_vec { class Vector_uint; }}}}}
 namespace Scaleform { namespace Render { class DrawableImage; class ImageBase; template <class T> class Point; template <class T> class Rect; }}
 
+namespace Scaleform { namespace GFx { namespace AS3 { namespace ClassTraits { namespace fl_display { class BitmapData; }}}}}
 namespace Scaleform {
 
 namespace GFx {

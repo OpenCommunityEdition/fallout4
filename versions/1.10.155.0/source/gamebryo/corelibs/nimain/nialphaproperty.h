@@ -101,6 +101,11 @@ protected:
         UNIQUE_MASK = 0x4000,
         EDITOR_ALPHA_REF_MASK = 0x8000,
     };
+#ifdef BETAVERSION
+public:
+    static char *GetViewerString(const char *pcPrefix, NiAlphaProperty::TestFunction eFunc);
+    static char *GetViewerString(const char *pcPrefix, NiAlphaProperty::AlphaFunction eFunc);
+#endif
 };
 
 #include "gamebryo/corelibs/nimain/nialphaproperty.inl"

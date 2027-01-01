@@ -3,6 +3,11 @@
 #include "bspathfinding/bsfastnavmeshlocation.h"
 #include "bssystem/bstsmartpointer.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
+#ifdef BETAVERSION
+#include "bscore/bstarray.h"
+class NiNode;
+struct BSNavmeshSearchDebugData;
+#endif
 
 class BSNavmesh;
 class PathingRequestFlee;
@@ -27,4 +32,9 @@ private:
     float fDistanceUpperBound;  // 0x19c
     bool bFavorGoingTowardsGoal;  // 0x1a0
     NiPoint3 GoalLocation;  // 0x1a4
+#ifdef BETAVERSION
+public:
+    void SetDebugData(BSTArray<BSNavmeshSearchDebugData> &aRetDebugData);
+    void DrawSearch(int aiWhich, NiPointer<NiNode> &aspNode);
+#endif
 };

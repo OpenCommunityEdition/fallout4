@@ -2,6 +2,7 @@
 #include "bshavokmigration/bhkrefobject.h"
 #include "bshavokmigration/bhkserializable.h"
 #include "havok/geometry/collide/shapes/hkcdshape.h"
+#include "havok/physics2012/collide/shape/hkpshape.h"
 
 class BSFixedString;
 class NiCloningProcess;
@@ -14,7 +15,6 @@ class bhkSerializable;
 class bhkShapeCollection;
 class hkpCdBody;
 class hkpRayHitCollector;
-class hkpShape;
 struct hkGeometry;
 struct hkMassProperties;
 struct hkResult;
@@ -23,7 +23,7 @@ struct hkpShapeRayCastOutput;
 template <class T> class NiTPrimitiveArray;
 
 struct hkShapeCinfo : public hkSerializableCinfo {
-    hkShapeCinfo();
+    hkShapeCinfo() : m_userData(0) {}
     void WriteCInfo(NiStream &arStream) const;
     int m_userData;
 };
@@ -42,18 +42,21 @@ public:
     virtual void BuildDisplayGeometry(NiNode *, const NiColor &);
     virtual void DestroyDisplayGeometry();
     virtual void BuildDisplayFromhkGeometry(NiNode *apNode, hkGeometry *apGeom, const NiColor &arDefColor, const char *apName);
-    virtual const NiRTTI *GetRTTI() const;
+    virtual const NiRTTI *GetRTTI() const { return &ms_RTTI; }
     virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *apStrings);
     virtual void LoadBinary(NiStream &arStream);
     virtual void LinkObject(NiStream &arStream);
     virtual bool RegisterStreamables(NiStream &arStream);
     virtual void SaveBinary(NiStream &arStream);
     virtual bool IsEqual(NiObject *apObject);
-    bhkShape();
+    bhkShape() : uiMaterialCRC(0) { ++iCount; }
     virtual ~bhkShape();
-    hkpShape *Gethk() const;
-    hkpShape *operator*() const;
-    hkShapeCinfo &GetCinfo();
+    hkpShape *Gethk() const { return static_cast<hkpShape *>(phkObject); }
+    hkpShape *operator*() const { return Gethk(); }
+    hkShapeCinfo &GetCinfo() {
+        bool bc;
+        return static_cast<hkShapeCinfo &>(CreateCinfo(bc));
+    }
     bool CastRay(const hkpShapeRayCastInput &, hkpShapeRayCastOutput &);
     void CastRayWithCollector(const hkpShapeRayCastInput &, const hkpCdBody &, hkpRayHitCollector &);
     static bhkShape *Getbhk(const hkpShape *apShape);

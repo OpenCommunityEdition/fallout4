@@ -9,6 +9,7 @@ namespace Scaleform { namespace GFx { namespace AS3 { namespace Classes { namesp
 namespace Scaleform { namespace GFx { namespace AS3 { namespace InstanceTraits { namespace fl_events { class Event; }}}}}
 namespace Scaleform { namespace GFx { namespace AS3 { namespace Instances { namespace fl_events { class Event; }}}}}
 
+namespace Scaleform { namespace GFx { namespace AS3 { namespace ClassTraits { namespace fl_events { class SyncEvent; }}}}}
 namespace Scaleform {
 
 namespace GFx {
@@ -48,6 +49,7 @@ class SyncEvent : public Scaleform::GFx::AS3::Class {
 public:
     typedef Scaleform::GFx::AS3::Classes::fl_events::SyncEvent SelfType;
     typedef Scaleform::GFx::AS3::Classes::fl_events::SyncEvent ClassType;
+    friend class Scaleform::GFx::AS3::ClassTraits::fl_events::SyncEvent;
 private:
     static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo() { return Scaleform::GFx::AS3::fl_events::SyncEventTI; }
     SyncEvent(Scaleform::GFx::AS3::ClassTraits::Traits &);

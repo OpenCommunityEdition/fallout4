@@ -4,6 +4,7 @@
 #include "bshavokmigration/bhkentity.h"
 #include "havok/physics2012/collide/agent/collidable/hkpcollidablequalitytype.h"
 #include "havok/physics2012/dynamics/common/hkpmaterial.h"
+#include "havok/physics2012/dynamics/entity/hkprigidbody.h"
 #include "havok/physics2012/dynamics/entity/hkprigidbodycinfo.h"
 #include "havok/physics2012/dynamics/motion/hkpmotion.h"
 
@@ -29,7 +30,6 @@ class hkQuaternionf;
 class hkSerializableCinfo;
 class hkTransformf;
 class hkVector4f;
-class hkpRigidBody;
 class hkpShape;
 struct bhkRigidBody20101Cinfo;
 struct bhkRigidBody20102Cinfo;
@@ -139,18 +139,21 @@ public:
     virtual bool RegisterStreamables(NiStream &arStream);
     virtual void SaveBinary(NiStream &arStream);
     virtual bool IsEqual(NiObject *apObject);
-    virtual const NiRTTI *GetRTTI() const;
+    virtual const NiRTTI *GetRTTI() const { return &ms_RTTI; }
     virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *apStrings);
 private:
     bhkRigidBody(const bhkRigidBody &);
 public:
     bhkRigidBody(const bhkRigidBodyCinfo &);
-    bhkRigidBody();
+    bhkRigidBody() {}
     virtual ~bhkRigidBody();
     virtual bhkRigidBody *IsBhkRigidBody() const;
-    hkpRigidBody *Gethk() const;
-    hkpRigidBody *operator*() const;
-    bhkRigidBodyCinfo &GetCinfo();
+    hkpRigidBody *Gethk() const { return static_cast<hkpRigidBody *>(phkObject); }
+    hkpRigidBody *operator*() const { return Gethk(); }
+    bhkRigidBodyCinfo &GetCinfo() {
+        bool bc;
+        return static_cast<bhkRigidBodyCinfo &>(CreateCinfo(bc));
+    }
     static NiObject *CreateObject();
     virtual NiObject *CreateClone(NiCloningProcess &arCloneData);
     virtual hkSerializableCinfo &CreateCinfo(bool &arCreated);
@@ -158,7 +161,7 @@ public:
     virtual int LoadCInfo(NiStream &arStream);
     virtual void KillCinfo(bool abCreated);
     virtual bool WriteCInfo(NiStream &arStream);
-    virtual unsigned int QCinfoSize() const;
+    virtual unsigned int QCinfoSize() const { return sizeof(bhkRigidBodyCinfo); }
     void CopyMembers(bhkSerializable *apDest, NiCloningProcess &arCloneData);
     virtual bool Add(bhkMigrationWorld *apWorld);
     virtual bool ForceAdd(bhkMigrationWorld *apWorld);

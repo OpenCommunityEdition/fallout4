@@ -13,6 +13,7 @@ namespace Scaleform { namespace GFx { namespace AS3 { namespace InstanceTraits {
 namespace Scaleform { namespace GFx { namespace AS3 { namespace InstanceTraits { namespace fl { class Catch; }}}}}
 namespace Scaleform { namespace GFx { namespace AS3 { namespace Instances { namespace fl { class Catch; }}}}}
 
+namespace Scaleform { namespace GFx { namespace AS3 { namespace ClassTraits { namespace fl { class Catch; }}}}}
 namespace Scaleform {
 
 namespace GFx {
@@ -92,6 +93,7 @@ class Catch : public Scaleform::GFx::AS3::Class {
 public:
     typedef Scaleform::GFx::AS3::Classes::fl::Catch SelfType;
     typedef Scaleform::GFx::AS3::Classes::fl::Catch ClassType;
+    friend class Scaleform::GFx::AS3::ClassTraits::fl::Catch;
 private:
     static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo() { return Scaleform::GFx::AS3::fl::CatchTI; }
     Catch(Scaleform::GFx::AS3::ClassTraits::Traits &);

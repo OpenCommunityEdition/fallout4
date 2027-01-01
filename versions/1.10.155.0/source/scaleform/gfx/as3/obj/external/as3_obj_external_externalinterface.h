@@ -10,6 +10,7 @@ namespace Scaleform { namespace GFx { namespace AS3 { namespace Classes { namesp
 namespace Scaleform { namespace GFx { namespace AS3 { namespace InstanceTraits { namespace fl { class Object; }}}}}
 namespace Scaleform { namespace GFx { namespace AS3 { namespace Instances { namespace fl { class Object; }}}}}
 
+namespace Scaleform { namespace GFx { namespace AS3 { namespace ClassTraits { namespace fl_external { class ExternalInterface; }}}}}
 namespace Scaleform {
 
 namespace GFx {
@@ -58,6 +59,7 @@ public:
     };
     typedef Scaleform::GFx::AS3::Classes::fl_external::ExternalInterface SelfType;
     typedef Scaleform::GFx::AS3::Classes::fl_external::ExternalInterface ClassType;
+    friend class Scaleform::GFx::AS3::ClassTraits::fl_external::ExternalInterface;
 private:
     static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo() { return Scaleform::GFx::AS3::fl_external::ExternalInterfaceTI; }
     ExternalInterface(Scaleform::GFx::AS3::ClassTraits::Traits &);

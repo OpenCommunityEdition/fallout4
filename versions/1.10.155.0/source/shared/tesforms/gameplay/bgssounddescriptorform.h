@@ -2,6 +2,9 @@
 #include "bsaudio/bsisounddescriptor.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/formcomponents/tesformdef.h"
+#ifdef BETAVERSION
+namespace Json { class Value; }
+#endif
 
 class BGSSoundDescriptor;
 class TESFile;
@@ -33,4 +36,9 @@ public:
     static const unsigned int uiTypeID = SNDR_ID;
 protected:
     BGSSoundDescriptor *pImpl;
+#ifdef BETAVERSION
+public:
+    void SetFromJSON(const Json::Value &arRoot);
+    void GetJSON(Json::Value &arRoot) const;
+#endif
 };

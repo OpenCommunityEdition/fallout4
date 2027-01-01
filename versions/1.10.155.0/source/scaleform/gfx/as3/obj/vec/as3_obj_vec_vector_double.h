@@ -15,6 +15,7 @@ namespace Scaleform { namespace GFx { namespace AS3 { namespace InstanceTraits {
 namespace Scaleform { namespace GFx { namespace AS3 { namespace Instances { namespace fl { class Array; }}}}}
 namespace Scaleform { namespace GFx { namespace AS3 { namespace Instances { namespace fl_vec { class Vector_double; }}}}}
 
+namespace Scaleform { namespace GFx { namespace AS3 { namespace ClassTraits { namespace fl_vec { class Vector_double; }}}}}
 namespace Scaleform {
 
 namespace GFx {
@@ -195,6 +196,7 @@ class Vector_double : public Scaleform::GFx::AS3::Class {
 public:
     typedef Scaleform::GFx::AS3::Classes::fl_vec::Vector_double SelfType;
     typedef Scaleform::GFx::AS3::Classes::fl_vec::Vector_double ClassType;
+    friend class Scaleform::GFx::AS3::ClassTraits::fl_vec::Vector_double;
 private:
     static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo() { return Scaleform::GFx::AS3::fl_vec::Vector_doubleTI; }
     Vector_double(Scaleform::GFx::AS3::ClassTraits::Traits &);

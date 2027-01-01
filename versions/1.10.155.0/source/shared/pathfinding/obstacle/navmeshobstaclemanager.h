@@ -141,6 +141,13 @@ private:
 #endif
     BSPerformanceTimer MainThreadPerformaceTimer;  // 0x2b4
     BSPerformanceTimer TaskletsPerformaceTimer;  // 0x2b5
+#ifdef BETAVERSION
+public:
+    void DrawObstacles(bool abDraw);
+private:
+    void AddBoundingBox3DNode(const NiPointer<BSNavmeshObstacleData> &aBox);
+    void RemoveBoundingBox3DNode(const NiPointer<BSNavmeshObstacleData> &aBox);
+#endif
 };
 
 struct NavMeshObstacleManagerAutoLock {

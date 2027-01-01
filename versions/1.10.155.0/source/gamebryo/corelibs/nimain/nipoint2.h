@@ -46,6 +46,10 @@ public:
     static const NiPoint2 UNIT_Y;
     float x;
     float y;
+#ifdef BETAVERSION
+public:
+    char *GetViewerString(const char *pPrefix) const;
+#endif
 };
 
 #include "gamebryo/corelibs/nimain/nipoint2.inl"

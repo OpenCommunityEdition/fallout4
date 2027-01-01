@@ -1,29 +1,32 @@
 #pragma once
 #include "bshavokmigration/bhkworldobject.h"
+#include "havok/physics2012/dynamics/phantom/hkpphantom.h"
 
 class NiRTTI;
 class NiStream;
 class hkAabb;
-class hkpPhantom;
 class hkpPhantomListener;
 class hkpPhantomOverlapListener;
 template <class T> class NiTPrimitiveArray;
 
 class hkPhantomCinfo : public hkWorldObjectCinfo {
 public:
-    hkPhantomCinfo();
+    hkPhantomCinfo() {}
     void WriteCInfo(NiStream &arStream) const;
 };
 
 class bhkPhantom : public bhkWorldObject {
 public:
-    virtual const NiRTTI *GetRTTI() const;
+    virtual const NiRTTI *GetRTTI() const { return &ms_RTTI; }
     virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *apStrings);
-    bhkPhantom();
-    hkpPhantom *Gethk() const;
-    hkpPhantom *operator*() const;
+    bhkPhantom() { ++iCount; }
+    hkpPhantom *Gethk() const { return static_cast<hkpPhantom *>(phkObject); }
+    hkpPhantom *operator*() const { return Gethk(); }
     virtual ~bhkPhantom();
-    hkPhantomCinfo &GetCinfo();
+    hkPhantomCinfo &GetCinfo() {
+        bool bc;
+        return static_cast<hkPhantomCinfo &>(CreateCinfo(bc));
+    }
     void AddPhantomListener(hkpPhantomListener *);
     void RemovePhantomListener(hkpPhantomListener *);
     void AddPhantomOverlapListener(hkpPhantomOverlapListener *);

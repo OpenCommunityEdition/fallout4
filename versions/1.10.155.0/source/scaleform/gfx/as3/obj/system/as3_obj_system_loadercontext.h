@@ -10,6 +10,7 @@ namespace Scaleform { namespace GFx { namespace AS3 { namespace InstanceTraits {
 namespace Scaleform { namespace GFx { namespace AS3 { namespace InstanceTraits { namespace fl_system { class LoaderContext; }}}}}
 namespace Scaleform { namespace GFx { namespace AS3 { namespace Instances { namespace fl_system { class ApplicationDomain; class LoaderContext; class SecurityDomain; }}}}}
 
+namespace Scaleform { namespace GFx { namespace AS3 { namespace ClassTraits { namespace fl_system { class LoaderContext; }}}}}
 namespace Scaleform {
 
 namespace GFx {

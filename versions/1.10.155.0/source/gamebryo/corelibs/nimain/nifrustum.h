@@ -11,4 +11,8 @@ public:
     float m_fNear;
     float m_fFar;
     bool m_bOrtho;
+#ifdef BETAVERSION
+public:
+    char *GetViewerString(const char *pcPrefix) const;
+#endif
 };

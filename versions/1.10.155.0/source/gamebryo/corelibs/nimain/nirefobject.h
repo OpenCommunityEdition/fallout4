@@ -22,6 +22,10 @@ private:
 
 protected:
     unsigned int m_uiRefCount;
+#ifdef BETAVERSION
+public:
+    void BETAVERSION_TEST_ClearRefCount();
+#endif
 };
 
 #include "gamebryo/corelibs/nimain/nirefobject.inl"

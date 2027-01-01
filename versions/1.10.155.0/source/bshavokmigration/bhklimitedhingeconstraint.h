@@ -35,10 +35,13 @@ class bhkLimitedHingeConstraint : public bhkConstraint {
 public:
     virtual const NiRTTI *GetRTTI() const { return &ms_RTTI; }
     bhkLimitedHingeConstraint(const hkLimitedHingeConstraintCinfo &arInfo);
-    bhkLimitedHingeConstraint();
+    bhkLimitedHingeConstraint() { ++iCount; }
     virtual ~bhkLimitedHingeConstraint();
     virtual bhkLimitedHingeConstraint *IsBhkLimitedHingeConstraint() { return this; }
-    hkLimitedHingeConstraintCinfo &GetCinfo();
+    hkLimitedHingeConstraintCinfo &GetCinfo() {
+        bool bc;
+        return static_cast<hkLimitedHingeConstraintCinfo &>(CreateCinfo(bc));
+    }
     static NiObject *CreateObject();
     virtual NiObject *CreateClone(NiCloningProcess &arCloneData);
     void CopyMembers(bhkSerializable *apDest, NiCloningProcess &arCloneData);

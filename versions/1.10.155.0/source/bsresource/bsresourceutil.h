@@ -67,10 +67,11 @@ private:
 // Calls the functor with each of the names in a list with commas.
 template <class FunctorType>
 void TraverseNameTextList(const char *apNameTextList, const FunctorType &arFunctor) {
-    enum { SKIP_SPACE, COPY_NAME, DONE } emode = SKIP_SPACE;
     const char *pcurr = apNameTextList;
     char *pdest = 0;
     int c = 0;
+    enum { SKIP_SPACE, COPY_NAME, DONE } emode = SKIP_SPACE;
+    BSASSERT(162, pcurr, "Must pass a non-null string");
     char name[260];
     while (emode != DONE) {
         switch (emode) {
@@ -84,18 +85,25 @@ void TraverseNameTextList(const char *apNameTextList, const FunctorType &arFunct
             }
             break;
         case COPY_NAME:
-            if (!c) {
+            switch (c) {
+            case 0:
                 *pdest = 0;
                 arFunctor(name);
                 emode = DONE;
-            } else if (c == ',') {
+                break;
+            case ',':
                 *pdest = 0;
                 arFunctor(name);
                 emode = SKIP_SPACE;
-            } else {
+                break;
+            default:
                 *pdest++ = static_cast<char>(c);
                 c = *pcurr++;
+                break;
             }
+            break;
+        default:
+            BSASSERT(202, false, "Illegal mode");
             break;
         }
     }

@@ -1,5 +1,6 @@
 #pragma once
 #include "bshavokmigration/bhkshape.h"
+#include "havok/physics2012/collide/shape/compound/collection/hkpshapecollection.h"
 
 class NiCloningProcess;
 class NiColor;
@@ -7,25 +8,27 @@ class NiNode;
 class NiRTTI;
 class NiStream;
 class hkpShape;
-class hkpShapeCollection;
 struct hkpShapeBufferStorage;
 template <class T> class NiTPrimitiveArray;
 
 struct hkShapeCollectionCinfo : public hkShapeCinfo {
-    hkShapeCollectionCinfo();
+    hkShapeCollectionCinfo() {}
     void WriteCInfo(NiStream &arStream) const;
 };
 
 class bhkShapeCollection : public bhkShape {
 public:
     virtual unsigned int QSubMaterial(unsigned int) const = 0;
-    virtual const NiRTTI *GetRTTI() const;
+    virtual const NiRTTI *GetRTTI() const { return &ms_RTTI; }
     virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *apStrings);
-    bhkShapeCollection();
+    bhkShapeCollection() { ++iCount; }
     virtual ~bhkShapeCollection();
-    hkpShapeCollection *Gethk() const;
-    hkpShapeCollection *operator*() const;
-    hkShapeCollectionCinfo &GetCinfo();
+    hkpShapeCollection *Gethk() const { return static_cast<hkpShapeCollection *>(phkObject); }
+    hkpShapeCollection *operator*() const { return Gethk(); }
+    hkShapeCollectionCinfo &GetCinfo() {
+        bool bc;
+        return static_cast<hkShapeCollectionCinfo &>(CreateCinfo(bc));
+    }
     virtual void BuildDisplayGeometry(NiNode *apNode, const NiColor &arDefColor);
     virtual bool CanShare(NiCloningProcess &arCloneData) const;
     int GetNumChildShapes() const;

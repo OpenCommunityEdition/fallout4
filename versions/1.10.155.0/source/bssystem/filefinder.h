@@ -74,4 +74,8 @@ protected:
     static int iFileLogging;
 #endif
     BSTArray<const char *, BSTArrayHeapAllocator> PathA;
+#ifdef BETAVERSION
+protected:
+    void OutputGetstring(FileFinder::FILE_LOCATION aeWhere, char *apFile, bool abBackground);
+#endif
 };

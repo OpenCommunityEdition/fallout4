@@ -286,6 +286,11 @@ protected:
     unsigned char cMeshLODFadingLevel;
     unsigned char ucCurrentMeshLODLevel;
     unsigned char ucPreviousMeshLODLevel;
+#ifdef BETAVERSION
+public:
+    bool QRenderUse() const;
+    static bool QRendererUsing();
+#endif
 };
 
 class PerformOpFunc {

@@ -11,6 +11,7 @@ namespace Scaleform { namespace GFx { namespace AS3 { namespace Classes { namesp
 namespace Scaleform { namespace GFx { namespace AS3 { namespace InstanceTraits { namespace fl { class Object; }}}}}
 namespace Scaleform { namespace GFx { namespace AS3 { namespace Instances { namespace fl { class Array; class Object; }}}}}
 
+namespace Scaleform { namespace GFx { namespace AS3 { namespace ClassTraits { namespace fl_gfx { class SystemEx; }}}}}
 namespace Scaleform {
 
 namespace GFx {
@@ -63,6 +64,7 @@ public:
     };
     typedef Scaleform::GFx::AS3::Classes::fl_gfx::SystemEx SelfType;
     typedef Scaleform::GFx::AS3::Classes::fl_gfx::SystemEx ClassType;
+    friend class Scaleform::GFx::AS3::ClassTraits::fl_gfx::SystemEx;
 private:
     static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo() { return Scaleform::GFx::AS3::fl_gfx::SystemExTI; }
     SystemEx(Scaleform::GFx::AS3::ClassTraits::Traits &);

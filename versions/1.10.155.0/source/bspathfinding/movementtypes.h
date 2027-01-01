@@ -1,8 +1,13 @@
 #pragma once
+#include <float.h>
+#include "bscore/bsassert.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 
 class MovementVector;
 class NiPoint3;
+
+#undef BS_FILE
+#define BS_FILE "g:\\_f4\\code\\gamesln\\bspathfinding\\MovementTypes.h"
 
 class MovementVector {
 public:
@@ -20,8 +25,18 @@ public:
         return *this;
     }
     void GetDirection(NiPoint3 & arRetDirection) const;
-    const NiPoint3A & QEulerAngles() const { return EulerAngles; }
-    float QSpeed() const { return fSpeed; }
+    const NiPoint3A & QEulerAngles() const {
+        BSASSERT(115, EulerAngles.IsOk(), "MovementVector - uninitialized vector");
+        BSASSERT(116, fSpeed != FLT_MAX, "MovementVector - uninitialized vector");
+        BSASSERT(117, fSpeed >= 0.0f, "MovementVector - negative speed");
+        return EulerAngles;
+    }
+    float QSpeed() const {
+        BSASSERT(124, EulerAngles.IsOk(), "MovementVector - uninitialized vector");
+        BSASSERT(125, fSpeed != FLT_MAX, "MovementVector - uninitialized vector");
+        BSASSERT(126, fSpeed >= 0.0f, "MovementVector - negative speed");
+        return fSpeed;
+    }
     void SetEulerAngles(float afPitch, float afRoll, float afHeading) {
         EulerAngles.x = afPitch;
         EulerAngles.y = afRoll;

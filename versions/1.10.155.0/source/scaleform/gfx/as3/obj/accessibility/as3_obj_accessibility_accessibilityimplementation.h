@@ -9,6 +9,9 @@ namespace Scaleform { namespace GFx { namespace AS3 { namespace InstanceTraits {
 namespace Scaleform { namespace GFx { namespace AS3 { namespace InstanceTraits { namespace fl_accessibility { class AccessibilityImplementation; }}}}}
 namespace Scaleform { namespace GFx { namespace AS3 { namespace Instances { namespace fl_accessibility { class AccessibilityImplementation; }}}}}
 
+namespace Scaleform { namespace GFx { namespace AS3 { namespace ClassTraits { namespace fl_accessibility { class AccessibilityImplementation; }}}}}
+#undef errno  // a member of the class has this name
+
 namespace Scaleform {
 
 namespace GFx {

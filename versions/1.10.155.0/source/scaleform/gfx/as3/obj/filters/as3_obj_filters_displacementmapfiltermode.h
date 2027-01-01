@@ -12,6 +12,7 @@ namespace Scaleform { namespace GFx { namespace AS3 { namespace Instances { name
 // windows.h
 #undef IGNORE
 
+namespace Scaleform { namespace GFx { namespace AS3 { namespace ClassTraits { namespace fl_filters { class DisplacementMapFilterMode; }}}}}
 namespace Scaleform {
 
 namespace GFx {
@@ -51,6 +52,7 @@ class DisplacementMapFilterMode : public Scaleform::GFx::AS3::Class {
 public:
     typedef Scaleform::GFx::AS3::Classes::fl_filters::DisplacementMapFilterMode SelfType;
     typedef Scaleform::GFx::AS3::Classes::fl_filters::DisplacementMapFilterMode ClassType;
+    friend class Scaleform::GFx::AS3::ClassTraits::fl_filters::DisplacementMapFilterMode;
 private:
     static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo() { return Scaleform::GFx::AS3::fl_filters::DisplacementMapFilterModeTI; }
     DisplacementMapFilterMode(Scaleform::GFx::AS3::ClassTraits::Traits &);

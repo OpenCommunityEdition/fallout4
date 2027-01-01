@@ -638,6 +638,14 @@ private:
     const BGSStoryEvent *pStartEventData;
     NiPointer<QueuedPromoteQuestTask> spPromoteTask;
     BSTArray<BSPointerHandle<TESObjectREFR> > PromotedRefsArray;
+#ifdef BETAVERSION
+public:
+    void PrintScenesInfo();
+    bool CheckAliasDependencies() const;
+    static unsigned int ReserveLocation(BGSLocation *apLoc, bool abReserve);
+    void SetForAliasLogging(bool abLog);
+    bool GetIsAliasLogging() const;
+#endif
 };
 
 struct QUEST_DATA_PERSIST {

@@ -494,6 +494,13 @@ private:
 #endif
     unsigned short sInGameFormFlags;
     unsigned char cFormType;
+#ifdef BETAVERSION
+public:
+    static const TESForm *QWarningScopeForm();
+    static void SetWarningScopeForm(const TESForm *apForm);
+    static bool FixFormEditorID(const char *apEditorID, bool abAllowExtended);
+    static bool FixFormEditorID(char *apEditorID, bool abAllowExtended);
+#endif
 };
 
 template <class T>
@@ -516,6 +523,9 @@ union SharedVal {
 };
 
 unsigned int GetFormValue(BSTArray<BSTTuple<TESForm *, SharedVal> > *apPairs, const TESForm *apForm);
+void SetFormValue(BSTArray<BSTTuple<TESForm *, SharedVal> > *&arpPairs, const TESForm *apForm, unsigned int auiValue);
+void Clear(BSTArray<BSTTuple<TESForm *, SharedVal> > *&arpPairs);
+const BSTTuple<TESForm *, SharedVal> *GetPairAtIndex(BSTArray<BSTTuple<TESForm *, SharedVal> > *apPairs, unsigned int auiIndex);
 
 // Calls arFunc(form, value) for the pairs until it returns Stop.
 template <class Functor>

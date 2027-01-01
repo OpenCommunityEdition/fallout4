@@ -92,13 +92,13 @@ public:
     }
 
     Iterator Begin() { return MapType::BeginImpl(); }
-    Iterator begin() { return MapType::BeginImpl(); }
+    Iterator begin() { return Begin(); }
     ConstIterator Begin() const { return MapType::BeginImpl(); }
-    ConstIterator begin() const { return MapType::BeginImpl(); }
+    ConstIterator begin() const { return Begin(); }
     Iterator End() { return MapType::EndImpl(); }
-    Iterator end() { return MapType::EndImpl(); }
+    Iterator end() { return End(); }
     ConstIterator End() const { return MapType::EndImpl(); }
-    ConstIterator end() const { return MapType::EndImpl(); }
+    ConstIterator end() const { return End(); }
     Iterator Find(const KT &aKey) { return MapType::FindImpl(aKey); }
     ConstIterator Find(const KT &aKey) const { return MapType::FindImpl(aKey); }
 
