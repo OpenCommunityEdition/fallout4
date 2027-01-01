@@ -1,6 +1,7 @@
 #pragma once
 #include "bscore/bsspinlock.h"
 #include "bscore/bstarray.h"
+#include "gamebryo/corelibs/nimain/ninode.h"
 #include "gamebryo/corelibs/nimain/nipoint2.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 

@@ -1,6 +1,8 @@
 #pragma once
 #include "bscore/bstevent.h"
 #include "bsmain/bspointerhandle.h"
+#include "bspathfinding/bspathingrequest.h"
+#include "bspathfinding/bspathingsolution.h"
 #include "bssystem/bstsmartpointer.h"
 #include "shared/ai/bgsdeferredpathhelper.h"
 #include "shared/ai/bgsprocedure.h"

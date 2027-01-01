@@ -35,13 +35,23 @@ public:
     void UpdateAge();
     void SetTarget(NiAVObject *apTarget);
     NiAVObject *QTarget() const;
-    void SetPermanent(bool abValue);
-    bool QPermanent();
+    void SetPermanent(bool abValue) {
+        if (abValue)
+            uiFlags |= 0x1;
+        else
+            uiFlags &= ~0x1;
+    }
+    bool QPermanent() { return (uiFlags & 0x1) ? true : false; }
     bool QStopped() { return (uiFlags >> 4) & 1; }
     unsigned int QFlags() const { return uiFlags; }
     bool QFlagSet(ImageSpaceModifierInstance::FLAGS aeFlag) const { return (uiFlags & aeFlag) != 0; }
     void SetFlags(unsigned int auiFlags) { uiFlags = auiFlags; }
-    void SetFlag(ImageSpaceModifierInstance::FLAGS aeFlag, bool abSet);
+    void SetFlag(ImageSpaceModifierInstance::FLAGS aeFlag, bool abSet) {
+        if (abSet)
+            uiFlags |= aeFlag;
+        else
+            uiFlags &= ~aeFlag;
+    }
     static void Stop(ImageSpaceModifierInstance *apInstance);
 protected:
     float fStrength;

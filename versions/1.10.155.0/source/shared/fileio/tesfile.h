@@ -14,6 +14,9 @@
 #include "gamebryo/corelibs/nisystem/nifile.h"
 #include "shared/formcomponents/tesformdef.h"
 
+#undef BS_FILE
+#define BS_FILE "g:\\_f4\\code\\gamesln\\shared\\fileio\\TESFile.h"
+
 class BSFixedString;
 class BSTArrayHeapAllocator;
 class TESBitArrayFile;

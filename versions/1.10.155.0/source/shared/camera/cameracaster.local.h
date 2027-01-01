@@ -2,6 +2,7 @@
 #include "bshavok/bhkcollisionfilter.h"
 #include "bshavok/bhkcollisionquery.h"
 #include "bsmain/bsspring.h"
+#include "havok/physics/physics/collide/shape/hknpshape.h"
 
 class NiPoint2;
 class NiPoint3;

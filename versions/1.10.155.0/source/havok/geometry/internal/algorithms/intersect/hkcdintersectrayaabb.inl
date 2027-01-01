@@ -9,7 +9,7 @@
 // The box is relative to the origin of the ray.
 inline unsigned int hkcdRayDirectionAabbIntersect(const hkVector4f &rayInvDirection, const hkAabb &aabb, hkSimdFloat32 *__restrict fractionInOut) {
     hkVector4f dNearTemp;
-    dNearTemp.setMul(rayInvDirection, aabb.m_min);
+    dNearTemp.setMul(aabb.m_min, rayInvDirection);
     hkVector4f dFarTemp;
     dFarTemp.setMul(rayInvDirection, aabb.m_max);
     hkVector4f dNear;

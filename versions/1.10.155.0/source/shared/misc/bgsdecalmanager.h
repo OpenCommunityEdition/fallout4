@@ -3,10 +3,12 @@
 #include "bscore/bstsingleton.h"
 #include "bsmain/bspointerhandle.h"
 #include "bssystem/bstmessagequeue.h"
+#include "gamebryo/corelibs/nimain/bstrishape.h"
 #include "gamebryo/corelibs/nimain/nicolor.h"
 #include "gamebryo/corelibs/nimain/nimatrix3.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
+#include "shared/tempeffects/bstempeffect.h"
 
 class BGSDecalEmitter;
 class BGSDecalGroup;

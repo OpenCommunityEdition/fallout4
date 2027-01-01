@@ -1,4 +1,5 @@
 #pragma once
+#include <float.h>
 #include "game/ai/aitimer.h"
 #include "game/ai/combat/combatbehavior.h"
 #include "game/ai/combat/combatbehaviorcontext.h"
@@ -63,7 +64,7 @@ protected:
 
 class CombatBehaviorFlee : public CombatBehaviorFleeBase {
 public:
-    CombatBehaviorFlee(float afAvoidNodeCost);
+    CombatBehaviorFlee(float afAvoidNodeCost = FLT_MAX) : fAvoidNodeCost(afAvoidNodeCost) {}
     void Enter();
     void SaveGame(BGSSaveFormBuffer * apSaveGameBuffer) const;
     void LoadGame(BGSLoadFormBuffer * apLoadGameBuffer);
@@ -79,7 +80,10 @@ public:
 
 class CombatBehaviorHide : public CombatBehaviorContextAction<CombatBehaviorContextFlee> {
 public:
-    CombatBehaviorHide(float afHideTime);
+    CombatBehaviorHide(float afHideTime = 10000.0f) {
+        HideTimer.Reset(afHideTime);
+        CheckHideTimer.Reset(1.0f);
+    }
     void Enter();
     void Update();
     void Exit();

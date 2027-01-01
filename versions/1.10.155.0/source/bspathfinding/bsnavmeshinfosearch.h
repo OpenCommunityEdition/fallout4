@@ -1,10 +1,10 @@
 #pragma once
 #include "bspathfinding/astarsearch.h"
 #include "bspathfinding/bspathfind.h"
+#include "bspathfinding/bspathingdoor.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 
 class BSNavmeshInfo;
-class BSPathingDoor;
 class BSPathingLockData;
 struct BSScrapNavmeshInfoPath;
 template <class T, class U> class AStarNode;

@@ -443,7 +443,8 @@ private:
         unsigned int uiToMove = auiEnd - auiStart;
         BSASSERT(886, uiToMove < EntryPerNode, "Invalid shift right");
         if (uiToMove) {
-            BSmemmove(apNode->Entries + auiStart + 1, sizeof(EntryType) * uiToMove, apNode->Entries + auiStart, sizeof(EntryType) * uiToMove);
+            BSmemmove(apNode->Entries + auiStart + 1, sizeof(EntryType) * uiToMove, apNode->Entries + auiStart,
+                      sizeof(EntryType) * uiToMove);
             BSmemmove(apNode->pNodes + 2 + auiStart, sizeof(Node *) * uiToMove, apNode->pNodes + 1 + auiStart, sizeof(Node *) * uiToMove);
         }
     }
@@ -476,7 +477,8 @@ private:
         }
     }
 
-    static void MoveToNode(Node *apDestNode, unsigned int auiDestIndex, Node *apSourceNode, unsigned int auiSourceIndex, unsigned int auiCount) {
+    static void MoveToNode(Node *apDestNode, unsigned int auiDestIndex, Node *apSourceNode, unsigned int auiSourceIndex,
+                           unsigned int auiCount) {
         BSASSERT(953, auiDestIndex + auiCount <= EntryPerNode, "Invalid destination offset or count.");
         BSASSERT(954, auiSourceIndex + auiCount <= EntryPerNode, "Invalid source offset or count.");
         if (auiCount) {

@@ -53,7 +53,7 @@ public:
     void SetDecalParallaxPasses(unsigned char);
     unsigned int GetDecalColor() const { return Data.iColor; }
     void SetDecalColor(unsigned int);
-    bool QUseGbufferNormal() const;
+    bool QUseGbufferNormal() const { return (Data.cFlags & 0x20) ? false : true; }
     void SetUseGbufferNormal(bool);
 protected:
     static DecalData DefaultDecalData;

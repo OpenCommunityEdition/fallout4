@@ -1,5 +1,7 @@
+#pragma once
 // The global operators new and delete, which take their memory from the MemoryManager, and the game's own memcpy, memset and strcpy.
 // Included at the end of newoverloads.h.
+#include "bscore/newoverloads.h"
 
 inline void *ourMemcpy(void *apDest, const void *apSource, size_t auiSize) {
     memcpy(apDest, apSource, auiSize);

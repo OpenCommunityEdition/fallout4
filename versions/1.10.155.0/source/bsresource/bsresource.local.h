@@ -20,18 +20,18 @@ namespace BSResource { namespace Hash { template <class T> struct HPol; }}
 
 namespace BSResource {
 
-namespace `anonymous-namespace' {
+namespace {
 
 template <class T>
 struct TCreateStreamFunctor {
 private:
-    TCreateStreamFunctor(const BSResource::`anonymous-namespace'::TCreateStreamFunctor<T> &);
+    TCreateStreamFunctor(const TCreateStreamFunctor<T> &);
 public:
     TCreateStreamFunctor(T &, BSResource::Location *&, bool, BSResource::LocationTraverser *);
     ~TCreateStreamFunctor();
     BSResource::ErrorCode operator()(BSResource::Location *, const char *);
 private:
-    BSResource::`anonymous-namespace'::TCreateStreamFunctor<T> & operator=(const BSResource::`anonymous-namespace'::TCreateStreamFunctor<T> &);
+    TCreateStreamFunctor<T> & operator=(const TCreateStreamFunctor<T> &);
     T & rspResult;
     BSResource::Location *& rpLocation;
     BSResource::LocationTraverser * pTraverser;
@@ -40,24 +40,24 @@ private:
 
 struct DeleteFunctor {
 private:
-    DeleteFunctor(const BSResource::`anonymous-namespace'::DeleteFunctor &);
+    DeleteFunctor(const DeleteFunctor &);
 public:
     DeleteFunctor();
     ~DeleteFunctor();
     BSResource::ErrorCode operator()(BSResource::Location *, const char *);
 private:
-    BSResource::`anonymous-namespace'::DeleteFunctor & operator=(const BSResource::`anonymous-namespace'::DeleteFunctor &);
+    DeleteFunctor & operator=(const DeleteFunctor &);
 };
 
 struct GetInfoFunctor {
 private:
-    GetInfoFunctor(const BSResource::`anonymous-namespace'::GetInfoFunctor &);
+    GetInfoFunctor(const GetInfoFunctor &);
 public:
     GetInfoFunctor(BSResource::Info &, BSResource::LocationTraverser *);
     ~GetInfoFunctor();
     BSResource::ErrorCode operator()(BSResource::Location *, const char *);
 private:
-    BSResource::`anonymous-namespace'::GetInfoFunctor & operator=(const BSResource::`anonymous-namespace'::GetInfoFunctor &);
+    GetInfoFunctor & operator=(const GetInfoFunctor &);
     BSResource::Info & rResult;  // 0x0
     BSResource::LocationTraverser * pTraverser;  // 0x8
 };
@@ -65,36 +65,36 @@ private:
 struct GetInfoLocationFunctor {
 private:
     GetInfoLocationFunctor();
-    GetInfoLocationFunctor(const BSResource::`anonymous-namespace'::GetInfoLocationFunctor &);
+    GetInfoLocationFunctor(const GetInfoLocationFunctor &);
 public:
     GetInfoLocationFunctor(BSResource::Info &, BSResource::Location *&);
     ~GetInfoLocationFunctor();
     BSResource::ErrorCode operator()(BSResource::Location *, const char *);
 private:
-    BSResource::`anonymous-namespace'::GetInfoLocationFunctor & operator=(const BSResource::`anonymous-namespace'::GetInfoLocationFunctor &);
+    GetInfoLocationFunctor & operator=(const GetInfoLocationFunctor &);
     BSResource::Info & rResult;  // 0x0
     BSResource::Location *& rpLocation;  // 0x8
 };
 
 class RegisterFoundStreamTraverser : public BSResource::LocationTraverser {
-    RegisterFoundStreamTraverser(const BSResource::`anonymous-namespace'::RegisterFoundStreamTraverser &);
+    RegisterFoundStreamTraverser(const RegisterFoundStreamTraverser &);
 public:
     RegisterFoundStreamTraverser(const BSResource::ID &);
 private:
-    BSResource::`anonymous-namespace'::RegisterFoundStreamTraverser & operator=(const BSResource::`anonymous-namespace'::RegisterFoundStreamTraverser &);
+    RegisterFoundStreamTraverser & operator=(const RegisterFoundStreamTraverser &);
     virtual void ProcessName(const char *, BSResource::Location &);
     const BSResource::ID & rID;  // 0x8
 };
 
 struct TraversePrefixFunctor {
 private:
-    TraversePrefixFunctor(const BSResource::`anonymous-namespace'::TraversePrefixFunctor &);
+    TraversePrefixFunctor(const TraversePrefixFunctor &);
 public:
     TraversePrefixFunctor(BSResource::LocationTraverser &);
     ~TraversePrefixFunctor();
     BSResource::ErrorCode operator()(BSResource::Location *, const char *);
 private:
-    BSResource::`anonymous-namespace'::TraversePrefixFunctor & operator=(const BSResource::`anonymous-namespace'::TraversePrefixFunctor &);
+    TraversePrefixFunctor & operator=(const TraversePrefixFunctor &);
     BSResource::LocationTraverser & rTraverser;  // 0x0
 };
 
@@ -102,16 +102,16 @@ class GlobalLocations : public BSResource::Location, public BSTSingletonSDM<Glob
 public:
     struct Entry {
     private:
-        Entry(const BSResource::`anonymous-namespace'::GlobalLocations::Entry &);
+        Entry(const GlobalLocations::Entry &);
     public:
         Entry();
-        BSResource::`anonymous-namespace'::GlobalLocations::Entry * pNext;  // 0x0
+        GlobalLocations::Entry * pNext;  // 0x0
         BSResource::Location * pLocation;  // 0x8
         unsigned int uiPriority;  // 0x10
     };
 private:
-    void ClearList(BSResource::`anonymous-namespace'::GlobalLocations::Entry *&);
-    GlobalLocations(const BSResource::`anonymous-namespace'::GlobalLocations &);
+    void ClearList(GlobalLocations::Entry *&);
+    GlobalLocations(const GlobalLocations &);
 public:
     GlobalLocations();
     virtual ~GlobalLocations();
@@ -130,22 +130,22 @@ public:
     void Register(BSResource::Location *, unsigned int);
     void Unregister(BSResource::Location *);
 private:
-    BSResource::`anonymous-namespace'::GlobalLocations & operator=(const BSResource::`anonymous-namespace'::GlobalLocations &);
+    GlobalLocations & operator=(const GlobalLocations &);
     BSSpinLock Lock;  // 0x14
-    BSResource::`anonymous-namespace'::GlobalLocations::Entry * pHead;  // 0x20
-    BSResource::`anonymous-namespace'::GlobalLocations::Entry * pPendingMount;  // 0x28
-    BSResource::`anonymous-namespace'::GlobalLocations::Entry * pFree;  // 0x30
+    GlobalLocations::Entry * pHead;  // 0x20
+    GlobalLocations::Entry * pPendingMount;  // 0x28
+    GlobalLocations::Entry * pFree;  // 0x30
 };
 
 struct LocationTree : public BSResource::Location {
 private:
     LocationTree();
-    LocationTree(const BSResource::`anonymous-namespace'::LocationTree &);
+    LocationTree(const LocationTree &);
 public:
     LocationTree(BSResource::Location *, BSResource::Location *);
     virtual ~LocationTree();
 private:
-    BSResource::`anonymous-namespace'::LocationTree & operator=(const BSResource::`anonymous-namespace'::LocationTree &);
+    LocationTree & operator=(const LocationTree &);
     virtual BSResource::ErrorCode DoCreateStream(const char *, BSTSmartPointer<BSResource::Stream, BSTSmartPointerIntrusiveRefCount> &, BSResource::Location *&, bool, BSResource::LocationTraverser *);
     virtual BSResource::ErrorCode DoCreateAsyncStream(const char *, BSTSmartPointer<BSResource::AsyncStream, BSTSmartPointerIntrusiveRefCount> &, BSResource::Location *&, bool, BSResource::LocationTraverser *);
     virtual BSResource::ErrorCode DoDelete(const char *);
@@ -183,12 +183,12 @@ public:
     private:
         NullStream();
     protected:
-        NullStream(const BSResource::`anonymous-namespace'::DevNull::NullStream &);
+        NullStream(const DevNull::NullStream &);
     public:
         NullStream(bool);
         virtual ~NullStream();
     private:
-        const BSResource::`anonymous-namespace'::DevNull::NullStream & operator=(const BSResource::`anonymous-namespace'::DevNull::NullStream &);
+        const DevNull::NullStream & operator=(const DevNull::NullStream &);
         virtual void DoClone(BSTSmartPointer<BSResource::Stream, BSTSmartPointerIntrusiveRefCount> &) const;
         virtual BSResource::ErrorCode DoOpen();
         virtual BSResource::ErrorCode DoRead(void *, unsigned __int64, unsigned __int64 &) const;
@@ -197,7 +197,7 @@ public:
         virtual void DoClose();
     };
 private:
-    DevNull(const BSResource::`anonymous-namespace'::DevNull &);
+    DevNull(const DevNull &);
 public:
     DevNull();
     virtual ~DevNull();
@@ -206,13 +206,13 @@ private:
     virtual void DoUnmount();
     virtual BSResource::ErrorCode DoCreateStream(const char *, BSTSmartPointer<BSResource::Stream, BSTSmartPointerIntrusiveRefCount> &, BSResource::Location *&, bool, BSResource::LocationTraverser *);
     virtual BSResource::ErrorCode DoTraversePrefix(const char *, BSResource::LocationTraverser &);
-    const BSResource::`anonymous-namespace'::DevNull & operator=(const BSResource::`anonymous-namespace'::DevNull &);
+    const DevNull & operator=(const DevNull &);
     BSTSmartPointer<BSResource::Stream, BSTSmartPointerIntrusiveRefCount> spNullReader;  // 0x18
     BSTSmartPointer<BSResource::Stream, BSTSmartPointerIntrusiveRefCount> spNullWriter;  // 0x20
 };
 
 class ExtensionToDB : public BSTSingletonSDM<ExtensionToDB, BSTSingletonSDMOpStaticBuffer> {
-    ExtensionToDB(const BSResource::`anonymous-namespace'::ExtensionToDB &);
+    ExtensionToDB(const ExtensionToDB &);
 public:
     ExtensionToDB();
     ~ExtensionToDB();
@@ -220,7 +220,7 @@ public:
     bool GetDB(unsigned int, BSResource::IEntryDB *&);
     bool Unregister(unsigned int, BSResource::IEntryDB *&);
 private:
-    BSResource::`anonymous-namespace'::ExtensionToDB & operator=(const BSResource::`anonymous-namespace'::ExtensionToDB &);
+    ExtensionToDB & operator=(const ExtensionToDB &);
     BSReadWriteLock Lock;  // 0x4
     BSTStaticHashMap<unsigned int, BSResource::IEntryDB *, 128, BSResource::Hash::HPol> Map;  // 0x10
 };
@@ -232,6 +232,6 @@ public:
     BSTEventSource<BSResource::NameFoundEvent> NameFoundEventSource;  // 0x10
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace
 
 }  // namespace BSResource

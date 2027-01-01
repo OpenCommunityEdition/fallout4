@@ -1,4 +1,5 @@
 #pragma once
+#include "bssystem/bsfixedstring.h"
 #include "bscore/bsthashmap.h"
 
 class BGSActionData;

@@ -11,7 +11,7 @@ namespace BSTextureDB { struct DBTraits; }
 
 namespace BSTextureDB {
 
-namespace `anonymous-namespace' {
+namespace {
 
 class NiTextureDBForwarded : public ITextureDB {
 public:
@@ -25,6 +25,6 @@ public:
     BSContainer::ForEachResult operator()(const BSResource::ID &, const BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>, BSResource::EntryDBTraits<BSTextureDB::DBTraits, BSResource::EntryDB<BSTextureDB::DBTraits> >::CArgs>, BSResource::EntryDB<BSTextureDB::DBTraits> > &) const;
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace
 
 }  // namespace BSTextureDB

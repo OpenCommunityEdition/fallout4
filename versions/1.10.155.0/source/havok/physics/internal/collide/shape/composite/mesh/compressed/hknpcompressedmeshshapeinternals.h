@@ -162,7 +162,7 @@ struct hknpCompressedMeshShapeInternals : public hknpCompressedMeshShape {
         void initialize(hknpCollisionQueryContext *queryContext, const hknpRayCastQuery &query, const hknpCompressedMeshShape &targetShape, const hknpCompressedMeshShapeTree *mesh, const hknpShapeQueryInfo &targetShapeInfo, const hknpQueryFilterData &targetShapeFilterData, hknpCollisionQueryCollector *collector);
         unsigned int enterSubTree(const hknpCompressedMeshShapeTree &from, const hkcdStaticMeshTreeBase::Section *&to, const hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage5>::NodeContext &ctx, hkcdRay &ray);
         void leaveSubTree(const hkcdStaticMeshTreeBase::Section &from, const hknpCompressedMeshShapeTree &to, const hkcdRay &ray) const {}
-        hkSimdFloat32 getFraction() const;
+        hkSimdFloat32 getFraction() const { return m_collector->getEarlyOutThreshold(); }
         hknpCollisionQueryContext *m_queryContext;
         const hknpRayCastQuery *m_query;
         const hknpCompressedMeshShape *m_targetShape;
@@ -183,7 +183,7 @@ struct hknpCompressedMeshShapeInternals : public hknpCompressedMeshShape {
         void initialize(hknpCollisionQueryContext *queryContext, const hknpShapeCastQuery &query, const hknpShapeQueryInfo &queryShapeInfo, const hknpCompositeShape &targetShape, const hknpCompressedMeshShapeTree *mesh, const hknpQueryFilterData &targetShapeFilterData, const hknpShapeQueryInfo &targetShapeInfo, const hkTransformf &queryToMesh, bool queryAndTargetSwapped, hknpCollisionQueryCollector *collector, hknpCollisionQueryCollector *startCollector);
         unsigned int enterSubTree(const hknpCompressedMeshShapeTree &from, const hkcdStaticMeshTreeBase::Section *&to, const hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage5>::NodeContext &ctx);
         void leaveSubTree(const hkcdStaticMeshTreeBase::Section &from, const hknpCompressedMeshShapeTree &to) const {}
-        hkSimdFloat32 getFraction() const;
+        hkSimdFloat32 getFraction() const { return m_collector->getEarlyOutThreshold(); }
         void processLeaf(const hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage4>::NodeContext &leaf);
         void processLeaf(int leaf);
         hkTransformf m_queryToMesh;
@@ -206,7 +206,7 @@ struct hknpCompressedMeshShapeInternals : public hknpCompressedMeshShape {
     struct ShapeCastQueryScaled : public ShapeCastQueryBase {
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(ShapeCastQueryScaled);
         template <class NODE>
-        int select(const NODE *) const;
+        int select(const NODE *) const { return m_selectResult; }
         template <class TREE, class NODE>
         unsigned int processNode(const NODE &) const;
         template <class TREE, class NODE>
@@ -256,6 +256,8 @@ struct hknpCompressedMeshShapeInternals : public hknpCompressedMeshShape {
     };
     struct GetClosestPointsToConvexQueryBase : public BaseUnaryQuery {
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(GetClosestPointsToConvexQueryBase);
+        template <class NODE>
+        unsigned int processLeaf(const NODE &leaf) { return processLeaf(leaf->getData()); }
         unsigned int processLeaf(int primitiveIndex);
         hknpCollisionQueryContext *m_queryContext;
         const hknpClosestPointsQuery *m_query;
@@ -289,9 +291,9 @@ struct hknpCompressedMeshShapeInternals : public hknpCompressedMeshShape {
     struct GetClosestPointsToHeightFieldQueryBase : public BaseUnaryQuery {
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(GetClosestPointsToHeightFieldQueryBase);
         template <class NODE>
-        unsigned int processLeaf(const NODE &);
+        unsigned int processLeaf(const NODE &leaf);
         template <class NODE>
-        int select(const NODE *) const;
+        int select(const NODE *) const { return m_selectResult; }
         hknpCollisionQueryContext *m_queryContext;
         const hknpClosestPointsQuery *m_query;
         const hknpHeightFieldShape *m_queryShape;

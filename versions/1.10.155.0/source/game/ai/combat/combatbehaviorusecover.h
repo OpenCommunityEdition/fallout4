@@ -1,4 +1,5 @@
 #pragma once
+#include <float.h>
 #include "game/ai/aitimer.h"
 #include "game/ai/combat/combatbehaviorcontext.h"
 #include "game/ai/combat/combatbehaviorflowcontrol.h"
@@ -79,7 +80,7 @@ class CombatBehaviorFindCover : public CombatBehaviorContextAction<CombatBehavio
 protected:
     CombatBehaviorFindCover(CombatBehaviorFindCover & afSearchRadius);
 public:
-    CombatBehaviorFindCover(float afSearchRadius);
+    CombatBehaviorFindCover(float afSearchRadius = -1.0f) : fSearchRadius(afSearchRadius) {}
     void Enter();
     void Update();
     void Exit();
@@ -177,7 +178,7 @@ class CombatBehaviorWaitBehindCover : public CombatBehaviorContextAction<CombatB
 protected:
     CombatBehaviorWaitBehindCover(CombatBehaviorWaitBehindCover & afTime);
 public:
-    CombatBehaviorWaitBehindCover(float afTime);
+    CombatBehaviorWaitBehindCover(float afTime = -FLT_MAX) : WaitTimer(afTime) {}
     void Enter();
     void Update();
     void ProcessEvent(CombatSuppressiveFireRequest & arRequest);

@@ -52,9 +52,11 @@ public:
     unsigned int isOk(const float) const;
     void setClosest(const hkQuaternionf &q, const hkQuaternionf &qReference);
     void setFlippedRotation(const hkVector4f &);
+    template <hkMathAccuracyMode A, hkMathNegSqrtMode S> void normalize();
     void normalize();
     void setAndNormalize(const hkRotationf &);
     hkVector4f m_vec;
 };
 
+#include "havok/common/base/math/matrix/hkmatrix3f.h"
 #include "havok/common/base/math/quaternion/hkquaternionf.inl"

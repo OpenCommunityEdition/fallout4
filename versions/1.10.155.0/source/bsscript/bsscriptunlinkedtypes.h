@@ -141,10 +141,9 @@ public:
     static void *operator new(unsigned __int64 auiBytes) {
         ScrapHeap *pHeap = MemoryManager::Instance().GetThreadScrapHeap();
         ScrapHeap **ppMem = static_cast<ScrapHeap **>(pHeap->Allocate(auiBytes + sizeof(ScrapHeap *), sizeof(ScrapHeap *)));
-        if (!ppMem)
-            return 0;
-        *ppMem = pHeap;
-        return ppMem + 1;
+        if (ppMem)
+            *ppMem++ = pHeap;
+        return ppMem;
     }
 
     static void operator delete(void *, void *);
@@ -159,7 +158,7 @@ public:
 private:
     Function(const Function &);
 public:
-    Function() : bNative(false), bStatic(false), eFunctionType(IFunction::FT_NORMAL), uiUserFlags(0), FunctionCode(0) {}
+    Function() : sDocString(BSFixedString::QEmptyString()), bNative(false), bStatic(false), eFunctionType(IFunction::FT_NORMAL), FunctionCode(0) {}
 
     void Swap(Function &arOther) {
         BSSwap(sReturnType, arOther.sReturnType);
@@ -252,10 +251,9 @@ struct Property {
     static void *operator new(unsigned __int64 auiBytes) {
         ScrapHeap *pHeap = MemoryManager::Instance().GetThreadScrapHeap();
         ScrapHeap **ppMem = static_cast<ScrapHeap **>(pHeap->Allocate(auiBytes + sizeof(ScrapHeap *), sizeof(ScrapHeap *)));
-        if (!ppMem)
-            return 0;
-        *ppMem = pHeap;
-        return ppMem + 1;
+        if (ppMem)
+            *ppMem++ = pHeap;
+        return ppMem;
     }
 
     static void operator delete(void *, void *);

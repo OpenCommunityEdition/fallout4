@@ -1,5 +1,6 @@
 #pragma once
 #include <memory>
+#include "bscore/bsautolock.h"
 #include "bscore/bsspinlock.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstevent.h"
@@ -153,7 +154,7 @@ public:
     };
     struct LoadedArrayEntry {
         LoadedArrayEntry(unsigned int apNewArray) : uiArraySize(apNewArray) {}
-        LoadedArrayEntry(const BSTSmartPointer<Array> &apNewArray) : pArray(apNewArray), uiArraySize(pArray != 0 ? pArray->QElementCount() : 0) {}
+        LoadedArrayEntry(const BSTSmartPointer<Array> &apNewArray) : pArray(apNewArray), uiArraySize(apNewArray != 0 ? apNewArray->QElementCount() : 0) {}
         LoadedArrayEntry() : uiArraySize(0) {}
         BSTSmartPointer<Array> pArray;
         unsigned int uiArraySize;
@@ -318,7 +319,10 @@ public:
     bool StartScriptExecution(Stack *apStack);
     FunctionCallStatus AttemptFunctionCall(Stack *apStack, const BSTSmartPointer<IFuncCallQuery> &apQuery, bool abInScriptTasklet);
     bool AttemptFunctionReturn(Stack *apStack, bool abPopFrame, bool abInScriptTasklet);
-    void PushTask(CodeTasklet *apTask);
+    void PushTask(CodeTasklet *apTask) {
+        BSAutoLock<BSSpinLock> kLock(kFuncQueueLock);
+        VMTaskA.Add(apTask);
+    }
     virtual void TasksToJobs(BSJobs::JobList &arJobList);
 private:
     VirtualMachine &operator=(const VirtualMachine &);
@@ -348,7 +352,10 @@ private:
                      const BSTSmartPointer<Object> &akObjToUnbind, BSTSmartPointer<Stack> &arNewStack);
     void EmptyStack(Stack *apStack);
     void CleanUpStack(Stack *apStack);
-    bool StackExists(unsigned int auiStackID);
+    bool StackExists(unsigned int auiStackID) {
+        BSTSmartPointer<Stack> kTemp;
+        return GetStackByID(auiStackID, kTemp);
+    }
     void CleanUpScriptList(BSTSmallSharedArray<AttachedScript> &akList);
     void CallOnInit(const BSTSmartPointer<Object> &apSelf);
     bool CreateDetachedObject(const BSFixedString &asObjectTypeName, BSTSmartPointer<Object> &arNewObj);

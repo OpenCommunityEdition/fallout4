@@ -43,10 +43,12 @@ class hkVector4f {
 public:
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkVector4f);
     HK_DECLARE_POD_TYPE();
+#ifndef HK_DISABLE_MATH_CONSTRUCTORS
     hkVector4f() {}
     hkVector4f(float a, float b, float c, float d);
     hkVector4f(const __m128 &q);
     hkVector4f(const hkVector4f &v);
+#endif
     void operator=(const __m128 &r);
     void operator=(const hkVector4f &r);
     void set(float a, float b, float c, float d);
@@ -109,7 +111,8 @@ public:
     void setClamped(const hkVector4f &, const hkSimdFloat32 &);
     void setClamped(const hkVector4f &a, const hkVector4f &minVal, const hkVector4f &maxVal);
     void setClampedZeroOne(const hkVector4f &a);
-    void setClampedToMaxLength(const hkVector4f &vSrc, const hkSimdFloat32 &constMaxLen);
+    template <int N, hkMathAccuracyMode A> void setClampedToMaxLength(const hkVector4f &vSrc, const hkSimdFloat32 &maxLen);
+    void setClampedToMaxLength(const hkVector4f &vSrc, const hkSimdFloat32 &maxLen);
     void setRotatedDir(const hkQuaternionf &, const hkVector4f &);
     void setRotatedDir(const hkMatrix3f &, const hkVector4f &);
     void setRotatedInverseDir(const hkQuaternionf &, const hkVector4f &);
@@ -270,6 +273,10 @@ public:
     hkSimdFloat32 horizontalAdd4() const;
     int getMaxElementIndex4() const;
     int getMajorAxis3() const;
+    template <int N> int getIndexOfMaxAbsComponent() const;
+    template <int N> int getIndexOfMinAbsComponent() const;
+    template <int N> int getIndexOfMaxComponent() const;
+    template <int N> int getIndexOfMinComponent() const;
     void storeUncached(void *) const;
     void _setMul4(const hkMatrix3f &, const hkVector4f &);
     void sub3clobberW(const hkVector4f &a);
@@ -327,7 +334,7 @@ public:
     template <int N, hkMathAccuracyMode A, hkMathNegSqrtMode S> const hkSimdFloat32 normalizeWithLength();
     template <int N> const hkSimdFloat32 normalizeWithLength();
     template <hkMathAccuracyMode A, hkMathNegSqrtMode S> const hkSimdFloat32 distanceTo(const hkVector4f &p) const;
-    template <int N> unsigned int isNormalized(float epsilon) const;
+    template <int N> bool isNormalized(float epsilon) const;
     template <int N, hkMathAccuracyMode A, hkMathNegSqrtMode S> unsigned int normalizeIfNotZero();
     template <int N> unsigned int normalizeIfNotZero();
     __m128 m_quad;

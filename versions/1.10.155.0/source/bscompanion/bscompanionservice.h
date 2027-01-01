@@ -1,4 +1,5 @@
 #pragma once
+#include <string>
 #include "bscompanion/bscompanionthread.h"
 #include "bscore/bssemaphore.h"
 #include "bscore/bsspinlock.h"
@@ -11,38 +12,47 @@ template <class T> class BSTEventSource;
 template <class T> struct BSTSingletonSDMOpStaticBuffer;
 namespace OnCompanionDisconnected { struct Event; }
 
+// The server of the companion app. It has a thread to listen, one to receive and one to send.
 template <class T>
-class BSCompanionService : public BSTSingletonSDM<T, BSTSingletonSDMOpStaticBuffer>, public BSTEventSink<OnCompanionDisconnected::Event> {
-    // TODO OnConnected: DEPENDENT OnConnected()
-    // TODO OnDisconnected: DEPENDENT OnDisconnected()
-    // TODO OnClientStarted: DEPENDENT OnClientStarted()
-    // TODO InitSDM: DEPENDENT InitSDM()
-    // TODO KillSDM: DEPENDENT KillSDM()
-    // TODO BSCompanionService: DEPENDENT BSCompanionService()
-    // TODO ~BSCompanionService: DEPENDENT ~BSCompanionService()
-    // TODO Initialize: DEPENDENT Initialize()
-    // TODO Shutdown: DEPENDENT Shutdown()
-    // TODO CloseConnections: DEPENDENT CloseConnections()
-    // TODO Accept: DEPENDENT Accept()
-    // TODO IsConnected: DEPENDENT IsConnected()
+class BSCompanionService : public BSTSingletonSDM<T, ::BSTSingletonSDMOpStaticBuffer>, public BSTEventSink<OnCompanionDisconnected::Event> {
+public:
+    static void InitSDM();
+    static void KillSDM();
+
 protected:
-    virtual BSEventNotifyControl ProcessEvent(const OnCompanionDisconnected::Event & arEvent, BSTEventSource<OnCompanionDisconnected::Event> * apSrc);
-    // TODO ServiceThreadFunc: DEPENDENT ServiceThreadFunc(DEPENDENT *)
-    // TODO ReceiveThreadFunc: DEPENDENT ReceiveThreadFunc(DEPENDENT *)
-    // TODO SendThreadFunc: DEPENDENT SendThreadFunc(DEPENDENT *)
-    // TODO ProcessConnection: DEPENDENT ProcessConnection(BSCompanionConnection *)
-    // TODO Settings: its type differs between instantiations, such as ?
-    // TODO bShouldRun: its type differs between instantiations, such as bool
-    // TODO bShouldCleanConnection: its type differs between instantiations, such as ?
+    BSCompanionService();
+    virtual ~BSCompanionService() {}
+
+public:
+    void Initialize();
+    void Shutdown();
+    void CloseConnections();
+    void Accept();
+    bool IsConnected() const;
+    void OnConnected();
+    void OnDisconnected();
+    void OnClientStarted();
+
+protected:
+    virtual BSEventNotifyControl ProcessEvent(const OnCompanionDisconnected::Event &arEvent, BSTEventSource<OnCompanionDisconnected::Event> *apSrc);
+    static unsigned int ServiceThreadFunc(void *apService);
+    static unsigned int ReceiveThreadFunc(void *apService);
+    static unsigned int SendThreadFunc(void *apService);
+    bool ProcessConnection(BSCompanionConnection *apConnection);
+
     BSSpinLock ConnectionLock;
-    BSCompanionConnection * pConnection;
+    BSCompanionConnection *pConnection;
+    std::string Settings;
+
 private:
-    BSCompanionIListener * pListener;
+    BSCompanionIListener *pListener;
     BSCompanionThread ServiceThread;
+    volatile bool bShouldRun;
     BSCompanionThread ReceiveThread;
     BSSemaphore ReceiveStartSemaphore;
     BSSemaphore ReceiveEndSemaphore;
     BSCompanionThread SendThread;
     BSSemaphore SendStartSemaphore;
     BSSemaphore SendEndSemaphore;
+    volatile bool bShouldCleanConnection;
 };

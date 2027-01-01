@@ -1,4 +1,5 @@
 #pragma once
+#include <float.h>
 #include "game/ai/aitimer.h"
 #include "game/ai/combat/combatbehavior.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
@@ -87,7 +88,7 @@ protected:
 
 class CombatBehaviorLand : public CombatBehaviorTrackedFlightAction<CombatBehaviorLand> {
 public:
-    CombatBehaviorLand(float afDistance);
+    CombatBehaviorLand(float afDistance = FLT_MAX) : fDistance(afDistance) {}
     void Enter();
     void Update();
     void SaveGame(BGSSaveFormBuffer * apSaveGameBuffer) const;
@@ -102,7 +103,7 @@ protected:
 
 class CombatBehaviorLandNearby : public CombatBehaviorLand {
 public:
-    CombatBehaviorLandNearby(float afDistance);
+    CombatBehaviorLandNearby(float afDistance = FLT_MAX) : CombatBehaviorLand(afDistance) {}
     void Enter();
 };
 

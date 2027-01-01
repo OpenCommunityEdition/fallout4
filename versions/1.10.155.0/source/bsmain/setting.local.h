@@ -4,7 +4,7 @@ class Setting;
 
 namespace SettingHandlerMap {
 
-namespace `anonymous-namespace' {
+namespace {
 
 struct RemoveAtFunctor {
     RemoveAtFunctor(void (*)(const Setting &));
@@ -12,6 +12,6 @@ struct RemoveAtFunctor {
     void (*pFn)(const Setting &);  // 0x0
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace
 
 }  // namespace SettingHandlerMap

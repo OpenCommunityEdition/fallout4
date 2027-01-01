@@ -12,6 +12,9 @@
 #include "shared/formcomponents/tesfullname.h"
 #include "shared/tesforms/character/bgskeyword.h"
 
+#undef BS_FILE
+#define BS_FILE "g:\\_f4\\code\\gamesln\\shared\\tesforms\\objects\\BGSMod_Object.h"
+
 class BGSKeyword;
 class ExtraDataList;
 class NiAVObject;
@@ -104,7 +107,13 @@ public:
 class Mod : public TESForm, public TESFullName, public TESDescription, public BGSModelMaterialSwap, public BGSMod::Container {
 public:
     struct Data : public BGSMod::Container::Data {
-        Data();
+        Data() {
+            cTargetFormType = 43;
+            cMaxRank = 0;
+            cLvlsPerTierScaledOffset = 0;
+            bOptional = false;
+            bChildrenExclusive = false;
+        }
         bool Compare(const BGSMod::Attachment::Mod::Data &) const;
         void Load(BSStreamer::ScrapStreamer &arStream);
         unsigned int GetSaveSize() const;
@@ -128,7 +137,7 @@ public:
     void SetLvlsPerTierScaledOffset(unsigned char acVal) { cLvlsPerTierScaledOffset = acVal; }
     char QPriority() const { return cPriority; }
     const BGSTypedKeywordValue<2> &QAttachPoint() const { return pAttachPoint; }
-    bool QLegendaryMod() const;
+    bool QLegendaryMod() const { return (GetFormFlags() & 0x10) ? true : false; }
     bool QOptional() const;
     void SetOptional(bool abTF) { bOptional = abTF; }
     bool QChildrenExclusive() const;
@@ -140,7 +149,7 @@ public:
     unsigned int GetFilterChance(const INSTANCE_FILTER &arFilter, const BGSMod::Attachment::Mod *apParentMod, bool &arbOutDefault) const;
     TESObjectMISC *GetLooseMod() const;
     void SetLooseMod(TESObjectMISC *apMod);
-    bool QModCollection() const;
+    bool QModCollection() const { return (GetFormFlags() & 0x80) ? true : false; }
     bool GetHighResOrFirstPersonModelName(bool abFirstPerson, char *apOutModelNameBuffer, unsigned int auiOutModelNameBufferSize) const;
     bool GetHighResLODModel(char *asBuffer, unsigned int auiBufferSize) const;
     bool GetFirstPersonModel(char *asBuffer, unsigned int auiBufferSize) const;

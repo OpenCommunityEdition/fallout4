@@ -53,7 +53,7 @@ protected:
 
 class CombatBehaviorCastImmediateSpell : public CombatBehaviorContextAction<CombatBehaviorContextMagic> {
 public:
-    CombatBehaviorCastImmediateSpell(bool abDualCast);
+    CombatBehaviorCastImmediateSpell(bool abDualCast = false) : bDualCast(abDualCast) {}
     void Enter();
     void Update();
     void Exit();
@@ -67,7 +67,7 @@ protected:
 
 class CombatBehaviorCastConcentrationSpell : public CombatBehaviorContextAction<CombatBehaviorContextMagic> {
 public:
-    CombatBehaviorCastConcentrationSpell(bool abDualCast);
+    CombatBehaviorCastConcentrationSpell(bool abDualCast = false) : bDualCast(abDualCast) {}
     void Enter();
     void Update();
     void Exit();

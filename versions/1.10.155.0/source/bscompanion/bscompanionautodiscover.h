@@ -1,4 +1,5 @@
 #pragma once
+#include <winsock2.h>
 #include <ws2def.h>
 #include "bscompanion/bscompanionthread.h"
 #include "bscore/bstsingleton.h"

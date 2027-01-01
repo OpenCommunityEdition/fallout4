@@ -1,4 +1,7 @@
 #pragma once
+#ifndef D3D11_IGNORE_SDK_LAYERS
+#define D3D11_IGNORE_SDK_LAYERS // only the debug layer; the compiler stops in it under wibo
+#endif
 #include <d3d11.h>
 #include "scaleform/render/d3d1x/d3d1x_texture.h"
 

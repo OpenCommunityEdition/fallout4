@@ -1,6 +1,7 @@
 #include <string.h>
 #include <typeinfo>
 #include <windows.h>
+#include "bscore/bsstring.h"
 
 template <class T>
 void CombatBehaviorTreeNodeObjectBase<T>::Exit(CombatBehaviorThread *apThread) const {

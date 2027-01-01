@@ -266,10 +266,10 @@ public:
             data.usFlags &= ~0x80;
     }
     bool QWaitingOnPromote() const;
-    bool QIsStarting() const { return QEnabled() && (QWaitingOnPromote() || pStartEventData); }
-    bool QIsStopping() const { return !QEnabled() && QWaitingOnPromote(); }
-    bool QIsStopped() const { return !QEnabled() && !QWaitingOnPromote(); }
-    bool QRunning() const { return QEnabled() && !QWaitingOnPromote() && !pStartEventData; }
+    bool QIsStarting() const { return QEnabled() && (QWaitingOnStage() || pStartEventData); }
+    bool QIsStopping() const { return !QEnabled() && QWaitingOnStage(); }
+    bool QIsStopped() const { return !QEnabled() && !QWaitingOnStage(); }
+    bool QRunning() const { return QEnabled() && !QWaitingOnStage() && !pStartEventData; }
     bool QEnabled() const { return data.usFlags & 1; }
     void SetEnabled(bool abEnabled);
     bool QAddIdleToHello() const { return (data.usFlags >> 2) & 1; }

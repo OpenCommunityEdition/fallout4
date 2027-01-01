@@ -1,4 +1,5 @@
 #pragma once
+#include "havok/common/base/math/vector/hkintvector.h"
 #include "havok/common/base/math/vector/hkvector4f.h"
 #include "havok/common/base/types/geometry/aabb/hkaabb.h"
 
@@ -22,16 +23,15 @@ struct Codec3Axis {
         extents.setSub(parent.m_max, parent.m_min);
         extents.mul(hkVector4f::getConstant<HK_QUADREAL_INV_226>());
         const __m128i zero = _mm_setzero_si128();
-        const __m128i lowBits = _mm_set1_epi32(15);
         __m128i xyzA = _mm_castps_si128(_mm_load_ss(reinterpret_cast<const float *>(childA.m_xyz)));
         __m128i xyzB = _mm_castps_si128(_mm_load_ss(reinterpret_cast<const float *>(childB.m_xyz)));
         xyzA = _mm_unpacklo_epi16(_mm_unpacklo_epi8(xyzA, zero), zero);
         xyzB = _mm_unpacklo_epi16(_mm_unpacklo_epi8(xyzB, zero), zero);
         hkVector4f minA, maxA, minB, maxB;
         minA.m_quad = _mm_cvtepi32_ps(_mm_srli_epi32(xyzA, 4));
+        maxA.m_quad = _mm_cvtepi32_ps(_mm_and_si128(xyzA, v_mask.m_quad));
         minB.m_quad = _mm_cvtepi32_ps(_mm_srli_epi32(xyzB, 4));
-        maxA.m_quad = _mm_cvtepi32_ps(_mm_and_si128(xyzA, lowBits));
-        maxB.m_quad = _mm_cvtepi32_ps(_mm_and_si128(xyzB, lowBits));
+        maxB.m_quad = _mm_cvtepi32_ps(_mm_and_si128(xyzB, v_mask.m_quad));
         minA.mul(minA);
         maxA.mul(maxA);
         minB.mul(minB);

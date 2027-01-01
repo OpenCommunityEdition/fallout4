@@ -75,7 +75,7 @@ struct hknpExternMeshShapeInternals : public hknpExternMeshShape {
     struct RayCastQuery : public BaseQuery {
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(RayCastQuery);
         void initialize(hknpCollisionQueryContext *queryContext, const hknpRayCastQuery &rayQuery, const hknpExternMeshShape &targetShape, const hknpShapeQueryInfo &targetShapeInfo, const hknpQueryFilterData &targetShapeFilterData, hknpCollisionQueryCollector *collector);
-        hkSimdFloat32 getFraction() const;
+        hkSimdFloat32 getFraction() const { return m_collector->getEarlyOutThreshold(); }
         void processLeaf(const hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage6>::NodeContext &leaf, const hkcdRay &ray);
         void processLeaf(int leaf, const hkcdRay &ray);
         bool processSimdTreeLeaf(const unsigned int leafData, const hkcdRay &ray);
@@ -88,6 +88,8 @@ struct hknpExternMeshShapeInternals : public hknpExternMeshShape {
     };
     struct GetClosestPointsToConvexQueryBase : public BaseQuery {
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(GetClosestPointsToConvexQueryBase);
+        template <class NODE>
+        unsigned int processLeaf(const NODE &leaf) { return processLeaf(leaf->getData()); }
         unsigned int processLeaf(int leafShapeKey);
         hknpCollisionQueryContext *m_queryContext;
         const hknpClosestPointsQuery *m_query;
@@ -103,6 +105,10 @@ struct hknpExternMeshShapeInternals : public hknpExternMeshShape {
     };
     struct GetClosestPointsToConvexQueryUnscaled : public GetClosestPointsToConvexQueryBase {
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(GetClosestPointsToConvexQueryUnscaled);
+        template <class NODE>
+        unsigned int processLeaf(const NODE &leaf, const hkAabb &, hkSimdFloat32 &distanceSquaredOut) {
+            return processLeaf(leaf->getData(), distanceSquaredOut);
+        }
         unsigned int processLeaf(int leafData, hkSimdFloat32 &distanceSquaredOut);
         unsigned int processSimdTreeLeaf(unsigned int leafData, const hkAabb &aabb, hkSimdFloat32 &distanceSquaredOut) {
             return processLeaf(leafData, distanceSquaredOut);
@@ -121,7 +127,7 @@ struct hknpExternMeshShapeInternals : public hknpExternMeshShape {
     struct ShapeCastQueryBase : public BaseQuery {
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(ShapeCastQueryBase);
         void initialize(hknpCollisionQueryContext *queryContext, const hknpShapeCastQuery &query, const hknpShapeQueryInfo &queryShapeInfo, const hknpExternMeshShape &targetShape, const hknpQueryFilterData &targetShapeFilterData, const hknpShapeQueryInfo &targetShapeInfo, const hkTransformf &queryToMesh, bool queryAndTargetSwapped, hknpCollisionQueryCollector *collector, hknpCollisionQueryCollector *startCollector);
-        hkSimdFloat32 getFraction() const;
+        hkSimdFloat32 getFraction() const { return m_collector->getEarlyOutThreshold(); }
         void processLeaf(const hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage6>::NodeContext &leaf);
         void processLeaf(int leaf);
         hkTransformf m_queryToMesh;
@@ -143,7 +149,7 @@ struct hknpExternMeshShapeInternals : public hknpExternMeshShape {
     struct ShapeCastQueryScaled : public ShapeCastQueryBase {
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(ShapeCastQueryScaled);
         template <class NODE>
-        int select(const NODE *) const;
+        int select(const NODE *) const { return m_selectResult; }
         template <class TREE, class NODE>
         unsigned int processNode(const NODE &) const;
         template <class TREE, class NODE>

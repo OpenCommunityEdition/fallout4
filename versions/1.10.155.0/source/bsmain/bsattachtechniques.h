@@ -1,4 +1,6 @@
 #pragma once
+#include "bscore/bsthashmap.h"
+#include "bssystem/bsfixedstring.h"
 #include "gamebryo/corelibs/nimain/ninode.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 
@@ -29,5 +31,7 @@ public:
     virtual void Init();
     BSAttachTechnique() {}
 };
+
+static BSTHashMap<BSFixedString, BSAttachTechnique *> AttachTechniqueM;
 
 }  // namespace BSAttachTechniques

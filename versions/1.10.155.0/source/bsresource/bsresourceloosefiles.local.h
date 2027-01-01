@@ -18,18 +18,18 @@ namespace BSSystemFileStreamer { struct ID; }
 
 namespace BSResource {
 
-namespace `anonymous-namespace' {
+namespace {
 
 struct TranslatedPath {
     static void TranslatePath(const char *, char *, const char *&, const char *&);
 private:
-    TranslatedPath(const BSResource::`anonymous-namespace'::TranslatedPath &);
+    TranslatedPath(const TranslatedPath &);
 public:
     TranslatedPath(const BSFixedString &, const char *);
     TranslatedPath(const char *);
     ~TranslatedPath();
 private:
-    BSResource::`anonymous-namespace'::TranslatedPath & operator=(const BSResource::`anonymous-namespace'::TranslatedPath &);
+    TranslatedPath & operator=(const TranslatedPath &);
 public:
     char Buffer[260];  // 0x0
     const char * pFileName;  // 0x108
@@ -51,14 +51,14 @@ struct LooseFileStreamBase {
 private:
     LooseFileStreamBase();
 public:
-    LooseFileStreamBase(const BSResource::`anonymous-namespace'::LooseFileStreamBase &);
+    LooseFileStreamBase(const LooseFileStreamBase &);
     LooseFileStreamBase(const BSFixedString &, const BSFixedString &, const BSFixedString &);
     ~LooseFileStreamBase();
     BSSystemFile::ErrorCode OpenFile(bool, bool);
     BSResource::ErrorCode GetFileInfo(BSResource::Info &);
     void CloseFile();
 private:
-    const BSResource::`anonymous-namespace'::LooseFileStreamBase & operator=(const BSResource::`anonymous-namespace'::LooseFileStreamBase &);
+    const LooseFileStreamBase & operator=(const LooseFileStreamBase &);
 public:
     BSFixedString Prefix;  // 0x0
     BSFixedString DirName;  // 0x8
@@ -69,18 +69,18 @@ public:
 
 struct LooseFileAsyncBase {
     class FunctorType : public BSSystemFileAsyncFunctor {
-        FunctorType(const BSResource::`anonymous-namespace'::LooseFileAsyncBase::FunctorType &);
+        FunctorType(const LooseFileAsyncBase::FunctorType &);
     public:
         FunctorType();
         virtual ~FunctorType();
         bool Wait(unsigned __int64 &, bool);
     private:
         virtual void operator()(BSSystemFile::ErrorCode, unsigned __int64);
-        BSResource::`anonymous-namespace'::LooseFileAsyncBase::FunctorType & operator=(const BSResource::`anonymous-namespace'::LooseFileAsyncBase::FunctorType &);
+        LooseFileAsyncBase::FunctorType & operator=(const LooseFileAsyncBase::FunctorType &);
         unsigned __int64 uiTransferred;  // 0x30
     };
     LooseFileAsyncBase(const BSSystemFileStreamer::ID &);
-    LooseFileAsyncBase(const BSResource::`anonymous-namespace'::LooseFileAsyncBase &);
+    LooseFileAsyncBase(const LooseFileAsyncBase &);
     LooseFileAsyncBase();
     BSResource::ErrorCode StartRead(void *, unsigned __int64, unsigned __int64, const BSSystemFile &) const;
     BSResource::ErrorCode StartPacketAlignedBufferedRead(BSResource::AsyncStream::PacketAlignedBuffer *, unsigned __int64, unsigned __int64, const BSSystemFile &, unsigned int) const;
@@ -88,18 +88,18 @@ struct LooseFileAsyncBase {
     BSResource::ErrorCode StartWrite(const void *, unsigned __int64, unsigned __int64, const BSSystemFile &) const;
     BSResource::ErrorCode Truncate(unsigned __int64, const BSSystemFile &) const;
     BSResource::ErrorCode WaitOperation(unsigned __int64 &, bool);
-    BSResource::`anonymous-namespace'::LooseFileAsyncBase::FunctorType Functor;  // 0x0
+    LooseFileAsyncBase::FunctorType Functor;  // 0x0
     BSSystemFileStreamer::AsyncParams Params;  // 0x38
     BSSystemFileStreamer::ID PathID;  // 0x58
     BSResource::AsyncStream::PacketAlignedBuffer * pCurrentBuffer;  // 0x60
     bool bUseStreamer;  // 0x68
 };
 
-class LooseFileAsyncChild : protected BSResource::`anonymous-namespace'::LooseFileAsyncBase, public BSResource::AsyncStream {
+class LooseFileAsyncChild : protected LooseFileAsyncBase, public BSResource::AsyncStream {
 protected:
-    LooseFileAsyncChild(const BSResource::`anonymous-namespace'::LooseFileAsyncChild &);
+    LooseFileAsyncChild(const LooseFileAsyncChild &);
 public:
-    LooseFileAsyncChild(BSResource::`anonymous-namespace'::LooseFileAsyncStream *);
+    LooseFileAsyncChild(LooseFileAsyncStream *);
     virtual ~LooseFileAsyncChild();
 private:
     virtual BSResource::ErrorCode DoOpen();
@@ -111,13 +111,13 @@ private:
     virtual BSResource::ErrorCode DoTruncate(unsigned __int64) const;
     virtual BSResource::ErrorCode DoWait(unsigned __int64 &, bool);
     virtual BSResource::ErrorCode DoGetInfo(BSResource::Info &);
-    const BSResource::`anonymous-namespace'::LooseFileAsyncChild & operator=(const BSResource::`anonymous-namespace'::LooseFileAsyncChild &);
+    const LooseFileAsyncChild & operator=(const LooseFileAsyncChild &);
     BSTSmartPointer<LooseFileAsyncStream, BSTSmartPointerIntrusiveRefCount> spSource;  // 0x88
 };
 
-class LooseFileAsyncStream : protected BSResource::`anonymous-namespace'::LooseFileStreamBase, protected BSResource::`anonymous-namespace'::LooseFileAsyncBase, public BSResource::AsyncStream {
+class LooseFileAsyncStream : protected LooseFileStreamBase, protected LooseFileAsyncBase, public BSResource::AsyncStream {
 protected:
-    LooseFileAsyncStream(const BSResource::`anonymous-namespace'::LooseFileAsyncStream &);
+    LooseFileAsyncStream(const LooseFileAsyncStream &);
 public:
     LooseFileAsyncStream(const BSFixedString &, const BSFixedString &, const BSFixedString &, unsigned int, bool, BSResource::Location *);
     virtual ~LooseFileAsyncStream();
@@ -137,14 +137,14 @@ private:
     unsigned int uiOpenCount;  // 0xb8
 };
 
-class LooseFileStream : protected BSResource::`anonymous-namespace'::LooseFileStreamBase, public BSResource::Stream {
+class LooseFileStream : protected LooseFileStreamBase, public BSResource::Stream {
 public:
     typedef BSResource::StreamBuffer<LooseFileSBTraits> BufferType;
 private:
     bool QUsingFileStreamer() const;
     LooseFileStream();
 protected:
-    LooseFileStream(const BSResource::`anonymous-namespace'::LooseFileStream &);
+    LooseFileStream(const LooseFileStream &);
 public:
     LooseFileStream(const BSFixedString &, const BSFixedString &, const BSFixedString &, unsigned int, bool, BSResource::Location *);
     virtual ~LooseFileStream();
@@ -152,9 +152,9 @@ public:
     void UpdateTotalSize(unsigned __int64);
     BSResource::Location * QLocation() const;
 private:
-    const BSResource::`anonymous-namespace'::LooseFileStream & operator=(const BSResource::`anonymous-namespace'::LooseFileStream &);
-    static void CreateBuffer(BSResource::`anonymous-namespace'::LooseFileStream &);
-    static void DestroyBuffer(BSResource::`anonymous-namespace'::LooseFileStream &);
+    const LooseFileStream & operator=(const LooseFileStream &);
+    static void CreateBuffer(LooseFileStream &);
+    static void DestroyBuffer(LooseFileStream &);
     virtual void DoClone(BSTSmartPointer<BSResource::Stream, BSTSmartPointerIntrusiveRefCount> &) const;
     virtual BSResource::ErrorCode DoCreateAsync(BSTSmartPointer<BSResource::AsyncStream, BSTSmartPointerIntrusiveRefCount> &) const;
     virtual BSResource::ErrorCode DoOpen();
@@ -177,6 +177,6 @@ private:
     BSResource::StreamBuffer<LooseFileSBTraits> * pBuffer;  // 0x58
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace
 
 }  // namespace BSResource

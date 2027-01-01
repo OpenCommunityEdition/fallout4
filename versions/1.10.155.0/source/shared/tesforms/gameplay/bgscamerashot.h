@@ -75,11 +75,11 @@ public:
     void SetTargetObject(BGSCameraShot::CAM_OBJECT aeVal);
     BGSCameraShot::CAM_ACTION GetCameraAction() const { return Data.eCameraAction; }
     void SetCameraAction(BGSCameraShot::CAM_ACTION aeVal);
-    bool GetPosFollowsTarget() const;
+    bool GetPosFollowsTarget() const { return (Data.iFlags & 0x1) ? true : false; }
     void SetPosFollowsTarget(bool);
     bool GetRotFollowsTarget() const { return (Data.iFlags & 0x2) ? true : false; }
     void SetRotFollowsTarget(bool);
-    bool GetFollowsBone() const;
+    bool GetFollowsBone() const { return (Data.iFlags & 0x4) ? false : true; }
     void SetFollowsBone(bool);
     bool GetIsFirstPersonCamera() const { return (Data.iFlags & 0x8) ? true : false; }
     void SetIsFirstPersonCamera(bool);

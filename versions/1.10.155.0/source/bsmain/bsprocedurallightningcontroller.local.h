@@ -25,11 +25,11 @@ private:
     bool bComplete;  // 0xc0
 };
 
-namespace `anonymous-namespace' {
+namespace {
 
 class Jobber : public BSTaskJobber, public BSTSingletonSDM<Jobber, BSTSingletonSDMOpStaticBuffer> {
 public:
     Jobber();
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

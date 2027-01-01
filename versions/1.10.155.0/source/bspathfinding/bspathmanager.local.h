@@ -11,6 +11,8 @@
 #include "bspathfinding/bspathfindingenums.h"
 #include "bssystem/bstmessagequeue.h"
 #include "bssystem/bstsmartpointer.h"
+#include "gamebryo/corelibs/nimain/niavobject.h"
+#include "gamebryo/corelibs/nimain/nismartpointer.h"
 
 class BSActorPathingMessageQueue;
 class BSPathingLocation;
@@ -19,7 +21,6 @@ class BSPathingRequest;
 class BSPathingSolution;
 class BSTArrayHeapAllocator;
 class IPathBuilder;
-class NiAVObject;
 class NiNode;
 class PathManagerMessage;
 class PathingTaskData;
@@ -29,7 +30,6 @@ struct BSRayCastPathRequest;
 template <class T, class U> struct BSTDefaultScatterTable;
 template <class T, template <class> class U> class BSTSmartPointer;
 template <class T> class BSScrapArray;
-template <class T> class NiPointer;
 template <class T> struct BSTSmartPointerIntrusiveRefCount;
 namespace BSJobs { class JobList; }
 

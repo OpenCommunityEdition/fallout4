@@ -43,7 +43,7 @@ public:
     public:
         UserFlagInfo(const BSFixedString &arsName, bool abSetOnObject) {
             new (&uiData) BSFixedString(arsName);
-            uiData |= abSetOnObject ? uiSetOnObjectFlagC : 0;
+            uiData |= abSetOnObject;
         }
 
         ~UserFlagInfo() {

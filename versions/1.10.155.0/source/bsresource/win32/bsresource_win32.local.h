@@ -6,7 +6,7 @@ namespace BSResource { class CacheDrive; class Location; class LooseFileLocation
 
 namespace BSResource {
 
-namespace `anonymous-namespace' {
+namespace {
 
 class DefaultLocationData : public BSTSingletonSDM<DefaultLocationData, BSTSingletonSDMOpStaticBuffer> {
 public:
@@ -21,6 +21,6 @@ private:
     BSResource::CacheDrive * pCacheDriveLocation;  // 0x20
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace
 
 }  // namespace BSResource

@@ -4,6 +4,7 @@
 #include "bssystem/bstsmartpointer.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
+#include "gamebryo/corelibs/nimain/nitexture.h"
 #include "shared/camera/tescamera.h"
 #include "shared/camera/tescamerastate.h"
 

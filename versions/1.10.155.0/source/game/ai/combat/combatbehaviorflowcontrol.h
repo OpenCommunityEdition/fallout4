@@ -172,7 +172,7 @@ public:
 protected:
     CombatBehaviorParallel(CombatBehaviorParallel &aFlags);
 public:
-    CombatBehaviorParallel(CombatFlagsT<int> aFlags);
+    CombatBehaviorParallel(CombatFlagsT<int> aFlags = 0);
     ~CombatBehaviorParallel();
     void Enter();
     void Update();
@@ -194,7 +194,7 @@ class CombatBehaviorSpawnParallel : public CombatBehaviorParallel {
 protected:
     CombatBehaviorSpawnParallel(CombatBehaviorSpawnParallel &);
 public:
-    CombatBehaviorSpawnParallel(unsigned int auiCount, CombatFlagsT<int> aFlags);
+    CombatBehaviorSpawnParallel(unsigned int auiCount = 2, CombatFlagsT<int> aFlags = 0);
     void Enter();
     void SaveGame(BGSSaveFormBuffer *apSaveGameBuffer) const;
     void LoadGame(BGSLoadFormBuffer *apLoadGameBuffer);
@@ -206,7 +206,7 @@ class CombatBehaviorDynamicConditionalNode : public CombatBehaviorBranch {
 protected:
     CombatBehaviorDynamicConditionalNode(CombatBehaviorDynamicConditionalNode &afInterval);
 public:
-    CombatBehaviorDynamicConditionalNode(float afInterval);
+    CombatBehaviorDynamicConditionalNode(float afInterval = 0.0f);
     ~CombatBehaviorDynamicConditionalNode();
     void Enter();
     void Update();
@@ -308,7 +308,7 @@ class CombatBehaviorIdle : public CombatBehaviorAction {
 protected:
     CombatBehaviorIdle(CombatBehaviorIdle &afTime);
 public:
-    CombatBehaviorIdle(float afTime);
+    CombatBehaviorIdle(float afTime = 0.25f);
     void Enter();
     void Update();
     void SaveGame(BGSSaveFormBuffer *apSaveGameBuffer) const;

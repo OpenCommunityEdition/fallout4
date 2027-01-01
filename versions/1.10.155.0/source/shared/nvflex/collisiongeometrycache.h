@@ -1,6 +1,7 @@
 #pragma once
 #include "bscore/bstarray.h"
 #include "bscore/bsthashmap.h"
+#include "shared/nvflex/pinnedarrayallocator.h"
 
 class BSTArrayHeapAllocator;
 class NiPoint3;

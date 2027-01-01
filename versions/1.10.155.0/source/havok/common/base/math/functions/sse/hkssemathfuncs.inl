@@ -28,45 +28,45 @@ extern const __declspec(align(16)) __int64 hkSse_doubleOne[2];
 #define HK_SSE_CONSTANT(NAME) (*reinterpret_cast<const __m128 *>(NAME))
 
 // One step of Newton and Raphson behind the estimate of the processor.
-static inline __m128 quadReciprocal(const __m128 &r) {
+static __forceinline __m128 quadReciprocal(const __m128 &r) {
     const __m128 rb = _mm_rcp_ps(r);
     const __m128 rbr = _mm_mul_ps(r, rb);
     const __m128 d = _mm_sub_ps(HK_SSE_CONSTANT(hkSse_floatTwo), rbr);
     return _mm_mul_ps(rb, d);
 }
 
-static inline __m128 quadReciprocalSquareRoot(const __m128 &r) {
+static __forceinline __m128 quadReciprocalSquareRoot(const __m128 &r) {
     const __m128 e = _mm_rsqrt_ps(r);
     const __m128 he = _mm_mul_ps(HK_SSE_CONSTANT(hkSse_floatHalf), e);
     const __m128 ree = _mm_mul_ps(_mm_mul_ps(r, e), e);
     return _mm_mul_ps(he, _mm_sub_ps(HK_SSE_CONSTANT(hkSse_floatThree), ree));
 }
 
-static inline float sqrt(const float r) {
+static __forceinline float sqrt(const float r) {
     return _mm_cvtss_f32(_mm_sqrt_ss(_mm_load_ss(&r)));
 }
 
-static inline double sqrt(const double r) {
+static __forceinline double sqrt(const double r) {
     const __m128d d = _mm_load_sd(&r);
     return _mm_cvtsd_f64(_mm_sqrt_sd(d, d));
 }
 
-static inline float sqrtInverse(const float r) {
+static __forceinline float sqrtInverse(const float r) {
     return _mm_cvtss_f32(_mm_div_ss(HK_SSE_CONSTANT(hkSse_floatOne), _mm_sqrt_ss(_mm_load_ss(&r))));
 }
 
-static inline double sqrtInverse(const double r) {
+static __forceinline double sqrtInverse(const double r) {
     const __m128d d = _mm_load_sd(&r);
     return _mm_cvtsd_f64(_mm_div_sd(*reinterpret_cast<const __m128d *>(hkSse_doubleOne), _mm_sqrt_sd(d, d)));
 }
 
-static inline void prefetch128(const void *p) {
+static __forceinline void prefetch128(const void *p) {
     _mm_prefetch(static_cast<const char *>(p), _MM_HINT_NTA);
 }
 
 // The cache lines of SIZE bytes, four at most.
 template <int SIZE>
-static inline void forcePrefetch(const void *p) {
+static __forceinline void forcePrefetch(const void *p) {
     const char *q = static_cast<const char *>(p);
     _mm_prefetch(q, _MM_HINT_NTA);
     if (SIZE > 64) {
@@ -81,67 +81,67 @@ static inline void forcePrefetch(const void *p) {
 }
 
 // These do not round, they cut off.
-static inline int hkToIntFast(float r) {
+static __forceinline int hkToIntFast(float r) {
     return _mm_cvttss_si32(_mm_load_ss(&r));
 }
 
-static inline int hkFloatToInt(const float r) {
+static __forceinline int hkFloatToInt(const float r) {
     return _mm_cvtt_ss2si(_mm_load_ss(&r));
 }
 
-static inline __m128 quadFabs(const __m128 &v) {
+static __forceinline __m128 quadFabs(const __m128 &v) {
     return _mm_castsi128_ps(_mm_srli_epi32(_mm_slli_epi32(_mm_castps_si128(v), 1), 1));
 }
 
-static inline __m128d twoFabs(const __m128d &v) {
+static __forceinline __m128d twoFabs(const __m128d &v) {
     return _mm_castsi128_pd(_mm_srli_epi64(_mm_slli_epi64(_mm_castpd_si128(v), 1), 1));
 }
 
-static inline float fabs(const float r) {
+static __forceinline float fabs(const float r) {
     return _mm_cvtss_f32(quadFabs(_mm_load_ss(&r)));
 }
 
-static inline double fabs(const double r) {
+static __forceinline double fabs(const double r) {
     return _mm_cvtsd_f64(twoFabs(_mm_load_sd(&r)));
 }
 
-static inline bool equal(float x, float y, float tolerance) {
+static __forceinline bool equal(float x, float y, float tolerance) {
     const __m128 d = quadFabs(_mm_sub_ss(_mm_load_ss(&x), _mm_load_ss(&y)));
     return _mm_ucomile_ss(d, _mm_load_ss(&tolerance)) != 0;
 }
 
-static inline bool equal(float x, float y) {
+static __forceinline bool equal(float x, float y) {
     const __m128 d = quadFabs(_mm_sub_ss(_mm_load_ss(&x), _mm_load_ss(&y)));
     return _mm_ucomile_ss(d, _mm_set_ps1(1e-5f)) != 0;
 }
 
 template <class T1, class T2>
-static inline T1 max2(T1 x, T2 y) {
+static __forceinline T1 max2(T1 x, T2 y) {
     return x > static_cast<T1>(y) ? x : static_cast<T1>(y);
 }
 
 template <>
-static inline float max2(float x, float y) {
+static __forceinline float max2(float x, float y) {
     return _mm_cvtss_f32(_mm_max_ss(_mm_load_ss(&x), _mm_load_ss(&y)));
 }
 
 template <class T1, class T2>
-static inline T1 min2(T1 x, T2 y) {
+static __forceinline T1 min2(T1 x, T2 y) {
     return x < static_cast<T1>(y) ? x : static_cast<T1>(y);
 }
 
 template <>
-static inline float min2(float x, float y) {
+static __forceinline float min2(float x, float y) {
     return _mm_cvtss_f32(_mm_min_ss(_mm_load_ss(&x), _mm_load_ss(&y)));
 }
 
 template <class T1, class T2, class T3>
-static inline T1 clamp(T1 x, T2 mi, T3 ma) {
+static __forceinline T1 clamp(T1 x, T2 mi, T3 ma) {
     return x < static_cast<T1>(mi) ? static_cast<T1>(mi) : (x > static_cast<T1>(ma) ? static_cast<T1>(ma) : x);
 }
 
 template <>
-static inline float clamp(float x, float mi, float ma) {
+static __forceinline float clamp(float x, float mi, float ma) {
     return _mm_cvtss_f32(_mm_min_ss(_mm_max_ss(_mm_load_ss(&x), _mm_load_ss(&mi)), _mm_load_ss(&ma)));
 }
 
@@ -154,11 +154,11 @@ static __forceinline __m128 quadFloor(const __m128 &v) {
     return _mm_or_ps(_mm_andnot_ps(largeMask, _mm_add_ps(r, g)), _mm_and_ps(v, largeMask));
 }
 
-static inline float floor(const float r) {
+static __forceinline float floor(const float r) {
     return _mm_cvtss_f32(quadFloor(_mm_load_ss(&r)));
 }
 
-static inline float ceil(const float r) {
+static __forceinline float ceil(const float r) {
     return _mm_cvtss_f32(_mm_add_ps(quadFloor(_mm_load_ss(&r)), HK_SSE_CONSTANT(hkSse_floatOne)));
 }
 
@@ -242,23 +242,23 @@ static __forceinline __m128 quadAcos(const __m128 &r) {
     return _mm_sub_ps(HK_SSE_CONSTANT(hkSse_piOver2), quadAsin(r));
 }
 
-static inline float sin(const float r) {
+static __forceinline float sin(const float r) {
     return _mm_cvtss_f32(quadSin(_mm_load_ss(&r)));
 }
 
-static inline float cos(const float r) {
+static __forceinline float cos(const float r) {
     return _mm_cvtss_f32(quadCos(_mm_load_ss(&r)));
 }
 
-static inline float asin(const float r) {
+static __forceinline float asin(const float r) {
     return _mm_cvtss_f32(quadAsin(_mm_load_ss(&r)));
 }
 
-static inline float acos(const float r) {
+static __forceinline float acos(const float r) {
     return _mm_cvtss_f32(quadAcos(_mm_load_ss(&r)));
 }
 
-static inline int countBitsSet(unsigned int v) {
+static __forceinline int countBitsSet(unsigned int v) {
     const __m128i mask1 = _mm_set1_epi8(0x55);
     const __m128i mask2 = _mm_set1_epi8(0x33);
     const __m128i mask4 = _mm_set1_epi8(0x0f);
@@ -272,10 +272,10 @@ static inline int countBitsSet(unsigned int v) {
 
 // The number of zeros below the lowest bit.
 template <class T>
-inline int countTrailingZeros(T x);
+__forceinline int countTrailingZeros(T x);
 
 template <>
-inline int countTrailingZeros<unsigned int>(unsigned int x) {
+__forceinline int countTrailingZeros<unsigned int>(unsigned int x) {
     return countBitsSet((x & (0 - x)) - 1);
 }
 

@@ -107,7 +107,8 @@ inline unsigned int Tree<STORAGE>::SAHBin::Sorter::operator()(typename STORAGE::
 
 template <class STORAGE>
 inline hkResult Tree<STORAGE>::rebuildSAH(int flags, int numBins, int bottomUpThreshold) {
-    if (rebuildBranchSAH(m_root, (flags & RSAH_FLAG_MINIMIZE) != 0, numBins, bottomUpThreshold) != HK_SUCCESS) {
+    hkResult result = rebuildBranchSAH(m_root, (flags & RSAH_FLAG_MINIMIZE) != 0, numBins, bottomUpThreshold);
+    if (result != HK_SUCCESS) {
         return HK_FAILURE;
     }
     if (flags & RSAH_FLAG_COMPACT) {
@@ -264,10 +265,12 @@ inline void Tree<STORAGE>::replaceChild(typename STORAGE::Index node, typename S
 template <class STORAGE>
 inline void Tree<STORAGE>::updateAabbFromChildren(typename STORAGE::Index node) {
     Node *parent = getNode(node);
+    const Node *leftNode = getNode(parent->getChild(0));
+    const Node *rightNode = getNode(parent->getChild(1));
     hkAabb left;
-    getNode(parent->getChild(0))->getAabb(left);
+    leftNode->getAabb(left);
     hkAabb right;
-    getNode(parent->getChild(1))->getAabb(right);
+    rightNode->getAabb(right);
     parent->merge(left, right);
 }
 
@@ -478,7 +481,15 @@ inline void Tree<STORAGE>::processLeaf(QUERY &query, const NodeContext &leaf) co
 
 template <class TREE_A, class TREE_B>
 inline void cloneNode(const typename TREE_A::Node *source, typename TREE_B::Node *destination) {
-    *destination = *source;
+    hkAabb aabb;
+    source->getAabb(aabb);
+    const typename TREE_A::Index parent = source->getParent();
+    const typename TREE_A::Index left = source->getChild(0);
+    const typename TREE_A::Index right = source->getChild(1);
+    destination->setAabb(aabb);
+    destination->setParent(parent);
+    destination->setChild(0, left);
+    destination->setChild(1, right);
 }
 
 }  // namespace hkcdDynamicTree

@@ -16,7 +16,9 @@ inline NiAVObject *NiNode::GetAt(unsigned int i) const {
 }
 
 inline NiAVObject *NiNode::GetAtChecked(unsigned int i) const {
-    return i < GetArrayCount() ? GetAt(i) : nullptr;
+    if (GetArrayCount() <= i)
+        return nullptr;
+    return GetAt(i);
 }
 
 template <class Functor>

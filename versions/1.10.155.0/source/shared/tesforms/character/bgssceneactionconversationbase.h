@@ -29,7 +29,7 @@ public:
     void SetFaceHeadTrackTarget(bool);
     bool QClearHeadtrackTarget() const { return (iFlags & 0x1000) ? true : false; }
     void SetClearHeadtrackTarget(bool);
-    bool QCameraSpeakerTarget() const;
+    bool QCameraSpeakerTarget() const { return (iFlags & 0x200000) ? false : true; }
     void SetCameraSpeakerTarget(bool);
     bool QFaceTargetComplete() const { return (iFlags & 0x400000) ? true : false; }
     void SetFaceTargetComplete(bool);

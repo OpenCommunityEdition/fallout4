@@ -14,12 +14,12 @@ template <class T>
 struct NodeAndTangentFunctor {
 private:
     NodeAndTangentFunctor(const NodeAndTangentFunctor<T> &);
-    // TODO NodeAndTangentFunctor: void NodeAndTangentFunctor(BSScrapArray<BSPathingNode> &, DEPENDENT &)
 public:
+    NodeAndTangentFunctor(BSScrapArray<BSPathingNode> &arOutNodes, T &arModifyFunctor) : rModifyFunctor(arModifyFunctor), rOutNodes(arOutNodes) {}
     bool operator()(const AngleSinCos &, ANGLE_DIRECTION, const BSPathSmootherPOV &, const BSFastNavmeshEdgeLocation &) const;
 private:
     const NodeAndTangentFunctor<T> & operator=(const NodeAndTangentFunctor<T> &);
-    // TODO rModifyFunctor: its type differs between instantiations, such as ?
+    T &rModifyFunctor;
     BSScrapArray<BSPathingNode> & rOutNodes;
 };
 

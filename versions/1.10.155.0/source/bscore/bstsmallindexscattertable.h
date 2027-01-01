@@ -7,7 +7,7 @@
 #undef BS_FILE
 #define BS_FILE "g:\\_F4\\Code\\GameSln\\BSCore/BSTSmallIndexScatterTable.h"
 
-// An entry of a table is the index of an object in an external container in its upper half, and the index of the next entry in its lower one.
+// An entry of a table has the index of an object of an external container in its upper half, and that of the next entry in its lower one.
 struct BSTSmallIndexScatterTableUtil {
     static const unsigned int uiTableIndexMaskC = 0xFFFF;
     static const unsigned int uiExternalIndexMaskC = 0xFFFF0000;
@@ -94,7 +94,7 @@ class BSTSmallIndexScatterTable : public BSTSmallIndexScatterTableUtil, protecte
 public:
     BSTSmallIndexScatterTable() : pTableA(uiInvalidTableA), uiSize(uiInvalidTableSizeC), uiMask(1), uiAvail(0), uiLastFree(0) {}
     BSTSmallIndexScatterTable(unsigned short ausInitalSize)
-        : pTableA(ausInitalSize ? static_cast<unsigned int *>(MemoryManager::Instance().Allocate(sizeof(unsigned int) * CalcSize(ausInitalSize)))
+        : pTableA(ausInitalSize ? static_cast<unsigned int *>(ourMalloc(sizeof(unsigned int) * CalcSize(ausInitalSize)))
                                 : uiInvalidTableA),
           uiSize(CalcSize(ausInitalSize)), uiMask(uiSize - 1), uiAvail(uiSize), uiLastFree(uiSize - 1) {
         if (pTableA != uiInvalidTableA)

@@ -2,6 +2,7 @@
 #include "bssystem/bstsmartpointer.h"
 #include "bscore/bsspinlock.h"
 #include "bscore/bsthashmap.h"
+#include "bscore/bstsmallsharedarray.h"
 #include "bsscript/bsscriptboundscript.h"
 #include "bsscript/bsscripttypeinfo.h"
 
@@ -9,7 +10,6 @@ class BSFixedString;
 class BSStorage;
 template <class T, class U> class BSTScrapHashMap;
 template <class T> class BSScrapArray;
-template <class T> class BSTSmallSharedArray;
 
 namespace BSScript {
 class BoundScript;

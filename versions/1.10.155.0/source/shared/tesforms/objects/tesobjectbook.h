@@ -30,7 +30,8 @@ namespace BSStreamer { class ScrapStreamer; }
 namespace BooksRead {
 
 struct Event {
-    Event(TESObjectBOOK *apBook, bool abAdvancedActorValue, bool abAddedPerk);
+    Event(TESObjectBOOK *apBook, bool abAdvancedActorValue, bool abAddedPerk)
+        : pBook(apBook), bAdvancedActorValue(abAdvancedActorValue), bAddedPerk(abAddedPerk) {}
     const TESObjectBOOK *pBook;
     bool bAdvancedActorValue;
     bool bAddedPerk;
@@ -54,7 +55,7 @@ struct OBJ_BOOK {
         BOOKFLAG_ADDS_PERK,
         BOOKFLAG_COUNT,
     };
-    bool IsFlagSet(OBJ_BOOK::Flag aeFlag) const;
+    bool IsFlagSet(OBJ_BOOK::Flag aeFlag) const { return cFlags & (1 << aeFlag); }
     void SetFlag(OBJ_BOOK::Flag aeFlag, bool abVal) {
         if (abVal) {
             cFlags |= 1 << aeFlag;
@@ -102,9 +103,14 @@ public:
     bool GetAddsPerk() const { return (Data.cFlags >> 4) & 1; }
     void SetAddsPerk(bool abVal) { Data.SetFlag(OBJ_BOOK::BOOKFLAG_ADDS_PERK, abVal); }
     bool GetHasBeenRead() const { return (Data.cFlags >> 3) & 1; }
-    void SetHasBeenRead(bool abVal);
+    void SetHasBeenRead(bool abVal) {
+        if (abVal)
+            Data.cFlags |= 0x8;
+        else
+            Data.cFlags &= ~0x8;
+    }
     void SetDoesNotTeach() { Data.TurnOffTeachingFlagsExcept(OBJ_BOOK::BOOKFLAG_COUNT); }
-    bool CanBeOpened() const;
+    bool CanBeOpened() const { return !((Data.cFlags >> 2) & 1); }
     TESObjectSTAT *QInventoryModel() const { return pInventoryModel; }
     unsigned int GetTextOffsetX() { return Data.uiTextOffsetX; }
     unsigned int GetTextOffsetY() { return Data.uiTextOffsetY; }

@@ -59,7 +59,13 @@ public:
             uiValue = static_cast<unsigned int>(aiValue);
     }
 
-    float AsFloat() const { return VarType.GetRawType() == TypeInfo::FLOAT ? *reinterpret_cast<const float *>(&uiValue) : 0.0f; }
+
+    float AsFloat() const {
+        if (VarType.GetRawType() == TypeInfo::FLOAT)
+            return *reinterpret_cast<const float *>(&uiValue);
+        return 0.0f;
+    }
+
     const float *AsFloatPointer() const;
     const float &AsFloatReference() const;
 
@@ -68,9 +74,7 @@ public:
             uiValue = *reinterpret_cast<unsigned int *>(&afValue);
     }
 
-    bool AsBool() const {
-        return VarType.GetRawType() == TypeInfo::BOOL ? uiValue != 0 : false;
-    }
+    bool AsBool() const { return VarType.GetRawType() == TypeInfo::BOOL ? static_cast<bool>(uiValue) : false; }
 
     void FromBool(bool abValue) {
         if (VarType.GetRawType() == TypeInfo::BOOL)

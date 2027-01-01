@@ -1,5 +1,6 @@
 #pragma once
 #include "bsscript/bsscriptiloader.h"
+#include "bsscript/bsscriptistore.h"
 #include "bsscript/bsscriptutilities.h"
 #include "bssystem/bstsmartpointer.h"
 

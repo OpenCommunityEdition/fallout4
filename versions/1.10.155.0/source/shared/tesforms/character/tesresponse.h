@@ -19,7 +19,15 @@ template <class T> class SettingT;
 namespace BSStreamer { class ScrapStreamer; }
 
 struct RESPONSE_DATA_FILE {
-    RESPONSE_DATA_FILE();
+    RESPONSE_DATA_FILE() {
+        CameraTargetAliasID = 0xFFFFFFFF;
+        CameraLocationAliasID = 0xFFFFFFFF;
+        uiPercent = 0;
+        ucResponseID = 0;
+        bUseEmotion = true;
+        pAnimFaceArchType = 0;
+        pVoiceSound = 0;
+    }
     void LoadFrom(const BSStreamer::ScrapStreamer &arStreamer);
     BGSKeyword *pAnimFaceArchType;
     BGSSoundDescriptorForm *pVoiceSound;
@@ -33,7 +41,7 @@ struct RESPONSE_DATA_FILE {
 class TESResponse {
 public:
     struct RespData {
-        RespData();
+        RespData() : uiPercent(0), ucResponseID(0), bUseEmotion(false) {}
         unsigned short uiPercent;
         unsigned char ucResponseID;
         bool bUseEmotion;

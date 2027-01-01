@@ -8,7 +8,7 @@
 class BSLog;
 class BSTArrayHeapAllocator;
 
-namespace `anonymous-namespace' {
+namespace {
 
 class LogWriteThread : private BSThread, public BSTSingletonImplicit<LogWriteThread> {
 public:
@@ -27,4 +27,4 @@ private:
     BSTArray<BSLog *, BSTArrayHeapAllocator> kLogs;  // 0x68
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

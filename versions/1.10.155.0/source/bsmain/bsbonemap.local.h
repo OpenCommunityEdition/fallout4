@@ -7,29 +7,29 @@ class NiAVObject;
 template <class T, class U, template <class, class> class V> class BSTHashMap;
 template <class T, class U> struct BSTDefaultScatterTable;
 
-namespace `anonymous-namespace' {
+namespace {
 
 class FillBoneMapFunctor {
-    FillBoneMapFunctor(const `anonymous-namespace'::FillBoneMapFunctor &, bool);
+    FillBoneMapFunctor(const FillBoneMapFunctor &, bool);
 public:
     FillBoneMapFunctor(BSTHashMap<BSFixedString, NiAVObject *, BSTDefaultScatterTable> &, bool);
     BSVisit::BSVisitControl operator()(NiAVObject *);
 private:
-    `anonymous-namespace'::FillBoneMapFunctor & operator=(const `anonymous-namespace'::FillBoneMapFunctor &);
+    FillBoneMapFunctor & operator=(const FillBoneMapFunctor &);
     BSTHashMap<BSFixedString, NiAVObject *, BSTDefaultScatterTable> & rBoneMap;  // 0x0
     bool bTest;  // 0x8
 };
 
 class BoneMapCompareFunc {
-    BoneMapCompareFunc(const `anonymous-namespace'::BoneMapCompareFunc &);
+    BoneMapCompareFunc(const BoneMapCompareFunc &);
 public:
     BoneMapCompareFunc(const BSTHashMap<BSFixedString, NiAVObject *, BSTDefaultScatterTable> &);
     bool QIsEqual() const;
     BSContainer::ForEachResult operator()(const BSFixedString &, NiAVObject *);
 private:
-    `anonymous-namespace'::BoneMapCompareFunc & operator=(const `anonymous-namespace'::BoneMapCompareFunc &);
+    BoneMapCompareFunc & operator=(const BoneMapCompareFunc &);
     const BSTHashMap<BSFixedString, NiAVObject *, BSTDefaultScatterTable> & rmBoneNames;  // 0x0
     bool bIsEqual;  // 0x8
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

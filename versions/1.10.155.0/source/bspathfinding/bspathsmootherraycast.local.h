@@ -32,15 +32,15 @@ private:
 
 template <class T, class U>
 class PathSmootherCountPreferredPercentFunctor {
-    PathSmootherCountPreferredPercentFunctor(const PathSmootherCountPreferredPercentFunctor<T, EdgeFilterFunctor> &);
-    // TODO PathSmootherCountPreferredPercentFunctor: void PathSmootherCountPreferredPercentFunctor(EdgeFilterFunctor &, const BSFastNavmeshTriLocation &, DEPENDENT &, float)
+    PathSmootherCountPreferredPercentFunctor(const PathSmootherCountPreferredPercentFunctor<T, U> &);
 public:
+    PathSmootherCountPreferredPercentFunctor(U &arBaseFunctor, const BSFastNavmeshTriLocation &arStart, T &arDetectionFunctor, float afPreferredCostFactor);
     bool operator()(const BSFastNavmeshEdgeLocation &, const BSFastNavmeshEdgeHandle &, const EDGE_EXTRA_INFO_TYPE);
     float GetTotalCost(const BSFastNavmeshTriLocation &);
 private:
-    const PathSmootherCountPreferredPercentFunctor<T, EdgeFilterFunctor> & operator=(const PathSmootherCountPreferredPercentFunctor<T, EdgeFilterFunctor> &);
-    // TODO rDetectionFunctor: its type differs between instantiations, such as ?
-    EdgeFilterFunctor & rBaseFunctor;
+    const PathSmootherCountPreferredPercentFunctor<T, U> & operator=(const PathSmootherCountPreferredPercentFunctor<T, U> &);
+    T &rDetectionFunctor;
+    U &rBaseFunctor;
     NiPoint3 LastLocation;
     float fTotalCost;
     float fPreferredCostFactor;

@@ -233,7 +233,7 @@ public:
     NPC_DATA *GetData() { return &data; }
     bool QDoesntBleed() const { return actorData.iActorBaseFlags & 0x10000; }
     void SetDoesntBleed(bool);
-    bool QUseOppositeGenderAnimations() const { return (actorData.iActorBaseFlags >> 19) & 1; }
+    bool QUseOppositeGenderAnimations() const { return (actorData.iActorBaseFlags & 0x80000) != 0; }
     void SetUseOppositeGenderAnimations(bool abVal) { SetFlagBit(0x80000, abVal, true); }
     bool QDiffuseAlphaTest() const { return actorData.iActorBaseFlags & 0x1000000; }
     void SetDiffuseAlphaTest(bool);

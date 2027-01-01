@@ -5,6 +5,9 @@
 #include "shared/formcomponents/bgsmod_container.h"
 #include "shared/formcomponents/tesfullname.h"
 
+#undef BS_FILE
+#define BS_FILE "g:\\_f4\\code\\gamesln\\shared\\formcomponents\\BGSMod_Template.h"
+
 class BGSKeyword;
 class BSTArrayHeapAllocator;
 class ExtraDataList;

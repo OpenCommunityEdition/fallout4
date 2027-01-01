@@ -44,6 +44,7 @@ public:
     bool isOk() const;
     template <int I> const hkVector4f &getColumn() const;
     template <int I> void setColumn(const hkVector4f &c);
+    template <int ROW, int COL> void setElement(const hkSimdFloat32 &s);
     const hkVector4f &getColumn(int x) const;
     hkVector4f &getColumn(int x);
 protected:

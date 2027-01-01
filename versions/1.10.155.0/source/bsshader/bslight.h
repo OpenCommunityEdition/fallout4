@@ -32,14 +32,17 @@ template <class T> class NiTListItem;
 
 template <class T>
 class FadeNodeListT : public NiTPointerList<T> {
-    // TODO FadeNodeListT: DEPENDENT FadeNodeListT()
-    // TODO FadeNodeListT: DEPENDENT FadeNodeListT(const FadeNodeListT<T> &)
-    // TODO FadeNodeListT: DEPENDENT FadeNodeListT(const T &)
-    // TODO ~FadeNodeListT: DEPENDENT ~FadeNodeListT()
-    // TODO AddFence: DEPENDENT * AddFence()
-    // TODO RemoveItem: DEPENDENT RemoveItem(BSFadeNode *, DEPENDENT *)
-    // TODO DeleteAfterFence: DEPENDENT DeleteAfterFence(DEPENDENT *&, BSLight *)
-    // TODO DetachFence: DEPENDENT DetachFence(DEPENDENT *&)
+public:
+    FadeNodeListT();
+    FadeNodeListT(const FadeNodeListT<T> &);
+    FadeNodeListT(const T &arEmptyElement);
+    ~FadeNodeListT();
+    void *AddFence();
+    void RemoveItem(BSFadeNode *apNode, void *apFence);
+    void DeleteAfterFence(void *&arpFence, BSLight *apLight);
+    void DetachFence(void *&arpFence);
+
+private:
     NiTListItem<T> * pFence;
 };
 

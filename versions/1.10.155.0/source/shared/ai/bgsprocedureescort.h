@@ -1,5 +1,7 @@
 #pragma once
 #include "bscore/bstarray.h"
+#include "bspathfinding/bspathingrequest.h"
+#include "bspathfinding/bspathingsolution.h"
 #include "bssystem/bstsmartpointer.h"
 #include "game/ai/aitimer.h"
 #include "shared/ai/bgsdeferredpathhelper.h"

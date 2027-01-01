@@ -5,6 +5,9 @@
 #include "bscore/bsassert.h"
 #include "bscore/bscoretypes.h"
 
+#undef BS_FILE
+#define BS_FILE "g:\\_f4\\code\\gamesln\\shared\\tesforms\\objects\\BGSMod_Bridge.h"
+
 class BGSObjectInstanceExtra;
 class GameSettingCollection;
 class TBO_InstanceData;

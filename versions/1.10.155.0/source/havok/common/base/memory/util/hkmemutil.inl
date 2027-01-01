@@ -15,8 +15,8 @@ inline void memCpy(void *dst, const void *src, int numBytes) {
     typedef typename TypeFromAlign<ALIGNMENT>::Type Word;
     Word *d = static_cast<Word *>(dst);
     const Word *s = static_cast<const Word *>(src);
-    for (int i = 0; i < numBytes; i += static_cast<int>(sizeof(Word))) {
-        *d++ = *s++;
+    for (int i = 0, n = 0; i < numBytes; i += static_cast<int>(sizeof(Word)), ++n) {
+        d[n] = s[n];
     }
 }
 

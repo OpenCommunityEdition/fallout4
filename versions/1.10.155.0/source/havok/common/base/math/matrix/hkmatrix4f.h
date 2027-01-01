@@ -22,10 +22,14 @@ class hkMatrix4f {
 public:
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkMatrix4f);
     HK_DECLARE_POD_TYPE();
-    hkVector4f &getColumn(int);
-    const hkVector4f &getColumn(int) const;
-    void setColumn(int, const hkVector4f &);
-    void getRow(int, hkVector4f &) const;
+    hkVector4f &getColumn(int i);
+    const hkVector4f &getColumn(int i) const;
+    template <int I> const hkVector4f &getColumn() const;
+    template <int I> void setColumn(const hkVector4f &c);
+    void setColumn(int i, const hkVector4f &c);
+    template <int ROW, int COL> const hkSimdFloat32 getElement() const;
+    template <int I> void getRow(hkVector4f &r) const;
+    void getRow(int i, hkVector4f &r) const;
     void setRow(int, const hkVector4f &);
     const float &operator()(int, int) const;
     float &operator()(int, int);
@@ -80,3 +84,6 @@ protected:
     hkVector4f m_col2;
     hkVector4f m_col3;
 };
+
+#include "havok/common/base/math/matrix/hktransformf.h"
+#include "havok/common/base/math/matrix/hkmatrix4f.inl"

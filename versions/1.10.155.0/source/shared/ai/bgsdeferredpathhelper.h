@@ -1,4 +1,7 @@
 #pragma once
+#include "bspathfinding/bspathingrequest.h"
+#include "bspathfinding/bspathingsolution.h"
+#include "bspathfinding/bspathmanager.h"
 #include "bssystem/bstsmartpointer.h"
 
 class Actor;

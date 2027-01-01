@@ -10,11 +10,15 @@
 #define BS_FILE "g:\\_F4\\Code\\GameSln\\BSCore/BSTScatterTable.h"
 
 // Beta counts the changes of a table, to find iterators that are used after one.
-#ifdef F4_BETA
+#ifdef BETAVERSION
 #define SCATTER_TABLE_DEBUG(...) __VA_ARGS__
 #else
 #define SCATTER_TABLE_DEBUG(...)
 #endif
+
+// An entry's link is the terminator or an entry of the same table.
+#define SCATTER_TABLE_VALID_LINK(pLink) \
+    ((pLink) == pTerminator || ((pLink) >= apTable && static_cast<unsigned int>((pLink) - apTable) < uiSize))
 
 // A hash table whose entries are all in one array: the entries of a chain are linked, and a new one takes any free place. An entry whose
 // pNext is null is free, the last of a chain has the terminator.
@@ -159,8 +163,7 @@ public:
             EntryType *pEntry = HashToEntry(apTable, aHashValue);
             if (pEntry && pEntry->pNext) {
                 do {
-                    BSASSERT(277, pEntry->pNext == pTerminator || (pEntry->pNext >= apTable && static_cast<unsigned int>(pEntry->pNext - apTable) < uiSize),
-                             "Scatter table has been trashed!");
+                    BSASSERT(277, SCATTER_TABLE_VALID_LINK(pEntry->pNext), "Scatter table has been trashed.");
                     if (pEntry->QKey() == aKey) {
                         pResult = pEntry;
                         break;
@@ -178,8 +181,7 @@ public:
             const EntryType *pEntry = HashToEntry(apTable, aHashValue);
             if (pEntry && pEntry->pNext) {
                 do {
-                    BSASSERT(313, pEntry->pNext == pTerminator || (pEntry->pNext >= apTable && static_cast<unsigned int>(pEntry->pNext - apTable) < uiSize),
-                             "Scatter table has been trashed!");
+                    BSASSERT(313, SCATTER_TABLE_VALID_LINK(pEntry->pNext), "Scatter table has been trashed.");
                     if (pEntry->QKey() == aKey) {
                         pResult = pEntry;
                         break;
@@ -250,9 +252,7 @@ public:
             } else {
                 EntryType *pEntry = pHead;
                 do {
-                    BSASSERT(465, pEntry->pNext && (pEntry->pNext == pTerminator ||
-                                                   (pEntry->pNext >= apTable && static_cast<unsigned int>(pEntry->pNext - apTable) < uiSize)),
-                             "Scatter table has been trashed!");
+                    BSASSERT(465, pEntry->pNext && SCATTER_TABLE_VALID_LINK(pEntry->pNext), "Scatter table has been trashed.");
                     if (pEntry->QKey() == aKey) {
                         arPreviousValueHandler = pEntry->QValue();
                         pEntry->SetValue(aValue);
@@ -286,7 +286,8 @@ public:
 
     // 1: added, -1: the key was already there, 0: the table is full
     template <class PreviousValue>
-    int SetAtIfNotPresent(EntryType *apTable, unsigned int auiHashValue, const KT &aKey, const VT &aValue, PreviousValue &arPreviousValueHandler) {
+    int SetAtIfNotPresent(EntryType *apTable, unsigned int auiHashValue, const KT &aKey, const VT &aValue,
+                          PreviousValue &arPreviousValueHandler) {
         int iResult = 0;
         if (apTable) {
             EntryType *pHead = HashToEntry(apTable, auiHashValue);
@@ -297,9 +298,7 @@ public:
             } else {
                 EntryType *pEntry = pHead;
                 do {
-                    BSASSERT(550, pEntry->pNext && (pEntry->pNext == pTerminator ||
-                                                   (pEntry->pNext >= apTable && static_cast<unsigned int>(pEntry->pNext - apTable) < uiSize)),
-                             "Scatter table has been trashed!");
+                    BSASSERT(550, pEntry->pNext && SCATTER_TABLE_VALID_LINK(pEntry->pNext), "Scatter table has been trashed.");
                     if (pEntry->QKey() == aKey) {
                         arPreviousValueHandler = pEntry->QValue();
                         iResult = -1;
@@ -338,9 +337,7 @@ public:
             if (pEntry->pNext) {
                 EntryType *pPrev = nullptr;
                 do {
-                    BSASSERT(621, pEntry->pNext && (pEntry->pNext == pTerminator ||
-                                                    (pEntry->pNext >= apTable && static_cast<unsigned int>(pEntry->pNext - apTable) < uiSize)),
-                             "Scatter table has been trashed!");
+                    BSASSERT(621, pEntry->pNext && SCATTER_TABLE_VALID_LINK(pEntry->pNext), "Scatter table has been trashed.");
                     if (pEntry->QKey() == aKey) {
                         bResult = arFunctor(pEntry->QKey(), pEntry->QValue());
                         if (bResult) {
@@ -363,8 +360,8 @@ public:
                         pEntry = pEntry->pNext;
                     }
                 } while (!bResult && pEntry != pTerminator);
+                SCATTER_TABLE_DEBUG(uiStamp += bResult;)
             }
-            SCATTER_TABLE_DEBUG(uiStamp += bResult;)
         }
         return bResult;
     }
@@ -388,13 +385,15 @@ public:
 
     BSTScatterTableKernel() : uiSize(0), uiFree(0), uiLastFree(0), pTerminator(QTerminatorAddr()) SCATTER_TABLE_DEBUG(, uiStamp(0)) {}
     BSTScatterTableKernel(unsigned int auiSize)
-        : uiSize(auiSize ? RoundUp(auiSize) : 0), uiFree(uiSize), uiLastFree(uiSize), pTerminator(QTerminatorAddr()) SCATTER_TABLE_DEBUG(, uiStamp(0)) {}
+        : uiSize(auiSize ? RoundUp(auiSize) : 0), uiFree(uiSize), uiLastFree(uiSize),
+          pTerminator(QTerminatorAddr()) SCATTER_TABLE_DEBUG(, uiStamp(0)) {}
 
     void Swap(BSTScatterTableKernel &arRhs) {
         BSSwap(uiSize, arRhs.uiSize);
         BSSwap(uiFree, arRhs.uiFree);
         BSSwap(uiLastFree, arRhs.uiLastFree);
         BSSwap(pTerminator, arRhs.pTerminator);
+        SCATTER_TABLE_DEBUG(BSSwap(uiStamp, arRhs.uiStamp);)
     }
 
 protected:
@@ -404,7 +403,7 @@ protected:
     unsigned int uiFree;
     unsigned int uiLastFree;
     EntryType *pTerminator;
-#ifdef F4_BETA
+#ifdef BETAVERSION
     unsigned int uiStamp;
 #endif
 };
@@ -450,7 +449,7 @@ public:
 
         EntryType *pCurr;
         const EntryType *pEnd;
-#ifdef F4_BETA
+#ifdef BETAVERSION
         unsigned int uiStamp;
 #endif
     };
@@ -775,11 +774,13 @@ private:
 
 template <class Key, class Value, template <class, class> class StoragePolicy, template <class> class HashPolicy,
           template <class> class Allocator, int uiDefaultSize>
-class BSTScatterTable : public BSTScatterTableBase<BSTScatterTableTraits<Key, Value, StoragePolicy, HashPolicy<Key>,
-                                                                         Allocator<BSTScatterTableEntry<Key, Value, StoragePolicy> >, uiDefaultSize> > {
+class BSTScatterTable
+    : public BSTScatterTableBase<BSTScatterTableTraits<Key, Value, StoragePolicy, HashPolicy<Key>,
+                                                       Allocator<BSTScatterTableEntry<Key, Value, StoragePolicy> >, uiDefaultSize> > {
 public:
-    typedef BSTScatterTableBase<BSTScatterTableTraits<Key, Value, StoragePolicy, HashPolicy<Key>,
-                                                      Allocator<BSTScatterTableEntry<Key, Value, StoragePolicy> >, uiDefaultSize> > BaseType;
+    typedef BSTScatterTableBase<BSTScatterTableTraits<
+        Key, Value, StoragePolicy, HashPolicy<Key>, Allocator<BSTScatterTableEntry<Key, Value, StoragePolicy> >, uiDefaultSize> >
+        BaseType;
 
 protected:
     BSTScatterTable() {}

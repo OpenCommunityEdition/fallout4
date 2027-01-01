@@ -130,7 +130,7 @@ protected:
 
 class CombatBehaviorSearchInvestigateFromCover : public CombatBehaviorIdle {
 public:
-    CombatBehaviorSearchInvestigateFromCover(float afTime);
+    CombatBehaviorSearchInvestigateFromCover(float afTime = 0.25f) : CombatBehaviorIdle(afTime) {}
     void Enter();
     void Exit();
     void SaveGame(BGSSaveFormBuffer * apSaveGameBuffer) const;

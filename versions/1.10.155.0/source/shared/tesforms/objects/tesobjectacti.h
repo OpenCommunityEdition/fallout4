@@ -80,9 +80,9 @@ public:
     static bool GetCanInteract(TESObjectREFR &arActorRef, TESObjectREFR &arActivatorRef);
     virtual unsigned int GetFullNameLength() const;
     virtual const char *GetFullName() const;
-    virtual bool IsHeadingMarker() const;
+    virtual bool IsHeadingMarker() const { return (GetFormFlags() & 0x4) ? true : false; }
     virtual bool GetPlayable(const TBO_InstanceData *) const { return true; }
-    virtual bool IsHeadtrackMarker() const;
+    virtual bool IsHeadtrackMarker() const { return (GetFormFlags() & 0x400) ? true : false; }
     virtual bool Activate(TESObjectREFR *apItemActivated, TESObjectREFR *apActionRef, TESBoundObject *apObjecttoGet, int aicount);
     bool GetActivateOverrideText(BGSLocalizedString &arOutString) const;
     virtual bool GetActivateText(TESObjectREFR *apItemActivated, BSStringT<char, -1, DynamicMemoryManagementPol> &arstrResultString);

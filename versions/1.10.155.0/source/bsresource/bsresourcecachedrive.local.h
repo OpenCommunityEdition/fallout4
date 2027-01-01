@@ -34,7 +34,7 @@ private:
     void * MyMutex;  // 0x0
 };
 
-namespace `anonymous-namespace' {
+namespace {
 
 template <class T>
 class FunctorBase {
@@ -51,20 +51,20 @@ private:
     unsigned __int64 uiStreamSize;
 };
 
-class StandardFunctor : public BSResource::`anonymous-namespace'::FunctorBase<BSTSmartPointer<BSResource::Stream, BSTSmartPointerIntrusiveRefCount> > {
-    StandardFunctor(const BSResource::`anonymous-namespace'::StandardFunctor &);
+class StandardFunctor : public FunctorBase<BSTSmartPointer<BSResource::Stream, BSTSmartPointerIntrusiveRefCount> > {
+    StandardFunctor(const StandardFunctor &);
 public:
     StandardFunctor(const BSTSmartPointer<BSResource::Stream, BSTSmartPointerIntrusiveRefCount> &, unsigned __int64);
     ~StandardFunctor();
     BSResource::ErrorCode Read(void *, unsigned __int64, unsigned __int64 &) const;
 private:
-    const BSResource::`anonymous-namespace'::StandardFunctor & operator=(const BSResource::`anonymous-namespace'::StandardFunctor &);
+    const StandardFunctor & operator=(const StandardFunctor &);
     unsigned __int64 uiStreamSize;  // 0x10
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace
 
-class AsyncFunctor : public BSResource::`anonymous-namespace'::FunctorBase<BSTSmartPointer<BSResource::AsyncStream, BSTSmartPointerIntrusiveRefCount> > {
+class AsyncFunctor : public FunctorBase<BSTSmartPointer<BSResource::AsyncStream, BSTSmartPointerIntrusiveRefCount> > {
     AsyncFunctor(const BSResource::AsyncFunctor &);
 public:
     AsyncFunctor(const BSTSmartPointer<BSResource::AsyncStream, BSTSmartPointerIntrusiveRefCount> & arspStream, unsigned __int64 auiSize);

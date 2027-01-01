@@ -2,6 +2,7 @@
 #include "bscore/bscoretypes.h"
 #include "bsresource/bsresourceentrydb.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
+#include "shared/distantterrain/bgsdistantobjectblock.h"
 
 class BGSDistantObjectBlock;
 class BSCullingProcess;

@@ -1,5 +1,6 @@
 #pragma once
 
+// The trees in the leaves use the stack of the tree around them: its items hold the slots of any tree.
 template <template <int, class> class STACK, int STACK_SIZE, int STACKLESS_FLAGS>
 template <class TREE, class STACK_TYPE, class QUERY>
 inline void hkcdTreeQueries<STACK, STACK_SIZE, STACKLESS_FLAGS>::unary(const TREE &tree, STACK_TYPE &stackInstance, QUERY &query) {
@@ -23,7 +24,7 @@ inline void hkcdTreeQueries<STACK, STACK_SIZE, STACKLESS_FLAGS>::unary(const TRE
                             continue;
                         case IPC_BOTH: {
                             const int first = IfSelect<QUERY>::call(query, children);
-                            tree.setSlotFromContext(children[1 - first], stackInstance.push());
+                            tree.setSlotFromContext(children[1 - first], reinterpret_cast<typename TREE::Slot &>(stackInstance.push()));
                             IfPushFront<QUERY>::call(query, children[1 - first], false);
                             context = children[first];
                             continue;
@@ -33,7 +34,7 @@ inline void hkcdTreeQueries<STACK, STACK_SIZE, STACKLESS_FLAGS>::unary(const TRE
                         UnaryTrampoline<hkcdTreeQueries, HasGetLeafTree<TREE>::RESULT>::processLeaf(tree, stackInstance, query, context);
                     }
                     if (stackInstance.getSize() > stackBase) {
-                        tree.setContextFromSlot(stackInstance.pop(), context, true);
+                        tree.setContextFromSlot(reinterpret_cast<const typename TREE::Slot &>(stackInstance.pop()), context, true);
                         IfPopNode<QUERY>::call(query, context);
                     } else {
                         break;
@@ -57,6 +58,7 @@ template <class TREE_A, class TREE_B, class STACK_TYPE, class QUERY>
 inline void hkcdTreeQueries<STACK, STACK_SIZE, STACKLESS_FLAGS>::binary(
     bool self, const TREE_A &treeA, const TREE_B &treeB, STACK_TYPE &stackInstance, QUERY &query,
     const typename TREE_A::NodeContext *rootContextA, const typename TREE_B::NodeContext *rootContextB) {
+    typedef SlotPair<TREE_A, TREE_B> Pair;
     if (!treeA.isEmpty() && !treeB.isEmpty()) {
         typename TREE_A::NodeContext contextA;
         typename TREE_B::NodeContext contextB;
@@ -84,9 +86,9 @@ inline void hkcdTreeQueries<STACK, STACK_SIZE, STACKLESS_FLAGS>::binary(
                         typename TREE_A::Slot slots[2];
                         treeA.setSlotFromContext(children[0], slots[0]);
                         treeA.setSlotFromContext(children[1], slots[1]);
-                        stackInstance.push() = SlotPair<TREE_A, TREE_B>(slots[1], slots[1]);
+                        reinterpret_cast<Pair &>(stackInstance.push()) = Pair(slots[1], slots[1]);
                         if (query.processNodes(children[0], children[1])) {
-                            stackInstance.push() = SlotPair<TREE_A, TREE_B>(slots[0], slots[1]);
+                            reinterpret_cast<Pair &>(stackInstance.push()) = Pair(slots[0], slots[1]);
                         }
                         slotA = slots[0];
                         slotB = slots[0];
@@ -111,25 +113,25 @@ inline void hkcdTreeQueries<STACK, STACK_SIZE, STACKLESS_FLAGS>::binary(
                         treeB.setSlotFromContext(childrenB[0], slotsB0);
                         treeB.setSlotFromContext(childrenB[1], slotsB1);
                         if (c11) {
-                            stackInstance.push() = SlotPair<TREE_A, TREE_B>(slotsA[1], slotsB1);
+                            reinterpret_cast<Pair &>(stackInstance.push()) = Pair(slotsA[1], slotsB1);
                         }
                         if (c10) {
-                            stackInstance.push() = SlotPair<TREE_A, TREE_B>(slotsA[1], slotsB0);
+                            reinterpret_cast<Pair &>(stackInstance.push()) = Pair(slotsA[1], slotsB0);
                         }
                         if (c01) {
-                            stackInstance.push() = SlotPair<TREE_A, TREE_B>(slotsA[0], slotsB1);
+                            reinterpret_cast<Pair &>(stackInstance.push()) = Pair(slotsA[0], slotsB1);
                         }
                         if (c00) {
-                            stackInstance.push() = SlotPair<TREE_A, TREE_B>(slotsA[0], slotsB0);
+                            reinterpret_cast<Pair &>(stackInstance.push()) = Pair(slotsA[0], slotsB0);
                         }
                     } else {
                         const unsigned int c0 = query.processNodes(childrenA[0], contextB);
                         const unsigned int c1 = query.processNodes(childrenA[1], contextB);
                         if (c1) {
-                            stackInstance.push() = SlotPair<TREE_A, TREE_B>(slotsA[1], slotB);
+                            reinterpret_cast<Pair &>(stackInstance.push()) = Pair(slotsA[1], slotB);
                         }
                         if (c0) {
-                            stackInstance.push() = SlotPair<TREE_A, TREE_B>(slotsA[0], slotB);
+                            reinterpret_cast<Pair &>(stackInstance.push()) = Pair(slotsA[0], slotB);
                         }
                     }
                 } else if (contextB->isInternal()) {
@@ -141,17 +143,17 @@ inline void hkcdTreeQueries<STACK, STACK_SIZE, STACKLESS_FLAGS>::binary(
                     treeB.setSlotFromContext(childrenB[0], slotsB0);
                     treeB.setSlotFromContext(childrenB[1], slotsB1);
                     if (c1) {
-                        stackInstance.push() = SlotPair<TREE_A, TREE_B>(slotA, slotsB1);
+                        reinterpret_cast<Pair &>(stackInstance.push()) = Pair(slotA, slotsB1);
                     }
                     if (c0) {
-                        stackInstance.push() = SlotPair<TREE_A, TREE_B>(slotA, slotsB0);
+                        reinterpret_cast<Pair &>(stackInstance.push()) = Pair(slotA, slotsB0);
                     }
                 } else {
                     BinaryTrampoline<hkcdTreeQueries, HasGetLeafTree<TREE_A>::RESULT, HasGetLeafTree<TREE_B>::RESULT>::processLeaves(
                         self, treeA, treeB, stackInstance, query, contextA, contextB);
                 }
                 if (stackInstance.getSize() > stackBase) {
-                    const SlotPair<TREE_A, TREE_B> &pair = stackInstance.pop();
+                    const Pair &pair = reinterpret_cast<const Pair &>(stackInstance.pop());
                     slotA = pair.m_nodeA;
                     slotB = pair.m_nodeB;
                     treeA.setContextFromSlot(slotA, contextA, true);

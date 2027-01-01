@@ -147,8 +147,8 @@ public:
         static bool CallStub(Variable &arSelf, stubType apStub NF_EACH(NF_PARAM), Internal::VirtualMachine *apVM,
                              const unsigned int auiStackID,
                              Variable &arRetValue) {
-            typename SelfTraits<T>::Type self = TypeTraits<typename SelfTraits<T>::Type>::ExtractFromVariable(arSelf, *apVM);
             bool bSuccess = true;
+            typename SelfTraits<T>::Type self = TypeTraits<typename SelfTraits<T>::Type>::ExtractFromVariable(arSelf, *apVM);
             if (SelfTraits<T>::IsValid(self))
                 arRetValue = TypeTraits<R>::CreateVarFromValue((*apStub)(apVM, auiStackID, SelfTraits<T>::TypeToPointer(self) NF_EACH(NF_ARGUMENT)),
                                                                *apVM);

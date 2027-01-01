@@ -46,7 +46,12 @@ public:
     const NiPointer<NiNode> &QClone() const { return spClone; }
     bool PollAvailableState() const;
     bool IsFlagSet(BGSArtObjectCloneTask::Flags) const;
-    void SetFlag(BGSArtObjectCloneTask::Flags aeFlag, bool abValue);
+    void SetFlag(BGSArtObjectCloneTask::Flags aeFlag, bool abValue) {
+        if (abValue)
+            uiFlags |= aeFlag;
+        else
+            uiFlags &= ~aeFlag;
+    }
     static void Create(NiPointer<BGSArtObjectCloneTask> &arspCloneTask, BGSArtObject *apArtObject);
 protected:
     virtual void DoRequestHandles();

@@ -1,4 +1,5 @@
 #pragma once
+#include <float.h>
 #include "bscore/bsthashmap.h"
 #include "bsmain/bspointerhandle.h"
 #include "game/ai/aitimer.h"
@@ -31,13 +32,13 @@ template <int T, int U> class BSUntypedPointerHandle;
 
 class CombatBehaviorMovementIdle : public CombatBehaviorIdle {
 public:
-    CombatBehaviorMovementIdle(float afTime);
+    CombatBehaviorMovementIdle(float afTime = 0.25f) : CombatBehaviorIdle(afTime) {}
     void Enter();
 };
 
 class CombatBehaviorTrackTarget : public CombatBehaviorAction {
 public:
-    CombatBehaviorTrackTarget(float afMaxDistance, bool abTrackLastSeen);
+    CombatBehaviorTrackTarget(float afMaxDistance = FLT_MAX, bool abTrackLastSeen = true);
     ~CombatBehaviorTrackTarget();
     void Update() {}
     void SaveGame(BGSSaveFormBuffer * apSaveGameBuffer) const;
@@ -48,7 +49,7 @@ protected:
 
 class CombatBehaviorWatchTarget : public CombatBehaviorMovementIdle {
 public:
-    CombatBehaviorWatchTarget(float afTime, float afMaxDistance, bool abWatchLastSeen);
+    CombatBehaviorWatchTarget(float afTime = 0.25f, float afMaxDistance = FLT_MAX, bool abWatchLastSeen = false);
     void SaveGame(BGSSaveFormBuffer * apSaveGameBuffer) const;
     void LoadGame(BGSLoadFormBuffer * apLoadGameBuffer);
 protected:
@@ -57,7 +58,7 @@ protected:
 
 class CombatBehaviorFaceAngle : public CombatBehaviorAction {
 public:
-    CombatBehaviorFaceAngle(float afAngle, bool abRelative);
+    CombatBehaviorFaceAngle(float afAngle = 0.0f, bool abRelative = false);
     ~CombatBehaviorFaceAngle();
     void Update();
     void SaveGame(BGSSaveFormBuffer * apSaveGameBuffer) const;

@@ -249,10 +249,10 @@ __forceinline T &hkArrayBase<T>::_expandOne(hkMemoryAllocator &alloc) {
 
 template <class T>
 __forceinline T *hkArrayBase<T>::expandByUnchecked(int n) {
-    T *ptr = m_data + m_size;
-    hkArrayUtil::construct(ptr, n, typename hkTrait::IsPodType<T>::type());
-    m_size += n;
-    return ptr;
+    const int oldSize = m_size;
+    hkArrayUtil::construct(m_data + oldSize, n, typename hkTrait::IsPodType<T>::type());
+    m_size = oldSize + n;
+    return m_data + oldSize;
 }
 
 template <class T>
@@ -370,28 +370,28 @@ inline hkArray<T, Allocator>::~hkArray() {
 }
 
 template <class T, class Allocator>
-inline hkArray<T, Allocator>::hkArray(int n) {
-    int capacity = n;
-    T *ptr = capacity ? Allocator().get(this).template _bufAlloc<T>(capacity) : 0;
-    this->_setDataUnchecked(ptr, n, capacity ? capacity : hkArrayBase<T>::DONT_DEALLOCATE_FLAG);
-    hkArrayUtil::construct(ptr, n, typename hkTrait::IsPodType<T>::type());
+__forceinline hkArray<T, Allocator>::hkArray(int n) {
+    const int size = n;
+    T *ptr = n ? Allocator().get(this).template _bufAlloc<T>(n) : 0;
+    this->_setDataUnchecked(ptr, size, n ? n : hkArrayBase<T>::DONT_DEALLOCATE_FLAG);
+    hkArrayUtil::construct(ptr, size, typename hkTrait::IsPodType<T>::type());
 }
 
 template <class T, class Allocator>
 inline hkArray<T, Allocator>::hkArray(int n, const T &t) {
-    int capacity = n;
-    T *ptr = capacity ? Allocator().get(this).template _bufAlloc<T>(capacity) : 0;
-    this->_setDataUnchecked(ptr, n, capacity ? capacity : hkArrayBase<T>::DONT_DEALLOCATE_FLAG);
-    hkArrayUtil::constructWithCopy(ptr, n, t, typename hkTrait::IsPodType<T>::type());
+    const int size = n;
+    T *ptr = n ? Allocator().get(this).template _bufAlloc<T>(n) : 0;
+    this->_setDataUnchecked(ptr, size, n ? n : hkArrayBase<T>::DONT_DEALLOCATE_FLAG);
+    hkArrayUtil::constructWithCopy(ptr, size, t, typename hkTrait::IsPodType<T>::type());
 }
 
 template <class T, class Allocator>
 inline hkArray<T, Allocator>::hkArray(const hkArray<T, Allocator> &a) {
-    const int n = a.getSize();
-    int capacity = n;
-    T *ptr = capacity ? Allocator().get(this).template _bufAlloc<T>(capacity) : 0;
-    this->_setDataUnchecked(ptr, n, capacity ? capacity : hkArrayBase<T>::DONT_DEALLOCATE_FLAG);
-    hkArrayUtil::constructWithArray(ptr, n, a.m_data, typename hkTrait::IsPodType<T>::type());
+    int n = a.getSize();
+    const int size = n;
+    T *ptr = n ? Allocator().get(this).template _bufAlloc<T>(n) : 0;
+    this->_setDataUnchecked(ptr, size, n ? n : hkArrayBase<T>::DONT_DEALLOCATE_FLAG);
+    hkArrayUtil::constructWithArray(ptr, size, a.m_data, typename hkTrait::IsPodType<T>::type());
 }
 
 template <class T, class Allocator>

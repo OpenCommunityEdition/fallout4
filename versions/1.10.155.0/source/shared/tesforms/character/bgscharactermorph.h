@@ -17,7 +17,8 @@ namespace BSStreamer { class ScrapStreamer; }
 namespace BGSCharacterMorph {
 
 struct BONE_MODIFIER_MIN_MAX {
-    BONE_MODIFIER_MIN_MAX(float afMinY, float afMinZ, float afMaxY, float afMaxZ);
+    BONE_MODIFIER_MIN_MAX(float afMinY, float afMinZ, float afMaxY, float afMaxZ)
+        : fMinY(afMinY), fMinZ(afMinZ), fMaxY(afMaxY), fMaxZ(afMaxZ) {}
     float fMinY;
     float fMinZ;
     float fMaxY;
@@ -46,7 +47,7 @@ struct Slider {
 private:
     Slider(const BGSCharacterMorph::Slider &auiID);
 public:
-    Slider(unsigned int auiID);
+    Slider(unsigned int auiID) : uiUniqueID(auiID) {}
     unsigned int QID() const { return uiUniqueID; }
     bool operator==(const BGSCharacterMorph::Slider &) const;
 private:

@@ -1,6 +1,7 @@
 #pragma once
 #include "bsmain/bstexturedb.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "gamebryo/corelibs/nimain/bsgeometry.h"
 #include "gamebryo/corelibs/nimain/nicolor.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "shared/sky/skyobject.h"

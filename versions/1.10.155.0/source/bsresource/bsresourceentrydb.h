@@ -298,19 +298,19 @@ private:
     T *pEntry;
 };
 
-// The types of a database, from its factory: the struct that has the arguments and the data of an entry, and creates and destroys it.
+// A database, and its factory: the struct that has the arguments and the data of an entry, and creates and destroys it.
+// Handles name these traits, and need no definition of the factory for it: so there are no types here that come from it.
 template <class Factory, class DB>
 struct EntryDBTraits {
 public:
     typedef Factory FactoryType;
-    typedef typename Factory::ArgsType UserArgsType;
-    typedef typename Factory::StorageType StorageType;
+    typedef DB DatabaseType;
 
     // What a request keeps until it is its turn.
     struct CArgs {
     public:
         CArgs() {}
-        CArgs(BSFixedString &&aNameText, const UserArgsType &arUserArgs) : UserArgs(arUserArgs), NameText(aNameText) {}
+        CArgs(BSFixedString &&aNameText, const typename Factory::ArgsType &arUserArgs) : UserArgs(arUserArgs), NameText(aNameText) {}
         CArgs(const CArgs &arRhs) : UserArgs(arRhs.UserArgs), NameText(arRhs.NameText) {}
         ~CArgs() {}
 
@@ -320,15 +320,9 @@ public:
             return *this;
         }
 
-        UserArgsType UserArgs;
+        typename Factory::ArgsType UserArgs;
         BSFixedString NameText;
     };
-
-    typedef Entry<StorageType, CArgs> EntryType;
-    typedef EntryQueue<EntryType> QueueType;
-    typedef EntryBucketQueue<EntryType, FactoryReleaseSteps<Factory>::Value> ReleaseQueueType;
-    typedef RHandleType<EntryType, DB> HandleType;
-    typedef Streamer<HandleType, FactoryRequestQueueSize<Factory>::Value> StreamerType;
 };
 
 // The entries of a database, by name; the requests to load them; and those without references, which are released after some time.
@@ -336,15 +330,15 @@ template <class Traits>
 struct EntryDBBase : protected EntryDBBaseUtil, private Traits::FactoryType {
 public:
     typedef EntryDBBase<Traits> DBType;
-    typedef typename Traits::UserArgsType UserArgsType;
-    typedef typename Traits::CArgs CArgsType;
-    typedef typename Traits::StorageType StorageType;
-    typedef typename Traits::EntryType EntryType;
-    typedef typename Traits::QueueType QueueType;
-    typedef typename Traits::StreamerType StreamerType;
-    typedef typename Traits::ReleaseQueueType ReleaseQueueType;
-    typedef typename Traits::HandleType HandleType;
     typedef typename Traits::FactoryType FactoryType;
+    typedef typename FactoryType::ArgsType UserArgsType;
+    typedef typename FactoryType::StorageType StorageType;
+    typedef typename Traits::CArgs CArgsType;
+    typedef Entry<StorageType, CArgsType> EntryType;
+    typedef EntryQueue<EntryType> QueueType;
+    typedef EntryBucketQueue<EntryType, FactoryReleaseSteps<FactoryType>::Value> ReleaseQueueType;
+    typedef RHandleType<EntryType, typename Traits::DatabaseType> HandleType;
+    typedef Streamer<HandleType, FactoryRequestQueueSize<FactoryType>::Value> StreamerType;
     typedef REntryCache<EntryCacheTraits<StorageType, CArgsType, DAP, 64> > ECType;
 
 private:

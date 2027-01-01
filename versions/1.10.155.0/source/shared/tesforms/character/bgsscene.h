@@ -293,7 +293,7 @@ public:
         else
             uiFlags &= ~(1 << aeFlag);
     }
-    bool QStartsEnabled() const;
+    bool QStartsEnabled() const { return (uiFlags & 0x1) ? true : false; }
     bool QStopsQuest() const { return (uiFlags & 0x2) ? true : false; }
     bool QShowAllTextInEditor() const;
     bool QSceneRepeats() const { return (uiFlags & 0x8) ? true : false; }

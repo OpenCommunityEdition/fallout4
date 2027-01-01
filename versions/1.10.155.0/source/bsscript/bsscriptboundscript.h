@@ -29,8 +29,8 @@ public:
         SimpleValue(TypeInfo::RawType arOther);
 
         SimpleValue() : eType(TypeInfo::NONE), eDiffType(DIFF_EDIT) {
-            data[uiLengthElementC] = 0;
             data[uiPointerElementC] = 0;
+            data[uiLengthElementC] = 0;
         }
 
         ~SimpleValue();

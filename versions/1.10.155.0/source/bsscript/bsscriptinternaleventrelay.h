@@ -3,6 +3,7 @@
 #include "bscore/bsscraparray.h"
 #include "bscore/bsthashmap.h"
 #include "bscore/bstset.h"
+#include "bsscript/bsscriptobject.h"
 #include "bssystem/bstsmartpointer.h"
 
 class BSFixedString;

@@ -87,8 +87,8 @@ struct Codec32 {
     Codec32(hkFinishLoadedObjectFlag f) {}
     Codec32() {}
     void getAabb(hkAabb &aabb) const {
-        aabb.m_min = m_aabb.m_min;
         aabb.m_max.setXYZ_0(m_aabb.m_max);
+        aabb.m_min = m_aabb.m_min;
     }
     void setAabb(const hkAabb &aabb) {
         m_aabb.m_min.setXYZ(aabb.m_min);

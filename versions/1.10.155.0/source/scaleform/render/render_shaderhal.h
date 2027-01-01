@@ -12,7 +12,7 @@ namespace Render {
 template <class ShaderManager, class ShaderInterface>
 class ShaderHAL : public HAL {
 public:
-    typedef const D3D1x::ShaderPair Shader;
+    typedef typename ShaderInterface::Shader Shader;
 
     ShaderManager SManager;
     ShaderInterface ShaderData;

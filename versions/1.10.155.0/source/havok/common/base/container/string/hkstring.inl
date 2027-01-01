@@ -37,6 +37,16 @@ inline void hkString::memCpy16(void *dst, const void *src) {
 }
 
 template <>
+inline void hkString::memCpy16<32>(void *dst, const void *src) {
+    float *d = static_cast<float *>(dst);
+    const float *s = static_cast<const float *>(src);
+    __m128 q0 = _mm_load_ps(s);
+    __m128 q1 = _mm_load_ps(s + 4);
+    _mm_store_ps(d, q0);
+    _mm_store_ps(d + 4, q1);
+}
+
+template <>
 inline void hkString::memCpy16<64>(void *dst, const void *src) {
     float *d = static_cast<float *>(dst);
     const float *s = static_cast<const float *>(src);
@@ -51,9 +61,9 @@ inline void hkString::memCpy16<64>(void *dst, const void *src) {
 }
 
 inline void hkString::memSet4(void *dst, int value, int numWords) {
-    int *d = static_cast<int *>(dst);
-    for (int i = 0; i < numWords; ++i) {
-        d[i] = value;
+    unsigned int *d = static_cast<unsigned int *>(dst);
+    for (int i = numWords - 1; i >= 0; --i) {
+        *d++ = value;
     }
 }
 

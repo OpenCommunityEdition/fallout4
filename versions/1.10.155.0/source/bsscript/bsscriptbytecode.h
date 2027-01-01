@@ -1,4 +1,5 @@
 #pragma once
+#include <new>
 #include <string.h>
 #include "bscore/bscoretypes.h"
 #include "bssystem/bsfixedstring.h"
@@ -141,6 +142,7 @@ public:
         case TypeName:
             ConstructSVal(arOther.QStr());
             break;
+        case None:
         case IntLit:
         case FloatLit:
         case BoolLit:

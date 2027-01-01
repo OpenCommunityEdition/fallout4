@@ -95,7 +95,7 @@ public:
     virtual void ClearData();
     virtual void Clone3D(TESObjectREFR *apRequester, NiPointer<NiAVObject> &arsp3d, bool aDeepCopy);
     virtual void UnClone3D(TESObjectREFR *apRequester);
-    bool GetHitScan() const;
+    bool GetHitScan() const { return (Data.iFlags & 0x1) ? true : false; }
     bool GetHasExplosion() const { return (Data.iFlags & 0x2) ? true : false; }
     bool GetHasExplosionAltTrigger() const { return (Data.iFlags & 0x4) ? true : false; }
     bool GetHasMuzzleFlash() const { return (Data.iFlags & 0x8) ? true : false; }

@@ -7,15 +7,15 @@ class NiAVObject;
 class NiParticles;
 template <class T, class U> class BSTArray;
 
-namespace `anonymous-namespace' {
+namespace {
 
 class FindNiParticlesFunctor {
-    FindNiParticlesFunctor(const `anonymous-namespace'::FindNiParticlesFunctor &);
+    FindNiParticlesFunctor(const FindNiParticlesFunctor &);
 public:
     FindNiParticlesFunctor(BSTArray<NiParticles *, BSTArrayHeapAllocator> &);
     BSVisit::BSVisitControl operator()(NiAVObject *);
 private:
-    `anonymous-namespace'::FindNiParticlesFunctor & operator=(const `anonymous-namespace'::FindNiParticlesFunctor &);
+    FindNiParticlesFunctor & operator=(const FindNiParticlesFunctor &);
     BSTArray<NiParticles *, BSTArrayHeapAllocator> & rParticlesA;  // 0x0
 };
 
@@ -26,4 +26,4 @@ private:
     NiPoint3 kCameraLoc;  // 0x0
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

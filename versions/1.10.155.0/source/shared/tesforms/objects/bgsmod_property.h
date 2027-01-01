@@ -1,6 +1,9 @@
 #pragma once
 #include "bscore/bsassert.h"
 
+#undef BS_FILE
+#define BS_FILE "g:\\_f4\\code\\gamesln\\shared\\tesforms\\objects\\BGSMod_Property.h"
+
 class BSFixedString;
 class TESForm;
 namespace BGSMod { namespace Property { class Mod; }}

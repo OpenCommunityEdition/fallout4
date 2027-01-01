@@ -1,8 +1,9 @@
 #pragma once
+#include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
+#include "bspathfinding/bspathingdoor.h"
 
 class BSNavmeshInfo;
-class BSPathingDoor;
 class BSScrapArrayAllocator;
 template <class T, template <class> class U> class BSTSmartPointer;
 template <class T> struct BSNavmeshInfoPathBase;
@@ -10,10 +11,14 @@ template <class T> struct BSTSmartPointerIntrusiveRefCount;
 
 template <class T>
 struct BSNavmeshInfoPathBase {
-    // TODO BSNavmeshInfoPathBase: DEPENDENT BSNavmeshInfoPathBase(const BSNavmeshInfoPathBase<T> &)
-    // TODO BSNavmeshInfoPathBase: DEPENDENT BSNavmeshInfoPathBase()
-    // TODO Clear: DEPENDENT Clear(DEPENDENT)
-    // TODO Invariant: DEPENDENT Invariant()
+    BSNavmeshInfoPathBase() {}
+    BSNavmeshInfoPathBase(const BSNavmeshInfoPathBase<T> &);
+
+    template <class U>
+    void CopyTo(BSNavmeshInfoPathBase<U> &arOther);
+    void Clear(bool abFreeMemory);
+    bool Invariant() const;
+
 private:
     const BSNavmeshInfoPathBase<T> & operator=(const BSNavmeshInfoPathBase<T> &);
 public:

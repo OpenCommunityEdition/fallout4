@@ -3,6 +3,9 @@
 #include "bssystem/bsbasicstreamer.h"
 #include "shared/fileio/tesfile.h"
 
+#undef BS_FILE
+#define BS_FILE "g:\\_f4\\code\\gamesln\\shared\\tesforms\\objects\\BGSFormStreamer.h"
+
 class TESForm;
 
 namespace BSStreamer {

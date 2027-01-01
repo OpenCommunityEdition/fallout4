@@ -4,6 +4,7 @@
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "shared/extradata/extradatalist.h"
 #include "shared/sharedenums.h"
+#include "shared/tesforms/world/tesobjectrefr.h"
 
 class Actor;
 class BGSConstructibleObject;

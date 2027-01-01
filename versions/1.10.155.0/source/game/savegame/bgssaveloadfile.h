@@ -1,6 +1,7 @@
 #pragma once
 #include <limits.h>
 #include <windows.h>
+#include "bscore/memorymanager.h"
 #include "bsgraphics/bsgraphicstypes.h"
 #include "game/savegame/bgssaveloaddefines.h"
 

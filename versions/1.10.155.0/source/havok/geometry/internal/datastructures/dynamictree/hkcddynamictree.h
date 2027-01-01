@@ -73,12 +73,12 @@ struct Tree : public STORAGE {
     static const hkClass &staticClass();
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(Tree);
     Tree(hkFinishLoadedObjectFlag f) : STORAGE(f) {}
-    Tree() : m_numLeaves(0), m_path(0), m_root(0) {}
+    Tree() { clear(); }
     void clear() {
         this->releaseAll();
-        m_numLeaves = 0;
-        m_path = 0;
         m_root = 0;
+        m_path = 0;
+        m_numLeaves = 0;
     }
     template <class DATA>
     typename STORAGE::Index insert(const typename STORAGE::PackAabb &aabb, DATA leafData);
@@ -93,7 +93,7 @@ struct Tree : public STORAGE {
     int getMemoryFootPrint() const;
     void getDomain(typename STORAGE::PackAabb &aabbOut) const {
         if (m_root) {
-            getNode(m_root)->getAabb(aabbOut);
+            getNode(m_root, false)->getAabb(aabbOut);
         } else {
             aabbOut.setEmpty();
         }

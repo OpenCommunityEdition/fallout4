@@ -1,6 +1,7 @@
 #pragma once
 #include "bscore/bstarray.h"
 #include "bspathfinding/astarsearch.h"
+#include "bspathfinding/bsfastnavmeshlocation.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 
 class BSNavmesh;

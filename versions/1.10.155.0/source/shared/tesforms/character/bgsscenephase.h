@@ -17,11 +17,11 @@ public:
     void Copy(BGSScenePhase *apCopy);
     const TESCondition &QStartConditions() const { return StartConditions; }
     const TESCondition &QCompletionConditions() const { return CompletionConditions; }
-    bool QWalkAwayPhase() const;
+    bool QWalkAwayPhase() const { return (iPhaseFlags & 0x1) ? true : false; }
     void SetWalkAwayPhase(bool);
-    bool QDontRunEndScriptPhase() const;
+    bool QDontRunEndScriptPhase() const { return (iPhaseFlags & 0x2) ? true : false; }
     void SetDontRunEndScriptPhase(bool);
-    bool QInheritPhase() const;
+    bool QInheritPhase() const { return (iPhaseFlags & 0x4) ? true : false; }
     void SetInheritPhase(bool abInherit) {
         if (abInherit)
             iPhaseFlags |= 0x4;

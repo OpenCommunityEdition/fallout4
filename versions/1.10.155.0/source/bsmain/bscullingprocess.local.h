@@ -18,7 +18,7 @@ class NiFrustumPlanes;
 template <class T> struct BSTSingletonSDMOpStaticBuffer;
 namespace CullingJob { class BatchCull; class SubGroupScrapHeap; struct SubGroup; struct SubGroupAlloc; }
 
-namespace `anonymous-namespace' {
+namespace {
 
 class CullerArenaScrapHeap : public BSTSingletonSDM<CullerArenaScrapHeap, BSTSingletonSDMOpStaticBuffer> {
 public:
@@ -30,7 +30,7 @@ private:
     BSNonReentrantSpinLock Lock;  // 0x98
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace
 
 namespace CullingJob {
 

@@ -28,7 +28,7 @@ public:
     class BodyTextItem {
     public:
         BodyTextItem(const BGSTerminal::BodyTextItem &arSourceItem);
-        BodyTextItem();
+        BodyTextItem() {}
         const BGSLocalizedString &QItemText() const { return ItemText; }
         const TESCondition &QConditions() const { return Conditions; }
     private:
@@ -56,7 +56,7 @@ public:
         MenuItem(const BGSTerminal::MenuItem &arSourceItem);
         MenuItem();
         ~MenuItem();
-        bool IsFlagSet(BGSTerminal::MenuItem::Flag aeFlag) const;
+        bool IsFlagSet(BGSTerminal::MenuItem::Flag aeFlag) const { return (1 << aeFlag) & ucFlags; }
         bool ReturnsToTopLevel() const { return ucFlags & 1; }
         void SetReturnsToTopLevel(bool);
         bool ForcesRedraw() const { return (ucFlags >> 1) & 1; }
@@ -65,7 +65,7 @@ public:
         bool QResultIsText() const { return (ucFlags >> 3) & 1; }
         bool QResultIsImage() const { return (ucFlags >> 4) & 1; }
         bool QResultIsHolotape() const { return (ucFlags >> 5) & 1; }
-        BGSTerminal *GetSubMenu() const;
+        BGSTerminal *GetSubMenu() const { return (ucFlags & 0x4) ? unSelectionResult.pSubMenu : 0; }
         const char *GetDisplayText() const;
         BGSLocalizedString *GetDisplayText_BGSLS() const;
         TESTexture *GetDisplayImage() const;
@@ -80,7 +80,12 @@ public:
         const TESCondition &QConditions() const { return Conditions; }
         unsigned short QPapyrusID() const { return usID; }
     protected:
-        void SetFlag(BGSTerminal::MenuItem::Flag aeFlag, bool abSetting);
+        void SetFlag(BGSTerminal::MenuItem::Flag aeFlag, bool abSetting) {
+            if (abSetting)
+                ucFlags |= 1 << aeFlag;
+            else
+                ucFlags &= ~(1 << aeFlag);
+        }
     private:
         void LoadDisplayResultString(TESFile &arFile);
     public:

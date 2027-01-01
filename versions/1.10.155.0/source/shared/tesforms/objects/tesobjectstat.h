@@ -34,7 +34,7 @@ public:
     bool QIsSkyObject() const;
     virtual bool IsHeadingMarker() const;
     virtual bool GetPlayable(const TBO_InstanceData *) const { return true; }
-    virtual bool IsHeadtrackMarker() const;
+    virtual bool IsHeadtrackMarker() const { return (GetFormFlags() & 0x400) ? true : false; }
     bool GetHasDirectionalMaterial() const { return data.pMaterialObj != 0; }
     float QDirectionalMaterialThresholdAngle() const { return data.fMaterialThresholdAngle; }
     void SetDirectionalMaterialThresholdAngle(float);

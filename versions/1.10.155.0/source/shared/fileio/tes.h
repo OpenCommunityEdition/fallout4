@@ -15,6 +15,9 @@
 #include "sdk/directx/include/d3dx9tex.h"
 #include "shared/sharedenums.h"
 
+#undef BS_FILE
+#define BS_FILE "g:\\_f4\\code\\gamesln\\shared\\fileio\\TES.h"
+
 class AddCellGrassTask;
 class BGSKeyword;
 class BGSLoadGameBuffer;

@@ -10,24 +10,24 @@ namespace BSResource { struct ID; template <class T, class U> class Entry; templ
 
 namespace BSModelDB {
 
-namespace `anonymous-namespace' {
+namespace {
 
 struct OutputModelInfoFunctor {
 private:
-    OutputModelInfoFunctor(const BSModelDB::`anonymous-namespace'::OutputModelInfoFunctor &);
+    OutputModelInfoFunctor(const OutputModelInfoFunctor &);
     OutputModelInfoFunctor();
 public:
     OutputModelInfoFunctor(NiBinaryStream *, unsigned int);
     ~OutputModelInfoFunctor();
     BSContainer::ForEachResult operator()(const BSResource::ID &, const BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>, BSResource::EntryDBTraits<BSModelDB::DBTraits, BSResource::EntryDB<BSModelDB::DBTraits> >::CArgs>, BSResource::EntryDB<BSModelDB::DBTraits> > &);
 private:
-    const BSModelDB::`anonymous-namespace'::OutputModelInfoFunctor & operator=(const BSModelDB::`anonymous-namespace'::OutputModelInfoFunctor &);
+    const OutputModelInfoFunctor & operator=(const OutputModelInfoFunctor &);
     NiBinaryStream * pStream;  // 0x0
     char cTextLine[388];  // 0x8
     unsigned int uiMinReferences;  // 0x18c
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace
 
 class OnShutdownFunctor {
 public:

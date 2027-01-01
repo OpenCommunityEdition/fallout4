@@ -1,6 +1,7 @@
 #pragma once
 #include "bsaudio/bssoundhandle.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "shared/misc/lipsynchanimdb.h"
 #include "shared/tesforms/character/tesnpcdef.h"
 
 class LipSynchAnim;

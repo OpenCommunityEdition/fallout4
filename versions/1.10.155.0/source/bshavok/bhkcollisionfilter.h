@@ -19,18 +19,34 @@ template <class T> struct BSTSingletonSDMOpStaticBuffer;
 
 class CFilter {
 public:
-    CFilter(COL_LAYER aeLayer, unsigned int aiGroup, BIPED_PART aePart);
-    CFilter(unsigned int iV);
+    CFilter(COL_LAYER aeLayer, unsigned int aiGroup, BIPED_PART aePart) { Init(aeLayer, aiGroup, aePart); }
+    CFilter(unsigned int iV) : uiFilter(iV) {}
     bool QLinkedGroup() const { return (uiFilter >> 15) & 1; }
-    void SetLinkedGroup(bool abTF);
+    void SetLinkedGroup(bool abTF) {
+        if (abTF) {
+            uiFilter |= 0x8000;
+        } else {
+            uiFilter &= ~0x8000;
+        }
+    }
     bool QNoCollision() const { return (uiFilter >> 14) & 1; }
-    void SetNoCollision(bool abTF);
+    void SetNoCollision(bool abTF) {
+        if (abTF) {
+            uiFilter |= 0x4000;
+        } else {
+            uiFilter &= ~0x4000;
+        }
+    }
     bool QMoppScaled() const { return (uiFilter >> 13) & 1; }
     void SetMoppScaled(bool);
-    bool QBipLayer() const;
-    bool QCCBumper() const;
-    void SetCCTriggerOnly(bool abTriggerOnlyCollision);
-    bool GetCCTriggerOnly() const;
+    bool QBipLayer() const { return GetLayer() == L_BIPED || GetLayer() == L_DEADBIP || GetLayer() == L_BIPED_NO_CC; }
+    bool QCCBumper() const { return GetLayer() == L_CHARCONTROLLER && GetPart() == 0x1F; }
+    void SetCCTriggerOnly(bool abTriggerOnlyCollision) {
+        if (GetLayer() == L_CHARCONTROLLER) {
+            SetLinkedGroup(abTriggerOnlyCollision);
+        }
+    }
+    bool GetCCTriggerOnly() const { return GetLayer() == L_CHARCONTROLLER ? QLinkedGroup() : false; }
     COL_LAYER GetLayer() const { return static_cast<COL_LAYER>(uiFilter & 0x7F); }
     void SetLayer(COL_LAYER aeLayer) {
         uiFilter &= ~0x7F;
@@ -39,14 +55,20 @@ public:
     BIPED_PART GetBipedPart() const { return static_cast<BIPED_PART>((uiFilter >> 8) & 0x1F); }
     unsigned int GetPart() const { return (uiFilter >> 8) & 0x1F; }
     void SetPart(unsigned int);
-    unsigned int GetGroup() const;
-    void SetGroup(unsigned int aiGroup);
-    void Init(COL_LAYER aeLayer, unsigned int aiGroup, BIPED_PART aePart);
-    // TODO operator <type>: its parameters differ between instantiations
-    // TODO operator <type>: its parameters differ between instantiations
-    // TODO operator <type>: its parameters differ between instantiations
-    // TODO operator <type>: its parameters differ between instantiations
-    bool operator==(COL_LAYER aeRef) const;
+    unsigned int GetGroup() const { return uiFilter >> 16; }
+    void SetGroup(unsigned int aiGroup) {
+        uiFilter &= 0xFFFF;
+        uiFilter |= aiGroup << 16;
+    }
+    void Init(COL_LAYER aeLayer, unsigned int aiGroup, BIPED_PART aePart) { uiFilter = aeLayer | (aiGroup << 16) | (aePart << 8); }
+    CFilter &operator=(unsigned int aiFilter) {
+        uiFilter = aiFilter;
+        return *this;
+    }
+
+    operator unsigned int() { return uiFilter; }
+    operator COL_LAYER() { return GetLayer(); }
+    bool operator==(COL_LAYER aeRef) const { return GetLayer() == aeRef; }
     bool operator==(BIPED_PART aeRef) const;
     bool operator==(unsigned int aeRef) const;
     void MakeSubShapeFilter();
@@ -57,11 +79,11 @@ class bhkCollisionFilter : public hknpCollisionFilter, public BSTSingletonSDM<bh
 public:
     bhkCollisionFilter();
     unsigned int GetCurSystemGroup() const;
-    unsigned int GetLayerGroup(COL_LAYER aeLayer) const;
+    unsigned int GetLayerGroup(COL_LAYER aeLayer) const { return uiLayerGroupA[aeLayer]; }
     bool IsCollisionEnabled(CFilter aInfoA, CFilter aInfoB) const;
     void GetDebugColor(CFilter aiFilter, NiColor &arColor) const;
     unsigned __int64 GetCollisionFlags(COL_LAYER aeLayer) const;
-    bool QIsTriggerVolume(COL_LAYER aeLayer) const;
+    bool QIsTriggerVolume(COL_LAYER aeLayer) const { return (ulTriggerVolume & (1ULL << aeLayer)) != 0; }
     bool QIsSensor(COL_LAYER) const;
     const char *GetLayerName(COL_LAYER aeLayer) const;
     const char *GetPartName(BIPED_PART aePart) const;

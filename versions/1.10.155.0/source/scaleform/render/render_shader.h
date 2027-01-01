@@ -91,7 +91,7 @@ public:
         CPF_HalfPixelOffset = 1,
         CPF_InvertedViewport,
     };
-    typedef const D3D1x::ShaderPair Shader;
+    typedef typename ShaderInterface::Shader Shader;
 
     StaticShaderManager(ProfileViews *prof) : Profiler(prof) { }
     virtual ~StaticShaderManager() { }

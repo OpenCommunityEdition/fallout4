@@ -1,4 +1,5 @@
 #pragma once
+#include "bssystem/bsfixedstring.h"
 #include "shared/ai/iproceduretreeitem.h"
 
 class IProcedure;

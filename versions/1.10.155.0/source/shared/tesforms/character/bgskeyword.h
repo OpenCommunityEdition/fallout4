@@ -42,7 +42,7 @@ public:
     virtual void InitializeData();
     virtual void ClearData();
     virtual bool Load(TESFile *apFile);
-    bool QRestrictedKeyword() const;
+    bool QRestrictedKeyword() const { return (GetFormFlags() & 0x8000) ? true : false; }
     bool IsType(BGSKeyword::KeywordType aeType) const;
     virtual void InitItemImpl();
     const char *GetDisplayName() const;

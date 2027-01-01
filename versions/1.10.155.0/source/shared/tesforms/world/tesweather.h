@@ -121,7 +121,7 @@ public:
         WDF_HUD_RAIN = 128,
     };
     struct WeatherSound {
-        WeatherSound();
+        WeatherSound() : pSoundForm(0), eType(TESWeather::WST_DEFAULT) {}
         WeatherSound(BGSSoundDescriptorForm *, TESWeather::SoundType);
         void LoadFrom(const BSStreamer::ScrapStreamer &arStreamer);
         BGSSoundDescriptorForm *pSoundForm;
@@ -138,7 +138,7 @@ public:
     };
     struct SpellData {
         static unsigned int GetSaveSize();
-        SpellData();
+        SpellData() : pSpell(0), fThreshold(0.0f) {}
         void Clear() {
             pSpell = 0;
             fThreshold = 0;
@@ -153,7 +153,9 @@ public:
     struct SkyStaticFunctor {
         virtual BSContainer::ForEachResult operator()(TESObjectSTAT *) = 0;
     };
-    static TESWeather::WeatherDataFlag GetWeatherDataFlag(unsigned int auiFlagNum);
+    static TESWeather::WeatherDataFlag GetWeatherDataFlag(unsigned int auiFlagNum) {
+        return static_cast<WeatherDataFlag>(1 << auiFlagNum);
+    }
     bool QPermanentAurora() const { return (ucWeatherData[11] >> 4) & 1; }
     bool QAuroraFollowsSun() const;
     void SetPermanentAurora(bool);
@@ -165,7 +167,7 @@ public:
     unsigned int QNumCloudLayers() const;
     void SetNumCloudLayers(unsigned int);
     const TESTexture *GetCloudTexture(int aiLayer) const { return &cloudTexture[aiLayer]; }
-    float GetFogData(TESWeather::FogData aType) const;
+    float GetFogData(TESWeather::FogData aType) const { return fFogData[aType]; }
     const TESWeather::WeatherSoundList *GetSoundList() const { return &soundList; }
     bool GetCloudLayerEnabled(unsigned int auiLayer) const;
     void SetCloudLayerEnabled(unsigned int, bool);
@@ -173,8 +175,8 @@ public:
         SkyStaticsA.ForEach<struct TESWeather::SkyStaticFunctor>(arFunctor);
     }
     TESImageSpace *GetImageSpace(unsigned int auiTime) const;
-    void SetImageSpace(unsigned int auiTime, TESImageSpace *apImageSpace);
-    BGSGodRays *GetGodRays(unsigned int auiTime) const;
+    void SetImageSpace(unsigned int auiTime, TESImageSpace *apImageSpace) { pImageSpace[auiTime] = apImageSpace; }
+    BGSGodRays *GetGodRays(unsigned int auiTime) const { return auiTime < 8 ? pGodRaysA[auiTime] : 0; }
     void SetGodRays(unsigned int, BGSGodRays *);
     float GetWeatherData(TESWeather::WeatherData aeType, float fMax, float fMin) const { return ucWeatherData[aeType] / 255.0f * (fMax - fMin) + fMin; }
     unsigned char GetWeatherDataRaw(TESWeather::WeatherData aeType) const { return ucWeatherData[aeType]; }

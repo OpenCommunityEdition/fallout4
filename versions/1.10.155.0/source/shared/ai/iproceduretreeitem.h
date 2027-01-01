@@ -1,4 +1,5 @@
 #pragma once
+#include "bssystem/bsfixedstring.h"
 #include "bssystem/bstcreatefactory.h"
 
 class BGSLoadFormBuffer;

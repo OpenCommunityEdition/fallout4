@@ -82,8 +82,10 @@ template <class T, int U>
 class BSCXAPOCache {
 public:
     BSCXAPOCache();
-    // TODO QFreeObject: DEPENDENT * QFreeObject()
-    // TODO ObjectCacheA: its type differs between instantiations, such as ?
+    T *QFreeObject();
+
+private:
+    T ObjectCacheA[U];
 };
 
 struct AutoRegisterBSCXAPOCreator {

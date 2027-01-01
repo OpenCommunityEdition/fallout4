@@ -37,7 +37,7 @@ public:
     typedef BGSMod::Template::Item TemplateItem;
     BGSObjectInstanceExtra(const BGSObjectInstanceExtra &arCopy);
     BGSObjectInstanceExtra(const BGSMod::Template::Item *apItem, TESForm *apParentForm, const INSTANCE_FILTER *apFilter);
-    BGSObjectInstanceExtra();
+    BGSObjectInstanceExtra() : BSExtraData(EXTRA_OBJECTINSTANCE), pValues(0) {}
     virtual ~BGSObjectInstanceExtra();
     unsigned short QItemIndex() const;
     const BGSMod::Template::Item *GetItem(const TESBoundObject &arObject) const;

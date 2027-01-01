@@ -111,15 +111,24 @@ struct TangentData {
     float fTangentLength;  // 0x10
 };
 
+// An edge can be crossed if all three functors say so.
 template <class T, class U, class V>
 class EdgeTraversal3FunctorWrapper {
-    // TODO EdgeTraversal3FunctorWrapper: DEPENDENT EdgeTraversal3FunctorWrapper(const EdgeTraversal3FunctorWrapper<T, U, V> &)
-    // TODO EdgeTraversal3FunctorWrapper: DEPENDENT EdgeTraversal3FunctorWrapper(EdgeFilterFunctor_NoLedgesNoWater &, U &, CheckLineOfSightFilterAdapter &)
-    // TODO operator(): DEPENDENT operator()(const BSFastNavmeshEdgeLocation &, const BSFastNavmeshEdgeHandle &, const EDGE_EXTRA_INFO_TYPE)
-    const EdgeTraversal3FunctorWrapper<T, U, V> & operator=(const EdgeTraversal3FunctorWrapper<T, U, V> &);
-    EdgeFilterFunctor_NoLedgesNoWater & rFunctor1;
-    U & rFunctor2;
-    CheckLineOfSightFilterAdapter & rFunctor3;
+    EdgeTraversal3FunctorWrapper(const EdgeTraversal3FunctorWrapper<T, U, V> &);
+
+public:
+    EdgeTraversal3FunctorWrapper(T &arFunctor1, U &arFunctor2, V &arFunctor3) : rFunctor1(arFunctor1), rFunctor2(arFunctor2), rFunctor3(arFunctor3) {}
+
+    bool operator()(const BSFastNavmeshEdgeLocation &arLocation, const BSFastNavmeshEdgeHandle &arHandle, const EDGE_EXTRA_INFO_TYPE aeType) {
+        return rFunctor1(arLocation, arHandle, aeType) && rFunctor2(arLocation, arHandle, aeType) && rFunctor3(arLocation, arHandle, aeType);
+    }
+
+private:
+    const EdgeTraversal3FunctorWrapper<T, U, V> &operator=(const EdgeTraversal3FunctorWrapper<T, U, V> &);
+
+    T &rFunctor1;
+    U &rFunctor2;
+    V &rFunctor3;
 };
 
 class EdgeFilterFunctor_NoLedgesNoWater {

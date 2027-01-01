@@ -1,6 +1,7 @@
 #pragma once
 #include "bscore/bscoretypes.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "shared/distantterrain/bgsterrainchunk.h"
 
 class BGSTerrainChunk;
 class BGSTerrainManager;

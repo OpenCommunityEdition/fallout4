@@ -2,6 +2,7 @@
 #include "bscore/bscoretypes.h"
 #include "bsresource/bsresourceentrydb.h"
 #include "bsresource/bsresourceutil.h"
+#include "shared/facegen/bsfacegendb.h"
 
 class NiBinaryStream;
 template <class T, template <class> class U> class BSTSmartPointer;

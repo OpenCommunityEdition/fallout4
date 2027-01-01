@@ -37,7 +37,7 @@ public:
     float QMaxZoom() const { return pLoadNIFData ? pLoadNIFData->pZoomConstraintsA[1] : 1.0f; }
     BGSTransform *QTransform() const { return pLoadNIFData ? pLoadNIFData->pTransform : 0; }
     void SetTransform(BGSTransform *);
-    bool QNoRotation() const;
+    bool QNoRotation() const { return (GetFormFlags() & 0x8000) ? true : false; }
     void SetNoRotation(bool);
     bool CanDisplay() const;
     bool IsDefaultLoadScreen() const;

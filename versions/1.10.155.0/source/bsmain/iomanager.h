@@ -58,7 +58,7 @@ protected:
     static int sPauseSleepValue;
     static bool sDoUpdateSleep;
     static int sUpdateSleepValue;
-    BSTAtomicValue<unsigned __int64> PauseResumeRequest;
+    __declspec(align(64)) BSTAtomicValue<unsigned __int64> PauseResumeRequest;
     BSEventFlag TaskEvent;
     bool bExit;
 };

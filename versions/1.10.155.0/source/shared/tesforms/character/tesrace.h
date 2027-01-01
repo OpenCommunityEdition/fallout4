@@ -75,7 +75,7 @@ namespace InteractionUtils { struct InteractionCombatData; }
 namespace Movement { struct TypeData; }
 
 struct IDLE_CHATTER_VALUE {
-    IDLE_CHATTER_VALUE();
+    IDLE_CHATTER_VALUE() : fMin(0.0f), fMax(0.0f) {}
     float fMin;
     float fMax;
 };
@@ -129,7 +129,8 @@ struct RACE_DATA {
 };
 
 struct EquipSlotData {
-    EquipSlotData(BGSEquipSlot *apEquipSlot, const BSFixedString &arEquipSlotNode);
+    EquipSlotData(BGSEquipSlot *apEquipSlot, const BSFixedString &arEquipSlotNode)
+        : pEquipSlot(apEquipSlot), EquipSlotNode(arEquipSlotNode) {}
     bool operator==(const BGSEquipSlot *apEquipSlot) const { return pEquipSlot == apEquipSlot; }
     bool operator==(const EquipSlotData &apEquipSlot) const;
     BGSEquipSlot *pEquipSlot;
@@ -194,31 +195,31 @@ public:
     float GetDefaultHeadHeight() const { return Data.fDefaultHeadHeight; }
     int GetRaceFlags() const;
     virtual bool GetPlayable(const TBO_InstanceData *) const { return Data.iFlags & 1; }
-    bool GetFaceGenHead() const { return (Data.iFlags >> 1) & 1; }
-    bool GetChildRace() const { return (Data.iFlags >> 2) & 1; }
-    BGSVoiceType *GetDefaultVoiceType(SEX aeSex) const;
-    bool GetNotPushable() const { return (Data.iFlags >> 10) & 1; }
-    bool GetNoRotatingToHeadtrack() const { return (Data.iFlags >> 12) & 1; }
-    bool GetTiltFrontBack() const { return (Data.iFlags >> 3) & 1; }
-    bool GetTiltLeftRight() const { return (Data.iFlags >> 4) & 1; }
-    bool DoesSwim() const { return (Data.iFlags >> 6) & 1; }
+    bool GetFaceGenHead() const { return (Data.iFlags & 0x2) != 0; }
+    bool GetChildRace() const { return (Data.iFlags & 0x4) != 0; }
+    BGSVoiceType *GetDefaultVoiceType(SEX aeSex) const { return pDefaultVoiceType[aeSex]; }
+    bool GetNotPushable() const { return (Data.iFlags & 0x400) != 0; }
+    bool GetNoRotatingToHeadtrack() const { return (Data.iFlags & 0x1000) != 0; }
+    bool GetTiltFrontBack() const { return (Data.iFlags & 0x8) != 0; }
+    bool GetTiltLeftRight() const { return (Data.iFlags & 0x10) != 0; }
+    bool DoesSwim() const { return (Data.iFlags & 0x40) != 0; }
     bool FightsInWater() const;
     bool GoesOverWater() const;
-    bool DoesWalk() const { return (Data.iFlags >> 8) & 1; }
-    bool DoesFly() const { return (Data.iFlags >> 7) & 1; }
-    bool IsImmobile() const { return (Data.iFlags >> 9) & 1; }
-    bool GetNoBloodSpray() const { return (Data.iFlags >> 13) & 1; }
-    bool GetNoBloodDecal() const { return (Data.iFlags >> 14) & 1; }
-    bool GetNoWeaponBlood() const { return (Data.iFlags >> 25) & 1; }
-    bool QOverlayHeadPartList() const { return (Data.iFlags >> 26) & 1; }
-    bool QOverrideHeadPartList() const { return (Data.iFlags >> 27) & 1; }
-    bool QUsesHeadTrackAnims() const { return (Data.iFlags >> 15) & 1; }
-    bool QFootIKUseWorldRaycasts() const { return (Data.iFlags >> 17) & 1; }
-    bool QCollideWithRagdoll() const { return (Data.iFlags >> 18) & 1; }
-    bool QRegenHPDuringCombat() const { return (Data.iFlags >> 19) & 1; }
+    bool DoesWalk() const { return (Data.iFlags & 0x100) != 0; }
+    bool DoesFly() const { return (Data.iFlags & 0x80) != 0; }
+    bool IsImmobile() const { return (Data.iFlags & 0x200) != 0; }
+    bool GetNoBloodSpray() const { return (Data.iFlags & 0x2000) != 0; }
+    bool GetNoBloodDecal() const { return (Data.iFlags & 0x4000) != 0; }
+    bool GetNoWeaponBlood() const { return (Data.iFlags & 0x2000000) != 0; }
+    bool QOverlayHeadPartList() const { return (Data.iFlags & 0x4000000) != 0; }
+    bool QOverrideHeadPartList() const { return (Data.iFlags & 0x8000000) != 0; }
+    bool QUsesHeadTrackAnims() const { return (Data.iFlags & 0x8000) != 0; }
+    bool QFootIKUseWorldRaycasts() const { return (Data.iFlags & 0x20000) != 0; }
+    bool QCollideWithRagdoll() const { return (Data.iFlags & 0x40000) != 0; }
+    bool QRegenHPDuringCombat() const { return (Data.iFlags & 0x80000) != 0; }
     bool QAlwaysUseProxyController() const;
-    bool QCanPickupItems() const { return (Data.iFlags >> 28) & 1; }
-    bool QAllowMultipleShaderEffects() const { return (Data.iFlags >> 29) & 1; }
+    bool QCanPickupItems() const { return (Data.iFlags & 0x10000000) != 0; }
+    bool QAllowMultipleShaderEffects() const { return (Data.iFlags & 0x20000000) != 0; }
     bool QCanDualWield() const;
     bool AvoidsRoads() const { return (Data.iFlags & 0x80000000) != 0; }
     bool QNonHostile() const { return (Data.uiFlags2 >> 1) & 1; }
@@ -234,7 +235,7 @@ public:
     bool QUsesLargeActorPathing() const { return (Data.uiFlags2 >> 11) & 1; }
     bool QUseSubsegmentDamage() const { return (Data.uiFlags2 >> 12) & 1; }
     bool QDeferKillInFlight() const { return (Data.uiFlags2 >> 13) & 1; }
-    bool QCalcCCRotationCenter() const;
+    bool QCalcCCRotationCenter() const { return !((Data.uiFlags2 >> 14) & 1); }
     bool QAllowProceduralCrashLand() const { return (Data.uiFlags2 >> 15) & 1; }
     bool QDisableWeaponCulling() const;
     bool QUseOptimalSpeeds() const { return (Data.uiFlags2 >> 17) & 1; }
@@ -280,7 +281,7 @@ public:
     bool GetMovementTypeDataForMovementType(const BGSMovementType *apMoveType, Movement::TypeData &arRetTypeData) const;
     bool GetMaxSpeedsForMovementType(const BGSMovementType *apMoveType, Movement::MaxSpeeds &arRetMaxSpeeds) const;
     BGSMovementType *GetBaseMovementType(BGSMovementType::BaseMoveType aeMoveType) const;
-    bool QSpellAlignedWithNode() const;
+    bool QSpellAlignedWithNode() const { return (Data.iFlags & 0x10000) ? true : false; }
     void SetDefaultVoiceType(SEX aeSex, BGSVoiceType *apVoiceType);
     bool UseBipedObjectFor1stPerson(BIPED_OBJECT aeBipedObject);
     float GetClampFaceGeoValue();
@@ -302,9 +303,11 @@ public:
     void AddAvailableHairColor(SEX aeSex, BGSColorForm *apColor);
     BSTArray<TESNPC *, BSTArrayHeapAllocator> *QAvailableHeadPresets(SEX aeSex) const;
     void AddPresetNPC(SEX aeSex, TESNPC *apNPC);
-    BGSColorForm *QDefaultHairColor(SEX aeSex);
+    BGSColorForm *QDefaultHairColor(SEX aeSex) { return pFaceRelatedData[aeSex] ? pFaceRelatedData[aeSex]->pDefaultHairColor : 0; }
     void SetDefaultHairColor(SEX aeSex, BGSColorForm *apCol);
-    BGSTextureSet *QDefaultFaceDetailsTextureSet(SEX aeSex);
+    BGSTextureSet *QDefaultFaceDetailsTextureSet(SEX aeSex) {
+        return pFaceRelatedData[aeSex] ? pFaceRelatedData[aeSex]->pDefaultFaceDetailsTextureSet : 0;
+    }
     unsigned int QFaceDetailsTextureSetIndex(SEX, BGSTextureSet *);
     void SetDefaultFaceDetailsTextureSet(SEX aeSex, BGSTextureSet *apSet);
     static int GetHairColor(char aiIndex);
@@ -378,19 +381,21 @@ public:
     bool QCanUseMeleeWeapons() const;
     void SetCanUseEquipType(unsigned int auiEquipType, bool abValue);
     bool QCanUseEquipType(unsigned int auiEquipType) const;
-    static float GetSexFaceOffset(SEX aeSex);
+    static float GetSexFaceOffset(SEX aeSex) { return aeSex == 0 ? -2.0f : 2.0f; }
     unsigned int GetPhonemeTargetCount() const;
     const BSFixedString &GetPhonemeString(unsigned int) const;
     const BSTArray<BSFixedString, BSTArrayHeapAllocator> &GetPhonemeNames() const { return pPhonemeTargetsA; }
-    bool QNoKnockedDowns() const { return (Data.iFlags >> 22) & 1; }
-    bool QCantOpenDoors() const { return (Data.iFlags >> 20) & 1; }
-    bool QAllowPCDialogue() const { return (Data.iFlags >> 21) & 1; }
-    bool QAllowPickPocket() const { return (Data.iFlags >> 23) & 1; }
+    bool QNoKnockedDowns() const { return (Data.iFlags & 0x400000) != 0; }
+    bool QCantOpenDoors() const { return (Data.iFlags & 0x100000) != 0; }
+    bool QAllowPCDialogue() const { return (Data.iFlags & 0x200000) != 0; }
+    bool QAllowPickPocket() const { return (Data.iFlags & 0x800000) != 0; }
     void SetXPValue(short);
     short QXPValue() const { return Data.sXPValue; }
     BGSCharacterTint::Template::Entry *AddTintEntry(BGSCharacterTint::Template::Group *, BGSCharacterTint::EntrySlot, const char *);
     BGSCharacterTint::Template::Group *AddTintGroup(SEX aeSex, const char *apName);
-    BGSCharacterTint::Template::Groups *GetTintingTemplate(SEX aeSex);
+    BGSCharacterTint::Template::Groups *GetTintingTemplate(SEX aeSex) {
+        return pFaceRelatedData[aeSex] ? pFaceRelatedData[aeSex]->pTintingTemplate : 0;
+    }
     BGSCharacterTint::Template::Entry *GetTintingTemplateEntryByID(unsigned short ausID) const;
     void GetApplicableMorphSliders(SEX aeSex, BSScrapArray<unsigned int> &arArrayToFill) const;
     BGSCharacterMorph::Slider &CreateMorphSlider(unsigned int auiSpecifyID);
@@ -452,7 +457,11 @@ public:
     const char *GetRaceMorphName() const;
     TESRace *QArmorParentRace() const { return pArmorParentRace; }
     virtual unsigned int GetFormEditorIDLength() const { return cFormEditorID.QLength(); }
-    virtual const char *GetFormEditorID() const;
+    virtual const char *GetFormEditorID() const {
+        if (cFormEditorID.QString())
+            return cFormEditorID.QString();
+        return "";
+    }
     virtual bool SetFormEditorID(const char *);
     void GetAttackAnimationArray(SEX aeSex, const IKeywordFormBase *apActor, const BSScrapArray<const IKeywordFormBase *> &arEquipmentArray, BSScrapArray<InteractionUtils::InteractionCombatData> &arAttackAnimationArray) const;
     float CalculateMeleeAttackTime(const TESObjectWEAP *apWeapon) const;

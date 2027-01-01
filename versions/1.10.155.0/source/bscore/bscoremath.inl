@@ -1,4 +1,6 @@
+#pragma once
 // The inline functions of bscoremath.h. Included at its end.
+#include "bscore/bscoremath.h"
 
 #include <math.h>
 

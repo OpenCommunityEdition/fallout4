@@ -57,8 +57,8 @@ public:
     void SetDamage(float);
     bool GetIgnoreResist();
     void SetIgnoreResist(bool);
-    virtual bool GetPlayable(const TBO_InstanceData *) const;
-    bool GetIsPlayable() const;
+    virtual bool GetPlayable(const TBO_InstanceData *) const { return (data.cFlags & 0x2) ? false : true; }
+    bool GetIsPlayable() const { return (data.cFlags & 0x2) ? false : true; }
     void SetIsPlayable(bool);
     bool HasCountBased3D() const { return (data.cFlags & 0x4) ? true : false; }
     void SetHasCountBased3D(bool);

@@ -7,7 +7,7 @@ template <class T>
 class hkLocalArray : public hkArray<T, hkContainerHeapAllocator> {
 public:
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkLocalArray);
-    hkLocalArray(int capacity) : m_initialCapacity(capacity) {
+    __forceinline hkLocalArray(int capacity) : m_initialCapacity(capacity) {
         T *memory = capacity ? hkAllocateStack<T>(capacity) : 0;
         this->m_data = memory;
         m_localMemory = memory;
@@ -17,7 +17,7 @@ public:
     void assertNotResized() {}
     hkBool wasReallocated() const { return m_localMemory != this->m_data; }
 
-    ~hkLocalArray() {
+    __forceinline ~hkLocalArray() {
         if (!wasReallocated()) {
             this->clear();
         }

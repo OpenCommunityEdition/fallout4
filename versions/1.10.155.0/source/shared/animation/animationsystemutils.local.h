@@ -1,4 +1,5 @@
 #pragma once
+#include "bsanimation/bssubgraphdatatypes.h"
 #include "bscore/bscoretypes.h"
 #include "bscore/bstsmallarray.h"
 #include "bsmain/iomanagerdef.h"
