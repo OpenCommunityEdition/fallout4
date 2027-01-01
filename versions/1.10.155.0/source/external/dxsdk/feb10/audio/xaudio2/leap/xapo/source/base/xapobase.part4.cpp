@@ -90,3 +90,80 @@ void CXAPOParametersBase::SetParameters(const void* pParameters, unsigned int Pa
 	memcpy(m_pParameterBlocks + m_uParameterBlockByteSize * 2, pParameters, ParameterByteSize);
 }
 }   // namespace f4m_141b00e20
+
+// @f4 0x141b00d00
+// CXAPOParametersBase::EndProcess, CXAPOParametersBase::BeginProcess   xapobase.cpp
+struct XAPO_REGISTRATION_PROPERTIES;
+
+struct __declspec(novtable) IXAPO {
+    virtual long __stdcall QueryInterface(const struct _GUID &riid, void **ppvObject) = 0;
+};
+
+struct __declspec(novtable) IXAPOParameters {
+    virtual long __stdcall QueryInterface(const struct _GUID &riid, void **ppvObject) = 0;
+};
+
+class __declspec(novtable) CXAPOBase : public IXAPO {
+public:
+    CXAPOBase(const XAPO_REGISTRATION_PROPERTIES *pRegistrationProperties)
+        : m_pRegistrationProperties(pRegistrationProperties), m_pfnMatrixMixFunction(NULL), m_pfl32MatrixCoefficients(NULL), m_nSrcFormatType(7),
+          m_fIsScalarMatrix(1), m_fIsLocked(0), m_lReferenceCount(1) {
+    }
+
+private:
+    const XAPO_REGISTRATION_PROPERTIES *m_pRegistrationProperties;
+    void *m_pfnMatrixMixFunction;
+    float *m_pfl32MatrixCoefficients;
+    unsigned int m_nSrcFormatType;
+    int m_fIsScalarMatrix;
+    int m_fIsLocked;
+    long m_lReferenceCount;
+};
+
+class __declspec(novtable) CXAPOParametersBase : public CXAPOBase, public IXAPOParameters {
+public:
+    CXAPOParametersBase(const XAPO_REGISTRATION_PROPERTIES *pRegistrationProperties, unsigned char *pParameterBlocks, unsigned int uParameterBlockByteSize,
+                        int fProducer);
+    unsigned char *BeginProcess();
+    void EndProcess();
+
+private:
+    unsigned char *m_pParameterBlocks;
+    unsigned char *m_pCurrentParameters;
+    unsigned char *m_pCurrentParametersInternal;
+    unsigned int m_uCurrentParametersIndex;
+    unsigned int m_uParameterBlockByteSize;
+    int m_fNewerResultsReady;
+    int m_fProducer;
+};
+
+void CXAPOParametersBase::EndProcess() {
+    if (m_fProducer) {
+        __faststorefence();
+        *(unsigned char *volatile *)&m_pCurrentParameters = m_pCurrentParametersInternal;
+        m_pCurrentParametersInternal = NULL;
+        m_fNewerResultsReady = 1;
+    }
+}
+
+unsigned char *CXAPOParametersBase::BeginProcess() {
+    if (m_fProducer) {
+        m_pCurrentParametersInternal = (unsigned char *)_InterlockedExchangePointer((void *volatile *)&m_pCurrentParameters, (void *)-1);
+        return m_pCurrentParametersInternal;
+    }
+    if (m_pCurrentParametersInternal) {
+        __faststorefence();
+        *(unsigned char *volatile *)&m_pCurrentParameters = m_pCurrentParametersInternal;
+        m_fNewerResultsReady = 1;
+        m_pCurrentParametersInternal = NULL;
+    }
+    return m_pParameterBlocks + m_uParameterBlockByteSize * 2;
+}
+
+// @f4 0x141b02000
+// CXAPOParametersBase::CXAPOParametersBase   xapobase.cpp
+CXAPOParametersBase::CXAPOParametersBase(const XAPO_REGISTRATION_PROPERTIES *pRegistrationProperties, unsigned char *pParameterBlocks,
+                                         unsigned int uParameterBlockByteSize, int fProducer)
+    : CXAPOBase(pRegistrationProperties), m_pParameterBlocks(pParameterBlocks), m_pCurrentParameters(pParameterBlocks), m_pCurrentParametersInternal(NULL),
+      m_uCurrentParametersIndex(0), m_uParameterBlockByteSize(uParameterBlockByteSize), m_fNewerResultsReady(0), m_fProducer(fProducer) {
+}

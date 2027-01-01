@@ -514,54 +514,6 @@ void hkVisualDebugger::removeTrackedObject(void* obj)
 }
 }   // namespace f4m_1419c5c40
 
-// @f4 0x1419c5d20
-// hkVisualDebugger::createRequiredAndDefaultProcessList   hkvisualdebugger.cpp:134
-namespace f4m_1419c5d30 {
-class hkProcessHandler {
-public:
-    virtual ~hkProcessHandler();
-    virtual void registerProcess(const char*, int);
-    virtual int getProcessId(const char*) = 0;
-    virtual const char* getProcessName(int) = 0;
-    virtual void getProcessByName();
-    virtual void getProcessesByType();
-    virtual void selectProcess(int) = 0;
-    virtual hkResult createProcess(int) = 0;
-};
-class hkServerProcessHandler : public hkReferencedObject, public hkProcessHandler {};
-struct hkVisualDebuggerClient {
-    void* m_socket;
-    hkServerProcessHandler* m_processHandler;
-};
-class hkVisualDebugger : public hkReferencedObject {
-    char serverAndContextState[104];
-    hkArray<hkStringPtr> m_defaultProcesses;
-    hkArray<hkStringPtr> m_requiredProcesses;
-public:
-    void createRequiredAndDefaultProcessList(hkVisualDebuggerClient&, hkStringBuf&);
-};
-
-// src: PC_PDB_2019 0x1419c5d30
-void hkVisualDebugger::createRequiredAndDefaultProcessList(hkVisualDebuggerClient& vdbClient, hkStringBuf& viewerNames) {
-    viewerNames = "Turning on the following viewers: [";
-    for (int i = 0; i < m_requiredProcesses.getSize(); ++i) {
-        int id = vdbClient.m_processHandler->getProcessId(m_requiredProcesses[i]);
-        if (id >= 0) {
-            viewerNames.appendJoin(" ", m_requiredProcesses[i]);
-            vdbClient.m_processHandler->createProcess(id);
-        }
-    }
-    for (int i = 0; i < m_defaultProcesses.getSize(); ++i) {
-        int id = vdbClient.m_processHandler->getProcessId(m_defaultProcesses[i]);
-        if (id >= 0 && m_requiredProcesses.indexOf(m_defaultProcesses[i]) == -1) {
-            viewerNames.appendJoin(" ", m_defaultProcesses[i]);
-            vdbClient.m_processHandler->createProcess(id);
-        }
-    }
-    viewerNames += "]";
-}
-}   // namespace f4m_1419c5d30
-
 // @f4 0x1419c68d0
 // hkVisualDebugger::removeTrackedObjectCallback   hkvisualdebugger.cpp:450
 namespace f4m_1419c68e0 {

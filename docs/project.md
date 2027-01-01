@@ -39,7 +39,7 @@ the PDB alone. Enumerations whose file it does not give are in `<folder>enums.h`
 | `versions/<build>/source` | the source and headers, in the folders of the original. Headers have lower-case names, as in the PDB |
 | `versions/<build>/include` | older shared headers of f4_decomp, which the source still uses and the original's headers will replace |
 | `versions/<build>/unplaced` | functions of 1.10.163 without a place in this build; not compiled |
-| `third_party/` | zlib 1.2.7, unmodified, under its own license; not built yet |
+| `versions/<build>/source/external` | among others libpng, PCRE, expat and zlib: the sources of their authors, unmodified, under their own licenses |
 | `tools/` | the comparison, and what `bootstrap.py` needs |
 
 The folders are those of `g:\_F4\Code\GameSln` in the PDB, in lower case as it has them. Havok, Scaleform and the other libraries were built elsewhere and have a

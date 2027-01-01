@@ -2430,3 +2430,164 @@ long CXAPOBase::IsInputFormatSupported(const tWAVEFORMATEX* pOutputFormat, const
     return hr;
 }
 }   // namespace f4m_141b030a4
+
+// @f4 0x141b00cb4
+// SwapValues<int>, SwapValues<float>   channelmatrix.cpp
+template <typename T>
+void SwapValues(T *pA, T *pB) {
+    T Temp = *pA;
+    *pA = *pB;
+    *pB = Temp;
+}
+
+template void SwapValues<int>(int *, int *);
+template void SwapValues<float>(float *, float *);
+
+// @f4 0x141b01078
+// CountBits   channelmatrix.cpp
+int CountBits(unsigned int uValue) {
+    int nBits;
+    for (nBits = 0; uValue; nBits++)
+        uValue &= uValue - 1;
+    return nBits;
+}
+
+struct _GUID {
+    unsigned long Data1;
+    unsigned short Data2;
+    unsigned short Data3;
+    unsigned char Data4[8];
+};
+
+namespace XAPOBaseWaveHlpNameSpace {
+// @f4 0x141b00cd0
+// ChannelsSpecifiedInMask<unsigned long>, ChannelsSpecifiedInMask<unsigned short>   wavehlp.h
+template <typename T>
+unsigned short ChannelsSpecifiedInMask(T ChannelMask) {
+    unsigned short nChannels = 0;
+    while (ChannelMask) {
+        nChannels++;
+        ChannelMask &= ChannelMask - 1;
+    }
+    return nChannels;
+}
+
+template unsigned short ChannelsSpecifiedInMask<unsigned long>(unsigned long);
+template unsigned short ChannelsSpecifiedInMask<unsigned short>(unsigned short);
+
+// @f4 0x141b01428
+// GetPseudoChannelMask   wavehlp.cpp
+unsigned long GetPseudoChannelMask(unsigned long nChannels) {
+    // mono, stereo, 2.1, quad, 4.1, 5.1, 6.1, 7.1
+    static const unsigned long ChannelMasks[] = { 0x4, 0x3, 0xb, 0x33, 0x3b, 0x3f, 0x70f, 0x63f };
+    unsigned long ChannelMask = 0;
+    if (nChannels > 0 && nChannels <= 8)
+        ChannelMask = ChannelMasks[nChannels - 1];
+    return ChannelMask;
+}
+
+// @f4 0x141b0151c
+// GuidFromWaveFormatTag   wavehlp.cpp
+extern const _GUID g_guidWaveFormatExtensibleBase;
+
+_GUID GuidFromWaveFormatTag(unsigned short wFormatTag) {
+    _GUID guid = g_guidWaveFormatExtensibleBase;
+    guid.Data1 = wFormatTag;
+    return guid;
+}
+}
+
+// @f4 0x141b015a8
+// StringLengthWorkerW, StringLengthWorkerA, StringCchLengthW, StringValidateDestA   strsafe.h
+#define STRSAFE_INVALID_PARAMETER ((long)0x80070057L)
+#define STRSAFE_MAX 2147483647
+
+inline long StringLengthWorkerW(const unsigned short *psz, size_t cchMax, size_t *pcchLength) {
+    long hr = 0;
+    size_t cchOriginalMax = cchMax;
+    while (cchMax && (*psz != '\0')) {
+        psz++;
+        cchMax--;
+    }
+    if (cchMax == 0)
+        hr = STRSAFE_INVALID_PARAMETER;
+    if (pcchLength) {
+        if (hr >= 0)
+            *pcchLength = cchOriginalMax - cchMax;
+        else
+            *pcchLength = 0;
+    }
+    return hr;
+}
+
+inline long StringLengthWorkerA(const char *psz, size_t cchMax, size_t *pcchLength) {
+    long hr = 0;
+    size_t cchOriginalMax = cchMax;
+    while (cchMax && (*psz != '\0')) {
+        psz++;
+        cchMax--;
+    }
+    if (cchMax == 0)
+        hr = STRSAFE_INVALID_PARAMETER;
+    if (pcchLength) {
+        if (hr >= 0)
+            *pcchLength = cchOriginalMax - cchMax;
+        else
+            *pcchLength = 0;
+    }
+    return hr;
+}
+
+// The original calls them in places where they are not inlined, so its object has them, too.
+long (*pStringLengthWorkerW)(const unsigned short *, size_t, size_t *) = StringLengthWorkerW;
+long (*pStringLengthWorkerA)(const char *, size_t, size_t *) = StringLengthWorkerA;
+
+long __stdcall StringCchLengthW(const unsigned short *psz, size_t cchMax, size_t *pcchLength) {
+    long hr;
+    if ((psz == NULL) || (cchMax > STRSAFE_MAX))
+        hr = STRSAFE_INVALID_PARAMETER;
+    else
+        hr = StringLengthWorkerW(psz, cchMax, pcchLength);
+    if ((hr < 0) && pcchLength)
+        *pcchLength = 0;
+    return hr;
+}
+
+long StringValidateDestA(const char *pszDest, size_t cchDest, size_t *pcchDestLength, const size_t cchMax) {
+    long hr = 0;
+    if ((cchDest == 0) || (cchDest > cchMax))
+        hr = STRSAFE_INVALID_PARAMETER;
+    if (pcchDestLength) {
+        if (hr >= 0)
+            hr = StringLengthWorkerA(pszDest, cchDest, pcchDestLength);
+        else
+            *pcchDestLength = 0;
+    }
+    return hr;
+}
+
+// @f4 0x141b00fd0
+// IUnknown::IUnknown, IXAPO::IXAPO, IXAPOParameters::IXAPOParameters   xapo.h
+struct __declspec(novtable) IUnknown {
+    IUnknown();
+    virtual long __stdcall QueryInterface(const _GUID &riid, void **ppvObject) = 0;
+    virtual unsigned long __stdcall AddRef() = 0;
+    virtual unsigned long __stdcall Release() = 0;
+};
+
+struct __declspec(novtable) IXAPO : public IUnknown {
+    IXAPO();
+};
+
+struct __declspec(novtable) IXAPOParameters : public IUnknown {
+    IXAPOParameters();
+};
+
+IUnknown::IUnknown() {
+}
+
+IXAPO::IXAPO() {
+}
+
+IXAPOParameters::IXAPOParameters() {
+}

@@ -1,14 +1,32 @@
 
 #include <stddef.h>
 
+typedef unsigned int UINT;
+typedef unsigned int DWORD;
+typedef unsigned __int64 SIZE_T;
+typedef int BOOL;
+typedef char* LPSTR;
+
+#define WINAPI __stdcall
+#define FALSE 0
+#define TRUE 1
+#define LMEM_ZEROINIT 0x40
+#define CERT_NAME_SIMPLE_DISPLAY_TYPE 4
+#define CERT_NAME_ISSUER_FLAG 1
+
+struct _CERT_CONTEXT;
+
+__declspec(dllimport) DWORD GetLastError(void);
+__declspec(dllimport) void* LocalAlloc(UINT uFlags, SIZE_T dwBytes);
+__declspec(dllimport) void* LocalFree(void* hMem);
+size_t strlen(const char* psz);
+int strcmp(const char* s1, const char* s2);
+int _stricmp(const char* s1, const char* s2);
+
 // @f4 0x14296c920
 // CreateUnicodeStringFromAscii   nvsecureloadlibrary.c:1163
-namespace f4m_14296c930 {
-__declspec(dllimport) void* __stdcall LocalAlloc(unsigned int uFlags, size_t uBytes);
-size_t __cdecl strlen(const char* psz);
-
-/* src: reasoned name (nvapi secure-load helpers: LocalAlloc'd wide copy of an ANSI string, null for a null input) */
-wchar_t* CreateUnicodeStringFromAscii_f(const char* pszString)
+// A wide copy of an ANSI string, null for a null input
+wchar_t* CreateUnicodeStringFromAscii(const char* pszString)
 {
     unsigned int i;
     wchar_t* pszWideString = 0;
@@ -27,36 +45,12 @@ wchar_t* CreateUnicodeStringFromAscii_f(const char* pszString)
 
     return pszWideString;
 }
-}   // namespace f4m_14296c930
 
 // @f4 0x14296dbb0
 // IsPeNvidiaSigned   nvsecureloadlibrary.c:1710
-namespace f4m_14296dbc0 {
-// src: PC_PDB_2019 0x14296dbc0
-typedef unsigned int UINT;
-typedef unsigned int DWORD;
-typedef unsigned __int64 SIZE_T;
-typedef int BOOL;
-typedef char* LPSTR;
-
-#define WINAPI __stdcall
-#define FALSE 0
-#define TRUE 1
-#define LMEM_ZEROINIT 0x40
-#define CERT_NAME_SIMPLE_DISPLAY_TYPE 4
-#define CERT_NAME_ISSUER_FLAG 1
-
-struct _CERT_CONTEXT;
-
-// Q14: the error is read into a variable of its own block on every failed call (the trace that used it is
+// the error is read into a variable of its own block on every failed call (the trace that used it is
 // compiled out), which is what gives each read its own stack slot.
 #define TRACE_LAST_ERROR() { DWORD dwError = GetLastError(); }
-
-__declspec(dllimport) DWORD GetLastError(void);
-__declspec(dllimport) void* LocalAlloc(UINT uFlags, SIZE_T dwBytes);
-__declspec(dllimport) void* LocalFree(void* hMem);
-int strcmp(const char* s1, const char* s2);
-int _stricmp(const char* s1, const char* s2);
 
 extern DWORD (WINAPI *DAT_146736078)(const struct _CERT_CONTEXT* pCertContext, DWORD dwType, DWORD dwFlags, void* pvTypePara, LPSTR pszNameString, DWORD cchNameString);
 
@@ -88,7 +82,7 @@ BOOL IsPeNvidiaSigned(const struct _CERT_CONTEXT* pCertContext)
         goto Cleanup;
     }
 
-    // Q14: the endless condition is spelled as a comparison of two constants, as the game tests it.
+    // the endless condition is spelled as a comparison of two constants, as the game tests it.
     for (i = 0; 0 != 1; i++)
     {
         if (validIssuers[i] == NULL)
@@ -125,4 +119,3 @@ Cleanup:
     LocalFree(szName);
     return bReturn;
 }
-}   // namespace f4m_14296dbc0

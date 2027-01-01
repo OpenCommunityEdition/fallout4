@@ -415,47 +415,6 @@ void Scaleform_MemoryHeapPT_SetLimitHandler(void* heap, void* handler)
 }
 }   // namespace f4m_142120fd0
 
-// @f4 0x142121020
-// Scaleform::MemoryHeapPT::VisitHeapSegments   heappt_memoryheap.cpp:950
-namespace f4m_142121030 {
-// src: Scaleform GFx 4.3.28, Src/Kernel/HeapPT/HeapPT_MemoryHeap.cpp, MemoryHeapPT::VisitHeapSegments
-// src: PC_PDB_2019 0x142121030
-
-extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void*);
-extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void*);
-
-namespace Scaleform {
-
-namespace Heap {
-class SegVisitor;
-}
-
-namespace HeapPT {
-class AllocEngine;
-}
-
-class MemoryHeapPT {
-public:
-    class Locker {
-        void* pLock;
-    public:
-        Locker(void* lock) : pLock(lock) { EnterCriticalSection(pLock); }
-        ~Locker() { LeaveCriticalSection(pLock); }
-    };
-    void VisitHeapSegments(Heap::SegVisitor* visitor) const;
-};
-
-}  // namespace Scaleform
-
-extern "C" void HeapPT_AllocEngine_VisitSegments(void* engine, Scaleform::Heap::SegVisitor* visitor);
-
-void Scaleform::MemoryHeapPT::VisitHeapSegments(Heap::SegVisitor* visitor) const
-{
-    Locker locker((void*)((const char*)this + 0x98));
-    HeapPT_AllocEngine_VisitSegments(*(void**)((const char*)this + 0xc8), visitor);
-}
-}   // namespace f4m_142121030
-
 // @f4 0x142121070
 // Scaleform::MemoryHeapPT::VisitMem   heappt_memoryheap.cpp:940
 namespace f4m_142121080 {

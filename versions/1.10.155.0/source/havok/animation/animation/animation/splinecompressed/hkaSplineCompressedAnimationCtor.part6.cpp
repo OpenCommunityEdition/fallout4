@@ -480,39 +480,6 @@ hkUint8 hkaSplineCompressedAnimation::pack8(float minp, float maxp, float val)
 }
 }   // namespace f4m_141ec9770
 
-// @f4 0x141ec97d0
-// hkaSplineCompressedAnimation::pack16   hkasplinecompressedanimationctor.cpp:863
-#pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
-namespace f4m_141ec97e0 {
-// hkaSplineCompressedAnimation::pack16  // src: PC_PDB_2019 0x141ec97e0
-// Written after the Havok 2014.1.0 SDK (Animation/Animation/Animation/SplineCompressed/hkaSplineCompressedAnimation.h).
-// Quantizes val within [minp, maxp] to 16 bits.
-#define HK_DISABLE_MATH_CONSTRUCTORS   // this unit's own setting; the shared header asks such a unit to define it first
-
-// src: Havok 2014.1.0 SDK, Animation/Animation/Animation/SplineCompressed/hkaSplineCompressedAnimation.h (the member
-// this file defines); a private stand-in until include/ has the class
-class hkaSplineCompressedAnimation
-{
-	private:
-		static hkUint16 pack16( hkReal minp, hkReal maxp, hkReal val );
-};
-
-// src: Havok 2014.1.0 SDK, hkaAnimation.lib (hkaSplineCompressedAnimationCtor.obj): the .cpp is not shipped; the body
-// follows its debug build (statement order, calls and variable names)
-hkUint16 hkaSplineCompressedAnimation::pack16( hkReal minp, hkReal maxp, hkReal val )
-{
-	hkSimdReal mi = hkSimdReal::fromFloat( minp );
-	hkSimdReal ma = hkSimdReal::fromFloat( maxp );
-	hkSimdReal v = hkSimdReal::fromFloat( val );
-
-	hkSimdReal d = ( v - mi ) / ( ma - mi ) * hkSimdReal::fromFloat( 65535.0f );
-	hkUint16 i; d.storeSaturateUint16( &i );
-
-	return i;
-}
-}   // namespace f4m_141ec97e0
-#pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
-
 // @f4 0x141ec9850
 // hkaSplineCompressedAnimation::packQuaternion   hkasplinecompressedanimationctor.cpp:818
 namespace f4m_141ec9860 {

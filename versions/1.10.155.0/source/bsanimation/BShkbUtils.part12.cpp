@@ -2976,37 +2976,6 @@ void LinkBehaviorReferencesInternalHelper_f(
 }
 }   // namespace f4m_14170a090
 
-// @f4 0x14170aca0
-// hkArrayUtil::constructWithCopy<hkbAnimationBindingWithTriggers::Trigger>   hkarrayutil.inl:33
-namespace f4m_14170acb0 {
-class hkbEventPayload : public hkReferencedObject {};
-class hkbEventProperty {
-public:
-  int m_id;
-  hkbEventPayload *m_payload;
-  __forceinline void setPayload(hkbEventPayload *p) {
-    if (p)
-      p->addReference();
-    if (m_payload)
-      m_payload->removeReference();
-    m_payload = p;
-  }
-  __forceinline hkbEventProperty(const hkbEventProperty &o) throw() : m_id(o.m_id), m_payload(0) { setPayload(o.m_payload); }
-};
-struct hkbAnimationBindingWithTriggers {
-  struct Trigger {
-    float m_localTime;
-    hkbEventProperty m_event;
-    __forceinline Trigger(const Trigger &o) throw() : m_localTime(o.m_localTime), m_event(o.m_event) {}
-  };
-};
-
-// src: PC_PDB_2019 0x14170acb0
-void hkArrayUtil_constructWithCopy(hkbAnimationBindingWithTriggers::Trigger *t, int n, const hkbAnimationBindingWithTriggers::Trigger &tcopy) {
-  hkArrayUtil::constructWithCopy(t, n, tcopy, hkTrait::TypeIsClass());
-}
-}   // namespace f4m_14170acb0
-
 // @f4 0x14170b6b0
 // `anonymous namespace'::BSResourceAssetLoader::BSResourceAssetLoader   bshkbutils.cpp:126
 namespace f4m_14170b6c0 {

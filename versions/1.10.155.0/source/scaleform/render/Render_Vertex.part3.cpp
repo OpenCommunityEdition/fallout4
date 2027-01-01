@@ -4,58 +4,6 @@
 #include <intrin.h>
 #include "BSTArray.h"
 
-// @f4 0x14233e5c0
-// Scaleform::Render::ConvertVertexData_XY16i_XY32f   render_vertex.cpp:35
-namespace f4m_14233e5d0 {
-// src: Scaleform GFx 4.3.28, Src/Render/Render_Vertex.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
-//      this one function needs)
-// src: PC_PDB_2019 0x14233e5d0
-
-namespace Scaleform {
-typedef unsigned char       UInt8;
-typedef UInt8               UByte;
-typedef short               SInt16;
-}
-namespace Scaleform {
-struct MemAddressStub { };
-}
-namespace Scaleform {
-class RefCountImplCore
-{
-};
-class RefCountNTSImplCore
-{
-};
-}
-namespace Scaleform { namespace Render {
-struct AttributeType
-{
-};
-struct VertexElement
-{
-};
-}}
-namespace Scaleform { namespace Render {
-void    ConvertVertexData_XY16i_XY32f(const VertexElement* psourceElement, const VertexElement* pdestElement,
-                                      UByte* psource, unsigned sourceSize, unsigned sourceOffset,
-                                      UByte* pdest, unsigned destSize, unsigned destOffset,
-                                      unsigned count, const void*)
-{
-    (psourceElement);(pdestElement);
-    UByte* psourceEnd = psource + sourceSize * count;
-    while(psource < psourceEnd)
-    {
-        SInt16* ps = (SInt16*)(psource + sourceOffset);
-        float*  pd = (float*)(pdest + destOffset);
-        pd[0] = (float)ps[0];
-        pd[1] = (float)ps[1];
-        pdest   += destSize;
-        psource += sourceSize;
-    }
-}
-}}
-}   // namespace f4m_14233e5d0
-
 // @f4 0x14233e640
 // Scaleform::Render::ConvertVertexData_XY16i_XYZ16i   render_vertex.cpp:55
 namespace f4m_14233e650 {

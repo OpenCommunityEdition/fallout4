@@ -427,59 +427,6 @@ void hkbJigglerModifier::jiggleBone(
 }   // namespace f4m_141ee7590
 #pragma pop_macro("g_vectorfConstants")
 
-// @f4 0x141ee7650
-// hkbJigglerModifier::preserveBoneLength   hkbjigglermodifier.cpp:591
-namespace f4m_141ee7660 {
-class hkbBindable : public hkReferencedObject
-{
-public:
-	uint64_t uiUnknown10;   // meaning unknown
-	uint64_t uiUnknown18;   // meaning unknown
-	uint64_t uiUnknown20;   // meaning unknown
-	uint64_t uiUnknown28;   // meaning unknown
-};
-
-class hkbBoneIndexArray;
-
-class hkbJigglerGroup : public hkbBindable
-{
-public:
-	hkRefPtr<hkbBoneIndexArray> m_boneIndices;   // +0x30
-	float m_mass;                                // +0x38
-	float m_stiffness;                           // +0x3C
-	float m_damping;                             // +0x40
-	float m_maxElongation;                       // +0x44
-	float m_maxCompression;                      // +0x48
-	hkBool m_propagateToChildren;                // +0x4C
-	hkBool m_affectSiblings;                     // +0x4D
-	hkBool m_rotateBonesForSkinning;             // +0x4E
-};
-
-class hkbJigglerModifier
-{
-private:
-	void preserveBoneLength(float nativeBoneLength, const hkVector4f& positionOfParentWS,
-	                        const hkbJigglerGroup& jigglerGroup, hkVector4f& positionOfChildWS);
-};
-
-// src: PC_PDB_2019 0x141ee7660
-void hkbJigglerModifier::preserveBoneLength(float nativeBoneLength, const hkVector4f& positionOfParentWS,
-                                            const hkbJigglerGroup& jigglerGroup, hkVector4f& positionOfChildWS)
-{
-	// keep the bone between its compressed and elongated lengths
-	const float minLength = nativeBoneLength * (1.0f - jigglerGroup.m_maxCompression);
-	const float maxLength = nativeBoneLength * (1.0f + jigglerGroup.m_maxElongation);
-
-	hkVector4f bone;
-	bone.setSub(positionOfChildWS, positionOfParentWS);
-
-	const float length = hkMath::clamp(bone.length<3>().getReal(), minLength, maxLength);
-
-	bone.normalize<3>();
-	positionOfChildWS.setAddMul(positionOfParentWS, bone, length);
-}
-}   // namespace f4m_141ee7660
-
 // @f4 0x141ee77b0
 // hkbJigglerModifier::computeJiggleBoneTransform   hkbjigglermodifier.cpp:615
 namespace f4m_141ee77c0 {

@@ -49,36 +49,6 @@ void hkMemoryTrack_dtor(Object* apArg1)
 }
 }   // namespace f4m_1418e2ac0
 
-// @f4 0x1418e2b10
-// hkMemoryTrack::clear   hkarraystreamwriter.cpp:32
-namespace f4m_1418e2b20 {
-// Havok 2014.1 hkArrayStreamWriter.h
-class hkMemoryTrack
-{
-public:
-	void clear();
-
-	int m_numBytesPerSector;
-	int m_numBytesLastSector;
-	int m_numBytesRead;
-	int m_numSectorsUnloaded;
-	hkArray<hkUint8*> m_sectors;
-};
-
-// src: PC_PDB_2019 0x1418e2b20
-void hkMemoryTrack::clear()
-{
-	for (int i = 0; i < m_sectors.getSize(); i++)
-	{
-		hkDeallocateChunk<hkUint8>(m_sectors[i], m_numBytesPerSector, HK_MEMORY_CLASS_ARRAY);
-	}
-	m_sectors.clearAndDeallocate();
-	m_numBytesLastSector = m_numBytesPerSector;
-	m_numBytesRead = 0;
-	m_numSectorsUnloaded = 0;
-}
-}   // namespace f4m_1418e2b20
-
 // @f4 0x1418e2be0
 // hkMemoryTrack::write   hkarraystreamwriter.cpp:44
 namespace f4m_1418e2bf0 {

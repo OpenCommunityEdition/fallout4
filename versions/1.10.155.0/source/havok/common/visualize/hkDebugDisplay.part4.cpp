@@ -599,64 +599,6 @@ void hkDebugDisplay::displayTriangle(hkVector4f const& a0, hkVector4f const& a1,
 }
 }   // namespace f4m_1418e7fd0
 
-// @f4 0x1418e8120
-// hkDebugDisplay::displayLineModelSpace   hkdebugdisplay.cpp:223
-namespace f4m_1418e8130 {
-// src: Havok 2014.1.0 SDK, Common/Visualize/hkDebugDisplay.h, Common/Base/Math/Vector/hkVector4f.h,
-// Common/Base/Math/Quaternion/hkQuaternionf.h, Common/Base/Math/QsTransform/hkQsTransformf.h,
-// Common/Base/Math/Types/Sse/hkSseMathTypes.h
-
-typedef __m128 hkQuadFloat32;
-
-class hkVector4f
-{
-public:
-    hkQuadFloat32 m_quad;
-};
-
-class hkQuaternionf
-{
-public:
-    hkVector4f m_vec;
-};
-
-class hkTransformf;
-
-class hkQsTransformf
-{
-public:
-    hkQsTransformf() {}
-
-    hkVector4f m_translation;
-    hkQuaternionf m_rotation;
-    hkVector4f m_scale;
-};
-
-class hkDebugDisplay
-{
-public:
-    // src: PC_PDB_2019 0x1418e80b0
-    void displayLineModelSpace(const hkQsTransformf& worldFromModel, const hkVector4f& start, const hkVector4f& end,
-                               unsigned int color, int id, int tag);
-    // src: PC_PDB_2019 0x1418e8130
-    void displayLineModelSpace(const hkTransformf& worldFromModel, const hkVector4f& start, const hkVector4f& end,
-                               unsigned int color, int id, int tag);
-};
-
-// hkQsTransformf::setFromTransform (src: PDB 1.10.155)
-void hkQsTransformf_setFromTransform(hkQsTransformf* transform, const hkTransformf* source);
-
-// src: PC_PDB_2019 0x1418e8130 (function name)
-// src: PDB 1.10.155 (parameter and local names)
-void hkDebugDisplay::displayLineModelSpace(const hkTransformf& worldFromModel, const hkVector4f& start,
-                                           const hkVector4f& end, unsigned int color, int id, int tag)
-{
-    hkQsTransformf t;
-    hkQsTransformf_setFromTransform(&t, &worldFromModel);
-    displayLineModelSpace(t, start, end, color, id, tag);
-}
-}   // namespace f4m_1418e8130
-
 // @f4 0x1418e8190
 // hkDebugDisplay::displayRay   hkdebugdisplay.cpp:230
 namespace f4m_1418e81a0 {
@@ -802,64 +744,6 @@ void hkDebugDisplay::displayRay(const hkVector4f& start, const hkVector4f& direc
         m_debugDisplayHandlers[i]->displayLine(start, end, color, id, tag);
 }
 }   // namespace f4m_1418e81a0
-
-// @f4 0x1418e82c0
-// hkDebugDisplay::displayRayModelSpace   hkdebugdisplay.cpp:252
-namespace f4m_1418e82d0 {
-// src: Havok 2014.1.0 SDK, Common/Visualize/hkDebugDisplay.h, Common/Base/Math/Vector/hkVector4f.h,
-// Common/Base/Math/Quaternion/hkQuaternionf.h, Common/Base/Math/QsTransform/hkQsTransformf.h,
-// Common/Base/Math/Types/Sse/hkSseMathTypes.h
-
-typedef __m128 hkQuadFloat32;
-
-class hkVector4f
-{
-public:
-    hkQuadFloat32 m_quad;
-};
-
-class hkQuaternionf
-{
-public:
-    hkVector4f m_vec;
-};
-
-class hkTransformf;
-
-class hkQsTransformf
-{
-public:
-    hkQsTransformf() {}
-
-    hkVector4f m_translation;
-    hkQuaternionf m_rotation;
-    hkVector4f m_scale;
-};
-
-class hkDebugDisplay
-{
-public:
-    // src: PC_PDB_2019 0x1418e8250
-    void displayRayModelSpace(const hkQsTransformf& worldFromModel, const hkVector4f& start,
-                              const hkVector4f& direction, unsigned int color, int id, int tag);
-    // src: PC_PDB_2019 0x1418e82d0
-    void displayRayModelSpace(const hkTransformf& worldFromModel, const hkVector4f& start,
-                              const hkVector4f& direction, unsigned int color, int id, int tag);
-};
-
-// hkQsTransformf::setFromTransform (src: PDB 1.10.155)
-void hkQsTransformf_setFromTransform(hkQsTransformf* transform, const hkTransformf* source);
-
-// src: PC_PDB_2019 0x1418e82d0 (function name)
-// src: PDB 1.10.155 (parameter and local names)
-void hkDebugDisplay::displayRayModelSpace(const hkTransformf& worldFromModel, const hkVector4f& start,
-                                          const hkVector4f& direction, unsigned int color, int id, int tag)
-{
-    hkQsTransformf t;
-    hkQsTransformf_setFromTransform(&t, &worldFromModel);
-    displayRayModelSpace(t, start, direction, color, id, tag);
-}
-}   // namespace f4m_1418e82d0
 
 // @f4 0x1418e8330
 // hkDebugDisplay::displayArrow   hkdebugdisplay.cpp:309

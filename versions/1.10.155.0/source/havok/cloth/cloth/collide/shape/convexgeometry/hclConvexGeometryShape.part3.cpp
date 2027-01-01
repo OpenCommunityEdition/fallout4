@@ -214,24 +214,6 @@ void _getPlaneEquation(
 #pragma pop_macro("hkSse_floatHalf")
 #pragma pop_macro("hkSse_floatThree")
 
-// @f4 0x141f83070
-// _intersectPlanes   hclconvexgeometryshape.cpp:352
-namespace f4m_141f83080 {
-// src: PC_PDB_2019 0x141f83080
-void _intersectPlanes(hkVector4fParameter plane0, hkVector4fParameter plane1, hkVector4fParameter plane2, hkVector4f& intersectPoint)
-{
-    hkVector4f b;
-    b.set(-plane0.getComponent<3>(), -plane1.getComponent<3>(), -plane2.getComponent<3>());
-    hkMatrix3f A;
-    A.setRows(plane0, plane1, plane2);
-    hkResult result = A.invert(1.192092896e-07F);
-    if (result == HK_SUCCESS)
-    {
-        intersectPoint._setRotatedDir(A, b);
-    }
-}
-}   // namespace f4m_141f83080
-
 // @f4 0x141f83170
 // _createConvexGeometry   hclconvexgeometryshape.cpp:410
 namespace f4m_141f83180 {

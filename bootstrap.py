@@ -35,7 +35,13 @@ TOOLS = {
 if not WINDOWS:  # runs cl.exe without Wine
     TOOLS["wibo"] = (f"{GITHUB}/decompals/wibo/releases/download/1.3.0/wibo-i686",
                      "0c84510f18d3236771d31865900b3cf99911541f1c2cda2895f9be287cabe191")
-COMPILERS = {"17.00.61030": Path("build/compilers/vc110-17.00.61030")}  # Visual C++ 2012 Update 5: tools/get_compiler.py
+COMPILERS = {  # tools/get_compiler.py gets them
+    "17.00.61030": Path("build/compilers/vc110-17.00.61030"),  # Visual C++ 2012 Update 5: the game
+    "16.00.40219": Path("build/compilers/vc100-16.00.40219"),  # 2010 SP1: libpng, PCRE, expat and one object of zlib
+    "15.00.30729": Path("build/compilers/vc90-15.00.30729"),  # 2008 SP1, build 207: nvapi
+    "14.00.50727": Path("build/compilers/vc80-14.00.50727"),  # 2005 SP1: the audio library of the DirectX SDK
+}
+INCLUDED = re.compile(r"/xmltok_(impl|ns)\.c$")  # files of source/external that others include: they are not built on their own
 PART = re.compile(r"\.(part\d+|inline)(?=\.\w+$)")
 
 
@@ -149,11 +155,17 @@ def flags_name(config, library, source):
     return library["part_cflags"] if is_part(source) else library["cflags"]
 
 
-def command(config, build, flags):
+def compiler_of(config, name):
+    """The version of the compiler that goes with flags: most have that of the program."""
+    return config["cflags"][name].get("compiler", config["compiler"])
+
+
+def command(compiler, build, flags):
     """The compiler and its flags, without the source file. WIBO in the environment is another build of wibo: see docs/setup.md."""
-    folder = ROOT / COMPILERS[config["compiler"]]
+    folder = ROOT / COMPILERS[compiler]
     native = lambda p: str(p) if WINDOWS else "Z:" + str(p).replace("/", "\\")
-    include = [ROOT / "versions" / build / "source", ROOT / "versions" / build / "include", folder / "include", folder / "sdk/shared", folder / "sdk/um"]
+    include = [ROOT / "versions" / build / "source", ROOT / "versions" / build / "include", folder / "include",
+               *(p for p in (folder / "sdk/shared", folder / "sdk/um") if p.exists())]
     return [*([] if WINDOWS else [os.environ.get("WIBO") or str(ROOT / TOOLS_DIR / "wibo")]), str(folder / "bin/cl.exe"), "/nologo", "/c", "/Gy", *flags,
             *("/I" + native(p) for p in include)]
 
@@ -183,7 +195,7 @@ def get_compiler(version):
     if not (folder / "bin/cl.exe").exists():
         sys.path.insert(0, str(ROOT / "tools"))
         import get_compiler as package
-        package.install(folder, ROOT / "build/downloads")
+        package.install(folder, ROOT / "build/downloads", version)
 
 
 def get_originals(version, config, folder):
@@ -258,7 +270,7 @@ def generate(chosen):
                 found = parts(source)
                 listed.update(found)
                 cflags = {part: flags_name(config, entry, part) for part in found}
-                other.update(part for part in found if config["cflags"][cflags[part]].get("compiler", config["compiler"]) not in COMPILERS)
+                other.update(part for part in found if compiler_of(config, cflags[part]) not in COMPILERS)
                 found = [part for part in found if part not in other]
                 unit = {"name": f"{version}/{library}/{source.split('/source/', 1)[1].rsplit('.', 1)[0]}",
                         "target_path": f"build/{version}/target/{target}",
@@ -271,7 +283,7 @@ def generate(chosen):
                     if obj not in made:
                         raw = []
                         for part in found:
-                            cl = command(config, build, flags_of(config, cflags[part]) + defines_of(config, part))
+                            cl = command(compiler_of(config, cflags[part]), build, flags_of(config, cflags[part]) + defines_of(config, part))
                             out = part_path(version, part)
                             raw.append(out)
                             if out in made:
@@ -289,7 +301,7 @@ def generate(chosen):
         builds.setdefault(build, []).append(version)
         known = {s.rsplit(".", 1)[0] for v in versions() if v.startswith(build + "/") for s in sources(v)}
         unlisted.update(p.relative_to(ROOT).as_posix() for p in (ROOT / "versions" / build / "source").rglob("*.c*")
-                        if PART.sub("", p.relative_to(ROOT).as_posix()).rsplit(".", 1)[0] not in known)
+                        if PART.sub("", p.relative_to(ROOT).as_posix()).rsplit(".", 1)[0] not in known and not INCLUDED.search(p.as_posix()))
         print(f"{version}: {count} objects, {len(objects)} with source")
     for build, found in builds.items():
         ninja += [f"build {escape(build)}: phony {' '.join(map(escape, found))}", ""]
@@ -321,7 +333,7 @@ def main():
     if not chosen:
         raise SystemExit("No original files: see README.md, Getting started")
     get_tools()
-    for compiler in sorted({c["compiler"] for c in chosen.values()}):
+    for compiler in sorted({compiler_of(c, name) for c in chosen.values() for name in c["cflags"]} & COMPILERS.keys()):
         get_compiler(compiler)
     for version, config in chosen.items():
         split(version, config, args.force_split)

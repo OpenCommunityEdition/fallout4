@@ -3,48 +3,6 @@
 #include <intrin.h>
 #include <emmintrin.h>
 
-// @f4 0x141ff36f0
-// hkcdPlanarGeometryPredicates::orientation   hkcdplanargeometrypredicates.cpp:37
-namespace f4m_141ff3700 {
-#define HK_DISABLE_MATH_CONSTRUCTORS
-#define hkVector4dComparison_maskToComparison_2 hkVector4dComparison_maskToComparison_f
-
-hkcdPlanarGeometryPredicates::Orientation hkcdPlanarGeometryPredicates_orientation(
-    hkcdPlanarGeometryPrimitives::Plane const & ptPlaneA,
-    hkcdPlanarGeometryPrimitives::Plane const & ptPlaneB,
-    hkcdPlanarGeometryPrimitives::Plane const & ptPlaneC,
-    hkcdPlanarGeometryPrimitives::Plane const & planeD)
-{
-    hkVector4dComparison det3LessZero, det3EqualZero;
-    if (!hkcdPlanarGeometryPredicates::computeApproxDet3(ptPlaneA, ptPlaneB, ptPlaneC, det3LessZero, det3EqualZero))
-    {
-        hkcdPlanarGeometryPredicates::computeExactDet3(ptPlaneA, ptPlaneB, ptPlaneC, det3LessZero, det3EqualZero);
-    }
-
-    hkVector4dComparison det4LessZero, det4EqualZero;
-    if (!hkcdPlanarGeometryPredicates::computeApproxDet4(ptPlaneA, ptPlaneB, ptPlaneC, planeD, det4LessZero, det4EqualZero))
-    {
-        hkcdPlanarGeometryPredicates::computeExactDet4(ptPlaneA, ptPlaneB, ptPlaneC, planeD, det4LessZero, det4EqualZero);
-    }
-
-    const int sign = hkcdPlanarGeometryPredicates::mulSigns(det3LessZero, det3EqualZero, det4LessZero, det4EqualZero);
-    hkcdPlanarGeometryPredicates::Orientation retVal;
-    if (sign < 0)
-    {
-        retVal = hkcdPlanarGeometryPredicates::BEHIND;
-    }
-    else if (sign > 0)
-    {
-        retVal = hkcdPlanarGeometryPredicates::IN_FRONT_OF;
-    }
-    else
-    {
-        retVal = hkcdPlanarGeometryPredicates::ON_PLANE;
-    }
-    return (hkcdPlanarGeometryPredicates::Orientation)(retVal | hkcdPlanarGeometryPredicates::CACHEABLE);
-}
-}   // namespace f4m_141ff3700
-
 // @f4 0x141ff7110
 // hkcdPlanarGeometryPredicatesImpl::approxCompareFractions   hkcdplanargeometrypredicates.cpp:489
 namespace f4m_141ff7120 {
@@ -183,12 +141,6 @@ int hkcdPlanarGeometryPredicatesImpl_compareFinalFractions_exactWinding(const Pl
 namespace f4m_141ff7db0 {
 int (hkInt128Vector4::*force_emit)() const = &hkInt128Vector4::getIndexOfMaxComponent<3>;
 }   // namespace f4m_141ff7db0
-
-// @f4 0x141ff7fb0
-// hkInt128Vector4::setAbs<3>   hkint128vector4.inl:32
-namespace f4m_141ff7fc0 {
-void (hkInt128Vector4::*force_emit)(hkInt128Vector4Parameter) = &hkInt128Vector4::setAbs<3>;
-}   // namespace f4m_141ff7fc0
 
 // @f4 0x141ff81b0
 // hkSimdInt<512>::setShiftLeft<256>   hksimdint.inl:224

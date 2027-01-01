@@ -518,58 +518,6 @@ bool* hkXmlStreamParser_needsDecode(bool* result, Range_1419423a0* range)
 }
 }   // namespace f4m_1419423a0
 
-// @f4 0x1419423d0
-// hkXmlStreamParser::decodeString   hkxmlstreamparser.cpp:580
-namespace f4m_1419423e0 {
-struct hkSubString { const char* m_start; const char* m_end; };
-class hkXmlStreamParser {
-public:
-    static hkResult decodeString(const hkSubString&, hkStringBuf&);
-};
-
-// src: PC_PDB_2019 0x1419423e0
-hkResult hkXmlStreamParser::decodeString(const hkSubString& subString, hkStringBuf& buf) {
-    buf.clear();
-    const char* cur = subString.m_start;
-    const char* end = subString.m_end;
-    while (cur < end) {
-        if (*cur == '&') {
-            int remaining = int(end - cur);
-            if (remaining >= 5 && !hkString::strNcmp(cur + 1, "amp;", 4)) {
-                buf.append("&", 1); cur += 5;
-            } else if (remaining >= 4 && !hkString::strNcmp(cur + 1, "lt;", 3)) {
-                buf.append("<", 1); cur += 4;
-            } else if (remaining >= 4 && !hkString::strNcmp(cur + 1, "gt;", 3)) {
-                buf.append(">", 1); cur += 4;
-            } else if (remaining >= 6 && !hkString::strNcmp(cur + 1, "quot;", 5)) {
-                buf.append("\"", 1); cur += 6;
-            } else if (remaining >= 6 && !hkString::strNcmp(cur + 1, "apos;", 5)) {
-                buf.append("'", 1); cur += 6;
-            } else if (cur[1] == '#' && cur[2] >= '0' && cur[2] <= '9' && remaining >= 4) {
-                const char* p = cur + 2;
-                while (p < end && *p >= '0' && *p <= '9') ++p;
-                if (p >= end || *p != ';' || int(p - cur) > 16) return HK_FAILURE;
-                char buffer[16];
-                hkString::strNcpy(buffer, cur + 2, int(p - cur) - 2);
-                buffer[p - cur - 2] = 0;
-                int value = hkString::atoi(buffer);
-                if (unsigned(value) > 255) return HK_FAILURE;
-                buffer[0] = char(value);
-                buffer[1] = 0;
-                buf.append(buffer);
-                cur = p + 1;
-            } else return HK_FAILURE;
-        } else {
-            const char* p = cur + 1;
-            while (p < end && *p != '&') ++p;
-            buf.append(cur, int(p - cur));
-            cur = p;
-        }
-    }
-    return HK_SUCCESS;
-}
-}   // namespace f4m_1419423e0
-
 // @f4 0x141942640
 // hkXmlStreamParser::parseInt   hkxmlstreamparser.cpp:378
 namespace f4m_141942650 {

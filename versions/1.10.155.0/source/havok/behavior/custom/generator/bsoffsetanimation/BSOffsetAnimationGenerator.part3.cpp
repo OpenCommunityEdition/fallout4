@@ -489,59 +489,6 @@ void BSOffsetAnimationGenerator_updateSync(Host* self, Arg2* arg2) {
 }
 }   // namespace f4m_141f70270
 
-// @f4 0x141f70920
-// BSOffsetAnimationGenerator::SampleOffsetData   bsoffsetanimationgenerator.cpp:277
-#pragma push_macro("g_vectorfConstants")
-namespace f4m_141f70930 {
-#define g_vectorfConstants g_vectorfConstants_f
-
-class hkaAnimation : public hkReferencedObject
-{
-public:
-    virtual void sampleTracks(float time, hkQsTransformf* transforms, float* floats) const;
-    virtual void samplePartialTracks(float time, unsigned int numTransformTracks, hkQsTransformf* transforms,
-                                     unsigned int numFloatTracks, float* floats) const;
-};
-
-class hkaAnimationBinding
-{
-    unsigned char bindingPrefix[0x20];
-
-public:
-    hkArray<short> m_transformTrackToBoneIndices;
-};
-
-class BSOffsetAnimationGenerator
-{
-    unsigned char generatorFields[0xb8];
-    hkArray<hkQsTransformf> m_offsetTransforms;
-    hkArray<short> m_offsetBoneIndices;
-
-    hkBool SampleOffsetData(const hkaAnimationBinding& binding, const hkaAnimation& animation, float time);
-};
-
-// src: PC_PDB_2019 0x141f70930
-hkBool BSOffsetAnimationGenerator::SampleOffsetData(const hkaAnimationBinding& binding,
-                                                    const hkaAnimation& animation, float time)
-{
-    animation.samplePartialTracks(time, m_offsetTransforms.getSize(), m_offsetTransforms.begin(), 0, 0);
-
-    hkBool hasOffset(false);
-    const hkBool useTrackIndices = binding.m_transformTrackToBoneIndices.isEmpty();
-    for (int track = 0; track < m_offsetBoneIndices.getSize(); ++track) {
-        if (m_offsetTransforms[track].isApproximatelyEqual(hkQsTransformf(hkQsTransformf::IDENTITY))) {
-            m_offsetBoneIndices[track] = -1;
-        } else {
-            hasOffset = true;
-            m_offsetBoneIndices[track] = useTrackIndices ? static_cast<short>(track)
-                                                       : binding.m_transformTrackToBoneIndices[track];
-        }
-    }
-    return hasOffset;
-}
-}   // namespace f4m_141f70930
-#pragma pop_macro("g_vectorfConstants")
-
 // @f4 0x141f70a70
 // BSOffsetAnimationGenerator::BSOffsetAnimationGenerator   bsoffsetanimationgenerator.cpp:73
 namespace f4m_141f70a80 {

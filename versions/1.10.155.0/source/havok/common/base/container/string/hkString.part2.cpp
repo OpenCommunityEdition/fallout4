@@ -192,44 +192,6 @@ namespace hkString
 }
 }   // namespace f4m_1416549c0
 
-// @f4 0x1416549d0
-// hkString::strLen   hkstring.cpp:184
-namespace f4m_1416549e0 {
-// src: Havok 2014.1.0 SDK, Common/Base/Container/String/hkString.h
-
-namespace hkString
-{
-    // src: PC_PDB_2019 0x1416549e0
-    int strLen(const char* src);
-}
-
-// src: PC_PDB_2019 0x1416549e0 (function name)
-// src: PDB 1.10.155 (parameter names)
-int hkString::strLen(const char* src)
-{
-    return static_cast<int>(strlen(src));
-}
-}   // namespace f4m_1416549e0
-
-// @f4 0x1416549f0
-// hkString::strCat   hkstring.cpp:190
-namespace f4m_141654a00 {
-// src: Havok 2014.1.0 SDK, Common/Base/Container/String/hkString.h
-
-namespace hkString
-{
-    // src: PC_PDB_2019 0x141654a00
-    void strCat(char* dst, const char* src);
-}
-
-// src: PC_PDB_2019 0x141654a00 (function name)
-// src: PDB 1.10.155 (parameter names)
-void hkString::strCat(char* dst, const char* src)
-{
-    strcat(dst, src);
-}
-}   // namespace f4m_141654a00
-
 // @f4 0x141654a30
 // hkString::strNcat   hkstring.cpp:197
 namespace f4m_141654a40 {

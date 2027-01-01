@@ -7,53 +7,6 @@
 #include <atomic>
 #include <new>
 
-// @f4 0x141f23cb0
-// hkcdPlanarGeometryPlanesCollection::computeMaxNumUsedBits   hkcdplanargeometryplanescollection.cpp:216
-namespace f4m_141f23cc0 {
-class hkcdPlanarGeometryPlanesCollection : public hkReferencedObject
-{
-public:
-    void computeMaxNumUsedBits(int& normalBitsOut, int& offsetBitsOut) const;
-
-private:
-    enum { NUM_BOUNDARY_PLANES = 6 };
-    hkVector4f m_offsetAndScale;
-    hkArray<hkcdPlanarGeometryPrimitives::Plane> m_planes;
-};
-
-// src: PC_PDB_2019 0x141f23cc0
-void hkcdPlanarGeometryPlanesCollection::computeMaxNumUsedBits(int& normalBitsOut, int& offsetBitsOut) const
-{
-    hkIntVector maxUsedBits;
-    maxUsedBits.setZero();
-    hkIntVector highestBitIndices;
-    highestBitIndices.set(63, 63, 63, 127);
-
-    for (hkLong planeIndex = m_planes.getSize() - 1; planeIndex >= NUM_BOUNDARY_PLANES; --planeIndex)
-    {
-        const hkcdPlanarGeometryPrimitives::Plane& plane = m_planes.begin()[planeIndex];
-        hkInt64Vector4 normal;
-        plane.getExactNormal(normal);
-        hkInt64Vector4 absoluteNormal;
-        absoluteNormal.setAbs(normal);
-
-        hkSimdInt<128> offset;
-        plane.getExactOffset(offset);
-        hkSimdInt<128> absoluteOffset;
-        absoluteOffset.setAbs(offset);
-
-        hkIntVector usedBits;
-        absoluteNormal.countLeadingZeros<3>(usedBits);
-        usedBits.setComponent<3>(absoluteOffset.countLeadingZeros());
-        usedBits.setSubS32(highestBitIndices, usedBits);
-        maxUsedBits.setMaxS32(maxUsedBits, usedBits);
-    }
-
-    normalBitsOut = maxUsedBits.horizontalMaxS32<3>();
-    offsetBitsOut = maxUsedBits.getComponent<3>();
-}
-}   // namespace f4m_141f23cc0
-
 // @f4 0x141f24160
 // hkcdPlanarGeometryPlanesCollection::weldPlanes   hkcdplanargeometryplanescollection.cpp:418
 namespace f4m_141f24170 {
@@ -548,13 +501,6 @@ void hkcdPlanarGeometryPlanesCollection_clearCaches(Object* apArg1)
 }
 }   // namespace f4m_141f289c0
 
-// @f4 0x141f28a40
-// hkcdPlanarGeometryPrimitives::Plane::computeApproxEquation   hkcdplanargeometryprimitives.inl:216
-namespace f4m_141f28a50 {
-#define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison
-void (hkcdPlanarGeometryPrimitives::Plane::*force_emit)() = &hkcdPlanarGeometryPrimitives::Plane::computeApproxEquation;
-}   // namespace f4m_141f28a50
-
 // @f4 0x141f29110
 // hkArray<hkcdPlanarGeometryPrimitives::Plane,hkContainerHeapAllocator>::expandBy   hkarray.h:352
 namespace f4m_141f29120 {
@@ -621,13 +567,6 @@ GPlane* hkArray<GPlane, hkContainerHeapAllocator>::expandBy(int n) {
 }
 }   // namespace f4m_141f29120
 
-// @f4 0x141f292c0
-// hkcdPlanarGeometryPrimitives::Plane::setExactEquation   hkcdplanargeometryprimitives.inl:53
-namespace f4m_141f292d0 {
-#define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison
-void (hkcdPlanarGeometryPrimitives::Plane::*force_emit)(const hkInt64Vector4&, const hkSimdInt<128>&, bool) = &hkcdPlanarGeometryPrimitives::Plane::setExactEquation;
-}   // namespace f4m_141f292d0
-
 // @f4 0x141f29ac0
 // hkSimdInt<128>::setGreatestCommonDivisor   hksimdint128.inl:131
 namespace f4m_141f29ad0 {
@@ -686,13 +625,3 @@ namespace f4m_141f29ed0 {
 void (hkSimdInt<128>::*force_emit)(const hkSimdInt<128>&, const hkSimdInt<128>&) = &hkSimdInt<128>::setUnsignedDiv;
 }   // namespace f4m_141f29ed0
 
-// @f4 0x141f2a370
-// hkcdPlanarGeometryPrimitives::Plane::simplify   hkcdplanargeometryprimitives.inl:186
-namespace f4m_141f2a380 {
-#define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison
-struct _Emit : hkcdPlanarGeometryPrimitives::Plane {
-    typedef void (hkcdPlanarGeometryPrimitives::Plane::*Fn)();
-    static Fn get() { return &hkcdPlanarGeometryPrimitives::Plane::simplify; }
-};
-_Emit::Fn force_emit = _Emit::get();
-}   // namespace f4m_141f2a380

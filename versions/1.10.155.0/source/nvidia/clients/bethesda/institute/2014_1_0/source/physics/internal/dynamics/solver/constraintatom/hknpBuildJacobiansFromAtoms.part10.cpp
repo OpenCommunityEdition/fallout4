@@ -1834,39 +1834,3 @@ void hkpStableStiffSpringSchema::setArms(hkVector4f const& vArmA, hkVector4f con
 }   // namespace f4m_1419deb40
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
-// @f4 0x1419dee50
-// hkpDeformableAngSchema::setPivots   hkpstableschemas.inl:89
-#pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
-#pragma push_macro("hkSse_floatHalf")
-#pragma push_macro("hkSse_floatThree")
-namespace f4m_1419dee60 {
-#define hkSse_floatThree hkMath_hkSse_floatThree
-#define hkSse_floatHalf hkMath_hkSse_floatHalf
-// src: PC_PDB_2019 0x1419dee60
-// src: Havok 2014.1 SDK hkQuaternionf.inl (setAndNormalize); layout from pack.json
-// ref: Ghidra decompile of the Havok 2014 prebuilt hkpInternal (release)
-#define HK_DISABLE_MATH_CONSTRUCTORS
-
-class hkpDeformableAngSchema
-{
-public:
-	hkVector4f m_yieldStrengthDiag;
-	hkVector4f m_yieldStrengthOffDiag;
-	hkVector4f m_ultimateStrengthDiag;
-	hkVector4f m_ultimateStrengthOffDiag;
-	hkQuaternionf m_coreFromPivotA;
-	hkQuaternionf m_coreFromPivotB;
-	hkQuaternionf m_pivotFromOffsetA;
-	hkQuaternionf m_pivotFromOffsetB;
-	void setPivots(const hkRotationf& pivotLocalA, const hkRotationf& pivotLocalB);
-};
-
-void hkpDeformableAngSchema::setPivots(const hkRotationf& pivotLocalA, const hkRotationf& pivotLocalB)
-{
-	m_coreFromPivotA.setAndNormalize(pivotLocalA);
-	m_coreFromPivotB.setAndNormalize(pivotLocalB);
-}
-}   // namespace f4m_1419dee60
-#pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
-#pragma pop_macro("hkSse_floatHalf")
-#pragma pop_macro("hkSse_floatThree")

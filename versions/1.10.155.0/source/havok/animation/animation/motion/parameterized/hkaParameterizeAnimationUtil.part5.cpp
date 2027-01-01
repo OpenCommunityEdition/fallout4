@@ -96,38 +96,6 @@ void hkaParameterizeAnimationUtil::project(
 }
 }   // namespace f4m_142013260
 
-// @f4 0x142013380
-// hkaParameterizeAnimationUtil::computeLinearSpeed   hkaparameterizeanimationutil.cpp:84
-namespace f4m_142013390 {
-// src: Havok 2014.1 SDK Animation/Animation/Motion/Parameterized/hkaParameterizeAnimationUtil.h:29 (declaration) and Motion/hkaAnimatedReferenceFrame.h:36-42 (virtual order); body rebuilt from the listing and PDB layouts
-
-class hkaAnimatedReferenceFrame : public hkReferencedObject
-{
-public:
-    virtual void getReferenceFrame(float time, hkQsTransformf& motionOut) const = 0;
-    virtual void getDeltaReferenceFrame(float time, float nextTime, int loops, hkQsTransformf& deltaMotionOut, float cropStartAmount, float cropEndAmount) const = 0;
-    virtual float getDuration() const = 0;
-};
-
-class hkaParameterizeAnimationUtil
-{
-public:
-    static void computeLinearSpeed(const hkaAnimatedReferenceFrame* referenceFrame, float& linearSpeedOut);
-};
-
-void hkaParameterizeAnimationUtil::computeLinearSpeed(const hkaAnimatedReferenceFrame* referenceFrame, float& linearSpeedOut)
-{
-    hkQsTransformf start;
-    referenceFrame->getReferenceFrame(0.0f, start);
-    hkQsTransformf end;
-    referenceFrame->getReferenceFrame(referenceFrame->getDuration(), end);
-    hkVector4f diff;
-    diff.setSub(end.m_translation, start.m_translation);
-    hkSimdFloat32 speed = diff.length<3>() / hkSimdFloat32::fromFloat(referenceFrame->getDuration());
-    linearSpeedOut = speed.getReal();
-}
-}   // namespace f4m_142013390
-
 // @f4 0x142013480
 // hkaParameterizeAnimationUtil::computeLinearDirection   hkaparameterizeanimationutil.cpp:98
 #pragma push_macro("g_vectorfConstants")

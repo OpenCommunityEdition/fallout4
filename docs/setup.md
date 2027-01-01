@@ -26,8 +26,20 @@ Everything it makes is in `build/`, about 4 GB.
 
 ## Other compilers
 
-About a thousand functions of libpng, PCRE, expat, nvapi and DirectX were built with Visual C++ 2005, 2008 and 2010. Their source is there, but
-`bootstrap.py` does not get these compilers, so it is not built: `config.json` names the compiler of such files. f4_decomp has scripts for them.
+About a thousand functions are from libraries that were built with older compilers. `bootstrap.py` gets these, too, each from a download of Microsoft's own, and
+of each only the packages with the x64 compiler that runs on x86 and its headers:
+
+| Compiler | For | From | Downloaded |
+|---|---|---|---|
+| Visual C++ 2010 SP1, `cl` 16.00.40219 | libpng 1.5.13, PCRE 8.21, expat 2.1.0, `compress.c` of zlib 1.2.7 | the compiler update for the Windows SDK 7.1 (KB2519277) | 127 MB |
+| Visual C++ 2008 SP1, `cl` 15.00.30729.207 | nvapi | the Windows Driver Kit 7.1 | 26 MB |
+| Visual C++ 2005 SP1, `cl` 14.00.50727.762 | the audio library of the DirectX SDK | the Windows SDK for Vista, update of February 2007 | 4 MB |
+
+The first two are exactly the versions that the PDB names. For the audio library the PDB names none, but the header of `Fallout4.exe` has build 50727. 2010 takes the
+headers of Windows from the Driver Kit as well, because it cannot read those of the Windows 8 SDK.
+
+`config.json` names the compiler of such files: the `compiler` of an entry in `cflags`. The sources of libpng, PCRE, expat and zlib in `source/external` are those of
+their authors, unchanged; `pcre-8.21/config.h` has the settings that Scaleform used, and `libpng-1.5.13/pnglibconf.h` is the one that comes with libpng.
 
 ## Large classes on Linux
 

@@ -3,48 +3,6 @@
 #include <cstdint>
 #include <intrin.h>
 
-// @f4 0x1418e1fe0
-// hkPackfileSectionHeader::getExports   hkpackfilesectionheader.cpp:36
-namespace f4m_1418e1ff0 {
-// permuter: matched under flags: /O2 /GS- /MD /GR /fp:fast
-// src: PDB 1.10.155 0x1418e1ff0; Havok 2014 SDK hkPackfileSectionHeader.cpp getExports (rebuilt from the listing; no .cpp in the SDK tree)
-
-struct hkResourceExport
-{
-    const char* name;
-    void* data;
-};
-
-class hkPackfileSectionHeader
-{
-public:
-    int getExportsSize() const { return m_importsOffset - m_exportsOffset; }
-    char pad[0x24];
-    hkInt32 m_exportsOffset;  // +0x24
-    hkInt32 m_importsOffset;  // +0x28
-};
-
-namespace
-{
-    template <typename T> T extractAndAdvance(const void* p, int& offset);
-    const char* extractAndAdvanceString(const void* p, int& offset);
-}
-
-void hkPackfileSectionHeader_getExports(const hkPackfileSectionHeader* __restrict self, const void* sectionBegin, hkArray<hkResourceExport, hkContainerHeapAllocator>& exportsOut)
-{
-    const void* data = hkAddByteOffsetConst(sectionBegin, self->m_exportsOffset);
-    for (int i = 0; i < self->getExportsSize(); )
-    {
-        int off = extractAndAdvance<int>(data, i);
-        if (off == -1) break;
-        const char* name = extractAndAdvanceString(data, i);
-        hkResourceExport& e = exportsOut.expandOne();
-        e.name = name;
-        e.data = hkAddByteOffset(const_cast<void*>(sectionBegin), off);
-    }
-}
-}   // namespace f4m_1418e1ff0
-
 // @f4 0x1418e20c0
 // hkPackfileSectionHeader::getImports   hkpackfilesectionheader.cpp:54
 namespace f4m_1418e20d0 {

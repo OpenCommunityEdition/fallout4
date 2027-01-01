@@ -105,69 +105,6 @@ int hkObjectSerialize::writeObject(hkStreamWriter *s, const hkStructureLayout &d
 }
 }   // namespace f4m_141a9b6a0
 
-// @f4 0x141a9b950
-// hkObjectSerialize::readObject   hkobjectserialize.cpp:23
-namespace f4m_141a9b960 {
-class hkStreamReader : public hkReferencedObject {
-public:
-    virtual hkBool isOk() const = 0;
-    virtual int read(void *buf, int nbytes) = 0;
-};
-
-class hkObjectSerialize {
-public:
-    struct LocalFixup { int fromOffset, toOffset; };
-    struct GlobalFixup { int fromOffset; hkUint64 toID, toClassID; };
-    static hkUint64 readObject(hkStreamReader *, void *&, unsigned &, hkArray<GlobalFixup> &, hkUint64 &);
-};
-
-// src: PC_PDB_2019 0x141a9b960
-hkUint64 hkObjectSerialize::readObject(hkStreamReader *s, void *&data, unsigned &dataSize,
-                                       hkArray<GlobalFixup> &globalFixups, hkUint64 &klassID) {
-    hkUint64 id;
-    s->read(&id, sizeof(id));
-    if (!s->isOk()) return 0;
-    s->read(&klassID, sizeof(klassID));
-    if (!s->isOk()) return 0;
-    hkArray<LocalFixup> localFixups;
-    unsigned numLocal, numGlobal;
-    s->read(&numLocal, sizeof(numLocal));
-    if (!s->isOk()) return 0;
-    localFixups.setSize(numLocal);
-    for (unsigned i = 0; i < numLocal; ++i) {
-        LocalFixup &f = localFixups[i];
-        s->read(&f.fromOffset, 4);
-        s->read(&f.toOffset, 4);
-        if (!s->isOk()) return 0;
-    }
-    s->read(&numGlobal, 4);
-    if (!s->isOk()) return 0;
-    globalFixups.setSize(numGlobal);
-    for (unsigned i = 0; i < numGlobal; ++i) {
-        GlobalFixup &f = globalFixups[i];
-        s->read(&f.fromOffset, 4);
-        s->read(&f.toID, 8);
-        s->read(&f.toClassID, 8);
-        if (!s->isOk()) return 0;
-    }
-    s->read(&dataSize, 4);
-    if (!s->isOk()) return 0;
-    char *bytes = hkAllocate<char>(dataSize, HK_MEMORY_CLASS_BASE);
-    s->read(bytes, dataSize);
-    if (!s->isOk()) {
-        hkDeallocate(bytes);
-        return 0;
-    }
-    for (unsigned i = 0; i < numLocal; ++i) {
-        const LocalFixup &f = localFixups[i];
-        if (f.fromOffset >= 0)
-            *reinterpret_cast<void **>(bytes + f.fromOffset) = bytes + f.toOffset;
-    }
-    data = bytes;
-    return id;
-}
-}   // namespace f4m_141a9b960
-
 // @f4 0x141a9bca0
 // hkObjectSerialize::writeObject   hkobjectserialize.cpp:194
 namespace f4m_141a9bcb0 {

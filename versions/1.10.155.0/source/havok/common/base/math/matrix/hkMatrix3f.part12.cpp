@@ -105,72 +105,6 @@ struct Matrix { __m128 a,b,c; void hkMatrix3f_transpose(); };
 void Matrix::hkMatrix3f_transpose() { __m128 tmp=_mm_unpacklo_ps(a,b); __m128 last=_mm_shuffle_ps(_mm_unpackhi_ps(a,b),c,0xe4); a=_mm_movelh_ps(tmp,c); tmp=_mm_movehl_ps(a,tmp); b=_mm_shuffle_ps(tmp,c,0xd4); c=last; }
 }   // namespace f4m_14169c9f0
 
-// @f4 0x14169ca20
-// hkMatrix3f::setTranspose   hkmatrix3f.cpp:56
-namespace f4m_14169ca30 {
-// src: Havok 2014.1.0 SDK, Common/Base/Math/Matrix/hkMatrix3f.h and hkMatrix3f.inl,
-// Common/Base/Math/Vector/hkVector4f.h and hkVector4f.inl, Common/Base/Math/Vector/Sse/hkSseVector4.inl,
-// Common/Base/Math/Types/Sse/hkSseMathTypes.h
-
-typedef __m128 hkQuadFloat32;
-
-class hkVector4f;
-typedef const hkVector4f& hkVector4fParameter;
-
-class hkVector4f
-{
-public:
-    hkVector4f() {}
-    hkVector4f(const hkVector4f& v) { m_quad = v.m_quad; }
-    void operator=(hkVector4fParameter v) { m_quad = v.m_quad; }
-
-    hkQuadFloat32 m_quad;
-};
-
-class hkMatrix3f
-{
-public:
-    template <int I>
-    const hkVector4f& getColumn() const;
-
-    // src: PC_PDB_2019 0x14169ca30
-    void setTranspose(const hkMatrix3f& s);
-    void _setTranspose(const hkMatrix3f& s);
-
-protected:
-    hkVector4f m_col0;
-    hkVector4f m_col1;
-    hkVector4f m_col2;
-};
-
-template <int N>
-inline const hkVector4f& hkMatrix3f::getColumn() const
-{
-    return (&m_col0)[N];
-}
-
-inline void hkMatrix3f::_setTranspose(const hkMatrix3f& s)
-{
-    hkVector4f c0 = s.getColumn<0>();
-    hkVector4f c1 = s.getColumn<1>();
-    hkVector4f c2 = s.getColumn<2>();
-    const hkQuadFloat32 tmp = _mm_unpacklo_ps(c0.m_quad, c1.m_quad);
-    const hkQuadFloat32 ctmp = _mm_shuffle_ps(_mm_unpackhi_ps(c0.m_quad, c1.m_quad), c2.m_quad, _MM_SHUFFLE(3, 2, 1, 0));
-    c0.m_quad = _mm_movelh_ps(tmp, c2.m_quad);
-    c1.m_quad = _mm_shuffle_ps(_mm_movehl_ps(c0.m_quad, tmp), c2.m_quad, _MM_SHUFFLE(3, 1, 1, 0));
-    c2.m_quad = ctmp;
-    m_col0 = c0;
-    m_col1 = c1;
-    m_col2 = c2;
-}
-
-// src: PC_PDB_2019 0x14169ca30 (function name)
-void hkMatrix3f::setTranspose(const hkMatrix3f& s)
-{
-    _setTranspose(s);
-}
-}   // namespace f4m_14169ca30
-
 // @f4 0x14169ca60
 // hkMatrix3f::setMul   hkmatrix3f.cpp:62
 namespace f4m_14169ca70 {
@@ -667,34 +601,6 @@ bool IsLowComponentLessOrEqual(const __m128* left, const __m128* right)
     return _mm_ucomile_ss(*left, *right) != 0;
 }
 }   // namespace f4m_14169e0c0
-
-// @f4 0x14169e0f0
-// hkMatrix3UtilImpl<float>::_computeTransposeMul   hkmatrix3util.inl:220
-namespace f4m_14169e100 {
-// hkMatrix3UtilImpl<float>::_computeTransposeMul(const hkMatrix3f&, const hkMatrix3f&, hkMatrix3f&)
-// src: PC_PDB_2019 0x14169e100 (function name)
-// src: Havok 2013.2.0 SDK, Common/Base/Math/Matrix/hkMatrix3Util.h, hkMatrix3Util.inl (hkMatrix3UtilImpl, _computeTransposeMul)
-// src: Havok 2014.1.0 SDK, Common/Base/Math/Matrix/hkMatrix3Util.h, hkMatrix3Util.inl (every line used here reads the same)
-
-template <typename FT>
-class hkMatrix3UtilImpl
-{
-public:
-    /// Sets aTb = Transpose(a) * b.
-    static void __cdecl _computeTransposeMul(const typename hkRealTypes<FT>::Matrix3& a, const typename hkRealTypes<FT>::Matrix3& b, typename hkRealTypes<FT>::Matrix3& aTb);
-};
-
-template <>
-void hkMatrix3UtilImpl<hkFloat32>::_computeTransposeMul(const hkRealTypes<hkFloat32>::Matrix3& a, const hkRealTypes<hkFloat32>::Matrix3& b, hkRealTypes<hkFloat32>::Matrix3& aTb)
-{
-    hkRealTypes<hkFloat32>::Vector c0, c1, c2;
-    hkVector4UtilImpl<hkFloat32>::dot3_3vs3(a.getColumn<0>(), b.getColumn<0>(), a.getColumn<1>(), b.getColumn<0>(), a.getColumn<2>(), b.getColumn<0>(), c0);
-    hkVector4UtilImpl<hkFloat32>::dot3_3vs3(a.getColumn<0>(), b.getColumn<1>(), a.getColumn<1>(), b.getColumn<1>(), a.getColumn<2>(), b.getColumn<1>(), c1);
-    hkVector4UtilImpl<hkFloat32>::dot3_3vs3(a.getColumn<0>(), b.getColumn<2>(), a.getColumn<1>(), b.getColumn<2>(), a.getColumn<2>(), b.getColumn<2>(), c2);
-
-    aTb.setCols(c0, c1, c2);
-}
-}   // namespace f4m_14169e100
 
 // @f4 0x14169e270
 // hkMatrix3f::setInverseSymmetric   hkmatrix3f.inl:262

@@ -50,67 +50,6 @@ void hkMapBase_clear(int64_t *argument1)
 }
 }   // namespace f4m_1416dc6e0
 
-// @f4 0x1416dc700
-// hkMapBase<unsigned __int64,unsigned __int64,hkMapOperations<unsigned __int64> >::clearAndDeallocate   hkmap.cxx:67
-namespace f4m_1416dc710 {
-// src: Havok 2014.1.0 SDK, Common/Base/Container/PointerMap/hkMap.h and hkMap.cxx,
-// Common/Base/Memory/Allocator/hkMemoryAllocator.h
-
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes) = 0;
-    virtual void blockFree(void* p, int numBytes) = 0;
-};
-
-template <typename KEY>
-struct hkMapOperations;
-
-template <typename KEY, typename VAL, typename OPS>
-class hkMapBase
-{
-public:
-    // src: PC_PDB_2019 0x1416dc6e0
-    void clear();
-    // src: PC_PDB_2019 0x1416dc710
-    void clearAndDeallocate(hkMemoryAllocator& alloc);
-
-protected:
-    enum
-    {
-        DONT_DEALLOCATE_FLAG = int(0x80000000)
-    };
-
-    struct Pair
-    {
-        KEY key;
-        VAL val;
-    };
-
-    Pair* m_elem;
-    int m_numElems;
-    int m_hashMod;
-};
-
-// src: PC_PDB_2019 0x1416dc710 (function name)
-template <typename KEY, typename VAL, typename OPS>
-void hkMapBase<KEY, VAL, OPS>::clearAndDeallocate(hkMemoryAllocator& alloc)
-{
-    clear();
-    if ((m_numElems & DONT_DEALLOCATE_FLAG) == 0)
-    {
-        alloc.blockFree(m_elem, sizeof(Pair) * (m_hashMod + 1));
-    }
-    m_elem = 0;
-    m_numElems = 0;
-    m_hashMod = -1;
-}
-
-template void hkMapBase<unsigned __int64, unsigned __int64, hkMapOperations<unsigned __int64> >::clearAndDeallocate(
-    hkMemoryAllocator& alloc);
-}   // namespace f4m_1416dc710
-
 // @f4 0x1416dc760
 // hkMapBase<unsigned __int64,unsigned __int64,hkMapOperations<unsigned __int64> >::findKey   hkmap.cxx:149
 namespace f4m_1416dc770 {

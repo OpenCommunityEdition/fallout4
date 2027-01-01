@@ -91,33 +91,6 @@ class hkbBehaviorLinkingUtils{public:static void linkSequenceVariables(hkbSequen
 void hkbBehaviorLinkingUtils::linkSequenceVariables(hkbSequence&sequence,hkbSymbolLinker&linker){hkbSequenceStringData*strings=sequence.stringData;int originalSize=linker.size;hkRefPtr<hkbSymbolIdMap>result;result.p=linker.hkbSymbolLinker_link(strings->names,strings->size);int newSize=linker.size;if(newSize>originalSize){for(int i=originalSize;i<newSize;++i){result.p->ids[result.p->GetGlobalId(originalSize)]=-1;hkMapBase_remove(&result.p->map,hkMapBase_findKey(&result.p->map,(uint64_t)originalSize));}}sequence.variableIdMap.Assign(result);result.p->Drop();}
 }   // namespace f4m_1418b2570
 
-// @f4 0x1418b2b30
-// hkbBehaviorLinkingUtils::SplitAnnotationToEventAndPayload   hkbbehaviorlinkingutils.cpp:654
-namespace f4m_1418b2b40 {
-class hkbBehaviorLinkingUtils {
-public:
-    static unsigned int SplitAnnotationToEventAndPayload(const char *apAnnotation, hkStringBuf &arEventName, hkStringBuf &arPayload);
-};
-
-// src: PC_PDB_2019 0x1418b2b40
-unsigned int hkbBehaviorLinkingUtils::SplitAnnotationToEventAndPayload(const char *apAnnotation, hkStringBuf &arEventName, hkStringBuf &arPayload)
-{
-    arEventName = apAnnotation;
-    unsigned int result = 0;
-    int dot = arEventName.indexOf(0x2e);
-    if (dot != -1) {
-        int start = dot + 1;
-        if (start != arEventName.getLength()) {
-            arPayload = arEventName.cString();
-            arPayload.chompStart(start);
-            arEventName.chompEnd(arEventName.getLength() - dot);
-            result = 1;
-        }
-    }
-    return result;
-}
-}   // namespace f4m_1418b2b40
-
 // @f4 0x1418b33d0
 // hkbBehaviorLinkingUtils::convertAnnotationsToTriggers   hkbbehaviorlinkingutils.cpp:828
 namespace f4m_1418b33e0 {

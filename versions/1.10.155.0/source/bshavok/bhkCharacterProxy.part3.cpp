@@ -145,46 +145,6 @@ void bhkCharacterProxy_CleanUp(Proxy* self)
 }
 }   // namespace f4m_141e1d080
 
-// @f4 0x141e1d0b0
-// bhkCharacterProxy::SyncCharCollectorBodyId   bhkcharacterproxy.cpp:147
-namespace f4m_141e1d0c0 {
-struct hknpBodyIdBaseDiscriminant;
-struct hknpBodyId : hkHandle<hkUint32, 0x7fffffffu, hknpBodyIdBaseDiscriminant> {
-    explicit hknpBodyId(int value) : hkHandle(value) {}
-};
-
-class hknpCharacterProxy : public hkReferencedObject {
-public:
-    hknpBodyId getBodyId() const { return m_bodyId; }
-
-private:
-    unsigned char m_initialProxyState[0x20];
-    hknpBodyId m_bodyId;
-};
-
-class bhkCharacterProxy {
-public:
-    void SyncCharCollectorBodyId();
-
-private:
-    hknpBodyId GethkBodyId() const
-    {
-        return spCharacterProxy ? spCharacterProxy->getBodyId() : hknpBodyId(hknpBodyId::InvalidValue);
-    }
-
-    unsigned char m_baseState[0x10];
-    hknpCharacterProxy* spCharacterProxy;
-    unsigned char m_collectorState[0x410 - 0x18];
-    hknpBodyId m_collectorBodyId;
-};
-
-// src: PC_PDB_2019 0x141e1d0c0
-void bhkCharacterProxy::SyncCharCollectorBodyId()
-{
-    m_collectorBodyId = GethkBodyId();
-}
-}   // namespace f4m_141e1d0c0
-
 // @f4 0x142b14cd0
 // `dynamic initializer for 'bhkCharacterProxy::ms_RTTI''   bhkcharacterproxy.cpp:15
 namespace f4m_142b14ce0 {

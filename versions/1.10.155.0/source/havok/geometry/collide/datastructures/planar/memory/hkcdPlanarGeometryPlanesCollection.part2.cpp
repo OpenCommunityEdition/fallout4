@@ -68,47 +68,6 @@ hkcdPlanarGeometryPlanesCollection::hkcdPlanarGeometryPlanesCollection()
 }
 }   // namespace f4m_141f22770
 
-// @f4 0x141f227f0
-// hkcdPlanarGeometryPlanesCollection::hkcdPlanarGeometryPlanesCollection   hkcdplanargeometryplanescollection.cpp:34
-namespace f4m_141f22800 {
-class hkCriticalSection {
-public:
-    CRITICAL_SECTION m_section;
-    hkCriticalSection(int spinCount);
-    static void* operator new(hk_size_t size) { return hkMemoryRouter::getInstance().heap().blockAlloc(int(size)); }
-    static void operator delete(void* p) { hkMemoryRouter::getInstance().heap().blockFree(p, sizeof(hkCriticalSection)); }
-};
-class hkcdPlanarGeometryPlanesCollection : public hkReferencedObject {
-public:
-    hkVector4f m_offsetAndScale;
-    hkArray<hkcdPlanarGeometryPrimitives::Plane> m_planes;
-    hkcdPlanarGeometryPredicates::OrientationCacheBase<12>* m_cache;
-    hkCriticalSection* m_criticalAccess;
-    hkcdPlanarGeometryPlanesCollection(const hkAabb& origMaxAabb, int initialPlaneCapacity);
-    virtual ~hkcdPlanarGeometryPlanesCollection();
-    protected: void createBoundaryPlanes();
-};
-// src: PC_PDB_2019 0x141f22800
-hkcdPlanarGeometryPlanesCollection::hkcdPlanarGeometryPlanesCollection(const hkAabb& origMaxAabb, int initialPlaneCapacity)
-    : m_cache(0), m_criticalAccess(new hkCriticalSection(0)) {
-    hkVector4f minimum, maximum, extent;
-    minimum.setSub(origMaxAabb.m_min, hkVector4f::getConstant<HK_QUADREAL_1>());
-    maximum.setAdd(origMaxAabb.m_max, hkVector4f::getConstant<HK_QUADREAL_1>());
-    extent.setSub(maximum, minimum);
-    hkSimdFloat32 extentMax = extent.horizontalMax<3>() + hkSimdFloat32::getConstant<HK_QUADREAL_INV_2>();
-    int roundedExtent;
-    extentMax.storeSaturateInt32(&roundedExtent);
-    int value = hkMath::max2(1, roundedExtent + 1);
-    int exponent = hkMath::countLeadingZeros(hkUint32(value)) - 9;
-    hkSimdFloat32 scale; scale.setFromInt32(1 << exponent);
-    m_offsetAndScale = minimum;
-    m_offsetAndScale.setW(scale);
-    if (initialPlaneCapacity) m_planes.reserve(initialPlaneCapacity + 6);
-    createBoundaryPlanes();
-}
-
-}   // namespace f4m_141f22800
-
 // @f4 0x141f22f00
 // hkcdPlanarGeometryPlanesCollection::~hkcdPlanarGeometryPlanesCollection   hkcdplanargeometryplanescollection.cpp:100
 namespace f4m_141f22f10 {

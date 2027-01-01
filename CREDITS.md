@@ -131,8 +131,12 @@ The rest of the code was matched by the project's own tools, for example copies 
 
 ## Libraries whose source is public
 
-Fallout4Beta.exe contains these. Their files are the official releases, with their copyright notices; what was changed is said at the top of each file.
+Both programs contain these, curl, Lua and mongoose only Fallout4Beta.exe. Their files are the official releases, with their copyright notices; what was changed is said at the top of each file.
 
 - [curl](https://curl.se) 7.37.0, from https://curl.se/download/curl-7.37.0.tar.gz: curl licence, see `versions/1.10.155.0/source/external/tools/curl/7.37.0/COPYING`.
 - [Lua](https://www.lua.org) 5.3.0, from https://www.lua.org/ftp/lua-5.3.0.tar.gz: MIT licence, see the end of `versions/1.10.155.0/source/bslua/lua.h`.
 - [mongoose](https://github.com/cesanta/mongoose) 3.0 (commit d7cba57e of 2011): MIT licence, at the top of `versions/1.10.155.0/source/bsdiag/mongoose/mongoose.c`.
+- [libpng](http://www.libpng.org/pub/png/libpng.html) 1.5.13: libpng licence, see `versions/1.10.155.0/source/external/libpng-1.5.13/LICENSE`.
+- [PCRE](https://www.pcre.org) 8.21: BSD licence, see `versions/1.10.155.0/source/external/pcre-8.21/LICENCE`.
+- [expat](https://libexpat.github.io) 2.1.0: MIT licence, see `versions/1.10.155.0/source/external/expat-2.1.0/COPYING`.
+- [zlib](https://zlib.net) 1.2.7: zlib licence, at the top of `versions/1.10.155.0/source/external/zlib-1.2.7/zlib.h`.

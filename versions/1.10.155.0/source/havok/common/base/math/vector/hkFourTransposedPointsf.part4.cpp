@@ -4,62 +4,6 @@
 #include <xmmintrin.h>
 #include <windows.h>
 
-// @f4 0x1418023e0
-// hkFourTransposedPointsf::setTransformedInverseDir   hkfourtransposedpointsf.cpp:17
-#pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
-namespace f4m_1418023f0 {
-// hkFourTransposedPointsf::setTransformedInverseDir  // src: PC_PDB_2019 0x1418023f0
-// Written after the Havok 2014.1.0 SDK headers (Common/Base/Math/Vector/hkFourTransposedPointsf.h and .inl).
-#define HK_DISABLE_MATH_CONSTRUCTORS   // this unit's own setting; the shared header asks such a unit to define it first
-
-// src: Havok 2014.1.0 SDK, Common/Base/Math/Vector/hkFourTransposedPointsf.h (the members this file uses); a private
-// stand-in until include/ has the class
-class hkFourTransposedPointsf
-{
-public:
-    void setTransformedInverseDir(const hkMatrix3f& m, const hkFourTransposedPointsf& v);
-    __forceinline void _setTransformedInverseDir(const hkMatrix3f& m, const hkFourTransposedPointsf& v);
-    __forceinline void dot3(hkVector4fParameter a, hkVector4f& dotOut) const;
-
-    hkVector4f m_vertices[3];
-};
-
-// src: Havok 2014.1.0 SDK, Common/Base/Math/Vector/hkFourTransposedPointsf.inl
-// The dot3 of each of the four points with a.
-inline void hkFourTransposedPointsf::dot3(hkVector4fParameter a, hkVector4f& dotOut) const
-{
-    hkVector4f ax; ax.setBroadcast<0>(a);
-    hkVector4f ay; ay.setBroadcast<1>(a);
-    hkVector4f az; az.setBroadcast<2>(a);
-
-    ax.mul(m_vertices[0]);
-    ay.mul(m_vertices[1]);
-    az.mul(m_vertices[2]);
-
-    dotOut.setAdd(ax, ay);
-    dotOut.add(az);
-}
-
-// src: Havok 2014.1.0 SDK, Common/Base/Math/Vector/hkFourTransposedPointsf.inl
-// Sets this = Transpose(m) * v.
-inline void hkFourTransposedPointsf::_setTransformedInverseDir(const hkMatrix3f& m, const hkFourTransposedPointsf& v)
-{
-    hkVector4f vDots0; v.dot3(m.getColumn<0>(), vDots0);
-    hkVector4f vDots1; v.dot3(m.getColumn<1>(), vDots1);
-    hkVector4f vDots2; v.dot3(m.getColumn<2>(), vDots2);
-
-    m_vertices[0] = vDots0;
-    m_vertices[1] = vDots1;
-    m_vertices[2] = vDots2;
-}
-
-void hkFourTransposedPointsf::setTransformedInverseDir(const hkMatrix3f& m, const hkFourTransposedPointsf& v)
-{
-    _setTransformedInverseDir(m, v);
-}
-}   // namespace f4m_1418023f0
-#pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
-
 // @f4 0x1418024c0
 // hkFourTransposedPointsf::setTransformedInversePos   hkfourtransposedpointsf.cpp:25
 namespace f4m_1418024d0 {

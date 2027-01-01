@@ -2,63 +2,6 @@
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #include "hkPlanarPrelude.h"
 
-// @f4 0x1419308a0
-// hkpPointToPlaneConstraintData::setInWorldSpace   hkppointtoplaneconstraintdata.cpp:27
-#pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
-namespace f4m_1419308b0 {
-#define HK_DISABLE_MATH_CONSTRUCTORS
-
-// src: PC_PDB_2019 0x1419308b0 (hkpPointToPlaneConstraintData::setInWorldSpace)
-// src: Havok 2014.1.0 SDK hkpPointToPlaneConstraintData.h:71, hkVector4Util.inl:515 (names and layouts)
-
-extern const hkMatrix3f DAT_143828620;
-
-struct hkpSetLocalTransformsConstraintAtom {
-    hkUint16 m_type;
-    hkUint8 m_pad[14];
-    hkTransformf m_transformA;
-    hkTransformf m_transformB;
-};
-
-struct hkpLinConstraintAtom {
-    hkUint16 m_type;
-    hkUint8 m_axisIndex;
-    hkUint8 m_pad[13];
-};
-
-class hkpPointToPlaneConstraintData {
-public:
-    hkUint8 m_base[0x20];
-    struct Atoms {
-        hkpSetLocalTransformsConstraintAtom m_transforms;
-        hkpLinConstraintAtom m_lin;
-    } m_atoms;
-
-    void setInWorldSpace(const hkTransformf& bodyATransform, const hkTransformf& bodyBTransform,
-                         const hkVector4f& pivotW, const hkVector4f& planeNormalW);
-};
-
-void hkpPointToPlaneConstraintData::setInWorldSpace(const hkTransformf& bodyATransform,
-                                                    const hkTransformf& bodyBTransform,
-                                                    const hkVector4f& pivotW,
-                                                    const hkVector4f& planeNormalW)
-{
-    m_atoms.m_transforms.m_transformA.getTranslation().setTransformedInversePos(bodyATransform, pivotW);
-    m_atoms.m_transforms.m_transformB.getTranslation().setTransformedInversePos(bodyBTransform, pivotW);
-
-    m_atoms.m_transforms.m_transformA.getRotation().setCols(
-        DAT_143828620.getColumn(0), DAT_143828620.getColumn(1), DAT_143828620.getColumn(2));
-
-    int axis = m_atoms.m_lin.m_axisIndex;
-    hkMatrix3f& rotB = m_atoms.m_transforms.m_transformB.getRotation();
-    rotB.getColumn(axis).setRotatedInverseDir(bodyBTransform.getRotation(), planeNormalW);
-    hkVector4Util::calculatePerpendicularVector(rotB.getColumn(axis), rotB.getColumn((axis + 1) % 3));
-    rotB.getColumn((axis + 1) % 3).normalize<3>();
-    rotB.getColumn((axis + 2) % 3).setCross(rotB.getColumn(axis), rotB.getColumn((axis + 1) % 3));
-}
-}   // namespace f4m_1419308b0
-#pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
-
 // @f4 0x141930a70
 // hkpPointToPlaneConstraintData::setInBodySpace   hkppointtoplaneconstraintdata.cpp:44
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
