@@ -304,22 +304,3 @@ hkObj* target_141746570(hkObj* self, uint32_t flags) {
     return self;
 }
 }   // namespace f4m_141746570
-
-// @f4 0x141746b70
-// hkArrayBase<short>::_insertAt   hkarray.inl:436
-namespace f4m_141746b80 {
-// src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
-
-class hkMemoryAllocator;
-
-template <typename T>
-class hkArrayBase {
-public:
-    void _insertAt(hkMemoryAllocator& allocator, int index, const short* source, int count);
-};
-
-void hkArrayBase_insertAt(hkArrayBase<short>* object, hkMemoryAllocator& allocator, int index, const short& value)
-{
-    object->_insertAt(allocator, index, &value, 1);
-}
-}   // namespace f4m_141746b80

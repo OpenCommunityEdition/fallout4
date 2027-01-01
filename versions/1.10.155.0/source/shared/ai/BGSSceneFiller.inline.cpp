@@ -1,5 +1,6 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BGSSceneFiller.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) BGSSceneFillerData;
 class __declspec(dllexport) AITimeStamp;
 
 #include "bscore/bstarray.h"
@@ -19,6 +20,7 @@ template BGSSceneFillerData const & BSTArray<BGSSceneFillerData, BSTArrayHeapAll
 template BGSSceneFillerData & BSTArrayIterator<BGSSceneFillerData>::operator*() const;
 template BSTArrayIterator<BGSSceneFillerData> & BSTArrayIterator<BGSSceneFillerData>::operator++();
 template void BSTArray<BGSSceneFillerData, BSTArrayHeapAllocator>::Clear(bool);
+template void BSTArray<BGSSceneFillerData, BSTArrayHeapAllocator>::ConstructDefaultItems(unsigned int, unsigned int);
 template void BSTArray<BGSSceneFillerData, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 template unsigned int BSTArray<BGSSceneFillerData, BSTArrayHeapAllocator>::GetIndex(BSTArrayIterator<BGSSceneFillerData>);
 template void BSTArray<BGSSceneFillerData, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);

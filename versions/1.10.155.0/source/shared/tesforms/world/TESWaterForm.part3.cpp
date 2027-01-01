@@ -2126,39 +2126,6 @@ void init_MaxKeyValue_3()
 }
 }   // namespace f4m_1429ce890
 
-// @f4 0x1429ce890
-// `dynamic initializer for 'TESWaterForm::iWaterNoiseResolution''   teswaterform.cpp:71
-namespace f4m_1429ce8a0 {
-class Setting;
-
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INISettingCollection
-{
-public:
-    virtual ~INISettingCollection();
-    virtual void Add(Setting* apSetting);
-};
-
-extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
-extern INISettingCollection* SettingT_pCollection;   // the INISettingCollection singleton
-extern Setting TESWaterForm_iWaterNoiseResolution;   // INISetting "iWaterNoiseResolution:Water"
-void SettingT_InitCollection();   // creates the INISettingCollection singleton on first use
-void destroy_iWaterNoiseResolution();   // the setting's atexit destructor
-int atexit_f(void (*apFunc)());   // atexit
-
-// Dynamic initializer of the INISetting "iWaterNoiseResolution:Water": registers it with the INISettingCollection.
-// src: STRING "iWaterNoiseResolution:Water" (the key of the setting at TESWaterForm_iWaterNoiseResolution)
-void InitINISetting_iWaterNoiseResolution_Water()
-{
-    unsigned int uiSaved = etMemContextS;
-    etMemContextS = 0x63;
-    SettingT_InitCollection();
-    SettingT_pCollection->Add(&TESWaterForm_iWaterNoiseResolution);
-    etMemContextS = uiSaved;
-    atexit_f(destroy_iWaterNoiseResolution);
-}
-}   // namespace f4m_1429ce8a0
-
 // @f4 0x1429ce8f0
 // SubgraphDataUtils::`dynamic initializer for 'EmptyIdentifierSC''   bssubgraphdatatypes.h:71
 namespace f4m_1429ce900 {
@@ -2247,52 +2214,3 @@ void destroy_MaxKeyValue_3()
 {
 }
 }   // namespace f4m_142b6ac70
-
-// @f4 0x142b6ac70
-// `dynamic atexit destructor for 'TESWaterForm::iWaterNoiseResolution''
-namespace f4m_142b6ac80 {
-class Setting;
-
-void SettingT_InitCollection();
-void Setting_dtor(Setting* setting);
-
-// The base of every game setting.  src: RTTI
-class Setting {
-public:
-    virtual bool IsPrefSetting();
-
-    void* value;
-    const char* name;
-};
-
-// The collection INI settings register with.  src: RTTI; virtual order: modding community
-class INISettingCollection {
-public:
-    virtual ~INISettingCollection();
-    virtual void InsertSetting(Setting* setting);
-    virtual void RemoveSetting(Setting* setting);
-};
-
-extern INISettingCollection* SettingT_pCollection;
-
-// A setting owned by one collection type.  src: RTTI
-template <class Collection>
-class SettingT : public Setting {
-public:
-    virtual ~SettingT()
-    {
-        SettingT_InitCollection();
-        SettingT_pCollection->RemoveSetting(this);
-        Setting_dtor(this);
-    }
-};
-
-// The INI setting "iWaterNoiseResolution:Water".
-extern SettingT<INISettingCollection> TESWaterForm_iWaterNoiseResolution;
-
-// Exit-time destructor of the INI setting "iWaterNoiseResolution:Water".  src: STRING "iWaterNoiseResolution:Water" (the setting's key)
-void DestroyINISetting_iWaterNoiseResolution_Water()
-{
-    TESWaterForm_iWaterNoiseResolution.~SettingT();
-}
-}   // namespace f4m_142b6ac80

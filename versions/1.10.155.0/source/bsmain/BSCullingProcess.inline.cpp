@@ -4,9 +4,11 @@ namespace DirectX { struct __declspec(dllexport) XMFLOAT4A; }
 class __declspec(dllexport) NiCullingProcess;
 class __declspec(dllexport) BSCompoundFrustum;
 
+#include "bscore/bstarray.h"
 #include "bscore/bsthashmap.h"
 #include "bscore/bstobjectarena.h"
 #include "bscore/bstscattertable.h"
+#include "bsmain/bscombinedtrishape.h"
 #include "bsmain/bscompoundfrustum.h"
 #include "bsmain/bscullingprocess.h"
 #include "gamebryo/corelibs/nimain/niaccumulator.h"
@@ -57,6 +59,7 @@ template bool BSTObjectArena<BSCuller, CullingJob::SubGroupAlloc, 1>::Iterator::
 template bool BSTObjectArena<CullingJob::SubGroup, BSCullingGroup::CullerArenaAlloc, 16>::Iterator::operator!=(BSTObjectArena<CullingJob::SubGroup, BSCullingGroup::CullerArenaAlloc, 16>::Iterator const &) const;
 template bool BSTObjectArena<BSCuller, BSCullingGroup::CullerArenaAlloc, 1>::Iterator::operator!=(BSTObjectArena<BSCuller, BSCullingGroup::CullerArenaAlloc, 1>::Iterator const &) const;
 template bool BSTObjectArena<BSCuller, CullingJob::SubGroupAlloc, 1>::Iterator::operator!=(BSTObjectArena<BSCuller, CullingJob::SubGroupAlloc, 1>::Iterator const &) const;
+template BSCombinedTriShape::WorldData const & BSTArray<BSCombinedTriShape::WorldData, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template NiAccumulator * NiPointer<NiAccumulator>::operator->() const;
 template CullingJob::SubGroup & BSTObjectArena<CullingJob::SubGroup, BSCullingGroup::CullerArenaAlloc, 16>::Iterator::operator*();
 template BSCuller & BSTObjectArena<BSCuller, BSCullingGroup::CullerArenaAlloc, 1>::Iterator::operator*();

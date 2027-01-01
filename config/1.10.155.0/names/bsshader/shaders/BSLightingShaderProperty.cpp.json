@@ -54,7 +54,6 @@
 "?op_delete_array@f4m_1427cf430@@YAXPEAE@Z": "??_V@YAXPEAX@Z"
 },
 "4": {
-"??$Find@VNiColor@f4m_1427cfd50@@U?$ArrayEqualFunctor@VNiColor@f4m_1427cfd50@@V12@@2@VBSTArrayHeapAllocator@@V12@@f4m_1427cfd50@@YAIAEBV?$BSTArray@VNiColor@f4m_1427cfd50@@VBSTArrayHeapAllocator@@@0@AEBVNiColor@0@IAEBU?$ArrayEqualFunctor@VNiColor@f4m_1427cfd50@@V12@@0@@Z": "??$Find@VNiColor@@U?$ArrayEqualFunctor@VNiColor@@V1@@@VBSTArrayHeapAllocator@@V1@@@YAIAEBV?$BSTArray@VNiColor@@VBSTArrayHeapAllocator@@@@AEBVNiColor@@IAEBU?$ArrayEqualFunctor@VNiColor@@V1@@@@Z",
 "?ApplyLandscapeTextureLayer@f4m_1427ccf60@@YAXAEAULandscapeProperty@1@IPEAULandscapeTextureSet@1@AEBULandscapeSettings@1@@Z": "?SetLandscapeTextureSet@BSLightingShaderProperty@@QEAAXIPEAVBSTextureSet@@AEAVBSShaderData@@@Z",
 "?BSGeometry_GetVertexDesc@f4m_1427ccb70@@YA_KPEAUGeometry@1@@Z": "?GetVertexDesc@BSGeometry@@QEBA_KXZ",
 "?BSGraphics_Renderer_IsTextureCubeMap@f4m_1427ccb70@@YA_NPEAUTextureManager@1@PEAUTexture@1@@Z": "?IsTextureCubeMap@Renderer@BSGraphics@@QEAA_NPEAVNiTexture@@@Z",

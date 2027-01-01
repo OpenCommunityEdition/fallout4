@@ -3,20 +3,6 @@
 #include <intrin.h>
 #include <string.h>
 
-// @f4 0x1421229f0
-// Scaleform::String::String   sf_string.h:169
-namespace f4m_142122a00 {
-struct Obj_142122a00
-{
-    void* Scaleform_String_ctor();
-};
-
-void* Obj_142122a00::Scaleform_String_ctor()
-{
-    return this;
-}
-}   // namespace f4m_142122a00
-
 // @f4 0x142122a00
 // Scaleform::String::String   sf_string.cpp:70
 namespace f4m_142122a10 {

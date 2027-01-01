@@ -36,4 +36,8 @@ template Scaleform::Ptr<Scaleform::Render::TextLayerPrimitive> * Scaleform::Rend
 template unsigned __int64 Scaleform::Render::ArrayReserveLH_Mov<Scaleform::Ptr<Scaleform::Render::TextLayerPrimitive>, 2>::GetSize() const;
 template void Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Render::BundleEntry *, Scaleform::AllocatorLH<Scaleform::Render::BundleEntry *, 2>, Scaleform::ArrayDefaultPolicy>>::PushBack(Scaleform::Render::BundleEntry *const &);
 template void Scaleform::ArrayData<Scaleform::Render::BundleEntry *, Scaleform::AllocatorLH<Scaleform::Render::BundleEntry *, 2>, Scaleform::ArrayDefaultPolicy>::PushBack(Scaleform::Render::BundleEntry *const &);
+template void Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Render::BundleEntry *, Scaleform::AllocatorLH<Scaleform::Render::BundleEntry *, 2>, Scaleform::ArrayDefaultPolicy>>::RemoveAt(unsigned __int64);
+template void Scaleform::Render::ArrayReserveLH_Mov<Scaleform::Ptr<Scaleform::Render::TextLayerPrimitive>, 2>::RemoveAt(unsigned __int64);
 template Scaleform::Ptr<Scaleform::Render::TextLayerPrimitive> * Scaleform::Render::ArrayReserveLH_Mov<Scaleform::Ptr<Scaleform::Render::TextLayerPrimitive>, 2>::allocInsertCopy(unsigned __int64, Scaleform::Ptr<Scaleform::Render::TextLayerPrimitive> *, unsigned __int64, unsigned __int64);
+template void Scaleform::Render::ArrayReserveLH_Mov<Scaleform::Ptr<Scaleform::Render::TextLayerPrimitive>, 2>::insertMemorySpot(unsigned __int64, Scaleform::Ptr<Scaleform::Render::TextLayerPrimitive> *, unsigned __int64);
+template Scaleform::Ptr<Scaleform::Render::TextLayerPrimitive> * Scaleform::Render::ArrayReserveLH_Mov<Scaleform::Ptr<Scaleform::Render::TextLayerPrimitive>, 2>::insertSpot(unsigned __int64);

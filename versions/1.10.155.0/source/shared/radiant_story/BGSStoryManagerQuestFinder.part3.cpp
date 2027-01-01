@@ -1402,18 +1402,6 @@ HashEntry_1407f44e0* BSTScatterTableKernel_GetNewEntry_2(HashTable_1407f44e0* ta
 }
 }   // namespace f4m_1407f44e0
 
-// @f4 0x1407f4520
-// BGSStoryManagerQuestNode::GetQuestDaysUntilReset   bgsstorymanagerquestnode.h:41
-namespace f4m_1407f4530 {
-extern float DAT_142c67c3c;
-float BGSStoryManagerQuestNode_GetQuestHoursUntilReset();
-
-float BGSStoryManagerQuestNode_GetQuestDaysUntilReset()
-{
-    return BGSStoryManagerQuestNode_GetQuestHoursUntilReset() * DAT_142c67c3c;
-}
-}   // namespace f4m_1407f4530
-
 // @f4 0x1407f4560
 // BSTScatterTableDefaultHashPolicy<TESQuest *>::Hash   bstscattertable.h:1634
 namespace f4m_1407f4570 {

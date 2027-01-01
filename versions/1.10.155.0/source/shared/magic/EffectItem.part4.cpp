@@ -57,60 +57,6 @@ bool lambda_4b841932_op_call(void* context, ManagedObject* const& object)
 }
 }   // namespace f4m_14006ca50
 
-// @f4 0x14006cac0
-// <lambda_b4f61d57904c0ffecd01dc78c216c0cd>::operator()   setting.h:704
-namespace f4m_14006cac0 {
-class ObjectStatusProcessor {
-public:
-    virtual ~ObjectStatusProcessor();
-    virtual void Reserved1() = 0;
-    virtual void Reserved2() = 0;
-    virtual uint8_t ProcessFirst(const void* object) = 0;
-    virtual uint8_t ProcessSecond(const void* object) = 0;
-};
-
-struct ObjectStatusAccumulator {
-    uint8_t* result;
-    ObjectStatusProcessor* processor;
-};
-
-// src: reasoned name; accumulates the corresponding processor status for each non-null object.
-int AccumulateFirstObjectStatus(ObjectStatusAccumulator* context, const void* key, const void* object)
-{
-    (void)key;
-    if (object)
-        *context->result &= context->processor->ProcessFirst(object);
-    return 1;
-}
-}   // namespace f4m_14006cac0
-
-// @f4 0x14006cb20
-// <lambda_8070c6ed09f52be4e953113e631d0082>::operator()   setting.h:728
-namespace f4m_14006cb20 {
-class ObjectStatusProcessor {
-public:
-    virtual ~ObjectStatusProcessor();
-    virtual void Reserved1() = 0;
-    virtual void Reserved2() = 0;
-    virtual uint8_t ProcessFirst(const void* object) = 0;
-    virtual uint8_t ProcessSecond(const void* object) = 0;
-};
-
-struct ObjectStatusAccumulator {
-    uint8_t* result;
-    ObjectStatusProcessor* processor;
-};
-
-// src: reasoned name; accumulates the corresponding processor status for each non-null object.
-int AccumulateSecondObjectStatus(ObjectStatusAccumulator* context, const void* key, const void* object)
-{
-    (void)key;
-    if (object)
-        *context->result &= context->processor->ProcessSecond(object);
-    return 1;
-}
-}   // namespace f4m_14006cb20
-
 // @f4 0x14006cb60
 // EffectItemData::SaveGame   effectitem.cpp:232
 namespace f4m_14006cb60 {
@@ -1384,39 +1330,6 @@ void HeapBlockPointer::EffectItemReplaceTagsFunc_dtor()
     }
 }
 }   // namespace f4m_14006dee0
-
-// @f4 0x14006e450
-// EffectSetting::QMagicItemDescription   effectsetting.h:459
-namespace f4m_14006e450 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x198];
-    unsigned char m8; // +0x8
-};
-
-void BGSLocalizedString_QString(void*);
-
-void EffectSetting_QMagicItemDescription(Object* apArg1)
-{
-    BGSLocalizedString_QString(&apArg1->m8);
-}
-}   // namespace f4m_14006e450
-
-// @f4 0x14006e460
-// EffectSetting::QPrimaryAV   effectsetting.h:270
-namespace f4m_14006e460 {
-struct Object {
-    uint8_t pad0[0xd8];
-    void* field;
-};
-
-void* EffectSetting_QPrimaryAV(Object* obj)
-{
-    return obj->field;
-}
-}   // namespace f4m_14006e460
 
 // @f4 0x14006e5a0
 // ourMemset   newoverloads.inl:44

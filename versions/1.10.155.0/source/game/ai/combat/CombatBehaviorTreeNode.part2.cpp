@@ -841,41 +841,6 @@ extern "C" void CombatBehaviorTreeRootNode_LoadGame(FUN_1410cbe10_Struct* self, 
 }
 }   // namespace f4m_1410cbe10
 
-// @f4 0x1410cbe50
-// CombatBehaviorTreeRootNode::GetType   combatbehaviortreenode.cpp:237
-namespace f4m_1410cbe60 {
-struct FixedString;
-void BSFixedString_ctor_2(FixedString* string, const char* text);
-
-struct FixedString
-{
-    const char* text;
-
-    explicit FixedString(const char* name) throw()
-    {
-        BSFixedString_ctor_2(this, name);
-    }
-};
-
-extern FixedString DAT_145ad8ad0;
-extern uint32_t DAT_145ad8ad8;
-void GetClassType_2_destroy_type();
-
-int atexit_f(void (*cleanup)());
-
-FixedString* CombatBehaviorTreeRootNode_GetType()
-{
-    const uint32_t initialized = 1;
-    if (!(DAT_145ad8ad8 & initialized))
-    {
-        DAT_145ad8ad8 |= initialized;
-        FixedString* name = new (&DAT_145ad8ad0) FixedString("CombatBehaviorTreeRootNode");
-        atexit_f(GetClassType_2_destroy_type);
-    }
-    return &DAT_145ad8ad0;
-}
-}   // namespace f4m_1410cbe60
-
 // @f4 0x1410cbeb0
 // CombatBehaviorTreeLinkNode::Enter   combatbehaviortreenode.cpp:183
 namespace f4m_1410cbec0 {
@@ -945,27 +910,6 @@ bool CombatBehaviorTreeLinkNode::Validate(Argument1410cbf20* argument)
     return valid;
 }
 }   // namespace f4m_1410cbf20
-
-// @f4 0x1410cbf70
-// CombatBehaviorTreeLinkNode::GetType   combatbehaviortreenode.cpp:238
-namespace f4m_1410cbf80 {
-extern int DAT_145ad8ae8;
-extern unsigned char DAT_145ad8ae0[];
-void BSFixedString_ctor_2(void*, const char*);
-void atexit_f(void (*)());
-void GetClassType_2_destroy_type_2();
-
-void* CombatBehaviorTreeLinkNode_GetType()
-{
-    if ((DAT_145ad8ae8 & 1) == 0)
-    {
-        DAT_145ad8ae8 = DAT_145ad8ae8 | 1;
-        BSFixedString_ctor_2(DAT_145ad8ae0, "CombatBehaviorTreeLinkNode");
-        atexit_f(GetClassType_2_destroy_type_2);
-    }
-    return DAT_145ad8ae0;
-}
-}   // namespace f4m_1410cbf80
 
 // @f4 0x1410cbfe0
 // <lambda_2660f22548c835875886a969dba77937>::operator()   bsqueuedresourcecollection.h:216
@@ -1083,34 +1027,6 @@ bool lambda_96a1ecbf(ManagedObject* const& object)
 }
 }   // namespace f4m_1410cc1c0
 
-// @f4 0x1410cc2b0
-// CombatBehaviorStack::StoreData<CombatBehaviorTreeNode const *>   combatbehaviorstack.inl:150
-namespace f4m_1410cc2c0 {
-struct CombatBehaviorTreeNode;
-
-typedef const CombatBehaviorTreeNode* NodePtr;
-
-class CombatBehaviorStack {
-public:
-    void CheckBuffer(uint32_t size);
-    void CombatBehaviorStack_StoreData(const NodePtr* data);
-
-    void* m_buffer;
-    uint32_t m_capacity;
-    uint32_t m_size;
-};
-
-void CombatBehaviorStack::CombatBehaviorStack_StoreData(const NodePtr* data)
-{
-    uint32_t newSize = m_size + sizeof(NodePtr);
-    CheckBuffer(newSize);
-    uint32_t pos = m_size;
-    m_size = newSize;
-    NodePtr* __restrict dest = (NodePtr*)((char*)m_buffer + pos);
-    *dest = *data;
-}
-}   // namespace f4m_1410cc2c0
-
 // @f4 0x1410cc300
 // CombatBehaviorTreeNode::`scalar deleting destructor'
 namespace f4m_1410cc310 {
@@ -1165,48 +1081,6 @@ Object_1410cc310* CombatBehaviorTreeNode_scalar_deleting_destructor(Object_1410c
     return object;
 }
 }   // namespace f4m_1410cc310
-
-// @f4 0x1410cc3a0
-// CombatBehaviorTreeLinkNode::GetClassType   combatbehaviortreenode.h:314
-namespace f4m_1410cc3b0 {
-extern int DAT_145ad8ae8;
-extern unsigned char DAT_145ad8ae0[];
-void BSFixedString_ctor_2(void*, const char*);
-void atexit_f(void (*)());
-void GetClassType_2_destroy_type_2();
-
-void* CombatBehaviorTreeLinkNode_GetClassType()
-{
-    if ((DAT_145ad8ae8 & 1) == 0)
-    {
-        DAT_145ad8ae8 = DAT_145ad8ae8 | 1;
-        BSFixedString_ctor_2(DAT_145ad8ae0, "CombatBehaviorTreeLinkNode");
-        atexit_f(GetClassType_2_destroy_type_2);
-    }
-    return DAT_145ad8ae0;
-}
-}   // namespace f4m_1410cc3b0
-
-// @f4 0x1410cc400
-// CombatBehaviorTreeRootNode::GetClassType   combatbehaviortreenode.h:301
-namespace f4m_1410cc410 {
-extern int DAT_145ad8ad8;
-extern unsigned char DAT_145ad8ad0[];
-void BSFixedString_ctor_2(void*, const char*);
-void atexit_f(void (*)());
-void GetClassType_2_destroy_type_3();
-
-void* CombatBehaviorTreeRootNode_GetClassType()
-{
-    if ((DAT_145ad8ad8 & 1) == 0)
-    {
-        DAT_145ad8ad8 = DAT_145ad8ad8 | 1;
-        BSFixedString_ctor_2(DAT_145ad8ad0, "CombatBehaviorTreeRootNode");
-        atexit_f(GetClassType_2_destroy_type_3);
-    }
-    return DAT_145ad8ad0;
-}
-}   // namespace f4m_1410cc410
 
 // @f4 0x142abc3a0
 // `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''   bspointerhandlemanager.h:615
@@ -1276,31 +1150,6 @@ void init_MaxKeyValue_3()
     atexit_f(destroy_MaxKeyValue_3);
 }
 }   // namespace f4m_142abc410
-
-// @f4 0x142abc410
-// `dynamic initializer for 'DEG_15''   bscoremath.h:47
-namespace f4m_142abc420 {
-extern float DEG_1_f;
-extern float DEG_15_f;
-
-// Derives one global setting from another at startup.
-void init_DEG_15()
-{
-    DEG_15_f = DEG_1_f * 15.0f;
-}
-}   // namespace f4m_142abc420
-
-// @f4 0x142abc430
-// `dynamic initializer for 'DEG_1''   bscoremath.h:44
-namespace f4m_142abc440 {
-extern float DEG_TO_RAD;
-extern float DEG_1_f;
-
-void init_DEG_1()
-{
-    DEG_1_f = DEG_TO_RAD;
-}
-}   // namespace f4m_142abc440
 
 // @f4 0x142abc450
 // SubgraphDataUtils::`dynamic initializer for 'EmptyIdentifierSC''   bssubgraphdatatypes.h:71
@@ -1466,25 +1315,3 @@ void destroy_MaxKeyValue_3()
 {
 }
 }   // namespace f4m_142beb760
-
-// @f4 0x142beb760
-// `CombatBehaviorTreeLinkNode::GetClassType'::`2'::`dynamic atexit destructor for 'type''
-namespace f4m_142beb770 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char DAT_145ad8ae0;
-void BSFixedString_dtor(void *object);
-
-void GetClassType_2_destroy_type_2() { BSFixedString_dtor(&DAT_145ad8ae0); }
-}   // namespace f4m_142beb770
-
-// @f4 0x142beb770
-// `CombatBehaviorTreeRootNode::GetClassType'::`2'::`dynamic atexit destructor for 'type''
-namespace f4m_142beb780 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char DAT_145ad8ad0;
-void BSFixedString_dtor(void *object);
-
-void GetClassType_2_destroy_type_3() { BSFixedString_dtor(&DAT_145ad8ad0); }
-}   // namespace f4m_142beb780

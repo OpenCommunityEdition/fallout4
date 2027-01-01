@@ -88,7 +88,6 @@
 "?Scaleform_System_Init@f4m_142040c70@@YAX_K0@Z": "?Init@System@Scaleform@@SAXAEBUHeapDesc@MemoryHeap@2@PEAVSysAllocBase@2@@Z",
 "?Scaleform_System_Init@f4m_1420414b0@@YAXXZ": "?Init@System@Scaleform@@SAXAEBUHeapDesc@MemoryHeap@2@PEAVSysAllocBase@2@@Z",
 "?SetResourceLib@Loader@GFx@Scaleform@f4m_142041860@@QEAAXPEAVResourceLib@234@@Z": "?SetResourceLib@Loader@GFx@Scaleform@@QEAAXPEAVResourceLib@23@@Z",
-"?String_DataDesc_GetSize@f4m_142041360@@YA_KPEAUObject@1@@Z": "?GetSize@DataDesc@String@Scaleform@@QEBA_KXZ",
 "?op_delete@f4m_142040f10@@YAXPEAX@Z": "??3@YAXPEAX@Z",
 "?op_delete@f4m_142041010@@YAXPEAX@Z": "??3@YAXPEAX@Z",
 "DAT_142d38368": "??_C@_01KMDKNFGN@?1?$AA@",

@@ -3012,85 +3012,6 @@ int VisitedArraya0bf0::BSTArray_ForEach_2(void* a_visitor)
 }
 }   // namespace f4m_1427a0bf0
 
-// @f4 0x1427a0cf0
-// BSTScatterTableBase<BSTScatterTableTraits<BSFixedString,unsigned char,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<BSFixedString>,BSTScatterTableScrapAllocator<BSTScatterTableEntry   bstscattertable.h:1505
-namespace f4m_1427a0d00 {
-struct HashKey {
-    uint32_t value;
-};
-
-struct HashEntry {
-    uint64_t key;
-    uint64_t value;
-    uint64_t link;
-};
-
-struct HashTable {
-    uint32_t field_00;
-    uint32_t capacity;
-    uint64_t field_08;
-    uint64_t field_10;
-    uint64_t field_18;
-    HashEntry* entries;
-};
-
-struct VisitState {
-    uint64_t field_00;
-    uint64_t field_08;
-    uint64_t field_10;
-    uint64_t field_18;
-    void* field_20;
-};
-
-struct VisitOwner {
-    uint64_t field_00;
-    VisitState state;
-};
-
-void BSCRC32_GenerateCRC(HashKey* hash, uint64_t key, uint32_t flags);
-bool BSTScatterTableKernel_SetAt(VisitState* state, void* context, uint32_t hash, HashEntry* entry, uint64_t* value, void* out);
-void BSTScatterTableBase_Rehash(VisitState* state);
-
-static inline bool IsEmpty(const HashEntry* current, const HashEntry* end) {
-    return current < end && current->link == 0;
-}
-
-static inline void VisitEntry(VisitState* state, HashEntry* current, uint64_t* value) {
-    HashKey hash;
-    BSCRC32_GenerateCRC(&hash, current->key, 0);
-    uint32_t hashValue = hash.value;
-    uint8_t discarded;
-    if (!BSTScatterTableKernel_SetAt(state, state->field_20, hashValue, current, value, &discarded)) {
-        do {
-            BSTScatterTableBase_Rehash(state);
-        } while (!BSTScatterTableKernel_SetAt(state, state->field_20, hashValue, current, value, &discarded));
-    }
-}
-
-// Walks the occupied entries of a table, visiting each one.
-void BSTScatterTableBase_ForEachImpl(HashTable* table, VisitOwner** ownerRef) {
-    HashEntry* last = 0;
-    HashEntry* current = 0;
-    HashEntry* end = 0;
-    if (table->entries != 0) {
-        current = table->entries;
-        end = table->entries + table->capacity;
-        while (IsEmpty(current, end)) {
-            ++current;
-        }
-    }
-    if (table->entries != 0) {
-        last = table->entries + table->capacity;
-    }
-    while (current != last) {
-        VisitEntry(&(*ownerRef)->state, current, &current->value);
-        do {
-            ++current;
-        } while (current < end && current->link == 0);
-    }
-}
-}   // namespace f4m_1427a0d00
-
 // @f4 0x1427a0e10
 // BSTScatterTableBase<BSTScatterTableTraits<BSFixedString,BSScript::UnlinkedTypes::ObjVariable,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<BSFixedString>,BSTScatterTableScrapAllocat   bstscattertable.h:1505
 namespace f4m_1427a0e20 {
@@ -5957,23 +5878,6 @@ void* std_Callable_obj_ApplyX_2(void* apArg1, void* apArg2)
 }
 }   // namespace f4m_1427a3e50
 
-// @f4 0x1427a4390
-// BSTArray<BSScript::StructTypeInfo::StructVar,BSTArrayHeapAllocator>::BSTArray<BSScript::StructTypeInfo::StructVar,BSTArrayHeapAllocator>   bstarray.inl:43
-namespace f4m_1427a43a0 {
-extern "C" {
-void BSTArrayHeapAllocator_ctor(void* self);
-void BSTArrayBase_ctor(void* self);
-}
-
-// BSTArray_ctor_4: construct the array allocator and base, then return it.
-void* BSTArray_ctor_4(void* array)
-{
-    BSTArrayHeapAllocator_ctor(array);
-    BSTArrayBase_ctor((char*)array + 0x10);
-    return array;
-}
-}   // namespace f4m_1427a43a0
-
 // @f4 0x1427a5620
 // BSScript::Internal::CachedErrorMessageImpl<<lambda_1ab215191a5b2d792f6892cc57f2e7a6> >::CachedErrorMessageImpl<<lambda_1ab215191a5b2d792f6892cc57f2e7a6> >   bsscripterrorlogger.h:159
 namespace f4m_1427a5630 {
@@ -6722,85 +6626,6 @@ Object* UnlinkedTypes_Object_ctor(Object* apArg1)
 }
 }   // namespace f4m_1427a61d0
 
-// @f4 0x1427a6650
-// BSScript::StructTypeInfo::StructTypeInfo   bsscriptstructtypeinfo.h:171
-namespace f4m_1427a6660 {
-extern "C" const unsigned char DAT_14307bf38[];
-extern "C" unsigned char DAT_1438469f4[];
-
-void BSFixedString_ctor_3(void* self, const void* arSource);
-void BSTArrayHeapAllocator_ctor(void* self);
-void BSTArrayBase_ctor(void* self);
-
-// Object type information the smart pointer may refer to; only the
-// intrusive reference count is touched here.  src: PDB 1.10.155
-struct BSScriptObjectTypeInfo
-{
-    const void* __vftable;  // 0x00
-    long uiRefCount;        // 0x08
-};
-
-// Intrusive smart pointer: one raw pointer.  src: PDB 1.10.155
-struct BSTSmartPointerObjectTypeInfo
-{
-    BSScriptObjectTypeInfo* pPtr;
-};
-
-// The element buffer of a struct's variable array.  src: PDB 1.10.155
-struct BSScriptStructVarArray
-{
-    BSTArrayHeapAllocator allocator;  // 0x00
-    BSTArrayBase base;                // 0x10
-};
-
-// Variable-name to index scatter table.  src: PDB 1.10.155
-struct BSTVarNameIndexMap
-{
-    unsigned char pad00[8];   // 0x00
-    int32_t pad08;            // 0x08
-    uint32_t uiSize;          // 0x0c
-    uint32_t uiFree;          // 0x10
-    uint32_t uiLastFree;      // 0x14
-    const void* pTerminator;  // 0x18
-    unsigned char pad20[8];   // 0x20
-    void* pTable;             // 0x28
-};
-
-// Type information of a script struct.  src: PDB 1.10.155
-struct BSScriptStructTypeInfo
-{
-    const void* __vftable;                        // 0x00
-    long uiRefCount;                              // 0x08
-    BSFixedString sName;                          // 0x10
-    BSTSmartPointerObjectTypeInfo pContainingObjTypeInfo;  // 0x18
-    BSScriptStructVarArray VariablesA;            // 0x20
-    BSTVarNameIndexMap VarNameIndexMap;           // 0x38
-    int32_t eLinkedValid;                         // 0x68
-};
-
-// BSScript::StructTypeInfo::StructTypeInfo  src: PDB 1.10.155
-BSScriptStructTypeInfo* BSScript_StructTypeInfo_ctor(BSScriptStructTypeInfo* self, const BSFixedString* asName, const BSTSmartPointerObjectTypeInfo* apContainingObjType)
-{
-    long* pRefCount = &self->uiRefCount;
-    const void** ppVtbl = &self->__vftable;
-    *pRefCount = 0;
-    *ppVtbl = DAT_14307bf38;
-    BSFixedString_ctor_3(&self->sName, asName);
-    self->pContainingObjTypeInfo.pPtr = apContainingObjType->pPtr;
-    if (apContainingObjType->pPtr != nullptr)
-        _InterlockedIncrement(&apContainingObjType->pPtr->uiRefCount);
-    BSTArrayHeapAllocator_ctor(&self->VariablesA.allocator);
-    BSTArrayBase_ctor(&self->VariablesA.base);
-    self->VarNameIndexMap.pTerminator = DAT_1438469f4;
-    self->VarNameIndexMap.uiSize = 0;
-    self->VarNameIndexMap.uiFree = 0;
-    self->VarNameIndexMap.uiLastFree = 0;
-    self->VarNameIndexMap.pTable = nullptr;
-    self->eLinkedValid = 0;
-    return self;
-}
-}   // namespace f4m_1427a6660
-
 // @f4 0x1427a6bc0
 // BSTThreadScrapFunction<BSFixedString __cdecl(void)>::~BSTThreadScrapFunction<BSFixedString __cdecl(void)>   bstscrapfunction.h:95
 namespace f4m_1427a6bd0 {
@@ -7511,31 +7336,6 @@ void Holder::Internal_CachedErrorMessageImpl_dtor_27()
     BSScript_ICachedErrorMessage_dtor(this);
 }
 }   // namespace f4m_1427a6f90
-
-// @f4 0x1427a7090
-// BSTScrapHashMap<BSFixedString,BSTSmartPointer<BSScript::IFunction,BSTSmartPointerIntrusiveRefCount> >::operator new   bstscraphashmap.h:75
-namespace f4m_1427a70a0 {
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void* MemoryManager_GetThreadScrapHeap(void* self);
-extern "C" void* ScrapHeap_Allocate(void* heap, void* data, uint32_t size);
-
-extern "C" uint32_t DAT_1438cce00;
-extern "C" void* DAT_1438cc980;
-
-extern "C" void* BSTScrapHashMap_op_new(void* self)
-{
-    if (DAT_1438cce00 != 2) {
-        MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-    }
-    void* heap = MemoryManager_GetThreadScrapHeap(&DAT_1438cc980);
-    void* result = ScrapHeap_Allocate(heap, (uint8_t*)self + 8, 8);
-    if (result != nullptr) {
-        *(void**)result = heap;
-        result = (uint8_t*)result + 8;
-    }
-    return result;
-}
-}   // namespace f4m_1427a70a0
 
 // @f4 0x1427a7560
 // BSScript::Internal::CachedErrorMessageImpl<<lambda_1ab215191a5b2d792f6892cc57f2e7a6> >::`scalar deleting destructor'
@@ -9032,60 +8832,6 @@ void* BSScript_LinkerProcessor_scalar_deleting_destructor(void* apArg1, int apAr
 }
 }   // namespace f4m_1427a8280
 
-// @f4 0x1427a8380
-// BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString,BSTSmartPointer<BSScript::StructTypeInfo,BSTSmartPointerIntrusiveRefCount>,BSTScatterTableDefaultKVStorage> >::Allocate   bstscattertable.h:1665
-namespace f4m_1427a8390 {
-class MemoryManager;
-class ArrayAllocator;
-
-extern MemoryManager DAT_1438cc980;
-extern uint32_t DAT_1438cce00;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
-
-void* BSTScatterTableHeapAllocator_Allocate(ArrayAllocator*, uint32_t count)
-{
-    if (DAT_1438cce00 != 2)
-        MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-
-    const size_t elementSize = 24;
-    return MemoryManager_Allocate(&DAT_1438cc980, count * elementSize, 0, false);
-}
-}   // namespace f4m_1427a8390
-
-// @f4 0x1427a8790
-// BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString,BSTSmartPointer<BSScript::StructTypeInfo,BSTSmartPointerIntrusiveRefCount>,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<BS   bstscattertable.h:209
-namespace f4m_1427a87a0 {
-struct RefCounted
-{
-    uint8_t unknown000[8];
-    long refCount;
-};
-
-struct TargetObject
-{
-    uint8_t unknown000[0x8];
-    void* unknown008;
-    void* unknown010;
-};
-
-void BSFixedString_ctor_3(TargetObject* object, void* context);
-
-extern "C" long _InterlockedIncrement(long* addend);
-
-void BSTScatterTableKernel_ConstructEntry_3(TargetObject* object, void* value, void* context, RefCounted** source)
-{
-    if (object == NULL)
-        return;
-    BSFixedString_ctor_3(object, context);
-    object->unknown008 = *source;
-    if (*source != NULL)
-        _InterlockedIncrement(&(*source)->refCount);
-    object->unknown010 = value;
-}
-}   // namespace f4m_1427a87a0
-
 // @f4 0x1427a8f40
 // BSScript::Internal::CachedErrorMessageImpl<<lambda_1ab215191a5b2d792f6892cc57f2e7a6> >::GetErrorMsg   bsscripterrorlogger.h:164
 namespace f4m_1427a8f50 {
@@ -10162,45 +9908,6 @@ void* Internal_CachedErrorMessageImpl_GetErrorMsg_26(MessageObject* object, void
 }
 }   // namespace f4m_1427a9c50
 
-// @f4 0x1427a9d90
-// BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString,BSTSmartPointer<BSScript::StructTypeInfo,BSTSmartPointerIntrusiveRefCount>,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<BS   bstscattertable.h:236
-namespace f4m_1427a9da0 {
-// BSTScatterTableEntry<BSFixedString, BSTSmartPointer<BSScript::StructTypeInfo,BSTSmartPointerIntrusiveRefCount>>: one slot of the hash table.
-struct BSFixedStringBSTSmartPointerBSScript_StructTypeInfoBSTSmartPointerIntrusiveRefCountEntry {
-    void* key;
-    void* value;
-    BSFixedStringBSTSmartPointerBSScript_StructTypeInfoBSTSmartPointerIntrusiveRefCountEntry* next;
-};
-
-// BSTScatterTableKernel for keys BSFixedString and values BSTSmartPointer<BSScript::StructTypeInfo,BSTSmartPointerIntrusiveRefCount>: the counts of a hash table.
-struct BSFixedStringBSTSmartPointerBSScript_StructTypeInfoBSTSmartPointerIntrusiveRefCountEntryKernel {
-    uint32_t pad00;
-    uint32_t capacity;   // a power of two
-    uint32_t freeCount;
-    uint32_t freeIndex;  // where the search for a free entry goes on
-
-    // BSTScatterTableKernel::GetNewEntry  // src: modding community (Buffout 4 PDB)
-    BSFixedStringBSTSmartPointerBSScript_StructTypeInfoBSTSmartPointerIntrusiveRefCountEntry* BSTScatterTableKernel_GetNewEntry_3(BSFixedStringBSTSmartPointerBSScript_StructTypeInfoBSTSmartPointerIntrusiveRefCountEntry* entries);
-};
-
-// Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
-BSFixedStringBSTSmartPointerBSScript_StructTypeInfoBSTSmartPointerIntrusiveRefCountEntry* BSFixedStringBSTSmartPointerBSScript_StructTypeInfoBSTSmartPointerIntrusiveRefCountEntryKernel::BSTScatterTableKernel_GetNewEntry_3(BSFixedStringBSTSmartPointerBSScript_StructTypeInfoBSTSmartPointerIntrusiveRefCountEntry* entries)
-{
-    BSFixedStringBSTSmartPointerBSScript_StructTypeInfoBSTSmartPointerIntrusiveRefCountEntry* entry = nullptr;
-    if (freeCount) {
-        uint32_t mask = capacity - 1;
-        do {
-            freeIndex = (freeIndex - 1) & mask;
-            if (!entries[freeIndex].next) {
-                entry = &entries[freeIndex];
-            }
-        } while (!entry);
-        --freeCount;
-    }
-    return entry;
-}
-}   // namespace f4m_1427a9da0
-
 // @f4 0x1427a9df0
 // BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString,BSScript::PropertyTypeInfo,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<BSFixedString>,BSTScatterTableScrapAllocator<BSTSc   bstscattertable.h:236
 namespace f4m_1427a9e00 {
@@ -10415,143 +10122,6 @@ void ScriptStringTree::BSTBTreePolicy_HandleUnderflow(ScriptStringTreeNode *pare
 }
 }   // namespace f4m_1427a9f20
 
-// @f4 0x1427aaa00
-// BSTScatterTableBase<BSTScatterTableTraits<BSFixedString,BSTSmartPointer<BSScript::StructTypeInfo,BSTSmartPointerIntrusiveRefCount>,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<BSFi   bstscattertable.h:916
-namespace f4m_1427aaa10 {
-struct MemoryManager
-{
-	uint8_t unk00[0x10];
-};
-
-struct ScatterEntry
-{
-	void* key;
-	void* value;
-	ScatterEntry* next;
-};
-
-struct ScatterTable
-{
-	uint32_t unk00;
-	uint32_t capacity;
-	uint32_t freeCount;
-	uint32_t freeOffset;
-	ScatterEntry* sentinel;
-	void* unk18;
-	ScatterEntry* entries;
-};
-
-extern MemoryManager DAT_1438cc980;
-extern int32_t DAT_1438cce00;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
-void BSCRC32_GenerateCRC(uint32_t* hash, void* key, uint32_t seed);
-void BSTScatterTableKernel_SetAt_9(ScatterTable* table, ScatterEntry* entries, uint32_t hash, ScatterEntry* entry);
-
-// Doubles the table (8 entries when empty) and re-inserts every used entry.
-void BSTScatterTableBase_Rehash_4(ScatterTable* table)
-{
-	uint32_t oldCapacity = table->capacity;
-	ScatterEntry* oldEntries = table->entries;
-	uint32_t newCapacity = oldCapacity ? oldCapacity * 2 : 8;
-	if (DAT_1438cce00 != 2)
-		MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-	ScatterEntry* entries = static_cast<ScatterEntry*>(
-		MemoryManager_Allocate(&DAT_1438cc980, newCapacity * sizeof(ScatterEntry), 0, false));
-	table->capacity = newCapacity;
-	table->freeCount = newCapacity;
-	table->entries = entries;
-	table->freeOffset = newCapacity;
-	if (entries)
-	{
-		ScatterEntry* slot = entries;
-		for (uint32_t n = newCapacity; n != 0; --n)
-		{
-			slot->next = NULL;
-			++slot;
-		}
-	}
-	if (!oldEntries)
-		return;
-	ScatterEntry* entry = oldEntries;
-	uint32_t remaining = oldCapacity;
-	while (remaining)
-	{
-		--remaining;
-		if (entry->next)
-		{
-			uint32_t hash;
-			BSCRC32_GenerateCRC(&hash, entry->key, 0);
-			BSTScatterTableKernel_SetAt_9(table, table->entries, hash, entry);
-		}
-		++entry;
-	}
-	if (DAT_1438cce00 != 2)
-		MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-	MemoryManager_Deallocate(&DAT_1438cc980, oldEntries, false);
-}
-}   // namespace f4m_1427aaa10
-
-// @f4 0x1427ab5d0
-// BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString,BSTSmartPointer<BSScript::StructTypeInfo,BSTSmartPointerIntrusiveRefCount>,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<BS   bstscattertable.h:370
-namespace f4m_1427ab5e0 {
-struct ScatterEntry
-{
-    uint64_t key;
-    uint64_t value;
-    ScatterEntry* next;
-};
-
-struct ScatterTable
-{
-    uint32_t unknown;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeCursor;
-    ScatterEntry* chainEnd;
-};
-
-extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_3(ScatterTable* table, ScatterEntry* entries);
-extern void BSCRC32_GenerateCRC(uint32_t* result, uint64_t key, uint32_t seed);
-
-// Inserts a copy of an entry at its hash slot; an entry from another chain sitting there is moved to a free slot.
-bool BSTScatterTableKernel_SetAt_9(ScatterTable* table, ScatterEntry* entries, uint32_t hash, const ScatterEntry* source)
-{
-    bool inserted = false;
-    if (entries) {
-        ScatterEntry* bucket = &entries[size_t(hash) & (table->capacity - 1)];
-        if (!bucket->next) {
-            memcpy_s(bucket, sizeof(*bucket), source, sizeof(*source));
-            bucket->next = table->chainEnd;
-            --table->freeCount;
-            inserted = true;
-        } else {
-            ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_3(table, entries);
-            uint32_t residentHash;
-            BSCRC32_GenerateCRC(&residentHash, bucket->key, 0);
-            ScatterEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
-            if (bucket == home) {
-                memcpy_s(freeEntry, sizeof(*freeEntry), source, sizeof(*source));
-                freeEntry->next = bucket->next;
-                bucket->next = freeEntry;
-            } else {
-                while (home->next != bucket) {
-                    home = home->next;
-                }
-                memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
-                home->next = freeEntry;
-                memcpy_s(bucket, sizeof(*bucket), source, sizeof(*source));
-                bucket->next = table->chainEnd;
-            }
-            inserted = true;
-        }
-    }
-    return inserted;
-}
-}   // namespace f4m_1427ab5e0
-
 // @f4 0x1427ab720
 // BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString,BSScript::PropertyTypeInfo,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<BSFixedString>,BSTScatterTableScrapAllocator<BSTSc   bstscattertable.h:370
 namespace f4m_1427ab730 {
@@ -10621,33 +10191,6 @@ bool _1427ab730_Table::InsertEntry(_1427ab730_Entry* entries, uint32_t hash, con
     return false;
 }
 }   // namespace f4m_1427ab730
-
-// @f4 0x1427abb30
-// BSTScatterTableBase<BSTScatterTableTraits<BSFixedString,BSTSmartPointer<BSScript::StructTypeInfo,BSTSmartPointerIntrusiveRefCount>,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<BSFi   bstscattertable.h:1077
-namespace f4m_1427abb40 {
-struct HashMap_1427abb40
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* entries;  // 20
-};
-
-void BSCRC32_GenerateCRC(uint32_t* hash, void* key, uint32_t seed);
-bool BSTScatterTableKernel_SetAt_4(HashMap_1427abb40* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
-void BSTScatterTableBase_Rehash_4(HashMap_1427abb40* map);
-
-void BSTScatterTableBase_SetAtImpl_9(HashMap_1427abb40* map, void** key, void** value)
-{
-    bool result;
-    uint32_t hash;
-    BSCRC32_GenerateCRC(&hash, *key, 0);
-    const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_4(map, map->entries, keyHash, key, value, &result))
-        BSTScatterTableBase_Rehash_4(map);
-}
-}   // namespace f4m_1427abb40
 
 // @f4 0x1427abf00
 // std::_Func_impl<std::_Callable_obj<<lambda_193429bc9a476f2b0613b82566cacb70>,0>,BSTThreadScrapSTLAllocator<void>,BSFixedString,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::_   functional:239

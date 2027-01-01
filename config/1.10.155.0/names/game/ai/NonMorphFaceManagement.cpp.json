@@ -118,5 +118,19 @@
 "DAT_145a5e420": "?bInitialized@?A0xd725aba8@@3_NA",
 "NonMorphFaceManagement_InstanceData_op_assign": "??4InstanceData@NonMorphFaceManagement@@QEAAAEAU01@AEAU01@@Z",
 "ReleaseInternalHandle_f": "?ReleaseInternalHandle@?A0xd725aba8@@YAXPEAUNMFM_InternalInstanceData@1@@Z"
+},
+"7": {
+"?BSTSmartPointer_scalar_deleting_destructor@f4m_1409c5330@@YAPEAUIntrusiveCountedPointer@1@PEAU21@I@Z": "??_G?$BSTSmartPointer@VBSAnimationGraphManager@@UBSTSmartPointerIntrusiveRefCount@@@@QEAAPEAXI@Z",
+"?DAT_1438cc980@f4m_1409c5330@@3VMemoryManager@@A": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
+"?DAT_1438cce00@f4m_1409c5330@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
+"?Deallocate@MemoryManager@@QEAAXPEAX_N@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
+"?MemoryManager_UpdateInitState@f4m_1409c5330@@YAXPEAVMemoryManager@@PEAH@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
+"BSFixedString_dtor": "??1BSFixedString@@QEAA@XZ",
+"BSResource_EntryDBBaseUtil_ReleaseEntryAction": "?ReleaseEntryAction@EntryDBBaseUtil@BSResource@@SA_NPEAUEntryBase@2@@Z",
+"BSResource_EntryQueue_Push": "?Push@?$EntryQueue@V?$Entry@PEAVLipSynchAnim@@UCArgs@?$EntryDBTraits@UDBTraits@LipSynchAnimDB@@V?$EntryDB@UDBTraits@LipSynchAnimDB@@@BSResource@@@BSResource@@@BSResource@@@BSResource@@QEAAXPEAV?$Entry@PEAVLipSynchAnim@@UCArgs@?$EntryDBTraits@UDBTraits@LipSynchAnimDB@@V?$EntryDB@UDBTraits@LipSynchAnimDB@@@BSResource@@@BSResource@@@2@@Z",
+"DAT_1458d0790": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@V?$EntryDB@UDBTraits@LipSynchAnimDB@@@BSResource@@U?$BSTSingletonSDMOpStaticBuffer@V?$EntryDB@UDBTraits@LipSynchAnimDB@@@BSResource@@@@@@@@CAAEAPEAV?$EntryDB@UDBTraits@LipSynchAnimDB@@@BSResource@@XZ@4PEAV34@EA",
+"DAT_145a5e420": "?bInitialized@?A0xd725aba8@@3_NA",
+"NonMorphFaceManagement_InstanceData_op_assign": "??4InstanceData@NonMorphFaceManagement@@QEAAAEAU01@AEAU01@@Z",
+"ReleaseInternalHandle_f": "?ReleaseInternalHandle@?A0xd725aba8@@YAXPEAUNMFM_InternalInstanceData@1@@Z"
 }
 }

@@ -474,42 +474,6 @@ bool lambda_38672536(void* const& item)
 }
 }   // namespace f4m_140399070
 
-// @f4 0x140399130
-// BSSimpleList<WeatherEntry *>::~BSSimpleList<WeatherEntry *>   bssimplelist.inl:40
-namespace f4m_140399140 {
-void BSSimpleList_RemoveAll(void*, int, int);
-
-void BSSimpleList_dtor(void* apArg1)
-{
-    BSSimpleList_RemoveAll(apArg1, 0, 0);
-}
-}   // namespace f4m_140399140
-
-// @f4 0x1403991a0
-// BSSimpleList<WeatherEntry *>::`scalar deleting destructor'
-namespace f4m_1403991b0 {
-// Manager object and its lock/state field shared with the allocator used below.
-extern uint8_t DAT_1438cc980;
-extern uint32_t DAT_1438cce00;
-
-void BSSimpleList_RemoveAll(void* object, void* context, void* callback);
-void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-void MemoryManager_Deallocate(void* allocator, void* object, bool aligned);
-
-// Releases an object: clears it, then, when the release flag is set, returns the
-// memory to the shared manager allocator and surfaces the object pointer.
-void* BSSimpleList_scalar_deleting_destructor(void* object, int flags)
-{
-    BSSimpleList_RemoveAll(object, 0, 0);
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        MemoryManager_Deallocate(&DAT_1438cc980, object, false);
-    }
-    return object;
-}
-}   // namespace f4m_1403991b0
-
 // @f4 0x1403992e0
 // TESClimate::`scalar deleting destructor'
 namespace f4m_1403992f0 {
@@ -538,54 +502,6 @@ TESClimate* TESClimate_scalar_deleting_destructor(TESClimate* climate, uint32_t 
 }
 }   // namespace f4m_1403992f0
 
-// @f4 0x140399340
-// BSSimpleList<WeatherEntry *>::AddHead   bssimplelist.inl:93
-namespace f4m_140399350 {
-// Chain link: a stored value and the next link.
-struct ValueChainNode {
-    ValueChainNode(void* initialValue) {
-        next = 0;
-        value = initialValue;
-    }
-    void* value;
-    ValueChainNode* next;
-};
-
-
-extern char DAT_1438cc980;
-extern int DAT_1438cce00;
-
-void* MemoryManager_Allocate(void* heap, size_t size, int alignment, bool zeroed);
-void MemoryManager_UpdateInitState(void* heap, int* guard);
-
-// Pushes the current value of the head onto the chain when the head holds one, then stores the new value.
-void BSSimpleList_AddHead(ValueChainNode* head, void** source, ValueChainNode* (*makeNode)(void* value, void* context),
-                   void* context)
-{
-    void* value = *source;
-    if (value == 0) {
-        return;
-    }
-    if (head->value == 0) {
-        head->value = value;
-        return;
-    }
-    ValueChainNode* node;
-    if (makeNode != 0) {
-        node = makeNode(head->value, context);
-    } else {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        void* memory = MemoryManager_Allocate(&DAT_1438cc980, sizeof(ValueChainNode), 0, false);
-        node = memory ? new (memory) ValueChainNode(head->value) : 0;
-    }
-    node->next = head->next;
-    head->next = node;
-    head->value = *source;
-}
-}   // namespace f4m_140399350
-
 // @f4 0x140399490
 // Sky::InvalidateCachedValues   sky.h:543
 namespace f4m_1403994a0 {
@@ -603,67 +519,6 @@ void Object_1403994a0::Sky_InvalidateCachedValues()
     flags |= 0x7e00;
 }
 }   // namespace f4m_1403994a0
-
-// @f4 0x1403994a0
-// BSSimpleList<WeatherEntry *>::RemoveAll   bssimplelist.inl:19
-namespace f4m_1403994b0 {
-struct MemoryManager;
-struct ChainNode;
-
-typedef void (*NodeVisitor)(ChainNode* node, void* context);
-
-// A singly linked chain node: only the link at offset 8 is used here.
-struct ChainNode
-{
-    ChainNode* head;
-    ChainNode* next;
-};
-
-extern MemoryManager DAT_1438cc980;
-extern int32_t DAT_1438cce00; // 2 once the memory manager is initialised
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, uint32_t flags);
-
-inline void FreeNode(void* memory)
-{
-    if (DAT_1438cce00 != 2)
-    {
-        MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-    }
-    MemoryManager_Deallocate(&DAT_1438cc980, memory, 0);
-}
-
-void BSSimpleList_RemoveAll(ChainNode* chain, NodeVisitor visitor, void* context);
-
-// Walks the chain from its first link, passing each link to the visitor (or destroying it when there is none).
-void BSSimpleList_RemoveAll(ChainNode* chain, NodeVisitor visitor, void* context)
-{
-    if (chain->next)
-    {
-        do
-        {
-            ChainNode* following = chain->next->next;
-            chain->next->next = 0;
-            if (visitor)
-            {
-                visitor(chain->next, context);
-            }
-            else
-            {
-                ChainNode* node = chain->next;
-                if (node)
-                {
-                    BSSimpleList_RemoveAll(node, 0, 0);
-                    FreeNode(node);
-                }
-            }
-            chain->next = following;
-        } while (chain->next);
-    }
-    chain->head = 0;
-}
-}   // namespace f4m_1403994b0
 
 // @f4 0x1429cb2a0
 // `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''   bspointerhandlemanager.h:615

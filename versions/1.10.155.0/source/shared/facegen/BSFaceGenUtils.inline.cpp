@@ -1,0 +1,103 @@
+// The inline functions and templates of headers that the original's compiler wrote out for BSFaceGenUtils.cpp, because its code used them.
+// Once the code there uses them itself, their lines can go.
+#include <vector>
+#include <xmemory0>
+#include <xutility>
+#include "bscore/bsscraparray.h"
+#include "bscore/bstarray.h"
+#include "bsmain/bstexturearray.h"
+#include "bssystem/bstsmartpointer.h"
+#include "gamebryo/corelibs/nicollision/nipick.h"
+#include "gamebryo/corelibs/nimain/niintegersextradata.h"
+#include "gamebryo/corelibs/nimain/nismartpointer.h"
+#include "gamebryo/corelibs/nimain/nitarray.h"
+#include "gamebryo/corelibs/nimain/nitcollection.h"
+#include "shared/facegen/bsfacegenmodel.h"
+#include "shared/facegen/bsfacegenmorphdata.h"
+#include "shared/facegen/bsfacegenninode.h"
+#include "shared/facegen/bsfacegenutils.h"
+#include "shared/facegen/bsfacegenutils.local.h"
+#include "shared/tesforms/character/bgscharactermorph.h"
+#include "shared/tesforms/character/bgscharactertint.h"
+#include "shared/tesforms/character/bgsheadpart.h"
+#include "shared/tesforms/character/tesrace.h"
+#include "shared/tesforms/gameplay/bgsdefaultobject.h"
+
+template void AllocateSufficient<BGSHeadPart *, BSScrapArrayAllocator>(BSTArray<BGSHeadPart *, BSScrapArrayAllocator> &, unsigned int);
+template void BGSHeadPart::ForEachExtraHeadPart<BSFaceGenUtils::RemoveHeadPartOnActorFunctor>(BSFaceGenUtils::RemoveHeadPartOnActorFunctor const &);
+template TESRace * BGSDefaultObject::QFormT<TESRace>() const;
+template float * std::_Allocate<float>(unsigned __int64, float *);
+template float * std::_Fill_n<float *, unsigned __int64, float>(float *, unsigned __int64, float const &);
+template float * std::_Move<float *, float *>(float *, float *, float *);
+template float * std::_Move<float *, float *>(float *, float *, float *, std::_Scalar_ptr_iterator_tag);
+template float * std::vector<float, std::allocator<float>>::_Umove<float *>(float *, float *, float *);
+template void std::_Uninit_def_fill_n<float, unsigned __int64, float>(float *, unsigned __int64, std::_Wrap_alloc<std::allocator<float>> &, float *, std::_Scalar_ptr_iterator_tag);
+template float * std::_Uninit_move<float, float, float>(float *, float *, float *, std::_Wrap_alloc<std::allocator<float>> &, float *, std::_Scalar_ptr_iterator_tag);
+template void std::_Uninitialized_default_fill_n<float *, unsigned __int64, std::_Wrap_alloc<std::allocator<float>>>(float *, unsigned __int64, std::_Wrap_alloc<std::allocator<float>> &);
+template float * std::_Uninitialized_move<float *, float *, std::_Wrap_alloc<std::allocator<float>>>(float *, float *, float *, std::_Wrap_alloc<std::allocator<float>> &);
+template float * std::_Val_type<float *>(float *);
+template float * std::addressof<float>(float &);
+template void std::_Wrap_alloc<std::allocator<float>>::construct<float, float>(float *, float &&);
+template void std::allocator<float>::construct<float, float>(float *, float &&);
+template void std::allocator_traits<std::allocator<float>>::construct<float, float>(std::allocator<float> &, float *, float &&);
+template BSTSmartPointer<BSFaceGenUtils::FaceGenData, BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(BSFaceGenUtils::FaceGenData *);
+template NiPointer<BSFaceGenModel>::NiPointer(NiPointer<BSFaceGenModel> const &);
+template NiPointer<BSFaceGenMorphData>::NiPointer(BSFaceGenMorphData *);
+template NiPointer<BSFaceGenNiNode>::NiPointer(NiPointer<BSFaceGenNiNode> const &);
+template NiPointer<NiIntegersExtraData>::NiPointer(NiIntegersExtraData *);
+template NiPointer<BSTextureArray::StaticTextureIndexed>::NiPointer<BSTextureArray::StaticTextureIndexed>();
+template std::_Vector_const_iterator<std::_Vector_val<std::_Simple_types<float>>>::_Vector_const_iterator(float *, std::_Container_base0 const *);
+template std::_Vector_iterator<std::_Vector_val<std::_Simple_types<float>>>::_Vector_iterator(float *, std::_Container_base0 const *);
+template NiPointer<NiIntegersExtraData>::~NiPointer<NiIntegersExtraData>();
+template NiPointer<BSTextureArray::StaticTextureIndexed> & NiPointer<BSTextureArray::StaticTextureIndexed>::operator=(BSTextureArray::StaticTextureIndexed *);
+template bool BSTSmartPointer<BSFaceGenModelMeshData, BSTSmartPointerIntrusiveRefCount>::operator==(BSFaceGenModelMeshData const *) const;
+template bool NiPointer<BSFaceGenModel>::operator==(BSFaceGenModel *) const;
+template bool NiPointer<BSTextureArray::StaticTextureIndexed>::operator==(BSTextureArray::StaticTextureIndexed *) const;
+template bool std::_Vector_const_iterator<std::_Vector_val<std::_Simple_types<float>>>::operator==(std::_Vector_const_iterator<std::_Vector_val<std::_Simple_types<float>>> const &) const;
+template bool BSTSmartPointer<BSFaceGenModelMeshData, BSTSmartPointerIntrusiveRefCount>::operator!=(BSFaceGenModelMeshData const *) const;
+template bool std::_Vector_const_iterator<std::_Vector_val<std::_Simple_types<float>>>::operator!=(std::_Vector_const_iterator<std::_Vector_val<std::_Simple_types<float>>> const &) const;
+template unsigned char const & BSTArray<unsigned char, BSTArrayHeapAllocator>::operator[](unsigned int) const;
+template float & std::vector<float, std::allocator<float>>::operator[](unsigned __int64);
+template float const & std::vector<float, std::allocator<float>>::operator[](unsigned __int64) const;
+template BSTextureArray::StaticTextureIndexed * NiPointer<BSTextureArray::StaticTextureIndexed>::operator->() const;
+template BGSCharacterMorph::Preset const & BSTArrayConstIterator<BGSCharacterMorph::Preset>::operator*() const;
+template float const & std::_Vector_const_iterator<std::_Vector_val<std::_Simple_types<float>>>::operator*() const;
+template float & std::_Vector_iterator<std::_Vector_val<std::_Simple_types<float>>>::operator*() const;
+template BSTArrayConstIterator<BGSCharacterMorph::Preset> & BSTArrayConstIterator<BGSCharacterMorph::Preset>::operator++();
+template std::_Vector_const_iterator<std::_Vector_val<std::_Simple_types<float>>> std::_Vector_const_iterator<std::_Vector_val<std::_Simple_types<float>>>::operator++(int);
+template std::_Vector_const_iterator<std::_Vector_val<std::_Simple_types<float>>> & std::_Vector_const_iterator<std::_Vector_val<std::_Simple_types<float>>>::operator++();
+template std::_Vector_iterator<std::_Vector_val<std::_Simple_types<float>>> std::_Vector_iterator<std::_Vector_val<std::_Simple_types<float>>>::operator++(int);
+template std::_Vector_iterator<std::_Vector_val<std::_Simple_types<float>>> & std::_Vector_iterator<std::_Vector_val<std::_Simple_types<float>>>::operator++();
+template std::_Vector_iterator<std::_Vector_val<std::_Simple_types<float>>> std::_Vector_iterator<std::_Vector_val<std::_Simple_types<float>>>::operator+(__int64) const;
+template std::_Vector_const_iterator<std::_Vector_val<std::_Simple_types<float>>> & std::_Vector_const_iterator<std::_Vector_val<std::_Simple_types<float>>>::operator+=(__int64);
+template std::_Vector_iterator<std::_Vector_val<std::_Simple_types<float>>> & std::_Vector_iterator<std::_Vector_val<std::_Simple_types<float>>>::operator+=(__int64);
+template NiIntegersExtraData * NiPointer<NiIntegersExtraData>::Acquire(NiIntegersExtraData *);
+template BSTextureArray::StaticTextureIndexed * NiPointer<BSTextureArray::StaticTextureIndexed>::Acquire(BSTextureArray::StaticTextureIndexed *);
+template BGSCharacterTint::Entry *const & BSTArray<BGSCharacterTint::Entry *, BSTArrayHeapAllocator>::GetAt(unsigned int) const;
+template NiPick::Record *const & NiTArray<NiPick::Record *, NiTScrapHeapInterface<NiPick::Record *>>::GetAt(unsigned int) const;
+template unsigned int BSTArray<BGSHeadPart *, BSScrapArrayAllocator>::QAllocSize() const;
+template void NiPointer<NiIntegersExtraData>::Release(NiIntegersExtraData *);
+template bool BSTArray<BGSHeadPart *, BSScrapArrayAllocator>::SetAllocSize(unsigned int);
+template void std::_Vector_const_iterator<std::_Vector_val<std::_Simple_types<float>>>::_Compat(std::_Vector_const_iterator<std::_Vector_val<std::_Simple_types<float>>> const &) const;
+template unsigned __int64 std::vector<float, std::allocator<float>>::_Grow_to(unsigned __int64) const;
+template bool std::vector<float, std::allocator<float>>::_Inside(float const *) const;
+template std::_Vector_iterator<std::_Vector_val<std::_Simple_types<float>>> std::vector<float, std::allocator<float>>::_Make_iter(std::_Vector_const_iterator<std::_Vector_val<std::_Simple_types<float>>>) const;
+template void std::vector<float, std::allocator<float>>::_Orphan_range(float *, float *) const;
+template void std::vector<float, std::allocator<float>>::_Reserve(unsigned __int64);
+template unsigned __int64 std::vector<float, std::allocator<float>>::_Unused_capacity() const;
+template void std::vector<float, std::allocator<float>>::_Xlen() const;
+template float * std::_Wrap_alloc<std::allocator<float>>::allocate(unsigned __int64);
+template float * std::allocator<float>::allocate(unsigned __int64);
+template BSTArrayConstIterator<BGSCharacterMorph::Preset> BSTArray<BGSCharacterMorph::Preset, BSTArrayHeapAllocator>::begin() const;
+template std::_Vector_iterator<std::_Vector_val<std::_Simple_types<float>>> std::vector<float, std::allocator<float>>::begin();
+template std::_Vector_const_iterator<std::_Vector_val<std::_Simple_types<float>>> std::vector<float, std::allocator<float>>::begin() const;
+template unsigned __int64 std::vector<float, std::allocator<float>>::capacity() const;
+template BSTArrayConstIterator<BGSCharacterMorph::Preset> BSTArray<BGSCharacterMorph::Preset, BSTArrayHeapAllocator>::end() const;
+template std::_Vector_iterator<std::_Vector_val<std::_Simple_types<float>>> std::vector<float, std::allocator<float>>::end();
+template std::_Vector_const_iterator<std::_Vector_val<std::_Simple_types<float>>> std::vector<float, std::allocator<float>>::end() const;
+template unsigned __int64 std::_Wrap_alloc<std::allocator<float>>::max_size() const;
+template unsigned __int64 std::allocator<float>::max_size() const;
+template unsigned __int64 std::allocator_traits<std::allocator<float>>::max_size(std::allocator<float> const &);
+template unsigned __int64 std::vector<float, std::allocator<float>>::max_size() const;
+template void std::vector<float, std::allocator<float>>::push_back(float &&);
+template unsigned __int64 std::vector<float, std::allocator<float>>::size() const;

@@ -1889,24 +1889,6 @@ hknpShapeType::Enum hknpHeightFieldShape::getType() const
 }
 }   // namespace f4m_140060ac0
 
-// @f4 0x140060af0
-// hkHandle<unsigned int,2147483647,hknpMotionIdBaseDiscriminant>::invalid   hkhandle.h:78
-namespace f4m_140060af0 {
-struct Object;
-
-struct Object
-{
-    int m0; // +0x0
-};
-
-
-Object* hkHandle_invalid(Object* apArg1)
-{
-    apArg1->m0 = 0x7fffffff;
-    return apArg1;
-}
-}   // namespace f4m_140060af0
-
 // @f4 0x140060ce0
 // hkRefPtr<hknpShape>::setAndDontIncrementRefCount   hkrefptr.inl:139
 namespace f4m_140060ce0 {

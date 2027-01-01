@@ -7,6 +7,7 @@ class __declspec(dllexport) DialogueResponse;
 
 #include "bscore/bscoretypes.h"
 #include "bscore/bsscraparray.h"
+#include "bscore/bssimplelist.h"
 #include "bscore/bstarray.h"
 #include "bscore/bsthashmap.h"
 #include "bscore/bstobjectarena.h"
@@ -23,6 +24,7 @@ class __declspec(dllexport) DialogueResponse;
 template void ArrayBuildHeap<TESForm *, int (TESForm *, TESForm *), BSTArrayHeapAllocator>(BSTArray<TESForm *, BSTArrayHeapAllocator> &, unsigned int, unsigned int, int (&)(TESForm *, TESForm *));
 template unsigned int BSCRC32::CRC<TESTopic *>(TESTopic *const &, unsigned int);
 template unsigned int BSCRC32::CRC<TESTopic *>(TESTopic *const &, unsigned int, BSIntToType<8>);
+template bool BSTScatterTableKernel<BSTScatterTableTraits<TESTopic *, unsigned int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESTopic *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESTopic *, unsigned int, BSTScatterTableDefaultKVStorage>>, 8>>::ConditionalRemoveAt<BSTScatterTableKernel<BSTScatterTableTraits<TESTopic *, unsigned int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESTopic *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESTopic *, unsigned int, BSTScatterTableDefaultKVStorage>>, 8>>::AlwaysMatchFunctor>(BSTScatterTableEntry<TESTopic *, unsigned int, BSTScatterTableDefaultKVStorage> *, unsigned int, TESTopic *const &, BSTScatterTableKernel<BSTScatterTableTraits<TESTopic *, unsigned int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESTopic *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESTopic *, unsigned int, BSTScatterTableDefaultKVStorage>>, 8>>::AlwaysMatchFunctor &);
 template void BSTArray<DialogueResponse *, BSTArrayHeapAllocator>::ConstructItems<DialogueResponse *const &>(unsigned int, unsigned int, DialogueResponse *const &);
 template void BSTArray<TESTopicInfo *, BSTArrayHeapAllocator>::ConstructItems<TESTopicInfo *const &>(unsigned int, unsigned int, TESTopicInfo *const &);
 template bool BSTScatterTableKernel<BSTScatterTableTraits<TESTopic *, unsigned int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESTopic *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESTopic *, unsigned int, BSTScatterTableDefaultKVStorage>>, 8>>::GetAt<unsigned int>(BSTScatterTableEntry<TESTopic *, unsigned int, BSTScatterTableDefaultKVStorage> const *, unsigned int, TESTopic *const &, unsigned int &) const;
@@ -31,6 +33,8 @@ template void BSTScatterTableBase<BSTScatterTableTraits<TESTopic *, unsigned int
 template void BSTScatterTableBase<BSTScatterTableTraits<TESTopic const *, BGSScene *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESTopic const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESTopic const *, BGSScene *, BSTScatterTableDefaultKVStorage>>, 8>>::KillTable<void (TESTopic const *const &, BGSScene *const &)>(void (&)(TESTopic const *const &, BGSScene *const &), bool);
 template void TESDataHandler::SortForEachFormOfTypeWithFunctor<int (TESForm *, TESForm *)>(unsigned char, int (&)(TESForm *, TESForm *));
 template DialogueItem && std::move<DialogueItem &>(DialogueItem &);
+template BSSimpleList<TESTopic *>::BSSimpleList(TESTopic *const &);
+template BSSimpleList<TESTopic *>::BSSimpleList<TESTopic *>();
 template BSTDefaultScatterTable<TESTopic *, unsigned int>::BSTDefaultScatterTable<TESTopic *, unsigned int>();
 template BSTDefaultScatterTable<TESTopic const *, BGSScene *>::BSTDefaultScatterTable<TESTopic const *, BGSScene *>();
 template BSTHashMap<TESTopic *, unsigned int, BSTDefaultScatterTable>::BSTHashMap<TESTopic *, unsigned int, BSTDefaultScatterTable>();
@@ -52,6 +56,7 @@ template ConcreteFormFactory<TESTopic, 78>::ConcreteFormFactory(char const *);
 template BSTObjectArena<TESTopicInfo *, BSTObjectArenaScrapAlloc, 32>::Iterator::Iterator(TESTopicInfo **, BSTObjectArena<TESTopicInfo *, BSTObjectArenaScrapAlloc, 32>::Page *);
 template BSTObjectArena<TESTopicInfo *, BSTObjectArenaScrapAlloc, 32>::Iterator::Iterator(BSTObjectArena<TESTopicInfo *, BSTObjectArenaScrapAlloc, 32>::Iterator const &);
 template BSTObjectArena<TESTopicInfo *, BSTObjectArenaScrapAlloc, 32>::Page::Page(BSTObjectArena<TESTopicInfo *, BSTObjectArenaScrapAlloc, 32>::Page **&);
+template BSSimpleList<TESTopic *>::~BSSimpleList<TESTopic *>();
 template BSTDefaultScatterTable<TESTopic *, unsigned int>::~BSTDefaultScatterTable<TESTopic *, unsigned int>();
 template BSTDefaultScatterTable<TESTopic const *, BGSScene *>::~BSTDefaultScatterTable<TESTopic const *, BGSScene *>();
 template BSTHashMap<TESTopic *, unsigned int, BSTDefaultScatterTable>::~BSTHashMap<TESTopic *, unsigned int, BSTDefaultScatterTable>();
@@ -78,6 +83,8 @@ template BSTObjectArena<TESTopicInfo *, BSTObjectArenaScrapAlloc, 32>::Iterator 
 template bool BSTScatterTableKernel<BSTScatterTableTraits<TESTopic *, unsigned int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESTopic *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESTopic *, unsigned int, BSTScatterTableDefaultKVStorage>>, 8>>::AlwaysMatchFunctor::operator()(TESTopic *const &, unsigned int const &) const;
 template unsigned int BSTArray<TESTopicInfo *, BSTArrayHeapAllocator>::Add(TESTopicInfo *const &);
 template unsigned int BSTObjectArena<TESTopicInfo *, BSTObjectArenaScrapAlloc, 32>::Add(TESTopicInfo *const &);
+template void BSSimpleList<TESTopic *>::AddHead(TESTopic *const &, BSSimpleList<TESTopic *> * (*)(TESTopic *, void *), void *);
+template void BSSimpleList<TESTopic *>::AddTail(TESTopic *const &, BSSimpleList<TESTopic *> * (*)(TESTopic *, void *), void *);
 template unsigned int BSTArray<TESTopicInfo *, BSTArrayHeapAllocator>::AddUninitialized();
 template BSTScatterTableEntry<TESTopic *, unsigned int, BSTScatterTableDefaultKVStorage> * BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESTopic *, unsigned int, BSTScatterTableDefaultKVStorage>>::Allocate(unsigned int) const;
 template BSTObjectArena<TESTopicInfo *, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<TESTopicInfo *, BSTObjectArenaScrapAlloc, 32>::Begin() const;
@@ -92,7 +99,11 @@ template BSTScatterTableEntry<TESTopic *, unsigned int, BSTScatterTableDefaultKV
 template bool BSTScatterTableBase<BSTScatterTableTraits<TESTopic *, unsigned int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESTopic *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESTopic *, unsigned int, BSTScatterTableDefaultKVStorage>>, 8>>::GetAtImpl(TESTopic *const &, unsigned int &) const;
 template ENUM_FORM_ID ConcreteFormFactory<TESTopic, 78>::GetFormID() const;
 template char const * ConcreteFormFactory<TESTopic, 78>::GetFormName() const;
+template DialogueItem *const & BSSimpleList<DialogueItem *>::GetItem() const;
+template TESTopic *const & BSSimpleList<TESTopic *>::GetItem() const;
 template BSTScatterTableEntry<TESTopic *, unsigned int, BSTScatterTableDefaultKVStorage> * BSTScatterTableKernel<BSTScatterTableTraits<TESTopic *, unsigned int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESTopic *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESTopic *, unsigned int, BSTScatterTableDefaultKVStorage>>, 8>>::GetNewEntry(BSTScatterTableEntry<TESTopic *, unsigned int, BSTScatterTableDefaultKVStorage> *);
+template BSSimpleList<DialogueItem *> * BSSimpleList<DialogueItem *>::GetNext() const;
+template BSSimpleList<TESTopic *> * BSSimpleList<TESTopic *>::GetNext() const;
 template unsigned int BSTScatterTableDefaultHashPolicy<TESTopic *>::Hash(TESTopic *const &) const;
 template BSTScatterTableEntry<TESTopic *, unsigned int, BSTScatterTableDefaultKVStorage> * BSTScatterTableKernel<BSTScatterTableTraits<TESTopic *, unsigned int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESTopic *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESTopic *, unsigned int, BSTScatterTableDefaultKVStorage>>, 8>>::HashToEntry(BSTScatterTableEntry<TESTopic *, unsigned int, BSTScatterTableDefaultKVStorage> *, unsigned int);
 template BSTScatterTableEntry<TESTopic *, unsigned int, BSTScatterTableDefaultKVStorage> const * BSTScatterTableKernel<BSTScatterTableTraits<TESTopic *, unsigned int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESTopic *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESTopic *, unsigned int, BSTScatterTableDefaultKVStorage>>, 8>>::HashToEntry(BSTScatterTableEntry<TESTopic *, unsigned int, BSTScatterTableDefaultKVStorage> const *, unsigned int) const;
@@ -100,6 +111,8 @@ template unsigned int BSTScatterTableKernel<BSTScatterTableTraits<TESTopic *, un
 template void BSTScatterTableKernel<BSTScatterTableTraits<TESTopic *, unsigned int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESTopic *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESTopic *, unsigned int, BSTScatterTableDefaultKVStorage>>, 8>>::InitializeTable(BSTScatterTableEntry<TESTopic *, unsigned int, BSTScatterTableDefaultKVStorage> *);
 template bool BSTArray<DialogueResponse *, BSTArrayHeapAllocator>::Insert(unsigned int, DialogueResponse *const &);
 template bool BSTArray<DialogueResponse *, BSTArrayHeapAllocator>::InsertUninitialized(unsigned int);
+template bool BSSimpleList<DialogueItem *>::IsEmpty() const;
+template bool BSSimpleList<TESTopic *>::IsEmpty() const;
 template void BSTScatterTableKernel<BSTScatterTableTraits<TESTopic *, unsigned int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESTopic *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESTopic *, unsigned int, BSTScatterTableDefaultKVStorage>>, 8>>::NoOpFunctor(TESTopic *const &, unsigned int const &);
 template void BSTScatterTableKernel<BSTScatterTableTraits<TESTopic const *, BGSScene *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESTopic const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESTopic const *, BGSScene *, BSTScatterTableDefaultKVStorage>>, 8>>::NoOpFunctor(TESTopic const *const &, BGSScene *const &);
 template char const * BSTObjectArena<TESTopicInfo *, BSTObjectArenaScrapAlloc, 32>::PageEnd(BSTObjectArena<TESTopicInfo *, BSTObjectArenaScrapAlloc, 32>::Page const *);
@@ -113,7 +126,12 @@ template BSTScatterTableEntry<TESTopic const *, BGSScene *, BSTScatterTableDefau
 template unsigned int const & BSTScatterTableDefaultKVStorage<TESTopic *, unsigned int>::QValue() const;
 template unsigned int const & BSTScatterTableEntry<TESTopic *, unsigned int, BSTScatterTableDefaultKVStorage>::QValue() const;
 template void BSTScatterTableBase<BSTScatterTableTraits<TESTopic *, unsigned int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESTopic *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESTopic *, unsigned int, BSTScatterTableDefaultKVStorage>>, 8>>::Rehash();
+template bool BSTHashMapBase<BSTHashMapTraits<TESTopic *, unsigned int, BSTDefaultScatterTable<TESTopic *, unsigned int>>>::Remove(TESTopic *const &);
+template bool BSTScatterTableKernel<BSTScatterTableTraits<TESTopic *, unsigned int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESTopic *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESTopic *, unsigned int, BSTScatterTableDefaultKVStorage>>, 8>>::Remove(BSTScatterTableEntry<TESTopic *, unsigned int, BSTScatterTableDefaultKVStorage> *, unsigned int, TESTopic *const &);
+template void BSSimpleList<TESTopic *>::RemoveAll(void (*)(BSSimpleList<TESTopic *> *, void *), void *);
+template void BSSimpleList<TESTopic *>::RemoveHead(void (*)(BSSimpleList<TESTopic *> *, void *), void *);
 template void BSTObjectArena<TESTopicInfo *, BSTObjectArenaScrapAlloc, 32>::RemoveHeadPage(bool);
+template bool BSTScatterTableBase<BSTScatterTableTraits<TESTopic *, unsigned int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESTopic *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESTopic *, unsigned int, BSTScatterTableDefaultKVStorage>>, 8>>::RemoveImpl(TESTopic *const &);
 template void * BSTObjectArena<TESTopicInfo *, BSTObjectArenaScrapAlloc, 32>::Reserve();
 template bool BSTHashMapBase<BSTHashMapTraits<TESTopic *, unsigned int, BSTDefaultScatterTable<TESTopic *, unsigned int>>>::SetAt(TESTopic *const &, unsigned int const &);
 template bool BSTScatterTableKernel<BSTScatterTableTraits<TESTopic *, unsigned int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESTopic *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESTopic *, unsigned int, BSTScatterTableDefaultKVStorage>>, 8>>::SetAt(BSTScatterTableEntry<TESTopic *, unsigned int, BSTScatterTableDefaultKVStorage> *, unsigned int, BSTScatterTableEntry<TESTopic *, unsigned int, BSTScatterTableDefaultKVStorage> *);

@@ -55,54 +55,6 @@ void* PNG_MemoryBufferImage_ctor(void* pThis, int format, const void* size, unsi
 }
 }   // namespace f4m_142421190
 
-// @f4 0x1424211d0
-// Scaleform::MemoryFile::MemoryFile   sf_file.h:512
-namespace f4m_1424211e0 {
-struct Object;
-struct Object2;
-struct Object3;
-
-struct Object
-{
-    void* volatile m0; // +0x0
-    int m8; // +0x8
-    uint8_t padc[0x4];
-    unsigned char m10; // +0x10
-    char pad11[7u];
-    void* __restrict m18; // +0x18
-    int m20; // +0x20
-    int m24; // +0x24
-    unsigned char m28; // +0x28
-};
-
-struct Object2
-{
-    void* m0; // +0x0
-};
-
-struct Object3
-{
-    unsigned __int64 m0; // +0x0
-};
-
-extern unsigned char DAT_142d274a0[];
-extern bool DAT_142eb9618[];
-void Scaleform_String_ctor(void*, void*, void*, int);
-
-void* Scaleform_MemoryFile_ctor(Object* apArg1, Object2* apArg2, void* apArg3, int32_t apArg4)
-{
-    apArg1->m0 = DAT_142d274a0;
-    (&apArg1->m0)[0] = DAT_142eb9618;
-    (&apArg1->m8)[0] = 1;
-    Scaleform_String_ctor(&apArg1->m10, apArg2, apArg3, apArg4);
-    (&apArg1->m18)[0] = apArg3;
-    (&apArg1->m20)[0] = apArg4;
-    (&apArg1->m24)[0] = 0;
-    apArg1->m28 = (((((Object3*)(0xfffffffffffffffc & ((unsigned __int64)(apArg2->m0))))->m0 & 0x7fffffffffffffff) != 0 && apArg3) && 0 < apArg4 ? 1 : 0);
-    return apArg1;
-}
-}   // namespace f4m_1424211e0
-
 // @f4 0x142421270
 // Scaleform::Render::PNG::PNGFileImageSource::PNGFileImageSource   png_imagereader.cpp:442
 namespace f4m_142421280 {

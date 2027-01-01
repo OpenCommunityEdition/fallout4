@@ -5,15 +5,6 @@
 #include "hkPlanarPrelude.h"
 #include "BSTArray.h"
 
-// @f4 0x141720930
-// hkPointerMap<hkbNode const *,int,hkContainerHeapAllocator>::StoreCast<hkbNode const *>   hkpointermap.h:91
-namespace f4m_141720940 {
-void* hkPointerMap_StoreCast(void* value)
-{
-    return value;
-}
-}   // namespace f4m_141720940
-
 // @f4 0x1417209a0
 // hkRefPtr<hkbPhysicsInterface>::hkRefPtr<hkbPhysicsInterface>   hkrefptr.inl:49
 namespace f4m_1417209b0 {
@@ -217,21 +208,3 @@ void hkRefPtr_op_assign_2(SharedObject** slot, SharedObject* object)
     *slot = object;
 }
 }   // namespace f4m_141720b60
-
-// @f4 0x141720de0
-// hkPointerMap<hkbNode const *,int,hkContainerHeapAllocator>::hasKey   hkpointermap.h:179
-namespace f4m_141720df0 {
-int hkMapBase_findKey(void* object, long long key);
-
-struct Object_141720df0 {
-    char unk00[0xc];
-    int limit;  // 0c
-};
-
-// src: reasoned; writes whether hkMapBase_findKey's value stays within the limit to *result and returns result. Name unknown.
-bool* hkPointerMap_hasKey(Object_141720df0* object, bool* result, long long key)
-{
-    *result = hkMapBase_findKey(object, key) <= object->limit;
-    return result;
-}
-}   // namespace f4m_141720df0

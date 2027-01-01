@@ -8349,25 +8349,6 @@ void CombatPathingRequestMultiGoal_AddGoal(Object* apThis, void*, float afArg2, 
 }
 }   // namespace f4m_1411e1650
 
-// @f4 0x1411e16a0
-// BSTArray<CombatPathingLocationWeightedGoal,BSTArrayHeapAllocator>::AddUninitialized   bstarray.inl:731
-namespace f4m_1411e16b0 {
-struct CombatPathingLocationWeightedGoal;  // CombatPathingLocationWeightedGoal
-
-// BSTArray<CombatPathingLocationWeightedGoal, BSTArrayHeapAllocator>
-struct CombatPathingLocationWeightedGoalArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t CombatPathingLocationWeightedGoalArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 64  /* sizeof(CombatPathingLocationWeightedGoal) */);
-}
-}   // namespace f4m_1411e16b0
-
 // @f4 0x1411e16e0
 // BSTScatterTableHeapAllocator<BSTScatterTableEntry<CombatPath const *,CombatPathManager::QueuedPathData,BSTScatterTableDefaultKVStorage> >::Allocate   bstscattertable.h:1665
 namespace f4m_1411e16f0 {
@@ -9878,20 +9859,6 @@ void init_MaxKeyValue_4()
     atexit_f(destroy_MaxKeyValue_4);
 }
 }   // namespace f4m_142ac01c0
-
-// @f4 0x142ac01c0
-// `dynamic initializer for 'CombatEventT<CombatPathStateChangeEvent>::uiEventID''   combatevent.inl:23
-namespace f4m_142ac01d0 {
-extern uint32_t DAT_145a594e0;
-extern uint32_t CombatEventT_uiEventID;
-
-void init_uiEventID()
-{
-    uint32_t value = DAT_145a594e0;
-    CombatEventT_uiEventID = value;
-    DAT_145a594e0 = value + 1;
-}
-}   // namespace f4m_142ac01d0
 
 // @f4 0x142ac0240
 // SubgraphDataUtils::`dynamic initializer for 'EmptyIdentifierSC''   bssubgraphdatatypes.h:71

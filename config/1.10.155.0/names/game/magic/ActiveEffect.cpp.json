@@ -296,8 +296,6 @@
 "?GetThreadScrapHeap@MemoryManager@f4m_140c51460@@QEAAPEAVScrapHeap@2@XZ": "?GetThreadScrapHeap@MemoryManager@@QEAAPEAVScrapHeap@@XZ",
 "?InRange@ActiveEffect@f4m_140c4fee0@@QEBA_NPEAVActor@2@@Z": "?InRange@ActiveEffect@@QEBA_NPEAVActor@@@Z",
 "?LoadActiveEffect@ActiveEffect@f4m_140c4fb60@@SAPEAV12@PEAVBGSLoadFormBuffer@2@@Z": "?LoadActiveEffect@ActiveEffect@@SAPEAV1@PEAVBGSLoadFormBuffer@@@Z",
-"?MagicItem_GetEffect@Object_140c52090@f4m_140c52090@@QEAAPEAXI@Z": "?GetEffect@MagicItem@@QEBAPEAVEffectItem@@H@Z",
-"?MagicItem_GetEffect_2@Object_140c520b0@f4m_140c520b0@@QEAAPEAXI@Z": "?GetEffect@MagicItem@@QEBAPEAVEffectItem@@I@Z",
 "?MagicItem_IsPermanent@ActiveEffectObject048@f4m_140c50150@@QEBA_NXZ": "?IsPermanent@MagicItem@@QEBA_NXZ",
 "?MagicTarget_ForEachActiveEffect@f4m_140c513e0@@YAXPEAUGetterHost@1@PEAX@Z": "??$ForEachActiveEffect@UFindAppropriateDisplaceEffect@?A0xc8f56b9c@@@MagicTarget@@QEAAXAEAUFindAppropriateDisplaceEffect@?A0xc8f56b9c@@@Z",
 "?MagicTarget_ForEachActiveEffect_2@f4m_140c51420@@YAXPEAD0@Z": "??$ForEachActiveEffect@VCollectUsedUniqueIDsFunctor@?A0xc8f56b9c@@@MagicTarget@@QEAAXAEAVCollectUsedUniqueIDsFunctor@?A0xc8f56b9c@@@Z",

@@ -3,6 +3,7 @@
 class __declspec(dllexport) NiAnimationKey;
 class __declspec(dllexport) NiColorKey;
 class __declspec(dllexport) NiFloatKey;
+class __declspec(dllexport) NiColorA;
 class __declspec(dllexport) NiColorData;
 class __declspec(dllexport) NiFloatData;
 class __declspec(dllexport) ImageSpaceManager;
@@ -15,6 +16,7 @@ class __declspec(dllexport) ImageSpaceManager;
 #include "gamebryo/corelibs/nianimation/nifloatdata.h"
 #include "gamebryo/corelibs/nianimation/nifloatinterpolator.h"
 #include "gamebryo/corelibs/nianimation/nifloatkey.h"
+#include "gamebryo/corelibs/nimain/nicolor.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/formcomponents/tesformdef.h"

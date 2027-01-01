@@ -6862,20 +6862,6 @@ bool lambda_654ee7f8_op_call(unsigned int* apValue, void** appObject)
 }
 }   // namespace f4m_140d63cb0
 
-// @f4 0x140d63d20
-// <lambda_f236cbd4f86e98a3c6ed7df7b2421b6f>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140d63d30 {
-extern unsigned char* DAT_1458d0800;
-void BSResource_Streamer_RescheduleEntry_4(void* apList, void* apObject, unsigned int auiValue);
-
-bool lambda_f236cbd4_op_call(unsigned int* apValue, void** appObject)
-{
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_4(DAT_1458d0800 + 0x200, *appObject, *apValue);
-	return false;
-}
-}   // namespace f4m_140d63d30
-
 // @f4 0x140d63da0
 // <lambda_ab6930e99ee3f8aeba550cd5c8fb8d21>::operator()   bsqueuedresourcecollection.h:216
 namespace f4m_140d63db0 {
@@ -8246,44 +8232,6 @@ void BSTScatterTableBase_ConstIterator_dtor()
 }
 }   // namespace f4m_140d64f90
 
-// @f4 0x140d64f90
-// NiPointer<BSTextureSet>::operator=   nismartpointer.h:155
-namespace f4m_140d64fa0 {
-// Private stand-ins (Q5 debt): reference-counted objects with the count at
-// +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
-// with 1 in edx to free).
-struct RefCounted42a {
-    virtual void reset();
-    virtual void deleteSelf(unsigned long flags);
-    long count;                       // 0x08
-};
-
-struct RefCell42a {
-    RefCounted42a* held;              // 0x00
-};
-
-// Replaces the held pointer: raises the newcomer's count, stores it, then
-// drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_op_assign(RefCell42a* self, RefCounted42a* next)
-{
-    RefCounted42a* prev = self->held;
-
-    if (prev != next) {
-        if (next != NULL) {
-            _InterlockedIncrement(&next->count);
-        }
-        self->held = next;
-        if (prev != NULL) {
-            if (_InterlockedDecrement(&prev->count) == 0) {
-                prev->deleteSelf(reinterpret_cast<unsigned long>(next));
-            }
-        }
-    }
-
-    return self;
-}
-}   // namespace f4m_140d64fa0
-
 // @f4 0x140d65010
 // BSTSetBase<BSTSetTraits<NiPointer<NiNode>,`anonymous namespace'::NiNodeSetHashPolicy,BSTScatterTableHeapAllocator> >::SetForEachConstShimFunctor<<lambda_68e8c22766065a9d7732705e38264945> >::operator()   bstset.h:155
 namespace f4m_140d65020 {
@@ -8944,19 +8892,6 @@ void init_Identity()
 }
 }   // namespace f4m_142aa3db0
 
-// @f4 0x142aa3df0
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::EntryD   bsresourcestreamer.h:162
-namespace f4m_142aa3e00 {
-void destroy_MaxKeyValue();
-void atexit_f(void (*cleanup)());
-
-// Registers the static object's teardown with the engine atexit helper.
-void init_MaxKeyValue()
-{
-    atexit_f(destroy_MaxKeyValue);
-}
-}   // namespace f4m_142aa3e00
-
 // @f4 0x142aa3e00
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTraits<BGSTerrainVisibilityDataDB::DBTraits,BSResource::Ent   bsresourcestreamer.h:162
 namespace f4m_142aa3e10 {
@@ -9264,16 +9199,6 @@ void DestroyNiPtrArray_142bdc6f0() {
     }
 }
 }   // namespace f4m_142bdc6f0
-
-// @f4 0x142bdc740
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::
-namespace f4m_142bdc750 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue()
-{
-}
-}   // namespace f4m_142bdc750
 
 // @f4 0x142bdc750
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTraits<BGSTerrainVisibilityDataDB::DBTraits,BSResourc

@@ -19,6 +19,7 @@ class __declspec(dllexport) hkDynamicClassNameRegistry;
 #include "havok/common/base/types/hktrait.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/container/pointermap/hkpointermap.h"
+#include "havok/source/common/base/object/hksingleton.h"
 #include "havok/source/common/base/reflection/registry/hkclassnameregistry.h"
 #include "havok/source/common/base/reflection/registry/hktypeinforegistry.h"
 #include "havok/source/common/base/reflection/registry/hkvtableclassregistry.h"
@@ -33,6 +34,9 @@ template void hkArrayUtil::destruct<hkClass const *>(hkClass const **, int, hkTr
 template hkArray<hkClass const *, hkContainerHeapAllocator>::hkArray<hkClass const *, hkContainerHeapAllocator>();
 template hkArrayBase<hkClass const *>::hkArrayBase<hkClass const *>();
 template hkPointerMap<void const *, hkClass const *, hkContainerHeapAllocator>::hkPointerMap<void const *, hkClass const *, hkContainerHeapAllocator>();
+template hkSingleton<hkBuiltinTypeRegistry>::hkSingleton<hkBuiltinTypeRegistry>();
+template hkSingleton<hkDefaultClassNameRegistry>::hkSingleton<hkDefaultClassNameRegistry>();
+template hkSingleton<hkVtableClassRegistry>::hkSingleton<hkVtableClassRegistry>();
 template hkStringMap<hkClass const *, hkContainerHeapAllocator>::hkStringMap<hkClass const *, hkContainerHeapAllocator>();
 template hkArray<hkClass const *, hkContainerHeapAllocator>::~hkArray<hkClass const *, hkContainerHeapAllocator>();
 template hkArrayBase<hkClass const *>::~hkArrayBase<hkClass const *>();
@@ -49,6 +53,9 @@ template void hkArrayBase<hkClass const *>::clear();
 template void hkArray<hkClass const *, hkContainerHeapAllocator>::clearAndDeallocate();
 template hkClass const *& hkArray<hkClass const *, hkContainerHeapAllocator>::expandOne();
 template int hkArrayBase<hkClass const *>::getCapacity() const;
+template hkDefaultClassNameRegistry & hkSingleton<hkDefaultClassNameRegistry>::getInstance();
+template hkTypeInfoRegistry & hkSingleton<hkTypeInfoRegistry>::getInstance();
+template hkVtableClassRegistry & hkSingleton<hkVtableClassRegistry>::getInstance();
 template Dummy * hkMapBase<unsigned __int64, unsigned __int64, hkMapOperations<unsigned __int64>>::getIterator() const;
 template Dummy * hkPointerMap<void const *, hkClass const *, hkContainerHeapAllocator>::getIterator() const;
 template Dummy * hkStringMap<hkClass const *, hkContainerHeapAllocator>::getIterator() const;
@@ -62,8 +69,14 @@ template hkClass const * hkStringMap<hkClass const *, hkContainerHeapAllocator>:
 template hkClass const * hkPointerMap<void const *, hkClass const *, hkContainerHeapAllocator>::getWithDefault(void const *, hkClass const *) const;
 template hkClass const * hkStringMap<hkClass const *, hkContainerHeapAllocator>::getWithDefault(char const *, hkClass const *) const;
 template void hkStringMap<hkClass const *, hkContainerHeapAllocator>::insert(char const *, hkClass const *);
+template hkBool hkSingleton<hkDefaultClassNameRegistry>::isInitialised();
+template hkBool hkSingleton<hkTypeInfoRegistry>::isInitialised();
+template hkBool hkSingleton<hkVtableClassRegistry>::isInitialised();
 template hkBool hkMapBase<unsigned __int64, unsigned __int64, hkMapOperations<unsigned __int64>>::isValid(Dummy *) const;
 template unsigned int hkMapOperations<unsigned __int64>::isValid(unsigned __int64);
 template hkBool hkPointerMap<void const *, hkClass const *, hkContainerHeapAllocator>::isValid(Dummy *) const;
 template hkBool hkStringMap<hkClass const *, hkContainerHeapAllocator>::isValid(Dummy *) const;
 template void hkArray<hkClass const *, hkContainerHeapAllocator>::pushBack(hkClass const *const &);
+template void hkSingleton<hkDefaultClassNameRegistry>::replaceInstance(hkDefaultClassNameRegistry *);
+template void hkSingleton<hkTypeInfoRegistry>::replaceInstance(hkTypeInfoRegistry *);
+template void hkSingleton<hkVtableClassRegistry>::replaceInstance(hkVtableClassRegistry *);

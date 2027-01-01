@@ -1,6 +1,9 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hkbGeneratorPartitionInfo.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) hkbGeneratorPartitionInfo;
+
 #include "havok/common/base/container/localarray/hklocalbuffer.h"
+#include "havok/source/behavior/behavior/generator/hkbgeneratorpartitioninfo.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
 
 template hkFixedArray<short>::hkFixedArray<short>();

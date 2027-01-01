@@ -2,7 +2,6 @@
 "2": {
 "?DAT_142de43c8@f4m_1419b3fa0@@3EA": "??_7hkbBehaviorGraphData@@6B@",
 "?DAT_142de43c8@f4m_1419b3fd0@@3PAEA": "??_7hkbBehaviorGraphData@@6B@",
-"?DAT_142de43c8@f4m_1419b4030@@3PAEA": "??_7hkbBehaviorGraphData@@6B@",
 "?DAT_145b09148@f4m_142ae4fa0@@3PEBDEB": "?hkbBehaviorGraphDataTypeInfo@@3VhkTypeInfo@@B+0x8",
 "?DAT_145b09150@f4m_142ae4fa0@@3PEAXEA": "?hkbBehaviorGraphDataTypeInfo@@3VhkTypeInfo@@B+0x10",
 "?DAT_145b09158@f4m_142ae4fa0@@3PEAXEA": "?hkbBehaviorGraphDataTypeInfo@@3VhkTypeInfo@@B+0x18",
@@ -19,12 +18,7 @@
 "?hkbBehaviorGraphDataClass_f@f4m_142ae4f30@@3PAEA": "?hkbBehaviorGraphDataClass@@3VhkClass@@B",
 "?hkbBehaviorGraphDataTypeInfo_f@f4m_142ae4fa0@@3PEBDEB": "?hkbBehaviorGraphDataTypeInfo@@3VhkTypeInfo@@B",
 "?hkbBehaviorGraphData_Members@f4m_142ae4f30@@3PAEA": "?Members@hkbBehaviorGraphData@@2QBUhkInternalClassMember@@B",
-"?hkbBehaviorGraphData_ctor@f4m_1419b4030@@YAPEAUObject@1@PEAU21@@Z": "??0hkbBehaviorGraphData@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
 "?init_hkbBehaviorGraphDataClass@f4m_142ae4f30@@YAXXZ": "`dynamic initializer for 'hkbBehaviorGraphDataClass''",
 "?init_hkbBehaviorGraphDataTypeInfo@f4m_142ae4fa0@@YAXXZ": "`dynamic initializer for 'hkbBehaviorGraphDataTypeInfo''"
-},
-"3": {
-"??0hkRefPtr_ctor@f4m_1419b4020@@QEAA@XZ": "??0?$hkRefPtr@VhkbBehaviorGraphStringData@@@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
-"?hkbBehaviorGraphData_op_new@f4m_1419b4040@@YAPEAX_KPEAX@Z": "??2hkbBehaviorGraphData@@SAPEAX_KPEAX@Z"
 }
 }

@@ -127,23 +127,5 @@
 "NiTexture_RemoveTextureFromList": "?RemoveTextureFromList@NiTexture@@IEAAXXZ",
 "NiTexture_dtor": "??1NiTexture@@UEAA@XZ",
 "__ImageBase": "_sub_140000000"
-},
-"5": {
-"?Allocate@MemoryManager@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
-"?Deallocate@MemoryManager@@QEAAXPEAX_N@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
-"?NiTexture_GetRTTI@BGSProcedureRangeExecState@f4m_141ba5790@@QEBAPEBXXZ": "?GetRTTI@NiTexture@@UEBAPEBVNiRTTI@@XZ",
-"?NiTexture_ms_RTTI@f4m_141ba5790@@3DA": "?ms_RTTI@NiTexture@@2VNiRTTI@@B",
-"BSFixedString_dtor": "??1BSFixedString@@QEAA@XZ",
-"BSGraphics_Renderer_GetTextureDimensions": "?GetTextureDimensions@Renderer@BSGraphics@@QEAAXPEAVTexture@2@AEAI11@Z",
-"BSGraphics_gRenderer": "?gRenderer@BSGraphics@@3VRenderer@1@A",
-"DAT_142c4cc38": "??_7NiRefObject@@6B@",
-"DAT_142e152c8": "??_7NiTexture@@6B@",
-"DAT_143848ad8": "?ppixelFormatNamesA@?A0x1d7843f9@@3PAPEBDA",
-"IRendererResourceManager_pInstance": "?pInstance@IRendererResourceManager@@2PEAV1@EA",
-"NiRefObject_ms_uiObjects": "?ms_uiObjects@NiRefObject@@0IA",
-"NiTexture_GetDimensions": "?GetDimensions@NiTexture@@QEBAXAEAI00@Z",
-"NiTexture_RemoveTextureFromList": "?RemoveTextureFromList@NiTexture@@IEAAXXZ",
-"NiTexture_dtor": "??1NiTexture@@UEAA@XZ",
-"__ImageBase": "_sub_140000000"
 }
 }

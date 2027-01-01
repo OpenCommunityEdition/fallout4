@@ -9,7 +9,6 @@
 "??_7BSTaskletGroupData@f4m_141b6ca10@@6B@": "??_7BSTaskletGroupData@@6B@",
 "??_7BSTaskletGroupData@f4m_141b6cb50@@6B@": "??_7BSTaskletGroupData@@6B@",
 "??_7BSTaskletManagerCallback@f4m_141b6cba0@@6B@": "??_7BSTaskletManagerCallback@@6B@",
-"?BSCountedSemaphore_Signal@f4m_141b6cc70@@YAXPEAUSemaphore_141b6cc70@1@@Z": "?Signal@BSCountedSemaphore@@QEAAHXZ",
 "?BSTaskletData_OnComplete@f4m_141b6caa0@@YAXPEAVBSTaskletData@1@@Z": "?OnComplete@BSTaskletData@@MEAAXXZ",
 "?BSTaskletData_OnStartup@f4m_141b6ca80@@YA_NPEBVBSTaskletData@1@@Z": "?OnStartup@BSTaskletData@@MEAA_NXZ",
 "?BSTaskletData_Process@f4m_141b6ca90@@YAXPEAVBSTaskletData@1@@Z": "?Process@BSTaskletData@@MEAAXXZ",

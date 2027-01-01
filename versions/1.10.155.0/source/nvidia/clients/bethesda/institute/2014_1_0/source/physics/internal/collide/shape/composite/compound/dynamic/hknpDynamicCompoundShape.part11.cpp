@@ -9088,84 +9088,6 @@ ElementArrayOwner_14153a9e0* ElementArrayOwner_14153a9e0::hkcdDynamicTree_Tree_c
 }
 }   // namespace f4m_14153a9e0
 
-// @f4 0x14153abd0
-// hkLocalArray<unsigned short>::hkLocalArray<unsigned short>   hklocalarray.h:35
-namespace f4m_14153abe0 {
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
-
-// Havok's per-thread last-in-first-out allocator for short-lived blocks.  src: modding community (Buffout 4 PDB)
-class hkLifoAllocator {
-public:
-    // hkLifoAllocator::slowBlockAlloc  // src: modding community (Buffout 4 PDB)
-    void* hkLifoAllocator_allocateFromNewSlab(int numBytes);
-
-    // Takes a block from the top of the current slab, or asks for a new slab.  src: reasoned
-    void* blockAlloc(int numBytes)
-    {
-        void* block = current;
-        char* end = static_cast<char*>(block) + numBytes;
-        if (numBytes <= slabSize && end <= slabEnd) {
-            current = end;
-            return block;
-        }
-        return hkLifoAllocator_allocateFromNewSlab(numBytes);
-    }
-
-    uint8_t pad00[0x10];
-    // Field names: src: reasoned
-    int slabSize;
-    void* current;
-    void* slabEnd;
-};
-
-// The thread-local slot of the thread's memory router (its stack allocator comes first).  src: reasoned
-extern unsigned long hkMemoryRouter_s_memoryRouter;
-
-// Takes numElements Ts from the thread's Havok stack allocator (blocks are 128-byte multiples).
-// src: modding community (Buffout 4 PDB)
-template <class T>
-inline T* hkAllocateStack(int numElements)
-{
-    hkLifoAllocator& allocator = *static_cast<hkLifoAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    int numBytes = (numElements * static_cast<int>(sizeof(T)) + 127) & ~127;
-    return static_cast<T*>(allocator.blockAlloc(numBytes));
-}
-
-
-// Havok's dynamic array.  src: modding community (Buffout 4 PDB)
-template <class T>
-class hkArray {
-public:
-    enum { DONT_DEALLOCATE_FLAG = 0x80000000 };
-
-    hkArray() : m_data(0), m_size(0), m_capacityAndFlags(DONT_DEALLOCATE_FLAG) {}
-
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-// An hkArray whose first block comes from the thread's stack allocator.  src: modding community (Buffout 4 PDB)
-template <class T>
-class hkLocalArray : public hkArray<T> {
-public:
-    hkLocalArray(int capacity);
-
-    T* m_localMemory;
-    int m_initialCapacity;
-};
-
-// Reserves room for capacity items on the thread's Havok stack.  src: modding community (Buffout 4 PDB)
-template <>
-hkLocalArray<uint16_t>::hkLocalArray(int capacity)
-{
-    m_initialCapacity = capacity;
-    m_data = capacity ? hkAllocateStack<uint16_t>(capacity) : 0;
-    m_localMemory = m_data;
-    m_capacityAndFlags = capacity | DONT_DEALLOCATE_FLAG;
-}
-}   // namespace f4m_14153abe0
-
 // @f4 0x14153ac70
 // hkcdDynamicTree::DefaultTree32Storage::DefaultTree32Storage   hkcddynamictree.h:530
 namespace f4m_14153ac80 {
@@ -13845,35 +13767,6 @@ void hkcdDynamicTree_Codec32_setParent(Packed_141541bb0* object, unsigned short 
     object->packed = value | 0x3f000000;
 }
 }   // namespace f4m_141541bb0
-
-// @f4 0x141541d50
-// hkArray<unsigned short,hkContainerHeapAllocator>::swap   hkarray.inl:590
-namespace f4m_141541d60 {
-struct Data
-{
-    uint64_t unknown000;
-    uint32_t unknown008;
-    uint32_t unknown00c;
-};
-
-void hkArray_swap_2(Data* firstObject, Data* secondObject)
-{
-    uint64_t savedQwordFromSecond = secondObject->unknown000;
-    uint64_t savedQwordFromFirst = firstObject->unknown000;
-    firstObject->unknown000 = savedQwordFromSecond;
-    secondObject->unknown000 = savedQwordFromFirst;
-
-    uint32_t savedDword8FromSecond = secondObject->unknown008;
-    uint32_t savedDword8FromFirst = firstObject->unknown008;
-    firstObject->unknown008 = savedDword8FromSecond;
-    secondObject->unknown008 = savedDword8FromFirst;
-
-    uint32_t savedDwordCFromSecond = secondObject->unknown00c;
-    uint32_t savedDwordCFromFirst = firstObject->unknown00c;
-    firstObject->unknown00c = savedDwordCFromSecond;
-    secondObject->unknown00c = savedDwordCFromFirst;
-}
-}   // namespace f4m_141541d60
 
 // @f4 0x141541d80
 // hkArray<hkcdDynamicTree::Codec32,hkContainerHeapAllocator>::swap   hkarray.inl:590

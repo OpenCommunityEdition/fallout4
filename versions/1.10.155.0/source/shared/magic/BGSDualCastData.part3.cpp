@@ -580,46 +580,6 @@ bool TESForm_InitItemTT(FormReference<BGSArtObject>& reference, uint32_t& id, TE
 #pragma pop_macro("F4_FORM_REFERENCE_BASE_DEFINED")
 #pragma pop_macro("F4_FORM_REFERENCE_BGSArtObject_DEFINED")
 
-// @f4 0x14006bd50
-// TESForm::InitItemTT<BGSExplosion,TESForm::DefaultFormIDResolver<BGSExplosion> >   tesform.h:1165
-#pragma push_macro("F4_FORM_REFERENCE_BASE_DEFINED")
-#pragma push_macro("F4_FORM_REFERENCE_BGSExplosion_DEFINED")
-namespace f4m_14006bd50 {
-class TESFile;
-#ifndef F4_FORM_REFERENCE_BASE_DEFINED
-#define F4_FORM_REFERENCE_BASE_DEFINED
-template <class T>
-union FormReference {
-    uint32_t id;
-    T* form;
-};
-#endif
-
-#ifndef F4_FORM_REFERENCE_BGSExplosion_DEFINED
-#define F4_FORM_REFERENCE_BGSExplosion_DEFINED
-class BGSExplosion : public TESForm {};
-#endif
-
-extern TESFile* TESForm_GetFile(TESForm* owner, int index);
-extern void TESForm_AddCompileIndex(uint32_t& id, TESFile* file);
-extern TESForm* TESForm_GetFormByNumericID(uint32_t id);
-
-bool TESForm_InitItemTT_2(FormReference<BGSExplosion>& reference, uint32_t& id, TESForm* owner)
-{
-    bool resolved = true;
-    id = reference.id;
-    if (id && owner) {
-        TESForm_AddCompileIndex(id, TESForm_GetFile(owner, -1));
-        TESForm* form = TESForm_GetFormByNumericID(id);
-        reference.form = dynamic_cast<BGSExplosion*>(form);
-        resolved = reference.form != 0;
-    }
-    return resolved;
-}
-}   // namespace f4m_14006bd50
-#pragma pop_macro("F4_FORM_REFERENCE_BASE_DEFINED")
-#pragma pop_macro("F4_FORM_REFERENCE_BGSExplosion_DEFINED")
-
 // @f4 0x14006c040
 // TESForm::DefaultFormIDResolver<BGSArtObject>::operator()   tesform.h:1147
 namespace f4m_14006c040 {
@@ -633,20 +593,6 @@ BGSArtObject* LookupArtObject(void* context, const uint32_t* formID)
     return dynamic_cast<BGSArtObject*>(TESForm_GetFormByNumericID(*formID));
 }
 }   // namespace f4m_14006c040
-
-// @f4 0x14006c070
-// TESForm::DefaultFormIDResolver<BGSExplosion>::operator()   tesform.h:1147
-namespace f4m_14006c070 {
-class BGSExplosion : public TESForm {};
-extern TESForm* TESForm_GetFormByNumericID(uint32_t formID);
-
-// src: RTTI for TESForm and BGSExplosion; looks up a form and checks the requested type.
-BGSExplosion* LookupExplosionForm(void* context, const uint32_t* formID)
-{
-    (void)context;
-    return dynamic_cast<BGSExplosion*>(TESForm_GetFormByNumericID(*formID));
-}
-}   // namespace f4m_14006c070
 
 // @f4 0x14006c210
 // BGSDualCastData::`scalar deleting destructor'

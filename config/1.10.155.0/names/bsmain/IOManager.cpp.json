@@ -224,7 +224,6 @@
 "?MemoryManager_UpdateInitState@f4m_141ca63a0@@YAXPEAXPEAI@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
 "?MemoryManager_UpdateInitState@f4m_141ca6410@@YAXPEAUMemoryManager@1@PEAH@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
 "?MemoryManager_UpdateInitState@f4m_141ca6460@@YAXPEAXPEAH@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
-"?NiPointer_op_assign@f4m_141ca6140@@YAPEAPEAURefCounted@1@PEAPEAU21@PEAU21@@Z": "??4?$NiPointer@VIOTask@@@@QEAAAEAV0@PEAVIOTask@@@Z",
 "?Notify@?$BSTEventSource@W4BSTaskManagerWaitAction@f4m_141ca3710@@@f4m_141ca3710@@QEAAXAEBW4BSTaskManagerWaitAction@2@@Z": "?Notify@?$BSTEventSource@W4BSTaskManagerWaitAction@@@@QEAAXAEBW4BSTaskManagerWaitAction@@@Z",
 "?OnProcessResources@IOManager@f4m_141ca4660@@AEAA_N_K@Z": "?OnProcessResources@IOManager@@AEAA_N_K@Z",
 "?Pause@BSTaskThread@f4m_141ca2280@@QEAA_NXZ": "?Pause@BSTaskThread@@QEAA_NXZ",

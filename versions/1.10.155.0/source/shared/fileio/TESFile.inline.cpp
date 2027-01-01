@@ -6,6 +6,8 @@ class __declspec(dllexport) TESForm;
 class __declspec(dllexport) NiBinaryStream;
 class __declspec(dllexport) MemoryManager;
 
+#include <windows.h>
+#include "bscore/bssimplelist.h"
 #include "bscore/bstarray.h"
 #include "bscore/bsthashmap.h"
 #include "bscore/bstscattertable.h"
@@ -23,11 +25,18 @@ class __declspec(dllexport) MemoryManager;
 #include "shared/formcomponents/tesform.h"
 #include "shared/formcomponents/tesformdef.h"
 
+template bool BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, ENUM_FORM_ID, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, ENUM_FORM_ID, BSTScatterTableDefaultKVStorage>>, 8>>::ConditionalRemoveAt<BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, ENUM_FORM_ID, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, ENUM_FORM_ID, BSTScatterTableDefaultKVStorage>>, 8>>::AlwaysMatchFunctor>(BSTScatterTableEntry<unsigned int, ENUM_FORM_ID, BSTScatterTableDefaultKVStorage> *, unsigned int, unsigned int const &, BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, ENUM_FORM_ID, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, ENUM_FORM_ID, BSTScatterTableDefaultKVStorage>>, 8>>::AlwaysMatchFunctor &);
 template void BSTArray<TESFile::InteriorCellOffsetDataStruct, BSTArrayHeapAllocator>::ConstructItems<TESFile::InteriorCellOffsetDataStruct const &>(unsigned int, unsigned int, TESFile::InteriorCellOffsetDataStruct const &);
 template bool BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, TESFile *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, TESFile *, BSTScatterTableDefaultKVStorage>>, 8>>::GetAt<TESFile *>(BSTScatterTableEntry<unsigned int, TESFile *, BSTScatterTableDefaultKVStorage> const *, unsigned int, unsigned int const &, TESFile *&) const;
 template bool BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, ENUM_FORM_ID, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, ENUM_FORM_ID, BSTScatterTableDefaultKVStorage>>, 8>>::GetAt<ENUM_FORM_ID>(BSTScatterTableEntry<unsigned int, ENUM_FORM_ID, BSTScatterTableDefaultKVStorage> const *, unsigned int, unsigned int const &, ENUM_FORM_ID &) const;
 template void BSTScatterTableBase<BSTScatterTableTraits<unsigned int, TESFile *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, TESFile *, BSTScatterTableDefaultKVStorage>>, 8>>::KillTable<void (unsigned int const &, TESFile *const &)>(void (&)(unsigned int const &, TESFile *const &), bool);
 template void BSTScatterTableBase<BSTScatterTableTraits<unsigned int, ENUM_FORM_ID, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, ENUM_FORM_ID, BSTScatterTableDefaultKVStorage>>, 8>>::KillTable<void (unsigned int const &, ENUM_FORM_ID const &)>(void (&)(unsigned int const &, ENUM_FORM_ID const &), bool);
+template BSSimpleList<char *>::BSSimpleList(char *const &);
+template BSSimpleList<char *>::BSSimpleList<char *>();
+template BSSimpleList<_ULARGE_INTEGER *>::BSSimpleList(_ULARGE_INTEGER *const &);
+template BSSimpleList<_ULARGE_INTEGER *>::BSSimpleList<_ULARGE_INTEGER *>();
+template BSSimpleList<FORM_GROUP *>::BSSimpleList(FORM_GROUP *const &);
+template BSSimpleList<FORM_GROUP *>::BSSimpleList<FORM_GROUP *>();
 template BSTArray<TESFile::InteriorCellOffsetDataStruct, BSTArrayHeapAllocator>::BSTArray<TESFile::InteriorCellOffsetDataStruct, BSTArrayHeapAllocator>();
 template BSTDefaultScatterTable<unsigned int, TESFile *>::BSTDefaultScatterTable<unsigned int, TESFile *>();
 template BSTDefaultScatterTable<unsigned int, ENUM_FORM_ID>::BSTDefaultScatterTable<unsigned int, ENUM_FORM_ID>();
@@ -52,6 +61,9 @@ template NiTArray<unsigned int, NiTMallocInterface<unsigned int>>::NiTArray(unsi
 template NiTMap<unsigned int, TESFile *>::NiTMap(unsigned int);
 template NiTMapBase<DFALL<NiTMapItem<unsigned int, TESFile *>>, unsigned int, TESFile *>::NiTMapBase(unsigned int);
 template NiTPrimitiveArray<unsigned int>::NiTPrimitiveArray(unsigned int, unsigned int);
+template BSSimpleList<char *>::~BSSimpleList<char *>();
+template BSSimpleList<_ULARGE_INTEGER *>::~BSSimpleList<_ULARGE_INTEGER *>();
+template BSSimpleList<FORM_GROUP *>::~BSSimpleList<FORM_GROUP *>();
 template BSTArray<TESFile::InteriorCellOffsetDataStruct, BSTArrayHeapAllocator>::~BSTArray<TESFile::InteriorCellOffsetDataStruct, BSTArrayHeapAllocator>();
 template BSTDefaultScatterTable<unsigned int, TESFile *>::~BSTDefaultScatterTable<unsigned int, TESFile *>();
 template BSTDefaultScatterTable<unsigned int, ENUM_FORM_ID>::~BSTDefaultScatterTable<unsigned int, ENUM_FORM_ID>();
@@ -79,6 +91,9 @@ template TESFile::InteriorCellOffsetDataStruct & BSTArray<TESFile::InteriorCellO
 template bool BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, ENUM_FORM_ID, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, ENUM_FORM_ID, BSTScatterTableDefaultKVStorage>>, 8>>::AlwaysMatchFunctor::operator()(unsigned int const &, ENUM_FORM_ID const &) const;
 template BSFile::PageCache * BSTSmartPointerIntrusiveRefCount<BSFile::PageCache>::Acquire(BSFile::PageCache *);
 template unsigned int BSTArray<TESFile::InteriorCellOffsetDataStruct, BSTArrayHeapAllocator>::Add(TESFile::InteriorCellOffsetDataStruct const &);
+template void BSSimpleList<FORM_GROUP *>::AddHead(FORM_GROUP *const &, BSSimpleList<FORM_GROUP *> * (*)(FORM_GROUP *, void *), void *);
+template void BSSimpleList<char *>::AddTail(char *const &, BSSimpleList<char *> * (*)(char *, void *), void *);
+template void BSSimpleList<_ULARGE_INTEGER *>::AddTail(_ULARGE_INTEGER *const &, BSSimpleList<_ULARGE_INTEGER *> * (*)(_ULARGE_INTEGER *, void *), void *);
 template unsigned int BSTArray<TESFile::InteriorCellOffsetDataStruct, BSTArrayHeapAllocator>::AddUninitialized();
 template BSTScatterTableEntry<unsigned int, TESFile *, BSTScatterTableDefaultKVStorage> * BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, TESFile *, BSTScatterTableDefaultKVStorage>>::Allocate(unsigned int) const;
 template BSTScatterTableEntry<unsigned int, ENUM_FORM_ID, BSTScatterTableDefaultKVStorage> * BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, ENUM_FORM_ID, BSTScatterTableDefaultKVStorage>>::Allocate(unsigned int) const;
@@ -108,8 +123,12 @@ template bool NiTMapBase<DFALL<NiTMapItem<unsigned int, TESFile *>>, unsigned in
 template bool BSTScatterTableBase<BSTScatterTableTraits<unsigned int, TESFile *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, TESFile *, BSTScatterTableDefaultKVStorage>>, 8>>::GetAtImpl(unsigned int const &, TESFile *&) const;
 template bool BSTScatterTableBase<BSTScatterTableTraits<unsigned int, ENUM_FORM_ID, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, ENUM_FORM_ID, BSTScatterTableDefaultKVStorage>>, 8>>::GetAtImpl(unsigned int const &, ENUM_FORM_ID &) const;
 template void * NiTMapBase<DFALL<NiTMapItem<unsigned int, TESFile *>>, unsigned int, TESFile *>::GetFirstPos() const;
+template _ULARGE_INTEGER *const & BSSimpleList<_ULARGE_INTEGER *>::GetItem() const;
+template FORM_GROUP *const & BSSimpleList<FORM_GROUP *>::GetItem() const;
 template BSTScatterTableEntry<unsigned int, TESFile *, BSTScatterTableDefaultKVStorage> * BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, TESFile *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, TESFile *, BSTScatterTableDefaultKVStorage>>, 8>>::GetNewEntry(BSTScatterTableEntry<unsigned int, TESFile *, BSTScatterTableDefaultKVStorage> *);
 template BSTScatterTableEntry<unsigned int, ENUM_FORM_ID, BSTScatterTableDefaultKVStorage> * BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, ENUM_FORM_ID, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, ENUM_FORM_ID, BSTScatterTableDefaultKVStorage>>, 8>>::GetNewEntry(BSTScatterTableEntry<unsigned int, ENUM_FORM_ID, BSTScatterTableDefaultKVStorage> *);
+template BSSimpleList<_ULARGE_INTEGER *> * BSSimpleList<_ULARGE_INTEGER *>::GetNext() const;
+template BSSimpleList<FORM_GROUP *> * BSSimpleList<FORM_GROUP *>::GetNext() const;
 template void NiTMapBase<DFALL<NiTMapItem<unsigned int, TESFile *>>, unsigned int, TESFile *>::GetNext(void *&, unsigned int &, TESFile *&) const;
 template BSTScatterTableEntry<unsigned int, TESFile *, BSTScatterTableDefaultKVStorage> * BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, TESFile *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, TESFile *, BSTScatterTableDefaultKVStorage>>, 8>>::HashToEntry(BSTScatterTableEntry<unsigned int, TESFile *, BSTScatterTableDefaultKVStorage> *, unsigned int);
 template BSTScatterTableEntry<unsigned int, TESFile *, BSTScatterTableDefaultKVStorage> const * BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, TESFile *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, TESFile *, BSTScatterTableDefaultKVStorage>>, 8>>::HashToEntry(BSTScatterTableEntry<unsigned int, TESFile *, BSTScatterTableDefaultKVStorage> const *, unsigned int) const;
@@ -119,6 +138,7 @@ template unsigned int BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, 
 template unsigned int BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, ENUM_FORM_ID, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, ENUM_FORM_ID, BSTScatterTableDefaultKVStorage>>, 8>>::HashToIndex(unsigned int) const;
 template void BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, TESFile *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, TESFile *, BSTScatterTableDefaultKVStorage>>, 8>>::InitializeTable(BSTScatterTableEntry<unsigned int, TESFile *, BSTScatterTableDefaultKVStorage> *);
 template void BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, ENUM_FORM_ID, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, ENUM_FORM_ID, BSTScatterTableDefaultKVStorage>>, 8>>::InitializeTable(BSTScatterTableEntry<unsigned int, ENUM_FORM_ID, BSTScatterTableDefaultKVStorage> *);
+template bool BSSimpleList<_ULARGE_INTEGER *>::IsEmpty() const;
 template bool NiTMapBase<DFALL<NiTMapItem<unsigned int, TESFile *>>, unsigned int, TESFile *>::IsKeysEqual(unsigned int, unsigned int) const;
 template unsigned int NiTMapBase<DFALL<NiTMapItem<unsigned int, TESFile *>>, unsigned int, TESFile *>::KeyToHashIndex(unsigned int) const;
 template NiTMapItem<unsigned int, TESFile *> * NiTMap<unsigned int, TESFile *>::NewItem();
@@ -142,8 +162,11 @@ template TESPageCache *& BSTSingletonExplicit<TESPageCache>::QinstancePtr();
 template void BSTScatterTableBase<BSTScatterTableTraits<unsigned int, TESFile *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, TESFile *, BSTScatterTableDefaultKVStorage>>, 8>>::Rehash();
 template void BSTScatterTableBase<BSTScatterTableTraits<unsigned int, ENUM_FORM_ID, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, ENUM_FORM_ID, BSTScatterTableDefaultKVStorage>>, 8>>::Rehash();
 template void BSTSmartPointerIntrusiveRefCount<BSFile::PageCache>::Release(BSFile::PageCache *);
+template bool BSTHashMapBase<BSTHashMapTraits<unsigned int, ENUM_FORM_ID, BSTDefaultScatterTable<unsigned int, ENUM_FORM_ID>>>::Remove(unsigned int const &);
+template bool BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, ENUM_FORM_ID, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, ENUM_FORM_ID, BSTScatterTableDefaultKVStorage>>, 8>>::Remove(BSTScatterTableEntry<unsigned int, ENUM_FORM_ID, BSTScatterTableDefaultKVStorage> *, unsigned int, unsigned int const &);
 template void NiTMapBase<DFALL<NiTMapItem<unsigned int, TESFile *>>, unsigned int, TESFile *>::RemoveAll();
 template bool NiTMapBase<DFALL<NiTMapItem<unsigned int, TESFile *>>, unsigned int, TESFile *>::RemoveAt(unsigned int);
+template bool BSTScatterTableBase<BSTScatterTableTraits<unsigned int, ENUM_FORM_ID, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, ENUM_FORM_ID, BSTScatterTableDefaultKVStorage>>, 8>>::RemoveImpl(unsigned int const &);
 template bool BSTArray<TESFile::InteriorCellOffsetDataStruct, BSTArrayHeapAllocator>::SetAllocSize(unsigned int);
 template bool BSTHashMapBase<BSTHashMapTraits<unsigned int, TESFile *, BSTDefaultScatterTable<unsigned int, TESFile *>>>::SetAt(unsigned int const &, TESFile *const &);
 template bool BSTHashMapBase<BSTHashMapTraits<unsigned int, ENUM_FORM_ID, BSTDefaultScatterTable<unsigned int, ENUM_FORM_ID>>>::SetAt(unsigned int const &, ENUM_FORM_ID const &);

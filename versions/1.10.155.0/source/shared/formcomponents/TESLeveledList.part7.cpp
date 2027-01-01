@@ -57,63 +57,6 @@ bool lambda_4b841932_op_call(void* context, ManagedObject* const& object)
 }
 }   // namespace f4m_14015b1c0
 
-// @f4 0x14015b220
-// <lambda_b4f61d57904c0ffecd01dc78c216c0cd>::operator()   setting.h:704
-namespace f4m_14015b230 {
-struct MaskResponder14b5 {
-    virtual void open();
-    virtual void close();
-    virtual void sync();
-    virtual unsigned char consult(void* arg);   // 0x18
-};
-
-struct FlagHolder14b5 {
-    unsigned char* flags;            // 0x00
-    MaskResponder14b5* consulted;    // 0x08
-};
-
-int lambda_b4f61d57_op_call(FlagHolder14b5* self, void* unused, void* arg)
-{
-    if (arg != NULL) {
-        void* a = arg;
-        MaskResponder14b5* responder = self->consulted;
-        unsigned char* flags = self->flags;
-        unsigned char answer = responder->consult(a);
-        *flags &= answer;
-    }
-    return true;
-}
-}   // namespace f4m_14015b230
-
-// @f4 0x14015b280
-// <lambda_8070c6ed09f52be4e953113e631d0082>::operator()   setting.h:728
-namespace f4m_14015b290 {
-struct Item;
-struct Unused;
-// Tests items.  src: reasoned name
-struct Checker {
-    virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Unknown02();
-    virtual void Unknown03();
-    virtual bool Check(Item* item) = 0;  // vtable +0x20
-};
-
-// A callback's captured state: where the combined answer goes, and the checker.  src: reasoned name
-struct CheckAll {
-    bool* result;
-    Checker* checker;
-};
-
-// Folds the checker's answer for the item into the result; always continues.
-int lambda_8070c6ed_op_call(CheckAll* state, Unused* unused, Item* item)
-{
-    if (item)
-        *state->result &= state->checker->Check(item);
-    return 1;
-}
-}   // namespace f4m_14015b290
-
 // @f4 0x14015b2c0
 // INSTANCE_FILTER::operator=   tesleveledlist.cpp:1389
 namespace f4m_14015b2d0 {
@@ -1702,59 +1645,6 @@ bool Array_14015dfe0::CompareArrays_f(const Array_14015dfe0* other) const
 }
 }   // namespace f4m_14015dfe0
 
-// @f4 0x14015e040
-// BSTScatterTableKernel<BSTScatterTableTraits<TESLeveledList const *,TESGlobal *,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<TESLeveledList const *>,BSTScatterTableHeapAllocator<BST   bstscattertable.h:606
-namespace f4m_14015e050 {
-// Bucket of a scatter table keyed by an 8-byte value.
-struct ScatterTableEntry64 {
-    uint64_t key;
-    uint64_t value;
-    ScatterTableEntry64* next;
-};
-
-// Scatter table header; the entry storage is passed separately.
-struct ScatterTable64 {
-    uint32_t pad00;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t pad0C;
-    ScatterTableEntry64* sentinel;
-};
-
-// src: reasoned name; BSTScatterTable-style remove: unlinks the entry with the key from its chain.
-bool ScatterTable64_Remove_14015e050(ScatterTable64* table, ScatterTableEntry64* entries, uint32_t hash, const uint64_t* key)
-{
-    bool removed = false;
-    if (entries) {
-        ScatterTableEntry64* entry = &entries[hash & (table->capacity - 1)];
-        if (entry->next) {
-            ScatterTableEntry64* prev = 0;
-            do {
-                if (entry->key == *key) {
-                    ScatterTableEntry64* next = entry->next;
-                    removed = true;
-                    if (next == table->sentinel) {
-                        if (prev) {
-                            prev->next = table->sentinel;
-                        }
-                        entry->next = 0;
-                    } else {
-                        entry->next = 0;
-                        memcpy_s(entry, sizeof(ScatterTableEntry64), next, sizeof(ScatterTableEntry64));
-                        next->next = 0;
-                    }
-                    ++table->freeCount;
-                } else {
-                    prev = entry;
-                    entry = entry->next;
-                }
-            } while (!removed && entry != table->sentinel);
-        }
-    }
-    return removed;
-}
-}   // namespace f4m_14015e050
-
 // @f4 0x14015e4c0
 // BGSTypedFormValuePair::ForEachPair<<lambda_41c785e89b0c22645a817f859c160f73> >   tesform.h:1571
 namespace f4m_14015e4d0 {
@@ -2238,82 +2128,6 @@ void* FUN_14015f650_Owner::TESObjectWEAP_QAddAmmoList(const FUN_14015f650_Item* 
     return defaultValue;
 }
 }   // namespace f4m_14015f650
-
-// @f4 0x14015f810
-// BSTHashMapBase<BSTHashMapTraits<TESLeveledList const *,TESGlobal *,BSTDefaultScatterTable<TESLeveledList const *,TESGlobal *> > >::Remove   bsthashmap.h:238
-namespace f4m_14015f820 {
-struct UnkTable_14015f820
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* unk20;
-};
-
-struct UnkOwner_14015f820
-{
-    uint64_t unk00;
-    UnkTable_14015f820 table;
-};
-
-void BSCRC32_GenerateCRC(uint32_t* hash, uint64_t key, uint32_t seed);
-void BSTScatterTableKernel_ConditionalRemoveAt(UnkTable_14015f820* table, void* entries, uint32_t hash, uint64_t* key, bool* result);
-
-void BSTHashMapBase_Remove(UnkOwner_14015f820* owner, uint64_t* key)
-{
-    UnkTable_14015f820* table = &owner->table;
-    uint32_t hash;
-    bool result;
-    BSCRC32_GenerateCRC(&hash, *key, 0);
-    BSTScatterTableKernel_ConditionalRemoveAt(table, table->unk20, hash, key, &result);
-}
-}   // namespace f4m_14015f820
-
-// @f4 0x14015f860
-// BSTScatterTableKernel<BSTScatterTableTraits<TESLeveledList const *,TESGlobal *,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<TESLeveledList const *>,BSTScatterTableHeapAllocator<BST   bstscattertable.h:691
-namespace f4m_14015f870 {
-uintptr_t BSTScatterTableKernel_ConditionalRemoveAt(void* self, void* a, void* b, void* c, void* scratch);
-
-uintptr_t BSTScatterTableKernel_Remove(void* self, void* a, void* b, void* c)
-{
-    uintptr_t scratch[1];
-    return BSTScatterTableKernel_ConditionalRemoveAt(self, a, b, c, scratch);
-}
-}   // namespace f4m_14015f870
-
-// @f4 0x14015f880
-// BSTScatterTableBase<BSTScatterTableTraits<TESLeveledList const *,TESGlobal *,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<TESLeveledList const *>,BSTScatterTableHeapAllocator<BSTSc   bstscattertable.h:1159
-namespace f4m_14015f890 {
-struct HashEntry
-{
-    uint64_t key;
-    void* value;
-    HashEntry* next;
-};
-
-struct HashTable
-{
-    uint32_t minimumCapacity;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t nextFreeIndex;
-    HashEntry* endOfChain;
-    void* allocator;
-    HashEntry* entries;
-};
-
-void BSCRC32_GenerateCRC(uint32_t* hash, uint64_t key, uint32_t seed);
-bool BSTScatterTableKernel_ConditionalRemoveAt(HashTable* table, HashEntry* entries, uint32_t hash, const uint64_t* key, bool* removed);
-
-bool BSTScatterTableBase_RemoveImpl(HashTable* table, const uint64_t* key)
-{
-    uint32_t hash;
-    BSCRC32_GenerateCRC(&hash, *key, 0);
-    bool removed;
-    return BSTScatterTableKernel_ConditionalRemoveAt(table, table->entries, hash, key, &removed);
-}
-}   // namespace f4m_14015f890
 
 // @f4 0x1429ac160
 // `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''   bspointerhandlemanager.h:615

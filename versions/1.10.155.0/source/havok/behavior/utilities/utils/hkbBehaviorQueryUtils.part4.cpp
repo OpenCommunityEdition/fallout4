@@ -7,20 +7,6 @@
 #include <stdint.h>
 #include <cstdint>
 
-// @f4 0x141a81590
-// hkPointerMap<hkbNode *,bool,hkContainerHeapAllocator>::~hkPointerMap<hkbNode *,bool,hkContainerHeapAllocator>   hkpointermap.h:123
-namespace f4m_141a815a0 {
-extern unsigned char hkContainerHeapAllocator_s_alloc[];
-void hkMapBase_dtor(void*);
-void hkMapBase_clearAndDeallocate(void*, void*);
-
-void hkPointerMap_dtor_2(void* apArg1)
-{
-    hkMapBase_clearAndDeallocate(apArg1, hkContainerHeapAllocator_s_alloc);
-    hkMapBase_dtor(apArg1);
-}
-}   // namespace f4m_141a815a0
-
 // @f4 0x141a816c0
 // hkArrayBase<hkbFootIkTransforms>::_expandOne   hkarray.inl:361
 namespace f4m_141a816d0 {
@@ -111,95 +97,6 @@ Element_141a81720* hkArrayBase_expandOne_2(Object_141a81720* array, void* lock)
 }
 }   // namespace f4m_141a81720
 
-// @f4 0x141a817b0
-// hkArrayBase<hkbAssetBundle const *>::_pushBack   hkarray.inl:274
-namespace f4m_141a817c0 {
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-};
-
-class hkArrayUtil
-{
-public:
-    static void _reserveMore(hkMemoryAllocator& alloc, void* array, int sizeElem);
-
-    template<typename T>
-    static void constructWithCopy(T* t, int n, const T& tcopy)
-    {
-        for (int i = 0; i < n; ++i)
-        {
-            t[i] = tcopy;
-        }
-    }
-};
-
-class hkbAssetBundle;
-
-template<typename T>
-class hkArrayBase
-{
-public:
-    enum { CAPACITY_MASK = 0x3FFFFFFF };
-
-    int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
-
-    // src: PC_PDB_2019 0x141a817c0
-    void _pushBack(hkMemoryAllocator& alloc, const T& t)
-    {
-        if (m_size == getCapacity())
-        {
-            hkArrayUtil::_reserveMore(alloc, this, sizeof(T));
-        }
-        hkArrayUtil::constructWithCopy<T>(m_data + m_size, 1, t);
-        m_size++;
-    }
-
-    T*  m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-template void hkArrayBase<const hkbAssetBundle*>::_pushBack(hkMemoryAllocator& alloc, const hkbAssetBundle* const& t);
-}   // namespace f4m_141a817c0
-
-// @f4 0x141a81800
-// hkArrayBase<hkbAssetBundleStringData>::_reserve   hkarray.inl:76
-namespace f4m_141a81810 {
-struct HashSlot
-{
-    uint32_t value;
-};
-
-struct HashTable
-{
-    int unk00;
-    int unk04;
-    int unk08;
-    uint32_t count;
-};
-
-void hkArrayUtil_reserve(HashSlot* slot, void* key, HashTable* table, int capacity, int mode);
-
-HashSlot* hkArrayBase_reserve(HashTable* table, HashSlot* slot, void* key, int capacity)
-{
-    const int count = table->count & 0x3FFFFFFF;
-    if (count < capacity)
-    {
-        const int doubled = count * 2;
-        if (capacity < doubled)
-            capacity = doubled;
-        hkArrayUtil_reserve(slot, key, table, capacity, 0x18);
-    }
-    else
-    {
-        slot->value = 0;
-    }
-    return slot;
-}
-}   // namespace f4m_141a81810
-
 // @f4 0x141a81850
 // hkArrayBase<hkbFootIkTransforms>::_reserve   hkarray.inl:76
 namespace f4m_141a81860 {
@@ -273,25 +170,6 @@ HashSlot_141a818b0* hkArrayBase_reserve_2(HashTable_141a818b0* table, HashSlot_1
     return slot;
 }
 }   // namespace f4m_141a818b0
-
-// @f4 0x141a81940
-// hkArrayBase<hkbAssetBundle const *>::_reserveExactly   hkarray.inl:65
-namespace f4m_141a81950 {
-// src: placeholder name hkArrayBase_reserveExactly (the real member is an hkArray method; shape and callee from local disassembly)
-class hkMemoryAllocator;
-struct hkResult { int res; hkResult(int r) : res(r) {} };
-struct hkArrayUtil { static hkResult _reserve(hkMemoryAllocator &allocator, void *array, int numElem, int sizeElem); };
-struct hkArrayStub_141a81950 {
-    void *data; int size; int capacityAndFlags;
-    hkResult hkArrayBase_reserveExactly(hkMemoryAllocator &allocator, int numElem);
-};
-hkResult hkArrayStub_141a81950::hkArrayBase_reserveExactly(hkMemoryAllocator &allocator, int numElem)
-{
-    if ((capacityAndFlags & 0x3fffffff) < numElem)
-        return hkArrayUtil::_reserve(allocator, this, numElem, 8);
-    return hkResult(0);
-}
-}   // namespace f4m_141a81950
 
 // @f4 0x141a81c00
 // hkArray<hkbFootIkTransforms,hkContainerHeapAllocator>::expandOne   hkarray.h:351
@@ -375,71 +253,6 @@ Element_141a81c60* hkArray_expandOne(Object_141a81c60* array)
     return array->data + array->size++;
 }
 }   // namespace f4m_141a81c60
-
-// @f4 0x141a81dd0
-// hkArray<hkbAssetBundle const *,hkContainerHeapAllocator>::pushBack   hkarray.h:345
-namespace f4m_141a81de0 {
-// hkArray_pushBack_2: appends an 8-byte element to an array, growing the buffer through the container allocator first
-// when it is full. Written after the Havok 2014.1.0 SDK headers (hkArray, hkArrayUtil, hkMemoryAllocator); private
-// stand-ins until include/ has them.
-
-// src: Havok 2014.1.0 SDK, Common/Base/Memory/Allocator/hkMemoryAllocator.h
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-};
-
-extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;   // the allocator of container buffers
-
-inline hkMemoryAllocator& ContainerAllocator()
-{
-    return hkContainerHeapAllocator_s_alloc;
-}
-
-// src: Havok 2014.1.0 SDK, Common/Base/Container/Array/hkArrayUtil.h and .inl (the plain-data overload)
-struct hkArrayUtil
-{
-    template <class T>
-    static void constructWithCopy(T* t, int n, const T& tcopy)
-    {
-        for (int i = 0; i < n; ++i)
-            t[i] = tcopy;
-    }
-};
-
-// src: Havok 2014.1.0 SDK, Common/Base/Container/Array/hkArray.h and .inl
-template <class T>
-class hkArray
-{
-public:
-    enum
-    {
-        CAPACITY_MASK = 0x3FFFFFFF
-    };
-
-    int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
-
-    void hkArray_pushBack_2(const T& t);
-
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-void hkArrayUtil_reserveMore(hkMemoryAllocator& a, void* array, int sizeElem);   // hkArrayUtil::_reserveMore
-
-template <class T>
-void hkArray<T>::hkArray_pushBack_2(const T& t)
-{
-    if (m_size == getCapacity())
-        hkArrayUtil_reserveMore(ContainerAllocator(), this, sizeof(T));
-    hkArrayUtil::constructWithCopy<T>(m_data + m_size, 1, t);
-    m_size++;
-}
-
-template void hkArray<uint64_t>::hkArray_pushBack_2(const uint64_t& t);
-}   // namespace f4m_141a81de0
 
 // @f4 0x141a81f90
 // hkArray<hkbFootIkTransforms,hkContainerHeapAllocator>::reserve   hkarray.h:346
@@ -528,57 +341,3 @@ hkResult hkArray<Elem_141a82000, Alloc_141a82000>::reserve(int n) {
     return hkResult(0);
 }
 }   // namespace f4m_141a82000
-
-// @f4 0x141a820b0
-// hkArray<hkbAssetBundle const *,hkContainerHeapAllocator>::reserveExactly   hkarray.h:347
-namespace f4m_141a820c0 {
-class hkMemoryAllocator;
-extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
-
-class hkContainerHeapAllocator;
-
-enum hkResultEnum
-{
-    HK_SUCCESS
-};
-
-struct hkResult
-{
-    hkResult(hkResultEnum result) : m_enum(result) {}
-    hkResultEnum m_enum;
-};
-
-class hkArrayUtil
-{
-public:
-    static hkResult _reserve(hkMemoryAllocator& allocator, void* array, int capacity, int elementSize);
-};
-
-template <class Element>
-class hkArrayBase
-{
-protected:
-    Element* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-template <class Element, class Allocator>
-class hkArray : public hkArrayBase<Element>
-{
-public:
-    hkResult reserveExactly(int size);
-};
-
-class hkbAssetBundle;
-
-// src: PC_PDB_2019 0x141a820c0
-template <>
-hkResult hkArray<const hkbAssetBundle*, hkContainerHeapAllocator>::reserveExactly(int size)
-{
-    const int capacityMask = 0x3fffffff;
-    if ((m_capacityAndFlags & capacityMask) < size)
-        return hkArrayUtil::_reserve(hkContainerHeapAllocator_s_alloc, this, size, sizeof(const hkbAssetBundle*));
-    return HK_SUCCESS;
-}
-}   // namespace f4m_141a820c0

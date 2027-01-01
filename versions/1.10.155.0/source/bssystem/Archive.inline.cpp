@@ -8,6 +8,7 @@ class __declspec(dllexport) NiFile;
 class __declspec(dllexport) BSDirectoryEntry;
 class __declspec(dllexport) BSFileEntry;
 
+#include "bscore/bssimplelist.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
 #include "bssystem/archive.h"
@@ -59,6 +60,7 @@ template void BSTArray<NiPointer<Archive>, BSTArrayHeapAllocator>::DestructItems
 template BSHash *const & BSTArray<BSHash *, BSTArrayHeapAllocator>::GetAt(unsigned int) const;
 template unsigned int BSTArray<NiPointer<Archive>, BSTArrayHeapAllocator>::GetIndex(BSTArrayIterator<NiPointer<Archive>>);
 template bool BSTArray<NiPointer<Archive>, BSTArrayHeapAllocator>::InsertUninitialized(unsigned int);
+template unsigned int BSSimpleList<char const *>::ItemsInList() const;
 template void BSTArray<NiPointer<Archive>, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 template void NiPointer<Archive>::Release(Archive *);
 template void BSTArray<NiPointer<Archive>, BSTArrayHeapAllocator>::Remove(unsigned int, unsigned int);

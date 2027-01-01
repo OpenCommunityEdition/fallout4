@@ -94,12 +94,5 @@
 "DAT_142e14800": "??_7?$NiTObjectArray@V?$NiPointer@VNiAVObject@@@@@@6B@",
 "DAT_142e27ab8": "??_7NiPSysMeshUpdateModifier@@6B@",
 "NiPSysModifier_ctor": "??0NiPSysModifier@@IEAA@XZ"
-},
-"5": {
-"?GetRTTI@NiPSysMeshUpdateModifier@f4m_141c65f80@@UEBAPEBUNiRTTI@2@XZ": "?GetRTTI@NiPSysMeshUpdateModifier@@UEBAPEBVNiRTTI@@XZ",
-"?NiPSysMeshUpdateModifier_ms_RTTI@f4m_141c65f80@@3UNiRTTI@1@B": "?ms_RTTI@NiPSysMeshUpdateModifier@@2VNiRTTI@@B",
-"DAT_142e14800": "??_7?$NiTObjectArray@V?$NiPointer@VNiAVObject@@@@@@6B@",
-"DAT_142e27ab8": "??_7NiPSysMeshUpdateModifier@@6B@",
-"NiPSysModifier_ctor": "??0NiPSysModifier@@IEAA@XZ"
 }
 }

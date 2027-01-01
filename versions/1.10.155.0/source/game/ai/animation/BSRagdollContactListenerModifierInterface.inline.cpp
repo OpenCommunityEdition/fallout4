@@ -23,8 +23,11 @@ class __declspec(dllexport) hkSimdFloat32;
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/common/base/types/hktrait.h"
 #include "havok/source/animation/animation/rig/hkabone.h"
+#include "havok/source/behavior/behavior/character/hkbboneindexarray.h"
+#include "havok/source/behavior/custom/modifier/bsragdollcontactlistener/bsragdollcontactlistenermodifier.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
+#include "havok/source/common/base/types/hkrefptr.h"
 #include "havok/source/physics/physics/dynamics/body/hknpbodyid.h"
 
 template unsigned int BSCRC32::CRC<NiPointer<bhkPhysicsSystem>>(NiPointer<bhkPhysicsSystem> const &, unsigned int);
@@ -59,6 +62,7 @@ template NiPointer<bhkPhysicsSystem>::NiPointer(bhkPhysicsSystem *);
 template NiPointer<bhkPhysicsSystem>::NiPointer<bhkPhysicsSystem>();
 template BSTBTreePolicy<bhkPhysicsSystem *, bhkPhysicsSystem *, BSTScrapSet<bhkPhysicsSystem *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::PreviousValueInvokedDetect<BSTBTreePolicy<bhkPhysicsSystem *, bhkPhysicsSystem *, BSTScrapSet<bhkPhysicsSystem *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::NoOpFunctor>::PreviousValueInvokedDetect(BSTBTreePolicy<bhkPhysicsSystem *, bhkPhysicsSystem *, BSTScrapSet<bhkPhysicsSystem *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::NoOpFunctor &);
 template hkArrayBase<unsigned int>::hkArrayBase<unsigned int>();
+template hkRefPtr<BSRagdollContactListenerModifier>::hkRefPtr<BSRagdollContactListenerModifier>();
 template BSTScatterTableBase<BSTScatterTableTraits<NiPointer<bhkPhysicsSystem>, NiPointer<bhkPhysicsSystem>, BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<NiPointer<bhkPhysicsSystem>>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiPointer<bhkPhysicsSystem>, NiPointer<bhkPhysicsSystem>, BSTSetKeyValuePolicy>>, 8>>::ConstIterator::ConstIterator(BSTScatterTableEntry<NiPointer<bhkPhysicsSystem>, NiPointer<bhkPhysicsSystem>, BSTSetKeyValuePolicy> *, BSTScatterTableEntry<NiPointer<bhkPhysicsSystem>, NiPointer<bhkPhysicsSystem>, BSTSetKeyValuePolicy> const *);
 template BSTScrapSet<bhkPhysicsSystem *>::Entry::Entry(BSTScrapSet<bhkPhysicsSystem *>::Entry const &);
 template BSTScrapSet<bhkPhysicsSystem *>::Entry::Entry();
@@ -80,11 +84,13 @@ template BSTSingletonSDM<BSRagdollContactListenerModifierInterface, BSTSingleton
 template BSTSingletonSDMBase<BSTSDMTraits<BSRagdollContactListenerModifierInterface, BSTSingletonSDMOpStaticBuffer<BSRagdollContactListenerModifierInterface>>>::~BSTSingletonSDMBase<BSTSDMTraits<BSRagdollContactListenerModifierInterface, BSTSingletonSDMOpStaticBuffer<BSRagdollContactListenerModifierInterface>>>();
 template BSTSingletonSDMOpStaticBuffer<BSRagdollContactListenerModifierInterface>::~BSTSingletonSDMOpStaticBuffer<BSRagdollContactListenerModifierInterface>();
 template NiPointer<bhkPhysicsSystem>::~NiPointer<bhkPhysicsSystem>();
+template hkRefPtr<BSRagdollContactListenerModifier>::~hkRefPtr<BSRagdollContactListenerModifier>();
 template BSTScatterTableBase<BSTScatterTableTraits<NiPointer<bhkPhysicsSystem>, NiPointer<bhkPhysicsSystem>, BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<NiPointer<bhkPhysicsSystem>>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiPointer<bhkPhysicsSystem>, NiPointer<bhkPhysicsSystem>, BSTSetKeyValuePolicy>>, 8>>::ConstIterator::~ConstIterator();
 template BSTScrapSet<bhkPhysicsSystem *>::Entry::~Entry();
 template BSTBTreePolicy<bhkPhysicsSystem *, bhkPhysicsSystem *, BSTScrapSet<bhkPhysicsSystem *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::EntryAccum::~EntryAccum();
 template NiPointer<bhkPhysicsSystem> & NiPointer<bhkPhysicsSystem>::operator=(NiPointer<bhkPhysicsSystem> const &);
 template BSTBTreePolicy<bhkPhysicsSystem *, bhkPhysicsSystem *, BSTScrapSet<bhkPhysicsSystem *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::PreviousValueInvokedDetect<BSTBTreePolicy<bhkPhysicsSystem *, bhkPhysicsSystem *, BSTScrapSet<bhkPhysicsSystem *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::NoOpFunctor> const & BSTBTreePolicy<bhkPhysicsSystem *, bhkPhysicsSystem *, BSTScrapSet<bhkPhysicsSystem *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::PreviousValueInvokedDetect<BSTBTreePolicy<bhkPhysicsSystem *, bhkPhysicsSystem *, BSTScrapSet<bhkPhysicsSystem *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::NoOpFunctor>::operator=(bhkPhysicsSystem *const &);
+template void hkRefPtr<BSRagdollContactListenerModifier>::operator=(BSRagdollContactListenerModifier *);
 template BSTScrapSet<bhkPhysicsSystem *>::Entry const & BSTScrapSet<bhkPhysicsSystem *>::Entry::operator=(BSTScrapSet<bhkPhysicsSystem *>::Entry const &);
 template BSTBTreePolicy<bhkPhysicsSystem *, bhkPhysicsSystem *, BSTScrapSet<bhkPhysicsSystem *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::EntryAccum const & BSTBTreePolicy<bhkPhysicsSystem *, bhkPhysicsSystem *, BSTScrapSet<bhkPhysicsSystem *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::EntryAccum::operator=(BSTBTreePolicy<bhkPhysicsSystem *, bhkPhysicsSystem *, BSTScrapSet<bhkPhysicsSystem *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::EntryAccum const &);
 template void BSTBTreePolicy<bhkPhysicsSystem *, bhkPhysicsSystem *, BSTScrapSet<bhkPhysicsSystem *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::NoOpFunctor::operator=(bhkPhysicsSystem *const &);
@@ -92,6 +98,8 @@ template bool NiPointer<bhkPhysicsSystem>::operator==(NiPointer<bhkPhysicsSystem
 template bool BSTScatterTableBase<BSTScatterTableTraits<NiPointer<bhkPhysicsSystem>, NiPointer<bhkPhysicsSystem>, BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<NiPointer<bhkPhysicsSystem>>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiPointer<bhkPhysicsSystem>, NiPointer<bhkPhysicsSystem>, BSTSetKeyValuePolicy>>, 8>>::ConstIterator::operator!=(BSTScatterTableBase<BSTScatterTableTraits<NiPointer<bhkPhysicsSystem>, NiPointer<bhkPhysicsSystem>, BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<NiPointer<bhkPhysicsSystem>>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiPointer<bhkPhysicsSystem>, NiPointer<bhkPhysicsSystem>, BSTSetKeyValuePolicy>>, 8>>::ConstIterator const &) const;
 template int const & hkArrayBase<int>::operator[](int) const;
 template hknpBodyId const & hkArrayBase<hknpBodyId>::operator[](int) const;
+template BSRagdollContactListenerModifier * hkRefPtr<BSRagdollContactListenerModifier>::operator->() const;
+template hkbBoneIndexArray * hkRefPtr<hkbBoneIndexArray>::operator->() const;
 template BSTScatterTableBase<BSTScatterTableTraits<NiPointer<bhkPhysicsSystem>, NiPointer<bhkPhysicsSystem>, BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<NiPointer<bhkPhysicsSystem>>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiPointer<bhkPhysicsSystem>, NiPointer<bhkPhysicsSystem>, BSTSetKeyValuePolicy>>, 8>>::ConstIterator const & BSTScatterTableBase<BSTScatterTableTraits<NiPointer<bhkPhysicsSystem>, NiPointer<bhkPhysicsSystem>, BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<NiPointer<bhkPhysicsSystem>>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiPointer<bhkPhysicsSystem>, NiPointer<bhkPhysicsSystem>, BSTSetKeyValuePolicy>>, 8>>::ConstIterator::operator++();
 template BSContainer::ForEachResult BSTBTreePolicy<bhkPhysicsSystem *, bhkPhysicsSystem *, BSTScrapSet<bhkPhysicsSystem *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::NoOpFunctor::operator()(bhkPhysicsSystem *const &, bhkPhysicsSystem *const &);
 template bhkPhysicsSystem * NiPointer<bhkPhysicsSystem>::Acquire(bhkPhysicsSystem *);
@@ -159,3 +167,4 @@ template int hkFlags<void, int>::get(int) const;
 template int hkArrayBase<hkaBone>::getSize() const;
 template hkResult hkArray<unsigned int, hkContainerHeapAllocator>::reserve(int);
 template void hkArray<unsigned int, hkContainerHeapAllocator>::setSize(int);
+template BSRagdollContactListenerModifier * hkRefPtr<BSRagdollContactListenerModifier>::val() const;

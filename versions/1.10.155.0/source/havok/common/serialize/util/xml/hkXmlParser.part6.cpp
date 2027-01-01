@@ -1341,48 +1341,6 @@ void hkTree_clear(Object* apArg1)
 }
 }   // namespace f4m_141946180
 
-// @f4 0x1419462e0
-// hkArray<char,hkContainerHeapAllocator>::insertAt   hkarray.h:355
-namespace f4m_1419462f0 {
-// src: PC_PDB_2019 0x1419462f0
-// hkArray<char, hkContainerHeapAllocator>::insertAt
-// Inserts count elements at the given index through the array base's splice path.
-
-class hkMemoryAllocator
-{
-};
-
-struct hkContainerHeapAllocator
-{
-};
-
-// The engine's allocator instances.
-extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
-extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
-
-template <class T>
-class hkArrayBase
-{
-public:
-	void _insertAt(hkMemoryAllocator& alloc, int i, T const* t, int count);
-};
-
-template <class T, class ALLOC>
-class hkArray : public hkArrayBase<T>
-{
-public:
-	void insertAt(int i, T const* t, int count);
-};
-
-template <class T, class ALLOC>
-void hkArray<T, ALLOC>::insertAt(int i, T const* t, int count)
-{
-	_insertAt(hkContainerHeapAllocator_s_alloc, i, t, count);
-}
-
-template void hkArray<char, hkContainerHeapAllocator>::insertAt(int i, char const* t, int count);
-}   // namespace f4m_1419462f0
-
 // @f4 0x1419463f0
 // hkTree<hkRefPtr<hkXmlParser::Node> >::remove   hktree.inl:82
 namespace f4m_141946400 {
@@ -1466,24 +1424,3 @@ void hkTree::remove(Node* iter)
     }
 }
 }   // namespace f4m_141946400
-
-// @f4 0x141946510
-// hkArray<hkXmlParser::Attribute,hkContainerHeapAllocator>::swap   hkarray.inl:590
-namespace f4m_141946520 {
-void hkArray_swap(uint64_t *argument1,uint64_t *argument2)
-{
-  uint32_t value1;
-  uint64_t value2;
-
-  value2 = *argument1;
-  *argument1 = *argument2;
-  *argument2 = value2;
-  value1 = *(uint32_t *)(argument1 + 1);
-  *(uint32_t *)(argument1 + 1) = *(uint32_t *)(argument2 + 1);
-  *(uint32_t *)(argument2 + 1) = value1;
-  value1 = *(uint32_t *)((int64_t)argument1 + 0xc);
-  *(uint32_t *)((int64_t)argument1 + 0xc) = *(uint32_t *)((int64_t)argument2 + 0xc);
-  *(uint32_t *)((int64_t)argument2 + 0xc) = value1;
-  return;
-}
-}   // namespace f4m_141946520

@@ -1,5 +1,10 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hkbnpRagdollPoweredConstraintController.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) hkbRagdollController;
+class __declspec(dllexport) hkbnpRagdollPoweredConstraintController;
+
+#include "havok/behavior/physicsbridge/ragdollcontroller/powered/hkbnpragdollpoweredconstraintcontroller.h"
+#include "havok/behavior/utilities/physics/interface/hkbragdollcontroller.h"
 #include "havok/common/base/types/hktrait.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 

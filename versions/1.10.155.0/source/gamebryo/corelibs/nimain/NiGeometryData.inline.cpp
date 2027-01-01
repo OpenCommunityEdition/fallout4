@@ -1,6 +1,7 @@
 // The inline functions and templates of headers that the original's compiler wrote out for NiGeometryData.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) NiBound;
+class __declspec(dllexport) NiColorA;
 class __declspec(dllexport) NiGeometryData;
 class __declspec(dllexport) NiAdditionalGeometryData;
 class __declspec(dllexport) NiPoint3;

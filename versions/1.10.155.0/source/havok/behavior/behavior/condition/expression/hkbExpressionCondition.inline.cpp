@@ -2,7 +2,9 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) hkbCondition;
 class __declspec(dllexport) hkbCompiledExpressionSet;
+class __declspec(dllexport) hkbExpressionCondition;
 
+#include "havok/behavior/behavior/condition/expression/hkbexpressioncondition.h"
 #include "havok/source/behavior/behavior/condition/hkbcondition.h"
 #include "havok/source/behavior/behavior/utils/hkbcompiledexpressionset.h"
 #include "havok/source/common/base/types/hkrefptr.h"

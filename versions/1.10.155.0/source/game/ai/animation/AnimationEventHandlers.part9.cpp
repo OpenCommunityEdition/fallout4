@@ -15,124 +15,6 @@
 #include <emmintrin.h>
 #include <new>
 
-// @f4 0x140f67390
-// <lambda_3917b636d00e7b1a4c4f23c1c804481b>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140f673a0 {
-struct Manager140f673a0 {
-    char pad000[0x200];
-    char handles[8];  // 200
-};
-extern Manager140f673a0* DAT_1458cd0a0;
-// Register (id, object) in the manager's handle table.
-void BSResource_Streamer_RescheduleEntry(void* handles, void* object, uint32_t id);
-
-// Visitor: register each object under the visitor's id; always continue (returns 0 = keep going).
-struct Visitor140f673a0 {
-    uint32_t id;
-
-    bool lambda_3917b636_op_call(void* const* object);
-};
-
-bool Visitor140f673a0::lambda_3917b636_op_call(void* const* object)
-{
-    if (*object != NULL)
-    {
-        BSResource_Streamer_RescheduleEntry(DAT_1458cd0a0->handles, *object, id);
-    }
-    return false;
-}
-}   // namespace f4m_140f673a0
-
-// @f4 0x140f673e0
-// <lambda_4b8419320259b2f2cc53891aa22d910e>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140f673f0 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1458cd0a0;
-
-void BSResource_EntryDBBase_ForceLoadEntry(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_4b841932_op_call(void* context, ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1458cd0a0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_140f673f0
-
-// @f4 0x140f67450
-// <lambda_b4f61d57904c0ffecd01dc78c216c0cd>::operator()   setting.h:704
-namespace f4m_140f67460 {
-struct MaskResponder14b5 {
-    virtual void open();
-    virtual void close();
-    virtual void sync();
-    virtual unsigned char consult(void* arg);   // 0x18
-};
-
-struct FlagHolder14b5 {
-    unsigned char* flags;            // 0x00
-    MaskResponder14b5* consulted;    // 0x08
-};
-
-int lambda_b4f61d57_op_call(FlagHolder14b5* self, void* unused, void* arg)
-{
-    if (arg != NULL) {
-        void* a = arg;
-        MaskResponder14b5* responder = self->consulted;
-        unsigned char* flags = self->flags;
-        unsigned char answer = responder->consult(a);
-        *flags &= answer;
-    }
-    return true;
-}
-}   // namespace f4m_140f67460
-
-// @f4 0x140f674b0
-// <lambda_8070c6ed09f52be4e953113e631d0082>::operator()   setting.h:728
-namespace f4m_140f674c0 {
-// lambda_8070c6ed_op_call: a for-each callback: asks the checker at +0x08 about each item (its virtual function 4) and ANDs the
-// answer into the result flag at +0x00. Always asks to continue (returns 1).
-// src: reasoned (name unknown)
-
-struct Item_140f674c0;
-
-class Checker_140f674c0 {
-public:
-    virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual bool Unk04(Item_140f674c0* a_item);  // 20
-};
-
-struct Callback_140f674c0 {
-    bool*              result;   // 00
-    Checker_140f674c0* checker;  // 08
-
-    uint32_t lambda_8070c6ed_op_call(void* a_key, Item_140f674c0* a_item);
-};
-
-uint32_t Callback_140f674c0::lambda_8070c6ed_op_call(void* a_key, Item_140f674c0* a_item)
-{
-    if (a_item) {
-        *result &= checker->Unk04(a_item);
-    }
-    return 1;
-}
-}   // namespace f4m_140f674c0
-
 // @f4 0x140f674f0
 // AnimationEventHandlers::InitSDM   animationeventhandlers.cpp:1098
 namespace f4m_140f67500 {
@@ -10673,20 +10555,6 @@ bool lambda_4357d07f_op_call(HandleOwner* owner, void** handle)
 }
 }   // namespace f4m_140f70df0
 
-// @f4 0x140f70e60
-// <lambda_a2367a4cd4b9f252c7023c069e5012cf>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140f70e70 {
-extern unsigned char* DAT_1458cd0a0;
-void BSResource_Streamer_RescheduleEntry(void* apList, void* apObject, unsigned int auiValue);
-
-bool lambda_a2367a4c_op_call(unsigned int* apValue, void** appObject)
-{
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry(DAT_1458cd0a0 + 0x200, *appObject, *apValue);
-	return false;
-}
-}   // namespace f4m_140f70e70
-
 // @f4 0x140f70ee0
 // <lambda_bf6f3ed736d4f6e8b155845b36e4ec9a>::operator()   bsqueuedresourcecollection.h:216
 namespace f4m_140f70ef0 {
@@ -10700,34 +10568,6 @@ bool lambda_bf6f3ed7_op_call(unsigned int* apValue, void** appObject)
 	return false;
 }
 }   // namespace f4m_140f70ef0
-
-// @f4 0x140f70f60
-// <lambda_0d46dc28b9232f727cf5f2b8d790a623>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140f70f70 {
-extern unsigned char* DAT_1458d0800;
-void BSResource_Streamer_RescheduleEntry_4(void* apList, void* apObject, unsigned int auiValue);
-
-bool lambda_0d46dc28_op_call(unsigned int* apValue, void** appObject)
-{
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_4(DAT_1458d0800 + 0x200, *appObject, *apValue);
-	return false;
-}
-}   // namespace f4m_140f70f70
-
-// @f4 0x140f70fe0
-// <lambda_37bc8f009b866798cec79aaee916a48c>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140f70ff0 {
-extern unsigned char* DAT_1458cf070;
-void BSResource_Streamer_RescheduleEntry_5(void* apList, void* apObject, unsigned int auiValue);
-
-bool lambda_37bc8f00_op_call(unsigned int* apValue, void** appObject)
-{
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_5(DAT_1458cf070 + 0x200, *appObject, *apValue);
-	return false;
-}
-}   // namespace f4m_140f70ff0
 
 // @f4 0x140f710b0
 // <lambda_4a618095d4d66839b51fc453d34bd68b>::operator()   bsqueuedresourcecollection.h:251
@@ -10755,62 +10595,6 @@ bool lambda_4a618095(void* entry)
     return true;
 }
 }   // namespace f4m_140f710e0
-
-// @f4 0x140f71100
-// <lambda_ec7c26de7d8d67e51868bbdd38e9aeb9>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140f71110 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1458cd0a0;
-
-void BSResource_EntryDBBase_ForceLoadEntry(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_ec7c26de_op_call(void* context, ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1458cd0a0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_140f71110
-
-// @f4 0x140f71150
-// <lambda_ec7c26de7d8d67e51868bbdd38e9aeb9>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140f71160 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1458cd0a0;
-
-void BSResource_EntryDBBase_ForceLoadEntry(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_ec7c26de(ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1458cd0a0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_140f71160
 
 // @f4 0x140f711f0
 // <lambda_b9970e79f227286e93282c40a9f22162>::operator()   bsqueuedresourcecollection.h:251
@@ -10894,33 +10678,6 @@ bool lambda_78f95ca7(void* entry)
     return true;
 }
 }   // namespace f4m_140f712d0
-
-// @f4 0x140f712f0
-// <lambda_dbfea667e3a602138170c438c05afb1e>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140f71300 {
-// The singleton is BSResource::EntryDB for BSMaterialDB (src: constructor RTTI).
-extern unsigned char* DAT_1458cf070;
-extern void BSResource_EntryDB_Force_3(void* database, void** handle);
-
-bool lambda_dbfea667_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force_3(DAT_1458cf070, handle);
-    return true;
-}
-}   // namespace f4m_140f71300
-
-// @f4 0x140f71310
-// <lambda_dbfea667e3a602138170c438c05afb1e>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140f71320 {
-extern void* DAT_1458cf070;
-void BSResource_EntryDB_Force_3(void* owner, void* entry);
-
-bool lambda_dbfea667(void* entry)
-{
-    BSResource_EntryDB_Force_3(DAT_1458cf070, entry);
-    return true;
-}
-}   // namespace f4m_140f71320
 
 // @f4 0x140f713b0
 // <lambda_3428d28115f5da5b29eb1fa02e169c04>::operator()   aiprocess.h:1441
@@ -70668,14 +70425,6 @@ extern "C" void* TESObjectWEAP_GetFastEquipSound(TargetStruct* self, ParamStruct
 }
 }   // namespace f4m_140f8bdd0
 
-// @f4 0x140f8bde0
-// PipboyManager::GetItemAnimOnClose   pipboymanager.h:97
-namespace f4m_140f8bdf0 {
-// PipboyManager_GetItemAnimOnClose: qword field getter at far offset 0x1b0.
-// src: reasoned â€” far-offset getter via byte arithmetic (Q4).
-long long PipboyManager_GetItemAnimOnClose(void* self) { return *(long long*)((char*)self + 0x1b0); }
-}   // namespace f4m_140f8bdf0
-
 // @f4 0x140f8bdf0
 // BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString,IBSTCreator<IHandlerFunctor<Actor,BSFixedString> > const *,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<BSFixedString>,BST   bstscattertable.h:236
 namespace f4m_140f8be00 {
@@ -70896,23 +70645,6 @@ extern "C" void ActorState_SetReloading(void* self, uint8_t flag)
     fn(self, saved);
 }
 }   // namespace f4m_140f8c2a0
-
-// @f4 0x142ab3490
-// `dynamic initializer for 'CombatEventT<CombatMotionStateChangeEvent>::uiEventID''   combatevent.inl:23
-namespace f4m_142ab34a0 {
-extern "C" uint32_t DAT_145a594e0;
-extern "C" uint32_t CombatEventT_uiEventID;
-
-extern "C" uint32_t init_uiEventID()
-{
-    uint32_t value = DAT_145a594e0;
-    CombatEventT_uiEventID = value;
-    value++;
-    DAT_145a594e0 = value;
-
-    return value;
-}
-}   // namespace f4m_142ab34a0
 
 // @f4 0x142ab34b0
 // BSAttachTechniques::`dynamic initializer for 'AttachTechniqueM''   bsattachtechniques.h:86

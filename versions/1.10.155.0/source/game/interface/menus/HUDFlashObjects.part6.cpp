@@ -791,32 +791,6 @@ BSGFxDisplayObject_AddChild(BSGFxDisplayObject* pThis, IndicatorArray& arArray,
 }
 }   // namespace f4m_140b35f10
 
-// @f4 0x140b36360
-// BSTFunction<FlashHitIndicator>::BSTFunction<FlashHitIndicator>   bsgfxfunctionhandler.h:88
-namespace f4m_140b36370 {
-extern uint8_t DAT_142d1d718[];
-void BSGFxFunctionBase_ctor(uint64_t, uint64_t, uint64_t, uint64_t);
-
-uint64_t *
-BSTFunction_ctor(uint64_t *argument1,int64_t argument2,uint64_t *argument3,uint64_t argument4,
-             uint64_t argument5)
-
-{
-  int64_t value1;
-  
-  value1 = argument2;
-  if (argument2 != 0) {
-    value1 = argument2 + 0x28;
-  }
-  BSGFxFunctionBase_ctor((uint64_t)(argument1),(uint64_t)(value1),(uint64_t)(argument4),(uint64_t)(argument5));
-  *argument1 = (uint64_t)DAT_142d1d718;
-  argument1[4] = *argument3;
-  argument1[5] = argument3[1];
-  argument1[6] = argument2;
-  return argument1;
-}
-}   // namespace f4m_140b36370
-
 // @f4 0x140b36700
 // FlashDirectionalHitIndicators::~FlashDirectionalHitIndicators
 namespace f4m_140b36710 {
@@ -1061,30 +1035,6 @@ extern "C" void FlashExplosiveIndicators_SingleExplosiveIndicator_dtor(void* sel
     BSGFxShaderFXTarget_dtor(p);
 }
 }   // namespace f4m_140b36870
-
-// @f4 0x140b36a50
-// BSTFunction<FlashHitIndicator>::`scalar deleting destructor'
-namespace f4m_140b36a60 {
-extern const void* const DAT_142d1d718[];
-void BSGFxFunctionBase_dtor(void* object);
-extern unsigned char DAT_1438cc980[];
-extern int DAT_1438cce00;
-void MemoryManager_UpdateInitState(void* allocator, int* initializationState);
-void MemoryManager_Deallocate(void* allocator, void* storage, bool aligned);
-
-// src: RTTI BSTFunctionOfFlashHitIndicator; REASONED destroys the object and conditionally releases its storage.
-void* DeleteBSTFunctionOfFlashHitIndicator(void* object, uint32_t flags) {
-    *static_cast<const void* const**>(object) = DAT_142d1d718;
-    BSGFxFunctionBase_dtor(object);
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, object, false);
-    }
-    return object;
-}
-}   // namespace f4m_140b36a60
 
 // @f4 0x140b36c20
 // FlashDirectionalHitIndicators::`scalar deleting destructor'
@@ -1343,28 +1293,6 @@ extern "C" void* FlashExplosiveIndicators_SingleExplosiveIndicator_scalar_deleti
     return self;
 }
 }   // namespace f4m_140b36f10
-
-// @f4 0x140b37010
-// BSTFunction<FlashHitIndicator>::CallFlashFunction   bsgfxfunctionhandler.h:98
-namespace f4m_140b37020 {
-struct VirtualTable_140b37020
-{
-    void* unk00;   
-    void* unk08;   
-    void* unk10;   
-    void* unk18;   
-    void* unk20;   
-    int32_t unk28;   
-    void* unk30;   
-};
-
-void BSTFunction_CallFlashFunction(void* self)
-{
-    VirtualTable_140b37020* vtable = static_cast<VirtualTable_140b37020*>(self);
-    void (*func)(void*) = static_cast<void (*)(void*)>(vtable->unk20);
-    func(static_cast<char*>(vtable->unk30) + vtable->unk28);
-}
-}   // namespace f4m_140b37020
 
 // @f4 0x140b37120
 // BSTValueEventSink<ConditionBoyEvent>::CopyEventData   bstvalueevent.h:238

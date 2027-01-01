@@ -2182,24 +2182,6 @@ void BSTArray_DestructItems()
 }
 }   // namespace f4m_140029990
 
-// @f4 0x1400299b0
-// BGSPackageDataTypeCheck<IAITarget,BGSPackageDataObjectList>::GetDefaultTypeName   ipackagedata.h:148
-namespace f4m_1400299b0 {
-// Static data object of the package data type check.
-extern uint8_t kPackageDataObjectListTypeName[];
-
-// src: RTTI (BGSPackageDataTypeCheck<IAITarget, BGSPackageDataObjectList>, virtual slot 2)
-struct BGSPackageDataTypeCheck1400299b0 {
-    void* BGSPackageDataTypeCheck_GetDefaultTypeName();
-};
-
-// Returns the address of the static type data.
-void* BGSPackageDataTypeCheck1400299b0::BGSPackageDataTypeCheck_GetDefaultTypeName()
-{
-    return kPackageDataObjectListTypeName;
-}
-}   // namespace f4m_1400299b0
-
 // @f4 0x1400299c0
 // BGSProcedureTyped<BGSProcedureBase,&kProcedureStayAwayParamTypes>::GetParamRequired   bgsprocedure.h:354
 namespace f4m_1400299c0 {
@@ -2404,18 +2386,6 @@ void* BGSProcedureTyped_QTypeS()
     return BGSProcedureTyped_ProcedureTypeName;
 }
 }   // namespace f4m_140029b80
-
-// @f4 0x140029b90
-// BGSPackageDataObjectList::QTypeS   bgspackagedataobjectlist.h:179
-namespace f4m_140029b90 {
-extern unsigned char kPackageDataObjectListTypeName[];
-
-// Hands out the address of the registry block.
-void* BGSPackageDataObjectList_QTypeS()
-{
-    return kPackageDataObjectListTypeName;
-}
-}   // namespace f4m_140029b90
 
 // @f4 0x140029ba0
 // BSTArray<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,BSTArrayHeapAllocator>::Remove   bstarray.inl:1040

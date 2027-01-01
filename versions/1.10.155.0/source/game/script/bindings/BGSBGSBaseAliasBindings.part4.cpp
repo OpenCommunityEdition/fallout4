@@ -8,54 +8,6 @@
 #include <new>
 #include <cstdint>
 
-// @f4 0x1413a5630
-// <lambda_47a56b7f0fbb12f6b2e3fd5e3659df91>::operator()   bgsbasealias.h:166
-namespace f4m_1413a5640 {
-// Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
-struct Closable21e {
-    virtual void open();
-    virtual void close0();
-    virtual void sync0();
-    virtual void query0();
-    virtual void scan0();
-    virtual void mark0();
-    virtual void close();          // 0x30
-};
-
-// Closes the given object when present; the owning cell is untouched.
-int lambda_47a56b7f_op_call(void* self, Closable21e* target)
-{
-    if (target != NULL) {
-        target->close();
-    }
-    return 1;
-}
-}   // namespace f4m_1413a5640
-
-// @f4 0x1413a5660
-// <lambda_47a56b7f0fbb12f6b2e3fd5e3659df91>::<helper_func_cdecl>   bgsbasealias.h:166
-namespace f4m_1413a5670 {
-// Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
-struct Closable221 {
-    virtual void open();
-    virtual void close0();
-    virtual void sync0();
-    virtual void query0();
-    virtual void scan0();
-    virtual void mark0();
-    virtual void close();          // 0x30
-};
-
-// Closes the object when it exists; always reports success.
-int lambda_47a56b7f(Closable221* self)
-{
-    if (self != NULL) {
-        self->close();
-    }
-    return 1;
-}
-}   // namespace f4m_1413a5670
-
 // @f4 0x1413a5690
 // GameScript::`anonymous namespace'::mem_Alias_StartObjectProfiling   bgsbgsbasealiasbindings.cpp:26
 namespace f4m_1413a56a0 {

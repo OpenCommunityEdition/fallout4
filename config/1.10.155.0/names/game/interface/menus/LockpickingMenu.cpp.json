@@ -530,8 +530,6 @@
 "?lambda_3e70bee1_op_call@f4m_14129eeb0@@YA_NPEAIPEAPEAX@Z": "<lambda_3e70bee196de0e6de40ea3f47de0425b>::operator()",
 "?lambda_4b841932_op_call@f4m_14129bf40@@YA_NPEAXAEBQEAUManagedObject@1@@Z": "<lambda_4b8419320259b2f2cc53891aa22d910e>::operator()",
 "?lambda_5e52271f_op_call@f4m_14129ee30@@YA_NPEAIPEAPEAX@Z": "<lambda_5e52271ff19dd9b96708e5ac0b27ac93>::operator()",
-"?lambda_8070c6ed_op_call@Callback_14129c010@f4m_14129c010@@QEAAIPEAXPEAUItem_14129c010@2@@Z": "<lambda_8070c6ed09f52be4e953113e631d0082>::operator()",
-"?lambda_b4f61d57_op_call@f4m_14129bfb0@@YAHPEAUFlagHolder14b5@1@PEAX1@Z": "<lambda_b4f61d57904c0ffecd01dc78c216c0cd>::operator()",
 "?lambda_c16bfc13@f4m_14129f050@@YA_NPEAX@Z": "<lambda_c16bfc13c22b9c82b30e856254f83b69>::<helper_func_cdecl>",
 "?lambda_c16bfc13_op_call@f4m_14129f030@@YA_NPEAXPEAPEAX@Z": "<lambda_c16bfc13c22b9c82b30e856254f83b69>::operator()",
 "?lambda_cea219aa@f4m_14129efb0@@YA_NAEBQEAUManagedObject@1@@Z": "<lambda_cea219aa8689ecb48a593dba0c1ff510>::<helper_func_cdecl>",

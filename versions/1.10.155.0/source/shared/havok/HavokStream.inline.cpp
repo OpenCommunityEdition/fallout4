@@ -10,7 +10,6 @@ struct __declspec(dllexport) hkResult;
 class __declspec(dllexport) BGSCollisionLayer;
 class __declspec(dllexport) HavokError;
 
-#include "bsanimation/animationfilemanagersingleton.h"
 #include "bscore/bstsingleton.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
@@ -24,6 +23,7 @@ class __declspec(dllexport) HavokError;
 #include "havok/common/base/types/hktrait.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/container/pointermap/hkpointermap.h"
+#include "havok/source/common/base/object/hksingleton.h"
 #include "havok/source/common/base/system/io/filesystem/hkfilesystem.h"
 #include "havok/source/common/base/system/io/reader/hkstreamreader.h"
 #include "havok/source/physics/physics/dynamics/modifier/hknpmodifier.h"
@@ -46,6 +46,8 @@ template hkArrayBase<HavokError::hkFileLine>::hkArrayBase<HavokError::hkFileLine
 template hkMap<unsigned __int64, unsigned __int64, hkMapOperations<unsigned __int64>, hkContainerHeapAllocator>::hkMap(int);
 template hkMapBase<unsigned __int64, unsigned __int64, hkMapOperations<unsigned __int64>>::hkMapBase<unsigned __int64, unsigned __int64, hkMapOperations<unsigned __int64>>();
 template hkPointerMap<int, int, hkContainerHeapAllocator>::hkPointerMap<int, int, hkContainerHeapAllocator>();
+template hkSingleton<hkError>::hkSingleton<hkError>();
+template hkSingleton<hkFileSystem>::hkSingleton<hkFileSystem>();
 template BSTSingletonSDM<RagdollFurnitureModifier, BSTSingletonSDMOpStaticBuffer>::~BSTSingletonSDM<RagdollFurnitureModifier, BSTSingletonSDMOpStaticBuffer>();
 template BSTSingletonSDMBase<BSTSDMTraits<RagdollFurnitureModifier, BSTSingletonSDMOpStaticBuffer<RagdollFurnitureModifier>>>::~BSTSingletonSDMBase<BSTSDMTraits<RagdollFurnitureModifier, BSTSingletonSDMOpStaticBuffer<RagdollFurnitureModifier>>>();
 template BSTSingletonSDMOpStaticBuffer<RagdollFurnitureModifier>::~BSTSingletonSDMOpStaticBuffer<RagdollFurnitureModifier>();
@@ -63,8 +65,6 @@ template void BSTSingletonSDM<RagdollFurnitureModifier, BSTSingletonSDMOpStaticB
 template void BSTSingletonSDMBase<BSTSDMTraits<RagdollFurnitureModifier, BSTSingletonSDMOpStaticBuffer<RagdollFurnitureModifier>>>::KillSDM();
 template int hkPointerMapCast<int, unsigned __int64>::LoadCast(unsigned __int64);
 template void * BSTSingletonSDMOpStaticBuffer<RagdollFurnitureModifier>::QBuffer();
-template bool BSTSingletonSDMBase<BSTSDMTraits<AnimationFileManagerSingleton, BSTSingletonSDMOpStaticBuffer<AnimationFileManagerSingleton>>>::QInitialized();
-template AnimationFileManagerSingleton *& BSTSingletonSDMBase<BSTSDMTraits<AnimationFileManagerSingleton, BSTSingletonSDMOpStaticBuffer<AnimationFileManagerSingleton>>>::QInstancePtr();
 template unsigned __int64 hkPointerMapCast<int, unsigned __int64>::StoreCast(int);
 template void hkArrayBase<HavokError::hkFileLine>::_clearAndDeallocate(hkMemoryAllocator &);
 template void hkArrayBase<HavokError::hkFileLine>::_pushBack(hkMemoryAllocator &, HavokError::hkFileLine const &);
@@ -79,4 +79,6 @@ template unsigned int hkPointerMap<int, int, hkContainerHeapAllocator>::insert(i
 template void hkArray<HavokError::hkFileLine, hkContainerHeapAllocator>::pushBack(HavokError::hkFileLine const &);
 template hkResult hkPointerMap<int, int, hkContainerHeapAllocator>::remove(int);
 template void hkArrayBase<HavokError::hkFileLine>::removeAt(int);
+template void hkSingleton<hkError>::replaceInstance(hkError *);
+template void hkSingleton<hkFileSystem>::replaceInstance(hkFileSystem *);
 template void hkMap<unsigned __int64, unsigned __int64, hkMapOperations<unsigned __int64>, hkContainerHeapAllocator>::reserve(int);

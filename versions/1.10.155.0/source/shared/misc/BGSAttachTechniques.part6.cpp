@@ -56,63 +56,6 @@ bool lambda_4b841932_op_call(void* context, ManagedObject* const& object)
 }
 }   // namespace f4m_140171270
 
-// @f4 0x1401712d0
-// <lambda_b4f61d57904c0ffecd01dc78c216c0cd>::operator()   setting.h:704
-namespace f4m_1401712e0 {
-struct MaskResponder14b5 {
-    virtual void open();
-    virtual void close();
-    virtual void sync();
-    virtual unsigned char consult(void* arg);   // 0x18
-};
-
-struct FlagHolder14b5 {
-    unsigned char* flags;            // 0x00
-    MaskResponder14b5* consulted;    // 0x08
-};
-
-int lambda_b4f61d57_op_call(FlagHolder14b5* self, void* unused, void* arg)
-{
-    if (arg != NULL) {
-        void* a = arg;
-        MaskResponder14b5* responder = self->consulted;
-        unsigned char* flags = self->flags;
-        unsigned char answer = responder->consult(a);
-        *flags &= answer;
-    }
-    return true;
-}
-}   // namespace f4m_1401712e0
-
-// @f4 0x140171330
-// <lambda_8070c6ed09f52be4e953113e631d0082>::operator()   setting.h:728
-namespace f4m_140171340 {
-struct Item;
-struct Unused;
-// Tests items.  src: reasoned name
-struct Checker {
-    virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Unknown02();
-    virtual void Unknown03();
-    virtual bool Check(Item* item) = 0;  // vtable +0x20
-};
-
-// A callback's captured state: where the combined answer goes, and the checker.  src: reasoned name
-struct CheckAll {
-    bool* result;
-    Checker* checker;
-};
-
-// Folds the checker's answer for the item into the result; always continues.
-int lambda_8070c6ed_op_call(CheckAll* state, Unused* unused, Item* item)
-{
-    if (item)
-        *state->result &= state->checker->Check(item);
-    return 1;
-}
-}   // namespace f4m_140171340
-
 // @f4 0x140171370
 // RefAttachTechniqueInput::Clear   bgsattachtechniques.cpp:312
 namespace f4m_140171380 {
@@ -940,104 +883,6 @@ bool lambda_e5f51dd1(void** handle)
     return true;
 }
 }   // namespace f4m_140172750
-
-// @f4 0x140172820
-// BSTScatterTableKernel<BSTScatterTableTraits<NiPointer<NiAVObject>,BSTArray<NiPointer<NiAVObject>,BSTArrayHeapAllocator> *,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<NiPointer<NiA   bstscattertable.h:606
-namespace f4m_140172830 {
-// addr: 0x140172830
-// src: public symbol name, PC_PDB_2019 0x140172830
-
-class NiAVObject_140172830 {
-public:
-    virtual ~NiAVObject_140172830();
-    virtual void DeleteThis();
-
-    void DecRefCount() {
-        long count = _InterlockedDecrement(&m_uiRefCount);
-        if (count == 0)
-            DeleteThis();
-    }
-
-    volatile long m_uiRefCount;
-};
-
-class NiPointer_140172830 {
-public:
-    ~NiPointer_140172830() {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-
-    NiAVObject_140172830* m_pObject;
-};
-
-struct BSTArray_140172830;
-
-struct ScatterEntry_140172830 {
-    NiPointer_140172830 key;
-    BSTArray_140172830* value;
-    ScatterEntry_140172830* next;
-};
-
-struct AlwaysMatchFunctor_140172830 {
-    bool operator()() { return true; }
-};
-
-struct ScatterKernel_140172830 {
-    unsigned int pad00;
-    unsigned int uiSize;
-    unsigned int uiFree;
-    unsigned int uiLastFree;
-    ScatterEntry_140172830* pTerminator;
-
-    bool BSTScatterTableKernel_ConditionalRemoveAt(ScatterEntry_140172830* apTable, unsigned int auiHashValue,
-                       const NiPointer_140172830& arKey, AlwaysMatchFunctor_140172830& arFunctor);
-};
-
-// src: PC_PDB_2019 0x140172830
-bool ScatterKernel_140172830::BSTScatterTableKernel_ConditionalRemoveAt(ScatterEntry_140172830* apTable,
-                                            unsigned int auiHashValue,
-                                            const NiPointer_140172830& arKey,
-                                            AlwaysMatchFunctor_140172830& arFunctor)
-{
-    bool bRemoved = false;
-    if (apTable) {
-        ScatterEntry_140172830* pEntry = &apTable[auiHashValue & (uiSize - 1)];
-        if (pEntry->next) {
-            ScatterEntry_140172830* pPrev = 0;
-            do {
-                if (pEntry->key.m_pObject == arKey.m_pObject) {
-                    bRemoved = arFunctor();
-                    if (bRemoved) {
-                        ScatterEntry_140172830* pNext = pEntry->next;
-                        if (pNext == pTerminator) {
-                            if (pPrev)
-                                pPrev->next = pTerminator;
-                            NiAVObject_140172830* pKeyObject = pEntry->key.m_pObject;
-                            pEntry->next = 0;
-                            if (pKeyObject) {
-                                long count = _InterlockedDecrement(&pKeyObject->m_uiRefCount);
-                                if (count == 0)
-                                    pKeyObject->DeleteThis();
-                            }
-                        } else {
-                            pEntry->next = 0;
-                            pEntry->key.~NiPointer_140172830();
-                            memcpy_s(pEntry, sizeof(*pEntry), pNext, sizeof(*pNext));
-                            pNext->next = 0;
-                        }
-                        ++uiFree;
-                    }
-                } else {
-                    pPrev = pEntry;
-                    pEntry = pEntry->next;
-                }
-            } while (!bRemoved && pEntry != pTerminator);
-        }
-    }
-    return bRemoved;
-}
-}   // namespace f4m_140172830
 
 // @f4 0x140172a50
 // BGSKeywordForm::ForEachKeyword<BGSAttachTechniquesUtil::AttachTechniqueKeywordFinder>   bgskeywordform.h:64
@@ -3518,33 +3363,6 @@ void init_ExcludeListA()
 }
 }   // namespace f4m_1429ad3d0
 
-// @f4 0x1429ad420
-// `dynamic initializer for 'BGSParticleArrayAttach::sParticleArrayAttachExcludeList''   bgsattachtechniques.cpp:614
-namespace f4m_1429ad430 {
-class GameSettingCollectionForRegistration {
-public:
-    virtual void Destroy();
-    virtual void Register(void* setting);
-};
-
-extern __declspec(thread) uint32_t etMemContextS;
-extern GameSettingCollectionForRegistration* SettingT_pCollection;
-extern unsigned char BGSParticleArrayAttach_sParticleArrayAttachExcludeList[];
-void SettingT_InitCollection();
-void destroy_sParticleArrayAttachExcludeList();
-int atexit_f(void (*callback)());
-
-// src: string sParticleArrayAttachExcludeList; registers the game setting and its exit handler.
-int RegisterSParticleArrayAttachExcludeList() {
-    const uint32_t previousCategory = etMemContextS;
-    etMemContextS = 99;
-    SettingT_InitCollection();
-    SettingT_pCollection->Register(BGSParticleArrayAttach_sParticleArrayAttachExcludeList);
-    etMemContextS = previousCategory;
-    return atexit_f(destroy_sParticleArrayAttachExcludeList);
-}
-}   // namespace f4m_1429ad430
-
 // @f4 0x1429ad480
 // BGSAttachTechniquesUtil::`dynamic initializer for 'AttachPrefix''   bgsattachtechniques.cpp:102
 namespace f4m_1429ad490 {
@@ -3733,55 +3551,6 @@ void destroy_ExcludeListA()
     BSTArrayHeapAllocator_dtor(&BGSParticleArrayAttach_ExcludeListA);
 }
 }   // namespace f4m_142b586e0
-
-// @f4 0x142b58770
-// `dynamic atexit destructor for 'BGSParticleArrayAttach::sParticleArrayAttachExcludeList''
-namespace f4m_142b58780 {
-class Setting;
-
-void SettingT_InitCollection();
-void Setting_dtor(Setting* setting);
-
-// The base of every game setting.  src: RTTI
-class Setting {
-public:
-    virtual bool IsPrefSetting();
-
-    void* value;
-    const char* name;
-};
-
-// The collection game settings register with.  src: RTTI; virtual order: modding community
-class GameSettingCollection {
-public:
-    virtual ~GameSettingCollection();
-    virtual void InsertSetting(Setting* setting);
-    virtual void RemoveSetting(Setting* setting);
-};
-
-extern GameSettingCollection* SettingT_pCollection;
-
-// A setting owned by one collection type.  src: RTTI
-template <class Collection>
-class SettingT : public Setting {
-public:
-    virtual ~SettingT()
-    {
-        SettingT_InitCollection();
-        SettingT_pCollection->RemoveSetting(this);
-        Setting_dtor(this);
-    }
-};
-
-// The game setting "sParticleArrayAttachExcludeList".
-extern SettingT<GameSettingCollection> BGSParticleArrayAttach_sParticleArrayAttachExcludeList;
-
-// Exit-time destructor of the game setting "sParticleArrayAttachExcludeList".  src: STRING "sParticleArrayAttachExcludeList" (the setting's key)
-void DestroyGameSetting_sParticleArrayAttachExcludeList()
-{
-    BGSParticleArrayAttach_sParticleArrayAttachExcludeList.~SettingT();
-}
-}   // namespace f4m_142b58780
 
 // @f4 0x142b587b0
 // BGSAttachTechniquesUtil::`dynamic atexit destructor for 'AttachPrefix''

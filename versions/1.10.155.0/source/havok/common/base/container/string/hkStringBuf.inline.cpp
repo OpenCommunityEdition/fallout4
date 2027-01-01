@@ -32,6 +32,7 @@ template void hkArrayBase<char>::copy(char *, char const *, int);
 template hkArrayBase<char> & hkArrayBase<char>::copyFromArray(hkMemoryAllocator &, hkArrayBase<char> const &, hkTrait::TraitBool<1>);
 template int hkArrayBase<char const *>::getCapacity() const;
 template int hkArrayBase<char const *>::getSize() const;
+template void hkArray<char, hkContainerTempAllocator>::insertAt(int, char const *, int);
 template void hkArrayBase<char>::popBack(int);
 template void hkArrayBase<char const *>::popBack(int);
 template void hkArray<char, hkContainerTempAllocator>::pushBack(char const &);

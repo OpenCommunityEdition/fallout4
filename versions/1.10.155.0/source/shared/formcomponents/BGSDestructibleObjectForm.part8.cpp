@@ -2177,50 +2177,6 @@ bool lambda_671860a5(ManagedObject* const& object)
 }
 }   // namespace f4m_14013db10
 
-// @f4 0x14013dba0
-// BSTArray<BSTTuple<BGSExplosion *,float>,BSScrapArrayAllocator>::Add<BGSExplosion *,float>   bstarray.inl:641
-namespace f4m_14013dbb0 {
-// The heap block of a scrap array (memory from the thread's scrap heap).  src: RTTI (class key from
-// BSTArrayAllocatorFunctor<BSScrapArrayAllocator>)
-class BSScrapArrayAllocator {
-public:
-    void* allocator;
-    void* data;
-    uint32_t capacity;
-
-    uint32_t GetCapacity() const { return capacity; }
-};
-
-// A 16-byte entry: an object pointer and a float weight.
-struct WeightedEntry_14013dbb0 {
-    void* m_object;
-    float m_weight;
-
-    WeightedEntry_14013dbb0(void* a_object, float a_weight) :
-        m_object(a_object),
-        m_weight(a_weight)
-    {}
-};
-
-// A scrap array of such entries.
-struct WeightedEntryArray_14013dbb0 : BSScrapArrayAllocator {
-    BSTArrayBase base;
-
-    uint32_t BSTArray_Add_4(void* a_object, float a_weight);
-};
-
-// Appends an entry built from a_object and a_weight (the array grows through the scrap allocator's functor) and
-// returns its index; nothing is built when the array could not grow (index -1).
-uint32_t WeightedEntryArray_14013dbb0::BSTArray_Add_4(void* a_object, float a_weight)
-{
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-    uint32_t index = base.AddUninitialized(functor, GetCapacity(), sizeof(WeightedEntry_14013dbb0));
-    if (index != 0xFFFFFFFF)
-        new (&static_cast<WeightedEntry_14013dbb0*>(data)[index]) WeightedEntry_14013dbb0(a_object, a_weight);
-    return index;
-}
-}   // namespace f4m_14013dbb0
-
 // @f4 0x14013de40
 // BGSTypedFormValuePair::ForEachPair<<lambda_e2f88da39e5cd8b8a2220c9842b7dd2b> >   tesform.h:1571
 namespace f4m_14013de50 {
@@ -2353,12 +2309,6 @@ int BSVisit_TraverseScenegraphNPCollision(Node* node, Context* context)
 }
 }   // namespace f4m_14013df60
 
-// @f4 0x14013e030
-// BSAutoLock<BSCriticalSection,BSAutoLockDefaultPolicy>::BSAutoLock<BSCriticalSection,BSAutoLockDefaultPolicy>   bsautolock.h:99
-namespace f4m_14013e040 {
-struct Guard{CRITICAL_SECTION* section;Guard* BSAutoLock_ctor(CRITICAL_SECTION*);};Guard* Guard::BSAutoLock_ctor(CRITICAL_SECTION* value){section=value;EnterCriticalSection(section);return this;}
-}   // namespace f4m_14013e040
-
 // @f4 0x14013e0b0
 // NiTMap<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,unsigned int>::NiTMap<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,unsigned int>   nitmap.h:66
 namespace f4m_14013e0c0 {
@@ -2440,12 +2390,6 @@ HandleMap* NiTMapBase_ctor(HandleMap* map, uint32_t bucketCount)
 }
 }   // namespace f4m_14013e120
 
-// @f4 0x14013e180
-// BSCriticalSection::BSCriticalSection   bscriticalsection_win32.inl:23
-namespace f4m_14013e190 {
-struct Section:CRITICAL_SECTION{Section* BSCriticalSection_ctor();};Section* Section::BSCriticalSection_ctor(){InitializeCriticalSection(this);return this;}
-}   // namespace f4m_14013e190
-
 // @f4 0x14013e1a0
 // DestructibleObjectStage::DestructibleObjectStage   bgsdestructibleobjectform.h:69
 namespace f4m_14013e1b0 {
@@ -2473,31 +2417,6 @@ CachedEntryState::CachedEntryState()
   BSFixedString_ctor(&name);
 }
 }   // namespace f4m_14013e1b0
-
-// @f4 0x14013e210
-// BSAutoLock<BSCriticalSection,BSAutoLockDefaultPolicy>::~BSAutoLock<BSCriticalSection,BSAutoLockDefaultPolicy>   bsautolock.h:144
-namespace f4m_14013e220 {
-struct LockOwner
-{
-    CRITICAL_SECTION* criticalSection;
-};
-
-void BSAutoLock_dtor(LockOwner* owner)
-{
-    CRITICAL_SECTION* criticalSection = owner->criticalSection;
-    if (criticalSection != NULL)
-        LeaveCriticalSection(criticalSection);
-}
-}   // namespace f4m_14013e220
-
-// @f4 0x14013e230
-// BSAutoLockDefaultPolicy<BSCriticalSection>::~BSAutoLockDefaultPolicy<BSCriticalSection>   bsautolock.h:50
-namespace f4m_14013e240 {
-// Does nothing (an empty override or callback).
-void BSAutoLockDefaultPolicy_dtor()
-{
-}
-}   // namespace f4m_14013e240
 
 // @f4 0x14013e290
 // NiTMap<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,unsigned int>::~NiTMap<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,unsigned int>   nitmap.inl:17
@@ -2550,18 +2469,6 @@ extern "C" void NiTMapBase_dtor(NiTMapBase_14013e2e0* self)
     NiFree_f(self->unk10);
 }
 }   // namespace f4m_14013e2e0
-
-// @f4 0x14013e300
-// BSCriticalSection::~BSCriticalSection   bscriticalsection_win32.inl:38
-namespace f4m_14013e310 {
-extern void (*imp_DeleteCriticalSection)(void);
-
-void BSCriticalSection_dtor(void)
-{
-    imp_DeleteCriticalSection();
-    return;
-}
-}   // namespace f4m_14013e310
 
 // @f4 0x14013e310
 // BGSObjectInstanceT<TESObjectWEAP>::operator=
@@ -2806,26 +2713,6 @@ void* DestructibleObjectStage_scalar_deleting_destructor(Object* apArg1, int apA
 }
 }   // namespace f4m_14013e5f0
 
-// @f4 0x14013e730
-// BSTArray<BSTTuple<BGSExplosion *,float>,BSScrapArrayAllocator>::AddUninitialized   bstarray.inl:731
-namespace f4m_14013e740 {
-struct BSTTupleBGSExplosionFloat;  // BSTTuple<BGSExplosion*,float>
-class ScrapHeap;
-
-// BSTArray<BSTTuple<BGSExplosion*,float>, BSScrapArrayAllocator>
-struct BSTTupleBGSExplosionFloatArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTTupleBGSExplosionFloatArrayScrap::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 16  /* sizeof(BSTTuple<BGSExplosion*,float>) */);
-}
-}   // namespace f4m_14013e740
-
 // @f4 0x14013e770
 // DFALL<NiTMapItem<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,unsigned int> >::Allocate   nitdefaultallocator.h:30
 namespace f4m_14013e780 {
@@ -3040,30 +2927,6 @@ uint32_t NiTMapBase_KeyToHashIndex(HashTable* table, const uint32_t* key)
     return (uint32_t)((uint64_t)*key % table->capacity);
 }
 }   // namespace f4m_14013ed20
-
-// @f4 0x14013ed20
-// BSAutoLockDefaultPolicy<BSCriticalSection>::Lock   bsautolock.h:44
-namespace f4m_14013ed30 {
-extern void (*imp_EnterCriticalSection)(void);
-
-void BSAutoLockDefaultPolicy_Lock(void)
-{
-    imp_EnterCriticalSection();
-    return;
-}
-}   // namespace f4m_14013ed30
-
-// @f4 0x14013ed30
-// BSCriticalSection::Lock   bscriticalsection_win32.inl:47
-namespace f4m_14013ed40 {
-extern void (*imp_EnterCriticalSection)(void);
-
-void BSCriticalSection_Lock(void)
-{
-    imp_EnterCriticalSection();
-    return;
-}
-}   // namespace f4m_14013ed40
 
 // @f4 0x14013ed40
 // NiTMap<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,unsigned int>::NewItem   nitmap.inl:26

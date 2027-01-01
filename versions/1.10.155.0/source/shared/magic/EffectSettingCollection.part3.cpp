@@ -757,68 +757,6 @@ bool lambda_949e8da3(ManagedObject* const& object)
 }
 }   // namespace f4m_140073060
 
-// @f4 0x140073100
-// BSSimpleList<EffectSetting *>::Insert   bssimplelist.inl:478
-namespace f4m_140073100 {
-extern "C" uint32_t DAT_1438cce00;
-extern "C" uint8_t DAT_1438cc980[];
-extern "C" void MemoryManager_UpdateInitState(void* mgr, uint32_t* initState);
-extern "C" void* MemoryManager_Allocate(void* mgr, size_t size, uint32_t align, bool alignAligned);
-
-typedef int32_t (*CmpFn_140073100)(void* a, void* b);
-typedef BSSimpleList<void*>* (*AllocFn_140073100)(void* item, void* userData);
-
-extern "C" void BSSimpleList_AddHead(BSSimpleList<void*>* self, void* const* item, AllocFn_140073100 alloc, void* userData);
-
-namespace sl_140073100 {
-
-struct ListNode : BSSimpleList<void*> {
-    __forceinline ListNode(void* item) {
-        m_item = item;
-        m_pkNext = 0;
-    }
-    __forceinline static void* operator new(size_t sz) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        return MemoryManager_Allocate(DAT_1438cc980, sz, 0, false);
-    }
-};
-
-} // namespace sl_140073100
-
-extern "C" void BSSimpleList_Insert(BSSimpleList<void*>* self, void* const item, CmpFn_140073100 cmp, AllocFn_140073100 alloc, void* userData) {
-    if (!item) {
-        return;
-    }
-    void* val = item;
-    bool inserted = false;
-    BSSimpleList<void*>* prev = 0;
-    BSSimpleList<void*>* cur = self;
-    while (cur && !inserted) {
-        if (!cur->m_item) {
-            cur->m_item = val;
-            inserted = true;
-        } else if (cmp(val, cur->m_item) <= 0) {
-            if (!prev) {
-                BSSimpleList_AddHead(self, &item, alloc, userData);
-            } else {
-                BSSimpleList<void*>* n = alloc ? alloc(val, userData) : static_cast<BSSimpleList<void*>*>(new sl_140073100::ListNode(val));
-                prev->m_pkNext = n;
-                n->m_pkNext = cur;
-            }
-            inserted = true;
-        } else if (!cur->m_pkNext) {
-            BSSimpleList<void*>* n = alloc ? alloc(val, userData) : static_cast<BSSimpleList<void*>*>(new sl_140073100::ListNode(val));
-            cur->m_pkNext = n;
-            inserted = true;
-        }
-        prev = cur;
-        cur = cur->m_pkNext;
-    }
-}
-}   // namespace f4m_140073100
-
 // @f4 0x1400732f0
 // BSSimpleList<EffectSetting *>::Remove   bssimplelist.inl:125
 namespace f4m_1400732f0 {

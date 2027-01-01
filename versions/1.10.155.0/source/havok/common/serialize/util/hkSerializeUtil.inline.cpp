@@ -28,9 +28,12 @@ namespace hkXmlTagfile { struct __declspec(dllexport) Header; }
 #include "havok/common/serialize/tagfile/xml/hkxmltagfilecommon.h"
 #include "havok/common/serialize/tagfile/xml/hkxmltagfilereader.h"
 #include "havok/common/serialize/tagfile/xml/hkxmltagfilewriter.h"
+#include "havok/common/serialize/util/hkserializedeprecated.h"
+#include "havok/common/serialize/version/hkversionpatchmanager.h"
 #include "havok/havokenums.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/container/pointermap/hkpointermap.h"
+#include "havok/source/common/base/object/hksingleton.h"
 #include "havok/source/common/base/reflection/registry/hkclassnameregistry.h"
 #include "havok/source/common/base/reflection/registry/hktypeinforegistry.h"
 #include "havok/source/common/base/system/io/reader/hkstreamreader.h"
@@ -64,6 +67,7 @@ template hkLocalBuffer<char>::hkLocalBuffer(int, char const *);
 template hkPadSpu<int>::hkPadSpu<int>();
 template hkPadSpu<char *>::hkPadSpu<char *>();
 template hkRefPtr<hkResource>::hkRefPtr<hkResource>();
+template hkSingleton<hkTypeInfoRegistry>::hkSingleton<hkTypeInfoRegistry>();
 template hkStringMap<hkTypeInfo const *, hkContainerHeapAllocator>::hkStringMap<hkTypeInfo const *, hkContainerHeapAllocator>();
 template hkArray<hkDataClassImpl *, hkContainerTempAllocator>::~hkArray<hkDataClassImpl *, hkContainerTempAllocator>();
 template hkArrayBase<hkDataClassImpl *>::~hkArrayBase<hkDataClassImpl *>();
@@ -95,6 +99,8 @@ template void hkArray<hkDataClassImpl *, hkContainerTempAllocator>::clearAndDeal
 template char * hkArray<char, hkContainerTempAllocator>::expandBy(int);
 template int hkFlags<hkSerializeUtil::SaveOptionBits, int>::get(int) const;
 template int hkArrayBase<hkDataClassImpl *>::getCapacity() const;
+template hkSerializeDeprecated & hkSingleton<hkSerializeDeprecated>::getInstance();
+template hkVersionPatchManager & hkSingleton<hkVersionPatchManager>::getInstance();
 template Dummy * hkStringMap<hkTypeInfo const *, hkContainerHeapAllocator>::getIterator() const;
 template char const * hkStringMap<hkTypeInfo const *, hkContainerHeapAllocator>::getKey(Dummy *) const;
 template Dummy * hkStringMap<hkTypeInfo const *, hkContainerHeapAllocator>::getNext(Dummy *) const;

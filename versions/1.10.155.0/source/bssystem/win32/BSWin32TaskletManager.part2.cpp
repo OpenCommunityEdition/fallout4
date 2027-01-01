@@ -854,40 +854,6 @@ void BSWin32TaskletManager_ThreadProc(void* worker)
 }
 }   // namespace f4m_141b6c3f0
 
-// @f4 0x141b6c410
-// BSCountedSemaphore::BSCountedSemaphore   bssemaphore_win32.inl:75
-namespace f4m_141b6c420 {
-extern "C" __declspec(dllimport) void* __stdcall CreateSemaphoreA(void* lpSemaphoreAttributes, long lInitialCount,
-                                                                long lMaximumCount, const char* lpName);
-
-class BSSemaphoreBase
-{
-public:
-    explicit BSSemaphoreBase(void* pHandle) : m_pHandle(pHandle)
-    {
-    }
-
-    void* m_pHandle;                                        // +0x00
-};
-
-class BSCountedSemaphore : public BSSemaphoreBase
-{
-public:
-    BSCountedSemaphore(int aiCount, int aiMaxCount);
-
-    volatile int iCount;                                    // +0x08
-    int iMaxCount;                                          // +0x0C
-};
-
-// src: PC_PDB_2019 0x141b6c420
-BSCountedSemaphore::BSCountedSemaphore(int aiCount, int aiMaxCount)
-    : BSSemaphoreBase(CreateSemaphoreA(0, aiCount, aiMaxCount, 0))
-    , iCount(aiCount)
-    , iMaxCount(aiMaxCount)
-{
-}
-}   // namespace f4m_141b6c420
-
 // @f4 0x141b6c450
 // BSTaskletManager::BSTaskletManager   bstaskletmanager.h:88
 namespace f4m_141b6c460 {
@@ -994,22 +960,3 @@ namespace f4m_141b6c5d0 {
 struct Completion{void* field0;void* field8;HANDLE semaphore;CRITICAL_SECTION lock;unsigned char field40;bool pending;unsigned short field42;unsigned field44;unsigned count,completed;void BSWin32TaskletGroupData_SignalTaskCompletion();};
 void Completion::BSWin32TaskletGroupData_SignalTaskCompletion(){EnterCriticalSection(&lock);++completed;bool done=!pending && completed==count;LeaveCriticalSection(&lock);if(done)ReleaseSemaphore(semaphore,1,0);}
 }   // namespace f4m_141b6c5d0
-
-// @f4 0x141b6c630
-// BSCountedSemaphore::Wait   bssemaphore_win32.inl:111
-namespace f4m_141b6c640 {
-extern "C" __declspec(dllimport) unsigned long __stdcall WaitForSingleObject(void* handle, unsigned long milliseconds);
-
-struct Semaphore_141b6c640 {
-    void* handle;             // 00
-    volatile long count;      // 08
-};
-
-// src: Windows import (WaitForSingleObject, INFINITE); takes one unit of the semaphore and counts it. Name unknown.
-void BSCountedSemaphore_Wait(Semaphore_141b6c640* semaphore)
-{
-    if (WaitForSingleObject(semaphore->handle, 0xffffffff) == 0) {
-        _InterlockedDecrement(&semaphore->count);
-    }
-}
-}   // namespace f4m_141b6c640

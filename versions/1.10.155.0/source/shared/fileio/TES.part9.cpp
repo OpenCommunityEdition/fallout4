@@ -6,46 +6,6 @@
 #include "NiPoint3.h"
 #include "hkcdRay.h"
 
-// @f4 0x140105260
-// BSScrapArray<TESObjectCELL *>::BSScrapArray<TESObjectCELL *>   bsscraparray.inl:35
-#pragma push_macro("F4_ARRAY_STORAGE_DECLARED")
-#pragma push_macro("F4_BS_SCRAP_ARRAY_ALLOCATOR_DECLARED")
-namespace f4m_140105270 {
-#ifndef F4_BS_SCRAP_ARRAY_ALLOCATOR_DECLARED
-#define F4_BS_SCRAP_ARRAY_ALLOCATOR_DECLARED
-class ScrapHeap;
-
-#endif
-
-extern void BSTArrayBase_ctor(BSTArrayBase* array);
-
-extern void BSTArrayBase_InitialReserve(BSTArrayBase* array, BSTArrayBase::IAllocatorFunctor& allocator,
-                          uint32_t count, uint32_t elementSize);
-
-#ifndef F4_ARRAY_STORAGE_DECLARED
-#define F4_ARRAY_STORAGE_DECLARED
-template <class Allocator>
-struct ArrayStorage {
-    Allocator allocator;
-    BSTArrayBase array;
-};
-#endif
-
-// Initialize empty backing storage, then allocate space for the requested element count.
-ArrayStorage<BSScrapArrayAllocator>* BSScrapArray_ctor(ArrayStorage<BSScrapArrayAllocator>* storage, uint32_t count)
-{
-    storage->allocator.heap = 0;
-    storage->allocator.data = 0;
-    storage->allocator.capacity = 0;
-    BSTArrayBase_ctor(&storage->array);
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocate(&storage->allocator);
-    BSTArrayBase_InitialReserve(&storage->array, allocate, count, 8);
-    return storage;
-}
-}   // namespace f4m_140105270
-#pragma pop_macro("F4_ARRAY_STORAGE_DECLARED")
-#pragma pop_macro("F4_BS_SCRAP_ARRAY_ALLOCATOR_DECLARED")
-
 // @f4 0x1401052d0
 // BSScrapArray<NiPointer<TESObjectREFR> >::BSScrapArray<NiPointer<TESObjectREFR> >   bsscraparray.inl:35
 namespace f4m_1401052e0 {
@@ -100,67 +60,6 @@ Cls140105350* Cls140105350::BSScrapArray_ctor_3()
     return this;
 }
 }   // namespace f4m_140105350
-
-// @f4 0x1401053c0
-// BSTArray<TESObjectCELL *,BSScrapArrayAllocator>::BSTArray<TESObjectCELL *,BSScrapArrayAllocator>   bstarray.inl:56
-namespace f4m_1401053d0 {
-class TESObjectREFR;
-struct ScrapHeap;
-struct AllocatorFunctorVTable;
-struct ScrapReferenceArray;
-
-extern const AllocatorFunctorVTable DAT_142c49db8;
-
-struct ScrapReferenceStorage
-{
-    ScrapHeap* heap;
-    TESObjectREFR** entries;
-    uint32_t capacity;
-};
-
-struct ScrapReferenceArray
-{
-    ScrapReferenceStorage storage;
-    uint32_t size;
-};
-
-struct AllocatorFunctor
-{
-    const AllocatorFunctorVTable* vtable;
-    ScrapReferenceArray* array;
-};
-
-uint32_t* BSTArrayBase_ctor(uint32_t* size);
-bool BSTArrayBase_InitialReserve(uint32_t* size, AllocatorFunctor* allocator,
-                   uint32_t capacity, uint32_t elementSize);
-
-ScrapReferenceArray* BSTArray_ctor_3(ScrapReferenceArray* array, uint32_t capacity)
-{
-    array->storage.heap = 0;
-    array->storage.entries = 0;
-    array->storage.capacity = 0;
-    BSTArrayBase_ctor(&array->size);
-
-    AllocatorFunctor allocator = { &DAT_142c49db8, array };
-    BSTArrayBase_InitialReserve(&array->size, &allocator, capacity, sizeof(TESObjectREFR*));
-    return array;
-}
-}   // namespace f4m_1401053d0
-
-// @f4 0x140105430
-// BSTArray<TESObjectCELL *,BSTArrayHeapAllocator>::BSTArray<TESObjectCELL *,BSTArrayHeapAllocator>   bstarray.inl:43
-namespace f4m_140105440 {
-void BSTArrayHeapAllocator_ctor(void* alloc);
-void BSTArrayBase_ctor(void* base);
-struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
-// Constructs the array's allocator and base.
-Obj* BSTArray_ctor_4(Obj* self)
-{
-    BSTArrayHeapAllocator_ctor(self);
-    BSTArrayBase_ctor(&self->base);
-    return self;
-}
-}   // namespace f4m_140105440
 
 // @f4 0x140105450
 // BSTArray<TESObjectREFR *,BSTArrayHeapAllocator>::BSTArray<TESObjectREFR *,BSTArrayHeapAllocator>   bstarray.inl:43

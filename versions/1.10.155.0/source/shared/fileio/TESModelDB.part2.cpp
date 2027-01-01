@@ -5,51 +5,6 @@
 #include "BSSpinLock.h"
 #include "MemoryManager.h"
 
-// @f4 0x1401372f0
-// <lambda_3917b636d00e7b1a4c4f23c1c804481b>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140137300 {
-extern void* DAT_1458cd0a0;
-
-void BSResource_Streamer_RescheduleEntry(void* list, void* item, uint32_t key);
-
-// Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_3917b636_op_call(const uint32_t& key, void* const& item)
-{
-    if (item) {
-        BSResource_Streamer_RescheduleEntry(static_cast<char*>(DAT_1458cd0a0) + 0x200, item, key);
-    }
-    return false;
-}
-}   // namespace f4m_140137300
-
-// @f4 0x140137340
-// <lambda_4b8419320259b2f2cc53891aa22d910e>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140137350 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1458cd0a0;
-
-void BSResource_EntryDBBase_ForceLoadEntry(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_4b841932_op_call(void* context, ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1458cd0a0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_140137350
-
 // @f4 0x140137390
 // TESModelDB::QueueTextureSet   tesmodeldb.cpp:135
 namespace f4m_1401373a0 {
@@ -559,87 +514,6 @@ Object* TESModelDB_NameContext_ctor(Object* object, const char* name)
 }
 }   // namespace f4m_140137a50
 
-// @f4 0x140137ae0
-// BSAutoQueuedResourceCollection<BSMaterialDB::QueuedHandles>::~BSAutoQueuedResourceCollection<BSMaterialDB::QueuedHandles>   bsqueuedresourcecollection.h:310
-namespace f4m_140137af0 {
-namespace BSMaterialDB
-{
-    // Handles of queued material loads; counted, deleted through its virtual destructor.
-    class QueuedHandles
-    {
-    public:
-        virtual ~QueuedHandles();
-
-        uint8_t unk08[0x28];
-        volatile long refCount;  // 0x30
-    };
-}
-
-void QueuedFile_QueueMe(BSMaterialDB::QueuedHandles* handles);
-
-// Owns a set of queued resource handles and cancels them when destroyed.  src: RTTI
-template <class Handles>
-class BSAutoQueuedResourceCollection
-{
-public:
-    virtual ~BSAutoQueuedResourceCollection()
-    {
-        if (handles)
-            QueuedFile_QueueMe(handles);
-        Handles* held = handles;
-        if (held && _InterlockedDecrement(&held->refCount) == 0)
-            delete held;
-    }
-
-    Handles* handles;  // 0x08
-};
-
-// The material database's queued collection.
-class MaterialQueueCollection : public BSAutoQueuedResourceCollection<BSMaterialDB::QueuedHandles>
-{
-public:
-    void BSAutoQueuedResourceCollection_dtor();
-};
-
-// Destructor: cancels the queued handles and drops the reference to them.
-void MaterialQueueCollection::BSAutoQueuedResourceCollection_dtor()
-{
-    this->BSAutoQueuedResourceCollection<BSMaterialDB::QueuedHandles>::~BSAutoQueuedResourceCollection();
-}
-}   // namespace f4m_140137af0
-
-// @f4 0x140137b90
-// BSTSmartPointer<BSMaterialDB::QueuedHandles,BSTSmartPointerGamebryoRefCount>::operator=   bstsmartpointer.h:175
-namespace f4m_140137ba0 {
-// A reference-counted object with a virtual destructor; the count lives at +0x30.  src: modding community (BSIntrusiveRefCounted)
-struct RefObject {
-    virtual ~RefObject();
-    char unknown008[0x28];
-    volatile long refCount;
-};
-
-// A counted pointer.  src: modding community (BSTSmartPointer)
-struct RefPtr {
-    RefObject* object;
-
-    RefPtr* BSTSmartPointer_op_assign(RefObject* other);
-};
-
-// Takes a reference to the new object and releases the old one.
-RefPtr* RefPtr::BSTSmartPointer_op_assign(RefObject* other)
-{
-    RefObject* old = object;
-    if (other != old) {
-        if (other)
-            _InterlockedIncrement(&other->refCount);
-        object = other;
-        if (old && _InterlockedDecrement(&old->refCount) == 0)
-            delete old;
-    }
-    return this;
-}
-}   // namespace f4m_140137ba0
-
 // @f4 0x140137c10
 // BSAutoQueuedResourceCollection<BSMaterialDB::QueuedHandles>::operator->   bsqueuedresourcecollection.h:291
 namespace f4m_140137c20 {
@@ -723,50 +597,6 @@ NiPointer<RefObjectCountAt30>& LazyObjectOwner137c20::BSAutoQueuedResourceCollec
 	return m_object;
 }
 }   // namespace f4m_140137c20
-
-// @f4 0x140137cd0
-// BSAutoQueuedResourceCollection<BSMaterialDB::QueuedHandles>::`scalar deleting destructor'
-namespace f4m_140137ce0 {
-extern "C" void* DAT_142c57c00;
-extern "C" void QueuedFile_QueueMe(void* self);
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-extern "C" uint32_t DAT_1438cce00;
-extern "C" char DAT_1438cc980;
-
-struct RefCounted_140137ce0 {
-    virtual void Release(int flag);
-    uint8_t unk08[0x28];
-    volatile long refCount;
-};
-
-struct Cls_140137ce0 {
-    void* vtable;
-    RefCounted_140137ce0* unk08;
-};
-
-extern "C" Cls_140137ce0* BSAutoQueuedResourceCollection_scalar_deleting_destructor(Cls_140137ce0* self, uint32_t flags)
-{
-    self->vtable = &DAT_142c57c00;
-    RefCounted_140137ce0* p = self->unk08;
-    if (p != nullptr) {
-        QueuedFile_QueueMe(p);
-    }
-    RefCounted_140137ce0* q = self->unk08;
-    if (q != nullptr) {
-        if (_InterlockedDecrement(&q->refCount) == 0) {
-            q->Release(1);
-        }
-    }
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2U) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(&DAT_1438cc980, self, false);
-    }
-    return self;
-}
-}   // namespace f4m_140137ce0
 
 // @f4 0x140137d60
 // BSModelDB::BSModelProcessor::`scalar deleting destructor'

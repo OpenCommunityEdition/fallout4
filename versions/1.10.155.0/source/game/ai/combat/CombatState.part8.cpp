@@ -3322,40 +3322,6 @@ void init_MaxKeyValue_3()
 }
 }   // namespace f4m_142aba7a0
 
-// @f4 0x142aba7a0
-// `dynamic initializer for 'CombatEventT<CombatNewThreatEvent>::uiEventID''   combatevent.inl:23
-namespace f4m_142aba7b0 {
-extern "C" uint32_t DAT_145a594e0;
-extern "C" uint32_t CombatEventT_uiEventID;
-
-extern "C" uint32_t init_uiEventID()
-{
-    uint32_t value = DAT_145a594e0;
-    CombatEventT_uiEventID = value;
-    value++;
-    DAT_145a594e0 = value;
-
-    return value;
-}
-}   // namespace f4m_142aba7b0
-
-// @f4 0x142aba7c0
-// `dynamic initializer for 'CombatEventT<CombatUnreachableTargetAddedEvent>::uiEventID''   combatevent.inl:23
-namespace f4m_142aba7d0 {
-extern "C" uint32_t DAT_145a594e0;
-extern "C" uint32_t CombatEventT_uiEventID_2;
-
-extern "C" uint32_t init_uiEventID_2()
-{
-    uint32_t value = DAT_145a594e0;
-    CombatEventT_uiEventID_2 = value;
-    value++;
-    DAT_145a594e0 = value;
-
-    return value;
-}
-}   // namespace f4m_142aba7d0
-
 // @f4 0x142aba7e0
 // `dynamic initializer for 'CombatDisarmedTimeStampKey''   combatstate.cpp:62
 namespace f4m_142aba7f0 {

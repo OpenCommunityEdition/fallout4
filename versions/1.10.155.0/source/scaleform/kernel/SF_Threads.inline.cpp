@@ -36,6 +36,7 @@ template Scaleform::Waitable::HandlerArray * Scaleform::Ptr<Scaleform::Waitable:
 template long Scaleform::AtomicInt<long>::operator++(int);
 template void * Scaleform::AllocatorBaseGH<2>::Alloc(void const *, unsigned __int64, char const *, unsigned int);
 template void Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Waitable::HandlerStruct, Scaleform::AllocatorGH<Scaleform::Waitable::HandlerStruct, 2>, Scaleform::ArrayConstPolicy<0, 16, 1>>>::Clear();
+template void Scaleform::ConstructorMov<Scaleform::Waitable::HandlerStruct>::CopyArrayForward(Scaleform::Waitable::HandlerStruct *, Scaleform::Waitable::HandlerStruct const *, unsigned __int64);
 template void Scaleform::ConstructorMov<Scaleform::Waitable::HandlerStruct>::Destruct(Scaleform::Waitable::HandlerStruct *);
 template void Scaleform::ConstructorMov<Scaleform::Waitable::HandlerStruct>::DestructArray(Scaleform::Waitable::HandlerStruct *, unsigned __int64);
 template long Scaleform::AtomicInt<long>::ExchangeAdd_NoSync(long);
@@ -51,6 +52,7 @@ template bool Scaleform::ConstructorMov<Scaleform::Waitable::HandlerStruct>::IsM
 template bool Scaleform::ArrayConstPolicy<0, 16, 1>::NeverShrinking() const;
 template void Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Waitable::HandlerStruct, Scaleform::AllocatorGH<Scaleform::Waitable::HandlerStruct, 2>, Scaleform::ArrayConstPolicy<0, 16, 1>>>::PushBack(Scaleform::Waitable::HandlerStruct const &);
 template void * Scaleform::AllocatorBaseGH<2>::Realloc(void *, unsigned __int64, char const *, unsigned int);
+template void Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Waitable::HandlerStruct, Scaleform::AllocatorGH<Scaleform::Waitable::HandlerStruct, 2>, Scaleform::ArrayConstPolicy<0, 16, 1>>>::RemoveAt(unsigned __int64);
 template void Scaleform::ArrayDataBase<Scaleform::Waitable::HandlerStruct, Scaleform::AllocatorGH<Scaleform::Waitable::HandlerStruct, 2>, Scaleform::ArrayConstPolicy<0, 16, 1>>::Reserve(void const *, unsigned __int64);
 template void Scaleform::ArrayDataBase<Scaleform::Waitable::HandlerStruct, Scaleform::AllocatorGH<Scaleform::Waitable::HandlerStruct, 2>, Scaleform::ArrayConstPolicy<0, 16, 1>>::ResizeNoConstruct(void const *, unsigned __int64);
 template void Scaleform::ArrayConstPolicy<0, 16, 1>::SetCapacity(unsigned __int64);

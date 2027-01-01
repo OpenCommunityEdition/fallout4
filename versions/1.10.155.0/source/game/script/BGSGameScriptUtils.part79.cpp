@@ -121,55 +121,6 @@ bool lambda_4b841932_op_call(void* context, ManagedObject* const& object)
 }
 }   // namespace f4m_141358c90
 
-// @f4 0x141358cd0
-// <lambda_54585f80f34399220861d789d00bad3a>::operator()   bgsbasealias.h:166
-namespace f4m_141358ce0 {
-// An object visited by lambda_54585f80_op_call; slot 6 is the action applied to it.
-struct VisitedObject141358ce0 {
-    virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Slot4();
-    virtual void Slot5();
-    virtual void Apply();
-};
-
-// Visitor callback: apply slot 6 to `object` when there is one; always continue (returns 1).
-int32_t lambda_54585f80_op_call(void* context, VisitedObject141358ce0* object)
-{
-    if (object != NULL)
-    {
-        object->Apply();
-    }
-    return 1;
-}
-}   // namespace f4m_141358ce0
-
-// @f4 0x141358d00
-// <lambda_54585f80f34399220861d789d00bad3a>::<helper_func_cdecl>   bgsbasealias.h:166
-namespace f4m_141358d10 {
-// Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
-struct Closable221 {
-    virtual void open();
-    virtual void close0();
-    virtual void sync0();
-    virtual void query0();
-    virtual void scan0();
-    virtual void mark0();
-    virtual void close();          // 0x30
-};
-
-// Closes the object when it exists; always reports success.
-int lambda_54585f80(Closable221* self)
-{
-    if (self != NULL) {
-        self->close();
-    }
-    return 1;
-}
-}   // namespace f4m_141358d10
-
 // @f4 0x141358d30
 // GameScript::SuspendedScript::Save   bgsgamescriptutils.cpp:365
 namespace f4m_141358d40 {
@@ -11328,65 +11279,6 @@ ScriptCallback* ScriptCallback::std_Func_impl_scalar_deleting_destructor_26(uint
 }
 }   // namespace f4m_14136bbf0
 
-// @f4 0x14136bc30
-// BSTArray<GameScript::SuspendedScript,BSTArrayHeapAllocator>::Add   bstarray.inl:584
-namespace f4m_14136bc40 {
-struct Object;
-struct Arg1;
-struct Elem2_0;
-struct Type3_8;
-
-struct Object
-{
-	BSTArrayHeapAllocator k0;
-	BSTArrayBase k10;
-};
-
-struct Arg1
-{
-	unsigned int u0;
-	char pad04[0x4];
-	Type3_8* p8;
-};
-
-struct Elem2_0
-{
-	unsigned int u0;
-	char pad04[0x4];
-	Type3_8* p8;
-};
-
-struct Type3_8
-{
-	char pad00[0x8];
-	volatile long u8;
-};
-
-
-
-unsigned int BSTArray_Add(Object* apThis, Arg1* apArg1)
-{
-	unsigned int v0 = apThis->k0.capacity;
-	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm18(&apThis->k0);
-	unsigned int r0 = apThis->k10.AddUninitialized(kLocalm18, v0, 0x10);
-	if ((unsigned int)r0 != 0xffffffff)
-	{
-	Elem2_0* v1 = (Elem2_0*)&((Elem2_0*)apThis->k0.data)[(unsigned __int64)((unsigned int)r0)];
-	if (v1)
-	{
-	v1->u0 = apArg1->u0;
-	v1->p8 = apArg1->p8;
-	Type3_8* v2 = (Type3_8*)apArg1->p8;
-	if (v2)
-	{
-	_InterlockedIncrement(&v2->u8);
-	}
-	}
-	}
-	return r0;
-}
-}   // namespace f4m_14136bc40
-
 // @f4 0x14136bd50
 // GameScript::`anonymous namespace'::EmptyStoryEventArgConverter::ConvertVariable   bgsgamescriptutils.cpp:84
 namespace f4m_14136bd60 {
@@ -17485,39 +17377,6 @@ void Movement_Constants_init_fSmallAngleSpeedS()
 }
 }   // namespace f4m_142ad4a20
 
-// @f4 0x142ad4a30
-// BSScript::Constants::`dynamic initializer for 'sBaseObjectNameC''   bsscriptconstants.h:46
-namespace f4m_142ad4a40 {
-class BSFixedString;
-extern BSFixedString sBaseObjectNameC_f;
-
-void BSFixedString_ctor_2(BSFixedString* string, const char* value);
-void BSScript_Constants_destroy_sBaseObjectNameC();
-int atexit_f(void (*cleanup)());
-
-void BSScript_Constants_init_sBaseObjectNameC()
-{
-    BSFixedString_ctor_2(&sBaseObjectNameC_f, "ScriptObject");
-    atexit_f(BSScript_Constants_destroy_sBaseObjectNameC);
-}
-}   // namespace f4m_142ad4a40
-
-// @f4 0x142ad4a60
-// BSScript::Constants::`dynamic initializer for 'sEmptyStateNameC''   bsscriptconstants.h:42
-namespace f4m_142ad4a70 {
-extern unsigned char DAT_142c4bb83[];
-extern unsigned char sEmptyStateNameC_f[];
-void BSFixedString_ctor_2(void*, void*);
-void atexit_f(void (*)());
-void BSScript_Constants_destroy_sEmptyStateNameC();
-
-void BSScript_Constants_init_sEmptyStateNameC()
-{
-    BSFixedString_ctor_2(sEmptyStateNameC_f, DAT_142c4bb83);
-    atexit_f(BSScript_Constants_destroy_sEmptyStateNameC);
-}
-}   // namespace f4m_142ad4a70
-
 // @f4 0x142ad4a90
 // GameScript::`anonymous namespace'::`dynamic initializer for 'sNoneObjNameC''   bgsgamescriptutils.cpp:40
 namespace f4m_142ad4aa0 {
@@ -18153,40 +18012,6 @@ void GameScript_init_sOnStoryTrespassEventNameC()
 }
 }   // namespace f4m_142ad5160
 
-// @f4 0x142ad5180
-// BSScript::Constants::`dynamic initializer for 'sSelfVarNameC''   bsscriptconstants.h:45
-namespace f4m_142ad5190 {
-class BSFixedString;
-extern BSFixedString sSelfVarNameC_f;
-
-void BSFixedString_ctor_2(BSFixedString* string, const char* value);
-void BSScript_Constants_destroy_sSelfVarNameC();
-int atexit_f(void (*cleanup)());
-
-void BSScript_Constants_init_sSelfVarNameC()
-{
-    BSFixedString_ctor_2(&sSelfVarNameC_f, "self");
-    atexit_f(BSScript_Constants_destroy_sSelfVarNameC);
-}
-}   // namespace f4m_142ad5190
-
-// @f4 0x142ad51b0
-// BSScript::Constants::`dynamic initializer for 'sStateVarNameC''   bsscriptconstants.h:44
-namespace f4m_142ad51c0 {
-class BSFixedString;
-extern BSFixedString sStateVarNameC_f;
-
-void BSFixedString_ctor_2(BSFixedString* string, const char* value);
-void BSScript_Constants_destroy_sStateVarNameC();
-int atexit_f(void (*cleanup)());
-
-void BSScript_Constants_init_sStateVarNameC()
-{
-    BSFixedString_ctor_2(&sStateVarNameC_f, "::State");
-    atexit_f(BSScript_Constants_destroy_sStateVarNameC);
-}
-}   // namespace f4m_142ad51c0
-
 // @f4 0x142ad51e0
 // GameScript::`dynamic initializer for 'sStoryInfectionEventNameC''   bgsgamescriptutils.cpp:600
 namespace f4m_142ad51f0 {
@@ -18203,39 +18028,6 @@ void GameScript_init_sStoryInfectionEventNameC()
     atexit_f(GameScript_destroy_sStoryInfectionEventNameC);
 }
 }   // namespace f4m_142ad51f0
-
-// @f4 0x142ad5210
-// BSScript::Constants::`dynamic initializer for 'sUngroupedPropertyGroupNameC''   bsscriptconstants.h:43
-namespace f4m_142ad5220 {
-extern unsigned char DAT_142c4bb83[];
-extern unsigned char sUngroupedPropertyGroupNameC_f[];
-void BSFixedString_ctor_2(void*, void*);
-void atexit_f(void (*)());
-void BSScript_Constants_destroy_sUngroupedPropertyGroupNameC();
-
-void BSScript_Constants_init_sUngroupedPropertyGroupNameC()
-{
-    BSFixedString_ctor_2(sUngroupedPropertyGroupNameC_f, DAT_142c4bb83);
-    atexit_f(BSScript_Constants_destroy_sUngroupedPropertyGroupNameC);
-}
-}   // namespace f4m_142ad5220
-
-// @f4 0x142ad5240
-// ScriptShared::`dynamic initializer for 'sUserFlagConditional''   bgsgamescriptutils.h:49
-namespace f4m_142ad5250 {
-class BSFixedString;
-extern BSFixedString sUserFlagConditional_f;
-
-void BSFixedString_ctor_2(BSFixedString* string, const char* value);
-void ScriptShared_destroy_sUserFlagConditional();
-int atexit_f(void (*cleanup)());
-
-void ScriptShared_init_sUserFlagConditional()
-{
-    BSFixedString_ctor_2(&sUserFlagConditional_f, "conditional");
-    atexit_f(ScriptShared_destroy_sUserFlagConditional);
-}
-}   // namespace f4m_142ad5250
 
 // @f4 0x142ad52d0
 // bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61
@@ -18304,28 +18096,6 @@ void destroy_HandleEntries()
     }
 }
 }   // namespace f4m_142bf7b30
-
-// @f4 0x142bf7bb0
-// BSScript::Constants::`dynamic atexit destructor for 'sBaseObjectNameC''
-namespace f4m_142bf7bc0 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char sBaseObjectNameC_f;
-void BSFixedString_dtor(void *object);
-
-void BSScript_Constants_destroy_sBaseObjectNameC() { BSFixedString_dtor(&sBaseObjectNameC_f); }
-}   // namespace f4m_142bf7bc0
-
-// @f4 0x142bf7bc0
-// BSScript::Constants::`dynamic atexit destructor for 'sEmptyStateNameC''
-namespace f4m_142bf7bd0 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char sEmptyStateNameC_f;
-void BSFixedString_dtor(void *object);
-
-void BSScript_Constants_destroy_sEmptyStateNameC() { BSFixedString_dtor(&sEmptyStateNameC_f); }
-}   // namespace f4m_142bf7bd0
 
 // @f4 0x142bf7bd0
 // GameScript::`anonymous namespace'::`dynamic atexit destructor for 'sNoneObjNameC''
@@ -18782,34 +18552,6 @@ void DestroyOnStoryTrespassString()
 }
 }   // namespace f4m_142bf7e20
 
-// @f4 0x142bf7e20
-// BSScript::Constants::`dynamic atexit destructor for 'sSelfVarNameC''
-namespace f4m_142bf7e30 {
-class BSFixedString;
-extern BSFixedString sSelfVarNameC_f;
-void BSFixedString_dtor(BSFixedString* string);
-
-// src: STRING "self" is the initial value of the static released by BSScript_Constants_destroy_sSelfVarNameC.
-void BSScript_Constants_destroy_sSelfVarNameC()
-{
-    BSFixedString_dtor(&sSelfVarNameC_f);
-}
-}   // namespace f4m_142bf7e30
-
-// @f4 0x142bf7e30
-// BSScript::Constants::`dynamic atexit destructor for 'sStateVarNameC''
-namespace f4m_142bf7e40 {
-class BSFixedString;
-extern BSFixedString sStateVarNameC_f;
-void BSFixedString_dtor(BSFixedString* string);
-
-// src: STRING "::State" is the initial value of the static released by BSScript_Constants_destroy_sStateVarNameC.
-void BSScript_Constants_destroy_sStateVarNameC()
-{
-    BSFixedString_dtor(&sStateVarNameC_f);
-}
-}   // namespace f4m_142bf7e40
-
 // @f4 0x142bf7e40
 // GameScript::`dynamic atexit destructor for 'sStoryInfectionEventNameC''
 namespace f4m_142bf7e50 {
@@ -18823,29 +18565,3 @@ void DestroyOnStoryInfectionString()
     BSFixedString_dtor(&sStoryInfectionEventNameC_f);
 }
 }   // namespace f4m_142bf7e50
-
-// @f4 0x142bf7e50
-// BSScript::Constants::`dynamic atexit destructor for 'sUngroupedPropertyGroupNameC''
-namespace f4m_142bf7e60 {
-extern char sUngroupedPropertyGroupNameC_f;
-void BSFixedString_dtor(void *object);
-
-void BSScript_Constants_destroy_sUngroupedPropertyGroupNameC()
-{
-    BSFixedString_dtor(&sUngroupedPropertyGroupNameC_f);
-}
-}   // namespace f4m_142bf7e60
-
-// @f4 0x142bf7e60
-// ScriptShared::`dynamic atexit destructor for 'sUserFlagConditional''
-namespace f4m_142bf7e70 {
-class BSFixedString;
-extern BSFixedString sUserFlagConditional_f;
-void BSFixedString_dtor(BSFixedString* string);
-
-// src: STRING "conditional" is the initial value of the static released by ScriptShared_destroy_sUserFlagConditional.
-void ScriptShared_destroy_sUserFlagConditional()
-{
-    BSFixedString_dtor(&sUserFlagConditional_f);
-}
-}   // namespace f4m_142bf7e70

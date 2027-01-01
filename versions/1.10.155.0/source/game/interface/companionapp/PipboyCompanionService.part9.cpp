@@ -844,59 +844,6 @@ BSCompanionService<PipboyCompanionService>::~BSCompanionService()
 }
 }   // namespace f4m_1409fe410
 
-// @f4 0x1409fe550
-// Json::FastWriter::~FastWriter   json.h:1765
-namespace f4m_1409fe560 {
-extern MemoryManager DAT_1438cc980;
-extern int DAT_1438cce00;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-
-extern const void* DAT_142d12f70[];
-
-struct FastWriter;
-void Json_Writer_dtor(FastWriter* writer);
-
-struct ScrapString
-{
-    union
-    {
-        char buffer[16];
-        char* pointer;
-    } text;
-    size_t size;
-    size_t capacity;
-
-    void Tidy()
-    {
-        if (capacity >= 16)
-        {
-            char* memory = text.pointer;
-            if (DAT_1438cce00 != 2)
-                MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-            DAT_1438cc980.Deallocate(memory, false);
-        }
-        capacity = 15;
-        size = 0;
-        text.buffer[0] = 0;
-    }
-};
-
-struct FastWriter
-{
-    const void* const* vtable;
-    ScrapString document;
-
-    void Json_FastWriter_dtor();
-};
-
-void FastWriter::Json_FastWriter_dtor()
-{
-    vtable = DAT_142d12f70;
-    document.Tidy();
-    Json_Writer_dtor(this);
-}
-}   // namespace f4m_1409fe560
-
 // @f4 0x1409fe6a0
 // BSCompanionService<PipboyCompanionService>::`scalar deleting destructor'
 namespace f4m_1409fe6b0 {
@@ -920,30 +867,6 @@ void* BSCompanionService_scalar_deleting_destructor(void* apArg1, int apArg2)
     return apArg1;
 }
 }   // namespace f4m_1409fe6b0
-
-// @f4 0x1409fe7f0
-// Json::FastWriter::`scalar deleting destructor'
-namespace f4m_1409fe800 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void Json_FastWriter_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-
-void* Json_FastWriter_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    Json_FastWriter_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_1409fe800
 
 // @f4 0x1409fe850
 // PipboyCompanionService::`scalar deleting destructor'

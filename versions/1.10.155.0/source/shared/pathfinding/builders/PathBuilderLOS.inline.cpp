@@ -1,11 +1,14 @@
 // The inline functions and templates of headers that the original's compiler wrote out for PathBuilderLOS.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) NavMeshSearchLOS;
+
 #include "bscore/bstarray.h"
 #include "bscore/bstsmallarray.h"
 #include "bspathfinding/bsfastnavmeshhandles.h"
 #include "bspathfinding/bsfastnavmeshlocation.h"
 #include "bspathfinding/bsvirtualpathingnode.h"
 #include "bssystem/bstsmartpointer.h"
+#include "shared/pathfinding/searches/navmeshsearchlos.h"
 #include "shared/pathfinding/searches/pathingrequestlos.h"
 
 template BSTArray<BSFastNavmeshEdgeHandle, BSTArrayHeapAllocator>::BSTArray(unsigned int, unsigned int);

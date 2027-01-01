@@ -47,6 +47,7 @@ template BSTArrayIterator<BSTEventSink<CompanionMenuEnabled> *> & BSTArrayIterat
 template bool ArrayEqualFunctor<BSTEventSink<CompanionMenuEnabled> *, BSTEventSink<CompanionMenuEnabled> *>::operator()(BSTEventSink<CompanionMenuEnabled> *const &, BSTEventSink<CompanionMenuEnabled> *const &) const;
 template unsigned int BSTArray<BSTEventSink<CompanionMenuEnabled> *, BSTArrayHeapAllocator>::Add(BSTEventSink<CompanionMenuEnabled> *const &);
 template unsigned int BSTArray<BSTEventSink<CompanionMenuEnabled> *, BSTArrayHeapAllocator>::AddUninitialized();
+template void BSTValueEventSource<CompanionMenuEnabled>::BroadcastEvent();
 template void BSTArray<BSTEventSink<CompanionMenuEnabled> *, BSTArrayHeapAllocator>::Clear(bool);
 template void BSTOptional<bool>::Create(bool const &);
 template void BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<CompanionMenuEnabled>>::Destroy(BSTGlobalEvent::EventSource<CompanionMenuEnabled> *);
@@ -64,8 +65,10 @@ template BSTGlobalEvent::EventSource<CompanionMenuEnabled> & BSTSingletonSDM<BST
 template BSTGlobalEvent::EventSource<CompanionMenuEnabled> & BSTSingletonSDMBase<BSTSDMTraits<BSTGlobalEvent::EventSource<CompanionMenuEnabled>, BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<CompanionMenuEnabled>>>>::QInstance();
 template BSTGlobalEvent::EventSource<CompanionMenuEnabled> *& BSTSingletonSDMBase<BSTSDMTraits<BSTGlobalEvent::EventSource<CompanionMenuEnabled>, BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<CompanionMenuEnabled>>>>::QInstancePtr();
 template bool const & BSTOptional<bool>::QValue() const;
+template bool const & BSTValueEventSource<CompanionMenuEnabled>::QValue() const;
 template void BSTArray<BSTEventSink<CompanionMenuEnabled> *, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 template void BSTOptional<bool>::SetValue(bool const &);
 template bool BSTOptional<bool>::SetValueIfDifferent(bool const &);
+template bool BSTValueEventSource<CompanionMenuEnabled>::SetValueIfDifferent(bool const &);
 template BSTArrayIterator<BSTEventSink<CompanionMenuEnabled> *> BSTArray<BSTEventSink<CompanionMenuEnabled> *, BSTArrayHeapAllocator>::begin();
 template BSTArrayIterator<BSTEventSink<CompanionMenuEnabled> *> BSTArray<BSTEventSink<CompanionMenuEnabled> *, BSTArrayHeapAllocator>::end();

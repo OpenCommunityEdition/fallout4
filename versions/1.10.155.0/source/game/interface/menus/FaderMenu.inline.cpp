@@ -1,9 +1,55 @@
 // The inline functions and templates of headers that the original's compiler wrote out for FaderMenu.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) FaderMenuDisplayState;
+struct __declspec(dllexport) FaderData;
+class __declspec(dllexport) FaderMenu;
+
+#include "bscore/bstarray.h"
+#include "bscore/bstevent.h"
+#include "bscore/bstglobalevent.h"
 #include "bscore/bstoptional.h"
 #include "bscore/bstvalueevent.h"
+#include "bsmenu/iuimessagedata.h"
+#include "bssystem/bstsmartpointer.h"
+#include "game/interface/menus/fadermenu.h"
+#include "game/interface/uimessagedata.h"
 #include "gamebryo/corelibs/nimain/nicolor.h"
 
+template FaderData * BSBetaDyncast<FaderData *, IUIMessageData *>(IUIMessageData *);
+template void BSTGlobalEvent::Notify<FaderMenuDisplayState>(FaderMenuDisplayState const &);
+template void BSTGlobalEvent::RegisterSink<BSTValueRequestEvent<FaderMenuDisplayState>>(BSTEventSink<BSTValueRequestEvent<FaderMenuDisplayState>> *);
+template void BSTGlobalEvent::UnregisterSink<BSTValueRequestEvent<FaderMenuDisplayState>>(BSTEventSink<BSTValueRequestEvent<FaderMenuDisplayState>> *);
+template BSTArrayConstIterator<BSTEventSink<FaderMenuDisplayState> *>::BSTArrayConstIterator(BSTEventSink<FaderMenuDisplayState> *const *);
+template BSTArrayIterator<BSTEventSink<FaderMenuDisplayState> *>::BSTArrayIterator(BSTEventSink<FaderMenuDisplayState> **);
+template BSTEventSink<BSTValueRequestEvent<FaderMenuDisplayState>>::BSTEventSink<BSTValueRequestEvent<FaderMenuDisplayState>>();
 template BSTOptional<NiColorA>::BSTOptional(NiColorA const &);
+template BSTSmartPointer<IFadeDoneCallback, BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer<IFadeDoneCallback, BSTSmartPointerIntrusiveRefCount>();
 template BSTValueEvent<NiColorA>::BSTValueEvent(NiColorA const &);
 template BSTValueEvent<NiColorA>::BSTValueEvent<NiColorA>();
+template BSTValueEventSource<FaderMenuDisplayState>::BSTValueEventSource<FaderMenuDisplayState>();
+template BSTArrayConstIterator<BSTEventSink<FaderMenuDisplayState> *>::~BSTArrayConstIterator<BSTEventSink<FaderMenuDisplayState> *>();
+template BSTArrayIterator<BSTEventSink<FaderMenuDisplayState> *>::~BSTArrayIterator<BSTEventSink<FaderMenuDisplayState> *>();
+template BSTEventSink<BSTValueRequestEvent<FaderMenuDisplayState>>::~BSTEventSink<BSTValueRequestEvent<FaderMenuDisplayState>>();
+template BSTSmartPointer<IFadeDoneCallback, BSTSmartPointerIntrusiveRefCount>::~BSTSmartPointer<IFadeDoneCallback, BSTSmartPointerIntrusiveRefCount>();
+template BSTValueEvent<NiColorA>::~BSTValueEvent<NiColorA>();
+template BSTValueEventSource<FaderMenuDisplayState>::~BSTValueEventSource<FaderMenuDisplayState>();
+template BSTSmartPointer<IFadeDoneCallback, BSTSmartPointerIntrusiveRefCount> const & BSTSmartPointer<IFadeDoneCallback, BSTSmartPointerIntrusiveRefCount>::operator=(BSTSmartPointer<IFadeDoneCallback, BSTSmartPointerIntrusiveRefCount> const &);
+template BSTSmartPointer<IFadeDoneCallback, BSTSmartPointerIntrusiveRefCount> const & BSTSmartPointer<IFadeDoneCallback, BSTSmartPointerIntrusiveRefCount>::operator=(IFadeDoneCallback *);
+template bool BSTSmartPointer<IFadeDoneCallback, BSTSmartPointerIntrusiveRefCount>::operator!() const;
+template bool BSTArrayConstIterator<BSTEventSink<FaderMenuDisplayState> *>::operator!=(BSTArrayConstIterator<BSTEventSink<FaderMenuDisplayState> *> const &) const;
+template IFadeDoneCallback * BSTSmartPointer<IFadeDoneCallback, BSTSmartPointerIntrusiveRefCount>::operator->() const;
+template BSTEventSink<FaderMenuDisplayState> *& BSTArrayIterator<BSTEventSink<FaderMenuDisplayState> *>::operator*() const;
+template BSTArrayIterator<BSTEventSink<FaderMenuDisplayState> *> & BSTArrayIterator<BSTEventSink<FaderMenuDisplayState> *>::operator++();
+template IFadeDoneCallback * BSTSmartPointerIntrusiveRefCount<IFadeDoneCallback>::Acquire(IFadeDoneCallback *);
+template void BSTValueEventSource<FaderMenuDisplayState>::BroadcastEvent();
+template void BSTValueEventSource<FaderMenuDisplayState>::ClearValue();
+template void BSTValueEventSource<FaderMenuDisplayState>::ClearValueIfHasValue();
+template bool BSTOptional<NiColorA>::IsEqualValue(NiColorA const &) const;
+template void BSTEventSource<FaderMenuDisplayState>::Notify(FaderMenuDisplayState const &);
+template void BSTEventSource<BSTValueRequestEvent<FaderMenuDisplayState>>::RegisterSink(BSTEventSink<BSTValueRequestEvent<FaderMenuDisplayState>> *);
+template void BSTSmartPointerIntrusiveRefCount<IFadeDoneCallback>::Release(IFadeDoneCallback *);
+template bool BSTOptional<NiColorA>::SetValueIfDifferent(NiColorA const &);
+template bool BSTValueEventSource<FaderMenuDisplayState>::SetValueIfDifferent(NiColorA const &);
+template void BSTEventSource<BSTValueRequestEvent<FaderMenuDisplayState>>::UnregisterSink(BSTEventSink<BSTValueRequestEvent<FaderMenuDisplayState>> *);
+template BSTArrayIterator<BSTEventSink<FaderMenuDisplayState> *> BSTArray<BSTEventSink<FaderMenuDisplayState> *, BSTArrayHeapAllocator>::begin();
+template BSTArrayIterator<BSTEventSink<FaderMenuDisplayState> *> BSTArray<BSTEventSink<FaderMenuDisplayState> *, BSTArrayHeapAllocator>::end();

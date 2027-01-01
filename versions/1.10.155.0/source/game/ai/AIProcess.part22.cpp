@@ -6566,42 +6566,6 @@ void ExtraInteraction_ForEach(LockedPartOwner* owner, void* argument)
 }
 }   // namespace f4m_140e32b30
 
-// @f4 0x140e32c00
-// BGSInventoryList::ForEach<AIProcessPriv::AddIfHelper>   bgsinventorylist.h:147
-namespace f4m_140e32c10 {
-// The engine's read/write lock (BSReadWriteLock).
-struct ReadWriteLock140e32c10 {
-    uint32_t writerThread;
-    uint32_t lockCount;
-};
-void BSReadWriteLock_LockForRead(ReadWriteLock140e32c10* lock) throw();  // lock for reading
-void BSReadWriteLock_UnlockRead(ReadWriteLock140e32c10* lock);          // unlock after reading
-
-// Holds a read lock for the lifetime of the scope.
-struct ReadLockGuard140e32c10 {
-    explicit ReadLockGuard140e32c10(ReadWriteLock140e32c10* lock) : lock(lock) { BSReadWriteLock_LockForRead(lock); }
-    ~ReadLockGuard140e32c10() { if (lock) BSReadWriteLock_UnlockRead(lock); }
-    ReadWriteLock140e32c10* lock;
-};
-
-struct Collection140e32c10 {
-    char pad00[0x58];
-    char items[0x20];             // 58
-    ReadWriteLock140e32c10 lock;  // 78
-
-    void BGSInventoryList_ForEach(void* argument);
-};
-// Work on the items with `argument`.
-void BSTArray_ForEach_4(void* items, void* argument) throw();
-
-// Run BSTArray_ForEach_4 on the items under the read lock.
-void Collection140e32c10::BGSInventoryList_ForEach(void* argument)
-{
-    ReadLockGuard140e32c10 guard(&lock);
-    BSTArray_ForEach_4(items, argument);
-}
-}   // namespace f4m_140e32c10
-
 // @f4 0x140e32cc0
 // BGSInventoryList::ForEach<BuildMultiTargetObjectListFunctor>   bgsinventorylist.h:147
 namespace f4m_140e32cd0 {

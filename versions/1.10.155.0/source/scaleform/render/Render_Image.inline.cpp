@@ -8,12 +8,14 @@ namespace Scaleform { namespace Render { class __declspec(dllexport) TextureImag
 namespace Scaleform { namespace Render { class __declspec(dllexport) SubImage; } }
 namespace Scaleform { namespace Render { class __declspec(dllexport) ImageUpdate; } }
 namespace Scaleform { namespace Render { class __declspec(dllexport) ImageSwizzler; } }
+namespace Scaleform { class __declspec(dllexport) File; }
 namespace Scaleform { namespace Render { class __declspec(dllexport) Color; } }
 namespace Scaleform { namespace Render { class __declspec(dllexport) TextureManager; } }
 
 #include "scaleform/kernel/sf_allocator.h"
 #include "scaleform/kernel/sf_array.h"
 #include "scaleform/kernel/sf_atomic.h"
+#include "scaleform/kernel/sf_file.h"
 #include "scaleform/kernel/sf_list.h"
 #include "scaleform/kernel/sf_memory.h"
 #include "scaleform/kernel/sf_memoryheap.h"

@@ -29025,58 +29025,6 @@ bool BSTArray<BSScript::Variable, BSScrapArrayAllocator>::CopyTo<BSScript::Varia
 }
 }   // namespace f4m_14053cef0
 
-// @f4 0x14053d000
-// UIMessageDataFactory::CreateT<ConsoleData>   iuimessagedata.h:32
-namespace f4m_14053d010 {
-struct Result1;
-struct Object;
-
-struct Result1
-{
-	void** pVtable;
-	char pad08[0x10];
-	unsigned int u18;
-	char pad1c[0x4];
-	unsigned __int64 u20;
-	unsigned int u28;
-	char pad2c[0x4];
-	unsigned __int64 u30;
-};
-
-struct Object
-{
-	Result1* p0;
-};
-
-extern unsigned int DAT_1438cce00;
-extern MemoryManager DAT_1438cc980;
-extern void* DAT_142c9c148[];
-void MemoryManager_UpdateInitState(void*, void*);
-void UIMessage_ctor(Result1*);
-
-Object* UIMessageDataFactory_CreateT(Object* apThis)
-{
-	if (DAT_1438cce00 != 2)
-	{
-	MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-	}
-	Result1* r1 = static_cast<Result1*>(DAT_1438cc980.Allocate(0x38, 0, false));
-	if (r1)
-	{
-	UIMessage_ctor(r1);
-	r1->u18 = 5;
-	r1->pVtable = DAT_142c9c148;
-	apThis->p0 = r1;
-	r1->u20 = 0;
-	r1->u28 = 0;
-	r1->u30 = 0;
-	return apThis;
-	}
-	apThis->p0 = r1;
-	return apThis;
-}
-}   // namespace f4m_14053d010
-
 // @f4 0x14053d3b0
 // BSCore::CreateThreadScrapFunction<enum BSContainer::ForEachResult __cdecl(BSScript::Object *),<lambda_2a8cb998809d0cbef756f4096142a1a9> >   bstscrapfunction.h:51
 namespace f4m_14053d3c0 {
@@ -35226,29 +35174,6 @@ NamedPointerRecord::NamedPointerRecord(void *initialPointer,
     : name(source), pointer(initialPointer) {}
 }   // namespace f4m_140548690
 
-// @f4 0x140548860
-// BSTSmartPointer<BSScript::Object,BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer<BSScript::Object,BSTSmartPointerIntrusiveRefCount>   bstsmartpointer.h:116
-namespace f4m_140548870 {
-struct LockedRefObject;
-
-void BSScript_Object_IncRef(LockedRefObject* object);  // takes a reference (spin-locked count at +0x28)
-
-// reasoned name: a smart pointer whose constructor takes a reference on the pointee
-struct LockedRefObjectPtr
-{
-    LockedRefObjectPtr(LockedRefObject* object);
-
-    LockedRefObject* ptr;  // 00
-};
-
-LockedRefObjectPtr::LockedRefObjectPtr(LockedRefObject* object)
-{
-    ptr = object;
-    if (object)
-        BSScript_Object_IncRef(object);
-}
-}   // namespace f4m_140548870
-
 // @f4 0x140549110
 // std::_Callable_obj<`anonymous namespace'::SetPapyrusVarFunctor,0>::_Callable_obj<`anonymous namespace'::SetPapyrusVarFunctor,0>   xrefwrap:409
 namespace f4m_140549120 {
@@ -35314,18 +35239,6 @@ RefStringPair* RefStringPair::std_Callable_obj_ctor_3( const RefStringPair& othe
     return this;
 }
 }   // namespace f4m_140549170
-
-// @f4 0x140549430
-// std::function<enum BSContainer::ForEachResult __cdecl(BSScript::Object *)>::function<enum BSContainer::ForEachResult __cdecl(BSScript::Object *)>   functional:661
-namespace f4m_140549440 {
-void std_Func_class_Resetm(void* apThis);
-
-void* std_function_ctor_2(void* apThis)
-{
-	std_Func_class_Resetm(apThis);
-	return apThis;
-}
-}   // namespace f4m_140549440
 
 // @f4 0x140549540
 // BSStream::BSStream   bsstream.h:131
@@ -35756,38 +35669,6 @@ void BSScrapArray_dtor_4(Object* object)
     BSTArrayBase_dtor(&object->count);
 }
 }   // namespace f4m_140549c10
-
-// @f4 0x140549c60
-// BSSimpleList<TESQuestStageItem *>::~BSSimpleList<TESQuestStageItem *>   bssimplelist.inl:40
-namespace f4m_140549c70 {
-struct ListNode {
-    void* field_0;
-    ListNode* next;
-};
-
-extern int DAT_1438cce00;
-extern char DAT_1438cc980;
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, int flags);
-
-// Releases every node of a singly linked list, recursively releasing each node's own list.
-void BSSimpleList_dtor(ListNode* list)
-{
-    while (list->next) {
-        ListNode* next = list->next->next;
-        list->next->next = 0;
-        ListNode* node = list->next;
-        if (node) {
-            BSSimpleList_dtor(node);
-            if (DAT_1438cce00 != 2)
-                MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-            MemoryManager_Deallocate(&DAT_1438cc980, node, 0);
-        }
-        list->next = next;
-    }
-    list->field_0 = 0;
-}
-}   // namespace f4m_140549c70
 
 // @f4 0x140549db0
 // BSTArray<`anonymous namespace'::ForceReloadLoadingTask *,BSScrapArrayAllocator>::~BSTArray<`anonymous namespace'::ForceReloadLoadingTask *,BSScrapArrayAllocator>   bstarray.inl:155
@@ -36661,18 +36542,6 @@ struct Owner_14054b710 {
 uint64_t BSTSmartPointer_op_arrow_3(Owner_14054b710* p) { return p->value; }
 }   // namespace f4m_14054b710
 
-// @f4 0x14054b710
-// BSTSmartPointer<BSScript::Object,BSTSmartPointerIntrusiveRefCount>::operator->   bstsmartpointer.h:255
-namespace f4m_14054b720 {
-// Stand-in for the pointed-to type until include/ defines it.
-struct Owner_14054b720 {
-    uint64_t value;
-};
-
-// Reads the value through argument 1.
-uint64_t BSTSmartPointer_op_arrow_4(Owner_14054b720* p) { return p->value; }
-}   // namespace f4m_14054b720
-
 // @f4 0x14054b730
 // NiPointer<ActorKnowledge>::operator->   nismartpointer.h:137
 namespace f4m_14054b740 {
@@ -36733,18 +36602,6 @@ struct Owner_14054b780 {
 uint64_t BSResource_RHandleType_op_arrow(Owner_14054b780* p) { return p->value; }
 }   // namespace f4m_14054b780
 
-// @f4 0x14054b780
-// std::unique_ptr<ConsoleData,std::default_delete<ConsoleData> >::operator->   memory:1408
-namespace f4m_14054b790 {
-// Stand-in for the pointed-to type until include/ defines it.
-struct Owner_14054b790 {
-    uint64_t value;
-};
-
-// Reads the value through argument 1.
-uint64_t std_unique_ptr_op_arrow(Owner_14054b790* p) { return p->value; }
-}   // namespace f4m_14054b790
-
 // @f4 0x14054b7d0
 // BSTArrayIterator<BSTTuple<unsigned int,NiPointer<ActorKnowledge> > >::operator*   bstarray.inl:1707
 namespace f4m_14054b7e0 {
@@ -36768,18 +36625,6 @@ struct Owner_14054b7f0 {
 // Reads the value through argument 1.
 uint64_t BSTArrayIterator_op_times_4(Owner_14054b7f0* p) { return p->value; }
 }   // namespace f4m_14054b7f0
-
-// @f4 0x14054b800
-// std::unique_ptr<ConsoleData,std::default_delete<ConsoleData> >::operator*   memory:1403
-namespace f4m_14054b810 {
-// Stand-in for the pointed-to type until include/ defines it.
-struct Owner_14054b810 {
-    uint64_t value;
-};
-
-// Reads the value through argument 1.
-uint64_t std_unique_ptr_op_times(Owner_14054b810* p) { return p->value; }
-}   // namespace f4m_14054b810
 
 // @f4 0x14054b810
 // operator*   nicolor.inl:97
@@ -39129,21 +38974,6 @@ void* BSScript_Variable_scalar_deleting_destructor(void* object, uint32_t flags)
 }
 }   // namespace f4m_14054d7c0
 
-// @f4 0x14054d840
-// BSTSmartPointerIntrusiveRefCount<BSScript::Object>::Acquire   bstsmartpointer.h:416
-namespace f4m_14054d850 {
-void BSScript_Object_IncRef(void*);
-
-void* BSTSmartPointerIntrusiveRefCount_Acquire(void* apArg1)
-{
-    if (apArg1 != 0)
-    {
-        BSScript_Object_IncRef(apArg1);
-    }
-    return apArg1;
-}
-}   // namespace f4m_14054d850
-
 // @f4 0x14054d8e0
 // BSTArray<`anonymous namespace'::ForceReloadLoadingTask *,BSScrapArrayAllocator>::Add   bstarray.inl:584
 namespace f4m_14054d8f0 {
@@ -40081,40 +39911,6 @@ void EventQueue::OutputInfoStream_FlushBuffer() {
 }
 }   // namespace f4m_14054ed30
 
-// @f4 0x14054ed80
-// BSResource::EntryDBBase<BSResource::EntryDBTraits<BSTextureDB::DBTraits,BSResource::EntryDB<BSTextureDB::DBTraits> > >::FlushReleaseQueue   bsresourceentrydb.h:966
-namespace f4m_14054ed90 {
-extern "C" void BSResource_EntryBucketQueue_Process(void* arg1, void* arg2);
-
-extern "C" void BSResource_EntryDBBase_FlushReleaseQueue(void* self)
-{
-    void* ptr = self;
-    BSResource_EntryBucketQueue_Process((uint8_t*)self + 0x22600, &ptr);
-}
-}   // namespace f4m_14054ed90
-
-// @f4 0x14054eda0
-// BSResource::EntryDB<BSTextureDB::DBTraits>::FlushReleases   bsresourceentrydb.h:1700
-namespace f4m_14054edb0 {
-extern "C" void BSResource_EntryBucketQueue_Process(void* self, void* ptr);
-
-extern "C" void BSResource_EntryDB_FlushReleases(void* self, uint8_t flag)
-{
-    if (flag) {
-        uint8_t* base = reinterpret_cast<uint8_t*>(self) + 0x100;
-        uint8_t* p = base + 0x22600;
-        uint64_t count = 0x40;
-        do {
-            BSResource_EntryBucketQueue_Process(p, &base);
-            --count;
-        } while (count != 0);
-    } else {
-        uint8_t* base = reinterpret_cast<uint8_t*>(self) + 0x100;
-        BSResource_EntryBucketQueue_Process(base + 0x22600, &base);
-    }
-}
-}   // namespace f4m_14054edb0
-
 // @f4 0x14054ee30
 // BSQueuedResourceCollection<BSResource::EntryDB<BShkbHkxDB::DBTraits>,2>::ForceLoad   bsqueuedresourcecollection.h:249
 namespace f4m_14054ee40 {
@@ -40204,13 +40000,6 @@ extern "C" void* ForceReloadLoadingTask_GetGraphManagerToLoad(TargetObject* self
     return nullptr;
 }
 }   // namespace f4m_14054f000
-
-// @f4 0x14054f010
-// BSSimpleList<TESQuestStageItem *>::GetItem   bssimplelist.inl:80
-namespace f4m_14054f020 {
-// Returns the object itself.
-void* BSSimpleList_GetItem(void* self) { return self; }
-}   // namespace f4m_14054f020
 
 // @f4 0x14054f020
 // BGSTerrainManager::GetLODLandRoot   bgsterrainmanager.h:111
@@ -40332,19 +40121,6 @@ void* NiTexture_GetName(UnkObject* self) {
     return &self->unk10;
 }
 }   // namespace f4m_14054f0a0
-
-// @f4 0x14054f0f0
-// BSSimpleList<TESQuestStageItem *>::GetNext   bssimplelist.inl:86
-namespace f4m_14054f100 {
-struct UnkObject {
-    uint64_t unk00;
-    void* unk08;
-};
-
-void* BSSimpleList_GetNext(UnkObject* self) {
-    return self->unk08;
-}
-}   // namespace f4m_14054f100
 
 // @f4 0x14054f100
 // BSTScatterTableKernel<BSTScatterTableTraits<TESQuest *,QuestTargetArray *,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<TESQuest *>,BSTScatterTableHeapAllocator<BSTScatterTableEntry   bstscattertable.h:171
@@ -40998,42 +40774,6 @@ uint64_t BSScript_ObjectTypeInfo_QInitialValues(uint64_t arg1)
     return value2 + ((static_cast<uint64_t>((static_cast<uint32_t>((static_cast<uint64_t>(value1) >> 8)) & 0x3ff)) + (static_cast<uint64_t>((static_cast<uint32_t>((static_cast<uint64_t>(value1) >> 8)) & 0x3ff)) * 2) + static_cast<uint64_t>((static_cast<uint32_t>((static_cast<uint64_t>(value1) >> 3)) & 0x1f))) * 8);
 }
 }   // namespace f4m_14054faa0
-
-// @f4 0x14054fb60
-// BSTSingletonSDM<GameScript::TimerEventHandler,BSTSingletonSDMOpStaticBuffer>::QInstance   bstsingleton.h:200
-namespace f4m_14054fb70 {
-extern void* DAT_1459da230;
-
-// src: reasoned name (a global accessor; its real name is not known yet). Returns the pointer stored in global 0x1459da230.
-void* BSTSingletonSDM_QInstance_8()
-{
-    return DAT_1459da230;
-}
-}   // namespace f4m_14054fb70
-
-// @f4 0x14054fbf0
-// BSTSingletonSDMBase<BSTSDMTraits<GameScript::TimerEventHandler,BSTSingletonSDMOpStaticBuffer<GameScript::TimerEventHandler> > >::QInstance   bstsingleton.h:138
-namespace f4m_14054fc00 {
-extern void* DAT_1459da230;
-
-// src: reasoned name (a global accessor; its real name is not known yet). Returns the pointer stored in global 0x1459da230.
-void* BSTSingletonSDMBase_QInstance_8()
-{
-    return DAT_1459da230;
-}
-}   // namespace f4m_14054fc00
-
-// @f4 0x14054fc80
-// BSTSingletonSDMBase<BSTSDMTraits<GameScript::TimerEventHandler,BSTSingletonSDMOpStaticBuffer<GameScript::TimerEventHandler> > >::QInstancePtr   bstsingleton.h:81
-namespace f4m_14054fc90 {
-extern void* DAT_1459da230;
-
-// src: reasoned name (a global accessor; its real name is not known yet). Returns the address of global 0x1459da230.
-void* BSTSingletonSDMBase_QInstancePtr_8()
-{
-    return &DAT_1459da230;
-}
-}   // namespace f4m_14054fc90
 
 // @f4 0x14054fca0
 // BSScript::PropertyTypeInfo::QIsAutoProp   bsscriptpropertytypeinfo.h:115
@@ -42144,42 +41884,6 @@ deferRelease:
     ReleaseQueue.buckets[(auiStep - 1) & 63].Push(apEntry);
 }
 }   // namespace f4m_1405506b0
-
-// @f4 0x140550850
-// BSSimpleList<TESQuestStageItem *>::RemoveAll   bssimplelist.inl:19
-namespace f4m_140550860 {
-extern MemoryManager DAT_1438cc980;
-extern int32_t DAT_1438cce00;
-void MemoryManager_UpdateInitState(MemoryManager* a_manager, int32_t* a_state);
-
-struct ListNode_140550860
-{
-    void* item;      // 00
-    ListNode_140550860* next;  // 08
-
-    void BSSimpleList_RemoveAll(void (*a_func)(ListNode_140550860*, void*), void* a_context);
-};
-
-void ListNode_140550860::BSSimpleList_RemoveAll(void (*a_func)(ListNode_140550860*, void*), void* a_context)
-{
-    while (next) {
-        ListNode_140550860* node = next;
-        ListNode_140550860* following = node->next;
-        node->next = 0;
-        if (a_func) {
-            a_func(next, a_context);
-        } else if (ListNode_140550860* doomed = next) {
-            doomed->BSSimpleList_RemoveAll(0, 0);
-            if (DAT_1438cce00 != 2) {
-                MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-            }
-            DAT_1438cc980.Deallocate(doomed, false);
-        }
-        next = following;
-    }
-    item = 0;
-}
-}   // namespace f4m_140550860
 
 // @f4 0x140550980
 // BSPortalGraph::RemoveAllOccluders   bsportalgraph.h:224
@@ -44840,50 +44544,6 @@ void* SetPapyrusVarFunctorImpl::_Move(void* _Where)
     return obj;
 }
 }   // namespace f4m_140554230
-
-// @f4 0x1405542d0
-// std::_Func_class<enum BSContainer::ForEachResult,BSScript::Object *,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::_Resetm   functional:515
-namespace f4m_1405542e0 {
-struct FunctionStorage
-{
-    typedef std::_Get_function_impl<void()>::type::_Ptrt Callable;
-
-    uintptr_t inlineStorage[3];
-    Callable* implementation;
-
-    bool IsLocal() const
-    {
-        return static_cast<const void*>(implementation) == inlineStorage;
-    }
-
-    void Clear()
-    {
-        if (implementation)
-        {
-            implementation->_Delete_this(!IsLocal());
-            implementation = 0;
-        }
-    }
-
-    void std_Func_class_Resetm(FunctionStorage&& source);
-};
-
-void FunctionStorage::std_Func_class_Resetm(FunctionStorage&& source)
-{
-    if (!source.implementation)
-        implementation = 0;
-    else if (source.IsLocal())
-    {
-        implementation = source.implementation->_Move(inlineStorage);
-        source.Clear();
-    }
-    else
-    {
-        implementation = source.implementation;
-        source.implementation = 0;
-    }
-}
-}   // namespace f4m_1405542e0
 
 // @f4 0x1405543b0
 // std::_Func_impl<std::_Callable_obj<<lambda_0ac213b79358205ad00d8af60d7bd050>,0>,BSTThreadScrapSTLAllocator<void>,enum BSContainer::ForEachResult,unsigned int,float,std::_Nil,std::_Nil,std::_Nil,std::_   functional:239

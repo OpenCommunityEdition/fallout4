@@ -97,49 +97,6 @@ void BSResource_Streamer_dtor(Table_1414aa540* table)
 }
 }   // namespace f4m_1414aa540
 
-// @f4 0x1414aa650
-// hkRefPtr<hkbAnimationBindingSet>::~hkRefPtr<hkbAnimationBindingSet>   hkrefptr.inl:61
-namespace f4m_1414aa660 {
-// Object with a 16-bit reference count packed next to a 16-bit owner count in one 32-bit word.
-class PackedRefObject
-{
-public:
-    virtual void Slot00();
-    virtual void Slot01();
-    virtual void Slot02();
-    virtual void DeleteThis();  // slot 3
-
-    uint16_t refCount;    // 0x08
-    uint16_t ownerCount;  // 0x0a
-};
-
-// Smart pointer to a packed-count object.
-struct PackedRefPointer
-{
-    PackedRefObject* object;
-};
-
-// Releases the pointer: drops one reference (deleting the object on the last) and clears it.
-void hkRefPtr_dtor(PackedRefPointer* pointer)
-{
-    PackedRefObject* object = pointer->object;
-    if (object && object->ownerCount)
-    {
-        long* word = reinterpret_cast<long*>(&object->refCount);
-        long oldValue;
-        long newValue;
-        do
-        {
-            oldValue = *word;
-            newValue = (oldValue & 0xffff0000) | ((oldValue - 1) & 0xffff);
-        } while (_InterlockedCompareExchange(word, newValue, oldValue) != oldValue);
-        if ((newValue & 0xffff) == 0)
-            object->DeleteThis();
-    }
-    pointer->object = 0;
-}
-}   // namespace f4m_1414aa660
-
 // @f4 0x1414aa760
 // BShkbHkxDB::StreamAdaptor::~StreamAdaptor   bshkbhkxdb.cpp:150
 namespace f4m_1414aa770 {
@@ -646,40 +603,6 @@ void* BSResource_EntryDB_scalar_deleting_destructor(void* apArg1, int apArg2)
     return apArg1;
 }
 }   // namespace f4m_1414aae30
-
-// @f4 0x1414aae80
-// IBSTCreator<BSAnimationDBData>::`scalar deleting destructor'
-namespace f4m_1414aae90 {
-class BSAnimationDBData;
-
-// Interface for factory creators producing objects of type T.
-template <class T>
-class IBSTCreator
-{
-public:
-    virtual ~IBSTCreator() {}
-};
-
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
-extern int DAT_1438cce00;
-extern uint8_t DAT_1438cc980[];
-
-// src: RTTI (IBSTCreator<BSAnimationDBData> vtable slot 0, the
-// scalar deleting destructor)
-IBSTCreator<BSAnimationDBData>* BSAnimationDBDataCreator_ScalarDeletingDestructor(IBSTCreator<BSAnimationDBData>* creator, uint32_t flags)
-{
-    creator->IBSTCreator<BSAnimationDBData>::~IBSTCreator();
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, creator, 0);
-    }
-    return creator;
-}
-}   // namespace f4m_1414aae90
 
 // @f4 0x1414aaed0
 // BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::DBTraits> >::CArgs>,BSResource::EntryDB<BShkbHkxDB::DBTrait

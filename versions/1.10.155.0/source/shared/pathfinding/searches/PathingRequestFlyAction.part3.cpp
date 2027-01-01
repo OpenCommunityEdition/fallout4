@@ -581,46 +581,6 @@ void* PathingRequestFlyAction_scalar_deleting_destructor(void* apArg1, int apArg
 }
 }   // namespace f4m_140793b90
 
-// @f4 0x140793c50
-// PathingRequestFlyAction::QActionFailedIdle   pathingrequestflyaction.h:186
-namespace f4m_140793c60 {
-struct Obj {
-    char m_pad_0x0[0x188];
-    void* m_value;
-};
-
-void* PathingRequestFlyAction_QActionFailedIdle(Obj* self) { return self->m_value; }
-}   // namespace f4m_140793c60
-
-// @f4 0x140793c60
-// PathingRequestFlyAction::QActionIdle   pathingrequestflyaction.h:172
-namespace f4m_140793c70 {
-struct Obj {
-    char m_pad_0x0[0x180];
-    void* m_value;
-};
-
-void* PathingRequestFlyAction_QActionIdle(Obj* self) { return self->m_value; }
-}   // namespace f4m_140793c70
-
-// @f4 0x140793c70
-// PathingRequestFlyAction::QEntryIdle   pathingrequestflyaction.h:158
-namespace f4m_140793c80 {
-struct Obj {
-    char m_pad_0x0[0x178];
-    void* m_value;
-};
-
-void* PathingRequestFlyAction_QEntryIdle(Obj* self) { return self->m_value; }
-}   // namespace f4m_140793c80
-
-// @f4 0x140793c80
-// PathingRequestFlyAction::QTarget   pathingrequestflyaction.h:130
-namespace f4m_140793c90 {
-struct Obj { char m_pad[1]; };
-Obj* PathingRequestFlyAction_QTarget(Obj* self) { return (Obj*)((char*)self + 0x164); }
-}   // namespace f4m_140793c90
-
 // @f4 0x142a66240
 // SubgraphDataUtils::`dynamic initializer for 'EmptyIdentifierSC''   bssubgraphdatatypes.h:71
 namespace f4m_142a66250 {

@@ -9,26 +9,16 @@
 "atan2f_f": "atan2f"
 },
 "3": {
-"??_7?$MovementArbitrationScheme@VMovementVector@f4m_14256a520@@@f4m_14256a520@@6B@": "??_7?$MovementArbitrationScheme@VMovementVector@@@@6B@",
 "??_7?$MovementArbitrationScheme@VMovementVector@f4m_14256a570@@@f4m_14256a570@@6B@": "??_7?$MovementArbitrationScheme@VMovementVector@@@@6B@",
 "?DAT_1430369f8@f4m_14256a2e0@@3PAPEAXA": "??_7MovementArbitrationVectorAdd@@6B@",
-"?DAT_1438cc980@f4m_14256a520@@3UMemoryManager@1@A": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
 "?DAT_1438cc980@f4m_14256a570@@3UMemoryManager@1@A": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
-"?DAT_1438cce00@f4m_14256a520@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
 "?DAT_1438cce00@f4m_14256a570@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
-"?DEG_15_f@f4m_142b40b40@@3MA": "DEG_15",
 "?DEG_15_f@f4m_142b40b80@@3MA": "DEG_15",
-"?DEG_1_f@f4m_142b40b40@@3MA": "DEG_1",
-"?DEG_1_f@f4m_142b40b60@@3MA": "DEG_1",
 "?DEG_1_f@f4m_142b40ba0@@3MA": "DEG_1",
 "?DEG_1_f@f4m_142b40bc0@@3MA": "DEG_1",
-"?DEG_TO_RAD@f4m_142b40b60@@3MA": "DEG_TO_RAD",
 "?DoArbitrate@?$MovementArbitrationMaxWeight@VMovementVector@f4m_14256a5c0@@@f4m_14256a5c0@@SA_NAEAV?$WeightedModifierVisitor@VMovementVector@f4m_14256a5c0@@@2@AEAVMovementVector@2@@Z": "?DoArbitrate@?$MovementArbitrationMaxWeight@VMovementVector@@@@SA_NAEAV?$WeightedModifierVisitor@VMovementVector@@@@AEAVMovementVector@@@Z",
-"?MemoryManager_Deallocate@f4m_14256a520@@YAXPEAUMemoryManager@1@PEAX_N@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
 "?MemoryManager_Deallocate@f4m_14256a570@@YAXPEAUMemoryManager@1@PEAX_N@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
-"?MemoryManager_UpdateInitState@f4m_14256a520@@YAXPEAUMemoryManager@1@PEAH@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
 "?MemoryManager_UpdateInitState@f4m_14256a570@@YAXPEAUMemoryManager@1@PEAH@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
-"?MovementArbitrationScheme_scalar_deleting_destructor@?$MovementArbitrationScheme@VMovementVector@f4m_14256a520@@@f4m_14256a520@@QEAAPEAXI@Z": "??_E?$MovementArbitrationScheme@VMovementVector@@@@UEAAPEAXI@Z",
 "?MovementArbitrationVectorAdd_ctor@f4m_14256a2e0@@YAPEAPEAXPEAPEAX@Z": "??0MovementArbitrationVectorAdd@@QEAA@XZ",
 "?MovementArbitrationVectorAdd_dtor@f4m_14256a300@@YAXPEAX@Z": "??1MovementArbitrationVectorAdd@@UEAA@XZ",
 "?MovementArbitrationVectorAdd_scalar_deleting_destructor@?$MovementArbitrationScheme@VMovementVector@f4m_14256a570@@@f4m_14256a570@@QEAAPEAXI@Z": "??_EMovementArbitrationVectorAdd@@UEAAPEAXI@Z",
@@ -39,8 +29,6 @@
 "?fMaxAngleToConsiderForwardC_f@f4m_142b40b80@@3MA": "fMaxAngleToConsiderForwardC",
 "?fSmallAngleS_f@f4m_142b40ba0@@3MA": "fSmallAngleS",
 "?fSmallAngleSpeedS_f@f4m_142b40bc0@@3MA": "fSmallAngleSpeedS",
-"?init_DEG_15@f4m_142b40b40@@YAXXZ": "`dynamic initializer for 'DEG_15''",
-"?init_DEG_1@f4m_142b40b60@@YAXXZ": "`dynamic initializer for 'DEG_1''",
 "DAT_1430369e0": "??_7?$MovementArbitrationScheme@VMovementVector@@@@6B@"
 }
 }

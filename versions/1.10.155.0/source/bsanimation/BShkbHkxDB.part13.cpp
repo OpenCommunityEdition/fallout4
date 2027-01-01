@@ -67,17 +67,6 @@ void BSFixedString_dtor(void *object);
 void destroy_hkxDBDataName() { BSFixedString_dtor(&hkxDBDataName_f); }
 }   // namespace f4m_142bfbf30
 
-// @f4 0x142bfbf30
-// `BSTSingletonImplicit<BSTFactoryManager<BSFixedString,IBSTCreator<BSAnimationDBData>,32,BSTSingletonImplicit> >::QInstance'::`10'::`dynamic atexit destructor for 'instance''
-namespace f4m_142bfbf40 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char DAT_145adfb38;
-void BSTScatterTableBase_dtor(void *object);
-
-void QInstance_10_destroy_instance() { BSTScatterTableBase_dtor(&DAT_145adfb38); }
-}   // namespace f4m_142bfbf40
-
 // @f4 0x142bfbf40
 // `anonymous namespace'::`dynamic atexit destructor for 'registerProjectDBData''
 namespace f4m_142bfbf50 {

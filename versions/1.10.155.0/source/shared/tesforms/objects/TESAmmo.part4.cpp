@@ -7,24 +7,6 @@
 #include "BSScrapArray.h"
 #include <cstdint>
 
-// @f4 0x14030c550
-// <lambda_3763db3ea44bebb6b5a5ba80abe5d030>::<lambda_3763db3ea44bebb6b5a5ba80abe5d030>   bsmodeldb.h:365
-namespace f4m_14030c560 {
-// Private stand-in (Q5 debt): a two-pointer record.
-struct PairB220 {
-    void* first;
-    void* second;
-};
-
-// Initializes the record from the two arguments and returns it.
-PairB220* lambda_3763db3e_ctor(PairB220* self, void* first, void* second)
-{
-    self->first = first;
-    self->second = second;
-    return self;
-}
-}   // namespace f4m_14030c560
-
 // @f4 0x14030c570
 // <lambda_3763db3ea44bebb6b5a5ba80abe5d030>::operator()   bsmodeldb.h:365
 namespace f4m_14030c580 {
@@ -51,86 +33,6 @@ bool HolderStub::lambda_3763db3e_op_call(void **item)
     return *this->slot == 0;
 }
 }   // namespace f4m_14030c580
-
-// @f4 0x14030c5b0
-// <lambda_b4f61d57904c0ffecd01dc78c216c0cd>::<lambda_b4f61d57904c0ffecd01dc78c216c0cd>   setting.h:704
-namespace f4m_14030c5c0 {
-// Private stand-in (Q5 debt): a two-pointer record.
-struct PairB220 {
-    void* first;
-    void* second;
-};
-
-// Initializes the record from the two arguments and returns it.
-PairB220* lambda_b4f61d57_ctor(PairB220* self, void* first, void* second)
-{
-    self->first = first;
-    self->second = second;
-    return self;
-}
-}   // namespace f4m_14030c5c0
-
-// @f4 0x14030c5d0
-// <lambda_b4f61d57904c0ffecd01dc78c216c0cd>::operator()   setting.h:704
-namespace f4m_14030c5e0 {
-struct MaskResponder14b5 {
-    virtual void open();
-    virtual void close();
-    virtual void sync();
-    virtual unsigned char consult(void* arg);   // 0x18
-};
-
-struct FlagHolder14b5 {
-    unsigned char* flags;            // 0x00
-    MaskResponder14b5* consulted;    // 0x08
-};
-
-int lambda_b4f61d57_op_call(FlagHolder14b5* self, void* unused, void* arg)
-{
-    if (arg != NULL) {
-        void* a = arg;
-        MaskResponder14b5* responder = self->consulted;
-        unsigned char* flags = self->flags;
-        unsigned char answer = responder->consult(a);
-        *flags &= answer;
-    }
-    return true;
-}
-}   // namespace f4m_14030c5e0
-
-// @f4 0x14030c630
-// <lambda_8070c6ed09f52be4e953113e631d0082>::operator()   setting.h:728
-namespace f4m_14030c640 {
-// lambda_8070c6ed_op_call: a for-each callback: asks the checker at +0x08 about each item (its virtual function 4) and ANDs the
-// answer into the result flag at +0x00. Always asks to continue (returns 1).
-// src: reasoned (name unknown)
-
-struct Item_14030c640;
-
-class Checker_14030c640 {
-public:
-    virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual bool Unk04(Item_14030c640* a_item);  // 20
-};
-
-struct Callback_14030c640 {
-    bool*              result;   // 00
-    Checker_14030c640* checker;  // 08
-
-    uint32_t lambda_8070c6ed_op_call(void* a_key, Item_14030c640* a_item);
-};
-
-uint32_t Callback_14030c640::lambda_8070c6ed_op_call(void* a_key, Item_14030c640* a_item)
-{
-    if (a_item) {
-        *result &= checker->Unk04(a_item);
-    }
-    return 1;
-}
-}   // namespace f4m_14030c640
 
 // @f4 0x14030c870
 // TESAmmo::~TESAmmo   tesammo.cpp:75

@@ -62,8 +62,6 @@
 "?destroy_sReverbFactory@f4m_1429d06f0@@YAXXZ": "`anonymous namespace'::`dynamic atexit destructor for 'sReverbFactory''",
 "?etMemContextS@f4m_1404bc840@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A",
 "?init_sReverbFactory@f4m_1429d06f0@@YAXXZ": "`anonymous namespace'::`dynamic initializer for 'sReverbFactory''",
-"?lambda_8070c6ed_op_call@f4m_1404bc750@@YAHPEAUCheckAll@1@PEAUUnused@1@PEAUItem@1@@Z": "<lambda_8070c6ed09f52be4e953113e631d0082>::operator()",
-"?lambda_b4f61d57_op_call@f4m_1404bc6f0@@YAHPEAUFlagHolder14b5@1@PEAX1@Z": "<lambda_b4f61d57904c0ffecd01dc78c216c0cd>::operator()",
 "DAT_142c4a918": "??_7?$SettingT@VGameSettingCollection@@@@6B@",
 "DAT_1436efdd8": "?uiReverbClassCount@?A0x8ad486ae@@3V?$SettingT@VGameSettingCollection@@@@A",
 "DAT_1436efde0": "?uiReverbClassCount@?A0x8ad486ae@@3V?$SettingT@VGameSettingCollection@@@@A+0x8",

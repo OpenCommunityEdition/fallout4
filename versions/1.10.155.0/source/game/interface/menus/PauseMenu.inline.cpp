@@ -11,17 +11,31 @@ class __declspec(dllexport) UISaveLoadManager;
 #include <xmemory0>
 #include "bscore/bstoptional.h"
 #include "bscore/bstsingleton.h"
+#include "bsmenu/bsmenuenums.h"
 #include "bsmenu/bsuimessagedata.h"
+#include "bsmenu/components/bsgfxobject.h"
+#include "bsmenu/components/bsgfxshaderfxtarget.h"
+#include "bsmenu/uimessagequeue.h"
+#include "bssystem/bsfixedstring.h"
 #include "bssystemutilities/bssystemutility.h"
+#include "game/interface/backgroundscreenmodel.h"
 #include "game/interface/menus/startmenubase.h"
 #include "game/interface/uisaveloadmanager.h"
 #include "game/misc/main.h"
+#include "scaleform/gfx/gfx_player.h"
 #include "shared/ai/actorvalue.h"
 #include "shared/misc/vatseffectcontrol.h"
 #include "shared/tesforms/gameplay/bgsmessage.h"
 
+template void UIMessageQueue::AddMessage<BSUIMessageData>(BSFixedString const &, UI_MESSAGE_TYPE, std::unique_ptr<BSUIMessageData, std::default_delete<BSUIMessageData>> &);
 template BSUIMessageData * std::addressof<BSUIMessageData>(BSUIMessageData &);
 template std::default_delete<BSUIMessageData> && std::forward<std::default_delete<BSUIMessageData>>(std::default_delete<BSUIMessageData> &);
+template void BSGFxObject::make_unique_ptr<BSGFxShaderFXTarget, Scaleform::GFx::Value, char const[25]>(std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget>> &, Scaleform::GFx::Value &, char const (&)[25]);
+template void BSGFxObject::make_unique_ptr<BSGFxShaderFXTarget, Scaleform::GFx::Value, char const[33]>(std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget>> &, Scaleform::GFx::Value &, char const (&)[33]);
+template void BSGFxObject::make_unique_ptr<BSGFxShaderFXTarget, Scaleform::GFx::Value, char const[43]>(std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget>> &, Scaleform::GFx::Value &, char const (&)[43]);
+template void BSGFxObject::make_unique_ptr<BSGFxShaderFXTarget, Scaleform::GFx::Value, char const[45]>(std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget>> &, Scaleform::GFx::Value &, char const (&)[45]);
+template void BSGFxObject::make_unique_ptr<BSGFxShaderFXTarget, Scaleform::GFx::Value, char const[48]>(std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget>> &, Scaleform::GFx::Value &, char const (&)[48]);
+template void BSGFxObject::make_unique_ptr<BSGFxShaderFXTarget, Scaleform::GFx::Value, char const[55]>(std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget>> &, Scaleform::GFx::Value &, char const (&)[55]);
 template std::unique_ptr<BSUIMessageData, std::default_delete<BSUIMessageData>> && std::move<std::unique_ptr<BSUIMessageData, std::default_delete<BSUIMessageData>> &>(std::unique_ptr<BSUIMessageData, std::default_delete<BSUIMessageData>> &);
 template std::_Unique_ptr_base<BSUIMessageData, std::default_delete<BSUIMessageData>, 1>::_Unique_ptr_base(BSUIMessageData *);
 template std::default_delete<BSUIMessageData>::default_delete<BSUIMessageData>();
@@ -35,7 +49,10 @@ template void BSTOptional<DifficultyLevel>::DestructValue();
 template void BSTOptional<DifficultyLevel>::OnDestructed();
 template void * BSTOptional<DifficultyLevel>::QBuffer();
 template bool BSTOptional<DifficultyLevel>::QHasValue() const;
+template bool BSTSingletonSDMBase<BSTSDMTraits<BackgroundScreenModel, BSTSingletonSDMOpStaticBuffer<BackgroundScreenModel>>>::QInitialized();
 template bool BSTSingletonSDMBase<BSTSDMTraits<UISaveLoadManager, BSTSingletonSDMOpStaticBuffer<UISaveLoadManager>>>::QInitialized();
+template BackgroundScreenModel & BSTSingletonSDM<BackgroundScreenModel, BSTSingletonSDMOpStaticBuffer>::QInstance();
+template BackgroundScreenModel & BSTSingletonSDMBase<BSTSDMTraits<BackgroundScreenModel, BSTSingletonSDMOpStaticBuffer<BackgroundScreenModel>>>::QInstance();
 template DifficultyLevel & BSTOptional<DifficultyLevel>::QValue();
 template void std::unique_ptr<BSUIMessageData, std::default_delete<BSUIMessageData>>::_Delete();
 template std::default_delete<BSUIMessageData> & std::_Unique_ptr_base<BSUIMessageData, std::default_delete<BSUIMessageData>, 1>::get_deleter();

@@ -1212,8 +1212,6 @@
 "?init_WorkshopRatingMissingFood_DO@f4m_142a3eb60@@YAXXZ": "`dynamic initializer for 'WorkshopRatingMissingFood_DO''",
 "?init_WorkshopRatingMissingWater_DO@f4m_142a3eba0@@YAHXZ": "`dynamic initializer for 'WorkshopRatingMissingWater_DO''",
 "?init_ZetaInvaders_HolotapeGame_DO@f4m_142a3ebe0@@YAXXZ": "`anonymous namespace'::`dynamic initializer for 'ZetaInvaders_HolotapeGame_DO''",
-"?lambda_8070c6ed_op_call@Callback_1406664e0@f4m_1406664e0@@QEAAIPEAXPEAUItem_1406664e0@2@@Z": "<lambda_8070c6ed09f52be4e953113e631d0082>::operator()",
-"?lambda_b4f61d57_op_call@f4m_140666480@@YAHPEAUFlagHolder14b5@1@PEAX1@Z": "<lambda_b4f61d57904c0ffecd01dc78c216c0cd>::operator()",
 "DAT_1459dcbb0": "?StimpakObject@@3VBGSDefaultObject@@A+0x20",
 "DAT_1459dcde0": "?RepairKitObject@@3VBGSDefaultObject@@A+0x20",
 "MenuGameSettings_IsRepairKit": "?IsRepairKit@MenuGameSettings@@YA_NAEBVTESForm@@@Z",

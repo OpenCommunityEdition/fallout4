@@ -52,8 +52,6 @@
 "?destroy_sFootstepFactory@f4m_1429cfc40@@YAXXZ": "`anonymous namespace'::`dynamic atexit destructor for 'sFootstepFactory''",
 "?destroy_sFootstepFactory@f4m_142b6b990@@YAXXZ": "`anonymous namespace'::`dynamic atexit destructor for 'sFootstepFactory''",
 "?init_sFootstepFactory@f4m_1429cfc40@@YAXXZ": "`anonymous namespace'::`dynamic initializer for 'sFootstepFactory''",
-"?lambda_8070c6ed_op_call@Callback_1404a9fe0@f4m_1404a9fe0@@QEAAIPEAXPEAUItem_1404a9fe0@2@@Z": "<lambda_8070c6ed09f52be4e953113e631d0082>::operator()",
-"?lambda_b4f61d57_op_call@f4m_1404a9f80@@YAHPEAUFlagHolder14b5@1@PEAX1@Z": "<lambda_b4f61d57904c0ffecd01dc78c216c0cd>::operator()",
 "?sFootstepFactory_f@f4m_1429cfc40@@3PEAXEA": "sFootstepFactory",
 "?sFootstepFactory_f@f4m_142b6b990@@3PEAXEA": "sFootstepFactory",
 "BSFixedString_ctor": "??0BSFixedString@@QEAA@XZ",

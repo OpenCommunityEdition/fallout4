@@ -41,63 +41,6 @@ int WinMain_f(void* object, void*, void* value2)
 }
 }   // namespace f4m_140d35930
 
-// @f4 0x140d359e0
-// <lambda_3917b636d00e7b1a4c4f23c1c804481b>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140d359f0 {
-// Object whose first word keys the handle it owns.
-struct HandleOwner
-{
-    uint32_t key;   // +0x00
-};
-
-// Opaque entry of the global handle store.
-struct HandleEntry;
-
-// The store keeps its entry table 0x200 bytes into the global object.
-extern HandleEntry* DAT_1458cd0a0;
-
-void BSResource_Streamer_RescheduleEntry(void* table, void* entry, uint32_t key);
-
-// Drops the handle held through the pointer to pointer when it is set.
-bool lambda_3917b636_op_call(HandleOwner* owner, void** handle)
-{
-    void* entry = *handle;
-    if (entry)
-    {
-        BSResource_Streamer_RescheduleEntry((char*)DAT_1458cd0a0 + 0x200, entry, owner->key);
-    }
-    return false;
-}
-}   // namespace f4m_140d359f0
-
-// @f4 0x140d35a30
-// <lambda_4b8419320259b2f2cc53891aa22d910e>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140d35a40 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1458cd0a0;
-
-void BSResource_EntryDBBase_ForceLoadEntry(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_4b841932_op_call(void* context, ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1458cd0a0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_140d35a40
-
 // @f4 0x140d35aa0
 // <lambda_b4f61d57904c0ffecd01dc78c216c0cd>::operator()   setting.h:704
 namespace f4m_140d35ab0 {
@@ -7281,20 +7224,6 @@ bool lambda_c2a5c3a4_op_call(unsigned int* apValue, void** appObject)
 }
 }   // namespace f4m_140d426d0
 
-// @f4 0x140d42740
-// <lambda_f1fa02b40732e3e77df6d92c74d4463c>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140d42750 {
-extern unsigned char* DAT_1458cd0a0;
-void BSResource_Streamer_RescheduleEntry(void* apList, void* apObject, unsigned int auiValue);
-
-bool lambda_f1fa02b4_op_call(unsigned int* apValue, void** appObject)
-{
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry(DAT_1458cd0a0 + 0x200, *appObject, *apValue);
-	return false;
-}
-}   // namespace f4m_140d42750
-
 // @f4 0x140d427c0
 // <lambda_15a9bc91d8f94cb100097aa612c55f31>::operator()   bsqueuedresourcecollection.h:216
 namespace f4m_140d427d0 {
@@ -7308,34 +7237,6 @@ bool lambda_15a9bc91_op_call(unsigned int* apValue, void** appObject)
 	return false;
 }
 }   // namespace f4m_140d427d0
-
-// @f4 0x140d42840
-// <lambda_7349a79bfbcd45c0f1ae0493e52c0df5>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140d42850 {
-extern unsigned char* DAT_1458d0800;
-void BSResource_Streamer_RescheduleEntry_6(void* apList, void* apObject, unsigned int auiValue);
-
-bool lambda_7349a79b_op_call(unsigned int* apValue, void** appObject)
-{
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_6(DAT_1458d0800 + 0x200, *appObject, *apValue);
-	return false;
-}
-}   // namespace f4m_140d42850
-
-// @f4 0x140d428c0
-// <lambda_da074075c29b4d63d28928c6c793b89d>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140d428d0 {
-extern unsigned char* DAT_1458cf070;
-void BSResource_Streamer_RescheduleEntry_7(void* apList, void* apObject, unsigned int auiValue);
-
-bool lambda_da074075_op_call(unsigned int* apValue, void** appObject)
-{
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_7(DAT_1458cf070 + 0x200, *appObject, *apValue);
-	return false;
-}
-}   // namespace f4m_140d428d0
 
 // @f4 0x140d42950
 // <lambda_0a80aee67505eeb9f1ca7e743bf67178>::operator()   bsqueuedresourcecollection.h:251
@@ -7476,67 +7377,6 @@ bool lambda_80c0d8a5(ManagedObject* const& object)
 }
 }   // namespace f4m_140d42bb0
 
-// @f4 0x140d42c20
-// <lambda_c3d5019208b773353995dcbe9e6c9842>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140d42c30 {
-// An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
-struct Entry140d42c30 {
-    char pad00[0xc];
-    volatile uint32_t flags;  // 0C
-};
-
-struct EntryManager140d42c30 {
-    char pad000[0x100];
-    char pending[1];  // 100
-};
-
-extern EntryManager140d42c30* DAT_1458cd0a0;
-// Queue an entry on the manager's pending list.
-void BSResource_EntryDBBase_ForceLoadEntry(void* list, Entry140d42c30* entry);
-
-// Visitor: queue entries in state 1 or 2; always continue.
-bool lambda_c3d50192_op_call(void* context, Entry140d42c30** item)
-{
-    EntryManager140d42c30* manager = DAT_1458cd0a0;
-    Entry140d42c30* entry = *item;
-    uint32_t state = entry->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000)
-    {
-        BSResource_EntryDBBase_ForceLoadEntry(manager->pending, entry);
-        entry->flags;
-    }
-    return true;
-}
-}   // namespace f4m_140d42c30
-
-// @f4 0x140d42c70
-// <lambda_c3d5019208b773353995dcbe9e6c9842>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140d42c80 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1458cd0a0;
-
-void BSResource_EntryDBBase_ForceLoadEntry(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_c3d50192(ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1458cd0a0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_140d42c80
-
 // @f4 0x140d42cf0
 // <lambda_4f38cc69d14495c5c569784fe5da64c7>::operator()   bsqueuedresourcecollection.h:251
 namespace f4m_140d42d00 {
@@ -7624,33 +7464,6 @@ bool lambda_175850e7(void* apArg)
 	return true;
 }
 }   // namespace f4m_140d42df0
-
-// @f4 0x140d42e10
-// <lambda_4dd279542019435e59d7487989670ffb>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140d42e20 {
-// The singleton is BSResource::EntryDB for BSMaterialDB (src: constructor RTTI).
-extern unsigned char* DAT_1458cf070;
-extern void BSResource_EntryDB_Force_3(void* database, void** handle);
-
-bool lambda_4dd27954_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force_3(DAT_1458cf070, handle);
-    return true;
-}
-}   // namespace f4m_140d42e20
-
-// @f4 0x140d42e30
-// <lambda_4dd279542019435e59d7487989670ffb>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140d42e40 {
-extern void* DAT_1458cf070;
-void BSResource_EntryDB_Force_3(void* apManager, void* apArg);
-
-bool lambda_4dd27954(void* apArg)
-{
-	BSResource_EntryDB_Force_3(DAT_1458cf070, apArg);
-	return true;
-}
-}   // namespace f4m_140d42e40
 
 // @f4 0x140d42e80
 // <lambda_108ae921c5ebca26a1483249e16ca95a>::operator()   aiprocess.h:1441
@@ -7837,75 +7650,6 @@ unsigned int BSTObjectArena_Add(Object* apThis, float afArg1, Arg2* apArg2)
 }
 }   // namespace f4m_140d42fb0
 
-// @f4 0x140d42fe0
-// AddUnique<BSTPoint2<int,BSTPointDefaultOps<int> >,BSScrapArrayAllocator>   bstarrayalg.h:351
-namespace f4m_140d42ff0 {
-template <class T>
-class BSTPoint2Base
-{
-public:
-    T x;
-    T y;
-};
-
-template <class T>
-class BSTPointDefaultOps
-{
-};
-
-template <class T, class Ops>
-class BSTPoint2 : public BSTPoint2Base<T>, public Ops
-{
-public:
-    bool operator==(const BSTPoint2& arOther) const { return this->x == arOther.x && this->y == arOther.y; }
-};
-
-class ScrapHeap;
-
-class BSScrapArrayAllocator
-{
-public:
-    ScrapHeap* pScrapHeap;      // 0x00
-    void* pBuffer;              // 0x08
-    uint32_t uiBufferSize;      // 0x10
-};
-
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    unsigned int Add(const T& arItem);
-    unsigned int GetSize() const { return size; }
-    T& operator[](unsigned int auiIndex) { return ((T*)this->pBuffer)[auiIndex]; }
-    const T& operator[](unsigned int auiIndex) const { return ((const T*)this->pBuffer)[auiIndex]; }
-    unsigned int Find(const T& arItem, unsigned int auiStart = 0) const
-    {
-        unsigned int uiIndex = (unsigned int)-1;
-        for (unsigned int i = auiStart; i < size && uiIndex == (unsigned int)-1; ++i)
-        {
-            if ((*this)[i] == arItem)
-                uiIndex = i;
-        }
-        return uiIndex;
-    }
-};
-
-template <class T, class Allocator>
-unsigned int AddUnique(BSTArray<T, Allocator>& arArray, const T& arValue);
-
-typedef BSTPoint2<int, BSTPointDefaultOps<int> > BSTPoint2Int;
-
-// src: PC_PDB_2019 0x140d42ff0
-template <>
-unsigned int AddUnique<BSTPoint2Int, BSScrapArrayAllocator>(BSTArray<BSTPoint2Int, BSScrapArrayAllocator>& arArray, const BSTPoint2Int& arValue)
-{
-    unsigned int uiIndex = arArray.Find(arValue);
-    if (uiIndex == (unsigned int)-1)
-        uiIndex = arArray.Add(arValue);
-    return uiIndex;
-}
-}   // namespace f4m_140d42ff0
-
 // @f4 0x140d43160
 // ArrayQuickSortRecursive<BSTTuple<float,BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> > >,TupleUtils::FirstObjectSortingFunctor<float,BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> > >,BSTArra   bstarrayalg.inl:75
 namespace f4m_140d43170 {
@@ -7969,73 +7713,6 @@ extern "C" void* BSTSingletonSDMOpStaticBuffer_Create_3(Cls_140d43440* self)
     return rbx;
 }
 }   // namespace f4m_140d43440
-
-// @f4 0x140d43600
-// Find<BSTPoint2<int,BSTPointDefaultOps<int> >,ArrayEqualFunctor<BSTPoint2<int,BSTPointDefaultOps<int> >,BSTPoint2<int,BSTPointDefaultOps<int> > >,BSScrapArrayAllocator,BSTPoint2<int,BSTPointDefaultOps<   bstarrayalg.h:197
-namespace f4m_140d43610 {
-struct KeyPair {
-    uint32_t first;
-    uint32_t second;
-};
-
-struct KeyCollection {
-    char prefix[8];
-    const KeyPair* keys;
-    char state[8];
-    uint32_t count;
-};
-
-int Find_5(const KeyCollection* collection, const KeyPair* key, uint32_t start)
-{
-    int result = -1;
-    for (uint32_t i = start; i < collection->count && result == -1; ++i) {
-        const KeyPair& candidate = collection->keys[i];
-        if (candidate.first == key->first && candidate.second == key->second)
-            result = i;
-    }
-    return result;
-}
-}   // namespace f4m_140d43610
-
-// @f4 0x140d43660
-// Find<BSTPoint2<int,BSTPointDefaultOps<int> >,BSScrapArrayAllocator,BSTPoint2<int,BSTPointDefaultOps<int> > >   bstarrayalg.h:220
-namespace f4m_140d43670 {
-struct SearchArray
-{
-    uint8_t unknown000[0x8];
-    uint32_t* entries;
-    uint8_t unknown010[0x8];
-    uint32_t count;
-};
-
-struct SearchValue
-{
-    uint32_t first;
-    uint32_t second;
-};
-
-int Find_6(SearchArray* array, const SearchValue* target)
-{
-    int found = -1;
-    uint32_t index = 0;
-    uint32_t count = array->count;
-    if (count != 0)
-    {
-        uint64_t offset = 0;
-        do
-        {
-            if (found != -1)
-                break;
-            uint32_t* entry = array->entries;
-            if (entry[offset] == target->first && entry[offset + 1] == target->second)
-                found = index;
-            ++index;
-            offset += 2;
-        } while (index < count);
-    }
-    return found;
-}
-}   // namespace f4m_140d43670
 
 // @f4 0x140d436c0
 // BSTArray<BSFixedString,BSTArrayHeapAllocator>::ForEach<<lambda_18b5f3b710a1f71a9ba7258b056b9e7f> >   bstarray.h:700
@@ -8283,82 +7960,6 @@ void BSTSingletonSDMBase_InitSDM(Smart_140d43af0* self)
 }
 }   // namespace f4m_140d43af0
 
-// @f4 0x140d43d90
-// IsInArray<BSTPoint2<int,BSTPointDefaultOps<int> >,ArrayEqualFunctor<BSTPoint2<int,BSTPointDefaultOps<int> >,BSTPoint2<int,BSTPointDefaultOps<int> > >,BSScrapArrayAllocator,BSTPoint2<int,BSTPointDefaul   bstarrayalg.h:305
-namespace f4m_140d43da0 {
-struct Entry
-{
-    uint32_t first;
-    uint32_t second;
-};
-
-struct SearchArray
-{
-    uint8_t unknown000[0x8];
-    Entry* entries;
-    uint8_t unknown010[0x8];
-    uint32_t count;
-};
-
-bool IsInArray_2(SearchArray* array, Entry* target)
-{
-    uint32_t count = array->count;
-    int found = -1;
-    uint32_t index = 0;
-    if (count != 0)
-    {
-        do
-        {
-            if (found != -1)
-                break;
-            if (array->entries[index].first == target->first &&
-                array->entries[index].second == target->second)
-                found = (int)index;
-            ++index;
-        } while (index < count);
-    }
-    return found != -1;
-}
-}   // namespace f4m_140d43da0
-
-// @f4 0x140d43df0
-// IsInArray<BSTPoint2<int,BSTPointDefaultOps<int> >,BSScrapArrayAllocator,BSTPoint2<int,BSTPointDefaultOps<int> > >   bstarrayalg.h:310
-namespace f4m_140d43e00 {
-struct Entry
-{
-    uint32_t first;
-    uint32_t second;
-};
-
-struct SearchArray
-{
-    uint8_t unknown000[0x8];
-    Entry* entries;
-    uint8_t unknown010[0x8];
-    uint32_t count;
-};
-
-bool IsInArray_3(SearchArray* array, Entry* target)
-{
-    uint32_t count = array->count;
-    int found = -1;
-    uint32_t index = 0;
-    if (count != 0)
-    {
-        do
-        {
-            if (found != -1)
-                break;
-            if (array->entries[index].first == target->first &&
-                array->entries[index].second == target->second)
-                found = (int)index;
-            ++index;
-        } while (index < count);
-    }
-    return found != -1;
-}
-}   // namespace f4m_140d43e00
-
 // @f4 0x140d43e50
 // BSTScatterTableBase<BSTScatterTableTraits<BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> >,RangeFollowerInfo *,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<BSPointerHandle<Acto   bstscattertable.h:962
 namespace f4m_140d43e60 {
@@ -8475,39 +8076,6 @@ void BSTScatterTableBase_KillTable_2(Table* table, void (*callback)(uint32_t* ke
 }
 }   // namespace f4m_140d43f20
 
-// @f4 0x140d44070
-// BSTGlobalEvent::Notify<HUDSubtitleDisplayEvent>   bstglobalevent.h:86
-namespace f4m_140d44080 {
-struct Manager140d44080 {
-    char pad00[0x10];
-    char items[1];  // 10
-};
-
-struct Source140d44080 {
-    char pad00[0x10];
-    char data[1];   // 10
-};
-
-// The lazily created manager, the source it is built from, and the creator.
-extern Manager140d44080* DAT_145a66968;
-extern Source140d44080* DAT_1458cec18;
-extern char DAT_145a669e0[];
-Manager140d44080* BSTGlobalEvent_EventSource_ctor_3(void* storage, void* source);
-void BSTEventSource_Notify_4(void* items, void* item);
-
-// Add `item` to the manager, creating the manager on first use.
-void BSTGlobalEvent_Notify_3(void* item)
-{
-    Manager140d44080* manager = DAT_145a66968;
-    if (manager == NULL)
-    {
-        manager = BSTGlobalEvent_EventSource_ctor_3(DAT_145a669e0, DAT_1458cec18->data);
-        DAT_145a66968 = manager;
-    }
-    BSTEventSource_Notify_4(manager->items, item);
-}
-}   // namespace f4m_140d44080
-
 // @f4 0x140d440c0
 // QuickSort<BSTTuple<float,BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> > >,TupleUtils::FirstObjectSortingFunctor<float,BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> > >,BSTArrayHeapAllocator   bstarrayalg.inl:99
 namespace f4m_140d440d0 {
@@ -8552,21 +8120,6 @@ char* BSScrapHeapQueueElem_ctor(char* arg0)
 }
 }   // namespace f4m_140d441f0
 
-// @f4 0x140d442b0
-// BSTArray<BSTEventSink<LooksMenuEvent> *,BSTArrayHeapAllocator>::BSTArray<BSTEventSink<LooksMenuEvent> *,BSTArrayHeapAllocator>   bstarray.inl:43
-namespace f4m_140d442c0 {
-void BSTArrayHeapAllocator_ctor(void* alloc);
-void BSTArrayBase_ctor(void* base);
-struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
-// Constructs the array's allocator and base.
-Obj* BSTArray_ctor_6(Obj* self)
-{
-    BSTArrayHeapAllocator_ctor(self);
-    BSTArrayBase_ctor(&self->base);
-    return self;
-}
-}   // namespace f4m_140d442c0
-
 // @f4 0x140d442d0
 // BSTArray<BSTTuple<float,BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> > >,BSTArrayHeapAllocator>::BSTArray<BSTTuple<float,BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> > >,BSTArrayHeapAlloca   bstarray.inl:43
 namespace f4m_140d442e0 {
@@ -8581,21 +8134,6 @@ Obj* BSTArray_ctor_7(Obj* self)
     return self;
 }
 }   // namespace f4m_140d442e0
-
-// @f4 0x140d44330
-// BSTArray<SubtitleInfo,BSTArrayHeapAllocator>::BSTArray<SubtitleInfo,BSTArrayHeapAllocator>   bstarray.inl:43
-namespace f4m_140d44340 {
-void BSTArrayHeapAllocator_ctor(void* alloc);
-void BSTArrayBase_ctor(void* base);
-struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
-// Constructs the array's allocator and base.
-Obj* BSTArray_ctor_10(Obj* self)
-{
-    BSTArrayHeapAllocator_ctor(self);
-    BSTArrayBase_ctor(&self->base);
-    return self;
-}
-}   // namespace f4m_140d44340
 
 // @f4 0x140d44350
 // BSTArray<Explosion::Manager::TransientRefData,BSTArrayHeapAllocator>::BSTArray<Explosion::Manager::TransientRefData,BSTArrayHeapAllocator>   bstarray.inl:43
@@ -8626,62 +8164,6 @@ Obj* BSTArray_ctor_12(Obj* self)
     return self;
 }
 }   // namespace f4m_140d44380
-
-// @f4 0x140d447e0
-// BSTEventSource<LooksMenuEvent>::BSTEventSource<LooksMenuEvent>   bstevent.h:126
-namespace f4m_140d447f0 {
-// BSTEventSource_ctor: a constructor: a free spin lock, three empty arrays and a cleared flag; returns the object.
-// src: reasoned (name unknown; BSTArray and BSSpinLock from the shared headers)
-
-void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* a_allocator);  // BSTArrayHeapAllocator's constructor
-void BSTArrayBase_ctor(BSTArrayBase* a_base);                 // BSTArrayBase's constructor
-
-// One BSTArray: its heap block, then its count.
-struct Array_140d447f0 {
-    Array_140d447f0()
-    {
-        BSTArrayHeapAllocator_ctor(&allocator);
-        BSTArrayBase_ctor(&base);
-    }
-    ~Array_140d447f0();
-
-    BSTArrayHeapAllocator allocator;  // 00
-    BSTArrayBase          base;       // 10
-};
-
-// The engine's spin lock as this code sees it: both fields are written one at a time.
-struct Lock_140d447f0 {
-    union {
-        struct {
-            volatile uint32_t owningThread;  // 00
-            volatile uint32_t lockCount;     // 04
-        };
-        volatile uint64_t state;  // 00, both fields at once
-    };
-};
-
-struct Object_140d447f0 {
-    Object_140d447f0* BSTEventSource_ctor();
-
-    Lock_140d447f0  lock;    // 00
-    Array_140d447f0 first;   // 08
-    Array_140d447f0 second;  // 20
-    Array_140d447f0 third;   // 38
-    bool            flag;    // 50
-};
-
-Object_140d447f0* Object_140d447f0::BSTEventSource_ctor()
-{
-    lock.owningThread = 0;
-    lock.lockCount = 0;
-    lock.state;  // read back once
-    first.Array_140d447f0::Array_140d447f0();
-    second.Array_140d447f0::Array_140d447f0();
-    third.Array_140d447f0::Array_140d447f0();
-    flag = false;
-    return this;
-}
-}   // namespace f4m_140d447f0
 
 // @f4 0x140d44900
 // BSTObjectArena<BSTTuple<float,BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> > >,BSTObjectArenaScrapAlloc,32>::BSTObjectArena<BSTTuple<float,BSPointerHandle<TESObjectREFR,BSUntypedPointerH   bstobjectarena.h:145
@@ -8746,94 +8228,6 @@ void* BSTObjectArena_ctor_2(void* apArg1)
     return apArg1;
 }
 }   // namespace f4m_140d44950
-
-// @f4 0x140d44980
-// BSTOptional<HUDSubtitleDisplayData>::BSTOptional<HUDSubtitleDisplayData>   bstoptional.h:155
-namespace f4m_140d44990 {
-extern "C" void BSFixedStringCS_ctor(void* self, void* other);
-
-struct FUN_140a6ac60_Struct {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint8_t unk10;
-};
-
-extern "C" FUN_140a6ac60_Struct* BSTOptional_ctor(FUN_140a6ac60_Struct* self, FUN_140a6ac60_Struct* other)
-{
-    self->unk10 = 0;
-    BSFixedStringCS_ctor(self, other);
-    BSFixedStringCS_ctor(&self->unk08, &other->unk08);
-    self->unk10 = 1;
-    return self;
-}
-}   // namespace f4m_140d44990
-
-// @f4 0x140d44f10
-// BSTValueEvent<HUDSubtitleDisplayData>::BSTValueEvent<HUDSubtitleDisplayData>   bstvalueevent.h:133
-namespace f4m_140d44f20 {
-extern "C" void BSFixedStringCS_ctor(void* self, void* other);
-
-struct FUN_140a6ac60_Struct {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint8_t unk10;
-};
-
-extern "C" FUN_140a6ac60_Struct* BSTValueEvent_ctor(FUN_140a6ac60_Struct* self, FUN_140a6ac60_Struct* other)
-{
-    self->unk10 = 0;
-    BSFixedStringCS_ctor(self, other);
-    BSFixedStringCS_ctor(&self->unk08, &other->unk08);
-    self->unk10 = 1;
-    return self;
-}
-}   // namespace f4m_140d44f20
-
-// @f4 0x140d44f60
-// BSTValueEventSource<HUDSubtitleDisplayEvent>::BSTValueEventSource<HUDSubtitleDisplayEvent>   bstvalueevent.h:323
-namespace f4m_140d44f70 {
-extern "C" void* DAT_142d3bb60[];
-extern "C" uint8_t* DAT_145a66960;
-extern "C" uint8_t* DAT_1458cec18;
-extern "C" uint8_t DAT_145a66970[];
-extern "C" uint8_t* BSTGlobalEvent_EventSource_ctor_4(void* guard, uint8_t* arg);
-extern "C" void BSTEventSource_RegisterSink_4(void* mgrPlus10, void* self);
-extern "C" void BSTValueEventSource_BroadcastEvent(void* self);
-
-struct LockFields_140d44f70 {
-    volatile uint32_t owningThread;
-    volatile uint32_t lockCount;
-    LockFields_140d44f70() : owningThread(0), lockCount(0) {}
-};
-
-struct PadBase_140d44f70 {
-    uint8_t pad00[0x10];
-    uint8_t flag;
-    PadBase_140d44f70() { flag = 0; }
-};
-
-struct EventSink_140d44f70 {
-    void* vtbl;
-    EventSink_140d44f70() { vtbl = DAT_142d3bb60; }
-};
-
-struct EventSource_140d44f70 : EventSink_140d44f70, PadBase_140d44f70 {
-    uint8_t pad_mid[0x7];
-    LockFields_140d44f70 lock;
-    EventSource_140d44f70();
-};
-
-// Constructs the 7_BSTValueEventSource_VHUDSubtitleDisplayEvent_6 value event source and registers it with its manager.
-// src: reasoned name
-EventSource_140d44f70::EventSource_140d44f70()
-{
-    if (!DAT_145a66960) {
-        DAT_145a66960 = BSTGlobalEvent_EventSource_ctor_4(DAT_145a66970, DAT_1458cec18 + 0x10);
-    }
-    BSTEventSource_RegisterSink_4(DAT_145a66960 + 0x10, this);
-    BSTValueEventSource_BroadcastEvent(this);
-}
-}   // namespace f4m_140d44f70
 
 // @f4 0x140d45030
 // SettingT<INISettingCollection>::SettingT<INISettingCollection>   setting.h:1028
@@ -9214,27 +8608,6 @@ void* FindStartingWorld_ctor(void* apArg1, void* apArg2, void* apArg3)
 }
 }   // namespace f4m_140d456a0
 
-// @f4 0x140d456f0
-// HUDSubtitleDisplayEvent::HUDSubtitleDisplayEvent   subtitlemanager.h:42
-namespace f4m_140d45700 {
-extern "C" void BSFixedStringCS_ctor(void* self, void* other);
-
-struct FUN_140a6ac60_Struct {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint8_t unk10;
-};
-
-extern "C" FUN_140a6ac60_Struct* HUDSubtitleDisplayEvent_ctor(FUN_140a6ac60_Struct* self, FUN_140a6ac60_Struct* other)
-{
-    self->unk10 = 0;
-    BSFixedStringCS_ctor(self, other);
-    BSFixedStringCS_ctor(&self->unk08, &other->unk08);
-    self->unk10 = 1;
-    return self;
-}
-}   // namespace f4m_140d45700
-
 // @f4 0x140d45740
 // HelpMessageManager::HelpMessageManager   helpmessagemanager.h:43
 namespace f4m_140d45750 {
@@ -9319,67 +8692,6 @@ extern "C" InitGameDataThread_140d45840* InitGameDataThread_ctor(InitGameDataThr
     return self;
 }
 }   // namespace f4m_140d45840
-
-// @f4 0x140d45910
-// LooksMenuEventHelper::LooksMenuEventHelper
-namespace f4m_140d45920 {
-extern "C" {
-    void BSTArrayBase_ctor(void*);
-    void BSTArrayHeapAllocator_ctor(void*);
-    extern void* DAT_145a675a0;
-}
-
-struct BSTArrayItem {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-    BSTArrayItem() {
-        BSTArrayHeapAllocator_ctor(&allocator);
-        BSTArrayBase_ctor(&base);
-    }
-};
-
-struct EventLock : BSSpinLock {
-    EventLock() {
-        owningThread = 0;
-        lockCount = 0;
-    }
-};
-
-class LooksMenuEvent {};
-
-template <class Event>
-class BSTEventSource {
-public:
-    EventLock lock;
-    BSTArrayItem sinks;
-    BSTArrayItem pendingRegisters;
-    BSTArrayItem pendingUnregisters;
-    bool notifying;
-
-    BSTEventSource() : lock(), sinks(), pendingRegisters(), pendingUnregisters(), notifying(false) {}
-};
-
-struct BSTSingletonSDMOpStaticBuffer {};
-
-template <class T, class Alloc = BSTSingletonSDMOpStaticBuffer>
-struct BSTSingletonSDM {
-    char pad;
-    BSTSingletonSDM() {
-        DAT_145a675a0 = static_cast<T*>(this);
-    }
-};
-
-// src: PC_PDB_2019 0x140d45920
-class LooksMenuEventHelper :
-    public BSTSingletonSDM<LooksMenuEventHelper, BSTSingletonSDMOpStaticBuffer>,
-    public BSTEventSource<LooksMenuEvent>
-{
-public:
-    LooksMenuEventHelper();
-};
-
-LooksMenuEventHelper::LooksMenuEventHelper() {}
-}   // namespace f4m_140d45920
 
 // @f4 0x140d459d0
 // Explosion::Manager::Manager   explosion.h:224
@@ -9522,69 +8834,6 @@ LockedLists140D45D50::LockedLists140D45D50() : flag(false)
 }
 }   // namespace f4m_140d45d50
 
-// @f4 0x140d45db0
-// SubtitleManager::SubtitleManager   subtitlemanager.h:64
-namespace f4m_140d45dc0 {
-// BSTArrayBase::BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_ctor(void* array);
-// BSTArrayHeapAllocator::BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_ctor(void* allocator);
-
-// An array on the heap.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
-struct BSTArray {
-    BSTArray() { BSTArrayHeapAllocator_ctor(&allocator); BSTArrayBase_ctor(&base); }
-
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// Makes the one object of a class reachable through a global.  src: modding community (Buffout 4 PDB, name); layout src:
-// reasoned
-template <class T, T** Instance>
-struct BSTSingletonSDM {
-    BSTSingletonSDM() { *Instance = static_cast<T*>(this); }
-};
-
-
-class SubtitleManager;
-// The one SubtitleManager.  src: reasoned (.data)
-extern SubtitleManager* DAT_1458d0ae0;
-
-// The handle value that points at nothing.  src: reasoned (.data)
-extern uint32_t BSUntypedPointerHandle_hNull;
-
-// A handle to a reference.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
-struct ObjectRefHandle {
-    ObjectRefHandle() : handle(BSUntypedPointerHandle_hNull) {}
-
-    uint32_t handle;
-};
-
-// The events this manager sends.  src: reasoned
-class EventSource_140d44f70 {
-public:
-    EventSource_140d44f70();
-
-    void* unknown00[10];
-};
-
-// Keeps the subtitles shown on screen.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
-class SubtitleManager : public BSTSingletonSDM<SubtitleManager, &DAT_1458d0ae0> {
-public:
-    SubtitleManager();
-
-    uint64_t unknown00;
-    BSTArray subtitles;
-    ObjectRefHandle speaker;
-    EventSource_140d44f70 events;
-};
-
-// src: modding community (Buffout 4 PDB)
-SubtitleManager::SubtitleManager()
-{
-}
-}   // namespace f4m_140d45dc0
-
 // @f4 0x140d45e20
 // TESDataHandlerPostBuildFileListSource::TESDataHandlerPostBuildFileListSource
 namespace f4m_140d45e30 {
@@ -9721,32 +8970,6 @@ void AllocatorArray::BSScrapArray_dtor()
 }
 }   // namespace f4m_140d45f70
 
-// @f4 0x140d46120
-// BSTArray<BSTEventSink<LooksMenuEvent> *,BSTArrayHeapAllocator>::~BSTArray<BSTEventSink<LooksMenuEvent> *,BSTArrayHeapAllocator>   bstarray.inl:155
-namespace f4m_140d46130 {
-struct BSTEventSinkLooksMenuEvent;  // BSTEventSink<LooksMenuEvent>
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<BSTEventSink<LooksMenuEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkLooksMenuEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_dtor_8();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BSTEventSinkLooksMenuEventPtrArray::BSTArray_dtor_8()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
-}   // namespace f4m_140d46130
-
 // @f4 0x140d461e0
 // BSTArray<BSTTuple<float,BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> > >,BSTArrayHeapAllocator>::~BSTArray<BSTTuple<float,BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> > >,BSTArrayHeapAlloc   bstarray.inl:155
 namespace f4m_140d461f0 {
@@ -9772,49 +8995,6 @@ void BSTTupleFloatBSPointerHandleActorBSUntypedPointerHandle215Array::BSTArray_d
     BSTArrayHeapAllocator_dtor(this);
 }
 }   // namespace f4m_140d461f0
-
-// @f4 0x140d463c0
-// BSTArray<SubtitleInfo,BSTArrayHeapAllocator>::~BSTArray<SubtitleInfo,BSTArrayHeapAllocator>   bstarray.inl:155
-namespace f4m_140d463d0 {
-struct EntryName {
-    void BSFixedStringCS_dtor();
-
-    void* data;
-};
-
-struct Entry {
-    uint64_t unk00;
-    EntryName name;
-    uint64_t unk10;
-    uint64_t unk18;
-};
-
-void BSTArrayBase_dtor(BSTArrayBase* base);
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-struct EntryArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_dtor();
-};
-
-// Destroys the array.
-void EntryArray::BSTArray_dtor() {
-    if (data) {
-        uint32_t count = size;
-        if (count) {
-            Entry* current = static_cast<Entry*>(data);
-            size_t remaining = count;
-            do {
-                current->name.BSFixedStringCS_dtor();
-                ++current;
-            } while (--remaining);
-        }
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
-}   // namespace f4m_140d463d0
 
 // @f4 0x140d46430
 // BSTArray<Explosion::Manager::TransientRefData,BSTArrayHeapAllocator>::~BSTArray<Explosion::Manager::TransientRefData,BSTArrayHeapAllocator>   bstarray.inl:155
@@ -10017,76 +9197,6 @@ void BSTEventSource_dtor_6(Object* object) {
     }
 }
 }   // namespace f4m_140d46b80
-
-// @f4 0x140d46cb0
-// BSTEventSource<LooksMenuEvent>::~BSTEventSource<LooksMenuEvent>
-namespace f4m_140d46cc0 {
-// Releases the three guarded arrays held by the owner, from last to first.
-void BSTArrayBase_dtor(void* p);
-void BSTArrayHeapAllocator_dtor(void* p);
-
-struct GuardedArray {
-    BSTArrayHeapAllocator allocator; // 0x0
-    BSSpinLock lock;                 // 0x10
-};
-
-struct Owner {
-    uint64_t reserved;               // 0x0
-    GuardedArray arrays[3];          // 0x8, 0x20, 0x38
-};
-
-void BSTEventSource_dtor(Owner* self)
-{
-    GuardedArray* a2 = &self->arrays[2];
-    if (a2->allocator.data) {
-        a2->allocator.Deallocate();
-        a2->lock.owningThread = 0;
-    }
-    BSTArrayBase_dtor(&a2->lock);
-    BSTArrayHeapAllocator_dtor(&a2->allocator);
-
-    GuardedArray* a1 = &self->arrays[1];
-    if (a1->allocator.data) {
-        a1->allocator.Deallocate();
-        a1->lock.owningThread = 0;
-    }
-    BSTArrayBase_dtor(&a1->lock);
-    BSTArrayHeapAllocator_dtor(&a1->allocator);
-
-    GuardedArray* a0 = &self->arrays[0];
-    if (a0->allocator.data) {
-        a0->allocator.Deallocate();
-        a0->lock.owningThread = 0;
-    }
-    BSTArrayBase_dtor(&a0->lock);
-    BSTArrayHeapAllocator_dtor(&a0->allocator);
-}
-}   // namespace f4m_140d46cc0
-
-// @f4 0x140d46ed0
-// BSTList<BGSImpactManager::CollisionSoundHistoryItem,BSTListHeapAllocator>::~BSTList<BGSImpactManager::CollisionSoundHistoryItem,BSTListHeapAllocator>   bstlist.inl:138
-namespace f4m_140d46ee0 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void BSTList_Clear(void*);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-
-void BSTList_dtor(void* apArg1)
-{
-    BSTList_Clear(apArg1);
-    void* obj = *(void**)apArg1;
-    if (obj != nullptr)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, obj, 0);
-        *(void**)apArg1 = nullptr;
-    }
-}
-}   // namespace f4m_140d46ee0
 
 // @f4 0x140d46f40
 // BSTObjectArena<BSTTuple<float,BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> > >,BSTObjectArenaScrapAlloc,32>::~BSTObjectArena<BSTTuple<float,BSPointerHandle<TESObjectREFR,BSUntypedPointer   bstobjectarena.h:149
@@ -10332,23 +9442,6 @@ void BSTScatterTableBase_dtor_2(EntryTable* table)
 }
 }   // namespace f4m_140d47280
 
-// @f4 0x140d47870
-// BSTValueEvent<HUDSubtitleDisplayData>::~BSTValueEvent<HUDSubtitleDisplayData>
-namespace f4m_140d47880 {
-void BSFixedStringCS_dtor(char*);
-
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void BSTValueEvent_dtor(char* arg0)
-{
-    uint8_t value1 = *reinterpret_cast<uint8_t*>((arg0 + 0x10));
-    if (value1 != 0) {
-        BSFixedStringCS_dtor((arg0 + 0x8));
-        BSFixedStringCS_dtor(arg0);
-        *reinterpret_cast<uint8_t*>((arg0 + 0x10)) = 0;
-    }
-}
-}   // namespace f4m_140d47880
-
 // @f4 0x140d47930
 // SettingT<RegSettingCollection>::~SettingT<RegSettingCollection>   setting.h:1033
 namespace f4m_140d47940 {
@@ -10368,63 +9461,6 @@ void SettingT_dtor(char* arg0)
     Setting_dtor(arg0);
 }
 }   // namespace f4m_140d47940
-
-// @f4 0x140d47d70
-// BGSImpactManager::~BGSImpactManager
-namespace f4m_140d47d80 {
-void BSTArrayBase_dtor(void* base);
-void BSTArrayHeapAllocator_dtor(void* allocator);
-
-struct ItemArray_140d47d80 : BSTArrayHeapAllocator {
-    BSTArrayBase items;           // 0x10
-
-    void Destroy()
-    {
-        if (data) {
-            Deallocate();
-            items.size = 0;
-        }
-        BSTArrayBase_dtor(&items);
-        BSTArrayHeapAllocator_dtor(this);
-    }
-};
-
-struct SoundSinks_140d47d80 {
-    void* footstepVtable;         // 0x00
-    void* combatImpactVtable;     // 0x08
-    void* collisionSoundVtable;   // 0x10
-    uint8_t unk18[8];
-    void* unk20;                  // 0x20
-    ItemArray_140d47d80 items;    // 0x28
-};
-
-extern uint64_t DAT_1438cc980;
-extern int DAT_1438cce00;
-extern void* DAT_1459da120;
-extern void* DAT_142d3bb88[];
-extern void* DAT_142d3bba0[];
-extern void* DAT_142d3bbb8[];
-
-void MemoryManager_UpdateInitState(uint64_t* manager, int* state);
-void BSTList_Clear(void** slot);
-
-void BGSImpactManager_dtor(SoundSinks_140d47d80* sinks)
-{
-    sinks->items.Destroy();
-    BSTList_Clear(&sinks->unk20);
-    void* block = sinks->unk20;
-    if (block) {
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        ((MemoryManager*)&DAT_1438cc980)->Deallocate(block, false);
-        sinks->unk20 = 0;
-    }
-    DAT_1459da120 = 0;
-    sinks->collisionSoundVtable = DAT_142d3bbb8;
-    sinks->combatImpactVtable = DAT_142d3bba0;
-    sinks->footstepVtable = DAT_142d3bb88;
-}
-}   // namespace f4m_140d47d80
 
 // @f4 0x140d47ea0
 // BGSRangeFormationsSingleton::~BGSRangeFormationsSingleton
@@ -10520,23 +9556,6 @@ void Reader_140d48060::BSPackedTaskQueue_dtor()
 }
 }   // namespace f4m_140d48060
 
-// @f4 0x140d481a0
-// HUDSubtitleDisplayEvent::~HUDSubtitleDisplayEvent
-namespace f4m_140d481b0 {
-void BSFixedStringCS_dtor(char*);
-
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void HUDSubtitleDisplayEvent_dtor(char* arg0)
-{
-    uint8_t value1 = *reinterpret_cast<uint8_t*>((arg0 + 0x10));
-    if (value1 != 0) {
-        BSFixedStringCS_dtor((arg0 + 0x8));
-        BSFixedStringCS_dtor(arg0);
-        *reinterpret_cast<uint8_t*>((arg0 + 0x10)) = 0;
-    }
-}
-}   // namespace f4m_140d481b0
-
 // @f4 0x140d48250
 // `anonymous namespace'::InitGameDataThread::~InitGameDataThread
 namespace f4m_140d48260 {
@@ -10551,27 +9570,6 @@ void InitGameDataThread_dtor(char* arg0)
     BSThread_dtor(arg0);
 }
 }   // namespace f4m_140d48260
-
-// @f4 0x140d48330
-// LooksMenuEventHelper::~LooksMenuEventHelper
-namespace f4m_140d48340 {
-extern "C" void BSTEventSource_dtor(void* arg1);
-
-extern "C" {
-    extern uint64_t DAT_145a675a0;
-}
-
-extern "C" void LooksMenuEventHelper_dtor(void* self)
-{
-    
-    
-    
-    
-    
-    BSTEventSource_dtor((uint8_t*)self + 8);
-    DAT_145a675a0 = 0;
-}
-}   // namespace f4m_140d48340
 
 // @f4 0x140d48370
 // Explosion::Manager::~Manager   explosion.h:225
@@ -11035,66 +10033,6 @@ void* BSTEventSink<TESWaitStopEvent>::BSTEventSink_scalar_deleting_destructor_7(
 }
 }   // namespace f4m_140d49230
 
-// @f4 0x140d49270
-// BSTEventSink<BSTValueRequestEvent<HUDSubtitleDisplayEvent> >::`scalar deleting destructor'
-namespace f4m_140d49280 {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager DAT_1438cc980;  // the heap manager singleton
-extern int DAT_1438cce00;            // its construction state, 2 once constructed
-
-class HUDSubtitleDisplayEvent;
-
-template <class TEvent> class BSTEventSink;
-
-template <class T> class BSTValueRequestEvent;
-
-// src: RTTI (.?AV?$BSTEventSink@V?$BSTValueRequestEvent@VHUDSubtitleDisplayEvent@@@@@@)
-template <>
-class BSTEventSink<BSTValueRequestEvent<HUDSubtitleDisplayEvent>> {
-public:
-    virtual ~BSTEventSink() {}
-};
-
-// src: RTTI (slot 0 of BSTEventSink<BSTValueRequestEvent<HUDSubtitleDisplayEvent>>'s vtable: its scalar deleting destructor, written out). Runs the destructor
-// chain, which only restores the base vtable, and returns the memory to the engine heap when bit 0 of flags is set.
-void* ScalarDeletingDestructor(BSTEventSink<BSTValueRequestEvent<HUDSubtitleDisplayEvent>>* object, unsigned int flags)
-{
-    object->BSTEventSink<BSTValueRequestEvent<HUDSubtitleDisplayEvent>>::~BSTEventSink();
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        DAT_1438cc980.Deallocate(object, false);
-    }
-    return object;
-}
-}   // namespace f4m_140d49280
-
-// @f4 0x140d493b0
-// BSTValueEventSource<HUDSubtitleDisplayEvent>::`scalar deleting destructor'
-namespace f4m_140d493c0 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void BSTValueEventSource_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-
-void* BSTValueEventSource_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    BSTValueEventSource_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_140d493c0
-
 // @f4 0x140d49410
 // SettingT<RegSettingCollection>::`scalar deleting destructor'
 namespace f4m_140d49420 {
@@ -11214,30 +10152,6 @@ extern "C" void* BGSRangeFormationsSingleton_scalar_deleting_destructor(void* se
     return self;
 }
 }   // namespace f4m_140d49800
-
-// @f4 0x140d498f0
-// BSFaceGenManager::`scalar deleting destructor'
-namespace f4m_140d49900 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void BSFaceGenManager_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-
-void* BSFaceGenManager_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    BSFaceGenManager_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_140d49900
 
 // @f4 0x140d49ca0
 // CharacterCollisionMessagePlayerAdapter::`scalar deleting destructor'
@@ -11421,30 +10335,6 @@ void* InitGameDataThread_scalar_deleting_destructor(Object* apArg1, int apArg2)
     return apArg1;
 }
 }   // namespace f4m_140d4a130
-
-// @f4 0x140d4a190
-// LooksMenuEventHelper::`scalar deleting destructor'
-namespace f4m_140d4a1a0 {
-extern "C" void BSTEventSource_dtor(void* self);
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-extern "C" uint32_t DAT_1438cce00;
-extern "C" uint8_t DAT_1438cc980;
-extern "C" uint64_t DAT_145a675a0;
-
-extern "C" void* LooksMenuEventHelper_scalar_deleting_destructor(void* self, uint32_t flags)
-{
-    BSTEventSource_dtor(static_cast<uint8_t*>(self) + 8);
-    DAT_145a675a0 = 0;
-    if ((flags & 1) != 0) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(&DAT_1438cc980, self, false);
-    }
-    return self;
-}
-}   // namespace f4m_140d4a1a0
 
 // @f4 0x140d4a200
 // Main::`scalar deleting destructor'
@@ -11803,30 +10693,6 @@ void* ScalarDeletingDestructor(PathManagerPositionPlayerAdapter* object, unsigne
 }
 }   // namespace f4m_140d4a790
 
-// @f4 0x140d4a800
-// PipboyDataManager::`scalar deleting destructor'
-namespace f4m_140d4a810 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void PipboyDataManager_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-
-void* PipboyDataManager_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    PipboyDataManager_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_140d4a810
-
 // @f4 0x140d4a860
 // PlayerSleepWaitMovementControllerAdapter::`scalar deleting destructor'
 namespace f4m_140d4a870 {
@@ -11922,68 +10788,6 @@ void* RegSettingCollection_scalar_deleting_destructor(void* apArg1, int apArg2)
     return apArg1;
 }
 }   // namespace f4m_140d4a8f0
-
-// @f4 0x140d4a940
-// SubtitleInfo::`scalar deleting destructor'
-namespace f4m_140d4a950 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-void BSFixedStringCS_dtor(void*, int);
-
-void* SubtitleInfo_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    BSFixedStringCS_dtor((char*)apArg1 + 8, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_140d4a950
-
-// @f4 0x140d4a9a0
-// SubtitleManager::`scalar deleting destructor'
-namespace f4m_140d4a9b0 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x8];
-    unsigned char m8; // +0x8
-    uint8_t pad9[0x1f];
-    unsigned char m28; // +0x28
-};
-
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-extern void* DAT_1458d0ae0;
-void* BSTArray_dtor(void*);
-void* BSTValueEventSource_dtor(void*, int);
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
-
-void* SubtitleManager_scalar_deleting_destructor(Object* apArg1, int apArg2)
-{
-    BSTValueEventSource_dtor(&apArg1->m28, apArg2);
-    BSTArray_dtor(&apArg1->m8);
-    DAT_1458d0ae0 = 0;
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_140d4a9b0
 
 // @f4 0x140d4aa10
 // PlayerSleepWaitMovementControllerAdapter::SwitchToUnloadedSetControllerFunctor::`scalar deleting destructor'
@@ -12200,40 +11004,6 @@ WorkerThread* VMInitThread_scalar_deleting_destructor(WorkerThread* worker, uint
     return worker;
 }
 }   // namespace f4m_140d4ac50
-
-// @f4 0x140d4ad90
-// BSTArray<BSTPoint2<int,BSTPointDefaultOps<int> >,BSScrapArrayAllocator>::Add   bstarray.inl:584
-namespace f4m_140d4ada0 {
-// BSTPoint2<int,BSTPointDefaultOps<int>>
-struct BSTPoint2IntBSTPointDefaultOpsInt {
-    BSTPoint2IntBSTPointDefaultOpsInt(const BSTPoint2IntBSTPointDefaultOpsInt& other)
-    {
-        value0 = other.value0;
-        value1 = other.value1;
-    }
-
-    uint32_t value0;
-    uint32_t value1;
-};
-class ScrapHeap;
-
-// BSTArray<BSTPoint2<int,BSTPointDefaultOps<int>>, BSScrapArrayAllocator>
-struct BSTPoint2IntBSTPointDefaultOpsIntArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    uint32_t Add(const BSTPoint2IntBSTPointDefaultOpsInt& item);  // BSTArray::Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Adds a copy of item at the end; returns its index, or -1 when the block could not grow.
-uint32_t BSTPoint2IntBSTPointDefaultOpsIntArrayScrap::Add(const BSTPoint2IntBSTPointDefaultOpsInt& item)
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTPoint2IntBSTPointDefaultOpsInt));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<BSTPoint2IntBSTPointDefaultOpsInt*>(data)[index]) BSTPoint2IntBSTPointDefaultOpsInt(item);
-    }
-    return index;
-}
-}   // namespace f4m_140d4ada0
 
 // @f4 0x140d4ae00
 // BSTObjectArena<BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> >,BSTObjectArenaScrapAlloc,32>::Add   bstobjectarena.h:185
@@ -12466,80 +11236,6 @@ uint64_t* BuildChunkIteratorAtBoundary80_140d4b0e0(const uintptr_t* fields, uint
 }
 }   // namespace f4m_140d4b0e0
 
-// @f4 0x140d4b140
-// BSTValueEventSource<HUDSubtitleDisplayEvent>::BroadcastEvent   bstvalueevent.h:412
-namespace f4m_140d4b150 {
-extern "C" {
-    void __fastcall BSFixedStringCS_ctor(void* dst, const void* src); // BSFixedStringCS copy ctor
-    void __fastcall BSFixedStringCS_dtor(void* s); // BSFixedStringCS dtor
-    void* __fastcall BSTGlobalEvent_EventSource_ctor_3(void* mem, void* arg); // EventSource<HUDSubtitleDisplayEvent> ctor
-    void __fastcall BSTEventSource_Notify_4(void* src, const void* ev); // Notify
-
-    extern void* DAT_145a66968;
-    extern uint8_t* DAT_1458cec18;
-    extern uint8_t DAT_145a669e0[];
-}
-
-struct BSFixedStringCS {
-    const char* data;
-    inline BSFixedStringCS(const BSFixedStringCS& o) { BSFixedStringCS_ctor(this, &o); }
-    inline ~BSFixedStringCS() { BSFixedStringCS_dtor(this); }
-};
-
-struct SubtitleData {
-    BSFixedStringCS s1;
-    BSFixedStringCS s2;
-};
-
-struct OptionalSubtitle {
-    uint8_t buf[sizeof(SubtitleData)];
-    bool bSet;
-    uint8_t unk[7];
-
-    inline SubtitleData* ptr() { return reinterpret_cast<SubtitleData*>(buf); }
-    inline ~OptionalSubtitle() {
-        if (bSet) {
-            ptr()->~SubtitleData();
-        }
-    }
-};
-
-struct SubtitleSource_140d4b150 {
-    uint64_t unk0;
-    SubtitleData m_08;
-    uint8_t m_18;
-    uint8_t unk1[7];
-    BSSpinLock m_20;
-
-    inline void* GetEventSource() {
-        if (!DAT_145a66968) {
-            DAT_145a66968 = BSTGlobalEvent_EventSource_ctor_3(DAT_145a669e0, DAT_1458cec18 + 0x10);
-        }
-        return DAT_145a66968;
-    }
-
-    void BroadcastEvent();
-};
-
-// src: PC_PDB_2019 0x140d4b150
-void SubtitleSource_140d4b150::BroadcastEvent() {
-    BSAutoLock<BSSpinLock> guard(m_20);
-    if (m_18) {
-        OptionalSubtitle ev;
-        ev.bSet = false;
-        new (ev.ptr()) SubtitleData(m_08);
-        ev.bSet = true;
-        void* src = GetEventSource();
-        BSTEventSource_Notify_4(static_cast<uint8_t*>(src) + 0x10, &ev);
-    } else {
-        OptionalSubtitle ev;
-        ev.bSet = false;
-        void* src = GetEventSource();
-        BSTEventSource_Notify_4(static_cast<uint8_t*>(src) + 0x10, &ev);
-    }
-}
-}   // namespace f4m_140d4b150
-
 // @f4 0x140d4b3a0
 // BSTArray<BSTTuple<float,BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> > >,BSTArrayHeapAllocator>::Clear   bstarray.inl:1188
 namespace f4m_140d4b3b0 {
@@ -12561,43 +11257,6 @@ void BSTTupleFloatBSPointerHandleActorBSUntypedPointerHandle215Array::Clear(bool
     }
 }
 }   // namespace f4m_140d4b3b0
-
-// @f4 0x140d4b4f0
-// BSTArray<SubtitleInfo,BSTArrayHeapAllocator>::Clear   bstarray.inl:1188
-namespace f4m_140d4b500 {
-extern "C" void BSFixedStringCS_dtor(void* member);
-
-struct _140d4b500_Elem {
-    uint8_t pad00[0x8];
-    uint8_t member[0x18];
-    ~_140d4b500_Elem() { BSFixedStringCS_dtor(member); }
-};
-
-struct _ElementArray_140d4b500 : BSTArrayHeapAllocator, BSTArrayBase {
-    static __forceinline void DestroyItems(_140d4b500_Elem* p, uint32_t count) {
-        for (size_t i = count; i > 0; --i) {
-            p->~_140d4b500_Elem();
-            ++p;
-        }
-    }
-
-    void ClearElements_140d4b500(bool dealloc);
-};
-
-// Destroys all array elements via BSFixedStringCS_dtor and optionally frees the buffer.
-// src: reasoned name
-void _ElementArray_140d4b500::ClearElements_140d4b500(bool dealloc) {
-    if (data) {
-        if (size) {
-            DestroyItems((_140d4b500_Elem*)data, size);
-        }
-        if (dealloc) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace f4m_140d4b500
 
 // @f4 0x140d4b560
 // BSTArray<Explosion::Manager::TransientRefData,BSTArrayHeapAllocator>::Clear   bstarray.inl:1188
@@ -12685,47 +11344,6 @@ void ReleaseDisposeBlock(DisposeOwner* owner, bool flag)
     block->count = 0;
 }
 }   // namespace f4m_140d4b870
-
-// @f4 0x140d4b8d0
-// BSTList<BGSImpactManager::CollisionSoundHistoryItem,BSTListHeapAllocator>::Clear   bstlist.inl:970
-namespace f4m_140d4b8e0 {
-struct MemoryPool;
-
-struct ListNode
-{
-    ListNode* next;
-    ListNode* prev;
-};
-
-struct ListOwner
-{
-    ListNode* head;
-};
-
-void MemoryManager_UpdateInitState(MemoryPool* pool, int* initState);
-void MemoryManager_Deallocate(MemoryPool* pool, void* memory, int flags);
-
-extern MemoryPool DAT_1438cc980;
-extern int DAT_1438cce00;
-
-void BSTList_Clear(ListOwner* owner)
-{
-    if (owner->head != NULL)
-    {
-        ListNode* node = owner->head->next;
-        while (node != owner->head)
-        {
-            ListNode* next = node->next;
-            if (DAT_1438cce00 != 2)
-                MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-            MemoryManager_Deallocate(&DAT_1438cc980, node, 0);
-            node = next;
-        }
-        owner->head->prev = owner->head;
-        owner->head->next = owner->head;
-    }
-}
-}   // namespace f4m_140d4b8e0
 
 // @f4 0x140d4b950
 // BSTObjectArena<BSTTuple<float,BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> > >,BSTObjectArenaScrapAlloc,32>::Clear   bstobjectarena.h:367
@@ -13208,31 +11826,6 @@ void* BSTSingletonSDMOpStaticBuffer_Create_5()
 }
 }   // namespace f4m_140d4c2b0
 
-// @f4 0x140d4c3f0
-// BSTSingletonSDMOpStaticBuffer<SubtitleManager>::Create   bstsingleton.h:217
-namespace f4m_140d4c400 {
-extern int BSUntypedPointerHandle_hNull;
-extern int DAT_145abd6f0;
-extern unsigned char DAT_145abd6d0[];
-extern unsigned char DAT_145abd6d8[];
-extern unsigned char DAT_145abd6e8[];
-extern unsigned char DAT_145abd6f8[];
-extern void* DAT_1458d0ae0;
-void BSTValueEventSource_ctor(void*);
-void BSTArrayBase_ctor(void*);
-void BSTArrayHeapAllocator_ctor(void*);
-
-void* BSTSingletonSDMOpStaticBuffer_Create_6()
-{
-    DAT_1458d0ae0 = DAT_145abd6d0;
-    BSTArrayHeapAllocator_ctor(DAT_145abd6d8);
-    BSTArrayBase_ctor(DAT_145abd6e8);
-    DAT_145abd6f0 = BSUntypedPointerHandle_hNull;
-    BSTValueEventSource_ctor(DAT_145abd6f8);
-    return DAT_145abd6d0;
-}
-}   // namespace f4m_140d4c400
-
 // @f4 0x140d4c480
 // BGSTerrainManager::DeallocateStaticNodes   bgsterrainmanager.h:76
 namespace f4m_140d4c490 {
@@ -13294,27 +11887,6 @@ void BSTSingletonSDMOpStaticBuffer_Destroy_2(char* arg0)
     DAT_1458ceb20 = 0;
 }
 }   // namespace f4m_140d4c630
-
-// @f4 0x140d4c860
-// BSTSingletonSDMOpStaticBuffer<LooksMenuEventHelper>::Destroy   bstsingleton.h:225
-namespace f4m_140d4c870 {
-extern "C" void BSTEventSource_dtor(void* arg1);
-
-extern "C" {
-    extern uint64_t DAT_145a675a0;
-}
-
-extern "C" void BSTSingletonSDMOpStaticBuffer_Destroy_4(void* self)
-{
-    
-    
-    
-    
-    
-    BSTEventSource_dtor((uint8_t*)self + 8);
-    DAT_145a675a0 = 0;
-}
-}   // namespace f4m_140d4c870
 
 // @f4 0x140d4c8a0
 // BSTSingletonSDMOpStaticBuffer<Hazard::Manager>::Destroy   bstsingleton.h:225
@@ -13397,96 +11969,6 @@ void BSTSingletonSDMOpStaticBuffer_Destroy_6(ItemRegistry* registry)
     DAT_145a6ab60 = 0;
 }
 }   // namespace f4m_140d4c900
-
-// @f4 0x140d4ca40
-// BSTSingletonSDMOpStaticBuffer<SubtitleManager>::Destroy   bstsingleton.h:225
-namespace f4m_140d4ca50 {
-struct SubtitleEntry;
-
-struct SubtitleArray
-{
-    SubtitleEntry* entries;
-    uint32_t capacity;
-    uint32_t allocatorState;
-    uint32_t count;
-};
-
-struct SubtitleDisplayEventSource
-{
-    const void* dispatch;
-};
-
-struct SubtitleManager
-{
-    const void* dispatch;
-    SubtitleArray subtitles;
-    void* displayContext;
-    SubtitleDisplayEventSource displayEvents;
-};
-
-extern SubtitleManager* DAT_1458d0ae0;
-void BSTValueEventSource_dtor(SubtitleDisplayEventSource* events);
-void BSTArray_dtor(SubtitleArray* subtitles);
-
-void BSTSingletonSDMOpStaticBuffer_Destroy_7(SubtitleManager* manager)
-{
-    BSTValueEventSource_dtor(&manager->displayEvents);
-    BSTArray_dtor(&manager->subtitles);
-    DAT_1458d0ae0 = 0;
-}
-}   // namespace f4m_140d4ca50
-
-// @f4 0x140d4caf0
-// BSTList<BGSImpactManager::CollisionSoundHistoryItem,BSTListHeapAllocator>::DestroyList   bstlist.inl:1077
-namespace f4m_140d4cb00 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-
-void BSTList_DestroyList(void* apArg1)
-{
-    void* lValue = *(void**)apArg1;
-    if (DAT_1438cce00 != 2)
-    {
-        MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-    }
-    MemoryManager_Deallocate(DAT_1438cc980, lValue, 0);
-    *(void**)apArg1 = 0;
-}
-}   // namespace f4m_140d4cb00
-
-// @f4 0x140d4cc60
-// BSTArray<SubtitleInfo,BSTArrayHeapAllocator>::DestructItems   bstarray.inl:1452
-namespace f4m_140d4cc70 {
-void BSFixedStringCS_dtor(void* str); // destroys a fixed string
-
-// src: reasoned (a 32-byte entry named at 0x08)
-struct Entry_140d4cc70
-{
-    uint64_t key;     // 0x00
-    uint8_t  name[8]; // 0x08
-    uint64_t unk10[2];
-};
-
-// src: reasoned
-struct EntryArray_140d4cc70
-{
-    void BSTArray_DestructItems(uint32_t start, uint32_t count);
-
-    Entry_140d4cc70* data; // 0x00
-};
-
-// Destroys the names of count entries from the start index.
-void EntryArray_140d4cc70::BSTArray_DestructItems(uint32_t start, uint32_t count)
-{
-    Entry_140d4cc70* entry = &data[start];
-    for (uint32_t i = 0; i < count; ++i, ++entry)
-    {
-        BSFixedStringCS_dtor(entry->name);
-    }
-}
-}   // namespace f4m_140d4cc70
 
 // @f4 0x140d4ce80
 // BSTCommonScrapHeapMessageQueue<BSPackedTask>::DoTryPop   bstmessagequeue.h:655
@@ -13853,23 +12335,6 @@ void BSTSingletonSDM_InitSDM_16()
 }
 }   // namespace f4m_140d4d600
 
-// @f4 0x140d4d6c0
-// BSTSingletonSDM<BSFaceGenManager,BSTSingletonSDMOpStaticBuffer>::InitSDM   bstsingleton.h:184
-namespace f4m_140d4d6d0 {
-struct Singleton;
-struct SingletonSource;
-extern Singleton* DAT_1458d0880;
-extern SingletonSource DAT_145aa5360;
-Singleton* BSFaceGenManager_ctor(SingletonSource* source);
-
-// Creates the global object on first use.
-void BSTSingletonSDM_InitSDM_20()
-{
-    if (!DAT_1458d0880)
-        DAT_1458d0880 = BSFaceGenManager_ctor(&DAT_145aa5360);
-}
-}   // namespace f4m_140d4d6d0
-
 // @f4 0x140d4d990
 // BSTSingletonSDM<FavoritesManager,BSTSingletonSDMOpStaticBuffer>::InitSDM   bstsingleton.h:184
 namespace f4m_140d4d9a0 {
@@ -13921,23 +12386,6 @@ void BSTSingletonSDM_InitSDM_37()
         DAT_1458d3308 = GameVM_ctor(&DAT_145abd8f0);
 }
 }   // namespace f4m_140d4da30
-
-// @f4 0x140d4dae0
-// BSTSingletonSDM<LooksMenuEventHelper,BSTSingletonSDMOpStaticBuffer>::InitSDM   bstsingleton.h:184
-namespace f4m_140d4daf0 {
-struct Singleton;
-struct SingletonSource;
-extern Singleton* DAT_145a675a0;
-extern SingletonSource DAT_145abc6e0;
-Singleton* LooksMenuEventHelper_ctor(SingletonSource* source);
-
-// Creates the global object on first use.
-void BSTSingletonSDM_InitSDM_41()
-{
-    if (!DAT_145a675a0)
-        DAT_145a675a0 = LooksMenuEventHelper_ctor(&DAT_145abc6e0);
-}
-}   // namespace f4m_140d4daf0
 
 // @f4 0x140d4db40
 // BSTSingletonSDM<Explosion::Manager,BSTSingletonSDMOpStaticBuffer>::InitSDM   bstsingleton.h:184
@@ -14027,102 +12475,6 @@ void BSTSingletonSDM_InitSDM_52()
 }
 }   // namespace f4m_140d4dd40
 
-// @f4 0x140d4dd60
-// BSTSingletonSDM<MultiActivateManager,BSTSingletonSDMOpStaticBuffer>::InitSDM   bstsingleton.h:184
-namespace f4m_140d4dd70 {
-struct Singleton;
-struct SingletonSource;
-extern Singleton* DAT_145a65b00;
-extern SingletonSource DAT_145ab37e0;
-Singleton* MultiActivateManager_ctor(SingletonSource* source);
-
-// Creates the global object on first use.
-void BSTSingletonSDM_InitSDM_53()
-{
-    if (!DAT_145a65b00)
-        DAT_145a65b00 = MultiActivateManager_ctor(&DAT_145ab37e0);
-}
-}   // namespace f4m_140d4dd70
-
-// @f4 0x140d4ddf0
-// BSTSingletonSDM<PipboyDataManager,BSTSingletonSDMOpStaticBuffer>::InitSDM   bstsingleton.h:184
-namespace f4m_140d4de00 {
-struct Singleton;
-struct SingletonSource;
-extern Singleton* DAT_1458d0af0;
-extern SingletonSource DAT_145abc790;
-Singleton* PipboyDataManager_ctor(SingletonSource* source);
-
-// Creates the global object on first use.
-void BSTSingletonSDM_InitSDM_56()
-{
-    if (!DAT_1458d0af0)
-        DAT_1458d0af0 = PipboyDataManager_ctor(&DAT_145abc790);
-}
-}   // namespace f4m_140d4de00
-
-// @f4 0x140d4de20
-// BSTSingletonSDM<PipboyManager,BSTSingletonSDMOpStaticBuffer>::InitSDM   bstsingleton.h:184
-namespace f4m_140d4de30 {
-struct Singleton;
-struct SingletonSource;
-extern Singleton* DAT_1459d9dd0;
-extern SingletonSource DAT_145abd4e0;
-Singleton* PipboyManager_ctor(SingletonSource* source);
-
-// Creates the global object on first use.
-void BSTSingletonSDM_InitSDM_57()
-{
-    if (!DAT_1459d9dd0)
-        DAT_1459d9dd0 = PipboyManager_ctor(&DAT_145abd4e0);
-}
-}   // namespace f4m_140d4de30
-
-// @f4 0x140d4de80
-// BSTSingletonSDM<ProcessLists,BSTSingletonSDMOpStaticBuffer>::InitSDM   bstsingleton.h:184
-namespace f4m_140d4de90 {
-struct Singleton;
-struct SingletonSource;
-extern Singleton* DAT_1458cee98;
-extern SingletonSource DAT_145ab3bf0;
-Singleton* ProcessLists_ctor(SingletonSource* source);
-
-// Creates the global object on first use.
-void BSTSingletonSDM_InitSDM_59()
-{
-    if (!DAT_1458cee98)
-        DAT_1458cee98 = ProcessLists_ctor(&DAT_145ab3bf0);
-}
-}   // namespace f4m_140d4de90
-
-// @f4 0x140d4dee0
-// BSTSingletonSDM<SubtitleManager,BSTSingletonSDMOpStaticBuffer>::InitSDM   bstsingleton.h:184
-namespace f4m_140d4def0 {
-extern int BSUntypedPointerHandle_hNull;
-extern int DAT_145abd6f0;
-extern unsigned char DAT_145abd6d0[];
-extern unsigned char DAT_145abd6d8[];
-extern unsigned char DAT_145abd6e8[];
-extern unsigned char DAT_145abd6f8[];
-extern void* DAT_1458d0ae0;
-void BSTValueEventSource_ctor(void*);
-void BSTArrayBase_ctor(void*);
-void BSTArrayHeapAllocator_ctor(void*);
-
-void BSTSingletonSDM_InitSDM_61()
-{
-    if (DAT_1458d0ae0 == 0)
-    {
-        DAT_1458d0ae0 = DAT_145abd6d0;
-        BSTArrayHeapAllocator_ctor(DAT_145abd6d8);
-        BSTArrayBase_ctor(DAT_145abd6e8);
-        DAT_145abd6f0 = BSUntypedPointerHandle_hNull;
-        BSTValueEventSource_ctor(DAT_145abd6f8);
-        DAT_1458d0ae0 = DAT_145abd6d0;
-    }
-}
-}   // namespace f4m_140d4def0
-
 // @f4 0x140d4dfe0
 // BSTSingletonSDM<VATS,BSTSingletonSDMOpStaticBuffer>::InitSDM   bstsingleton.h:184
 namespace f4m_140d4dff0 {
@@ -14171,23 +12523,6 @@ void BSTSingletonSDMBase_InitSDM_17()
     }
 }
 }   // namespace f4m_140d4e290
-
-// @f4 0x140d4e350
-// BSTSingletonSDMBase<BSTSDMTraits<BSFaceGenManager,BSTSingletonSDMOpStaticBuffer<BSFaceGenManager> > >::InitSDM   bstsingleton.h:101
-namespace f4m_140d4e360 {
-struct Singleton;
-struct SingletonSource;
-extern Singleton* DAT_1458d0880;
-extern SingletonSource DAT_145aa5360;
-Singleton* BSFaceGenManager_ctor(SingletonSource* source);
-
-// Creates the global object on first use.
-void BSTSingletonSDMBase_InitSDM_21()
-{
-    if (!DAT_1458d0880)
-        DAT_1458d0880 = BSFaceGenManager_ctor(&DAT_145aa5360);
-}
-}   // namespace f4m_140d4e360
 
 // @f4 0x140d4e620
 // BSTSingletonSDMBase<BSTSDMTraits<FavoritesManager,BSTSingletonSDMOpStaticBuffer<FavoritesManager> > >::InitSDM   bstsingleton.h:101
@@ -14240,25 +12575,6 @@ void BSTSingletonSDMBase_InitSDM_38()
         DAT_1458d3308 = GameVM_ctor(&DAT_145abd8f0);
 }
 }   // namespace f4m_140d4e6c0
-
-// @f4 0x140d4e770
-// BSTSingletonSDMBase<BSTSDMTraits<LooksMenuEventHelper,BSTSingletonSDMOpStaticBuffer<LooksMenuEventHelper> > >::InitSDM   bstsingleton.h:101
-namespace f4m_140d4e780 {
-struct LookupTable;
-struct LookupEntry;
-
-extern LookupEntry* DAT_145a675a0;
-extern LookupTable DAT_145abc6e0;
-
-LookupEntry* LooksMenuEventHelper_ctor(LookupTable* table);
-
-// Fetches the cached entry from the table the first time it is needed.
-void BSTSingletonSDMBase_InitSDM_42()
-{
-    if (!DAT_145a675a0)
-        DAT_145a675a0 = LooksMenuEventHelper_ctor(&DAT_145abc6e0);
-}
-}   // namespace f4m_140d4e780
 
 // @f4 0x140d4e7d0
 // BSTSingletonSDMBase<BSTSDMTraits<Explosion::Manager,BSTSingletonSDMOpStaticBuffer<Explosion::Manager> > >::InitSDM   bstsingleton.h:101
@@ -14347,102 +12663,6 @@ void BSTSingletonSDMBase_InitSDM_53()
         DAT_145a6bdb0 = MovementNavmeshBoundsManager_ctor(&DAT_145aa5220);
 }
 }   // namespace f4m_140d4e9d0
-
-// @f4 0x140d4e9f0
-// BSTSingletonSDMBase<BSTSDMTraits<MultiActivateManager,BSTSingletonSDMOpStaticBuffer<MultiActivateManager> > >::InitSDM   bstsingleton.h:101
-namespace f4m_140d4ea00 {
-struct Singleton;
-struct SingletonSource;
-extern Singleton* DAT_145a65b00;
-extern SingletonSource DAT_145ab37e0;
-Singleton* MultiActivateManager_ctor(SingletonSource* source);
-
-// Creates the global object on first use.
-void BSTSingletonSDMBase_InitSDM_54()
-{
-    if (!DAT_145a65b00)
-        DAT_145a65b00 = MultiActivateManager_ctor(&DAT_145ab37e0);
-}
-}   // namespace f4m_140d4ea00
-
-// @f4 0x140d4ea80
-// BSTSingletonSDMBase<BSTSDMTraits<PipboyDataManager,BSTSingletonSDMOpStaticBuffer<PipboyDataManager> > >::InitSDM   bstsingleton.h:101
-namespace f4m_140d4ea90 {
-struct Singleton;
-struct SingletonSource;
-extern Singleton* DAT_1458d0af0;
-extern SingletonSource DAT_145abc790;
-Singleton* PipboyDataManager_ctor(SingletonSource* source);
-
-// Creates the global object on first use.
-void BSTSingletonSDMBase_InitSDM_57()
-{
-    if (!DAT_1458d0af0)
-        DAT_1458d0af0 = PipboyDataManager_ctor(&DAT_145abc790);
-}
-}   // namespace f4m_140d4ea90
-
-// @f4 0x140d4eab0
-// BSTSingletonSDMBase<BSTSDMTraits<PipboyManager,BSTSingletonSDMOpStaticBuffer<PipboyManager> > >::InitSDM   bstsingleton.h:101
-namespace f4m_140d4eac0 {
-struct Singleton;
-struct SingletonSource;
-extern Singleton* DAT_1459d9dd0;
-extern SingletonSource DAT_145abd4e0;
-Singleton* PipboyManager_ctor(SingletonSource* source);
-
-// Creates the global object on first use.
-void BSTSingletonSDMBase_InitSDM_58()
-{
-    if (!DAT_1459d9dd0)
-        DAT_1459d9dd0 = PipboyManager_ctor(&DAT_145abd4e0);
-}
-}   // namespace f4m_140d4eac0
-
-// @f4 0x140d4eb10
-// BSTSingletonSDMBase<BSTSDMTraits<ProcessLists,BSTSingletonSDMOpStaticBuffer<ProcessLists> > >::InitSDM   bstsingleton.h:101
-namespace f4m_140d4eb20 {
-struct Singleton;
-struct SingletonSource;
-extern Singleton* DAT_1458cee98;
-extern SingletonSource DAT_145ab3bf0;
-Singleton* ProcessLists_ctor(SingletonSource* source);
-
-// Creates the global object on first use.
-void BSTSingletonSDMBase_InitSDM_60()
-{
-    if (!DAT_1458cee98)
-        DAT_1458cee98 = ProcessLists_ctor(&DAT_145ab3bf0);
-}
-}   // namespace f4m_140d4eb20
-
-// @f4 0x140d4eb70
-// BSTSingletonSDMBase<BSTSDMTraits<SubtitleManager,BSTSingletonSDMOpStaticBuffer<SubtitleManager> > >::InitSDM   bstsingleton.h:101
-namespace f4m_140d4eb80 {
-extern int BSUntypedPointerHandle_hNull;
-extern int DAT_145abd6f0;
-extern unsigned char DAT_145abd6d0[];
-extern unsigned char DAT_145abd6d8[];
-extern unsigned char DAT_145abd6e8[];
-extern unsigned char DAT_145abd6f8[];
-extern void* DAT_1458d0ae0;
-void BSTValueEventSource_ctor(void*);
-void BSTArrayBase_ctor(void*);
-void BSTArrayHeapAllocator_ctor(void*);
-
-void BSTSingletonSDMBase_InitSDM_62()
-{
-    if (DAT_1458d0ae0 == 0)
-    {
-        DAT_1458d0ae0 = DAT_145abd6d0;
-        BSTArrayHeapAllocator_ctor(DAT_145abd6d8);
-        BSTArrayBase_ctor(DAT_145abd6e8);
-        DAT_145abd6f0 = BSUntypedPointerHandle_hNull;
-        BSTValueEventSource_ctor(DAT_145abd6f8);
-        DAT_1458d0ae0 = DAT_145abd6d0;
-    }
-}
-}   // namespace f4m_140d4eb80
 
 // @f4 0x140d4ec70
 // BSTSingletonSDMBase<BSTSDMTraits<VATS,BSTSingletonSDMOpStaticBuffer<VATS> > >::InitSDM   bstsingleton.h:101
@@ -14557,22 +12777,6 @@ extern "C" void BSTSingletonSDM_KillSDM_9()
 }
 }   // namespace f4m_140d4efe0
 
-// @f4 0x140d4f0c0
-// BSTSingletonSDM<BSFaceGenManager,BSTSingletonSDMOpStaticBuffer>::KillSDM   bstsingleton.h:197
-namespace f4m_140d4f0d0 {
-extern void* DAT_1458d0880;
-void BSFaceGenManager_dtor(void*);
-
-void BSTSingletonSDM_KillSDM_11()
-{
-    if (DAT_1458d0880 != 0)
-    {
-        BSFaceGenManager_dtor(DAT_1458d0880);
-        DAT_1458d0880 = 0;
-    }
-}
-}   // namespace f4m_140d4f0d0
-
 // @f4 0x140d4f430
 // BSTSingletonSDM<FavoritesManager,BSTSingletonSDMOpStaticBuffer>::KillSDM   bstsingleton.h:197
 namespace f4m_140d4f440 {
@@ -14645,29 +12849,6 @@ void GameVMSDM::KillSDM()
     }
 }
 }   // namespace f4m_140d4f4d0
-
-// @f4 0x140d4f580
-// BSTSingletonSDM<LooksMenuEventHelper,BSTSingletonSDMOpStaticBuffer>::KillSDM   bstsingleton.h:197
-namespace f4m_140d4f590 {
-extern "C" {
-    void BSTEventSource_dtor(void* arg1);
-}
-
-extern "C" {
-    extern uint64_t DAT_145a675a0;
-}
-
-void BSTSingletonSDM_KillSDM_27()
-{
-    uint64_t val = DAT_145a675a0;
-
-    if (val != 0)
-    {
-        BSTEventSource_dtor((void*)((uint8_t*)val + 8));
-        DAT_145a675a0 = 0;
-    }
-}
-}   // namespace f4m_140d4f590
 
 // @f4 0x140d4f5b0
 // BSTSingletonSDM<`anonymous namespace'::MainCullingCamera,BSTSingletonSDMOpStaticBuffer>::KillSDM   bstsingleton.h:197
@@ -14829,121 +13010,6 @@ void BSTSingletonSDM_KillSDM_36()
 }
 }   // namespace f4m_140d4f810
 
-// @f4 0x140d4f830
-// BSTSingletonSDM<MultiActivateManager,BSTSingletonSDMOpStaticBuffer>::KillSDM   bstsingleton.h:197
-namespace f4m_140d4f840 {
-// MultiActivateManager: the singleton object (destroyed through its virtual destructor).
-class MultiActivateManager {
-public:
-    virtual ~MultiActivateManager();
-};
-
-extern MultiActivateManager* g_145a65b00;  // the singleton, constructed in a static buffer
-
-// BSTSingletonSDM<MultiActivateManager,BSTSingletonSDMOpStaticBuffer>
-struct MultiActivateManagerSDM {
-    // BSTSingletonSDM::KillSDM  // src: modding community (Buffout 4 PDB)
-    static void KillSDM();
-};
-
-// Destroys the singleton (its storage is a static buffer, so it is not freed) and forgets it.
-void MultiActivateManagerSDM::KillSDM()
-{
-    if (g_145a65b00) {
-        g_145a65b00->~MultiActivateManager();
-        g_145a65b00 = nullptr;
-    }
-}
-}   // namespace f4m_140d4f840
-
-// @f4 0x140d4f8c0
-// BSTSingletonSDM<PipboyDataManager,BSTSingletonSDMOpStaticBuffer>::KillSDM   bstsingleton.h:197
-namespace f4m_140d4f8d0 {
-extern void* DAT_1458d0af0;
-void PipboyDataManager_dtor(void*);
-
-void BSTSingletonSDM_KillSDM_38()
-{
-    if (DAT_1458d0af0 != 0)
-    {
-        PipboyDataManager_dtor(DAT_1458d0af0);
-        DAT_1458d0af0 = 0;
-    }
-}
-}   // namespace f4m_140d4f8d0
-
-// @f4 0x140d4f8f0
-// BSTSingletonSDM<PipboyManager,BSTSingletonSDMOpStaticBuffer>::KillSDM   bstsingleton.h:197
-namespace f4m_140d4f900 {
-// PipboyManager: the singleton object (destroyed through its virtual destructor).
-class PipboyManager {
-public:
-    virtual ~PipboyManager();
-};
-
-extern PipboyManager* g_1459d9dd0;  // the singleton, constructed in a static buffer
-
-// BSTSingletonSDM<PipboyManager,BSTSingletonSDMOpStaticBuffer>
-struct PipboyManagerSDM {
-    // BSTSingletonSDM::KillSDM  // src: modding community (Buffout 4 PDB)
-    static void KillSDM();
-};
-
-// Destroys the singleton (its storage is a static buffer, so it is not freed) and forgets it.
-void PipboyManagerSDM::KillSDM()
-{
-    if (g_1459d9dd0) {
-        g_1459d9dd0->~PipboyManager();
-        g_1459d9dd0 = nullptr;
-    }
-}
-}   // namespace f4m_140d4f900
-
-// @f4 0x140d4f950
-// BSTSingletonSDM<ProcessLists,BSTSingletonSDMOpStaticBuffer>::KillSDM   bstsingleton.h:197
-namespace f4m_140d4f960 {
-// ProcessLists: the singleton object (destroyed through its virtual destructor).
-class ProcessLists {
-public:
-    virtual ~ProcessLists();
-};
-
-extern ProcessLists* g_1458cee98;  // the singleton, constructed in a static buffer
-
-// BSTSingletonSDM<ProcessLists,BSTSingletonSDMOpStaticBuffer>
-struct ProcessListsSDM {
-    // BSTSingletonSDM::KillSDM  // src: modding community (Buffout 4 PDB)
-    static void KillSDM();
-};
-
-// Destroys the singleton (its storage is a static buffer, so it is not freed) and forgets it.
-void ProcessListsSDM::KillSDM()
-{
-    if (g_1458cee98) {
-        g_1458cee98->~ProcessLists();
-        g_1458cee98 = nullptr;
-    }
-}
-}   // namespace f4m_140d4f960
-
-// @f4 0x140d4f9b0
-// BSTSingletonSDM<SubtitleManager,BSTSingletonSDMOpStaticBuffer>::KillSDM   bstsingleton.h:197
-namespace f4m_140d4f9c0 {
-extern "C" void* DAT_1458d0ae0;
-extern "C" void BSTValueEventSource_dtor(void* self);
-extern "C" void BSTArray_dtor(void* self);
-
-extern "C" void BSTSingletonSDM_KillSDM_40()
-{
-    void* p = DAT_1458d0ae0;
-    if (p != nullptr) {
-        BSTValueEventSource_dtor(reinterpret_cast<uint8_t*>(p) + 0x28);
-        BSTArray_dtor(reinterpret_cast<uint8_t*>(p) + 8);
-        DAT_1458d0ae0 = nullptr;
-    }
-}
-}   // namespace f4m_140d4f9c0
-
 // @f4 0x140d4fae0
 // BSTSingletonSDM<VATS,BSTSingletonSDMOpStaticBuffer>::KillSDM   bstsingleton.h:197
 namespace f4m_140d4faf0 {
@@ -15005,22 +13071,6 @@ void BSTSingletonSDMBase_KillSDM_9()
     }
 }
 }   // namespace f4m_140d4fd40
-
-// @f4 0x140d4fe20
-// BSTSingletonSDMBase<BSTSDMTraits<BSFaceGenManager,BSTSingletonSDMOpStaticBuffer<BSFaceGenManager> > >::KillSDM   bstsingleton.h:128
-namespace f4m_140d4fe30 {
-extern void* DAT_1458d0880;
-void BSFaceGenManager_dtor(void*);
-
-void BSTSingletonSDMBase_KillSDM_11()
-{
-    if (DAT_1458d0880 != 0)
-    {
-        BSFaceGenManager_dtor(DAT_1458d0880);
-        DAT_1458d0880 = 0;
-    }
-}
-}   // namespace f4m_140d4fe30
 
 // @f4 0x140d50190
 // BSTSingletonSDMBase<BSTSDMTraits<FavoritesManager,BSTSingletonSDMOpStaticBuffer<FavoritesManager> > >::KillSDM   bstsingleton.h:128
@@ -15094,23 +13144,6 @@ void GameVMSDMBase::KillSDM()
     }
 }
 }   // namespace f4m_140d50230
-
-// @f4 0x140d502e0
-// BSTSingletonSDMBase<BSTSDMTraits<LooksMenuEventHelper,BSTSingletonSDMOpStaticBuffer<LooksMenuEventHelper> > >::KillSDM   bstsingleton.h:128
-namespace f4m_140d502f0 {
-extern void* DAT_145a675a0;
-void BSTEventSource_dtor(void*);
-
-void BSTSingletonSDMBase_KillSDM_27()
-{
-    if (DAT_145a675a0 != 0)
-    {
-        void* v1 = (void*)((uintptr_t)DAT_145a675a0 + 8);
-        BSTEventSource_dtor(v1);
-        DAT_145a675a0 = 0;
-    }
-}
-}   // namespace f4m_140d502f0
 
 // @f4 0x140d50310
 // BSTSingletonSDMBase<BSTSDMTraits<`anonymous namespace'::MainCullingCamera,BSTSingletonSDMOpStaticBuffer<`anonymous namespace'::MainCullingCamera> > >::KillSDM   bstsingleton.h:128
@@ -15279,122 +13312,6 @@ void BSTSingletonSDMBase_KillSDM_36()
 }
 }   // namespace f4m_140d50570
 
-// @f4 0x140d50590
-// BSTSingletonSDMBase<BSTSDMTraits<MultiActivateManager,BSTSingletonSDMOpStaticBuffer<MultiActivateManager> > >::KillSDM   bstsingleton.h:128
-namespace f4m_140d505a0 {
-// MultiActivateManager: the singleton object (destroyed through its virtual destructor).
-class MultiActivateManager {
-public:
-    virtual ~MultiActivateManager();
-};
-
-extern MultiActivateManager* g_145a65b00;  // the singleton, constructed in a static buffer
-
-// BSTSingletonSDMBase<BSTSDMTraits<MultiActivateManager,BSTSingletonSDMOpStaticBuffer<MultiActivateManager>>>
-struct MultiActivateManagerSDMBase {
-    // BSTSingletonSDMBase::KillSDM  // src: modding community (Buffout 4 PDB)
-    static void KillSDM();
-};
-
-// Destroys the singleton (its storage is a static buffer, so it is not freed) and forgets it.
-void MultiActivateManagerSDMBase::KillSDM()
-{
-    if (g_145a65b00) {
-        g_145a65b00->~MultiActivateManager();
-        g_145a65b00 = nullptr;
-    }
-}
-}   // namespace f4m_140d505a0
-
-// @f4 0x140d50620
-// BSTSingletonSDMBase<BSTSDMTraits<PipboyDataManager,BSTSingletonSDMOpStaticBuffer<PipboyDataManager> > >::KillSDM   bstsingleton.h:128
-namespace f4m_140d50630 {
-extern void* DAT_1458d0af0;
-void PipboyDataManager_dtor(void*);
-
-void BSTSingletonSDMBase_KillSDM_38()
-{
-    if (DAT_1458d0af0 != 0)
-    {
-        PipboyDataManager_dtor(DAT_1458d0af0);
-        DAT_1458d0af0 = 0;
-    }
-}
-}   // namespace f4m_140d50630
-
-// @f4 0x140d50650
-// BSTSingletonSDMBase<BSTSDMTraits<PipboyManager,BSTSingletonSDMOpStaticBuffer<PipboyManager> > >::KillSDM   bstsingleton.h:128
-namespace f4m_140d50660 {
-// PipboyManager: the singleton object (destroyed through its virtual destructor).
-class PipboyManager {
-public:
-    virtual ~PipboyManager();
-};
-
-extern PipboyManager* g_1459d9dd0;  // the singleton, constructed in a static buffer
-
-// BSTSingletonSDMBase<BSTSDMTraits<PipboyManager,BSTSingletonSDMOpStaticBuffer<PipboyManager>>>
-struct PipboyManagerSDMBase {
-    // BSTSingletonSDMBase::KillSDM  // src: modding community (Buffout 4 PDB)
-    static void KillSDM();
-};
-
-// Destroys the singleton (its storage is a static buffer, so it is not freed) and forgets it.
-void PipboyManagerSDMBase::KillSDM()
-{
-    if (g_1459d9dd0) {
-        g_1459d9dd0->~PipboyManager();
-        g_1459d9dd0 = nullptr;
-    }
-}
-}   // namespace f4m_140d50660
-
-// @f4 0x140d506b0
-// BSTSingletonSDMBase<BSTSDMTraits<ProcessLists,BSTSingletonSDMOpStaticBuffer<ProcessLists> > >::KillSDM   bstsingleton.h:128
-namespace f4m_140d506c0 {
-// ProcessLists: the singleton object (destroyed through its virtual destructor).
-class ProcessLists {
-public:
-    virtual ~ProcessLists();
-};
-
-extern ProcessLists* g_1458cee98;  // the singleton, constructed in a static buffer
-
-// BSTSingletonSDMBase<BSTSDMTraits<ProcessLists,BSTSingletonSDMOpStaticBuffer<ProcessLists>>>
-struct ProcessListsSDMBase {
-    // BSTSingletonSDMBase::KillSDM  // src: modding community (Buffout 4 PDB)
-    static void KillSDM();
-};
-
-// Destroys the singleton (its storage is a static buffer, so it is not freed) and forgets it.
-void ProcessListsSDMBase::KillSDM()
-{
-    if (g_1458cee98) {
-        g_1458cee98->~ProcessLists();
-        g_1458cee98 = nullptr;
-    }
-}
-}   // namespace f4m_140d506c0
-
-// @f4 0x140d50710
-// BSTSingletonSDMBase<BSTSDMTraits<SubtitleManager,BSTSingletonSDMOpStaticBuffer<SubtitleManager> > >::KillSDM   bstsingleton.h:128
-namespace f4m_140d50720 {
-void BSTValueEventSource_dtor(char*);
-void BSTArray_dtor(char*);
-extern char* DAT_1458d0ae0;
-
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void BSTSingletonSDMBase_KillSDM_40()
-{
-    char* value1 = DAT_1458d0ae0;
-    if (value1 != 0) {
-        BSTValueEventSource_dtor((value1 + 0x28));
-        BSTArray_dtor((value1 + 0x8));
-        DAT_1458d0ae0 = 0;
-    }
-}
-}   // namespace f4m_140d50720
-
 // @f4 0x140d50840
 // BSTSingletonSDMBase<BSTSDMTraits<VATS,BSTSingletonSDMOpStaticBuffer<VATS> > >::KillSDM   bstsingleton.h:128
 namespace f4m_140d50850 {
@@ -15439,166 +13356,6 @@ void BSTScatterTableKernel_NoOpFunctor_2()
 {
 }
 }   // namespace f4m_140d50930
-
-// @f4 0x140d51230
-// BSTEventSource<HUDSubtitleDisplayEvent>::Notify   bstevent.h:207
-namespace f4m_140d51240 {
-void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
-
-// BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
-extern const void* DAT_142c4a948[];
-extern const void* DAT_142c496c8[];
-
-// A BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>, its vtable set by hand.
-struct Unknown140d51240Functor {
-    const void* const* vtable;
-    BSTArrayHeapAllocator* allocator;
-};
-
-template <class T>
-inline T Min(T a, T b) { return a < b ? a : b; }
-
-// A position in a BSTArray.
-template <class T>
-class BSTArrayIterator {
-public:
-    explicit BSTArrayIterator(T* item) : item(item) {}
-    T*& Get() { return item; }
-    T& operator*() const { return *item; }
-    BSTArrayIterator& operator++()
-    {
-        ++Get();
-        return *this;
-    }
-    bool operator!=(const BSTArrayIterator& other) const { return item != other.item; }
-
-    T* item;
-};
-
-// A BSTArray of pointers on the heap allocator.  src: RTTI (BSTArray layout)
-template <class T>
-class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase {
-public:
-    BSTArrayIterator<T> begin()
-    {
-        T* first = nullptr;
-        if (size) {
-            first = static_cast<T*>(data);
-        }
-        return BSTArrayIterator<T>(first);
-    }
-    BSTArrayIterator<T> end()
-    {
-        T* last;
-        if (size == 0) {
-            last = nullptr;
-        } else {
-            last = static_cast<T*>(data) + size;
-        }
-        return BSTArrayIterator<T>(last);
-    }
-
-    uint32_t GetItemIndex(const T& item) const
-    {
-        uint32_t index = (uint32_t)-1;
-        for (uint32_t i = 0; i < size && index == (uint32_t)-1; ++i) {
-            if (static_cast<T*>(data)[i] == item) {
-                index = i;
-            }
-        }
-        return index;
-    }
-
-    void Add(const T& item)
-    {
-        Unknown140d51240Functor functor;
-        functor.vtable = DAT_142c4a948;
-        functor.allocator = this;
-        uint32_t index = AddUninitialized(reinterpret_cast<IAllocatorFunctor&>(functor), capacity, sizeof(T));
-        functor.vtable = DAT_142c496c8;
-        if (index != (uint32_t)-1) {
-            T* slot = static_cast<T*>(data) + index;
-            if (slot) {
-                *slot = item;
-            }
-        }
-    }
-
-    void Clear()
-    {
-        if (data) {
-            size = 0;
-        }
-    }
-
-    void RemoveFast(uint32_t index)
-    {
-        uint32_t moved = 1;
-        uint32_t count = size - index - 1;
-        if (count < moved) {
-            moved = count;
-        }
-        MoveItems(data, index, size - moved, moved, sizeof(T));
-        --size;
-    }
-};
-
-class UnknownEvent140d51240;
-class Unknown140d51240;
-
-// A receiver of events.  src: RTTI (BSTEventSink)
-class UnknownSink140d51240 {
-public:
-    virtual ~UnknownSink140d51240();
-    virtual int ProcessEvent(const UnknownEvent140d51240* event, Unknown140d51240* source) = 0;
-};
-
-// An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
-// src: RTTI (BSTEventSource)
-class Unknown140d51240 {
-public:
-    BSSpinLock lock;
-    BSTArray<UnknownSink140d51240*> sinks;
-    BSTArray<UnknownSink140d51240*> pendingRegisters;
-    BSTArray<UnknownSink140d51240*> pendingUnregisters;
-    int8_t notifying;
-
-    void BSTEventSource_Notify_4(const UnknownEvent140d51240* event);
-};
-
-// Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
-// unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown140d51240::BSTEventSource_Notify_4(const UnknownEvent140d51240* event)
-{
-    BSSpinLock_Lock(&lock, nullptr);
-    if (!notifying && pendingRegisters.size) {
-        for (auto& sink : pendingRegisters) {
-            if (sinks.GetItemIndex(sink) == (uint32_t)-1) {
-                sinks.Add(sink);
-            }
-        }
-        pendingRegisters.Clear();
-    }
-    ++notifying;
-    for (auto& sink : sinks) {
-        if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(event, this)) {
-                break;
-            }
-        }
-    }
-    if (!--notifying && pendingUnregisters.size) {
-        for (auto& sink : pendingUnregisters) {
-            uint32_t index = sinks.GetItemIndex(sink);
-            if (index != (uint32_t)-1) {
-                sinks.RemoveFast(index);
-            }
-        }
-        pendingUnregisters.Clear();
-    }
-    lock.Unlock();
-}
-}   // namespace f4m_140d51240
 
 // @f4 0x140d516c0
 // CharacterCollisionMessagePlayerAdapter::ProcessEvent   main.cpp:1946
@@ -16345,87 +14102,6 @@ uint32_t* BSTSingletonImplicit_QInstance()
 }
 }   // namespace f4m_140d52290
 
-// @f4 0x140d52af0
-// BSTEventSource<BSTValueRequestEvent<HUDSubtitleDisplayEvent> >::RegisterSink   bstevent.h:131
-namespace f4m_140d52b00 {
-void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-
-// A BSTArray of pointers: heap block, then the count.
-struct SinkArray : BSTArrayHeapAllocator, BSTArrayBase
-{
-    uint32_t Find(void* item) const
-    {
-        uint32_t index = 0xFFFFFFFF;
-        for (uint32_t i = 0; i < size && index == 0xFFFFFFFF; ++i)
-        {
-            if (static_cast<void**>(data)[i] == item)
-                index = i;
-        }
-        return index;
-    }
-
-    void RemoveAt(uint32_t index)
-    {
-        uint32_t after = size - index - 1;
-        uint32_t count = after < 1 ? after : 1;
-        MoveItems(data, index, size - count, count, sizeof(void*));
-        --size;
-    }
-};
-
-// Event source: lock, the sinks, sinks added and removed while an event is being sent, and the "sending" flag.
-struct EventSinkLists
-{
-    BSSpinLock lock;
-    SinkArray sinks;
-    SinkArray pendingRegisters;
-    SinkArray pendingUnregisters;
-    uint8_t notifying;
-};
-
-// Adds a sink once (to the pending list while an event is being sent) and drops it from the pending removals.
-void BSTEventSource_RegisterSink_4(EventSinkLists* source, void* sink)
-{
-    if (!sink)
-        return;
-    BSSpinLock_Lock(&source->lock, 0);
-    if (source->notifying > 0)
-    {
-        SinkArray* list = &source->pendingRegisters;
-        if (list->Find(sink) == 0xFFFFFFFF)
-        {
-            BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
-            uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
-            if (slotIndex != 0xFFFFFFFF)
-            {
-                void** slot = &static_cast<void**>(list->data)[slotIndex];
-                if (slot)
-                    *slot = sink;
-            }
-        }
-    }
-    else
-    {
-        SinkArray* list = &source->sinks;
-        if (list->Find(sink) == 0xFFFFFFFF)
-        {
-            BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
-            uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
-            if (slotIndex != 0xFFFFFFFF)
-            {
-                void** slot = &static_cast<void**>(list->data)[slotIndex];
-                if (slot)
-                    *slot = sink;
-            }
-        }
-    }
-    uint32_t index = source->pendingUnregisters.Find(sink);
-    if (index != 0xFFFFFFFF)
-        source->pendingUnregisters.RemoveAt(index);
-    source->lock.Unlock();
-}
-}   // namespace f4m_140d52b00
-
 // @f4 0x140d52da0
 // BSTObjectArena<BSTTuple<float,BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> > >,BSTObjectArenaScrapAlloc,32>::RemoveHeadPage   bstobjectarena.h:105
 namespace f4m_140d52db0 {
@@ -16971,109 +14647,6 @@ bool MessageQueue_140d53720::BSTCommonMessageQueue_TryPush(BSPackedTask& task)
 }
 }   // namespace f4m_140d53720
 
-// @f4 0x140d53ac0
-// BSTEventSource<BSTValueRequestEvent<HUDSubtitleDisplayEvent> >::UnregisterSink   bstevent.h:166
-namespace f4m_140d53ad0 {
-extern "C" {
-void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-void BSTArray_RemoveFast_3(void* array, uint32_t index, uint32_t count);
-}
-
-static inline void LockSpinLock(BSSpinLock& lock, const char* name = nullptr) {
-    BSSpinLock_Lock(&lock, name);
-}
-
-static inline void UnlockSpinLock(BSSpinLock& lock) {
-    lock.Unlock();
-}
-
-template <class T>
-class BSTArray : public BSTArrayHeapAllocator {
-public:
-    BSTArrayBase base;
-
-    static const uint32_t kInvalidIndex = 0xFFFFFFFFu;
-
-    T* Data() const {
-        return static_cast<T*>(data);
-    }
-
-    uint32_t Find(const T& value) const {
-        uint32_t found = kInvalidIndex;
-        uint32_t count = base.size;
-        for (uint32_t i = 0; i < count && found == kInvalidIndex; ++i) {
-            if (Data()[i] == value) {
-                found = i;
-            }
-        }
-        return found;
-    }
-
-    void Push(const T& value) {
-        BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-        uint32_t idx = base.AddUninitialized(functor, capacity, sizeof(T));
-        if (idx != kInvalidIndex) {
-            T* slot = Data() + idx;
-            if (slot != nullptr) {
-                ::new (slot) T(value);
-            }
-        }
-    }
-
-    void RemoveFast(uint32_t index, uint32_t removeCount = 1) {
-        uint32_t count = base.size;
-        uint32_t tailCount = count - index - removeCount;
-        uint32_t moveCount = removeCount;
-        if (tailCount < moveCount) {
-            moveCount = tailCount;
-        }
-        base.MoveItems(data, index, count - moveCount, moveCount, sizeof(T));
-        base.size -= removeCount;
-    }
-};
-
-struct BSTEventSink;
-
-// BSTEventSource<T>  // src: modding community
-class BSTEventSource {
-public:
-    BSSpinLock              lock;
-    BSTArray<BSTEventSink*> sinks;
-    BSTArray<BSTEventSink*> pendingRegisters;
-    BSTArray<BSTEventSink*> pendingUnregisters;
-    uint8_t                 notifying;
-
-    // BSTEventSource<T>::UnregisterSink instantiation; exact owner unverified
-    void BSTEventSource_UnregisterSink_3(BSTEventSink* sink);
-};
-
-void BSTEventSource::BSTEventSource_UnregisterSink_3(BSTEventSink* sink) {
-    if (!sink) {
-        return;
-    }
-
-    LockSpinLock(lock);
-
-    if (notifying > 0) {
-        if (pendingUnregisters.Find(sink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            pendingUnregisters.Push(sink);
-        }
-    } else {
-        uint32_t sinkIdx = sinks.Find(sink);
-        if (sinkIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-            BSTArray_RemoveFast_3(&sinks, sinkIdx, 1);
-        }
-    }
-
-    uint32_t regIdx = pendingRegisters.Find(sink);
-    if (regIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-        pendingRegisters.RemoveFast(regIdx);
-    }
-
-    UnlockSpinLock(lock);
-}
-}   // namespace f4m_140d53ad0
-
 // @f4 0x140d53cb0
 // `anonymous namespace'::VMInitThread::WaitEnd   main.cpp:1106
 namespace f4m_140d53cc0 {
@@ -17214,27 +14787,6 @@ Cursor* BSTObjectArena_begin(Container* container, Cursor* result)
 }
 }   // namespace f4m_140d53eb0
 
-// @f4 0x142a9f210
-// `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''   bspointerhandlemanager.h:615
-namespace f4m_142a9f220 {
-extern unsigned char DAT_1438cd038[];
-void destroy_HandleEntries();
-int atexit_f(void (*callback)());
-
-// src: REASONED; clears the entry pointers and registers the exit callback.
-int init_HandleEntries() {
-    struct StaticPointerTableEntry { void* pointer; uint64_t state; };
-    const int entryCount = 0x200000;
-    int remaining = entryCount - 1;
-    auto entry = reinterpret_cast<StaticPointerTableEntry*>(DAT_1438cd038);
-    do {
-        entry->pointer = nullptr;
-        ++entry;
-    } while (--remaining >= 0);
-    return atexit_f(destroy_HandleEntries);
-}
-}   // namespace f4m_142a9f220
-
 // @f4 0x142a9f240
 // `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleManagerLock''   bspointerhandlemanager.h:614
 namespace f4m_142a9f250 {
@@ -17263,84 +14815,6 @@ void InitIdentityMatrix_142a9f260()
     Render_Matrix3x4_Identity[2][2] = 1.0f;
 }
 }   // namespace f4m_142a9f260
-
-// @f4 0x142a9f2a0
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::EntryD   bsresourcestreamer.h:162
-namespace f4m_142a9f2b0 {
-void destroy_MaxKeyValue();
-void atexit_f(void (*cleanup)());
-
-// Registers the static object's teardown with the engine atexit helper.
-void init_MaxKeyValue()
-{
-    atexit_f(destroy_MaxKeyValue);
-}
-}   // namespace f4m_142a9f2b0
-
-// @f4 0x142a9f2b0
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSDistantObjectBlock *,BSResource::EntryDBTraits<BGSBtoDB::DBTraits,BSResource::EntryDB<BGSBtoDB::DBTrai   bsresourcestreamer.h:162
-namespace f4m_142a9f2c0 {
-void destroy_MaxKeyValue_2();
-void atexit_f(void (*cleanup)());
-
-// Registers the static object's teardown with the engine atexit helper.
-void init_MaxKeyValue_2()
-{
-    atexit_f(destroy_MaxKeyValue_2);
-}
-}   // namespace f4m_142a9f2c0
-
-// @f4 0x142a9f2c0
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSDistantTreeBlock *,BSResource::EntryDBTraits<BGSBttDB::DBTraits,BSResource::EntryDB<BGSBttDB::DBTraits   bsresourcestreamer.h:162
-namespace f4m_142a9f2d0 {
-void destroy_MaxKeyValue_3();
-void atexit_f(void (*cleanup)());
-
-// Registers the static object's teardown with the engine atexit helper.
-void init_MaxKeyValue_3()
-{
-    atexit_f(destroy_MaxKeyValue_3);
-}
-}   // namespace f4m_142a9f2d0
-
-// @f4 0x142a9f2d0
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainChunk *,BSResource::EntryDBTraits<BGSBtrDB::DBTraits,BSResource::EntryDB<BGSBtrDB::DBTraits> >:   bsresourcestreamer.h:162
-namespace f4m_142a9f2e0 {
-void destroy_MaxKeyValue_4();
-void atexit_f(void (*cleanup)());
-
-// Registers the static object's teardown with the engine atexit helper.
-void init_MaxKeyValue_4()
-{
-    atexit_f(destroy_MaxKeyValue_4);
-}
-}   // namespace f4m_142a9f2e0
-
-// @f4 0x142a9f2e0
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTraits<BGSTerrainVisibilityDataDB::DBTraits,BSResource::Ent   bsresourcestreamer.h:162
-namespace f4m_142a9f2f0 {
-void destroy_MaxKeyValue_5();
-void atexit_f(void (*cleanup)());
-
-// Registers the static object's teardown with the engine atexit helper.
-void init_MaxKeyValue_5()
-{
-    atexit_f(destroy_MaxKeyValue_5);
-}
-}   // namespace f4m_142a9f2f0
-
-// @f4 0x142a9f2f0
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::DBTrai   bsresourcestreamer.h:162
-namespace f4m_142a9f300 {
-void destroy_MaxKeyValue_6();
-void atexit_f(void (*cleanup)());
-
-// Registers the static object's teardown with the engine atexit helper.
-void init_MaxKeyValue_6()
-{
-    atexit_f(destroy_MaxKeyValue_6);
-}
-}   // namespace f4m_142a9f300
 
 // @f4 0x142a9f300
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSShaderData *,BSResource::EntryDBTraits<BSMaterialDB::DBTraits,BSResource::EntryDB<BSMaterialDB::DBTrait   bsresourcestreamer.h:162
@@ -18598,66 +16072,6 @@ void bhkConvert_init_vHk2BSScaleSC()
 	DAT_145aa43c8 = fHk2BSScaleSC;
 }
 }   // namespace f4m_142aa3360
-
-// @f4 0x142bd96a0
-// `dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''
-namespace f4m_142bd96b0 {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    long refCount;
-};
-
-struct NiPtrElem {
-    NiRefObj* ptr;
-    uint64_t unk08;
-};
-
-extern "C" extern NiPtrElem DAT_1458cd038[];
-
-// src: reasoned name (atexit NiPointer array destructor)
-void DestroyNiPtrArray_142bd96b0() {
-    int i = 0x1fffff;
-    NiPtrElem* p = DAT_1458cd038;
-    for (; i >= 0; --i) {
-        --p;
-        NiRefObj* obj = p->ptr;
-        if (obj && ((_InterlockedExchangeAdd(&obj->refCount, -1) - 1) & 0x3ff) == 0) {
-            obj->DeleteThis();
-        }
-    }
-}
-}   // namespace f4m_142bd96b0
-
-// @f4 0x142bd9700
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::
-namespace f4m_142bd9710 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue()
-{
-}
-}   // namespace f4m_142bd9710
-
-// @f4 0x142bd9710
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSDistantObjectBlock *,BSResource::EntryDBTraits<BGSBtoDB::DBTraits,BSResource::EntryDB<BGSBtoDB::
-namespace f4m_142bd9720 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_2()
-{
-}
-}   // namespace f4m_142bd9720
-
-// @f4 0x142bd9720
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSDistantTreeBlock *,BSResource::EntryDBTraits<BGSBttDB::DBTraits,BSResource::EntryDB<BGSBttDB::DB
-namespace f4m_142bd9730 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_3()
-{
-}
-}   // namespace f4m_142bd9730
 
 // @f4 0x142bd9730
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainChunk *,BSResource::EntryDBTraits<BGSBtrDB::DBTraits,BSResource::EntryDB<BGSBtrDB::DBTrai

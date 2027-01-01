@@ -16,6 +16,7 @@ template void hkDeallocateStack<hkBool>(hkBool *, int);
 template hkArray<hkBool, hkContainerHeapAllocator>::hkArray<hkBool, hkContainerHeapAllocator>();
 template hkArrayBase<hkBool>::hkArrayBase<hkBool>();
 template hkInplaceArray<unsigned int, 8, hkContainerHeapAllocator>::hkInplaceArray(int);
+template hkLocalArray<hkBool>::hkLocalArray(int);
 template hkArray<hkBool, hkContainerHeapAllocator>::~hkArray<hkBool, hkContainerHeapAllocator>();
 template hkArrayBase<hkBool>::~hkArrayBase<hkBool>();
 template hkInplaceArray<unsigned int, 8, hkContainerHeapAllocator>::~hkInplaceArray<unsigned int, 8, hkContainerHeapAllocator>();

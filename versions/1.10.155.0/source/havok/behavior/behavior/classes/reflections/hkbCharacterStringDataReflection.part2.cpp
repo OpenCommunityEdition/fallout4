@@ -38,60 +38,6 @@ hkbCharacterStringData::FileNameMeshNamePair::FileNameMeshNamePair(hkFinishLoade
 }
 }   // namespace f4m_1419b46c0
 
-// @f4 0x1419b46e0
-// hkbCharacterStringData::hkbCharacterStringData   hkbcharacterstringdata.h:131
-namespace f4m_1419b46f0 {
-// src: PC_PDB_2019 0x1419b46f0 (class layout from the same build; stand-in types are named after the
-// field types, their members after offsets)
-
-class hkFinishLoadedObjectFlag { public: int unk00; };
-
-class hkReferencedObject
-{
-public:
-    virtual ~hkReferencedObject();
-
-    uint8_t pad08[0x8];
-};
-
-class hkStringPtr
-{
-public:
-    hkStringPtr(hkFinishLoadedObjectFlag);
-    ~hkStringPtr();
-
-    uint8_t data[0x8];
-};
-
-class hkbCharacterStringData : public hkReferencedObject
-{
-public:
-    hkbCharacterStringData(hkFinishLoadedObjectFlag);
-
-    uint8_t m_skinNames[0x10];   // 10 hkArray<hkbCharacterStringData::FileNameMeshNamePair,hkContainerHeapAllocator>
-    uint8_t m_boneAttachmentNames[0x10];   // 20 hkArray<hkbCharacterStringData::FileNameMeshNamePair,hkContainerHeapAllocator>
-    uint8_t m_animationBundleNameData[0x10];   // 30 hkArray<hkbAssetBundleStringData,hkContainerHeapAllocator>
-    uint8_t m_animationBundleFilenameData[0x10];   // 40 hkArray<hkbAssetBundleStringData,hkContainerHeapAllocator>
-    uint8_t m_characterPropertyNames[0x10];   // 50 hkArray<hkStringPtr,hkContainerHeapAllocator>
-    uint8_t m_retargetingSkeletonMapperFilenames[0x10];   // 60 hkArray<hkStringPtr,hkContainerHeapAllocator>
-    uint8_t m_lodNames[0x10];   // 70 hkArray<hkStringPtr,hkContainerHeapAllocator>
-    uint8_t m_mirroredSyncPointSubstringsA[0x10];   // 80 hkArray<hkStringPtr,hkContainerHeapAllocator>
-    uint8_t m_mirroredSyncPointSubstringsB[0x10];   // 90 hkArray<hkStringPtr,hkContainerHeapAllocator>
-    hkStringPtr m_name;   // A0
-    hkStringPtr m_rigName;   // A8
-    hkStringPtr m_ragdollName;   // B0
-    hkStringPtr m_behaviorFilename;   // B8
-    hkStringPtr m_luaScriptOnCharacterActivated;   // C0
-    hkStringPtr m_luaScriptOnCharacterDeactivated;   // C8
-    uint8_t m_luaFiles[0x10];   // D0 hkArray<hkStringPtr,hkContainerHeapAllocator>
-};
-
-hkbCharacterStringData::hkbCharacterStringData(hkFinishLoadedObjectFlag flag)
-    : m_name(flag), m_rigName(flag), m_ragdollName(flag), m_behaviorFilename(flag), m_luaScriptOnCharacterActivated(flag), m_luaScriptOnCharacterDeactivated(flag)
-{
-}
-}   // namespace f4m_1419b46f0
-
 // @f4 0x1419b4930
 // hkbCharacterStringData::~hkbCharacterStringData
 namespace f4m_1419b4940 {

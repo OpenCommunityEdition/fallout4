@@ -22,71 +22,6 @@
 #include <string.h>
 #include <utility>
 
-// @f4 0x1409e6d60
-// <lambda_3917b636d00e7b1a4c4f23c1c804481b>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_1409e6d70 {
-class RegistryItem;
-
-// src: reasoned name. A singleton whose table at +0x200 receives registrations.
-struct RegistryHost {
-    char unk000[0x200];
-    char table[1];  // 200
-};
-
-// src: reasoned name. A functor carrying the id under which items are registered.
-struct RegistryKey {
-    uint32_t id;  // 00
-};
-
-extern RegistryHost* DAT_1458cd0a0;  // the host singleton
-
-void BSResource_Streamer_RescheduleEntry(void* table, RegistryItem* item, uint32_t id);  // registers item under id
-
-// src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
-// host's table under the functor's id; returns false so the caller's walk goes on.
-bool lambda_3917b636_op_call(const RegistryKey* key, RegistryItem* const& item)
-{
-    RegistryItem* entry = item;
-    if (entry) {
-        BSResource_Streamer_RescheduleEntry(DAT_1458cd0a0->table, entry, key->id);
-    }
-    return false;
-}
-}   // namespace f4m_1409e6d70
-
-// @f4 0x1409e6db0
-// <lambda_4b8419320259b2f2cc53891aa22d910e>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_1409e6dc0 {
-// An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
-struct Entry1409e6dc0 {
-    char pad00[0xc];
-    volatile uint32_t flags;  // 0C
-};
-
-struct EntryManager1409e6dc0 {
-    char pad000[0x100];
-    char pending[1];  // 100
-};
-
-extern EntryManager1409e6dc0* DAT_1458cd0a0;
-// Queue an entry on the manager's pending list.
-void BSResource_EntryDBBase_ForceLoadEntry(void* list, Entry1409e6dc0* entry);
-
-// Visitor: queue entries in state 1 or 2; always continue.
-bool lambda_4b841932_op_call(void* context, Entry1409e6dc0** item)
-{
-    EntryManager1409e6dc0* manager = DAT_1458cd0a0;
-    Entry1409e6dc0* entry = *item;
-    uint32_t state = entry->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000)
-    {
-        BSResource_EntryDBBase_ForceLoadEntry(manager->pending, entry);
-        entry->flags;
-    }
-    return true;
-}
-}   // namespace f4m_1409e6dc0
-
 // @f4 0x1409e6e00
 // BuildABot::QEnabled   buildabot.cpp:559
 namespace f4m_1409e6e10 {
@@ -5170,34 +5105,6 @@ bool lambda_41deef7d_op_call(void* context, Entry1409edf30** item)
     return true;
 }
 }   // namespace f4m_1409edf30
-
-// @f4 0x1409edf70
-// <lambda_41deef7d3169bc3cb82511502f55dc4d>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_1409edf80 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1458cd0a0;
-
-void BSResource_EntryDBBase_ForceLoadEntry(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_41deef7d(ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1458cd0a0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_1409edf80
 
 // @f4 0x1409ee060
 // <lambda_95d94ec2c3fddc31ca6725f36b362d2a>::operator()   aiprocess.h:1441

@@ -1582,20 +1582,6 @@ uint32_t Unknown1427d7460Visitor::lambda_76939555_op_call(void* parameter0, Unkn
 }
 }   // namespace f4m_1427d7460
 
-// @f4 0x1427d7670
-// <lambda_c2cd3784ea6a5802e94851f2dc7df448>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_1427d7680 {
-extern unsigned char* DAT_1458d0800;
-void BSResource_Streamer_RescheduleEntry(void* apList, void* apObject, unsigned int auiValue);
-
-bool lambda_c2cd3784_op_call(unsigned int* apValue, void** appObject)
-{
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry(DAT_1458d0800 + 0x200, *appObject, *apValue);
-	return false;
-}
-}   // namespace f4m_1427d7680
-
 // @f4 0x1427d7700
 // <lambda_641810c858c10da2179e6357064ae42b>::operator()   bsqueuedresourcecollection.h:251
 namespace f4m_1427d7710 {
@@ -1837,49 +1823,6 @@ int BSVisit_TraverseScenegraphGeometries_2(Object_1427d7e30* object, void* visit
     return result;
 }
 }   // namespace f4m_1427d7e30
-
-// @f4 0x1427d7f20
-// BSTArray<BSShaderTextureSet *,BSTArrayHeapAllocator>::BSTArray<BSShaderTextureSet *,BSTArrayHeapAllocator>   bstarray.inl:43
-namespace f4m_1427d7f30 {
-extern "C" {
-void BSTArrayHeapAllocator_ctor(void* self);
-void BSTArrayBase_ctor(void* self);
-}
-
-// BSTArray_ctor_2: construct the array allocator and base, then return it.
-void* BSTArray_ctor_2(void* array)
-{
-    BSTArrayHeapAllocator_ctor(array);
-    BSTArrayBase_ctor((char*)array + 0x10);
-    return array;
-}
-}   // namespace f4m_1427d7f30
-
-// @f4 0x1427d8290
-// BSTArray<BSShaderTextureSet *,BSTArrayHeapAllocator>::~BSTArray<BSShaderTextureSet *,BSTArrayHeapAllocator>   bstarray.inl:155
-namespace f4m_1427d82a0 {
-struct BSShaderTextureSet;  // BSShaderTextureSet
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<BSShaderTextureSet*, BSTArrayHeapAllocator>
-struct BSShaderTextureSetPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_dtor_2();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BSShaderTextureSetPtrArray::BSTArray_dtor_2()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
-}   // namespace f4m_1427d82a0
 
 // @f4 0x1427d8660
 // NiPointer<BSShader>::operator=   nismartpointer.h:155
@@ -2349,78 +2292,6 @@ void* ImageSpaceManager_scalar_deleting_destructor(void* apArg1, int apArg2)
 }
 }   // namespace f4m_1427d8dd0
 
-// @f4 0x1427d8ea0
-// BSTArray<BSShaderTextureSet *,BSTArrayHeapAllocator>::Add   bstarray.inl:584
-namespace f4m_1427d8eb0 {
-struct BSShaderTextureSet;  // BSShaderTextureSet
-
-// BSTArray<BSShaderTextureSet*, BSTArrayHeapAllocator>
-struct BSShaderTextureSetPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t Add(BSShaderTextureSet* const& item);  // Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSShaderTextureSetPtrArray::Add(BSShaderTextureSet* const& item)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSShaderTextureSet*));
-    if (index != (uint32_t)-1) {
-        new (&static_cast<BSShaderTextureSet**>(data)[index]) BSShaderTextureSet*(item);
-    }
-    return index;
-}
-}   // namespace f4m_1427d8eb0
-
-// @f4 0x1427d8fa0
-// BSTArray<BSShaderTextureSet *,BSTArrayHeapAllocator>::AddUninitialized   bstarray.inl:731
-namespace f4m_1427d8fb0 {
-struct BSShaderTextureSet;  // BSShaderTextureSet
-
-// BSTArray<BSShaderTextureSet*, BSTArrayHeapAllocator>
-struct BSShaderTextureSetPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSShaderTextureSetPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSShaderTextureSet*));
-}
-}   // namespace f4m_1427d8fb0
-
-// @f4 0x1427d90a0
-// BSTArray<BSShaderTextureSet *,BSTArrayHeapAllocator>::Clear   bstarray.inl:1188
-namespace f4m_1427d90b0 {
-struct BSShaderTextureSet;  // BSShaderTextureSet
-
-// BSTArray<BSShaderTextureSet*, BSTArrayHeapAllocator>
-struct BSShaderTextureSetPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSShaderTextureSetPtrArray::Clear(bool freeMemory)
-{
-    if (data) {
-        if (freeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace f4m_1427d90b0
-
-// @f4 0x1427d9250
-// BSTArray<BSShaderTextureSet *,BSTArrayHeapAllocator>::DestructItems   bstarray.inl:1452
-namespace f4m_1427d9260 {
-// Does nothing (an empty override or callback).
-void BSTArray_DestructItems()
-{
-}
-}   // namespace f4m_1427d9260
-
 // @f4 0x1427d98c0
 // BSEffectShaderProperty::SetExternalEmitColor   bseffectshaderproperty.h:277
 namespace f4m_1427d98d0 {
@@ -2467,18 +2338,6 @@ void init_DismembermentTextureArray()
     atexit_f(destroy_DismembermentTextureArray);
 }
 }   // namespace f4m_142b4adb0
-
-// @f4 0x142b4add0
-// `dynamic initializer for 'BSShaderManager::IMap''   bsshadermanager.cpp:146
-namespace f4m_142b4ade0 {
-void atexit_f(void (*)());
-void destroy_IMap();
-
-void init_IMap()
-{
-    atexit_f(destroy_IMap);
-}
-}   // namespace f4m_142b4ade0
 
 // @f4 0x142b4ade0
 // `dynamic initializer for 'BSShaderManager::Instance''   bsshadermanager.cpp:238
@@ -2741,16 +2600,6 @@ void destroy_InstanceGroups()
     BSTArrayHeapAllocator_dtor(&BSShaderManager_InstanceGroups);
 }
 }   // namespace f4m_142c08a80
-
-// @f4 0x142c08af0
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<BSTextureDB::DBTraits,BSResource::EntryDB<BSTextureD
-namespace f4m_142c08b00 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue()
-{
-}
-}   // namespace f4m_142c08b00
 
 // @f4 0x142c08b00
 // `dynamic atexit destructor for 'BSShaderManager::ShaderLoaderMap''

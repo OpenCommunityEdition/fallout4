@@ -50,22 +50,6 @@ __time64_t time_f(__time64_t *timer)
 }
 }   // namespace f4m_140e958a0
 
-// @f4 0x140e958a0
-// <lambda_3763db3ea44bebb6b5a5ba80abe5d030>::<lambda_3763db3ea44bebb6b5a5ba80abe5d030>   bsmodeldb.h:365
-namespace f4m_140e958b0 {
-struct TwoPointers {
-    void* first;
-    void* second;
-};
-
-TwoPointers* lambda_3763db3e_ctor(TwoPointers* ptr, void* first, void* second)
-{
-    ptr->first = first;
-    ptr->second = second;
-    return ptr;
-}
-}   // namespace f4m_140e958b0
-
 // @f4 0x140e958c0
 // <lambda_3763db3ea44bebb6b5a5ba80abe5d030>::operator()   bsmodeldb.h:365
 namespace f4m_140e958d0 {
@@ -173,63 +157,6 @@ bool lambda_4b841932_op_call(void* context, ManagedObject* const& object)
     return true;
 }
 }   // namespace f4m_140e959c0
-
-// @f4 0x140e95a20
-// <lambda_b4f61d57904c0ffecd01dc78c216c0cd>::operator()   setting.h:704
-namespace f4m_140e95a30 {
-struct MaskResponder14b5 {
-    virtual void open();
-    virtual void close();
-    virtual void sync();
-    virtual unsigned char consult(void* arg);   // 0x18
-};
-
-struct FlagHolder14b5 {
-    unsigned char* flags;            // 0x00
-    MaskResponder14b5* consulted;    // 0x08
-};
-
-int lambda_b4f61d57_op_call(FlagHolder14b5* self, void* unused, void* arg)
-{
-    if (arg != NULL) {
-        void* a = arg;
-        MaskResponder14b5* responder = self->consulted;
-        unsigned char* flags = self->flags;
-        unsigned char answer = responder->consult(a);
-        *flags &= answer;
-    }
-    return true;
-}
-}   // namespace f4m_140e95a30
-
-// @f4 0x140e95a80
-// <lambda_8070c6ed09f52be4e953113e631d0082>::operator()   setting.h:728
-namespace f4m_140e95a90 {
-struct Item;
-struct Unused;
-// Tests items.  src: reasoned name
-struct Checker {
-    virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Unknown02();
-    virtual void Unknown03();
-    virtual bool Check(Item* item) = 0;  // vtable +0x20
-};
-
-// A callback's captured state: where the combined answer goes, and the checker.  src: reasoned name
-struct CheckAll {
-    bool* result;
-    Checker* checker;
-};
-
-// Folds the checker's answer for the item into the result; always continues.
-int lambda_8070c6ed_op_call(CheckAll* state, Unused* unused, Item* item)
-{
-    if (item)
-        *state->result &= state->checker->Check(item);
-    return 1;
-}
-}   // namespace f4m_140e95a90
 
 // @f4 0x140e95ac0
 // CriticalHitEvent::RegisterSink   playercharacter.cpp:641
@@ -37997,42 +37924,6 @@ BSContainer::ForEachResult BSTArray<T, Allocator>::ForEach(F& functor) const
 template BSContainer::ForEachResult BSTArray<BGSInventoryItem, BSTArrayHeapAllocator>::ForEach(StatInventoryVisitor&) const;
 }   // namespace f4m_140ece900
 
-// @f4 0x140ece9b0
-// BGSInventoryList::ForEach<StatInventoryVisitor>   bgsinventorylist.h:147
-namespace f4m_140ece9c0 {
-// The engine's read/write lock (BSReadWriteLock).
-struct ReadWriteLock140ece9c0 {
-    uint32_t writerThread;
-    uint32_t lockCount;
-};
-void BSReadWriteLock_LockForRead(ReadWriteLock140ece9c0* lock) throw();  // lock for reading
-void BSReadWriteLock_UnlockRead(ReadWriteLock140ece9c0* lock);          // unlock after reading
-
-// Holds a read lock for the lifetime of the scope.
-struct ReadLockGuard140ece9c0 {
-    explicit ReadLockGuard140ece9c0(ReadWriteLock140ece9c0* lock) : lock(lock) { BSReadWriteLock_LockForRead(lock); }
-    ~ReadLockGuard140ece9c0() { if (lock) BSReadWriteLock_UnlockRead(lock); }
-    ReadWriteLock140ece9c0* lock;
-};
-
-struct Collection140ece9c0 {
-    char pad00[0x58];
-    char items[0x20];             // 58
-    ReadWriteLock140ece9c0 lock;  // 78
-
-    void BGSInventoryList_ForEach_3(void* argument);
-};
-// Work on the items with `argument`.
-void BSTArray_ForEach(void* items, void* argument) throw();
-
-// Run BSTArray_ForEach on the items under the read lock.
-void Collection140ece9c0::BGSInventoryList_ForEach_3(void* argument)
-{
-    ReadLockGuard140ece9c0 guard(&lock);
-    BSTArray_ForEach(items, argument);
-}
-}   // namespace f4m_140ece9c0
-
 // @f4 0x140ecea00
 // MagicTarget::ForEachActiveEffect<<lambda_247a5d98929380ad2a2ee0164075646f> >   magictarget.h:260
 namespace f4m_140ecea10 {
@@ -72441,47 +72332,6 @@ void BSTArray_RemoveFast_42(void* storage, uint32_t first, uint32_t count)
     array->elements.size -= count;
 }
 }   // namespace f4m_140ef40e0
-
-// @f4 0x140ef4130
-// BSSimpleList<Crime *>::RemoveHead   bssimplelist.inl:190
-namespace f4m_140ef4140 {
-extern "C" void BSSimpleList_dtor(void* self);
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-extern "C" uint32_t DAT_1438cce00;
-extern "C" uint8_t DAT_1438cc980;
-
-struct Node_14028c3f0 {
-    Node_14028c3f0* next;
-    Node_14028c3f0* prev;
-};
-
-struct List_14028c3f0 {
-    Node_14028c3f0* head;
-    Node_14028c3f0* tail;
-};
-
-extern "C" void BSSimpleList_RemoveHead(List_14028c3f0* self, void (*callback)(void*, void*), void* arg)
-{
-    Node_14028c3f0* node = self->tail;
-    if (node != nullptr) {
-        self->tail = node->prev;
-        self->head = node->next;
-        node->prev = nullptr;
-        if (callback != nullptr) {
-            callback(node, arg);
-            return;
-        }
-        BSSimpleList_dtor(node);
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(&DAT_1438cc980, node, false);
-        return;
-    }
-    self->head = nullptr;
-}
-}   // namespace f4m_140ef4140
 
 // @f4 0x140ef41b0
 // BSTScatterTableBase<BSTScatterTableTraits<unsigned int,SayOnceTimeStampStruct,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<unsigned int>,BSTScatterTableHeapAllocator<BSTScatterTabl   bstscattertable.h:1159

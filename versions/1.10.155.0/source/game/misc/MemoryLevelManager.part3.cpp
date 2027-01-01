@@ -8,63 +8,6 @@
 #include <new>
 #include <string.h>
 
-// @f4 0x140d54050
-// <lambda_3917b636d00e7b1a4c4f23c1c804481b>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140d54060 {
-// Object whose first word keys the handle it owns.
-struct HandleOwner
-{
-    uint32_t key;   // +0x00
-};
-
-// Opaque entry of the global handle store.
-struct HandleEntry;
-
-// The store keeps its entry table 0x200 bytes into the global object.
-extern HandleEntry* DAT_1458cd0a0;
-
-void BSResource_Streamer_RescheduleEntry(void* table, void* entry, uint32_t key);
-
-// Drops the handle held through the pointer to pointer when it is set.
-bool lambda_3917b636_op_call(HandleOwner* owner, void** handle)
-{
-    void* entry = *handle;
-    if (entry)
-    {
-        BSResource_Streamer_RescheduleEntry((char*)DAT_1458cd0a0 + 0x200, entry, owner->key);
-    }
-    return false;
-}
-}   // namespace f4m_140d54060
-
-// @f4 0x140d540c0
-// <lambda_4b8419320259b2f2cc53891aa22d910e>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140d540d0 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1458cd0a0;
-
-void BSResource_EntryDBBase_ForceLoadEntry(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_4b841932_op_call(void* context, ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1458cd0a0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_140d540d0
-
 // @f4 0x140d54130
 // MemoryLevelManager::MemoryLevelManager   memorylevelmanager.cpp:71
 namespace f4m_140d54140 {
@@ -1001,76 +944,6 @@ void BSResource_EntryBucketQueue_Process_5(SlotRing* ring, Owner* owner)
 }
 }   // namespace f4m_140d54d40
 
-// @f4 0x140d54e20
-// BSResource::EntryBucketQueue<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVisibilityData,BSTSmartPointerIntrusiveRefCount>,BSResource::EntryDBTraits<BSPrecomputedVisibility::BSVisDB:   bsresourceentryqueue.h:275
-namespace f4m_140d54e30 {
-extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long milliseconds);
-
-struct QueueNode {
-    uint8_t field_00[0x18];
-    QueueNode* next;
-};
-
-struct QueueSlot {
-    long lock;
-    QueueNode* head;
-    QueueNode** tail;
-};
-
-struct SlotRing {
-    QueueSlot slots[32];
-    long cursor;
-};
-
-struct NodeSink {
-    void* target;
-};
-
-void BSResource_EntryDBBase_ReleaseEntry_5(void* target, QueueNode* node, uint32_t index);
-
-// Takes the next slot of a ring, pops one node under that slot's lock and hands it on; repeats while nodes remain.
-void BSResource_EntryBucketQueue_Process_6(SlotRing* ring, NodeSink* sink)
-{
-    long oldValue;
-    do {
-        oldValue = ring->cursor;
-    } while (_InterlockedCompareExchange(&ring->cursor, (oldValue + 1) & 0x1f, oldValue) != oldValue);
-
-    uint32_t index = oldValue;
-    QueueSlot* slot = &ring->slots[index];
-    QueueNode* node = 0;
-    for (;;) {
-        unsigned int spins = 0;
-        while (_InterlockedCompareExchange(&slot->lock, 1, 0) != 0) {
-            if (spins < 10000) {
-                ++spins;
-                Sleep(0);
-            } else {
-                Sleep(1);
-            }
-        }
-        _mm_mfence();
-        QueueNode* first = slot->head;
-        bool found;
-        if (first) {
-            node = first;
-            slot->head = first->next;
-            first->next = 0;
-            found = true;
-            if (!slot->head)
-                slot->tail = &slot->head;
-        } else {
-            found = false;
-        }
-        _mm_mfence();
-        _InterlockedExchange(&slot->lock, 0);
-        if (!found)
-            break;
-        BSResource_EntryDBBase_ReleaseEntry_5(sink->target, node, index);
-    }
-}
-}   // namespace f4m_140d54e30
-
 // @f4 0x140d54f10
 // BSResource::EntryBucketQueue<BSResource::Entry<BGSTerrainChunk *,BSResource::EntryDBTraits<BGSBtrDB::DBTraits,BSResource::EntryDB<BGSBtrDB::DBTraits> >::CArgs>,128>::Process<<lambda_f9a5821f606be437bb   bsresourceentryqueue.h:275
 namespace f4m_140d54f20 {
@@ -1169,76 +1042,6 @@ extern "C" void __fastcall BSResource_EntryBucketQueue_Process(EntryBucketQueue*
     }
 }
 }   // namespace f4m_140d54f20
-
-// @f4 0x140d55020
-// BSResource::EntryDBBase<BSResource::EntryDBTraits<BSPrecomputedVisibility::BSVisDB::DBTraits,BSResource::EntryDB<BSPrecomputedVisibility::BSVisDB::DBTraits> > >::FlushReleaseQueue   bsresourceentrydb.h:966
-namespace f4m_140d55030 {
-void BSResource_EntryBucketQueue_Process_6(void* owner, void* value);
-
-void BSResource_EntryDBBase_FlushReleaseQueue(void* owner)
-{
-    void* saved = owner;
-    BSResource_EntryBucketQueue_Process_6((char*)owner + 0x2600, &saved);
-}
-}   // namespace f4m_140d55030
-
-// @f4 0x140d55040
-// BSResource::EntryDB<BSPrecomputedVisibility::BSVisDB::DBTraits>::FlushReleases   bsresourceentrydb.h:1700
-namespace f4m_140d55050 {
-extern "C" void BSResource_EntryBucketQueue_Process_6(void* target, void** pptr);
-
-struct _140d55050_Inner {
-    uint8_t arr[0x2600];
-    uint64_t target;
-};
-
-struct _140d55050_Obj {
-    uint8_t pad00[0x100];
-    _140d55050_Inner inner;
-};
-
-// Flushes either all staged chunks or a single chunk from the inner buffer to the target sink.
-// src: reasoned name
-void FlushRange_140d55050(_140d55050_Obj* self, bool all) {
-    if (all) {
-        _140d55050_Inner* p = &self->inner;
-        void* ptr = p->arr;
-        for (int i = 0; i < 0x20; ++i) {
-            BSResource_EntryBucketQueue_Process_6(&p->target, &ptr);
-        }
-    } else {
-        _140d55050_Inner* p = &self->inner;
-        void* ptr = p->arr;
-        BSResource_EntryBucketQueue_Process_6(&p->target, &ptr);
-    }
-}
-}   // namespace f4m_140d55050
-
-// @f4 0x142aa3380
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::EntryD   bsresourcestreamer.h:162
-namespace f4m_142aa3390 {
-void destroy_MaxKeyValue();
-void atexit_f(void (*cleanup)());
-
-// Registers the static object's teardown with the engine atexit helper.
-void init_MaxKeyValue()
-{
-    atexit_f(destroy_MaxKeyValue);
-}
-}   // namespace f4m_142aa3390
-
-// @f4 0x142aa3390
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSDistantObjectBlock *,BSResource::EntryDBTraits<BGSBtoDB::DBTraits,BSResource::EntryDB<BGSBtoDB::DBTrai   bsresourcestreamer.h:162
-namespace f4m_142aa33a0 {
-void destroy_MaxKeyValue_2();
-void atexit_f(void (*cleanup)());
-
-// Registers the static object's teardown with the engine atexit helper.
-void init_MaxKeyValue_2()
-{
-    atexit_f(destroy_MaxKeyValue_2);
-}
-}   // namespace f4m_142aa33a0
 
 // @f4 0x142aa33a0
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSDistantTreeBlock *,BSResource::EntryDBTraits<BGSBttDB::DBTraits,BSResource::EntryDB<BGSBttDB::DBTraits   bsresourcestreamer.h:162
@@ -1413,26 +1216,6 @@ void bhkConvert_init_vHk2BSScaleSC()
 	DAT_145ac6408 = fHk2BSScaleSC;
 }
 }   // namespace f4m_142aa36e0
-
-// @f4 0x142bdc170
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::
-namespace f4m_142bdc180 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue()
-{
-}
-}   // namespace f4m_142bdc180
-
-// @f4 0x142bdc180
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSDistantObjectBlock *,BSResource::EntryDBTraits<BGSBtoDB::DBTraits,BSResource::EntryDB<BGSBtoDB::
-namespace f4m_142bdc190 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_2()
-{
-}
-}   // namespace f4m_142bdc190
 
 // @f4 0x142bdc190
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSDistantTreeBlock *,BSResource::EntryDBTraits<BGSBttDB::DBTraits,BSResource::EntryDB<BGSBttDB::DB

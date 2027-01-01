@@ -2116,69 +2116,6 @@ bool lambda_716294d8(ManagedObject* const& object)
 }
 }   // namespace f4m_1410c10a0
 
-// @f4 0x1410c1130
-// BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString,CombatBehaviorResource *,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<BSFixedString>,BSTScatterTableHeapAllocator<BSTScatt   bstscattertable.h:606
-namespace f4m_1410c1140 {
-// BSFixedString: one pooled string pointer; equality compares the pointers.  src: symbol map (ctor/dtor names)
-class BSFixedString {
-public:
-    BSFixedString(const char* string);
-    ~BSFixedString();
-    bool operator==(const BSFixedString& other) const { return data == other.data; }
-    const char* data;
-};
-
-struct ScatterTableEntry1410c1140
-{
-    BSFixedString key;
-    uint64_t value;
-    ScatterTableEntry1410c1140* next;
-};
-
-struct ScatterTable1410c1140
-{
-    uint32_t pad00;
-    uint32_t capacity;
-    uint32_t free;
-    uint32_t good;
-    ScatterTableEntry1410c1140* sentinel;
-};
-
-// src: reasoned name (BSTScatterTable remove keyed by BSFixedString: finds the key in its bucket chain, unlinks and destroys the entry)
-bool ScatterTable_Remove_1410c1140(ScatterTable1410c1140* table, ScatterTableEntry1410c1140* entries, uint32_t hash, const BSFixedString* key)
-{
-    bool removed = false;
-    if (entries) {
-        ScatterTableEntry1410c1140* entry = &entries[hash & (table->capacity - 1)];
-        if (entry->next) {
-            ScatterTableEntry1410c1140* previous = 0;
-            do {
-                if (entry->key == *key) {
-                    removed = true;
-                    ScatterTableEntry1410c1140* next = entry->next;
-                    if (next == table->sentinel) {
-                        if (previous)
-                            previous->next = table->sentinel;
-                        entry->next = 0;
-                        entry->key.~BSFixedString();
-                    } else {
-                        entry->next = 0;
-                        entry->key.~BSFixedString();
-                        memcpy_s(entry, sizeof(*entry), next, sizeof(*entry));
-                        next->next = 0;
-                    }
-                    ++table->free;
-                } else {
-                    previous = entry;
-                    entry = entry->next;
-                }
-            } while (!removed && entry != table->sentinel);
-        }
-    }
-    return removed;
-}
-}   // namespace f4m_1410c1140
-
 // @f4 0x1410c1340
 // BSTScatterTableBase<BSTScatterTableTraits<BSFixedString,CombatBehaviorResource *,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<BSFixedString>,BSTScatterTableHeapAllocator<BSTScatter   bstscattertable.h:1505
 namespace f4m_1410c1350 {

@@ -46,68 +46,6 @@ bool lambda_4b841932_op_call(void* context, ManagedObject* const& object)
 }
 }   // namespace f4m_1412475b0
 
-// @f4 0x141247610
-// <lambda_b4f61d57904c0ffecd01dc78c216c0cd>::operator()   setting.h:704
-namespace f4m_141247620 {
-struct MaskResponder14b5 {
-    virtual void open();
-    virtual void close();
-    virtual void sync();
-    virtual unsigned char consult(void* arg);   // 0x18
-};
-
-struct FlagHolder14b5 {
-    unsigned char* flags;            // 0x00
-    MaskResponder14b5* consulted;    // 0x08
-};
-
-int lambda_b4f61d57_op_call(FlagHolder14b5* self, void* unused, void* arg)
-{
-    if (arg != NULL) {
-        void* a = arg;
-        MaskResponder14b5* responder = self->consulted;
-        unsigned char* flags = self->flags;
-        unsigned char answer = responder->consult(a);
-        *flags &= answer;
-    }
-    return true;
-}
-}   // namespace f4m_141247620
-
-// @f4 0x141247670
-// <lambda_8070c6ed09f52be4e953113e631d0082>::operator()   setting.h:728
-namespace f4m_141247680 {
-// lambda_8070c6ed_op_call: a for-each callback: asks the checker at +0x08 about each item (its virtual function 4) and ANDs the
-// answer into the result flag at +0x00. Always asks to continue (returns 1).
-// src: reasoned (name unknown)
-
-struct Item_141247680;
-
-class Checker_141247680 {
-public:
-    virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual bool Unk04(Item_141247680* a_item);  // 20
-};
-
-struct Callback_141247680 {
-    bool*              result;   // 00
-    Checker_141247680* checker;  // 08
-
-    uint32_t lambda_8070c6ed_op_call(void* a_key, Item_141247680* a_item);
-};
-
-uint32_t Callback_141247680::lambda_8070c6ed_op_call(void* a_key, Item_141247680* a_item)
-{
-    if (a_item) {
-        *result &= checker->Unk04(a_item);
-    }
-    return 1;
-}
-}   // namespace f4m_141247680
-
 // @f4 0x1412476b0
 // HorseCameraState::HorseCameraState   horsecamerastate.cpp:55
 namespace f4m_1412476c0 {
@@ -1272,42 +1210,6 @@ void init_fHorseMaxAngleRadsC() {
     fHorseMaxAngleRadsC_f = DEG_TO_RAD * DAT_143804b18;
 }
 }   // namespace f4m_142ac3f70
-
-// @f4 0x142ac3ff0
-// Movement::Constants::`dynamic initializer for 'fMaxAngleToConsiderForwardC''   movementdefines.h:247
-namespace f4m_142ac4000 {
-extern float DEG_15_f;
-extern float fMaxAngleToConsiderForwardC_f;
-
-void Movement_Constants_init_fMaxAngleToConsiderForwardC()
-{
-    fMaxAngleToConsiderForwardC_f = DEG_15_f;
-}
-}   // namespace f4m_142ac4000
-
-// @f4 0x142ac42b0
-// Movement::Constants::`dynamic initializer for 'fSmallAngleS''   movementdefines.h:205
-namespace f4m_142ac42c0 {
-extern float DEG_1_f;
-extern float fSmallAngleS_f;
-
-void Movement_Constants_init_fSmallAngleS()
-{
-    fSmallAngleS_f = DEG_1_f;
-}
-}   // namespace f4m_142ac42c0
-
-// @f4 0x142ac42d0
-// Movement::Constants::`dynamic initializer for 'fSmallAngleSpeedS''   movementdefines.h:208
-namespace f4m_142ac42e0 {
-extern float DEG_1_f;
-extern float fSmallAngleSpeedS_f;
-
-void Movement_Constants_init_fSmallAngleSpeedS()
-{
-    fSmallAngleSpeedS_f = DEG_1_f;
-}
-}   // namespace f4m_142ac42e0
 
 // @f4 0x142ac42f0
 // bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61

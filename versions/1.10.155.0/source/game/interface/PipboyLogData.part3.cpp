@@ -683,30 +683,6 @@ void* PipboyLogData_scalar_deleting_destructor(Object* apArg1, int apArg2)
 }
 }   // namespace f4m_140c1e5d0
 
-// @f4 0x142a8fb60
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::EntryD   bsresourcestreamer.h:162
-namespace f4m_142a8fb70 {
-void atexit_f(void (*)());
-void destroy_MaxKeyValue();
-
-void init_MaxKeyValue()
-{
-    atexit_f(destroy_MaxKeyValue);
-}
-}   // namespace f4m_142a8fb70
-
-// @f4 0x142a8fb70
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::DBTrai   bsresourcestreamer.h:162
-namespace f4m_142a8fb80 {
-void atexit_f(void (*)());
-void destroy_MaxKeyValue_2();
-
-void init_MaxKeyValue_2()
-{
-    atexit_f(destroy_MaxKeyValue_2);
-}
-}   // namespace f4m_142a8fb80
-
 // @f4 0x142a8fb80
 // `dynamic initializer for 'PipboyLogData::StatArrayKeySC''   pipboylogdata.cpp:41
 namespace f4m_142a8fb90 {

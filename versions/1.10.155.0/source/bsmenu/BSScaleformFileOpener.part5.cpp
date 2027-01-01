@@ -848,125 +848,6 @@ typedef BSTIntrusiveRBTree<ST::StreamRequest, ST::StreamRequestKey, ST::RBTNodeA
 ST::StreamRequest* (*forceIter)(ST::StreamRequest*) = &TREE::Force::get();
 }   // namespace f4m_142115410
 
-// @f4 0x142115470
-// BSResource::EntryBucketQueue<BSResource::Entry<ScaleformFile::FileData *,BSResource::EntryDBTraits<ScaleformFile::DBTraits,BSResource::EntryDB<ScaleformFile::DBTraits> >::CArgs>,2>::Process<<lambda_01   bsresourceentryqueue.h:275
-namespace f4m_142115480 {
-// addr: 0x140d54b60
-// src: PC_PDB_2019 0x140d54b60
-// src: public symbol name, PC_PDB_2019 0x140d54b60
-
-extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
-
-// src: PC_PDB_2019 (BSNonReentrantSpinLock)
-class BSNonReentrantSpinLock_140d54b60
-{
-public:
-    void Lock()
-    {
-        unsigned int uiSpinCount = 0;
-        while (_InterlockedCompareExchange(&iLock, 1, 0) != 0)
-        {
-            if (uiSpinCount < 10000)
-            {
-                ++uiSpinCount;
-                Sleep(0);
-            }
-            else
-            {
-                Sleep(1);
-            }
-        }
-        _mm_mfence();
-    }
-
-    void Unlock()
-    {
-        _mm_mfence();
-        _InterlockedExchange(&iLock, 0);
-    }
-
-    volatile long iLock;
-};
-
-// BSResource::Entry
-struct Entry_140d54b60
-{
-    uint8_t pad00[0x18];
-    Entry_140d54b60* pNext;
-};
-
-// BSResource::EntryDBBase
-class EntryDBBase_140d54b60
-{
-public:
-    // ReleaseEntry
-    void BSResource_EntryDBBase_ReleaseEntry(Entry_140d54b60* apEntry, uint32_t auiBucket);
-};
-
-// lambda capturing the database
-struct Functor_140d54b60
-{
-    EntryDBBase_140d54b60* pDB;
-
-    void operator()(Entry_140d54b60* apEntry, uint32_t auiBucket) const
-    {
-        pDB->BSResource_EntryDBBase_ReleaseEntry(apEntry, auiBucket);
-    }
-};
-
-// BSResource::EntryQueue
-struct EntryQueue_140d54b60
-{
-    BSNonReentrantSpinLock_140d54b60 kLock;
-    Entry_140d54b60* pHead;
-    Entry_140d54b60** ppTail;
-
-    bool Pop(Entry_140d54b60*& arpEntry)
-    {
-        kLock.Lock();
-        bool bResult;
-        Entry_140d54b60* pEntry = pHead;
-        if (pEntry)
-        {
-            arpEntry = pEntry;
-            pHead = pEntry->pNext;
-            pEntry->pNext = 0;
-            bResult = true;
-            if (!pHead)
-                ppTail = &pHead;
-        }
-        else
-            bResult = false;
-        kLock.Unlock();
-        return bResult;
-    }
-};
-
-// BSResource::EntryBucketQueue
-class EntryBucketQueue_140d54b60
-{
-public:
-    void BSResource_EntryBucketQueue_Process(const Functor_140d54b60& aFunctor);
-
-    EntryQueue_140d54b60 kQueues[2];
-    volatile long uiCurrent;
-};
-
-void EntryBucketQueue_140d54b60::BSResource_EntryBucketQueue_Process(const Functor_140d54b60& aFunctor)
-{
-    uint32_t uiBucket;
-    do
-    {
-        uiBucket = uiCurrent;
-    } while ((uint32_t)_InterlockedCompareExchange(&uiCurrent, (uiBucket - 1) & 1, uiBucket) != uiBucket);
-
-    EntryQueue_140d54b60& kQueue = kQueues[uiBucket];
-    Entry_140d54b60* pEntry = 0;
-    while (kQueue.Pop(pEntry))
-        aFunctor(pEntry, uiBucket);
-}
-}   // namespace f4m_142115480
-
 // @f4 0x142115560
 // BSTIntrusiveRBTree<BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<ScaleformFile::FileData *,BSResource::EntryDBTraits<ScaleformFile::DBTraits,BSResource::EntryDB<ScaleformFile::D   bstintrusiverbtree.h:547
 namespace f4m_142115570 {
@@ -1976,39 +1857,6 @@ void BSResource_EntryDB_dtor(Object* apArg1)
 }
 }   // namespace f4m_142116740
 
-// @f4 0x1421167f0
-// BSResource::EntryDBBase<BSResource::EntryDBTraits<ScaleformFile::DBTraits,BSResource::EntryDB<ScaleformFile::DBTraits> > >::~EntryDBBase<BSResource::EntryDBTraits<ScaleformFile::DBTraits,BSResource::E   bsresourceentrydb.h:488
-namespace f4m_142116800 {
-struct StringPair_142116920;
-
-struct FixedStringHandle_142116800;
-void BSFixedString_dtor(StringPair_142116920*);
-void BSResource_REntryCache_Clear(void* obj);
-void BSResource_DAP_Deallocate(void* ptr);
-
-struct Object_142116800 {
-    uint8_t unk000[0x80];
-    uint8_t unk080[0x08];
-    void* unk088;               
-    uint8_t unk090[0x690];
-    uint8_t unk720[0x10];       
-};
-
-void BSResource_EntryDBBase_dtor(Object_142116800* self)
-{
-    char* cursor = (char*)self + 0x720;
-    int i = 1;
-    do {
-        cursor -= 0x10;
-        BSFixedString_dtor((StringPair_142116920*)((FixedStringHandle_142116800*)(cursor + 8)));
-        BSFixedString_dtor((StringPair_142116920*)((FixedStringHandle_142116800*)cursor));
-        --i;
-    } while (i >= 0);
-    BSResource_REntryCache_Clear((char*)self + 0x80);
-    BSResource_DAP_Deallocate(self->unk088);
-}
-}   // namespace f4m_142116800
-
 // @f4 0x1421168a0
 // BSResource::RHandleType<BSResource::Entry<ScaleformFile::FileData *,BSResource::EntryDBTraits<ScaleformFile::DBTraits,BSResource::EntryDB<ScaleformFile::DBTraits> >::CArgs>,BSResource::EntryDB<Scalefo   bsresourceentrydb.h:351
 namespace f4m_1421168b0 {
@@ -2062,51 +1910,6 @@ RHandle_1421168b0::~RHandle_1421168b0() {
     }
 }
 }   // namespace f4m_1421168b0
-
-// @f4 0x1421169d0
-// Scaleform::MemoryFile::~MemoryFile
-namespace f4m_1421169e0 {
-struct RefCountedBlock_1421169e0
-{
-    uint64_t unk00;
-    uint64_t unk08;
-};
-
-struct Owner_1421169e0
-{
-    uint8_t unk00[0x10];
-    uint64_t block;
-};
-
-struct Object_1421169e0
-{
-    virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20();
-    virtual void unk28();
-    virtual void unk30();
-    virtual void unk38();
-    virtual void unk40();
-    virtual void unk48();
-    virtual void unk50();
-    virtual void unk58();
-    virtual void unk60(void* block);
-};
-
-extern Object_1421169e0* Scaleform_Memory_pGlobalHeap;
-
-void Scaleform_RefCountImplCore_dtor(Owner_1421169e0* owner);
-
-void Scaleform_MemoryFile_dtor(Owner_1421169e0* owner)
-{
-    RefCountedBlock_1421169e0* block = (RefCountedBlock_1421169e0*)(owner->block & 0xfffffffffffffffcu);
-    if (_InterlockedDecrement((long*)&block->unk08) == 0)
-        Scaleform_Memory_pGlobalHeap->unk60(block);
-    Scaleform_RefCountImplCore_dtor(owner);
-}
-}   // namespace f4m_1421169e0
 
 // @f4 0x142116a10
 // ScaleformFile::MemoryFile::~MemoryFile   bsscaleformfileopener.cpp:130
@@ -2488,66 +2291,6 @@ void* GFx_FileOpenerBase_scalar_deleting_destructor(Object* apArg1, int apArg2)
 }
 }   // namespace f4m_142117000
 
-// @f4 0x142117040
-// Scaleform::MemoryFile::`scalar deleting destructor'
-namespace f4m_142117050 {
-struct Object_1421169e0;
-struct Owner_1421169e0;
-
-struct RefObj_142117050
-{
-    uint64_t unk00;
-    long refCount;           
-};
-
-struct AllocManager_142117050
-{
-    virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20();
-    virtual void unk28();
-    virtual void unk30();
-    virtual void unk38();
-    virtual void unk40();
-    virtual void unk48();
-    virtual void unk50();
-    virtual void unk58();
-    virtual void Release(void* object); 
-};
-
-struct SmartPtr_142117050
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t object;         
-};
-
-extern Object_1421169e0* Scaleform_Memory_pGlobalHeap;
-void Scaleform_RefCountImplCore_dtor(Owner_1421169e0*);
-
-SmartPtr_142117050* Scaleform_MemoryFile_scalar_deleting_destructor(SmartPtr_142117050* ptr, uint32_t flags)
-{
-    RefObj_142117050* object = (RefObj_142117050*)(ptr->object & 0xfffffffffffffffc);
-    if (_InterlockedDecrement(&object->refCount) == 0)
-    {
-        AllocManager_142117050* manager = (*reinterpret_cast<AllocManager_142117050**>(&Scaleform_Memory_pGlobalHeap));
-        manager->Release(object);
-    }
-
-    Scaleform_RefCountImplCore_dtor(reinterpret_cast<Owner_1421169e0*>(ptr));
-
-    if (flags & 1)
-    {
-        AllocManager_142117050* manager = (*reinterpret_cast<AllocManager_142117050**>(&Scaleform_Memory_pGlobalHeap));
-        manager->Release(ptr);
-    }
-
-    return ptr;
-}
-}   // namespace f4m_142117050
-
 // @f4 0x1421170a0
 // ScaleformFile::MemoryFile::`scalar deleting destructor'
 namespace f4m_1421170b0 {
@@ -2622,36 +2365,6 @@ Entry* BSResource_REntryCache_AcquireIfExistImpl(void* a_map, const Key* a_key)
     return result;
 }
 }   // namespace f4m_142117230
-
-// @f4 0x142117550
-// Scaleform::MemoryFile::BytesAvailable   sf_file.h:481
-namespace f4m_142117560 {
-namespace Scaleform {
-
-class String {
-public:
-    char* ptr;
-};
-
-class MemoryFile {
-public:
-    // src: PC_PDB_2019 0x142117560
-    virtual int BytesAvailable();
-
-    int unk08;
-    String FilePath;
-    const unsigned char* FileData;
-    int FileSize;
-    int FileIndex;
-    bool Valid;
-};
-
-int MemoryFile::BytesAvailable() {
-    return FileSize - FileIndex;
-}
-
-} // namespace Scaleform
-}   // namespace f4m_142117560
 
 // @f4 0x1421175a0
 // BSResource::EntryDBBase<BSResource::EntryDBTraits<ScaleformFile::DBTraits,BSResource::EntryDB<ScaleformFile::DBTraits> > >::CancelEntry   bsresourceentrydb.h:1227
@@ -2958,64 +2671,6 @@ template class EntryDB<ScaleformFile::DBTraits>;
 }
 }   // namespace f4m_142118170
 
-// @f4 0x142118260
-// Scaleform::MemoryFile::GetFilePath   sf_file.h:421
-namespace f4m_142118270 {
-namespace Scaleform
-{
-class MemoryHeap;
-
-// Header of the character data a string points at.
-struct StringData
-{
-    int RefCount;   // 0x00
-    int Size;       // 0x04
-    int Length;     // 0x08
-    char Data[1];   // 0x0c
-};
-
-// Reference-counted string: the two low bits of the pointer carry its flags.
-class String
-{
-public:
-    const char* ToCStr() const
-    {
-        return &((StringData*)(m_ptr & ~(size_t)3))->Data[0];
-    }
-
-    size_t m_ptr;   // 0x00
-};
-
-// Base of every file object.
-class File
-{
-public:
-    virtual ~File();
-
-    MemoryHeap* pHeap;   // 0x08
-};
-
-// File held entirely in memory.
-class MemoryFile : public File
-{
-public:
-    virtual const char* GetFilePath();
-
-    String FilePath;                // 0x10
-    const unsigned char* FileData;  // 0x18
-    int FileSize;                   // 0x20
-    int FileIndex;                  // 0x24
-    bool Valid;                     // 0x28
-};
-}
-
-// src: PC_PDB_2019 0x142118270
-const char* Scaleform::MemoryFile::GetFilePath()
-{
-    return FilePath.ToCStr();
-}
-}   // namespace f4m_142118270
-
 // @f4 0x1421182f0
 // BSTIntrusiveRBTree<BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<ScaleformFile::FileData *,BSResource::EntryDBTraits<ScaleformFile::DBTraits,BSResource::EntryDB<ScaleformFile::D   bstintrusiverbtree.h:94
 namespace f4m_142118300 {
@@ -3173,20 +2828,6 @@ bool ScaleformFile_DBTraits_IsReleasable()
 }
 }   // namespace f4m_142118510
 
-// @f4 0x142118540
-// Scaleform::MemoryFile::LSeek   sf_file.h:498
-namespace f4m_142118550 {
-typedef uint64_t (*Callback0R)(void);
-
-int64_t Scaleform_MemoryFile_LSeek(int64_t *argument1)
-{
-  int value1;
-
-  value1 = (int32_t)(((Callback0R)(*(uint64_t *)(*argument1 + 0x70)))());
-  return (int64_t)value1;
-}
-}   // namespace f4m_142118550
-
 // @f4 0x142118d20
 // BSResource::Streamer<BSResource::RHandleType<BSResource::Entry<ScaleformFile::FileData *,BSResource::EntryDBTraits<ScaleformFile::DBTraits,BSResource::EntryDB<ScaleformFile::DBTraits> >::CArgs>,BSReso   bsresourcestreamer.h:273
 namespace f4m_142118d30 {
@@ -3325,36 +2966,6 @@ void* ScaleformFile_FileData_QEmptyFileData()
     return &DAT_146577f40;
 }
 }   // namespace f4m_142118f70
-
-// @f4 0x1421191b0
-// Scaleform::MemoryFile::Read   sf_file.h:452
-namespace f4m_1421191c0 {
-struct Object_1421191c0 {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    char* data;        
-    uint32_t capacity; 
-    uint32_t position; 
-};
-
-int Scaleform_MemoryFile_Read(Object_1421191c0* self, void* src, int count)
-{
-    int position = self->position;
-    int capacity = self->capacity;
-    int available = capacity - position;
-
-    if (position + count > capacity)
-        count = available;
-
-    if (count > 0) {
-        memcpy(src, self->data + position, count);
-        self->position += count;
-    }
-
-    return count;
-}
-}   // namespace f4m_1421191c0
 
 // @f4 0x142119200
 // BSResource::EntryDBBase<BSResource::EntryDBTraits<ScaleformFile::DBTraits,BSResource::EntryDB<ScaleformFile::DBTraits> > >::Release   bsresourceentrydb.h:534
@@ -4248,67 +3859,6 @@ CacheEntry** EntryCache::BSResource_REntryCache_Search(const ID& arID, const Cac
 }
 }   // namespace f4m_14211a1e0
 
-// @f4 0x14211a290
-// Scaleform::MemoryFile::Seek   sf_file.h:486
-namespace f4m_14211a2a0 {
-// src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
-
-struct MemoryFile
-{
-    uint8_t unknown000[0x20];
-    int currentPosition;
-    int seekPosition;
-};
-
-int Scaleform_MemoryFile_Seek(MemoryFile* object, int offset, int origin)
-{
-    switch (origin)
-    {
-    case 0:
-        object->seekPosition = offset;
-        return offset;
-    case 1:
-        object->seekPosition += offset;
-        break;
-    case 2:
-        object->seekPosition = object->currentPosition - offset;
-        return object->seekPosition;
-    }
-    return object->seekPosition;
-}
-}   // namespace f4m_14211a2a0
-
-// @f4 0x14211a2c0
-// Scaleform::File::SeekToBegin   sf_file.h:190
-namespace f4m_14211a2d0 {
-struct Object;
-
-struct Object
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
-    virtual void vf13();
-    virtual void vf14(int, int);
-};
-
-
-void Scaleform_File_SeekToBegin(Object* apArg1)
-{
-    apArg1->vf14(0, 0);
-}
-}   // namespace f4m_14211a2d0
-
 // @f4 0x14211a320
 // BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<ScaleformFile::FileData *,BSResource::EntryDBTraits<ScaleformFile::DBTraits,BSResource::EntryDB<ScaleformFile::DBTraits> >::CArgs>,   bsresourcestreamer.h:55
 namespace f4m_14211a330 {
@@ -4396,31 +3946,6 @@ void FlagWord::SetFlag(bool a_bValue)
 }
 }   // namespace f4m_14211a350
 
-// @f4 0x14211a3a0
-// Scaleform::MemoryFile::SkipBytes   sf_file.h:469
-namespace f4m_14211a3b0 {
-struct BufferState_14211a3b0 {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint32_t capacity;   
-    uint32_t size;       
-};
-
-uint32_t Scaleform_MemoryFile_SkipBytes(BufferState_14211a3b0* state, uint32_t count)
-{
-    uint32_t size = state->size;
-    uint32_t capacity = state->capacity;
-
-    if ((int)(size + count) > (int)capacity)
-        count = capacity - size;
-
-    state->size = size + count;
-    return count;
-}
-}   // namespace f4m_14211a3b0
-
 // @f4 0x14211a3e0
 // BSResource::Streamer<BSResource::RHandleType<BSResource::Entry<ScaleformFile::FileData *,BSResource::EntryDBTraits<ScaleformFile::DBTraits,BSResource::EntryDB<ScaleformFile::DBTraits> >::CArgs>,BSReso   bsresourcestreamer.h:191
 namespace f4m_14211a3f0 {
@@ -4495,19 +4020,6 @@ void BSResource_Streamer_UnscheduleRequest(Object* apArg1, void* apArg2)
 }
 }   // namespace f4m_14211a540
 
-// @f4 0x142b15b40
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<ScaleformFile::FileData *,BSResource::EntryDBTraits<ScaleformFile::DBTraits,BSResource::EntryDB<Scaleform   bsresourcestreamer.h:162
-namespace f4m_142b15b50 {
-void destroy_MaxKeyValue();
-void atexit_f(void (*cleanup)());
-
-// Registers the static object's teardown with the engine atexit helper.
-void init_MaxKeyValue()
-{
-    atexit_f(destroy_MaxKeyValue);
-}
-}   // namespace f4m_142b15b50
-
 // @f4 0x142b15b50
 // ScaleformFile::`dynamic initializer for 'GFXExt''   bsscaleformfileopener.cpp:135
 namespace f4m_142b15b60 {
@@ -4533,16 +4045,6 @@ void ScaleformFile_init_SWFExt()
     BSResource_ID_ctor(&SWFExt_f, ".swf");
 }
 }   // namespace f4m_142b15b80
-
-// @f4 0x142c01550
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<ScaleformFile::FileData *,BSResource::EntryDBTraits<ScaleformFile::DBTraits,BSResource::EntryDB<Sca
-namespace f4m_142c01560 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue()
-{
-}
-}   // namespace f4m_142c01560
 
 // @f4 0x142c01560
 // `ScaleformFile::FileData::QEmptyFileData'::`2'::`dynamic atexit destructor for 'instance''

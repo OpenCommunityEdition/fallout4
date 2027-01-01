@@ -963,17 +963,6 @@ void* BGSDecalNode_scalar_deleting_destructor(void* apArg1, int apArg2)
 }
 }   // namespace f4m_14018b2a0
 
-// @f4 0x14018b370
-// BSTempEffectGeometryDecal::IsFading   bstempeffectgeometrydecal.h:148
-namespace f4m_14018b380 {
-// movzx eax, byte ptr [rcx + 0xca]. // src: reasoned name
-
-unsigned char BSTempEffectGeometryDecal_IsFading(void* self, void* a2)
-{
-    return *(unsigned char*)((char*)self + 0xca);
-}
-}   // namespace f4m_14018b380
-
 // @f4 0x1429ae0b0
 // `dynamic initializer for 'BGSDecalNode::ms_RTTI''   bgsdecalnode.cpp:31
 namespace f4m_1429ae0c0 {

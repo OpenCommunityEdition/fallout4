@@ -1,5 +1,17 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hkbWorld.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) hkbAttachmentFixupSceneModifier;
+class __declspec(dllexport) hkbAttachmentSceneModifier;
+class __declspec(dllexport) hkbCharacterControllerSceneModifier;
+class __declspec(dllexport) hkbDockingSceneModifier;
+class __declspec(dllexport) hkbFootIkSceneModifier;
+class __declspec(dllexport) hkbHandIkFixupSceneModifier;
+class __declspec(dllexport) hkbHandIkSceneModifier;
+class __declspec(dllexport) hkbRagdollSceneModifier;
+class __declspec(dllexport) hkbSharedEventQueue;
+class __declspec(dllexport) hkbSceneModifier;
+
+#include "havok/behavior/behavior/event/hkbeventqueue.h"
 #include "havok/behavior/behavior/event/hkbsharedeventqueue.h"
 #include "havok/behavior/behavior/utils/hkbgenerateutils.h"
 #include "havok/behavior/behavior/utils/hkbscenemodifierutils.h"
@@ -11,6 +23,7 @@
 #include "havok/common/base/types/hktrait.h"
 #include "havok/source/behavior/behavior/generator/clip/hkbunloadedanimationlistener.h"
 #include "havok/source/common/base/container/array/hkarray.h"
+#include "havok/source/common/base/container/pointermap/hkpointermap.h"
 #include "havok/source/common/base/thread/jobqueue/hkjobqueue.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
 #include "havok/source/common/base/types/hkrefptr.h"
@@ -65,6 +78,7 @@ template hkbSceneModifier *& hkFixedArray<hkbSceneModifier *>::operator[](int);
 template hkbSceneCharacters::SceneCharacterInfo & hkFixedArray<hkbSceneCharacters::SceneCharacterInfo>::operator[](int);
 template hkPadSpu<hkbSceneModifier **>::operator hkbSceneModifier **() const;
 template hkPadSpu<hkbSceneCharacters::SceneCharacterInfo *>::operator hkbSceneCharacters::SceneCharacterInfo *() const;
+template unsigned __int64 hkPointerMapCast<hkbEventQueue *, unsigned __int64>::StoreCast(hkbEventQueue *);
 template void hkArrayBase<hkbSceneCharacters::SceneCharacterInfo *>::_clearAndDeallocate(hkMemoryAllocator &);
 template void hkArrayBase<hkbWorldListener *>::_clearAndDeallocate(hkMemoryAllocator &);
 template void hkArrayBase<hkbSharedEventQueue::QueueEntry>::_clearAndDeallocate(hkMemoryAllocator &);

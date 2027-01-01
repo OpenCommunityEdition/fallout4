@@ -8,17 +8,6 @@
 #include "BSSpinLock.h"
 #include <string.h>
 
-// @f4 0x1404c2cb0
-// <lambda_3917b636d00e7b1a4c4f23c1c804481b>::<lambda_3917b636d00e7b1a4c4f23c1c804481b>   bsqueuedresourcecollection.h:216
-namespace f4m_1404c2cc0 {
-// Copies the tracked counter into this cell and returns the cell.
-unsigned int* lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
-{
-    *self = *source;
-    return self;
-}
-}   // namespace f4m_1404c2cc0
-
 // @f4 0x1404c2cc0
 // <lambda_3917b636d00e7b1a4c4f23c1c804481b>::operator()   bsqueuedresourcecollection.h:216
 namespace f4m_1404c2cd0 {
@@ -1161,51 +1150,6 @@ bool lambda_d3f0b109(void* const& item)
 }
 }   // namespace f4m_1404c4340
 
-// @f4 0x1404c4360
-// ConcreteFormFactory<BGSTextureSet,9>::ConcreteFormFactory<BGSTextureSet,9>   tesform.h:206
-namespace f4m_1404c4370 {
-class TESForm;
-class BGSTextureSet;
-
-// Makes the forms of one type; the factories are kept in a table by form type.  src: RTTI
-class IFormFactory {
-public:
-    IFormFactory(const char* name)
-        : name(name)
-    {
-    }
-
-    virtual TESForm* Create() = 0;
-
-    // IFormFactory::RegisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void IFormFactory_RegisterFormFactory(uint8_t formType, IFormFactory* factory);
-    // IFormFactory::UnregisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void IFormFactory_UnregisterFormFactory(uint8_t formType);
-
-    const char* name;
-};
-
-// IFormFactory::~IFormFactory  // src: modding community (Buffout 4 PDB)
-void IFormFactory_dtor(IFormFactory* factory);
-
-// The factory of the forms of type FormType, which are T objects.  src: RTTI
-template <class T, int FormType>
-class ConcreteFormFactory : public IFormFactory {
-public:
-    ConcreteFormFactory(const char* name);
-    virtual ~ConcreteFormFactory();
-    virtual TESForm* Create();
-};
-
-// src: modding community (Buffout 4 PDB)
-template <>
-ConcreteFormFactory<BGSTextureSet, 9>::ConcreteFormFactory(const char* name)
-    : IFormFactory(name)
-{
-    IFormFactory_RegisterFormFactory(9, this);
-}
-}   // namespace f4m_1404c4370
-
 // @f4 0x1404c43d0
 // BSShaderTextureSet::BSShaderTextureSet
 namespace f4m_1404c43e0 {
@@ -1257,51 +1201,6 @@ VtableObject* BSTextureSet_ctor(VtableObject* object)
 }
 }   // namespace f4m_1404c4440
 
-// @f4 0x1404c4460
-// ConcreteFormFactory<BGSTextureSet,9>::~ConcreteFormFactory<BGSTextureSet,9>   tesform.h:207
-namespace f4m_1404c4470 {
-class TESForm;
-class BGSTextureSet;
-
-// Makes the forms of one type; the factories are kept in a table by form type.  src: RTTI
-class IFormFactory {
-public:
-    IFormFactory(const char* name)
-        : name(name)
-    {
-    }
-
-    virtual TESForm* Create() = 0;
-
-    // IFormFactory::RegisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void IFormFactory_RegisterFormFactory(uint8_t formType, IFormFactory* factory);
-    // IFormFactory::UnregisterFormFactory  // src: modding community (Buffout 4 PDB)
-    static void IFormFactory_UnregisterFormFactory(uint8_t formType);
-
-    const char* name;
-};
-
-// IFormFactory::~IFormFactory  // src: modding community (Buffout 4 PDB)
-void IFormFactory_dtor(IFormFactory* factory);
-
-// The factory of the forms of type FormType, which are T objects.  src: RTTI
-template <class T, int FormType>
-class ConcreteFormFactory : public IFormFactory {
-public:
-    ConcreteFormFactory(const char* name);
-    virtual ~ConcreteFormFactory();
-    virtual TESForm* Create();
-};
-
-// src: modding community (Buffout 4 PDB)
-template <>
-ConcreteFormFactory<BGSTextureSet, 9>::~ConcreteFormFactory()
-{
-    IFormFactory_UnregisterFormFactory(9);
-    IFormFactory_dtor(this);
-}
-}   // namespace f4m_1404c4470
-
 // @f4 0x1404c44c0
 // BSShaderTextureSet::~BSShaderTextureSet
 namespace f4m_1404c44d0 {
@@ -1339,84 +1238,6 @@ void BSShaderTextureSet_dtor(Derived_1404c44d0* self)
     _InterlockedDecrement(&NiRefObject_ms_uiObjects);
 }
 }   // namespace f4m_1404c44d0
-
-// @f4 0x1404c4540
-// ConcreteFormFactory<BGSTextureSet,9>::`scalar deleting destructor'
-#pragma push_macro("CONCRETE_FORM_FACTORY_DECLARED")
-namespace f4m_1404c4550 {
-extern unsigned char DAT_1438cc980[];
-extern uint32_t DAT_1438cce00;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
-extern void IFormFactory_UnregisterFormFactory(uint8_t formType);
-extern void IFormFactory_dtor(void* factory);
-
-class BGSTextureSet;
-#ifndef CONCRETE_FORM_FACTORY_DECLARED
-#define CONCRETE_FORM_FACTORY_DECLARED
-template<class Form, int FormType>
-class ConcreteFormFactory {
-public:
-    virtual ~ConcreteFormFactory()
-    {
-        IFormFactory_UnregisterFormFactory(FormType);
-        IFormFactory_dtor(this);
-    }
-};
-#endif
-
-ConcreteFormFactory<BGSTextureSet, 9>* ConcreteFormFactory_scalar_deleting_destructor(ConcreteFormFactory<BGSTextureSet, 9>* object, unsigned int flags)
-{
-    object->ConcreteFormFactory<BGSTextureSet, 9>::~ConcreteFormFactory();
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, object, false);
-    }
-    return object;
-}
-}   // namespace f4m_1404c4550
-#pragma pop_macro("CONCRETE_FORM_FACTORY_DECLARED")
-
-// @f4 0x1404c45b0
-// ConcreteObjectFormFactory<BGSTextureSet,9,35,4>::`scalar deleting destructor'
-#pragma push_macro("CONCRETE_FORM_FACTORY_DECLARED")
-namespace f4m_1404c45c0 {
-extern unsigned char DAT_1438cc980[];
-extern uint32_t DAT_1438cce00;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
-extern void IFormFactory_UnregisterFormFactory(uint8_t formType);
-extern void IFormFactory_dtor(void* factory);
-
-class BGSTextureSet;
-#ifndef CONCRETE_FORM_FACTORY_DECLARED
-#define CONCRETE_FORM_FACTORY_DECLARED
-template<class Form, int FormType>
-class ConcreteFormFactory {
-public:
-    virtual ~ConcreteFormFactory()
-    {
-        IFormFactory_UnregisterFormFactory(FormType);
-        IFormFactory_dtor(this);
-    }
-};
-#endif
-
-ConcreteFormFactory<BGSTextureSet, 9>* ConcreteObjectFormFactory_scalar_deleting_destructor(ConcreteFormFactory<BGSTextureSet, 9>* object, unsigned int flags)
-{
-    object->ConcreteFormFactory<BGSTextureSet, 9>::~ConcreteFormFactory();
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, object, false);
-    }
-    return object;
-}
-}   // namespace f4m_1404c45c0
-#pragma pop_macro("CONCRETE_FORM_FACTORY_DECLARED")
 
 // @f4 0x1404c4620
 // BGSTextureSet::`scalar deleting destructor'
@@ -1538,97 +1359,6 @@ void* DecalData_scalar_deleting_destructor(void* object, uint32_t flags)
 }
 }   // namespace f4m_1404c4780
 
-// @f4 0x1404c47d0
-// ConcreteFormFactory<BGSTextureSet,9>::Create   tesform.h:210
-namespace f4m_1404c47e0 {
-struct MemoryManager;
-struct AllocatedObject;
-
-extern MemoryManager DAT_1438cc980;
-extern int32_t DAT_1438cce00;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
-AllocatedObject* BGSTextureSet_ctor(void* memory);
-
-AllocatedObject* ConcreteFormFactory_Create()
-{
-    if (DAT_1438cce00 != 2)
-    {
-        MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-    }
-
-    const size_t objectSize = 0x350;
-    void* memory = MemoryManager_Allocate(&DAT_1438cc980, objectSize, 0, false);
-    return memory ? BGSTextureSet_ctor(memory) : 0;
-}
-}   // namespace f4m_1404c47e0
-
-// @f4 0x1404c4820
-// ConcreteFormFactory<BGSTextureSet,9>::GetFormID   tesform.h:219
-namespace f4m_1404c4830 {
-class IFormFactory;
-enum class ENUM_FORM_ID;
-
-// src: BGSTextureSet factory RTTI and the CommonLibF4 IFormFactory virtual interface.
-ENUM_FORM_ID GetBGSTextureSetFactoryFormID(const IFormFactory*)
-{
-    return static_cast<ENUM_FORM_ID>(0x9);
-}
-}   // namespace f4m_1404c4830
-
-// @f4 0x1404c4830
-// ConcreteFormFactory<BGSTextureSet,9>::GetFormName   tesform.h:215
-namespace f4m_1404c4840 {
-struct UnkObject {
-    uint64_t unk00;
-    void* unk08;
-};
-
-void* ConcreteFormFactory_GetFormName(UnkObject* self) {
-    return self->unk08;
-}
-}   // namespace f4m_1404c4840
-
-// @f4 0x1404c4840
-// ConcreteObjectFormFactory<BGSTextureSet,9,35,4>::GetObjectCategory   tesform.h:235
-namespace f4m_1404c4850 {
-class IFormFactory;
-enum class OBJECT_CATEGORY_TYPE;
-
-// src: BGSTextureSet factory RTTI and the CommonLibF4 IFormFactory virtual interface.
-OBJECT_CATEGORY_TYPE GetBGSTextureSetFactoryObjectCategory(const IFormFactory*)
-{
-    return static_cast<OBJECT_CATEGORY_TYPE>(0x4);
-}
-}   // namespace f4m_1404c4850
-
-// @f4 0x1404c4850
-// ConcreteObjectFormFactory<BGSTextureSet,9,35,4>::GetObjectName   tesform.h:233
-namespace f4m_1404c4860 {
-struct UnkObject {
-    uint64_t unk00;
-    void* unk08;
-};
-
-void* ConcreteObjectFormFactory_GetObjectName(UnkObject* self) {
-    return self->unk08;
-}
-}   // namespace f4m_1404c4860
-
-// @f4 0x1404c4860
-// ConcreteObjectFormFactory<BGSTextureSet,9,35,4>::GetObjectType   tesform.h:234
-namespace f4m_1404c4870 {
-class IFormFactory;
-enum class OBJECT_TYPE;
-
-// src: BGSTextureSet factory RTTI and the CommonLibF4 IFormFactory virtual interface.
-OBJECT_TYPE GetBGSTextureSetFactoryObjectType(const IFormFactory*)
-{
-    return static_cast<OBJECT_TYPE>(0x23);
-}
-}   // namespace f4m_1404c4870
-
 // @f4 0x1404c4870
 // BSShaderTextureSet::GetRTTI   bsshadertextureset.h:55
 namespace f4m_1404c4880 {
@@ -1714,21 +1444,6 @@ void Object_1404c48a0::BGSTextureSet_SetHasModelSpaceNormalMap(bool a_set)
 }
 }   // namespace f4m_1404c48a0
 
-// @f4 0x1429d0b60
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::EntryD   bsresourcestreamer.h:162
-namespace f4m_1429d0b70 {
-// The dynamic initializer of a static object, written out as the function the compiler generates, because the
-// checker binds only placeholders.
-
-void atexit_f(void (*)());
-void destroy_MaxKeyValue();
-
-void init_MaxKeyValue()
-{
-    atexit_f(destroy_MaxKeyValue);
-}
-}   // namespace f4m_1429d0b70
-
 // @f4 0x1429d0b70
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::DBTrai   bsresourcestreamer.h:162
 namespace f4m_1429d0b80 {
@@ -1787,16 +1502,6 @@ void init_sTextureSetFactory()
 	atexit_f(destroy_sTextureSetFactory);
 }
 }   // namespace f4m_1429d0bb0
-
-// @f4 0x142b6c080
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::
-namespace f4m_142b6c090 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue()
-{
-}
-}   // namespace f4m_142b6c090
 
 // @f4 0x142b6c090
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::

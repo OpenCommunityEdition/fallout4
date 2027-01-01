@@ -436,38 +436,6 @@ Object* Abc_MethodBodyInfo_ctor(Object* apArg1)
 }
 }   // namespace f4m_1421a8a30
 
-// @f4 0x1421a8a70
-// Scaleform::GFx::AS3::Abc::NamespaceInfo::NamespaceInfo
-namespace f4m_1421a8a80 {
-struct Object;
-struct Object2;
-
-struct Object
-{
-    int m0; // +0x0
-    uint8_t pad4[0x4];
-    void* m8; // +0x8
-    void* m10; // +0x10
-};
-
-struct Object2
-{
-    int m0; // +0x0
-    uint8_t pad4[0x4];
-    void* m8; // +0x8
-    void* m10; // +0x10
-};
-
-
-Object2* Abc_NamespaceInfo_ctor(Object2* apArg1, Object* apArg2)
-{
-    apArg1->m0 = apArg2->m0;
-    apArg1->m8 = apArg2->m8;
-    apArg1->m10 = apArg2->m10;
-    return apArg1;
-}
-}   // namespace f4m_1421a8a80
-
 // @f4 0x1421a8a90
 // Scaleform::GFx::AS3::Abc::NamespaceInfo::NamespaceInfo   as3_abc_constpool.h:87
 namespace f4m_1421a8aa0 {

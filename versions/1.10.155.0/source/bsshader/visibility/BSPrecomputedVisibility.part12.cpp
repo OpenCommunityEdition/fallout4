@@ -3896,31 +3896,6 @@ void** BSTSmartPointer_op_assign_2(void** self, long* rhs) {
 }
 }   // namespace f4m_1427b4230
 
-// @f4 0x1427b4290
-// NiPointer<BSPrecomputedVisibility::MultiCellVisibilityData::TomeCollectionBuildTask>::operator=   nismartpointer.h:155
-namespace f4m_1427b42a0 {
-struct RefCounted
-{
-	virtual void* Dtor(unsigned int auiFlags);
-	char pad08[0x28];
-	long iRefCount;
-};
-
-RefCounted** NiPointer_op_assign(RefCounted** apThis, RefCounted* apObject)
-{
-	RefCounted* pOld = *apThis;
-	if (pOld != apObject)
-	{
-		if (apObject)
-			_InterlockedIncrement(&apObject->iRefCount);
-		*apThis = apObject;
-		if (pOld && !_InterlockedDecrement(&pOld->iRefCount))
-			pOld->Dtor(1);
-	}
-	return apThis;
-}
-}   // namespace f4m_1427b42a0
-
 // @f4 0x1427b42d0
 // BSPrecomputedVisibility::CellVisibilityDataRecord::operator=
 namespace f4m_1427b42e0 {
@@ -5048,18 +5023,6 @@ void PackedStateBuffer::BitBuffer_SetSize(int32_t count)
         memset(data, 0, capacity);
 }
 }   // namespace f4m_1427b62c0
-
-// @f4 0x1427b64c0
-// Umbra::OcclusionBuffer::isAABBVisible   umbraquery.hpp:576
-namespace f4m_1427b64d0 {
-int32_t Umbra_OcclusionBuffer_testAABBVisibility(void* a, void* b, void* c, void* d, void* e);
-
-// True when Umbra_OcclusionBuffer_testAABBVisibility with two null trailing arguments returns non-zero.
-bool Umbra_OcclusionBuffer_isAABBVisible(void* a, void* b, void* c)
-{
-    return Umbra_OcclusionBuffer_testAABBVisibility(a, b, c, 0, 0) != 0;
-}
-}   // namespace f4m_1427b64d0
 
 // @f4 0x142b49910
 // BSPrecomputedVisibility::DoorStateData::`dynamic initializer for 'ClosedDoorSet''   bsprecomputedvisibility.cpp:812

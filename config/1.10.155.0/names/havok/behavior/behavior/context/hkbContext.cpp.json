@@ -30,9 +30,6 @@
 },
 "4": {
 "??0hkRefPtr_1417209b0@f4m_1417209b0@@QEAA@PEAVhkReferencedObject@1@@Z": "??0?$hkRefPtr@VhkbPhysicsInterface@@@@QEAA@PEAVhkbPhysicsInterface@@@Z",
-"?hkMapBase_findKey@f4m_141720df0@@YAHPEAX_J@Z": "?findKey@?$hkMapBase@_K_KU?$hkMapOperations@_K@@@@QEBAPEAVDummy@@_K@Z",
-"?hkPointerMap_StoreCast@f4m_141720940@@YAPEAXPEAX@Z": "??$StoreCast@PEBVhkbNode@@@?$hkPointerMap@PEBVhkbNode@@HUhkContainerHeapAllocator@@@@SA_KPEBVhkbNode@@@Z",
-"?hkPointerMap_hasKey@f4m_141720df0@@YAPEA_NPEAUObject_141720df0@1@PEA_N_J@Z": "?hasKey@?$hkPointerMap@PEBVhkbNode@@HUhkContainerHeapAllocator@@@@QEBA?AVhkBool@@PEBVhkbNode@@@Z",
 "?hkRefPtr_ctor@f4m_141720a00@@YAPEAUC141720a00@1@PEAU21@@Z": "??0?$hkRefPtr@VhkbPhysicsInterface@@@@QEAA@XZ",
 "?hkRefPtr_dtor@f4m_141720a60@@YAXPEAPEAUSharedObject@1@@Z": "??1?$hkRefPtr@VhkbPhysicsInterface@@@@QEAA@XZ",
 "?hkRefPtr_op_assign@f4m_141720ac0@@YAXPEAURefPtr_141720ac0@1@0@Z": "??4?$hkRefPtr@VhkbPhysicsInterface@@@@QEAAXAEBV0@@Z",

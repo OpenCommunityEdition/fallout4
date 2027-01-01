@@ -9,11 +9,8 @@
 "3": {
 "??1Base_hkbBindable_dtor@f4m_141f62460@@UEAA@XZ": "??1hkbBindable@@UEAA@XZ",
 "?BSBoneSwitchGeneratorBoneData_ctor@f4m_141f621a0@@YAPEAUObject@1@PEAU21@@Z": "??0BSBoneSwitchGeneratorBoneData@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
-"?BSBoneSwitchGeneratorBoneData_dtor@f4m_141f623b0@@YAXPEAUSlotOwner@1@@Z": "??1BSBoneSwitchGeneratorBoneData@@UEAA@XZ",
-"?BSBoneSwitchGeneratorBoneData_op_delete@f4m_141f62410@@YAXPEAX_K@Z": "??3BSBoneSwitchGeneratorBoneData@@SAXPEAX_K@Z",
 "?BSBoneSwitchGeneratorBoneData_scalar_deleting_destructor@BSBoneSwitchGeneratorBoneData@f4m_141f62460@@QEAAPEAXI@Z": "??_EBSBoneSwitchGeneratorBoneData@@UEAAPEAXI@Z",
 "?DAT_142ea4108@f4m_141f621a0@@3PAPEAXA": "??_7BSBoneSwitchGeneratorBoneData@@6B@",
-"?hkMemoryRouter_s_memoryRouter@f4m_141f62410@@3V?$hkThreadLocalData@PEAVhkMemoryRouter@f4m_141f62410@@@1@A": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
 "?hkMemoryRouter_s_memoryRouter@f4m_141f62460@@3KA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
 "BSBoneSwitchGeneratorBoneData_collectBindables": "?collectBindables@BSBoneSwitchGeneratorBoneData@@UEAAXAEAVhkbBindableCollector@@@Z",
 "hkbBindable_dtor": "??1hkbBindable@@UEAA@XZ"

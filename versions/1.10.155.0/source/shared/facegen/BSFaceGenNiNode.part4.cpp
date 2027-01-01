@@ -11,65 +11,6 @@
 #include "NiRefObject.h"
 #include "BSSpinLock.h"
 
-// @f4 0x140685140
-// <lambda_3917b636d00e7b1a4c4f23c1c804481b>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140685150 {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
-extern OwnerStandIn* DAT_1458cd0a0;
-void BSResource_Streamer_RescheduleEntry(void* queue, uint64_t value, uint32_t key);
-
-// Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_3917b636_op_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry(&DAT_1458cd0a0->field_0200, *value, *key);
-    }
-    return false;
-}
-}   // namespace f4m_140685150
-
-// @f4 0x140685190
-// <lambda_4b8419320259b2f2cc53891aa22d910e>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_1406851a0 {
-// Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
-// dispatcher's sink, then reports success.
-
-struct Record {
-    uint32_t field_00;
-    uint32_t field_04;
-    uint32_t field_08;
-    volatile uint32_t flags;
-};
-
-struct DispatchSink {
-    uint32_t field_00;
-};
-
-struct Dispatcher {
-    uint64_t field_00[0x20];
-    DispatchSink sink;
-};
-
-extern Dispatcher* DAT_1458cd0a0;
-
-void BSResource_EntryDBBase_ForceLoadEntry(DispatchSink* sink, Record* record);
-
-bool lambda_4b841932_op_call(void* unused, Record** recordSlot) {
-    Record* record = *recordSlot;
-    Dispatcher* dispatcher = DAT_1458cd0a0;
-    uint32_t kind = record->flags & 0x70000000;
-    if (kind == 0x10000000 || kind == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry(&dispatcher->sink, record);
-        record->flags;
-    }
-    return true;
-}
-}   // namespace f4m_1406851a0
-
 // @f4 0x1406852c0
 // BSFaceGenNiNode::CopyMembers   bsfacegenninode.cpp:456
 namespace f4m_1406852d0 {
@@ -1745,84 +1686,6 @@ template BSVisitControl TraverseScenegraphGeometries<DoClearMorphingData>(NiAVOb
 }
 }   // namespace f4m_1406869b0
 
-// @f4 0x140686e70
-// NiPointer<BSFaceGenAnimationData>::operator=   nismartpointer.h:143
-namespace f4m_140686e80 {
-// Private stand-in for NiPointer_op_assign (Q5 debt until a shared header lands):
-// a reference-counted object; the count lives at +0x8.
-class Counted {
-public:
-    virtual void acquire();              // vft[0]
-    virtual void release();              // vft[1] — called when the count drops
-    long refCount;                 // 0x08
-};
-
-class Handle {
-public:
-    Counted* target;               // 0x00
-};
-
-// Shared-reference assignment: retain the new object, reseat, then release
-// the previous one, destroying it when the last reference drops.
-Handle* NiPointer_op_assign(Handle* self, Handle* other)
-{
-    Counted* next = other->target;
-    Counted* previous = self->target;
-
-    if (previous != next) {
-        if (next != NULL) {
-            _InterlockedIncrement(&next->refCount);
-        }
-        self->target = next;
-        if (previous != NULL) {
-            if (_InterlockedDecrement(&previous->refCount) == 0) {
-                previous->release();
-            }
-        }
-    }
-
-    return self;
-}
-}   // namespace f4m_140686e80
-
-// @f4 0x140686eb0
-// NiPointer<BSFaceGenAnimationData>::operator=   nismartpointer.h:155
-namespace f4m_140686ec0 {
-// Private stand-ins (Q5 debt): reference-counted objects with the count at
-// +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
-// with 1 in edx to free).
-struct RefCounted42a {
-    virtual void reset();
-    virtual void deleteSelf(unsigned long flags);
-    long count;                       // 0x08
-};
-
-struct RefCell42a {
-    RefCounted42a* held;              // 0x00
-};
-
-// Replaces the held pointer: raises the newcomer's count, stores it, then
-// drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_op_assign_2(RefCell42a* self, RefCounted42a* next)
-{
-    RefCounted42a* prev = self->held;
-
-    if (prev != next) {
-        if (next != NULL) {
-            _InterlockedIncrement(&next->count);
-        }
-        self->held = next;
-        if (prev != NULL) {
-            if (_InterlockedDecrement(&prev->count) == 0) {
-                prev->deleteSelf(reinterpret_cast<unsigned long>(next));
-            }
-        }
-    }
-
-    return self;
-}
-}   // namespace f4m_140686ec0
-
 // @f4 0x140686f10
 // DoClearMorphingData::operator()   bsfacegenninode.cpp:629
 namespace f4m_140686f20 {
@@ -1917,24 +1780,6 @@ const BSFixedString* BSFaceGenModelExtraData::BSFaceGenModelExtraData_GetBoneNam
 }
 }   // namespace f4m_1406871d0
 
-// @f4 0x1406872c0
-// BSFaceGenNiNode::GetRTTI   bsfacegenninode.h:45
-namespace f4m_1406872d0 {
-struct NiRTTI;
-extern const NiRTTI BSFaceGenNiNode_ms_RTTI;
-
-class BSFaceGenNiNode {
-public:
-    virtual const NiRTTI* GetRTTI() const;
-};
-
-// src: RTTI identifies the class. Modding community identifies NiObject slot 2 as GetRTTI.
-const NiRTTI* BSFaceGenNiNode::GetRTTI() const
-{
-    return &BSFaceGenNiNode_ms_RTTI;
-}
-}   // namespace f4m_1406872d0
-
 // @f4 0x1406872d0
 // BSFaceGenNiNode::GetSex   bsfacegenninode.h:96
 namespace f4m_1406872e0 {
@@ -1953,28 +1798,6 @@ uint32_t BSFaceGenNiNode_GetSex(Flagged* self)
     return lowered & 1;
 }
 }   // namespace f4m_1406872e0
-
-// @f4 0x140687380
-// BSFaceGenManager::QLodDistance   bsfacegenmanager.h:168
-namespace f4m_140687390 {
-extern float DAT_143733d10;
-
-float BSFaceGenManager_QLodDistance()
-{
-    return DAT_143733d10;
-}
-}   // namespace f4m_140687390
-
-// @f4 0x140687390
-// BSFaceGenManager::QTalkingLodDistance   bsfacegenmanager.h:169
-namespace f4m_1406873a0 {
-extern float DAT_143733d28;
-
-float BSFaceGenManager_QTalkingLodDistance()
-{
-    return DAT_143733d28;
-}
-}   // namespace f4m_1406873a0
 
 // @f4 0x142a541d0
 // `dynamic initializer for 'BSFaceGenNiNode::ms_RTTI''   bsfacegenninode.cpp:83

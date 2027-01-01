@@ -607,38 +607,6 @@ void* HUDCompassMarkerBase_scalar_deleting_destructor(void* apArg1, int apArg2)
 }
 }   // namespace f4m_140a22470
 
-// @f4 0x140a22500
-// HUDCompassMarker::CanStickToSides   hudcompassmarker.h:71
-namespace f4m_140a22510 {
-// src: reasoned name. An object with a 32-bit kind at +0xdc.
-struct KindAtdc {
-    char unk00[0xdc];
-    uint32_t kind;  // dc
-};
-
-// src: reasoned name (one instance of a test template). Whether the kind is between 1 and 2.
-bool HUDCompassMarker_CanStickToSides(const KindAtdc* object)
-{
-    return object->kind - 1 <= 1;
-}
-}   // namespace f4m_140a22510
-
-// @f4 0x140a22560
-// HUDMarkerData::DisplaysMarkerDistance   hudmarkerdata.h:114
-namespace f4m_140a22570 {
-// src: reasoned name. An object with a 32-bit kind at +0x24.
-struct KindAt24 {
-    char unk00[0x24];
-    uint32_t kind;  // 24
-};
-
-// src: reasoned name (one instance of a test template). Whether the kind is between 1 and 3.
-bool HUDMarkerData_DisplaysMarkerDistance(const KindAt24* object)
-{
-    return object->kind - 1 <= 2;
-}
-}   // namespace f4m_140a22570
-
 // @f4 0x142a78b20
 // `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''   bspointerhandlemanager.h:615
 namespace f4m_142a78b30 {

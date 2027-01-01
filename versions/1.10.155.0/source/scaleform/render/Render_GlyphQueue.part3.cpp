@@ -2489,21 +2489,6 @@ void Render_GlyphQueue_PrintMemStats()
 }
 }   // namespace f4m_142474880
 
-// @f4 0x1424748e0
-// Scaleform::List2<Scaleform::Render::GlyphSlot,Scaleform::Render::GlyphSlot_Active>::PushFront   sf_list.h:385
-namespace f4m_1424748f0 {
-uint64_t Scaleform_List2_PushFront(uint64_t arg1, uint64_t arg2)
-{
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x30);
-    *reinterpret_cast<uint64_t*>(arg2 + 0x28) = arg1;
-    *reinterpret_cast<uint64_t*>(arg2 + 0x30) = value1;
-    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(arg1 + 0x30);
-    *reinterpret_cast<uint64_t*>(value4 + 0x28) = arg2;
-    *reinterpret_cast<uint64_t*>(arg1 + 0x30) = arg2;
-    return value4;
-}
-}   // namespace f4m_1424748f0
-
 // @f4 0x1424749c0
 // Scaleform::Render::GlyphQueue::RemoveNotifier   render_glyphqueue.cpp:750
 namespace f4m_1424749d0 {

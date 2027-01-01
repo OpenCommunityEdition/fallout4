@@ -3,6 +3,8 @@
 #include "bsanimation/animationstancedata.h"
 #include "bscore/bstarray.h"
 #include "bscore/bsthashmap.h"
+#include "bscore/bstpoint2.h"
+#include "bscore/bstpointbase.h"
 #include "bscore/bstscattertable.h"
 #include "bscore/bstsingleton.h"
 #include "bscore/bststatichashmap.h"
@@ -19,6 +21,8 @@ template void NiBinaryStreamLoad<NiPoint3>(NiBinaryStream &, NiPoint3 *, unsigne
 template void NiStreamLoadBinary<char>(NiBinaryStream &, char &);
 template void NiStreamLoadBinary<AnimationBoneTransform>(NiBinaryStream &, AnimationBoneTransform &);
 template void NiStreamLoadBinary<NiPoint3>(NiBinaryStream &, NiPoint3 &);
+template AnimationStanceFireLocationData<AnimationBoneTransform>::AnimationStanceFireLocationData(AnimationStanceFireLocationData<AnimationBoneTransform> const &);
+template AnimationStanceFireLocationData<NiPoint3>::AnimationStanceFireLocationData(AnimationStanceFireLocationData<NiPoint3> const &);
 template AnimationStanceNodeLocationData<AnimationBoneTransform>::AnimationStanceNodeLocationData(AnimationStanceNodeLocationData<AnimationBoneTransform> const &);
 template AnimationStanceNodeLocationData<NiPoint3>::AnimationStanceNodeLocationData(AnimationStanceNodeLocationData<NiPoint3> const &);
 template AutoRegisterCreator<AnimationStanceData<AnimationBoneTransform>, BSTCreateFactoryManager<BSFixedString, IAnimationStanceData, 4>>::AutoRegisterCreator(BSFixedString const &);
@@ -33,7 +37,13 @@ template BSTArrayIterator<BSTTuple<unsigned int, AnimationStanceFireLocationData
 template BSTArrayIterator<BSTTuple<unsigned int, AnimationStanceFireLocationData<NiPoint3>>>::BSTArrayIterator(BSTTuple<unsigned int, AnimationStanceFireLocationData<NiPoint3>> *);
 template BSTDerivedCreator<AnimationStanceData<AnimationBoneTransform>, IAnimationStanceData>::BSTDerivedCreator<AnimationStanceData<AnimationBoneTransform>, IAnimationStanceData>();
 template BSTDerivedCreator<AnimationStanceData<NiPoint3>, IAnimationStanceData>::BSTDerivedCreator<AnimationStanceData<NiPoint3>, IAnimationStanceData>();
+template BSTPoint2<char, BSTPointDefaultOps<char>>::BSTPoint2(BSTPoint2<char, BSTPointDefaultOps<char>> const &);
+template BSTPoint2<char, BSTPointDefaultOps<char>>::BSTPoint2<char, BSTPointDefaultOps<char>>();
+template BSTPoint2Base<char>::BSTPoint2Base(BSTPoint2Base<char> const &);
+template BSTPoint2Base<char>::BSTPoint2Base<char>();
 template BSTScatterTableDefaultKVStorage<BSFixedString, IBSTCreator<IAnimationStanceData> const *>::BSTScatterTableDefaultKVStorage(BSFixedString const &, IBSTCreator<IAnimationStanceData> const *const &);
+template BSTTuple<unsigned int, AnimationStanceFireLocationData<AnimationBoneTransform>>::BSTTuple(unsigned int const &, AnimationStanceFireLocationData<AnimationBoneTransform> const &);
+template BSTTuple<unsigned int, AnimationStanceFireLocationData<NiPoint3>>::BSTTuple(unsigned int const &, AnimationStanceFireLocationData<NiPoint3> const &);
 template BSTTuple<unsigned int, AnimationStanceNodeLocationData<AnimationBoneTransform>>::BSTTuple(unsigned int const &, AnimationStanceNodeLocationData<AnimationBoneTransform> const &);
 template BSTTuple<unsigned int, AnimationStanceNodeLocationData<NiPoint3>>::BSTTuple(unsigned int const &, AnimationStanceNodeLocationData<NiPoint3> const &);
 template TupleUtils::FirstObjectComparisonFunctor<unsigned int, AnimationStanceFireLocationData<AnimationBoneTransform>>::FirstObjectComparisonFunctor<unsigned int, AnimationStanceFireLocationData<AnimationBoneTransform>>();
@@ -49,6 +59,7 @@ template BSTArrayIterator<BSTTuple<unsigned int, AnimationStanceFireLocationData
 template BSTDerivedCreator<AnimationStanceData<AnimationBoneTransform>, IAnimationStanceData>::~BSTDerivedCreator<AnimationStanceData<AnimationBoneTransform>, IAnimationStanceData>();
 template BSTDerivedCreator<AnimationStanceData<NiPoint3>, IAnimationStanceData>::~BSTDerivedCreator<AnimationStanceData<NiPoint3>, IAnimationStanceData>();
 template IBSTCreator<IAnimationStanceData>::~IBSTCreator<IAnimationStanceData>();
+template BSTPoint2Base<char> & BSTPoint2Base<char>::operator=(BSTPoint2Base<char> const &);
 template bool BSTArrayConstIterator<BSTTuple<unsigned int, AnimationStanceFireLocationData<AnimationBoneTransform>>>::operator!=(BSTArrayConstIterator<BSTTuple<unsigned int, AnimationStanceFireLocationData<AnimationBoneTransform>>> const &) const;
 template bool BSTArrayConstIterator<BSTTuple<unsigned int, AnimationStanceFireLocationData<NiPoint3>>>::operator!=(BSTArrayConstIterator<BSTTuple<unsigned int, AnimationStanceFireLocationData<NiPoint3>>> const &) const;
 template BSTTuple<unsigned int, AnimationStanceFireLocationData<AnimationBoneTransform>> & BSTArray<BSTTuple<unsigned int, AnimationStanceFireLocationData<AnimationBoneTransform>>, BSTArrayHeapAllocator>::operator[](unsigned int);
@@ -71,6 +82,14 @@ template void BSTDerivedCreator<AnimationStanceData<NiPoint3>, IAnimationStanceD
 template BSTScatterTableEntry<BSFixedString, IBSTCreator<IAnimationStanceData> const *, BSTScatterTableDefaultKVStorage> * BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, IBSTCreator<IAnimationStanceData> const *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTStaticHashMapBase<BSFixedString, IBSTCreator<IAnimationStanceData> const *, 4, BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<BSFixedString, IBSTCreator<IAnimationStanceData> const *, BSTScatterTableDefaultKVStorage>>, 8>>::GetNewEntry(BSTScatterTableEntry<BSFixedString, IBSTCreator<IAnimationStanceData> const *, BSTScatterTableDefaultKVStorage> *);
 template BSTScatterTableEntry<BSFixedString, IBSTCreator<IAnimationStanceData> const *, BSTScatterTableDefaultKVStorage> * BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, IBSTCreator<IAnimationStanceData> const *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTStaticHashMapBase<BSFixedString, IBSTCreator<IAnimationStanceData> const *, 4, BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<BSFixedString, IBSTCreator<IAnimationStanceData> const *, BSTScatterTableDefaultKVStorage>>, 8>>::HashToEntry(BSTScatterTableEntry<BSFixedString, IBSTCreator<IAnimationStanceData> const *, BSTScatterTableDefaultKVStorage> *, unsigned int);
 template void BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, IBSTCreator<IAnimationStanceData> const *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTStaticHashMapBase<BSFixedString, IBSTCreator<IAnimationStanceData> const *, 4, BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<BSFixedString, IBSTCreator<IAnimationStanceData> const *, BSTScatterTableDefaultKVStorage>>, 8>>::InitializeTable(BSTScatterTableEntry<BSFixedString, IBSTCreator<IAnimationStanceData> const *, BSTScatterTableDefaultKVStorage> *);
+template AnimationBoneTransform const & AnimationStanceFireLocationData<AnimationBoneTransform>::QFireLocation(BSTPoint2<char, BSTPointDefaultOps<char>> const &) const;
+template AnimationBoneTransform const & AnimationStanceFireLocationData<AnimationBoneTransform>::QFireLocation() const;
+template BSTPoint2<char, BSTPointDefaultOps<char>> const & AnimationStanceFireLocationData<AnimationBoneTransform>::QGridExtents() const;
+template unsigned int AnimationStanceFireLocationData<AnimationBoneTransform>::QGridOffset(BSTPoint2<char, BSTPointDefaultOps<char>> const &) const;
+template BSTPoint2<float, BSTPointDefaultOps<float>> const & AnimationStanceFireLocationData<AnimationBoneTransform>::QGridSize() const;
+template BSTPoint2<float, BSTPointDefaultOps<float>> const & AnimationStanceFireLocationData<AnimationBoneTransform>::QGridStart() const;
+template bool AnimationStanceFireLocationData<AnimationBoneTransform>::QHasGrid() const;
+template AnimationBoneTransform const & AnimationStanceNodeLocationData<AnimationBoneTransform>::QStanceLocation(unsigned int) const;
 template bool BSTFactoryManager<BSFixedString, IBSTCreator<IAnimationStanceData>, 4, BSTSingletonImplicit>::RegisterFactory(BSFixedString const &, IBSTCreator<IAnimationStanceData> const *);
 template void BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, IBSTCreator<IAnimationStanceData> const *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTStaticHashMapBase<BSFixedString, IBSTCreator<IAnimationStanceData> const *, 4, BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<BSFixedString, IBSTCreator<IAnimationStanceData> const *, BSTScatterTableDefaultKVStorage>>, 8>>::Rehash();
 template bool BSTHashMapBase<BSTHashMapTraits<BSFixedString, IBSTCreator<IAnimationStanceData> const *, BSTStaticHashMapBase<BSFixedString, IBSTCreator<IAnimationStanceData> const *, 4, BSTScatterTableDefaultHashPolicy>::ScatterTableType<BSFixedString, IBSTCreator<IAnimationStanceData> const *>>>::SetAt(BSFixedString const &, IBSTCreator<IAnimationStanceData> const *const &);

@@ -835,39 +835,6 @@ void* QueuedNamedFile_scalar_deleting_destructor(void** self, uint32_t flags) {
 }
 }   // namespace f4m_141ca84d0
 
-// @f4 0x141ca8530
-// BSTArray<NiPointer<QueuedFile>,BSTSmallArrayHeapAllocator<40> >::Add   bstarray.inl:584
-namespace f4m_141ca8540 {
-extern void* DAT_142c54408;
-extern uint32_t BSTArrayBase_AddUninitialized(void*, void*, uint32_t, uint32_t);
-
-struct Functor_141ca8540 {
-    void* m_o0;
-    void* m_o8;
-};
-
-uint32_t BSTArray_Add(void* pThis, void** a2) {
-    Functor_141ca8540 functor;
-    functor.m_o0 = &DAT_142c54408;
-    functor.m_o8 = pThis;
-    uint32_t cap = *(uint32_t*)pThis & 0x7FFFFFFFU;
-    uint32_t idx = BSTArrayBase_AddUninitialized((char*)pThis + 0x30, &functor, cap, 8);
-    if (idx != 0xFFFFFFFFU) {
-        void** arr = (*(uint32_t*)pThis & 0x80000000U) ? (void**)((char*)pThis + 8) : *(void***)((char*)pThis + 8);
-        void** slot = &arr[idx];
-        if (slot) {
-            *slot = *a2;
-            void* obj = *a2;
-            if (obj) {
-                _InterlockedIncrement((long*)((char*)obj + 0x30));
-            }
-            *slot = obj;
-        }
-    }
-    return idx;
-}
-}   // namespace f4m_141ca8540
-
 // @f4 0x141ca85c0
 // QueuedChildren::Add   queuedfiles.cpp:39
 namespace f4m_141ca85d0 {
@@ -973,41 +940,6 @@ public:
 
 template void BSTArray<NiPointer<QueuedFile>, BSTSmallArrayHeapAllocator<40> >::Clear(bool abFreeMemory);
 }   // namespace f4m_141ca8660
-
-// @f4 0x141ca86e0
-// BSTArray<NiPointer<QueuedFile>,BSTSmallArrayHeapAllocator<40> >::DestructItems   bstarray.inl:1452
-namespace f4m_141ca86f0 {
-struct RefCountedObject
-{
-    virtual void unk00(int flags) = 0;
-
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    long refCount;
-};
-
-struct RefHandleArray_141ca86f0
-{
-    uint32_t flags;
-    RefHandleArray_141ca86f0* unk04;
-    RefCountedObject** items;
-};
-
-void BSTArray_DestructItems(RefHandleArray_141ca86f0* array, uint32_t startIndex, uint32_t count)
-{
-    RefHandleArray_141ca86f0* storage = (array->flags & 0x80000000) ? (RefHandleArray_141ca86f0*)&array->unk04 : array->unk04;
-    RefCountedObject** slot = (RefCountedObject**)((char*)storage + 0) + startIndex;
-    for (uint32_t i = 0; i < count; ++i)
-    {
-        RefCountedObject* object = slot[i];
-        if (object != 0 && _InterlockedDecrement(&object->refCount) == 0)
-            object->unk00(1);
-    }
-}
-}   // namespace f4m_141ca86f0
 
 // @f4 0x141ca87b0
 // QueuedFile::SetParent   queuedfiles.cpp:55

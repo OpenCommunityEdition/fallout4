@@ -1,5 +1,6 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BGSGameScriptUtils.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+namespace GameScript { struct __declspec(dllexport) SuspendedScript; }
 class __declspec(dllexport) BGSBribeNPCEvent;
 class __declspec(dllexport) BGSCraftItemEvent;
 class __declspec(dllexport) BGSFavorEvent;
@@ -8,13 +9,27 @@ class __declspec(dllexport) BGSIntimidateNPCEvent;
 class __declspec(dllexport) BGSPlayerGetsFavorEvent;
 
 #include "bscore/bsstring.h"
+#include "bscore/bstarray.h"
+#include "bsscript/bsscripterrorlogger.h"
+#include "bsscript/bsscriptivirtualmachine.h"
+#include "game/script/bgsgamescriptutils.h"
 #include "shared/events/bgsmiscevents.h"
 
+template void BSTArray<GameScript::SuspendedScript, BSTArrayHeapAllocator>::ConstructItems<GameScript::SuspendedScript const &>(unsigned int, unsigned int, GameScript::SuspendedScript const &);
+template void BSScript::IVirtualMachine::PostErrorToLogger<char const[49]>(char const (&)[49], unsigned int, BSScript::ErrorLogger::Severity) const;
+template void BSScript::IVirtualMachine::PostErrorToLogger<char const[50]>(char const (&)[50], unsigned int, BSScript::ErrorLogger::Severity) const;
+template void BSScript::IVirtualMachine::PostErrorToLogger<char const[68]>(char const (&)[68], unsigned int, BSScript::ErrorLogger::Severity) const;
 template BSStaticStringT<520>::BSStaticStringT<520>();
 template BSStringT<char, 520, FixedLengthMemoryManagementPol>::BSStringT<char, 520, FixedLengthMemoryManagementPol>();
+template BSTArrayConstIterator<GameScript::SuspendedScript>::BSTArrayConstIterator(GameScript::SuspendedScript const *);
 template FixedLengthMemoryManagementPol<char, 520>::FixedLengthMemoryManagementPol<char, 520>();
 template BSStringT<char, 520, FixedLengthMemoryManagementPol>::~BSStringT<char, 520, FixedLengthMemoryManagementPol>();
+template BSTArrayConstIterator<GameScript::SuspendedScript>::~BSTArrayConstIterator<GameScript::SuspendedScript>();
 template FixedLengthMemoryManagementPol<char, 520>::~FixedLengthMemoryManagementPol<char, 520>();
+template bool BSTArrayConstIterator<GameScript::SuspendedScript>::operator!=(BSTArrayConstIterator<GameScript::SuspendedScript> const &) const;
+template GameScript::SuspendedScript const & BSTArrayConstIterator<GameScript::SuspendedScript>::operator*() const;
+template BSTArrayConstIterator<GameScript::SuspendedScript> & BSTArrayConstIterator<GameScript::SuspendedScript>::operator++();
+template unsigned int BSTArray<GameScript::SuspendedScript, BSTArrayHeapAllocator>::Add(GameScript::SuspendedScript const &);
 template unsigned __int64 FixedLengthMemoryManagementPol<char, 520>::Allocate(unsigned __int64, char *&);
 template void BSStringT<char, 520, FixedLengthMemoryManagementPol>::CopyFrom(unsigned __int64, char const *, unsigned __int64);
 template void FixedLengthMemoryManagementPol<char, 520>::Deallocate(char *&);
@@ -26,3 +41,5 @@ template bool BSStringT<char, 520, FixedLengthMemoryManagementPol>::Set(char con
 template void BSStringT<char, 520, FixedLengthMemoryManagementPol>::SetLength(unsigned __int64);
 template void BSStringT<char, 520, FixedLengthMemoryManagementPol>::SetMaxLength(unsigned __int64);
 template int BSStringT<char, 520, FixedLengthMemoryManagementPol>::VSPrintF(char const *, char *);
+template BSTArrayConstIterator<GameScript::SuspendedScript> BSTArray<GameScript::SuspendedScript, BSTArrayHeapAllocator>::begin() const;
+template BSTArrayConstIterator<GameScript::SuspendedScript> BSTArray<GameScript::SuspendedScript, BSTArrayHeapAllocator>::end() const;

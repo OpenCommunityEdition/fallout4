@@ -1459,45 +1459,6 @@ void f_5_st_Utility_RandomFloat_Utility_RandomFloat_2(void* apArg1, void* apArg2
 }
 }   // namespace f4m_141454130
 
-// @f4 0x141454660
-// BSScript::IVirtualMachine::PostErrorToLogger<char const [78]>   bsscriptivirtualmachine.h:548
-namespace f4m_141454670 {
-// A lazily formatted script error message: the captured text and the cached string.  src: RTTI
-struct CachedErrorMessage141454670 {
-    const void* const* vtable;
-    const char* capture;
-    void* message;
-};
-
-struct ScriptErrorSink141454670;
-typedef void (*ReportErrorFn141454670)(ScriptErrorSink141454670* sink, CachedErrorMessage141454670* error,
-                                       uint32_t severity, uint32_t stackId);
-
-struct ScriptErrorSink141454670 {
-    void** vtable;
-};
-
-extern const void* const DAT_142d8dce0[];
-void BSScript_ICachedErrorMessage_ctor(CachedErrorMessage141454670* error);
-void BSScript_ICachedErrorMessage_dtor(CachedErrorMessage141454670* error);
-void BSFixedString_ctor(void** str);
-void BSFixedString_dtor(void** str);
-
-// src: reasoned name (wraps a plain-text message in a cached script error and reports it through virtual slot 60)
-void ReportScriptErrorText141454670(ScriptErrorSink141454670* sink, const char* text, uint32_t severity,
-                                    uint32_t stackId)
-{
-    CachedErrorMessage141454670 error;
-    BSScript_ICachedErrorMessage_ctor(&error);
-    error.vtable = DAT_142d8dce0;
-    error.capture = text;
-    BSFixedString_ctor(&error.message);
-    reinterpret_cast<ReportErrorFn141454670>(sink->vtable[60])(sink, &error, severity, stackId);
-    BSFixedString_dtor(&error.message);
-    BSScript_ICachedErrorMessage_dtor(&error);
-}
-}   // namespace f4m_141454670
-
 // @f4 0x141454780
 // std::_Callable_obj<<lambda_2ca81803f17dea363db0b14ea65302ba>,0>::_ApplyX<bool,BSScrapArray<BSScript::Variable> &>   xrefwrap:431
 namespace f4m_141454790 {

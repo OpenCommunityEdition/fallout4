@@ -371,38 +371,6 @@ void BSTScatterTableBase_SetAtImpl(ScatterTable* table, const uint64_t* key, uin
 }
 }   // namespace f4m_14164b440
 
-// @f4 0x14164b6b0
-// AnimationSpeedInformationDBData::AnimationSpeedInformationDBData   animationspeedinformationsingleton.cpp:112
-namespace f4m_14164b6c0 {
-struct Member8
-{
-	char data[0x30];
-};
-
-struct Member38
-{
-	char data[0x8];
-};
-
-struct Object
-{
-	void** pVtable;
-	Member8 k8;
-	Member38 k38;
-};
-void AnimationSpeedInformation_ctor(void* apThis);
-extern void* DAT_142dbf2f0[];
-void SubgraphIdentifier_ctor(void* apThis);
-
-Object* AnimationSpeedInformationDBData_ctor(Object* apThis)
-{
-	AnimationSpeedInformation_ctor(&apThis->k8);
-	apThis->pVtable = DAT_142dbf2f0;
-	SubgraphIdentifier_ctor(&apThis->k38);
-	return apThis;
-}
-}   // namespace f4m_14164b6c0
-
 // @f4 0x14164b6e0
 // AnimationSpeedInformationHelperSingleton::AnimationSpeedInformationHelperSingleton   animationspeedinformationsingleton.cpp:34
 namespace f4m_14164b6f0 {
@@ -710,53 +678,6 @@ Singleton14164bcd0* Singleton14164bcd0::AnimationSpeedInformationHelperSingleton
     return this;
 }
 }   // namespace f4m_14164bcd0
-
-// @f4 0x14164bf40
-// BSTDerivedCreator<AnimationSpeedInformationDBData,BSAnimationDBData>::Create   bstcreatefactory.h:110
-namespace f4m_14164bf50 {
-struct Result1;
-
-struct Member8_Result1
-{
-	char data[0x30];
-};
-
-struct Member38_Result1
-{
-	char data[0x8];
-};
-
-struct Result1
-{
-	void** pVtable;
-	Member8_Result1 k8;
-	Member38_Result1 k38;
-};
-
-extern unsigned int DAT_1438cce00;
-extern MemoryManager DAT_1438cc980;
-extern void* DAT_142dbf2f0[];
-void MemoryManager_UpdateInitState(void*, void*);
-void AnimationSpeedInformation_ctor(void*);
-void SubgraphIdentifier_ctor(void*);
-
-Result1* BSTDerivedCreator_Create()
-{
-	if (DAT_1438cce00 != 2)
-	{
-	MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-	}
-	Result1* r1 = static_cast<Result1*>(DAT_1438cc980.Allocate(0x40, 0, false));
-	if (r1)
-	{
-	AnimationSpeedInformation_ctor(&r1->k8);
-	r1->pVtable = DAT_142dbf2f0;
-	SubgraphIdentifier_ctor(&r1->k38);
-	return r1;
-	}
-	return r1;
-}
-}   // namespace f4m_14164bf50
 
 // @f4 0x14164c020
 // BSTSingletonSDMOpStaticBuffer<AnimationSpeedInformationHelperSingleton>::Destroy   bstsingleton.h:225

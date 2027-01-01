@@ -1,5 +1,9 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BGShkPhonemeController.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) BShkFloatController;
+class __declspec(dllexport) BShkNonTransformController;
+
+#include "bsanimation/bshkfloatcontroller.h"
 #include "bsanimation/bshknontransformcontroller.h"
 #include "bscore/bsthashmap.h"
 #include "bscore/bstscattertable.h"

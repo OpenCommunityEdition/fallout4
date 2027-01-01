@@ -1,6 +1,7 @@
 // The inline functions and templates of headers that the original's compiler wrote out for HUDCompass.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) HUDModeType;
+class __declspec(dllexport) HUDMarkerData;
 class __declspec(dllexport) HUDCompassMarker;
 
 #include <memory>
@@ -198,6 +199,7 @@ template BSTObjectArena<HUDMarkerData, BSTObjectArenaScrapAlloc, 48>::Iterator B
 template unsigned int BSTArray<HUDCompassMarker *, BSScrapArrayAllocator>::GetIndex(BSTArrayIterator<HUDCompassMarker *>);
 template HUDCompassMarker *& BSTArray<HUDCompassMarker *, BSScrapArrayAllocator>::GetLast();
 template std::unique_ptr<HUDCompassMarker, std::default_delete<HUDCompassMarker>> & BSTArray<std::unique_ptr<HUDCompassMarker, std::default_delete<HUDCompassMarker>>, BSTArrayHeapAllocator>::GetLast();
+template bool BSTValueEventSink<ShowingLongSubtitleEvent>::HasValueAndValueIs(bool const &) const;
 template bool BSTArray<HUDCompassMarker *, BSScrapArrayAllocator>::InitialReserve(unsigned int);
 template bool BSTArray<HUDMarkerData const *, BSScrapArrayAllocator>::InitialReserve(unsigned int);
 template bool BSTArray<std::unique_ptr<HUDCompassDirectionMarker, std::default_delete<HUDCompassDirectionMarker>>, BSTArrayHeapAllocator>::InitialReserve(unsigned int);

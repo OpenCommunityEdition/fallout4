@@ -3147,24 +3147,6 @@ extern "C" uint64_t BSPathingSolution_GetLastNode(FUN_1406c7e10_Param* self)
 }
 }   // namespace f4m_1406c7e10
 
-// @f4 0x1406c7e20
-// TESPackage::GetMustComplete   package.h:140
-namespace f4m_1406c7e30 {
-struct Record_1406c7e30
-{
-    unsigned __int64 unk00;
-    unsigned __int64 unk08;
-    unsigned __int64 unk10;
-    unsigned __int64 unk18;
-    unsigned int flags;
-};
-unsigned char TESPackage_GetMustComplete(const Record_1406c7e30* record)
-{
-    unsigned char bits = static_cast<unsigned char>(record->flags >> 2);
-    return static_cast<unsigned char>(bits & 0x1ULL);
-}
-}   // namespace f4m_1406c7e30
-
 // @f4 0x1406c7e30
 // BGSProcedureTyped<BGSProcedureBase,&kProcedureActivateParamTypes>::GetParamRequired   bgsprocedure.h:354
 namespace f4m_1406c7e40 {
@@ -3313,38 +3295,6 @@ void Object_1406c7ff0::BGSProcedureTyped_QExpectedParamTypeName(uint32_t a_index
 }
 }   // namespace f4m_1406c7ff0
 
-// @f4 0x1406c8000
-// CustomActorPackageData::QPackageData   custompackage.h:67
-namespace f4m_1406c8010 {
-struct UnkObject {
-    uint64_t unk00;
-    uint8_t unk08;
-};
-
-void* CustomActorPackageData_QPackageData(UnkObject* self) {
-    return &self->unk08;
-}
-}   // namespace f4m_1406c8010
-
-// @f4 0x1406c8010
-// ActorPackage::QPreferredSpeed   actorpackage.h:96
-namespace f4m_1406c8020 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint16_t unk28;
-    uint8_t unk2A;
-    uint8_t unk2B;
-};
-
-unsigned int ActorPackage_QPreferredSpeed(UnkObject* self) {
-    return self->unk2B;
-}
-}   // namespace f4m_1406c8020
-
 // @f4 0x1406c8020
 // BGSProcedureTyped<BGSProcedureBase,&kProcedureActivateParamTypes>::QType   bgsprocedure.h:313
 namespace f4m_1406c8030 {
@@ -3451,25 +3401,6 @@ void FUN_1406c8150_Object::BSPathingRequest_SetGoalHeightFixed(bool on)
 }
 }   // namespace f4m_1406c8150
 
-// @f4 0x1406c8160
-// BSPathingRequest::SetGoalPointToFace   bspathingrequest.h:167
-namespace f4m_1406c8170 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x48];
-    unsigned char m48; // +0x48
-};
-
-void BSPathingGoal_SetPointToFace(void*);
-
-void BSPathingRequest_SetGoalPointToFace(Object* apArg1)
-{
-    BSPathingGoal_SetPointToFace(&apArg1->m48);
-}
-}   // namespace f4m_1406c8170
-
 // @f4 0x1406c8170
 // BSPathingGoal::SetHeightType   bspathinggoal.h:112
 namespace f4m_1406c8180 {
@@ -3492,18 +3423,6 @@ void BSPathingGoal_SetHeightType(Record_1406c8180* record, unsigned char value)
     record->flags |= value;
 }
 }   // namespace f4m_1406c8180
-
-// @f4 0x1406c8180
-// ActorState::SetMoveMode   actorstate.h:99
-namespace f4m_1406c8190 {
-void ActorState_DoSetMoveMode();
-
-void ActorState_SetMoveMode(void)
-{
-    ActorState_DoSetMoveMode();
-    return;
-}
-}   // namespace f4m_1406c8190
 
 // @f4 0x1406c8190
 // BSPathingGoal::SetTargetType   bspathinggoal.h:116

@@ -49,3 +49,4 @@ template int hkArrayBase<triInfo>::getCapacity() const;
 template int hkArrayBase<triInfo>::getSize() const;
 template void hkArray<hkGeometry::Triangle, hkContainerHeapAllocator>::pushBack(hkGeometry::Triangle const &);
 template void hkArrayBase<triInfo>::removeAt(int);
+template void hkArray<hkGeometry::Triangle, hkContainerHeapAllocator>::swap(hkArray<hkGeometry::Triangle, hkContainerHeapAllocator> &);

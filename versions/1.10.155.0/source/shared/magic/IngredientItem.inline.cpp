@@ -1,17 +1,28 @@
 // The inline functions and templates of headers that the original's compiler wrote out for IngredientItem.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) BGSChangeFlags;
+class __declspec(dllexport) IngredientItem;
 class __declspec(dllexport) BGSLoadFormData;
 class __declspec(dllexport) BGSSaveFormBuffer;
-class __declspec(dllexport) Setting;
 
 #include "bscore/bscoretypes.h"
 #include "bscore/bstscattertable.h"
 #include "bscore/bstset.h"
-#include "bsmain/setting.h"
 #include "game/savegame/bgschangeflags.h"
 #include "game/savegame/buffers/bgsloadformbuffer.h"
 #include "game/savegame/buffers/bgssaveformbuffer.h"
+#include "shared/formcomponents/tesform.h"
+#include "shared/formcomponents/tesformdef.h"
+#include "shared/magic/ingredientitem.h"
+#include "shared/magic/magicitem.h"
+#include "shared/tesforms/objects/tesobjectdef.h"
+
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
 
 template unsigned int BSCRC32::CRC<unsigned __int64>(unsigned __int64 const &, unsigned int);
 template unsigned int BSCRC32::CRC<unsigned __int64>(unsigned __int64 const &, unsigned int, BSIntToType<8>);
@@ -25,6 +36,8 @@ template BSTScatterTableKernel<BSTScatterTableTraits<unsigned __int64, unsigned 
 template BSTSet<unsigned __int64, BSTScatterTableDefaultHashPolicy>::BSTSet<unsigned __int64, BSTScatterTableDefaultHashPolicy>();
 template BSTSetBase<BSTSetTraits<unsigned __int64, BSTScatterTableDefaultHashPolicy, BSTScatterTableHeapAllocator>>::BSTSetBase<BSTSetTraits<unsigned __int64, BSTScatterTableDefaultHashPolicy, BSTScatterTableHeapAllocator>>();
 template BSTSetKeyValuePolicy<unsigned __int64, unsigned __int64>::BSTSetKeyValuePolicy(unsigned __int64 const &, unsigned __int64 const &);
+template ConcreteFormFactory<IngredientItem, 33>::ConcreteFormFactory(char const *);
+template ConcreteObjectFormFactory<IngredientItem, 33, 5, 1>::ConcreteObjectFormFactory(char const *);
 template BSTScatterTableBase<BSTScatterTableTraits<unsigned __int64, unsigned __int64, BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<unsigned __int64>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned __int64, unsigned __int64, BSTSetKeyValuePolicy>>, 8>>::ConstIterator::ConstIterator(BSTScatterTableEntry<unsigned __int64, unsigned __int64, BSTSetKeyValuePolicy> *, BSTScatterTableEntry<unsigned __int64, unsigned __int64, BSTSetKeyValuePolicy> const *);
 template BSTScatterTable<unsigned __int64, unsigned __int64, BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy, BSTScatterTableHeapAllocator, 8>::~BSTScatterTable<unsigned __int64, unsigned __int64, BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy, BSTScatterTableHeapAllocator, 8>();
 template BSTScatterTableBase<BSTScatterTableTraits<unsigned __int64, unsigned __int64, BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<unsigned __int64>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned __int64, unsigned __int64, BSTSetKeyValuePolicy>>, 8>>::~BSTScatterTableBase<BSTScatterTableTraits<unsigned __int64, unsigned __int64, BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<unsigned __int64>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned __int64, unsigned __int64, BSTSetKeyValuePolicy>>, 8>>();
@@ -34,7 +47,10 @@ template BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned __int64, uns
 template BSTScatterTableKernel<BSTScatterTableTraits<unsigned __int64, unsigned __int64, BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<unsigned __int64>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned __int64, unsigned __int64, BSTSetKeyValuePolicy>>, 8>>::~BSTScatterTableKernel<BSTScatterTableTraits<unsigned __int64, unsigned __int64, BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<unsigned __int64>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned __int64, unsigned __int64, BSTSetKeyValuePolicy>>, 8>>();
 template BSTSetBase<BSTSetTraits<unsigned __int64, BSTScatterTableDefaultHashPolicy, BSTScatterTableHeapAllocator>>::~BSTSetBase<BSTSetTraits<unsigned __int64, BSTScatterTableDefaultHashPolicy, BSTScatterTableHeapAllocator>>();
 template BSTSetKeyValuePolicy<unsigned __int64, unsigned __int64>::~BSTSetKeyValuePolicy<unsigned __int64, unsigned __int64>();
+template ConcreteFormFactory<IngredientItem, 33>::~ConcreteFormFactory<IngredientItem, 33>();
+template ConcreteObjectFormFactory<IngredientItem, 33, 5, 1>::~ConcreteObjectFormFactory<IngredientItem, 33, 5, 1>();
 template BSTScatterTableBase<BSTScatterTableTraits<unsigned __int64, unsigned __int64, BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<unsigned __int64>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned __int64, unsigned __int64, BSTSetKeyValuePolicy>>, 8>>::ConstIterator::~ConstIterator();
+template struct Emit<bool (MagicItem::Data::*)(const MagicItem::Data &) const, &MagicItem::Data::operator==>;
 template bool BSTScatterTableBase<BSTScatterTableTraits<unsigned __int64, unsigned __int64, BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<unsigned __int64>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned __int64, unsigned __int64, BSTSetKeyValuePolicy>>, 8>>::ConstIterator::operator!=(BSTScatterTableBase<BSTScatterTableTraits<unsigned __int64, unsigned __int64, BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<unsigned __int64>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned __int64, unsigned __int64, BSTSetKeyValuePolicy>>, 8>>::ConstIterator const &) const;
 template BSTScatterTableBase<BSTScatterTableTraits<unsigned __int64, unsigned __int64, BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<unsigned __int64>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned __int64, unsigned __int64, BSTSetKeyValuePolicy>>, 8>>::ConstIterator const & BSTScatterTableBase<BSTScatterTableTraits<unsigned __int64, unsigned __int64, BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<unsigned __int64>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned __int64, unsigned __int64, BSTSetKeyValuePolicy>>, 8>>::ConstIterator::operator++();
 template bool BSTSetBase<BSTSetTraits<unsigned __int64, BSTScatterTableDefaultHashPolicy, BSTScatterTableHeapAllocator>>::AddElement(unsigned __int64 const &);
@@ -43,12 +59,18 @@ template BSTScatterTableBase<BSTScatterTableTraits<unsigned __int64, unsigned __
 template void BSTSetBase<BSTSetTraits<unsigned __int64, BSTScatterTableDefaultHashPolicy, BSTScatterTableHeapAllocator>>::Clear(bool);
 template void BSTScatterTableBase<BSTScatterTableTraits<unsigned __int64, unsigned __int64, BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<unsigned __int64>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned __int64, unsigned __int64, BSTSetKeyValuePolicy>>, 8>>::ClearImpl(bool);
 template void BSTScatterTableKernel<BSTScatterTableTraits<unsigned __int64, unsigned __int64, BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<unsigned __int64>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned __int64, unsigned __int64, BSTSetKeyValuePolicy>>, 8>>::ConstructEntry(BSTScatterTableEntry<unsigned __int64, unsigned __int64, BSTSetKeyValuePolicy> *, BSTScatterTableEntry<unsigned __int64, unsigned __int64, BSTSetKeyValuePolicy> *, unsigned __int64 const &, unsigned __int64 const &);
+template TESForm * ConcreteFormFactory<IngredientItem, 33>::Create();
 template void BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned __int64, unsigned __int64, BSTSetKeyValuePolicy>>::Deallocate(BSTScatterTableEntry<unsigned __int64, unsigned __int64, BSTSetKeyValuePolicy> *) const;
 template void BSTScatterTableKernel<BSTScatterTableTraits<unsigned __int64, unsigned __int64, BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<unsigned __int64>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned __int64, unsigned __int64, BSTSetKeyValuePolicy>>, 8>>::DestructEntry(BSTScatterTableEntry<unsigned __int64, unsigned __int64, BSTSetKeyValuePolicy> *);
 template BSTScatterTableBase<BSTScatterTableTraits<unsigned __int64, unsigned __int64, BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<unsigned __int64>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned __int64, unsigned __int64, BSTSetKeyValuePolicy>>, 8>>::ConstIterator BSTScatterTableBase<BSTScatterTableTraits<unsigned __int64, unsigned __int64, BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<unsigned __int64>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned __int64, unsigned __int64, BSTSetKeyValuePolicy>>, 8>>::EndImpl() const;
 template BSTScatterTableEntry<unsigned __int64, unsigned __int64, BSTSetKeyValuePolicy> const * BSTScatterTableKernel<BSTScatterTableTraits<unsigned __int64, unsigned __int64, BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<unsigned __int64>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned __int64, unsigned __int64, BSTSetKeyValuePolicy>>, 8>>::GetAt(BSTScatterTableEntry<unsigned __int64, unsigned __int64, BSTSetKeyValuePolicy> const *, unsigned int, unsigned __int64 const &) const;
 template bool BSTScatterTableBase<BSTScatterTableTraits<unsigned __int64, unsigned __int64, BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<unsigned __int64>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned __int64, unsigned __int64, BSTSetKeyValuePolicy>>, 8>>::GetAtImpl(unsigned __int64 const &, unsigned __int64 &) const;
+template ENUM_FORM_ID ConcreteFormFactory<IngredientItem, 33>::GetFormID() const;
+template char const * ConcreteFormFactory<IngredientItem, 33>::GetFormName() const;
 template BSTScatterTableEntry<unsigned __int64, unsigned __int64, BSTSetKeyValuePolicy> * BSTScatterTableKernel<BSTScatterTableTraits<unsigned __int64, unsigned __int64, BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<unsigned __int64>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned __int64, unsigned __int64, BSTSetKeyValuePolicy>>, 8>>::GetNewEntry(BSTScatterTableEntry<unsigned __int64, unsigned __int64, BSTSetKeyValuePolicy> *);
+template OBJECT_CATEGORY_TYPE ConcreteObjectFormFactory<IngredientItem, 33, 5, 1>::GetObjectCategory() const;
+template char const * ConcreteObjectFormFactory<IngredientItem, 33, 5, 1>::GetObjectName() const;
+template OBJECT_TYPE ConcreteObjectFormFactory<IngredientItem, 33, 5, 1>::GetObjectType() const;
 template BSTScatterTableEntry<unsigned __int64, unsigned __int64, BSTSetKeyValuePolicy> * BSTScatterTableKernel<BSTScatterTableTraits<unsigned __int64, unsigned __int64, BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<unsigned __int64>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned __int64, unsigned __int64, BSTSetKeyValuePolicy>>, 8>>::GetOccupied(BSTScatterTableEntry<unsigned __int64, unsigned __int64, BSTSetKeyValuePolicy> *, BSTScatterTableEntry<unsigned __int64, unsigned __int64, BSTSetKeyValuePolicy> const *);
 template unsigned int BSTScatterTableDefaultHashPolicy<unsigned __int64>::Hash(unsigned __int64 const &) const;
 template BSTScatterTableEntry<unsigned __int64, unsigned __int64, BSTSetKeyValuePolicy> * BSTScatterTableKernel<BSTScatterTableTraits<unsigned __int64, unsigned __int64, BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<unsigned __int64>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned __int64, unsigned __int64, BSTSetKeyValuePolicy>>, 8>>::HashToEntry(BSTScatterTableEntry<unsigned __int64, unsigned __int64, BSTSetKeyValuePolicy> *, unsigned int);

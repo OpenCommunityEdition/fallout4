@@ -177,62 +177,6 @@ hclMoveParticlesOperator::~hclMoveParticlesOperator() throw()
 }
 }   // namespace f4m_141dfcc70
 
-// @f4 0x141dfcd40
-// hclMoveParticlesOperator::`scalar deleting destructor'
-namespace f4m_141dfcd50 {
-// Header Havok puts in front of every reference-counted allocation; the high half of
-// m_memSizeAndRefCount remembers the block size.
-// src: PDB 1.10.155 hkReferencedObject
-struct hkReferencedObject
-{
-    unsigned char padding[0xa];
-    unsigned short m_memSizeAndFlags;
-};
-
-// src: PDB 1.10.155 hkMemoryAllocator
-struct hkMemoryAllocator
-{
-    virtual void* blockAlloc(int numBytes);
-    virtual void* fastBlockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-};
-
-// The per-thread router; slot 11 is the heap allocator.
-// src: PDB 1.10.155 hkMemoryRouter
-struct hkMemoryRouter
-{
-    unsigned char stack[0x50];
-    hkMemoryAllocator* m_temp;
-    hkMemoryAllocator* m_heap;
-};
-
-extern "C"
-{
-    extern unsigned hkMemoryRouter_s_memoryRouter;
-    __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
-}
-
-extern void hclMoveParticlesOperator_dtor(hkReferencedObject* p);
-
-// hclMoveParticlesOperator scalar deleting destructor: destroys the object and, when the
-// flags ask for it, returns its storage to the thread's heap allocator.
-// src: RTTI hclMoveParticlesOperator
-hkReferencedObject* hclMoveParticlesOperator_scalar_deleting_destructor(hkReferencedObject* p, int flags)
-{
-    hclMoveParticlesOperator_dtor(p);
-    if (flags & 1)
-    {
-        unsigned int size = 56;
-        if (p->m_memSizeAndFlags != (unsigned short)0xffff)
-            size = p->m_memSizeAndFlags;
-
-        hkMemoryRouter* router = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        router->m_heap->blockFree(p, (int)size);
-    }
-    return p;
-}
-}   // namespace f4m_141dfcd50
-
 // @f4 0x142b0ccc0
 // `dynamic initializer for 'hclMoveParticlesOperatorClass''   hclmoveparticlesoperatorreflection.cpp:120
 namespace f4m_142b0ccd0 {

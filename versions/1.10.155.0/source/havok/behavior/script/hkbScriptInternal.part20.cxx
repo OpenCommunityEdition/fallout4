@@ -97923,25 +97923,6 @@ int hks_CallStack_getCurrentNumVarArgs(Object* apArg1)
 }
 }   // namespace f4m_141a4f460
 
-// @f4 0x141a4f490
-// hkbInternal::hks::UserData::getData   userdata.h:39
-namespace f4m_141a4f4a0 {
-// src: PC_PDB_2019 0x141a4f4a0
-namespace hkbInternal {
-namespace hks {
-class UserData {
-public:
-    void * getData();
-};
-}
-}
-
-void * hkbInternal::hks::UserData::getData()
-{
-    return reinterpret_cast<void *>(const_cast<char*>(reinterpret_cast<const char*>(this)) + 0x20);
-}
-}   // namespace f4m_141a4f4a0
-
 // @f4 0x141a4f890
 // hkbInternal::hks::CodeGenerator::getLHS   compilersdcodegenerator.h:896
 namespace f4m_141a4f8a0 {

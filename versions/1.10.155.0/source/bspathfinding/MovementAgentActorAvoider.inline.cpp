@@ -5,6 +5,8 @@
 #include "bscore/bstobjectarena.h"
 #include "bspathfinding/bspathingstream.h"
 #include "bspathfinding/bspathingstreamhelper.h"
+#include "bspathfinding/imovementquerypathingstate.h"
+#include "bspathfinding/imovementregisteragent.h"
 #include "bspathfinding/movementagent.h"
 #include "bspathfinding/movementagentactoravoider.h"
 #include "bspathfinding/movementagentactoravoider.local.h"
@@ -14,6 +16,7 @@
 #include "bssystem/bstcreatefactory.h"
 #include "bssystem/bstfactory.h"
 
+template IMovementQueryPathingState const * IMovementControllerRegisterInterface::GetInterface<IMovementQueryPathingState const>();
 template bool BSPathingStreamRead::Read<BSTArray<AvoidActorInfo, BSTArrayHeapAllocator>>(BSTArray<AvoidActorInfo, BSTArrayHeapAllocator> &);
 template bool BSPathingStreamRead::Read<MovementAvoidancePriority>(MovementAvoidancePriority &);
 template bool BSPathingStreamRead::ReadEnum<MovementAgentActorAvoider::STATE>(MovementAgentActorAvoider::STATE &);

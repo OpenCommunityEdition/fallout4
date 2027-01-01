@@ -998,66 +998,6 @@ extern "C" void EyeTrackingService_MaintainAtExtents(uint32_t id)
 }
 }   // namespace f4m_1409c0b80
 
-// @f4 0x1409c0c20
-// BSSwap<NiPointer<BSFaceGenAnimationData> >   bscoreutils.h:112
-namespace f4m_1409c0c30 {
-// src: reasoned (refcounted smart-pointer swap at 0x1409c0c30)
-class RefObject {
-public:
-    virtual void Unknown0();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(&refCount); }
-    void DecRefCount() {
-        long count = _InterlockedDecrement(&refCount);
-        if (count == 0) DeleteThis();
-    }
-
-    long refCount;
-};
-
-class SmartPointer {
-public:
-    SmartPointer& operator=(const SmartPointer& rhs) {
-        RefObject* old = object;
-        RefObject* value = rhs.object;
-        if (old != value) {
-            if (value) value->IncRefCount();
-            object = value;
-            if (old) old->DecRefCount();
-        }
-        return *this;
-    }
-    SmartPointer& operator=(RefObject* rhs) {
-        RefObject* old = object;
-        RefObject* value = rhs;
-        if (old != value) {
-            if (value) value->IncRefCount();
-            object = value;
-            if (old) old->DecRefCount();
-        }
-        return *this;
-    }
-
-    RefObject* object;
-};
-
-class Holder {
-public:
-    SmartPointer pointer;
-};
-
-void BSSwap_f(Holder* self, SmartPointer* other) {
-    RefObject* temp = other->object;
-    if (temp) temp->IncRefCount();
-
-    *other = self->pointer;
-    self->pointer = temp;
-
-    if (temp) temp->DecRefCount();
-}
-}   // namespace f4m_1409c0c30
-
 // @f4 0x142a739c0
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits,BSResource::EntryDB<LipSynchAnimDB::DBT   bsresourcestreamer.h:162
 namespace f4m_142a739d0 {

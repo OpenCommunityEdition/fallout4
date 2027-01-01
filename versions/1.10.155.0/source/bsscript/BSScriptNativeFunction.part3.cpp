@@ -605,33 +605,6 @@ NativeFunctionBase::~NativeFunctionBase()
 }
 }   // namespace f4m_14270dc70
 
-// @f4 0x14270dcf0
-// BSScript::IFunction::`scalar deleting destructor'
-namespace f4m_14270dd00 {
-extern "C" {
-extern uint32_t DAT_1438cce00;
-extern uint8_t DAT_1438cc980[];
-extern uint8_t DAT_14307b7c8[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
-}
-
-static inline void HeapFree(void* ptr) {
-    if (DAT_1438cce00 != 2) {
-        MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-    }
-    MemoryManager_Deallocate(DAT_1438cc980, ptr, 0);
-}
-
-void* BSScript_IFunction_scalar_deleting_destructor(void** self, uint32_t flags) {
-    *self = DAT_14307b7c8;
-    if (flags & 1) {
-        HeapFree(self);
-    }
-    return self;
-}
-}   // namespace f4m_14270dd00
-
 // @f4 0x14270dd40
 // BSScript::NF_util::NativeFunctionBase::`scalar deleting destructor'
 namespace f4m_14270dd50 {
@@ -681,39 +654,6 @@ void* NF_util_NativeFunctionBase_scalar_deleting_destructor(Object* apArg1, int 
     return apArg1;
 }
 }   // namespace f4m_14270dd50
-
-// @f4 0x142b47f20
-// BSScript::Constants::`dynamic initializer for 'sBaseObjectNameC''   bsscriptconstants.h:46
-namespace f4m_142b47f30 {
-class BSFixedString;
-
-extern BSFixedString sBaseObjectNameC_f;
-extern void BSFixedString_ctor(BSFixedString* value, const char* text);
-extern void BSScript_Constants_destroy_sBaseObjectNameC();
-extern int atexit_f(void (*cleanup)());
-
-void BSScript_Constants_init_sBaseObjectNameC()
-{
-    BSFixedString_ctor(&sBaseObjectNameC_f, "ScriptObject");
-    atexit_f(BSScript_Constants_destroy_sBaseObjectNameC);
-}
-}   // namespace f4m_142b47f30
-
-// @f4 0x142b47f50
-// BSScript::Constants::`dynamic initializer for 'sEmptyStateNameC''   bsscriptconstants.h:42
-namespace f4m_142b47f60 {
-extern unsigned char DAT_142c4bb83[];
-extern unsigned char sEmptyStateNameC_f[];
-void BSFixedString_ctor(void*, void*);
-void atexit_f(void (*)());
-void BSScript_Constants_destroy_sEmptyStateNameC();
-
-void BSScript_Constants_init_sEmptyStateNameC()
-{
-    BSFixedString_ctor(sEmptyStateNameC_f, DAT_142c4bb83);
-    atexit_f(BSScript_Constants_destroy_sEmptyStateNameC);
-}
-}   // namespace f4m_142b47f60
 
 // @f4 0x142b47f80
 // `anonymous namespace'::`dynamic initializer for 'sNativeFilenameC''   bsscriptnativefunction.cpp:30
@@ -936,78 +876,6 @@ void InitializeParam9FixedString()
 }
 }   // namespace f4m_142b481a0
 
-// @f4 0x142b481c0
-// BSScript::Constants::`dynamic initializer for 'sSelfVarNameC''   bsscriptconstants.h:45
-namespace f4m_142b481d0 {
-class BSFixedString;
-
-extern BSFixedString sSelfVarNameC_f;
-extern void BSFixedString_ctor(BSFixedString* value, const char* text);
-extern void BSScript_Constants_destroy_sSelfVarNameC();
-extern int atexit_f(void (*cleanup)());
-
-void BSScript_Constants_init_sSelfVarNameC()
-{
-    BSFixedString_ctor(&sSelfVarNameC_f, "self");
-    atexit_f(BSScript_Constants_destroy_sSelfVarNameC);
-}
-}   // namespace f4m_142b481d0
-
-// @f4 0x142b481f0
-// BSScript::Constants::`dynamic initializer for 'sStateVarNameC''   bsscriptconstants.h:44
-namespace f4m_142b48200 {
-class BSFixedString;
-
-extern BSFixedString sStateVarNameC_f;
-extern void BSFixedString_ctor(BSFixedString* value, const char* text);
-extern void BSScript_Constants_destroy_sStateVarNameC();
-extern int atexit_f(void (*cleanup)());
-
-void BSScript_Constants_init_sStateVarNameC()
-{
-    BSFixedString_ctor(&sStateVarNameC_f, "::State");
-    atexit_f(BSScript_Constants_destroy_sStateVarNameC);
-}
-}   // namespace f4m_142b48200
-
-// @f4 0x142b48220
-// BSScript::Constants::`dynamic initializer for 'sUngroupedPropertyGroupNameC''   bsscriptconstants.h:43
-namespace f4m_142b48230 {
-extern unsigned char DAT_142c4bb83[];
-extern unsigned char sUngroupedPropertyGroupNameC_f[];
-void BSFixedString_ctor(void*, void*);
-void atexit_f(void (*)());
-void BSScript_Constants_destroy_sUngroupedPropertyGroupNameC();
-
-void BSScript_Constants_init_sUngroupedPropertyGroupNameC()
-{
-    BSFixedString_ctor(sUngroupedPropertyGroupNameC_f, DAT_142c4bb83);
-    atexit_f(BSScript_Constants_destroy_sUngroupedPropertyGroupNameC);
-}
-}   // namespace f4m_142b48230
-
-// @f4 0x142c07600
-// BSScript::Constants::`dynamic atexit destructor for 'sBaseObjectNameC''
-namespace f4m_142c07610 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char sBaseObjectNameC_f;
-void BSFixedString_dtor(void *object);
-
-void BSScript_Constants_destroy_sBaseObjectNameC() { BSFixedString_dtor(&sBaseObjectNameC_f); }
-}   // namespace f4m_142c07610
-
-// @f4 0x142c07610
-// BSScript::Constants::`dynamic atexit destructor for 'sEmptyStateNameC''
-namespace f4m_142c07620 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char sEmptyStateNameC_f;
-void BSFixedString_dtor(void *object);
-
-void BSScript_Constants_destroy_sEmptyStateNameC() { BSFixedString_dtor(&sEmptyStateNameC_f); }
-}   // namespace f4m_142c07620
-
 // @f4 0x142c07620
 // `anonymous namespace'::`dynamic atexit destructor for 'sNativeFilenameC''
 namespace f4m_142c07630 {
@@ -1139,36 +1007,3 @@ void BSFixedString_dtor(void *object);
 
 void destroy_sNativeParam9NameC() { BSFixedString_dtor(&sNativeParam9NameC_f); }
 }   // namespace f4m_142c076e0
-
-// @f4 0x142c076e0
-// BSScript::Constants::`dynamic atexit destructor for 'sSelfVarNameC''
-namespace f4m_142c076f0 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char sSelfVarNameC_f;
-void BSFixedString_dtor(void *object);
-
-void BSScript_Constants_destroy_sSelfVarNameC() { BSFixedString_dtor(&sSelfVarNameC_f); }
-}   // namespace f4m_142c076f0
-
-// @f4 0x142c076f0
-// BSScript::Constants::`dynamic atexit destructor for 'sStateVarNameC''
-namespace f4m_142c07700 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char sStateVarNameC_f;
-void BSFixedString_dtor(void *object);
-
-void BSScript_Constants_destroy_sStateVarNameC() { BSFixedString_dtor(&sStateVarNameC_f); }
-}   // namespace f4m_142c07700
-
-// @f4 0x142c07700
-// BSScript::Constants::`dynamic atexit destructor for 'sUngroupedPropertyGroupNameC''
-namespace f4m_142c07710 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char sUngroupedPropertyGroupNameC_f;
-void BSFixedString_dtor(void *object);
-
-void BSScript_Constants_destroy_sUngroupedPropertyGroupNameC() { BSFixedString_dtor(&sUngroupedPropertyGroupNameC_f); }
-}   // namespace f4m_142c07710

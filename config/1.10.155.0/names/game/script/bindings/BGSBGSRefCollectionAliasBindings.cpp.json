@@ -179,8 +179,6 @@
 "?etMemContextS@f4m_1413b3b60@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A",
 "?lambda_9fd3b649@f4m_1413b37b0@@YA_NPEAX@Z": "<lambda_9fd3b649c8ef956bd6245f82ae4b863d>::<helper_func_cdecl>",
 "?lambda_9fd3b649_op_call@f4m_1413b3790@@YA_NPEAXPEAPEAX@Z": "<lambda_9fd3b649c8ef956bd6245f82ae4b863d>::operator()",
-"?lambda_dd5f5dcd@f4m_1413b2f20@@YAHPEAUClosable221@1@@Z": "<lambda_dd5f5dcd9a4fb166462bef37007084be>::<helper_func_cdecl>",
-"?lambda_dd5f5dcd_op_call@f4m_1413b2ef0@@YAHPEAXPEAUClosable21e@1@@Z": "<lambda_dd5f5dcd9a4fb166462bef37007084be>::operator()",
 "?lambda_ea3613e3@f4m_1413b3710@@YA_NAEBQEAUManagedObject@1@@Z": "<lambda_ea3613e3e067484b36a76efae97f3931>::<helper_func_cdecl>",
 "?lambda_ea3613e3_op_call@f4m_1413b36c0@@YA_NPEAXAEBQEAUManagedObject@1@@Z": "<lambda_ea3613e3e067484b36a76efae97f3931>::operator()",
 "?lambda_f6018210_op_call@f4m_1413b35b0@@YA_NPEAIPEAPEAX@Z": "<lambda_f601821097de9b5444f11915fdd572a0>::operator()",

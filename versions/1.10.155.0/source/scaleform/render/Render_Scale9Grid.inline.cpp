@@ -6,6 +6,7 @@
 #include "scaleform/render/render_scale9grid.h"
 
 template void Scaleform::Alg::QuickSort<Scaleform::ArrayStaticBuffPOD<Scaleform::Render::Scale9GridTess::TmpVertexType, 72, 2>, bool (*)(Scaleform::Render::Scale9GridTess::TmpVertexType const &, Scaleform::Render::Scale9GridTess::TmpVertexType const &)>(Scaleform::ArrayStaticBuffPOD<Scaleform::Render::Scale9GridTess::TmpVertexType, 72, 2> &, bool (*)(Scaleform::Render::Scale9GridTess::TmpVertexType const &, Scaleform::Render::Scale9GridTess::TmpVertexType const &));
+template void Scaleform::Alg::QuickSortSliced<Scaleform::ArrayStaticBuffPOD<Scaleform::Render::Scale9GridTess::TmpVertexType, 72, 2>, bool (*)(Scaleform::Render::Scale9GridTess::TmpVertexType const &, Scaleform::Render::Scale9GridTess::TmpVertexType const &)>(Scaleform::ArrayStaticBuffPOD<Scaleform::Render::Scale9GridTess::TmpVertexType, 72, 2> &, unsigned __int64, unsigned __int64, bool (*)(Scaleform::Render::Scale9GridTess::TmpVertexType const &, Scaleform::Render::Scale9GridTess::TmpVertexType const &));
 template void Scaleform::Alg::Swap<Scaleform::Render::Scale9GridTess::TmpVertexType>(Scaleform::Render::Scale9GridTess::TmpVertexType &, Scaleform::Render::Scale9GridTess::TmpVertexType &);
 template Scaleform::ArrayStaticBuffPOD<unsigned short, 72, 2>::ArrayStaticBuffPOD(Scaleform::MemoryHeap *);
 template Scaleform::ArrayStaticBuffPOD<Scaleform::Render::Scale9GridTess::TmpVertexType, 72, 2>::ArrayStaticBuffPOD(Scaleform::MemoryHeap *);

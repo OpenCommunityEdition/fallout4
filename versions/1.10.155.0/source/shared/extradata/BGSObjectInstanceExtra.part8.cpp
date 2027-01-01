@@ -19,51 +19,6 @@
 #include <wchar.h>
 #include <memory>
 
-// @f4 0x14003b520
-// <lambda_3917b636d00e7b1a4c4f23c1c804481b>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_14003b520 {
-extern void* DAT_1458cd0a0;
-
-void BSResource_Streamer_RescheduleEntry(void* list, void* item, uint32_t key);
-
-// Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_3917b636_op_call(const uint32_t& key, void* const& item)
-{
-    if (item) {
-        BSResource_Streamer_RescheduleEntry(static_cast<char*>(DAT_1458cd0a0) + 0x200, item, key);
-    }
-    return false;
-}
-}   // namespace f4m_14003b520
-
-// @f4 0x14003b570
-// <lambda_4b8419320259b2f2cc53891aa22d910e>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_14003b570 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1458cd0a0;
-
-void BSResource_EntryDBBase_ForceLoadEntry(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_4b841932_op_call(void* context, ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1458cd0a0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_14003b570
-
 // @f4 0x14003b7f0
 // BGSObjectInstanceExtra::BGSObjectInstanceExtra   bgsobjectinstanceextra.cpp:184
 namespace f4m_14003b7f0 {
@@ -1401,12 +1356,6 @@ bool BGSObjectInstanceExtra::BGSObjectInstanceExtra_CompareImpl(const ExtraData*
     return true;
 }
 }   // namespace f4m_14003dc10
-
-// @f4 0x14003dc40
-// <lambda_98c87c67052ab434d2f06295aacdc061>::<lambda_98c87c67052ab434d2f06295aacdc061>   tesleveledlist.h:263
-namespace f4m_14003dc40 {
-void* lambda_98c87c67_ctor(void** self, void* value) { *self = value; return self; }
-}   // namespace f4m_14003dc40
 
 // @f4 0x14003dc50
 // <lambda_98c87c67052ab434d2f06295aacdc061>::operator()   tesleveledlist.h:263
@@ -3020,34 +2969,6 @@ bool lambda_1aa752bf_op_call(void* context, ManagedObject* const& object)
     return true;
 }
 }   // namespace f4m_14003f280
-
-// @f4 0x14003f2d0
-// <lambda_1aa752bfaf9cb3988408947b24393a79>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_14003f2d0 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1458cd0a0;
-
-void BSResource_EntryDBBase_ForceLoadEntry(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_1aa752bf(ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1458cd0a0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_14003f2d0
 
 // @f4 0x14003f350
 // <lambda_5774664158ef4efc759629a45fa07039>::operator()   bsqueuedresourcecollection.h:251
@@ -6638,26 +6559,6 @@ BGSObjectInstanceExtra::BGSObjectInstanceExtra() : BSExtraData(0x35), instance(0
 {}
 }   // namespace f4m_140042480
 
-// @f4 0x1400424a0
-// BSExtraData::BSExtraData   extradatalist.h:732
-namespace f4m_1400424a0 {
-class BSExtraData {
-public:
-    BSExtraData(uint8_t type) : next(0), flags(0), type(type) {}
-    virtual ~BSExtraData();
-    BSExtraData* next;
-    uint16_t flags;
-    uint8_t type;
-};
-
-// src: RTTI for BSExtraData; constructs an entry in the supplied storage.
-BSExtraData* ConstructExtraData(BSExtraData& storage, uint8_t type)
-{
-    storage.BSExtraData::BSExtraData(type);
-    return &storage;
-}
-}   // namespace f4m_1400424a0
-
 // @f4 0x1400424c0
 // BSTDataBuffer<1,BSDataBufferHeapAllocator>::Block::Block   bsdatabuffer.h:296
 namespace f4m_1400424c0 {
@@ -7317,37 +7218,6 @@ void* BGSObjectInstanceExtra::BGSObjectInstanceExtra_scalar_deleting_destructor(
 }
 }   // namespace f4m_140042e30
 
-// @f4 0x140042e90
-// BSExtraData::`scalar deleting destructor'
-#pragma push_macro("BSExtraData_DESTRUCTOR_DECLARED")
-namespace f4m_140042e90 {
-extern unsigned char DAT_1438cc980[];
-extern uint32_t DAT_1438cce00;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
-
-#ifndef BSExtraData_DESTRUCTOR_DECLARED
-#define BSExtraData_DESTRUCTOR_DECLARED
-class BSExtraData {
-public:
-    virtual ~BSExtraData() {}
-};
-#endif
-
-BSExtraData* BSExtraData_scalar_deleting_destructor(BSExtraData* object, unsigned int flags)
-{
-    object->BSExtraData::~BSExtraData();
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, object, false);
-    }
-    return object;
-}
-}   // namespace f4m_140042e90
-#pragma pop_macro("BSExtraData_DESTRUCTOR_DECLARED")
-
 // @f4 0x140042f40
 // BSTArray<BGSMod::Attachment::Mod const *,BSScrapArrayAllocator>::Add   bstarray.inl:584
 namespace f4m_140042f40 {
@@ -7937,52 +7807,6 @@ uint8_t BSTDataBuffer_Block_QID_2(FlagByteHolder *self)
 }
 }   // namespace f4m_140043bc0
 
-// @f4 0x140043bf0
-// BSTSingletonSDM<ModelLoader,BSTSingletonSDMOpStaticBuffer>::QInstance   bstsingleton.h:200
-namespace f4m_140043bf0 {
-// Global pointer at 0x1458cee90.
-extern void* DAT_1458cee90;
-
-// Returns the value of that global pointer.
-void* BSTSingletonSDM_QInstance()
-{
-    return DAT_1458cee90;
-}
-}   // namespace f4m_140043bf0
-
-// @f4 0x140043c00
-// BSTSingletonSDM<ProcessLists,BSTSingletonSDMOpStaticBuffer>::QInstance   bstsingleton.h:200
-namespace f4m_140043c00 {
-extern uint64_t DAT_1458cee98;
-
-uint64_t BSTSingletonSDM_QInstance_2()
-{
-    return DAT_1458cee98;
-}
-}   // namespace f4m_140043c00
-
-// @f4 0x140043c10
-// BSTSingletonSDMBase<BSTSDMTraits<ModelLoader,BSTSingletonSDMOpStaticBuffer<ModelLoader> > >::QInstance   bstsingleton.h:138
-namespace f4m_140043c10 {
-extern void* DAT_1458cee90;
-
-void* BSTSingletonSDMBase_QInstance()
-{
-    return DAT_1458cee90;
-}
-}   // namespace f4m_140043c10
-
-// @f4 0x140043c20
-// BSTSingletonSDMBase<BSTSDMTraits<ProcessLists,BSTSingletonSDMOpStaticBuffer<ProcessLists> > >::QInstance   bstsingleton.h:138
-namespace f4m_140043c20 {
-extern void* DAT_1458cee98;
-
-void* BSTSingletonSDMBase_QInstance_2()
-{
-    return DAT_1458cee98;
-}
-}   // namespace f4m_140043c20
-
 // @f4 0x140043c30
 // BGSInstanceNamingRulesForm::QInstanceNamingRules   bgsinstancenamingrulesform.h:54
 namespace f4m_140043c30 {
@@ -7998,32 +7822,6 @@ uint64_t BGSInstanceNamingRulesForm_QInstanceNamingRules(const Object_140043c30*
     return object->value;
 }
 }   // namespace f4m_140043c30
-
-// @f4 0x140043c40
-// BSTSingletonSDMBase<BSTSDMTraits<ModelLoader,BSTSingletonSDMOpStaticBuffer<ModelLoader> > >::QInstancePtr   bstsingleton.h:81
-namespace f4m_140043c40 {
-// src: reasoned name
-
-extern unsigned char DAT_1458cee90[];
-
-void* BSTSingletonSDMBase_QInstancePtr()
-{
-    return DAT_1458cee90;
-}
-}   // namespace f4m_140043c40
-
-// @f4 0x140043c50
-// BSTSingletonSDMBase<BSTSDMTraits<ProcessLists,BSTSingletonSDMOpStaticBuffer<ProcessLists> > >::QInstancePtr   bstsingleton.h:81
-namespace f4m_140043c50 {
-// src: reasoned name
-
-extern unsigned char DAT_1458cee98[];
-
-void* BSTSingletonSDMBase_QInstancePtr_2()
-{
-    return DAT_1458cee98;
-}
-}   // namespace f4m_140043c50
 
 // @f4 0x140043cb0
 // BGSMod::Attachment::Mod::QModCollection   bgsmod_object.h:300
@@ -8113,17 +7911,6 @@ int BSTDataBuffer_QTotalSize_2(Owner_140043d70* p)
     return p->value;
 }
 }   // namespace f4m_140043d70
-
-// @f4 0x140043d80
-// TESRace::QUseSubsegmentDamage   tesrace.h:526
-namespace f4m_140043d80 {
-struct Obj {
-    char m_pad_0x0[0x1d8];
-    unsigned m_value;
-};
-
-unsigned TESRace_QUseSubsegmentDamage(Obj* self) { return (self->m_value >> 12) & 1; }
-}   // namespace f4m_140043d80
 
 // @f4 0x140043db0
 // RandomFloat0To1   bsrandom.h:91
@@ -8358,18 +8145,6 @@ void bhkConvert_init_fBS2HkScaleSC()
 }
 }   // namespace f4m_1429a2660
 
-// @f4 0x1429a2670
-// Movement::Constants::`dynamic initializer for 'fMaxAngleToConsiderForwardC''   movementdefines.h:247
-namespace f4m_1429a2680 {
-extern float DEG_15_f;
-extern float fMaxAngleToConsiderForwardC_f;
-
-void Movement_Constants_init_fMaxAngleToConsiderForwardC()
-{
-    fMaxAngleToConsiderForwardC_f = DEG_15_f;
-}
-}   // namespace f4m_1429a2680
-
 // @f4 0x1429a2690
 // AnimationSpeedInformationConstants::`dynamic initializer for 'fMaxDirectionAngleDifferenceToDetermineAlignedSC''   animationspeedinformation.h:148
 namespace f4m_1429a26a0 {
@@ -8381,30 +8156,6 @@ void AnimationSpeedInformationConstants_init_fMaxDirectionAngleDifferenceToDeter
     fMaxDirectionAngleDifferenceToDetermineAlignedSC_f = DEG_15_f;
 }
 }   // namespace f4m_1429a26a0
-
-// @f4 0x1429a26b0
-// Movement::Constants::`dynamic initializer for 'fSmallAngleS''   movementdefines.h:205
-namespace f4m_1429a26c0 {
-extern float DEG_1_f;
-extern float fSmallAngleS_f;
-
-void Movement_Constants_init_fSmallAngleS()
-{
-    fSmallAngleS_f = DEG_1_f;
-}
-}   // namespace f4m_1429a26c0
-
-// @f4 0x1429a26d0
-// Movement::Constants::`dynamic initializer for 'fSmallAngleSpeedS''   movementdefines.h:208
-namespace f4m_1429a26e0 {
-extern float DEG_1_f;
-extern float fSmallAngleSpeedS_f;
-
-void Movement_Constants_init_fSmallAngleSpeedS()
-{
-    fSmallAngleSpeedS_f = DEG_1_f;
-}
-}   // namespace f4m_1429a26e0
 
 // @f4 0x1429a26f0
 // bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61

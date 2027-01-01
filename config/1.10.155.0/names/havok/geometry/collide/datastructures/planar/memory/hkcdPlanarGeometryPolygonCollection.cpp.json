@@ -15,12 +15,5 @@
 "?hkcdPlanarGeometryPolygonCollection_scalar_deleting_destructor@f4m_141f2ad80@@YAPEAXPEAUhkDerivedStub_141f2ad80@1@I@Z": "??_EhkcdPlanarGeometryPolygonCollection@@UEAAPEAXI@Z",
 "?hkcdPlanarGeometryPrimitives_Collection_clear@f4m_141f2a7e0@@YAXXZ": "?clear@?$Collection@$0BM@@hkcdPlanarGeometryPrimitives@@QEAAXXZ",
 "?hkcdPlanarGeometryPrimitives_Collection_copy@f4m_141f2a820@@YAXXZ": "?copy@?$Collection@$0BM@@hkcdPlanarGeometryPrimitives@@QEAAXAEBV12@@Z"
-},
-"4": {
-"?DAT_142c4a7c0@f4m_141f2acd0@@3QBQEBXB": "??_7hkBaseObject@@6B@",
-"?hkContainerHeapAllocator_s_alloc@f4m_141f2acd0@@3VAllocator1415d86a0@1@A": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
-"?hkMemoryRouter_s_memoryRouter@f4m_141f2ad30@@3KA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
-"?hkcdPlanarGeometryPolygonCollection_dtor@f4m_141f2acd0@@YAXPEAUIntBuffer1415d86a0@1@@Z": "??1hkcdPlanarGeometryPolygonCollection@@UEAA@XZ",
-"?hkcdPlanarGeometryPolygonCollection_op_delete@f4m_141f2ad30@@YAXPEAUGameObject@1@_K@Z": "??3hkcdPlanarGeometryPolygonCollection@@SAXPEAX_K@Z"
 }
 }

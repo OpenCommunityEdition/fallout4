@@ -964,36 +964,6 @@ void SlotPool::BSTObjectArena_ClearFront(bool releaseBlock)
 }
 }   // namespace f4m_1414abb60
 
-// @f4 0x1414abbe0
-// BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString,IBSTCreator<BSAnimationDBData> const *,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<BSFixedString>,BSTStaticHashMapBase<BS   bstscattertable.h:209
-namespace f4m_1414abbf0 {
-// Fills a freshly allocated entry when there is one: copies the name from a_name, the value a_value points to and
-// the link a_next.
-
-struct EntryName
-{
-	void BSFixedString_ctor_2(const EntryName& a_source);
-
-	void* data;  // 00
-};
-
-struct NamedEntry
-{
-	EntryName name;  // 00
-	void* value;     // 08
-	void* next;      // 10
-};
-
-void BSTScatterTableKernel_ConstructEntry(NamedEntry* a_entry, void* a_next, const EntryName& a_name, void* const* a_value)
-{
-	if (a_entry) {
-		a_entry->name.BSFixedString_ctor_2(a_name);
-		a_entry->value = *a_value;
-		a_entry->next = a_next;
-	}
-}
-}   // namespace f4m_1414abbf0
-
 // @f4 0x1414abc30
 // BSTCreateFactoryManager<BSFixedString,BSAnimationDBData,32>::Create   bstcreatefactory.h:79
 namespace f4m_1414abc40 {

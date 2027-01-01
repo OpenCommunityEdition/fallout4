@@ -1480,7 +1480,6 @@
 "?getByString@StructInst@hks@hkbInternal@f4m_141a4f2f0@@QEBA?AUHksObject@34@U534@@Z": "?getByString@StructInst@hks@hkbInternal@@QEBA?AUHksObject@3@U43@@Z",
 "?getByString@StructInst@hks@hkbInternal@f4m_141a50b40@@QEBA?AUHksObject@34@U534@@Z": "?getByString@StructInst@hks@hkbInternal@@QEBA?AUHksObject@3@U43@@Z",
 "?getCompilerTypeName@hks@hkbInternal@f4m_141a4f400@@YAPEBDH@Z": "?getCompilerTypeName@hks@hkbInternal@@YAPEBDH@Z",
-"?getData@UserData@hks@hkbInternal@f4m_141a4f4a0@@QEAAPEAXXZ": "?getData@UserData@hks@hkbInternal@@QEAAPEAXXZ",
 "?getDataLen@HksCharacterBuffer@hks@hkbInternal@f4m_141a1e700@@QEBAXXZ": "?pop@HksCharacterBuffer@hks@hkbInternal@@QEAAXXZ",
 "?getDefaultFile@hks@hkbInternal@f4m_141a3aeb0@@YAPEAXPEAUlua_State@23@H@Z": "hkbInternal::hks::getDefaultFile",
 "?getDefaultFile@hks@hkbInternal@f4m_141a3bb50@@YAPEAXPEAUlua_State@23@H@Z": "hkbInternal::hks::getDefaultFile",

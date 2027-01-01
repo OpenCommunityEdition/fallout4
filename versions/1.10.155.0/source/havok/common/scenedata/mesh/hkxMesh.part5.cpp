@@ -242,22 +242,6 @@ public:
 template void hkArrayBase<hkVector4f>::_spliceInto(hkMemoryAllocator& alloc, int index, int numdel, hkVector4f const* p, int numtoinsert);
 }   // namespace f4m_141a88ee0
 
-// @f4 0x141a89340
-// hkArray<hkGeometry::Triangle,hkContainerHeapAllocator>::insertAt   hkarray.h:355
-namespace f4m_141a89350 {
-// src: PC_PDB_2019 0x141a89350
-
-// The heap allocator singleton the array helpers are handed.
-extern char hkContainerHeapAllocator_s_alloc;
-
-void hkArrayBase_insertAt(void* array, void* allocator, int i, const void* elements, int numElems);
-
-void hkArray_insertAt(void* array, int i, const void* elements, int numElems)
-{
-    hkArrayBase_insertAt(array, &hkContainerHeapAllocator_s_alloc, i, elements, numElems);
-}
-}   // namespace f4m_141a89350
-
 // @f4 0x141a89360
 // hkArray<hkVector4f,hkContainerHeapAllocator>::insertAt   hkarray.h:355
 namespace f4m_141a89370 {

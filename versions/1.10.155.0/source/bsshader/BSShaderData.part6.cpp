@@ -4403,35 +4403,6 @@ int lambda_7c49c534()
 }
 }   // namespace f4m_1427c97e0
 
-// @f4 0x1427c9810
-// <lambda_dd84045ee7ac6ed7839ce019de8f350e>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_1427c9820 {
-// Object whose first word keys the handle it owns.
-struct HandleOwner
-{
-    uint32_t key;   // +0x00
-};
-
-// Opaque entry of the global handle store.
-struct HandleEntry;
-
-// The store keeps its entry table 0x200 bytes into the global object.
-extern HandleEntry* DAT_1458d0800;
-
-void BSResource_Streamer_RescheduleEntry(void* table, void* entry, uint32_t key);
-
-// Drops the handle held through the pointer to pointer when it is set.
-bool lambda_dd84045e_op_call(HandleOwner* owner, void** handle)
-{
-    void* entry = *handle;
-    if (entry)
-    {
-        BSResource_Streamer_RescheduleEntry((char*)DAT_1458d0800 + 0x200, entry, owner->key);
-    }
-    return false;
-}
-}   // namespace f4m_1427c9820
-
 // @f4 0x1427c9890
 // <lambda_46d5e3f6d184a163d338fa97c4dfcc49>::operator()   bsqueuedresourcecollection.h:216
 namespace f4m_1427c98a0 {
@@ -5472,18 +5443,6 @@ void Obj_1427ca2d0::BSLightingShaderProperty_SetWetnessControl_ScreenSpaceReflec
 }
 }   // namespace f4m_1427ca2d0
 
-// @f4 0x142b49be0
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSShaderData *,BSResource::EntryDBTraits<BSMaterialDB::DBTraits,BSResource::EntryDB<BSMaterialDB::DBTrait   bsresourcestreamer.h:162
-namespace f4m_142b49bf0 {
-void atexit_f(void (*)());
-void destroy_MaxKeyValue();
-
-void init_MaxKeyValue()
-{
-    atexit_f(destroy_MaxKeyValue);
-}
-}   // namespace f4m_142b49bf0
-
 // @f4 0x142b49bf0
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<BSTextureDB::DBTraits,BSResource::EntryDB<BSTextureDB::DBT   bsresourcestreamer.h:162
 namespace f4m_142b49c00 {
@@ -5517,16 +5476,6 @@ void* init_ALPHA_MODE_BLEND_NAMES()
     return DAT_1438c4b40;
 }
 }   // namespace f4m_142b49c10
-
-// @f4 0x142c07fd0
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSShaderData *,BSResource::EntryDBTraits<BSMaterialDB::DBTraits,BSResource::EntryDB<BSMaterialDB::D
-namespace f4m_142c07fe0 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue()
-{
-}
-}   // namespace f4m_142c07fe0
 
 // @f4 0x142c07fe0
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<BSTextureDB::DBTraits,BSResource::EntryDB<BSTextureD

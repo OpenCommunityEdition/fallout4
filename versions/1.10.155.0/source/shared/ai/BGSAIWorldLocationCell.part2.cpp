@@ -458,36 +458,6 @@ bool lambda_99506523(void** handle)
 }
 }   // namespace f4m_1400077e0
 
-// @f4 0x140007810
-// BGSLoadGameBuffer::LoadFormID<TESObjectCELL>   bgsloadgamebuffer.h:123
-namespace f4m_140007810 {
-// Reads a form ID, looks the form up and hands it back as a cell (null when it is not one); returns whether the
-// read succeeded.
-
-typedef unsigned int uint32_t;
-
-class TESObjectCELL : public TESForm  // src: RTTI
-{
-};
-
-TESForm* TESForm_GetFormByNumericID(uint32_t formID);  // looks a form up by its form ID
-
-class FormReader
-{
-public:
-    bool BGSLoadGameBuffer_LoadFormID(uint32_t& formID);  // reads a form ID
-    bool BGSLoadGameBuffer_LoadFormID_2(TESObjectCELL*& cell);
-};
-
-bool FormReader::BGSLoadGameBuffer_LoadFormID_2(TESObjectCELL*& cell)
-{
-    uint32_t formID = 0;
-    bool read = BGSLoadGameBuffer_LoadFormID(formID);
-    cell = dynamic_cast<TESObjectCELL*>(TESForm_GetFormByNumericID(formID));
-    return read;
-}
-}   // namespace f4m_140007810
-
 // @f4 0x140007920
 // BGSWorldLocation::BGSWorldLocation   bgsworldlocation.h:36
 namespace f4m_140007920 {
@@ -556,38 +526,6 @@ void* BGSAIWorldLocationInteriorCell_scalar_deleting_destructor(void* object, ui
 }
 }   // namespace f4m_140007ac0
 
-// @f4 0x140007b50
-// BGSAIWorldLocationInteriorCell::GetLocationCoord   bgsaiworldlocationcell.h:56
-namespace f4m_140007b50 {
-struct Object_140007b50
-{
-    uint8_t unk00[0x10];
-    uint8_t value; // 0x10
-};
-
-// Returns the address of the member at offset 0x10.
-uint8_t* BGSAIWorldLocationInteriorCell_GetLocationCoord(Object_140007b50* object)
-{
-    return &object->value;
-}
-}   // namespace f4m_140007b50
-
-// @f4 0x140007b70
-// BGSAIWorldLocationInteriorCell::GetParentCell   bgsaiworldlocationcell.h:57
-namespace f4m_140007b70 {
-struct Object_140007b70
-{
-    uint8_t unk00[0x8];
-    uint64_t value; // 0x08
-};
-
-// Returns the 64-bit field at offset 0x8.
-uint64_t BGSAIWorldLocationInteriorCell_GetParentCell(const Object_140007b70* object)
-{
-    return object->value;
-}
-}   // namespace f4m_140007b70
-
 // @f4 0x140007b80
 // BGSAIWorldLocationInteriorCell::GetPathingOrientAtEndTolerance   bgsaiworldlocationcell.h:62
 namespace f4m_140007b80 {
@@ -596,48 +534,6 @@ float BGSAIWorldLocationInteriorCell_GetPathingOrientAtEndTolerance()
     return 3.402823466e+38f;
 }
 }   // namespace f4m_140007b80
-
-// @f4 0x140007b90
-// BGSAIWorldLocationInteriorCell::GetPathingShouldOrientAtEnd   bgsaiworldlocationcell.h:61
-namespace f4m_140007b90 {
-// Always answers false.
-bool BGSAIWorldLocationInteriorCell_GetPathingShouldOrientAtEnd()
-{
-    return false;
-}
-}   // namespace f4m_140007b90
-
-// @f4 0x140007ba0
-// BGSAIWorldLocationInteriorCell::GetRadius   bgsaiworldlocationcell.h:59
-namespace f4m_140007ba0 {
-float BGSAIWorldLocationInteriorCell_GetRadius()
-{
-    return 2.2e+09f;
-}
-}   // namespace f4m_140007ba0
-
-// @f4 0x140007bb0
-// BGSAIWorldLocationInteriorCell::GetWorldSpace   bgsaiworldlocationcell.h:58
-namespace f4m_140007bb0 {
-int BGSAIWorldLocationInteriorCell_GetWorldSpace()
-{
-    return 0;
-}
-}   // namespace f4m_140007bb0
-
-// @f4 0x140007bc0
-// BGSAIWorldLocationInteriorCell::IsMobile   bgsaiworldlocationcell.h:60
-namespace f4m_140007bc0 {
-class BGSAIWorldLocationInteriorCell {
-public:
-    virtual bool BGSAIWorldLocationInteriorCell_IsMobile() const;
-};
-
-bool BGSAIWorldLocationInteriorCell::BGSAIWorldLocationInteriorCell_IsMobile() const
-{
-    return false;
-}
-}   // namespace f4m_140007bc0
 
 // @f4 0x14299fde0
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::EntryD   bsresourcestreamer.h:162
@@ -691,22 +587,6 @@ int init_MaxKeyValue_4()
 }
 }   // namespace f4m_14299fe20
 
-// @f4 0x14299fe20
-// `dynamic initializer for 'BGSTypedItem<BGSAIWorldLocationInteriorCell,BGSAIWorldLocation>::TypeName''   bgstypeditem.h:57
-namespace f4m_14299fe30 {
-void BSFixedString_ctor(void* object);
-void atexit_f(void (*callback)());
-void destroy_TypeName();
-extern uint64_t BGSTypedItem_TypeName;
-
-// Runs the setup routine on the static object, then hands the completion
-// callback to the registrar.
-void init_TypeName() {
-    BSFixedString_ctor(&BGSTypedItem_TypeName);
-    atexit_f(destroy_TypeName);
-}
-}   // namespace f4m_14299fe30
-
 // @f4 0x14299fe40
 // SubgraphDataUtils::`dynamic initializer for 'EmptyIdentifierSC''   bssubgraphdatatypes.h:71
 namespace f4m_14299fe50 {
@@ -757,15 +637,3 @@ void destroy_MaxKeyValue_4()
 {
 }
 }   // namespace f4m_142b51610
-
-// @f4 0x142b51610
-// `dynamic atexit destructor for 'BGSTypedItem<BGSAIWorldLocationInteriorCell,BGSAIWorldLocation>::TypeName''
-namespace f4m_142b51620 {
-extern unsigned char BGSTypedItem_TypeName[];
-void BSFixedString_dtor(void*);
-
-void destroy_TypeName()
-{
-    BSFixedString_dtor(BGSTypedItem_TypeName);
-}
-}   // namespace f4m_142b51620

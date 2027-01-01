@@ -107,16 +107,5 @@
 "hkVector4Comparison_maskToFirstIndex_f": "?hkVector4Comparison_maskToFirstIndex@@3QBEB",
 "hkcdConvexCellsTree3D_dtor": "??1hkcdConvexCellsTree3D@@UEAA@XZ",
 "hkcdConvexCellsTree_dtor": "??1?$hkcdConvexCellsTree@UCell@hkcdConvexCellsCollection@@U?$hkHandle@I$0A@UCellIdDiscriminant@hkcdConvexCellsCollection@@@@V2@@@UEAA@XZ"
-},
-"9": {
-"??3?$hkcdConvexCellsTree@UCell@hkcdConvexCellsCollection@f4m_141fdb9c0@@U?$hkHandle@I$0A@UCellIdDiscriminant@hkcdConvexCellsCollection@f4m_141fdb9c0@@@3@V23@@f4m_141fdb9c0@@SAXPEAX_K@Z": "??3?$hkcdConvexCellsTree@UCell@hkcdConvexCellsCollection@@U?$hkHandle@I$0A@UCellIdDiscriminant@hkcdConvexCellsCollection@@@@V2@@@SAXPEAX_K@Z",
-"DAT_142eab9f0": "hkVector4fComparison_maskToComparison+0x70",
-"hkArrayUtil_reserve": "?_reserve@hkArrayUtil@@SA?AUhkResult@@AEAVhkMemoryAllocator@@PEAXHH@Z",
-"hkContainerHeapAllocator_s_alloc": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
-"hkInt64Vector4Impl_vec2x64_max": "hkInt64Vector4Impl::vec2x64_max",
-"hkMemoryRouter_s_memoryRouter": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
-"hkVector4Comparison_maskToFirstIndex_f": "?hkVector4Comparison_maskToFirstIndex@@3QBEB",
-"hkcdConvexCellsTree3D_dtor": "??1hkcdConvexCellsTree3D@@UEAA@XZ",
-"hkcdConvexCellsTree_dtor": "??1?$hkcdConvexCellsTree@UCell@hkcdConvexCellsCollection@@U?$hkHandle@I$0A@UCellIdDiscriminant@hkcdConvexCellsCollection@@@@V2@@@UEAA@XZ"
 }
 }

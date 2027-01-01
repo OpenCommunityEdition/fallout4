@@ -532,59 +532,6 @@ bool StaticAvoidNodeManager_IsLocationInAvoidNode(StaticAvoidNodeManager *table,
 }
 }   // namespace f4m_140f4da60
 
-// @f4 0x140f4dfa0
-// BSTScatterTableKernel<BSTScatterTableTraits<BSNavmeshInfo const *,StaticAvoidNodeArray *,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<BSNavmeshInfo const *>,BSTScatterTableHeapAllo   bstscattertable.h:606
-namespace f4m_140f4dfb0 {
-struct ScatterTableEntry140f4dfb0
-{
-    uint64_t key;
-    uint64_t value;
-    ScatterTableEntry140f4dfb0* next;
-};
-
-struct ScatterTable140f4dfb0
-{
-    uint32_t pad00;
-    uint32_t capacity;
-    uint32_t free;
-    uint32_t good;
-    ScatterTableEntry140f4dfb0* sentinel;
-};
-
-// src: reasoned name (BSTScatterTable remove: finds the key in its bucket chain, hands the value out, unlinks it)
-bool ScatterTable_Remove_140f4dfb0(ScatterTable140f4dfb0* table, ScatterTableEntry140f4dfb0* entries, uint32_t hash, const uint64_t* key, uint64_t** value)
-{
-    bool removed = false;
-    if (entries) {
-        ScatterTableEntry140f4dfb0* entry = &entries[hash & (table->capacity - 1)];
-        if (entry->next) {
-            ScatterTableEntry140f4dfb0* previous = 0;
-            do {
-                if (entry->key == *key) {
-                    removed = true;
-                    **value = entry->value;
-                    ScatterTableEntry140f4dfb0* next = entry->next;
-                    if (next == table->sentinel) {
-                        if (previous)
-                            previous->next = table->sentinel;
-                        entry->next = 0;
-                    } else {
-                        entry->next = 0;
-                        memcpy_s(entry, sizeof(*entry), next, sizeof(*entry));
-                        next->next = 0;
-                    }
-                    ++table->free;
-                } else {
-                    previous = entry;
-                    entry = entry->next;
-                }
-            } while (!removed && entry != table->sentinel);
-        }
-    }
-    return removed;
-}
-}   // namespace f4m_140f4dfb0
-
 // @f4 0x140f4e300
 // BSTArray<StaticAvoidNode,BSTArrayHeapAllocator>::CopyTo<StaticAvoidNode,BSScrapArrayAllocator>   bstarray.inl:166
 namespace f4m_140f4e310 {

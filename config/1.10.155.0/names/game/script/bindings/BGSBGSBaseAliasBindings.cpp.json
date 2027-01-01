@@ -98,8 +98,6 @@
 "?etMemContextS@f4m_1413a5860@@3HA": "?etMemContextS@@3W4MEM_CONTEXT@@A",
 "?etMemContextS@f4m_1413a5f50@@3HA": "?etMemContextS@@3W4MEM_CONTEXT@@A",
 "?f_2_mem_Alias_GetOwningQuest_Alias_GetOwningQuest@f4m_1413a5860@@YAPEAVTESQuest@1@PEAUPapyrusVM@1@IPEAVBGSBaseAlias@1@@Z": "`GameScript::BindBGSBaseAliasToScript'::`2'::mem_Alias_GetOwningQuest::Alias_GetOwningQuest",
-"?lambda_47a56b7f@f4m_1413a5670@@YAHPEAUClosable221@1@@Z": "<lambda_47a56b7f0fbb12f6b2e3fd5e3659df91>::<helper_func_cdecl>",
-"?lambda_47a56b7f_op_call@f4m_1413a5640@@YAHPEAXPEAUClosable21e@1@@Z": "<lambda_47a56b7f0fbb12f6b2e3fd5e3659df91>::operator()",
 "BSScript_Object_GetHandle": "?GetHandle@Object@BSScript@@QEBA_KXZ",
 "BSScript_Object_pHandlePolicy": "?pHandlePolicy@Object@BSScript@@0PEAUIObjectHandlePolicy@2@EA",
 "BSScript_TypeInfo_GetRawType": "?GetRawType@TypeInfo@BSScript@@QEBA?AW4RawType@12@XZ",

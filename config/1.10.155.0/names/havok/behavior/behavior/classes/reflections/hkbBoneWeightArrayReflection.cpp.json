@@ -21,7 +21,6 @@
 "?hkbBoneWeightArrayClass_f@f4m_142ae92a0@@3VhkClass@1@A": "?hkbBoneWeightArrayClass@@3VhkClass@@B",
 "?hkbBoneWeightArrayTypeInfo_f@f4m_142ae9310@@3PEBDEB": "?hkbBoneWeightArrayTypeInfo@@3VhkTypeInfo@@B",
 "?hkbBoneWeightArray_ctor@f4m_141a89fd0@@YAPEAUObject@1@PEAU21@@Z": "??0hkbBoneWeightArray@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
-"?hkbBoneWeightArray_op_new@f4m_141a89ff0@@YAPEAX_KPEAX@Z": "??2hkbBoneWeightArray@@SAPEAX_KPEAX@Z",
 "?init_hkbBoneWeightArrayTypeInfo@f4m_142ae9310@@YAXXZ": "`dynamic initializer for 'hkbBoneWeightArrayTypeInfo''"
 }
 }

@@ -32,6 +32,7 @@ template void BSTOptional<BSTValueEventSink<PlayerActivatePickRefEvent>::BSTEven
 template void BSTOptional<BSTValueEventSink<VATSCommandTargetEvent>::BSTEventValueData>::ClearValue();
 template void BSTOptional<BSTValueEventSink<VATSForcedEnemyHealthPercentEvent>::BSTEventValueData>::ClearValue();
 template void BSTOptional<EnemyHealthTargetType>::ClearValue();
+template void BSTValueEventSource<HUDEnemyHealthDisplayEvent>::ClearValueIfHasValue();
 template BSTValueEventSink<VATSForcedEnemyHealthPercentEvent>::BSTEventValueData BSTValueEventSink<VATSForcedEnemyHealthPercentEvent>::CopyEventData() const;
 template void BSTOptional<BGSScene *>::Create(BGSScene *&&);
 template void BSTOptional<BSTValueEventSink<PlayerActivatePickRefEvent>::BSTEventValueData>::Create(BSTValueEventSink<PlayerActivatePickRefEvent>::BSTEventValueData &&);
@@ -64,6 +65,7 @@ template bool BSTOptional<BSTValueEventSink<PlayerActivatePickRefEvent>::BSTEven
 template bool BSTOptional<BSTValueEventSink<VATSCommandTargetEvent>::BSTEventValueData>::QHasValue() const;
 template bool BSTOptional<BSTValueEventSink<VATSForcedEnemyHealthPercentEvent>::BSTEventValueData>::QHasValue() const;
 template bool BSTOptional<EnemyHealthTargetType>::QHasValue() const;
+template bool BSTValueEventSource<HUDEnemyHealthDisplayEvent>::QHasValue() const;
 template bool BSTValueEventSink<PlayerActivatePickRefEvent>::BSTEventValueData::QHasValue() const;
 template bool BSTValueEventSink<VATSCommandTargetEvent>::BSTEventValueData::QHasValue() const;
 template bool BSTValueEventSink<VATSForcedEnemyHealthPercentEvent>::BSTEventValueData::QHasValue() const;
@@ -72,6 +74,7 @@ template BSTValueEventSink<PlayerActivatePickRefEvent>::BSTEventValueData & BSTO
 template BSTValueEventSink<VATSCommandTargetEvent>::BSTEventValueData & BSTOptional<BSTValueEventSink<VATSCommandTargetEvent>::BSTEventValueData>::QValue();
 template BSTValueEventSink<VATSForcedEnemyHealthPercentEvent>::BSTEventValueData & BSTOptional<BSTValueEventSink<VATSForcedEnemyHealthPercentEvent>::BSTEventValueData>::QValue();
 template EnemyHealthTargetType & BSTOptional<EnemyHealthTargetType>::QValue();
+template HUDEnemyHealthDisplayData const & BSTValueEventSource<HUDEnemyHealthDisplayEvent>::QValue() const;
 template float const & BSTValueEventSink<VATSForcedEnemyHealthPercentEvent>::BSTEventValueData::QValue() const;
 template void BSTOptional<BGSScene *>::SetValue(BGSScene *&&);
 template void BSTOptional<BSTValueEventSink<PlayerActivatePickRefEvent>::BSTEventValueData>::SetValue(BSTValueEventSink<PlayerActivatePickRefEvent>::BSTEventValueData &&);

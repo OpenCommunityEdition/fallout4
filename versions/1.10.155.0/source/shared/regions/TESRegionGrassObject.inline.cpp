@@ -2,8 +2,10 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) TESRegionObjectBase;
 class __declspec(dllexport) TESRegionGrassObject;
+class __declspec(dllexport) TESRegionPoint;
 
 #include "shared/regions/tesregiongrassobject.h"
 #include "shared/regions/tesregionobjectbase.h"
+#include "shared/regions/tesregionpoint.h"
 
 

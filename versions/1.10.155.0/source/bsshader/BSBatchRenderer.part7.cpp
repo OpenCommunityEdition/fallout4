@@ -3396,30 +3396,6 @@ void* BSBatchRenderer_GeometryGroup_vector_deleting_destructor(RefElement_142882
 }
 }   // namespace f4m_142882770
 
-// @f4 0x142882890
-// BSSimpleList<unsigned int>::`scalar deleting destructor'
-namespace f4m_1428828a0 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-void BSSimpleList_RemoveAll(void*, int, int);
-
-void* BSSimpleList_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    BSSimpleList_RemoveAll(apArg1, 0, 0);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_1428828a0
-
 // @f4 0x1428828f0
 // BSBatchRenderer::`scalar deleting destructor'
 namespace f4m_142882900 {
@@ -4064,47 +4040,6 @@ bool InsertHashIndexWithGrowth_142883280(IndexHashTable142883280* table, uint32_
     return BSTSmallIndexScatterTable_BaseInsert_2(table, index, entries);
 }
 }   // namespace f4m_142883280
-
-// @f4 0x1428833c0
-// BSSimpleList<unsigned int>::RemoveAll   bssimplelist.inl:19
-namespace f4m_1428833d0 {
-extern char DAT_1438cc980;
-extern int DAT_1438cce00;
-void MemoryManager_UpdateInitState(void* manager, int* state);
-
-struct Node_1428833d0;
-typedef void (*NodeCallback_1428833d0)(Node_1428833d0* node, void* arg);
-
-struct Node_1428833d0
-{
-    uint32_t count;             // 0x00
-    uint32_t pad04;
-    Node_1428833d0* head;       // 0x08
-
-    void BSSimpleList_RemoveAll(NodeCallback_1428833d0 callback, void* arg);
-};
-
-void Node_1428833d0::BSSimpleList_RemoveAll(NodeCallback_1428833d0 callback, void* arg)
-{
-    while (head)
-    {
-        Node_1428833d0* next = head->head;
-        head->head = 0;
-        if (callback)
-            callback(head, arg);
-        else if (head)
-        {
-            Node_1428833d0* node = head;
-            node->BSSimpleList_RemoveAll(0, 0);
-            if (DAT_1438cce00 != 2)
-                MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-            ((MemoryManager*)&DAT_1438cc980)->Deallocate(node, false);
-        }
-        head = next;
-    }
-    count = 0;
-}
-}   // namespace f4m_1428833d0
 
 // @f4 0x1428834c0
 // BSTSmallIndexScatterTable<BSTSmallIndexScatterTableTraits<BSTArray<BSBatchRenderer::CommandBufferPassesDataEntry,BSTArrayHeapAllocator>,BSBatchRenderer::CommandBufferPassesMapAccess> >::Resize   bstsmallindexscattertable.h:164

@@ -2101,40 +2101,6 @@ __int64 lambda_b4ccce7b_op_call(PagerRemoveContext* self, const BSResourceID* id
 }
 }   // namespace f4m_141cb0300
 
-// @f4 0x141cb0580
-// <lambda_7107e743bd8e18d621ab147ff8343e8c>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_141cb0590 {
-struct Resource;
-struct ResourcePriorityQueue;
-
-struct ResourceManager
-{
-    std::aligned_storage<0x200, 8>::type managerState;
-
-    ResourcePriorityQueue& GetPriorityQueue()
-    {
-        return *reinterpret_cast<ResourcePriorityQueue*>(&managerState + 1);
-    }
-};
-
-extern ResourceManager* DAT_1458d0800;
-void BSResource_Streamer_RescheduleEntry(ResourcePriorityQueue* queue, Resource* resource, uint32_t priority);
-
-struct SetResourcePriority
-{
-    uint32_t priority;
-    bool lambda_7107e743_op_call(Resource* const& entry) const;
-};
-
-bool SetResourcePriority::lambda_7107e743_op_call(Resource* const& entry) const
-{
-    Resource* resource = entry;
-    if (resource)
-        BSResource_Streamer_RescheduleEntry(&DAT_1458d0800->GetPriorityQueue(), resource, priority);
-    return false;
-}
-}   // namespace f4m_141cb0590
-
 // @f4 0x141cb0610
 // <lambda_ef818c5b941584a4d06a41e0bc6cf7be>::operator()   bsqueuedresourcecollection.h:251
 namespace f4m_141cb0620 {
@@ -5470,60 +5436,6 @@ namespace BSTextureStreamer
 }
 }   // namespace f4m_141cb49b0
 
-// @f4 0x141cb4a80
-// BSResource::EntryDB<BSTextureDB::DBTraits>::Cancel   bsresourceentrydb.h:1744
-namespace f4m_141cb4a90 {
-struct EntryNode_141cb4a90 {
-    uint64_t fields[4];
-};
-
-struct RHandle_141cb4a90 {
-    EntryNode_141cb4a90* pEntry;
-};
-
-extern "C" int32_t BSResource_EntryDBBaseUtil_TryFailEntryAction(EntryNode_141cb4a90* apEntry);
-extern "C" void BSResource_EntryQueue_Push(void* apQueue, EntryNode_141cb4a90* apEntry);
-extern "C" void BSResource_RHandleType_op_assign(RHandle_141cb4a90* apHandle, EntryNode_141cb4a90* apVal);
-
-struct QueueSlot_141cb4a90 {
-    EntryNode_141cb4a90* pHead;
-    EntryNode_141cb4a90** ppTail;
-    uint64_t uiLock;
-
-    void Push(EntryNode_141cb4a90* apEntry) {
-        BSResource_EntryQueue_Push(this, apEntry);
-    }
-};
-
-struct BucketQueue_141cb4a90 {
-    QueueSlot_141cb4a90 Buckets[64];
-    volatile uint32_t uiStep;
-
-    __forceinline void Push(EntryNode_141cb4a90* apEntry) {
-        uint32_t s = uiStep + (64U - 1U);
-        Buckets[s & (64U - 1U)].Push(apEntry);
-    }
-};
-
-struct EntryDB_141cb4a90 {
-    uint64_t aHeader[17632];
-    BucketQueue_141cb4a90 CancelQueue;
-
-    void Cancel(RHandle_141cb4a90& arHandle);
-};
-
-// src: PC_PDB_2019 0x141cb4a90
-void EntryDB_141cb4a90::Cancel(RHandle_141cb4a90& arHandle) {
-    EntryNode_141cb4a90* pEntry = arHandle.pEntry;
-    if (pEntry) {
-        if (BSResource_EntryDBBaseUtil_TryFailEntryAction(pEntry) == 1) {
-            CancelQueue.Push(pEntry);
-        }
-        BSResource_RHandleType_op_assign(&arHandle, 0);
-    }
-}
-}   // namespace f4m_141cb4a90
-
 // @f4 0x141cb4b00
 // BSTextureStreamer::TextureModifyBatchNoLimit::Cleanup   bstexturestreamer.cpp:3374
 namespace f4m_141cb4b10 {
@@ -8231,32 +8143,6 @@ extern "C" bool BSTextureStreamer_Manager_EscalateHandle(Cls_141cb65d0* self, vo
 }
 }   // namespace f4m_141cb65d0
 
-// @f4 0x141cb6830
-// BSBTreeFile::PGFSEDL<BSTextureStreamer::NativeDesc<BSGraphics::TextureHeader>,BSResource::ID,4096>::GetAt   bstbtreefile.h:1798
-namespace f4m_141cb6840 {
-void BSTextureStreamer_NativeDesc_op_assign(void* target, void* entry);
-
-struct Entry_141cb6840 {
-    char bytes[0x80];
-};
-
-struct Table_141cb6840 {
-    Entry_141cb6840 entries[0x1f];  // 000
-    char unkf80[0x7c];
-    unsigned int count;              // ffc (the high bit is a flag)
-};
-
-// src: reasoned; when the index is in range, hands that entry to BSTextureStreamer_NativeDesc_op_assign; returns whether it was. Name unknown.
-bool BSBTreeFile_PGFSEDL_GetAt(Table_141cb6840* table, unsigned int index, void* target)
-{
-    bool valid = index < (table->count & 0x7fffffff);
-    if (valid) {
-        BSTextureStreamer_NativeDesc_op_assign(target, &table->entries[index]);
-    }
-    return valid;
-}
-}   // namespace f4m_141cb6840
-
 // @f4 0x141cb6870
 // BSTextureIndex::Index<BSTextureStreamer::Pager,BSGraphics::TextureHeader>::GetDataFileAt   bstextureindex.h:158
 namespace f4m_141cb6880 {
@@ -9382,22 +9268,6 @@ void BSTextureStreamer_Manager_LoadChunks_2(Handler_141cb7be0* handler, Request_
 }
 }   // namespace f4m_141cb7be0
 
-// @f4 0x141cb8030
-// BSBTreeFile::PGFSEDL<BSTextureStreamer::NativeDesc<BSGraphics::TextureHeader>,BSResource::ID,4096>::MoveToNode   bstbtreefile.h:2088
-namespace f4m_141cb8040 {
-extern "C" __declspec(dllimport) int __cdecl memcpy_s(void* dest, size_t destSize, const void* src, size_t count);
-
-extern "C" void BSBTreeFile_PGFSEDL_MoveToNode(void* dest, uint32_t destIndex, const void* src, uint32_t srcIndex, uint32_t count)
-{
-    if (count != 0) {
-        memcpy_s(static_cast<uint8_t*>(dest) + (static_cast<uint64_t>(destIndex) << 7),
-                 count << 7,
-                 static_cast<const uint8_t*>(src) + (static_cast<uint64_t>(srcIndex) << 7),
-                 count << 7);
-    }
-}
-}   // namespace f4m_141cb8040
-
 // @f4 0x141cb8080
 // BSBTreeFile::BPTree<BSTextureStreamer::Pager,BSBTreeFile::PGFSEDL<BSTextureStreamer::NativeDesc<BSGraphics::TextureHeader>,BSResource::ID,4096>,16>::NewPage   bstbtreefile.h:1619
 namespace f4m_141cb8090 {
@@ -10289,28 +10159,6 @@ void UnlinkRBNode_141cb9310(_141cb9310_Node* z) {
     }
 }
 }   // namespace f4m_141cb9310
-
-// @f4 0x141cb9500
-// BSBTreeFile::PageBasics<BSResource::ID,4096>::RemoveAt   bstbtreefile.h:621
-namespace f4m_141cb9510 {
-struct Object;
-
-struct Object
-{
-	char pad00[0xffc];
-	unsigned int uffc;
-};
-
-unsigned __int64 BSBTreeFile_PageBasics_ShiftLeft(Object*, unsigned int, unsigned int);
-
-void BSBTreeFile_PageBasics_RemoveAt(Object* apThis, unsigned int auiArg1)
-{
-	unsigned int v0 = apThis->uffc - 1;
-	unsigned __int64 r0 = BSBTreeFile_PageBasics_ShiftLeft(apThis, (unsigned int)auiArg1 - 1, v0);
-	unsigned __int64 v1 = r0;
-	apThis->uffc = v0;
-}
-}   // namespace f4m_141cb9510
 
 // @f4 0x141cb9530
 // BSTextureStreamer::LocalHeap::RemoveFreeBlock   bstexturestreamer.cpp:779
@@ -12346,25 +12194,6 @@ bool PGFSEDL<BSTextureStreamer::NativeDesc<BSGraphics::TextureHeader>, BSResourc
 }
 }   // namespace f4m_141cbae70
 
-// @f4 0x141cbaf10
-// BSBTreeFile::PGFSEDL<BSTextureStreamer::NativeDesc<BSGraphics::TextureHeader>,BSResource::ID,4096>::TryReplaceAt   bstbtreefile.h:1823
-namespace f4m_141cbaf20 {
-struct Slot_141cbaf20
-{
-    char data[128];
-};
-
-void BSTextureStreamer_NativeDesc_op_assign(void* dst, void* src);
-
-bool BSBTreeFile_PGFSEDL_TryReplaceAt(Slot_141cbaf20* slots, void* first, uint32_t index, void* second)
-{
-    Slot_141cbaf20* slot = slots + index;
-    BSTextureStreamer_NativeDesc_op_assign(second, slot);
-    BSTextureStreamer_NativeDesc_op_assign(slot, first);
-    return true;
-}
-}   // namespace f4m_141cbaf20
-
 // @f4 0x141cbaf50
 // BSBTreeFile::PGFSEDL<BSTextureStreamer::NativeDesc<BSGraphics::TextureHeader>,BSResource::ID,4096>::Underflow   bstbtreefile.h:2015
 namespace f4m_141cbaf60 {
@@ -12867,19 +12696,6 @@ void BSTextureStreamer_Manager_zscrapDeallocate(ScrapAllocator*, void* block)
 }
 }   // namespace f4m_141cbb820
 
-// @f4 0x142af46d0
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<BSTextureDB::DBTraits,BSResource::EntryDB<BSTextureDB::DBT   bsresourcestreamer.h:162
-namespace f4m_142af46e0 {
-void destroy_MaxKeyValue();
-void atexit_f(void (*cleanup)());
-
-// Registers the static object's teardown with the engine atexit helper.
-void init_MaxKeyValue()
-{
-    atexit_f(destroy_MaxKeyValue);
-}
-}   // namespace f4m_142af46e0
-
 // @f4 0x142af46e0
 // BSTextureStreamer::`dynamic initializer for 'DDSEXT''   bstexturestreamer.cpp:1078
 namespace f4m_142af46f0 {
@@ -12934,13 +12750,3 @@ void BSTextureStreamer_init_TDXEXT()
     BSResource_ID_ctor(TDXEXT_f, ".tdx");
 }
 }   // namespace f4m_142af4750
-
-// @f4 0x142bfe4f0
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<BSTextureDB::DBTraits,BSResource::EntryDB<BSTextureD
-namespace f4m_142bfe500 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue()
-{
-}
-}   // namespace f4m_142bfe500

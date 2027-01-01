@@ -96,18 +96,6 @@ void cleanupLoadedObjecthkbAssetBundleStringData_f(void)
 }
 }   // namespace f4m_1419b3500
 
-// @f4 0x1419b3560
-// hkbAssetBundleStringData::hkbAssetBundleStringData   hkbassetloader.h:40
-namespace f4m_1419b3570 {
-void hkStringPtr_ctor(void*);
-
-void* hkbAssetBundleStringData_ctor(void* apArg1)
-{
-    hkStringPtr_ctor(apArg1);
-    return apArg1;
-}
-}   // namespace f4m_1419b3570
-
 // @f4 0x1419b3670
 // hkbAssetBundleStringData::~hkbAssetBundleStringData
 namespace f4m_1419b3680 {
@@ -143,42 +131,6 @@ Bundle::~Bundle() {
     hkStringPtr_dtor(this);
 }
 }   // namespace f4m_1419b3680
-
-// @f4 0x1419b37b0
-// hkbAssetBundle::`scalar deleting destructor'
-namespace f4m_1419b37c0 {
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
-extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
-extern "C" void hkbAssetBundle_dtor(void* self);
-
-struct Allocator {
-    virtual void v0();
-    virtual void v1();
-    virtual void Free(void* p, uint32_t size);
-};
-
-struct TlsBlock {
-    uint8_t unk00[0x58];
-    Allocator* alloc58;
-};
-
-struct hkObj {
-    void* vtbl;
-    uint16_t unk08;
-    uint16_t memSizeAndFlags;
-};
-
-hkObj* target_1419b37c0(hkObj* self, uint32_t flags) {
-    hkbAssetBundle_dtor(self);
-    if (flags & 1) {
-        uint16_t sz = self->memSizeAndFlags;
-        uint32_t allocSize = (sz == 0xffff) ? 0x30 : sz;
-        TlsBlock* tls = reinterpret_cast<TlsBlock*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        tls->alloc58->Free(self, allocSize);
-    }
-    return self;
-}
-}   // namespace f4m_1419b37c0
 
 // @f4 0x1419b3810
 // hkbAssetBundleStringData::`scalar deleting destructor'

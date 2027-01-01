@@ -4,62 +4,6 @@
 #include "BSTArray.h"
 #include <type_traits>
 
-// @f4 0x1402e51f0
-// <lambda_3917b636d00e7b1a4c4f23c1c804481b>::<lambda_3917b636d00e7b1a4c4f23c1c804481b>   bsqueuedresourcecollection.h:216
-namespace f4m_1402e5200 {
-// Copies the tracked counter into this cell and returns the cell.
-unsigned int* lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
-{
-    *self = *source;
-    return self;
-}
-}   // namespace f4m_1402e5200
-
-// @f4 0x1402e5200
-// <lambda_3917b636d00e7b1a4c4f23c1c804481b>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_1402e5210 {
-extern void* DAT_1458cd0a0;
-
-void BSResource_Streamer_RescheduleEntry(void* list, void* item, uint32_t key);
-
-// Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_3917b636_op_call(const uint32_t& key, void* const& item)
-{
-    if (item) {
-        BSResource_Streamer_RescheduleEntry(static_cast<char*>(DAT_1458cd0a0) + 0x200, item, key);
-    }
-    return false;
-}
-}   // namespace f4m_1402e5210
-
-// @f4 0x1402e5250
-// <lambda_4b8419320259b2f2cc53891aa22d910e>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_1402e5260 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1458cd0a0;
-
-void BSResource_EntryDBBase_ForceLoadEntry(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_4b841932_op_call(void* context, ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1458cd0a0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_1402e5260
-
 // @f4 0x1402e52a0
 // BGSArtObject::BGSArtObject   bgsartobject.cpp:41
 namespace f4m_1402e52b0 {
@@ -448,23 +392,6 @@ bool BGSArtObjectCloneTask::Process() throw()
 }
 }   // namespace f4m_1402e59c0
 
-// @f4 0x1402e5af0
-// <lambda_52f0f12f19f67beb28c4d7062f4c51a5>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_1402e5b00 {
-extern void* DAT_1458cd0a0;
-
-void BSResource_Streamer_RescheduleEntry(void* list, void* item, uint32_t key);
-
-// Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_52f0f12f_op_call(const uint32_t& key, void* const& item)
-{
-    if (item) {
-        BSResource_Streamer_RescheduleEntry(static_cast<char*>(DAT_1458cd0a0) + 0x200, item, key);
-    }
-    return false;
-}
-}   // namespace f4m_1402e5b00
-
 // @f4 0x1402e5b70
 // <lambda_949c7b0e9a41811e6105e2fea11bd777>::operator()   bsqueuedresourcecollection.h:216
 namespace f4m_1402e5b80 {
@@ -481,62 +408,6 @@ bool lambda_949c7b0e_op_call(const uint32_t& key, void* const& item)
     return false;
 }
 }   // namespace f4m_1402e5b80
-
-// @f4 0x1402e5be0
-// <lambda_9fb19220fe446fc4b90c5e63f282daf5>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_1402e5bf0 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1458cd0a0;
-
-void BSResource_EntryDBBase_ForceLoadEntry(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_9fb19220_op_call(void* context, ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1458cd0a0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_1402e5bf0
-
-// @f4 0x1402e5c30
-// <lambda_9fb19220fe446fc4b90c5e63f282daf5>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_1402e5c40 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1458cd0a0;
-
-void BSResource_EntryDBBase_ForceLoadEntry(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_9fb19220(ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1458cd0a0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_1402e5c40
 
 // @f4 0x1402e5cb0
 // <lambda_1be21d53dd2103241d643857121faae0>::operator()   bsqueuedresourcecollection.h:251
@@ -839,63 +710,6 @@ uint32_t BSQueuedResourceCollection::BSQueuedResourceCollection_ProcessBusyHandl
 }
 }   // namespace f4m_1402e5f40
 
-// @f4 0x1402e60b0
-// BSQueuedResourceCollection<BSResource::EntryDB<BSModelDB::DBTraits>,1>::BSQueuedResourceCollection<BSResource::EntryDB<BSModelDB::DBTraits>,1>   bsqueuedresourcecollection.h:134
-namespace f4m_1402e60c0 {
-// The texture collection's virtual table and the table stored in its 0x60 slot.
-extern const void* const DAT_142c6f038[];
-extern const void* const DAT_142c6f0f0[];
-
-struct UnkCollectionEntry_1402e60c0
-{
-    uint64_t unk00;
-};
-
-struct UnkCollection_1402e60c0
-{
-    const void* const* vtable; // 0x00
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    const void* const* unk60;  // 0x60
-    uint64_t unk68;
-    uint64_t unk70;
-    uint64_t unk78;
-    uint64_t unk80;
-    uint32_t unk88;            // 0x88
-    uint32_t unk8C;
-    uint64_t unk90;
-    uint64_t unk98;
-    uint64_t unkA0;
-    UnkCollectionEntry_1402e60c0 unkA8; // 0xA8
-    uint32_t unkB0;            // 0xB0
-};
-
-void BSQueuedResourceCollectionBase_ctor(UnkCollection_1402e60c0* object);
-void* BSTArrayBase_ctor(uint32_t*);
-
-void* BSQueuedResourceCollection_ctor(UnkCollection_1402e60c0* object)
-{
-    BSQueuedResourceCollectionBase_ctor(object);
-
-    object->vtable = DAT_142c6f038;
-    object->unk60 = DAT_142c6f0f0;
-    object->unk88 = 0x80000000;
-    BSTArrayBase_ctor((uint32_t*)&object->unkA8);
-    object->unkB0 = 0xffffffff;
-
-    return object;
-}
-}   // namespace f4m_1402e60c0
-
 // @f4 0x1402e6160
 // ConcreteFormFactory<BGSArtObject,129>::ConcreteFormFactory<BGSArtObject,129>   tesform.h:206
 namespace f4m_1402e6170 {
@@ -940,123 +754,6 @@ ConcreteFormFactory<BGSArtObject, 129>::ConcreteFormFactory(const char* name)
     IFormFactory_RegisterFormFactory(129, this);
 }
 }   // namespace f4m_1402e6170
-
-// @f4 0x1402e61d0
-// BSQueuedResourceCollection<BSResource::EntryDB<BSModelDB::DBTraits>,1>::HandleEntry::HandleEntry   bsqueuedresourcecollection.h:109
-namespace f4m_1402e61e0 {
-struct Object
-{
-    uint64_t unknown000;
-    uint8_t unknown008[0x8];
-    uint32_t unknown010;
-};
-
-void BSFixedString_ctor_2(uint8_t* destination, uint8_t* source);
-
-Object* BSQueuedResourceCollection_HandleEntry_ctor(Object* destination, Object* source)
-{
-    destination->unknown000 = source->unknown000;
-    source->unknown000 = 0;
-    BSFixedString_ctor_2(destination->unknown008, source->unknown008);
-    destination->unknown010 = source->unknown010;
-    source->unknown010 = 0xffffffff;
-    return destination;
-}
-}   // namespace f4m_1402e61e0
-
-// @f4 0x1402e6220
-// BSQueuedResourceCollection<BSResource::EntryDB<BSModelDB::DBTraits>,1>::HandleEntry::HandleEntry   bsqueuedresourcecollection.h:104
-namespace f4m_1402e6230 {
-void BSFixedString_ctor_2(void* apThis, void* apArg);
-
-void** BSQueuedResourceCollection_HandleEntry_ctor_2(void** apThis, void** apOther, void* apArg)
-{
-	apThis[0] = *apOther;
-	*apOther = 0;
-	BSFixedString_ctor_2(apThis + 1, apArg);
-	*reinterpret_cast<int*>(apThis + 2) = -1;
-	return apThis;
-}
-}   // namespace f4m_1402e6230
-
-// @f4 0x1402e6260
-// BSQueuedResourceCollection<BSResource::EntryDB<BSModelDB::DBTraits>,1>::~BSQueuedResourceCollection<BSResource::EntryDB<BSModelDB::DBTraits>,1>
-namespace f4m_1402e6270 {
-struct Member60;
-struct ArrayCount;
-struct Member88;
-struct OwnerBase;
-void BSTArray_Clear(Member88* member, bool freeBlock) throw();
-void BSTArrayBase_dtor(ArrayCount* count) throw();
-void IEntryDB_PostFlushNotify_dtor(Member60* member) throw();
-void QueuedFile_dtor(OwnerBase* base) throw();
-
-// src: reasoned name
-struct Member60 {
-    char unknown000;
-    ~Member60() { IEntryDB_PostFlushNotify_dtor(this); }
-};
-
-// The count of an array; its destructor is the shared one.  src: BSTArray.h note
-struct ArrayCount {
-    uint32_t size;
-    ~ArrayCount() { BSTArrayBase_dtor(this); }
-};
-
-// A block owner whose array count sits at +0x20.  src: reasoned name
-struct Member88 {
-    char unknown000[0x20];
-    ArrayCount count;
-    ~Member88() { BSTArray_Clear(this, true); }
-};
-
-// src: reasoned name
-struct OwnerBase {
-    char unknown000;
-    ~OwnerBase() { QueuedFile_dtor(this); }
-};
-
-// An object whose members are torn down before its base.  src: reasoned name
-struct Owner1402e6270 : OwnerBase {
-    char unknown001[0x5f];
-    Member60 member60;
-    char unknown061[0x27];
-    Member88 member88;
-
-    ~Owner1402e6270();
-};
-
-// The members and the base are torn down.
-Owner1402e6270::~Owner1402e6270()
-{
-}
-}   // namespace f4m_1402e6270
-
-// @f4 0x1402e62b0
-// BSTArray<BSQueuedResourceCollection<BSResource::EntryDB<BSModelDB::DBTraits>,1>::HandleEntry,BSTSmallArrayHeapAllocator<24> >::~BSTArray<BSQueuedResourceCollection<BSResource::EntryDB<BSModelDB::DBTra   bstarray.inl:155
-namespace f4m_1402e62c0 {
-void BSTArray_Clear(void*, unsigned char);
-void BSTArrayBase_dtor(void*);
-
-void BSTArray_dtor(void* apArg1)
-{
-    BSTArray_Clear(apArg1, 1);
-    BSTArrayBase_dtor(reinterpret_cast<void*>(reinterpret_cast<uintptr_t>(apArg1) + 0x20));
-}
-}   // namespace f4m_1402e62c0
-
-// @f4 0x1402e62d0
-// BSTSmallArray<BSQueuedResourceCollection<BSResource::EntryDB<BSModelDB::DBTraits>,1>::HandleEntry,1>::~BSTSmallArray<BSQueuedResourceCollection<BSResource::EntryDB<BSModelDB::DBTraits>,1>::HandleEntry
-namespace f4m_1402e62e0 {
-void BSTArray_Clear(void*, unsigned char);
-void BSTArrayBase_dtor(void*);
-
-void BSTSmallArray_dtor(void* apArg1)
-{
-    BSTArray_Clear(apArg1, 1);
-    BSTArrayBase_dtor(reinterpret_cast<void*>(reinterpret_cast<uintptr_t>(apArg1) + 0x20));
-}
-}   // namespace f4m_1402e62e0
 
 // @f4 0x1402e62f0
 // ConcreteFormFactory<BGSArtObject,129>::~ConcreteFormFactory<BGSArtObject,129>   tesform.h:207
@@ -1103,64 +800,6 @@ ConcreteFormFactory<BGSArtObject, 129>::~ConcreteFormFactory()
 }
 }   // namespace f4m_1402e6300
 
-// @f4 0x1402e6350
-// BSQueuedResourceCollection<BSResource::EntryDB<BSModelDB::DBTraits>,1>::HandleEntry::~HandleEntry   bsqueuedresourcecollection.h:117
-namespace f4m_1402e6360 {
-// addr: 0x1402e6360
-// src: PC_PDB_2019 0x1402e6360
-// src: reasoned layout
-
-struct EntryBase_1402e6360 {
-    char unknown000[1];
-};
-
-// One ring queue of pending entries.
-struct EntryQueue_1402e6360 {
-    char unknown000[0x18];
-};
-
-// Model database with a ring of 512 release queues and the current queue index.
-struct ModelDB_1402e6360 {
-    char unknown000[0x88700];
-    EntryQueue_1402e6360 queues[512];
-    volatile uint32_t queueIndex;
-};
-
-struct BSFixedString_1402e6360 {
-    char unknown000[8];
-};
-
-extern ModelDB_1402e6360* DAT_1458cd0a0;
-void BSFixedString_dtor(BSFixedString_1402e6360* str);
-bool BSResource_EntryDBBaseUtil_ReleaseEntryAction(EntryBase_1402e6360* entry);
-void BSResource_EntryQueue_Push(EntryQueue_1402e6360* queue, EntryBase_1402e6360* entry);
-
-// Handle entry: resource handle, name, next busy index.
-struct HandleEntry_1402e6360 {
-    EntryBase_1402e6360* handle;
-    BSFixedString_1402e6360 name;
-    uint32_t nextBusy;
-
-    void BSQueuedResourceCollection_HandleEntry_dtor();
-};
-
-// Releases the name, then pushes the entry onto the previous release queue when requested.
-void HandleEntry_1402e6360::BSQueuedResourceCollection_HandleEntry_dtor()
-{
-    BSFixedString_dtor(&name);
-    EntryBase_1402e6360* entry = handle;
-    if (entry) {
-        ModelDB_1402e6360* db = DAT_1458cd0a0;
-        if (BSResource_EntryDBBaseUtil_ReleaseEntryAction(entry)) {
-            uint32_t prev = db->queueIndex;
-            prev += 511;
-            prev = ((prev & 511) ? prev : prev) & 511;
-            BSResource_EntryQueue_Push(&db->queues[prev], entry);
-        }
-    }
-}
-}   // namespace f4m_1402e6360
-
 // @f4 0x1402e63c0
 // NiPointer<BGSArtObjectCloneTask>::operator=   nismartpointer.h:155
 namespace f4m_1402e63d0 {
@@ -1185,84 +824,6 @@ RefCounted** NiPointer_op_assign(RefCounted** apThis, RefCounted* apObject)
 	return apThis;
 }
 }   // namespace f4m_1402e63d0
-
-// @f4 0x1402e6460
-// BSQueuedResourceCollection<BSResource::EntryDB<BSModelDB::DBTraits>,1>::`scalar deleting destructor'
-namespace f4m_1402e6470 {
-// src: PC_PDB_2019 0x1402e6470
-// BSQueuedResourceCollection<BSResource::EntryDB<BSModelDB::DBTraits>,1>::scalar deleting destructor
-
-extern uint8_t DAT_1438cc980;
-extern int DAT_1438cce00;
-
-void MemoryManager_UpdateInitState(void* allocator, int* lockState) throw();
-void MemoryManager_Deallocate(void* allocator, void* block, bool aligned) throw();
-void BSTArray_Clear(void* state, bool flag) throw();
-void BSTArrayBase_dtor(void* array) throw();
-void IEntryDB_PostFlushNotify_dtor(void* subObject) throw();
-void QueuedFile_dtor(void* object) throw();
-
-// src: RTTI QueuedFile
-struct QueuedFile {
-    ~QueuedFile() throw() { QueuedFile_dtor(this); }
-    void* vtable;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-};
-
-// src: RTTI BSResource::IEntryDB::PostFlushNotify
-struct PostFlushNotify {
-    ~PostFlushNotify() throw() { IEntryDB_PostFlushNotify_dtor(this); }
-    void* vtable;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-};
-
-// src: PC_PDB_2019 HandlesA, a one-slot small array of handle entries
-struct HandleArray {
-    ~HandleArray() throw() {
-        BSTArray_Clear(this, true);
-        BSTArrayBase_dtor(&count);
-    }
-    uint64_t slot00;
-    uint64_t slot08;
-    uint64_t slot10;
-    uint64_t slot18;
-    uint32_t count;
-};
-
-// src: PC_PDB_2019 BSQueuedResourceCollection<BSResource::EntryDB<BSModelDB::DBTraits>,1>
-struct ModelQueuedCollection : QueuedFile, PostFlushNotify {
-    __forceinline ~ModelQueuedCollection() throw() {}
-    HandleArray handles;
-    uint32_t busyList;
-};
-
-static inline void HeapFree(void* block) {
-    if (DAT_1438cce00 != 2)
-        MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-    MemoryManager_Deallocate(&DAT_1438cc980, block, false);
-}
-
-// Destroys the queued collection and, when asked, returns its memory to the heap.
-ModelQueuedCollection* BSQueuedResourceCollection_scalar_deleting_destructor(ModelQueuedCollection* self, unsigned int flags) {
-    self->~ModelQueuedCollection();
-    if (flags & 1)
-        HeapFree(self);
-    return self;
-}
-}   // namespace f4m_1402e6470
 
 // @f4 0x1402e64f0
 // ConcreteFormFactory<BGSArtObject,129>::`scalar deleting destructor'
@@ -1431,30 +992,6 @@ BGSArtObject* ConcreteFormFactory<BGSArtObject, static_cast<ENUM_FORM_ID>(129)>:
 }
 }   // namespace f4m_1402e69f0
 
-// @f4 0x1402e6ae0
-// BSQueuedResourceCollection<BSResource::EntryDB<BSModelDB::DBTraits>,1>::DoClearHandles   bsqueuedresourcecollection.h:237
-namespace f4m_1402e6af0 {
-void BSTArray_Clear(void*, bool);
-
-void BSQueuedResourceCollection_DoClearHandles(void* apArg1)
-{
-    BSTArray_Clear((uint8_t*)apArg1 + 0x88, true);
-}
-}   // namespace f4m_1402e6af0
-
-// @f4 0x1402e6af0
-// BSQueuedResourceCollection<BSResource::EntryDB<BSModelDB::DBTraits>,1>::DoForceLoad   bsqueuedresourcecollection.h:260
-namespace f4m_1402e6b00 {
-void BSQueuedResourceCollection_ProcessBusyHandles(void* apThis, void* apOut);
-
-void BSQueuedResourceCollection_DoForceLoad(char* apThis)
-{
-	char acBuffer[8];
-	BSQueuedResourceCollection_ProcessBusyHandles(apThis, acBuffer);
-	*reinterpret_cast<int*>(apThis + 0x78) = 0;
-}
-}   // namespace f4m_1402e6b00
-
 // @f4 0x1402e6b10
 // BSQueuedResourceCollection<BSResource::EntryDB<BSModelDB::DBTraits>,1>::DoGetBusyHandleCount   bsqueuedresourcecollection.h:234
 namespace f4m_1402e6b20 {
@@ -1517,53 +1054,6 @@ unsigned int BSQueuedResourceCollection_DoGetBusyHandleCount(BSQueuedResourceCol
     return self->uiBusyCount;
 }
 }   // namespace f4m_1402e6b20
-
-// @f4 0x1402e6bb0
-// BSQueuedResourceCollection<BSResource::EntryDB<BSModelDB::DBTraits>,1>::DoOnRequeue   bsqueuedresourcecollection.h:213
-namespace f4m_1402e6bc0 {
-void BSQueuedResourceCollection_ProcessBusyHandles_2(void* apThis, int* apValue);
-
-void BSQueuedResourceCollection_DoOnRequeue(void* apThis, void* apUnused, int aiValue)
-{
-	int iValue = aiValue;
-	BSQueuedResourceCollection_ProcessBusyHandles_2(apThis, &iValue);
-}
-}   // namespace f4m_1402e6bc0
-
-// @f4 0x1402e6bd0
-// BSQueuedResourceCollection<BSResource::EntryDB<BSModelDB::DBTraits>,1>::DoRegisterPostFlush   bsqueuedresourcecollection.h:230
-namespace f4m_1402e6be0 {
-struct Object
-{
-    uint8_t unknown000[0xf];
-    uint8_t unknown00f;
-    uint8_t unknown010[0x50];
-    uint8_t unknown060;
-};
-
-extern void* DAT_1458cd0a0;
-
-void BSResource_IEntryDB_RegisterPostFlushNotify(void* manager, void* field, uint8_t flag);
-
-void BSQueuedResourceCollection_DoRegisterPostFlush(Object* object)
-{
-    void* field = object ? &object->unknown060 : nullptr;
-    BSResource_IEntryDB_RegisterPostFlushNotify(DAT_1458cd0a0, field, object->unknown00f);
-}
-}   // namespace f4m_1402e6be0
-
-// @f4 0x1402e6bf0
-// BSQueuedResourceCollection<BSResource::EntryDB<BSModelDB::DBTraits>,1>::ForceLoad   bsqueuedresourcecollection.h:249
-namespace f4m_1402e6c00 {
-void BSQueuedResourceCollection_ProcessBusyHandles(void* apThis, void* apOut);
-
-void BSQueuedResourceCollection_ForceLoad(char* apThis)
-{
-	char acBuffer[8];
-	BSQueuedResourceCollection_ProcessBusyHandles(apThis, acBuffer);
-	*reinterpret_cast<int*>(apThis + 0x78) = 0;
-}
-}   // namespace f4m_1402e6c00
 
 // @f4 0x1402e6c10
 // BSQueuedResourceCollection<BSResource::EntryDB<BSModelDB::DBTraits>,1>::GenerateKey   bsqueuedresourcecollection.h:182
@@ -1659,22 +1149,6 @@ OBJECT_TYPE GetBGSArtObjectFactoryObjectType(const IFormFactory*)
     return static_cast<OBJECT_TYPE>(0x54);
 }
 }   // namespace f4m_1402e6cb0
-
-// @f4 0x1402e6cb0
-// BSQueuedResourceCollection<BSResource::EntryDB<BSModelDB::DBTraits>,1>::OnErrorImpl   bsqueuedresourcecollection.h:244
-namespace f4m_1402e6cc0 {
-// Does nothing (an empty override or callback).
-void BSQueuedResourceCollection_OnErrorImpl()
-{
-}
-}   // namespace f4m_1402e6cc0
-
-// @f4 0x1402e6cc0
-// BSQueuedResourceCollection<BSResource::EntryDB<BSModelDB::DBTraits>,1>::QRequestedHandles   bsqueuedresourcecollection.h:227
-namespace f4m_1402e6cd0 {
-struct Obj { char m_pad[1]; };
-Obj* BSQueuedResourceCollection_QRequestedHandles(Obj* self) { return (Obj*)((char*)self + 0x88); }
-}   // namespace f4m_1402e6cd0
 
 // @f4 0x1402e6cd0
 // NiPointer<BGSArtObjectCloneTask>::Release   nismartpointer.h:82

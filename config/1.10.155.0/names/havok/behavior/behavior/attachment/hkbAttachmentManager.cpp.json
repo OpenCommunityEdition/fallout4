@@ -1,20 +1,16 @@
 {
 "2": {
-"??0?$hkLocalArray@PEAUhkbAttachmentInstance@f4m_1418c8590@@@f4m_1418c8590@@QEAA@H@Z": "??0?$hkLocalArray@PEAUhkbAttachmentInstance@@@@QEAA@H@Z",
 "??0hkbAttachmentTargets@f4m_1418c6a30@@QEAA@XZ": "??0hkbAttachmentTargets@@QEAA@XZ",
 "??0hkbAttachmentTargets@f4m_1418c8650@@QEAA@XZ": "??0hkbAttachmentTargets@@QEAA@XZ",
 "??4hkbAttachmentTargets@f4m_1418c6a30@@QEAAAEAU01@AEBU01@@Z": "??4hkbAttachmentTargets@@QEAAAEAU0@AEBU0@@Z",
 "??_7hkbHandle@f4m_1418c8650@@6B@": "??_7hkbHandle@@6B@",
 "?_reserveMore@hkArrayUtil@f4m_1418c6ff0@@SAXAEAVhkMemoryAllocator@2@PEAXH@Z": "?_reserveMore@hkArrayUtil@@SAXAEAVhkMemoryAllocator@@PEAXH@Z",
 "?addConstraint@hkbAttachmentManager@f4m_1418c6a30@@AEAAXPEAUhkbAttachmentInstance@2@@Z": "?addConstraint@hkbAttachmentManager@@AEAAXPEAUhkbAttachmentInstance@@@Z",
-"?allocateFromNewSlab@hkLifoAllocator@f4m_1418c8590@@IEAAPEAXH@Z": "?allocateFromNewSlab@hkLifoAllocator@@IEAAPEAXH@Z",
 "?attach@hkbAttachmentManager@f4m_1418c6a30@@QEAAPEAUhkbAttachmentInstance@2@PEAUhkbAttachmentSetup@2@AEBUhkbAttachmentTargets@2@@Z": "?attach@hkbAttachmentManager@@QEAAPEAUhkbAttachmentInstance@@PEAVhkbAttachmentSetup@@AEBUhkbAttachmentTargets@@@Z",
 "?detach@hkbAttachmentManager@f4m_1418c6c80@@QEAAIPEAUhkbAttachmentInstance@2@_N@Z": "?detach@hkbAttachmentManager@@QEAAIPEAUhkbAttachmentInstance@@_N@Z",
 "?detachCharacter@hkbAttachmentManager@f4m_1418c6c80@@QEAAXPEAVhkbCharacter@2@@Z": "?detachCharacter@hkbAttachmentManager@@QEAAXPEAVhkbCharacter@@@Z",
 "?hkContainerHeapAllocator_s_alloc@f4m_1418c6ff0@@3VhkMemoryAllocator@1@A": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
-"?hkContainerHeapAllocator_s_alloc@f4m_1418c8590@@3VhkMemoryAllocator@1@A": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
 "?hkMemoryRouter_s_memoryRouter@f4m_1418c6a30@@3HA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
-"?hkMemoryRouter_s_memoryRouter@f4m_1418c8590@@3KA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
 "?insert@hkbAttachmentManager@f4m_1418c6a30@@AEAAXPEAUhkbAttachmentInstance@2@@Z": "?insert@hkbAttachmentManager@@AEAAXPEAUhkbAttachmentInstance@@@Z",
 "?insert@hkbAttachmentManager@f4m_1418c6ff0@@QEAAXPEAUhkbAttachmentInstance@2@@Z": "?insert@hkbAttachmentManager@@AEAAXPEAUhkbAttachmentInstance@@@Z"
 },

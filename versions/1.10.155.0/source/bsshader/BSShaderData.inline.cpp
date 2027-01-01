@@ -9,10 +9,12 @@ class __declspec(dllexport) NiAVObject;
 #include "bsshader/bslightingshaderpropertycolorcontroller.h"
 #include "bsshader/bslightingshaderpropertyfloatcontroller.h"
 #include "bsshader/bslightingshaderpropertyushortcontroller.h"
+#include "bsshader/bsshadertextureset.h"
 #include "bssystem/bsbasicstreamer.h"
 #include "bssystem/bsfixedstring.h"
 #include "gamebryo/corelibs/nimain/nialphaproperty.h"
 #include "gamebryo/corelibs/nimain/niavobject.h"
+#include "gamebryo/corelibs/nimain/nismartpointer.h"
 
 template BSStreamer::BaseT<BSStreamer::ScrapAllocator> const & BSStreamer::BaseT<BSStreamer::ScrapAllocator>::operator>><NiAlphaProperty::AlphaFunction>(NiAlphaProperty::AlphaFunction &) const;
 template BSStreamer::BaseT<BSStreamer::ScrapAllocator> const & BSStreamer::BaseT<BSStreamer::ScrapAllocator>::operator>><BSGraphics::TextureAddressMode>(BSGraphics::TextureAddressMode &) const;
@@ -26,8 +28,10 @@ template BSTArray<BSLightingShaderPropertyFloatController *, BSTArrayHeapAllocat
 template BSTArray<BSLightingShaderPropertyUShortController *, BSTArrayHeapAllocator>::BSTArray<BSLightingShaderPropertyUShortController *, BSTArrayHeapAllocator>();
 template BSStreamer::BaseT<BSStreamer::ScrapAllocator> const & BSStreamer::BaseT<BSStreamer::ScrapAllocator>::operator>>(BSFixedString &) const;
 template BSStreamer::BaseT<BSStreamer::ScrapAllocator> & BSStreamer::BaseT<BSStreamer::ScrapAllocator>::operator<<(BSFixedString const &);
+template bool NiPointer<BSShaderTextureSet>::operator!=(BSShaderTextureSet *) const;
 template BSEffectShaderPropertyColorController *& BSTArray<BSEffectShaderPropertyColorController *, BSTArrayHeapAllocator>::operator[](unsigned int);
 template BSEffectShaderPropertyFloatController *& BSTArray<BSEffectShaderPropertyFloatController *, BSTArrayHeapAllocator>::operator[](unsigned int);
 template BSLightingShaderPropertyColorController *& BSTArray<BSLightingShaderPropertyColorController *, BSTArrayHeapAllocator>::operator[](unsigned int);
 template BSLightingShaderPropertyFloatController *& BSTArray<BSLightingShaderPropertyFloatController *, BSTArrayHeapAllocator>::operator[](unsigned int);
 template BSLightingShaderPropertyUShortController *& BSTArray<BSLightingShaderPropertyUShortController *, BSTArrayHeapAllocator>::operator[](unsigned int);
+template BSShaderTextureSet & NiPointer<BSShaderTextureSet>::operator*() const;

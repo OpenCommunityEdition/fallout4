@@ -19,6 +19,7 @@ template hkResult hkArrayBase<hkBlockStreamBase::Block *>::_reserve(hkMemoryAllo
 template void hkArrayBase<hkBlockStreamBase::Block *>::_spliceInto(hkMemoryAllocator &, int, int, hkBlockStreamBase::Block *const *, int);
 template hkBlockStreamBase::Block ** hkArrayBase<hkBlockStreamBase::Block *>::begin();
 template int hkArrayBase<hkBlockStreamBase::Block *>::getSize() const;
+template void hkArray<hkBlockStreamBase::Block *, hkContainerHeapAllocator>::insertAt(int, hkBlockStreamBase::Block *const *, int);
 template hkBool hkArrayBase<hkBlockStreamBase::Block *>::isEmpty() const;
 template void hkArrayBase<hkBlockStreamBase::Block *>::popBack(int);
 template void hkArray<hkBlockStreamBase::Block *, hkContainerHeapAllocator>::pushBack(hkBlockStreamBase::Block *const &);

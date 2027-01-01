@@ -14,7 +14,9 @@ class __declspec(dllexport) BGSSaveGameBuffer;
 #include "shared/ai/bgsaiworldlocation.h"
 #include "shared/ai/bgsaiworldlocationcell.h"
 #include "shared/ai/bgstypeditem.h"
+#include "shared/tesforms/world/tesobjectcell.h"
 
+template bool BGSLoadGameBuffer::LoadFormID<TESObjectCELL>(TESObjectCELL *&);
 template void BGSSaveGameBuffer::SaveSimpleData<NiPoint3>(NiPoint3);
 template BGSTypedItem<BGSAIWorldLocationInteriorCell, BGSAIWorldLocation>::BGSTypedItem<BGSAIWorldLocationInteriorCell, BGSAIWorldLocation>();
 template BGSTypedItem<BGSAIWorldLocationInteriorCell, BGSAIWorldLocation>::~BGSTypedItem<BGSAIWorldLocationInteriorCell, BGSAIWorldLocation>();

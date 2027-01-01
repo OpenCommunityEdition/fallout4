@@ -484,45 +484,6 @@ void MovementAgentActorState_SaveGame(MovementAgentActorStateView* state, Moveme
 }
 }   // namespace f4m_142502e00
 
-// @f4 0x1425032f0
-// WeightedModifier<BSTSmartPointer<IMovementParameters,BSTSmartPointerIntrusiveRefCount> >::operator=   movementmodifiers.h:76
-namespace f4m_142503300 {
-struct RefCounted_141341290 {
-    void** vtable;
-    volatile long refCount;
-    uint32_t unk0c;
-};
-
-struct Obj_141341290 {
-    uint32_t unk00;
-    uint32_t pad04;
-    RefCounted_141341290* ptr;
-};
-
-typedef void (*FUN_VTABLE_DTOR_141341290)(RefCounted_141341290*, int);
-
-extern "C" Obj_141341290* WeightedModifier_op_assign(Obj_141341290* self, Obj_141341290* src)
-{
-    self->unk00 = src->unk00;
-    RefCounted_141341290* newPtr = src->ptr;
-    RefCounted_141341290* oldPtr = self->ptr;
-    if (newPtr != oldPtr) {
-        if (newPtr != nullptr) {
-            _InterlockedIncrement(&newPtr->refCount);
-        }
-        self->ptr = newPtr;
-        if (oldPtr != nullptr) {
-            if (_InterlockedDecrement(&oldPtr->refCount) == 0) {
-                FUN_VTABLE_DTOR_141341290 dtor =
-                    reinterpret_cast<FUN_VTABLE_DTOR_141341290>(oldPtr->vtable[0]);
-                dtor(oldPtr, 1);
-            }
-        }
-    }
-    return self;
-}
-}   // namespace f4m_142503300
-
 // @f4 0x1425034a0
 // IMovementSetState::`scalar deleting destructor'
 namespace f4m_1425034b0 {

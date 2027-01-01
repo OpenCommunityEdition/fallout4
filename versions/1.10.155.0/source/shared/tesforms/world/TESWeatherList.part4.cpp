@@ -330,61 +330,6 @@ void TESWeatherList::LoadWeatherListChunk(TESWeatherList *apWeatherList,
 }
 }   // namespace f4m_14048f7f0
 
-// @f4 0x14048fbb0
-// BSSimpleList<WeatherEntry *>::AddTail   bssimplelist.inl:237
-namespace f4m_14048fbc0 {
-// The global heap and its singleton state (2 = initialised).
-extern char DAT_1438cc980[];
-extern int DAT_1438cce00;
-void MemoryManager_UpdateInitState(void* heap, int* state);
-void* MemoryManager_Allocate(void* heap, size_t size, uint32_t alignment, bool aligned);
-
-// BSSimpleList<T*> node: the item and the next node.
-struct ListNode14048fbc0 {
-    explicit ListNode14048fbc0(void* const& value)
-    {
-        void* copy = value;
-        next = NULL;
-        item = copy;
-    }
-
-    void* item;               // 00
-    ListNode14048fbc0* next;  // 08
-
-    void BSSimpleList_AddTail(void* const& value, ListNode14048fbc0* (*createNode)(void* value, void* context), void* context);
-};
-
-// BSSimpleList::push_back: store `value` in the empty head, or append a node (from `createNode` when given).
-void ListNode14048fbc0::BSSimpleList_AddTail(void* const& value, ListNode14048fbc0* (*createNode)(void* value, void* context), void* context)
-{
-    if (value == NULL)
-    {
-        return;
-    }
-    ListNode14048fbc0* node = this;
-    while (node->next != NULL)
-    {
-        node = node->next;
-    }
-    if (node->item != NULL)
-    {
-        if (createNode != NULL)
-        {
-            node->next = createNode(value, context);
-            return;
-        }
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        void* memory = MemoryManager_Allocate(DAT_1438cc980, sizeof(ListNode14048fbc0), 0, false);
-        node->next = memory ? new (memory) ListNode14048fbc0(value) : NULL;
-        return;
-    }
-    node->item = value;
-}
-}   // namespace f4m_14048fbc0
-
 // @f4 0x14048fc80
 // BSSimpleList<WeatherEntry *>::BubbleSort   bssimplelist.inl:295
 namespace f4m_14048fc90 {
@@ -432,32 +377,6 @@ void BSSimpleList_BubbleSort(BSSimpleList<WeatherEntry*>* apThis, int (*apCompar
     }
 }
 }   // namespace f4m_14048fc90
-
-// @f4 0x14048fdb0
-// BSSimpleList<WeatherEntry *>::ShellSort   bssimplelist.inl:269
-namespace f4m_14048fdc0 {
-// src: PC_PDB_2019 0x14048fdc0
-struct WeatherEntry;
-
-void BSSimpleList_ShellSort(void* self, WeatherEntry** apArray, int (*aCompare)(WeatherEntry*, WeatherEntry*), int aiCount)
-{
-    int n = aiCount - 1;
-    int h = 1;
-    while (h <= n / 9)
-        h = 3 * h + 1;
-    for (; h > 0; h /= 3) {
-        for (int i = h; i <= n; i++) {
-            WeatherEntry* v = apArray[i];
-            int j = i;
-            while (j >= h && aCompare(v, apArray[j - h]) < 0) {
-                apArray[j] = apArray[j - h];
-                j -= h;
-            }
-            apArray[j] = v;
-        }
-    }
-}
-}   // namespace f4m_14048fdc0
 
 // @f4 0x14048ff20
 // BSSimpleList<WeatherEntry *>::Sort   bssimplelist.inl:410

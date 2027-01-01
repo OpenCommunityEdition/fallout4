@@ -243,59 +243,6 @@ uint32_t lambda_e0892cdc(void* arg0, char* arg1)
 }
 }   // namespace f4m_140c46ce0
 
-// @f4 0x140c46d00
-// BSTScatterTableKernel<BSTScatterTableTraits<unsigned int,IPipboyThrottledValue *,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<unsigned int>,BSTScatterTableHeapAllocator<BSTScatterT   bstscattertable.h:606
-namespace f4m_140c46d10 {
-struct ScatterTableEntry140c46d10
-{
-    uint32_t key;
-    uint64_t value;
-    ScatterTableEntry140c46d10* next;
-};
-
-struct ScatterTable140c46d10
-{
-    uint32_t pad00;
-    uint32_t capacity;
-    uint32_t free;
-    uint32_t good;
-    ScatterTableEntry140c46d10* sentinel;
-};
-
-// src: reasoned name (BSTScatterTable remove: finds the key in its bucket chain, hands the value out, unlinks it)
-bool ScatterTable_Remove_140c46d10(ScatterTable140c46d10* table, ScatterTableEntry140c46d10* entries, uint32_t hash, const uint32_t* key, uint64_t** value)
-{
-    bool removed = false;
-    if (entries) {
-        ScatterTableEntry140c46d10* entry = &entries[hash & (table->capacity - 1)];
-        if (entry->next) {
-            ScatterTableEntry140c46d10* previous = 0;
-            do {
-                if (entry->key == *key) {
-                    removed = true;
-                    **value = entry->value;
-                    ScatterTableEntry140c46d10* next = entry->next;
-                    if (next == table->sentinel) {
-                        if (previous)
-                            previous->next = table->sentinel;
-                        entry->next = 0;
-                    } else {
-                        entry->next = 0;
-                        memcpy_s(entry, sizeof(*entry), next, sizeof(*entry));
-                        next->next = 0;
-                    }
-                    ++table->free;
-                } else {
-                    previous = entry;
-                    entry = entry->next;
-                }
-            } while (!removed && entry != table->sentinel);
-        }
-    }
-    return removed;
-}
-}   // namespace f4m_140c46d10
-
 // @f4 0x140c46de0
 // BSTScatterTableBase<BSTScatterTableTraits<unsigned int,IPipboyThrottledValue *,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<unsigned int>,BSTScatterTableHeapAllocator<BSTScatterTab   bstscattertable.h:1505
 namespace f4m_140c46df0 {

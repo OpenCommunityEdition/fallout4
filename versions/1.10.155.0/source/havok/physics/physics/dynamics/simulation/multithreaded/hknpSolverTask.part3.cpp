@@ -96,58 +96,6 @@ void hkArrayUtil::destruct<hknpSolverSchedulerTask>(
 }
 }   // namespace f4m_1418fe7f0
 
-// @f4 0x1418fea70
-// hkLocalArray<hkHandle<unsigned short,65535,hkTaskGraph::TaskIdDiscriminant> >::hkLocalArray<hkHandle<unsigned short,65535,hkTaskGraph::TaskIdDiscriminant> >   hklocalarray.h:35
-namespace f4m_1418fea80 {
-extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
-extern "C" void* hkLifoAllocator_allocateFromNewSlab(void* lifo, int32_t alignedBytes);
-
-struct hkLifoAllocator_1418fea80 {
-    uint8_t pad00[0x10];
-    int32_t m_slabSize;
-    uint32_t pad14;
-    uint8_t* m_cur;
-    uint8_t* m_end;
-};
-
-struct hkLocalArray_1418fea80 {
-    uint16_t* m_data;
-    int32_t m_size;
-    int32_t m_capacityAndFlags;
-    uint16_t* m_localMemory;
-    int32_t m_initialCapacity;
-
-    hkLocalArray_1418fea80(int32_t capacity);
-};
-
-// Constructs a Havok LIFO-backed local array with the requested initial capacity.
-// src: PC_PDB_2019 0x1418fea80
-hkLocalArray_1418fea80::hkLocalArray_1418fea80(int32_t capacity)
-    : m_data(nullptr)
-    , m_size(0)
-    , m_capacityAndFlags(static_cast<int32_t>(0x80000000u))
-    , m_initialCapacity(capacity)
-{
-    uint16_t* mem = nullptr;
-    if (capacity != 0) {
-        hkLifoAllocator_1418fea80* lifo = static_cast<hkLifoAllocator_1418fea80*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        int32_t alignedBytes = ((capacity * static_cast<int32_t>(sizeof(uint16_t))) + 0x7f) & ~0x7f;
-        uint8_t* cur = lifo->m_cur;
-        uint8_t* next = cur + alignedBytes;
-        if (alignedBytes <= lifo->m_slabSize && next <= lifo->m_end) {
-            lifo->m_cur = next;
-            mem = reinterpret_cast<uint16_t*>(cur);
-        } else {
-            mem = static_cast<uint16_t*>(hkLifoAllocator_allocateFromNewSlab(lifo, alignedBytes));
-        }
-    }
-    m_data = mem;
-    m_localMemory = mem;
-    m_capacityAndFlags = capacity | static_cast<int32_t>(0x80000000u);
-}
-}   // namespace f4m_1418fea80
-
 // @f4 0x1418feb90
 // hkArray<hknpSolverSchedulerTask,hkContainerHeapAllocator>::~hkArray<hknpSolverSchedulerTask,hkContainerHeapAllocator>   hkarray.inl:533
 namespace f4m_1418feba0 {

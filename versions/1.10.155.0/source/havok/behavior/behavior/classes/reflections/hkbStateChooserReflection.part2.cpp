@@ -50,44 +50,6 @@ void* getVtablehkbStateChooserWrapper_f()
 }
 }   // namespace f4m_141ddf8e0
 
-// @f4 0x141ddf8e0
-// hkbCustomIdSelector::hkbCustomIdSelector   hkbcustomidselector.h:50
-namespace f4m_141ddf8f0 {
-struct Object;
-
-struct Object
-{
-    void* m0; // +0x0
-};
-
-extern unsigned char DAT_142e479d8[];
-
-Object* hkbCustomIdSelector_ctor(Object* apArg1)
-{
-    apArg1->m0 = DAT_142e479d8;
-    return apArg1;
-}
-}   // namespace f4m_141ddf8f0
-
-// @f4 0x141ddf8f0
-// hkbStateChooserWrapper::hkbStateChooserWrapper   hkbstatechooser.h:83
-namespace f4m_141ddf900 {
-struct Object;
-
-struct Object
-{
-    void* m0; // +0x0
-};
-
-extern unsigned char DAT_142e47a10[];
-
-Object* hkbStateChooserWrapper_ctor(Object* apArg1)
-{
-    apArg1->m0 = DAT_142e47a10;
-    return apArg1;
-}
-}   // namespace f4m_141ddf900
-
 // @f4 0x141ddf910
 // hkbStateChooserWrapper::~hkbStateChooserWrapper   hkbstatechooser.h:56
 namespace f4m_141ddf920 {

@@ -1,8 +1,9 @@
 // The inline functions and templates of headers that the original's compiler wrote out for TESIdleManager.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) TESConditionItem;
+class __declspec(dllexport) ActionOutput;
 class __declspec(dllexport) BGSAction;
 class __declspec(dllexport) TESIdleForm;
-class __declspec(dllexport) TESConditionItem;
 struct __declspec(dllexport) CONDITION_ITEM_DATA;
 
 #include "bscore/bscoretypes.h"
@@ -19,6 +20,7 @@ struct __declspec(dllexport) CONDITION_ITEM_DATA;
 #include "gamebryo/corelibs/nimain/nitstringmap.h"
 #include "shared/ai/tesconditionitem.h"
 #include "shared/formcomponents/tesform.h"
+#include "shared/misc/bgsactiondata.h"
 #include "shared/tesforms/character/bgsaction.h"
 #include "shared/tesforms/character/tesidleform.h"
 #include "shared/tesforms/character/tesidlemanager.h"

@@ -1612,36 +1612,6 @@ bool FUN_142328e40_Object::Render_ShadowFilter_IsContributing() const
 }
 }   // namespace f4m_142328e40
 
-// @f4 0x142328f20
-// Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Ptr<Scaleform::Render::Filter>,Scaleform::AllocatorGH<Scaleform::Ptr<Scaleform::Render::Filter>,2>,Scaleform::ArrayDefaultPolicy> >::RemoveAt   sf_array.h:578
-namespace f4m_142328f30 {
-// The block move from the C runtime; declared here so it binds to this image.
-extern "C" void* memmove(void* dst, const void* src, size_t count);
-
-// A heap array of reference counted objects.  src: reasoned name
-struct PtrList {
-    void** data;     // 0x00
-    size_t count;    // 0x08
-};
-
-extern "C" void Scaleform_RefCountImpl_Release(void* object);
-extern "C" void Scaleform_ArrayDataBase_ResizeNoConstruct(PtrList* list, PtrList* source, size_t index);
-
-// Removes the element at index: releases it, shifts the rest down and drops the count.
-// src: reasoned name
-void RemovePointerAt(PtrList* self, size_t index)
-{
-    if (self->count == 1)
-        return Scaleform_ArrayDataBase_ResizeNoConstruct(self, self, 0);
-    void* item = self->data[index];
-    if (item)
-        Scaleform_RefCountImpl_Release(item);
-    memmove(&self->data[index], &self->data[index + 1],
-            (self->count - index - 1) * sizeof(void*));
-    --self->count;
-}
-}   // namespace f4m_142328f30
-
 // @f4 0x1423293f0
 // Scaleform::Render::FilterSet::SetCacheAsBitmap   render_filters.cpp:272
 namespace f4m_142329400 {

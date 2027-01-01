@@ -27,14 +27,5 @@
 "?insert@?$hkCachedHashMap@UhkStringMapOperations@f4m_1419b0690@@UhkContainerHeapAllocator@@@f4m_1419b0690@@QEAAX_K0@Z": "?insert@?$hkCachedHashMap@UhkStringMapOperations@@UhkContainerHeapAllocator@@@@QEAAX_K0@Z",
 "DAT_142c4a7c0": "??_7hkBaseObject@@6B@",
 "hkMemoryRouter_s_memoryRouter": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A"
-},
-"5": {
-"?hkMemoryRouter_s_memoryRouter@f4m_1419b0a60@@3KA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
-"?hkMemoryRouter_s_memoryRouter@f4m_1419b0b30@@3V?$hkThreadLocalData@PEAVhkMemoryRouter@f4m_1419b0b30@@@1@A": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
-"?hkbExpressionCondition_dtor@f4m_1419b0b30@@YAXPEAVhkReferencedObject@1@@Z": "??1hkbExpressionCondition@@UEAA@XZ",
-"?hkbExpressionCondition_op_delete@f4m_1419b0a60@@YAXPEAUGameObject@1@_K@Z": "??3hkbExpressionCondition@@SAXPEAX_K@Z",
-"?hkbExpressionCondition_scalar_deleting_destructor@f4m_1419b0b30@@YAPEAXPEAVhkReferencedObject@1@I@Z": "??_EhkbExpressionCondition@@UEAAPEAXI@Z",
-"DAT_142c4a7c0": "??_7hkBaseObject@@6B@",
-"hkMemoryRouter_s_memoryRouter": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A"
 }
 }

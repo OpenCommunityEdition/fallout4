@@ -2,11 +2,16 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) NiQuaternion;
 struct __declspec(dllexport) SubgraphIdentifier;
+class __declspec(dllexport) BSILimbIKModifierSingleton;
+class __declspec(dllexport) IGamebryoSequenceGeneratorHolderSingleton;
+class __declspec(dllexport) IStateMachineCallbackSingleton;
+class __declspec(dllexport) IiStateTaggingListenerSingleton;
 
 #include "bsanimation/animationclipdatasingleton.h"
 #include "bsanimation/bsanimationgraphdata.h"
 #include "bsanimation/bsbehaviorgraphswapsingleton.h"
 #include "bsanimation/bsistatetagginglistenersingleton.h"
+#include "bsanimation/bslinearinterpolator.h"
 #include "bsanimation/bsstatemachinecallbacksingleton.h"
 #include "bsanimation/bssubgraphdatatypes.h"
 #include "bscore/bscoretypes.h"
@@ -19,7 +24,12 @@ struct __declspec(dllexport) SubgraphIdentifier;
 #include "bscore/bstsmallarray.h"
 #include "bscore/bsttuple.h"
 #include "bssystem/bsfixedstring.h"
+#include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "gamebryo/corelibs/nimain/niquaternion.h"
+#include "havok/source/behavior/behavior/statemachine/istatemachinecallbacksingleton.h"
+#include "havok/source/behavior/custom/generator/bsistatetagging/iistatetagginglistenersingleton.h"
+#include "havok/source/behavior/custom/generator/gamebryosequence/igamebryosequencegeneratorholdersingleton.h"
+#include "havok/source/behavior/custom/modifier/bslimbik/bsilimbikmodifiersingleton.h"
 #include "shared/animation/bgsanimationsubgraphdatasingleton.h"
 #include "shared/animation/bgsgamebryosequencegeneratorholdersingleton.h"
 #include "shared/animation/bslimbikmodifierutility.h"
@@ -82,6 +92,10 @@ template void BSTSingletonSDMOpStaticBuffer<BSiStateTaggingListenerSingleton>::D
 template void BSTArray<BSFixedString, BSTSmallArrayHeapAllocator<32>>::DestructItems(unsigned int, unsigned int);
 template BSTObjectArena<BSTTuple<BSFixedString, float>, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<BSTTuple<BSFixedString, float>, BSTObjectArenaScrapAlloc, 32>::End() const;
 template BSTObjectArena<AnimationGraphData::WeightedClipData, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<AnimationGraphData::WeightedClipData, BSTObjectArenaScrapAlloc, 32>::End() const;
+template NiQuaternion const * BSTInterpolatorData<NiQuaternion>::GetItemData() const;
+template NiQuaternion * BSTInterpolatorData<NiQuaternion>::GetItemDataRW() const;
+template unsigned short const * BSTInterpolatorData<NiPoint3>::GetTimeData() const;
+template unsigned short * BSTInterpolatorData<NiPoint3>::GetTimeDataRW() const;
 template void BSTSingletonSDM<AnimationClipDataSingleton, BSTSingletonSDMOpStaticBuffer>::InitSDM();
 template void BSTSingletonSDM<BGSAnimationSubGraphDataSingleton, BSTSingletonSDMOpStaticBuffer>::InitSDM();
 template void BSTSingletonSDM<BGSGamebryoSequenceGeneratorHolderSingleton, BSTSingletonSDMOpStaticBuffer>::InitSDM();
@@ -95,6 +109,8 @@ template void BSTSingletonSDMBase<BSTSDMTraits<BSLimbIKModifierUtility, BSTSingl
 template void BSTSingletonSDMBase<BSTSDMTraits<BSStateMachineCallbackSingleton, BSTSingletonSDMOpStaticBuffer<BSStateMachineCallbackSingleton>>>::InitSDM();
 template void BSTSingletonSDMBase<BSTSDMTraits<BSiStateTaggingListenerSingleton, BSTSingletonSDMOpStaticBuffer<BSiStateTaggingListenerSingleton>>>::InitSDM();
 template bool BSTArray<SubgraphHandle, BSTSmallArrayHeapAllocator<16>>::InitialReserve(unsigned int);
+template bool BSTInterpolatorData<NiQuaternion>::IsValid() const;
+template bool BSTInterpolatorData<NiQuaternion>::IsZeroBased() const;
 template void BSTSingletonSDM<AnimationClipDataSingleton, BSTSingletonSDMOpStaticBuffer>::KillSDM();
 template void BSTSingletonSDM<BGSAnimationSubGraphDataSingleton, BSTSingletonSDMOpStaticBuffer>::KillSDM();
 template void BSTSingletonSDM<BGSGamebryoSequenceGeneratorHolderSingleton, BSTSingletonSDMOpStaticBuffer>::KillSDM();
@@ -133,6 +149,8 @@ template BSBehaviorGraphSwapSingleton *& BSTSingletonSDMBase<BSTSDMTraits<BSBeha
 template BSLimbIKModifierUtility *& BSTSingletonSDMBase<BSTSDMTraits<BSLimbIKModifierUtility, BSTSingletonSDMOpStaticBuffer<BSLimbIKModifierUtility>>>::QInstancePtr();
 template BSStateMachineCallbackSingleton *& BSTSingletonSDMBase<BSTSDMTraits<BSStateMachineCallbackSingleton, BSTSingletonSDMOpStaticBuffer<BSStateMachineCallbackSingleton>>>::QInstancePtr();
 template BSiStateTaggingListenerSingleton *& BSTSingletonSDMBase<BSTSDMTraits<BSiStateTaggingListenerSingleton, BSTSingletonSDMOpStaticBuffer<BSiStateTaggingListenerSingleton>>>::QInstancePtr();
+template char * BSTInterpolatorData<NiQuaternion>::QPtr() const;
+template unsigned int BSTInterpolatorData<NiPoint3>::QSize() const;
 template void BSTArray<SubgraphHandle, BSTSmallArrayHeapAllocator<16>>::RemoveFast(unsigned int, unsigned int);
 template void BSTObjectArena<AnimationGraphData::WeightedClipData, BSTObjectArenaScrapAlloc, 32>::RemoveHeadPage(bool);
 template BSTArrayConstIterator<SubgraphHandle> BSTArray<SubgraphHandle, BSTSmallArrayHeapAllocator<16>>::begin() const;

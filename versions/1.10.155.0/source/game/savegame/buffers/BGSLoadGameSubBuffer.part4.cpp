@@ -1018,59 +1018,6 @@ uint32_t lambda_6dcb0e41_op_call(Functor_140d08240* self, Form_140d08240** form)
 }
 }   // namespace f4m_140d08240
 
-// @f4 0x140d082a0
-// BSTScatterTableKernel<BSTScatterTableTraits<TESForm *,BGSLoadGameSubBuffer,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<TESForm *>,BSTScatterTableHeapAllocator<BSTScatterTableEntry   bstscattertable.h:606
-namespace f4m_140d082b0 {
-struct ScatterTableEntry140d082b0
-{
-    uint64_t key;
-    uint64_t value;
-    ScatterTableEntry140d082b0* next;
-};
-
-struct ScatterTable140d082b0
-{
-    uint32_t pad00;
-    uint32_t capacity;
-    uint32_t free;
-    uint32_t good;
-    ScatterTableEntry140d082b0* sentinel;
-};
-
-// src: reasoned name (BSTScatterTable remove: finds the key in its bucket chain, hands the value out, unlinks it)
-bool ScatterTable_Remove_140d082b0(ScatterTable140d082b0* table, ScatterTableEntry140d082b0* entries, uint32_t hash, const uint64_t* key, uint64_t** value)
-{
-    bool removed = false;
-    if (entries) {
-        ScatterTableEntry140d082b0* entry = &entries[hash & (table->capacity - 1)];
-        if (entry->next) {
-            ScatterTableEntry140d082b0* previous = 0;
-            do {
-                if (entry->key == *key) {
-                    removed = true;
-                    **value = entry->value;
-                    ScatterTableEntry140d082b0* next = entry->next;
-                    if (next == table->sentinel) {
-                        if (previous)
-                            previous->next = table->sentinel;
-                        entry->next = 0;
-                    } else {
-                        entry->next = 0;
-                        memcpy_s(entry, sizeof(*entry), next, sizeof(*entry));
-                        next->next = 0;
-                    }
-                    ++table->free;
-                } else {
-                    previous = entry;
-                    entry = entry->next;
-                }
-            } while (!removed && entry != table->sentinel);
-        }
-    }
-    return removed;
-}
-}   // namespace f4m_140d082b0
-
 // @f4 0x140d08440
 // BSTScatterTableBase<BSTScatterTableTraits<TESForm *,BGSLoadGameSubBuffer,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<TESForm *>,BSTScatterTableHeapAllocator<BSTScatterTableEntry<T   bstscattertable.h:962
 namespace f4m_140d08450 {

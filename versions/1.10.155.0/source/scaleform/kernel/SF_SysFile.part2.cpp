@@ -1,54 +1,6 @@
 #include "f4_common.h"
 #include <new>
 
-// @f4 0x14235e780
-// Scaleform::DelegatedFile::DelegatedFile   sf_file.h:293
-namespace f4m_14235e790 {
-namespace Scaleform {
-
-class RefCountImplCore
-{
-public:
-    RefCountImplCore() : RefCount(1) {}
-    virtual ~RefCountImplCore();
-    volatile int RefCount;
-};
-
-class RefCountImpl : public RefCountImplCore {};
-
-template <class C, int S> class RefCountBase : public RefCountImpl {};
-
-class File : public RefCountBase<File, 2> {};
-
-}
-
-void Scaleform_RefCountImpl_AddRef(Scaleform::File* apObject);
-
-extern void* DAT_142efff20[];
-
-namespace Scaleform {
-
-class DelegatedFile
-{
-public:
-    DelegatedFile(File* pfile);
-
-    RefCountImplCore kRefCount;
-    File* pFile;
-};
-
-// src: PC_PDB_2019 0x14235e790
-DelegatedFile::DelegatedFile(File* pfile)
-{
-    *reinterpret_cast<void***>(this) = DAT_142efff20;
-    if (pfile)
-        Scaleform_RefCountImpl_AddRef(pfile);
-    pFile = pfile;
-}
-
-}
-}   // namespace f4m_14235e790
-
 // @f4 0x14235e820
 // Scaleform::SysFile::SysFile   sf_sysfile.cpp:74
 namespace f4m_14235e830 {

@@ -158,19 +158,3 @@ void TESImageSpaceModifier_Apply(Modifier* modifier, float elapsed, float weight
     ImageSpaceManager_ApplyModifier(ImageSpaceManager_pInstance, &layers[0], &layers[1], &effects, weight);
 }
 }   // namespace f4m_14039a430
-
-// @f4 0x14039be10
-// NiColorA::operator==   nicolor.inl:178
-namespace f4m_14039be20 {
-extern "C" bool NiColorA_op_equals(const float* self, const float* other)
-{
-    if (self[0] == other[0] &&
-        self[1] == other[1] &&
-        self[2] == other[2] &&
-        self[3] == other[3])
-    {
-        return true;
-    }
-    return false;
-}
-}   // namespace f4m_14039be20

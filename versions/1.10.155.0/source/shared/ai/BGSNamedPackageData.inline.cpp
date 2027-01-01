@@ -54,10 +54,12 @@ template BSTArrayConstIterator<BGSPackageDataNameMap::NameMapData> & BSTArrayCon
 template BSTArrayIterator<BGSPackageDataNameMap::NameMapData> & BSTArrayIterator<BGSPackageDataNameMap::NameMapData>::operator++();
 template unsigned int BSTArray<IPackageData *, BSScrapArrayAllocator>::Add(IPackageData *const &);
 template unsigned int BSTArray<BGSPackageDataNameMap::NameMapData, BSTArrayHeapAllocator>::Add(BGSPackageDataNameMap::NameMapData const &);
+template unsigned int BSTArray<BGSPackageDataNameMap::NameMapData, BSTArrayHeapAllocator>::Add();
 template unsigned int BSTArray<IPackageData *, BSScrapArrayAllocator>::AddUninitialized();
 template unsigned int BSTArray<BGSPackageDataNameMap::NameMapData, BSTArrayHeapAllocator>::AddUninitialized();
 template void BSTArray<IPackageData *, BSScrapArrayAllocator>::Clear(bool);
 template void BSTArray<BGSPackageDataNameMap::NameMapData, BSTArrayHeapAllocator>::Clear(bool);
+template void BSTArray<BGSPackageDataNameMap::NameMapData, BSTArrayHeapAllocator>::ConstructDefaultItems(unsigned int, unsigned int);
 template void StaticAllocator<BSTScatterTableEntry<BSFixedString, IBSTCreator<IPackageData> const *, BSTScatterTableDefaultKVStorage>, 256>::Deallocate(BSTScatterTableEntry<BSFixedString, IBSTCreator<IPackageData> const *, BSTScatterTableDefaultKVStorage> *) const;
 template void BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, IBSTCreator<IPackageData> const *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTStaticHashMapBase<BSFixedString, IBSTCreator<IPackageData> const *, 256, BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<BSFixedString, IBSTCreator<IPackageData> const *, BSTScatterTableDefaultKVStorage>>, 256>>::DestructEntry(BSTScatterTableEntry<BSFixedString, IBSTCreator<IPackageData> const *, BSTScatterTableDefaultKVStorage> *);
 template void BSTArray<IPackageData *, BSScrapArrayAllocator>::DestructItems(unsigned int, unsigned int);

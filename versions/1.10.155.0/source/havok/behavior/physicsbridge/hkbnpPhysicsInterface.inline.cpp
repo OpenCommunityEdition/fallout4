@@ -1,18 +1,13 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hkbnpPhysicsInterface.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
-class __declspec(dllexport) hkFixedBlockStreamAllocator;
-class __declspec(dllexport) hkbnpRagdollPoweredConstraintController;
-class __declspec(dllexport) hkbnpRagdollRigidBodyController;
-
 #include "havok/behavior/physicsbridge/hkbnpphysicsinterface.h"
-#include "havok/behavior/physicsbridge/ragdollcontroller/powered/hkbnpragdollpoweredconstraintcontroller.h"
-#include "havok/behavior/physicsbridge/ragdollcontroller/rigidbody/hkbnpragdollrigidbodycontroller.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
-#include "havok/common/base/container/blockstream/allocator/fixed/hkfixedblockstreamallocator.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
 #include "havok/common/base/object/hkreferencedobject.h"
+#include "havok/common/base/types/hkbasetypes.h"
 #include "havok/common/base/types/hktrait.h"
+#include "havok/source/behavior/utilities/physics/hkbphysicsbasetypes.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/container/blockstream/allocator/hkblockstreamallocator.h"
 #include "havok/source/common/base/thread/pool/hkthreadpool.h"
@@ -49,6 +44,7 @@ template void hkbnpRefCountedId<hkHandle<unsigned int, 2147483647, hknpConstrain
 template void hkbnpRefCountedId<hknpBodyId>::operator delete(void *, unsigned __int64);
 template void hkRefPtr<hkTaskQueue>::operator=(hkTaskQueue *);
 template void hkRefPtr<hkThreadPool>::operator=(hkThreadPool *);
+template hkBool hkEnum<hkbShapeSetup::Type, signed char>::operator==(hkbShapeSetup::Type) const;
 template bool hkHandle<unsigned int, 2147483647, hknpConstraintIdDiscriminant>::operator==(hkHandle<unsigned int, 2147483647, hknpConstraintIdDiscriminant>) const;
 template hkbnpRefCountedId<hkHandle<unsigned int, 2147483647, hknpConstraintIdDiscriminant>> *& hkArrayBase<hkbnpRefCountedId<hkHandle<unsigned int, 2147483647, hknpConstraintIdDiscriminant>> *>::operator[](int);
 template hkbnpRefCountedId<hkHandle<unsigned int, 2147483647, hknpConstraintIdDiscriminant>> *const & hkArrayBase<hkbnpRefCountedId<hkHandle<unsigned int, 2147483647, hknpConstraintIdDiscriminant>> *>::operator[](int) const;

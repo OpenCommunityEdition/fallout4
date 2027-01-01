@@ -1,9 +1,12 @@
 // The inline functions and templates of headers that the original's compiler wrote out for CombatBehaviorFlowControl.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) CombatBehaviorTreeNode;
+
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
 #include "bscore/bsttuple.h"
 #include "game/ai/combat/combatbehaviorthread.h"
+#include "game/ai/combat/combatbehaviortreenode.h"
 
 template unsigned int BSTArray<BSTTuple<unsigned int, float>, BSScrapArrayAllocator>::Add<unsigned int, float>(unsigned int, float);
 template void BSTArray<BSTTuple<unsigned int, float>, BSScrapArrayAllocator>::ConstructItems<unsigned int, float>(unsigned int, unsigned int, unsigned int, float);

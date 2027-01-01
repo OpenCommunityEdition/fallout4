@@ -1343,38 +1343,6 @@ VtableObject* TESTexture1024_ctor(VtableObject* object)
 }
 }   // namespace f4m_14048e950
 
-// @f4 0x14048e990
-// BSSimpleList<TESWeather::WeatherSound *>::~BSSimpleList<TESWeather::WeatherSound *>   bssimplelist.inl:40
-namespace f4m_14048e9a0 {
-struct ListNode {
-    void* field_0;
-    ListNode* next;
-};
-
-extern int DAT_1438cce00;
-extern char DAT_1438cc980;
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, int flags);
-
-// Releases every node of a singly linked list, recursively releasing each node's own list.
-void BSSimpleList_dtor(ListNode* list)
-{
-    while (list->next) {
-        ListNode* next = list->next->next;
-        list->next->next = 0;
-        ListNode* node = list->next;
-        if (node) {
-            BSSimpleList_dtor(node);
-            if (DAT_1438cce00 != 2)
-                MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-            MemoryManager_Deallocate(&DAT_1438cc980, node, 0);
-        }
-        list->next = next;
-    }
-    list->field_0 = 0;
-}
-}   // namespace f4m_14048e9a0
-
 // @f4 0x14048ebd0
 // SkyStaticFunctors::InitSkyStaticFunctor::operator()   tesweather.cpp:87
 namespace f4m_14048ebe0 {
@@ -1427,36 +1395,6 @@ int SkyStaticFunctors_InitSkyStaticFunctor_op_call(FormHolder_14048ebe0* holder,
 }
 }   // namespace f4m_14048ebe0
 
-// @f4 0x14048ec70
-// BSSimpleList<TESWeather::WeatherSound *>::`scalar deleting destructor'
-namespace f4m_14048ec80 {
-extern int DAT_1438cce00;
-extern BSSpinLock DAT_1438cc980;
-extern void MemoryManager_UpdateInitState(BSSpinLock*, int*);
-extern void MemoryManager_Deallocate(BSSpinLock*, void*, int);
-extern void BSSimpleList_RemoveAll(void*, int, int);
-
-// Stand-in (Q5 flagged until include/ has the class).
-class Cls14048ec80 {
-public:
-    void* vtbl;             // +0x00 (unused here; shape-compatible)
-
-    Cls14048ec80* BSSimpleList_scalar_deleting_destructor(int flags);
-};
-
-Cls14048ec80* Cls14048ec80::BSSimpleList_scalar_deleting_destructor(int flags)
-{
-    BSSimpleList_RemoveAll(this, 0, 0);
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(&DAT_1438cc980, this, 0);
-    }
-    return this;
-}
-}   // namespace f4m_14048ec80
-
 // @f4 0x14048edb0
 // TESTexture1024::`scalar deleting destructor'
 namespace f4m_14048edc0 {
@@ -1507,68 +1445,6 @@ void* TESWeather_scalar_deleting_destructor(void* object, uint32_t flags)
 }
 }   // namespace f4m_14048ee20
 
-// @f4 0x14048eed0
-// BSSimpleList<TESWeather::WeatherSound *>::AddTail   bssimplelist.inl:237
-namespace f4m_14048eee0 {
-// The global heap and its singleton state (2 = initialised).
-extern char DAT_1438cc980[];
-extern int DAT_1438cce00;
-void MemoryManager_UpdateInitState(void* heap, int* state);
-void* MemoryManager_Allocate(void* heap, size_t size, uint32_t alignment, bool aligned);
-
-// BSSimpleList<T*> node: the item and the next node.
-struct ListNode14048eee0 {
-    explicit ListNode14048eee0(void* const& value)
-    {
-        void* copy = value;
-        next = NULL;
-        item = copy;
-    }
-
-    void* item;               // 00
-    ListNode14048eee0* next;  // 08
-
-    void BSSimpleList_AddTail(void* const& value, ListNode14048eee0* (*createNode)(void* value, void* context), void* context);
-};
-
-// BSSimpleList::push_back: store `value` in the empty head, or append a node (from `createNode` when given).
-void ListNode14048eee0::BSSimpleList_AddTail(void* const& value, ListNode14048eee0* (*createNode)(void* value, void* context), void* context)
-{
-    if (value == NULL)
-    {
-        return;
-    }
-    ListNode14048eee0* node = this;
-    while (node->next != NULL)
-    {
-        node = node->next;
-    }
-    if (node->item != NULL)
-    {
-        if (createNode != NULL)
-        {
-            node->next = createNode(value, context);
-            return;
-        }
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        void* memory = MemoryManager_Allocate(DAT_1438cc980, sizeof(ListNode14048eee0), 0, false);
-        node->next = memory ? new (memory) ListNode14048eee0(value) : NULL;
-        return;
-    }
-    node->item = value;
-}
-}   // namespace f4m_14048eee0
-
-// @f4 0x14048f0b0
-// BSSimpleList<TESWeather::WeatherSound *>::GetItem   bssimplelist.inl:80
-namespace f4m_14048f0c0 {
-// Returns the object itself.
-void* BSSimpleList_GetItem(void* self) { return self; }
-}   // namespace f4m_14048f0c0
-
 // @f4 0x14048f0c0
 // TESTexture1024::GetMaxAllowedSize   testexture1024.h:27
 namespace f4m_14048f0d0 {
@@ -1579,64 +1455,6 @@ unsigned int TESTexture1024_GetMaxAllowedSize(const TESTexture1024*)
     return 0x400u;
 }
 }   // namespace f4m_14048f0d0
-
-// @f4 0x14048f0d0
-// BSSimpleList<TESWeather::WeatherSound *>::GetNext   bssimplelist.inl:86
-namespace f4m_14048f0e0 {
-struct UnkObject {
-    uint64_t unk00;
-    void* unk08;
-};
-
-void* BSSimpleList_GetNext(UnkObject* self) {
-    return self->unk08;
-}
-}   // namespace f4m_14048f0e0
-
-// @f4 0x14048f1a0
-// BSSimpleList<TESWeather::WeatherSound *>::RemoveAll   bssimplelist.inl:19
-namespace f4m_14048f1b0 {
-struct MemoryManager;
-
-extern MemoryManager DAT_1438cc980;
-extern int32_t DAT_1438cce00;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
-
-struct ListNode
-{
-    typedef void (*NodeDisposer)(ListNode* node, void* context);
-
-    void* value;
-    ListNode* next;
-
-    void BSSimpleList_RemoveAll(NodeDisposer dispose, void* context);
-};
-
-void ListNode::BSSimpleList_RemoveAll(NodeDisposer dispose, void* context)
-{
-    while (next)
-    {
-        ListNode* following = next->next;
-        next->next = 0;
-        if (dispose)
-            dispose(next, context);
-        else
-        {
-            ListNode* detached = next;
-            if (detached)
-            {
-                detached->BSSimpleList_RemoveAll(0, 0);
-                if (DAT_1438cce00 != 2)
-                    MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-                MemoryManager_Deallocate(&DAT_1438cc980, detached, false);
-            }
-        }
-        next = following;
-    }
-    value = 0;
-}
-}   // namespace f4m_14048f1b0
 
 // @f4 0x1429ce950
 // `dynamic initializer for 'TESWeather::kImageSpaceBaseData''   tesweather.cpp:63

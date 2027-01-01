@@ -124,7 +124,6 @@
 "?BSFaceGenAnimationData_SetLidsToFollowEyes@f4m_1409bf900@@YAXPEAXM@Z": "?SetLidsToFollowEyes@BSFaceGenAnimationData@@QEAAXM@Z",
 "?BSSpinLock_Lock@f4m_1409bfdb0@@YAXPEAUBSSpinLock@@I@Z": "?Lock@BSSpinLock@@QEAAXPEBD@Z",
 "?BSSpinLock_Lock@f4m_1409c0af0@@YAXPEAUBSSpinLock@@PEBD@Z": "?Lock@BSSpinLock@@QEAAXPEBD@Z",
-"?BSSwap_f@f4m_1409c0c30@@YAXPEAVHolder@1@PEAVSmartPointer@1@@Z": "??$BSSwap@V?$NiPointer@VBSFaceGenAnimationData@@@@@@YAXAEAV?$NiPointer@VBSFaceGenAnimationData@@@@0@Z",
 "?ChangeEyeTarget@EyeTrackingService@f4m_1409bfff0@@YAXIAEBUNiPointerAV@2@@Z": "?ChangeEyeTarget@EyeTrackingService@@YAXIAEBV?$NiPointer@VNiAVObject@@@@@Z",
 "?ChangePlayersEye@EyeTrackingService@f4m_1409bfbf0@@YAXAEBV?$NiPointer@VNiAVObject@f4m_1409bfbf0@@@2@0@Z": "?ChangePlayersEye@EyeTrackingService@@YAXAEBV?$NiPointer@VNiAVObject@@@@0@Z",
 "?DAT_140000000@f4m_1409bf7d0@@3PAEA": "_sub_140000000",

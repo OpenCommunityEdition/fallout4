@@ -7,19 +7,11 @@
 #include "gamebryo/corelibs/nimain/nipoint4.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "havok/source/physics/physics/dynamics/body/hknpbodyid.h"
-#include "havok/source/physics/physics/dynamics/body/hknpbodymanager.h"
 #include "sdk/nvidia/include/flex.h"
 #include "sdk/nvidia/include/flexext.h"
 #include "shared/nvflex/debrisrenderer.h"
 #include "shared/nvflex/pinnedarrayallocator.h"
 #include "shared/nvflex/utility.h"
-
-template <class Function, Function pFunction>
-struct Emit {
-    static Function pAddress;
-};
-template <class Function, Function pFunction>
-Function Emit<Function, pFunction>::pAddress = pFunction;
 
 template void BSTArray<FlexExtForceField, NVFlex::PinnedArrayAllocator>::ConstructItems<FlexExtForceField const &>(unsigned int, unsigned int, FlexExtForceField const &);
 template void BSTArray<hknpBodyId, BSTArrayHeapAllocator>::ConstructItems<hknpBodyId const &>(unsigned int, unsigned int, hknpBodyId const &);
@@ -106,4 +98,3 @@ template bool BSTArray<NVFlex::Quaternion, BSTArrayHeapAllocator>::SetSize(unsig
 template bool BSTArray<NiPoint3, BSTArrayHeapAllocator>::SetSize(unsigned int);
 template bool BSTArray<NiPoint3, NVFlex::PinnedArrayAllocator>::SetSize(unsigned int);
 template bool BSTArray<NiPoint4, BSTArrayHeapAllocator>::SetSize(unsigned int);
-template struct Emit<bool (hknpBodyManager::BodyIterator::*)() const, &hknpBodyManager::BodyIterator::isValid>;

@@ -9,6 +9,7 @@
 It compiles what has changed first (ninja). A function matches when all its bytes are the original's and everything it refers to, by name, is
 where the original refers to. Run bootstrap.py first."""
 import argparse
+import collections
 import json
 import re
 import subprocess
@@ -36,6 +37,20 @@ def pdb_name(name):
     return "::".join([*scopes, f"`dynamic {kind} for '{found[2]}''"])
 
 
+def family(name):
+    """What kind of name that no two compilations share a function has, and the part of it that they do: lambdas have a hash in theirs, and so have unnamed
+    namespaces; the PDB writes initializers of static members of templates in another way. None for an ordinary name."""
+    if "<lambda_" in name:
+        last = name.split("@<lambda_")[0] if name.startswith("?") else name.rsplit("::", 1)[-1]
+        return "lambda", "call" if re.match(r"\?\?R|operator\(\)", last) else ""
+    if name.startswith(("??__E", "??__F")) or "`dynamic " in name:
+        return "initializer" if name.startswith("??__E") or "`dynamic initializer" in name else "atexit", ""
+    if "?A0x" in name or "`anonymous namespace'" in name:
+        found = re.match(r"\?(\w+)@", name) or re.search(r"(\w+)(?:<.*>)?$", name)
+        return ("unnamed", found[1]) if found else None
+    return None
+
+
 class Original:
     """A program to compare with."""
 
@@ -49,6 +64,7 @@ class Original:
         self.modules = {}
         for i, (name, _) in enumerate(self.symbols.modules):
             self.modules.setdefault(re.split(r"[\\/]", name)[-1].rsplit(".", 1)[0].lower(), set()).add(i)
+        self.names = {address: name for address, _, name, _ in self.symbols.functions}
         self.functions = {}  # {module: {address: size}}
         for address, size, _, module in self.symbols.functions:
             self.functions.setdefault(module, {})[address] = size
@@ -82,7 +98,35 @@ class Original:
             why, address = next((x for x in answers if x[0] is None), answers[0])
             taken.add(address)
             results.append((name, address, wanted[address], why))
+        if obj:
+            results += self.pair(obj, wanted, {a for _, a, _, why in results if why is None}, unnamed)
         return results, wanted
+
+    def pair(self, obj, wanted, taken, unnamed):
+        """Functions whose names say nothing: those with the same code, and the same functions and variables in it, are the same."""
+        ours, results = collections.defaultdict(list), []
+        for name, definitions in obj.functions().items():
+            kind = family(name)
+            if kind and not self.symbols.places(name):
+                ours[kind] += [(name, d) for d in definitions]
+        if not ours:
+            return results
+        names = {}
+        for address in wanted:
+            if address not in taken:
+                kind = family(self.names.get(address, ""))
+                if kind:
+                    names.setdefault(kind, []).append(address)
+        for kind, addresses in names.items():
+            left = ours.get(kind, [])
+            for address in sorted(addresses):
+                size = wanted[address]
+                for i, (name, (section, start)) in enumerate(left):
+                    if len(obj.contents(section)) - start == size and self.difference(obj, section, start, address, size, dict(unnamed)) is None:
+                        results.append((name, address, size, None))
+                        del left[i]
+                        break
+        return results
 
     def follow(self, address):
         """Where a jump of the incremental linker leads: Fallout4Beta.exe calls through a table of them."""
@@ -134,7 +178,7 @@ class Original:
                 if self.final and int(UNNAMED.fullmatch(name)[1], 16) != to or unnamed.setdefault(name, to) != to:
                     return f"refers to {to:#x}, not to {name}"
             else:
-                places = self.symbols.places(pdb_name(name))
+                places = {program.base} if name == "__ImageBase" else self.symbols.places(pdb_name(name))
                 if not places and re.fullmatch(r"(_sub_|function_)([0-9A-Fa-f]{9})", name):
                     places = {int(name[-9:], 16)} if self.final else set()
                 if places and to not in places or not places and unnamed.setdefault(name, to) != to:

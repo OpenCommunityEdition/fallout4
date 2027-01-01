@@ -11,9 +11,11 @@ namespace BGSMod { namespace Property { class __declspec(dllexport) Mod; } }
 #include "bsmain/setting.h"
 #include "bssystem/bsbasicstreamer.h"
 #include "shared/formcomponents/bgsmod_container.h"
+#include "shared/formcomponents/tesform.h"
 #include "shared/misc/xgamesetting.h"
 #include "shared/tesforms/character/bgskeyword.h"
 #include "shared/tesforms/gameplay/bgsdefaultobject.h"
+#include "shared/tesforms/objects/bgsmod_object.h"
 #include "shared/tesforms/objects/bgsmod_property.h"
 
 template BSStreamer::BaseT<BSStreamer::ScrapAllocator> const & BSStreamer::BaseT<BSStreamer::ScrapAllocator>::operator>><unsigned char>(unsigned char &) const;
@@ -30,6 +32,8 @@ template void BSTArray<BSTTuple<BGSKeyword const *, unsigned int>, BSScrapArrayA
 template void BSTArray<BGSMod::Attachment::Instance, BSScrapArrayAllocator>::ConstructItems<BGSMod::Attachment::Instance const &>(unsigned int, unsigned int, BGSMod::Attachment::Instance const &);
 template unsigned int Find<BSTTuple<BGSKeyword const *, unsigned int>, ArrayEqualFunctor<BSTTuple<BGSKeyword const *, unsigned int>, BSTTuple<BGSKeyword const *, unsigned int>>, BSScrapArrayAllocator, BSTTuple<BGSKeyword const *, unsigned int>>(BSTArray<BSTTuple<BGSKeyword const *, unsigned int>, BSScrapArrayAllocator> const &, BSTTuple<BGSKeyword const *, unsigned int> const &, unsigned int, ArrayEqualFunctor<BSTTuple<BGSKeyword const *, unsigned int>, BSTTuple<BGSKeyword const *, unsigned int>> const &);
 template unsigned int Find<BSTTuple<BGSKeyword const *, unsigned int>, BSScrapArrayAllocator, BSTTuple<BGSKeyword const *, unsigned int>>(BSTArray<BSTTuple<BGSKeyword const *, unsigned int>, BSScrapArrayAllocator> const &, BSTTuple<BGSKeyword const *, unsigned int> const &);
+template bool TESForm::InitItemT<BGSMod::Attachment::Mod>(BGSMod::Attachment::Mod *&, unsigned int &, TESForm *);
+template bool TESForm::InitItemTT<BGSMod::Attachment::Mod, TESForm::DefaultFormIDResolver<BGSMod::Attachment::Mod>>(BGSMod::Attachment::Mod *&, unsigned int &, TESForm *);
 template BGSKeyword * BGSDefaultObject::QFormT<BGSKeyword>() const;
 template bool RemoveFirstEqual<BGSKeyword const *, ArrayEqualFunctor<BGSKeyword const *, BGSKeyword const *>, BSScrapArrayAllocator, BGSKeyword const *>(BSTArray<BGSKeyword const *, BSScrapArrayAllocator> &, BGSKeyword const *const &, ArrayEqualFunctor<BGSKeyword const *, BGSKeyword const *> const &);
 template bool RemoveFirstEqual<BGSKeyword const *, BSScrapArrayAllocator, BGSKeyword const *>(BSTArray<BGSKeyword const *, BSScrapArrayAllocator> &, BGSKeyword const *const &);
@@ -60,6 +64,7 @@ template BGSMod::Attachment::Instance & BSTObjectArena<BGSMod::Attachment::Insta
 template BSTArrayConstIterator<unsigned int> & BSTArrayConstIterator<unsigned int>::operator++();
 template BSTObjectArena<BGSMod::Attachment::Instance, BSTObjectArenaScrapAlloc, 32>::Iterator & BSTObjectArena<BGSMod::Attachment::Instance, BSTObjectArenaScrapAlloc, 32>::Iterator::operator++();
 template bool ArrayEqualFunctor<BSTTuple<BGSKeyword const *, unsigned int>, BSTTuple<BGSKeyword const *, unsigned int>>::operator()(BSTTuple<BGSKeyword const *, unsigned int> const &, BSTTuple<BGSKeyword const *, unsigned int> const &) const;
+template BGSMod::Attachment::Mod * TESForm::DefaultFormIDResolver<BGSMod::Attachment::Mod>::operator()(unsigned int &);
 template unsigned int BSTArray<unsigned int, BSScrapArrayAllocator>::Add(unsigned int const &);
 template unsigned int BSTArray<BGSKeyword const *, BSScrapArrayAllocator>::Add(BGSKeyword const *const &);
 template unsigned int BSTArray<BSTTuple<BGSKeyword const *, unsigned int>, BSScrapArrayAllocator>::Add(BSTTuple<BGSKeyword const *, unsigned int> const &);

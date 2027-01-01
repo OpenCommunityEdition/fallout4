@@ -10,6 +10,8 @@ class __declspec(dllexport) BGSHackTerminal;
 #include "bscore/bstobjectarena.h"
 #include "bscore/bstscattertable.h"
 #include "bssystem/bsfixedstring.h"
+#include "bssystem/bstsmartpointer.h"
+#include "game/interface/uimessagedata.h"
 #include "scaleform/gfx/gfx_player.h"
 #include "scaleform/kernel/sf_refcount.h"
 #include "shared/events/bgsmiscevents.h"
@@ -52,6 +54,7 @@ template BSTScatterTableDefaultHashPolicy<void *>::~BSTScatterTableDefaultHashPo
 template BSTScatterTableEntry<void *, unsigned int, BSTScatterTableDefaultKVStorage>::~BSTScatterTableEntry<void *, unsigned int, BSTScatterTableDefaultKVStorage>();
 template BSTScatterTableHeapAllocator<BSTScatterTableEntry<void *, unsigned int, BSTScatterTableDefaultKVStorage>>::~BSTScatterTableHeapAllocator<BSTScatterTableEntry<void *, unsigned int, BSTScatterTableDefaultKVStorage>>();
 template BSTScatterTableKernel<BSTScatterTableTraits<void *, unsigned int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<void *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<void *, unsigned int, BSTScatterTableDefaultKVStorage>>, 8>>::~BSTScatterTableKernel<BSTScatterTableTraits<void *, unsigned int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<void *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<void *, unsigned int, BSTScatterTableDefaultKVStorage>>, 8>>();
+template BSTSmartPointer<IMessageBoxCallback, BSTSmartPointerIntrusiveRefCount>::~BSTSmartPointer<IMessageBoxCallback, BSTSmartPointerIntrusiveRefCount>();
 template FixedLengthMemoryManagementPol<char, 21>::~FixedLengthMemoryManagementPol<char, 21>();
 template bool Scaleform::Ptr<Scaleform::GFx::Movie>::operator==(Scaleform::GFx::Movie *) const;
 template bool BSTObjectArena<BSFixedStringCS, BSTObjectArenaScrapAlloc, 32>::Iterator::operator==(BSTObjectArena<BSFixedStringCS, BSTObjectArenaScrapAlloc, 32>::Iterator const &) const;
@@ -101,6 +104,7 @@ template BSTScatterTableEntry<void *, unsigned int, BSTScatterTableDefaultKVStor
 template unsigned int const & BSTScatterTableDefaultKVStorage<void *, unsigned int>::QValue() const;
 template unsigned int const & BSTScatterTableEntry<void *, unsigned int, BSTScatterTableDefaultKVStorage>::QValue() const;
 template void BSTScatterTableBase<BSTScatterTableTraits<void *, unsigned int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<void *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<void *, unsigned int, BSTScatterTableDefaultKVStorage>>, 8>>::Rehash();
+template void BSTSmartPointerIntrusiveRefCount<IMessageBoxCallback>::Release(IMessageBoxCallback *);
 template void BSTObjectArena<BSFixedStringCS, BSTObjectArenaScrapAlloc, 32>::RemoveHeadPage(bool);
 template void * BSTObjectArena<BSFixedStringCS, BSTObjectArenaScrapAlloc, 32>::Reserve();
 template bool BSStringT<char, 21, FixedLengthMemoryManagementPol>::Set(char const *, unsigned __int64);

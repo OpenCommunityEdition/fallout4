@@ -39406,66 +39406,6 @@ uint32_t BSTArray_ForEach_4(ItemArray* items, Context* context)
 }
 }   // namespace f4m_140514100
 
-// @f4 0x1405141d0
-// BGSInventoryList::ForEach<DisplayInventoryFunctor>   bgsinventorylist.h:147
-namespace f4m_1405141e0 {
-// src: modding community (BSReadWriteLock: writer thread id, then a lock count masked with 0xfffffff)
-class BSReadWriteLock {
-public:
-    void BSReadWriteLock_LockForRead();  // LockForRead: re-entrant for the thread that holds the write lock
-    void BSReadWriteLock_UnlockRead();  // UnlockRead
-
-    uint32_t writerThread;  // 0
-    uint32_t lockCount;     // 4
-};
-
-// Holds a read lock for its lifetime.
-class BSAutoReadLock {
-public:
-    explicit BSAutoReadLock(BSReadWriteLock* lock) : lock(lock) { lock->BSReadWriteLock_LockForRead(); }
-    ~BSAutoReadLock()
-    {
-        if (lock) {
-            lock->BSReadWriteLock_UnlockRead();
-        }
-    }
-
-    BSReadWriteLock* lock;
-};
-
-class EntryVisitor;
-class EntryKeyVisitor;  // compares each entry's first field with the key it holds
-
-// A BSTArray of 16-byte entries.
-class EntryArray : public BSTArrayHeapAllocator, public BSTArrayBase {
-public:
-    // Calls the visitor on each entry until it asks to stop. The game keeps no unwind state across this call,
-    // so it is declared as not throwing.
-    void BSTArray_ForEach_5(EntryVisitor& visitor) throw();
-    void BSTArray_ForEach_6(EntryKeyVisitor& visitor) throw();  // the same walk with a key-matching visitor
-};
-
-// src: reasoned name. An object that keeps an entry array behind a reader/writer lock; its callers reach it
-// through a pointer at +0xf8 of their owner.
-class LockedEntryList {
-public:
-    void BGSInventoryList_ForEach(EntryVisitor& visitor);
-    void BGSInventoryList_ForEach_2(EntryKeyVisitor& visitor);
-
-    char unk00[0x58];
-    EntryArray entries;    // 58
-    char unk70[0x8];
-    BSReadWriteLock lock;  // 78
-};
-
-// Visits every entry while holding the read lock.
-void LockedEntryList::BGSInventoryList_ForEach(EntryVisitor& visitor)
-{
-    BSAutoReadLock locker(&lock);
-    entries.BSTArray_ForEach_5(visitor);
-}
-}   // namespace f4m_1405141e0
-
 // @f4 0x140514220
 // BSTArray<BGSInventoryItem,BSTArrayHeapAllocator>::ForEach<GatherDataFunctor>   bstarray.h:688
 namespace f4m_140514230 {

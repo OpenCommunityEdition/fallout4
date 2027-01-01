@@ -3,6 +3,7 @@
 #include "bscore/bscoremath.h"
 #include "bscore/bscoretypes.h"
 #include "bscore/bsscraparray.h"
+#include "bscore/bssimplelist.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstbtree.h"
 #include "bscore/bsthashmap.h"
@@ -32,14 +33,24 @@
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "gamebryo/corelibs/nimain/nitarray.h"
 #include "gamebryo/corelibs/nimain/nitcollection.h"
+#include "gamebryo/corelibs/nimain/nitdefaultallocator.h"
 #include "gamebryo/corelibs/nimain/nitlistbase.h"
 #include "gamebryo/corelibs/nimain/nitpointerallocator.h"
+#include "gamebryo/corelibs/nimain/nitpointerlistbase.h"
+#include "havok/source/common/base/types/hkptrandint.h"
+#include "havok/source/common/base/types/hksignalslots.h"
 #include "shared/events/bgsmiscevents.h"
 #include "shared/events/bgsstoryeventmanager.h"
 #include "shared/fileio/tes.h"
+#include "shared/formcomponents/tesform.h"
+#include "shared/formcomponents/tesformdef.h"
 #include "shared/pathfinding/navmesh/navmesh.h"
 #include "shared/tesforms/character/bgskeyword.h"
 #include "shared/tesforms/gameplay/bgsdefaultobject.h"
+#include "shared/tesforms/world/bgscombinedcellgeometrydb.h"
+#include "shared/tesforms/world/bgslightingtemplate.h"
+#include "shared/tesforms/world/tesobjectcell.h"
+#include "shared/tesforms/world/tesobjectcell_priv.h"
 
 template unsigned int BSTObjectArena<NiPointer<BSLeafAnimNode>, BSTObjectArenaScrapAlloc, 32>::Add<BSLeafAnimNode *>(BSLeafAnimNode *);
 template unsigned int BSTObjectArena<NiPointer<BSTriShape>, BSTObjectArenaScrapAlloc, 32>::Add<BSTriShape *>(BSTriShape *);
@@ -60,15 +71,28 @@ template void BSTArray<NiPointer<NiNode>, BSTArrayHeapAllocator>::ConstructItems
 template bool BSTScatterTableKernel<BSTScatterTableTraits<bhkPhysicsSystem *, bhkPhysicsSystem *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<bhkPhysicsSystem *>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<bhkPhysicsSystem *, bhkPhysicsSystem *, BSTScatterTableDefaultKVStorage>>, 8>>::GetAt<bhkPhysicsSystem *>(BSTScatterTableEntry<bhkPhysicsSystem *, bhkPhysicsSystem *, BSTScatterTableDefaultKVStorage> const *, unsigned int, bhkPhysicsSystem *const &, bhkPhysicsSystem *&) const;
 template bool BSTScatterTableKernel<BSTScatterTableTraits<BSGeometry *, NiPointer<BSFadeNode>, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSGeometry *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSGeometry *, NiPointer<BSFadeNode>, BSTScatterTableDefaultKVStorage>>, 8>>::GetAt<NiPointer<BSFadeNode>>(BSTScatterTableEntry<BSGeometry *, NiPointer<BSFadeNode>, BSTScatterTableDefaultKVStorage> const *, unsigned int, BSGeometry *const &, NiPointer<BSFadeNode> &) const;
 template bool BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, NiPointer<NiNode>, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, NiPointer<NiNode>, BSTScatterTableDefaultKVStorage>>, 8>>::GetAt<NiPointer<NiNode>>(BSTScatterTableEntry<unsigned int, NiPointer<NiNode>, BSTScatterTableDefaultKVStorage> const *, unsigned int, unsigned int const &, NiPointer<NiNode> &) const;
+template bool TESForm::InitItemT<BGSLightingTemplate>(BGSLightingTemplate *&, unsigned int &);
+template bool TESForm::InitItemT<BGSLightingTemplate>(BGSLightingTemplate *&, unsigned int &, TESForm *);
+template bool TESForm::InitItemTT<BGSLightingTemplate, TESForm::DefaultFormIDResolver<BGSLightingTemplate>>(BGSLightingTemplate *&, unsigned int &, TESForm *);
+template int IntSectionToWorldCoord<int>(int);
 template void BSTScatterTableBase<BSTScatterTableTraits<bhkPhysicsSystem *, bhkPhysicsSystem *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<bhkPhysicsSystem *>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<bhkPhysicsSystem *, bhkPhysicsSystem *, BSTScatterTableDefaultKVStorage>>, 8>>::KillTable<void (bhkPhysicsSystem *const &, bhkPhysicsSystem *const &)>(void (&)(bhkPhysicsSystem *const &, bhkPhysicsSystem *const &), bool);
 template bool BSResource::QAvailable<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVisibilityData, BSTSmartPointerIntrusiveRefCount>, BSResource::EntryDBTraits<BSPrecomputedVisibility::BSVisDB::DBTraits, BSResource::EntryDB<BSPrecomputedVisibility::BSVisDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSPrecomputedVisibility::BSVisDB::DBTraits>>(BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVisibilityData, BSTSmartPointerIntrusiveRefCount>, BSResource::EntryDBTraits<BSPrecomputedVisibility::BSVisDB::DBTraits, BSResource::EntryDB<BSPrecomputedVisibility::BSVisDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSPrecomputedVisibility::BSVisDB::DBTraits>> const &);
 template BGSKeyword const * BGSDefaultObject::QFormT<BGSKeyword const>() const;
+template int WorldToIntSectionCoord<int>(int);
 template unsigned __int64 hkClearBits<unsigned __int64, unsigned int>(unsigned __int64, unsigned int);
 template BSTScatterTableEntry<unsigned int, unsigned int, BSTScatterTableDefaultKVStorage> *&& std::move<BSTScatterTableEntry<unsigned int, unsigned int, BSTScatterTableDefaultKVStorage> *&>(BSTScatterTableEntry<unsigned int, unsigned int, BSTScatterTableDefaultKVStorage> *&);
+template CELLJobs::AnimatedRefJobData && std::move<CELLJobs::AnimatedRefJobData &>(CELLJobs::AnimatedRefJobData &);
 template BSScrapArray<BSTTuple<NiPointer<bhkNPCollisionObjectBase>, unsigned int>>::BSScrapArray<BSTTuple<NiPointer<bhkNPCollisionObjectBase>, unsigned int>>();
+template BSSimpleList<TESObjectCELL::RENDER_FAILURE_DATA *>::BSSimpleList(TESObjectCELL::RENDER_FAILURE_DATA *const &);
 template BSTArray<BSTTuple<NiPointer<bhkNPCollisionObjectBase>, unsigned int>, BSScrapArrayAllocator>::BSTArray<BSTTuple<NiPointer<bhkNPCollisionObjectBase>, unsigned int>, BSScrapArrayAllocator>();
+template BSTArray<CELLJobs::AnimatedRefJobData, BSTArrayHeapAllocator>::BSTArray<CELLJobs::AnimatedRefJobData, BSTArrayHeapAllocator>();
+template BSTArray<LOADED_CELL_DATA::AnimatedRefObject, BSTArrayHeapAllocator>::BSTArray<LOADED_CELL_DATA::AnimatedRefObject, BSTArrayHeapAllocator>();
 template BSTArray<NiPointer<NiNode>, BSTArrayHeapAllocator>::BSTArray<NiPointer<NiNode>, BSTArrayHeapAllocator>();
+template BSTArrayConstIterator<LOADED_CELL_DATA::AnimatedRefObject>::BSTArrayConstIterator(LOADED_CELL_DATA::AnimatedRefObject const *);
+template BSTArrayConstIterator<LOADED_CELL_DATA::AnimatedRefObject>::BSTArrayConstIterator(BSTArrayConstIterator<LOADED_CELL_DATA::AnimatedRefObject> const &);
 template BSTArrayConstIterator<BSTSmartPointer<NavMesh, BSTSmartPointerIntrusiveRefCount>>::BSTArrayConstIterator(BSTSmartPointer<NavMesh, BSTSmartPointerIntrusiveRefCount> const *);
+template BSTArrayIterator<LOADED_CELL_DATA::AnimatedRefObject>::BSTArrayIterator(LOADED_CELL_DATA::AnimatedRefObject *);
+template BSTArrayIterator<LOADED_CELL_DATA::AnimatedRefObject>::BSTArrayIterator(BSTArrayIterator<LOADED_CELL_DATA::AnimatedRefObject> const &);
 template BSTArrayIterator<BSTSmartPointer<NavMesh, BSTSmartPointerIntrusiveRefCount>>::BSTArrayIterator(BSTSmartPointer<NavMesh, BSTSmartPointerIntrusiveRefCount> *);
 template BSTBTree<unsigned int, unsigned int, BSTScrapSet<unsigned int>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::BSTBTree(unsigned int);
 template BSTBTreePolicy<unsigned int, unsigned int, BSTScrapSet<unsigned int>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::BSTBTreePolicy(unsigned int);
@@ -88,10 +112,13 @@ template BSTScatterTableScrapAllocator<BSTScatterTableEntry<bhkPhysicsSystem *, 
 template BSTScrapHashMap<bhkPhysicsSystem *, bhkPhysicsSystem *>::BSTScrapHashMap<bhkPhysicsSystem *, bhkPhysicsSystem *>();
 template BSTScrapSet<unsigned int>::BSTScrapSet(unsigned int);
 template BSTSmartPointer<BSPathingCell, BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer<BSPathingCell, BSTSmartPointerIntrusiveRefCount>();
+template ConcreteFormFactory<TESObjectCELL, 63>::ConcreteFormFactory(char const *);
 template NiPointer<BSLeafAnimNode>::NiPointer(BSLeafAnimNode *);
 template NiPointer<BSMultiBoundNode>::NiPointer(BSMultiBoundNode *);
 template NiPointer<BSMultiBoundNode>::NiPointer<BSMultiBoundNode>();
 template NiPointer<BSPortalGraph>::NiPointer<BSPortalGraph>();
+template NiTListBase<DFALL<NiTListItem<TESObjectCELL *>>, TESObjectCELL *>::NiTListBase<DFALL<NiTListItem<TESObjectCELL *>>, TESObjectCELL *>();
+template hkPtrAndInt<hkSlot, unsigned int, 3>::hkPtrAndInt(hkSlot *, unsigned int);
 template BSTObjectArena<bhkNPCollisionObject *, BSTObjectArenaScrapAlloc, 64>::Iterator::Iterator(bhkNPCollisionObject **, BSTObjectArena<bhkNPCollisionObject *, BSTObjectArenaScrapAlloc, 64>::Page *);
 template BSTObjectArena<bhkNPCollisionObject *, BSTObjectArenaScrapAlloc, 64>::Iterator::Iterator(BSTObjectArena<bhkNPCollisionObject *, BSTObjectArenaScrapAlloc, 64>::Iterator const &);
 template BSTObjectArena<NiPointer<BSLeafAnimNode>, BSTObjectArenaScrapAlloc, 32>::Iterator::Iterator(NiPointer<BSLeafAnimNode> *, BSTObjectArena<NiPointer<BSLeafAnimNode>, BSTObjectArenaScrapAlloc, 32>::Page *);
@@ -100,12 +127,17 @@ template BSTObjectArena<NiPointer<BSTriShape>, BSTObjectArenaScrapAlloc, 32>::It
 template BSTObjectArena<NiPointer<BSTriShape>, BSTObjectArenaScrapAlloc, 32>::Iterator::Iterator(BSTObjectArena<NiPointer<BSTriShape>, BSTObjectArenaScrapAlloc, 32>::Iterator const &);
 template BSTObjectArena<NiPointer<NiAVObject>, BSTObjectArenaScrapAlloc, 32>::Iterator::Iterator(NiPointer<NiAVObject> *, BSTObjectArena<NiPointer<NiAVObject>, BSTObjectArenaScrapAlloc, 32>::Page *);
 template BSTObjectArena<NiPointer<NiAVObject>, BSTObjectArenaScrapAlloc, 32>::Iterator::Iterator(BSTObjectArena<NiPointer<NiAVObject>, BSTObjectArenaScrapAlloc, 32>::Iterator const &);
+template BSTObjectArena<TESObjectCELL *, BSTObjectArenaScrapAlloc, 32>::Page::Page(BSTObjectArena<TESObjectCELL *, BSTObjectArenaScrapAlloc, 32>::Page **&);
 template BSTObjectArena<bhkNPCollisionObject *, BSTObjectArenaScrapAlloc, 64>::Page::Page(BSTObjectArena<bhkNPCollisionObject *, BSTObjectArenaScrapAlloc, 64>::Page **&);
 template BSTObjectArena<NiPointer<BSLeafAnimNode>, BSTObjectArenaScrapAlloc, 32>::Page::Page(BSTObjectArena<NiPointer<BSLeafAnimNode>, BSTObjectArenaScrapAlloc, 32>::Page **&);
 template BSTObjectArena<NiPointer<BSTriShape>, BSTObjectArenaScrapAlloc, 32>::Page::Page(BSTObjectArena<NiPointer<BSTriShape>, BSTObjectArenaScrapAlloc, 32>::Page **&);
 template BSTArray<BSTTuple<NiPointer<bhkNPCollisionObjectBase>, unsigned int>, BSScrapArrayAllocator>::~BSTArray<BSTTuple<NiPointer<bhkNPCollisionObjectBase>, unsigned int>, BSScrapArrayAllocator>();
+template BSTArray<CELLJobs::AnimatedRefJobData, BSTArrayHeapAllocator>::~BSTArray<CELLJobs::AnimatedRefJobData, BSTArrayHeapAllocator>();
+template BSTArray<LOADED_CELL_DATA::AnimatedRefObject, BSTArrayHeapAllocator>::~BSTArray<LOADED_CELL_DATA::AnimatedRefObject, BSTArrayHeapAllocator>();
 template BSTArray<NiPointer<NiNode>, BSTArrayHeapAllocator>::~BSTArray<NiPointer<NiNode>, BSTArrayHeapAllocator>();
+template BSTArrayConstIterator<LOADED_CELL_DATA::AnimatedRefObject>::~BSTArrayConstIterator<LOADED_CELL_DATA::AnimatedRefObject>();
 template BSTArrayConstIterator<BSTSmartPointer<NavMesh, BSTSmartPointerIntrusiveRefCount>>::~BSTArrayConstIterator<BSTSmartPointer<NavMesh, BSTSmartPointerIntrusiveRefCount>>();
+template BSTArrayIterator<LOADED_CELL_DATA::AnimatedRefObject>::~BSTArrayIterator<LOADED_CELL_DATA::AnimatedRefObject>();
 template BSTArrayIterator<BSTSmartPointer<NavMesh, BSTSmartPointerIntrusiveRefCount>>::~BSTArrayIterator<BSTSmartPointer<NavMesh, BSTSmartPointerIntrusiveRefCount>>();
 template BSTDefaultScrapScatterTable<bhkPhysicsSystem *, bhkPhysicsSystem *>::~BSTDefaultScrapScatterTable<bhkPhysicsSystem *, bhkPhysicsSystem *>();
 template BSTHashMapBase<BSTHashMapTraits<bhkPhysicsSystem *, bhkPhysicsSystem *, BSTDefaultScrapScatterTable<bhkPhysicsSystem *, bhkPhysicsSystem *>>>::~BSTHashMapBase<BSTHashMapTraits<bhkPhysicsSystem *, bhkPhysicsSystem *, BSTDefaultScrapScatterTable<bhkPhysicsSystem *, bhkPhysicsSystem *>>>();
@@ -121,14 +153,19 @@ template BSTScatterTableKernel<BSTScatterTableTraits<bhkPhysicsSystem *, bhkPhys
 template BSTScatterTableScrapAllocator<BSTScatterTableEntry<bhkPhysicsSystem *, bhkPhysicsSystem *, BSTScatterTableDefaultKVStorage>>::~BSTScatterTableScrapAllocator<BSTScatterTableEntry<bhkPhysicsSystem *, bhkPhysicsSystem *, BSTScatterTableDefaultKVStorage>>();
 template BSTScrapHashMap<bhkPhysicsSystem *, bhkPhysicsSystem *>::~BSTScrapHashMap<bhkPhysicsSystem *, bhkPhysicsSystem *>();
 template BSTTuple<NiPointer<bhkNPCollisionObjectBase>, unsigned int>::~BSTTuple<NiPointer<bhkNPCollisionObjectBase>, unsigned int>();
+template ConcreteFormFactory<TESObjectCELL, 63>::~ConcreteFormFactory<TESObjectCELL, 63>();
 template NiPointer<BSLeafAnimNode>::~NiPointer<BSLeafAnimNode>();
 template NiPointer<BSMultiBoundNode>::~NiPointer<BSMultiBoundNode>();
 template NiPointer<BSPortalGraph>::~NiPointer<BSPortalGraph>();
 template NiPointer<bhkNPCollisionObjectBase>::~NiPointer<bhkNPCollisionObjectBase>();
+template NiTListBase<DFALL<NiTListItem<TESObjectCELL *>>, TESObjectCELL *>::~NiTListBase<DFALL<NiTListItem<TESObjectCELL *>>, TESObjectCELL *>();
+template NiTPointerListBase<DFALL<NiTListItem<TESObjectCELL *>>, TESObjectCELL *>::~NiTPointerListBase<DFALL<NiTListItem<TESObjectCELL *>>, TESObjectCELL *>();
+template BSTArrayIterator<LOADED_CELL_DATA::AnimatedRefObject> const & BSTArrayIterator<LOADED_CELL_DATA::AnimatedRefObject>::operator=(BSTArrayIterator<LOADED_CELL_DATA::AnimatedRefObject> const &);
 template BSTAtomicValue<unsigned int> & BSTAtomicValue<unsigned int>::operator=(unsigned int);
 template BSTSmartPointer<BSPrecomputedVisibility::CellVisibilityData, BSTSmartPointerIntrusiveRefCount> const & BSTSmartPointer<BSPrecomputedVisibility::CellVisibilityData, BSTSmartPointerIntrusiveRefCount>::operator=(BSTSmartPointer<BSPrecomputedVisibility::CellVisibilityData, BSTSmartPointerIntrusiveRefCount> const &);
 template NiPointer<BSMultiBoundNode> & NiPointer<BSMultiBoundNode>::operator=(NiPointer<BSMultiBoundNode> const &);
 template NiPointer<BSPortalGraph> & NiPointer<BSPortalGraph>::operator=(BSPortalGraph *);
+template BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVisibilityData, BSTSmartPointerIntrusiveRefCount>, BSResource::EntryDBTraits<BSPrecomputedVisibility::BSVisDB::DBTraits, BSResource::EntryDB<BSPrecomputedVisibility::BSVisDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSPrecomputedVisibility::BSVisDB::DBTraits>> & BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVisibilityData, BSTSmartPointerIntrusiveRefCount>, BSResource::EntryDBTraits<BSPrecomputedVisibility::BSVisDB::DBTraits, BSResource::EntryDB<BSPrecomputedVisibility::BSVisDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSPrecomputedVisibility::BSVisDB::DBTraits>>::operator=(BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVisibilityData, BSTSmartPointerIntrusiveRefCount>, BSResource::EntryDBTraits<BSPrecomputedVisibility::BSVisDB::DBTraits, BSResource::EntryDB<BSPrecomputedVisibility::BSVisDB::DBTraits>>::CArgs> *);
 template bool BSTSmartPointer<BSPrecomputedVisibility::CellVisibilityData, BSTSmartPointerIntrusiveRefCount>::operator!() const;
 template bool BSTSmartPointer<NavMesh, BSTSmartPointerIntrusiveRefCount>::operator!() const;
 template bool BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVisibilityData, BSTSmartPointerIntrusiveRefCount>, BSResource::EntryDBTraits<BSPrecomputedVisibility::BSVisDB::DBTraits, BSResource::EntryDB<BSPrecomputedVisibility::BSVisDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSPrecomputedVisibility::BSVisDB::DBTraits>>::operator!() const;
@@ -137,6 +174,7 @@ template bool BSTObjectArena<bhkNPCollisionObject *, BSTObjectArenaScrapAlloc, 6
 template bool BSTObjectArena<NiPointer<BSLeafAnimNode>, BSTObjectArenaScrapAlloc, 32>::Iterator::operator==(BSTObjectArena<NiPointer<BSLeafAnimNode>, BSTObjectArenaScrapAlloc, 32>::Iterator const &) const;
 template bool BSTObjectArena<NiPointer<BSTriShape>, BSTObjectArenaScrapAlloc, 32>::Iterator::operator==(BSTObjectArena<NiPointer<BSTriShape>, BSTObjectArenaScrapAlloc, 32>::Iterator const &) const;
 template bool BSTObjectArena<NiPointer<NiAVObject>, BSTObjectArenaScrapAlloc, 32>::Iterator::operator==(BSTObjectArena<NiPointer<NiAVObject>, BSTObjectArenaScrapAlloc, 32>::Iterator const &) const;
+template bool BSTArrayConstIterator<LOADED_CELL_DATA::AnimatedRefObject>::operator!=(BSTArrayConstIterator<LOADED_CELL_DATA::AnimatedRefObject> const &) const;
 template bool BSTArrayConstIterator<BSTSmartPointer<NavMesh, BSTSmartPointerIntrusiveRefCount>>::operator!=(BSTArrayConstIterator<BSTSmartPointer<NavMesh, BSTSmartPointerIntrusiveRefCount>> const &) const;
 template bool BSTSmartPointer<BSPrecomputedVisibility::CellVisibilityData, BSTSmartPointerIntrusiveRefCount>::operator!=(BSPrecomputedVisibility::CellVisibilityData const *) const;
 template bool NiPointer<BSMultiBoundNode>::operator!=(BSMultiBoundNode *) const;
@@ -144,38 +182,51 @@ template bool BSTObjectArena<bhkNPCollisionObject *, BSTObjectArenaScrapAlloc, 6
 template bool BSTObjectArena<NiPointer<BSLeafAnimNode>, BSTObjectArenaScrapAlloc, 32>::Iterator::operator!=(BSTObjectArena<NiPointer<BSLeafAnimNode>, BSTObjectArenaScrapAlloc, 32>::Iterator const &) const;
 template bool BSTObjectArena<NiPointer<BSTriShape>, BSTObjectArenaScrapAlloc, 32>::Iterator::operator!=(BSTObjectArena<NiPointer<BSTriShape>, BSTObjectArenaScrapAlloc, 32>::Iterator const &) const;
 template bool BSTObjectArena<NiPointer<NiAVObject>, BSTObjectArenaScrapAlloc, 32>::Iterator::operator!=(BSTObjectArena<NiPointer<NiAVObject>, BSTObjectArenaScrapAlloc, 32>::Iterator const &) const;
+template CELLJobs::AnimatedRefJobData & BSTArray<CELLJobs::AnimatedRefJobData, BSTArrayHeapAllocator>::operator[](unsigned int);
 template BSTSmartPointer<NavMesh, BSTSmartPointerIntrusiveRefCount> & BSTArray<BSTSmartPointer<NavMesh, BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::operator[](unsigned int);
 template AddCellGrassTask * NiPointer<AddCellGrassTask>::operator->() const;
 template BSMultiBoundNode * NiPointer<BSMultiBoundNode>::operator->() const;
 template BSPortalGraph * NiPointer<BSPortalGraph>::operator->() const;
 template BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVisibilityData, BSTSmartPointerIntrusiveRefCount>, BSResource::EntryDBTraits<BSPrecomputedVisibility::BSVisDB::DBTraits, BSResource::EntryDB<BSPrecomputedVisibility::BSVisDB::DBTraits>>::CArgs> * BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVisibilityData, BSTSmartPointerIntrusiveRefCount>, BSResource::EntryDBTraits<BSPrecomputedVisibility::BSVisDB::DBTraits, BSResource::EntryDB<BSPrecomputedVisibility::BSVisDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSPrecomputedVisibility::BSVisDB::DBTraits>>::operator->() const;
+template LOADED_CELL_DATA::AnimatedRefObject & BSTArrayIterator<LOADED_CELL_DATA::AnimatedRefObject>::operator*() const;
 template BSTSmartPointer<NavMesh, BSTSmartPointerIntrusiveRefCount> & BSTArrayIterator<BSTSmartPointer<NavMesh, BSTSmartPointerIntrusiveRefCount>>::operator*() const;
 template bhkNPCollisionObject *& BSTObjectArena<bhkNPCollisionObject *, BSTObjectArenaScrapAlloc, 64>::Iterator::operator*();
 template NiPointer<BSLeafAnimNode> & BSTObjectArena<NiPointer<BSLeafAnimNode>, BSTObjectArenaScrapAlloc, 32>::Iterator::operator*();
 template NiPointer<BSTriShape> & BSTObjectArena<NiPointer<BSTriShape>, BSTObjectArenaScrapAlloc, 32>::Iterator::operator*();
 template NiPointer<NiAVObject> & BSTObjectArena<NiPointer<NiAVObject>, BSTObjectArenaScrapAlloc, 32>::Iterator::operator*();
+template BSTArrayIterator<LOADED_CELL_DATA::AnimatedRefObject> & BSTArrayIterator<LOADED_CELL_DATA::AnimatedRefObject>::operator++();
 template BSTArrayIterator<BSTSmartPointer<NavMesh, BSTSmartPointerIntrusiveRefCount>> & BSTArrayIterator<BSTSmartPointer<NavMesh, BSTSmartPointerIntrusiveRefCount>>::operator++();
 template BSTObjectArena<bhkNPCollisionObject *, BSTObjectArenaScrapAlloc, 64>::Iterator & BSTObjectArena<bhkNPCollisionObject *, BSTObjectArenaScrapAlloc, 64>::Iterator::operator++();
 template BSTObjectArena<NiPointer<BSLeafAnimNode>, BSTObjectArenaScrapAlloc, 32>::Iterator & BSTObjectArena<NiPointer<BSLeafAnimNode>, BSTObjectArenaScrapAlloc, 32>::Iterator::operator++();
 template BSTObjectArena<NiPointer<BSTriShape>, BSTObjectArenaScrapAlloc, 32>::Iterator & BSTObjectArena<NiPointer<BSTriShape>, BSTObjectArenaScrapAlloc, 32>::Iterator::operator++();
 template BSTObjectArena<NiPointer<NiAVObject>, BSTObjectArenaScrapAlloc, 32>::Iterator & BSTObjectArena<NiPointer<NiAVObject>, BSTObjectArenaScrapAlloc, 32>::Iterator::operator++();
+template BGSLightingTemplate * TESForm::DefaultFormIDResolver<BGSLightingTemplate>::operator()(unsigned int &);
 template BSPrecomputedVisibility::CellVisibilityData * BSTSmartPointerIntrusiveRefCount<BSPrecomputedVisibility::CellVisibilityData>::Acquire(BSPrecomputedVisibility::CellVisibilityData *);
 template BSLeafAnimNode * NiPointer<BSLeafAnimNode>::Acquire(BSLeafAnimNode *);
 template BSMultiBoundNode * NiPointer<BSMultiBoundNode>::Acquire(BSMultiBoundNode *);
 template BSPortalGraph * NiPointer<BSPortalGraph>::Acquire(BSPortalGraph *);
 template BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVisibilityData, BSTSmartPointerIntrusiveRefCount>, BSResource::EntryDBTraits<BSPrecomputedVisibility::BSVisDB::DBTraits, BSResource::EntryDB<BSPrecomputedVisibility::BSVisDB::DBTraits>>::CArgs> * BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVisibilityData, BSTSmartPointerIntrusiveRefCount>, BSResource::EntryDBTraits<BSPrecomputedVisibility::BSVisDB::DBTraits, BSResource::EntryDB<BSPrecomputedVisibility::BSVisDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSPrecomputedVisibility::BSVisDB::DBTraits>>::Acquire(BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVisibilityData, BSTSmartPointerIntrusiveRefCount>, BSResource::EntryDBTraits<BSPrecomputedVisibility::BSVisDB::DBTraits, BSResource::EntryDB<BSPrecomputedVisibility::BSVisDB::DBTraits>>::CArgs> *const &);
+template unsigned int BSTArray<CELLJobs::AnimatedRefJobData, BSTArrayHeapAllocator>::Add(CELLJobs::AnimatedRefJobData &&);
 template unsigned int BSTArray<NiPointer<NiNode>, BSTArrayHeapAllocator>::Add(NiPointer<NiNode> const &);
 template unsigned int BSTArray<NiPoint3, BSScrapArrayAllocator>::Add(NiPoint3 const &);
+template unsigned int BSTObjectArena<TESObjectCELL *, BSTObjectArenaScrapAlloc, 32>::Add(TESObjectCELL *const &);
 template unsigned int BSTObjectArena<bhkNPCollisionObject *, BSTObjectArenaScrapAlloc, 64>::Add(bhkNPCollisionObject *const &);
+template void NiTListBase<DFALL<NiTListItem<TESObjectCELL *>>, TESObjectCELL *>::AddNodeTail(NiTListItem<TESObjectCELL *> *);
+template void BSSimpleList<TESObjectCELL::RENDER_FAILURE_DATA *>::AddTail(TESObjectCELL::RENDER_FAILURE_DATA *const &, BSSimpleList<TESObjectCELL::RENDER_FAILURE_DATA *> * (*)(TESObjectCELL::RENDER_FAILURE_DATA *, void *), void *);
+template void NiTPointerListBase<DFALL<NiTListItem<TESObjectCELL *>>, TESObjectCELL *>::AddTail(TESObjectCELL *const &);
+template unsigned int BSTArray<CELLJobs::AnimatedRefJobData, BSTArrayHeapAllocator>::AddUninitialized();
 template unsigned int BSTArray<NiPointer<NiNode>, BSTArrayHeapAllocator>::AddUninitialized();
 template unsigned int BSTArray<NiPoint3, BSScrapArrayAllocator>::AddUninitialized();
 template BSTScatterTableEntry<bhkPhysicsSystem *, bhkPhysicsSystem *, BSTScatterTableDefaultKVStorage> * BSTScatterTableScrapAllocator<BSTScatterTableEntry<bhkPhysicsSystem *, bhkPhysicsSystem *, BSTScatterTableDefaultKVStorage>>::Allocate(unsigned int) const;
+template void * DFALL<NiTListItem<TESObjectCELL *>>::Allocate();
 template BSTObjectArena<bhkNPCollisionObject *, BSTObjectArenaScrapAlloc, 64>::Iterator BSTObjectArena<bhkNPCollisionObject *, BSTObjectArenaScrapAlloc, 64>::Begin() const;
 template BSTObjectArena<NiPointer<BSLeafAnimNode>, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<NiPointer<BSLeafAnimNode>, BSTObjectArenaScrapAlloc, 32>::Begin() const;
 template BSTObjectArena<NiPointer<BSTriShape>, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<NiPointer<BSTriShape>, BSTObjectArenaScrapAlloc, 32>::Begin() const;
 template BSTObjectArena<NiPointer<NiAVObject>, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<NiPointer<NiAVObject>, BSTObjectArenaScrapAlloc, 32>::Begin() const;
 template unsigned int BSTAtomicValue<unsigned int>::CAS(unsigned int, unsigned int);
 template void BSTArray<BSTTuple<NiPointer<bhkNPCollisionObjectBase>, unsigned int>, BSScrapArrayAllocator>::Clear(bool);
+template void BSTArray<CELLJobs::AnimatedRefJobData, BSTArrayHeapAllocator>::Clear(bool);
+template void BSTArray<LOADED_CELL_DATA::AnimatedRefObject, BSTArrayHeapAllocator>::Clear(bool);
 template void BSTArray<NiPointer<NiNode>, BSTArrayHeapAllocator>::Clear(bool);
 template void BSTObjectArena<bhkNPCollisionObject *, BSTObjectArenaScrapAlloc, 64>::Clear(bool);
 template void BSTObjectArena<NiPointer<BSLeafAnimNode>, BSTObjectArenaScrapAlloc, 32>::Clear(bool);
@@ -183,14 +234,20 @@ template void BSTObjectArena<NiPointer<BSTriShape>, BSTObjectArenaScrapAlloc, 32
 template void BSTObjectArena<NiPointer<BSLeafAnimNode>, BSTObjectArenaScrapAlloc, 32>::ClearFront(bool);
 template void BSTObjectArena<NiPointer<BSTriShape>, BSTObjectArenaScrapAlloc, 32>::ClearFront(bool);
 template void BSTScatterTableKernel<BSTScatterTableTraits<bhkPhysicsSystem *, bhkPhysicsSystem *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<bhkPhysicsSystem *>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<bhkPhysicsSystem *, bhkPhysicsSystem *, BSTScatterTableDefaultKVStorage>>, 8>>::ConstructEntry(BSTScatterTableEntry<bhkPhysicsSystem *, bhkPhysicsSystem *, BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<bhkPhysicsSystem *, bhkPhysicsSystem *, BSTScatterTableDefaultKVStorage> *, bhkPhysicsSystem *const &, bhkPhysicsSystem *const &);
+template TESForm * ConcreteFormFactory<TESObjectCELL, 63>::Create();
 template void BSTScatterTableScrapAllocator<BSTScatterTableEntry<bhkPhysicsSystem *, bhkPhysicsSystem *, BSTScatterTableDefaultKVStorage>>::Deallocate(BSTScatterTableEntry<bhkPhysicsSystem *, bhkPhysicsSystem *, BSTScatterTableDefaultKVStorage> *) const;
+template void DFALL<NiTListItem<TESObjectCELL *>>::Deallocate(void *);
+template void NiTPointerListBase<DFALL<NiTListItem<TESObjectCELL *>>, TESObjectCELL *>::DeleteItem(NiTListItem<TESObjectCELL *> *);
 template void BSTScatterTableKernel<BSTScatterTableTraits<bhkPhysicsSystem *, bhkPhysicsSystem *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<bhkPhysicsSystem *>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<bhkPhysicsSystem *, bhkPhysicsSystem *, BSTScatterTableDefaultKVStorage>>, 8>>::DestructEntry(BSTScatterTableEntry<bhkPhysicsSystem *, bhkPhysicsSystem *, BSTScatterTableDefaultKVStorage> *);
 template void BSTArray<BSTTuple<NiPointer<bhkNPCollisionObjectBase>, unsigned int>, BSScrapArrayAllocator>::DestructItems(unsigned int, unsigned int);
+template void BSTArray<CELLJobs::AnimatedRefJobData, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
+template void BSTArray<LOADED_CELL_DATA::AnimatedRefObject, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 template void BSTArray<NiPointer<NiNode>, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 template BSTObjectArena<bhkNPCollisionObject *, BSTObjectArenaScrapAlloc, 64>::Iterator BSTObjectArena<bhkNPCollisionObject *, BSTObjectArenaScrapAlloc, 64>::End() const;
 template BSTObjectArena<NiPointer<BSLeafAnimNode>, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<NiPointer<BSLeafAnimNode>, BSTObjectArenaScrapAlloc, 32>::End() const;
 template BSTObjectArena<NiPointer<BSTriShape>, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<NiPointer<BSTriShape>, BSTObjectArenaScrapAlloc, 32>::End() const;
 template BSTObjectArena<NiPointer<NiAVObject>, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<NiPointer<NiAVObject>, BSTObjectArenaScrapAlloc, 32>::End() const;
+template void * NiTPointerListBase<DFALL<NiTListItem<TESObjectCELL *>>, TESObjectCELL *>::FindPos(TESObjectCELL *const &, void *) const;
 template bool BSTHashMapBase<BSTHashMapTraits<unsigned int, NiPointer<NiNode>, BSTDefaultScatterTable<unsigned int, NiPointer<NiNode>>>>::GetAt(unsigned int const &, NiPointer<NiNode> &) const;
 template bool BSTHashMapBase<BSTHashMapTraits<BSGeometry *, NiPointer<BSFadeNode>, BSTDefaultScatterTable<BSGeometry *, NiPointer<BSFadeNode>>>>::GetAt(BSGeometry *const &, NiPointer<BSFadeNode> &) const;
 template bool BSTHashMapBase<BSTHashMapTraits<bhkPhysicsSystem *, bhkPhysicsSystem *, BSTDefaultScrapScatterTable<bhkPhysicsSystem *, bhkPhysicsSystem *>>>::GetAt(bhkPhysicsSystem *const &, bhkPhysicsSystem *&) const;
@@ -200,7 +257,12 @@ template BSTScatterTableEntry<bhkPhysicsSystem *, bhkPhysicsSystem *, BSTScatter
 template bool BSTScatterTableBase<BSTScatterTableTraits<unsigned int, NiPointer<NiNode>, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, NiPointer<NiNode>, BSTScatterTableDefaultKVStorage>>, 8>>::GetAtImpl(unsigned int const &, NiPointer<NiNode> &) const;
 template bool BSTScatterTableBase<BSTScatterTableTraits<BSGeometry *, NiPointer<BSFadeNode>, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSGeometry *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSGeometry *, NiPointer<BSFadeNode>, BSTScatterTableDefaultKVStorage>>, 8>>::GetAtImpl(BSGeometry *const &, NiPointer<BSFadeNode> &) const;
 template bool BSTScatterTableBase<BSTScatterTableTraits<bhkPhysicsSystem *, bhkPhysicsSystem *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<bhkPhysicsSystem *>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<bhkPhysicsSystem *, bhkPhysicsSystem *, BSTScatterTableDefaultKVStorage>>, 8>>::GetAtImpl(bhkPhysicsSystem *const &, bhkPhysicsSystem *&) const;
+template ENUM_FORM_ID ConcreteFormFactory<TESObjectCELL, 63>::GetFormID() const;
+template char const * ConcreteFormFactory<TESObjectCELL, 63>::GetFormName() const;
+template void * NiTListBase<DFALL<NiTListItem<TESObjectCELL *>>, TESObjectCELL *>::GetHeadPos() const;
+template unsigned int BSTArray<LOADED_CELL_DATA::AnimatedRefObject, BSTArrayHeapAllocator>::GetIndex(BSTArrayIterator<LOADED_CELL_DATA::AnimatedRefObject>);
 template BSTScatterTableEntry<bhkPhysicsSystem *, bhkPhysicsSystem *, BSTScatterTableDefaultKVStorage> * BSTScatterTableKernel<BSTScatterTableTraits<bhkPhysicsSystem *, bhkPhysicsSystem *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<bhkPhysicsSystem *>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<bhkPhysicsSystem *, bhkPhysicsSystem *, BSTScatterTableDefaultKVStorage>>, 8>>::GetNewEntry(BSTScatterTableEntry<bhkPhysicsSystem *, bhkPhysicsSystem *, BSTScatterTableDefaultKVStorage> *);
+template TESObjectCELL *const & NiTPointerListBase<DFALL<NiTListItem<TESObjectCELL *>>, TESObjectCELL *>::GetNext(void *&) const;
 template BSPrecomputedVisibility::CellVisibilityData * BSTSmartPointer<BSPrecomputedVisibility::CellVisibilityData, BSTSmartPointerIntrusiveRefCount>::GetPtr() const;
 template unsigned int NiTListBase<NiTPointerAllocator<unsigned __int64>, BSPortal *>::GetSize() const;
 template unsigned int BSTScatterTableDefaultHashPolicy<NiNode *>::Hash(NiNode *const &) const;
@@ -212,6 +274,8 @@ template BSTScatterTableEntry<bhkPhysicsSystem *, bhkPhysicsSystem *, BSTScatter
 template unsigned int BSTScatterTableKernel<BSTScatterTableTraits<bhkPhysicsSystem *, bhkPhysicsSystem *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<bhkPhysicsSystem *>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<bhkPhysicsSystem *, bhkPhysicsSystem *, BSTScatterTableDefaultKVStorage>>, 8>>::HashToIndex(unsigned int) const;
 template void BSTScatterTableKernel<BSTScatterTableTraits<bhkPhysicsSystem *, bhkPhysicsSystem *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<bhkPhysicsSystem *>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<bhkPhysicsSystem *, bhkPhysicsSystem *, BSTScatterTableDefaultKVStorage>>, 8>>::InitializeTable(BSTScatterTableEntry<bhkPhysicsSystem *, bhkPhysicsSystem *, BSTScatterTableDefaultKVStorage> *);
 template bool NiTListBase<NiTPointerAllocator<unsigned __int64>, BSPortal *>::IsEmpty() const;
+template void BSTArray<LOADED_CELL_DATA::AnimatedRefObject, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
+template NiTListItem<TESObjectCELL *> * NiTPointerListBase<DFALL<NiTListItem<TESObjectCELL *>>, TESObjectCELL *>::NewItem();
 template void BSTScatterTableKernel<BSTScatterTableTraits<bhkPhysicsSystem *, bhkPhysicsSystem *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<bhkPhysicsSystem *>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<bhkPhysicsSystem *, bhkPhysicsSystem *, BSTScatterTableDefaultKVStorage>>, 8>>::NoOpFunctor(bhkPhysicsSystem *const &, bhkPhysicsSystem *const &);
 template char const * BSTObjectArena<bhkNPCollisionObject *, BSTObjectArenaScrapAlloc, 64>::PageEnd(BSTObjectArena<bhkNPCollisionObject *, BSTObjectArenaScrapAlloc, 64>::Page const *);
 template char const * BSTObjectArena<NiPointer<BSLeafAnimNode>, BSTObjectArenaScrapAlloc, 32>::PageEnd(BSTObjectArena<NiPointer<BSLeafAnimNode>, BSTObjectArenaScrapAlloc, 32>::Page const *);
@@ -220,6 +284,7 @@ template bhkNPCollisionObject *const * BSTObjectArena<bhkNPCollisionObject *, BS
 template NiPointer<BSLeafAnimNode> const * BSTObjectArena<NiPointer<BSLeafAnimNode>, BSTObjectArenaScrapAlloc, 32>::PageEndT(BSTObjectArena<NiPointer<BSLeafAnimNode>, BSTObjectArenaScrapAlloc, 32>::Page const *);
 template NiPointer<BSTriShape> const * BSTObjectArena<NiPointer<BSTriShape>, BSTObjectArenaScrapAlloc, 32>::PageEndT(BSTObjectArena<NiPointer<BSTriShape>, BSTObjectArenaScrapAlloc, 32>::Page const *);
 template NiPointer<NiAVObject> const * BSTObjectArena<NiPointer<NiAVObject>, BSTObjectArenaScrapAlloc, 32>::PageEndT(BSTObjectArena<NiPointer<NiAVObject>, BSTObjectArenaScrapAlloc, 32>::Page const *);
+template BGSCombinedCellGeometryDB::Data *const & BSResource::Entry<BGSCombinedCellGeometryDB::Data *, BSResource::EntryDBTraits<BGSCombinedCellGeometryDB::DBTraits, BSResource::EntryDB<BGSCombinedCellGeometryDB::DBTraits>>::CArgs>::QData() const;
 template BSTSmartPointer<BSPrecomputedVisibility::CellVisibilityData, BSTSmartPointerIntrusiveRefCount> const & BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVisibilityData, BSTSmartPointerIntrusiveRefCount>, BSResource::EntryDBTraits<BSPrecomputedVisibility::BSVisDB::DBTraits, BSResource::EntryDB<BSPrecomputedVisibility::BSVisDB::DBTraits>>::CArgs>::QData() const;
 template bool BSTObjectArena<bhkNPCollisionObject *, BSTObjectArenaScrapAlloc, 64>::QEmpty() const;
 template bool BSTObjectArena<NiPointer<BSLeafAnimNode>, BSTObjectArenaScrapAlloc, 32>::QEmpty() const;
@@ -237,12 +302,19 @@ template void NiPointer<BSLeafAnimNode>::Release(BSLeafAnimNode *);
 template void NiPointer<BSMultiBoundNode>::Release(BSMultiBoundNode *);
 template void NiPointer<BSPortalGraph>::Release(BSPortalGraph *);
 template void NiPointer<bhkNPCollisionObjectBase>::Release(bhkNPCollisionObjectBase *);
+template void BSTArray<LOADED_CELL_DATA::AnimatedRefObject, BSTArrayHeapAllocator>::Remove(unsigned int, unsigned int);
+template void NiTPointerListBase<DFALL<NiTListItem<TESObjectCELL *>>, TESObjectCELL *>::RemoveAll();
+template BSTArrayIterator<LOADED_CELL_DATA::AnimatedRefObject> BSTArray<LOADED_CELL_DATA::AnimatedRefObject, BSTArrayHeapAllocator>::RemoveAt(BSTArrayIterator<LOADED_CELL_DATA::AnimatedRefObject>);
+template BSTArrayIterator<LOADED_CELL_DATA::AnimatedRefObject> BSTArray<LOADED_CELL_DATA::AnimatedRefObject, BSTArrayHeapAllocator>::RemoveFast(BSTArrayIterator<LOADED_CELL_DATA::AnimatedRefObject>);
+template void BSTArray<LOADED_CELL_DATA::AnimatedRefObject, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 template void BSTObjectArena<bhkNPCollisionObject *, BSTObjectArenaScrapAlloc, 64>::RemoveHeadPage(bool);
 template void BSTObjectArena<NiPointer<BSLeafAnimNode>, BSTObjectArenaScrapAlloc, 32>::RemoveHeadPage(bool);
 template void BSTObjectArena<NiPointer<BSTriShape>, BSTObjectArenaScrapAlloc, 32>::RemoveHeadPage(bool);
+template void * BSTObjectArena<TESObjectCELL *, BSTObjectArenaScrapAlloc, 32>::Reserve();
 template void * BSTObjectArena<bhkNPCollisionObject *, BSTObjectArenaScrapAlloc, 64>::Reserve();
 template void * BSTObjectArena<NiPointer<BSLeafAnimNode>, BSTObjectArenaScrapAlloc, 32>::Reserve();
 template void * BSTObjectArena<NiPointer<BSTriShape>, BSTObjectArenaScrapAlloc, 32>::Reserve();
+template bool BSTArray<CELLJobs::AnimatedRefJobData, BSTArrayHeapAllocator>::SetAllocSize(unsigned int);
 template bool BSTHashMapBase<BSTHashMapTraits<bhkPhysicsSystem *, bhkPhysicsSystem *, BSTDefaultScrapScatterTable<bhkPhysicsSystem *, bhkPhysicsSystem *>>>::SetAt(bhkPhysicsSystem *const &, bhkPhysicsSystem *const &);
 template bool BSTScatterTableKernel<BSTScatterTableTraits<bhkPhysicsSystem *, bhkPhysicsSystem *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<bhkPhysicsSystem *>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<bhkPhysicsSystem *, bhkPhysicsSystem *, BSTScatterTableDefaultKVStorage>>, 8>>::SetAt(BSTScatterTableEntry<bhkPhysicsSystem *, bhkPhysicsSystem *, BSTScatterTableDefaultKVStorage> *, unsigned int, BSTScatterTableEntry<bhkPhysicsSystem *, bhkPhysicsSystem *, BSTScatterTableDefaultKVStorage> *);
 template bool BSTScatterTableBase<BSTScatterTableTraits<bhkPhysicsSystem *, bhkPhysicsSystem *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<bhkPhysicsSystem *>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<bhkPhysicsSystem *, bhkPhysicsSystem *, BSTScatterTableDefaultKVStorage>>, 8>>::SetAtImpl(bhkPhysicsSystem *const &, bhkPhysicsSystem *const &);
@@ -251,14 +323,19 @@ template void NiTArray<NiPointer<NiAVObject>, NiTNewInterface<NiPointer<NiAVObje
 template void BSTScatterTableKernel<BSTScatterTableTraits<bhkPhysicsSystem *, bhkPhysicsSystem *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<bhkPhysicsSystem *>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<bhkPhysicsSystem *, bhkPhysicsSystem *, BSTScatterTableDefaultKVStorage>>, 8>>::SetTableCounters(unsigned int);
 template void BSTScatterTableDefaultKVStorage<bhkPhysicsSystem *, bhkPhysicsSystem *>::SetValue(bhkPhysicsSystem *const &);
 template void BSTScatterTableEntry<bhkPhysicsSystem *, bhkPhysicsSystem *, BSTScatterTableDefaultKVStorage>::SetValue(bhkPhysicsSystem *const &);
+template BSTArrayIterator<LOADED_CELL_DATA::AnimatedRefObject> BSTArray<LOADED_CELL_DATA::AnimatedRefObject, BSTArrayHeapAllocator>::begin();
 template BSTArrayIterator<BSTSmartPointer<NavMesh, BSTSmartPointerIntrusiveRefCount>> BSTArray<BSTSmartPointer<NavMesh, BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::begin();
 template BSTObjectArena<bhkNPCollisionObject *, BSTObjectArenaScrapAlloc, 64>::Iterator BSTObjectArena<bhkNPCollisionObject *, BSTObjectArenaScrapAlloc, 64>::begin() const;
 template BSTObjectArena<NiPointer<BSLeafAnimNode>, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<NiPointer<BSLeafAnimNode>, BSTObjectArenaScrapAlloc, 32>::begin() const;
 template BSTObjectArena<NiPointer<BSTriShape>, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<NiPointer<BSTriShape>, BSTObjectArenaScrapAlloc, 32>::begin() const;
 template BSTObjectArena<NiPointer<NiAVObject>, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<NiPointer<NiAVObject>, BSTObjectArenaScrapAlloc, 32>::begin() const;
+template BSTArrayIterator<LOADED_CELL_DATA::AnimatedRefObject> BSTArray<LOADED_CELL_DATA::AnimatedRefObject, BSTArrayHeapAllocator>::end();
 template BSTArrayIterator<BSTSmartPointer<NavMesh, BSTSmartPointerIntrusiveRefCount>> BSTArray<BSTSmartPointer<NavMesh, BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::end();
 template BSTObjectArena<bhkNPCollisionObject *, BSTObjectArenaScrapAlloc, 64>::Iterator BSTObjectArena<bhkNPCollisionObject *, BSTObjectArenaScrapAlloc, 64>::end() const;
 template BSTObjectArena<NiPointer<BSLeafAnimNode>, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<NiPointer<BSLeafAnimNode>, BSTObjectArenaScrapAlloc, 32>::end() const;
 template BSTObjectArena<NiPointer<BSTriShape>, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<NiPointer<BSTriShape>, BSTObjectArenaScrapAlloc, 32>::end() const;
 template BSTObjectArena<NiPointer<NiAVObject>, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<NiPointer<NiAVObject>, BSTObjectArenaScrapAlloc, 32>::end() const;
+template unsigned int hkPtrAndInt<hkSlot, unsigned int, 3>::getInt() const;
 template BSLeafAnimNode * NiPointer<BSLeafAnimNode>::getPtr() const;
+template hkSlot * hkPtrAndInt<hkSlot, unsigned int, 3>::getPtr() const;
+template void hkPtrAndInt<hkSlot, unsigned int, 3>::setPtr(hkSlot *);

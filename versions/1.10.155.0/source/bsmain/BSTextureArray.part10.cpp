@@ -866,3 +866,63 @@ void BSTSingletonSDMBase_KillSDM()
     }
 }
 }   // namespace f4m_141cecf20
+
+// @f4 0x141cee2d0
+// BSTArray<BSResource::ID,BSTArrayHeapAllocator>::SetSize   bstarray.inl:380
+namespace f4m_141cee2e0 {
+extern "C" {
+bool __fastcall BSTArrayHeapAllocator_Allocate(void* alloc, uint32_t newCap, uint32_t elemSize);
+bool __fastcall BSTArrayHeapAllocator_Reallocate(void* alloc, uint32_t newCap, uint32_t oldSize, uint32_t a4, uint32_t a5, uint32_t elemSize);
+}
+
+struct Elem_141cee2e0 {
+    uint32_t a;
+    uint32_t b;
+    uint32_t c;
+    Elem_141cee2e0() : a(0), b(0), c(0) {}
+};
+
+struct Arr_141cee2e0 : public BSTArrayHeapAllocator {
+    uint32_t uiSize;
+
+    __forceinline void ConstructRange(uint32_t start, uint32_t count) {
+        Elem_141cee2e0* p = reinterpret_cast<Elem_141cee2e0*>(data) + start;
+        for (uint32_t i = 0; i < count; ++i) {
+            new (p) Elem_141cee2e0();
+            ++p;
+        }
+    }
+
+    bool SetSize(uint32_t auiNewSize);
+};
+
+// Resizes the BSTArray to auiNewSize elements, growing storage and default-initializing new entries.
+// src: PC_PDB_2019 0x141cee2e0
+bool Arr_141cee2e0::SetSize(uint32_t auiNewSize) {
+    bool bResult = true;
+    if (auiNewSize == 0) {
+        if (reinterpret_cast<Elem_141cee2e0*>(data)) {
+            uiSize = 0;
+        }
+    } else if (auiNewSize == uiSize) {
+        bResult = true;
+    } else {
+        if (auiNewSize > capacity) {
+            if (capacity == 0) {
+                bResult = BSTArrayHeapAllocator_Allocate(this, auiNewSize, sizeof(Elem_141cee2e0));
+            } else {
+                bResult = BSTArrayHeapAllocator_Reallocate(this, auiNewSize, uiSize, 0, 0, sizeof(Elem_141cee2e0));
+            }
+            if (bResult) {
+                ConstructRange(uiSize, auiNewSize - uiSize);
+            }
+        } else if (auiNewSize >= uiSize) {
+            ConstructRange(uiSize, auiNewSize - uiSize);
+        }
+    }
+    if (bResult) {
+        uiSize = auiNewSize;
+    }
+    return bResult;
+}
+}   // namespace f4m_141cee2e0

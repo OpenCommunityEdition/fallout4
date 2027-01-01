@@ -3,8 +3,12 @@
 class __declspec(dllexport) hkbVariableBindingSet;
 
 #include "havok/common/base/container/hkcontainerallocators.h"
+#include "havok/common/base/types/hkbasetypes.h"
+#include "havok/source/behavior/behavior/transitioneffect/hkbtransitioneffect.h"
 #include "havok/source/behavior/behavior/variables/hkbvariablebindingset.h"
 #include "havok/source/common/base/container/array/hkarray.h"
+#include "havok/source/common/base/types/hkbasetypes.h"
 
 template hkArray<hkbVariableBindingSet::Binding, hkContainerHeapAllocator>::hkArray<hkbVariableBindingSet::Binding, hkContainerHeapAllocator>();
 template hkArrayBase<hkbVariableBindingSet::Binding>::hkArrayBase<hkbVariableBindingSet::Binding>();
+template hkBool hkEnum<hkbTransitionEffect::EventMode, signed char>::operator==(hkbTransitionEffect::EventMode) const;

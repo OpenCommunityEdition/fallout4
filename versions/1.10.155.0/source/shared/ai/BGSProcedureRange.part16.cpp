@@ -28,24 +28,6 @@
 #include <stdio.h>
 #include <limits.h>
 
-// @f4 0x140014a00
-// <lambda_3763db3ea44bebb6b5a5ba80abe5d030>::<lambda_3763db3ea44bebb6b5a5ba80abe5d030>   bsmodeldb.h:365
-namespace f4m_140014a00 {
-// Private stand-in (Q5 debt): a two-pointer record.
-struct PairB220 {
-    void* first;
-    void* second;
-};
-
-// Initializes the record from the two arguments and returns it.
-PairB220* lambda_3763db3e_ctor(PairB220* self, void* first, void* second)
-{
-    self->first = first;
-    self->second = second;
-    return self;
-}
-}   // namespace f4m_140014a00
-
 // @f4 0x140014a20
 // <lambda_3763db3ea44bebb6b5a5ba80abe5d030>::operator()   bsmodeldb.h:365
 namespace f4m_140014a20 {
@@ -159,73 +141,6 @@ bool lambda_4b841932_op_call(void* context, ManagedObject* const& object)
     return true;
 }
 }   // namespace f4m_140014ae0
-
-// @f4 0x140014b50
-// <lambda_b4f61d57904c0ffecd01dc78c216c0cd>::operator()   setting.h:704
-namespace f4m_140014b50 {
-// A visitor step: when an item is given, asks the checker about it and keeps the running answer true only while
-// every answer is true. Always asks to continue.
-
-typedef unsigned int uint32_t;
-
-class Item;
-
-class Checker
-{
-public:
-    // Slots 0-2 are not used here and their purpose is not known.
-    virtual void FirstFunction();
-    virtual void SecondFunction();
-    virtual void ThirdFunction();
-    virtual bool Check(Item* item);
-};
-
-class AllCheck
-{
-public:
-    uint32_t lambda_b4f61d57_op_call(uint32_t index, Item* item);
-
-    bool* allPassed;
-    Checker* checker;
-};
-
-uint32_t AllCheck::lambda_b4f61d57_op_call(uint32_t index, Item* item)
-{
-    if (item)
-        *allPassed &= checker->Check(item);
-    return 1;
-}
-}   // namespace f4m_140014b50
-
-// @f4 0x140014bb0
-// <lambda_8070c6ed09f52be4e953113e631d0082>::operator()   setting.h:728
-namespace f4m_140014bb0 {
-struct Validator
-{
-    virtual void* unknown000();
-    virtual void* unknown008();
-    virtual void* unknown010();
-    virtual void* unknown018();
-    virtual bool unknown020(void* argument);
-};
-
-struct ValidationContext
-{
-    bool* accepted;
-    Validator* validator;
-};
-
-int lambda_8070c6ed_op_call(ValidationContext* context, void* category, void* argument)
-{
-    if (argument == NULL)
-        return 1;
-    Validator* validator = context->validator;
-    bool* accepted = context->accepted;
-    bool valid = validator->unknown020(argument);
-    *accepted &= valid;
-    return 1;
-}
-}   // namespace f4m_140014bb0
 
 // @f4 0x140014bf0
 // BGSProcedureRange::BGSProcedureRange   bgsprocedurerange.cpp:438
@@ -5041,38 +4956,6 @@ void BSPointerHandleSmartPointer_dtor(RefPtr* reference)
 }
 }   // namespace f4m_14001fba0
 
-// @f4 0x14001fbd0
-// BSSimpleList<Setting *>::~BSSimpleList<Setting *>   bssimplelist.inl:40
-namespace f4m_14001fbd0 {
-struct ListNode {
-    void* field_0;
-    ListNode* next;
-};
-
-extern int DAT_1438cce00;
-extern char DAT_1438cc980;
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, int flags);
-
-// Releases every node of a singly linked list, recursively releasing each node's own list.
-void BSSimpleList_dtor(ListNode* list)
-{
-    while (list->next) {
-        ListNode* next = list->next->next;
-        list->next->next = 0;
-        ListNode* node = list->next;
-        if (node) {
-            BSSimpleList_dtor(node);
-            if (DAT_1438cce00 != 2)
-                MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-            MemoryManager_Deallocate(&DAT_1438cc980, node, 0);
-        }
-        list->next = next;
-    }
-    list->field_0 = 0;
-}
-}   // namespace f4m_14001fbd0
-
 // @f4 0x14001fc70
 // BSTArray<BGSProcedureRangeExecState::WaypointRecord,BSTArrayHeapAllocator>::~BSTArray<BGSProcedureRangeExecState::WaypointRecord,BSTArrayHeapAllocator>   bstarray.inl:155
 namespace f4m_14001fc70 {
@@ -5245,70 +5128,6 @@ void ItemQueue::BSTObjectArena_dtor()
     BSTObjectArenaScrapAllocBase_dtor(this);
 }
 }   // namespace f4m_14001fe60
-
-// @f4 0x1400200d0
-// SettingCollectionList<Setting>::~SettingCollectionList<Setting>   setting.h:758
-namespace f4m_1400200d0 {
-class Setting;
-struct SettingCollectionVTable;
-struct MemoryManager;
-
-struct SettingListNode
-{
-    Setting* setting;
-    SettingListNode* next;
-};
-
-struct SettingCollectionList
-{
-    const SettingCollectionVTable* vtable;
-    char fileName[260];
-    void* file;
-    SettingListNode head;
-
-    void SettingCollectionList_dtor();
-};
-
-extern const SettingCollectionVTable DAT_142c4a708;
-extern const SettingCollectionVTable DAT_142c4a6a8;
-extern MemoryManager DAT_1438cc980;
-extern int32_t DAT_1438cce00;
-
-void BSSimpleList_dtor(SettingListNode* node);
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
-
-inline void DeleteNode(SettingListNode* node)
-{
-    if (node)
-    {
-        BSSimpleList_dtor(node);
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        MemoryManager_Deallocate(&DAT_1438cc980, node, false);
-    }
-}
-
-__forceinline void ClearList(SettingListNode& head)
-{
-    while (head.next)
-    {
-        SettingListNode* next = head.next->next;
-        head.next->next = nullptr;
-        DeleteNode(head.next);
-        head.next = next;
-    }
-    head.setting = nullptr;
-}
-
-void SettingCollectionList::SettingCollectionList_dtor()
-{
-    vtable = &DAT_142c4a708;
-    ClearList(head);
-    BSSimpleList_dtor(&head);
-    vtable = &DAT_142c4a6a8;
-}
-}   // namespace f4m_1400200d0
 
 // @f4 0x140020260
 // hkRefPtr<hknpBSWorld const >::~hkRefPtr<hknpBSWorld const >   hkrefptr.inl:61
@@ -5977,36 +5796,6 @@ IProcedureTreeExecState* BGSTypedItem_scalar_deleting_destructor(IProcedureTreeE
 }   // namespace f4m_1400212d0
 #pragma pop_macro("IProcedureTreeExecState_DESTRUCTOR_DECLARED")
 
-// @f4 0x140021320
-// BSSimpleList<Setting *>::`scalar deleting destructor'
-namespace f4m_140021320 {
-extern int DAT_1438cce00;
-extern BSSpinLock DAT_1438cc980;
-extern void MemoryManager_UpdateInitState(BSSpinLock*, int*);
-extern void MemoryManager_Deallocate(BSSpinLock*, void*, int);
-extern void BSSimpleList_RemoveAll(void*, int, int);
-
-// Stand-in (Q5 flagged until include/ has the class).
-class Cls140021320 {
-public:
-    void* vtbl;             // +0x00 (unused here; shape-compatible)
-
-    Cls140021320* BSSimpleList_scalar_deleting_destructor(int flags);
-};
-
-Cls140021320* Cls140021320::BSSimpleList_scalar_deleting_destructor(int flags)
-{
-    BSSimpleList_RemoveAll(this, 0, 0);
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(&DAT_1438cc980, this, 0);
-    }
-    return this;
-}
-}   // namespace f4m_140021320
-
 // @f4 0x1400213d0
 // BSTDerivedCreator<BGSProcedureRange,IProcedure>::`scalar deleting destructor'
 #pragma push_macro("IBST_CREATOR_DECLARED")
@@ -6172,28 +5961,6 @@ RefHolder* RefHolder::BSTSmartPointer_scalar_deleting_destructor(uint32_t a_flag
 }
 }   // namespace f4m_140021510
 
-// @f4 0x1400215d0
-// SettingCollectionList<Setting>::`scalar deleting destructor'
-namespace f4m_1400215d0 {
-extern unsigned char DAT_1438cc980[];
-extern uint32_t DAT_1438cce00;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
-extern void SettingCollectionList_dtor(void* object);
-
-void* SettingCollectionList_scalar_deleting_destructor(void* object, unsigned int flags)
-{
-    SettingCollectionList_dtor(object);
-    if (flags & 1u) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, object, false);
-    }
-    return object;
-}
-}   // namespace f4m_1400215d0
-
 // @f4 0x1400217b0
 // BGSProcedureRange::`scalar deleting destructor'
 namespace f4m_1400217b0 {
@@ -6316,33 +6083,6 @@ IMovementParameters* IMovementParameters_scalar_deleting_destructor(IMovementPar
 }
 }   // namespace f4m_140021950
 #pragma pop_macro("IMovementParameters_DESTRUCTOR_DECLARED")
-
-// @f4 0x1400219a0
-// INISettingCollection::`scalar deleting destructor'
-namespace f4m_1400219a0 {
-class INISettingCollection {
-public:
-    void* INISettingCollection_scalar_deleting_destructor(unsigned int flags);
-};
-
-extern unsigned char DAT_1438cc980[];
-extern uint32_t DAT_1438cce00;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
-extern void SettingCollectionList_dtor(void* object);
-
-void* INISettingCollection::INISettingCollection_scalar_deleting_destructor(unsigned int flags)
-{
-    SettingCollectionList_dtor(this);
-    if (flags & 1u) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, this, false);
-    }
-    return this;
-}
-}   // namespace f4m_1400219a0
 
 // @f4 0x140021a00
 // MovementParameters::`scalar deleting destructor'
@@ -6539,54 +6279,6 @@ uint32_t BSTArray_Add_5(UInt32Array* array, const uint32_t* value)
 	return array->PushBack(*value);
 }
 }   // namespace f4m_140021d30
-
-// @f4 0x140022110
-// BSSimpleList<Setting *>::AddHead   bssimplelist.inl:93
-namespace f4m_140022110 {
-// Chain link: a stored value and the next link.
-struct ValueChainNode {
-    ValueChainNode(void* initialValue) {
-        next = 0;
-        value = initialValue;
-    }
-    void* value;
-    ValueChainNode* next;
-};
-
-
-extern char DAT_1438cc980;
-extern int DAT_1438cce00;
-
-void* MemoryManager_Allocate(void* heap, size_t size, int alignment, bool zeroed);
-void MemoryManager_UpdateInitState(void* heap, int* guard);
-
-// Pushes the current value of the head onto the chain when the head holds one, then stores the new value.
-void BSSimpleList_AddHead(ValueChainNode* head, void** source, ValueChainNode* (*makeNode)(void* value, void* context),
-                   void* context)
-{
-    void* value = *source;
-    if (value == 0) {
-        return;
-    }
-    if (head->value == 0) {
-        head->value = value;
-        return;
-    }
-    ValueChainNode* node;
-    if (makeNode != 0) {
-        node = makeNode(head->value, context);
-    } else {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        void* memory = MemoryManager_Allocate(&DAT_1438cc980, sizeof(ValueChainNode), 0, false);
-        node = memory ? new (memory) ValueChainNode(head->value) : 0;
-    }
-    node->next = head->next;
-    head->next = node;
-    head->value = *source;
-}
-}   // namespace f4m_140022110
 
 // @f4 0x1400221f0
 // BSTArray<BGSProcedureRangeExecState::WaypointRecord,BSTArrayHeapAllocator>::AddUninitialized   bstarray.inl:731
@@ -8718,45 +8410,6 @@ int BSTScatterTableDefaultHashPolicy_Hash(void* a, int* p)
 }
 }   // namespace f4m_140023fe0
 
-// @f4 0x140024120
-// SettingT<INISettingCollection>::InitCollection   setting.h:1137
-namespace f4m_140024120 {
-extern int DAT_1438cce00;
-extern char DAT_1438cc980;
-extern void* SettingT_pCollection_2;
-void MemoryManager_UpdateInitState(void*, void*);
-void* MemoryManager_Allocate(void*, uint32_t, uint32_t, uint32_t);
-
-class INISettingCollection {
-public:
-    virtual void anchor() {}
-    uint8_t f8;
-    char pad9[0x107];
-    void* f110;
-    void* f118;
-    void* f120;
-};
-
-void SettingT_InitCollection_2()
-{
-    if (SettingT_pCollection_2)
-        return;
-    if (DAT_1438cce00 != 2)
-        MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-    INISettingCollection* p = (INISettingCollection*)MemoryManager_Allocate(&DAT_1438cc980, 0x128, 0, 0);
-    if (p) {
-        p->f110 = nullptr;
-        p->f8 = 0;
-        p->f118 = nullptr;
-        p->f120 = nullptr;
-        p->INISettingCollection::INISettingCollection();
-        SettingT_pCollection_2 = p;
-    } else {
-        SettingT_pCollection_2 = nullptr;
-    }
-}
-}   // namespace f4m_140024120
-
 // @f4 0x1400241b0
 // BSTArray<BGSProcedureRangeExecState::WaypointRecord,BSTArrayHeapAllocator>::InitialReserve   bstarray.inl:1486
 namespace f4m_1400241b0 {
@@ -9823,54 +9476,6 @@ void SettingCollectionMap::SettingCollectionMap_Remove(const Setting* setting)
 }
 }   // namespace f4m_140025720
 
-// @f4 0x140025760
-// BSSimpleList<Setting *>::RemoveAll   bssimplelist.inl:19
-namespace f4m_140025760 {
-// BSSimpleList_RemoveAll: empties a singly linked list (BSSimpleList, name after CommonLibF4): each node after the head is
-// unlinked and handed to the callback, or, without one, deleted (a node's destructor empties its own tail). The list
-// is a private stand-in until include/ has it.
-
-extern MemoryManager DAT_1438cc980;
-extern int32_t DAT_1438cce00;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-
-static inline MemoryManager& GetMemoryManager()
-{
-    if (DAT_1438cce00 != 2)
-        MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-    return DAT_1438cc980;
-}
-
-struct SimpleList
-{
-    typedef void (*NodeCallback)(SimpleList* node, void* argument);
-
-    ~SimpleList() { BSSimpleList_RemoveAll(0, 0); }
-    static void operator delete(void* pointer) { GetMemoryManager().Deallocate(pointer, false); }
-
-    void BSSimpleList_RemoveAll(NodeCallback callback, void* argument);
-
-    void* item;
-    SimpleList* next;
-};
-
-void SimpleList::BSSimpleList_RemoveAll(NodeCallback callback, void* argument)
-{
-    while (next)
-    {
-        SimpleList* rest = next->next;
-        next->next = 0;
-        if (callback)
-            callback(next, argument);
-        else
-            delete next;
-        next = rest;
-    }
-    item = 0;
-}
-}   // namespace f4m_140025760
-
 // @f4 0x140025830
 // BSTArray<BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> >,BSTArrayHeapAllocator>::RemoveAt   bstarray.inl:1076
 namespace f4m_140025830 {
@@ -10650,42 +10255,6 @@ void MovementParameters_Write(S* self, Sink* sink)
     sink->set(self->f28);
 }
 }   // namespace f4m_140026ca0
-
-// @f4 0x140026d30
-// SettingCollectionList<Setting>::WriteSettings   setting.h:907
-namespace f4m_140026d30 {
-struct Node {
-    void* payload;
-    Node* next;
-};
-
-class Iface {
-public:
-    virtual void a() {}
-    virtual void b() {}
-    virtual void c() {}
-    virtual bool check(void* p) { return false; }
-};
-
-struct S : Iface {
-    char pad[0x108];
-    uint64_t flag;
-    Node first;
-};
-
-bool SettingCollectionList_WriteSettings(S* self)
-{
-    bool b = self->flag != 0;
-    if (b) {
-        Node* n = &self->first;
-        while (n) {
-            b = (uint8_t)(b & self->check(n->payload));
-            n = n->next;
-        }
-    }
-    return b;
-}
-}   // namespace f4m_140026d30
 
 // @f4 0x140026ef0
 // hkVector4_AdvancedInterface::unrollf_setReciprocal<1,3>::apply   hkssevector4.inl:1044

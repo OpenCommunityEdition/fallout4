@@ -5,6 +5,7 @@ namespace BSDismember { class __declspec(dllexport) BSShaderDismembermentExtraDa
 #include "bscore/bstarray.h"
 #include "bsshader/bsshaderdismembermentdata.h"
 
+template void BSTArray<BSDismember::Blade, BSTArrayHeapAllocator>::ConstructItems<BSDismember::Blade const &>(unsigned int, unsigned int, BSDismember::Blade const &);
 template BSTArray<BSDismember::Blade, BSTArrayHeapAllocator>::BSTArray<BSDismember::Blade, BSTArrayHeapAllocator>();
 template BSTArray<BSDismember::Blade, BSTArrayHeapAllocator>::~BSTArray<BSDismember::Blade, BSTArrayHeapAllocator>();
 template BSDismember::Blade & BSTArray<BSDismember::Blade, BSTArrayHeapAllocator>::operator[](unsigned int);

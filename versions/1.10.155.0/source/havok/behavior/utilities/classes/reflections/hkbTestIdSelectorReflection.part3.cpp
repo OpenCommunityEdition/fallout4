@@ -83,33 +83,6 @@ void * getVtablehkbTestIdSelector_f()
 }
 }   // namespace f4m_141def550
 
-// @f4 0x141def570
-// hkbTestIdSelector::hkbTestIdSelector   hkbtestidselector.h:49
-namespace f4m_141def580 {
-// addr: 0x141a98a50
-// src: RTTI (hkxVertexAnimation constructor)
-
-class hkFinishLoadedObjectFlag_141a98a50 { public: int m_finishing; };
-
-extern const void* const DAT_142e6fc60[];
-
-extern "C" void hkStringPtr_ctor(void* self, hkFinishLoadedObjectFlag_141a98a50 flag);
-
-struct hkxVertexAnimation_141a98a50
-{
-    const void* m_vtable;
-    uint8_t m_pad[0x10];
-    uint8_t m_vertData[0x88];
-};
-
-void* hkbTestIdSelector_ctor(hkxVertexAnimation_141a98a50* self, hkFinishLoadedObjectFlag_141a98a50 flag)
-{
-    self->m_vtable = DAT_142e6fc60;
-    hkStringPtr_ctor(&self->m_vertData, flag);
-    return self;
-}
-}   // namespace f4m_141def580
-
 // @f4 0x141def6a0
 // hkbTestIdSelector::canSelect   hkbtestidselector.h:25
 namespace f4m_141def6b0 {

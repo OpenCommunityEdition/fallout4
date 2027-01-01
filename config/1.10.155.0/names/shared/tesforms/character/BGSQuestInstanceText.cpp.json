@@ -278,5 +278,20 @@
 "DAT_1459da728": "?GlobalTag@?A0xaaaa9682@@3VBSFixedString@@A",
 "DAT_1459da730": "?RelationshipTag@?A0xaaaa9682@@3VBSFixedString@@A",
 "TESQuest_GetJournalTextForStageItem": "?GetJournalTextForStageItem@TESQuest@@QEBAXAEAV?$BSStringT@D$0?0VDynamicMemoryManagementPol@@@@GE@Z"
+},
+"7": {
+"?AddUninitialized@BSTArrayBase@@QEAAIAEAUIAllocatorFunctor@1@II@Z": "?AddUninitialized@BSTArrayBase@@QEAAIAEBUIAllocatorFunctor@1@II@Z",
+"?BSTArray_ForEach@f4m_140575810@@YAIPEAUItemArray@1@PEAUContext@1@@Z": "??$ForEach@UQuestInstanceDataCollectFunc@@@?$BSTArray@PEAVBGSBaseAlias@@VBSTArrayHeapAllocator@@@@QEBA?AW4ForEachResult@BSContainer@@AEAUQuestInstanceDataCollectFunc@@@Z",
+"?Deallocate@MemoryManager@@QEAAXPEAX_N@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
+"?QuestInstanceDataCollectFunc_op_call@f4m_140575810@@YAIPEAUContext@1@PEAUItem@1@@Z": "??RQuestInstanceDataCollectFunc@@QEAA?AW4ForEachResult@BSContainer@@PEBVBGSBaseAlias@@@Z",
+"BGSQuestInstanceText_ParseString": "?ParseString@BGSQuestInstanceText@@SAXAEAV?$BSStringT@D$0?0VDynamicMemoryManagementPol@@@@PEBVTESQuest@@I@Z",
+"BSTArrayHeapAllocator_Allocate": "?Allocate@BSTArrayHeapAllocator@@QEAA_NII@Z",
+"BSTArrayHeapAllocator_Reallocate": "?Reallocate@BSTArrayHeapAllocator@@QEAA_NIIIII@Z",
+"DAT_143715a90": "?sInvalidTagString@@3V?$SettingT@VGameSettingCollection@@@@A+0x8",
+"DAT_1458cd038": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@VPathing@@U?$BSTSingletonSDMOpStaticBuffer@VPathing@@@@@@@@CAAEAPEAVPathing@@XZ@4PEAV3@EA",
+"DAT_1459da720": "?AliasTag@?A0xaaaa9682@@3VBSFixedString@@A",
+"DAT_1459da728": "?GlobalTag@?A0xaaaa9682@@3VBSFixedString@@A",
+"DAT_1459da730": "?RelationshipTag@?A0xaaaa9682@@3VBSFixedString@@A",
+"TESQuest_GetJournalTextForStageItem": "?GetJournalTextForStageItem@TESQuest@@QEBAXAEAV?$BSStringT@D$0?0VDynamicMemoryManagementPol@@@@GE@Z"
 }
 }

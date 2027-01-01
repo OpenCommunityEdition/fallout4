@@ -1,17 +1,21 @@
 // The inline functions and templates of headers that the original's compiler wrote out for ActorEquipManager.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) BGSInventoryEquipSlots;
+class __declspec(dllexport) PipboyManager;
 class __declspec(dllexport) BGSEquipSlot;
 
 #include "bscore/bstarray.h"
 #include "bscore/bstevent.h"
 #include "game/ai/actorequipmanager.h"
+#include "game/interface/pipboymanager.h"
 #include "game/savegame/buffers/bgsloadgamebuffer.h"
+#include "shared/magic/spellitem.h"
 #include "shared/misc/bgsinventoryequipslots.h"
 #include "shared/tesforms/character/bgsequipslot.h"
 #include "shared/tesforms/objects/bgsobjectinstance.h"
 #include "shared/tesforms/objects/tesobject.h"
 
+template bool BGSObjectInstance::operator==<SpellItem>(SpellItem *) const;
 template bool BGSObjectInstance::operator!=<TESBoundObject>(TESBoundObject *) const;
 template bool BGSLoadGameBuffer::LoadFormID<BGSEquipSlot const>(BGSEquipSlot const *&);
 template BGSObjectInstanceT<TESBoundObject>::BGSObjectInstanceT(TESBoundObject *, TBO_InstanceData *);

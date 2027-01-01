@@ -16,6 +16,7 @@ template void hkMemUtil::memCpyOneAligned<2, 2>(void *, void const *);
 template hkArray<unsigned short, hkContainerHeapAllocator>::hkArray(unsigned short *, int, int);
 template hkArrayBase<unsigned short>::hkArrayBase(unsigned short *, int, int);
 template hkInplaceArray<unsigned short, 64, hkContainerHeapAllocator>::hkInplaceArray(int);
+template hkLocalArray<unsigned short>::hkLocalArray(int);
 template hkInplaceArray<unsigned short, 64, hkContainerHeapAllocator>::~hkInplaceArray<unsigned short, 64, hkContainerHeapAllocator>();
 template hkLocalArray<unsigned short>::~hkLocalArray<unsigned short>();
 template hkBool hkEnum<hknpCollisionDispatchType::Enum, unsigned char>::operator!=(hknpCollisionDispatchType::Enum) const;
@@ -28,4 +29,5 @@ template unsigned short & hkArray<unsigned short, hkContainerHeapAllocator>::exp
 template void hkArrayBase<unsigned short>::popBack(int);
 template void hkArrayBase<unsigned short>::removeAt(int);
 template void hkArray<unsigned short, hkContainerHeapAllocator>::setSize(int, unsigned short const &);
+template void hkArray<unsigned short, hkContainerHeapAllocator>::swap(hkArray<unsigned short, hkContainerHeapAllocator> &);
 template hkBool hkLocalArray<unsigned short>::wasReallocated() const;

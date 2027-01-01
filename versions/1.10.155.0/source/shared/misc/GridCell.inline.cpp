@@ -6,6 +6,7 @@ class __declspec(dllexport) GridArray;
 #include "bscore/bstarrayalg.h"
 #include "shared/misc/gridarray.h"
 #include "shared/misc/gridcell.h"
+#include "shared/tesforms/world/tesobjectcell.h"
 
 template <class Function, Function pFunction>
 struct Emit {
@@ -18,10 +19,13 @@ template unsigned int AddUnique<GridCellArray::QueuedAttach, BSTArrayHeapAllocat
 template unsigned int AddUnique<GridCellArray::QueuedDetach, BSTArrayHeapAllocator>(BSTArray<GridCellArray::QueuedDetach, BSTArrayHeapAllocator> &, GridCellArray::QueuedDetach const &);
 template void BSTArray<GridCellArray::QueuedAttach, BSTArrayHeapAllocator>::ConstructItems<GridCellArray::QueuedAttach const &>(unsigned int, unsigned int, GridCellArray::QueuedAttach const &);
 template void BSTArray<GridCellArray::QueuedDetach, BSTArrayHeapAllocator>::ConstructItems<GridCellArray::QueuedDetach const &>(unsigned int, unsigned int, GridCellArray::QueuedDetach const &);
+template unsigned int Find<GridCellArray::QueuedAttach, ArrayEqualFunctor<GridCellArray::QueuedAttach, TESObjectCELL *>, BSTArrayHeapAllocator, TESObjectCELL *>(BSTArray<GridCellArray::QueuedAttach, BSTArrayHeapAllocator> const &, TESObjectCELL *const &, unsigned int, ArrayEqualFunctor<GridCellArray::QueuedAttach, TESObjectCELL *> const &);
 template unsigned int Find<GridCellArray::QueuedAttach, ArrayEqualFunctor<GridCellArray::QueuedAttach, GridCellArray::QueuedAttach>, BSTArrayHeapAllocator, GridCellArray::QueuedAttach>(BSTArray<GridCellArray::QueuedAttach, BSTArrayHeapAllocator> const &, GridCellArray::QueuedAttach const &, unsigned int, ArrayEqualFunctor<GridCellArray::QueuedAttach, GridCellArray::QueuedAttach> const &);
 template unsigned int Find<GridCellArray::QueuedAttach, BSTArrayHeapAllocator, GridCellArray::QueuedAttach>(BSTArray<GridCellArray::QueuedAttach, BSTArrayHeapAllocator> const &, GridCellArray::QueuedAttach const &);
 template unsigned int Find<GridCellArray::QueuedDetach, ArrayEqualFunctor<GridCellArray::QueuedDetach, GridCellArray::QueuedDetach>, BSTArrayHeapAllocator, GridCellArray::QueuedDetach>(BSTArray<GridCellArray::QueuedDetach, BSTArrayHeapAllocator> const &, GridCellArray::QueuedDetach const &, unsigned int, ArrayEqualFunctor<GridCellArray::QueuedDetach, GridCellArray::QueuedDetach> const &);
 template unsigned int Find<GridCellArray::QueuedDetach, BSTArrayHeapAllocator, GridCellArray::QueuedDetach>(BSTArray<GridCellArray::QueuedDetach, BSTArrayHeapAllocator> const &, GridCellArray::QueuedDetach const &);
+template bool RemoveFirstEqual<GridCellArray::QueuedAttach, ArrayEqualFunctor<GridCellArray::QueuedAttach, TESObjectCELL *>, BSTArrayHeapAllocator, TESObjectCELL *>(BSTArray<GridCellArray::QueuedAttach, BSTArrayHeapAllocator> &, TESObjectCELL *const &, ArrayEqualFunctor<GridCellArray::QueuedAttach, TESObjectCELL *> const &);
+template bool RemoveFirstEqual<GridCellArray::QueuedAttach, BSTArrayHeapAllocator, TESObjectCELL *>(BSTArray<GridCellArray::QueuedAttach, BSTArrayHeapAllocator> &, TESObjectCELL *const &);
 template bool RemoveFirstEqual<GridCellArray::QueuedDetach, ArrayEqualFunctor<GridCellArray::QueuedDetach, GridCellArray::QueuedDetach>, BSTArrayHeapAllocator, GridCellArray::QueuedDetach>(BSTArray<GridCellArray::QueuedDetach, BSTArrayHeapAllocator> &, GridCellArray::QueuedDetach const &, ArrayEqualFunctor<GridCellArray::QueuedDetach, GridCellArray::QueuedDetach> const &);
 template bool RemoveFirstEqual<GridCellArray::QueuedDetach, BSTArrayHeapAllocator, GridCellArray::QueuedDetach>(BSTArray<GridCellArray::QueuedDetach, BSTArrayHeapAllocator> &, GridCellArray::QueuedDetach const &);
 template BSTArray<GridCellArray::QueuedAttach, BSTArrayHeapAllocator>::BSTArray<GridCellArray::QueuedAttach, BSTArrayHeapAllocator>();
@@ -48,6 +52,7 @@ template GridCellArray::QueuedAttach & BSTArrayIterator<GridCellArray::QueuedAtt
 template GridCellArray::QueuedDetach & BSTArrayIterator<GridCellArray::QueuedDetach>::operator*() const;
 template BSTArrayIterator<GridCellArray::QueuedAttach> & BSTArrayIterator<GridCellArray::QueuedAttach>::operator++();
 template BSTArrayIterator<GridCellArray::QueuedDetach> & BSTArrayIterator<GridCellArray::QueuedDetach>::operator++();
+template bool ArrayEqualFunctor<GridCellArray::QueuedAttach, TESObjectCELL *>::operator()(GridCellArray::QueuedAttach const &, TESObjectCELL *const &) const;
 template bool ArrayEqualFunctor<GridCellArray::QueuedAttach, GridCellArray::QueuedAttach>::operator()(GridCellArray::QueuedAttach const &, GridCellArray::QueuedAttach const &) const;
 template bool ArrayEqualFunctor<GridCellArray::QueuedDetach, GridCellArray::QueuedDetach>::operator()(GridCellArray::QueuedDetach const &, GridCellArray::QueuedDetach const &) const;
 template unsigned int BSTArray<GridCellArray::QueuedAttach, BSTArrayHeapAllocator>::Add(GridCellArray::QueuedAttach const &);

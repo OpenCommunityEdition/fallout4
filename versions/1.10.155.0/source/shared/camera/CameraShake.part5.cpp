@@ -3,69 +3,6 @@
 #include <intrin.h>
 #include "BSTArray.h"
 
-// @f4 0x14082dad0
-// <lambda_b4f61d57904c0ffecd01dc78c216c0cd>::operator()   setting.h:704
-namespace f4m_14082dae0 {
-class AllTestItem;
-
-// src: reasoned name. The test asked about each item (virtual slot 3).
-class AllTestTester {
-public:
-    virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual bool Test(AllTestItem* item);  // 03 (reasoned name)
-};
-
-// src: reasoned name. A visitor that ANDs the tester's answer for every item into a result flag.
-struct AllTestVisitor {
-    bool* result;           // 00
-    AllTestTester* tester;  // 08
-};
-
-// src: reasoned name (one instance of a visitor template). ANDs the tester's answer for a non-null item into the
-// result and asks for the next item.
-uint32_t lambda_b4f61d57_op_call(AllTestVisitor* visitor, void* unused, AllTestItem* item)
-{
-    if (item) {
-        *visitor->result &= visitor->tester->Test(item);
-    }
-    return 1;
-}
-}   // namespace f4m_14082dae0
-
-// @f4 0x14082db30
-// <lambda_8070c6ed09f52be4e953113e631d0082>::operator()   setting.h:728
-namespace f4m_14082db40 {
-class AllTestItem;
-
-// src: reasoned name. The test asked about each item (virtual slot 4).
-class AllTestTesterS4 {
-public:
-    virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual bool Test(AllTestItem* item);  // 04 (reasoned name)
-};
-
-// src: reasoned name. A visitor that ANDs the tester's answer for every item into a result flag.
-struct AllTestVisitorS4 {
-    bool* result;           // 00
-    AllTestTesterS4* tester;  // 08
-};
-
-// src: reasoned name (one instance of a visitor template). ANDs the tester's answer for a non-null item into the
-// result and asks for the next item.
-uint32_t lambda_8070c6ed_op_call(AllTestVisitorS4* visitor, void* unused, AllTestItem* item)
-{
-    if (item) {
-        *visitor->result &= visitor->tester->Test(item);
-    }
-    return 1;
-}
-}   // namespace f4m_14082db40
-
 // @f4 0x14082db70
 // InitCameraShake   camerashake.cpp:66
 namespace f4m_14082db80 {

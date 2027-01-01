@@ -16,131 +16,6 @@
 #include "BSHandleRefObject.h"
 #include "TESObjectREFR.h"
 
-// @f4 0x1409cb080
-// <lambda_3917b636d00e7b1a4c4f23c1c804481b>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_1409cb090 {
-class RegistryItem;
-
-// src: reasoned name. A singleton whose table at +0x200 receives registrations.
-struct RegistryHost {
-    char unk000[0x200];
-    char table[1];  // 200
-};
-
-// src: reasoned name. A functor carrying the id under which items are registered.
-struct RegistryKey {
-    uint32_t id;  // 00
-};
-
-extern RegistryHost* DAT_1458cd0a0;  // the host singleton
-
-void BSResource_Streamer_RescheduleEntry(void* table, RegistryItem* item, uint32_t id);  // registers item under id
-
-// src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
-// host's table under the functor's id; returns false so the caller's walk goes on.
-bool lambda_3917b636_op_call(const RegistryKey* key, RegistryItem* const& item)
-{
-    RegistryItem* entry = item;
-    if (entry) {
-        BSResource_Streamer_RescheduleEntry(DAT_1458cd0a0->table, entry, key->id);
-    }
-    return false;
-}
-}   // namespace f4m_1409cb090
-
-// @f4 0x1409cb0d0
-// <lambda_4b8419320259b2f2cc53891aa22d910e>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_1409cb0e0 {
-// An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
-struct Entry1409cb0e0 {
-    char pad00[0xc];
-    volatile uint32_t flags;  // 0C
-};
-
-struct EntryManager1409cb0e0 {
-    char pad000[0x100];
-    char pending[1];  // 100
-};
-
-extern EntryManager1409cb0e0* DAT_1458cd0a0;
-// Queue an entry on the manager's pending list.
-void BSResource_EntryDBBase_ForceLoadEntry(void* list, Entry1409cb0e0* entry);
-
-// Visitor: queue entries in state 1 or 2; always continue.
-bool lambda_4b841932_op_call(void* context, Entry1409cb0e0** item)
-{
-    EntryManager1409cb0e0* manager = DAT_1458cd0a0;
-    Entry1409cb0e0* entry = *item;
-    uint32_t state = entry->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000)
-    {
-        BSResource_EntryDBBase_ForceLoadEntry(manager->pending, entry);
-        entry->flags;
-    }
-    return true;
-}
-}   // namespace f4m_1409cb0e0
-
-// @f4 0x1409cb140
-// <lambda_b4f61d57904c0ffecd01dc78c216c0cd>::operator()   setting.h:704
-namespace f4m_1409cb150 {
-struct MaskResponder14b5 {
-    virtual void open();
-    virtual void close();
-    virtual void sync();
-    virtual unsigned char consult(void* arg);   // 0x18
-};
-
-struct FlagHolder14b5 {
-    unsigned char* flags;            // 0x00
-    MaskResponder14b5* consulted;    // 0x08
-};
-
-int lambda_b4f61d57_op_call(FlagHolder14b5* self, void* unused, void* arg)
-{
-    if (arg != NULL) {
-        void* a = arg;
-        MaskResponder14b5* responder = self->consulted;
-        unsigned char* flags = self->flags;
-        unsigned char answer = responder->consult(a);
-        *flags &= answer;
-    }
-    return true;
-}
-}   // namespace f4m_1409cb150
-
-// @f4 0x1409cb1a0
-// <lambda_8070c6ed09f52be4e953113e631d0082>::operator()   setting.h:728
-namespace f4m_1409cb1b0 {
-class AllTestItem;
-
-// src: reasoned name. The test asked about each item (virtual slot 4).
-class AllTestTesterS4 {
-public:
-    virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual bool Test(AllTestItem* item);  // 04 (reasoned name)
-};
-
-// src: reasoned name. A visitor that ANDs the tester's answer for every item into a result flag.
-struct AllTestVisitorS4 {
-    bool* result;           // 00
-    AllTestTesterS4* tester;  // 08
-};
-
-// src: reasoned name (one instance of a visitor template). ANDs the tester's answer for a non-null item into the
-// result and asks for the next item.
-uint32_t lambda_8070c6ed_op_call(AllTestVisitorS4* visitor, void* unused, AllTestItem* item)
-{
-    if (item) {
-        *visitor->result &= visitor->tester->Test(item);
-    }
-    return 1;
-}
-}   // namespace f4m_1409cb1b0
-
 // @f4 0x1409cb2a0
 // PowerArmor::ReferenceHasBattery   powerarmor.cpp:1145
 namespace f4m_1409cb2b0 {
@@ -6582,34 +6457,6 @@ bool lambda_79fd7b9c_op_call(void* context, Entry1409d6350** item)
     return true;
 }
 }   // namespace f4m_1409d6350
-
-// @f4 0x1409d6390
-// <lambda_79fd7b9c7c7de2a1bf0f78f7b1d3ad8c>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_1409d63a0 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1458cd0a0;
-
-void BSResource_EntryDBBase_ForceLoadEntry(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_79fd7b9c(ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1458cd0a0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_1409d63a0
 
 // @f4 0x1409d6450
 // <lambda_42a971d6a26adad64becb5a404152d12>::operator()   aiprocess.h:1441
@@ -13133,18 +12980,6 @@ void InitIdentityMatrix_142a74280()
 }
 }   // namespace f4m_142a74280
 
-// @f4 0x142a742c0
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::EntryD   bsresourcestreamer.h:162
-namespace f4m_142a742d0 {
-void atexit_f(void* object);
-extern char destroy_MaxKeyValue;
-
-void init_MaxKeyValue()
-{
-    atexit_f(&destroy_MaxKeyValue);
-}
-}   // namespace f4m_142a742d0
-
 // @f4 0x142a742d0
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTraits<BGSTerrainVisibilityDataDB::DBTraits,BSResource::Ent   bsresourcestreamer.h:162
 namespace f4m_142a742e0 {
@@ -13376,16 +13211,6 @@ void destroy_HandleEntries()
     } while (--index >= 0);
 }
 }   // namespace f4m_142bc63c0
-
-// @f4 0x142bc6410
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::
-namespace f4m_142bc6420 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_7()
-{
-}
-}   // namespace f4m_142bc6420
 
 // @f4 0x142bc6420
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTraits<BGSTerrainVisibilityDataDB::DBTraits,BSResourc

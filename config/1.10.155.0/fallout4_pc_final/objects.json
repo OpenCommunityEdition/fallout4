@@ -1,6 +1,6 @@
 {
     "TheGame": {
-        "cflags": "original",
+        "cflags": "original_game",
         "part_cflags": "game",
         "progress_category": "TheGame",
         "objects": {
@@ -1198,7 +1198,7 @@
         }
     },
     "BethesdaNet": {
-        "cflags": "original_exceptions",
+        "cflags": "original_game",
         "part_cflags": "game",
         "progress_category": "BethesdaNet",
         "objects": {
@@ -1435,7 +1435,7 @@
         }
     },
     "BSAnimation": {
-        "cflags": "original",
+        "cflags": "original_havok_common_2",
         "part_cflags": "game",
         "progress_category": "BSAnimation",
         "objects": {
@@ -2135,7 +2135,7 @@
         }
     },
     "BSAudio": {
-        "cflags": "original",
+        "cflags": "original_game",
         "part_cflags": "game",
         "progress_category": "BSAudio",
         "objects": {
@@ -2163,7 +2163,7 @@
         }
     },
     "BSCompanion": {
-        "cflags": "original",
+        "cflags": "original_game",
         "part_cflags": "game",
         "progress_category": "BSCompanion",
         "objects": {
@@ -2180,7 +2180,7 @@
         }
     },
     "BSCore": {
-        "cflags": "original",
+        "cflags": "original_game",
         "part_cflags": "game",
         "progress_category": "BSCore",
         "objects": {
@@ -2216,7 +2216,7 @@
         }
     },
     "BSDevices": {
-        "cflags": "original",
+        "cflags": "original_game",
         "part_cflags": "game",
         "progress_category": "BSDevices",
         "objects": {
@@ -2249,7 +2249,7 @@
         }
     },
     "BSDiag": {
-        "cflags": "original",
+        "cflags": "original_game",
         "part_cflags": "game",
         "progress_category": "BSDiag",
         "objects": {
@@ -2258,7 +2258,7 @@
         }
     },
     "BSGraphics": {
-        "cflags": "original_exceptions",
+        "cflags": "original_game_exceptions",
         "part_cflags": "game",
         "progress_category": "BSGraphics",
         "objects": {
@@ -2287,7 +2287,7 @@
         }
     },
     "BSHavok": {
-        "cflags": "original",
+        "cflags": "original_havok",
         "part_cflags": "game",
         "progress_category": "BSHavok",
         "objects": {
@@ -3103,7 +3103,7 @@
         }
     },
     "BSMain": {
-        "cflags": "original",
+        "cflags": "original_game",
         "part_cflags": "game",
         "progress_category": "BSMain",
         "objects": {
@@ -3194,7 +3194,7 @@
         }
     },
     "BSMenu": {
-        "cflags": "original",
+        "cflags": "original_game",
         "part_cflags": "game",
         "progress_category": "BSMenu",
         "objects": {
@@ -3269,7 +3269,7 @@
         }
     },
     "BSMovie": {
-        "cflags": "original",
+        "cflags": "original_game",
         "part_cflags": "game",
         "progress_category": "BSMovie",
         "objects": {
@@ -3279,7 +3279,7 @@
         }
     },
     "BSMusic": {
-        "cflags": "original",
+        "cflags": "original_game",
         "part_cflags": "game",
         "progress_category": "BSMusic",
         "objects": {
@@ -3288,7 +3288,7 @@
         }
     },
     "BSPathfinding": {
-        "cflags": "original",
+        "cflags": "original_game",
         "part_cflags": "game",
         "progress_category": "BSPathfinding",
         "objects": {
@@ -3399,7 +3399,7 @@
         }
     },
     "BSPlatform": {
-        "cflags": "original_exceptions",
+        "cflags": "original_game_exceptions_2",
         "part_cflags": "game",
         "progress_category": "BSPlatform",
         "objects": {
@@ -3426,7 +3426,7 @@
         }
     },
     "BSResource": {
-        "cflags": "original",
+        "cflags": "original_game",
         "part_cflags": "game",
         "progress_category": "BSResource",
         "objects": {
@@ -3445,7 +3445,7 @@
         }
     },
     "BSScript": {
-        "cflags": "original",
+        "cflags": "original_game",
         "part_cflags": "game",
         "progress_category": "BSScript",
         "objects": {
@@ -3479,7 +3479,7 @@
         }
     },
     "BSShader": {
-        "cflags": "original",
+        "cflags": "original_game",
         "part_cflags": "game",
         "progress_category": "BSShader",
         "objects": {
@@ -3627,7 +3627,7 @@
         }
     },
     "BSSteam": {
-        "cflags": "original",
+        "cflags": "original_game",
         "part_cflags": "game",
         "progress_category": "BSSteam",
         "objects": {
@@ -3639,7 +3639,7 @@
         }
     },
     "BSSystem": {
-        "cflags": "original",
+        "cflags": "original_game",
         "part_cflags": "game",
         "progress_category": "BSSystem",
         "objects": {
@@ -3691,7 +3691,7 @@
         }
     },
     "BSSystemMonitor": {
-        "cflags": "original",
+        "cflags": "original_game",
         "part_cflags": "game",
         "progress_category": "BSSystemMonitor",
         "objects": {
@@ -3700,7 +3700,7 @@
         }
     },
     "BSSystemUtilities": {
-        "cflags": "original",
+        "cflags": "original_game",
         "part_cflags": "game",
         "progress_category": "BSSystemUtilities",
         "objects": {
@@ -3725,7 +3725,7 @@
         }
     },
     "CRT": {
-        "cflags": "original",
+        "cflags": "original_runtime",
         "part_cflags": "game_cpp",
         "progress_category": "CRT",
         "objects": {
@@ -3752,7 +3752,7 @@
         }
     },
     "FaceGen": {
-        "cflags": "original_exceptions",
+        "cflags": "original_game_exceptions",
         "part_cflags": "game",
         "progress_category": "FaceGen",
         "objects": {
@@ -3764,7 +3764,7 @@
         }
     },
     "libJSONcpp_DLL": {
-        "cflags": "original_exceptions",
+        "cflags": "original_jsoncpp",
         "part_cflags": "game",
         "progress_category": "libJSONcpp_DLL",
         "objects": {
@@ -3772,7 +3772,7 @@
         }
     },
     "NiAnimation": {
-        "cflags": "original",
+        "cflags": "original_gamebryo",
         "part_cflags": "game",
         "progress_category": "NiAnimation",
         "objects": {
@@ -3881,7 +3881,7 @@
         }
     },
     "NiCollision": {
-        "cflags": "original",
+        "cflags": "original_gamebryo",
         "part_cflags": "game",
         "progress_category": "NiCollision",
         "objects": {
@@ -3926,7 +3926,7 @@
         }
     },
     "NiMain": {
-        "cflags": "original",
+        "cflags": "original_gamebryo",
         "part_cflags": "game",
         "progress_category": "NiMain",
         "objects": {
@@ -4030,7 +4030,7 @@
         }
     },
     "NiParticle": {
-        "cflags": "original",
+        "cflags": "original_gamebryo",
         "part_cflags": "game",
         "progress_category": "NiParticle",
         "objects": {
@@ -4104,7 +4104,7 @@
         }
     },
     "NiSystem": {
-        "cflags": "original",
+        "cflags": "original_gamebryo",
         "part_cflags": "game",
         "progress_category": "NiSystem",
         "objects": {
@@ -4130,7 +4130,7 @@
         }
     },
     "nvapi": {
-        "cflags": "original",
+        "cflags": "original_game",
         "part_cflags": "vs2008_od_oi_gs_md_gr_cpp",
         "progress_category": "nvapi",
         "objects": {
@@ -4139,7 +4139,7 @@
         }
     },
     "Scaleform": {
-        "cflags": "original",
+        "cflags": "original_scaleform",
         "part_cflags": "game",
         "progress_category": "Scaleform",
         "objects": {
@@ -4316,7 +4316,7 @@
         }
     },
     "Umbra": {
-        "cflags": "original",
+        "cflags": "original_game",
         "part_cflags": "game",
         "progress_category": "Umbra",
         "objects": {

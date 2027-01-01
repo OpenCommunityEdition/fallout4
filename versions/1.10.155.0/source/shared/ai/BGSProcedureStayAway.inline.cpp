@@ -22,6 +22,7 @@ template BSTArrayIterator<ObjectListItem> & BSTArrayIterator<ObjectListItem>::op
 template unsigned int BSTArray<BSPathingAvoidNode, BSTArrayHeapAllocator>::AddUninitialized();
 template void BSTArray<BSPathingAvoidNode, BSTArrayHeapAllocator>::Clear(bool);
 template void BSTArray<BSPathingAvoidNode, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
+template BSFixedString const & BGSPackageDataTypeCheck<IAITarget, BGSPackageDataObjectList>::GetDefaultTypeName() const;
 template BSFixedString const & BGSPackageDataTypeCheck<IAITarget, BGSPackageDataObjectList>::GetTypeName() const;
 template BGSPackageDataTypeCheck<IAITarget, BGSPackageDataObjectList> const * BGSPackageDataTypeCheck<IAITarget, BGSPackageDataObjectList>::QInstanceS();
 template bool BSTArray<BSPathingAvoidNode, BSTArrayHeapAllocator>::SetAllocSize(unsigned int);

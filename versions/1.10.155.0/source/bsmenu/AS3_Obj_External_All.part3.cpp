@@ -440,35 +440,6 @@ void AS3_ThunkFunc0_Func_4(const void* formal, VM* vm, const Value* obj, Value* 
 }
 }   // namespace f4m_142400d10
 
-// @f4 0x142400d70
-// Scaleform::GFx::AS3::ThunkFunc1<Scaleform::GFx::AS3::Classes::fl_external::ExternalInterface,2,Scaleform::GFx::AS3::Value const ,bool>::Func   as3_marshalling.h:2636
-namespace f4m_142400d80 {
-struct Entry {
-    char pad[0x10];
-    char* data;
-};
-
-struct Source {
-    char pad[0xa8];
-    bool locked;
-};
-
-struct Unknown;
-
-bool AS3_Value_Convert2Boolean(Unknown* arg);
-extern int DAT_146593488;
-extern void (*AS3_ThunkFunc1_Method)(char* destination, char* text, bool flag);
-
-void AS3_ThunkFunc1_Func(void* unused, Source* source, Entry* entry, char* text, unsigned int count, Unknown* arg) {
-    char* data = entry->data;
-    bool flag = false;
-    if (count > 0)
-        flag = AS3_Value_Convert2Boolean(arg);
-    if (!source->locked)
-        AS3_ThunkFunc1_Method(data + DAT_146593488, text, flag);
-}
-}   // namespace f4m_142400d80
-
 // @f4 0x142400dd0
 // Scaleform::GFx::AS3::ThunkFunc0<Scaleform::GFx::AS3::Classes::fl_external::ExternalInterface,3,Scaleform::GFx::ASString>::Func   as3_marshalling.h:2626
 namespace f4m_142400de0 {

@@ -49,25 +49,6 @@ void* getVtablehkbEvaluateExpressionModifierInternalState_f()
 }
 }   // namespace f4m_141de2360
 
-// @f4 0x141de2390
-// hkbEvaluateExpressionModifierInternalState::hkbEvaluateExpressionModifierInternalState   hkbevaluateexpressionmodifierinternalstate.h:30
-namespace f4m_141de23a0 {
-struct Object;
-
-struct Object
-{
-    void* m0; // +0x0
-};
-
-extern unsigned char DAT_142e4faf0[];
-
-Object* hkbEvaluateExpressionModifierInternalState_ctor(Object* apArg1)
-{
-    apArg1->m0 = DAT_142e4faf0;
-    return apArg1;
-}
-}   // namespace f4m_141de23a0
-
 // @f4 0x142afb900
 // `dynamic initializer for 'hkbEvaluateExpressionModifierInternalStateClass''   hkbevaluateexpressionmodifierinternalstatereflection.cpp:59
 namespace f4m_142afb910 {

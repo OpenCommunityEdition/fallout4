@@ -50,25 +50,6 @@ void* getVtablehkbBlenderGeneratorInternalState_f()
 }
 }   // namespace f4m_141de0500
 
-// @f4 0x141de0520
-// hkbBlenderGeneratorInternalState::hkbBlenderGeneratorInternalState   hkbblendergeneratorinternalstate.h:31
-namespace f4m_141de0530 {
-struct Object;
-
-struct Object
-{
-    void* m0; // +0x0
-};
-
-extern unsigned char DAT_142de8e20[];
-
-Object* hkbBlenderGeneratorInternalState_ctor(Object* apArg1)
-{
-    apArg1->m0 = DAT_142de8e20;
-    return apArg1;
-}
-}   // namespace f4m_141de0530
-
 // @f4 0x142af9d80
 // `dynamic initializer for 'hkbBlenderGeneratorInternalStateClass''   hkbblendergeneratorinternalstatereflection.cpp:66
 namespace f4m_142af9d90 {

@@ -79,16 +79,6 @@ Object* hkbBoneWeightArray_ctor(Object* apArg1)
 }
 }   // namespace f4m_141a89fd0
 
-// @f4 0x141a89fe0
-// hkbBoneWeightArray::operator new   hkbboneweightarray.h:23
-namespace f4m_141a89ff0 {
-// src: PC_PDB_2019 0x141a89ff0  static void* hkbBoneWeightArray::operator new(unsigned __int64, void* p)
-void* hkbBoneWeightArray_op_new(unsigned __int64 size, void* p)
-{
-    return p;
-}
-}   // namespace f4m_141a89ff0
-
 // @f4 0x142ae9290
 // `dynamic initializer for 'hkbBoneWeightArrayClass''   hkbboneweightarrayreflection.cpp:67
 namespace f4m_142ae92a0 {

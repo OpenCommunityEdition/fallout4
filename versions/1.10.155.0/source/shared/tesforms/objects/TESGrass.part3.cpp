@@ -877,45 +877,6 @@ void TESGrass_SetVertexLighting(void *object, bool value) {
 }
 }   // namespace f4m_14031b180
 
-// @f4 0x1429c3d50
-// `dynamic initializer for 'TESGrass::fWaveOffsetRange''   tesgrass.cpp:28
-namespace f4m_1429c3d60 {
-class Setting;
-
-extern __declspec(thread) unsigned int etMemContextS;
-void SettingT_InitCollection();
-
-class INISettingCollection
-{
-public:
-    virtual ~INISettingCollection();
-    virtual void Add(Setting* apSetting);
-    static void Register(Setting* apSetting, float afDefault);
-};
-
-extern INISettingCollection* SettingT_pCollection;
-
-inline void INISettingCollection::Register(Setting* apSetting, float afDefault)
-{
-    unsigned int uiSaved = etMemContextS;
-    etMemContextS = 0x63;
-    SettingT_InitCollection();
-    SettingT_pCollection->Add(apSetting);
-    etMemContextS = uiSaved;
-}
-
-extern Setting TESGrass_fWaveOffsetRange;
-void DestroyINISetting_fWaveOffsetRange_Grass();
-int atexit_f(void (*apFunc)());
-
-// src: STRING "fWaveOffsetRange:Grass"
-void InitINISetting_fWaveOffsetRange_Grass()
-{
-    INISettingCollection::Register(&TESGrass_fWaveOffsetRange, 1.75f);
-    atexit_f(DestroyINISetting_fWaveOffsetRange_Grass);
-}
-}   // namespace f4m_1429c3d60
-
 // @f4 0x1429c3dc0
 // `anonymous namespace'::`dynamic initializer for 'sGrassFactory''   tesgrass.cpp:32
 namespace f4m_1429c3dd0 {
@@ -932,52 +893,3 @@ void init_sGrassFactory()
 	atexit_f(destroy_sGrassFactory);
 }
 }   // namespace f4m_1429c3dd0
-
-// @f4 0x142b64060
-// `dynamic atexit destructor for 'TESGrass::fWaveOffsetRange''
-namespace f4m_142b64070 {
-class Setting;
-
-void SettingT_InitCollection();
-void Setting_dtor(Setting* setting);
-
-// The base of every game setting.  src: RTTI
-class Setting {
-public:
-    virtual bool IsPrefSetting();
-
-    void* value;
-    const char* name;
-};
-
-// The collection INI settings register with.  src: RTTI; virtual order: modding community
-class INISettingCollection {
-public:
-    virtual ~INISettingCollection();
-    virtual void InsertSetting(Setting* setting);
-    virtual void RemoveSetting(Setting* setting);
-};
-
-extern INISettingCollection* SettingT_pCollection;
-
-// A setting owned by one collection type.  src: RTTI
-template <class Collection>
-class SettingT : public Setting {
-public:
-    virtual ~SettingT()
-    {
-        SettingT_InitCollection();
-        SettingT_pCollection->RemoveSetting(this);
-        Setting_dtor(this);
-    }
-};
-
-// The INI setting "fWaveOffsetRange:Grass".
-extern SettingT<INISettingCollection> TESGrass_fWaveOffsetRange;
-
-// Exit-time destructor of the INI setting "fWaveOffsetRange:Grass".  src: STRING "fWaveOffsetRange:Grass" (the setting's key)
-void DestroyINISetting_fWaveOffsetRange_Grass()
-{
-    TESGrass_fWaveOffsetRange.~SettingT();
-}
-}   // namespace f4m_142b64070

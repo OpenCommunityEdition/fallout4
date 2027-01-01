@@ -1,6 +1,5 @@
 {
 "2": {
-"??0?$hkLocalArray@PEAVhkMeshVertexBuffer@f4m_141ac2770@@@f4m_141ac2770@@QEAA@H@Z": "??0?$hkLocalArray@PEAVhkMeshVertexBuffer@@@@QEAA@H@Z",
 "??0hkIndexedTransformSet@f4m_141ac1c30@@QEAA@AEBUhkIndexedTransformSetCinfo@1@@Z": "??0hkIndexedTransformSet@@QEAA@AEBUhkIndexedTransformSetCinfo@@@Z",
 "??0hkMemoryMeshBody@f4m_141ac1c30@@QEAA@PEAVhkMeshSystem@1@PEBVhkMeshShape@1@AEBVhkMatrix4f@1@PEAUhkIndexedTransformSetCinfo@1@@Z": "??0hkMemoryMeshBody@@QEAA@PEAVhkMeshSystem@@PEBVhkMeshShape@@AEBVhkMatrix4f@@PEAUhkIndexedTransformSetCinfo@@@Z",
 "??0hkMemoryMeshBody@f4m_141ac25c0@@QEAA@VhkFinishLoadedObjectFlag@1@@Z": "??0hkMemoryMeshBody@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
@@ -17,11 +16,8 @@
 "?_reserve@hkArrayUtil@f4m_141ac1c30@@SA?AUhkResult@2@AEAVhkMemoryAllocator@2@PEAXHH@Z": "?_reserve@hkArrayUtil@@SA?AUhkResult@@AEAVhkMemoryAllocator@@PEAXHH@Z",
 "?_reserveMore@hkArrayUtil@f4m_141ac1c30@@SAXAEAVhkMemoryAllocator@2@PEAXH@Z": "?_reserveMore@hkArrayUtil@@SAXAEAVhkMemoryAllocator@@PEAXH@Z",
 "?allocateFromNewSlab@hkLifoAllocator@f4m_141ac1c30@@IEAAPEAXH@Z": "?allocateFromNewSlab@hkLifoAllocator@@IEAAPEAXH@Z",
-"?allocateFromNewSlab@hkLifoAllocator@f4m_141ac2770@@IEAAPEAXH@Z": "?allocateFromNewSlab@hkLifoAllocator@@IEAAPEAXH@Z",
 "?hkContainerHeapAllocator_s_alloc@f4m_141ac1c30@@3UAllocator@hkContainerHeapAllocator@1@A": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
-"?hkContainerHeapAllocator_s_alloc@f4m_141ac2770@@3VhkMemoryAllocator@1@A": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
 "?hkMemoryRouter_s_memoryRouter@f4m_141ac1c30@@3KA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
-"?hkMemoryRouter_s_memoryRouter@f4m_141ac2770@@3KA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
 "?removeReferences@hkReferencedObject@f4m_141ac1c30@@SAXPEBQEBV12@HH@Z": "?removeReferences@hkReferencedObject@@SAXPEBQEBV1@HH@Z",
 "?slowBlockFree@hkLifoAllocator@f4m_141ac1c30@@IEAAXPEAXH@Z": "?slowBlockFree@hkLifoAllocator@@IEAAXPEAXH@Z",
 "hkContainerHeapAllocator_s_alloc": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A"

@@ -8,7 +8,9 @@ class __declspec(dllexport) hkReferencedObject;
 #include "havok/common/base/system/error/hkerror.h"
 #include "havok/common/base/system/io/writer/buffered/hkbufferedstreamwriter.h"
 #include "havok/common/base/system/io/writer/hkstreamwriter.h"
+#include "havok/source/common/base/object/hksingleton.h"
 #include "havok/source/common/base/types/hkrefptr.h"
 
+template hkError & hkSingleton<hkError>::getInstance();
 template void hkRefPtr<hkStreamWriter>::setAndDontIncrementRefCount(hkStreamWriter *);
 template void hkRefPtr<hkStreamWriter>::unsetAndDontDecrementRefCount();

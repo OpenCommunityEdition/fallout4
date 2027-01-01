@@ -83,22 +83,6 @@ void __fastcall hkArrayBase_pushBack(
 }
 }   // namespace f4m_1418b8970
 
-// @f4 0x1418b8a50
-// hkStringMap<hkbBehaviorGraph *,hkContainerHeapAllocator>::hasKey   hkstringmap.h:75
-namespace f4m_1418b8a60 {
-extern uint64_t hkCachedHashMap_findKey(uint64_t, uint64_t);
-extern void hkCachedHashMap_isValid(uint64_t, uint64_t, uint64_t);
-
-uint64_t hkStringMap_hasKey_2(uint64_t argument1,uint64_t argument2,uint64_t argument3)
-{
-  uint64_t value1;
-
-  value1 = hkCachedHashMap_findKey((uint64_t)(argument1), (uint64_t)(argument3));
-  hkCachedHashMap_isValid((uint64_t)(argument1), (uint64_t)(argument2), (uint64_t)(value1));
-  return argument2;
-}
-}   // namespace f4m_1418b8a60
-
 // @f4 0x1418b8ac0
 // hkArray<hkRefPtr<hkaSkeletonMapper const >,hkContainerHeapAllocator>::pushBack   hkarray.h:345
 namespace f4m_1418b8ad0 {
@@ -202,56 +186,3 @@ void hkArray<T, A>::pushBack(const T& t)
 
 template class hkArray<hkRefPtr<Unnamed_1418b8ad0>, hkContainerHeapAllocator>;
 }   // namespace f4m_1418b8ad0
-
-// @f4 0x1418b8b80
-// hkRefPtr<hkbAssetBundle>::setAndDontIncrementRefCount   hkrefptr.inl:139
-namespace f4m_1418b8b90 {
-class hkReferencedObject {
-public:
-    virtual ~hkReferencedObject();
-    virtual void calcContentStatistics();
-    virtual void getClassType();
-    virtual void deleteObj();
-
-    union {
-        struct {
-            uint16_t m_referenceCount;
-            uint16_t m_memSizeAndFlags;
-        };
-        long m_memSizeAndRefCount;
-    };
-
-    void removeReference() const {
-        if (m_memSizeAndFlags != 0) {
-            long* word = const_cast<long*>(&m_memSizeAndRefCount);
-            long oldVal;
-            long newVal;
-            do {
-                oldVal = *word;
-                newVal = oldVal ^ ((oldVal ^ (oldVal - 1)) & 0xFFFF);
-            } while (_InterlockedCompareExchange(word, newVal, oldVal) != oldVal);
-            if (static_cast<uint16_t>(newVal) == 0) {
-                const_cast<hkReferencedObject*>(this)->deleteObj();
-            }
-        }
-    }
-};
-
-struct Obj_1418b8b90 : public hkReferencedObject {};
-
-template <typename T>
-class hkRefPtr {
-public:
-    T* m_pntr;
-    void setAndDontIncrementRefCount(T* e);
-};
-
-// src: PC_PDB_2019 0x1418b8b90
-template <>
-void hkRefPtr<Obj_1418b8b90>::setAndDontIncrementRefCount(Obj_1418b8b90* e) {
-    if (m_pntr && m_pntr != e) {
-        m_pntr->removeReference();
-    }
-    m_pntr = e;
-}
-}   // namespace f4m_1418b8b90

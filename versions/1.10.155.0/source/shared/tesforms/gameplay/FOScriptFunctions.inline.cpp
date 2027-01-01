@@ -3,7 +3,9 @@
 class __declspec(dllexport) BGSProjectile;
 
 #include "shared/formcomponents/tesform.h"
+#include "shared/magic/spellitem.h"
 #include "shared/tesforms/character/tesnpc.h"
 #include "shared/tesforms/objects/bgsprojectile.h"
 
+template SpellItem * BSBetaDyncast<SpellItem *, TESForm *>(TESForm *);
 template TESNPC * BSBetaDyncast<TESNPC *, TESForm *>(TESForm *);

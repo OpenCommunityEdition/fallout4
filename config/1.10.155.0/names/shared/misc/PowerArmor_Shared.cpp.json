@@ -346,11 +346,9 @@
 "?lambda_3c715dfc_op_call@f4m_1401e2e70@@YA_NPEAXAEBQEAUManagedObject@1@@Z": "<lambda_3c715dfcffe00754028eabb1a7ff01a1>::operator()",
 "?lambda_3d655005_op_call@f4m_1401e2de0@@YA_NAEBIAEBQEAX@Z": "<lambda_3d655005f345ae33bbfbe818e4b3a1ed>::operator()",
 "?lambda_4b841932_op_call@f4m_1401e2880@@YA_NPEAXAEBQEAUManagedObject@1@@Z": "<lambda_4b8419320259b2f2cc53891aa22d910e>::operator()",
-"?lambda_8070c6ed_op_call@Callback_1401e2950@f4m_1401e2950@@QEAAIPEAXPEAUItem_1401e2950@2@@Z": "<lambda_8070c6ed09f52be4e953113e631d0082>::operator()",
 "?lambda_892eecda_ctor@f4m_1401e2d50@@YAPEAIPEAIPEBI@Z": "<lambda_892eecda87bc4d070cc300d94a80ba55>::<lambda_892eecda87bc4d070cc300d94a80ba55>",
 "?lambda_892eecda_op_call@f4m_1401e2d60@@YA_NAEBIAEBQEAX@Z": "<lambda_892eecda87bc4d070cc300d94a80ba55>::operator()",
 "?lambda_a6a07223@f4m_1401e2f60@@YA_NPEAPEAX@Z": "<lambda_a6a072232e6352791dd8758927ad599d>::<helper_func_cdecl>",
-"?lambda_a6a07223_op_call@f4m_1401e2f40@@YA_NPEAX0@Z": "<lambda_a6a072232e6352791dd8758927ad599d>::operator()",
-"?lambda_b4f61d57_op_call@f4m_1401e28f0@@YAHPEAUFlagHolder14b5@1@PEAX1@Z": "<lambda_b4f61d57904c0ffecd01dc78c216c0cd>::operator()"
+"?lambda_a6a07223_op_call@f4m_1401e2f40@@YA_NPEAX0@Z": "<lambda_a6a072232e6352791dd8758927ad599d>::operator()"
 }
 }

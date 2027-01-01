@@ -176,7 +176,9 @@ template void BSTScatterTableBase<BSTScatterTableTraits<MapMarkerData const *, P
 template void BSTArray<BSTEventSink<BGSActorCellEvent> *, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 template void BSTArray<BSTEventSink<PlayerUpdateEvent> *, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 template void PipboyPrimitiveValue<BSStringT<char, -1, DynamicMemoryManagementPol>>::SerialiseString(BSBinarySerializer &) const;
+template void PipboyPrimitiveValue<BSStringT<char, -1, DynamicMemoryManagementPol>>::SerialiseString(Json::Value &) const;
 template void PipboyPrimitiveValue<BGSLocalizedString>::SerialiseString(BSBinarySerializer &) const;
+template void PipboyPrimitiveValue<BGSLocalizedString>::SerialiseString(Json::Value &) const;
 template void PipboyPrimitiveValue<unsigned char>::Serialize(BSBinarySerializer &) const;
 template void PipboyPrimitiveValue<unsigned char>::Serialize(Json::Value &) const;
 template void PipboyPrimitiveValue<unsigned char>::SerializeChanges(BSBinarySerializer &, bool);

@@ -2,7 +2,6 @@
 "2": {
 "?DAT_142de98a0@f4m_141de4140@@3EA": "??_7hkbGeneratorTransitionEffectInternalState@@6B@",
 "?DAT_142de98a0@f4m_141de4170@@3PAEA": "??_7hkbGeneratorTransitionEffectInternalState@@6B@",
-"?DAT_142de98a0@f4m_141de4180@@3PAEA": "??_7hkbGeneratorTransitionEffectInternalState@@6B@",
 "?DAT_143857f40@f4m_142afc970@@3PEAXEA": "hkbGeneratorTransitionEffectInternalStateClass_Members+0xb0",
 "?DAT_143857f90@f4m_142afc970@@3PEAXEA": "hkbGeneratorTransitionEffectInternalStateClass_Members+0x100",
 "?DAT_143858008@f4m_142afc970@@3PEAXEA": "hkbGeneratorTransitionEffectInternalStateClass_Members+0x178",
@@ -22,15 +21,11 @@
 "?hkbGeneratorTransitionEffectInternalStateClass_Members_f@f4m_142afc900@@3PAEA": "hkbGeneratorTransitionEffectInternalStateClass_Members",
 "?hkbGeneratorTransitionEffectInternalStateClass_f@f4m_142afc900@@3PAEA": "?hkbGeneratorTransitionEffectInternalStateClass@@3VhkClass@@B",
 "?hkbGeneratorTransitionEffectInternalStateTypeInfo_f@f4m_142afc9a0@@3PEBDEB": "?hkbGeneratorTransitionEffectInternalStateTypeInfo@@3VhkTypeInfo@@B",
-"?hkbGeneratorTransitionEffectInternalState_ctor@f4m_141de4180@@YAPEAUObject@1@PEAU21@@Z": "??0hkbGeneratorTransitionEffectInternalState@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
 "?hkbGeneratorTransitionEffectStageEnum@f4m_142afc970@@3PEAXEA": "?hkbGeneratorTransitionEffectStageEnum@@3PEBVhkClassEnum@@EB",
 "?hkbGeneratorTransitionEffectToGeneratorStateEnum@f4m_142afc970@@3PEAXEA": "?hkbGeneratorTransitionEffectToGeneratorStateEnum@@3PEBVhkClassEnum@@EB",
 "?hkbTransitionEffectSelfTransitionModeEnum@f4m_142afc970@@3PEAXEA": "?hkbTransitionEffectSelfTransitionModeEnum@@3PEBVhkClassEnum@@EB",
 "?init_hkbGeneratorTransitionEffectInternalStateClass@f4m_142afc900@@YAXXZ": "`dynamic initializer for 'hkbGeneratorTransitionEffectInternalStateClass''",
 "?init_hkbGeneratorTransitionEffectInternalStateClass_Members@f4m_142afc970@@YAPEAXXZ": "`dynamic initializer for 'hkbGeneratorTransitionEffectInternalStateClass_Members''",
 "?init_hkbGeneratorTransitionEffectInternalStateTypeInfo@f4m_142afc9a0@@YAXXZ": "`dynamic initializer for 'hkbGeneratorTransitionEffectInternalStateTypeInfo''"
-},
-"3": {
-"??2hkbGeneratorTransitionEffectInternalState@f4m_141de4190@@SAPEAX_KPEAX@Z": "??2hkbGeneratorTransitionEffectInternalState@@SAPEAX_KPEAX@Z"
 }
 }

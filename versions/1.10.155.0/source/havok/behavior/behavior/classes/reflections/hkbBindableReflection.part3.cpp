@@ -63,16 +63,6 @@ void* getVtablehkbBindable_f()
 }
 }   // namespace f4m_141a789c0
 
-// @f4 0x141a789c0
-// hkbBindable::operator new   hkbbindable.h:35
-namespace f4m_141a789d0 {
-// src: PC_PDB_2019 0x141a789d0  static void* hkbBindable::operator new(unsigned __int64, void* p)
-void* hkbBindable_op_new(unsigned __int64 size, void* p)
-{
-    return p;
-}
-}   // namespace f4m_141a789d0
-
 // @f4 0x142ae8630
 // `dynamic initializer for 'hkbBindableClass''   hkbbindablereflection.cpp:62
 namespace f4m_142ae8640 {

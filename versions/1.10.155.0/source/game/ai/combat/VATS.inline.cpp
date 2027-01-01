@@ -7,6 +7,7 @@ class __declspec(dllexport) BGSCameraPath;
 
 #include "bsmain/setting.h"
 #include "bssystem/bstsmartpointer.h"
+#include "game/ai/combat/vats.local.h"
 #include "shared/pathfinding/searches/pathingrequestclosepoint.h"
 #include "shared/tesforms/gameplay/bgscamerapath.h"
 #include "shared/tesforms/gameplay/bgscamerashot.h"
@@ -16,4 +17,5 @@ class __declspec(dllexport) BGSCameraPath;
 
 template BGSSoundCategorySnapshot * BGSDefaultObject::QFormT<BGSSoundCategorySnapshot>() const;
 template TESGlobal * BGSDefaultObject::QFormT<TESGlobal>() const;
+template VATSUtils::ValidateStrangerLineOfSightGoalToOriginFunctor * BSTSmartPointerIntrusiveRefCount<VATSUtils::ValidateStrangerLineOfSightGoalToOriginFunctor>::Acquire(VATSUtils::ValidateStrangerLineOfSightGoalToOriginFunctor *);
 template PathingRequestClosePoint * BSTSmartPointer<PathingRequestClosePoint, BSTSmartPointerIntrusiveRefCount>::GetPtr() const;

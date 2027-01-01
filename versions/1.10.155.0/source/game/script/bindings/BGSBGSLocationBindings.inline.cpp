@@ -7,6 +7,7 @@ class __declspec(dllexport) BGSLocation;
 #include "bscore/bsthashmap.h"
 #include "bscore/bstscattertable.h"
 #include "bsscript/bsscriptarraywrapper.h"
+#include "bsscript/bsscripterrorlogger.h"
 #include "bsscript/bsscriptivirtualmachine.h"
 #include "bsscript/bsscripttypeinfo.h"
 #include "bsscript/bsscripttypetraits.h"
@@ -15,6 +16,8 @@ class __declspec(dllexport) BGSLocation;
 
 template bool BSTScatterTableKernel<BSTScatterTableTraits<BGSLocation *, bool, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSLocation *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSLocation *, bool, BSTScatterTableDefaultKVStorage>>, 8>>::GetAt<bool>(BSTScatterTableEntry<BGSLocation *, bool, BSTScatterTableDefaultKVStorage> const *, unsigned int, BGSLocation *const &, bool &) const;
 template void BSTScatterTableBase<BSTScatterTableTraits<BGSLocation *, bool, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSLocation *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSLocation *, bool, BSTScatterTableDefaultKVStorage>>, 8>>::KillTable<void (BGSLocation *const &, bool const &)>(void (&)(BGSLocation *const &, bool const &), bool);
+template void BSScript::IVirtualMachine::PostErrorToLogger<char const[40]>(char const (&)[40], unsigned int, BSScript::ErrorLogger::Severity) const;
+template void BSScript::IVirtualMachine::PostErrorToLogger<char const[46]>(char const (&)[46], unsigned int, BSScript::ErrorLogger::Severity) const;
 template void BSScript::ArrayWrapper<BGSLocation *>::ReplaceArray<BSScrapArrayAllocator>(BSTArray<BGSLocation *, BSScrapArrayAllocator> const &, BSScript::IVirtualMachine &);
 template BSScript::ArrayWrapper<BGSLocation *>::ArrayWrapper(BSScript::IVirtualMachine &);
 template BSScript::ArrayWrapper<BGSLocation *>::ArrayWrapper(BSScript::ArrayWrapper<BGSLocation *> const &);

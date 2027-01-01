@@ -6,51 +6,6 @@
 #include <windows.h>
 #include <stdint.h>
 
-// @f4 0x1401060d0
-// BSAutoQueuedResourceCollection<TESModelDB::TESQueuedHandles>::~BSAutoQueuedResourceCollection<TESModelDB::TESQueuedHandles>   bsqueuedresourcecollection.h:310
-namespace f4m_1401060e0 {
-extern "C" void QueuedFile_QueueMe(void* ptr);
-extern "C" void* DAT_142c560e0;
-
-typedef void (*FUN_VTABLE_DTOR_1401060e0)(void*, int);
-
-struct RefCounted_1401060e0 {
-    void** vtable;
-    uint32_t unk08;
-    uint32_t unk0c;
-    uint32_t unk10;
-    uint32_t unk14;
-    uint32_t unk18;
-    uint32_t unk1c;
-    uint32_t unk20;
-    uint32_t unk24;
-    uint32_t unk28;
-    uint32_t unk2c;
-    volatile long refCount;
-};
-
-struct Object_1401060e0 {
-    void** vtable;
-    RefCounted_1401060e0* ptr;
-};
-
-extern "C" void BSAutoQueuedResourceCollection_dtor(Object_1401060e0* self)
-{
-    self->vtable = &DAT_142c560e0;
-    RefCounted_1401060e0* p = self->ptr;
-    if (p != nullptr) {
-        QueuedFile_QueueMe(p);
-    }
-    RefCounted_1401060e0* q = self->ptr;
-    if (q != nullptr) {
-        if (_InterlockedDecrement(&q->refCount) == 0) {
-            FUN_VTABLE_DTOR_1401060e0 dtor = reinterpret_cast<FUN_VTABLE_DTOR_1401060e0>(q->vtable[0]);
-            dtor(q, 1);
-        }
-    }
-}
-}   // namespace f4m_1401060e0
-
 // @f4 0x140106120
 // BSScrapArray<TESObjectCELL *>::~BSScrapArray<TESObjectCELL *>
 namespace f4m_140106130 {
@@ -140,64 +95,6 @@ void BSSimpleList_dtor(Owner* self)
         remaining->DeleteThis();
 }
 }   // namespace f4m_140106170
-
-// @f4 0x1401062e0
-// BSTArray<TESObjectCELL *,BSScrapArrayAllocator>::~BSTArray<TESObjectCELL *,BSScrapArrayAllocator>   bstarray.inl:155
-namespace f4m_1401062f0 {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
-struct AllocatorArray {
-    void* allocator;
-    void* data;
-    uint32_t capacity;
-    uint32_t unknown014;
-    ArrayCount count;
-
-    void BSTArray_dtor_4();
-};
-
-void BSScrapArrayAllocator_Deallocate(AllocatorArray* array);
-void BSTArrayBase_dtor(ArrayCount* count);
-
-// Frees the array's block, empties it and destroys the count.
-void AllocatorArray::BSTArray_dtor_4()
-{
-    if (data) {
-        BSScrapArrayAllocator_Deallocate(this);
-        count.size = 0;
-    }
-    BSTArrayBase_dtor(&count);
-}
-}   // namespace f4m_1401062f0
-
-// @f4 0x140106310
-// BSTArray<TESObjectCELL *,BSTArrayHeapAllocator>::~BSTArray<TESObjectCELL *,BSTArrayHeapAllocator>   bstarray.inl:155
-namespace f4m_140106320 {
-struct TESObjectCELL;  // TESObjectCELL
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<TESObjectCELL*, BSTArrayHeapAllocator>
-struct TESObjectCELLPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_dtor_5();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void TESObjectCELLPtrArray::BSTArray_dtor_5()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
-}   // namespace f4m_140106320
 
 // @f4 0x140106350
 // BSTArray<TESObjectREFR *,BSTArrayHeapAllocator>::~BSTArray<TESObjectREFR *,BSTArrayHeapAllocator>   bstarray.inl:155
@@ -503,38 +400,6 @@ void* LoadedAreaBound_op_new(uint64_t size)
 }
 }   // namespace f4m_140106940
 
-// @f4 0x140106990
-// BSTSmartPointer<TESModelDB::TESQueuedHandles,BSTSmartPointerGamebryoRefCount>::operator=   bstsmartpointer.h:175
-namespace f4m_1401069a0 {
-// A reference-counted object with a virtual destructor; the count lives at +0x30.  src: modding community (BSIntrusiveRefCounted)
-struct RefObject {
-    virtual ~RefObject();
-    char unknown008[0x28];
-    volatile long refCount;
-};
-
-// A counted pointer.  src: modding community (BSTSmartPointer)
-struct RefPtr {
-    RefObject* object;
-
-    RefPtr* BSTSmartPointer_op_assign(RefObject* other);
-};
-
-// Takes a reference to the new object and releases the old one.
-RefPtr* RefPtr::BSTSmartPointer_op_assign(RefObject* other)
-{
-    RefObject* old = object;
-    if (other != old) {
-        if (other)
-            _InterlockedIncrement(&other->refCount);
-        object = other;
-        if (old && _InterlockedDecrement(&old->refCount) == 0)
-            delete old;
-    }
-    return this;
-}
-}   // namespace f4m_1401069a0
-
 // @f4 0x140106a50
 // NiPointer<LoadedAreaBound>::operator=   nismartpointer.h:155
 namespace f4m_140106a60 {
@@ -591,28 +456,6 @@ Object* SettingT_op_assign(Object* object, uint32_t value)
     return object;
 }
 }   // namespace f4m_140106b20
-
-// @f4 0x140106b30
-// BSResource::EntryDBTraits<BSMaterialDB::DBTraits,BSResource::EntryDB<BSMaterialDB::DBTraits> >::CArgs::operator=   bsresourceentrydb.h:444
-namespace f4m_140106b40 {
-struct RefPtr_140106b40 {
-    void* pointee;
-};
-
-void BSFixedString_op_assign(RefPtr_140106b40* self, const RefPtr_140106b40* rhs);
-
-struct FlaggedHolder_140106b40 {
-    uint8_t flag;
-    RefPtr_140106b40 ref;
-};
-
-FlaggedHolder_140106b40* EntryDBTraits_CArgs_op_assign(FlaggedHolder_140106b40* self, const FlaggedHolder_140106b40* rhs)
-{
-    self->flag = rhs->flag;
-    BSFixedString_op_assign(&self->ref, &rhs->ref);
-    return self;
-}
-}   // namespace f4m_140106b40
 
 // @f4 0x140106b60
 // Setting::operator=   setting.h:207

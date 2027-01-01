@@ -1302,12 +1302,6 @@ extern "C" void* GetComponentsMISC_f(void* self, uint32_t type)
 }
 }   // namespace f4m_140344fc0
 
-// @f4 0x140344fd0
-// <lambda_caf8147c7046b8b71d23ca1f5b13c81e>::<lambda_caf8147c7046b8b71d23ca1f5b13c81e>   tesobjectmisc.cpp:269
-namespace f4m_140344fe0 {
-void* lambda_caf8147c_ctor(void** self, void* value) { *self = value; return self; }
-}   // namespace f4m_140344fe0
-
 // @f4 0x140344fe0
 // <lambda_caf8147c7046b8b71d23ca1f5b13c81e>::operator()   tesobjectmisc.cpp:264
 namespace f4m_140344ff0 {
@@ -1326,17 +1320,6 @@ uint32_t lambda_caf8147c_op_call(uint64_t arg1, uint64_t arg2, uint64_t arg3)
     return 1;
 }
 }   // namespace f4m_140344ff0
-
-// @f4 0x140345010
-// <lambda_baf34b6d7a6c57298ba679373bcf0ac3>::<lambda_baf34b6d7a6c57298ba679373bcf0ac3>   bsqueuedresourcecollection.h:216
-namespace f4m_140345020 {
-// Copies the tracked counter into this cell and returns the cell.
-unsigned int* lambda_baf34b6d_ctor(unsigned int* self, const unsigned int* source)
-{
-    *self = *source;
-    return self;
-}
-}   // namespace f4m_140345020
 
 // @f4 0x140345020
 // <lambda_baf34b6d7a6c57298ba679373bcf0ac3>::operator()   bsqueuedresourcecollection.h:216
@@ -1598,19 +1581,6 @@ Obj* TESObjectMISC_scalar_deleting_destructor(Obj* self, int flag)
 }
 }   // namespace f4m_140345ab0
 
-// @f4 0x1429c63e0
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::EntryD   bsresourcestreamer.h:162
-namespace f4m_1429c63f0 {
-void destroy_MaxKeyValue();
-void atexit_f(void (*cleanup)());
-
-// Registers the static object's teardown with the engine atexit helper.
-void init_MaxKeyValue()
-{
-    atexit_f(destroy_MaxKeyValue);
-}
-}   // namespace f4m_1429c63f0
-
 // @f4 0x1429c63f0
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::DBTrai   bsresourcestreamer.h:162
 namespace f4m_1429c6400 {
@@ -1678,16 +1648,6 @@ void init_sMiscItemFactory()
 	atexit_f(destroy_sMiscItemFactory);
 }
 }   // namespace f4m_1429c6450
-
-// @f4 0x142b65540
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::
-namespace f4m_142b65550 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue()
-{
-}
-}   // namespace f4m_142b65550
 
 // @f4 0x142b65550
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::

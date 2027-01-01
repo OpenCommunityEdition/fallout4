@@ -10,8 +10,10 @@ namespace BSResource { class __declspec(dllexport) AsyncStream; }
 #include "bscore/bsthread.h"
 #include "bsresource/bsresource.h"
 #include "bsresource/bsresourceasyncstream.h"
+#include "bsresource/bsresourceid.h"
 #include "bsresource/bsresourcestream.h"
 #include "bsresource/bsresourcestreambase.h"
+#include "bssystem/bstbtreefile.h"
 #include "bssystem/bstsmartpointer.h"
 
 template void BSTArray<BSTEventSink<BSResource::ArchiveRegisteredEvent> *, BSTArrayHeapAllocator>::ConstructItems<BSTEventSink<BSResource::ArchiveRegisteredEvent> *const &>(unsigned int, unsigned int, BSTEventSink<BSResource::ArchiveRegisteredEvent> *const &);
@@ -41,11 +43,26 @@ template bool ArrayEqualFunctor<BSTEventSink<BSResource::ArchiveRegisteredEvent>
 template unsigned int BSTArray<BSTEventSink<BSResource::ArchiveRegisteredEvent> *, BSTArrayHeapAllocator>::Add(BSTEventSink<BSResource::ArchiveRegisteredEvent> *const &);
 template unsigned int BSTArray<BSTEventSink<BSResource::ArchiveRegisteredEvent> *, BSTArrayHeapAllocator>::AddUninitialized();
 template void BSTArray<BSTEventSink<BSResource::ArchiveRegisteredEvent> *, BSTArrayHeapAllocator>::Clear(bool);
+template void BSBTreeFile::PageBasics<BSResource::ID, 4096>::Clear(BSBTreeFile::PageBasics<BSResource::ID, 4096>::InteriorNode *);
 template void BSTArray<BSTEventSink<BSResource::ArchiveRegisteredEvent> *, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
+template void BSBTreeFile::PageBasics<BSResource::ID, 4096>::InitializeRoot(BSBTreeFile::PageBasics<BSResource::ID, 4096>::InteriorNode *, BSResource::ID const &, unsigned __int64, unsigned __int64);
+template void BSBTreeFile::PageBasics<BSResource::ID, 4096>::InsertSplit(BSBTreeFile::PageBasics<BSResource::ID, 4096>::InteriorNode *__restrict, BSBTreeFile::PageBasics<BSResource::ID, 4096>::InteriorNode *__restrict, BSResource::ID &, unsigned __int64, unsigned int);
 template void BSTArray<BSTEventSink<BSResource::ArchiveRegisteredEvent> *, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
+template void BSBTreeFile::PageBasics<BSResource::ID, 4096>::MoveLeft(BSBTreeFile::PageBasics<BSResource::ID, 4096>::InteriorNode *, unsigned int, unsigned int, unsigned int);
+template void BSBTreeFile::PageBasics<BSResource::ID, 4096>::MoveRight(BSBTreeFile::PageBasics<BSResource::ID, 4096>::InteriorNode *, unsigned int, unsigned int, unsigned int);
+template void BSBTreeFile::PageBasics<BSResource::ID, 4096>::MoveToNode(BSBTreeFile::PageBasics<BSResource::ID, 4096>::InteriorNode *__restrict, unsigned int, BSBTreeFile::PageBasics<BSResource::ID, 4096>::InteriorNode *__restrict, unsigned int, unsigned int);
 template void BSTEventSource<BSResource::ArchiveRegisteredEvent>::Notify(BSResource::ArchiveRegisteredEvent const &);
+template unsigned int BSBTreeFile::PageBasics<BSResource::ID, 4096>::QActiveCount(BSBTreeFile::PageBasics<BSResource::ID, 4096>::InteriorNode const *);
+template unsigned int * BSBTreeFile::PageBasics<BSResource::ID, 4096>::QFlagsAddr(void *);
+template unsigned int const * BSBTreeFile::PageBasics<BSResource::ID, 4096>::QFlagsAddr(void const *);
+template BSBTreeFile::PageBasics<BSResource::ID, 4096>::InteriorNode const * BSBTreeFile::PageBasics<BSResource::ID, 4096>::QInteriorNode(void const *);
+template unsigned int BSBTreeFile::PageBasics<BSResource::ID, 4096>::QPosForKey(BSBTreeFile::PageBasics<BSResource::ID, 4096>::InteriorNode const *, BSResource::ID const &);
 template void BSTEventSource<BSResource::ArchiveRegisteredEvent>::RegisterSink(BSTEventSink<BSResource::ArchiveRegisteredEvent> *);
 template void BSTArray<BSTEventSink<BSResource::ArchiveRegisteredEvent> *, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
+template void BSBTreeFile::PageBasics<BSResource::ID, 4096>::SetActiveCount(BSBTreeFile::PageBasics<BSResource::ID, 4096>::InteriorNode *, unsigned int);
+template void BSBTreeFile::PageBasics<BSResource::ID, 4096>::SetAt(BSBTreeFile::PageBasics<BSResource::ID, 4096>::InteriorNode *, BSResource::ID const &, unsigned __int64, unsigned int);
+template void BSBTreeFile::PageBasics<BSResource::ID, 4096>::SetLeafNode(void *, unsigned int);
+template bool BSBTreeFile::PageBasics<BSResource::ID, 4096>::TryInsertAt(BSBTreeFile::PageBasics<BSResource::ID, 4096>::InteriorNode *, BSResource::ID const &, unsigned __int64, unsigned int);
 template void BSTEventSource<BSResource::ArchiveRegisteredEvent>::UnregisterSink(BSTEventSink<BSResource::ArchiveRegisteredEvent> *);
 template BSTArrayIterator<BSTEventSink<BSResource::ArchiveRegisteredEvent> *> BSTArray<BSTEventSink<BSResource::ArchiveRegisteredEvent> *, BSTArrayHeapAllocator>::begin();
 template BSTArrayIterator<BSTEventSink<BSResource::ArchiveRegisteredEvent> *> BSTArray<BSTEventSink<BSResource::ArchiveRegisteredEvent> *, BSTArrayHeapAllocator>::end();

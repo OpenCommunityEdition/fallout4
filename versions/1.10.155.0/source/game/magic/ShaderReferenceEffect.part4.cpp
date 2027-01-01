@@ -12,53 +12,6 @@
 #include "TESObjectREFR.h"
 #include "MemoryManager.h"
 
-// @f4 0x140c7ff00
-// <lambda_3917b636d00e7b1a4c4f23c1c804481b>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140c7ff10 {
-extern unsigned char* DAT_1458cd0a0;
-void BSResource_Streamer_RescheduleEntry(void* apList, void* apObject, unsigned int auiValue);
-
-bool lambda_3917b636_op_call(unsigned int* apValue, void** appObject)
-{
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry(DAT_1458cd0a0 + 0x200, *appObject, *apValue);
-	return false;
-}
-}   // namespace f4m_140c7ff10
-
-// @f4 0x140c7ff50
-// <lambda_4b8419320259b2f2cc53891aa22d910e>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140c7ff60 {
-// An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
-struct Entry140c7ff60 {
-    char pad00[0xc];
-    volatile uint32_t flags;  // 0C
-};
-
-struct EntryManager140c7ff60 {
-    char pad000[0x100];
-    char pending[1];  // 100
-};
-
-extern EntryManager140c7ff60* DAT_1458cd0a0;
-// Queue an entry on the manager's pending list.
-void BSResource_EntryDBBase_ForceLoadEntry(void* list, Entry140c7ff60* entry);
-
-// Visitor: queue entries in state 1 or 2; always continue.
-bool lambda_4b841932_op_call(void* context, Entry140c7ff60** item)
-{
-    EntryManager140c7ff60* manager = DAT_1458cd0a0;
-    Entry140c7ff60* entry = *item;
-    uint32_t state = entry->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000)
-    {
-        BSResource_EntryDBBase_ForceLoadEntry(manager->pending, entry);
-        entry->flags;
-    }
-    return true;
-}
-}   // namespace f4m_140c7ff60
-
 // @f4 0x140c80240
 // ShaderReferenceEffect::~ShaderReferenceEffect   shaderreferenceeffect.cpp:132
 namespace f4m_140c80250 {
@@ -2132,34 +2085,6 @@ bool lambda_f48876d2_op_call(void* context, ManagedObject* const& object)
 }
 }   // namespace f4m_140c82280
 
-// @f4 0x140c822c0
-// <lambda_f48876d24df734a1e5a737e7699114ae>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140c822d0 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1458cd0a0;
-
-void BSResource_EntryDBBase_ForceLoadEntry(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_f48876d2(ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1458cd0a0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_140c822d0
-
 // @f4 0x140c82320
 // BSTArray<BSTTuple<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<BSTextureDB::DBTraits,BSResource::EntryDB<BSTextureDB::DBTraits> >::CArgs>,BSResource::EntryD   bstarray.h:614
 namespace f4m_140c82330 {
@@ -2285,36 +2210,6 @@ void BSTArray_ConditionalRemove(PendingModels &models, const ModelVisitor &visit
 }
 }   // namespace f4m_140c82330
 
-// @f4 0x140c82560
-// BSTArray<BSTTuple<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<BSTextureDB::DBTraits,BSResource::EntryDB<BSTextureDB::DBTraits> >::CArgs>,BSResource::EntryD   bstarray.inl:43
-namespace f4m_140c82570 {
-void BSTArrayHeapAllocator_ctor(void* alloc);
-void BSTArrayBase_ctor(void* base);
-struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
-// Constructs the array's allocator and base.
-Obj* BSTArray_ctor(Obj* self)
-{
-    BSTArrayHeapAllocator_ctor(self);
-    BSTArrayBase_ctor(&self->base);
-    return self;
-}
-}   // namespace f4m_140c82570
-
-// @f4 0x140c82580
-// BSTArray<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTraits> >::CArgs>,BSResource::EntryDB<BSModelDB::DBT   bstarray.inl:43
-namespace f4m_140c82590 {
-void BSTArrayHeapAllocator_ctor(void* alloc);
-void BSTArrayBase_ctor(void* base);
-struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
-// Constructs the array's allocator and base.
-Obj* BSTArray_ctor_2(Obj* self)
-{
-    BSTArrayHeapAllocator_ctor(self);
-    BSTArrayBase_ctor(&self->base);
-    return self;
-}
-}   // namespace f4m_140c82590
-
 // @f4 0x140c82620
 // ConcreteTempEffectFactory<ShaderReferenceEffect,10>::ConcreteTempEffectFactory<ShaderReferenceEffect,10>   bstempeffect.h:89
 namespace f4m_140c82630 {
@@ -2330,75 +2225,6 @@ void** ConcreteTempEffectFactory_ctor(void** object)
     return object;
 }
 }   // namespace f4m_140c82630
-
-// @f4 0x140c82670
-// BSTArray<BSTTuple<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<BSTextureDB::DBTraits,BSResource::EntryDB<BSTextureDB::DBTraits> >::CArgs>,BSResource::EntryD   bstarray.inl:155
-namespace f4m_140c82680 {
-void BSTArray_Clear_2(void*, unsigned char);
-void BSTArrayBase_dtor(unsigned char*);
-void BSTArrayHeapAllocator_dtor(void*);
-
-void BSTArray_dtor_2(void* apArg1)
-{
-    BSTArray_Clear_2(apArg1, 1);
-    BSTArrayBase_dtor(reinterpret_cast<unsigned char*>(apArg1) + 0x10);
-    BSTArrayHeapAllocator_dtor(apArg1);
-}
-}   // namespace f4m_140c82680
-
-// @f4 0x140c826c0
-// BSTTuple<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<BSTextureDB::DBTraits,BSResource::EntryDB<BSTextureDB::DBTraits> >::CArgs>,BSResource::EntryDB<BSTextu
-namespace f4m_140c826d0 {
-struct EntryNode_140c826d0 {
-    uint64_t fields[4];
-};
-
-extern "C" bool BSResource_EntryDBBaseUtil_ReleaseEntryAction(EntryNode_140c826d0* apEntry);
-extern "C" void BSResource_EntryQueue_Push(void* apQueue, EntryNode_140c826d0* apEntry);
-
-struct QueueSlot_140c826d0 {
-    EntryNode_140c826d0* pHead;
-    EntryNode_140c826d0** ppTail;
-    uint64_t uiLock;
-
-    void Push(EntryNode_140c826d0* apEntry) {
-        BSResource_EntryQueue_Push(this, apEntry);
-    }
-};
-
-struct BucketQueue_140c826d0 {
-    QueueSlot_140c826d0 Buckets[64];
-    volatile uint32_t uiStep;
-
-    __forceinline void Push(EntryNode_140c826d0* apEntry) {
-        uint32_t s = uiStep + (64U - 1U);
-        Buckets[s & (64U - 1U)].Push(apEntry);
-    }
-};
-
-struct EntryDBMgr_140c826d0 {
-    uint64_t aHeader[17632];
-    BucketQueue_140c826d0 ReleaseQueue;
-};
-
-extern "C" EntryDBMgr_140c826d0* DAT_1458d0800;
-
-struct RHandle_140c826d0 {
-    EntryNode_140c826d0* pEntry;
-    ~RHandle_140c826d0();
-};
-
-// src: PC_PDB_2019 0x140c826d0
-RHandle_140c826d0::~RHandle_140c826d0() {
-    EntryNode_140c826d0* entry = pEntry;
-    if (entry) {
-        EntryDBMgr_140c826d0* db = DAT_1458d0800;
-        if (BSResource_EntryDBBaseUtil_ReleaseEntryAction(entry)) {
-            db->ReleaseQueue.Push(entry);
-        }
-    }
-}
-}   // namespace f4m_140c826d0
 
 // @f4 0x140c82720
 // ConcreteTempEffectFactory<ShaderReferenceEffect,10>::~ConcreteTempEffectFactory<ShaderReferenceEffect,10>   bstempeffect.h:96
@@ -2427,56 +2253,6 @@ void ConcreteTempEffectFactory<ShaderReferenceEffect, 10>::ConcreteTempEffectFac
     this->ConcreteTempEffectFactory::~ConcreteTempEffectFactory();
 }
 }   // namespace f4m_140c82730
-
-// @f4 0x140c827a0
-// BSTTuple<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<BSTextureDB::DBTraits,BSResource::EntryDB<BSTextureDB::DBTraits> >::CArgs>,BSResource::EntryDB<BSTextu
-namespace f4m_140c827b0 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-extern void* DAT_1458d0800;
-
-void MemoryManager_UpdateInitState(void*, void*);
-void MemoryManager_Deallocate(void*, void*, int);
-unsigned char BSResource_EntryDBBaseUtil_ReleaseEntryAction(void*);
-void BSResource_EntryQueue_Push(void*, void*);
-
-struct Tuple {
-    void* entry;
-};
-
-struct DB {
-    uint8_t pad0[0x22700];
-    uint8_t queues[1];
-    uint8_t pad22701[0x5ff];
-    uint32_t counter;
-};
-
-void* BSTTuple_scalar_deleting_destructor(Tuple* apArg1, uint32_t apArg2)
-{
-    void* entry = apArg1->entry;
-    if (entry != 0)
-    {
-        DB* db = (DB*)DAT_1458d0800;
-        if (BSResource_EntryDBBaseUtil_ReleaseEntryAction(entry) != 0)
-        {
-            uint32_t c = db->counter;
-            const uint32_t& q = c + 0x3f;
-            uint64_t idx = q % 64;
-            uint64_t offset = (idx + idx * 2) * 8;
-            BSResource_EntryQueue_Push((uint8_t*)db + 0x22700 + offset, entry);
-        }
-    }
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_140c827b0
 
 // @f4 0x140c82850
 // ConcreteTempEffectFactory<ShaderReferenceEffect,10>::`scalar deleting destructor'
@@ -2540,112 +2316,6 @@ void* ScalarDeletingDestructor(ShaderReferenceEffect* object, unsigned int flags
 }
 }   // namespace f4m_140c828d0
 
-// @f4 0x140c82920
-// BSTArray<BSTTuple<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<BSTextureDB::DBTraits,BSResource::EntryDB<BSTextureDB::DBTraits> >::CArgs>,BSResource::EntryD   bstarray.inl:602
-namespace f4m_140c82930 {
-// src: PC_PDB_2019 0x140c82930
-struct Handle { uint64_t h; };
-struct Tuple { Handle a; void* b; };
-struct Functor { void** vtbl; void* allocator; };
-struct Array { void* data; uint32_t capacity; uint32_t pad; BSTArrayBase base; };
-extern void* DAT_142c4a948[];
-uint32_t BSTArrayBase_AddUninitialized(BSTArrayBase* self, Functor* f, uint32_t capacity, uint32_t itemSize);
-uint32_t Add(Array* self, Tuple* value) {
-    void** pb = &value->b;
-    Functor f; f.vtbl = DAT_142c4a948; f.allocator = self;
-    uint32_t index = BSTArrayBase_AddUninitialized(&self->base, &f, self->capacity, 16);
-    Tuple* dst = (Tuple*)((char*)self->data + (uint64_t)index * 16);
-    if (dst) {
-        uint64_t ha = value->a.h;
-        dst->a.h = ha;
-        value->a.h = 0;
-        dst->b = *pb;
-    }
-    return index;
-}
-}   // namespace f4m_140c82930
-
-// @f4 0x140c82990
-// BSTArray<BSTTuple<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<BSTextureDB::DBTraits,BSResource::EntryDB<BSTextureDB::DBTraits> >::CArgs>,BSResource::EntryD   bstarray.inl:731
-namespace f4m_140c829a0 {
-struct BSTTupleBSResource_RHandleTypeBSResource_EntryNiPointerNiTextureBSResource_EntryDBTraitsBSTextureDB_DBTraitsBSResource_EntryDBBSTextureDB_DBTraits_CArgsBSResource_EntryDBBSTextureDB_DBTraitsNiPointerNiTexture;  // BSTTuple<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<BSTextureDB::DBTraits,BSResource::EntryDB<BSTextureDB::DBTraits>>::CArgs>,BSResource::EntryDB<BSTextureDB::DBTraits>>,NiPointer<NiTexture>*>
-
-// BSTArray<BSTTuple<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<BSTextureDB::DBTraits,BSResource::EntryDB<BSTextureDB::DBTraits>>::CArgs>,BSResource::EntryDB<BSTextureDB::DBTraits>>,NiPointer<NiTexture>*>, BSTArrayHeapAllocator>
-struct BSTTupleBSResource_RHandleTypeBSResource_EntryNiPointerNiTextureBSResource_EntryDBTraitsBSTextureDB_DBTraitsBSResource_EntryDBBSTextureDB_DBTraits_CArgsBSResource_EntryDBBSTextureDB_DBTraitsNiPointerNiTextureArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTTupleBSResource_RHandleTypeBSResource_EntryNiPointerNiTextureBSResource_EntryDBTraitsBSTextureDB_DBTraitsBSResource_EntryDBBSTextureDB_DBTraits_CArgsBSResource_EntryDBBSTextureDB_DBTraitsNiPointerNiTextureArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 16  /* sizeof(BSTTuple<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<BSTextureDB::DBTraits,BSResource::EntryDB<BSTextureDB::DBTraits>>::CArgs>,BSResource::EntryDB<BSTextureDB::DBTraits>>,NiPointer<NiTexture>*>) */);
-}
-}   // namespace f4m_140c829a0
-
-// @f4 0x140c829d0
-// BSTArray<BSTTuple<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<BSTextureDB::DBTraits,BSResource::EntryDB<BSTextureDB::DBTraits> >::CArgs>,BSResource::EntryD   bstarray.inl:1188
-namespace f4m_140c829e0 {
-extern unsigned __int64 DAT_1458d0800;
-
-extern bool BSResource_EntryDBBaseUtil_ReleaseEntryAction(void* entry);               // ReleaseEntryAction
-extern void BSResource_EntryQueue_Push(void* bucket, void* entry); // EntryQueue::Push
-
-// A 16-byte element of the array: a handle to the entry and a texture pointer.
-struct TextureElement {
-    void* entry;
-    void* texture;
-};
-
-// A 24-byte release-queue bucket.
-struct ReleaseBucket {
-    char data[24];
-};
-
-// The texture entry database singleton.  // src: PDB 1.10.155
-struct EntryDbSingleton {
-    char pad[0x22700];
-    ReleaseBucket buckets[64];
-    volatile unsigned int uiStep;
-};
-
-struct TextureArray : BSTArrayHeapAllocator, BSTArrayBase {
-};
-
-// BSTArray<BSTTuple<...>, BSTArrayHeapAllocator>::Clear  // src: PDB 1.10.155
-extern "C" void BSTArray_Clear_2(TextureArray* self, bool abFreeMemory)
-{
-    TextureElement* pBuffer = (TextureElement*)self->data;
-    if (pBuffer == nullptr)
-        return;
-    uint32_t iSize = self->size;
-    if (iSize != 0)
-    {
-        unsigned __int64 i = iSize;
-        do
-        {
-            void* entry = pBuffer->entry;
-            if (entry != nullptr)
-            {
-                EntryDbSingleton* db = (EntryDbSingleton*)DAT_1458d0800;
-                if (BSResource_EntryDBBaseUtil_ReleaseEntryAction(entry))
-                {
-                    unsigned int uiIndex = db->uiStep + 63;
-                    uiIndex &= 0x3F;
-                    ReleaseBucket* bucket = &db->buckets[uiIndex];
-                    BSResource_EntryQueue_Push(bucket, entry);
-                }
-            }
-            ++pBuffer;
-        } while (--i != 0);
-    }
-    if (abFreeMemory)
-        self->Deallocate();
-    self->size = 0;
-}
-}   // namespace f4m_140c829e0
-
 // @f4 0x140c82a80
 // ConcreteTempEffectFactory<ShaderReferenceEffect,10>::Create   bstempeffect.h:104
 namespace f4m_140c82a90 {
@@ -2685,67 +2355,6 @@ ShaderReferenceEffect* ConcreteTempEffectFactory<ShaderReferenceEffect, static_c
     return nullptr;
 }
 }   // namespace f4m_140c82a90
-
-// @f4 0x140c82ad0
-// BSTArray<BSTTuple<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<BSTextureDB::DBTraits,BSResource::EntryDB<BSTextureDB::DBTraits> >::CArgs>,BSResource::EntryD   bstarray.inl:1452
-namespace f4m_140c82ae0 {
-template<class T> class NiPointer;
-class NiTexture;
-namespace BSTextureDB { struct DBTraits; }
-namespace BSResource {
-    template<class T, class Args> class Entry;
-    template<class Traits> class EntryDB {
-    public:
-        struct ReleaseQueue { size_t lock; void* head; void** tail; };
-        struct EntryBucketQueue {
-            ReleaseQueue buckets[64];
-            volatile unsigned step;
-            template<class T> void enqueue(T* entry, unsigned bucket) {
-                BSResource_EntryQueue_Push(&buckets[bucket % 64], entry);
-            }
-            template<class T> void release(T* entry) { enqueue(entry, step + 63); }
-        };
-        unsigned char state[0x22700];
-        EntryBucketQueue releaseQueue;
-    };
-    template<class Traits, class DB> struct EntryDBTraits { struct CArgs; };
-    template<class T, class DB> class RHandleType {
-    public:
-        T* entry;
-        ~RHandleType();
-    };
-}
-typedef BSResource::EntryDB<BSTextureDB::DBTraits> TextureDB;
-typedef BSResource::Entry<NiPointer<NiTexture>, BSResource::EntryDBTraits<BSTextureDB::DBTraits, TextureDB>::CArgs> TextureEntry;
-typedef BSResource::RHandleType<TextureEntry, TextureDB> TextureHandle;
-extern TextureDB* DAT_1458d0800;
-extern bool BSResource_EntryDBBaseUtil_ReleaseEntryAction(TextureEntry*);
-extern void BSResource_EntryQueue_Push(TextureDB::ReleaseQueue*, TextureEntry*);
-
-template<> inline TextureHandle::~RHandleType() {
-    if (entry) {
-        TextureDB* db = DAT_1458d0800;
-        TextureEntry* released = entry;
-        if (BSResource_EntryDBBaseUtil_ReleaseEntryAction(released))
-            db->releaseQueue.release(released);
-    }
-}
-
-template<class A, class B> struct BSTTuple { A first; B second; };
-template<class T, class Allocator> class BSTArray : public Allocator, public BSTArrayBase {
-    void DestructItems(unsigned aiStartIndex, unsigned aiCount);
-};
-typedef BSTTuple<TextureHandle, NiPointer<NiTexture>*> Item;
-
-template<>
-// src: PC_PDB_2019 0x140c82ae0
-void BSTArray<Item, BSTArrayHeapAllocator>::DestructItems(unsigned aiStartIndex, unsigned aiCount)
-{
-    Item* first = static_cast<Item*>(data) + aiStartIndex;
-    for (unsigned i = 0; i < aiCount; ++i)
-        first[i].~Item();
-}
-}   // namespace f4m_140c82ae0
 
 // @f4 0x140c82b90
 // ShaderReferenceEffect::GetRTTI   shaderreferenceeffect.h:63
@@ -2803,23 +2412,6 @@ uint8_t ShaderReferenceEffect_IsInterfaceEffect(const void* object)
     return (*reinterpret_cast<const uint32_t*>(static_cast<const char*>(object) + 0x118) & 0x2) != 0;
 }
 }   // namespace f4m_140c82be0
-
-// @f4 0x140c82be0
-// BSTArray<BSTTuple<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<BSTextureDB::DBTraits,BSResource::EntryDB<BSTextureDB::DBTraits> >::CArgs>,BSResource::EntryD   bstarray.inl:1478
-namespace f4m_140c82bf0 {
-struct BSTTupleBSResource_RHandleTypeBSResource_EntryNiPointerNiTextureBSResource_EntryDBTraitsBSTextureDB_DBTraitsBSResource_EntryDBBSTextureDB_DBTraits_CArgsBSResource_EntryDBBSTextureDB_DBTraitsNiPointerNiTexture;  // BSTTuple<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<BSTextureDB::DBTraits,BSResource::EntryDB<BSTextureDB::DBTraits>>::CArgs>,BSResource::EntryDB<BSTextureDB::DBTraits>>,NiPointer<NiTexture>*>
-
-// BSTArray<BSTTuple<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<BSTextureDB::DBTraits,BSResource::EntryDB<BSTextureDB::DBTraits>>::CArgs>,BSResource::EntryDB<BSTextureDB::DBTraits>>,NiPointer<NiTexture>*>, BSTArrayHeapAllocator>
-struct BSTTupleBSResource_RHandleTypeBSResource_EntryNiPointerNiTextureBSResource_EntryDBTraitsBSTextureDB_DBTraitsBSResource_EntryDBBSTextureDB_DBTraits_CArgsBSResource_EntryDBBSTextureDB_DBTraitsNiPointerNiTextureArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BSTTupleBSResource_RHandleTypeBSResource_EntryNiPointerNiTextureBSResource_EntryDBTraitsBSTextureDB_DBTraitsBSResource_EntryDBBSTextureDB_DBTraits_CArgsBSResource_EntryDBBSTextureDB_DBTraitsNiPointerNiTextureArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
-{
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, 16  /* sizeof(BSTTuple<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<BSTextureDB::DBTraits,BSResource::EntryDB<BSTextureDB::DBTraits>>::CArgs>,BSResource::EntryDB<BSTextureDB::DBTraits>>,NiPointer<NiTexture>*>) */);
-}
-}   // namespace f4m_140c82bf0
 
 // @f4 0x140c82c80
 // BSTArray<BSTTuple<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<BSTextureDB::DBTraits,BSResource::EntryDB<BSTextureDB::DBTraits> >::CArgs>,BSResource::EntryD   bstarray.inl:1040
@@ -2933,74 +2525,6 @@ Iterator EntryArray::BSTArray_RemoveAt(Iterator pos)
 }
 }   // namespace f4m_140c82d70
 
-// @f4 0x140c82dd0
-// BSTArray<BSTTuple<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<BSTextureDB::DBTraits,BSResource::EntryDB<BSTextureDB::DBTraits> >::CArgs>,BSResource::EntryD   bstarray.inl:1121
-namespace f4m_140c82de0 {
-struct Entry {
-    void* key;
-    void* value;
-};
-
-struct Iterator {
-    Iterator(Entry* p) : ptr(p) {}
-    Iterator(const Iterator& other) : ptr(other.ptr) {}
-    ~Iterator() {}
-
-    Entry* ptr;
-};
-
-struct EntryArray {
-    Iterator BSTArray_RemoveFast(Iterator pos);
-
-    uint32_t IndexOf(Iterator it) { return (uint32_t)(it.ptr - Data()); }
-    void BSTArray_RemoveFast_2(uint32_t index, uint32_t count);
-
-    Entry* Data() { return static_cast<Entry*>(allocator.data); }
-
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-Iterator EntryArray::BSTArray_RemoveFast(Iterator pos)
-{
-    uint32_t index = IndexOf(pos);
-    BSTArray_RemoveFast_2(index, 1);
-    if (base.size == 0) {
-        return Iterator(0);
-    }
-    return Iterator(Data() + index);
-}
-}   // namespace f4m_140c82de0
-
-// @f4 0x140c82e40
-// BSTArray<BSTTuple<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<BSTextureDB::DBTraits,BSResource::EntryDB<BSTextureDB::DBTraits> >::CArgs>,BSResource::EntryD   bstarray.inl:1146
-namespace f4m_140c82e50 {
-// Stand-in for the array owner (Q5 flagged until include/ has the class).
-class Array140c82e50 {
-public:
-    void* items;         // +0x00
-    uint64_t unk08;      // +0x08
-    BSTArrayBase base;   // +0x10
-
-    void BSTArray_RemoveFast_2(int a2, int a3);
-};
-
-extern void BSTArray_DestructItems(Array140c82e50*, int, int);
-
-void Array140c82e50::BSTArray_RemoveFast_2(int a2, int a3)
-{
-    uint32_t t = base.size;
-    uint32_t n = (uint32_t)a3;
-    t = t - (uint32_t)a2 - (uint32_t)a3;
-    if (t < (uint32_t)a3) {
-        n = t;
-    }
-    BSTArray_DestructItems(this, a2, a3);
-    base.MoveItems(items, a2, base.size - n, n, 0x10);
-    base.size -= a3;
-}
-}   // namespace f4m_140c82e50
-
 // @f4 0x140c82ef0
 // ShaderReferenceEffect::SetInterfaceEffect   shaderreferenceeffect.h:108
 namespace f4m_140c82f00 {
@@ -3026,51 +2550,6 @@ void BSEffectShaderData_SetNodeFilterFunction(UnkObject* self, void* value) {
     self->unk08 = value;
 }
 }   // namespace f4m_140c82f20
-
-// @f4 0x140c82f20
-// BSTArray<BSTTuple<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<BSTextureDB::DBTraits,BSResource::EntryDB<BSTextureDB::DBTraits> >::CArgs>,BSResource::EntryD   bstarray.inl:286
-namespace f4m_140c82f30 {
-// Stand-in for the paired owner record (Q5 flagged until include/ has the class).
-struct Owner_140c82f30 {
-    void* unk00;       // +0x00
-    void* unk08;       // +0x08
-    uint32_t f10;      // +0x10
-};
-
-void* BSTArray_begin(Owner_140c82f30* self, void** dst)
-{
-    if (self->f10 == 0) {
-        *dst = 0;
-        return dst;
-    }
-    *dst = self->unk00;
-    return dst;
-}
-}   // namespace f4m_140c82f30
-
-// @f4 0x140c82f40
-// BSTArray<BSTTuple<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<BSTextureDB::DBTraits,BSResource::EntryDB<BSTextureDB::DBTraits> >::CArgs>,BSResource::EntryD   bstarray.inl:308
-namespace f4m_140c82f50 {
-struct SourceStruct {
-    uint64_t unk_0x00;
-    uint64_t unk_0x08;
-    uint32_t unk_0x10;
-    uint32_t unk_0x14;
-};
-
-extern "C" uint64_t* BSTArray_end(SourceStruct* self, uint64_t* dest) {
-    uint32_t count = self->unk_0x10;
-
-    if (count == 0) {
-        *dest = 0;
-    } else {
-        uint64_t offset = static_cast<uint64_t>(count) << 4;
-        *dest = self->unk_0x00 + offset;
-    }
-
-    return dest;
-}
-}   // namespace f4m_140c82f50
 
 // @f4 0x142a982b0
 // `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''   bspointerhandlemanager.h:615
@@ -3104,30 +2583,6 @@ void init_HandleManagerLock()
     BSReadWriteLock_ctor(BSPointerHandleManager_HandleManagerLock);
 }
 }   // namespace f4m_142a982f0
-
-// @f4 0x142a982f0
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::EntryD   bsresourcestreamer.h:162
-namespace f4m_142a98300 {
-void atexit_f(void (*)());
-void destroy_MaxKeyValue();
-
-void init_MaxKeyValue()
-{
-    atexit_f(destroy_MaxKeyValue);
-}
-}   // namespace f4m_142a98300
-
-// @f4 0x142a98300
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTraits<BGSTerrainVisibilityDataDB::DBTraits,BSResource::Ent   bsresourcestreamer.h:162
-namespace f4m_142a98310 {
-void atexit_f(void (*)());
-void destroy_MaxKeyValue_2();
-
-void init_MaxKeyValue_2()
-{
-    atexit_f(destroy_MaxKeyValue_2);
-}
-}   // namespace f4m_142a98310
 
 // @f4 0x142a98310
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::DBTrai   bsresourcestreamer.h:162
@@ -3318,26 +2773,6 @@ void DestroyNiPtrArray_142bd5f10() {
     }
 }
 }   // namespace f4m_142bd5f10
-
-// @f4 0x142bd5f60
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::
-namespace f4m_142bd5f70 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue()
-{
-}
-}   // namespace f4m_142bd5f70
-
-// @f4 0x142bd5f70
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTraits<BGSTerrainVisibilityDataDB::DBTraits,BSResourc
-namespace f4m_142bd5f80 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_2()
-{
-}
-}   // namespace f4m_142bd5f80
 
 // @f4 0x142bd5f80
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::

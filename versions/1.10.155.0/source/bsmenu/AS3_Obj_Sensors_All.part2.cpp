@@ -169,48 +169,6 @@ ObjectHolder fl_sensors_Accelerometer_MakeClassTraits(ConstructionParams* params
 }
 }   // namespace f4m_142418560
 
-// @f4 0x142418640
-// Scaleform::GFx::AS3::ThunkFunc1<Scaleform::GFx::AS3::Instances::fl_sensors::Accelerometer,1,Scaleform::GFx::AS3::Value const ,double>::Func   as3_marshalling.h:2636
-namespace f4m_142418650 {
-struct Object {
-    char pad[0xa8];
-    uint8_t disabled;
-};
-
-struct Source {
-    char pad[0x10];
-    int64_t base;
-};
-
-struct Request {
-    Object* object;
-    void* target;
-    double amount;
-};
-
-double GFx_NumberUtil_NaN(void* first, Object* object, Source* source);
-void AS3_Value_Convert2Number(void* context, uint32_t* count, double* amount);
-extern int DAT_146593bc0;
-extern void (*AS3_ThunkFunc1_Method)(int64_t base, void* target, double amount);
-
-// Builds a request, optionally notifies a context, then dispatches through a global callback.
-void AS3_ThunkFunc1_Func(void* first, Object* object, Source* source, void* target, uint32_t count, void* context)
-{
-    int64_t base = source->base;
-    Request request;
-
-    request.amount = GFx_NumberUtil_NaN(first, object, source);
-    request.object = object;
-    request.target = target;
-    if (count > 0) {
-        AS3_Value_Convert2Number(context, &count, &request.amount);
-    }
-    if (object->disabled == 0) {
-        AS3_ThunkFunc1_Method(DAT_146593bc0 + base, request.target, request.amount);
-    }
-}
-}   // namespace f4m_142418650
-
 // @f4 0x1424186d0
 // Scaleform::GFx::AS3::ThunkFunc0<Scaleform::GFx::AS3::Classes::fl_sensors::Accelerometer,0,bool>::Func   as3_marshalling.h:2626
 namespace f4m_1424186e0 {

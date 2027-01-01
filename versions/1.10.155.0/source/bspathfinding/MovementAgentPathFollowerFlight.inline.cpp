@@ -7,10 +7,12 @@ class __declspec(dllexport) IMovementQueryFlight;
 #include "bspathfinding/movementagent.h"
 #include "bspathfinding/movementagentpathfollowerflight.h"
 #include "bspathfinding/movementmessagewarptolocation.h"
+#include "bspathfinding/movementmodifiers.h"
 #include "bssystem/bsfixedstring.h"
 #include "bssystem/bstcreatefactory.h"
 #include "bssystem/bstfactory.h"
 #include "bssystem/bstsmartpointer.h"
+#include "gamebryo/corelibs/nimain/nipoint3.h"
 
 template bool BSPathingStreamRead::ReadEnum<MovementAgentPathFollowerFlight::PATH_FOLLOWER_STATE>(MovementAgentPathFollowerFlight::PATH_FOLLOWER_STATE &);
 template bool BSPathingStreamWrite::WriteEnum<MovementAgentPathFollowerFlight::PATH_FOLLOWER_STATE>(MovementAgentPathFollowerFlight::PATH_FOLLOWER_STATE);
@@ -19,6 +21,7 @@ template AutoRegisterFactory<BSTDerivedCreator<MovementAgentPathFollowerFlight, 
 template AutoRegisterMovementAgentCreator<MovementAgentPathFollowerFlight>::AutoRegisterMovementAgentCreator(BSFixedString const &, unsigned char);
 template BSTDerivedCreator<MovementAgentPathFollowerFlight, MovementAgent>::BSTDerivedCreator<MovementAgentPathFollowerFlight, MovementAgent>();
 template BSTSmartPointer<MovementMessageWarpToLocation, BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(MovementMessageWarpToLocation *);
+template WeightedModifier<NiPoint3>::WeightedModifier(NiPoint3 const &);
 template AutoRegisterCreator<MovementAgentPathFollowerFlight, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>::~AutoRegisterCreator<MovementAgentPathFollowerFlight, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>();
 template AutoRegisterFactory<BSTDerivedCreator<MovementAgentPathFollowerFlight, MovementAgent>, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>::~AutoRegisterFactory<BSTDerivedCreator<MovementAgentPathFollowerFlight, MovementAgent>, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>();
 template AutoRegisterMovementAgentCreator<MovementAgentPathFollowerFlight>::~AutoRegisterMovementAgentCreator<MovementAgentPathFollowerFlight>();

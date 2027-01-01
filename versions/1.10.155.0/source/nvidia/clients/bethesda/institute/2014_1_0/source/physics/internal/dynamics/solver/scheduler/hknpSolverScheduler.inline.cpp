@@ -16,6 +16,7 @@ template hkTaskGraph::Dependency * hkAllocateStack<hkTaskGraph::Dependency>(int,
 template void hkDeallocateStack<hkTaskGraph::Dependency>(hkTaskGraph::Dependency *, int);
 template hkEnum<hknpSolverSchedulerTaskData::ProcessType, unsigned char>::hkEnum(hknpSolverSchedulerTaskData::ProcessType);
 template hkEnum<hknpSolverSchedulerTaskData::ProcessType, unsigned char>::hkEnum<hknpSolverSchedulerTaskData::ProcessType, unsigned char>();
+template hkLocalArray<hkTaskGraph::Dependency>::hkLocalArray(int);
 template hkLocalArray<hkTaskGraph::Dependency>::~hkLocalArray<hkTaskGraph::Dependency>();
 template hkTaskGraph::Dependency & hkArrayBase<hkTaskGraph::Dependency>::operator[](int);
 template unsigned int hkFlags<hknpCsJacGridSchedulerInfo::FlagBits, int>::anyIsSet(int) const;

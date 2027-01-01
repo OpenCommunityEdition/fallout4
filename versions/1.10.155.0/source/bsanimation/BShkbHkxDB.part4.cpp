@@ -39,46 +39,6 @@ void* BSTObjectArena_ctor(void* apArg1)
 }
 }   // namespace f4m_1414a9140
 
-// @f4 0x1414a9230
-// BSTScatterTableDefaultKVStorage<BSFixedString,IBSTCreator<BSAnimationDBData> const *>::BSTScatterTableDefaultKVStorage<BSFixedString,IBSTCreator<BSAnimationDBData> const *>   bstscattertable.h:1611
-namespace f4m_1414a9240 {
-void BSFixedString_ctor(void*, void*, void*);
-
-void* BSTScatterTableDefaultKVStorage_ctor(void* apArg1, void* apArg2, void* apArg3)
-{
-    BSFixedString_ctor(apArg1, apArg2, apArg3);
-    *(void**)((uint8_t*)apArg1 + 8) = *(void**)(apArg3);
-    return apArg1;
-}
-}   // namespace f4m_1414a9240
-
-// @f4 0x1414a9260
-// BSTScatterTableEntry<BSFixedString,IBSTCreator<BSAnimationDBData> const *,BSTScatterTableDefaultKVStorage>::BSTScatterTableEntry<BSFixedString,IBSTCreator<BSAnimationDBData> const *,BSTScatterTableDef   bstscattertable.h:70
-namespace f4m_1414a9270 {
-class BSFixedString
-{
-public:
-	BSFixedString(const BSFixedString& aOther);
-	~BSFixedString();
-	void* pData;
-};
-
-struct BSTScatterTableEntry_ctor
-{
-	BSFixedString kName;
-	void* pB;
-	void* pA;
-	BSTScatterTableEntry_ctor(void* apA, const BSFixedString& aName, void* const& apB);
-};
-
-BSTScatterTableEntry_ctor::BSTScatterTableEntry_ctor(void* apA, const BSFixedString& aName, void* const& apB) :
-	kName(aName),
-	pB(apB),
-	pA(apA)
-{
-}
-}   // namespace f4m_1414a9270
-
 // @f4 0x1414a93a0
 // BSTSmallArray<BSQueuedResourceCollection<BSResource::EntryDB<BShkbHkxDB::DBTraits>,2>::HandleEntry,2>::BSTSmallArray<BSQueuedResourceCollection<BSResource::EntryDB<BShkbHkxDB::DBTraits>,2>::HandleEntr   bstsmallarray.inl:129
 namespace f4m_1414a93b0 {

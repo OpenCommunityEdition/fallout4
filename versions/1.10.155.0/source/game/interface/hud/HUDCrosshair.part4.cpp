@@ -594,36 +594,6 @@ bool lambda_2e04eea0(void* object) {
 }
 }   // namespace f4m_140a24780
 
-// @f4 0x140a25920
-// HUDCrosshair::FXCrosshairBase::FXCrosshairTicks::~FXCrosshairTicks
-namespace f4m_140a25930 {
-// src: reasoned name. The object being torn down, seen as the members its destructor visits.
-struct MemberChain_140a25930 {
-    char unk0[0xb0];  // 0
-    char partb0[8];    // b0
-    char unkb8[0xa8];  // b8
-    char part160[8];    // 160
-    char unk168[0xa8];  // 168
-    char part210[8];    // 210
-    char unk218[0xa8];  // 218
-    char part2c0[8];    // 2c0
-};
-
-void BSGFxShaderFXTarget_dtor(void* part);  // destroys one member
-void BSGFxShaderFXTarget_dtor(MemberChain_140a25930* object);  // the rest of the teardown (base part)
-
-// src: reasoned name (a destructor body, written out as a free function). Destroys the members in reverse order
-// of declaration, then runs the base part's teardown.
-void FXCrosshairBase_FXCrosshairTicks_dtor(MemberChain_140a25930* object)
-{
-    BSGFxShaderFXTarget_dtor(object->part2c0);
-    BSGFxShaderFXTarget_dtor(object->part210);
-    BSGFxShaderFXTarget_dtor(object->part160);
-    BSGFxShaderFXTarget_dtor(object->partb0);
-    BSGFxShaderFXTarget_dtor(object);
-}
-}   // namespace f4m_140a25930
-
 // @f4 0x140a25cb0
 // HUDCrosshair::FXCrosshairBase::`scalar deleting destructor'
 namespace f4m_140a25cc0 {
@@ -701,30 +671,6 @@ Object* FXCrosshairBase_FXCrosshairTicks_scalar_deleting_destructor(Object* apTh
 	return apThis;
 }
 }   // namespace f4m_140a25d20
-
-// @f4 0x140a25da0
-// HUDCrosshair::`scalar deleting destructor'
-namespace f4m_140a25db0 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void HUDCrosshair_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-
-void* HUDCrosshair_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    HUDCrosshair_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_140a25db0
 
 // @f4 0x140a25fa0
 // BSTValueEventSink<HUDRolloverIsCrime>::CopyEventData   bstvalueevent.h:238

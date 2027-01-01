@@ -699,29 +699,6 @@ extern "C" TESRegionObject_140295870* TESRegionObject_scalar_deleting_destructor
 }
 }   // namespace f4m_140295870
 
-// @f4 0x140295940
-// BSSimpleList<TESRegionObject *>::GetItem   bssimplelist.inl:80
-namespace f4m_140295950 {
-// Returns the object it is given, unchanged.
-void* BSSimpleList_GetItem(void* object)
-{
-    return object;
-}
-}   // namespace f4m_140295950
-
-// @f4 0x140295990
-// BSSimpleList<TESRegionObject *>::GetNext   bssimplelist.inl:86
-namespace f4m_1402959a0 {
-struct UnkObject {
-    uint64_t unk00;
-    void* unk08;
-};
-
-void* BSSimpleList_GetNext(UnkObject* self) {
-    return self->unk08;
-}
-}   // namespace f4m_1402959a0
-
 // @f4 0x140295a00
 // TESRegionObject::SetColorFalloff   tesregionobject.h:239
 namespace f4m_140295a10 {
@@ -736,19 +713,6 @@ void TESRegionObject_SetColorFalloff(S* self, uint32_t v)
     self->f38 = ((v << 24) | 0xffffff) & (cur | 0xff000000);
 }
 }   // namespace f4m_140295a10
-
-// @f4 0x140295a20
-// TESRegionObject::SetFlags   tesregionobject.h:205
-namespace f4m_140295a30 {
-// Stand-in for the owner class until include/ defines it.
-struct Owner_140295a30 {
-    uint8_t unknown0[23];
-    bool value;
-};
-
-// Stores the incoming value into the object's field.
-void TESRegionObject_SetFlags(Owner_140295a30* p, bool value) { p->value = value; }
-}   // namespace f4m_140295a30
 
 // @f4 0x140295a40
 // TESRegionObject::SetVertColor   tesregionobject.h:246

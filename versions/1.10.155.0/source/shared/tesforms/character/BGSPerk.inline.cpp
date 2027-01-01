@@ -2,6 +2,7 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) BGSPerkEntry;
 class __declspec(dllexport) TESConditionItem;
+class __declspec(dllexport) TESCondition;
 class __declspec(dllexport) BGSEntryPointPerkEntry;
 class __declspec(dllexport) BGSPerk;
 class __declspec(dllexport) BGSAbilityPerkEntry;
@@ -12,6 +13,7 @@ struct __declspec(dllexport) CONDITION_ITEM_DATA;
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
 #include "bscore/bstevent.h"
+#include "shared/ai/tescondition.h"
 #include "shared/ai/tesconditionitem.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/formcomponents/tesformdef.h"

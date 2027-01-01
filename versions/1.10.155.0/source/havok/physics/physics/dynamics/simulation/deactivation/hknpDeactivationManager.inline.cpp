@@ -1,11 +1,6 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hknpDeactivationManager.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
-class __declspec(dllexport) hkUnionFind;
-class __declspec(dllexport) hknpDeactivatedIsland;
-struct __declspec(dllexport) hknpDeactivationState;
-
 #include "havok/common/base/algorithm/sort/hksort.h"
-#include "havok/common/base/algorithm/unionfind/hkunionfind.h"
 #include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
@@ -20,6 +15,8 @@ struct __declspec(dllexport) hknpDeactivationState;
 #include "havok/source/common/base/types/hkhandle.h"
 #include "havok/source/physics/physics/dynamics/body/hknpbodyid.h"
 #include "havok/source/physics/physics/dynamics/body/hknpbodyquality.h"
+#include "havok/source/physics/physics/dynamics/motion/hknpmotionid.h"
+#include "havok/source/physics/physics/dynamics/motion/hknpmotionmanager.h"
 #include "havok/source/physics/physics/dynamics/simulation/deactivation/hknpdeactivationmanager.h"
 #include "havok/source/physics/physics/dynamics/simulation/deactivation/hknpdeactivationstate.h"
 #include "havok/source/physics/physics/dynamics/world/events/hknpeventdispatcher.h"
@@ -31,6 +28,7 @@ template unsigned __int64 hkPointerMap<unsigned __int64, int, hkContainerHeapAll
 template void hkArray<hknpBodyIdPair, hkContainerHeapAllocator>::append<hknpBodyIdPair>(hkArrayBase<hknpBodyIdPair> const &);
 template void hkArrayUtil::constructWithArray<hknpBodyIdPair>(hknpBodyIdPair *, int, hknpBodyIdPair const *, hkTrait::TraitBool<1>);
 template void hkArrayUtil::constructWithCopy<hknpDeactivatedIsland *>(hknpDeactivatedIsland **, int, hknpDeactivatedIsland *const &, hkTrait::TraitBool<1>);
+template void hkArrayUtil::constructWithCopy<hknpCollisionCacheRange>(hknpCollisionCacheRange *, int, hknpCollisionCacheRange const &, hkTrait::TraitBool<0>);
 template void hkArrayUtil::destruct<hknpDeactivatedIsland *>(hknpDeactivatedIsland **, int, hkTrait::TraitBool<1>);
 template void hkArrayUtil::destruct<hkHandle<unsigned short, 65535, hknpIslandIdDiscriminant>>(hkHandle<unsigned short, 65535, hknpIslandIdDiscriminant> *, int, hkTrait::TraitBool<1>);
 template void hkArrayUtil::destruct<hknpDeactivatedIsland::ActivationInfo>(hknpDeactivatedIsland::ActivationInfo *, int, hkTrait::TraitBool<0>);
@@ -79,9 +77,11 @@ template hkBool hkEnum<hknpEventType::Enum, unsigned short>::operator==(hknpEven
 template bool hkHandle<unsigned short, 65535, hknpIslandIdDiscriminant>::operator==(hkHandle<unsigned short, 65535, hknpIslandIdDiscriminant>) const;
 template hkHandle<unsigned short, 65535, hknpIslandIdDiscriminant> & hkArrayBase<hkHandle<unsigned short, 65535, hknpIslandIdDiscriminant>>::operator[](int);
 template hknpDeactivatedIsland::ActivationInfo & hkArrayBase<hknpDeactivatedIsland::ActivationInfo>::operator[](int);
+template hknpMotionManager::CellData const & hkArrayBase<hknpMotionManager::CellData>::operator[](int) const;
 template hknpEventDispatcher::Entry & hkArrayBase<hknpEventDispatcher::Entry>::operator[](int);
 template hknpIdxRange & hkArrayBase<hknpIdxRange>::operator[](int);
 template hknpIdxRange const & hkArrayBase<hknpIdxRange>::operator[](int) const;
+template hknpMotionId const & hkArrayBase<hknpMotionId>::operator[](int) const;
 template hknpCollisionCacheRange & hkArrayBase<hknpCollisionCacheRange>::operator[](int);
 template bool hkHandle<unsigned short, 65535, hknpIslandIdDiscriminant>::operator<(hkHandle<unsigned short, 65535, hknpIslandIdDiscriminant>) const;
 template bool hkHandle<unsigned int, 2147483647, hknpBodyIdBaseDiscriminant>::operator<(hkHandle<unsigned int, 2147483647, hknpBodyIdBaseDiscriminant>) const;
@@ -94,6 +94,7 @@ template void hkArrayBase<hknpDeactivationState>::_clearAndDeallocate(hkMemoryAl
 template void hkArrayBase<hknpCollisionCacheRange>::_clearAndDeallocate(hkMemoryAllocator &);
 template hknpBodyIdPair & hkArrayBase<hknpBodyIdPair>::_expandOne(hkMemoryAllocator &);
 template void hkArrayBase<hknpDeactivatedIsland *>::_pushBack(hkMemoryAllocator &, hknpDeactivatedIsland *const &);
+template void hkArrayBase<hknpCollisionCacheRange>::_pushBack(hkMemoryAllocator &, hknpCollisionCacheRange const &);
 template void hkArray<hknpBodyIdPair, hkContainerHeapAllocator>::append(hknpBodyIdPair const *, int);
 template hkHandle<unsigned short, 65535, hknpIslandIdDiscriminant> & hkArrayBase<hkHandle<unsigned short, 65535, hknpIslandIdDiscriminant>>::back();
 template hknpDeactivatedIsland ** hkArrayBase<hknpDeactivatedIsland *>::begin();
@@ -128,4 +129,5 @@ template hkBool hkPointerMap<unsigned __int64, int, hkContainerHeapAllocator>::i
 template void hkFlags<hknpBodyQuality::FlagsEnum, unsigned short>::orWith(unsigned short);
 template void hkArrayBase<hkHandle<unsigned short, 65535, hknpIslandIdDiscriminant>>::popBack(int);
 template void hkArray<hknpDeactivatedIsland *, hkContainerHeapAllocator>::pushBack(hknpDeactivatedIsland *const &);
+template void hkArray<hknpCollisionCacheRange, hkContainerHeapAllocator>::pushBack(hknpCollisionCacheRange const &);
 template hkResult hkPointerMap<unsigned __int64, int, hkContainerHeapAllocator>::remove(unsigned __int64);

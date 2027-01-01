@@ -3,47 +3,6 @@
 #include <intrin.h>
 #include <new>
 
-// @f4 0x1419b3530
-// hkbAssetBundle::hkbAssetBundle   hkbassetloader.h:68
-namespace f4m_1419b3540 {
-// src: PC_PDB_2019 0x1419b3540 (class layout from the same build; stand-in types are named after the
-// field types, their members after offsets)
-
-class hkFinishLoadedObjectFlag { public: int unk00; };
-
-class hkReferencedObject
-{
-public:
-    virtual ~hkReferencedObject();
-
-    uint8_t pad08[0x8];
-};
-
-class hkStringPtr
-{
-public:
-    hkStringPtr(hkFinishLoadedObjectFlag);
-    ~hkStringPtr();
-
-    uint8_t data[0x8];
-};
-
-class hkbAssetBundle : public hkReferencedObject
-{
-public:
-    hkbAssetBundle(hkFinishLoadedObjectFlag);
-
-    uint8_t m_assets[0x10];   // 10 hkArray<hkRefVariant,hkContainerHeapAllocator>
-    hkStringPtr m_name;   // 20
-    uint8_t m_type[0x8];   // 28 hkEnum<enum hkbAssetBundle::BundleType,signed char>
-};
-
-hkbAssetBundle::hkbAssetBundle(hkFinishLoadedObjectFlag f)
-    : m_name(f)
-{
-}
-}   // namespace f4m_1419b3540
-
 // @f4 0x1419b3580
 // hkbAssetBundle::~hkbAssetBundle   hkbassetloader.h:69
 #pragma push_macro("HK_FORCE_INLINE")

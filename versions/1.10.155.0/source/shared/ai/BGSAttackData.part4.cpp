@@ -1379,47 +1379,6 @@ void BGSAttackDataMap_GetNextAttackData(void* object, Iterator* iterator, RefSlo
 }
 }   // namespace f4m_1406a6310
 
-// @f4 0x1406a64a0
-// BGSAttackDataMap::QAttackDataCount   bgsattackdata.h:155
-namespace f4m_1406a64b0 {
-struct Obj {
-    char m_pad_0x0[0x1c];
-    int m_a;
-    int m_b;
-};
-int BGSAttackDataMap_QAttackDataCount(Obj* self) { return self->m_a - self->m_b; }
-}   // namespace f4m_1406a64b0
-
-// @f4 0x1406a64c0
-// AnimationClipDataSingleton::AnimationClipData::QClipData   animationclipdatasingleton.h:87
-namespace f4m_1406a64d0 {
-// Stand-in for the pointed-to type until include/ defines it.
-struct Owner_1406a64d0 {
-    uint64_t value;
-};
-
-// Reads the value through argument 1.
-uint64_t AnimationClipDataSingleton_AnimationClipData_QClipData(Owner_1406a64d0* p) { return p->value; }
-}   // namespace f4m_1406a64d0
-
-// @f4 0x1406a64d0
-// ClipGeneratorData::QCropStartTime   animationclipdatasingleton.h:296
-namespace f4m_1406a64e0 {
-// The object whose float value this accessor exposes; only the fields before
-// the returned one are named here.
-struct UnkFloatSource_1406a64e0
-{
-    void* vtable;      // 00
-    uint32_t unk08;    // 08
-    float unk0C;       // 0C
-};
-
-float ClipGeneratorData_QCropStartTime(UnkFloatSource_1406a64e0* self)
-{
-    return self->unk0C;
-}
-}   // namespace f4m_1406a64e0
-
 // @f4 0x1406a6500
 // FixedStrings::QHitFrame   globalfunc.h:601
 namespace f4m_1406a6510 {
@@ -1431,45 +1390,6 @@ void* FixedStrings_QHitFrame()
     return &FixedStrings_strHitFrame;
 }
 }   // namespace f4m_1406a6510
-
-// @f4 0x1406a6530
-// ClipGeneratorData::QMirrored   animationclipdatasingleton.h:298
-namespace f4m_1406a6540 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint8_t unk10;
-    uint8_t unk11;
-};
-
-unsigned int ClipGeneratorData_QMirrored(UnkObject* self) {
-    return self->unk11;
-}
-}   // namespace f4m_1406a6540
-
-// @f4 0x1406a6540
-// BSTInterpolatorData<NiPoint3>::QPtr   bslinearinterpolator.h:115
-namespace f4m_1406a6550 {
-// src: REASONED returns the field with the observed unsigned shift or mask applied.
-uint64_t MaskQwordAt0ByFFFFFFFFFFFFFFFE(const uint64_t* fields) {
-    return static_cast<uint64_t>(fields[0]) & 0xfffffffffffffffe;
-}
-}   // namespace f4m_1406a6550
-
-// @f4 0x1406a6580
-// ClipGeneratorData::QSpeed   animationclipdatasingleton.h:295
-namespace f4m_1406a6590 {
-struct Self1406a6590 {
-    void* f000;
-    float value;
-};
-
-// src: reasoned - field accessor at offset 0x8
-float ClipGeneratorData_QSpeed(Self1406a6590* self)
-{
-    return self->value;
-}
-}   // namespace f4m_1406a6590
 
 // @f4 0x1406a65a0
 // BoundAnimationData::QTranslation   animationclipdatasingleton.h:351

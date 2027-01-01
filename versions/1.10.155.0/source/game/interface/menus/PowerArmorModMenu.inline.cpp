@@ -1,15 +1,26 @@
 // The inline functions and templates of headers that the original's compiler wrote out for PowerArmorModMenu.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+#include "bscore/bsscraparray.h"
+#include "bscore/bstarray.h"
+#include "bscore/bstarrayalg.h"
 #include "bscore/bsthashmap.h"
 #include "bscore/bstscattertable.h"
 #include "bscore/bstscraphashmap.h"
 #include "bssystem/bstsmartpointer.h"
 #include "shared/extradata/extradatalist.h"
 #include "shared/tesforms/character/bgskeyword.h"
+#include "shared/tesforms/objects/bgsmod_object.h"
 #include "shared/tesforms/objects/tesobject.h"
 
+template unsigned int AddUnique<BGSMod::Attachment::Mod *, BSScrapArrayAllocator>(BSTArray<BGSMod::Attachment::Mod *, BSScrapArrayAllocator> &, BGSMod::Attachment::Mod *const &);
+template unsigned int Find<BGSMod::Attachment::Mod *, ArrayEqualFunctor<BGSMod::Attachment::Mod *, BGSMod::Attachment::Mod *>, BSScrapArrayAllocator, BGSMod::Attachment::Mod *>(BSTArray<BGSMod::Attachment::Mod *, BSScrapArrayAllocator> const &, BGSMod::Attachment::Mod *const &, unsigned int, ArrayEqualFunctor<BGSMod::Attachment::Mod *, BGSMod::Attachment::Mod *> const &);
+template unsigned int Find<BGSMod::Attachment::Mod *, ArrayEqualFunctor<BGSMod::Attachment::Mod *, BGSMod::Attachment::Mod const *>, BSScrapArrayAllocator, BGSMod::Attachment::Mod const *>(BSTArray<BGSMod::Attachment::Mod *, BSScrapArrayAllocator> const &, BGSMod::Attachment::Mod const *const &, unsigned int, ArrayEqualFunctor<BGSMod::Attachment::Mod *, BGSMod::Attachment::Mod const *> const &);
+template unsigned int Find<BGSMod::Attachment::Mod *, BSScrapArrayAllocator, BGSMod::Attachment::Mod *>(BSTArray<BGSMod::Attachment::Mod *, BSScrapArrayAllocator> const &, BGSMod::Attachment::Mod *const &);
+template unsigned int Find<BGSMod::Attachment::Mod *, BSScrapArrayAllocator, BGSMod::Attachment::Mod const *>(BSTArray<BGSMod::Attachment::Mod *, BSScrapArrayAllocator> const &, BGSMod::Attachment::Mod const *const &);
 template bool BSTScatterTableKernel<BSTScatterTableTraits<BGSKeyword *, unsigned int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSKeyword *>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BGSKeyword *, unsigned int, BSTScatterTableDefaultKVStorage>>, 8>>::GetAt<unsigned int>(BSTScatterTableEntry<BGSKeyword *, unsigned int, BSTScatterTableDefaultKVStorage> const *, unsigned int, BGSKeyword *const &, unsigned int &) const;
 template void BSTScatterTableBase<BSTScatterTableTraits<BGSKeyword *, unsigned int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSKeyword *>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BGSKeyword *, unsigned int, BSTScatterTableDefaultKVStorage>>, 8>>::KillTable<void (BGSKeyword *const &, unsigned int const &)>(void (&)(BGSKeyword *const &, unsigned int const &), bool);
+template BSScrapArray<BGSMod::Attachment::Mod *>::BSScrapArray<BGSMod::Attachment::Mod *>();
+template BSTArray<BGSMod::Attachment::Mod *, BSScrapArrayAllocator>::BSTArray<BGSMod::Attachment::Mod *, BSScrapArrayAllocator>();
 template BSTDefaultScrapScatterTable<BGSKeyword *, unsigned int>::BSTDefaultScrapScatterTable<BGSKeyword *, unsigned int>();
 template BSTHashMapBase<BSTHashMapTraits<BGSKeyword *, unsigned int, BSTDefaultScrapScatterTable<BGSKeyword *, unsigned int>>>::BSTHashMapBase<BSTHashMapTraits<BGSKeyword *, unsigned int, BSTDefaultScrapScatterTable<BGSKeyword *, unsigned int>>>();
 template BSTScatterTableBase<BSTScatterTableTraits<BGSKeyword *, unsigned int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSKeyword *>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BGSKeyword *, unsigned int, BSTScatterTableDefaultKVStorage>>, 8>>::BSTScatterTableBase<BSTScatterTableTraits<BGSKeyword *, unsigned int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSKeyword *>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BGSKeyword *, unsigned int, BSTScatterTableDefaultKVStorage>>, 8>>();
@@ -18,6 +29,7 @@ template BSTScatterTableDefaultKVStorage<TESBoundObject *, unsigned int>::BSTSca
 template BSTScatterTableKernel<BSTScatterTableTraits<BGSKeyword *, unsigned int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSKeyword *>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BGSKeyword *, unsigned int, BSTScatterTableDefaultKVStorage>>, 8>>::BSTScatterTableKernel<BSTScatterTableTraits<BGSKeyword *, unsigned int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSKeyword *>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BGSKeyword *, unsigned int, BSTScatterTableDefaultKVStorage>>, 8>>();
 template BSTScatterTableScrapAllocator<BSTScatterTableEntry<BGSKeyword *, unsigned int, BSTScatterTableDefaultKVStorage>>::BSTScatterTableScrapAllocator<BSTScatterTableEntry<BGSKeyword *, unsigned int, BSTScatterTableDefaultKVStorage>>();
 template BSTScrapHashMap<BGSKeyword *, unsigned int>::BSTScrapHashMap<BGSKeyword *, unsigned int>();
+template BSTArray<BGSMod::Attachment::Mod *, BSScrapArrayAllocator>::~BSTArray<BGSMod::Attachment::Mod *, BSScrapArrayAllocator>();
 template BSTDefaultScrapScatterTable<BGSKeyword *, unsigned int>::~BSTDefaultScrapScatterTable<BGSKeyword *, unsigned int>();
 template BSTHashMapBase<BSTHashMapTraits<BGSKeyword *, unsigned int, BSTDefaultScrapScatterTable<BGSKeyword *, unsigned int>>>::~BSTHashMapBase<BSTHashMapTraits<BGSKeyword *, unsigned int, BSTDefaultScrapScatterTable<BGSKeyword *, unsigned int>>>();
 template BSTScatterTableBase<BSTScatterTableTraits<BGSKeyword *, unsigned int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSKeyword *>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BGSKeyword *, unsigned int, BSTScatterTableDefaultKVStorage>>, 8>>::~BSTScatterTableBase<BSTScatterTableTraits<BGSKeyword *, unsigned int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSKeyword *>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BGSKeyword *, unsigned int, BSTScatterTableDefaultKVStorage>>, 8>>();
@@ -26,13 +38,18 @@ template BSTScatterTableKernel<BSTScatterTableTraits<BGSKeyword *, unsigned int,
 template BSTScatterTableScrapAllocator<BSTScatterTableEntry<BGSKeyword *, unsigned int, BSTScatterTableDefaultKVStorage>>::~BSTScatterTableScrapAllocator<BSTScatterTableEntry<BGSKeyword *, unsigned int, BSTScatterTableDefaultKVStorage>>();
 template BSTScrapHashMap<BGSKeyword *, unsigned int>::~BSTScrapHashMap<BGSKeyword *, unsigned int>();
 template BSTSmartPointer<ExtraDataList const, BSTSmartPointerIntrusiveRefCount> const & BSTSmartPointer<ExtraDataList const, BSTSmartPointerIntrusiveRefCount>::operator=(ExtraDataList const *);
+template BGSMod::Attachment::Mod *const & BSTArray<BGSMod::Attachment::Mod *, BSScrapArrayAllocator>::operator[](unsigned int) const;
 template ExtraDataList const & BSTSmartPointer<ExtraDataList const, BSTSmartPointerIntrusiveRefCount>::operator*() const;
+template bool ArrayEqualFunctor<BGSMod::Attachment::Mod *, BGSMod::Attachment::Mod *>::operator()(BGSMod::Attachment::Mod *const &, BGSMod::Attachment::Mod *const &) const;
+template bool ArrayEqualFunctor<BGSMod::Attachment::Mod *, BGSMod::Attachment::Mod const *>::operator()(BGSMod::Attachment::Mod *const &, BGSMod::Attachment::Mod const *const &) const;
 template BSTScatterTableEntry<TESBoundObject *, unsigned int, BSTScatterTableDefaultKVStorage> * BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESBoundObject *, unsigned int, BSTScatterTableDefaultKVStorage>>::Allocate(unsigned int) const;
 template BSTScatterTableEntry<BGSKeyword *, unsigned int, BSTScatterTableDefaultKVStorage> * BSTScatterTableScrapAllocator<BSTScatterTableEntry<BGSKeyword *, unsigned int, BSTScatterTableDefaultKVStorage>>::Allocate(unsigned int) const;
+template void BSTArray<BGSMod::Attachment::Mod *, BSScrapArrayAllocator>::Clear(bool);
 template void BSTScatterTableKernel<BSTScatterTableTraits<BGSKeyword *, unsigned int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSKeyword *>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BGSKeyword *, unsigned int, BSTScatterTableDefaultKVStorage>>, 8>>::ConstructEntry(BSTScatterTableEntry<BGSKeyword *, unsigned int, BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<BGSKeyword *, unsigned int, BSTScatterTableDefaultKVStorage> *, BGSKeyword *const &, unsigned int const &);
 template void BSTScatterTableKernel<BSTScatterTableTraits<TESBoundObject *, unsigned int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESBoundObject *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESBoundObject *, unsigned int, BSTScatterTableDefaultKVStorage>>, 8>>::ConstructEntry(BSTScatterTableEntry<TESBoundObject *, unsigned int, BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<TESBoundObject *, unsigned int, BSTScatterTableDefaultKVStorage> *, TESBoundObject *const &, unsigned int const &);
 template void BSTScatterTableScrapAllocator<BSTScatterTableEntry<BGSKeyword *, unsigned int, BSTScatterTableDefaultKVStorage>>::Deallocate(BSTScatterTableEntry<BGSKeyword *, unsigned int, BSTScatterTableDefaultKVStorage> *) const;
 template void BSTScatterTableKernel<BSTScatterTableTraits<BGSKeyword *, unsigned int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSKeyword *>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BGSKeyword *, unsigned int, BSTScatterTableDefaultKVStorage>>, 8>>::DestructEntry(BSTScatterTableEntry<BGSKeyword *, unsigned int, BSTScatterTableDefaultKVStorage> *);
+template void BSTArray<BGSMod::Attachment::Mod *, BSScrapArrayAllocator>::DestructItems(unsigned int, unsigned int);
 template bool BSTHashMapBase<BSTHashMapTraits<BGSKeyword *, unsigned int, BSTDefaultScrapScatterTable<BGSKeyword *, unsigned int>>>::GetAt(BGSKeyword *const &, unsigned int &) const;
 template BSTScatterTableEntry<BGSKeyword *, unsigned int, BSTScatterTableDefaultKVStorage> const * BSTScatterTableKernel<BSTScatterTableTraits<BGSKeyword *, unsigned int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSKeyword *>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BGSKeyword *, unsigned int, BSTScatterTableDefaultKVStorage>>, 8>>::GetAt(BSTScatterTableEntry<BGSKeyword *, unsigned int, BSTScatterTableDefaultKVStorage> const *, unsigned int, BGSKeyword *const &) const;
 template bool BSTScatterTableBase<BSTScatterTableTraits<BGSKeyword *, unsigned int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSKeyword *>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BGSKeyword *, unsigned int, BSTScatterTableDefaultKVStorage>>, 8>>::GetAtImpl(BGSKeyword *const &, unsigned int &) const;

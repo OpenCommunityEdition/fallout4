@@ -254,33 +254,6 @@ TargetObject* BSTSmartPointer_ctor(TargetObject* self, void* value) {
 }
 }   // namespace f4m_1425188e0
 
-// @f4 0x142518c60
-// MovementArbitrationAverage<float>::`scalar deleting destructor'
-namespace f4m_142518c70 {
-extern "C" {
-extern uint32_t DAT_1438cce00;
-extern uint8_t DAT_1438cc980[];
-extern uint8_t DAT_143030e38[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
-}
-
-static inline void HeapFree(void* ptr) {
-    if (DAT_1438cce00 != 2) {
-        MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-    }
-    MemoryManager_Deallocate(DAT_1438cc980, ptr, 0);
-}
-
-void* MovementArbitrationAverage_scalar_deleting_destructor(void** self, uint32_t flags) {
-    *self = DAT_143030e38;
-    if (flags & 1) {
-        HeapFree(self);
-    }
-    return self;
-}
-}   // namespace f4m_142518c70
-
 // @f4 0x142518cb0
 // MovementArbitrationMaxWeight<BSTSmartPointer<IMovementParameters,BSTSmartPointerIntrusiveRefCount> >::`scalar deleting destructor'
 namespace f4m_142518cc0 {
@@ -342,105 +315,6 @@ void* MovementArbitrationScheme<NiPoint3>::MovementArbitrationMaxWeight_scalar_d
 	return this;
 }
 }   // namespace f4m_142518d10
-
-// @f4 0x142518d50
-// MovementArbitrationScheme<float>::`scalar deleting destructor'
-namespace f4m_142518d60 {
-// vftable of std::_Func_base<bool, const BSFixedString&, BSScript::TypeInfo&>.  src: RTTI
-extern const void* const DAT_143030e38[];
-
-// The global heap and its singleton state (2 = initialised).
-extern char DAT_1438cc980[];
-extern int DAT_1438cce00;
-// Initialise the heap singleton.
-void MemoryManager_UpdateInitState(void* heap, int* state);
-// Free a block: heap, block, aligned.
-void MemoryManager_Deallocate(void* heap, void* block, bool aligned);
-
-// Stand-in for std::_Func_base<bool, const BSFixedString&, BSScript::TypeInfo&>.
-struct EventSink142518d60 {
-    const void* const* vftable;
-
-    EventSink142518d60* MovementArbitrationScheme_scalar_deleting_destructor(uint32_t flags);
-};
-
-// src: RTTI - std::_Func_base<bool, const BSFixedString&, BSScript::TypeInfo&>, virtual function slot 0: scalar deleting destructor.
-EventSink142518d60* EventSink142518d60::MovementArbitrationScheme_scalar_deleting_destructor(uint32_t flags)
-{
-    vftable = DAT_143030e38;
-    if (flags & 1)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, this, false);
-    }
-    return this;
-}
-}   // namespace f4m_142518d60
-
-// @f4 0x142518da0
-// MovementArbitrationScheme<BSTSmartPointer<IMovementParameters,BSTSmartPointerIntrusiveRefCount> >::`scalar deleting destructor'
-namespace f4m_142518db0 {
-extern "C" {
-extern uint32_t DAT_1438cce00;
-extern uint8_t DAT_1438cc980[];
-extern uint8_t DAT_143030e80[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
-}
-
-static inline void HeapFree(void* ptr) {
-    if (DAT_1438cce00 != 2) {
-        MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-    }
-    MemoryManager_Deallocate(DAT_1438cc980, ptr, 0);
-}
-
-void* MovementArbitrationScheme_scalar_deleting_destructor_2(void** self, uint32_t flags) {
-    *self = DAT_143030e80;
-    if (flags & 1) {
-        HeapFree(self);
-    }
-    return self;
-}
-}   // namespace f4m_142518db0
-
-// @f4 0x142518df0
-// MovementArbitrationScheme<NiPoint3>::`scalar deleting destructor'
-namespace f4m_142518e00 {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
-extern MemoryManager DAT_1438cc980;
-extern int DAT_1438cce00;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-class NiPoint3;
-
-// src: RTTI (MovementArbitrationScheme<NiPoint3>, vtable slot 0 is its scalar deleting destructor)
-template <class T>
-class MovementArbitrationScheme
-{
-public:
-	virtual ~MovementArbitrationScheme() {}
-
-	void* MovementArbitrationScheme_scalar_deleting_destructor_3(unsigned int flags);
-};
-
-template <>
-void* MovementArbitrationScheme<NiPoint3>::MovementArbitrationScheme_scalar_deleting_destructor_3(unsigned int flags)
-{
-	this->MovementArbitrationScheme::~MovementArbitrationScheme();
-	if (flags & 1) {
-		if (DAT_1438cce00 != 2)
-			MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-		MemoryManager_Deallocate(&DAT_1438cc980, this, false);
-	}
-	return this;
-}
-}   // namespace f4m_142518e00
 
 // @f4 0x142518e40
 // MovementArbitrationAverageFloat::`scalar deleting destructor'
@@ -676,31 +550,6 @@ void InitializeCurrentMovementStateFixedString()
     atexit_f(destroy_CurrentMovementStateInterfaceName);
 }
 }   // namespace f4m_142b3b380
-
-// @f4 0x142b3b3a0
-// `dynamic initializer for 'DEG_15''   bscoremath.h:47
-namespace f4m_142b3b3b0 {
-extern float DEG_1_f;
-extern float DAT_142c494e8;
-extern float DEG_15_f;
-
-void init_DEG_15()
-{
-	DEG_15_f = DAT_142c494e8 * DEG_1_f;
-}
-}   // namespace f4m_142b3b3b0
-
-// @f4 0x142b3b3c0
-// `dynamic initializer for 'DEG_1''   bscoremath.h:44
-namespace f4m_142b3b3d0 {
-extern float DEG_TO_RAD;
-extern float DEG_1_f;
-
-void init_DEG_1()
-{
-    DEG_1_f = DEG_TO_RAD;
-}
-}   // namespace f4m_142b3b3d0
 
 // @f4 0x142b3b3e0
 // Movement::Constants::`dynamic initializer for 'fMaxAngleToConsiderForwardC''   movementdefines.h:247

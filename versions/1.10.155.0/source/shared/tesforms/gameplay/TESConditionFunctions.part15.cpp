@@ -27619,41 +27619,6 @@ BSTArray<T, Allocator>::~BSTArray()
 template class BSTArray<EquippedItem, BSScrapArrayAllocator>;
 }   // namespace f4m_1404dd1d0
 
-// @f4 0x1404dd250
-// BSTSmartPointer<BSScript::Object,BSTSmartPointerIntrusiveRefCount>::~BSTSmartPointer<BSScript::Object,BSTSmartPointerIntrusiveRefCount>   bstsmartpointer.h:165
-namespace f4m_1404dd260 {
-struct MemoryManager;
-
-extern MemoryManager DAT_1438cc980;
-extern int32_t DAT_1438cce00;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
-
-inline MemoryManager* GetMemoryManager()
-{
-    if (DAT_1438cce00 != 2)
-        MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-    return &DAT_1438cc980;
-}
-
-struct Resource1404dd260;
-
-int32_t BSScript_Object_DecRef(Resource1404dd260* resource);
-void BSScript_Object_dtor(Resource1404dd260* resource);
-
-// Destroys and frees the held resource once it reports it is no longer in use.
-void BSTSmartPointer_dtor(Resource1404dd260** holder)
-{
-    Resource1404dd260* resource = *holder;
-    if (resource && BSScript_Object_DecRef(resource) == 0) {
-        BSScript_Object_dtor(resource);
-        MemoryManager_Deallocate(GetMemoryManager(), resource, false);
-    }
-}
-}   // namespace f4m_1404dd260
-
 // @f4 0x1404dd2f0
 // BSTThreadScrapFunction<enum BSContainer::ForEachResult __cdecl(BSScript::Object *)>::~BSTThreadScrapFunction<enum BSContainer::ForEachResult __cdecl(BSScript::Object *)>   bstscrapfunction.h:95
 namespace f4m_1404dd300 {
@@ -27760,24 +27725,6 @@ void AllocatorArray::GetItemCountFunctor_dtor()
     BSTArrayBase_dtor(&count);
 }
 }   // namespace f4m_1404dd480
-
-// @f4 0x1404dd4c0
-// BSScript::Object::operator delete   bsscriptobject.h:60
-namespace f4m_1404dd4d0 {
-extern MemoryManager DAT_1438cc980;
-extern int DAT_1438cce00;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* counter);
-
-void BSScript_Object_op_delete(void* memory)
-{
-    if (memory == NULL)
-        return;
-    if (DAT_1438cce00 != 2)
-        MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-    DAT_1438cc980.Deallocate(memory, false);
-}
-}   // namespace f4m_1404dd4d0
 
 // @f4 0x1404dd6f0
 // `anonymous namespace'::CheckIfItemIsEquippedFunctor::operator()   tesconditionfunctions.cpp:1570
@@ -28044,40 +27991,6 @@ extern "C" uint32_t IsRefAtLocationFunctor_op_call(Obj_1404dd980* self, Arg_1404
 }
 }   // namespace f4m_1404dd980
 
-// @f4 0x1404dd9b0
-// std::_Func_base<enum BSContainer::ForEachResult,BSScript::Object *,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::`scalar deleting destructor'
-namespace f4m_1404dd9c0 {
-// Heap singleton and its initialisation state.
-extern uint32_t DAT_1438cce00;
-extern uint8_t DAT_1438cc980;
-extern char DAT_142c972f8;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
-
-// Stores the base class vtable, then frees the object when the low flag bit is set.
-void* std_Func_base_scalar_deleting_destructor(PolymorphicObject* object, uint32_t flags)
-{
-    object->vtable = &DAT_142c972f8;
-
-    if ((flags & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-
-        MemoryManager_Deallocate(&DAT_1438cc980, object, 0);
-    }
-
-    return object;
-}
-}   // namespace f4m_1404dd9c0
-
 // @f4 0x1404dda00
 // std::_Func_impl<std::_Callable_obj<<lambda_f95be250e8271d8ad375030edbfb2dd7>,0>,BSTThreadScrapSTLAllocator<void>,enum BSContainer::ForEachResult,BSScript::Object *,std::_Nil,std::_Nil,std::_Nil,std::_
 namespace f4m_1404dda10 {
@@ -28279,33 +28192,6 @@ void* IVisitProcedures_scalar_deleting_destructor(PolymorphicObject* object, uin
     return object;
 }
 }   // namespace f4m_1404ddb90
-
-// @f4 0x1404ddbd0
-// BSScript::Object::`scalar deleting destructor'
-namespace f4m_1404ddbe0 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-void BSScript_Object_dtor(void*, int);
-
-void* BSScript_Object_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    BSScript_Object_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (apArg1 != 0)
-        {
-            if (DAT_1438cce00 != 2)
-            {
-                MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-            }
-            MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-        }
-    }
-    return apArg1;
-}
-}   // namespace f4m_1404ddbe0
 
 // @f4 0x1404ddc40
 // BSScript::Variable::AsBool   bsscriptvariable.h:171
@@ -30595,31 +30481,6 @@ void* ActorValue_QWORKSHOP_PLAYER_OWNED()
     return BSTSingletonImplicit_QInstance()->value;
 }
 }   // namespace f4m_1404deb30
-
-// @f4 0x1404deb60
-// BSTSmartPointerIntrusiveRefCount<BSScript::Object>::Release   bstsmartpointer.h:428
-namespace f4m_1404deb70 {
-extern unsigned char DAT_1438cc980[];
-extern uint32_t DAT_1438cce00;
-
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-void BSScript_Object_dtor(void*);
-uint32_t BSScript_Object_DecRef(void*);
-
-void BSTSmartPointerIntrusiveRefCount_Release(void* object)
-{
-    if (object != 0) {
-        if (BSScript_Object_DecRef(object) == 0) {
-            BSScript_Object_dtor(object);
-            if (DAT_1438cce00 != 2) {
-                MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-            }
-            MemoryManager_Deallocate(DAT_1438cc980, object, 0);
-        }
-    }
-}
-}   // namespace f4m_1404deb70
 
 // @f4 0x1404debe0
 // PlayerCharacter::ResetLastPlayingTimeUpdate   playercharacter.h:950

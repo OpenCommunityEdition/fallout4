@@ -11,55 +11,6 @@
 #include <stdint.h>
 #include "TESForm.h"
 
-// @f4 0x140734360
-// <lambda_3917b636d00e7b1a4c4f23c1c804481b>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140734370 {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
-extern OwnerStandIn* DAT_1458cd0a0;
-void BSResource_Streamer_RescheduleEntry(void* queue, uint64_t value, uint32_t key);
-
-// Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_3917b636_op_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry(&DAT_1458cd0a0->field_0200, *value, *key);
-    }
-    return false;
-}
-}   // namespace f4m_140734370
-
-// @f4 0x1407343b0
-// <lambda_4b8419320259b2f2cc53891aa22d910e>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_1407343c0 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1458cd0a0;
-
-void BSResource_EntryDBBase_ForceLoadEntry(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_4b841932_op_call(void* context, ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1458cd0a0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_1407343c0
-
 // @f4 0x140734550
 // BSTempEffectParticle::Spawn   bstempeffectparticle.cpp:192
 namespace f4m_140734560 {
@@ -1829,31 +1780,6 @@ uint64_t * BGSParticleObjectCloneTask_ctor(uint64_t *argument1,uint64_t *argumen
 }
 }   // namespace f4m_1407366e0
 
-// @f4 0x140736980
-// NiPointer<BGSParticleObjectCloneTask>::operator=   nismartpointer.h:155
-namespace f4m_140736990 {
-struct RefCounted
-{
-	virtual void* Dtor(unsigned int auiFlags);
-	char pad08[0x28];
-	long iRefCount;
-};
-
-RefCounted** NiPointer_op_assign_2(RefCounted** apThis, RefCounted* apObject)
-{
-	RefCounted* pOld = *apThis;
-	if (pOld != apObject)
-	{
-		if (apObject)
-			_InterlockedIncrement(&apObject->iRefCount);
-		*apThis = apObject;
-		if (pOld && !_InterlockedDecrement(&pOld->iRefCount))
-			pOld->Dtor(1);
-	}
-	return apThis;
-}
-}   // namespace f4m_140736990
-
 // @f4 0x140736a50
 // BGSParticleObjectCloneTask::`scalar deleting destructor'
 namespace f4m_140736a60 {
@@ -2014,41 +1940,6 @@ unsigned int NiParticleSystem_GetModifierCount(C* self)
     return self->unk180;
 }
 }   // namespace f4m_140736d00
-
-// @f4 0x140736d00
-// BSTempEffectParticle::GetRTTI   bstempeffectparticle.h:62
-namespace f4m_140736d10 {
-struct NiRTTI;
-extern const NiRTTI BSTempEffectParticle_ms_RTTI;
-
-class BSTempEffectParticle {
-public:
-    virtual const NiRTTI* GetRTTI() const;
-};
-
-// src: RTTI identifies the class. Modding community identifies NiObject slot 2 as GetRTTI.
-const NiRTTI* BSTempEffectParticle::GetRTTI() const
-{
-    return &BSTempEffectParticle_ms_RTTI;
-}
-}   // namespace f4m_140736d10
-
-// @f4 0x140736d20
-// BSTempEffectParticle::GetType   bstempeffectparticle.h:87
-namespace f4m_140736d30 {
-// src: RTTI .?AVBSTempEffectParticle@@; the functions below are the slots of its vtable that this class implements trivially. Their real names
-// are not known yet, and parameters the bodies do not use are left out.
-class BSTempEffectParticle {
-public:
-    virtual uint32_t BSTempEffectParticle_GetType();  // vtable slot 47
-};
-
-// Returns the constant 4 for this class.
-uint32_t BSTempEffectParticle::BSTempEffectParticle_GetType()
-{
-    return 4;
-}
-}   // namespace f4m_140736d30
 
 // @f4 0x140736d30
 // BGSParticleObjectCloneTask::MarkAsAddedToBackgroundProcess   bstempeffectparticle.cpp:146

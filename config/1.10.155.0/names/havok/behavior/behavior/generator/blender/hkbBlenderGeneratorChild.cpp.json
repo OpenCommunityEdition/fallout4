@@ -15,8 +15,5 @@
 "?hkbBindable_dtor@f4m_1419b9c60@@YAXPEAX@Z": "??1hkbBindable@@UEAA@XZ",
 "?hkbBlenderGeneratorChild_collectBindables@f4m_1419b9cd0@@YAXPEAUObject2@1@PEAUObject@1@@Z": "?collectBindables@hkbBlenderGeneratorChild@@UEAAXAEAVhkbBindableCollector@@@Z",
 "?hkbBlenderGeneratorChild_dtor@f4m_1419b9c60@@YAXPEAUObject@1@@Z": "??1hkbBlenderGeneratorChild@@UEAA@XZ"
-},
-"4": {
-"?hkRefPtr_op_assign@hkRefPtr_1419b9ec0@f4m_1419b9ec0@@QEAAXAEBU12@@Z": "??4?$hkRefPtr@VhkbBoneWeightArray@@@@QEAAXAEBV0@@Z"
 }
 }

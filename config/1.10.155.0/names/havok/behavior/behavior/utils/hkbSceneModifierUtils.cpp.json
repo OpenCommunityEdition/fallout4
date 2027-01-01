@@ -32,5 +32,18 @@
 "DAT_142c4a7c0": "??_7hkBaseObject@@6B@",
 "hkMemoryRouter_s_memoryRouter": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
 "hkMonitorStream_m_instance": "?hkMonitorStream__m_instance@@3V?$hkThreadLocalData@PEAVhkMonitorStream@@@@A"
+},
+"3": {
+"?DAT_142de8b50@f4m_1419b7f90@@3PAEA": "??_7hkbAttachmentSceneModifier@@6B@",
+"?DAT_142de8b80@f4m_1419b7ff0@@3PAEA": "??_7hkbAttachmentFixupSceneModifier@@6B@",
+"?DAT_142de8bb0@f4m_1419b8050@@3PAEA": "??_7hkbRagdollSceneModifier@@6B@",
+"?DAT_142de8be0@f4m_1419b81f0@@3PAEA": "??_7hkbCharacterControllerSceneModifier@@6B@",
+"?hkbAttachmentFixupSceneModifier_ctor@f4m_1419b7ff0@@YAPEAUObject@1@PEAU21@@Z": "??0hkbAttachmentFixupSceneModifier@@QEAA@XZ",
+"?hkbAttachmentSceneModifier_ctor@f4m_1419b7f90@@YAPEAUObject@1@PEAU21@@Z": "??0hkbAttachmentSceneModifier@@QEAA@XZ",
+"?hkbCharacterControllerSceneModifier_ctor@f4m_1419b81f0@@YAPEAUObject@1@PEAU21@@Z": "??0hkbCharacterControllerSceneModifier@@QEAA@XZ",
+"?hkbRagdollSceneModifier_ctor@f4m_1419b8050@@YAPEAUObject@1@PEAU21@@Z": "??0hkbRagdollSceneModifier@@QEAA@XZ",
+"DAT_142c4a7c0": "??_7hkBaseObject@@6B@",
+"hkMemoryRouter_s_memoryRouter": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
+"hkMonitorStream_m_instance": "?hkMonitorStream__m_instance@@3V?$hkThreadLocalData@PEAVhkMonitorStream@@@@A"
 }
 }

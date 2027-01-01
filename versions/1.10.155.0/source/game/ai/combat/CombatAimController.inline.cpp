@@ -13,6 +13,12 @@
 
 template void BGSSaveGameBuffer::SaveSimpleData<NiPoint2>(NiPoint2);
 template BSContainer::ArrayElementDeleter<CombatProjectileDebugData::ProjectileData>::ArrayElementDeleter<CombatProjectileDebugData::ProjectileData>();
+template AutoRegisterCombatObject<CombatAimController>::AutoRegisterCombatObject<CombatAimController>();
+template AutoRegisterCombatObject<CombatDisableAimController>::AutoRegisterCombatObject<CombatDisableAimController>();
+template AutoRegisterCombatObject<CombatMatchTargetAimController>::AutoRegisterCombatObject<CombatMatchTargetAimController>();
+template AutoRegisterCombatObject<CombatMeleeAimController>::AutoRegisterCombatObject<CombatMeleeAimController>();
+template AutoRegisterCombatObject<CombatProjectileAimController>::AutoRegisterCombatObject<CombatProjectileAimController>();
+template AutoRegisterCombatObject<CombatTrackTargetAimController>::AutoRegisterCombatObject<CombatTrackTargetAimController>();
 template AutoRegisterCreator<CombatAimController, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::AutoRegisterCreator(unsigned int const &);
 template AutoRegisterCreator<CombatDisableAimController, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::AutoRegisterCreator(unsigned int const &);
 template AutoRegisterCreator<CombatMatchTargetAimController, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::AutoRegisterCreator(unsigned int const &);
@@ -39,6 +45,13 @@ template BSTDerivedCreator<CombatProjectileAimController, CombatObjectBase>::BST
 template BSTDerivedCreator<CombatProjectileDebugData, CombatObjectBase>::BSTDerivedCreator<CombatProjectileDebugData, CombatObjectBase>();
 template BSTDerivedCreator<CombatTrackTargetAimController, CombatObjectBase>::BSTDerivedCreator<CombatTrackTargetAimController, CombatObjectBase>();
 template BSTTuple<NiPoint3, NiPoint3>::BSTTuple<NiPoint3, NiPoint3>();
+template AutoRegisterCombatObject<CombatAimController>::~AutoRegisterCombatObject<CombatAimController>();
+template AutoRegisterCombatObject<CombatDisableAimController>::~AutoRegisterCombatObject<CombatDisableAimController>();
+template AutoRegisterCombatObject<CombatMatchTargetAimController>::~AutoRegisterCombatObject<CombatMatchTargetAimController>();
+template AutoRegisterCombatObject<CombatMeleeAimController>::~AutoRegisterCombatObject<CombatMeleeAimController>();
+template AutoRegisterCombatObject<CombatProjectileAimController>::~AutoRegisterCombatObject<CombatProjectileAimController>();
+template AutoRegisterCombatObject<CombatProjectileDebugData>::~AutoRegisterCombatObject<CombatProjectileDebugData>();
+template AutoRegisterCombatObject<CombatTrackTargetAimController>::~AutoRegisterCombatObject<CombatTrackTargetAimController>();
 template AutoRegisterCreator<CombatAimController, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterCreator<CombatAimController, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>();
 template AutoRegisterCreator<CombatDisableAimController, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterCreator<CombatDisableAimController, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>();
 template AutoRegisterCreator<CombatMatchTargetAimController, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterCreator<CombatMatchTargetAimController, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>();

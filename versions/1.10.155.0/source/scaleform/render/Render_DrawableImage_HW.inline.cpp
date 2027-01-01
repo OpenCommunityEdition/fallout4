@@ -11,6 +11,7 @@ template Scaleform::Ptr<Scaleform::Render::FilterPrimitive>::Ptr(Scaleform::Rend
 template Scaleform::Render::Size<float>::Size<float>();
 template void * Scaleform::RefCountBaseStatImpl<Scaleform::RefCountImpl, 67>::operator new(unsigned __int64);
 template Scaleform::Render::Size<float> const Scaleform::Render::Size<float>::operator-(Scaleform::Render::Size<float> const &) const;
+template Scaleform::Render::Size<float> const Scaleform::Render::Size<float>::operator/(float) const;
 template Scaleform::Render::Size<long> Scaleform::Render::Rect<long>::GetSize() const;
 template void Scaleform::Render::Size<float>::SetHeight(float);
 template void Scaleform::Render::Size<float>::SetWidth(float);

@@ -5,9 +5,14 @@ class __declspec(dllexport) ImageSpaceEffectHDR;
 
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
+#include "bsscript/bsscripterrorlogger.h"
+#include "bsscript/bsscriptivirtualmachine.h"
 #include "bsshader/imagespaceeffecthdr.h"
 #include "game/interface/menus/playbinkmenu.h"
 #include "shared/tesforms/objects/tesobject.h"
 
+template void BSScript::IVirtualMachine::PostErrorToLogger<char const[6]>(char const (&)[6], unsigned int, BSScript::ErrorLogger::Severity) const;
+template void BSScript::IVirtualMachine::PostErrorToLogger<char const[66]>(char const (&)[66], unsigned int, BSScript::ErrorLogger::Severity) const;
+template void BSScript::IVirtualMachine::PostErrorToLogger<char const[72]>(char const (&)[72], unsigned int, BSScript::ErrorLogger::Severity) const;
 template BSScrapArray<TESBoundObject *>::BSScrapArray(unsigned int);
 template BSTArray<TESBoundObject *, BSScrapArrayAllocator>::BSTArray(unsigned int);

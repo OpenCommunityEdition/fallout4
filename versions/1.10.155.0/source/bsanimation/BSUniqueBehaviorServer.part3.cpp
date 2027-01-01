@@ -370,123 +370,6 @@ void IDDQueueCollection_AddToQueue(Object* apThis, unsigned __int64 auiArg1, Arg
 }
 }   // namespace f4m_141717d60
 
-// @f4 0x141717e20
-// BSTScatterTableKernel<BSTScatterTableTraits<hkbBehaviorGraph *,hkbBehaviorGraph *,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<hkbBehaviorGraph *>,BSTScatterTableHeapAllocator<BSTS   bstscattertable.h:606
-namespace f4m_141717e30 {
-// Bucket of a scatter table keyed by an 8-byte value.
-struct ScatterTableEntry64 {
-    uint64_t key;
-    uint64_t value;
-    ScatterTableEntry64* next;
-};
-
-// Scatter table header; the entry storage is passed separately.
-struct ScatterTable64 {
-    uint32_t pad00;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t pad0C;
-    ScatterTableEntry64* sentinel;
-};
-
-// src: reasoned name; BSTScatterTable-style remove: unlinks the entry with the key from its chain.
-bool ScatterTable64_Remove_141717e30(ScatterTable64* table, ScatterTableEntry64* entries, uint32_t hash, const uint64_t* key)
-{
-    bool removed = false;
-    if (entries) {
-        ScatterTableEntry64* entry = &entries[hash & (table->capacity - 1)];
-        if (entry->next) {
-            ScatterTableEntry64* prev = 0;
-            do {
-                if (entry->key == *key) {
-                    ScatterTableEntry64* next = entry->next;
-                    removed = true;
-                    if (next == table->sentinel) {
-                        if (prev) {
-                            prev->next = table->sentinel;
-                        }
-                        entry->next = 0;
-                    } else {
-                        entry->next = 0;
-                        memcpy_s(entry, sizeof(ScatterTableEntry64), next, sizeof(ScatterTableEntry64));
-                        next->next = 0;
-                    }
-                    ++table->freeCount;
-                } else {
-                    prev = entry;
-                    entry = entry->next;
-                }
-            } while (!removed && entry != table->sentinel);
-        }
-    }
-    return removed;
-}
-}   // namespace f4m_141717e30
-
-// @f4 0x141717ef0
-// BSTScatterTableKernel<BSTScatterTableTraits<hkbBehaviorGraph *,UniqueBehaviorServerHelper::BehaviorGraphData,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<hkbBehaviorGraph *>,BSTSca   bstscattertable.h:606
-namespace f4m_141717f00 {
-struct Bucket
-{
-    void* key;
-    void* value;
-    Bucket* next;
-};
-
-struct PointerTable
-{
-    uint32_t allocationFlags;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeHint;
-    Bucket* chainEnd;
-
-    bool BSTScatterTableKernel_ConditionalRemoveAt(Bucket* buckets, uint32_t hash, void* const& key);
-};
-
-bool PointerTable::BSTScatterTableKernel_ConditionalRemoveAt(Bucket* buckets, uint32_t hash, void* const& key)
-{
-    bool removed = false;
-    if (buckets)
-    {
-        Bucket* current = buckets + (size_t(capacity - 1) & hash);
-        if (current->next)
-        {
-            void* lookupKey = key;
-            Bucket* previous = 0;
-            do
-            {
-                if (current->key == lookupKey)
-                {
-                    Bucket* end = chainEnd;
-                    Bucket* next = current->next;
-                    removed = true;
-                    if (next == end)
-                    {
-                        if (previous)
-                            previous->next = end;
-                        current->next = 0;
-                    }
-                    else
-                    {
-                        current->next = 0;
-                        memcpy_s(current, sizeof(Bucket), next, sizeof(Bucket));
-                        next->next = 0;
-                    }
-                    ++freeCount;
-                }
-                else
-                {
-                    previous = current;
-                    current = current->next;
-                }
-            } while (!removed && current != chainEnd);
-        }
-    }
-    return removed;
-}
-}   // namespace f4m_141717f00
-
 // @f4 0x141718490
 // BSTScatterTableKernel<BSTScatterTableTraits<hkbBehaviorGraph *,UniqueBehaviorServerHelper::BehaviorGraphData,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<hkbBehaviorGraph *>,BSTSca   bstscattertable.h:438
 namespace f4m_1417184a0 {
@@ -683,18 +566,6 @@ CleanupQueue_140d261c0* CleanupQueue_140d261c0::CleanupQueue_ctor()
 }
 }   // namespace f4m_141718a60
 
-// @f4 0x141718b00
-// BSTLocklessQueue::ObjMultiProdCons<BSTSmartPointer<hkbBehaviorGraph,BSTSmartPointerHavokRefCount>,64,0>::ObjMultiProdCons<BSTSmartPointer<hkbBehaviorGraph,BSTSmartPointerHavokRefCount>,64,0>
-namespace f4m_141718b10 {
-void BSTLocklessQueue_ObjQueueBase_ctor(void* apThis);
-
-void* BSTLocklessQueue_ObjMultiProdCons_ctor(void* apThis)
-{
-	BSTLocklessQueue_ObjQueueBase_ctor(apThis);
-	return apThis;
-}
-}   // namespace f4m_141718b10
-
 // @f4 0x141718b20
 // BSTLocklessQueue::ObjQueueBase<BSTLocklessQueue::PtrMultiProdCons<BSTSmartPointer<hkbBehaviorGraph,BSTSmartPointerHavokRefCount>,128,0>,BSTSmartPointer<hkbBehaviorGraph,BSTSmartPointerHavokRefCount>,6   bstlocklessqueue.h:386
 namespace f4m_141718b30 {
@@ -736,48 +607,6 @@ BehaviorGraphObjectQueue::BehaviorGraphObjectQueue() {
         BSTLocklessQueue_PtrMultiProdCons_Add(&free, &data[i]);
 }
 }   // namespace f4m_141718b30
-
-// @f4 0x141718d70
-// QueueWithOverflow<BSTSmartPointer<hkbBehaviorGraph,BSTSmartPointerHavokRefCount>,64>::QueueWithOverflow<BSTSmartPointer<hkbBehaviorGraph,BSTSmartPointerHavokRefCount>,64>   ideferreddeleter.h:261
-namespace f4m_141718d80 {
-extern "C" void __fastcall BSTLocklessQueue_ObjQueueBase_ctor(void* self);
-
-struct _141718d80_Base {
-    _141718d80_Base() { BSTLocklessQueue_ObjQueueBase_ctor(this); }
-    uint8_t pad[0xe00];
-};
-
-struct _141718d80_Lock {
-    volatile uint32_t threadId;
-    volatile uint32_t lockCount;
-    _141718d80_Lock() : threadId(0), lockCount(0) {}
-};
-
-struct _141718d80_Sub {
-    uint64_t f0;
-    void* f8;
-    uint64_t f10;
-    uint64_t f18;
-    uint64_t f20;
-    uint64_t f28;
-    uint32_t f30;
-    _141718d80_Sub() : f0(0), f8(this), f10(0), f18(0), f20(0), f28(0), f30(0) {}
-};
-
-
-class _141718d80_Cls : public _141718d80_Base {
-public:
-    // src: reasoned name
-    _141718d80_Cls();
-private:
-    _141718d80_Lock lock_;
-    _141718d80_Sub sub_;
-};
-
-
-// Initializes base state, lock header, and intrusive sub-table.
-_141718d80_Cls::_141718d80_Cls() : _141718d80_Base(), lock_(), sub_() {}
-}   // namespace f4m_141718d80
 
 // @f4 0x141718e80
 // BSScrapArray<LoadedBehavior>::~BSScrapArray<LoadedBehavior>
@@ -1628,22 +1457,6 @@ bool DoNothingProcessPolicy_HasItems()
 }
 }   // namespace f4m_14171a980
 
-// @f4 0x14171a980
-// QueueWithOverflow<BSTSmartPointer<hkbBehaviorGraph,BSTSmartPointerHavokRefCount>,64>::HasItems   ideferreddeleter.h:326
-namespace f4m_14171a990 {
-// src: REASONED reports whether either the ring or deferred storage has pending entries.
-bool HasRingEntries128WithPendingAtE38_14171a990(const int* fields) {
-    const int to = fields[448];
-    const int from = fields[384];
-    const int count = (to & 127) >= (from & 127) ? ((to & 127) - (from & 127)) : ((to & 127) - (from & 127) + 128);
-    bool present = count > 0;
-    if (!present) {
-        present = fields[910] != 0;
-    }
-    return present;
-}
-}   // namespace f4m_14171a990
-
 // @f4 0x14171aa80
 // BSTSingletonSDM<CleanupQueue<`anonymous namespace'::BehaviorGraphQueuePolicy,DoNothingCleanupPolicy,DoNothingProcessPolicy,DoNothingPostCleanupPolicy>,BSTSingletonSDMOpStaticBuffer>::InitSDM   bstsingleton.h:184
 namespace f4m_14171aa90 {
@@ -1675,59 +1488,6 @@ void BSTSingletonSDMBase_InitSDM_2()
     }
 }
 }   // namespace f4m_14171aad0
-
-// @f4 0x14171aaf0
-// BSTSingletonSDMBase<BSTSDMTraits<UniqueBehaviorServerHelper,BSTSingletonSDMOpStaticBuffer<UniqueBehaviorServerHelper> > >::InitSDM   bstsingleton.h:101
-namespace f4m_14171ab00 {
-union SingletonState
-{
-    volatile uint64_t whole;
-    struct
-    {
-        volatile uint32_t low;
-        volatile uint32_t high;
-    } parts;
-};
-
-extern void* DAT_145b05778;
-extern unsigned char DAT_145b05790[];
-extern SingletonState DAT_145b05794;
-extern volatile uint32_t DAT_145b05798;
-extern void* DAT_145b057ac;
-extern void* DAT_145b057b8;
-extern uint32_t DAT_145b057b4;
-extern void* DAT_145b057c8;
-extern void* DAT_145b057dc;
-extern uint32_t DAT_145b057e4;
-extern void* DAT_145b057e8;
-extern void* DAT_145b057f8;
-extern unsigned char DAT_14382eaf0[];
-extern unsigned char DAT_14382eaf4[];
-
-void BSTSingletonSDMBase_InitSDM(void)
-{
-    if (DAT_145b05778 != 0)
-        return;
-
-    void* instance = &DAT_145b05790;
-    DAT_145b05778 = instance;
-    DAT_145b05794.parts.low = 0;
-    DAT_145b05798 = 0;
-    uint64_t dead = DAT_145b05794.whole;
-    (void)dead;
-    uint64_t firstTable = (uint64_t)&DAT_14382eaf0;
-    DAT_145b057ac = 0;
-    DAT_145b057b8 = (void*)firstTable;
-    uint64_t secondTable = (uint64_t)&DAT_14382eaf4;
-    DAT_145b057b4 = 0;
-    DAT_145b057c8 = 0;
-    DAT_145b057dc = 0;
-    DAT_145b057e4 = 0;
-    DAT_145b057e8 = (void*)secondTable;
-    DAT_145b057f8 = 0;
-    DAT_145b05778 = instance;
-}
-}   // namespace f4m_14171ab00
 
 // @f4 0x14171abf0
 // CleanupQueue<`anonymous namespace'::BehaviorGraphQueuePolicy,DoNothingCleanupPolicy,DoNothingProcessPolicy,DoNothingPostCleanupPolicy>::ItemCount   ideferreddeleter.h:595
@@ -1763,31 +1523,6 @@ int DoNothingProcessPolicy_ItemCount()
     return 0;
 }
 }   // namespace f4m_14171ac30
-
-// @f4 0x14171ac30
-// QueueWithOverflow<BSTSmartPointer<hkbBehaviorGraph,BSTSmartPointerHavokRefCount>,64>::ItemCount   ideferreddeleter.h:338
-namespace f4m_14171ac40 {
-// A 128-entry ring buffer.  src: reasoned name
-struct Owner {
-    char unknown000[0x600];
-    uint32_t tail;
-    char unknown_mid[0xfc];
-    uint32_t head;
-    char unknown_end[0x734];
-    int base;
-
-    int QueueWithOverflow_ItemCount() const;
-};
-
-// The base plus the number of entries queued between head and tail.
-int Owner::QueueWithOverflow_ItemCount() const
-{
-    int h = head;
-    int t = tail;
-    return base + ((h & 0x7f) >= (t & 0x7f) ? (h & 0x7f) - (t & 0x7f)
-                                            : (h & 0x7f) - (t & 0x7f) + 0x80);
-}
-}   // namespace f4m_14171ac40
 
 // @f4 0x14171ac60
 // BSTSingletonSDM<CleanupQueue<`anonymous namespace'::BehaviorGraphQueuePolicy,DoNothingCleanupPolicy,DoNothingProcessPolicy,DoNothingPostCleanupPolicy>,BSTSingletonSDMOpStaticBuffer>::KillSDM   bstsingleton.h:197
@@ -2087,53 +1822,6 @@ bool CleanupQueue_PumpQueue(void* object)
 }
 }   // namespace f4m_14171b050
 
-// @f4 0x14171b0b0
-// QueueWithOverflow<BSTSmartPointer<hkbBehaviorGraph,BSTSmartPointerHavokRefCount>,64>::Push   ideferreddeleter.h:275
-namespace f4m_14171b0c0 {
-extern "C" void* BSTLocklessQueue_PtrMultiProdCons_Next(void* self);
-extern "C" void* BSTSmartPointer_op_assign(void* self, const void* other);
-extern "C" void BSTLocklessQueue_PtrMultiProdCons_Add(void* self, void* item);
-extern "C" void BSTObjectArena_Add(void* self, void* item);
-extern "C" void BSSpinLock_Lock(void* self, int a);
-
-struct Cls_14171b0c0 {
-    uint8_t unk00[0x200];
-    uint8_t unk200[0x600];
-    uint8_t unk800[0x600];
-    uint8_t unk_e00[8];
-    uint8_t unk_e08[8];
-};
-
-struct RefCounted_14171b0c0 {
-    uint32_t unk00;
-    volatile long refCount;
-};
-
-extern "C" void QueueWithOverflow_Push(Cls_14171b0c0* self, void* value)
-{
-    void* item = BSTLocklessQueue_PtrMultiProdCons_Next(self->unk800);
-    if (item != nullptr) {
-        BSTSmartPointer_op_assign(item, value);
-        BSTLocklessQueue_PtrMultiProdCons_Add(self->unk200, item);
-        return;
-    }
-    RefCounted_14171b0c0* rc = reinterpret_cast<RefCounted_14171b0c0*>(self->unk_e00);
-    BSSpinLock_Lock(rc, 0);
-    BSTObjectArena_Add(self->unk_e08, value);
-    if (rc != nullptr) {
-        long old = rc->refCount;
-        long val = old - 1;
-        if (val == 0) {
-            rc->unk00 = 0;
-            _mm_mfence();
-            _InterlockedCompareExchange(&rc->refCount, 0, old);
-        } else {
-            _InterlockedDecrement(&rc->refCount);
-        }
-    }
-}
-}   // namespace f4m_14171b0c0
-
 // @f4 0x14171b2d0
 // CleanupQueue<`anonymous namespace'::BehaviorGraphQueuePolicy,DoNothingCleanupPolicy,DoNothingProcessPolicy,DoNothingPostCleanupPolicy>::QueueSize   ideferreddeleter.h:603
 namespace f4m_14171b2e0 {
@@ -2214,91 +1902,6 @@ void BSTHashMapBase_Remove_2(UnkOwner_14171b570* owner, uint64_t* key)
     BSTScatterTableKernel_ConditionalRemoveAt(table, table->unk20, hash, key, &result);
 }
 }   // namespace f4m_14171b570
-
-// @f4 0x14171b5b0
-// BSTScatterTableKernel<BSTScatterTableTraits<hkbBehaviorGraph *,hkbBehaviorGraph *,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<hkbBehaviorGraph *>,BSTScatterTableHeapAllocator<BSTS   bstscattertable.h:691
-namespace f4m_14171b5c0 {
-uintptr_t BSTScatterTableKernel_ConditionalRemoveAt_2(void* self, void* a, void* b, void* c, void* scratch);
-
-uintptr_t BSTScatterTableKernel_Remove(void* self, void* a, void* b, void* c)
-{
-    uintptr_t scratch[1];
-    return BSTScatterTableKernel_ConditionalRemoveAt_2(self, a, b, c, scratch);
-}
-}   // namespace f4m_14171b5c0
-
-// @f4 0x14171b5d0
-// BSTScatterTableKernel<BSTScatterTableTraits<hkbBehaviorGraph *,UniqueBehaviorServerHelper::BehaviorGraphData,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<hkbBehaviorGraph *>,BSTSca   bstscattertable.h:691
-namespace f4m_14171b5e0 {
-uintptr_t BSTScatterTableKernel_ConditionalRemoveAt(void* self, void* a, void* b, void* c, void* scratch);
-
-uintptr_t BSTScatterTableKernel_Remove_2(void* self, void* a, void* b, void* c)
-{
-    uintptr_t scratch[1];
-    return BSTScatterTableKernel_ConditionalRemoveAt(self, a, b, c, scratch);
-}
-}   // namespace f4m_14171b5e0
-
-// @f4 0x14171b670
-// BSTScatterTableBase<BSTScatterTableTraits<hkbBehaviorGraph *,hkbBehaviorGraph *,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<hkbBehaviorGraph *>,BSTScatterTableHeapAllocator<BSTSca   bstscattertable.h:1159
-namespace f4m_14171b680 {
-struct HashMap_14171b680
-{
-	uint64_t unk00;  // 00
-	uint64_t unk08;  // 08
-	uint64_t unk10;  // 10
-	uint64_t unk18;  // 18
-	void* entries;   // 20
-};
-
-void BSCRC32_GenerateCRC(uint32_t* a_hash, void* a_key, uint32_t a_seed);
-bool BSTScatterTableKernel_ConditionalRemoveAt_2(HashMap_14171b680* a_map, void* a_entries, uint32_t a_hash, void** a_key, bool* a_result);
-
-bool BSTScatterTableBase_RemoveImpl(HashMap_14171b680* a_map, void** a_key)
-{
-	uint32_t hash;
-	bool result;
-	BSCRC32_GenerateCRC(&hash, *a_key, 0);
-	return BSTScatterTableKernel_ConditionalRemoveAt_2(a_map, a_map->entries, hash, a_key, &result);
-}
-}   // namespace f4m_14171b680
-
-// @f4 0x14171b6c0
-// BSTScatterTableBase<BSTScatterTableTraits<hkbBehaviorGraph *,UniqueBehaviorServerHelper::BehaviorGraphData,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<hkbBehaviorGraph *>,BSTScatt   bstscattertable.h:1159
-namespace f4m_14171b6d0 {
-struct KeyEntry;
-
-// The key comparison handed to the removal helper; it holds no state.
-struct KeyCompare
-{
-};
-
-// A hash table keyed by pointers.
-struct PointerTable
-{
-    uint32_t unk00;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeOffset;
-    KeyEntry* sentinel;
-    uint64_t unk18;
-    KeyEntry* entries;
-
-    bool BSTScatterTableBase_RemoveImpl_2(void* const& key);
-};
-
-void BSCRC32_GenerateCRC(uint32_t* hash, uint64_t data, uint32_t seed);
-bool BSTScatterTableKernel_ConditionalRemoveAt(PointerTable* table, KeyEntry* entries, uint32_t hash, void* const& key, KeyCompare* compare);
-
-// Removes the entry for key; returns whether one was found.
-bool PointerTable::BSTScatterTableBase_RemoveImpl_2(void* const& key)
-{
-    uint32_t hash;
-    BSCRC32_GenerateCRC(&hash, reinterpret_cast<uint64_t>(key), 0);
-    KeyCompare compare;
-    return BSTScatterTableKernel_ConditionalRemoveAt(this, entries, hash, key, &compare);
-}
-}   // namespace f4m_14171b6d0
 
 // @f4 0x142ae1260
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::DBTrai   bsresourcestreamer.h:162

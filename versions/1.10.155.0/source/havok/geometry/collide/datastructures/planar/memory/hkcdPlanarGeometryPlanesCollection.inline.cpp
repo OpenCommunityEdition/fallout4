@@ -32,3 +32,4 @@ template void hkArray<hkcdPlanarGeometryPrimitives::Plane, hkContainerHeapAlloca
 template int * hkArray<int, hkContainerHeapAllocator>::expandAt(int, int);
 template void hkArray<hkcdPlanarGeometryPrimitives::Plane, hkContainerHeapAllocator>::optimizeCapacity(int, unsigned int);
 template hkResult hkArray<hkcdPlanarGeometryPrimitives::Plane, hkContainerHeapAllocator>::reserve(int);
+template void hkArray<hkcdPlanarGeometryPrimitives::Plane, hkContainerHeapAllocator>::swap(hkArray<hkcdPlanarGeometryPrimitives::Plane, hkContainerHeapAllocator> &);

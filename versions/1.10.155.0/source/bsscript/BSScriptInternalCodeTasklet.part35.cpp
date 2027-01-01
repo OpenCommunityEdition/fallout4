@@ -11,6 +11,19 @@
 #include <functional>
 #include "BSTArray.h"
 
+// @f4 0x142780480
+// BSAutoLock<BSScript::Struct,BSAutoLockDefaultPolicy>::BSAutoLock<BSScript::Struct,BSAutoLockDefaultPolicy>   bsautolock.h:99
+namespace f4m_142780490 {
+uint64_t BSSpinLock_Lock(uint64_t, uint32_t);
+
+uint64_t BSAutoLock_ctor(uint64_t arg1, uint64_t arg2)
+{
+    *reinterpret_cast<uint64_t*>(arg1) = arg2;
+    BSSpinLock_Lock(arg2 + 0x4, 0);
+    return arg1;
+}
+}   // namespace f4m_142780490
+
 // @f4 0x1427822b0
 // std::_Func_class<BSScript::Variable *,BSScript::Variable &,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::~_Func_class<BSScript::Variable *,BSScript::Variable &,std::_Nil,std::_Nil,std:   functional:515
 namespace f4m_1427822c0 {
@@ -361,6 +374,43 @@ int32_t VariableArray_1427846e0::BSTArray_AddN(const BSScript::Variable& value, 
 }
 }   // namespace f4m_1427846e0
 
+// @f4 0x142784830
+// BSScript::Object::GetBoundToSameCObject   bsscriptobject.h:409
+namespace f4m_142784840 {
+namespace BSScript {
+
+class Object {
+public:
+    uint64_t GetHandle() const;                 // 0x1426ec110
+    bool GetBoundToSameCObject(const Object& akOther) const;
+};
+
+}  // namespace BSScript
+
+// The binding table consulted through its virtual slot 6.  src: reasoned name
+struct BindingHost {
+    virtual uint64_t slot0() = 0;
+    virtual uint64_t slot1() = 0;
+    virtual uint64_t slot2() = 0;
+    virtual uint64_t slot3() = 0;
+    virtual uint64_t slot4() = 0;
+    virtual uint64_t slot5() = 0;
+    virtual uint64_t slot6() = 0;
+};
+
+extern "C" BindingHost* BSScript_Object_pHandlePolicy;
+
+// src: PC_PDB_2019 0x142784840
+bool BSScript::Object::GetBoundToSameCObject(const Object& akOther) const
+{
+    const uint64_t handle = GetHandle();
+    const uint64_t bound = BSScript_Object_pHandlePolicy->slot6();
+    if (handle != bound && handle == akOther.GetHandle())
+        return true;
+    return false;
+}
+}   // namespace f4m_142784840
+
 // @f4 0x142787470
 // BSTArray<BSScript::Variable,BSTArrayHeapAllocator>::InsertUninitialized   bstarray.inl:1024
 namespace f4m_142787480 {
@@ -398,6 +448,31 @@ void BSScript_VariableArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, ui
     BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, 16  /* sizeof(BSScript::Variable) */);
 }
 }   // namespace f4m_1427874e0
+
+// @f4 0x142787570
+// BSScript::Stack::QReturnValue   bsscriptstack.h:341
+namespace f4m_142787580 {
+struct Value_142787580 {
+    uint32_t type;   // 00
+    char pad04[4];
+    void* data;      // 08
+};
+struct Object_142787580 {
+    char pad00[0x70];
+    char member[1];  // 70
+};
+void BSScript_Variable_Assign(Value_142787580* value, void* member);
+
+// Builds the value from the member at +0x70.
+Value_142787580* BSScript_Stack_QReturnValue(Object_142787580* object, Value_142787580* value)
+{
+    *reinterpret_cast<uint64_t*>(value) = 0;
+    value->type = 0;
+    value->data = 0;
+    BSScript_Variable_Assign(value, object->member);
+    return value;
+}
+}   // namespace f4m_142787580
 
 // @f4 0x1427875a0
 // BSTArray<BSScript::Variable,BSTArrayHeapAllocator>::Remove   bstarray.inl:1040

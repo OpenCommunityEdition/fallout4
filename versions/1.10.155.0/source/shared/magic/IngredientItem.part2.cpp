@@ -96,19 +96,3 @@ vptr150=DAT_142c4f388;
 vptr168=DAT_142c4f3c8;
 MagicItem_RemoveAllEffects();TESForm_ClearData();}
 }   // namespace f4m_1400751e0
-
-// @f4 0x1429a4310
-// `dynamic initializer for 'fDefaultIngredientSkillUseModifier''   ingredientitem.cpp:50
-namespace f4m_1429a4320 {
-// src: PC_PDB_2019 0x1429a4320: fDefaultIngredientSkillUseModifier. One definition, two functions: its dynamic initializer 0x1429a4320 and its atexit
-// destructor 0x142b53250.
-SettingT<GameSettingCollection> fDefaultIngredientSkillUseModifier("fDefaultIngredientSkillUseModifier", 1.0f);
-}   // namespace f4m_1429a4320
-
-// @f4 0x142b53240
-// `dynamic atexit destructor for 'fDefaultIngredientSkillUseModifier''
-namespace f4m_142b53250 {
-// src: PC_PDB_2019 0x1429a4320: fDefaultIngredientSkillUseModifier. One definition, two functions: its dynamic initializer 0x1429a4320 and its atexit
-// destructor 0x142b53250.
-SettingT<GameSettingCollection> fDefaultIngredientSkillUseModifier("fDefaultIngredientSkillUseModifier", 1.0f);
-}   // namespace f4m_142b53250

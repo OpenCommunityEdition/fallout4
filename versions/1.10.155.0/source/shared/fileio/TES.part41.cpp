@@ -55,24 +55,6 @@ void Pointer271::NiPointer_dtor_2()
 }
 }   // namespace f4m_140106720
 
-// @f4 0x140106730
-// NiPointer<NiTexture>::~NiPointer<NiTexture>   nismartpointer.h:119
-namespace f4m_140106740 {
-struct RefCounted
-{
-	virtual void* Dtor(unsigned int auiFlags);
-	virtual void DeleteThis();
-	long iRefCount;
-};
-
-void NiPointer_dtor_3(RefCounted** apObject)
-{
-	RefCounted* pObject = *apObject;
-	if (pObject && _InterlockedDecrement(&pObject->iRefCount) == 0)
-		pObject->DeleteThis();
-}
-}   // namespace f4m_140106740
-
 // @f4 0x1401069d0
 // NiPointer<BSFadeNode>::operator=   nismartpointer.h:155
 namespace f4m_1401069e0 {

@@ -8,36 +8,6 @@
 #include <string.h>
 #include <new>
 
-// @f4 0x1421e3850
-// Scaleform::Ptr<Scaleform::Render::TreeNode>::operator=<Scaleform::Render::TreeContainer>   sf_refcount.h:438
-namespace f4m_1421e3860 {
-struct TreeNodeStub { void* unk00; long long refCount; };
-struct TreeContainerStub { void* unk00; long long refCount; };
-struct TreeContainerPtrStub {
-    TreeContainerStub* pObject;
-};
-
-void ContextImpl_Entry_destroyHelper(TreeNodeStub* self);
-
-struct NodePtrStub {
-    TreeNodeStub* pObject;
-
-    // src: PC_PDB_2019 0x1421e3860
-    NodePtrStub& Scaleform_Ptr_op_assign(const TreeContainerPtrStub& src);
-};
-
-NodePtrStub& NodePtrStub::Scaleform_Ptr_op_assign(const TreeContainerPtrStub& src)
-{
-    if (src.pObject)
-        ++src.pObject->refCount;
-    TreeNodeStub* old = pObject;
-    if (old && --old->refCount == 0)
-        ContextImpl_Entry_destroyHelper(old);
-    pObject = (TreeNodeStub*)src.pObject;
-    return *this;
-}
-}   // namespace f4m_1421e3860
-
 // @f4 0x1421e38a0
 // Scaleform::Render::operator*<float>   render_matrix4x4.h:671
 namespace f4m_1421e38b0 {
@@ -1772,16 +1742,6 @@ char const* DisplayObject::GetAbsolutePath(String* ppath) const
 } // namespace Scaleform
 }   // namespace f4m_1421e56d0
 
-// @f4 0x1421e56e0
-// Scaleform::GFx::DisplayObjectBase::GetAcceptAnimMoves   gfx_displayobject.h:370
-namespace f4m_1421e56f0 {
-// Constant affirmative answer for the interior-cell world location query.
-bool GFx_DisplayObjectBase_GetAcceptAnimMoves()
-{
-    return true;
-}
-}   // namespace f4m_1421e56f0
-
 // @f4 0x1421e56f0
 // Scaleform::GFx::DisplayObjectBase::GetActiveBlendMode   gfx_displayobject.cpp:783
 namespace f4m_1421e5700 {
@@ -2039,16 +1999,6 @@ bool DisplayObjectBase::GetCacheAsBitmap() const
 }
 }
 }   // namespace f4m_1421e5940
-
-// @f4 0x1421e5980
-// Scaleform::GFx::DisplayObjectBase::GetContinueAnimationFlag   gfx_displayobject.h:371
-namespace f4m_1421e5990 {
-// BGSAIWorldLocation virtual slot 20: the base location always reports false.
-bool GFx_DisplayObjectBase_GetContinueAnimationFlag()
-{
-    return false;
-}
-}   // namespace f4m_1421e5990
 
 // @f4 0x1421e5990
 // Scaleform::GFx::DisplayObjectBase::GetCxform   gfx_displayobject.cpp:461
@@ -2835,30 +2785,6 @@ namespace Scaleform
 }
 }   // namespace f4m_1421e5ff0
 
-// @f4 0x1421e60d0
-// Scaleform::GFx::DisplayObjectBase::GetMouseX   gfx_displayobject.h:363
-namespace f4m_1421e60e0 {
-void GFx_NumberUtil_NaN();
-
-void GFx_DisplayObjectBase_GetMouseX(void)
-{
-    GFx_NumberUtil_NaN();
-    return;
-}
-}   // namespace f4m_1421e60e0
-
-// @f4 0x1421e61d0
-// Scaleform::GFx::DisplayObjectBase::GetMouseY   gfx_displayobject.h:365
-namespace f4m_1421e61e0 {
-void GFx_NumberUtil_NaN();
-
-void GFx_DisplayObjectBase_GetMouseY(void)
-{
-    GFx_NumberUtil_NaN();
-    return;
-}
-}   // namespace f4m_1421e61e0
-
 // @f4 0x1421e61e0
 // Scaleform::GFx::DisplayObjectBase::GetMovieImpl   gfx_displayobject.h:688
 namespace f4m_1421e61f0 {
@@ -2883,43 +2809,6 @@ void* GFx_DisplayObjectBase_GetMovieImpl(Object* apArg1)
     return apArg1->m20->m10;
 }
 }   // namespace f4m_1421e61f0
-
-// @f4 0x1421e61f0
-// Scaleform::GFx::CharacterHandle::GetName   gfx_displayobject.h:761
-namespace f4m_1421e6200 {
-// src: PC_PDB_2019 0x1421e6200
-
-namespace Scaleform {
-
-template <int Tag>
-class NewOverrideBase {};
-
-namespace GFx {
-
-class DisplayObject;
-
-class ASString {
-    const char* Data;
-};
-
-class CharacterHandle : public NewOverrideBase<322> {
-    int RefCount;
-    DisplayObject* pCharacter;
-    ASString Name;
-    ASString NamePath;
-    ASString OriginalName;
-
-public:
-    ASString const& GetName() const;
-};
-
-ASString const& CharacterHandle::GetName() const {
-    return Name;
-}
-
-} // namespace GFx
-} // namespace Scaleform
-}   // namespace f4m_1421e6200
 
 // @f4 0x1421e6200
 // Scaleform::GFx::DisplayObject::GetName   gfx_displayobject.cpp:1745
@@ -6222,16 +6111,6 @@ bool GFx_DisplayObjectBase_IsBatchingDisabled()
 }
 }   // namespace f4m_1421e7280
 
-// @f4 0x1421e72f0
-// Scaleform::GFx::DisplayObjectBase::IsUsedAsMask   gfx_displayobject.h:643
-namespace f4m_1421e7300 {
-// BGSAIWorldLocation virtual slot 20: the base location always reports false.
-bool GFx_DisplayObjectBase_IsUsedAsMask()
-{
-    return false;
-}
-}   // namespace f4m_1421e7300
-
 // @f4 0x1421e7300
 // Scaleform::GFx::DisplayObjectBase::IsVerboseAction   gfx_displayobject.cpp:813
 namespace f4m_1421e7310 {
@@ -6464,16 +6343,6 @@ bool Scaleform::GFx::DisplayObject::OnEvent(const EventId& id)
 }
 }   // namespace f4m_1421e79f0
 
-// @f4 0x1421e7a00
-// Scaleform::GFx::DisplayObjectBase::OnEvent   gfx_displayobject.h:567
-namespace f4m_1421e7a10 {
-// BGSAIWorldLocation virtual slot 20: the base location always reports false.
-bool GFx_DisplayObjectBase_OnEvent()
-{
-    return false;
-}
-}   // namespace f4m_1421e7a10
-
 // @f4 0x1421e7a10
 // Scaleform::GFx::DisplayObject::OnEventLoad   gfx_displayobject.cpp:1644
 namespace f4m_1421e7a20 {
@@ -6517,21 +6386,6 @@ void Scaleform::GFx::DisplayObject::OnEventLoad()
     }
 }
 }   // namespace f4m_1421e7a20
-
-// @f4 0x1421e7a40
-// Scaleform::GFx::DisplayObjectBase::OnEventLoad   gfx_displayobject.h:569
-namespace f4m_1421e7a50 {
-struct FlagsObject_1421e7a50
-{
-    uint8_t unk00[0x6a];
-    uint16_t flags;      
-};
-
-void GFx_DisplayObjectBase_OnEventLoad(FlagsObject_1421e7a50* object)
-{
-    object->flags |= 0x2000;
-}
-}   // namespace f4m_1421e7a50
 
 // @f4 0x1421e7a50
 // Scaleform::GFx::DisplayObject::OnEventUnload   gfx_displayobject.cpp:1651
@@ -7199,14 +7053,6 @@ void DisplayObject::SetAcceptAnimMoves(bool accept)
 } // namespace GFx
 } // namespace Scaleform
 }   // namespace f4m_1421e80b0
-
-// @f4 0x1421e81b0
-// Scaleform::GFx::DisplayObjectBase::SetAcceptAnimMoves   gfx_displayobject.h:375
-namespace f4m_1421e81c0 {
-// Empty stub: returns immediately without touching any state.
-void GFx_DisplayObjectBase_SetAcceptAnimMoves() {
-}
-}   // namespace f4m_1421e81c0
 
 // @f4 0x1421e81c0
 // Scaleform::GFx::DisplayObject::SetAcceptAnimMovesFlag   gfx_displayobject.h:856

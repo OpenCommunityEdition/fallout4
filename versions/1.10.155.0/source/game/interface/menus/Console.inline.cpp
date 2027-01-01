@@ -3,6 +3,7 @@
 class __declspec(dllexport) MenuCursor;
 class __declspec(dllexport) NiPick;
 class __declspec(dllexport) ControlMap;
+class __declspec(dllexport) Console;
 class __declspec(dllexport) ConsoleLog;
 
 #include "bscore/bsscraparray.h"
@@ -11,6 +12,7 @@ class __declspec(dllexport) ConsoleLog;
 #include "bscore/bstsingleton.h"
 #include "bsdevices/controlmap.h"
 #include "bsmenu/menucursor.h"
+#include "game/interface/menus/console.h"
 #include "game/interface/menus/console.local.h"
 #include "game/interface/menus/consolelog.h"
 #include "gamebryo/corelibs/nicollision/nipick.h"

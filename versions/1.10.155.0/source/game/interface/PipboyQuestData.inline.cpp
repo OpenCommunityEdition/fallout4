@@ -11,6 +11,7 @@ class __declspec(dllexport) BGSInstancedQuestObjective;
 #include "game/interface/pipboyobject.h"
 #include "game/interface/pipboyprimitivevalue.h"
 #include "game/interface/pipboyvalue.h"
+#include "sdk/jsoncpp/include/json/json.h"
 #include "shared/tesforms/character/bgsinstancedquestobjective.h"
 #include "shared/tesforms/character/bgsquestobjective.h"
 
@@ -42,4 +43,5 @@ template unsigned int BSTObjectArena<PipboyObject *, BSTObjectArenaScrapAlloc, 3
 template void BSTObjectArena<PipboyObject *, BSTObjectArenaScrapAlloc, 32>::RemoveHeadPage(bool);
 template void * BSTObjectArena<PipboyObject *, BSTObjectArenaScrapAlloc, 32>::Reserve();
 template void PipboyPrimitiveValue<BSFixedString>::SerialiseString(BSBinarySerializer &) const;
+template void PipboyPrimitiveValue<BSFixedString>::SerialiseString(Json::Value &) const;
 template void PipboyPrimitiveValue<BSFixedString>::SerializeChanges(BSBinarySerializer &, bool);

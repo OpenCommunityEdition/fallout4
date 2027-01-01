@@ -3590,17 +3590,6 @@ extern "C" void* BSTScatterTableBase_EndImpl_2(TargetObject* this_ptr, void** ou
 }
 }   // namespace f4m_140b8bd90
 
-// @f4 0x140b8bdb0
-// PipboyMapData::GetLocalMapExtents   pipboymapdata.h:133
-namespace f4m_140b8bdc0 {
-struct Obj {
-    char m_pad_0x0[0x230];
-    void* m_value;
-};
-
-void* PipboyMapData_GetLocalMapExtents(Obj* self) { return self->m_value; }
-}   // namespace f4m_140b8bdc0
-
 // @f4 0x140b8bde0
 // BSTScatterTableKernel<BSTScatterTableTraits<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,PipboyObject *,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<BSPointerHandle   bstscattertable.h:171
 namespace f4m_140b8bdf0 {
@@ -3622,17 +3611,6 @@ Node140cd2190* BSTScatterTableKernel_GetOccupied_2(Node140cd2190* cur, Node140cd
     return cur;
 }
 }   // namespace f4m_140b8bdf0
-
-// @f4 0x140b8be00
-// PipboyMapData::GetWorldMapExtents   pipboymapdata.h:132
-namespace f4m_140b8be10 {
-struct Obj {
-    char m_pad_0x0[0x228];
-    void* m_value;
-};
-
-void* PipboyMapData_GetWorldMapExtents(Obj* self) { return self->m_value; }
-}   // namespace f4m_140b8be10
 
 // @f4 0x142a870e0
 // `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''   bspointerhandlemanager.h:615
@@ -3683,42 +3661,6 @@ void InitIdentityMatrix_142a87130()
     Render_Matrix3x4_Identity[2][2] = 1.0f;
 }
 }   // namespace f4m_142a87130
-
-// @f4 0x142a87170
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::EntryD   bsresourcestreamer.h:162
-namespace f4m_142a87180 {
-void atexit_f(void (*)());
-void destroy_MaxKeyValue();
-
-void init_MaxKeyValue()
-{
-    atexit_f(destroy_MaxKeyValue);
-}
-}   // namespace f4m_142a87180
-
-// @f4 0x142a87180
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTraits<BGSTerrainVisibilityDataDB::DBTraits,BSResource::Ent   bsresourcestreamer.h:162
-namespace f4m_142a87190 {
-void atexit_f(void (*)());
-void destroy_MaxKeyValue_2();
-
-void init_MaxKeyValue_2()
-{
-    atexit_f(destroy_MaxKeyValue_2);
-}
-}   // namespace f4m_142a87190
-
-// @f4 0x142a87190
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::DBTrai   bsresourcestreamer.h:162
-namespace f4m_142a871a0 {
-void atexit_f(void (*)());
-void destroy_MaxKeyValue_3();
-
-void init_MaxKeyValue_3()
-{
-    atexit_f(destroy_MaxKeyValue_3);
-}
-}   // namespace f4m_142a871a0
 
 // @f4 0x142a871a0
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits,BSResource::EntryDB<LipSynchAnimDB::DBT   bsresourcestreamer.h:162

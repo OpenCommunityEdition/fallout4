@@ -23526,41 +23526,6 @@ namespace hkcdDynamicTree {
 }
 }   // namespace f4m_141696c00
 
-// @f4 0x141696da0
-// hkArray<unsigned int,hkContainerHeapAllocator>::swap   hkarray.inl:590
-namespace f4m_141696db0 {
-// Havok heap allocator tag; carries no state.  // src: PDB 1.10.155
-struct hkContainerHeapAllocator
-{
-};
-
-// Growable array header: data pointer, element count, capacity with flags.  // src: PDB 1.10.155
-template <typename T, typename Allocator>
-struct hkArray
-{
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-// hkArray<unsigned int, hkContainerHeapAllocator>::swap  // src: PDB 1.10.155
-void hkArray_swap_3(hkArray<unsigned int, hkContainerHeapAllocator>* self,
-                   hkArray<unsigned int, hkContainerHeapAllocator>* a)
-{
-    unsigned int* data = self->m_data;
-    self->m_data = a->m_data;
-    a->m_data = data;
-
-    int size = self->m_size;
-    self->m_size = a->m_size;
-    a->m_size = size;
-
-    int capacityAndFlags = self->m_capacityAndFlags;
-    self->m_capacityAndFlags = a->m_capacityAndFlags;
-    a->m_capacityAndFlags = capacityAndFlags;
-}
-}   // namespace f4m_141696db0
-
 // @f4 0x141696dd0
 // hkArray<hkcdDynamicTree::CodecRawUint,hkContainerHeapAllocator>::swap   hkarray.inl:590
 namespace f4m_141696de0 {

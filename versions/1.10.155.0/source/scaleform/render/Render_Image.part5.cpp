@@ -4732,62 +4732,6 @@ uint8_t Render_ImagePlane_MatchSizes(uint32_t *argument1,uint32_t *argument2)
 }
 }   // namespace f4m_14213b9c0
 
-// @f4 0x14213b9f0
-// Scaleform::File::PRead16   sf_file.h:215
-namespace f4m_14213ba00 {
-struct Object;
-
-struct Object
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10(void*, int);
-};
-
-
-int Scaleform_File_PRead16(Object* apArg1)
-{
-    unsigned short tmp;
-    tmp = 0;
-    apArg1->vf10(&tmp, 2);
-    return tmp;
-}
-}   // namespace f4m_14213ba00
-
-// @f4 0x14213ba20
-// Scaleform::File::PWrite16   sf_file.h:219
-namespace f4m_14213ba30 {
-typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
-
-void Scaleform_File_PWrite16(int64_t *argument1,uint16_t argument2)
-{
-
-  ((Callback3V)(*(uint64_t *)(*argument1 + 0x48)))((uint64_t)(argument1), (uint64_t)(&argument2), (uint64_t)(2));
-  return;
-}
-}   // namespace f4m_14213ba30
-
-// @f4 0x14213ba40
-// Scaleform::File::PWrite8   sf_file.h:220
-namespace f4m_14213ba50 {
-typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
-
-void Scaleform_File_PWrite8(int64_t *argument1,uint8_t argument2)
-{
-
-  ((Callback3V)(*(uint64_t *)(*argument1 + 0x48)))((uint64_t)(argument1), (uint64_t)(&argument2), (uint64_t)(1));
-  return;
-}
-}   // namespace f4m_14213ba50
-
 // @f4 0x14213ba60
 // Scaleform::Render::Matrix2x4<float>::PrependScaling   render_matrix2x4.h:626
 namespace f4m_14213ba70 {
@@ -5400,74 +5344,6 @@ void ImageData::Read(File& file, UInt32L version)
 }}
 }   // namespace f4m_14213bdb0
 
-// @f4 0x14213c0c0
-// Scaleform::File::ReadSInt32   sf_file.h:259
-namespace f4m_14213c0d0 {
-// src: PC_PDB_2019 0x14213c0d0
-
-namespace Scaleform
-{
-    // The file interface: the read entry sits at vtable slot 10.
-    class File
-    {
-    public:
-        virtual void Slot0();
-        virtual void Slot1();
-        virtual void Slot2();
-        virtual void Slot3();
-        virtual void Slot4();
-        virtual void Slot5();
-        virtual void Slot6();
-        virtual void Slot7();
-        virtual void Slot8();
-        virtual void Slot9();
-        virtual void Read(void* pData, unsigned int numBytes);
-        virtual void Slot11();
-
-    private:
-        unsigned long PRead32();
-    };
-
-    // src: PC_PDB_2019 0x14213c0d0
-    unsigned long Scaleform_File_ReadSInt32(File* pFile)
-    {
-        unsigned long value = 0;
-        pFile->Read(&value, sizeof(value));
-        return value;
-    }
-}
-}   // namespace f4m_14213c0d0
-
-// @f4 0x14213c0f0
-// Scaleform::File::ReadUInt16   sf_file.h:256
-namespace f4m_14213c100 {
-namespace Scaleform {
-class File {
-public:
-    virtual void VUnk000();
-    virtual void VUnk001();
-    virtual void VUnk002();
-    virtual void VUnk003();
-    virtual void VUnk004();
-    virtual void VUnk005();
-    virtual void VUnk006();
-    virtual void VUnk007();
-    virtual void VUnk008();
-    virtual void VUnk009();
-    virtual int Read(uint8_t* pbufer, int numBytes);
-
-    uint16_t ReadUInt16();
-};
-}
-
-// src: PC_PDB_2019 0x14213c100
-uint16_t Scaleform::File::ReadUInt16() {
-    uint16_t v = 0;
-    Read(reinterpret_cast<uint8_t*>(&v), 2);
-    return v;
-}
-}   // namespace f4m_14213c100
-
 // @f4 0x14213c140
 // Scaleform::Render::Texture::ReleaseHWTextures   render_image.cpp:1806
 namespace f4m_14213c150 {
@@ -5853,28 +5729,6 @@ unsigned char Scaleform::Alg::ByteUtil::SystemToLE(unsigned char value)
     return value;
 }
 }   // namespace f4m_14213c920
-
-// @f4 0x14213c920
-// Scaleform::Alg::ByteUtil::SystemToLE   sf_alg.h:977
-namespace f4m_14213c930 {
-// src: PC_PDB_2019 0x14213c930
-namespace Scaleform { namespace Alg { namespace ByteUtil { unsigned short SystemToLE(unsigned short); } } }
-
-unsigned short Scaleform::Alg::ByteUtil::SystemToLE(unsigned short value)
-{
-    return value;
-}
-}   // namespace f4m_14213c930
-
-// @f4 0x14213c930
-// Scaleform::Alg::ByteUtil::SystemToLE   sf_alg.h:980
-namespace f4m_14213c940 {
-// src: PC_PDB_2019 0x14213c940  long Scaleform::Alg::ByteUtil::SystemToLE(long v)
-int Alg_ByteUtil_SystemToLE(int v)
-{
-    return v;
-}
-}   // namespace f4m_14213c940
 
 // @f4 0x14213c940
 // Scaleform::Render::SubImage::TextureLost   render_image.h:1785
@@ -6358,108 +6212,6 @@ void ImageData::Write(File& file, UInt32 version) const
 
 }}
 }   // namespace f4m_14213d470
-
-// @f4 0x14213d6a0
-// Scaleform::File::WriteSInt32   sf_file.h:232
-namespace f4m_14213d6b0 {
-// src: REASONED 0x14213d6b0
-
-namespace Scaleform
-{
-class File
-{
-public:
-    virtual void reserved0();
-    virtual void reserved1();
-    virtual void reserved2();
-    virtual void reserved3();
-    virtual void reserved4();
-    virtual void reserved5();
-    virtual void reserved6();
-    virtual void reserved7();
-    virtual void reserved8();
-
-    // The byte sink the typed writers funnel into.
-    virtual void Write(const void* pData, unsigned int size);
-
-    void WriteUInt32(unsigned int v);
-};
-}
-
-void Scaleform::File::WriteUInt32(unsigned int v)
-{
-    unsigned int value = v;
-    Write(&value, sizeof(value));
-}
-}   // namespace f4m_14213d6b0
-
-// @f4 0x14213d6c0
-// Scaleform::File::WriteUByte   sf_file.h:225
-namespace f4m_14213d6d0 {
-// src: PC_PDB_2019 0x14213d6d0
-
-namespace Scaleform
-{
-class File
-{
-public:
-    virtual void reserved0();
-    virtual void reserved1();
-    virtual void reserved2();
-    virtual void reserved3();
-    virtual void reserved4();
-    virtual void reserved5();
-    virtual void reserved6();
-    virtual void reserved7();
-    virtual void reserved8();
-
-    // The byte sink the typed writers funnel into.
-    virtual void Write(const void* pData, unsigned int size);
-
-    void WriteUByte(unsigned char v);
-};
-}
-
-void Scaleform::File::WriteUByte(unsigned char v)
-{
-    unsigned char value = v;
-    Write(&value, sizeof(value));
-}
-}   // namespace f4m_14213d6d0
-
-// @f4 0x14213d6e0
-// Scaleform::File::WriteUInt16   sf_file.h:229
-namespace f4m_14213d6f0 {
-// src: PC_PDB_2019 0x14213d6f0
-
-namespace Scaleform
-{
-class File
-{
-public:
-    virtual void reserved0();
-    virtual void reserved1();
-    virtual void reserved2();
-    virtual void reserved3();
-    virtual void reserved4();
-    virtual void reserved5();
-    virtual void reserved6();
-    virtual void reserved7();
-    virtual void reserved8();
-
-    // The byte sink the typed writers funnel into.
-    virtual void Write(const void* pData, unsigned int size);
-
-    void WriteUInt16(unsigned short v);
-};
-}
-
-void Scaleform::File::WriteUInt16(unsigned short v)
-{
-    unsigned short value = v;
-    Write(&value, sizeof(value));
-}
-}   // namespace f4m_14213d6f0
 
 // @f4 0x14213d700
 // Scaleform::Render::ImageData::allocPlanes   render_image.cpp:155

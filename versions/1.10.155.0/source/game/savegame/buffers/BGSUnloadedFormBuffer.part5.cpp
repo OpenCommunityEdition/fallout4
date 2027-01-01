@@ -237,16 +237,3 @@ int BGSUnloadedFormBuffer_QBufferOffset()
     return -1;
 }
 }   // namespace f4m_140d0b0b0
-
-// @f4 0x140d0b0c0
-// BGSUnloadedFormBuffer::GetSizeType   bgsunloadedformbuffer.h:69
-namespace f4m_140d0b0d0 {
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t BGSUnloadedFormBuffer_GetSizeType(char* arg0)
-{
-    char* value1 = *reinterpret_cast<char**>(arg0);
-    uint8_t value2 = *reinterpret_cast<uint8_t*>(value1);
-    uint32_t value3 = value2 >> 6;
-    return value3;
-}
-}   // namespace f4m_140d0b0d0

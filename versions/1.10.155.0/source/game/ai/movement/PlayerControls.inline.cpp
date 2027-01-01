@@ -1,5 +1,6 @@
 // The inline functions and templates of headers that the original's compiler wrote out for PlayerControls.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) CompanionListener;
 class __declspec(dllexport) PlayerControls;
 class __declspec(dllexport) PlayerInputHandler;
 class __declspec(dllexport) InputEvent;
@@ -13,6 +14,7 @@ class __declspec(dllexport) BSInputEventUser;
 #include "bscore/bstsingleton.h"
 #include "bsdevices/bsinputevent.h"
 #include "game/ai/movement/playercontrols.h"
+#include "game/interface/companionlistener.h"
 #include "game/interface/hud/hudevents.h"
 
 template HeldStateHandler * BSBetaDyncast<HeldStateHandler *, PlayerInputHandler *>(PlayerInputHandler *);

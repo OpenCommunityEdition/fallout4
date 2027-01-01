@@ -1509,39 +1509,6 @@ uint32_t BSFadeNode_QNeedsLightingUpdate(Object_1427d3320* object)
 }
 }   // namespace f4m_1427d3320
 
-// @f4 0x142b4a570
-// `dynamic initializer for 'BSFadeNode::iMinNearDistance''   bsfadenode.cpp:50
-namespace f4m_142b4a580 {
-class Setting;
-
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INISettingCollection
-{
-public:
-    virtual ~INISettingCollection();
-    virtual void Add(Setting* apSetting);
-};
-
-extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
-extern INISettingCollection* SettingT_pCollection;   // the INISettingCollection singleton
-extern Setting BSFadeNode_iMinNearDistance;   // INISetting "iFadeNodeMinNearDistance:LOD"
-void SettingT_InitCollection();   // creates the INISettingCollection singleton on first use
-void destroy_iMinNearDistance();   // the setting's atexit destructor
-int atexit_f(void (*apFunc)());   // atexit
-
-// Dynamic initializer of the INISetting "iFadeNodeMinNearDistance:LOD": registers it with the INISettingCollection.
-// src: STRING "iFadeNodeMinNearDistance:LOD" (the key of the setting at BSFadeNode_iMinNearDistance)
-void InitINISetting_iFadeNodeMinNearDistance_LOD()
-{
-    unsigned int uiSaved = etMemContextS;
-    etMemContextS = 0x63;
-    SettingT_InitCollection();
-    SettingT_pCollection->Add(&BSFadeNode_iMinNearDistance);
-    etMemContextS = uiSaved;
-    atexit_f(destroy_iMinNearDistance);
-}
-}   // namespace f4m_142b4a580
-
 // @f4 0x142b4a5d0
 // `dynamic initializer for 'BSFadeNode::ms_RTTI''   bsfadenode.cpp:38
 namespace f4m_142b4a5e0 {
@@ -1595,66 +1562,6 @@ void init_fInvLog2()
     fInvLog2_f = DAT_142c48d60 / logf(DAT_142c49180);
 }
 }   // namespace f4m_142b4a760
-
-// @f4 0x142c08540
-// `dynamic atexit destructor for 'BSFadeNode::fLODMultTrees''
-namespace f4m_142c08550 {
-class Setting;
-
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
-class INISettingCollection
-{
-public:
-	virtual ~INISettingCollection();
-	virtual void Add(Setting* apSetting);
-	virtual void Remove(Setting* apSetting);
-};
-
-extern INISettingCollection* SettingT_pCollection;
-extern void* BSFadeNode_fLODMultTrees;
-extern unsigned char DAT_142c4a930[];
-void SettingT_InitCollection();
-void Setting_dtor(void* apSetting);
-
-// src: STRING "fLODMultTrees:LOD" (the key of the setting at BSFadeNode_fLODMultTrees)
-void DestroyINISetting_fLODMultTrees_LOD()
-{
-	BSFadeNode_fLODMultTrees = DAT_142c4a930;
-	SettingT_InitCollection();
-	SettingT_pCollection->Remove(reinterpret_cast<Setting*>(&BSFadeNode_fLODMultTrees));
-	Setting_dtor(&BSFadeNode_fLODMultTrees);
-}
-}   // namespace f4m_142c08550
-
-// @f4 0x142c08580
-// `dynamic atexit destructor for 'BSFadeNode::iMinNearDistance''
-namespace f4m_142c08590 {
-class Setting;
-
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
-class INISettingCollection
-{
-public:
-	virtual ~INISettingCollection();
-	virtual void Add(Setting* apSetting);
-	virtual void Remove(Setting* apSetting);
-};
-
-extern INISettingCollection* SettingT_pCollection;
-extern void* BSFadeNode_iMinNearDistance;
-extern unsigned char DAT_142c4a930[];
-void SettingT_InitCollection();
-void Setting_dtor(void* apSetting);
-
-// src: STRING "iFadeNodeMinNearDistance:LOD" (the key of the setting at BSFadeNode_iMinNearDistance)
-void DestroyINISetting_iFadeNodeMinNearDistance_LOD()
-{
-	BSFadeNode_iMinNearDistance = DAT_142c4a930;
-	SettingT_InitCollection();
-	SettingT_pCollection->Remove(reinterpret_cast<Setting*>(&BSFadeNode_iMinNearDistance));
-	Setting_dtor(&BSFadeNode_iMinNearDistance);
-}
-}   // namespace f4m_142c08590
 
 // @f4 0x142c085c0
 // `dynamic atexit destructor for 'BSFadeNode::spFadeAlpha''

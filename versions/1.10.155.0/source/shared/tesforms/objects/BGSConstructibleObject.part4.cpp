@@ -9,24 +9,6 @@
 #include "BSSpinLock.h"
 #include <intrin.h>
 
-// @f4 0x1402e74b0
-// <lambda_3763db3ea44bebb6b5a5ba80abe5d030>::<lambda_3763db3ea44bebb6b5a5ba80abe5d030>   bsmodeldb.h:365
-namespace f4m_1402e74c0 {
-// Private stand-in (Q5 debt): a two-pointer record.
-struct PairB220 {
-    void* first;
-    void* second;
-};
-
-// Initializes the record from the two arguments and returns it.
-PairB220* lambda_3763db3e_ctor(PairB220* self, void* first, void* second)
-{
-    self->first = first;
-    self->second = second;
-    return self;
-}
-}   // namespace f4m_1402e74c0
-
 // @f4 0x1402e74d0
 // <lambda_3763db3ea44bebb6b5a5ba80abe5d030>::operator()   bsmodeldb.h:365
 namespace f4m_1402e74e0 {
@@ -109,63 +91,6 @@ bool lambda_4b841932_op_call(void* context, ManagedObject* const& object)
     return true;
 }
 }   // namespace f4m_1402e7580
-
-// @f4 0x1402e75e0
-// <lambda_b4f61d57904c0ffecd01dc78c216c0cd>::operator()   setting.h:704
-namespace f4m_1402e75f0 {
-struct MaskResponder14b5 {
-    virtual void open();
-    virtual void close();
-    virtual void sync();
-    virtual unsigned char consult(void* arg);   // 0x18
-};
-
-struct FlagHolder14b5 {
-    unsigned char* flags;            // 0x00
-    MaskResponder14b5* consulted;    // 0x08
-};
-
-int lambda_b4f61d57_op_call(FlagHolder14b5* self, void* unused, void* arg)
-{
-    if (arg != NULL) {
-        void* a = arg;
-        MaskResponder14b5* responder = self->consulted;
-        unsigned char* flags = self->flags;
-        unsigned char answer = responder->consult(a);
-        *flags &= answer;
-    }
-    return true;
-}
-}   // namespace f4m_1402e75f0
-
-// @f4 0x1402e7640
-// <lambda_8070c6ed09f52be4e953113e631d0082>::operator()   setting.h:728
-namespace f4m_1402e7650 {
-struct Item;
-struct Unused;
-// Tests items.  src: reasoned name
-struct Checker {
-    virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Unknown02();
-    virtual void Unknown03();
-    virtual bool Check(Item* item) = 0;  // vtable +0x20
-};
-
-// A callback's captured state: where the combined answer goes, and the checker.  src: reasoned name
-struct CheckAll {
-    bool* result;
-    Checker* checker;
-};
-
-// Folds the checker's answer for the item into the result; always continues.
-int lambda_8070c6ed_op_call(CheckAll* state, Unused* unused, Item* item)
-{
-    if (item)
-        *state->result &= state->checker->Check(item);
-    return 1;
-}
-}   // namespace f4m_1402e7650
 
 // @f4 0x1402e7680
 // BGSConstructibleObject::BGSConstructibleObject   bgsconstructibleobject.cpp:89

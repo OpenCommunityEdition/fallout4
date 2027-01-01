@@ -110,5 +110,17 @@
 "BSTSmartPointerPrivate_IfHelperDummy": "?IfHelperDummy@BSTSmartPointerPrivate@@YAXXZ",
 "DAT_142c49db8": "??_7?$BSTArrayAllocatorFunctor@VBSScrapArrayAllocator@@@@6B@",
 "lambda_d437f942_op_call": "<lambda_d437f942aed14826807fea2d95989038>::operator()"
+},
+"5": {
+"?AddUninitialized@BSTArrayBase@@QEAAIAEAUIAllocatorFunctor@1@II@Z": "?AddUninitialized@BSTArrayBase@@QEAAIAEBUIAllocatorFunctor@1@II@Z",
+"?BGSBaseAlias_QFillType@f4m_1402aca40@@YAIPEAUUnkObject@1@@Z": "?QFillType@BGSBaseAlias@@QEBAIXZ",
+"?BGSRefAlias_CollType@f4m_1402aca70@@3VBSFixedString@1@B": "?CollType@BGSRefAlias@@1VBSFixedString@@A",
+"?BGSRefCollectionAlias_QType@f4m_1402aca70@@YAAEBVBSFixedString@1@PEBVBGSRefCollectionAlias@1@@Z": "?QType@BGSRefCollectionAlias@@UEBAAEBVBSFixedString@@XZ",
+"BGSRefAlias_CollType": "?CollType@BGSRefAlias@@1VBSFixedString@@A",
+"BGSRefCollectionAlias_IsRefCollectionAlias": "?IsRefCollectionAlias@BGSRefCollectionAlias@@SAPEAV1@PEAVBGSBaseAlias@@@Z",
+"BSTArrayBase_AddUninitialized": "?AddUninitialized@BSTArrayBase@@QEAAIAEBUIAllocatorFunctor@1@II@Z",
+"BSTSmartPointerPrivate_IfHelperDummy": "?IfHelperDummy@BSTSmartPointerPrivate@@YAXXZ",
+"DAT_142c49db8": "??_7?$BSTArrayAllocatorFunctor@VBSScrapArrayAllocator@@@@6B@",
+"lambda_d437f942_op_call": "<lambda_d437f942aed14826807fea2d95989038>::operator()"
 }
 }

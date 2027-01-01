@@ -80,24 +80,3 @@ void hkbGeneratorTransitionEffect_setInternalState(int64_t argument1,int64_t arg
   return;
 }
 }   // namespace f4m_1419be980
-
-// @f4 0x1419be9e0
-// hkbGeneratorTransitionEffectInternalState::hkbGeneratorTransitionEffectInternalState   hkbgeneratortransitioneffectinternalstate.h:26
-namespace f4m_1419be9f0 {
-struct Object;
-
-struct Object
-{
-    void* m0; // +0x0
-    unsigned int m8; // +0x8
-};
-
-extern unsigned char DAT_142de98a0[];
-
-Object* hkbGeneratorTransitionEffectInternalState_ctor(Object* apArg1)
-{
-    apArg1->m8 = 0xffff0001;
-    apArg1->m0 = DAT_142de98a0;
-    return apArg1;
-}
-}   // namespace f4m_1419be9f0

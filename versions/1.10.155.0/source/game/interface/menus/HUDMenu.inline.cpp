@@ -3,6 +3,7 @@
 struct __declspec(dllexport) HUDModeEvent;
 struct __declspec(dllexport) HUDReinitializedEvent;
 struct __declspec(dllexport) PowerArmorLightData;
+class __declspec(dllexport) NiColor;
 namespace Interface3D { class __declspec(dllexport) Renderer; }
 
 #include <memory>
@@ -15,11 +16,19 @@ namespace Interface3D { class __declspec(dllexport) Renderer; }
 #include "bscore/bstsingleton.h"
 #include "bscore/bstsmallarray.h"
 #include "bscore/bstvalueevent.h"
+#include "bsmain/bsmodeldb.h"
 #include "bsmenu/components/bsgfxshaderfxtarget.h"
+#include "bsresource/bsresourceentry.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "game/interface/hud/hudcomponentbase.h"
 #include "game/interface/hud/hudevents.h"
 #include "game/interface/hud/hudmodes.h"
+#include "game/interface/hud/hudradiationmodel.h"
+#include "game/interface/hudscreenmodel.h"
 #include "game/interface/interface3drenderer.h"
+#include "gamebryo/corelibs/nimain/nicolor.h"
+#include "gamebryo/corelibs/nimain/ninode.h"
+#include "gamebryo/corelibs/nimain/nismartpointer.h"
 
 template unsigned int BSTArray<BSGFxShaderFXTarget *, BSTArrayHeapAllocator>::Add<HUDComponentBase *>(HUDComponentBase *);
 template void BSTArray<BSTEventSink<PowerArmorLightData> *, BSTArrayHeapAllocator>::ConstructItems<BSTEventSink<PowerArmorLightData> *const &>(unsigned int, unsigned int, BSTEventSink<PowerArmorLightData> *const &);
@@ -43,15 +52,18 @@ template bool IsInArray<BSTEventSink<BSTValueRequestEvent<PipboyLightEvent>> *, 
 template void BSTGlobalEvent::Notify<HUDModeEvent>(HUDModeEvent const &);
 template void BSTGlobalEvent::Notify<HUDReinitializedEvent>(HUDReinitializedEvent const &);
 template void BSTGlobalEvent::Notify<PowerArmorLightData>(PowerArmorLightData const &);
+template void BSTGlobalEvent::Notify<BSTValueRequestEvent<CurrentRadiationSourceCount>>(BSTValueRequestEvent<CurrentRadiationSourceCount> const &);
 template void BSTGlobalEvent::Notify<BSTValueRequestEvent<DirectionalHitIndicatorResultEvent>>(BSTValueRequestEvent<DirectionalHitIndicatorResultEvent> const &);
 template void BSTGlobalEvent::Notify<BSTValueRequestEvent<ExplosiveIndicatorResultEvent>>(BSTValueRequestEvent<ExplosiveIndicatorResultEvent> const &);
 template void BSTGlobalEvent::Notify<BSTValueRequestEvent<PipboyLightEvent>>(BSTValueRequestEvent<PipboyLightEvent> const &);
+template void BSTGlobalEvent::RegisterSink<CurrentRadiationSourceCount>(BSTEventSink<CurrentRadiationSourceCount> *);
 template void BSTGlobalEvent::RegisterSink<PowerArmorLightData>(BSTEventSink<PowerArmorLightData> *);
 template void BSTGlobalEvent::RegisterSink<DirectionalHitIndicatorResultEvent>(BSTEventSink<DirectionalHitIndicatorResultEvent> *);
 template void BSTGlobalEvent::RegisterSink<ExplosiveIndicatorResultEvent>(BSTEventSink<ExplosiveIndicatorResultEvent> *);
 template void BSTGlobalEvent::RegisterSink<PipboyLightEvent>(BSTEventSink<PipboyLightEvent> *);
 template unsigned int RemoveAllEqual<HUDModeType, ArrayEqualFunctor<HUDModeType, HUDModeType>, BSTArrayHeapAllocator, HUDModeType>(BSTArray<HUDModeType, BSTArrayHeapAllocator> &, HUDModeType const &, ArrayEqualFunctor<HUDModeType, HUDModeType> const &);
 template unsigned int RemoveAllEqual<HUDModeType, BSTArrayHeapAllocator, HUDModeType>(BSTArray<HUDModeType, BSTArrayHeapAllocator> &, HUDModeType const &);
+template void BSTGlobalEvent::UnregisterSink<CurrentRadiationSourceCount>(BSTEventSink<CurrentRadiationSourceCount> *);
 template void BSTGlobalEvent::UnregisterSink<PowerArmorLightData>(BSTEventSink<PowerArmorLightData> *);
 template void BSTGlobalEvent::UnregisterSink<DirectionalHitIndicatorResultEvent>(BSTEventSink<DirectionalHitIndicatorResultEvent> *);
 template void BSTGlobalEvent::UnregisterSink<ExplosiveIndicatorResultEvent>(BSTEventSink<ExplosiveIndicatorResultEvent> *);
@@ -65,6 +77,7 @@ template BSTArray<std::unique_ptr<HUDComponentBase, std::default_delete<HUDCompo
 template BSTArrayConstIterator<BSTEventSink<HUDModeEvent> *>::BSTArrayConstIterator(BSTEventSink<HUDModeEvent> *const *);
 template BSTArrayConstIterator<BSTEventSink<HUDReinitializedEvent> *>::BSTArrayConstIterator(BSTEventSink<HUDReinitializedEvent> *const *);
 template BSTArrayConstIterator<BSTEventSink<PowerArmorLightData> *>::BSTArrayConstIterator(BSTEventSink<PowerArmorLightData> *const *);
+template BSTArrayConstIterator<BSTEventSink<BSTValueRequestEvent<CurrentRadiationSourceCount>> *>::BSTArrayConstIterator(BSTEventSink<BSTValueRequestEvent<CurrentRadiationSourceCount>> *const *);
 template BSTArrayConstIterator<BSTEventSink<BSTValueRequestEvent<DirectionalHitIndicatorResultEvent>> *>::BSTArrayConstIterator(BSTEventSink<BSTValueRequestEvent<DirectionalHitIndicatorResultEvent>> *const *);
 template BSTArrayConstIterator<BSTEventSink<BSTValueRequestEvent<ExplosiveIndicatorResultEvent>> *>::BSTArrayConstIterator(BSTEventSink<BSTValueRequestEvent<ExplosiveIndicatorResultEvent>> *const *);
 template BSTArrayConstIterator<BSTEventSink<BSTValueRequestEvent<PipboyLightEvent>> *>::BSTArrayConstIterator(BSTEventSink<BSTValueRequestEvent<PipboyLightEvent>> *const *);
@@ -74,12 +87,14 @@ template BSTArrayConstIterator<HUDModeType>::BSTArrayConstIterator(BSTArrayConst
 template BSTArrayIterator<BSTEventSink<HUDModeEvent> *>::BSTArrayIterator(BSTEventSink<HUDModeEvent> **);
 template BSTArrayIterator<BSTEventSink<HUDReinitializedEvent> *>::BSTArrayIterator(BSTEventSink<HUDReinitializedEvent> **);
 template BSTArrayIterator<BSTEventSink<PowerArmorLightData> *>::BSTArrayIterator(BSTEventSink<PowerArmorLightData> **);
+template BSTArrayIterator<BSTEventSink<BSTValueRequestEvent<CurrentRadiationSourceCount>> *>::BSTArrayIterator(BSTEventSink<BSTValueRequestEvent<CurrentRadiationSourceCount>> **);
 template BSTArrayIterator<BSTEventSink<BSTValueRequestEvent<DirectionalHitIndicatorResultEvent>> *>::BSTArrayIterator(BSTEventSink<BSTValueRequestEvent<DirectionalHitIndicatorResultEvent>> **);
 template BSTArrayIterator<BSTEventSink<BSTValueRequestEvent<ExplosiveIndicatorResultEvent>> *>::BSTArrayIterator(BSTEventSink<BSTValueRequestEvent<ExplosiveIndicatorResultEvent>> **);
 template BSTArrayIterator<BSTEventSink<BSTValueRequestEvent<PipboyLightEvent>> *>::BSTArrayIterator(BSTEventSink<BSTValueRequestEvent<PipboyLightEvent>> **);
 template BSTArrayIterator<std::unique_ptr<HUDComponentBase, std::default_delete<HUDComponentBase>>>::BSTArrayIterator(std::unique_ptr<HUDComponentBase, std::default_delete<HUDComponentBase>> *);
 template BSTArrayIterator<HUDModeType>::BSTArrayIterator(HUDModeType *);
 template BSTArrayIterator<HUDModeType>::BSTArrayIterator(BSTArrayIterator<HUDModeType> const &);
+template BSTEventSink<CurrentRadiationSourceCount>::BSTEventSink<CurrentRadiationSourceCount>();
 template BSTEventSink<DirectionalHitIndicatorResultEvent>::BSTEventSink<DirectionalHitIndicatorResultEvent>();
 template BSTEventSink<ExplosiveIndicatorResultEvent>::BSTEventSink<ExplosiveIndicatorResultEvent>();
 template BSTEventSink<PipboyLightEvent>::BSTEventSink<PipboyLightEvent>();
@@ -95,9 +110,11 @@ template BSTSingletonSDMBase<BSTSDMTraits<BSTGlobalEvent::EventSource<BSTValueRe
 template BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<PowerArmorLightData>>::BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<PowerArmorLightData>>();
 template BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<BSTValueRequestEvent<PipboyLightEvent>>>::BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<BSTValueRequestEvent<PipboyLightEvent>>>();
 template BSTSmallArray<std::unique_ptr<HUDComponentBase, std::default_delete<HUDComponentBase>>, 32>::BSTSmallArray<std::unique_ptr<HUDComponentBase, std::default_delete<HUDComponentBase>>, 32>();
+template BSTValueEventSink<CurrentRadiationSourceCount>::BSTValueEventSink<CurrentRadiationSourceCount>();
 template BSTValueEventSink<DirectionalHitIndicatorResultEvent>::BSTValueEventSink<DirectionalHitIndicatorResultEvent>();
 template BSTValueEventSink<ExplosiveIndicatorResultEvent>::BSTValueEventSink<ExplosiveIndicatorResultEvent>();
 template BSTValueEventSink<PipboyLightEvent>::BSTValueEventSink<PipboyLightEvent>();
+template BSTValueRequestEvent<CurrentRadiationSourceCount>::BSTValueRequestEvent(BSTValueEventSink<CurrentRadiationSourceCount> &);
 template BSTValueRequestEvent<DirectionalHitIndicatorResultEvent>::BSTValueRequestEvent(BSTValueEventSink<DirectionalHitIndicatorResultEvent> &);
 template BSTValueRequestEvent<ExplosiveIndicatorResultEvent>::BSTValueRequestEvent(BSTValueEventSink<ExplosiveIndicatorResultEvent> &);
 template BSTValueRequestEvent<PipboyLightEvent>::BSTValueRequestEvent(BSTValueEventSink<PipboyLightEvent> &);
@@ -109,6 +126,8 @@ template std::default_delete<HUDComponentBase>::default_delete<HUDComponentBase>
 template std::unique_ptr<HUDComponentBase, std::default_delete<HUDComponentBase>>::unique_ptr(std::unique_ptr<HUDComponentBase, std::default_delete<HUDComponentBase>> &&);
 template std::unique_ptr<HUDComponentBase, std::default_delete<HUDComponentBase>>::unique_ptr(HUDComponentBase *);
 template std::unique_ptr<HUDComponentBase, std::default_delete<HUDComponentBase>>::unique_ptr<HUDComponentBase, std::default_delete<HUDComponentBase>>();
+template BSTValueEventSink<CurrentRadiationSourceCount>::BSTEventValueData::BSTEventValueData(BSTValueEventSink<CurrentRadiationSourceCount>::BSTEventValueData const &);
+template BSTValueEventSink<CurrentRadiationSourceCount>::BSTEventValueData::BSTEventValueData();
 template BSTValueEventSink<DirectionalHitIndicatorResultEvent>::BSTEventValueData::BSTEventValueData(BSTValueEventSink<DirectionalHitIndicatorResultEvent>::BSTEventValueData const &);
 template BSTValueEventSink<DirectionalHitIndicatorResultEvent>::BSTEventValueData::BSTEventValueData();
 template BSTValueEventSink<ExplosiveIndicatorResultEvent>::BSTEventValueData::BSTEventValueData(BSTValueEventSink<ExplosiveIndicatorResultEvent>::BSTEventValueData const &);
@@ -121,6 +140,7 @@ template BSTArray<std::unique_ptr<HUDComponentBase, std::default_delete<HUDCompo
 template BSTArrayConstIterator<BSTEventSink<HUDModeEvent> *>::~BSTArrayConstIterator<BSTEventSink<HUDModeEvent> *>();
 template BSTArrayConstIterator<BSTEventSink<HUDReinitializedEvent> *>::~BSTArrayConstIterator<BSTEventSink<HUDReinitializedEvent> *>();
 template BSTArrayConstIterator<BSTEventSink<PowerArmorLightData> *>::~BSTArrayConstIterator<BSTEventSink<PowerArmorLightData> *>();
+template BSTArrayConstIterator<BSTEventSink<BSTValueRequestEvent<CurrentRadiationSourceCount>> *>::~BSTArrayConstIterator<BSTEventSink<BSTValueRequestEvent<CurrentRadiationSourceCount>> *>();
 template BSTArrayConstIterator<BSTEventSink<BSTValueRequestEvent<DirectionalHitIndicatorResultEvent>> *>::~BSTArrayConstIterator<BSTEventSink<BSTValueRequestEvent<DirectionalHitIndicatorResultEvent>> *>();
 template BSTArrayConstIterator<BSTEventSink<BSTValueRequestEvent<ExplosiveIndicatorResultEvent>> *>::~BSTArrayConstIterator<BSTEventSink<BSTValueRequestEvent<ExplosiveIndicatorResultEvent>> *>();
 template BSTArrayConstIterator<BSTEventSink<BSTValueRequestEvent<PipboyLightEvent>> *>::~BSTArrayConstIterator<BSTEventSink<BSTValueRequestEvent<PipboyLightEvent>> *>();
@@ -129,11 +149,13 @@ template BSTArrayConstIterator<HUDModeType>::~BSTArrayConstIterator<HUDModeType>
 template BSTArrayIterator<BSTEventSink<HUDModeEvent> *>::~BSTArrayIterator<BSTEventSink<HUDModeEvent> *>();
 template BSTArrayIterator<BSTEventSink<HUDReinitializedEvent> *>::~BSTArrayIterator<BSTEventSink<HUDReinitializedEvent> *>();
 template BSTArrayIterator<BSTEventSink<PowerArmorLightData> *>::~BSTArrayIterator<BSTEventSink<PowerArmorLightData> *>();
+template BSTArrayIterator<BSTEventSink<BSTValueRequestEvent<CurrentRadiationSourceCount>> *>::~BSTArrayIterator<BSTEventSink<BSTValueRequestEvent<CurrentRadiationSourceCount>> *>();
 template BSTArrayIterator<BSTEventSink<BSTValueRequestEvent<DirectionalHitIndicatorResultEvent>> *>::~BSTArrayIterator<BSTEventSink<BSTValueRequestEvent<DirectionalHitIndicatorResultEvent>> *>();
 template BSTArrayIterator<BSTEventSink<BSTValueRequestEvent<ExplosiveIndicatorResultEvent>> *>::~BSTArrayIterator<BSTEventSink<BSTValueRequestEvent<ExplosiveIndicatorResultEvent>> *>();
 template BSTArrayIterator<BSTEventSink<BSTValueRequestEvent<PipboyLightEvent>> *>::~BSTArrayIterator<BSTEventSink<BSTValueRequestEvent<PipboyLightEvent>> *>();
 template BSTArrayIterator<std::unique_ptr<HUDComponentBase, std::default_delete<HUDComponentBase>>>::~BSTArrayIterator<std::unique_ptr<HUDComponentBase, std::default_delete<HUDComponentBase>>>();
 template BSTArrayIterator<HUDModeType>::~BSTArrayIterator<HUDModeType>();
+template BSTEventSink<CurrentRadiationSourceCount>::~BSTEventSink<CurrentRadiationSourceCount>();
 template BSTEventSink<PowerArmorLightData>::~BSTEventSink<PowerArmorLightData>();
 template BSTEventSink<DirectionalHitIndicatorResultEvent>::~BSTEventSink<DirectionalHitIndicatorResultEvent>();
 template BSTEventSink<ExplosiveIndicatorResultEvent>::~BSTEventSink<ExplosiveIndicatorResultEvent>();
@@ -146,12 +168,14 @@ template BSTSingletonSDMBase<BSTSDMTraits<BSTGlobalEvent::EventSource<PowerArmor
 template BSTSingletonSDMBase<BSTSDMTraits<BSTGlobalEvent::EventSource<BSTValueRequestEvent<PipboyLightEvent>>, BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<BSTValueRequestEvent<PipboyLightEvent>>>>>::~BSTSingletonSDMBase<BSTSDMTraits<BSTGlobalEvent::EventSource<BSTValueRequestEvent<PipboyLightEvent>>, BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<BSTValueRequestEvent<PipboyLightEvent>>>>>();
 template BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<PowerArmorLightData>>::~BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<PowerArmorLightData>>();
 template BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<BSTValueRequestEvent<PipboyLightEvent>>>::~BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<BSTValueRequestEvent<PipboyLightEvent>>>();
+template BSTValueEventSink<CurrentRadiationSourceCount>::~BSTValueEventSink<CurrentRadiationSourceCount>();
 template BSTValueEventSink<DirectionalHitIndicatorResultEvent>::~BSTValueEventSink<DirectionalHitIndicatorResultEvent>();
 template BSTValueEventSink<ExplosiveIndicatorResultEvent>::~BSTValueEventSink<ExplosiveIndicatorResultEvent>();
 template BSTValueEventSink<PipboyLightEvent>::~BSTValueEventSink<PipboyLightEvent>();
 template BSTGlobalEvent::EventSource<PowerArmorLightData>::~EventSource<PowerArmorLightData>();
 template BSTGlobalEvent::EventSource<BSTValueRequestEvent<PipboyLightEvent>>::~EventSource<BSTValueRequestEvent<PipboyLightEvent>>();
 template std::unique_ptr<HUDComponentBase, std::default_delete<HUDComponentBase>>::~unique_ptr<HUDComponentBase, std::default_delete<HUDComponentBase>>();
+template BSTValueEventSink<CurrentRadiationSourceCount>::BSTEventValueData::~BSTEventValueData();
 template BSTValueEventSink<DirectionalHitIndicatorResultEvent>::BSTEventValueData::~BSTEventValueData();
 template BSTValueEventSink<ExplosiveIndicatorResultEvent>::BSTEventValueData::~BSTEventValueData();
 template BSTValueEventSink<PipboyLightEvent>::BSTEventValueData::~BSTEventValueData();
@@ -163,6 +187,7 @@ template std::unique_ptr<HUDComponentBase, std::default_delete<HUDComponentBase>
 template bool BSTArrayConstIterator<BSTEventSink<HUDModeEvent> *>::operator!=(BSTArrayConstIterator<BSTEventSink<HUDModeEvent> *> const &) const;
 template bool BSTArrayConstIterator<BSTEventSink<HUDReinitializedEvent> *>::operator!=(BSTArrayConstIterator<BSTEventSink<HUDReinitializedEvent> *> const &) const;
 template bool BSTArrayConstIterator<BSTEventSink<PowerArmorLightData> *>::operator!=(BSTArrayConstIterator<BSTEventSink<PowerArmorLightData> *> const &) const;
+template bool BSTArrayConstIterator<BSTEventSink<BSTValueRequestEvent<CurrentRadiationSourceCount>> *>::operator!=(BSTArrayConstIterator<BSTEventSink<BSTValueRequestEvent<CurrentRadiationSourceCount>> *> const &) const;
 template bool BSTArrayConstIterator<BSTEventSink<BSTValueRequestEvent<DirectionalHitIndicatorResultEvent>> *>::operator!=(BSTArrayConstIterator<BSTEventSink<BSTValueRequestEvent<DirectionalHitIndicatorResultEvent>> *> const &) const;
 template bool BSTArrayConstIterator<BSTEventSink<BSTValueRequestEvent<ExplosiveIndicatorResultEvent>> *>::operator!=(BSTArrayConstIterator<BSTEventSink<BSTValueRequestEvent<ExplosiveIndicatorResultEvent>> *> const &) const;
 template bool BSTArrayConstIterator<BSTEventSink<BSTValueRequestEvent<PipboyLightEvent>> *>::operator!=(BSTArrayConstIterator<BSTEventSink<BSTValueRequestEvent<PipboyLightEvent>> *> const &) const;
@@ -170,10 +195,12 @@ template bool BSTArrayConstIterator<std::unique_ptr<HUDComponentBase, std::defau
 template bool BSTArrayConstIterator<HUDModeType>::operator!=(BSTArrayConstIterator<HUDModeType> const &) const;
 template BSTEventSink<PowerArmorLightData> *const & BSTArray<BSTEventSink<PowerArmorLightData> *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template BSTEventSink<BSTValueRequestEvent<PipboyLightEvent>> *const & BSTArray<BSTEventSink<BSTValueRequestEvent<PipboyLightEvent>> *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
+template BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>, BSResource::EntryDBTraits<BSModelDB::DBTraits, BSResource::EntryDB<BSModelDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSModelDB::DBTraits>> & BSTArray<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>, BSResource::EntryDBTraits<BSModelDB::DBTraits, BSResource::EntryDB<BSModelDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSModelDB::DBTraits>>, BSTArrayHeapAllocator>::operator[](unsigned int);
 template HUDComponentBase * std::unique_ptr<HUDComponentBase, std::default_delete<HUDComponentBase>>::operator->() const;
 template BSTEventSink<HUDModeEvent> *& BSTArrayIterator<BSTEventSink<HUDModeEvent> *>::operator*() const;
 template BSTEventSink<HUDReinitializedEvent> *& BSTArrayIterator<BSTEventSink<HUDReinitializedEvent> *>::operator*() const;
 template BSTEventSink<PowerArmorLightData> *& BSTArrayIterator<BSTEventSink<PowerArmorLightData> *>::operator*() const;
+template BSTEventSink<BSTValueRequestEvent<CurrentRadiationSourceCount>> *& BSTArrayIterator<BSTEventSink<BSTValueRequestEvent<CurrentRadiationSourceCount>> *>::operator*() const;
 template BSTEventSink<BSTValueRequestEvent<DirectionalHitIndicatorResultEvent>> *& BSTArrayIterator<BSTEventSink<BSTValueRequestEvent<DirectionalHitIndicatorResultEvent>> *>::operator*() const;
 template BSTEventSink<BSTValueRequestEvent<ExplosiveIndicatorResultEvent>> *& BSTArrayIterator<BSTEventSink<BSTValueRequestEvent<ExplosiveIndicatorResultEvent>> *>::operator*() const;
 template BSTEventSink<BSTValueRequestEvent<PipboyLightEvent>> *& BSTArrayIterator<BSTEventSink<BSTValueRequestEvent<PipboyLightEvent>> *>::operator*() const;
@@ -183,6 +210,7 @@ template HUDComponentBase & std::unique_ptr<HUDComponentBase, std::default_delet
 template BSTArrayIterator<BSTEventSink<HUDModeEvent> *> & BSTArrayIterator<BSTEventSink<HUDModeEvent> *>::operator++();
 template BSTArrayIterator<BSTEventSink<HUDReinitializedEvent> *> & BSTArrayIterator<BSTEventSink<HUDReinitializedEvent> *>::operator++();
 template BSTArrayIterator<BSTEventSink<PowerArmorLightData> *> & BSTArrayIterator<BSTEventSink<PowerArmorLightData> *>::operator++();
+template BSTArrayIterator<BSTEventSink<BSTValueRequestEvent<CurrentRadiationSourceCount>> *> & BSTArrayIterator<BSTEventSink<BSTValueRequestEvent<CurrentRadiationSourceCount>> *>::operator++();
 template BSTArrayIterator<BSTEventSink<BSTValueRequestEvent<DirectionalHitIndicatorResultEvent>> *> & BSTArrayIterator<BSTEventSink<BSTValueRequestEvent<DirectionalHitIndicatorResultEvent>> *>::operator++();
 template BSTArrayIterator<BSTEventSink<BSTValueRequestEvent<ExplosiveIndicatorResultEvent>> *> & BSTArrayIterator<BSTEventSink<BSTValueRequestEvent<ExplosiveIndicatorResultEvent>> *>::operator++();
 template BSTArrayIterator<BSTEventSink<BSTValueRequestEvent<PipboyLightEvent>> *> & BSTArrayIterator<BSTEventSink<BSTValueRequestEvent<PipboyLightEvent>> *>::operator++();
@@ -218,12 +246,15 @@ template void BSTArray<HUDModeType, BSTArrayHeapAllocator>::MoveItems(unsigned i
 template void BSTEventSource<HUDModeEvent>::Notify(HUDModeEvent const &);
 template void BSTEventSource<HUDReinitializedEvent>::Notify(HUDReinitializedEvent const &);
 template void BSTEventSource<PowerArmorLightData>::Notify(PowerArmorLightData const &);
+template void BSTEventSource<BSTValueRequestEvent<CurrentRadiationSourceCount>>::Notify(BSTValueRequestEvent<CurrentRadiationSourceCount> const &);
 template void BSTEventSource<BSTValueRequestEvent<DirectionalHitIndicatorResultEvent>>::Notify(BSTValueRequestEvent<DirectionalHitIndicatorResultEvent> const &);
 template void BSTEventSource<BSTValueRequestEvent<ExplosiveIndicatorResultEvent>>::Notify(BSTValueRequestEvent<ExplosiveIndicatorResultEvent> const &);
 template void BSTEventSource<BSTValueRequestEvent<PipboyLightEvent>>::Notify(BSTValueRequestEvent<PipboyLightEvent> const &);
+template void BSTValueEventSink<CurrentRadiationSourceCount>::OnEventReceived(BSTOptional<unsigned int> const &);
 template void BSTValueEventSink<DirectionalHitIndicatorResultEvent>::OnEventReceived(BSTOptional<HUDDirectionalHitIndicatorDataArray> const &);
 template void BSTValueEventSink<ExplosiveIndicatorResultEvent>::OnEventReceived(BSTOptional<HUDExplosiveIndicatorDataArray> const &);
 template void BSTValueEventSink<PipboyLightEvent>::OnEventReceived(BSTOptional<bool> const &);
+template BSEventNotifyControl BSTValueEventSink<CurrentRadiationSourceCount>::ProcessEvent(CurrentRadiationSourceCount const &, BSTEventSource<CurrentRadiationSourceCount> *);
 template BSEventNotifyControl BSTValueEventSink<DirectionalHitIndicatorResultEvent>::ProcessEvent(DirectionalHitIndicatorResultEvent const &, BSTEventSource<DirectionalHitIndicatorResultEvent> *);
 template BSEventNotifyControl BSTValueEventSink<ExplosiveIndicatorResultEvent>::ProcessEvent(ExplosiveIndicatorResultEvent const &, BSTEventSource<ExplosiveIndicatorResultEvent> *);
 template BSEventNotifyControl BSTValueEventSink<PipboyLightEvent>::ProcessEvent(PipboyLightEvent const &, BSTEventSource<PipboyLightEvent> *);
@@ -237,6 +268,7 @@ template bool BSTValueEventSink<PipboyLightEvent>::BSTEventValueData::QEventRece
 template BSTOptional<unsigned int> const & BSTValueEvent<unsigned int>::QEventValue() const;
 template BSTOptional<HUDDirectionalHitIndicatorDataArray> const & BSTValueEvent<HUDDirectionalHitIndicatorDataArray>::QEventValue() const;
 template BSTOptional<HUDExplosiveIndicatorDataArray> const & BSTValueEvent<HUDExplosiveIndicatorDataArray>::QEventValue() const;
+template bool BSTValueEventSink<CurrentRadiationSourceCount>::BSTEventValueData::QHasValue() const;
 template bool BSTValueEventSink<DirectionalHitIndicatorResultEvent>::BSTEventValueData::QHasValue() const;
 template bool BSTValueEventSink<ExplosiveIndicatorResultEvent>::BSTEventValueData::QHasValue() const;
 template bool BSTValueEventSink<PipboyLightEvent>::BSTEventValueData::QHasValue() const;
@@ -244,13 +276,17 @@ template bool BSTSingletonSDMBase<BSTSDMTraits<BSTGlobalEvent::EventSource<Power
 template bool BSTSingletonSDMBase<BSTSDMTraits<BSTGlobalEvent::EventSource<BSTValueRequestEvent<PipboyLightEvent>>, BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<BSTValueRequestEvent<PipboyLightEvent>>>>>::QInitialized();
 template BSTGlobalEvent::EventSource<PowerArmorLightData> & BSTSingletonSDM<BSTGlobalEvent::EventSource<PowerArmorLightData>, BSTSingletonSDMOpStaticBuffer>::QInstance();
 template BSTGlobalEvent::EventSource<BSTValueRequestEvent<PipboyLightEvent>> & BSTSingletonSDM<BSTGlobalEvent::EventSource<BSTValueRequestEvent<PipboyLightEvent>>, BSTSingletonSDMOpStaticBuffer>::QInstance();
+template HUDScreenModel & BSTSingletonSDM<HUDScreenModel, BSTSingletonSDMOpStaticBuffer>::QInstance();
 template BSTGlobalEvent::EventSource<PowerArmorLightData> & BSTSingletonSDMBase<BSTSDMTraits<BSTGlobalEvent::EventSource<PowerArmorLightData>, BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<PowerArmorLightData>>>>::QInstance();
 template BSTGlobalEvent::EventSource<BSTValueRequestEvent<PipboyLightEvent>> & BSTSingletonSDMBase<BSTSDMTraits<BSTGlobalEvent::EventSource<BSTValueRequestEvent<PipboyLightEvent>>, BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<BSTValueRequestEvent<PipboyLightEvent>>>>>::QInstance();
+template HUDScreenModel & BSTSingletonSDMBase<BSTSDMTraits<HUDScreenModel, BSTSingletonSDMOpStaticBuffer<HUDScreenModel>>>::QInstance();
 template BSTGlobalEvent::EventSource<PowerArmorLightData> *& BSTSingletonSDMBase<BSTSDMTraits<BSTGlobalEvent::EventSource<PowerArmorLightData>, BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<PowerArmorLightData>>>>::QInstancePtr();
 template BSTGlobalEvent::EventSource<BSTValueRequestEvent<PipboyLightEvent>> *& BSTSingletonSDMBase<BSTSDMTraits<BSTGlobalEvent::EventSource<BSTValueRequestEvent<PipboyLightEvent>>, BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<BSTValueRequestEvent<PipboyLightEvent>>>>>::QInstancePtr();
+template unsigned int const & BSTValueEventSink<CurrentRadiationSourceCount>::BSTEventValueData::QValue() const;
 template HUDDirectionalHitIndicatorDataArray const & BSTValueEventSink<DirectionalHitIndicatorResultEvent>::BSTEventValueData::QValue() const;
 template HUDExplosiveIndicatorDataArray const & BSTValueEventSink<ExplosiveIndicatorResultEvent>::BSTEventValueData::QValue() const;
 template bool const & BSTValueEventSink<PipboyLightEvent>::BSTEventValueData::QValue() const;
+template void BSTEventSource<CurrentRadiationSourceCount>::RegisterSink(BSTEventSink<CurrentRadiationSourceCount> *);
 template void BSTEventSource<PowerArmorLightData>::RegisterSink(BSTEventSink<PowerArmorLightData> *);
 template void BSTEventSource<DirectionalHitIndicatorResultEvent>::RegisterSink(BSTEventSink<DirectionalHitIndicatorResultEvent> *);
 template void BSTEventSource<ExplosiveIndicatorResultEvent>::RegisterSink(BSTEventSink<ExplosiveIndicatorResultEvent> *);
@@ -259,6 +295,7 @@ template void BSTArray<HUDModeType, BSTArrayHeapAllocator>::Remove(unsigned int,
 template BSTArrayIterator<HUDModeType> BSTArray<HUDModeType, BSTArrayHeapAllocator>::RemoveAt(BSTArrayIterator<HUDModeType>);
 template void BSTArray<BSTEventSink<PowerArmorLightData> *, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 template void BSTArray<BSTEventSink<BSTValueRequestEvent<PipboyLightEvent>> *, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
+template void BSTEventSource<CurrentRadiationSourceCount>::UnregisterSink(BSTEventSink<CurrentRadiationSourceCount> *);
 template void BSTEventSource<PowerArmorLightData>::UnregisterSink(BSTEventSink<PowerArmorLightData> *);
 template void BSTEventSource<DirectionalHitIndicatorResultEvent>::UnregisterSink(BSTEventSink<DirectionalHitIndicatorResultEvent> *);
 template void BSTEventSource<ExplosiveIndicatorResultEvent>::UnregisterSink(BSTEventSink<ExplosiveIndicatorResultEvent> *);
@@ -267,6 +304,7 @@ template void std::unique_ptr<HUDComponentBase, std::default_delete<HUDComponent
 template BSTArrayIterator<BSTEventSink<HUDModeEvent> *> BSTArray<BSTEventSink<HUDModeEvent> *, BSTArrayHeapAllocator>::begin();
 template BSTArrayIterator<BSTEventSink<HUDReinitializedEvent> *> BSTArray<BSTEventSink<HUDReinitializedEvent> *, BSTArrayHeapAllocator>::begin();
 template BSTArrayIterator<BSTEventSink<PowerArmorLightData> *> BSTArray<BSTEventSink<PowerArmorLightData> *, BSTArrayHeapAllocator>::begin();
+template BSTArrayIterator<BSTEventSink<BSTValueRequestEvent<CurrentRadiationSourceCount>> *> BSTArray<BSTEventSink<BSTValueRequestEvent<CurrentRadiationSourceCount>> *, BSTArrayHeapAllocator>::begin();
 template BSTArrayIterator<BSTEventSink<BSTValueRequestEvent<DirectionalHitIndicatorResultEvent>> *> BSTArray<BSTEventSink<BSTValueRequestEvent<DirectionalHitIndicatorResultEvent>> *, BSTArrayHeapAllocator>::begin();
 template BSTArrayIterator<BSTEventSink<BSTValueRequestEvent<ExplosiveIndicatorResultEvent>> *> BSTArray<BSTEventSink<BSTValueRequestEvent<ExplosiveIndicatorResultEvent>> *, BSTArrayHeapAllocator>::begin();
 template BSTArrayIterator<BSTEventSink<BSTValueRequestEvent<PipboyLightEvent>> *> BSTArray<BSTEventSink<BSTValueRequestEvent<PipboyLightEvent>> *, BSTArrayHeapAllocator>::begin();
@@ -275,6 +313,7 @@ template BSTArrayIterator<HUDModeType> BSTArray<HUDModeType, BSTArrayHeapAllocat
 template BSTArrayIterator<BSTEventSink<HUDModeEvent> *> BSTArray<BSTEventSink<HUDModeEvent> *, BSTArrayHeapAllocator>::end();
 template BSTArrayIterator<BSTEventSink<HUDReinitializedEvent> *> BSTArray<BSTEventSink<HUDReinitializedEvent> *, BSTArrayHeapAllocator>::end();
 template BSTArrayIterator<BSTEventSink<PowerArmorLightData> *> BSTArray<BSTEventSink<PowerArmorLightData> *, BSTArrayHeapAllocator>::end();
+template BSTArrayIterator<BSTEventSink<BSTValueRequestEvent<CurrentRadiationSourceCount>> *> BSTArray<BSTEventSink<BSTValueRequestEvent<CurrentRadiationSourceCount>> *, BSTArrayHeapAllocator>::end();
 template BSTArrayIterator<BSTEventSink<BSTValueRequestEvent<DirectionalHitIndicatorResultEvent>> *> BSTArray<BSTEventSink<BSTValueRequestEvent<DirectionalHitIndicatorResultEvent>> *, BSTArrayHeapAllocator>::end();
 template BSTArrayIterator<BSTEventSink<BSTValueRequestEvent<ExplosiveIndicatorResultEvent>> *> BSTArray<BSTEventSink<BSTValueRequestEvent<ExplosiveIndicatorResultEvent>> *, BSTArrayHeapAllocator>::end();
 template BSTArrayIterator<BSTEventSink<BSTValueRequestEvent<PipboyLightEvent>> *> BSTArray<BSTEventSink<BSTValueRequestEvent<PipboyLightEvent>> *, BSTArrayHeapAllocator>::end();

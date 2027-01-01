@@ -6,9 +6,6 @@
 "3": {
 "??_7BSAudioListener@f4m_141af57c0@@6B@": "??_7BSAudioListener@@6B@",
 "?BSXAudio2AudioListener_SetOrientation@f4m_141af56e0@@YAXPEAUObject@1@PEAUArg1@1@PEAUArg2@1@@Z": "?SetOrientation@BSXAudio2AudioListener@@UEAAXAEBVNiPoint3@@0@Z",
-"?D3DXVECTOR3_ctor@f4m_141af5730@@YAPEAUPoint_141af5730@1@PEAU21@MMM@Z": "??0D3DXVECTOR3@@QEAA@MMM@Z",
-"?D3DXVECTOR3_op_divide@Point3@f4m_141af5780@@QEAAAEAU12@M@Z": "??_0D3DXVECTOR3@@QEAAAEAU0@M@Z",
-"?D3DXVECTOR3_op_subtract@Vector3@f4m_141af5750@@QEAAAEAU12@AEBU12@@Z": "??ZD3DXVECTOR3@@QEAAAEAU0@AEBU0@@Z",
 "?DAT_1438cc980@f4m_141af57c0@@3VMemoryManager@@A": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
 "?DAT_1438cce00@f4m_141af57c0@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
 "?Deallocate@MemoryManager@@QEAAXPEAX_N@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",

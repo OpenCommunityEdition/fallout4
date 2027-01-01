@@ -247,59 +247,6 @@ bool lambda_14eecfb3(void* object) {
 }
 }   // namespace f4m_140a01790
 
-// @f4 0x140a01940
-// BSTFunction<ButtonHintBar>::BSTFunction<ButtonHintBar>   bsgfxfunctionhandler.h:88
-namespace f4m_140a01950 {
-class BSGFxShaderFXTarget
-{
-public:
-    virtual ~BSGFxShaderFXTarget();
-
-    void* objectInterface;
-    uint32_t type;
-    uint64_t value;
-    uint64_t extra;
-};
-
-class UsesBSGFXFunctionHandler
-{
-public:
-    void* handlers[5];
-};
-
-class ButtonHintBar : public BSGFxShaderFXTarget, public UsesBSGFXFunctionHandler
-{
-public:
-};
-
-typedef void (ButtonHintBar::*ButtonHintBarCallback)(const void* params);
-
-extern const void* DAT_142d132b8[];
-
-void* BSGFxFunctionBase_ctor(void* self, UsesBSGFXFunctionHandler* handler, const char* name, void* target);
-
-struct ButtonHintBarFunction
-{
-    const void* const* vtable;
-    void* handler;
-    void* name;
-    void* owner;
-    ButtonHintBarCallback callback;
-    ButtonHintBar* object;
-};
-
-// Constructor of BSTFunction<ButtonHintBar>: builds the BSGFxFunctionBase part, then stores the bound
-// member function and its object.
-ButtonHintBarFunction* BSTFunction_ButtonHintBar(ButtonHintBarFunction* self, ButtonHintBar* bar, const ButtonHintBarCallback& method, const char* functionName, void* target)  // src: RTTI
-{
-    BSGFxFunctionBase_ctor(self, bar, functionName, target);
-    self->vtable = DAT_142d132b8;
-    self->callback = method;
-    self->object = bar;
-    return self;
-}
-}   // namespace f4m_140a01950
-
 // @f4 0x140a01a00
 // ButtonHintBar::~ButtonHintBar
 namespace f4m_140a01a10 {
@@ -467,30 +414,6 @@ Scaleform::GFx::Value& Scaleform::GFx::Value::GFx_Value_op_assign(const Value& s
 }
 }   // namespace f4m_140a01aa0
 
-// @f4 0x140a01b20
-// BSTFunction<ButtonHintBar>::`scalar deleting destructor'
-namespace f4m_140a01b30 {
-extern const void* const DAT_142d132b8[];
-void BSGFxFunctionBase_dtor(void* object);
-extern unsigned char DAT_1438cc980[];
-extern int DAT_1438cce00;
-void MemoryManager_UpdateInitState(void* allocator, int* initializationState);
-void MemoryManager_Deallocate(void* allocator, void* storage, bool aligned);
-
-// src: RTTI BSTFunctionOfButtonHintBar; REASONED destroys the object and conditionally releases its storage.
-void* DeleteBSTFunctionOfButtonHintBar(void* object, uint32_t flags) {
-    *static_cast<const void* const**>(object) = DAT_142d132b8;
-    BSGFxFunctionBase_dtor(object);
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, object, false);
-    }
-    return object;
-}
-}   // namespace f4m_140a01b30
-
 // @f4 0x140a01b80
 // ButtonHintBar::`scalar deleting destructor'
 namespace f4m_140a01b90 {
@@ -563,25 +486,6 @@ void* ButtonHintBar_scalar_deleting_destructor(Object_140a01b90* object, uint32_
     return object;
 }
 }   // namespace f4m_140a01b90
-
-// @f4 0x140a01c90
-// BSTFunction<ButtonHintBar>::CallFlashFunction   bsgfxfunctionhandler.h:98
-namespace f4m_140a01ca0 {
-// src: reasoned name. A bound member call: the function at +0x20, the object at +0x30 and its adjustment at +0x28.
-struct BoundMemberCall {
-    char unk00[0x20];
-    void (*function)(void* object);  // 20
-    int32_t adjustment;              // 28
-    char unk2C[4];                   // 2C
-    char* object;                    // 30
-};
-
-// src: reasoned name (one instance of a delegate template). Calls the bound function on the adjusted object.
-void BSTFunction_CallFlashFunction(BoundMemberCall* call)
-{
-    call->function(call->object + call->adjustment);
-}
-}   // namespace f4m_140a01ca0
 
 // @f4 0x140a01ca0
 // Scaleform::GFx::Value::IsManagedValue   gfx_player.h:1375

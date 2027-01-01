@@ -1237,46 +1237,6 @@ bool lambda_32e2ed41(ManagedObject* const& object)
 }
 }   // namespace f4m_1411899a0
 
-// @f4 0x1411899f0
-// CombatBehaviorStack::Allocate<CombatBehaviorBowAttack>   combatbehaviorstack.inl:74
-namespace f4m_141189a00 {
-struct ScrapBuffer;
-
-struct BufferSlot {
-    ScrapBuffer* buffer;
-    uint32_t offset;
-};
-
-struct NearestEntry {
-    __forceinline NearestEntry() : x(-3.402823466e+38f), y(-3.402823466e+38f), z(-3.402823466e+38f) {}
-
-    float x;
-    float y;
-    float z;
-};
-
-struct ScrapBuffer {
-    BufferSlot CombatBehaviorStack_Allocate();
-    void CombatBehaviorStack_CheckBuffer(uint32_t size);
-
-    char* data;
-    uint32_t capacity;
-    uint32_t size;
-};
-
-// Appends a point at -FLT_MAX and returns where it was placed.
-BufferSlot ScrapBuffer::CombatBehaviorStack_Allocate() {
-    uint32_t newSize = size + sizeof(NearestEntry);
-    CombatBehaviorStack_CheckBuffer(newSize);
-    BufferSlot slot;
-    slot.buffer = this;
-    slot.offset = size;
-    size = newSize;
-    new (data + slot.offset) NearestEntry();
-    return slot;
-}
-}   // namespace f4m_141189a00
-
 // @f4 0x141189a50
 // CombatBehaviorStack::Allocate<CombatBehaviorContextBow>   combatbehaviorstack.inl:74
 namespace f4m_141189a60 {
@@ -1419,62 +1379,6 @@ Node* CombatBehaviorTree_CreateContext(uint64_t* source)
 }
 }   // namespace f4m_141189ba0
 
-// @f4 0x141189c10
-// CombatBehaviorTree::CreateObject<CombatBehaviorBowAttack>   combatbehaviortree.inl:100
-namespace f4m_141189c20 {
-extern int DAT_1438cce00;   // MemoryManager singleton init state
-extern char DAT_1438cc980;  // MemoryManager singleton
-
-void MemoryManager_UpdateInitState(void* singleton, int* state) throw();
-void* MemoryManager_Allocate(void* manager, size_t size, uint32_t alignment, bool aligned) throw();
-void* CombatBehaviorTreeNode_ctor(void* node) throw();  // CombatBehaviorTreeNode::CombatBehaviorTreeNode()
-
-// src: RTTI. Fields are set up by its out-of-line constructor.
-class __declspec(novtable) CombatBehaviorTreeNode {
-public:
-    CombatBehaviorTreeNode() { CombatBehaviorTreeNode_ctor(this); }
-    virtual ~CombatBehaviorTreeNode();
-
-    static void* operator new(size_t size)
-    {
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        return MemoryManager_Allocate(&DAT_1438cc980, size, 0, false);
-    }
-    static void operator delete(void* block);
-
-    const char* name;              // 08 (BSFixedString)
-    CombatBehaviorTreeNode* parent; // 10
-    void* children;                 // 18
-    uint32_t childCount;            // 20
-};
-
-// src: RTTI
-template <class Behavior>
-class __declspec(novtable) CombatBehaviorTreeNodeObjectBase : public CombatBehaviorTreeNode {
-};
-
-class CombatBehaviorBowAttack;
-
-// src: RTTI
-template <class Behavior>
-class CombatBehaviorTreeNodeObject : public CombatBehaviorTreeNodeObjectBase<Behavior> {
-public:
-    virtual ~CombatBehaviorTreeNodeObject();
-
-    static CombatBehaviorTreeNode* Create();
-};
-
-// src: reasoned name (allocates a new tree node running the behavior)
-template <class Behavior>
-CombatBehaviorTreeNode* CombatBehaviorTreeNodeObject<Behavior>::Create()
-{
-    return new CombatBehaviorTreeNodeObject<Behavior>();
-}
-
-template CombatBehaviorTreeNode* CombatBehaviorTreeNodeObject<CombatBehaviorBowAttack>::Create();
-}   // namespace f4m_141189c20
-
 // @f4 0x141189c90
 // CombatBehaviorStack::Deallocate<CombatBehaviorContextBow>   combatbehaviorstack.inl:138
 namespace f4m_141189ca0 {
@@ -1612,52 +1516,6 @@ CombatInventoryItem* CombatInventoryItem::CombatBehaviorTreeCreateContextNode_ct
     return this;
 }
 }   // namespace f4m_141189e40
-
-// @f4 0x141189e60
-// CombatBehaviorTreeNodeObject<CombatBehaviorBowAttack>::CombatBehaviorTreeNodeObject<CombatBehaviorBowAttack>
-namespace f4m_141189e70 {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
-extern const void* const DAT_142d74168[];
-
-struct CombatInventoryItem {
-    const void* const* vftable;
-
-    CombatInventoryItem* CombatBehaviorTreeNodeObject_ctor();
-};
-// Base class constructor.
-void CombatBehaviorTreeNode_ctor(CombatInventoryItem* item);
-
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::CombatBehaviorTreeNodeObject_ctor()
-{
-    CombatBehaviorTreeNode_ctor(this);
-    vftable = DAT_142d74168;
-    return this;
-}
-}   // namespace f4m_141189e70
-
-// @f4 0x141189e90
-// CombatBehaviorTreeNodeObjectBase<CombatBehaviorBowAttack>::CombatBehaviorTreeNodeObjectBase<CombatBehaviorBowAttack>
-namespace f4m_141189ea0 {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
-extern const void* const DAT_142d74108[];
-
-struct CombatInventoryItem {
-    const void* const* vftable;
-
-    CombatInventoryItem* CombatBehaviorTreeNodeObjectBase_ctor();
-};
-// Base class constructor.
-void CombatBehaviorTreeNode_ctor(CombatInventoryItem* item);
-
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::CombatBehaviorTreeNodeObjectBase_ctor()
-{
-    CombatBehaviorTreeNode_ctor(this);
-    vftable = DAT_142d74108;
-    return this;
-}
-}   // namespace f4m_141189ea0
 
 // @f4 0x141189ec0
 // CombatStaticBlackboard<CombatBehaviorStaticBlackboardBase<CombatBehaviorContextBow,CombatBehaviorContextBase> >::CombatStaticBlackboard<CombatBehaviorStaticBlackboardBase<CombatBehaviorContextBow,Comb   combatblackboard.inl:580
@@ -1948,64 +1806,6 @@ void* ScalarDeletingDestructor(CombatBehaviorTreeCreateContextNode<CombatBehavio
 }
 }   // namespace f4m_14118a250
 
-// @f4 0x14118a2a0
-// CombatBehaviorTreeNodeObject<CombatBehaviorBowAttack>::`scalar deleting destructor'
-namespace f4m_14118a2b0 {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager DAT_1438cc980;  // the heap manager singleton
-extern int DAT_1438cce00;            // its construction state, 2 once constructed
-
-class CombatBehaviorBowAttack;
-
-template <class T> class CombatBehaviorTreeNodeObject;
-
-void CombatBehaviorTreeNode_dtor(CombatBehaviorTreeNodeObject<CombatBehaviorBowAttack>* object);  // CombatBehaviorTreeNodeObject<CombatBehaviorBowAttack>'s destructor
-
-// src: RTTI (slot 0 of CombatBehaviorTreeNodeObject<CombatBehaviorBowAttack>'s vtable, .?AV?$CombatBehaviorTreeNodeObject@VCombatBehaviorBowAttack@@@@: its scalar deleting destructor, written out). Destroys the object and
-// returns its memory to the engine heap when bit 0 of flags is set.
-void* ScalarDeletingDestructor(CombatBehaviorTreeNodeObject<CombatBehaviorBowAttack>* object, unsigned int flags)
-{
-    CombatBehaviorTreeNode_dtor(object);
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        DAT_1438cc980.Deallocate(object, false);
-    }
-    return object;
-}
-}   // namespace f4m_14118a2b0
-
-// @f4 0x14118a300
-// CombatBehaviorTreeNodeObjectBase<CombatBehaviorBowAttack>::`scalar deleting destructor'
-namespace f4m_14118a310 {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager DAT_1438cc980;  // the heap manager singleton
-extern int DAT_1438cce00;            // its construction state, 2 once constructed
-
-class CombatBehaviorBowAttack;
-
-template <class T> class CombatBehaviorTreeNodeObjectBase;
-
-void CombatBehaviorTreeNode_dtor(CombatBehaviorTreeNodeObjectBase<CombatBehaviorBowAttack>* object);  // CombatBehaviorTreeNodeObjectBase<CombatBehaviorBowAttack>'s destructor
-
-// src: RTTI (slot 0 of CombatBehaviorTreeNodeObjectBase<CombatBehaviorBowAttack>'s vtable, .?AV?$CombatBehaviorTreeNodeObjectBase@VCombatBehaviorBowAttack@@@@: its scalar deleting destructor, written out). Destroys the object and
-// returns its memory to the engine heap when bit 0 of flags is set.
-void* ScalarDeletingDestructor(CombatBehaviorTreeNodeObjectBase<CombatBehaviorBowAttack>* object, unsigned int flags)
-{
-    CombatBehaviorTreeNode_dtor(object);
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        DAT_1438cc980.Deallocate(object, false);
-    }
-    return object;
-}
-}   // namespace f4m_14118a310
-
 // @f4 0x14118a360
 // CombatBehaviorContextBow::`scalar deleting destructor'
 namespace f4m_14118a370 {
@@ -2091,33 +1891,6 @@ void BehaviorTreeNode14118a440::CombatBehaviorTreeCreateContextNode_Abort(Behavi
     CombatBehaviorContext_Abort(thread->stack + thread->frameOffset);
 }
 }   // namespace f4m_14118a440
-
-// @f4 0x14118a440
-// CombatBehaviorTreeNodeObjectBase<CombatBehaviorBowAttack>::Abort   combatbehaviortreenode.inl:48
-namespace f4m_14118a450 {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager DAT_1438cc980;  // the heap manager singleton
-extern int DAT_1438cce00;            // its construction state, 2 once constructed
-
-class CombatBehaviorBowAttack;
-
-template <class T> class CombatBehaviorTreeNodeObjectBase;
-
-struct CombatBehaviorThread;
-
-// src: reasoned name. The behavior-tree thread this OS thread is running, in .tls (offset 0x8f0).
-extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
-
-void CombatBehaviorThread_Ascend(CombatBehaviorThread* thread);  // makes the current node's parent the current node
-
-// src: RTTI (slot 5 of CombatBehaviorTreeNodeObjectBase<CombatBehaviorBowAttack>'s vtable) and a reasoned name: the node is done, so the running behavior
-// thread goes back to its parent node.
-void ReturnToParent(CombatBehaviorTreeNodeObjectBase<CombatBehaviorBowAttack>* node)
-{
-    CombatBehaviorThread_Ascend(CombatBehaviorController_pCurrentThread);
-}
-}   // namespace f4m_14118a450
 
 // @f4 0x14118a470
 // CombatBehaviorStaticBlackboardBase<CombatBehaviorContextBow,CombatBehaviorContextBase>::AllocateBuffer   combatblackboard.inl:697
@@ -2257,84 +2030,6 @@ void CombatBehaviorTreeCreateContextNode1_Enter(Source_14118a4b0* source, Contex
         CombatBehaviorThread_Descend(context, 0);
 }
 }   // namespace f4m_14118a4b0
-
-// @f4 0x14118a5f0
-// CombatBehaviorTreeNodeObject<CombatBehaviorBowAttack>::Enter   combatbehaviortreenode.inl:95
-namespace f4m_14118a600 {
-inline void* operator new(size_t, void* where) throw() { return where; }
-inline void operator delete(void*, void*) throw() {}
-
-// A combat behavior's working memory: a byte stack of per-node data.  src: modding community (Buffout 4 PDB)
-class CombatBehaviorStack {
-public:
-    // CombatBehaviorStack::CheckBuffer  // src: modding community (Buffout 4 PDB)
-    void CombatBehaviorStack_CheckBuffer(uint32_t newSize);
-
-    // Pushes a new T (its size rounded up to 4 bytes).  src: reasoned
-    template <class T>
-    T* Allocate()
-    {
-        uint32_t newSize = size + ((sizeof(T) + 3) & ~3u);
-        CombatBehaviorStack_CheckBuffer(newSize);
-        uint32_t offset = size;
-        size = newSize;
-        return new (buffer + offset) T;
-    }
-
-    uint8_t* buffer;
-    uint32_t capacity;
-    uint32_t size;
-};
-
-// One running behavior tree.  src: RTTI
-class CombatBehaviorThread {
-public:
-    CombatBehaviorStack stack;
-    uint8_t pad010[0x110];
-    // Stack offset of the current node's object.  src: reasoned
-    uint32_t objectOffset;
-
-    template <class T>
-    T* GetObject() { return reinterpret_cast<T*>(stack.buffer + objectOffset); }
-};
-
-// class key unknown (no RTTI)
-class CombatBehaviorBowAttack {
-public:
-    // The data it keeps on the behavior stack (12 bytes).  src: reasoned
-    struct Context {
-        // src: reasoned (the values the game stores, in its order)
-        Context()
-        {
-            value00 = -3.402823466e+38f;
-            value04 = -3.402823466e+38f;
-            value08 = -3.402823466e+38f;
-        }
-
-        float value00;
-        float value04;
-        float value08;
-    };
-
-    // CombatBehaviorBowAttack::Enter  // src: modding community (Buffout 4 PDB)
-    void CombatBehaviorBowAttack_Enter();
-};
-
-// A behavior tree node that runs a T.  src: RTTI
-template <class T>
-class CombatBehaviorTreeNodeObject {
-public:
-    void Enter(CombatBehaviorThread* thread);
-};
-
-// Pushes T's data and enters the current T.  src: modding community (Buffout 4 PDB)
-template <>
-void CombatBehaviorTreeNodeObject<CombatBehaviorBowAttack>::Enter(CombatBehaviorThread* thread)
-{
-    thread->stack.Allocate<CombatBehaviorBowAttack::Context>();
-    thread->GetObject<CombatBehaviorBowAttack>()->CombatBehaviorBowAttack_Enter();
-}
-}   // namespace f4m_14118a600
 
 // @f4 0x14118a650
 // CombatBehaviorTreeCreateContextNode<CombatBehaviorContextBow>::EnterContext   combatbehaviortreenode.inl:332
@@ -2668,27 +2363,6 @@ Entry* CombatStaticBlackboardMemberArray_FindMember(EntryArray* array, void* key
 }
 }   // namespace f4m_14118a840
 
-// @f4 0x14118a8f0
-// CombatBehaviorTreeNodeObjectBase<CombatBehaviorBowAttack>::GetClassType   combatbehaviortreenode.h:92
-namespace f4m_14118a900 {
-extern int DAT_145ad9dd8;
-extern unsigned char DAT_145ad9dd0[];
-void BSFixedString_ctor(void*, const char*);
-void atexit_f(void (*)());
-void GetClassType_2_destroy_type();
-
-void* CombatBehaviorTreeNodeObjectBase_GetClassType()
-{
-    if ((DAT_145ad9dd8 & 1) == 0)
-    {
-        DAT_145ad9dd8 = DAT_145ad9dd8 | 1;
-        BSFixedString_ctor(DAT_145ad9dd0, "CombatBehaviorTreeNodeObject");
-        atexit_f(GetClassType_2_destroy_type);
-    }
-    return DAT_145ad9dd0;
-}
-}   // namespace f4m_14118a900
-
 // @f4 0x14118a9f0
 // CombatBehaviorStaticBlackboardBase<CombatBehaviorContextBow,CombatBehaviorContextBase>::GetMemberSize   combatblackboard.inl:733
 namespace f4m_14118aa00 {
@@ -2725,27 +2399,6 @@ unsigned int CombatBehaviorContext_GetObjectExtraSize()
 	return (r0->u18 + 3) & 0xfffffffc;
 }
 }   // namespace f4m_14118aa20
-
-// @f4 0x14118aa30
-// CombatBehaviorTreeNodeObjectBase<CombatBehaviorBowAttack>::GetType   combatbehaviortreenode.h:91
-namespace f4m_14118aa40 {
-extern int DAT_145ad9dd8;
-extern unsigned char DAT_145ad9dd0[];
-void BSFixedString_ctor(void*, const char*);
-void atexit_f(void (*)());
-void GetClassType_2_destroy_type();
-
-void* CombatBehaviorTreeNodeObjectBase_GetType()
-{
-    if ((DAT_145ad9dd8 & 1) == 0)
-    {
-        DAT_145ad9dd8 = DAT_145ad9dd8 | 1;
-        BSFixedString_ctor(DAT_145ad9dd0, "CombatBehaviorTreeNodeObject");
-        atexit_f(GetClassType_2_destroy_type);
-    }
-    return DAT_145ad9dd0;
-}
-}   // namespace f4m_14118aa40
 
 // @f4 0x14118abb0
 // CombatBehaviorTreeNodeObjectBase<CombatBehaviorBowAttack>::LoadGame   combatbehaviortreenode.inl:70
@@ -3071,31 +2724,6 @@ void CombatStaticBlackboard_SaveGame(Owner* owner, Stream* stream)
 }
 }   // namespace f4m_14118aef0
 
-// @f4 0x14118afb0
-// CombatBehaviorTreeNodeObjectBase<CombatBehaviorBowAttack>::Update   combatbehaviortreenode.inl:38
-namespace f4m_14118afc0 {
-// A combat behavior thread: its object stack and the offset of the current frame.
-struct BehaviorThread14118afc0 {
-    char* stack;           // 000
-    char pad008[0x118];
-    uint32_t frameOffset;  // 120
-};
-// Run the node's behavior object (CombatBehaviorGroundAttack) in the given frame.
-void CombatBehaviorBowAttack_Update(void* object);
-
-// Stand-in for CombatBehaviorTreeNodeObjectBase<CombatBehaviorGroundAttack>.
-struct BehaviorTreeNode14118afc0 {
-    void CombatBehaviorTreeNodeObjectBase_Update(BehaviorThread14118afc0* thread);
-};
-
-// src: RTTI - CombatBehaviorTreeNodeObjectBase<CombatBehaviorGroundAttack>, virtual function slot 4:
-// forward to the behavior object in the thread's current frame.
-void BehaviorTreeNode14118afc0::CombatBehaviorTreeNodeObjectBase_Update(BehaviorThread14118afc0* thread)
-{
-    CombatBehaviorBowAttack_Update(thread->stack + thread->frameOffset);
-}
-}   // namespace f4m_14118afc0
-
 // @f4 0x14118afc0
 // CombatBehaviorTreeCreateContextNode<CombatBehaviorContextBow>::UpdateContext   combatbehaviortreenode.inl:271
 namespace f4m_14118afd0 {
@@ -3127,24 +2755,6 @@ bool Object_14118b000::CombatBehaviorTreeCreateContextNode_Validate(const Other_
     return a_other->value == 1;
 }
 }   // namespace f4m_14118b000
-
-// @f4 0x14118b000
-// CombatBehaviorTreeNodeObjectBase<CombatBehaviorBowAttack>::Validate   combatbehaviortreenode.h:89
-namespace f4m_14118b010 {
-class CombatBehaviorBowAttack;
-
-template <class T> class CombatBehaviorTreeNodeObjectBase;
-
-struct CombatBehaviorThread;
-
-bool CombatBehaviorAction_Validate(CombatBehaviorThread* thread);  // whether the thread's state (+0x20) is 0
-
-// src: RTTI (slot 8 of CombatBehaviorTreeNodeObjectBase<CombatBehaviorBowAttack>'s vtable); the function's name is not known. It answers whether the thread's state (+0x20) is 0.
-bool CombatBehaviorTreeNodeObjectBase_Validate(CombatBehaviorTreeNodeObjectBase<CombatBehaviorBowAttack>* node, CombatBehaviorThread* thread)
-{
-    return CombatBehaviorAction_Validate(thread);
-}
-}   // namespace f4m_14118b010
 
 // @f4 0x142abee70
 // `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''   bspointerhandlemanager.h:615
@@ -3244,31 +2854,6 @@ void InitCombatBehaviorTreeBow()
     atexit_f(destroy_BowTree);
 }
 }   // namespace f4m_142abeef0
-
-// @f4 0x142abef20
-// `dynamic initializer for 'DEG_15''   bscoremath.h:47
-namespace f4m_142abef30 {
-extern float DEG_1_f;
-extern float DEG_15_f;
-
-// Derives one global setting from another at startup.
-void init_DEG_15()
-{
-    DEG_15_f = DEG_1_f * 15.0f;
-}
-}   // namespace f4m_142abef30
-
-// @f4 0x142abef40
-// `dynamic initializer for 'DEG_1''   bscoremath.h:44
-namespace f4m_142abef50 {
-extern float DEG_TO_RAD;
-extern float DEG_1_f;
-
-void init_DEG_1()
-{
-    DEG_1_f = DEG_TO_RAD;
-}
-}   // namespace f4m_142abef50
 
 // @f4 0x142abef60
 // SubgraphDataUtils::`dynamic initializer for 'EmptyIdentifierSC''   bssubgraphdatatypes.h:71
@@ -3467,14 +3052,3 @@ void QInstance_10_destroy_instance()
     BSTArrayHeapAllocator_dtor(&DAT_145ad9da8.heap);
 }
 }   // namespace f4m_142becf00
-
-// @f4 0x142becf50
-// `CombatBehaviorTreeNodeObjectBase<CombatBehaviorBowAttack>::GetClassType'::`2'::`dynamic atexit destructor for 'type''
-namespace f4m_142becf60 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char DAT_145ad9dd0;
-void BSFixedString_dtor(void *object);
-
-void GetClassType_2_destroy_type() { BSFixedString_dtor(&DAT_145ad9dd0); }
-}   // namespace f4m_142becf60

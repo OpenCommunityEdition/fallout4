@@ -18,4 +18,5 @@ template hkResult hkArrayBase<hkxAttribute>::_reserve(hkMemoryAllocator &, int);
 template void hkArrayBase<hkxAttribute>::_setSize(hkMemoryAllocator &, int);
 template hkxAttribute const * hkArrayBase<hkxAttribute>::begin() const;
 template int hkArrayBase<hkxAttribute>::getSize() const;
+template void hkArray<hkxAttribute, hkContainerHeapAllocator>::insertAt(int, hkxAttribute const *, int);
 template void hkArray<hkxAttribute, hkContainerHeapAllocator>::setSize(int);

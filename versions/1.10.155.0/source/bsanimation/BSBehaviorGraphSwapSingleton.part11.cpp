@@ -1647,47 +1647,6 @@ void BSTScatterTableBase_ForEachImpl(const TargetTable* apTable, const AddToIdMa
 }
 }   // namespace f4m_1416f7400
 
-// @f4 0x1416f74a0
-// BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString,BSTSmartPointer<hkbAnimationBindingWithTriggers,BSTSmartPointerHavokRefCount>,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy   bstscattertable.h:342
-namespace f4m_1416f74b0 {
-struct ChainNode {
-    uint64_t key;
-    void* value;
-    ChainNode* next;
-};
-
-struct ChainTable {
-    uint32_t field_00;
-    uint32_t bucket_count;
-    uint64_t field_08;
-    ChainNode* end_marker;
-};
-
-void BSTSmartPointer_op_assign(void* context, void* value);
-
-// Looks up a key in a chained hash table; when the key is found, passes its stored value on.
-bool BSTScatterTableKernel_GetAt(ChainTable* table, ChainNode* buckets, uint32_t hash, const uint64_t* key, void* context) {
-    ChainNode* found = 0;
-    if (buckets != 0) {
-        ChainNode* node = &buckets[(table->bucket_count - 1) & hash];
-        if (node != 0 && node->next != 0) {
-            do {
-                if (node->key == *key) {
-                    found = node;
-                    break;
-                }
-                node = node->next;
-            } while (node != 0 && node != table->end_marker);
-        }
-    }
-    bool ok = found != 0;
-    if (ok) {
-        BSTSmartPointer_op_assign(context, &found->value);
-    }
-    return ok;
-}
-}   // namespace f4m_1416f74b0
-
 // @f4 0x1416f76d0
 // BSTArray<BSTTuple<hkbBehaviorGraph const *,`anonymous namespace'::SymbolMapCollection>,BSTSmallArrayHeapAllocator<32> >::BSTArray<BSTTuple<hkbBehaviorGraph const *,`anonymous namespace'::SymbolMapColl   bstarray.inl:43
 namespace f4m_1416f76e0 {
@@ -1876,18 +1835,6 @@ CleanupQueue_140d261c0* CleanupQueue_140d261c0::CleanupQueue_ctor()
 }
 }   // namespace f4m_1416f7960
 
-// @f4 0x1416f7a10
-// BSTLocklessQueue::ObjMultiProdCons<hkRefPtr<hkbBehaviorGraph::GlobalTransitionData>,64,0>::ObjMultiProdCons<hkRefPtr<hkbBehaviorGraph::GlobalTransitionData>,64,0>
-namespace f4m_1416f7a20 {
-void BSTLocklessQueue_ObjQueueBase_ctor(void* apThis);
-
-void* BSTLocklessQueue_ObjMultiProdCons_ctor(void* apThis)
-{
-	BSTLocklessQueue_ObjQueueBase_ctor(apThis);
-	return apThis;
-}
-}   // namespace f4m_1416f7a20
-
 // @f4 0x1416f7a30
 // BSTLocklessQueue::ObjQueueBase<BSTLocklessQueue::PtrMultiProdCons<hkRefPtr<hkbBehaviorGraph::GlobalTransitionData>,128,0>,hkRefPtr<hkbBehaviorGraph::GlobalTransitionData>,64,0>::ObjQueueBase<BSTLockle   bstlocklessqueue.h:386
 namespace f4m_1416f7a40 {
@@ -1929,48 +1876,6 @@ GlobalTransitionDataObjectQueue::GlobalTransitionDataObjectQueue() {
         BSTLocklessQueue_PtrMultiProdCons_Add(&free, &data[i]);
 }
 }   // namespace f4m_1416f7a40
-
-// @f4 0x1416f7c80
-// QueueWithOverflow<hkRefPtr<hkbBehaviorGraph::GlobalTransitionData>,64>::QueueWithOverflow<hkRefPtr<hkbBehaviorGraph::GlobalTransitionData>,64>   ideferreddeleter.h:261
-namespace f4m_1416f7c90 {
-extern "C" void __fastcall BSTLocklessQueue_ObjQueueBase_ctor(void* self);
-
-struct _1416f7c90_Base {
-    _1416f7c90_Base() { BSTLocklessQueue_ObjQueueBase_ctor(this); }
-    uint8_t pad[0xe00];
-};
-
-struct _1416f7c90_Lock {
-    volatile uint32_t threadId;
-    volatile uint32_t lockCount;
-    _1416f7c90_Lock() : threadId(0), lockCount(0) {}
-};
-
-struct _1416f7c90_Sub {
-    uint64_t f0;
-    void* f8;
-    uint64_t f10;
-    uint64_t f18;
-    uint64_t f20;
-    uint64_t f28;
-    uint32_t f30;
-    _1416f7c90_Sub() : f0(0), f8(this), f10(0), f18(0), f20(0), f28(0), f30(0) {}
-};
-
-
-class _1416f7c90_Cls : public _1416f7c90_Base {
-public:
-    // src: reasoned name
-    _1416f7c90_Cls();
-private:
-    _1416f7c90_Lock lock_;
-    _1416f7c90_Sub sub_;
-};
-
-
-// Initializes base state, lock header, and intrusive sub-table.
-_1416f7c90_Cls::_1416f7c90_Cls() : _1416f7c90_Base(), lock_(), sub_() {}
-}   // namespace f4m_1416f7c90
 
 // @f4 0x1416f8040
 // BShkbAnimationGraphSwapData::BShkbAnimationGraphSwapData   bsbehaviorgraphswapsingleton.cpp:202
@@ -3071,91 +2976,6 @@ void* hkbBehaviorGraph_GlobalTransitionData_op_new(hk_size_t nbytes)
     return hkMemoryRouter::getInstance().heap().blockAlloc(static_cast<int>(nbytes));
 }
 }   // namespace f4m_1416f9160
-
-// @f4 0x1416f9210
-// BSTSmartPointer<hkbAnimationBindingWithTriggers,BSTSmartPointerHavokRefCount>::operator=   bstsmartpointer.h:194
-namespace f4m_1416f9220 {
-struct Object;
-struct Object2;
-
-struct Object
-{
-    void* m0; // +0x0
-};
-
-struct Object2
-{
-    void* m0; // +0x0
-};
-
-
-
-struct HkReferencedObject
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    unsigned int m8; // +0x8
-};
-
-static inline void HkAddReference(void* p)
-{
-    HkReferencedObject* o = (HkReferencedObject*)p;
-    if (((o->m8 >> 16) & 0xffff) != 0)
-    {
-        long* word = (long*)&o->m8;
-        long oldVal, newVal;
-        do
-        {
-            oldVal = *word;
-            newVal = (oldVal & 0xffff0000) | ((oldVal + 1) & 0xffff);
-        } while (_InterlockedCompareExchange(word, newVal, oldVal) != oldVal);
-    }
-}
-
-static inline void HkRemoveReference(void* p)
-{
-    HkReferencedObject* o = (HkReferencedObject*)p;
-    if (((o->m8 >> 16) & 0xffff) != 0)
-    {
-        long* word = (long*)&o->m8;
-        long oldVal, newVal;
-        do
-        {
-            oldVal = *word;
-            newVal = (oldVal & 0xffff0000) | ((oldVal - 1) & 0xffff);
-        } while (_InterlockedCompareExchange(word, newVal, oldVal) != oldVal);
-        if ((newVal & 0xffff) == 0)
-        {
-            o->vf3();
-        }
-    }
-}
-
-Object2* BSTSmartPointer_op_assign(Object2* apArg1, Object* apArg2)
-{
-    if ((void*)apArg2->m0 != (void*)apArg1->m0)
-    {
-        void* value3 = apArg2->m0;
-        void* value4 = apArg1->m0;
-        if (apArg2->m0 != 0)
-        {
-            void* value = apArg2->m0;
-            void* value2 = apArg1->m0;
-            HkAddReference(apArg2->m0);
-            value3 = value;
-            value4 = value2;
-        }
-        apArg1->m0 = value3;
-        if (value4 != 0)
-        {
-            HkRemoveReference(value4);
-        }
-    }
-    return apArg1;
-}
-}   // namespace f4m_1416f9220
 
 // @f4 0x1416f9750
 // BSTTuple<hkbBehaviorGraph const *,`anonymous namespace'::SymbolMapCollection>::`scalar deleting destructor'
@@ -4623,102 +4443,6 @@ void BSTArray<BehaviorGraphSwapData, BSTArrayHeapAllocator>::DestructItems(
 }
 }   // namespace f4m_1416fabe0
 
-// @f4 0x1416fade0
-// BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString,BSTSmartPointer<hkbAnimationBindingWithTriggers,BSTSmartPointerHavokRefCount>,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy   bstscattertable.h:301
-namespace f4m_1416fadf0 {
-struct HashNode
-{
-    void* key;
-    uint8_t unknown008[8];
-    HashNode* next;
-};
-
-struct HashTable
-{
-    uint8_t unknown000[4];
-    uint32_t capacity;
-    uint8_t unknown008[8];
-    HashNode* sentinel;
-};
-
-struct KeyReference
-{
-    void* pointer;
-};
-
-HashNode* BSTScatterTableKernel_GetAt_2(HashTable* table, HashNode* buckets, uint32_t hash, KeyReference* key)
-{
-    HashNode* found = NULL;
-    if (buckets != NULL)
-    {
-        uint32_t bucket = (table->capacity - 1) & hash;
-        HashNode* node = &buckets[bucket];
-        if (node != NULL && node->next != NULL)
-        {
-            void* target = key->pointer;
-            do
-            {
-                if (node->key == target)
-                {
-                    found = node;
-                    break;
-                }
-                node = node->next;
-            } while (node != NULL && node != table->sentinel);
-        }
-    }
-    return found;
-}
-}   // namespace f4m_1416fadf0
-
-// @f4 0x1416fae40
-// BSTScatterTableBase<BSTScatterTableTraits<BSFixedString,BSTSmartPointer<hkbAnimationBindingWithTriggers,BSTSmartPointerHavokRefCount>,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<B   bstscattertable.h:1133
-namespace f4m_1416fae50 {
-struct HashEntry {
-    uint64_t key;
-    uint64_t value;
-    HashEntry* next;
-};
-
-struct HashTable {
-    uint32_t field_00;
-    uint32_t capacity;
-    uint64_t field_08;
-    HashEntry* sentinel;
-    uint64_t field_18;
-    HashEntry* entries;
-};
-
-void BSCRC32_GenerateCRC(uint32_t* hash, uint64_t key, uint32_t seed);
-void BSTSmartPointer_op_assign(void* destination, void* source);
-
-// Looks up a key in a chained hash table and copies the found value to the destination.
-bool BSTScatterTableBase_GetAtImpl(HashTable* table, uint64_t* key, void* destination)
-{
-    uint32_t hash;
-    BSCRC32_GenerateCRC(&hash, *key, 0);
-
-    HashEntry* found = 0;
-    if (table->entries) {
-        HashEntry* entry = &table->entries[hash & (table->capacity - 1)];
-        if (entry && entry->next) {
-            do {
-                if (entry->key == *key) {
-                    found = entry;
-                    break;
-                }
-                entry = entry->next;
-            } while (entry && entry != table->sentinel);
-        }
-    }
-
-    bool result = found != 0;
-    if (result)
-        BSTSmartPointer_op_assign(destination, &found->value);
-    return result;
-}
-}   // namespace f4m_1416fae50
-
 // @f4 0x1416faf20
 // CleanupQueue<`anonymous namespace'::GlobalTransitionDataQueuePolicy,DoNothingCleanupPolicy,DoNothingProcessPolicy,DoNothingPostCleanupPolicy>::GetName   ideferreddeleter.h:579
 namespace f4m_1416faf30 {
@@ -4736,28 +4460,6 @@ const void* BGSProcedureRangeExecState::CleanupQueue_GetName() const
 }
 }   // namespace f4m_1416faf30
 
-// @f4 0x1416faf90
-// BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString,BSTSmartPointer<hkbAnimationBindingWithTriggers,BSTSmartPointerHavokRefCount>,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy   bstscattertable.h:171
-namespace f4m_1416fafa0 {
-// addr: 0x140cd2190
-// src: reasoned name
-
-struct Node140cd2190 {
-    char pad[0x10];
-    void* field10;
-};
-
-Node140cd2190* BSTScatterTableKernel_GetOccupied_2(Node140cd2190* cur, Node140cd2190* end)
-{
-    auto keepGoing = [](Node140cd2190* c, Node140cd2190* e) {
-        return c < e && c->field10 == nullptr;
-    };
-    while (keepGoing(cur, end))
-        cur = (Node140cd2190*)((char*)cur + 0x18);
-    return cur;
-}
-}   // namespace f4m_1416fafa0
-
 // @f4 0x1416fafb0
 // GetPtr   bstsmartpointer.h:74
 namespace f4m_1416fafc0 {
@@ -4766,44 +4468,6 @@ __int64 GetPtr_f(const __int64* value)
     return *value;
 }
 }   // namespace f4m_1416fafc0
-
-// @f4 0x1416fafc0
-// BSTHashMapBase<BSTHashMapTraits<BSFixedString,BSTSmartPointer<hkbAnimationBindingWithTriggers,BSTSmartPointerHavokRefCount>,BSTDefaultScatterTable<BSFixedString,BSTSmartPointer<hkbAnimationBindingWith   bsthashmap.h:394
-namespace f4m_1416fafd0 {
-struct Node
-{
-    uint8_t unknown000[8];
-    uint8_t unknown008;
-};
-
-void BSTSmartPointer_op_assign(void* target, uint8_t* field);
-
-void BSTHashMapBase_GetValue(void* object, Node* const& node, void* target)
-{
-    if (node == nullptr)
-        return;
-    BSTSmartPointer_op_assign(target, &node->unknown008);
-}
-}   // namespace f4m_1416fafd0
-
-// @f4 0x1416fafe0
-// BSTScatterTableBase<BSTScatterTableTraits<BSFixedString,BSTSmartPointer<hkbAnimationBindingWithTriggers,BSTSmartPointerHavokRefCount>,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<B   bstscattertable.h:1369
-namespace f4m_1416faff0 {
-struct Node
-{
-    uint8_t unknown000[8];
-    uint8_t unknown008;
-};
-
-void BSTSmartPointer_op_assign(void* target, uint8_t* field);
-
-void BSTScatterTableBase_GetValueImpl(void* object, Node* const& node, void* target)
-{
-    if (node == nullptr)
-        return;
-    BSTSmartPointer_op_assign(target, &node->unknown008);
-}
-}   // namespace f4m_1416faff0
 
 // @f4 0x1416fb000
 // CleanupQueue<`anonymous namespace'::GlobalTransitionDataQueuePolicy,DoNothingCleanupPolicy,DoNothingProcessPolicy,DoNothingPostCleanupPolicy>::HasItems   ideferreddeleter.h:586
@@ -4845,64 +4509,6 @@ bool DoNothingProcessPolicy_HasItems()
     return false;
 }
 }   // namespace f4m_1416fb050
-
-// @f4 0x1416fb050
-// QueueWithOverflow<hkRefPtr<hkbBehaviorGraph::GlobalTransitionData>,64>::HasItems   ideferreddeleter.h:326
-namespace f4m_1416fb060 {
-// 128-slot ring buffer shared between threads; the indices are volatile shared state.
-struct Queue_1416fb060
-{
-    bool QueueWithOverflow_HasItems() const;
-
-    int Count() const
-    {
-        int w = writeIndex & 0x7f;
-        int r = readIndex & 0x7f;
-        return w >= r ? w - r : w - r + 0x80;
-    }
-
-    char pad000[0x600];
-    volatile uint32_t readIndex;     // 0x600
-    char pad604[0x700 - 0x604];
-    volatile uint32_t writeIndex;    // 0x700
-    char pad704[0xe38 - 0x704];
-    uint32_t extra;                  // 0xe38
-};
-
-bool Queue_1416fb060::QueueWithOverflow_HasItems() const
-{
-    bool has = Count() > 0;
-    if (!has)
-        has = extra != 0;
-    return has;
-}
-}   // namespace f4m_1416fb060
-
-// @f4 0x1416fb090
-// BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString,BSTSmartPointer<hkbAnimationBindingWithTriggers,BSTSmartPointerHavokRefCount>,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy   bstscattertable.h:215
-namespace f4m_1416fb0a0 {
-struct Entry18
-{
-	void* pA;
-	void* pB;
-	void* pC;
-};
-
-Entry18* BSTScatterTableKernel_HashToEntry(char* apThis, Entry18* apBase, unsigned int auiIndex)
-{
-	return &apBase[auiIndex & (*reinterpret_cast<unsigned int*>(apThis + 4) - 1)];
-}
-}   // namespace f4m_1416fb0a0
-
-// @f4 0x1416fb0b0
-// BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString,BSTSmartPointer<hkbAnimationBindingWithTriggers,BSTSmartPointerHavokRefCount>,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy   bstscattertable.h:213
-namespace f4m_1416fb0c0 {
-// Maps an index onto this ring's live slot range (wrap size stored at +0x04).
-unsigned int BSTScatterTableKernel_HashToIndex(unsigned int* ring, unsigned int index)
-{
-    return (ring[1] - 1) & index;
-}
-}   // namespace f4m_1416fb0c0
 
 // @f4 0x1416fb0c0
 // BSTSingletonSDM<CleanupQueue<`anonymous namespace'::GlobalTransitionDataQueuePolicy,DoNothingCleanupPolicy,DoNothingProcessPolicy,DoNothingPostCleanupPolicy>,BSTSingletonSDMOpStaticBuffer>::InitSDM   bstsingleton.h:184
@@ -4970,30 +4576,6 @@ int DoNothingProcessPolicy_ItemCount()
     return 0;
 }
 }   // namespace f4m_1416fb1e0
-
-// @f4 0x1416fb1e0
-// QueueWithOverflow<hkRefPtr<hkbBehaviorGraph::GlobalTransitionData>,64>::ItemCount   ideferreddeleter.h:338
-namespace f4m_1416fb1f0 {
-// A 128-entry ring buffer.  src: reasoned name
-struct Owner {
-    char unknown000[0x600];
-    uint32_t tail;
-    char unknown_mid[0xfc];
-    uint32_t head;
-    char unknown_end[0x734];
-    int base;
-
-    int QueueWithOverflow_ItemCount() const;
-};
-
-int Owner::QueueWithOverflow_ItemCount() const
-{
-    int h = head;
-    int t = tail;
-    return base + ((h & 0x7f) >= (t & 0x7f) ? (h & 0x7f) - (t & 0x7f)
-                                            : (h & 0x7f) - (t & 0x7f) + 0x80);
-}
-}   // namespace f4m_1416fb1f0
 
 // @f4 0x1416fb210
 // BSTSingletonSDM<CleanupQueue<`anonymous namespace'::GlobalTransitionDataQueuePolicy,DoNothingCleanupPolicy,DoNothingProcessPolicy,DoNothingPostCleanupPolicy>,BSTSingletonSDMOpStaticBuffer>::KillSDM   bstsingleton.h:197
@@ -5377,59 +4959,6 @@ int DoNothingProcessPolicy_QueueSize()
 }
 }   // namespace f4m_1416fbd10
 
-// @f4 0x1416fbd10
-// BSTSmartPointerHavokRefCount<hkbAnimationBindingWithTriggers>::Release   bstsmartpointer.h:509
-namespace f4m_1416fbd20 {
-// src: reasoned (Havok hkReferencedObject: the low 16 bits of the word count references, the high 16 bits hold the
-// memory size, 0 for objects that are not reference counted)
-class hkReferencedObject {
-public:
-    virtual ~hkReferencedObject();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void deleteThisReferencedObject();
-
-    void addReference()
-    {
-        if (memSize != 0) {
-            long oldValue, newValue;
-            do {
-                oldValue = memSizeAndRefCount;
-                newValue = oldValue ^ ((oldValue ^ (oldValue + 1)) & 0xffff);
-            } while (_InterlockedCompareExchange(&memSizeAndRefCount, newValue, oldValue) != oldValue);
-        }
-    }
-
-    void removeReference()
-    {
-        if (memSize != 0) {
-            long oldValue, newValue;
-            do {
-                oldValue = memSizeAndRefCount;
-                newValue = oldValue ^ ((oldValue ^ (oldValue - 1)) & 0xffff);
-            } while (_InterlockedCompareExchange(&memSizeAndRefCount, newValue, oldValue) != oldValue);
-            if ((uint16_t)newValue == 0)
-                deleteThisReferencedObject();
-        }
-    }
-
-    union {
-        volatile long memSizeAndRefCount;
-        struct {
-            uint16_t refCount;
-            uint16_t memSize;
-        };
-    };
-};
-
-// src: reasoned name (drops one reference of a Havok object, if any)
-void RemoveHavokReference_1416fbd20(hkReferencedObject* object)
-{
-    if (object)
-        object->removeReference();
-}
-}   // namespace f4m_1416fbd20
-
 // @f4 0x1416fbd50
 // BSTArray<`anonymous namespace'::BehaviorGraphSwapData,BSTArrayHeapAllocator>::RemoveFast   bstarray.inl:1146
 namespace f4m_1416fbd60 {
@@ -5565,39 +5094,6 @@ void** BSTObjectArena_Reserve(BlockPool_1416fbff0* pool)
 }
 }   // namespace f4m_1416fbff0
 
-// @f4 0x1416fc100
-// QueueInternals::ClearItem<hkRefPtr<hkbBehaviorGraph::GlobalTransitionData>,1>::Run   ideferreddeleter.h:248
-namespace f4m_1416fc110 {
-struct SharedObject {
-    void (**vtable)(SharedObject*);
-    union {
-        long bits;
-        struct {
-            unsigned short count;
-            unsigned short owners;
-        };
-    };
-};
-
-// Drops one owner from the object held in the slot, frees it through its vtable when the last owner
-// goes, then clears the slot.
-void QueueInternals_ClearItem_Run(SharedObject** slot)
-{
-    SharedObject* previous = *slot;
-    if (previous && previous->owners) {
-        long old;
-        long updated;
-        do {
-            old = previous->bits;
-            updated = (((old - 1) ^ old) & 0xFFFF) ^ old;
-        } while (_InterlockedCompareExchange(&previous->bits, updated, old) != old);
-        if ((unsigned short)updated == 0)
-            previous->vtable[3](previous);
-    }
-    *slot = nullptr;
-}
-}   // namespace f4m_1416fc110
-
 // @f4 0x1416fc430
 // BSTObjectArena<BShkbAnimationGraph *,BSTObjectArenaScrapAlloc,32>::begin   bstobjectarena.h:555
 namespace f4m_1416fc440 {
@@ -5731,67 +5227,6 @@ uint32_t hkbBehaviorGraph_getInternalEventId(Object* object, uint32_t value)
 }
 }   // namespace f4m_1416fc680
 
-// @f4 0x1416fc710
-// hkbStateMachine::getNumStates   hkbstatemachine.inl:235
-namespace f4m_1416fc720 {
-struct Obj {
-    char m_pad[0xd8];
-    int m_value;
-};
-
-int hkbStateMachine_getNumStates(Obj* self) { return self->m_value; }
-}   // namespace f4m_1416fc720
-
-// @f4 0x1416fc720
-// hkbBehaviorGraph::getRootGenerator   hkbbehaviorgraph.inl:98
-namespace f4m_1416fc730 {
-struct Obj {
-    char m_pad_0x0[0xc0];
-    void* m_value;
-};
-
-void* hkbBehaviorGraph_getRootGenerator(Obj* self) { return self->m_value; }
-}   // namespace f4m_1416fc730
-
-// @f4 0x1416fc760
-// hkbStateMachine::StateInfo::getStateId   hkbstatemachine.inl:103
-namespace f4m_1416fc770 {
-struct UnknownRecord
-{
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0c;
-    int unk10;
-    int unk14;
-    int unk18;
-    int unk1c;
-    int unk20;
-    int unk24;
-    int unk28;
-    int unk2c;
-    int unk30;
-    int unk34;
-    int unk38;
-    int unk3c;
-    int unk40;
-    int unk44;
-    int unk48;
-    int unk4c;
-    int unk50;
-    int unk54;
-    int unk58;
-    int unk5c;
-    int unk60;
-    int unk64;
-    int unk68;
-};
-int hkbStateMachine_StateInfo_getStateId(const UnknownRecord* record)
-{
-    return record->unk68;
-}
-}   // namespace f4m_1416fc770
-
 // @f4 0x1416fc770
 // hkbStateMachine::getStateInfoByIndex   hkbstatemachine.inl:245
 namespace f4m_1416fc780 {
@@ -5816,17 +5251,6 @@ const hkbStateMachine__StateInfo *hkbStateMachine_getStateInfoByIndex(hkbStateMa
     return pThis->m_states[stateIndex];
 }
 }   // namespace f4m_1416fc780
-
-// @f4 0x1416fc790
-// hkbBehaviorGraph::getVariableIdMap   hkbbehaviorgraph.inl:138
-namespace f4m_1416fc7a0 {
-struct Obj {
-    char m_pad_0x0[0x100];
-    void* m_value;
-};
-
-void* hkbBehaviorGraph_getVariableIdMap(Obj* self) { return self->m_value; }
-}   // namespace f4m_1416fc7a0
 
 // @f4 0x1416fc840
 // hkbStateMachine::isInTransition   hkbstatemachine.inl:266

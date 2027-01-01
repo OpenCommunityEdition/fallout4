@@ -262,35 +262,6 @@ void* BSStateMachineCallbackSingleton_scalar_deleting_destructor(Object* apArg1,
 }
 }   // namespace f4m_1417106e0
 
-// @f4 0x141710730
-// IStateMachineCallbackSingleton::`scalar deleting destructor'
-namespace f4m_141710740 {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager DAT_1438cc980;  // the heap manager singleton
-extern int DAT_1438cce00;            // its construction state, 2 once constructed
-
-// src: RTTI (.?AVIStateMachineCallbackSingleton@@)
-class IStateMachineCallbackSingleton {
-public:
-    virtual ~IStateMachineCallbackSingleton() {}
-};
-
-// src: RTTI (slot 0 of IStateMachineCallbackSingleton's vtable: its scalar deleting destructor, written out). Runs the destructor
-// chain, which only restores the base vtable, and returns the memory to the engine heap when bit 0 of flags is set.
-void* ScalarDeletingDestructor(IStateMachineCallbackSingleton* object, unsigned int flags)
-{
-    object->IStateMachineCallbackSingleton::~IStateMachineCallbackSingleton();
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        DAT_1438cc980.Deallocate(object, false);
-    }
-    return object;
-}
-}   // namespace f4m_141710740
-
 // @f4 0x142ae11d0
 // SubgraphDataUtils::`dynamic initializer for 'EmptyIdentifierSC''   bssubgraphdatatypes.h:71
 namespace f4m_142ae11e0 {

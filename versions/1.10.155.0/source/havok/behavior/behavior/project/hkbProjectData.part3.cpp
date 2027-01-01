@@ -3,13 +3,6 @@
 #include <intrin.h>
 #include <cstdint>
 
-// @f4 0x1418e27f0
-// hkEnum<enum hkbTransitionEffect::EventMode,signed char>::hkEnum<enum hkbTransitionEffect::EventMode,signed char>   hkbasetypes.h:753
-namespace f4m_1418e2800 {
-struct Obj_1418e2800 { unsigned char f; Obj_1418e2800(int e); };
-Obj_1418e2800::Obj_1418e2800(int e) { f = (unsigned char)e; }
-}   // namespace f4m_1418e2800
-
 // @f4 0x1418e2880
 // hkbProjectData::~hkbProjectData
 namespace f4m_1418e2890 {

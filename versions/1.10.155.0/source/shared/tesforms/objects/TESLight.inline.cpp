@@ -1,6 +1,7 @@
 // The inline functions and templates of headers that the original's compiler wrote out for TESLight.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) Setting;
+class __declspec(dllexport) NiColor;
 class __declspec(dllexport) TESObjectLIGH;
 class __declspec(dllexport) NiLight;
 class __declspec(dllexport) BGSGodRays;
@@ -9,9 +10,11 @@ class __declspec(dllexport) NiPointLight;
 #include "bsmain/setting.h"
 #include "bsmain/xinisetting.h"
 #include "bsshader/bslight.h"
+#include "gamebryo/corelibs/nimain/nicolor.h"
 #include "gamebryo/corelibs/nimain/nilight.h"
 #include "gamebryo/corelibs/nimain/nipointlight.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
+#include "gamebryo/corelibs/nimain/nitexture.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/formcomponents/tesformdef.h"
 #include "shared/tesforms/objects/teslight.h"
@@ -27,6 +30,7 @@ template SettingT<INISettingCollection> const & SettingT<INISettingCollection>::
 template SettingT<INISettingCollection> const & SettingT<INISettingCollection>::operator=(float);
 template bool SettingT<INISettingCollection>::operator==(bool) const;
 template NiLight * NiPointer<NiLight>::operator->() const;
+template NiTexture * NiPointer<NiTexture>::operator->() const;
 template TESForm * ConcreteFormFactory<TESObjectLIGH, 34>::Create();
 template ENUM_FORM_ID ConcreteFormFactory<TESObjectLIGH, 34>::GetFormID() const;
 template char const * ConcreteFormFactory<TESObjectLIGH, 34>::GetFormName() const;

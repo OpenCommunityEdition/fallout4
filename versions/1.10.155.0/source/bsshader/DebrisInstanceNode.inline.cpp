@@ -3,7 +3,9 @@
 class __declspec(dllexport) NiAVObject;
 namespace NVFlex { class __declspec(dllexport) DebrisInstanceNode; }
 
+#include "bsshader/bsshadertextureset.h"
 #include "bsshader/debrisinstancenode.h"
 #include "gamebryo/corelibs/nimain/niavobject.h"
+#include "gamebryo/corelibs/nimain/nismartpointer.h"
 
-
+template BSTextureSet * NiPointer<BSTextureSet>::getPtr() const;

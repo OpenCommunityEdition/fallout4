@@ -12,21 +12,25 @@
 #include "shared/extradata/extradatalist.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/misc/bgsinventoryitem.h"
+#include "shared/tesforms/objects/bgsmod_object.h"
 #include "shared/tesforms/objects/bgsoutfit.h"
 #include "shared/tesforms/objects/tesobject.h"
 #include "shared/tesforms/objects/tesobjectarmo.h"
 
+template unsigned int BSTArray<BGSMod::Attachment::Mod const *, BSScrapArrayAllocator>::Add<BGSMod::Attachment::Mod *>(BGSMod::Attachment::Mod *);
 template unsigned int BSTArray<BGSInventoryItem, BSTArrayHeapAllocator>::Add<TESBoundObject *, BGSInventoryItem::Stack const &>(TESBoundObject *, BGSInventoryItem::Stack const &);
 template unsigned int BSTArray<BSTTuple<TESObjectARMO *, unsigned int>, BSScrapArrayAllocator>::Add<TESObjectARMO *, unsigned int>(TESObjectARMO *, unsigned int);
 template unsigned int AddUnique<NiAVObject *, BSScrapArrayAllocator>(BSTArray<NiAVObject *, BSScrapArrayAllocator> &, NiAVObject *const &);
 template TESObjectARMO::InstanceData const * BSBetaDyncast<TESObjectARMO::InstanceData const *, TBO_InstanceData *>(TBO_InstanceData *);
 template void BSTArray<TESObjectARMO *, BSScrapArrayAllocator>::ConstructItems<TESObjectARMO *const &>(unsigned int, unsigned int, TESObjectARMO *const &);
 template void BSTArray<BGSInventoryItem, BSTArrayHeapAllocator>::ConstructItems<BGSInventoryItem const &>(unsigned int, unsigned int, BGSInventoryItem const &);
+template void BSTArray<BGSMod::Attachment::Mod const *, BSScrapArrayAllocator>::ConstructItems<BGSMod::Attachment::Mod *>(unsigned int, unsigned int, BGSMod::Attachment::Mod *);
 template void BSTArray<BGSInventoryItem, BSTArrayHeapAllocator>::ConstructItems<TESBoundObject *, BGSInventoryItem::Stack const &>(unsigned int, unsigned int, TESBoundObject *, BGSInventoryItem::Stack const &);
 template void BSTArray<BSTTuple<TESObjectARMO *, unsigned int>, BSScrapArrayAllocator>::ConstructItems<TESObjectARMO *, unsigned int>(unsigned int, unsigned int, TESObjectARMO *, unsigned int);
 template unsigned int Find<NiAVObject *, ArrayEqualFunctor<NiAVObject *, NiAVObject *>, BSScrapArrayAllocator, NiAVObject *>(BSTArray<NiAVObject *, BSScrapArrayAllocator> const &, NiAVObject *const &, unsigned int, ArrayEqualFunctor<NiAVObject *, NiAVObject *> const &);
 template unsigned int Find<NiAVObject *, BSScrapArrayAllocator, NiAVObject *>(BSTArray<NiAVObject *, BSScrapArrayAllocator> const &, NiAVObject *const &);
 template void BGSOutfit::ForEachItem<PowerArmor::CheckOutfitKeywordFunctor>(PowerArmor::CheckOutfitKeywordFunctor &);
+template BGSMod::Attachment::Mod const *&& std::move<BGSMod::Attachment::Mod const *&>(BGSMod::Attachment::Mod const *&);
 template BSScrapArray<float>::BSScrapArray<float>();
 template BSScrapArray<TESForm *>::BSScrapArray(unsigned int);
 template BSScrapArray<TESObjectARMO *>::BSScrapArray(unsigned int);
@@ -62,6 +66,7 @@ template BSTArrayIterator<TESObjectARMO *> & BSTArrayIterator<TESObjectARMO *>::
 template BSTArrayIterator<BSTTuple<TESObjectARMO *, unsigned int>> & BSTArrayIterator<BSTTuple<TESObjectARMO *, unsigned int>>::operator++();
 template bool ArrayEqualFunctor<NiAVObject *, NiAVObject *>::operator()(NiAVObject *const &, NiAVObject *const &) const;
 template unsigned int BSTArray<TESObjectARMO *, BSScrapArrayAllocator>::Add(TESObjectARMO *const &);
+template unsigned int BSTArray<BGSMod::Attachment::Mod const *, BSScrapArrayAllocator>::Add(BGSMod::Attachment::Mod const *&&);
 template unsigned int BSTArray<BGSInventoryItem, BSTArrayHeapAllocator>::Add(BGSInventoryItem const &);
 template unsigned int BSTArray<TESObjectARMO *, BSScrapArrayAllocator>::AddUninitialized();
 template unsigned int BSTArray<BSTTuple<TESObjectARMO *, unsigned int>, BSScrapArrayAllocator>::AddUninitialized();

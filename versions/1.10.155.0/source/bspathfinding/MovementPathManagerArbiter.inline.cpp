@@ -1,19 +1,13 @@
 // The inline functions and templates of headers that the original's compiler wrote out for MovementPathManagerArbiter.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
-class __declspec(dllexport) IMovementPathManagerDataTracker;
-class __declspec(dllexport) MovementPathManagerNullTracker;
-class __declspec(dllexport) IMovementPlannerSetArbitration;
-class __declspec(dllexport) IMovementSetPathFollowing;
-class __declspec(dllexport) BSPathingActorAttributes;
-
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
 #include "bscore/bstsingleton.h"
-#include "bspathfinding/bspathingactorattributes.h"
 #include "bspathfinding/bspathingstream.h"
 #include "bspathfinding/imovementpathmanageragent.h"
 #include "bspathfinding/imovementplannersetarbitration.h"
+#include "bspathfinding/imovementregisteragent.h"
 #include "bspathfinding/imovementsetpathfollowing.h"
 #include "bspathfinding/movementagentdatatracker.h"
 #include "bspathfinding/movementarbiter.h"
@@ -28,6 +22,8 @@ class __declspec(dllexport) BSPathingActorAttributes;
 template void BSTArray<IMovementPathManagerAgent *, BSTArrayHeapAllocator>::ConstructItems<IMovementPathManagerAgent *const &>(unsigned int, unsigned int, IMovementPathManagerAgent *const &);
 template unsigned int Find<IMovementPathManagerAgent *, ArrayEqualFunctor<IMovementPathManagerAgent *, IMovementPathManagerAgent *>, BSTArrayHeapAllocator, IMovementPathManagerAgent *>(BSTArray<IMovementPathManagerAgent *, BSTArrayHeapAllocator> const &, IMovementPathManagerAgent *const &, unsigned int, ArrayEqualFunctor<IMovementPathManagerAgent *, IMovementPathManagerAgent *> const &);
 template unsigned int Find<IMovementPathManagerAgent *, BSTArrayHeapAllocator, IMovementPathManagerAgent *>(BSTArray<IMovementPathManagerAgent *, BSTArrayHeapAllocator> const &, IMovementPathManagerAgent *const &);
+template IMovementPlannerSetArbitration * IMovementControllerRegisterInterface::GetInterface<IMovementPlannerSetArbitration>();
+template IMovementSetPathFollowing * IMovementControllerRegisterInterface::GetInterface<IMovementSetPathFollowing>();
 template bool BSPathingStreamRead::ReadEnum<MovementPathManagerArbiter::PATH_MANAGER_STATE>(MovementPathManagerArbiter::PATH_MANAGER_STATE &);
 template bool BSPathingStreamWrite::WriteEnum<MovementPathManagerArbiter::PATH_MANAGER_STATE>(MovementPathManagerArbiter::PATH_MANAGER_STATE);
 template AutoRegisterCreator<MovementPathManagerArbiter, BSTCreateFactoryManager<BSFixedString, MovementArbiter, 32>>::AutoRegisterCreator(BSFixedString const &);

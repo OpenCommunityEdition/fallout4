@@ -1,6 +1,8 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BSGamepadDevice.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 #include "bscore/bsthashmap.h"
+#include "bscore/bstpoint2.h"
+#include "bscore/bstpointbase.h"
 #include "bscore/bstscattertable.h"
 #include "bsdevices/bsinputdevice.h"
 #include "bssystem/bsfixedstring.h"
@@ -38,6 +40,7 @@ template BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BSInput
 template BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedStringCS, unsigned int, BSTScatterTableDefaultKVStorage>>::~BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedStringCS, unsigned int, BSTScatterTableDefaultKVStorage>>();
 template BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, BSInputDevice::InputButton *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BSInputDevice::InputButton *, BSTScatterTableDefaultKVStorage>>, 8>>::~BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, BSInputDevice::InputButton *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BSInputDevice::InputButton *, BSTScatterTableDefaultKVStorage>>, 8>>();
 template BSTScatterTableKernel<BSTScatterTableTraits<BSFixedStringCS, unsigned int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedStringCS>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedStringCS, unsigned int, BSTScatterTableDefaultKVStorage>>, 8>>::~BSTScatterTableKernel<BSTScatterTableTraits<BSFixedStringCS, unsigned int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedStringCS>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedStringCS, unsigned int, BSTScatterTableDefaultKVStorage>>, 8>>();
+template bool BSTPoint2<float, BSTPointDefaultOps<float>>::operator==(BSTPoint2<float, BSTPointDefaultOps<float>> const &) const;
 template void BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BSInputDevice::InputButton *, BSTScatterTableDefaultKVStorage>>::Deallocate(BSTScatterTableEntry<unsigned int, BSInputDevice::InputButton *, BSTScatterTableDefaultKVStorage> *) const;
 template void BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedStringCS, unsigned int, BSTScatterTableDefaultKVStorage>>::Deallocate(BSTScatterTableEntry<BSFixedStringCS, unsigned int, BSTScatterTableDefaultKVStorage> *) const;
 template void BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, BSInputDevice::InputButton *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BSInputDevice::InputButton *, BSTScatterTableDefaultKVStorage>>, 8>>::DestructEntry(BSTScatterTableEntry<unsigned int, BSInputDevice::InputButton *, BSTScatterTableDefaultKVStorage> *);

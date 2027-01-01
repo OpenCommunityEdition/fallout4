@@ -78,50 +78,6 @@ bool lambda_4b841932_op_call(void* context, ManagedObject* const& object)
 }
 }   // namespace f4m_1400b7090
 
-// @f4 0x1400b7100
-// <lambda_b4f61d57904c0ffecd01dc78c216c0cd>::operator()   setting.h:704
-namespace f4m_1400b7100 {
-struct MaskResponder14b5 {
-    virtual void open();
-    virtual void close();
-    virtual void sync();
-    virtual unsigned char consult(void* arg);   // 0x18
-};
-
-struct FlagHolder14b5 {
-    unsigned char* flags;            // 0x00
-    MaskResponder14b5* consulted;    // 0x08
-};
-
-int lambda_b4f61d57_op_call(FlagHolder14b5* self, void* unused, void* arg)
-{
-    if (arg != NULL) {
-        void* a = arg;
-        MaskResponder14b5* responder = self->consulted;
-        unsigned char* flags = self->flags;
-        unsigned char answer = responder->consult(a);
-        *flags &= answer;
-    }
-    return true;
-}
-}   // namespace f4m_1400b7100
-
-// @f4 0x1400b7160
-// <lambda_8070c6ed09f52be4e953113e631d0082>::operator()   setting.h:728
-namespace f4m_1400b7160 {
-struct S { uint8_t* flag; void* obj; };
-int lambda_8070c6ed_op_call(S* self, void* a, void* b) {
-    if (b) {
-        void* obj = self->obj;
-        uint8_t* flag = self->flag;
-        void** vt = *(void***)obj;
-        bool r = ((bool(*)(void*, void*))vt[4])(obj, b);
-        *flag &= (uint8_t)r;
-    }
-    return 1;
-}
-}   // namespace f4m_1400b7160
-
 // @f4 0x1400b71a0
 // ExtraAnimGraphManager::ExtraAnimGraphManager   extradataobjects.cpp:160
 namespace f4m_1400b71a0 {

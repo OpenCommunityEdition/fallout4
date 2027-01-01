@@ -47,25 +47,6 @@ void* getVtablehkbStateMachineInternalState_f()
 }
 }   // namespace f4m_141de7630
 
-// @f4 0x141de7650
-// hkbStateMachineInternalState::hkbStateMachineInternalState   hkbstatemachineinternalstate.h:33
-namespace f4m_141de7660 {
-struct Object;
-
-struct Object
-{
-    void* m0; // +0x0
-};
-
-extern unsigned char DAT_142de3b58[];
-
-Object* hkbStateMachineInternalState_ctor(Object* apArg1)
-{
-    apArg1->m0 = DAT_142de3b58;
-    return apArg1;
-}
-}   // namespace f4m_141de7660
-
 // @f4 0x142affb40
 // `dynamic initializer for 'hkbStateMachineInternalStateClass''   hkbstatemachineinternalstatereflection.cpp:71
 namespace f4m_142affb50 {

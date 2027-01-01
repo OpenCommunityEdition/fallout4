@@ -50,7 +50,6 @@
 "?updateTextureGlyph@GlyphCache@Render@Scaleform@f4m_14243a950@@QEAA_NPEBUGlyphNode@234@@Z": "?updateTextureGlyph@GlyphCache@Render@Scaleform@@AEAA_NPEBUGlyphNode@23@@Z"
 },
 "3": {
-"?AppendShearing@Matrix2x4Float@Render@Scaleform@f4m_142433730@@QEAAAEAV1234@MM@Z": "?AppendShearing@?$Matrix2x4@M@Render@Scaleform@@QEAAAEAV123@MM@Z",
 "?FitGlyph@GlyphFitter@Render@Scaleform@f4m_1424376b0@@QEAAXHHHH@Z": "?FitGlyph@GlyphFitter@Render@Scaleform@@QEAAXHHHH@Z",
 "?LineTo@GlyphFitter@Render@Scaleform@f4m_1424376b0@@QEAAXMM@Z": "?LineTo@GlyphFitter@Render@Scaleform@@QEAAXMM@Z",
 "?LineTo@Rasterizer@Render@Scaleform@f4m_1424376b0@@QEAAXMM@Z": "?LineTo@Rasterizer@Render@Scaleform@@QEAAXMM@Z",
@@ -58,7 +57,6 @@
 "?MoveTo@GlyphFitter@Render@Scaleform@f4m_1424376b0@@QEAAXMM@Z": "?MoveTo@GlyphFitter@Render@Scaleform@@QEAAXMM@Z",
 "?MoveTo@Rasterizer@Render@Scaleform@f4m_1424376b0@@QEAAXMM@Z": "?MoveTo@Rasterizer@Render@Scaleform@@QEAAXMM@Z",
 "?MoveTo@Rasterizer@Render@Scaleform@f4m_142437c00@@QEAAXMM@Z": "?MoveTo@Rasterizer@Render@Scaleform@@QEAAXMM@Z",
-"?Render_Matrix2x4_Append@f4m_142433730@@YAPEAXPEAXPEBX@Z": "?Append@?$Matrix2x4@M@Render@Scaleform@@QEAAAEAV123@AEBV123@@Z",
 "?Render_PathDataDecoder_ReadEdge@f4m_142436040@@YAIPEBV?$PathDataDecoder@V?$ArrayLH_POD@E$01UArrayDefaultPolicy@Scaleform@f4m_142436040@@@Scaleform@f4m_142436040@@@Render@Scaleform@1@IPEAH@Z": "?ReadEdge@?$PathDataDecoder@V?$ArrayLH_POD@E$01UArrayDefaultPolicy@Scaleform@@@Scaleform@@@Render@Scaleform@@QEBAIIPEAH@Z",
 "?Render_PathDataDecoder_Sizes@f4m_142436040@@3QBEB": "?Sizes@?$PathDataDecoder@V?$ArrayLH_POD@E$01UArrayDefaultPolicy@Scaleform@@@Scaleform@@@Render@Scaleform@@0QBEB",
 "?Scaleform_Render_ExpandBoundsToPath@Render@Scaleform@f4m_1424395e0@@YAXAEBVShapeDataInterface@123@AEBUMatrix@123@PEAUShapePosInfo@123@PEAMPEAURect@123@@Z": "??$ExpandBoundsToPath@V?$Matrix2x4@M@Render@Scaleform@@@Render@Scaleform@@YAXAEBVShapeDataInterface@01@AEBV?$Matrix2x4@M@01@PEAUShapePosInfo@01@PEAMPEAV?$Rect@M@01@@Z",

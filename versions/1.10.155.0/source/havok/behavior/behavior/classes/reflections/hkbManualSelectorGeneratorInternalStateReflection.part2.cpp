@@ -48,25 +48,6 @@ void* getVtablehkbManualSelectorGeneratorInternalState_f()
 }
 }   // namespace f4m_141de5390
 
-// @f4 0x141de53b0
-// hkbManualSelectorGeneratorInternalState::hkbManualSelectorGeneratorInternalState   hkbmanualselectorgeneratorinternalstate.h:30
-namespace f4m_141de53c0 {
-struct Object;
-
-struct Object
-{
-    void* m0; // +0x0
-};
-
-extern unsigned char DAT_142e58ad0[];
-
-Object* hkbManualSelectorGeneratorInternalState_ctor(Object* apArg1)
-{
-    apArg1->m0 = DAT_142e58ad0;
-    return apArg1;
-}
-}   // namespace f4m_141de53c0
-
 // @f4 0x141de53c0
 // hkbManualSelectorGeneratorInternalState::~hkbManualSelectorGeneratorInternalState
 namespace f4m_141de53d0 {

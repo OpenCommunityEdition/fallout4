@@ -549,32 +549,6 @@ bool lambda_b3cfaebd_op_call(HandleOwner* owner, void** handle)
 }
 }   // namespace f4m_140001350
 
-// @f4 0x1400013d0
-// <lambda_3d36114fba2af9365ead66be4c11bbf5>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_1400013d0 {
-// Object whose first word keys the handle it owns.
-struct HandleHolder
-{
-    uint32_t key;   // +0x00
-};
-
-// The global handle store; its entry table sits 0x200 bytes into the object.
-extern void* DAT_1438ccfd8;
-
-void BSResource_Streamer_RescheduleEntry_2(void* table, void* entry, uint32_t key);
-
-// Drops the handle the pointer to pointer holds, when it is set.
-bool lambda_3d36114f_op_call(HandleHolder* owner, void** handle)
-{
-    void* entry = *handle;
-    if (entry)
-    {
-        BSResource_Streamer_RescheduleEntry_2((char*)DAT_1438ccfd8 + 0x200, entry, owner->key);
-    }
-    return false;
-}
-}   // namespace f4m_1400013d0
-
 // @f4 0x1400014a0
 // <lambda_bf49f8819af0b631852f6e2e123c343d>::operator()   bsqueuedresourcecollection.h:251
 namespace f4m_1400014a0 {
@@ -1454,58 +1428,6 @@ bool BSTIntrusiveRBTree_ResolveInsertUpwards_4(RbTree* self, RbNode** a, RbNode*
 }
 }   // namespace f4m_140002100
 
-// @f4 0x140002250
-// BSTIntrusiveRBTree<BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::EntryDB<BSSta   bstintrusiverbtree.h:436
-namespace f4m_140002250 {
-struct TreeNode
-{
-    uintptr_t key;
-    uintptr_t value;
-    TreeNode* left;
-    TreeNode* right;
-    uintptr_t subtreeData;
-    uintptr_t parentAndColor;
-
-    TreeNode* Parent() const
-    {
-        return reinterpret_cast<TreeNode*>(parentAndColor & ~uintptr_t(1));
-    }
-
-    void SetParent(TreeNode* parent)
-    {
-        parentAndColor &= 1;
-        parentAndColor |= reinterpret_cast<uintptr_t>(parent);
-    }
-};
-
-struct Tree
-{
-    TreeNode* root;
-};
-
-void BSTIntrusiveRBTree_Rotate_2(Tree* tree, TreeNode* pivot)
-{
-    TreeNode* replacement = pivot->right;
-    TreeNode* parent = pivot->Parent();
-    TreeNode* transferred = replacement->left;
-
-    replacement->left = pivot;
-    pivot->SetParent(replacement);
-    pivot->right = transferred;
-    if (transferred)
-        transferred->SetParent(pivot);
-
-    if (!parent)
-        tree->root = replacement;
-    else if (parent->left == pivot)
-        parent->left = replacement;
-    else
-        parent->right = replacement;
-
-    replacement->SetParent(parent);
-}
-}   // namespace f4m_140002250
-
 // @f4 0x1400022c0
 // BSTIntrusiveRBTree<BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::DBTraits> >::   bstintrusiverbtree.h:436
 namespace f4m_1400022c0 {
@@ -1547,50 +1469,6 @@ void RotateTaggedTreeLeft(TaggedTreeNode*& root, TaggedTreeNode* node)
     pivot->parentAndColor |= reinterpret_cast<uintptr_t>(parent);
 }
 }   // namespace f4m_1400022c0
-
-// @f4 0x140002330
-// BSTIntrusiveRBTree<BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::EntryDB<BSSta   bstintrusiverbtree.h:436
-namespace f4m_140002330 {
-struct TreeNode {
-    uint64_t unknown00[2];
-    TreeNode* left;
-    TreeNode* right;
-    uint64_t unknown20;
-    uintptr_t parentAndColor;
-};
-
-void RotateRight(TreeNode** root, TreeNode* node) // src: right rotation with a tagged parent pointer
-{
-    TreeNode* pivot = node->left;
-    uintptr_t parent = node->parentAndColor;
-    TreeNode* middle = pivot->right;
-
-    pivot->right = node;
-    node->parentAndColor &= 1;
-    node->parentAndColor |= reinterpret_cast<uintptr_t>(pivot);
-    parent &= ~uintptr_t(1);
-    node->left = middle;
-
-    if (middle) {
-        middle->parentAndColor &= 1;
-        middle->parentAndColor |= reinterpret_cast<uintptr_t>(node);
-    }
-
-    if (!parent) {
-        *root = pivot;
-    } else {
-        TreeNode* parentNode = reinterpret_cast<TreeNode*>(parent);
-        if (parentNode->right == node) {
-            parentNode->right = pivot;
-        } else {
-            parentNode->left = pivot;
-        }
-    }
-
-    pivot->parentAndColor &= 1;
-    pivot->parentAndColor |= parent;
-}
-}   // namespace f4m_140002330
 
 // @f4 0x1400023a0
 // BSTIntrusiveRBTree<BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::DBTraits> >::   bstintrusiverbtree.h:436
@@ -2636,72 +2514,6 @@ void* FUN_Unknown(void* self)
 }
 }   // namespace f4m_140002b70
 
-// @f4 0x140002f60
-// BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::EntryDB<BSStaticTriShapeDB::DBTraits> >::CArgs>,BSResource:   bsresourceentrydb.h:351
-namespace f4m_140002f60 {
-namespace BSStaticTriShapeDB {
-    struct CpuBuffer;
-    struct DBTraits {};
-}
-
-namespace BSResource {
-    struct EntryBase;
-
-    template <class T, class A> class Entry {};
-
-    template <class D> class EntryDB;
-
-    template <class D, class DB> struct EntryDBTraits {
-        struct CArgs {};
-    };
-
-    struct EntryDBBaseUtil {
-        static bool ReleaseEntryAction(EntryBase* apEntry);
-    };
-
-    template <class T> class EntryQueue {
-    public:
-        void* head;
-        void* tail;
-        uint32_t count;
-        void Push(T* apEntry);
-    };
-
-    template <class T, class DB> class RHandleType {
-    public:
-        T* pEntry;
-        ~RHandleType();
-    };
-}
-
-typedef BSResource::Entry<BSStaticTriShapeDB::CpuBuffer*, BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits, BSResource::EntryDB<BSStaticTriShapeDB::DBTraits> >::CArgs> CpuBufferEntry;
-
-namespace BSResource {
-    template <> class EntryDB<BSStaticTriShapeDB::DBTraits> {
-    public:
-        uint8_t unk000[0x240700];
-        EntryQueue<CpuBufferEntry> aQueues[512];
-        uint32_t uiQueueIndex;
-    };
-}
-
-extern "C" BSResource::EntryDB<BSStaticTriShapeDB::DBTraits>* DAT_1438ccfd8;
-
-// src: PC_PDB_2019 0x140002f60
-template <>
-BSResource::RHandleType<CpuBufferEntry, BSResource::EntryDB<BSStaticTriShapeDB::DBTraits> >::~RHandleType() {
-    CpuBufferEntry* pEntry = this->pEntry;
-    if (pEntry) {
-        BSResource::EntryDB<BSStaticTriShapeDB::DBTraits>* pDB = DAT_1438ccfd8;
-        if (BSResource::EntryDBBaseUtil::ReleaseEntryAction((BSResource::EntryBase*)pEntry)) {
-            // The ring slot before the current one; kept as add/and like the shipped code.
-            const uint64_t& ruiPrev = pDB->uiQueueIndex + 511;
-            pDB->aQueues[ruiPrev & 511].Push(pEntry);
-        }
-    }
-}
-}   // namespace f4m_140002f60
-
 // @f4 0x140002fc0
 // BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::DBTraits> >::CArgs>,BSResource::EntryDB<BShkbHkxDB::DBTrait   bsresourceentrydb.h:351
 namespace f4m_140002fc0 {
@@ -2846,21 +2658,6 @@ RefPair* EntryDBTraits_CArgs_op_assign_2(RefPair* self, const RefPair* rhs)
 }
 }   // namespace f4m_1400031f0
 
-// @f4 0x140003290
-// BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::EntryDB<BSStaticTriShapeDB::DBTr   bsresourcestreamer.h:106
-namespace f4m_140003290 {
-struct TEntry {
-    uintptr_t first;
-    uintptr_t second;
-};
-
-bool StreamerTraits_StreamRequestKey_op_less(TEntry** a, TEntry** b) {
-    TEntry* y = *b;
-    TEntry* x = *a;
-    return ((x->second < y->second) & (x->first == y->first)) | (x->first < y->first);
-}
-}   // namespace f4m_140003290
-
 // @f4 0x1400032c0
 // BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::DBTraits> >::CArgs>,BSResource::   bsresourcestreamer.h:106
 namespace f4m_1400032c0 {
@@ -2878,23 +2675,6 @@ bool StreamerTraits_StreamRequestKey_op_less_2(Range** a, Range** b)
 }
 }   // namespace f4m_1400032c0
 
-// @f4 0x1400032f0
-// BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::EntryDB<BSStaticTriShapeDB::DBTr   bsresourcestreamer.h:101
-namespace f4m_1400032f0 {
-struct Range
-{
-    const void* first;
-    const void* second;
-};
-
-bool StreamerTraits_StreamRequestKey_op_greater(Range** a, Range** b)
-{
-    Range* y = *b;
-    Range* x = *a;
-    return ((x->second > y->second) & (x->first == y->first)) | (x->first > y->first);
-}
-}   // namespace f4m_1400032f0
-
 // @f4 0x140003320
 // BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::DBTraits> >::CArgs>,BSResource::   bsresourcestreamer.h:101
 namespace f4m_140003320 {
@@ -2911,34 +2691,6 @@ bool StreamerTraits_StreamRequestKey_op_greater_2(Range** a, Range** b)
     return ((x->second > y->second) & (x->first == y->first)) | (x->first > y->first);
 }
 }   // namespace f4m_140003320
-
-// @f4 0x1400033b0
-// BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::EntryDB<BSStaticTriShapeDB::DBTraits> >::CArgs>::`scalar deleting destructor'
-namespace f4m_1400033b0 {
-// Allocator instance used for the block and the lock word that guards it.
-extern uint8_t DAT_1438cc980;
-extern int DAT_1438cce00;
-
-void BSResource_EntryBase_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* lockState);
-void MemoryManager_Deallocate(void* allocator, void* block, bool aligned);
-
-// Releases a block through the default allocator when the low flag bit is set.
-void* BSResource_Entry_scalar_deleting_destructor(void* object, int flags)
-{
-    BSResource_EntryBase_dtor(object);
-
-    if ((flags & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-
-        MemoryManager_Deallocate(&DAT_1438cc980, object, false);
-    }
-
-    return object;
-}
-}   // namespace f4m_1400033b0
 
 // @f4 0x140003470
 // BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::DBTraits> >::CArgs>::`scalar deleting destructor'
@@ -3065,53 +2817,6 @@ unsigned __int64 BSResource_Streamer_AcquireEntry_2(char* base, char* elem, char
 }
 }   // namespace f4m_140003800
 
-// @f4 0x140003890
-// BSTLocklessQueue::PtrMultiProdCons<BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResourc   bstlocklessqueue.h:218
-namespace f4m_140003890 {
-template <class T, uint32_t N>
-class LockFreeRing
-{
-public:
-	void BSTLocklessQueue_PtrMultiProdCons_Add(T* a_item);
-
-	T*            slots[N];       // 00000
-	uint8_t       pad0[0x80];     // 40000
-	volatile long readIndex;      // 40080
-	uint8_t       pad[0x7C];
-	volatile long commitIndex;    // +0x100
-	uint8_t       pad2[0x7C];
-	volatile long writeIndex;     // +0x180
-};
-
-struct RingItem;
-
-template <>
-void LockFreeRing<RingItem, 0x8000>::BSTLocklessQueue_PtrMultiProdCons_Add(RingItem* a_item)
-{
-	long index = writeIndex;
-	for (;;) {
-		long next = index + 1;
-		if (((readIndex ^ next) & 0x7FFF) == 0) {
-			Sleep(0);
-			index = writeIndex;
-			continue;
-		}
-		if (_InterlockedCompareExchange(&writeIndex, next, index) == index)
-			break;
-		index = writeIndex;
-	}
-	slots[index & 0x7FFF] = a_item;
-	long commit = commitIndex;
-	while (slots[commit & 0x7FFF]) {
-		if (commitIndex == writeIndex)
-			break;
-		if (_InterlockedCompareExchange(&commitIndex, commit + 1, commit) != commit)
-			break;
-		commit = commitIndex;
-	}
-}
-}   // namespace f4m_140003890
-
 // @f4 0x140003960
 // BSTLocklessQueue::PtrMultiProdCons<BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxD   bstlocklessqueue.h:218
 namespace f4m_140003960 {
@@ -3159,36 +2864,6 @@ extern "C" void BSTLocklessQueue_PtrMultiProdCons_Add_2(AddQueue* q, void* apEle
 }
 }   // namespace f4m_140003960
 
-// @f4 0x140003b00
-// BSResource::EntryDBBase<BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::EntryDB<BSStaticTriShapeDB::DBTraits> > >::CallFactoryCreate   bsresourceentrydb.h:615
-namespace f4m_140003b00 {
-// The record whose member at +0x20 is handed on.
-struct Record03b00
-{
-	void* unk00;     // 00
-	void* unk08;     // 08
-	void* unk10;     // 10
-	void* unk18;     // 18
-	void* m_member;  // 20
-};
-
-// The first argument: a handle passed by value, with a destructor; this callback does not use it.
-struct Context03b00
-{
-	void* m_value;  // 00
-
-	~Context03b00() {}
-};
-
-void BSStaticTriShapeDB_DBTraits_Create(void* a_first, void* a_second, void* a_third, void** a_member);
-
-// A callback: drops its first argument, hands the next three on with the address of the record's member at +0x20.
-void BSResource_EntryDBBase_CallFactoryCreate(Context03b00 a_context, void* a_first, void* a_second, void* a_third, Record03b00* a_record)
-{
-	BSStaticTriShapeDB_DBTraits_Create(a_first, a_second, a_third, &a_record->m_member);
-}
-}   // namespace f4m_140003b00
-
 // @f4 0x140003b30
 // BSResource::EntryDBBase<BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::DBTraits> > >::CallFactoryCreate   bsresourceentrydb.h:620
 namespace f4m_140003b30 {
@@ -3231,32 +2906,6 @@ void* CreateByName_140003e70(const BSFixedString& name)
     return result;
 }
 }   // namespace f4m_140003e70
-
-// @f4 0x140003f10
-// BSResource::REntryCache<BSResource::EntryCacheTraits<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::EntryDB<BSStaticTriShapeDB::DBTraits> >::CArgs,B   bsresourceentrycache.h:796
-namespace f4m_140003f10 {
-// Allocator instance used for the block and the lock word that guards it.
-extern uint8_t DAT_1438cc980;
-extern int DAT_1438cce00;
-
-void BSResource_EntryBase_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* lockState);
-void MemoryManager_Deallocate(void* allocator, void* object, bool aligned);
-
-// Runs the finaliser and hands the block to the default allocator.
-void BSResource_REntryCache_Destroy(void* unused, void* object)
-{
-    if (object == nullptr)
-        return;
-
-    BSResource_EntryBase_dtor(object);
-
-    if (DAT_1438cce00 != 2)
-        MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-
-    MemoryManager_Deallocate(&DAT_1438cc980, object, false);
-}
-}   // namespace f4m_140003f10
 
 // @f4 0x140003fb0
 // BSResource::REntryCache<BSResource::EntryCacheTraits<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::DBTraits> >::CArgs,BSResource::DAP,64> >::Destro   bsresourceentrycache.h:796
@@ -3721,52 +3370,6 @@ void BSTIntrusiveRBTree<
 }
 }   // namespace f4m_1400046b0
 
-// @f4 0x140004d30
-// BSTLocklessQueue::PtrMultiProdCons<BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResourc   bstlocklessqueue.h:289
-namespace f4m_140004d30 {
-// Lock-free bounded ring queue: claim a slot at the head index with a CAS,
-// detach the entry, then advance the reclaim index while released slots are empty.
-// src: reasoned name
-struct RingQueue_140004d30 {
-    void* slots[32768];
-    volatile long head;
-    char pad1[124];
-    volatile long reclaim;
-    char pad2[124];
-    volatile long tail;
-};
-
-void* RingQueuePop_140004d30(RingQueue_140004d30* q)
-{
-    long head = q->head;
-    long tail = q->tail;
-    for (;;) {
-        if (head == tail)
-            return nullptr;
-        if (_InterlockedCompareExchange(&q->head, head + 1, head) == head)
-            break;
-        head = q->head;
-        tail = q->tail;
-    }
-
-    void** slot = q->slots + ((unsigned long)head & 0x7fff);
-    void* item = *slot;
-    *slot = nullptr;
-
-    long n = q->reclaim;
-    for (;;) {
-        if (q->slots[q->reclaim & 0x7fff] != nullptr)
-            break;
-        if (q->reclaim == q->head)
-            break;
-        if (_InterlockedCompareExchange(&q->reclaim, n + 1, n) != n)
-            break;
-        n = q->reclaim;
-    }
-    return item;
-}
-}   // namespace f4m_140004d30
-
 // @f4 0x140004df0
 // BSTLocklessQueue::PtrMultiProdCons<BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxD   bstlocklessqueue.h:289
 namespace f4m_140004df0 {
@@ -3992,49 +3595,6 @@ uint64_t PoolMap::Remove(uint64_t key, PoolValue* value)
 }
 }   // namespace f4m_140004fe0
 
-// @f4 0x140005140
-// BSResource::EntryQueue<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::EntryDB<BSStaticTriShapeDB::DBTraits> >::CArgs> >::Push   bsresourceentryqueue.h:47
-namespace f4m_140005140 {
-extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long millis);
-
-// A node in the guarded link list; the slot that links the next node sits at +0x18.
-struct LinkNode_140005140 {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    LinkNode_140005140* next;         // +0x18
-};
-
-// The guarded list this function appends to (stand-in until include/ has it: Q5).
-struct LinkQueue_140005140 {
-    BSSpinLock lock;        // +0x00 owningThread is the acquire/release word
-    LinkNode_140005140* head;         // +0x08
-    LinkNode_140005140** tail;        // +0x10 slot the next node is linked into
-};
-
-void BSResource_EntryQueue_Push_2(LinkQueue_140005140* queue, LinkNode_140005140* node)
-{
-    if (!node) return;
-
-    unsigned long count = 0;
-    while (_InterlockedCompareExchange((long*)&queue->lock.owningThread, 1, 0) != 0) {
-        if (count < 10000) {
-            ++count;
-            Sleep(0);
-        } else {
-            Sleep(1);
-        }
-    }
-
-    _mm_mfence();
-    *queue->tail = node;
-    queue->tail = &node->next;
-    _mm_mfence();
-
-    _InterlockedExchange((long*)&queue->lock.owningThread, 0);
-}
-}   // namespace f4m_140005140
-
 // @f4 0x140005280
 // BSResource::EntryQueue<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::DBTraits> >::CArgs> >::Push   bsresourceentryqueue.h:47
 namespace f4m_140005280 {
@@ -4077,55 +3637,6 @@ void BSResource_EntryQueue_Push(LinkQueue_140005280* queue, LinkNode_140005280* 
     _InterlockedExchange((long*)&queue->lock.owningThread, 0);
 }
 }   // namespace f4m_140005280
-
-// @f4 0x140005980
-// BSResource::EntryDBBase<BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::EntryDB<BSStaticTriShapeDB::DBTraits> > >::Release   bsresourceentrydb.h:534
-namespace f4m_140005980 {
-// BSResource::EntryDBBase<...>::BSResource_EntryDBBase_Release
-// src: PC_PDB_2019
-//
-// Pushes an entry onto the release queue: the bucket is chosen from the current queue
-// count, so the queue fills as a ring. Buckets are 24 bytes and the live count follows
-// the array.
-
-struct Entry;
-
-extern "C" bool BSResource_EntryDBBaseUtil_ReleaseEntryAction(Entry *apEntry);
-extern "C" void BSResource_EntryQueue_Push_2(void *apBucket, Entry *apEntry);
-
-struct Bucket
-{
-    char m_pad[0x18];
-};
-
-struct EntryBucketQueue
-{
-    Bucket       m_Buckets[512];         // +0x0000
-    unsigned int m_uiCount;             // +0x3000
-};
-
-struct EntryDBBase
-{
-    char             m_pad00[0x240600];
-    EntryBucketQueue ReleaseQueue;      // +0x240600
-
-    void BSResource_EntryDBBase_Release(Entry *apEntry);
-};
-
-void EntryDBBase::BSResource_EntryDBBase_Release(Entry *apEntry)
-{
-    if (!BSResource_EntryDBBaseUtil_ReleaseEntryAction(apEntry))
-        return;
-
-    EntryBucketQueue &queue = ReleaseQueue;
-
-    unsigned int a[1];
-    a[0] = queue.m_uiCount + 511;
-
-    Bucket *bucket = &queue.m_Buckets[a[0] & 511];
-    BSResource_EntryQueue_Push_2(bucket, apEntry);
-}
-}   // namespace f4m_140005980
 
 // @f4 0x1400059d0
 // BSResource::EntryDBBase<BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::DBTraits> > >::Release   bsresourceentrydb.h:534
@@ -4171,41 +3682,6 @@ void EntryDBBase_1400059d0::Release(EntryNode_1400059d0* apEntry) {
     }
 }
 }   // namespace f4m_1400059d0
-
-// @f4 0x140005a20
-// BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::EntryDB<BSStaticTriShapeDB::DBTraits> >::CArgs>,BSResource:   bsresourceentrydb.h:315
-namespace f4m_140005a20 {
-extern bool BSResource_EntryDBBaseUtil_ReleaseEntryAction(const void *value);
-extern uint8_t *DAT_1438ccfd8;
-
-struct RingSlot_140005a20 {
-  void BSResource_EntryQueue_Push_2(const void *value);
-  BSTArrayHeapAllocator allocator;
-  BSTArrayBase elements;
-};
-
-struct IdxBits_140005a20 {
-  uint32_t idx : 9;
-  uint32_t rest : 23;
-};
-
-// addr: 0x140005a20
-// src: reasoned update of the previous occupied slot in a pointer ring.
-void BSResource_RHandleType_Release(const void *value) {
-  if (!value) return;
-  uint8_t *data;
-  data = DAT_1438ccfd8;
-  if (!BSResource_EntryDBBaseUtil_ReleaseEntryAction(value)) return;
-  unsigned int cur;
-  cur = *(const uint32_t*)(0x243700 + data);
-  uint64_t t = cur + 0x1ff;
-  uint64_t idx;
-  IdxBits_140005a20 *b = (IdxBits_140005a20*)&t;
-  idx = b->idx;
-  RingSlot_140005a20 *slot = (RingSlot_140005a20*)(((uint64_t*)(0x240700 + data)) + idx*3);
-  slot->BSResource_EntryQueue_Push_2(value);
-}
-}   // namespace f4m_140005a20
 
 // @f4 0x140005a80
 // BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::DBTraits> >::CArgs>,BSResource::EntryDB<BShkbHkxDB::DBTrait   bsresourceentrydb.h:315
@@ -4254,316 +3730,6 @@ void ReleaseHandle_140005a80(EntryNode_140005a80* apEntry) {
     }
 }
 }   // namespace f4m_140005a80
-
-// @f4 0x140005ae0
-// BSResource::EntryDBBase<BSResource::EntryDBTraits<BGSTerrainVisibilityDataDB::DBTraits,BSResource::EntryDB<BGSTerrainVisibilityDataDB::DBTraits> > >::ReleaseEntry   bsresourceentrydb.h:588
-namespace f4m_140005ae0 {
-extern "C" {
-extern char FUN_1436cb104;
-extern uint8_t FUN_1438cc980[];
-extern uint32_t FUN_1438cce00;
-bool __fastcall BGSTerrainVisibilityDataDB_DBTraits_IsReleasable(void* entry, void* data);
-void __fastcall BGSTerrainVisibilityDataDB_DBTraits_Destroy(void* data);
-void __fastcall BSResource_EntryBase_dtor(void* entry);
-void __fastcall MemoryManager_UpdateInitState(void* mgr, uint32_t* state);
-void __fastcall MemoryManager_Deallocate(void* mgr, void* ptr, bool aligned);
-void __fastcall BSResource_EntryQueue_Push_3(void* queue, void* entry);
-}
-
-namespace BSResource {
-
-struct VolInt_140005ae0 {
-    volatile long v;
-    explicit VolInt_140005ae0(long x) : v(x) {}
-};
-
-struct Entry_140005ae0 {
-    uint32_t uiHash;
-    uint32_t pad04[2];
-    VolInt_140005ae0 uiState;
-    uint8_t pad10[0x10];
-    uint8_t kData[8];
-};
-
-struct Queue_140005ae0 {
-    uint8_t pad00[0x18];
-};
-
-struct EntryDBBase_140005ae0 {
-    uint8_t pad00[0x80];
-    VolInt_140005ae0 kLock;
-    uint32_t pad84;
-    Entry_140005ae0** ppTable;
-    uint32_t uiCapacity;
-    uint32_t uiTombstones;
-    uint32_t uiCount;
-    uint8_t pad9c[0x2564];
-    Queue_140005ae0 aQueues[0x80];
-
-    void ReleaseEntry(Entry_140005ae0* apEntry, uint32_t auiSlot);
-};
-
-// Releases a resource cache entry or defers it to a release queue if locked.
-// src: PC_PDB_2019 0x140005ae0
-void EntryDBBase_140005ae0::ReleaseEntry(Entry_140005ae0* apEntry, uint32_t auiSlot) {
-    VolInt_140005ae0 desired((long)0x80000000);
-    VolInt_140005ae0 expected(0);
-    uint32_t res = 1;
-    if (_InterlockedCompareExchange(&kLock.v, desired.v, expected.v) == 0) {
-        _mm_mfence();
-        res = 2;
-        if (BGSTerrainVisibilityDataDB_DBTraits_IsReleasable(apEntry, apEntry->kData)) {
-            VolInt_140005ae0 des2((long)0x70000000);
-            VolInt_140005ae0 exp2((long)0x40000000);
-            if (_InterlockedCompareExchange(&apEntry->uiState.v, des2.v, exp2.v) == 0x40000000) {
-                uint32_t cap = uiCapacity;
-                uint32_t mask = cap - 1;
-                uint32_t idx = apEntry->uiHash & mask;
-                Entry_140005ae0** table = ppTable;
-                res = 3;
-                uint32_t rem = cap;
-                do {
-                    Entry_140005ae0* cur = table[idx];
-                    if (cur == apEntry) {
-                        table[idx] = reinterpret_cast<Entry_140005ae0*>(&FUN_1436cb104);
-                        ++uiTombstones;
-                        --uiCount;
-                        res = 0;
-                        break;
-                    }
-                    if (cur == 0) {
-                        rem = 1;
-                    } else {
-                        idx = (idx * 5 + 1) & mask;
-                    }
-                } while (--rem != 0);
-            }
-        }
-        _mm_mfence();
-        VolInt_140005ae0 zero(0);
-        _InterlockedExchange(&kLock.v, zero.v);
-    }
-
-    if (res == 0 || res == 3) {
-        BGSTerrainVisibilityDataDB_DBTraits_Destroy(apEntry->kData);
-        if (apEntry) {
-            BSResource_EntryBase_dtor(apEntry);
-            if (FUN_1438cce00 != 2) {
-                MemoryManager_UpdateInitState(FUN_1438cc980, &FUN_1438cce00);
-            }
-            MemoryManager_Deallocate(FUN_1438cc980, apEntry, false);
-        }
-    } else {
-        BSResource_EntryQueue_Push_3(&aQueues[(auiSlot - 1) & 0x7f], apEntry);
-    }
-}
-
-} // namespace BSResource
-}   // namespace f4m_140005ae0
-
-// @f4 0x140005c60
-// BSResource::EntryDBBase<BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::EntryDB<BSStaticTriShapeDB::DBTraits> > >::ReleaseEntry   bsresourceentrydb.h:588
-namespace f4m_140005c60 {
-extern "C" {
-    extern char DAT_1436cb110;
-    extern uint8_t DAT_1438cc980[];
-    extern uint32_t DAT_1438cce00;
-    bool __fastcall BSStaticTriShapeDB_DBTraits_IsReleasable(void* entry, void* data);
-    void __fastcall BSStaticTriShapeDB_DBTraits_Destroy(void* data);
-    void __fastcall BSResource_EntryBase_dtor(void* entry);
-    void __fastcall MemoryManager_UpdateInitState(void* mgr, uint32_t* state);
-    void __fastcall MemoryManager_Deallocate(void* mgr, void* ptr, bool aligned);
-    void __fastcall BSResource_EntryQueue_Push_2(void* queue, void* entry);
-}
-
-namespace BSResource {
-
-struct VolInt_140005c60 {
-    volatile long v;
-    explicit VolInt_140005c60(long x) : v(x) {}
-};
-
-struct Entry_140005c60 {
-    uint32_t uiHash;
-    uint32_t pad04[2];
-    VolInt_140005c60 uiState;
-    uint8_t pad10[0x10];
-    uint8_t kData[8];
-};
-
-struct Queue_140005c60 {
-    uint8_t pad00[0x18];
-};
-
-struct EntryDBBase_140005c60 {
-    uint8_t pad00[0x80];
-    VolInt_140005c60 kLock;
-    uint32_t pad84;
-    Entry_140005c60** ppTable;
-    uint32_t uiCapacity;
-    uint32_t uiTombstones;
-    uint32_t uiCount;
-    uint8_t pad9c[0x240564];
-    Queue_140005c60 aQueues[0x200];
-
-    void ReleaseEntry(Entry_140005c60* apEntry, uint32_t auiSlot);
-};
-
-// Releases a resource cache entry or defers it to a release queue if locked.
-// src: PC_PDB_2019 0x140005c60
-void EntryDBBase_140005c60::ReleaseEntry(Entry_140005c60* apEntry, uint32_t auiSlot) {
-    VolInt_140005c60 desired((long)0x80000000);
-    VolInt_140005c60 expected(0);
-    uint32_t res = 1;
-    if (_InterlockedCompareExchange(&kLock.v, desired.v, expected.v) == 0) {
-        _mm_mfence();
-        res = 2;
-        if (BSStaticTriShapeDB_DBTraits_IsReleasable(apEntry, apEntry->kData)) {
-            VolInt_140005c60 des2((long)0x70000000);
-            VolInt_140005c60 exp2((long)0x40000000);
-            if (_InterlockedCompareExchange(&apEntry->uiState.v, des2.v, exp2.v) == 0x40000000) {
-                uint32_t cap = uiCapacity;
-                uint32_t mask = cap - 1;
-                uint32_t idx = apEntry->uiHash & mask;
-                Entry_140005c60** table = ppTable;
-                res = 3;
-                uint32_t rem = cap;
-                do {
-                    Entry_140005c60* cur = table[idx];
-                    if (cur == apEntry) {
-                        table[idx] = reinterpret_cast<Entry_140005c60*>(&DAT_1436cb110);
-                        ++uiTombstones;
-                        --uiCount;
-                        res = 0;
-                        break;
-                    }
-                    if (cur == 0) {
-                        rem = 1;
-                    } else {
-                        idx = (idx * 5 + 1) & mask;
-                    }
-                } while (--rem != 0);
-            }
-        }
-        _mm_mfence();
-        VolInt_140005c60 zero(0);
-        _InterlockedExchange(&kLock.v, zero.v);
-    }
-
-    if (res == 0 || res == 3) {
-        BSStaticTriShapeDB_DBTraits_Destroy(apEntry->kData);
-        if (apEntry) {
-            BSResource_EntryBase_dtor(apEntry);
-            if (DAT_1438cce00 != 2) {
-                MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-            }
-            MemoryManager_Deallocate(DAT_1438cc980, apEntry, false);
-        }
-    } else {
-        BSResource_EntryQueue_Push_2(&aQueues[(auiSlot - 1) & 0x1ffu], apEntry);
-    }
-}
-
-} // namespace BSResource
-}   // namespace f4m_140005c60
-
-// @f4 0x140005de0
-// BSResource::EntryDBBase<BSResource::EntryDBTraits<BSPrecomputedVisibility::BSVisDB::DBTraits,BSResource::EntryDB<BSPrecomputedVisibility::BSVisDB::DBTraits> > >::ReleaseEntry   bsresourceentrydb.h:588
-namespace f4m_140005de0 {
-extern "C" {
-extern char FUN_1436cb108;
-bool __fastcall BSVisDB_DBTraits_IsReleasable(void* entry, void* data);
-void __fastcall BSVisDB_DBTraits_Destroy(void* data);
-void* __fastcall BSResource_Entry_scalar_deleting_destructor_4(void* entry, uint32_t flags);
-void __fastcall BSResource_EntryQueue_Push_4(void* queue, void* entry);
-}
-
-namespace BSResource {
-
-struct VolInt_140005de0 {
-    volatile long v;
-    explicit VolInt_140005de0(long x) : v(x) {}
-};
-
-struct Entry_140005de0 {
-    uint32_t uiHash;
-    uint32_t pad04[2];
-    VolInt_140005de0 uiState;
-    uint8_t pad10[0x10];
-    uint8_t kData[8];
-};
-
-struct Queue_140005de0 {
-    uint8_t pad00[0x18];
-};
-
-struct EntryDBBase_140005de0 {
-    uint8_t pad00[0x80];
-    VolInt_140005de0 kLock;
-    uint32_t pad84;
-    Entry_140005de0** ppTable;
-    uint32_t uiCapacity;
-    uint32_t uiTombstones;
-    uint32_t uiCount;
-    uint8_t pad9c[0x2564];
-    Queue_140005de0 aQueues[0x20];
-
-    void ReleaseEntry(Entry_140005de0* apEntry, uint32_t auiSlot);
-};
-
-// Releases a resource cache entry or defers it to a release queue if locked.
-// src: PC_PDB_2019 0x140005de0
-void EntryDBBase_140005de0::ReleaseEntry(Entry_140005de0* apEntry, uint32_t auiSlot) {
-    VolInt_140005de0 desired((long)0x80000000);
-    VolInt_140005de0 expected(0);
-    uint32_t res = 1;
-    if (_InterlockedCompareExchange(&kLock.v, desired.v, expected.v) == 0) {
-        _mm_mfence();
-        res = 2;
-        if (BSVisDB_DBTraits_IsReleasable(apEntry, apEntry->kData)) {
-            VolInt_140005de0 des2((long)0x70000000);
-            VolInt_140005de0 exp2((long)0x40000000);
-            if (_InterlockedCompareExchange(&apEntry->uiState.v, des2.v, exp2.v) == 0x40000000) {
-                uint32_t cap = uiCapacity;
-                uint32_t mask = cap - 1;
-                uint32_t idx = apEntry->uiHash & mask;
-                Entry_140005de0** table = ppTable;
-                res = 3;
-                uint32_t rem = cap;
-                do {
-                    Entry_140005de0* cur = table[idx];
-                    if (cur == apEntry) {
-                        table[idx] = reinterpret_cast<Entry_140005de0*>(&FUN_1436cb108);
-                        ++uiTombstones;
-                        --uiCount;
-                        res = 0;
-                        break;
-                    }
-                    if (cur == 0) {
-                        rem = 1;
-                    } else {
-                        idx = (idx * 5 + 1) & mask;
-                    }
-                } while (--rem != 0);
-            }
-        }
-        _mm_mfence();
-        VolInt_140005de0 zero(0);
-        _InterlockedExchange(&kLock.v, zero.v);
-    }
-
-    if (res == 0 || res == 3) {
-        BSVisDB_DBTraits_Destroy(apEntry->kData);
-        if (apEntry) {
-            BSResource_Entry_scalar_deleting_destructor_4(apEntry, 1);
-        }
-    } else {
-        BSResource_EntryQueue_Push_4(&aQueues[(auiSlot - 1) & 0x1f], apEntry);
-    }
-}
-
-} // namespace BSResource
-}   // namespace f4m_140005de0
 
 // @f4 0x140005f30
 // BSResource::EntryDBBase<BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::DBTraits> > >::ReleaseEntry   bsresourceentrydb.h:588
@@ -5300,65 +4466,6 @@ void Streamer_140006a20::RescheduleEntry(Entry_140006a20* apEntry, uint32_t auiP
 } // namespace BSResource
 }   // namespace f4m_140006a20
 
-// @f4 0x140006c70
-// BSResource::Streamer<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::EntryDB<BSStaticTriShapeDB::DBTraits>    bsresourcestreamer.h:325
-namespace f4m_140006c70 {
-// addr: 0x1400f31f0
-// src: PC_PDB_2019 0x1400f31f0
-// src: public symbol name, PC_PDB_2019 0x1400f31f0
-
-struct StreamRequest_1400f31f0
-{
-    uint64_t uiKeyHigh;
-    uint64_t uiKeyLow;
-};
-
-// request used as the key when a null request is compared
-extern StreamRequest_1400f31f0 BSResource_StreamerTraits_MaxKeyValue;
-
-// key wrapper built from a request pointer
-struct StreamRequestKey_1400f31f0
-{
-    StreamRequest_1400f31f0* pReq;
-
-    StreamRequestKey_1400f31f0(StreamRequest_1400f31f0* apReq) : pReq(apReq) {}
-
-    bool operator<(const StreamRequestKey_1400f31f0& arRHS) const
-    {
-        return ((pReq->uiKeyLow < arRHS.pReq->uiKeyLow) & (pReq->uiKeyHigh == arRHS.pReq->uiKeyHigh)) | (pReq->uiKeyHigh < arRHS.pReq->uiKeyHigh);
-    }
-};
-
-// BSTIntrusiveRBTree::Insert
-void BSTIntrusiveRBTree_Insert(StreamRequest_1400f31f0*& aprRoot, StreamRequest_1400f31f0* apNode, StreamRequest_1400f31f0*& aprCurr);
-
-// resource streamer with 1024 request slots
-struct Streamer_1400f31f0
-{
-    uint8_t pad00000[0x240488];
-    StreamRequest_1400f31f0* pRoot;
-    StreamRequest_1400f31f0* pFirst;
-
-    static const StreamRequestKey_1400f31f0& GetKey(StreamRequest_1400f31f0* apReq)
-    {
-        const StreamRequestKey_1400f31f0& kKey = apReq ? StreamRequestKey_1400f31f0(apReq) : StreamRequestKey_1400f31f0(&BSResource_StreamerTraits_MaxKeyValue);
-        const StreamRequestKey_1400f31f0* pKey = &kKey;
-        return *pKey;
-    }
-
-    // ScheduleRequest
-    void BSResource_Streamer_ScheduleRequest(StreamRequest_1400f31f0* apReq);
-};
-
-void Streamer_1400f31f0::BSResource_Streamer_ScheduleRequest(StreamRequest_1400f31f0* apReq)
-{
-    StreamRequest_1400f31f0* pcurr;
-    if (GetKey(apReq) < GetKey(pFirst))
-        pFirst = apReq;
-    BSTIntrusiveRBTree_Insert(pRoot, apReq, pcurr);
-}
-}   // namespace f4m_140006c70
-
 // @f4 0x140006d00
 // BSResource::Streamer<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::DBTraits> >::CArgs>,BSResource::EntryD   bsresourcestreamer.h:325
 namespace f4m_140006d00 {
@@ -5456,21 +4563,6 @@ void StreamerTraits_RBTNodeAccess_SetRed_2(FlagHolder* self, bool set)
 }
 }   // namespace f4m_140006e90
 
-// @f4 0x140006ea0
-// BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::EntryDB<BSStaticTriShapeDB::DBTr   bsresourcestreamer.h:149
-namespace f4m_140006ea0 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    void* unk18;
-};
-
-void StreamerTraits_RBTNodeAccess_SetRightChild(UnkObject* self, void* value) {
-    self->unk18 = value;
-}
-}   // namespace f4m_140006ea0
-
 // @f4 0x140006eb0
 // BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::DBTraits> >::CArgs>,BSResource::   bsresourcestreamer.h:149
 namespace f4m_140006eb0 {
@@ -5491,29 +4583,6 @@ void StreamerTraits_RBTNodeAccess_SetRightChild_2(REFR_Data_18 *pObject, void *p
     pObject->unk18 = pValue;
 }
 }   // namespace f4m_140006eb0
-
-// @f4 0x140006ec0
-// BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::EntryDB<BSStaticTriShapeDB::DBTr   bsresourcestreamer.h:153
-namespace f4m_140006ec0 {
-struct REFR_Data_20
-{
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0c;
-    int unk10;
-    int unk14;
-    int unk18;
-    int unk1c;
-    void *unk20;
-};
-
-// Stores the given pointer in the object's slot at offset 0x20.
-void StreamerTraits_RBTNodeAccess_SetRootPtr(REFR_Data_20 *pObject, void *pValue)
-{
-    pObject->unk20 = pValue;
-}
-}   // namespace f4m_140006ec0
 
 // @f4 0x140006ed0
 // BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::DBTraits> >::CArgs>,BSResource::   bsresourcestreamer.h:153
@@ -5538,25 +4607,6 @@ void StreamerTraits_RBTNodeAccess_SetRootPtr_2(REFR_Data_20B *pObject, void *pVa
 }
 }   // namespace f4m_140006ed0
 
-// @f4 0x140006ee0
-// BSTIntrusiveRBTree<BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::EntryDB<BSSta   bstintrusiverbtree.h:29
-namespace f4m_140006ee0 {
-struct REFR_Data_10
-{
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0c;
-    void *unk10;
-};
-
-// Stores the given pointer in the object's slot at offset 0x10.
-void BSTIntrusiveRBTree_LeftRight_SetThisSide(REFR_Data_10 *pObject, void *pValue)
-{
-    pObject->unk10 = pValue;
-}
-}   // namespace f4m_140006ee0
-
 // @f4 0x140006ef0
 // BSTIntrusiveRBTree<BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::DBTraits> >::   bstintrusiverbtree.h:29
 namespace f4m_140006ef0 {
@@ -5575,27 +4625,6 @@ void BSTIntrusiveRBTree_LeftRight_SetThisSide_2(Object_Slot10 *pObject, void *pV
     pObject->unk10 = pValue;
 }
 }   // namespace f4m_140006ef0
-
-// @f4 0x140006f00
-// BSTIntrusiveRBTree<BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::EntryDB<BSSta   bstintrusiverbtree.h:37
-namespace f4m_140006f00 {
-struct Object_Slot18
-{
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0c;
-    int unk10;
-    int unk14;
-    void *unk18;
-};
-
-// Stores the given pointer in the object's slot at offset 0x18.
-void BSTIntrusiveRBTree_RightLeft_SetThisSide(Object_Slot18 *pObject, void *pValue)
-{
-    pObject->unk18 = pValue;
-}
-}   // namespace f4m_140006f00
 
 // @f4 0x140006f10
 // BSTIntrusiveRBTree<BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::DBTraits> >::   bstintrusiverbtree.h:37
@@ -5618,14 +4647,6 @@ void BSTIntrusiveRBTree_RightLeft_SetThisSide_2(Object_Slot18B *pObject, void *p
 }
 }   // namespace f4m_140006f10
 
-// @f4 0x140006f50
-// BSTLocklessQueue::PtrMultiProdCons<BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResourc   bstlocklessqueue.h:215
-namespace f4m_140006f50 {
-// Empty stub: returns immediately without touching any state.
-void BSTLocklessQueue_PtrMultiProdCons_Sync() {
-}
-}   // namespace f4m_140006f50
-
 // @f4 0x140006f60
 // BSTLocklessQueue::PtrMultiProdCons<BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxD   bstlocklessqueue.h:215
 namespace f4m_140006f60 {
@@ -5634,38 +4655,6 @@ void BSTLocklessQueue_PtrMultiProdCons_Sync_2()
 {
 }
 }   // namespace f4m_140006f60
-
-// @f4 0x140006f70
-// BSResource::Streamer<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::EntryDB<BSStaticTriShapeDB::DBTraits>    bsresourcestreamer.h:222
-namespace f4m_140006f70 {
-void* BSResource_Streamer_TableFind(const void* self, uintptr_t key)
-{
-    const uint8_t* const base = static_cast<const uint8_t*>(self);
-    uint32_t remaining = *reinterpret_cast<const uint32_t*>(base + 0x2404a0);
-    void* result = 0;
-    uint32_t probes = 0x8000;
-    uint32_t index = static_cast<uint32_t>(key >> 4) & 0x7fff;
-
-    while (remaining != 0 && probes != 0) {
-        void* entry = reinterpret_cast<void* const*>(base)[index];
-        if (entry == 0) {
-            remaining = 0;
-        } else if (entry != *reinterpret_cast<void* const*>(base + 0x240498)) {
-            if (*reinterpret_cast<const uintptr_t*>(static_cast<const uint8_t*>(entry) + 0x38) == key) {
-                result = entry;
-                remaining = 0;
-            } else {
-                --remaining;
-            }
-        }
-
-        index = (index * 5 + 1) & 0x7fff;
-        --probes;
-    }
-
-    return result;
-}
-}   // namespace f4m_140006f70
 
 // @f4 0x140006ff0
 // BSResource::Streamer<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::DBTraits> >::CArgs>,BSResource::EntryD   bsresourcestreamer.h:222
@@ -5705,41 +4694,6 @@ void* BSResource_Streamer_TableFind_2(void* self, uintptr_t key)
 }
 }   // namespace f4m_140006ff0
 
-// @f4 0x140007070
-// BSResource::Streamer<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::EntryDB<BSStaticTriShapeDB::DBTraits>    bsresourcestreamer.h:191
-namespace f4m_140007070 {
-struct BigItem {
-    char pad00[0x30];
-    void* link;
-    uint64_t key;
-};
-
-struct BigTable {
-    void* slots[0x8000];
-    char pad40000[0x200498];
-    void* sentinel;
-    int count;
-};
-
-void BSResource_Streamer_TableInsert(BigTable* table, BigItem* item)
-{
-    uint32_t index = (uint32_t)((item->key >> 4) & 0x7fff);
-    uint32_t found = 0x8000;
-    uint32_t tries = 0x8000;
-    while (found == 0x8000 && tries) {
-        void* entry = table->slots[index];
-        if (!entry || entry == table->sentinel)
-            found = index;
-        index = (index * 5 + 1) & 0x7fff;
-        --tries;
-    }
-    void** slot = &table->slots[found];
-    item->link = slot;
-    *slot = item;
-    ++table->count;
-}
-}   // namespace f4m_140007070
-
 // @f4 0x1400070e0
 // BSResource::Streamer<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::DBTraits> >::CArgs>,BSResource::EntryD   bsresourcestreamer.h:191
 namespace f4m_1400070e0 {
@@ -5775,39 +4729,6 @@ void BSResource_Streamer_TableInsert_2(SmallTable* table, SmallItem* item)
 }
 }   // namespace f4m_1400070e0
 
-// @f4 0x140007150
-// BSResource::Streamer<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::EntryDB<BSStaticTriShapeDB::DBTraits>    bsresourcestreamer.h:211
-namespace f4m_140007150 {
-// The engine-wide store: the pending value and the number of queued entries.
-struct PendingStore
-{
-    uint8_t unk0000[0x240498];
-    void* pending;    // 240498
-    uint32_t queued;  // 2404A0
-};
-
-// Queue entry whose slot at 0x30 receives the store's pending value.
-struct QueueSlot
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    void** slot;   // 30
-};
-
-// Hands the store's pending value to the entry's slot, clears the slot and drops
-// the store's queued count.
-void BSResource_Streamer_TableRemove(PendingStore* store, QueueSlot* entry)
-{
-    *entry->slot = store->pending;
-    entry->slot = 0;
-    --store->queued;
-}
-}   // namespace f4m_140007150
-
 // @f4 0x140007170
 // BSResource::Streamer<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::DBTraits> >::CArgs>,BSResource::EntryD   bsresourcestreamer.h:211
 namespace f4m_140007170 {
@@ -5841,25 +4762,6 @@ void BSResource_Streamer_TableRemove_2(PendingStoreSmall* store, QueuedSlotEntry
 }
 }   // namespace f4m_140007170
 
-// @f4 0x1400071b0
-// BSResource::Streamer<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::EntryDB<BSStaticTriShapeDB::DBTraits>    bsresourcestreamer.h:352
-namespace f4m_1400071b0 {
-extern "C" {
-void* BSTIntrusiveRBTree_Iterate(void* object);
-void BSTIntrusiveRBTree_Remove(void* object);
-}
-
-void FUN_1400064a0_remove(void* self, void* object) // src: Fallout 4 1.10.163
-{
-    void*& current = *reinterpret_cast<void**>(
-        static_cast<unsigned char*>(self) + 0x240490);
-    if (object == current)
-        current = BSTIntrusiveRBTree_Iterate(object);
-
-    BSTIntrusiveRBTree_Remove(object);
-}
-}   // namespace f4m_1400071b0
-
 // @f4 0x1400071f0
 // BSResource::Streamer<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::DBTraits> >::CArgs>,BSResource::EntryD   bsresourcestreamer.h:352
 namespace f4m_1400071f0 {
@@ -5887,32 +4789,6 @@ void noop()
 {
 }
 }   // namespace f4m_140007230
-
-// @f4 0x14299fd90
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::EntryD   bsresourcestreamer.h:162
-namespace f4m_14299fda0 {
-void destroy_MaxKeyValue();
-int atexit_f(void (*fn)());
-
-// Registers an exit-time cleanup routine.
-int init_MaxKeyValue()
-{
-    return atexit_f(destroy_MaxKeyValue);
-}
-}   // namespace f4m_14299fda0
-
-// @f4 0x14299fda0
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTraits<BGSTerrainVisibilityDataDB::DBTraits,BSResource::Ent   bsresourcestreamer.h:162
-namespace f4m_14299fdb0 {
-void destroy_MaxKeyValue_2();
-int atexit_f(void (*fn)());
-
-// Registers an exit-time cleanup routine.
-int init_MaxKeyValue_2()
-{
-    return atexit_f(destroy_MaxKeyValue_2);
-}
-}   // namespace f4m_14299fdb0
 
 // @f4 0x14299fdb0
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::DBTrai   bsresourcestreamer.h:162
@@ -5955,24 +4831,6 @@ void SubgraphDataUtils_init_EmptyIdentifierSC()
     SubgraphIdentifier_ctor(EmptyIdentifierSC_f, 0);
 }
 }   // namespace f4m_14299fde0
-
-// @f4 0x142b51580
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::
-namespace f4m_142b51590 {
-// Does nothing (an empty override or callback).
-void destroy_MaxKeyValue()
-{
-}
-}   // namespace f4m_142b51590
-
-// @f4 0x142b51590
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTraits<BGSTerrainVisibilityDataDB::DBTraits,BSResourc
-namespace f4m_142b515a0 {
-// Does nothing (an empty override or callback).
-void destroy_MaxKeyValue_2()
-{
-}
-}   // namespace f4m_142b515a0
 
 // @f4 0x142b515a0
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::

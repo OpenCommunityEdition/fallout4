@@ -14,6 +14,7 @@ template hkbNodeChildInfo * hkAllocateStack<hkbNodeChildInfo>(int, char const *)
 template void hkDeallocateStack<hkbNodeChildInfo>(hkbNodeChildInfo *, int);
 template hkArray<hkbNodeChildInfo, hkContainerHeapAllocator>::hkArray<hkbNodeChildInfo, hkContainerHeapAllocator>();
 template hkArrayBase<hkbNodeChildInfo>::hkArrayBase<hkbNodeChildInfo>();
+template hkLocalArray<hkbNodeChildInfo>::hkLocalArray(int);
 template hkArray<hkbNodeChildInfo, hkContainerHeapAllocator>::~hkArray<hkbNodeChildInfo, hkContainerHeapAllocator>();
 template hkArrayBase<hkbNodeChildInfo>::~hkArrayBase<hkbNodeChildInfo>();
 template hkLocalArray<hkbNodeChildInfo>::~hkLocalArray<hkbNodeChildInfo>();

@@ -5,7 +5,6 @@
 "9": {
 "??0hkStringBuf_getArray@f4m_14175d220@@QEAA@XZ": "?getArray@hkStringBuf@@QEAAAEAV?$hkArray@DUhkContainerTempAllocator@@@@XZ",
 "??MhkStringBuf@f4m_14175be20@@QEBA?AVhkBool@1@PEBD@Z": "??MhkStringBuf@@QEBA?AVhkBool@@PEBD@Z",
-"?_insertAt@?$hkArrayBase@D@f4m_14175d950@@QEAAXAEAVhkMemoryAllocator@2@HPEBDH@Z": "?_insertAt@?$hkArrayBase@D@@QEAAXAEAVhkMemoryAllocator@@HPEBDH@Z",
 "?_reserve@hkArrayUtil@f4m_14175c140@@SA?AUhkResult@2@AEAVhkMemoryAllocator@2@PEAXHH@Z": "?_reserve@hkArrayUtil@@SA?AUhkResult@@AEAVhkMemoryAllocator@@PEAXHH@Z",
 "?_reserve@hkArrayUtil@f4m_14175c730@@SA?AUhkResult@2@AEAVhkMemoryAllocator@2@PEAXHH@Z": "?_reserve@hkArrayUtil@@SA?AUhkResult@@AEAVhkMemoryAllocator@@PEAXHH@Z",
 "?_reserve@hkArrayUtil@f4m_14175c7b0@@SA?AUhkResult@2@AEAVhkMemoryAllocator@2@PEAXHH@Z": "?_reserve@hkArrayUtil@@SA?AUhkResult@@AEAVhkMemoryAllocator@@PEAXHH@Z",
@@ -28,7 +27,6 @@
 "?hkContainerTempAllocator_s_alloc@f4m_14175c730@@3VhkMemoryAllocator@1@A": "?s_alloc@hkContainerTempAllocator@@2UAllocator@1@A",
 "?hkContainerTempAllocator_s_alloc@f4m_14175c7b0@@3VhkMemoryAllocator@1@A": "?s_alloc@hkContainerTempAllocator@@2UAllocator@1@A",
 "?hkContainerTempAllocator_s_alloc@f4m_14175c8e0@@3EA": "?s_alloc@hkContainerTempAllocator@@2UAllocator@1@A",
-"?hkContainerTempAllocator_s_alloc@f4m_14175d950@@3VhkMemoryAllocator@1@A": "?s_alloc@hkContainerTempAllocator@@2UAllocator@1@A",
 "?hkMath_max2@f4m_14175d280@@YAHHH@Z": "hkMath::max2<int,int>",
 "?hkMath_min2@f4m_14175d270@@YAHHH@Z": "hkMath::min2<int,int>",
 "?hkMemUtil_memCpy@f4m_14175c850@@YAX_K0I@Z": "?memCpy@hkMemUtil@@YAXPEAXPEBXH@Z",
@@ -82,7 +80,6 @@
 "?hkString_strLen@f4m_14175c8e0@@YAIPEBX@Z": "?strLen@hkString@@YAHPEBD@Z",
 "?hkString_strStr@f4m_14175bc60@@YAPEAXPEAD@Z": "?strStr@hkString@@YAPEBDPEBD0@Z",
 "?indexOf@hkStringBuf@f4m_14175c030@@QEBAHDHH@Z": "?indexOf@hkStringBuf@@QEBAHDHH@Z",
-"?insertAt@?$hkArray@DUhkContainerTempAllocator@f4m_14175d950@@@f4m_14175d950@@QEAAXHPEBDH@Z": "?insertAt@?$hkArray@DUhkContainerTempAllocator@@@@QEAAXHPEBDH@Z",
 "?lastIndexOf@hkStringBuf@f4m_14175bd50@@QEBAHDHH@Z": "?lastIndexOf@hkStringBuf@@QEBAHDHH@Z",
 "?lastIndexOf@hkStringBuf@f4m_14175bd90@@QEBAHPEBDHH@Z": "?lastIndexOf@hkStringBuf@@QEBAHPEBDHH@Z",
 "?memCpy@hkMemUtil@f4m_14175c7b0@@YAXPEAXPEBXH@Z": "?memCpy@hkMemUtil@@YAXPEAXPEBXH@Z",

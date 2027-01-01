@@ -66,12 +66,18 @@ def build_dir(version):
 
 
 def load_config(version):
-    """config.json. One that `shares` the source and flags of another program of its build takes them from there."""
+    """config.json. A program that `shares_parts` with another of its build takes the flags of the older parts from there."""
     config = load_json(config_dir(version) / "config.json")
-    if "shares" in config:
-        other = load_json(config_dir(version.split("/")[0] + "/" + config["shares"]) / "config.json")
-        config = {**{k: v for k, v in other.items() if k in ("compiler", "cflags", "source_cflags")}, **config}
+    if "shares_parts" in config:
+        other = load_json(config_dir(version.split("/")[0] + "/" + config["shares_parts"]) / "config.json")
+        for key in ("cflags", "source_cflags"):
+            config[key] = {**{k: v for k, v in other[key].items() if key == "cflags" or is_part(k)}, **config[key]}
     return config
+
+
+def is_part(source):
+    """Whether a file holds older code that is not converted yet: FILE.part2.cpp."""
+    return re.search(r"\.part\d+\.\w+$", source) is not None
 
 
 def originals(version, config):
@@ -106,9 +112,14 @@ def glob_escape(text):
 
 
 def object_path(version, source):
-    """The object of a source file. Programs that share their source share it."""
-    build, inside = version.split("/")[0], source.split("/source/", 1)[1]
-    return f"build/{build}/obj/{inside.rsplit('.', 1)[0]}.obj"
+    """The object of a source file with all its parts."""
+    return f"build/{version}/obj/{source.split('/source/', 1)[1].rsplit('.', 1)[0]}.obj"
+
+
+def part_path(version, source):
+    """The object of one file. The programs of a build share those of the older parts."""
+    folder = version.split("/")[0] if is_part(source) else version
+    return f"build/{folder}/part/{source.split('/source/', 1)[1]}.obj"
 
 
 def names_path(source):
@@ -126,7 +137,7 @@ def flags_name(config, library, source):
     """The name of the flags of a file: its own, or those of its library. The parts are older code, with flags of their own."""
     if source in config["source_cflags"]:
         return config["source_cflags"][source]
-    return library["part_cflags"] if ".part" in source.rsplit("/", 1)[1] else library["cflags"]
+    return library["part_cflags"] if is_part(source) else library["cflags"]
 
 
 def command(config, build, flags):
@@ -252,8 +263,11 @@ def generate(chosen):
                         raw = []
                         for part in found:
                             cl = command(config, build, flags_of(config, cflags[part]))
-                            out = f"build/{build}/part/{part.split('/source/', 1)[1]}.obj"
+                            out = part_path(version, part)
                             raw.append(out)
+                            if out in made:
+                                continue
+                            made[out] = True
                             ninja += [f"build {escape(out)}: cl {escape(part)} | tools/cl.py", f"  cl = {quote(cl)}", ""]
                             commands.append({"directory": str(ROOT), "file": str(ROOT / part), "arguments": ["cl.exe", *cl[1 if WINDOWS else 2:], part]})
                         names = names_path(source)

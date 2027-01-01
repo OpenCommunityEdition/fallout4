@@ -34,6 +34,8 @@ template hkArray<hknpCsContactJacRange const *, hkContainerHeapAllocator>::hkArr
 template hkArrayBase<hkBlockStreamBase::Range const *>::hkArrayBase<hkBlockStreamBase::Range const *>();
 template hkArrayBase<hknpCsContactJacRange const *>::hkArrayBase<hknpCsContactJacRange const *>();
 template hkHandle<unsigned short, 65535, hkTaskGraph::TaskIdDiscriminant>::hkHandle<unsigned short, 65535, hkTaskGraph::TaskIdDiscriminant>();
+template hkLocalArray<hkBlockStreamBase::Range const *>::hkLocalArray(int);
+template hkLocalArray<hknpCsContactJacRange const *>::hkLocalArray(int);
 template hkPadSpu<unsigned int *>::hkPadSpu<unsigned int *>();
 template hkPadSpu<hkBlockStreamBase::Range *>::hkPadSpu<hkBlockStreamBase::Range *>();
 template hkPadSpu<hkBlockStreamAllocator *>::hkPadSpu<hkBlockStreamAllocator *>();

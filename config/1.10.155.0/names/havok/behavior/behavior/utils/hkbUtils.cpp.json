@@ -91,27 +91,5 @@
 "hkMemoryRouter_s_memoryRouter": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
 "hkbUtils_collectActiveNodesInternal": "?collectActiveNodesInternal@hkbUtils@@CAXAEBVhkbContext@@PEAVhkbNode@@AEAV?$hkArray@PEAUhkbNodeInfo@@UhkContainerHeapAllocator@@@@@Z",
 "linearLimit_f": "linearLimit"
-},
-"7": {
-"?hkArrayUtil_reserveMore@f4m_141883e30@@YAXAEAVhkMemoryAllocator@1@PEAXH@Z": "?_reserveMore@hkArrayUtil@@SAXAEAVhkMemoryAllocator@@PEAXH@Z",
-"?hkArray_pushBack@?$hkArray@_K@f4m_141883e30@@QEAAXAEB_K@Z": "?pushBack@?$hkArray@PEAVhkbNode@@UhkContainerTempAllocator@@@@QEAAXAEBQEAVhkbNode@@@Z",
-"?hkContainerHeapAllocator_s_alloc@f4m_141883a50@@3PAEA": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
-"?hkContainerTempAllocator_s_alloc@f4m_141883e30@@3VhkMemoryAllocator@1@A": "?s_alloc@hkContainerTempAllocator@@2UAllocator@1@A",
-"?hkMapBase_clearAndDeallocate@f4m_141883a50@@YAXPEAX0@Z": "?clearAndDeallocate@?$hkMapBase@_K_KU?$hkMapOperations@_K@@@@QEAAXAEAVhkMemoryAllocator@@@Z",
-"?hkMapBase_dtor@f4m_141883a50@@YAXPEAX@Z": "??1?$hkMapBase@_K_KU?$hkMapOperations@_K@@@@QEAA@XZ",
-"?hkPointerMap_dtor_2@f4m_141883a50@@YAXPEAX@Z": "??1?$hkPointerMap@PEBVhkbNode@@HUhkContainerHeapAllocator@@@@QEAA@XZ",
-"DAT_142c630d0": "??_C@_02DNLMNFDE@Et?$AA@",
-"coeff4_f": "coeff4",
-"hkArrayBase_pushBack": "?_pushBack@?$hkArrayBase@UNodeBehaviorPair@hkbUtils@@@@QEAAXAEAVhkMemoryAllocator@@AEBUNodeBehaviorPair@hkbUtils@@@Z",
-"hkArrayUtil_reserveMore": "?_reserveMore@hkArrayUtil@@SAXAEAVhkMemoryAllocator@@PEAXH@Z",
-"hkLifoAllocator_allocateFromNewSlab": "?allocateFromNewSlab@hkLifoAllocator@@IEAAPEAXH@Z",
-"hkLifoAllocator_slowBlockFree": "?slowBlockFree@hkLifoAllocator@@IEAAXPEAXH@Z",
-"hkMath_hkSse_floatHalf": "?hkSse_floatHalf@hkMath@@3QBHB",
-"hkMath_hkSse_floatOne": "?hkSse_floatOne@hkMath@@3QBHB",
-"hkMath_hkSse_piOver2": "?hkSse_piOver2@hkMath@@3QBHB",
-"hkMath_hkSse_signMask": "?hkSse_signMask@hkMath@@3QBHB",
-"hkMemoryRouter_s_memoryRouter": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
-"hkbUtils_collectActiveNodesInternal": "?collectActiveNodesInternal@hkbUtils@@CAXAEBVhkbContext@@PEAVhkbNode@@AEAV?$hkArray@PEAUhkbNodeInfo@@UhkContainerHeapAllocator@@@@@Z",
-"linearLimit_f": "linearLimit"
 }
 }

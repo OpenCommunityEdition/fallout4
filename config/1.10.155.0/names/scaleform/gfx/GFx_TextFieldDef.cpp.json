@@ -99,19 +99,16 @@
 "?GFx_TextKeyMap_scalar_deleting_destructor@f4m_1422f7770@@YAPEAUObject@1@PEAU21@H@Z": "??_ETextKeyMap@GFx@Scaleform@@UEAAPEAXI@Z",
 "?InitWindowsKeyMap@TextKeyMap@GFx@Scaleform@f4m_1422f7ec0@@QEAAPEAV1234@XZ": "?InitWindowsKeyMap@TextKeyMap@GFx@Scaleform@@QEAAPEAV123@XZ",
 "?InsertAt@?$ArrayBase@U?$ArrayData@UKeyMapEntry@TextKeyMap@GFx@Scaleform@f4m_1422f77d0@@U?$AllocatorGH@UKeyMapEntry@TextKeyMap@GFx@Scaleform@f4m_1422f77d0@@$01@45@UArrayDefaultPolicy@45@@Scaleform@f4m_1422f77d0@@@Scaleform@f4m_1422f77d0@@QEAAX_KAEBUKeyMapEntry@TextKeyMap@GFx@23@@Z": "?InsertAt@?$ArrayBase@U?$ArrayData@UKeyMapEntry@TextKeyMap@GFx@Scaleform@@U?$AllocatorGH@UKeyMapEntry@TextKeyMap@GFx@Scaleform@@$01@4@UArrayDefaultPolicy@4@@Scaleform@@@Scaleform@@QEAAX_KAEBUKeyMapEntry@TextKeyMap@GFx@2@@Z",
-"?InsertAt@?$ArrayBase@U?$ArrayData@UKeyMapEntry@TextKeyMap@GFx@Scaleform@f4m_1422f8e10@@U?$AllocatorGH@UKeyMapEntry@TextKeyMap@GFx@Scaleform@f4m_1422f8e10@@$01@45@UArrayDefaultPolicy@45@@Scaleform@f4m_1422f8e10@@@Scaleform@f4m_1422f8e10@@QEAAX_KAEBUKeyMapEntry@TextKeyMap@GFx@23@@Z": "?InsertAt@?$ArrayBase@U?$ArrayData@UKeyMapEntry@TextKeyMap@GFx@Scaleform@@U?$AllocatorGH@UKeyMapEntry@TextKeyMap@GFx@Scaleform@@$01@4@UArrayDefaultPolicy@4@@Scaleform@@@Scaleform@@QEAAX_KAEBUKeyMapEntry@TextKeyMap@GFx@2@@Z",
 "?PopulateBuffer@Stream@GFx@Scaleform@f4m_1422f9640@@AEAA_NH@Z": "?PopulateBuffer@Stream@GFx@Scaleform@@AEAA_NH@Z",
 "?ReadS16@Stream@GFx@Scaleform@f4m_1422f9640@@QEAAFXZ": "?ReadS16@Stream@GFx@Scaleform@@QEAAFXZ",
 "?Release@RefCountNTSImpl@Scaleform@f4m_1422f9bd0@@QEBAXXZ": "?Release@RefCountNTSImpl@Scaleform@@QEBAXXZ",
 "?Release@Resource@GFx@Scaleform@f4m_1422f75d0@@QEAAXXZ": "?Release@Resource@GFx@Scaleform@@QEAAXXZ",
 "?Render_Matrix3x4_Identity@f4m_142b24460@@3UNiMatrix3@1@A": "?Identity@?$Matrix3x4@M@Render@Scaleform@@2V123@A",
 "?Reserve@?$ArrayDataBase@UKeyMapEntry@TextKeyMap@GFx@Scaleform@f4m_1422f9760@@U?$AllocatorGH@UKeyMapEntry@TextKeyMap@GFx@Scaleform@f4m_1422f9760@@$01@45@UArrayDefaultPolicy@45@@Scaleform@f4m_1422f9760@@QEAAXPEBX_K@Z": "?Reserve@?$ArrayDataBase@UKeyMapEntry@TextKeyMap@GFx@Scaleform@@U?$AllocatorGH@UKeyMapEntry@TextKeyMap@GFx@Scaleform@@$01@4@UArrayDefaultPolicy@4@@Scaleform@@QEAAXPEBX_K@Z",
-"?Resize@?$ArrayData@UKeyMapEntry@TextKeyMap@GFx@Scaleform@f4m_1422f8e10@@U?$AllocatorGH@UKeyMapEntry@TextKeyMap@GFx@Scaleform@f4m_1422f8e10@@$01@45@UArrayDefaultPolicy@45@@Scaleform@f4m_1422f8e10@@QEAAX_K@Z": "?Resize@?$ArrayData@UKeyMapEntry@TextKeyMap@GFx@Scaleform@@U?$AllocatorGH@UKeyMapEntry@TextKeyMap@GFx@Scaleform@@$01@4@UArrayDefaultPolicy@4@@Scaleform@@QEAAX_K@Z",
 "?Resize@?$ArrayData@UKeyMapEntry@TextKeyMap@GFx@Scaleform@f4m_1422f9760@@U?$AllocatorGH@UKeyMapEntry@TextKeyMap@GFx@Scaleform@f4m_1422f9760@@$01@45@UArrayDefaultPolicy@45@@Scaleform@f4m_1422f9760@@QEAAX_K@Z": "?Resize@?$ArrayData@UKeyMapEntry@TextKeyMap@GFx@Scaleform@@U?$AllocatorGH@UKeyMapEntry@TextKeyMap@GFx@Scaleform@@$01@4@UArrayDefaultPolicy@4@@Scaleform@@QEAAX_K@Z",
 "?Scaleform_ArrayData_Resize@?$ArrayData@UKeyMapEntry@TextKeyMap@GFx@Scaleform@f4m_1422f7ec0@@@Scaleform@f4m_1422f7ec0@@QEAAX_K@Z": "?Resize@?$ArrayData@UKeyMapEntry@TextKeyMap@GFx@Scaleform@@U?$AllocatorGH@UKeyMapEntry@TextKeyMap@GFx@Scaleform@@$01@4@UArrayDefaultPolicy@4@@Scaleform@@QEAAX_K@Z",
 "?Scaleform_ConstructorMov_Construct@f4m_1422f7890@@YAXPEAUObject_1422f7890@1@@Z": "?Construct@?$ConstructorMov@UKeyMapEntry@TextKeyMap@GFx@Scaleform@@@Scaleform@@SAXPEAX@Z",
 "?Scaleform_ConstructorMov_ConstructArray@f4m_1422f78c0@@YAX_J0@Z": "?ConstructArray@?$ConstructorMov@UKeyMapEntry@TextKeyMap@GFx@Scaleform@@@Scaleform@@SAXPEAX_K@Z",
-"?Scaleform_ConstructorMov_CopyArrayBackward@f4m_1422f78f0@@YAXPEAXPEBX_K@Z": "?CopyArrayBackward@?$ConstructorMov@UKeyMapEntry@TextKeyMap@GFx@Scaleform@@@Scaleform@@SAXPEAUKeyMapEntry@TextKeyMap@GFx@2@PEBU3452@_K@Z",
 "?Scaleform_Memory_pGlobalHeap@Scaleform@f4m_1422f75d0@@3PEAVMemoryHeap@12@EA": "?pGlobalHeap@Memory@Scaleform@@2PEAVMemoryHeap@2@EA",
 "?Scaleform_Memory_pGlobalHeap@f4m_1422f74e0@@3PEAVMemoryHeap@1@EA": "?pGlobalHeap@Memory@Scaleform@@2PEAVMemoryHeap@2@EA",
 "?Scaleform_Memory_pGlobalHeap@f4m_1422f7670@@3PEAUObject2@1@EA": "?pGlobalHeap@Memory@Scaleform@@2PEAVMemoryHeap@2@EA",
@@ -137,8 +134,6 @@
 "?SetText@Clipboard@GFx@Scaleform@f4m_1422f9bd0@@QEAAXPEB_W_K@Z": "?SetText@Clipboard@GFx@Scaleform@@QEAAXPEB_W_K@Z",
 "?TextKeyMap_KeyMapEntry_ctor@f4m_1422f73d0@@YAPEAUObject@1@PEAU21@@Z": "??0KeyMapEntry@TextKeyMap@GFx@Scaleform@@QEAA@XZ",
 "?init_Identity@f4m_142b24460@@YAXXZ": "`dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity''",
-"?memmove_f@f4m_1422f78f0@@YAXPEAXPEBX_K@Z": "memmove",
-"?memmove_f@f4m_1422f8e10@@YAXPEAXPEBX_K@Z": "memmove",
 "Scaleform_ArrayDataBase_Reserve": "?Reserve@?$ArrayDataBase@UKeyMapEntry@TextKeyMap@GFx@Scaleform@@U?$AllocatorGH@UKeyMapEntry@TextKeyMap@GFx@Scaleform@@$01@4@UArrayDefaultPolicy@4@@Scaleform@@QEAAXPEBX_K@Z"
 }
 }

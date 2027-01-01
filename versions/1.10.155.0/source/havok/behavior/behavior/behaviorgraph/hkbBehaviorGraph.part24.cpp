@@ -2,76 +2,6 @@
 #include <stdint.h>
 #include <intrin.h>
 
-// @f4 0x141748020
-// hkArray<hkbNode *,hkContainerHeapAllocator>::pushBack   hkarray.h:345
-namespace f4m_141748030 {
-class hkbNode;
-
-class hkMemoryAllocator
-{
-};
-
-class hkContainerHeapAllocator : public hkMemoryAllocator
-{
-};
-
-// hkContainerHeapAllocator::s_alloc
-extern "C" hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
-
-struct hkTypeIsPod
-{
-};
-
-struct hkTypeIsClass
-{
-};
-
-template <typename T>
-struct hkIsPodType
-{
-    typedef hkTypeIsPod type;
-};
-
-class hkArrayUtil
-{
-public:
-    static void _reserveMore(hkMemoryAllocator& allocator, void* array, int sizeElem);
-
-    template <typename T>
-    static void constructWithCopy(T* t, int n, T const& tcopy, hkTypeIsPod)
-    {
-        for (int i = 0; i < n; ++i)
-            t[i] = tcopy;
-    }
-};
-
-template <typename T>
-class hkArrayBase
-{
-public:
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-template <typename T, typename Allocator>
-class hkArray : public hkArrayBase<T>
-{
-public:
-    void pushBack(T const& e);
-};
-
-// src: PC_PDB_2019 0x141748030
-template <>
-void hkArray<hkbNode*, hkContainerHeapAllocator>::pushBack(hkbNode* const& e)
-{
-    if (m_size == (m_capacityAndFlags & 0x3FFFFFFF))
-        hkArrayUtil::_reserveMore(hkContainerHeapAllocator_s_alloc, this, sizeof(hkbNode*));
-    hkArrayUtil::constructWithCopy(m_data + m_size, 1, e, hkIsPodType<hkbNode*>::type());
-    m_size++;
-}
-}   // namespace f4m_141748030
-
 // @f4 0x1417480e0
 // hkArray<hkRefPtr<hkbNodeInternalStateInfo>,hkContainerHeapAllocator>::pushBack   hkarray.h:345
 namespace f4m_1417480f0 {
@@ -175,18 +105,6 @@ void hkArray<T, A>::pushBack(const T& t)
 
 template class hkArray<hkRefPtr<hkbNodeInternalStateInfo>, hkContainerHeapAllocator>;
 }   // namespace f4m_1417480f0
-
-// @f4 0x1417481c0
-// hkPointerMap<hkbNode *,hkbNode *,hkContainerHeapAllocator>::remove   hkpointermap.h:209
-namespace f4m_1417481d0 {
-void hkMapBase_remove(void*, void*);
-
-void* hkPointerMap_remove(void* apArg1, void* apArg2)
-{
-    hkMapBase_remove(apArg1, apArg2);
-    return apArg2;
-}
-}   // namespace f4m_1417481d0
 
 // @f4 0x1417483c0
 // hkRefPtr<hkbVariableValueSet>::setAndDontIncrementRefCount   hkrefptr.inl:139

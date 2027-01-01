@@ -290,15 +290,6 @@ void* TESRegionGrassObject_GetObjectA(UnkObject* self) {
 }
 }   // namespace f4m_140291500
 
-// @f4 0x140291520
-// TESRegionPoint::SetX   tesregionpoint.h:46
-namespace f4m_140291530 {
-void TESRegionPoint_SetX(float* value, float source)
-{
-    *value = source;
-}
-}   // namespace f4m_140291530
-
 // @f4 0x140291530
 // TESRegionPoint::SetY   tesregionpoint.h:47
 namespace f4m_140291540 {

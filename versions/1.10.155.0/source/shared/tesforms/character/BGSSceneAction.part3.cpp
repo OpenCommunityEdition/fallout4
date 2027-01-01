@@ -836,59 +836,6 @@ bool lambda_933c79b9(void* const& item)
 }
 }   // namespace f4m_140597c10
 
-// @f4 0x140597c30
-// BSTScatterTableKernel<BSTScatterTableTraits<BGSSceneActionDialogue *,FOVDATA,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<BGSSceneActionDialogue *>,BSTScatterTableHeapAllocator<BST   bstscattertable.h:606
-namespace f4m_140597c40 {
-// Bucket of a scatter table keyed by an 8-byte value.
-struct ScatterTableEntry64 {
-    uint64_t key;
-    uint64_t value;
-    ScatterTableEntry64* next;
-};
-
-// Scatter table header; the entry storage is passed separately.
-struct ScatterTable64 {
-    uint32_t pad00;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t pad0C;
-    ScatterTableEntry64* sentinel;
-};
-
-// src: reasoned name; BSTScatterTable-style remove: unlinks the entry with the key from its chain.
-bool ScatterTable64_Remove_140597c40(ScatterTable64* table, ScatterTableEntry64* entries, uint32_t hash, const uint64_t* key)
-{
-    bool removed = false;
-    if (entries) {
-        ScatterTableEntry64* entry = &entries[hash & (table->capacity - 1)];
-        if (entry->next) {
-            ScatterTableEntry64* prev = 0;
-            do {
-                if (entry->key == *key) {
-                    ScatterTableEntry64* next = entry->next;
-                    removed = true;
-                    if (next == table->sentinel) {
-                        if (prev) {
-                            prev->next = table->sentinel;
-                        }
-                        entry->next = 0;
-                    } else {
-                        entry->next = 0;
-                        memcpy_s(entry, sizeof(ScatterTableEntry64), next, sizeof(ScatterTableEntry64));
-                        next->next = 0;
-                    }
-                    ++table->freeCount;
-                } else {
-                    prev = entry;
-                    entry = entry->next;
-                }
-            } while (!removed && entry != table->sentinel);
-        }
-    }
-    return removed;
-}
-}   // namespace f4m_140597c40
-
 // @f4 0x140597d00
 // BGSSceneActionDialogue::BGSSceneActionDialogue   bgssceneactiondialogue.h:57
 namespace f4m_140597d10 {
@@ -1318,73 +1265,6 @@ void* BGSSceneActionRadio_scalar_deleting_destructor(PolymorphicObject* object, 
     return object;
 }
 }   // namespace f4m_140598250
-
-// @f4 0x1405982c0
-// BSTHashMapBase<BSTHashMapTraits<BGSSceneActionDialogue *,FOVDATA,BSTDefaultScatterTable<BGSSceneActionDialogue *,FOVDATA> > >::Remove   bsthashmap.h:238
-namespace f4m_1405982d0 {
-struct UnkTable_1405982d0
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* unk20;
-};
-
-struct UnkOwner_1405982d0
-{
-    uint64_t unk00;
-    UnkTable_1405982d0 table;
-};
-
-void BSCRC32_GenerateCRC(uint32_t* hash, uint64_t key, uint32_t seed);
-void BSTScatterTableKernel_ConditionalRemoveAt(UnkTable_1405982d0* table, void* entries, uint32_t hash, uint64_t* key, bool* result);
-
-void BSTHashMapBase_Remove(UnkOwner_1405982d0* owner, uint64_t* key)
-{
-    UnkTable_1405982d0* table = &owner->table;
-    uint32_t hash;
-    bool result;
-    BSCRC32_GenerateCRC(&hash, *key, 0);
-    BSTScatterTableKernel_ConditionalRemoveAt(table, table->unk20, hash, key, &result);
-}
-}   // namespace f4m_1405982d0
-
-// @f4 0x140598310
-// BSTScatterTableKernel<BSTScatterTableTraits<BGSSceneActionDialogue *,FOVDATA,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<BGSSceneActionDialogue *>,BSTScatterTableHeapAllocator<BST   bstscattertable.h:691
-namespace f4m_140598320 {
-uintptr_t BSTScatterTableKernel_ConditionalRemoveAt(void* self, void* a, void* b, void* c, void* scratch);
-
-uintptr_t BSTScatterTableKernel_Remove(void* self, void* a, void* b, void* c)
-{
-    uintptr_t scratch[1];
-    return BSTScatterTableKernel_ConditionalRemoveAt(self, a, b, c, scratch);
-}
-}   // namespace f4m_140598320
-
-// @f4 0x140598330
-// BSTScatterTableBase<BSTScatterTableTraits<BGSSceneActionDialogue *,FOVDATA,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<BGSSceneActionDialogue *>,BSTScatterTableHeapAllocator<BSTSc   bstscattertable.h:1159
-namespace f4m_140598340 {
-struct HashMap_140598340
-{
-	uint64_t unk00;  // 00
-	uint64_t unk08;  // 08
-	uint64_t unk10;  // 10
-	uint64_t unk18;  // 18
-	void* entries;   // 20
-};
-
-void BSCRC32_GenerateCRC(uint32_t* a_hash, void* a_key, uint32_t a_seed);
-bool BSTScatterTableKernel_ConditionalRemoveAt(HashMap_140598340* a_map, void* a_entries, uint32_t a_hash, void** a_key, bool* a_result);
-
-bool BSTScatterTableBase_RemoveImpl(HashMap_140598340* a_map, void** a_key)
-{
-	uint32_t hash;
-	bool result;
-	BSCRC32_GenerateCRC(&hash, *a_key, 0);
-	return BSTScatterTableKernel_ConditionalRemoveAt(a_map, a_map->entries, hash, a_key, &result);
-}
-}   // namespace f4m_140598340
 
 // @f4 0x1429d4ea0
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::EntryD   bsresourcestreamer.h:162

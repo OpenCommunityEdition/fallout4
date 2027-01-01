@@ -7,7 +7,6 @@
 "??_7hkbReferencePoseGenerator@f4m_1418a5230@@6B@": "??_7hkbReferencePoseGenerator@@6B@"
 },
 "3": {
-"??3hkbReferencePoseGenerator@f4m_1418a52b0@@SAXPEAX_K@Z": "??3hkbReferencePoseGenerator@@SAXPEAX_K@Z",
 "?DAT_142dc2218@f4m_1418a5090@@3PAPEBXA": "??_7hkbGenerator@@6B@",
 "?DAT_142dc2218@f4m_1418a50e0@@3PAEA": "??_7hkbGenerator@@6B@",
 "?DAT_142dc2218@f4m_1418a5140@@3PAEA": "??_7hkbGenerator@@6B@",
@@ -15,8 +14,6 @@
 "?DAT_142dcdda8@f4m_1418a50e0@@3PAEA": "??_7hkbReferencePoseGenerator@@6B@",
 "?DAT_142dcdda8@f4m_1418a5140@@3PAEA": "??_7hkbReferencePoseGenerator@@6B@",
 "?hkMemoryRouter_s_memoryRouter@f4m_1418a51a0@@3IA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
-"?hkMemoryRouter_s_memoryRouter@f4m_1418a5280@@3IA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
-"?hkMemoryRouter_s_memoryRouter@f4m_1418a52b0@@3KA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
 "?hkbGeneratorPartitionInfo_ctor@f4m_1418a5090@@YAXPEAX@Z": "??0hkbGeneratorPartitionInfo@@QEAA@XZ",
 "?hkbGeneratorPartitionInfo_ctor@f4m_1418a50e0@@YAXPEAX@Z": "??0hkbGeneratorPartitionInfo@@QEAA@XZ",
 "?hkbGeneratorPartitionInfo_ctor@f4m_1418a5140@@YAXPEAX@Z": "??0hkbGeneratorPartitionInfo@@QEAA@XZ",
@@ -30,7 +27,6 @@
 "?hkbReferencePoseGenerator_ctor_3@f4m_1418a5140@@YAPEAXPEAUObject@1@PEAUObject2@1@@Z": "??0hkbReferencePoseGenerator@@QEAA@AEBV0@@Z",
 "?hkbReferencePoseGenerator_ctor_3@f4m_1418a51a0@@YAX_K0@Z": "??0hkbReferencePoseGenerator@@QEAA@AEBV0@@Z",
 "?hkbReferencePoseGenerator_generate@f4m_1418a51f0@@YAXPEAUFirstArg_1418a51f0@1@PEAPEAUHolder_1418a51f0@1@@Z": "?generate@hkbReferencePoseGenerator@@UEBAXAEBVhkbContext@@PEAPEBVhkbGeneratorOutput@@AEAV3@M@Z",
-"?hkbReferencePoseGenerator_op_new@f4m_1418a5280@@YAX_K@Z": "??2hkbReferencePoseGenerator@@SAPEAX_K@Z",
 "?target_1418a5300@f4m_1418a5300@@YAPEAUhkObj@1@PEAU21@I@Z": "??_EhkbReferencePoseGenerator@@UEAAPEAXI@Z",
 "hkMemoryRouter_s_memoryRouter": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
 "hkbGenerator_dtor": "??1hkbGenerator@@UEAA@XZ"

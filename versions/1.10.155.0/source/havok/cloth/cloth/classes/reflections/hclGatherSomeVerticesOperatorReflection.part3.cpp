@@ -185,29 +185,6 @@ hclGatherSomeVerticesOperator::~hclGatherSomeVerticesOperator() throw()
 }
 }   // namespace f4m_141dfbbd0
 
-// @f4 0x141dfbca0
-// hclGatherSomeVerticesOperator::`scalar deleting destructor'
-namespace f4m_141dfbcb0 {
-void hclGatherSomeVerticesOperator_dtor(void* object);
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
-extern unsigned long hkMemoryRouter_s_memoryRouter;
-typedef void (*FreePhysicsStorage)(void*, void*, uint32_t);
-
-// src: RTTI hclGatherSomeVerticesOperator; REASONED destroys the object and conditionally releases its storage.
-void* DeletehclGatherSomeVerticesOperator(void* object, uint32_t flags) {
-    hclGatherSomeVerticesOperator_dtor(object);
-    if (flags & 1) {
-        uint16_t storedSize = *reinterpret_cast<uint16_t*>(static_cast<unsigned char*>(object) + 0xA);
-        const uint32_t size = storedSize == 0xFFFF ? 64 : storedSize;
-        auto context = static_cast<unsigned char*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        void* allocator = *reinterpret_cast<void**>(context + 0x58);
-        auto methods = *static_cast<FreePhysicsStorage**>(allocator);
-        methods[2](allocator, object, size);
-    }
-    return object;
-}
-}   // namespace f4m_141dfbcb0
-
 // @f4 0x142b0c6f0
 // `dynamic initializer for 'hclGatherSomeVerticesOperatorClass''   hclgathersomeverticesoperatorreflection.cpp:109
 namespace f4m_142b0c700 {

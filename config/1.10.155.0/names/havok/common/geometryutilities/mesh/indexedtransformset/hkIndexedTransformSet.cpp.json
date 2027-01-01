@@ -19,8 +19,6 @@
 "?hkContainerHeapAllocator_s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A"
 },
 "4": {
-"??0hkStringPtr@f4m_141ab8400@@QEAA@XZ": "??0hkStringPtr@@QEAA@XZ",
-"??1hkStringPtr@f4m_141ab8400@@QEAA@XZ": "??1hkStringPtr@@QEAA@XZ",
 "?DAT_142e071f0@f4m_141ab7d10@@3PAEA": "??_7hkIndexedTransformSet@@6B@",
 "?DAT_143828620@f4m_141ab6e80@@3VhkVector4f@1@B": "?g_vectorfConstants@@3QBT__m128@@B+0x1d0",
 "?DAT_143828630@f4m_141ab6e80@@3VhkVector4f@1@B": "?g_vectorfConstants@@3QBT__m128@@B+0x1e0",
@@ -35,7 +33,6 @@
 "?hkIndexedTransformSet_ctor@f4m_141ab7d10@@YAPEAUObject@1@PEAU21@@Z": "??0hkIndexedTransformSet@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
 "?setInverseMatrices@hkIndexedTransformSet@f4m_141ab6df0@@QEAAXHPEBUhkMatrix4f@2@H@Z": "?setInverseMatrices@hkIndexedTransformSet@@QEAAXHPEBVhkMatrix4f@@H@Z",
 "?setMatrices@hkIndexedTransformSet@f4m_141ab6db0@@QEAAXHPEBVhkMatrix4f@2@H@Z": "?setMatrices@hkIndexedTransformSet@@QEAAXHPEBVhkMatrix4f@@H@Z",
-"?setSizeUnchecked@?$hkArrayBase@VhkStringPtr@f4m_141ab8400@@@f4m_141ab8400@@QEAAXH@Z": "?setSizeUnchecked@?$hkArrayBase@VhkStringPtr@@@@QEAAXH@Z",
 "?target_141ab7f60@f4m_141ab7f60@@YAPEAUhkObj@1@PEAU21@I@Z": "??_EhkIndexedTransformSet@@UEAAPEAXI@Z",
 "hkContainerHeapAllocator_s_alloc": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
 "hkIndexedTransformSet_dtor": "??1hkIndexedTransformSet@@UEAA@XZ",

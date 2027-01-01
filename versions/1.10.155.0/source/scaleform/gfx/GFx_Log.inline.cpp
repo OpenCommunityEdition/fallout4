@@ -6,6 +6,9 @@
 #include "scaleform/kernel/sf_refcount.h"
 #include "scaleform/render/render_matrix2x4.h"
 
+template unsigned __int64 Scaleform::Format<int, int, int, int>(Scaleform::MsgFormat::Sink const &, char const *, int const &, int const &, int const &, int const &);
+template unsigned __int64 Scaleform::Format<float, float, float, float, float, float>(Scaleform::MsgFormat::Sink const &, char const *, float const &, float const &, float const &, float const &, float const &, float const &);
+template unsigned __int64 Scaleform::Format<float, float, float, float, float, float, float, float>(Scaleform::MsgFormat::Sink const &, char const *, float const &, float const &, float const &, float const &, float const &, float const &, float const &, float const &);
 template void Scaleform::MsgFormat::FormatD1<float>(float const &);
 template Scaleform::GFx::LogBase<Scaleform::GFx::LogState>::LogBase<Scaleform::GFx::LogState>();
 template Scaleform::Ptr<Scaleform::Log>::Ptr(Scaleform::Log *);

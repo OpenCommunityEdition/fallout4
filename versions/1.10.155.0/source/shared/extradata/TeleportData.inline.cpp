@@ -3,5 +3,8 @@
 class __declspec(dllexport) TESForm;
 
 #include "shared/formcomponents/tesform.h"
+#include "shared/tesforms/world/tesobjectcell.h"
 
-
+template bool TESForm::InitItemT<TESObjectCELL>(TESObjectCELL *&, unsigned int &, TESForm *);
+template bool TESForm::InitItemTT<TESObjectCELL, TESForm::DefaultFormIDResolver<TESObjectCELL>>(TESObjectCELL *&, unsigned int &, TESForm *);
+template TESObjectCELL * TESForm::DefaultFormIDResolver<TESObjectCELL>::operator()(unsigned int &);

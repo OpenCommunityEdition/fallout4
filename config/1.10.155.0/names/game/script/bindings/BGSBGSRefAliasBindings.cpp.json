@@ -164,8 +164,6 @@
 "?lambda_3763db3e_op_call@f4m_1413b18f0@@YA_NPEAPEAPEAXPEAPEAX@Z": "<lambda_3763db3ea44bebb6b5a5ba80abe5d030>::operator()",
 "?lambda_3c4e3d61_op_call@f4m_1413b2100@@YA_NPEAIPEAPEAX@Z": "<lambda_3c4e3d6122eeecb6e0edac7e38031e3d>::operator()",
 "?lambda_9278c370_op_call@f4m_1413b2080@@YA_NPEAIPEAPEAX@Z": "<lambda_9278c3700b0dba00331205d22f28600b>::operator()",
-"?lambda_c7d8e5cc@f4m_1413b1960@@YAHPEAUClosable221@1@@Z": "<lambda_c7d8e5cc0b2e940b0924cd442fa313f0>::<helper_func_cdecl>",
-"?lambda_c7d8e5cc_op_call@f4m_1413b1930@@YAHPEAXPEAUClosable21e@1@@Z": "<lambda_c7d8e5cc0b2e940b0924cd442fa313f0>::operator()",
 "?sUserFlagConditional_f@f4m_142ad7b10@@3VBSFixedString@1@A": "sUserFlagConditional",
 "?sUserFlagConditional_f@f4m_142bf8e90@@3DA": "sUserFlagConditional",
 "BSScript_Object_GetHandle": "?GetHandle@Object@BSScript@@QEBA_KXZ",

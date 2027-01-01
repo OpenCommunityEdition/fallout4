@@ -3810,58 +3810,6 @@ void BSTValueEventSource<QuickContainerStateEvent>::SetValue(const QuickContaine
 }
 }   // namespace f4m_140aa5f10
 
-// @f4 0x140aa6020
-// BSTValueEventSource<BlockPipboyOpeningEvent>::SetValueIfDifferent   bstvalueevent.h:353
-namespace f4m_140aa6030 {
-struct LockedValue
-{
-    char field_0[8];
-    uint8_t value;
-    uint8_t hasValue;
-    char field_a[2];
-    BSSpinLock lock;
-};
-
-void BSSpinLock_Lock(BSSpinLock* lock, uint32_t flags);
-void BSTValueEventSource_BroadcastEvent(LockedValue* object);
-
-struct SpinLockGuard
-{
-    BSSpinLock* lock;
-
-    SpinLockGuard(BSSpinLock* target) : lock(target)
-    {
-        BSSpinLock_Lock(lock, 0);
-    }
-    ~SpinLockGuard()
-    {
-        if (lock) {
-            lock->Unlock();
-        }
-    }
-};
-
-inline bool Matches(const LockedValue* object, uint8_t hasValue, uint8_t newValue)
-{
-    return hasValue != 0 && object->value == newValue ? 1 : 0;
-}
-
-// Sets a cached byte under its lock; returns whether the value changed.
-bool BSTValueEventSource_SetValueIfDifferent(LockedValue* object, const uint8_t* newValue)
-{
-    SpinLockGuard guard(&object->lock);
-    uint8_t hadValue = object->hasValue;
-    bool changed = !Matches(object, hadValue, *newValue);
-    if (changed) {
-        object->value = *newValue;
-        if (!hadValue)
-            object->hasValue = 1;
-        BSTValueEventSource_BroadcastEvent(object);
-    }
-    return changed;
-}
-}   // namespace f4m_140aa6030
-
 // @f4 0x140aa6160
 // BSTValueEventSource<RolloverSuppressedEvent>::SetValueIfDifferent   bstvalueevent.h:353
 namespace f4m_140aa6170 {

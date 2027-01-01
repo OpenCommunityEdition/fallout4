@@ -413,64 +413,6 @@ void TESFullName_SetSparseFullName(RequestSlot request, void* argument)
 }
 }   // namespace f4m_140159b90
 
-// @f4 0x140159cb0
-// BSTScatterTableKernel<BSTScatterTableTraits<TESForm const *,BGSLocalizedString,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<TESForm const *>,BSTScatterTableHeapAllocator<BSTScatter   bstscattertable.h:606
-namespace f4m_140159cc0 {
-// Entry value with an out-of-line destructor.  src: reasoned (layout from use)
-struct ScatterTableValue140159cc0 { void* data; };
-extern void BSFixedStringCS_dtor(ScatterTableValue140159cc0* value);
-
-struct ScatterTableEntry140159cc0
-{
-    uint64_t key;
-    ScatterTableValue140159cc0 value;
-    ScatterTableEntry140159cc0* next;
-};
-
-struct ScatterTable140159cc0
-{
-    uint32_t pad00;
-    uint32_t capacity;
-    uint32_t free;
-    uint32_t good;
-    ScatterTableEntry140159cc0* sentinel;
-};
-
-// src: reasoned name (BSTScatterTable remove: finds the key in its bucket chain, unlinks and destroys the entry)
-bool ScatterTable_Remove_140159cc0(ScatterTable140159cc0* table, ScatterTableEntry140159cc0* entries, uint32_t hash, const uint64_t* key)
-{
-    bool removed = false;
-    if (entries) {
-        ScatterTableEntry140159cc0* entry = &entries[hash & (table->capacity - 1)];
-        if (entry->next) {
-            ScatterTableEntry140159cc0* previous = 0;
-            do {
-                if (entry->key == *key) {
-                    removed = true;
-                    ScatterTableEntry140159cc0* next = entry->next;
-                    if (next == table->sentinel) {
-                        if (previous)
-                            previous->next = table->sentinel;
-                        entry->next = 0;
-                        BSFixedStringCS_dtor(&entry->value);
-                    } else {
-                        entry->next = 0;
-                        BSFixedStringCS_dtor(&entry->value);
-                        memcpy_s(entry, sizeof(*entry), next, sizeof(*entry));
-                        next->next = 0;
-                    }
-                    ++table->free;
-                } else {
-                    previous = entry;
-                    entry = entry->next;
-                }
-            } while (!removed && entry != table->sentinel);
-        }
-    }
-    return removed;
-}
-}   // namespace f4m_140159cc0
-
 // @f4 0x140159e20
 // BSTScatterTableBase<BSTScatterTableTraits<TESForm const *,BGSLocalizedString,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<TESForm const *>,BSTScatterTableHeapAllocator<BSTScatterTa   bstscattertable.h:962
 namespace f4m_140159e30 {

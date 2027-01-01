@@ -18,11 +18,15 @@ class __declspec(dllexport) BSSystemUtility;
 #include <xmemory0>
 #include <xrefwrap>
 #include <xtr1common>
+#include "bscore/bscoretypes.h"
 #include "bscore/bsreadwritelock.h"
 #include "bscore/bsstring.h"
 #include "bscore/bstarray.h"
+#include "bscore/bstarrayalg.h"
 #include "bscore/bstsingleton.h"
 #include "bsmain/setting.h"
+#include "bsmenu/components/bsgfxobject.h"
+#include "bsmenu/components/bsgfxshaderfxtarget.h"
 #include "bsplatform/bsbethesdaplatform.h"
 #include "bsplatform/bsbnetaccountinfo.h"
 #include "bsplatform/bslegaldocument.h"
@@ -32,12 +36,29 @@ class __declspec(dllexport) BSSystemUtility;
 #include "bssystemutilities/bssystemutility.h"
 #include "game/gameenums.h"
 #include "game/interface/menus/creationclubmenu.h"
+#include "game/interface/menus/creationclubmenu.local.h"
+#include "scaleform/gfx/gfx_player.h"
 
+template CreationClub::BundleChildrenRequest * BSBetaDyncast<CreationClub::BundleChildrenRequest *, CreationClub::AsyncModRequest *>(CreationClub::AsyncModRequest *);
+template CreationClub::CategorySearchRequest * BSBetaDyncast<CreationClub::CategorySearchRequest *, CreationClub::AsyncModRequest *>(CreationClub::AsyncModRequest *);
+template CreationClub::CreationListRequest * BSBetaDyncast<CreationClub::CreationListRequest *, CreationClub::AsyncModRequest *>(CreationClub::AsyncModRequest *);
+template CreationClub::DownloadCreationRequest * BSBetaDyncast<CreationClub::DownloadCreationRequest *, CreationClub::AsyncModRequest *>(CreationClub::AsyncModRequest *);
+template CreationClub::DownloadImageRequest * BSBetaDyncast<CreationClub::DownloadImageRequest *, CreationClub::AsyncModRequest *>(CreationClub::AsyncModRequest *);
+template CreationClub::GetCreationRequest * BSBetaDyncast<CreationClub::GetCreationRequest *, CreationClub::AsyncModRequest *>(CreationClub::AsyncModRequest *);
+template CreationClub::GetIntRequest * BSBetaDyncast<CreationClub::GetIntRequest *, CreationClub::AsyncModRequest *>(CreationClub::AsyncModRequest *);
+template CreationClub::SavedGFxValueRequest * BSBetaDyncast<CreationClub::SavedGFxValueRequest *, CreationClub::AsyncModRequest *>(CreationClub::AsyncModRequest *);
+template CreationClub::StringStringRequest * BSBetaDyncast<CreationClub::StringStringRequest *, CreationClub::AsyncModRequest *>(CreationClub::AsyncModRequest *);
+template void ClearArray<CreationClub::AsyncModRequest, BSTArrayHeapAllocator>(BSTArray<CreationClub::AsyncModRequest *, BSTArrayHeapAllocator> &, bool);
+template void BSTArray<CreationClub::AsyncModRequest *, BSTArrayHeapAllocator>::ConstructItems<CreationClub::AsyncModRequest *const &>(unsigned int, unsigned int, CreationClub::AsyncModRequest *const &);
+template void BSTArray<CreationClub::DownloadImageRequest *, BSTArrayHeapAllocator>::ConstructItems<CreationClub::DownloadImageRequest *const &>(unsigned int, unsigned int, CreationClub::DownloadImageRequest *const &);
 template void BSTArray<BSStringT<char, -1, DynamicMemoryManagementPol>, BSTArrayHeapAllocator>::ConstructItems<BSStringT<char, -1, DynamicMemoryManagementPol> const &>(unsigned int, unsigned int, BSStringT<char, -1, DynamicMemoryManagementPol> const &);
 template void BSTArray<BSPlatform::BNetImage, BSTArrayHeapAllocator>::ConstructItems<BSPlatform::BNetImage const &>(unsigned int, unsigned int, BSPlatform::BNetImage const &);
 template void BSTArray<BSPlatform::BSCreation, BSTArrayHeapAllocator>::ConstructItems<BSPlatform::BSCreation const &>(unsigned int, unsigned int, BSPlatform::BSCreation const &);
 template void BSTArray<BSPlatform::BSLegalDocument, BSTArrayHeapAllocator>::ConstructItems<BSPlatform::BSLegalDocument const &>(unsigned int, unsigned int, BSPlatform::BSLegalDocument const &);
 template bool BSTArray<BSPlatform::BSCreation, BSTArrayHeapAllocator>::CopyTo<BSPlatform::BSCreation, BSTArrayHeapAllocator>(BSTArray<BSPlatform::BSCreation, BSTArrayHeapAllocator> &) const;
+template unsigned int Find<CreationClub::DownloadImageRequest *, ArrayEqualFunctor<CreationClub::DownloadImageRequest *, CreationClub::DownloadImageRequest *>, BSTArrayHeapAllocator, CreationClub::DownloadImageRequest *>(BSTArray<CreationClub::DownloadImageRequest *, BSTArrayHeapAllocator> const &, CreationClub::DownloadImageRequest *const &, unsigned int, ArrayEqualFunctor<CreationClub::DownloadImageRequest *, CreationClub::DownloadImageRequest *> const &);
+template unsigned int Find<CreationClub::DownloadImageRequest *, BSTArrayHeapAllocator, CreationClub::DownloadImageRequest *>(BSTArray<CreationClub::DownloadImageRequest *, BSTArrayHeapAllocator> const &, CreationClub::DownloadImageRequest *const &);
+template BSContainer::ForEachResult BSTArray<CreationClub::AsyncModRequest *, BSTArrayHeapAllocator>::ForEach<BSContainer::ArrayElementDeleter<CreationClub::AsyncModRequest>>(BSContainer::ArrayElementDeleter<CreationClub::AsyncModRequest> &);
 template std::_Func_impl<std::_Callable_fun<void (*const)(BSPlatform::BNetResult, unsigned __int64), 0>, std::allocator<std::_Func_class<void, BSPlatform::BNetResult, unsigned __int64, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>>, void, BSPlatform::BNetResult, unsigned __int64, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil> * std::_Allocate<std::_Func_impl<std::_Callable_fun<void (*const)(BSPlatform::BNetResult, unsigned __int64), 0>, std::allocator<std::_Func_class<void, BSPlatform::BNetResult, unsigned __int64, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>>, void, BSPlatform::BNetResult, unsigned __int64, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>>(unsigned __int64, std::_Func_impl<std::_Callable_fun<void (*const)(BSPlatform::BNetResult, unsigned __int64), 0>, std::allocator<std::_Func_class<void, BSPlatform::BNetResult, unsigned __int64, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>>, void, BSPlatform::BNetResult, unsigned __int64, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil> *);
 template std::_Func_impl<std::_Callable_fun<void (*const)(BSPlatform::BNetResult, unsigned __int64, BSTArray<BSStringT<char, -1, DynamicMemoryManagementPol>, BSTArrayHeapAllocator> const &), 0>, std::allocator<std::_Func_class<void, BSPlatform::BNetResult, unsigned __int64, BSTArray<BSStringT<char, -1, DynamicMemoryManagementPol>, BSTArrayHeapAllocator> const &, std::_Nil, std::_Nil, std::_Nil, std::_Nil>>, void, BSPlatform::BNetResult, unsigned __int64, BSTArray<BSStringT<char, -1, DynamicMemoryManagementPol>, BSTArrayHeapAllocator> const &, std::_Nil, std::_Nil, std::_Nil, std::_Nil> * std::_Allocate<std::_Func_impl<std::_Callable_fun<void (*const)(BSPlatform::BNetResult, unsigned __int64, BSTArray<BSStringT<char, -1, DynamicMemoryManagementPol>, BSTArrayHeapAllocator> const &), 0>, std::allocator<std::_Func_class<void, BSPlatform::BNetResult, unsigned __int64, BSTArray<BSStringT<char, -1, DynamicMemoryManagementPol>, BSTArrayHeapAllocator> const &, std::_Nil, std::_Nil, std::_Nil, std::_Nil>>, void, BSPlatform::BNetResult, unsigned __int64, BSTArray<BSStringT<char, -1, DynamicMemoryManagementPol>, BSTArrayHeapAllocator> const &, std::_Nil, std::_Nil, std::_Nil, std::_Nil>>(unsigned __int64, std::_Func_impl<std::_Callable_fun<void (*const)(BSPlatform::BNetResult, unsigned __int64, BSTArray<BSStringT<char, -1, DynamicMemoryManagementPol>, BSTArrayHeapAllocator> const &), 0>, std::allocator<std::_Func_class<void, BSPlatform::BNetResult, unsigned __int64, BSTArray<BSStringT<char, -1, DynamicMemoryManagementPol>, BSTArrayHeapAllocator> const &, std::_Nil, std::_Nil, std::_Nil, std::_Nil>>, void, BSPlatform::BNetResult, unsigned __int64, BSTArray<BSStringT<char, -1, DynamicMemoryManagementPol>, BSTArrayHeapAllocator> const &, std::_Nil, std::_Nil, std::_Nil, std::_Nil> *);
 template std::_Func_impl<std::_Callable_fun<void (*const)(BSPlatform::BNetResult, unsigned __int64, BSTArray<BSPlatform::BSCreation, BSTArrayHeapAllocator> const &), 0>, std::allocator<std::_Func_class<void, BSPlatform::BNetResult, unsigned __int64, BSTArray<BSPlatform::BSCreation, BSTArrayHeapAllocator> const &, std::_Nil, std::_Nil, std::_Nil, std::_Nil>>, void, BSPlatform::BNetResult, unsigned __int64, BSTArray<BSPlatform::BSCreation, BSTArrayHeapAllocator> const &, std::_Nil, std::_Nil, std::_Nil, std::_Nil> * std::_Allocate<std::_Func_impl<std::_Callable_fun<void (*const)(BSPlatform::BNetResult, unsigned __int64, BSTArray<BSPlatform::BSCreation, BSTArrayHeapAllocator> const &), 0>, std::allocator<std::_Func_class<void, BSPlatform::BNetResult, unsigned __int64, BSTArray<BSPlatform::BSCreation, BSTArrayHeapAllocator> const &, std::_Nil, std::_Nil, std::_Nil, std::_Nil>>, void, BSPlatform::BNetResult, unsigned __int64, BSTArray<BSPlatform::BSCreation, BSTArrayHeapAllocator> const &, std::_Nil, std::_Nil, std::_Nil, std::_Nil>>(unsigned __int64, std::_Func_impl<std::_Callable_fun<void (*const)(BSPlatform::BNetResult, unsigned __int64, BSTArray<BSPlatform::BSCreation, BSTArrayHeapAllocator> const &), 0>, std::allocator<std::_Func_class<void, BSPlatform::BNetResult, unsigned __int64, BSTArray<BSPlatform::BSCreation, BSTArrayHeapAllocator> const &, std::_Nil, std::_Nil, std::_Nil, std::_Nil>>, void, BSPlatform::BNetResult, unsigned __int64, BSTArray<BSPlatform::BSCreation, BSTArrayHeapAllocator> const &, std::_Nil, std::_Nil, std::_Nil, std::_Nil> *);
@@ -100,6 +121,11 @@ template std::_Callable_fun<void (*const)(BSPlatform::BNetResult, unsigned __int
 template std::_Callable_fun<void (*const)(BSPlatform::BNetResult, unsigned __int64, char const *), 0> && std::forward<std::_Callable_fun<void (*const)(BSPlatform::BNetResult, unsigned __int64, char const *), 0>>(std::_Callable_fun<void (*const)(BSPlatform::BNetResult, unsigned __int64, char const *), 0> &);
 template BSPlatform::BNetResult && std::forward<BSPlatform::BNetResult>(BSPlatform::BNetResult &);
 template unsigned __int64 && std::forward<unsigned __int64>(unsigned __int64 &);
+template void BSGFxObject::make_unique_ptr<BSGFxShaderFXTarget, Scaleform::GFx::Value, char const[10]>(std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget>> &, Scaleform::GFx::Value &, char const (&)[10]);
+template void BSGFxObject::make_unique_ptr<BSGFxShaderFXTarget, Scaleform::GFx::Value, char const[16]>(std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget>> &, Scaleform::GFx::Value &, char const (&)[16]);
+template void BSGFxObject::make_unique_ptr<BSGFxShaderFXTarget, Scaleform::GFx::Value, char const[11]>(std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget>> &, Scaleform::GFx::Value &, char const (&)[11]);
+template void BSGFxObject::make_unique_ptr<BSGFxShaderFXTarget, Scaleform::GFx::Value, char const[13]>(std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget>> &, Scaleform::GFx::Value &, char const (&)[13]);
+template CreationClub::DownloadCreationData *&& std::move<CreationClub::DownloadCreationData *&>(CreationClub::DownloadCreationData *&);
 template std::_Callable_fun<void (*const)(BSPlatform::BNetResult, unsigned __int64), 0> && std::move<std::_Callable_fun<void (*const)(BSPlatform::BNetResult, unsigned __int64), 0> &>(std::_Callable_fun<void (*const)(BSPlatform::BNetResult, unsigned __int64), 0> &);
 template std::_Callable_fun<void (*const)(BSPlatform::BNetResult, unsigned __int64, BSTArray<BSStringT<char, -1, DynamicMemoryManagementPol>, BSTArrayHeapAllocator> const &), 0> && std::move<std::_Callable_fun<void (*const)(BSPlatform::BNetResult, unsigned __int64, BSTArray<BSStringT<char, -1, DynamicMemoryManagementPol>, BSTArrayHeapAllocator> const &), 0> &>(std::_Callable_fun<void (*const)(BSPlatform::BNetResult, unsigned __int64, BSTArray<BSStringT<char, -1, DynamicMemoryManagementPol>, BSTArrayHeapAllocator> const &), 0> &);
 template std::_Callable_fun<void (*const)(BSPlatform::BNetResult, unsigned __int64, BSTArray<BSPlatform::BSCreation, BSTArrayHeapAllocator> const &), 0> && std::move<std::_Callable_fun<void (*const)(BSPlatform::BNetResult, unsigned __int64, BSTArray<BSPlatform::BSCreation, BSTArrayHeapAllocator> const &), 0> &>(std::_Callable_fun<void (*const)(BSPlatform::BNetResult, unsigned __int64, BSTArray<BSPlatform::BSCreation, BSTArrayHeapAllocator> const &), 0> &);
@@ -107,15 +133,28 @@ template std::_Callable_fun<void (*const)(BSPlatform::BNetResult, unsigned __int
 template std::_Callable_fun<void (*const)(BSPlatform::BNetResult, unsigned __int64, BSPlatform::BSCreation const &), 0> && std::move<std::_Callable_fun<void (*const)(BSPlatform::BNetResult, unsigned __int64, BSPlatform::BSCreation const &), 0> &>(std::_Callable_fun<void (*const)(BSPlatform::BNetResult, unsigned __int64, BSPlatform::BSCreation const &), 0> &);
 template std::_Callable_fun<void (*const)(BSPlatform::BNetResult, unsigned __int64, int), 0> && std::move<std::_Callable_fun<void (*const)(BSPlatform::BNetResult, unsigned __int64, int), 0> &>(std::_Callable_fun<void (*const)(BSPlatform::BNetResult, unsigned __int64, int), 0> &);
 template std::_Callable_fun<void (*const)(BSPlatform::BNetResult, unsigned __int64, char const *), 0> && std::move<std::_Callable_fun<void (*const)(BSPlatform::BNetResult, unsigned __int64, char const *), 0> &>(std::_Callable_fun<void (*const)(BSPlatform::BNetResult, unsigned __int64, char const *), 0> &);
+template BSContainer::ArrayElementDeleter<CreationClub::AsyncModRequest>::ArrayElementDeleter<CreationClub::AsyncModRequest>();
+template BSContainer::ArrayElementDeleter<CreationClub::DownloadCreationData>::ArrayElementDeleter<CreationClub::DownloadCreationData>();
+template BSTArray<CreationClub::AsyncModRequest *, BSTArrayHeapAllocator>::BSTArray<CreationClub::AsyncModRequest *, BSTArrayHeapAllocator>();
+template BSTArray<CreationClub::DownloadCreationData *, BSTArrayHeapAllocator>::BSTArray<CreationClub::DownloadCreationData *, BSTArrayHeapAllocator>();
+template BSTArray<CreationClub::DownloadImageRequest *, BSTArrayHeapAllocator>::BSTArray<CreationClub::DownloadImageRequest *, BSTArrayHeapAllocator>();
 template BSTArray<BSStringT<char, -1, DynamicMemoryManagementPol>, BSTArrayHeapAllocator>::BSTArray(BSTArray<BSStringT<char, -1, DynamicMemoryManagementPol>, BSTArrayHeapAllocator> const &);
 template BSTArray<BSStringT<char, -1, DynamicMemoryManagementPol>, BSTArrayHeapAllocator>::BSTArray<BSStringT<char, -1, DynamicMemoryManagementPol>, BSTArrayHeapAllocator>();
 template BSTArray<BSPlatform::BNetImage, BSTArrayHeapAllocator>::BSTArray(BSTArray<BSPlatform::BNetImage, BSTArrayHeapAllocator> const &);
 template BSTArray<BSPlatform::BSCreation, BSTArrayHeapAllocator>::BSTArray<BSPlatform::BSCreation, BSTArrayHeapAllocator>();
 template BSTArray<BSPlatform::BSLegalDocument, BSTArrayHeapAllocator>::BSTArray<BSPlatform::BSLegalDocument, BSTArrayHeapAllocator>();
+template BSTArrayConstIterator<CreationClub::AsyncModRequest *>::BSTArrayConstIterator(CreationClub::AsyncModRequest *const *);
+template BSTArrayConstIterator<CreationClub::AsyncModRequest *>::BSTArrayConstIterator(BSTArrayConstIterator<CreationClub::AsyncModRequest *> const &);
+template BSTArrayConstIterator<CreationClub::DownloadCreationData *>::BSTArrayConstIterator(CreationClub::DownloadCreationData *const *);
+template BSTArrayConstIterator<CreationClub::DownloadImageRequest *>::BSTArrayConstIterator(CreationClub::DownloadImageRequest *const *);
 template BSTArrayConstIterator<BSStringT<char, -1, DynamicMemoryManagementPol>>::BSTArrayConstIterator(BSStringT<char, -1, DynamicMemoryManagementPol> const *);
 template BSTArrayConstIterator<BSPlatform::BNetImage>::BSTArrayConstIterator(BSPlatform::BNetImage const *);
 template BSTArrayConstIterator<BSPlatform::BSCreation>::BSTArrayConstIterator(BSPlatform::BSCreation const *);
 template BSTArrayConstIterator<BSPlatform::BSLegalDocument>::BSTArrayConstIterator(BSPlatform::BSLegalDocument const *);
+template BSTArrayIterator<CreationClub::AsyncModRequest *>::BSTArrayIterator(CreationClub::AsyncModRequest **);
+template BSTArrayIterator<CreationClub::AsyncModRequest *>::BSTArrayIterator(BSTArrayIterator<CreationClub::AsyncModRequest *> const &);
+template BSTArrayIterator<CreationClub::DownloadCreationData *>::BSTArrayIterator(CreationClub::DownloadCreationData **);
+template BSTArrayIterator<CreationClub::DownloadImageRequest *>::BSTArrayIterator(CreationClub::DownloadImageRequest **);
 template BSTArrayIterator<BSPlatform::BSCreation>::BSTArrayIterator(BSPlatform::BSCreation *);
 template BSTArrayIterator<BSPlatform::BSLegalDocument>::BSTArrayIterator(BSPlatform::BSLegalDocument *);
 template std::_Callable_fun<void (*const)(BSPlatform::BNetResult, unsigned __int64), 0>::_Callable_fun<void (*const)(BSPlatform::BNetResult, unsigned __int64), 0>(void (*const &)(BSPlatform::BNetResult, unsigned __int64));
@@ -161,14 +200,23 @@ template std::allocator<std::_Func_impl<std::_Callable_fun<void (*const)(BSPlatf
 template std::allocator<std::_Func_impl<std::_Callable_fun<void (*const)(BSPlatform::BNetResult, unsigned __int64, int), 0>, std::allocator<std::_Func_class<void, BSPlatform::BNetResult, unsigned __int64, int, std::_Nil, std::_Nil, std::_Nil, std::_Nil>>, void, BSPlatform::BNetResult, unsigned __int64, int, std::_Nil, std::_Nil, std::_Nil, std::_Nil>>::allocator<std::_Func_impl<std::_Callable_fun<void (*const)(BSPlatform::BNetResult, unsigned __int64, int), 0>, std::allocator<std::_Func_class<void, BSPlatform::BNetResult, unsigned __int64, int, std::_Nil, std::_Nil, std::_Nil, std::_Nil>>, void, BSPlatform::BNetResult, unsigned __int64, int, std::_Nil, std::_Nil, std::_Nil, std::_Nil>>();
 template std::allocator<std::_Func_impl<std::_Callable_fun<void (*const)(BSPlatform::BNetResult, unsigned __int64, char const *), 0>, std::allocator<std::_Func_class<void, BSPlatform::BNetResult, unsigned __int64, char const *, std::_Nil, std::_Nil, std::_Nil, std::_Nil>>, void, BSPlatform::BNetResult, unsigned __int64, char const *, std::_Nil, std::_Nil, std::_Nil, std::_Nil>>::allocator<std::_Func_impl<std::_Callable_fun<void (*const)(BSPlatform::BNetResult, unsigned __int64, char const *), 0>, std::allocator<std::_Func_class<void, BSPlatform::BNetResult, unsigned __int64, char const *, std::_Nil, std::_Nil, std::_Nil, std::_Nil>>, void, BSPlatform::BNetResult, unsigned __int64, char const *, std::_Nil, std::_Nil, std::_Nil, std::_Nil>>(std::allocator<std::_Func_impl<std::_Callable_fun<void (*const)(BSPlatform::BNetResult, unsigned __int64, char const *), 0>, std::allocator<std::_Func_class<void, BSPlatform::BNetResult, unsigned __int64, char const *, std::_Nil, std::_Nil, std::_Nil, std::_Nil>>, void, BSPlatform::BNetResult, unsigned __int64, char const *, std::_Nil, std::_Nil, std::_Nil, std::_Nil>> const &);
 template std::allocator<std::_Func_impl<std::_Callable_fun<void (*const)(BSPlatform::BNetResult, unsigned __int64, char const *), 0>, std::allocator<std::_Func_class<void, BSPlatform::BNetResult, unsigned __int64, char const *, std::_Nil, std::_Nil, std::_Nil, std::_Nil>>, void, BSPlatform::BNetResult, unsigned __int64, char const *, std::_Nil, std::_Nil, std::_Nil, std::_Nil>>::allocator<std::_Func_impl<std::_Callable_fun<void (*const)(BSPlatform::BNetResult, unsigned __int64, char const *), 0>, std::allocator<std::_Func_class<void, BSPlatform::BNetResult, unsigned __int64, char const *, std::_Nil, std::_Nil, std::_Nil, std::_Nil>>, void, BSPlatform::BNetResult, unsigned __int64, char const *, std::_Nil, std::_Nil, std::_Nil, std::_Nil>>();
+template BSTArray<CreationClub::AsyncModRequest *, BSTArrayHeapAllocator>::~BSTArray<CreationClub::AsyncModRequest *, BSTArrayHeapAllocator>();
+template BSTArray<CreationClub::DownloadCreationData *, BSTArrayHeapAllocator>::~BSTArray<CreationClub::DownloadCreationData *, BSTArrayHeapAllocator>();
+template BSTArray<CreationClub::DownloadImageRequest *, BSTArrayHeapAllocator>::~BSTArray<CreationClub::DownloadImageRequest *, BSTArrayHeapAllocator>();
 template BSTArray<BSStringT<char, -1, DynamicMemoryManagementPol>, BSTArrayHeapAllocator>::~BSTArray<BSStringT<char, -1, DynamicMemoryManagementPol>, BSTArrayHeapAllocator>();
 template BSTArray<BSPlatform::BNetImage, BSTArrayHeapAllocator>::~BSTArray<BSPlatform::BNetImage, BSTArrayHeapAllocator>();
 template BSTArray<BSPlatform::BSCreation, BSTArrayHeapAllocator>::~BSTArray<BSPlatform::BSCreation, BSTArrayHeapAllocator>();
 template BSTArray<BSPlatform::BSLegalDocument, BSTArrayHeapAllocator>::~BSTArray<BSPlatform::BSLegalDocument, BSTArrayHeapAllocator>();
+template BSTArrayConstIterator<CreationClub::AsyncModRequest *>::~BSTArrayConstIterator<CreationClub::AsyncModRequest *>();
+template BSTArrayConstIterator<CreationClub::DownloadCreationData *>::~BSTArrayConstIterator<CreationClub::DownloadCreationData *>();
+template BSTArrayConstIterator<CreationClub::DownloadImageRequest *>::~BSTArrayConstIterator<CreationClub::DownloadImageRequest *>();
 template BSTArrayConstIterator<BSStringT<char, -1, DynamicMemoryManagementPol>>::~BSTArrayConstIterator<BSStringT<char, -1, DynamicMemoryManagementPol>>();
 template BSTArrayConstIterator<BSPlatform::BNetImage>::~BSTArrayConstIterator<BSPlatform::BNetImage>();
 template BSTArrayConstIterator<BSPlatform::BSCreation>::~BSTArrayConstIterator<BSPlatform::BSCreation>();
 template BSTArrayConstIterator<BSPlatform::BSLegalDocument>::~BSTArrayConstIterator<BSPlatform::BSLegalDocument>();
+template BSTArrayIterator<CreationClub::AsyncModRequest *>::~BSTArrayIterator<CreationClub::AsyncModRequest *>();
+template BSTArrayIterator<CreationClub::DownloadCreationData *>::~BSTArrayIterator<CreationClub::DownloadCreationData *>();
+template BSTArrayIterator<CreationClub::DownloadImageRequest *>::~BSTArrayIterator<CreationClub::DownloadImageRequest *>();
 template BSTArrayIterator<BSPlatform::BSCreation>::~BSTArrayIterator<BSPlatform::BSCreation>();
 template BSTArrayIterator<BSPlatform::BSLegalDocument>::~BSTArrayIterator<BSPlatform::BSLegalDocument>();
 template std::_Func_base<void, BSPlatform::BNetResult, unsigned __int64, BSTArray<BSStringT<char, -1, DynamicMemoryManagementPol>, BSTArrayHeapAllocator> const &, std::_Nil, std::_Nil, std::_Nil, std::_Nil>::~_Func_base<void, BSPlatform::BNetResult, unsigned __int64, BSTArray<BSStringT<char, -1, DynamicMemoryManagementPol>, BSTArrayHeapAllocator> const &, std::_Nil, std::_Nil, std::_Nil, std::_Nil>();
@@ -200,10 +248,18 @@ template std::function<void (BSPlatform::BNetResult, unsigned __int64, BSPlatfor
 template std::function<void (BSPlatform::BNetResult, unsigned __int64, int)>::~function<void (BSPlatform::BNetResult, unsigned __int64, int)>();
 template std::function<void (BSPlatform::BNetResult, unsigned __int64, char const *)>::~function<void (BSPlatform::BNetResult, unsigned __int64, char const *)>();
 template std::unique_ptr<char[], std::default_delete<char[]>>::~unique_ptr<char[], std::default_delete<char[]>>();
+template BSTArrayIterator<CreationClub::AsyncModRequest *> const & BSTArrayIterator<CreationClub::AsyncModRequest *>::operator=(BSTArrayIterator<CreationClub::AsyncModRequest *> const &);
+template bool BSTArrayConstIterator<CreationClub::AsyncModRequest *>::operator!=(BSTArrayConstIterator<CreationClub::AsyncModRequest *> const &) const;
+template bool BSTArrayConstIterator<CreationClub::DownloadCreationData *>::operator!=(BSTArrayConstIterator<CreationClub::DownloadCreationData *> const &) const;
+template bool BSTArrayConstIterator<CreationClub::DownloadImageRequest *>::operator!=(BSTArrayConstIterator<CreationClub::DownloadImageRequest *> const &) const;
 template bool BSTArrayConstIterator<BSStringT<char, -1, DynamicMemoryManagementPol>>::operator!=(BSTArrayConstIterator<BSStringT<char, -1, DynamicMemoryManagementPol>> const &) const;
 template bool BSTArrayConstIterator<BSPlatform::BNetImage>::operator!=(BSTArrayConstIterator<BSPlatform::BNetImage> const &) const;
 template bool BSTArrayConstIterator<BSPlatform::BSCreation>::operator!=(BSTArrayConstIterator<BSPlatform::BSCreation> const &) const;
 template bool BSTArrayConstIterator<BSPlatform::BSLegalDocument>::operator!=(BSTArrayConstIterator<BSPlatform::BSLegalDocument> const &) const;
+template CreationClub::AsyncModRequest *& BSTArray<CreationClub::AsyncModRequest *, BSTArrayHeapAllocator>::operator[](unsigned int);
+template CreationClub::AsyncModRequest *const & BSTArray<CreationClub::AsyncModRequest *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
+template CreationClub::DownloadCreationData *& BSTArray<CreationClub::DownloadCreationData *, BSTArrayHeapAllocator>::operator[](unsigned int);
+template CreationClub::DownloadImageRequest *const & BSTArray<CreationClub::DownloadImageRequest *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template BSStringT<char, -1, DynamicMemoryManagementPol> & BSTArray<BSStringT<char, -1, DynamicMemoryManagementPol>, BSTArrayHeapAllocator>::operator[](unsigned int);
 template BSPlatform::BSCreation & BSTArray<BSPlatform::BSCreation, BSTArrayHeapAllocator>::operator[](unsigned int);
 template BSPlatform::BSLegalDocument & BSTArray<BSPlatform::BSLegalDocument, BSTArrayHeapAllocator>::operator[](unsigned int);
@@ -213,33 +269,53 @@ template BSStringT<char, -1, DynamicMemoryManagementPol> const & BSTArrayConstIt
 template BSPlatform::BNetImage const & BSTArrayConstIterator<BSPlatform::BNetImage>::operator*() const;
 template BSPlatform::BSCreation const & BSTArrayConstIterator<BSPlatform::BSCreation>::operator*() const;
 template BSPlatform::BSLegalDocument const & BSTArrayConstIterator<BSPlatform::BSLegalDocument>::operator*() const;
+template CreationClub::AsyncModRequest *& BSTArrayIterator<CreationClub::AsyncModRequest *>::operator*() const;
+template CreationClub::DownloadCreationData *& BSTArrayIterator<CreationClub::DownloadCreationData *>::operator*() const;
+template CreationClub::DownloadImageRequest *& BSTArrayIterator<CreationClub::DownloadImageRequest *>::operator*() const;
 template BSPlatform::BSCreation & BSTArrayIterator<BSPlatform::BSCreation>::operator*() const;
 template BSPlatform::BSLegalDocument & BSTArrayIterator<BSPlatform::BSLegalDocument>::operator*() const;
 template BSTArrayConstIterator<BSStringT<char, -1, DynamicMemoryManagementPol>> & BSTArrayConstIterator<BSStringT<char, -1, DynamicMemoryManagementPol>>::operator++();
 template BSTArrayConstIterator<BSPlatform::BNetImage> & BSTArrayConstIterator<BSPlatform::BNetImage>::operator++();
 template BSTArrayConstIterator<BSPlatform::BSCreation> & BSTArrayConstIterator<BSPlatform::BSCreation>::operator++();
 template BSTArrayConstIterator<BSPlatform::BSLegalDocument> & BSTArrayConstIterator<BSPlatform::BSLegalDocument>::operator++();
+template BSTArrayIterator<CreationClub::AsyncModRequest *> & BSTArrayIterator<CreationClub::AsyncModRequest *>::operator++();
+template BSTArrayIterator<CreationClub::DownloadCreationData *> & BSTArrayIterator<CreationClub::DownloadCreationData *>::operator++();
+template BSTArrayIterator<CreationClub::DownloadImageRequest *> & BSTArrayIterator<CreationClub::DownloadImageRequest *>::operator++();
 template BSTArrayIterator<BSPlatform::BSCreation> & BSTArrayIterator<BSPlatform::BSCreation>::operator++();
 template BSTArrayIterator<BSPlatform::BSLegalDocument> & BSTArrayIterator<BSPlatform::BSLegalDocument>::operator++();
+template BSContainer::ForEachResult BSContainer::ArrayElementDeleter<CreationClub::AsyncModRequest>::operator()(CreationClub::AsyncModRequest *);
 template void std::default_delete<char[]>::operator()(char *) const;
+template unsigned int BSTArray<CreationClub::AsyncModRequest *, BSTArrayHeapAllocator>::Add(CreationClub::AsyncModRequest *const &);
+template unsigned int BSTArray<CreationClub::DownloadCreationData *, BSTArrayHeapAllocator>::Add(CreationClub::DownloadCreationData *&&);
+template unsigned int BSTArray<CreationClub::DownloadImageRequest *, BSTArrayHeapAllocator>::Add(CreationClub::DownloadImageRequest *const &);
 template unsigned int BSTArray<BSStringT<char, -1, DynamicMemoryManagementPol>, BSTArrayHeapAllocator>::Add(BSStringT<char, -1, DynamicMemoryManagementPol> const &);
 template unsigned int BSTArray<BSPlatform::BNetImage, BSTArrayHeapAllocator>::Add(BSPlatform::BNetImage const &);
 template unsigned int BSTArray<BSPlatform::BSCreation, BSTArrayHeapAllocator>::Add(BSPlatform::BSCreation const &);
 template unsigned int BSTArray<BSPlatform::BSLegalDocument, BSTArrayHeapAllocator>::Add(BSPlatform::BSLegalDocument const &);
+template unsigned int BSTArray<CreationClub::AsyncModRequest *, BSTArrayHeapAllocator>::AddUninitialized();
+template unsigned int BSTArray<CreationClub::DownloadCreationData *, BSTArrayHeapAllocator>::AddUninitialized();
+template unsigned int BSTArray<CreationClub::DownloadImageRequest *, BSTArrayHeapAllocator>::AddUninitialized();
 template unsigned int BSTArray<BSStringT<char, -1, DynamicMemoryManagementPol>, BSTArrayHeapAllocator>::AddUninitialized();
 template unsigned int BSTArray<BSPlatform::BNetImage, BSTArrayHeapAllocator>::AddUninitialized();
 template unsigned int BSTArray<BSPlatform::BSCreation, BSTArrayHeapAllocator>::AddUninitialized();
 template unsigned int BSTArray<BSPlatform::BSLegalDocument, BSTArrayHeapAllocator>::AddUninitialized();
+template void BSTArray<CreationClub::AsyncModRequest *, BSTArrayHeapAllocator>::Clear(bool);
+template void BSTArray<CreationClub::DownloadCreationData *, BSTArrayHeapAllocator>::Clear(bool);
+template void BSTArray<CreationClub::DownloadImageRequest *, BSTArrayHeapAllocator>::Clear(bool);
 template void BSTArray<BSStringT<char, -1, DynamicMemoryManagementPol>, BSTArrayHeapAllocator>::Clear(bool);
 template void BSTArray<BSPlatform::BNetImage, BSTArrayHeapAllocator>::Clear(bool);
 template void BSTArray<BSPlatform::BSCreation, BSTArrayHeapAllocator>::Clear(bool);
 template void BSTArray<BSPlatform::BSLegalDocument, BSTArrayHeapAllocator>::Clear(bool);
 template void BSTArray<BSPlatform::BSCreation, BSTArrayHeapAllocator>::ConstructDefaultItems(unsigned int, unsigned int);
 template void BSTArray<BSPlatform::BSLegalDocument, BSTArrayHeapAllocator>::ConstructDefaultItems(unsigned int, unsigned int);
+template void BSTArray<CreationClub::AsyncModRequest *, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
+template void BSTArray<CreationClub::DownloadCreationData *, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
+template void BSTArray<CreationClub::DownloadImageRequest *, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 template void BSTArray<BSStringT<char, -1, DynamicMemoryManagementPol>, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 template void BSTArray<BSPlatform::BNetImage, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 template void BSTArray<BSPlatform::BSCreation, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 template void BSTArray<BSPlatform::BSLegalDocument, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
+template unsigned int BSTArray<CreationClub::AsyncModRequest *, BSTArrayHeapAllocator>::GetIndex(BSTArrayIterator<CreationClub::AsyncModRequest *>);
 template bool BSTArray<BSStringT<char, -1, DynamicMemoryManagementPol>, BSTArrayHeapAllocator>::InitialReserve(unsigned int);
 template bool BSTArray<BSPlatform::BNetImage, BSTArrayHeapAllocator>::InitialReserve(unsigned int);
 template unsigned int BSTArray<BSPlatform::BSCreation, BSTArrayHeapAllocator>::QAllocSize() const;
@@ -247,6 +323,10 @@ template unsigned int BSTArray<BSPlatform::BSLegalDocument, BSTArrayHeapAllocato
 template BSPlatform::BSBethesdaPlatform & BSTSingletonSDM<BSPlatform::BSBethesdaPlatform, BSTSingletonSDMOpStaticBuffer>::QInstance();
 template BSPlatform::BSBethesdaPlatform & BSTSingletonSDMBase<BSTSDMTraits<BSPlatform::BSBethesdaPlatform, BSTSingletonSDMOpStaticBuffer<BSPlatform::BSBethesdaPlatform>>>::QInstance();
 template BSPlatform::BSBethesdaPlatform *& BSTSingletonSDMBase<BSTSDMTraits<BSPlatform::BSBethesdaPlatform, BSTSingletonSDMOpStaticBuffer<BSPlatform::BSBethesdaPlatform>>>::QInstancePtr();
+template void BSTArray<CreationClub::AsyncModRequest *, BSTArrayHeapAllocator>::Remove(unsigned int, unsigned int);
+template void BSTArray<CreationClub::DownloadCreationData *, BSTArrayHeapAllocator>::Remove(unsigned int, unsigned int);
+template BSTArrayIterator<CreationClub::AsyncModRequest *> BSTArray<CreationClub::AsyncModRequest *, BSTArrayHeapAllocator>::RemoveAt(BSTArrayIterator<CreationClub::AsyncModRequest *>);
+template void BSTArray<CreationClub::DownloadCreationData *, BSTArrayHeapAllocator>::RemoveFirst();
 template bool BSTArray<BSPlatform::BSCreation, BSTArrayHeapAllocator>::SetAllocSize(unsigned int);
 template bool BSTArray<BSPlatform::BSLegalDocument, BSTArrayHeapAllocator>::SetAllocSize(unsigned int);
 template bool BSTArray<BSPlatform::BSCreation, BSTArrayHeapAllocator>::SetSize(unsigned int);
@@ -315,6 +395,9 @@ template std::_Func_impl<std::_Callable_fun<void (*const)(BSPlatform::BNetResult
 template std::_Func_impl<std::_Callable_fun<void (*const)(BSPlatform::BNetResult, unsigned __int64, BSPlatform::BSCreation const &), 0>, std::allocator<std::_Func_class<void, BSPlatform::BNetResult, unsigned __int64, BSPlatform::BSCreation const &, std::_Nil, std::_Nil, std::_Nil, std::_Nil>>, void, BSPlatform::BNetResult, unsigned __int64, BSPlatform::BSCreation const &, std::_Nil, std::_Nil, std::_Nil, std::_Nil> * std::allocator<std::_Func_impl<std::_Callable_fun<void (*const)(BSPlatform::BNetResult, unsigned __int64, BSPlatform::BSCreation const &), 0>, std::allocator<std::_Func_class<void, BSPlatform::BNetResult, unsigned __int64, BSPlatform::BSCreation const &, std::_Nil, std::_Nil, std::_Nil, std::_Nil>>, void, BSPlatform::BNetResult, unsigned __int64, BSPlatform::BSCreation const &, std::_Nil, std::_Nil, std::_Nil, std::_Nil>>::allocate(unsigned __int64);
 template std::_Func_impl<std::_Callable_fun<void (*const)(BSPlatform::BNetResult, unsigned __int64, int), 0>, std::allocator<std::_Func_class<void, BSPlatform::BNetResult, unsigned __int64, int, std::_Nil, std::_Nil, std::_Nil, std::_Nil>>, void, BSPlatform::BNetResult, unsigned __int64, int, std::_Nil, std::_Nil, std::_Nil, std::_Nil> * std::allocator<std::_Func_impl<std::_Callable_fun<void (*const)(BSPlatform::BNetResult, unsigned __int64, int), 0>, std::allocator<std::_Func_class<void, BSPlatform::BNetResult, unsigned __int64, int, std::_Nil, std::_Nil, std::_Nil, std::_Nil>>, void, BSPlatform::BNetResult, unsigned __int64, int, std::_Nil, std::_Nil, std::_Nil, std::_Nil>>::allocate(unsigned __int64);
 template std::_Func_impl<std::_Callable_fun<void (*const)(BSPlatform::BNetResult, unsigned __int64, char const *), 0>, std::allocator<std::_Func_class<void, BSPlatform::BNetResult, unsigned __int64, char const *, std::_Nil, std::_Nil, std::_Nil, std::_Nil>>, void, BSPlatform::BNetResult, unsigned __int64, char const *, std::_Nil, std::_Nil, std::_Nil, std::_Nil> * std::allocator<std::_Func_impl<std::_Callable_fun<void (*const)(BSPlatform::BNetResult, unsigned __int64, char const *), 0>, std::allocator<std::_Func_class<void, BSPlatform::BNetResult, unsigned __int64, char const *, std::_Nil, std::_Nil, std::_Nil, std::_Nil>>, void, BSPlatform::BNetResult, unsigned __int64, char const *, std::_Nil, std::_Nil, std::_Nil, std::_Nil>>::allocate(unsigned __int64);
+template BSTArrayIterator<CreationClub::AsyncModRequest *> BSTArray<CreationClub::AsyncModRequest *, BSTArrayHeapAllocator>::begin();
+template BSTArrayIterator<CreationClub::DownloadCreationData *> BSTArray<CreationClub::DownloadCreationData *, BSTArrayHeapAllocator>::begin();
+template BSTArrayIterator<CreationClub::DownloadImageRequest *> BSTArray<CreationClub::DownloadImageRequest *, BSTArrayHeapAllocator>::begin();
 template BSTArrayConstIterator<BSStringT<char, -1, DynamicMemoryManagementPol>> BSTArray<BSStringT<char, -1, DynamicMemoryManagementPol>, BSTArrayHeapAllocator>::begin() const;
 template BSTArrayConstIterator<BSPlatform::BNetImage> BSTArray<BSPlatform::BNetImage, BSTArrayHeapAllocator>::begin() const;
 template BSTArrayIterator<BSPlatform::BSCreation> BSTArray<BSPlatform::BSCreation, BSTArrayHeapAllocator>::begin();
@@ -328,6 +411,9 @@ template void std::allocator<std::_Func_impl<std::_Callable_fun<void (*const)(BS
 template void std::allocator<std::_Func_impl<std::_Callable_fun<void (*const)(BSPlatform::BNetResult, unsigned __int64, BSPlatform::BSCreation const &), 0>, std::allocator<std::_Func_class<void, BSPlatform::BNetResult, unsigned __int64, BSPlatform::BSCreation const &, std::_Nil, std::_Nil, std::_Nil, std::_Nil>>, void, BSPlatform::BNetResult, unsigned __int64, BSPlatform::BSCreation const &, std::_Nil, std::_Nil, std::_Nil, std::_Nil>>::deallocate(std::_Func_impl<std::_Callable_fun<void (*const)(BSPlatform::BNetResult, unsigned __int64, BSPlatform::BSCreation const &), 0>, std::allocator<std::_Func_class<void, BSPlatform::BNetResult, unsigned __int64, BSPlatform::BSCreation const &, std::_Nil, std::_Nil, std::_Nil, std::_Nil>>, void, BSPlatform::BNetResult, unsigned __int64, BSPlatform::BSCreation const &, std::_Nil, std::_Nil, std::_Nil, std::_Nil> *, unsigned __int64);
 template void std::allocator<std::_Func_impl<std::_Callable_fun<void (*const)(BSPlatform::BNetResult, unsigned __int64, int), 0>, std::allocator<std::_Func_class<void, BSPlatform::BNetResult, unsigned __int64, int, std::_Nil, std::_Nil, std::_Nil, std::_Nil>>, void, BSPlatform::BNetResult, unsigned __int64, int, std::_Nil, std::_Nil, std::_Nil, std::_Nil>>::deallocate(std::_Func_impl<std::_Callable_fun<void (*const)(BSPlatform::BNetResult, unsigned __int64, int), 0>, std::allocator<std::_Func_class<void, BSPlatform::BNetResult, unsigned __int64, int, std::_Nil, std::_Nil, std::_Nil, std::_Nil>>, void, BSPlatform::BNetResult, unsigned __int64, int, std::_Nil, std::_Nil, std::_Nil, std::_Nil> *, unsigned __int64);
 template void std::allocator<std::_Func_impl<std::_Callable_fun<void (*const)(BSPlatform::BNetResult, unsigned __int64, char const *), 0>, std::allocator<std::_Func_class<void, BSPlatform::BNetResult, unsigned __int64, char const *, std::_Nil, std::_Nil, std::_Nil, std::_Nil>>, void, BSPlatform::BNetResult, unsigned __int64, char const *, std::_Nil, std::_Nil, std::_Nil, std::_Nil>>::deallocate(std::_Func_impl<std::_Callable_fun<void (*const)(BSPlatform::BNetResult, unsigned __int64, char const *), 0>, std::allocator<std::_Func_class<void, BSPlatform::BNetResult, unsigned __int64, char const *, std::_Nil, std::_Nil, std::_Nil, std::_Nil>>, void, BSPlatform::BNetResult, unsigned __int64, char const *, std::_Nil, std::_Nil, std::_Nil, std::_Nil> *, unsigned __int64);
+template BSTArrayIterator<CreationClub::AsyncModRequest *> BSTArray<CreationClub::AsyncModRequest *, BSTArrayHeapAllocator>::end();
+template BSTArrayIterator<CreationClub::DownloadCreationData *> BSTArray<CreationClub::DownloadCreationData *, BSTArrayHeapAllocator>::end();
+template BSTArrayIterator<CreationClub::DownloadImageRequest *> BSTArray<CreationClub::DownloadImageRequest *, BSTArrayHeapAllocator>::end();
 template BSTArrayConstIterator<BSStringT<char, -1, DynamicMemoryManagementPol>> BSTArray<BSStringT<char, -1, DynamicMemoryManagementPol>, BSTArrayHeapAllocator>::end() const;
 template BSTArrayConstIterator<BSPlatform::BNetImage> BSTArray<BSPlatform::BNetImage, BSTArrayHeapAllocator>::end() const;
 template BSTArrayIterator<BSPlatform::BSCreation> BSTArray<BSPlatform::BSCreation, BSTArrayHeapAllocator>::end();

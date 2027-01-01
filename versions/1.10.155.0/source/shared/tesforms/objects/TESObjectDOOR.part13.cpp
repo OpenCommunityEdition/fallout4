@@ -15,24 +15,6 @@
 #include "BSTArray_inst.h"
 #include "MemoryManager.h"
 
-// @f4 0x14033ac30
-// <lambda_3763db3ea44bebb6b5a5ba80abe5d030>::<lambda_3763db3ea44bebb6b5a5ba80abe5d030>   bsmodeldb.h:365
-namespace f4m_14033ac40 {
-// Private stand-in (Q5 debt): a two-pointer record.
-struct PairB220 {
-    void* first;
-    void* second;
-};
-
-// Initializes the record from the two arguments and returns it.
-PairB220* lambda_3763db3e_ctor(PairB220* self, void* first, void* second)
-{
-    self->first = first;
-    self->second = second;
-    return self;
-}
-}   // namespace f4m_14033ac40
-
 // @f4 0x14033ac50
 // <lambda_3763db3ea44bebb6b5a5ba80abe5d030>::operator()   bsmodeldb.h:365
 namespace f4m_14033ac60 {
@@ -125,70 +107,6 @@ bool lambda_4b841932_op_call(void* unused, Record** recordSlot) {
     return true;
 }
 }   // namespace f4m_14033ad00
-
-// @f4 0x14033ad60
-// <lambda_b4f61d57904c0ffecd01dc78c216c0cd>::operator()   setting.h:704
-namespace f4m_14033ad70 {
-struct MaskResponder14b5 {
-    virtual void open();
-    virtual void close();
-    virtual void sync();
-    virtual unsigned char consult(void* arg);   // 0x18
-};
-
-struct FlagHolder14b5 {
-    unsigned char* flags;            // 0x00
-    MaskResponder14b5* consulted;    // 0x08
-};
-
-int lambda_b4f61d57_op_call(FlagHolder14b5* self, void* unused, void* arg)
-{
-    if (arg != NULL) {
-        void* a = arg;
-        MaskResponder14b5* responder = self->consulted;
-        unsigned char* flags = self->flags;
-        unsigned char answer = responder->consult(a);
-        *flags &= answer;
-    }
-    return true;
-}
-}   // namespace f4m_14033ad70
-
-// @f4 0x14033adc0
-// <lambda_8070c6ed09f52be4e953113e631d0082>::operator()   setting.h:728
-namespace f4m_14033add0 {
-struct Item;
-
-// Item test; slot 4 reports whether an item passes.
-class ItemCheck
-{
-public:
-    virtual void Function00();
-    virtual void Function01();
-    virtual void Function02();
-    virtual void Function03();
-    virtual bool Passes(Item* item);
-};
-
-// Visitor that folds an item check over every item into one result.
-struct AllItemsPassVisitor
-{
-    bool* result;      // 0x00
-    ItemCheck* check;  // 0x08
-
-    int lambda_8070c6ed_op_call(void* unused, Item* item);
-};
-
-// Clears the result when an item fails; always continues the visit.
-int AllItemsPassVisitor::lambda_8070c6ed_op_call(void* unused, Item* item)
-{
-    if (item)
-    {
-        *result &= check->Passes(item);
-    }
-    return 1;
-}
-}   // namespace f4m_14033add0
 
 // @f4 0x14033ae00
 // DoorLockpick::RegisterSink   tesobjectdoor.cpp:160
@@ -3997,40 +3915,6 @@ void* AutoDoorFadeCallback_scalar_deleting_destructor(PolymorphicObject* object,
 }
 }   // namespace f4m_1403427d0
 
-// @f4 0x140342870
-// IFadeDoneCallback::`scalar deleting destructor'
-namespace f4m_140342880 {
-// Heap singleton and its initialisation state.
-extern uint32_t DAT_1438cce00;
-extern uint8_t DAT_1438cc980;
-extern char DAT_142c7dad8;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
-
-// Stores the base class vtable, then frees the object when the low flag bit is set.
-void* IFadeDoneCallback_scalar_deleting_destructor(PolymorphicObject* object, uint32_t flags)
-{
-    object->vtable = &DAT_142c7dad8;
-
-    if ((flags & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-
-        MemoryManager_Deallocate(&DAT_1438cc980, object, 0);
-    }
-
-    return object;
-}
-}   // namespace f4m_140342880
-
 // @f4 0x1403428c0
 // `anonymous namespace'::NormalDoorFadeCallback::`scalar deleting destructor'
 namespace f4m_1403428d0 {
@@ -4140,17 +4024,6 @@ bool DoorTeleportData_GetRelativePosition(const Flags* apThis)
 	return apThis->ucField;
 }
 }   // namespace f4m_140342db0
-
-// @f4 0x140342db0
-// ProcessLists::GetUpdateInPlayerCell   processlists.h:150
-namespace f4m_140342dc0 {
-// movzx eax, byte ptr [rcx + 0x217]. // src: reasoned name
-
-unsigned char ProcessLists_GetUpdateInPlayerCell(void* self, void* a2)
-{
-    return *(unsigned char*)((char*)self + 0x217);
-}
-}   // namespace f4m_140342dc0
 
 // @f4 0x140343940
 // `anonymous namespace'::NormalDoorFadeCallback::OnFadeComplete   tesobjectdoor.cpp:1303

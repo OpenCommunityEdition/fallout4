@@ -2560,64 +2560,6 @@ uint64_t BSTScatterTableBase_RemoveAtImpl(uint64_t arg1, uint64_t arg2, uint64_t
 }
 }   // namespace f4m_140c3a7e0
 
-// @f4 0x140c3a990
-// PipboyPrimitiveValue<BSFixedString>::SerialiseString   pipboyprimitivevalue.h:159
-namespace f4m_140c3a9a0 {
-// Resolves the owner's sub-object value.  src: reasoned name
-extern "C" void* BSFixedString_QString(void* aSub);
-
-// Builds the value record from the pointer.  src: reasoned name
-extern "C" void* Json_Value_ctor(void* aOut, void** aValue);
-
-// Moves the record into the destination.  src: reasoned name
-extern "C" void Json_Value_op_assign(void* aDest, void* aValue);
-
-// The value record.  src: reasoned name
-struct Value
-{
-    char m_auData[0x30];
-};
-
-// Builds a value from the owner's sub-object and moves it to the destination.
-// src: reasoned name
-void PipboyPrimitiveValue_SerialiseString_2(void* self, void* a2)
-{
-    void* value = BSFixedString_QString((char*)self + 0x18);
-    Value local;
-    Value* record = (Value*)Json_Value_ctor(&local, &value);
-    Json_Value_op_assign(a2, record);
-}
-}   // namespace f4m_140c3a9a0
-
-// @f4 0x140c3aa20
-// PipboyPrimitiveValue<BSFixedString>::Serialize   pipboyprimitivevalue.h:135
-namespace f4m_140c3aa30 {
-// Resolves the owner's sub-object value.  src: reasoned name
-extern "C" void* BSFixedString_QString(void* aSub);
-
-// Builds the value record from the pointer.  src: reasoned name
-extern "C" void* Json_Value_ctor(void* aOut, void** aValue);
-
-// Moves the record into the destination.  src: reasoned name
-extern "C" void Json_Value_op_assign(void* aDest, void* aValue);
-
-// The value record.  src: reasoned name
-struct Value
-{
-    char m_auData[0x30];
-};
-
-// Builds a value from the owner's sub-object and moves it to the destination.
-// src: reasoned name
-void PipboyPrimitiveValue_Serialize_2(void* self, void* a2)
-{
-    void* value = BSFixedString_QString((char*)self + 0x18);
-    Value local;
-    Value* record = (Value*)Json_Value_ctor(&local, &value);
-    Json_Value_op_assign(a2, record);
-}
-}   // namespace f4m_140c3aa30
-
 // @f4 0x140c3aac0
 // BSTScatterTableKernel<BSTScatterTableTraits<BSTTuple<TESQuest *,unsigned __int64>,BSTArray<BGSInstancedQuestObjective,BSTArrayHeapAllocator> *,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHas   bstscattertable.h:370
 namespace f4m_140c3aad0 {

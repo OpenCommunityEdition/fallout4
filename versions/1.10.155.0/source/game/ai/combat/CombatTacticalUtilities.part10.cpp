@@ -4171,24 +4171,6 @@ void BSTArray_DestructItems_2()
 }
 }   // namespace f4m_1409b9050
 
-// @f4 0x1409b9050
-// CombatSuppressiveFireBehavior::GetClassType   combattacticalutilities.h:66
-namespace f4m_1409b9060 {
-extern uint32_t DAT_145a5d104;
-extern const char DAT_142d0fe08[];
-extern uint32_t DAT_145a5d100;
-uint32_t CombatObjectBase_GenerateClassType(const void* argument);
-
-uint32_t CombatSuppressiveFireBehavior_GetClassType()
-{
-    if ((DAT_145a5d104 & 1) == 0) {
-        DAT_145a5d104 |= 1;
-        DAT_145a5d100 = CombatObjectBase_GenerateClassType(DAT_142d0fe08);
-    }
-    return DAT_145a5d100;
-}
-}   // namespace f4m_1409b9060
-
 // @f4 0x1409b90a0
 // CombatBlackboardMember<CombatBlackboardMemberBase,CombatSuppressiveFireBehavior *>::GetObjectSize   combatblackboard.h:56
 namespace f4m_1409b90b0 {

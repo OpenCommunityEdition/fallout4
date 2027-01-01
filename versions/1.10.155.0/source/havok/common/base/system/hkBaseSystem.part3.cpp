@@ -356,17 +356,6 @@ void Obj_1418943b0::hkDummySingleton_forceLinkage()
 }
 }   // namespace f4m_1418943b0
 
-// @f4 0x1418943c0
-// hkSingleton<hkDummySingleton>::getInstance   hksingleton.h:28
-namespace f4m_1418943d0 {
-extern void* hkSingleton_s_instance;
-
-void* hkSingleton_getInstance()
-{
-    return hkSingleton_s_instance;
-}
-}   // namespace f4m_1418943d0
-
 // @f4 0x142ae21a0
 // `dynamic initializer for 'hkSingletonRegisterhkDummySingleton''   hkbasesystem.cpp:410
 namespace f4m_142ae21b0 {

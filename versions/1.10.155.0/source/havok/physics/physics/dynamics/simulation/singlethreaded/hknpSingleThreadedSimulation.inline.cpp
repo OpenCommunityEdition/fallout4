@@ -11,8 +11,11 @@ class __declspec(dllexport) hknpConstraintManager;
 #include "havok/source/physics/physics/dynamics/constraint/hknpconstraintmanager.h"
 #include "havok/source/physics/physics/dynamics/simulation/deactivation/hknpdeactivationmanager.h"
 #include "havok/source/physics/physics/dynamics/solver/hknpconstraintsolver.h"
+#include "havok/source/physics/physics/dynamics/solver/hknpsolvervelocity.h"
 
 template hkFlags<hknpCsJacGridSchedulerInfo::FlagBits, int>::hkFlags<hknpCsJacGridSchedulerInfo::FlagBits, int>();
+template hknpCsAtomJacRange & hkArrayBase<hknpCsAtomJacRange>::operator[](int);
 template hknpDeactivationThreadData * hkPadSpu<hknpDeactivationThreadData *>::operator->() const;
 template hkAabb16 const * hkArrayBase<hkAabb16>::begin() const;
+template int hkArrayBase<hknpSolverVelocity>::getSize() const;
 template hkBool hkArrayBase<hknpDeactivatedIsland *>::isEmpty() const;

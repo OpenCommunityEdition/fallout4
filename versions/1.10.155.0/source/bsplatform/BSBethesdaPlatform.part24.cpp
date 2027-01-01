@@ -1,45 +1,30 @@
-// @f4 0x142577ab0
-// std::_Tree_buy<std::pair<unsigned __int64 const ,BSPlatform::BSAsyncRequestBase *>,std::allocator<std::pair<unsigned __int64 const ,BSPlatform::BSAsyncRequestBase *> > >::_Buynode<std::pair<unsigned _   xtree:945
 #include "f4_common.h"
+#include "BSTArray.h"
+#include <intrin.h>
+#include <new>
+#include <stdint.h>
+#include "MemoryManager.h"
+#include <map>
+#include <utility>
+#include <windows.h>
+#include <stdarg.h>
+#include <vector>
+#include <chrono>
+#include "BSSpinLock.h"
+#include <string.h>
+#include <algorithm>
+#include <cstring>
+#include <cstdint>
+#include "Setting.h"
+#include <stdlib.h>
 
-#include <xtree>
+// @f4 0x142579030
+// BSStaticStringT<40>::~BSStaticStringT<40>
+namespace f4m_142579040 {
+struct Obj {
+    char m_pad_0x0[0x28];
+    void* m_value;
+};
 
-namespace BSPlatform
-{
-class BSAsyncRequestBase; // src: PC_PDB_2019 0x142577ac0
-}
-
-// src: reasoned names for the asynchronous request tree's template arguments
-typedef std::pair<unsigned __int64, BSPlatform::BSAsyncRequestBase*> RequestEntry;
-typedef std::pair<const unsigned __int64, BSPlatform::BSAsyncRequestBase*> StoredRequestEntry;
-typedef std::_Tree_node<StoredRequestEntry, void*> RequestTreeNode;
-typedef std::_Tree_buy<StoredRequestEntry, std::allocator<StoredRequestEntry> > RequestTreeAllocator;
-
-// src: PC_PDB_2019 0x14257b460
-template <>
-RequestTreeNode* RequestTreeAllocator::_Buynode0();
-
-// src: reasoned name for the tree allocator's node-release helper at 0x14257b620 (real name unknown)
-void std_Tree_buy_Freenode0(RequestTreeAllocator* alloc, RequestTreeNode* node);
-
-// src: PC_PDB_2019 0x142577ac0
-template <>
-template <>
-RequestTreeNode* RequestTreeAllocator::_Buynode<RequestEntry>(RequestEntry&& _V0)
-{
-	RequestTreeNode* _Pnode = _Buynode0();
-	this->_Color(_Pnode) = this->_Red;
-	this->_Isnil(_Pnode) = false;
-	try
-	{
-		this->_Getal().construct(
-			std::addressof(this->_Myval(_Pnode)),
-			std::forward<RequestEntry>(_V0));
-	}
-	catch (...)
-	{
-		std_Tree_buy_Freenode0(this, _Pnode);
-		throw;
-	}
-	return _Pnode;
-}
+void BSStaticStringT_dtor(Obj* self) { if (self->m_value) self->m_value = 0; }
+}   // namespace f4m_142579040

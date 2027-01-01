@@ -4801,25 +4801,6 @@ BSStorageDefs::ErrorCode BSStorage::Write(int akValue) {
 }
 }   // namespace f4m_141471c90
 
-// @f4 0x141471cf0
-// BSTArray<GameScript::TimerEventHandler::WaitingTimer,BSTArrayHeapAllocator>::BSTArray<GameScript::TimerEventHandler::WaitingTimer,BSTArrayHeapAllocator>   bstarray.inl:56
-namespace f4m_141471d00 {
-extern void BSTArrayBase_ctor(BSTArrayBase*);
-extern void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator*);
-extern bool BSTArrayBase_InitialReserve(BSTArrayBase*, BSTArrayBase::IAllocatorFunctor*, uint32_t, uint32_t);
-
-// src: REASONED initializes the array and reserves storage with the allocator identified by RTTI.
-uint8_t* InitializeHeapArrayFor10ByteEntries_141471d00(uint8_t* fields, uint32_t count) {
-    BSTArrayHeapAllocator* heap = reinterpret_cast<BSTArrayHeapAllocator*>(fields);
-    BSTArrayHeapAllocator_ctor(heap);
-    BSTArrayBase* entries = reinterpret_cast<BSTArrayBase*>(fields + 0x10);
-    BSTArrayBase_ctor(entries);
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> callback(heap);
-    BSTArrayBase_InitialReserve(entries, &callback, count, 0x10);
-    return fields;
-}
-}   // namespace f4m_141471d00
-
 // @f4 0x141471d50
 // BSTArray<BSTSmartPointer<GameScript::Internal::ScriptTimer,BSTSmartPointerIntrusiveRefCount>,BSTArrayHeapAllocator>::BSTArray<BSTSmartPointer<GameScript::Internal::ScriptTimer,BSTSmartPointerIntrusive   bstarray.inl:56
 namespace f4m_141471d60 {
@@ -4842,25 +4823,6 @@ FUN_141471d60_Array* BSTArray_ctor(FUN_141471d60_Array* array, uint32_t reserve)
     return array;
 }
 }   // namespace f4m_141471d60
-
-// @f4 0x141471dd0
-// BSTBinaryHeap<GameScript::TimerEventHandler::WaitingTimer,GreaterThanOperator<GameScript::TimerEventHandler::WaitingTimer>,BSTArrayHeapAllocator>::BSTBinaryHeap<GameScript::TimerEventHandler::WaitingT   bstbinaryheap.inl:42
-namespace f4m_141471de0 {
-extern void BSTArrayBase_ctor(BSTArrayBase*);
-extern void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator*);
-extern bool BSTArrayBase_InitialReserve(BSTArrayBase*, BSTArrayBase::IAllocatorFunctor*, uint32_t, uint32_t);
-
-// src: REASONED initializes the array and reserves storage with the allocator identified by RTTI.
-uint8_t* InitializeHeapArrayFor10ByteEntries_141471de0(uint8_t* fields, uint32_t count) {
-    BSTArrayHeapAllocator* heap = reinterpret_cast<BSTArrayHeapAllocator*>(fields);
-    BSTArrayHeapAllocator_ctor(heap);
-    BSTArrayBase* entries = reinterpret_cast<BSTArrayBase*>(fields + 0x10);
-    BSTArrayBase_ctor(entries);
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> callback(heap);
-    BSTArrayBase_InitialReserve(entries, &callback, count, 0x10);
-    return fields;
-}
-}   // namespace f4m_141471de0
 
 // @f4 0x141471e30
 // BSTBinaryHeap<BSTSmartPointer<GameScript::Internal::ScriptTimer,BSTSmartPointerIntrusiveRefCount>,GameScript::TimerEventHandler::ScriptTimerCompare,BSTArrayHeapAllocator>::BSTBinaryHeap<BSTSmartPointe   bstbinaryheap.inl:42
@@ -4892,25 +4854,6 @@ PointerEntryArray_141471e40* BSTBinaryHeap_ctor(PointerEntryArray_141471e40* arr
     return array;
 }
 }   // namespace f4m_141471e40
-
-// @f4 0x141471e90
-// BSTDefaultBinaryHeap<GameScript::TimerEventHandler::WaitingTimer,GreaterThanOperator<GameScript::TimerEventHandler::WaitingTimer> >::BSTDefaultBinaryHeap<GameScript::TimerEventHandler::WaitingTimer,Gr   bstbinaryheap.h:143
-namespace f4m_141471ea0 {
-extern void BSTArrayBase_ctor(BSTArrayBase*);
-extern void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator*);
-extern bool BSTArrayBase_InitialReserve(BSTArrayBase*, BSTArrayBase::IAllocatorFunctor*, uint32_t, uint32_t);
-
-// src: REASONED initializes the array and reserves storage with the allocator identified by RTTI.
-uint8_t* InitializeHeapArrayFor10ByteEntries_141471ea0(uint8_t* fields, uint32_t count) {
-    BSTArrayHeapAllocator* heap = reinterpret_cast<BSTArrayHeapAllocator*>(fields);
-    BSTArrayHeapAllocator_ctor(heap);
-    BSTArrayBase* entries = reinterpret_cast<BSTArrayBase*>(fields + 0x10);
-    BSTArrayBase_ctor(entries);
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> callback(heap);
-    BSTArrayBase_InitialReserve(entries, &callback, count, 0x10);
-    return fields;
-}
-}   // namespace f4m_141471ea0
 
 // @f4 0x141471ef0
 // BSTDefaultBinaryHeap<BSTSmartPointer<GameScript::Internal::ScriptTimer,BSTSmartPointerIntrusiveRefCount>,GameScript::TimerEventHandler::ScriptTimerCompare>::BSTDefaultBinaryHeap<BSTSmartPointer<GameSc   bstbinaryheap.h:143
@@ -5317,80 +5260,6 @@ Record_1414723f0* Internal_ScriptTimer_ctor(Record_1414723f0* record, int a, int
     return record;
 }
 }   // namespace f4m_1414723f0
-
-// @f4 0x141472490
-// BSTArray<GameScript::TimerEventHandler::WaitingTimer,BSTArrayHeapAllocator>::~BSTArray<GameScript::TimerEventHandler::WaitingTimer,BSTArrayHeapAllocator>   bstarray.inl:155
-namespace f4m_1414724a0 {
-namespace BSScript {
-
-// Script virtual machine: vtable first, then the intrusive reference count.  // src: PDB 1.10.155
-class IVirtualMachine {
-public:
-    virtual ~IVirtualMachine();
-
-    long uiRefCount;
-};
-
-} // namespace BSScript
-
-// Intrusive smart pointer: releases the object when the last reference goes away.  // src: PDB 1.10.155
-template <typename T>
-struct BSTSmartPointer {
-    T* pPtr;
-
-    ~BSTSmartPointer()
-    {
-        T* p = pPtr;
-        if (p != nullptr && _InterlockedDecrement(&p->uiRefCount) == 0)
-            delete p;
-    }
-};
-
-// One queued script timer: when it fires, which stack owns it, and the VM it calls back.  // src: PDB 1.10.155
-struct WaitingTimer {
-    uint32_t uiTargetTime;
-    uint32_t uiStackID;
-    BSTSmartPointer<BSScript::IVirtualMachine> pVM;
-};
-
-// BSTArray<GameScript::TimerEventHandler::WaitingTimer, BSTArrayHeapAllocator>.  // src: PDB 1.10.155
-struct WaitingTimerArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-
-    void BSTArray_dtor_2();
-};
-
-extern "C" {
-void BSTArrayBase_dtor(void* self);  // BSTArrayBase::~BSTArrayBase
-void BSTArrayHeapAllocator_Deallocate(void* self);  // BSTArrayHeapAllocator::Deallocate
-void BSTArrayHeapAllocator_dtor(void* self);  // BSTArrayHeapAllocator::~BSTArrayHeapAllocator
-}
-
-// BSTArray<GameScript::TimerEventHandler::WaitingTimer, BSTArrayHeapAllocator>::~BSTArray  // src: PDB 1.10.155
-void WaitingTimerArray::BSTArray_dtor_2()
-{
-    if (allocator.data != nullptr)
-    {
-        uint32_t iSize = base.size;
-        if (iSize != 0)
-        {
-            WaitingTimer* pTimer = (WaitingTimer*)allocator.data;
-            unsigned __int64 i = iSize;
-            do
-            {
-                pTimer->~WaitingTimer();
-                ++pTimer;
-            } while (--i != 0);
-        }
-        BSTArrayHeapAllocator_Deallocate(&allocator);
-        base.size = 0;
-    }
-
-    BSTArrayBase_dtor(&base);
-    BSTArrayHeapAllocator_dtor(&allocator);
-}
-}   // namespace f4m_1414724a0
 
 // @f4 0x141472510
 // BSTArray<BSTSmartPointer<GameScript::Internal::ScriptTimer,BSTSmartPointerIntrusiveRefCount>,BSTArrayHeapAllocator>::~BSTArray<BSTSmartPointer<GameScript::Internal::ScriptTimer,BSTSmartPointerIntrusiv   bstarray.inl:155
@@ -5834,41 +5703,6 @@ RefPtr* BSTSmartPointer_op_assign_2(RefPtr* self, void* rdx)
     return self;
 }
 }   // namespace f4m_1414728b0
-
-// @f4 0x1414728e0
-// GameScript::TimerEventHandler::WaitingTimer::operator=
-namespace f4m_1414728f0 {
-struct RefCounted_1414728f0 {
-    virtual void Release(uint32_t flags);
-    volatile long refCount;
-};
-
-struct Obj_1414728f0 {
-    uint32_t field0;
-    uint32_t field4;
-    RefCounted_1414728f0* ptr8;
-};
-
-extern "C" Obj_1414728f0* TimerEventHandler_WaitingTimer_op_assign(Obj_1414728f0* self, Obj_1414728f0* src)
-{
-    self->field0 = src->field0;
-    self->field4 = src->field4;
-    RefCounted_1414728f0* incoming = src->ptr8;
-    RefCounted_1414728f0* current = self->ptr8;
-    if (incoming != current) {
-        if (incoming != nullptr) {
-            _InterlockedIncrement(&incoming->refCount);
-        }
-        self->ptr8 = incoming;
-        if (current != nullptr) {
-            if (_InterlockedDecrement(&current->refCount) == 0) {
-                current->Release(1);
-            }
-        }
-    }
-    return self;
-}
-}   // namespace f4m_1414728f0
 
 // @f4 0x141472ac0
 // BSTSmartPointer<GameScript::Internal::ScriptTimer,BSTSmartPointerIntrusiveRefCount>::`scalar deleting destructor'
@@ -6424,103 +6258,6 @@ void* GameScript_TimerEventHandler_scalar_deleting_destructor(void* apArg1, int 
 }
 }   // namespace f4m_141473130
 
-// @f4 0x141473180
-// GameScript::TimerEventHandler::WaitingTimer::`scalar deleting destructor'
-namespace f4m_141473190 {
-// Releases a held reference-counted object and optionally frees the holder.
-
-extern MemoryManager DAT_1438cc980;
-
-struct RefCountedObject
-{
-    virtual void DeleteThis(unsigned int a_flags);
-    long refCount;
-};
-
-struct RefHolder
-{
-    void* owner;
-    RefCountedObject* object;
-};
-
-extern unsigned int DAT_1438cce00;
-void MemoryManager_UpdateInitState(MemoryManager* a_manager, unsigned int* a_state);
-
-RefHolder* TimerEventHandler_WaitingTimer_scalar_deleting_destructor(RefHolder* a_this, unsigned int a_flags)
-{
-    RefCountedObject* object = a_this->object;
-    if (object && _InterlockedDecrement(&object->refCount) == 0)
-        object->DeleteThis(1);
-    if (a_flags & 1) {
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        DAT_1438cc980.Deallocate(a_this, false);
-    }
-    return a_this;
-}
-}   // namespace f4m_141473190
-
-// @f4 0x141473200
-// BSTArray<GameScript::TimerEventHandler::WaitingTimer,BSTArrayHeapAllocator>::Add   bstarray.inl:584
-namespace f4m_141473210 {
-struct Object;
-struct Arg1;
-struct Elem2_0;
-struct Type3_8;
-
-struct Object
-{
-	BSTArrayHeapAllocator k0;
-	BSTArrayBase k10;
-};
-
-struct Arg1
-{
-	unsigned int u0;
-	unsigned int u4;
-	Type3_8* p8;
-};
-
-struct Elem2_0
-{
-	unsigned int u0;
-	unsigned int u4;
-	Type3_8* p8;
-};
-
-struct Type3_8
-{
-	char pad00[0x8];
-	volatile long u8;
-};
-
-
-
-unsigned int BSTArray_Add(Object* apThis, Arg1* apArg1)
-{
-	unsigned int v0 = apThis->k0.capacity;
-	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm18(&apThis->k0);
-	unsigned int r0 = apThis->k10.AddUninitialized(kLocalm18, v0, 0x10);
-	unsigned int v1 = (unsigned int)r0;
-	if ((unsigned int)r0 != 0xffffffff)
-	{
-	Elem2_0* v2 = (Elem2_0*)&((Elem2_0*)apThis->k0.data)[(unsigned __int64)v1];
-	if (v2)
-	{
-	v2->u0 = apArg1->u0;
-	v2->u4 = apArg1->u4;
-	v2->p8 = apArg1->p8;
-	Type3_8* v3 = (Type3_8*)apArg1->p8;
-	if (v3)
-	{
-	_InterlockedIncrement(&v3->u8);
-	}
-	}
-	}
-	return v1;
-}
-}   // namespace f4m_141473210
-
 // @f4 0x141473280
 // BSTArray<BSTSmartPointer<GameScript::Internal::ScriptTimer,BSTSmartPointerIntrusiveRefCount>,BSTArrayHeapAllocator>::Add   bstarray.inl:584
 namespace f4m_141473290 {
@@ -6578,25 +6315,6 @@ uint32_t GameScript_Internal_ScriptTimerPtrArray::Add(const GameScript_Internal_
     return index;
 }
 }   // namespace f4m_141473290
-
-// @f4 0x1414732f0
-// BSTArray<GameScript::TimerEventHandler::WaitingTimer,BSTArrayHeapAllocator>::AddUninitialized   bstarray.inl:731
-namespace f4m_141473300 {
-struct GameScript_TimerEventHandler_WaitingTimer;  // GameScript::TimerEventHandler::WaitingTimer
-
-// BSTArray<GameScript::TimerEventHandler::WaitingTimer, BSTArrayHeapAllocator>
-struct GameScript_TimerEventHandler_WaitingTimerArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t GameScript_TimerEventHandler_WaitingTimerArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 16  /* sizeof(GameScript::TimerEventHandler::WaitingTimer) */);
-}
-}   // namespace f4m_141473300
 
 // @f4 0x141473330
 // BSTArray<BSTSmartPointer<GameScript::Internal::ScriptTimer,BSTSmartPointerIntrusiveRefCount>,BSTArrayHeapAllocator>::AddUninitialized   bstarray.inl:731
@@ -6674,63 +6392,6 @@ bool BSTBinaryHeap_AdjustPriorityImpl(List_1414733e0* list, void** item)
 }
 }   // namespace f4m_1414733e0
 
-// @f4 0x141473450
-// BSTArray<GameScript::TimerEventHandler::WaitingTimer,BSTArrayHeapAllocator>::Clear   bstarray.inl:1188
-namespace f4m_141473460 {
-struct ReferencedObject
-{
-    virtual ~ReferencedObject();
-    long referenceCount;
-
-    void Release()
-    {
-        if (_InterlockedDecrement(&referenceCount) == 0)
-            delete this;
-    }
-};
-
-struct ObjectEntry
-{
-    uint64_t key;
-    ReferencedObject* object;
-};
-
-struct ObjectEntries
-{
-    ObjectEntry* entries;
-    uint64_t allocationSize;
-    uint32_t count;
-
-    void BSTArray_Clear(bool releaseStorage);
-};
-
-void BSTArrayHeapAllocator_Deallocate(ObjectEntries* entries);
-
-void ObjectEntries::BSTArray_Clear(bool releaseStorage)
-{
-    ObjectEntry* entry = entries;
-    if (entry)
-    {
-        const uint32_t size = count;
-        if (size)
-        {
-            size_t remaining = size;
-            do
-            {
-                ReferencedObject* object = entry->object;
-                if (object)
-                    object->Release();
-                ++entry;
-            } while (--remaining);
-        }
-
-        if (releaseStorage)
-            BSTArrayHeapAllocator_Deallocate(this);
-        count = 0;
-    }
-}
-}   // namespace f4m_141473460
-
 // @f4 0x1414734d0
 // BSTArray<BSTSmartPointer<GameScript::Internal::ScriptTimer,BSTSmartPointerIntrusiveRefCount>,BSTArrayHeapAllocator>::Clear   bstarray.inl:1188
 namespace f4m_1414734e0 {
@@ -6778,42 +6439,6 @@ void SharedPtr1414734e0Array::Clear(bool freeMemory)
     }
 }
 }   // namespace f4m_1414734e0
-
-// @f4 0x141473590
-// BSTArray<GameScript::TimerEventHandler::WaitingTimer,BSTArrayHeapAllocator>::DestructItems   bstarray.inl:1452
-namespace f4m_1414735a0 {
-// The reference counted base of a stored object.  src: reasoned name
-struct RefCounted {
-    virtual void Destroy(int aFlags);  // 0x00
-    volatile long refCount;  // +0x08
-};
-
-// One stored slot: a value and the object it owns.  src: reasoned name
-struct Slot {
-    unsigned char unknown00[8];
-    RefCounted* object;  // +0x08
-};
-
-// The array the slots live in.  src: reasoned name
-struct SlotArray {
-    Slot* items;  // +0x00
-};
-
-// Releases a range of stored objects.  src: reasoned name
-void SlotArray_Release(SlotArray* self, uint32_t index, uint32_t count)
-{
-    Slot* slot = &self->items[index];
-    for (uint32_t i = 0; i < count; ++i, ++slot)
-    {
-        RefCounted* object = slot->object;
-        if (object)
-        {
-            if (_InterlockedDecrement(&object->refCount) == 0)
-                object->Destroy(1);
-        }
-    }
-}
-}   // namespace f4m_1414735a0
 
 // @f4 0x1414735e0
 // BSTArray<BSTSmartPointer<GameScript::Internal::ScriptTimer,BSTSmartPointerIntrusiveRefCount>,BSTArrayHeapAllocator>::DestructItems   bstarray.inl:1452
@@ -7367,27 +6992,6 @@ void* Internal_CachedErrorMessageImpl_GetErrorMsg_10(MessageObject* object, void
 }
 }   // namespace f4m_141473c80
 
-// @f4 0x141473cf0
-// BSTArray<GameScript::TimerEventHandler::WaitingTimer,BSTArrayHeapAllocator>::InitialReserve   bstarray.inl:1486
-namespace f4m_141473d00 {
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-struct Array {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-
-    void BSTArray_InitialReserve(uint32_t count);
-};
-
-void BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t count, uint32_t itemSize);
-
-// Reserves room for the count, growing through the allocator.
-void Array::BSTArray_InitialReserve(uint32_t count)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&allocator);
-    BSTArrayBase_InitialReserve(&base, functor, count, 16);
-}
-}   // namespace f4m_141473d00
-
 // @f4 0x141473d30
 // BSTArray<BSTSmartPointer<GameScript::Internal::ScriptTimer,BSTSmartPointerIntrusiveRefCount>,BSTArrayHeapAllocator>::InitialReserve   bstarray.inl:1486
 namespace f4m_141473d40 {
@@ -7575,23 +7179,6 @@ uint32_t BSTBinaryHeap<BSTSmartPointer<GameScript::Internal::ScriptTimer>, GameS
     return aiIndex;
 }
 }   // namespace f4m_141473e80
-
-// @f4 0x141473f80
-// BSTArray<GameScript::TimerEventHandler::WaitingTimer,BSTArrayHeapAllocator>::MoveItems   bstarray.inl:1478
-namespace f4m_141473f90 {
-struct GameScript_TimerEventHandler_WaitingTimer;  // GameScript::TimerEventHandler::WaitingTimer
-
-// BSTArray<GameScript::TimerEventHandler::WaitingTimer, BSTArrayHeapAllocator>
-struct GameScript_TimerEventHandler_WaitingTimerArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void GameScript_TimerEventHandler_WaitingTimerArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
-{
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, 16  /* sizeof(GameScript::TimerEventHandler::WaitingTimer) */);
-}
-}   // namespace f4m_141473f90
 
 // @f4 0x141473fb0
 // BSTArray<BSTSmartPointer<GameScript::Internal::ScriptTimer,BSTSmartPointerIntrusiveRefCount>,BSTArrayHeapAllocator>::MoveItems   bstarray.inl:1478
@@ -7837,50 +7424,6 @@ bool BSTPriorityQueue_Peek_2(PtrArray_1414741e0* array, CountedPtr_1414741e0* ou
 }
 }   // namespace f4m_1414741e0
 
-// @f4 0x141474220
-// BSTBinaryHeap<GameScript::TimerEventHandler::WaitingTimer,GreaterThanOperator<GameScript::TimerEventHandler::WaitingTimer>,BSTArrayHeapAllocator>::PeekImpl   bstbinaryheap.inl:132
-namespace f4m_141474230 {
-struct InterlockedWord4At8 {
-    uint8_t precedingFields[8];
-    volatile long value;
-};
-class DispatchInterface141474230_51 {
-public:
-
-    virtual uint64_t Invoke(uint32_t) = 0;
-};
-
-uint8_t BSTBinaryHeap_PeekImpl(uint64_t arg1, uint64_t arg2)
-{
-    const uint32_t value41 = *reinterpret_cast<const uint32_t*>(arg1 + 0x10);
-    if (!(value41 != 0)) {
-        return 0;
-    } else {
-        const uint64_t value171 = *reinterpret_cast<const uint64_t*>(arg1);
-        const uint32_t value201 = *reinterpret_cast<const uint32_t*>(value171);
-        *reinterpret_cast<uint32_t*>(arg2) = value201;
-        const uint32_t value241 = *reinterpret_cast<const uint32_t*>(value171 + 0x4);
-        *reinterpret_cast<uint32_t*>(arg2 + 0x4) = value241;
-        const uint64_t value301 = *reinterpret_cast<const uint64_t*>(value171 + 0x8);
-        const uint64_t value341 = *reinterpret_cast<const uint64_t*>(arg2 + 0x8);
-        if (!(value301 == value341)) {
-            if (!(value301 == 0)) {
-                _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(value301)->value);
-            }
-            *reinterpret_cast<uint64_t*>(arg2 + 0x8) = value301;
-            if (!(value341 == 0)) {
-                const uint32_t atomicValue641 = static_cast<uint32_t>(_InterlockedExchangeAdd(&reinterpret_cast<InterlockedWord4At8*>(value341)->value, static_cast<long>((static_cast<uint32_t>(value301) | 0xffffffffu))));
-                if (!((atomicValue641 - 1) != 0)) {
-                    const uint64_t value731 = *reinterpret_cast<const uint64_t*>(value341);
-                    reinterpret_cast<DispatchInterface141474230_51*>(value341)->Invoke(1);
-                }
-            }
-        }
-        return 1;
-    }
-}
-}   // namespace f4m_141474230
-
 // @f4 0x141474280
 // BSTBinaryHeap<BSTSmartPointer<GameScript::Internal::ScriptTimer,BSTSmartPointerIntrusiveRefCount>,GameScript::TimerEventHandler::ScriptTimerCompare,BSTArrayHeapAllocator>::PeekImpl   bstbinaryheap.inl:132
 namespace f4m_141474290 {
@@ -7930,66 +7473,6 @@ bool ResourceArray::BSTBinaryHeap_PeekImpl_2(ResourceRef& output) const
     return true;
 }
 }   // namespace f4m_141474290
-
-// @f4 0x1414742f0
-// BSTBinaryHeap<GameScript::TimerEventHandler::WaitingTimer,GreaterThanOperator<GameScript::TimerEventHandler::WaitingTimer>,BSTArrayHeapAllocator>::PopImpl   bstbinaryheap.inl:106
-namespace f4m_141474300 {
-struct Object;
-struct Object2;
-struct Object3;
-
-struct Object
-{
-    void* m0; // +0x0
-    uint8_t pad8[0x8];
-    int m10; // +0x10
-};
-
-struct Object2
-{
-    uint8_t pad0[0x8];
-    Object3* m8; // +0x8
-};
-
-struct Object3
-{
-    virtual void* vf0(int);
-    int m8; // +0x8
-};
-
-
-void* BSTBinaryHeap_MoveDown_2(Object*, int);
-void* BSTArray_RemoveFast(Object*, int, int);
-void* BSTArrayInternal_SwapElements(void*, void*, void*, int);
-
-bool BSTBinaryHeap_PopImpl(Object* apArg1)
-{
-    unsigned char tmp[16];
-    if (apArg1->m10 == 0)
-    {
-        return 0;
-    }
-    if (apArg1->m10 == 1)
-    {
-        BSTArray_RemoveFast(apArg1, 0, apArg1->m10);
-        return true;
-    }
-    BSTArrayInternal_SwapElements(apArg1->m0, (uint8_t*)apArg1->m0 + (((unsigned __int64)(unsigned int)(apArg1->m10 - 1)) << 4), tmp, 0x10);
-    Object2* sub = (Object2*)((uint8_t*)apArg1->m0 + (((unsigned __int64)(unsigned int)(apArg1->m10 - 1)) << 4));
-    if (sub->m8 != 0)
-    {
-        Object3* value4 = sub->m8;
-        long result3 = _InterlockedExchangeAdd((long*)&sub->m8->m8, -1);
-        if ((result3 - 1) == 0)
-        {
-            value4->vf0(1);
-        }
-    }
-    --apArg1->m10;
-    BSTBinaryHeap_MoveDown_2(apArg1, 0);
-    return true;
-}
-}   // namespace f4m_141474300
 
 // @f4 0x141474380
 // BSTBinaryHeap<BSTSmartPointer<GameScript::Internal::ScriptTimer,BSTSmartPointerIntrusiveRefCount>,GameScript::TimerEventHandler::ScriptTimerCompare,BSTArrayHeapAllocator>::PopImpl   bstbinaryheap.inl:106
@@ -8126,24 +7609,6 @@ bool BSTPriorityQueue_Push(Array* self, const void* value)
 }
 }   // namespace f4m_141474410
 
-// @f4 0x141474450
-// BSTBinaryHeap<GameScript::TimerEventHandler::WaitingTimer,GreaterThanOperator<GameScript::TimerEventHandler::WaitingTimer>,BSTArrayHeapAllocator>::PushImpl   bstbinaryheap.inl:144
-namespace f4m_141474460 {
-int BSTArray_Add(void* list);
-void BSTBinaryHeap_MoveUp(void* list, int index);
-
-// src: reasoned; finds the index (BSTArray_Add) and removes it (BSTBinaryHeap_MoveUp); true when it was found. Name unknown.
-bool BSTBinaryHeap_PushImpl(void* list)
-{
-    int index = BSTArray_Add(list);
-    bool found = index != -1;
-    if (found) {
-        BSTBinaryHeap_MoveUp(list, index);
-    }
-    return found;
-}
-}   // namespace f4m_141474460
-
 // @f4 0x141474490
 // BSTBinaryHeap<BSTSmartPointer<GameScript::Internal::ScriptTimer,BSTSmartPointerIntrusiveRefCount>,GameScript::TimerEventHandler::ScriptTimerCompare,BSTArrayHeapAllocator>::PushImpl   bstbinaryheap.inl:144
 namespace f4m_1414744a0 {
@@ -8203,51 +7668,6 @@ bool BSTBinaryHeap_PushImpl_2(TimerHeap* this_, const ScriptTimerRef* arElement)
 }
 }   // namespace f4m_1414744a0
 
-// @f4 0x141474580
-// BSTArray<GameScript::TimerEventHandler::WaitingTimer,BSTArrayHeapAllocator>::RemoveFast   bstarray.inl:1146
-namespace f4m_141474590 {
-// Reference-counted script VM a waiting timer keeps alive.  src: PDB 1.10.155
-struct TimerVMHandle {
-    virtual void Release(int releaseKind) = 0;  // vtable slot 0
-    volatile long refCount;                     // offset 8
-};
-
-// One timer queue entry: target time, stack id and the VM handle.  src: PDB 1.10.155
-struct WaitingTimer {
-    uint32_t uiTargetTime;
-    uint32_t uiStackID;
-    TimerVMHandle* pVM;  // offset 8
-};
-
-// BSTArray<WaitingTimer, BSTArrayHeapAllocator>: allocator then array base.  src: PDB 1.10.155
-struct WaitingTimerArray {
-    BSTArrayHeapAllocator allocator;  // offset 0: data, capacity
-    BSTArrayBase base;                // offset 0x10: size
-};
-
-// BSTArray<GameScript::TimerEventHandler::WaitingTimer, BSTArrayHeapAllocator>::RemoveFast  // src: PDB 1.10.155
-void BSTArray_RemoveFast(WaitingTimerArray* arr, uint32_t aiIndex, uint32_t aiHowMany)
-{
-    uint32_t auiCount = aiHowMany;
-    if (arr->base.size - aiIndex - aiHowMany < aiHowMany)
-        auiCount = arr->base.size - aiIndex - aiHowMany;
-
-    WaitingTimer* elem = (WaitingTimer*)arr->allocator.data + aiIndex;
-    if (aiHowMany != 0) {
-        int64_t i = aiHowMany;
-        do {
-            TimerVMHandle* vm = elem->pVM;
-            if (vm && _InterlockedDecrement(&vm->refCount) == 0)
-                vm->Release(1);
-            ++elem;
-        } while (--i != 0);
-    }
-
-    arr->base.MoveItems(arr->allocator.data, aiIndex, arr->base.size - auiCount, auiCount, sizeof(WaitingTimer));
-    arr->base.size -= aiHowMany;
-}
-}   // namespace f4m_141474590
-
 // @f4 0x141474640
 // BSTArray<BSTSmartPointer<GameScript::Internal::ScriptTimer,BSTSmartPointerIntrusiveRefCount>,BSTArrayHeapAllocator>::RemoveFast   bstarray.inl:1146
 namespace f4m_141474650 {
@@ -8289,49 +7709,6 @@ void BSTArray_RemoveFast_2(Arr_141474650* arr, uint32_t index, uint32_t count) {
 }
 }   // namespace f4m_141474650
 
-// @f4 0x141474700
-// BSTArray<GameScript::TimerEventHandler::WaitingTimer,BSTArrayHeapAllocator>::RemoveLast   bstarray.inl:1173
-namespace f4m_141474710 {
-struct Object_141474710;
-struct Object2_141474710;
-struct Object3_141474710;
-
-struct Object_141474710
-{
-    void* m0; // +0x0
-    uint8_t pad8[0x8];
-    int m10; // +0x10
-};
-
-struct Object2_141474710
-{
-    uint8_t pad0[0x8];
-    Object3_141474710* m8; // +0x8
-};
-
-struct Object3_141474710
-{
-    virtual void unk0(int);
-    int m8; // +0x8
-};
-
-
-
-void BSTArray_RemoveLast(Object_141474710* apArg1)
-{
-    Object2_141474710* sub = (Object2_141474710*)((uint8_t*)apArg1->m0 + (((unsigned __int64)(unsigned int)(apArg1->m10 - 1)) << 4));
-    if (sub->m8 != 0)
-    {
-        Object3_141474710* value2 = sub->m8;
-        if (_InterlockedDecrement((long*)&sub->m8->m8) == 0)
-        {
-            value2->unk0(1);
-        }
-    }
-    --apArg1->m10;
-}
-}   // namespace f4m_141474710
-
 // @f4 0x141474740
 // BSTArray<BSTSmartPointer<GameScript::Internal::ScriptTimer,BSTSmartPointerIntrusiveRefCount>,BSTArrayHeapAllocator>::RemoveLast   bstarray.inl:1173
 namespace f4m_141474750 {
@@ -8357,47 +7734,6 @@ void BSTArray_RemoveLast_2(Array_141474750* array)
     --array->count;
 }
 }   // namespace f4m_141474750
-
-// @f4 0x141474780
-// BSTArray<GameScript::TimerEventHandler::WaitingTimer,BSTArrayHeapAllocator>::Swap   bstarray.inl:1300
-namespace f4m_141474790 {
-struct Record16 {
-    uint8_t unknown000[0x10];
-};
-
-struct RecordArray {
-    Record16* elements;
-};
-
-void BSTArrayInternal_SwapElements(Record16* first, Record16* second, Record16* result, uint64_t size);
-
-void BSTArray_Swap(RecordArray* object, uint32_t firstIndex, uint32_t secondIndex)
-{
-    Record16 result;
-    BSTArrayInternal_SwapElements(object->elements + firstIndex, object->elements + secondIndex, &result, sizeof(Record16));
-}
-}   // namespace f4m_141474790
-
-// @f4 0x1414747e0
-// BSTArrayInternal::SwapItems<GameScript::TimerEventHandler::WaitingTimer,16>::Swap   bstarray.inl:1231
-namespace f4m_1414747f0 {
-struct Arg;
-
-// The helper's scratch space.  src: reasoned name
-struct Scratch {
-    void* value;
-    void* extra;
-};
-
-void BSTArrayInternal_SwapElements(Arg* a, Arg* b, Scratch* scratch, uint32_t count);
-
-// Forwards both arguments with scratch space and a fixed count.
-void BSTArrayInternal_SwapItems_Swap(Arg* a, Arg* b)
-{
-    Scratch scratch;
-    BSTArrayInternal_SwapElements(a, b, &scratch, 16);
-}
-}   // namespace f4m_1414747f0
 
 // @f4 0x142adeb20
 // SubgraphDataUtils::`dynamic initializer for 'EmptyIdentifierSC''   bssubgraphdatatypes.h:71

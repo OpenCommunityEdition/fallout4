@@ -84,63 +84,6 @@ bool lambda_4b841932_op_call(void* unused, Record** recordSlot) {
 }
 }   // namespace f4m_1405ae510
 
-// @f4 0x1405ae570
-// <lambda_b4f61d57904c0ffecd01dc78c216c0cd>::operator()   setting.h:704
-namespace f4m_1405ae580 {
-struct MaskResponder14b5 {
-    virtual void open();
-    virtual void close();
-    virtual void sync();
-    virtual unsigned char consult(void* arg);   // 0x18
-};
-
-struct FlagHolder14b5 {
-    unsigned char* flags;            // 0x00
-    MaskResponder14b5* consulted;    // 0x08
-};
-
-int lambda_b4f61d57_op_call(FlagHolder14b5* self, void* unused, void* arg)
-{
-    if (arg != NULL) {
-        void* a = arg;
-        MaskResponder14b5* responder = self->consulted;
-        unsigned char* flags = self->flags;
-        unsigned char answer = responder->consult(a);
-        *flags &= answer;
-    }
-    return true;
-}
-}   // namespace f4m_1405ae580
-
-// @f4 0x1405ae5d0
-// <lambda_8070c6ed09f52be4e953113e631d0082>::operator()   setting.h:728
-namespace f4m_1405ae5e0 {
-struct Item;
-struct Unused;
-// Tests items.  src: reasoned name
-struct Checker {
-    virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Unknown02();
-    virtual void Unknown03();
-    virtual bool Check(Item* item) = 0;  // vtable +0x20
-};
-
-// A callback's captured state: where the combined answer goes, and the checker.  src: reasoned name
-struct CheckAll {
-    bool* result;
-    Checker* checker;
-};
-
-// Folds the checker's answer for the item into the result; always continues.
-int lambda_8070c6ed_op_call(CheckAll* state, Unused* unused, Item* item)
-{
-    if (item)
-        *state->result &= state->checker->Check(item);
-    return 1;
-}
-}   // namespace f4m_1405ae5e0
-
 // @f4 0x1405ae610
 // NPCUtils::GetFemaleKeyword   tesnpc.cpp:180
 namespace f4m_1405ae620 {
@@ -12460,72 +12403,6 @@ void BSTBTreePolicy_ClearNode(TreeOwner* owner, TreeNode** slot, void* context, 
 }
 }   // namespace f4m_1405c47d0
 
-// @f4 0x1405c48c0
-// BSTScatterTableKernel<BSTScatterTableTraits<unsigned int,float,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<unsigned int>,BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned   bstscattertable.h:606
-namespace f4m_1405c48d0 {
-struct ScatterEntry_1405c48d0
-{
-    unsigned int key;
-    float value;
-    ScatterEntry_1405c48d0* next;
-};
-
-struct ExtractValueFunctor_1405c48d0
-{
-    float* pValue;
-    bool operator()(const float& v) { *pValue = v; return true; }
-};
-
-struct ScatterKernel_1405c48d0
-{
-    unsigned int pad00;
-    unsigned int uiSize;
-    unsigned int uiFree;
-    unsigned int uiLastFree;
-    ScatterEntry_1405c48d0* pTerminator;
-
-    bool BSTScatterTableKernel_ConditionalRemoveAt(ScatterEntry_1405c48d0* apTable, unsigned int auiHashValue,
-                       const unsigned int& arKey, ExtractValueFunctor_1405c48d0& arFunctor);
-};
-
-// addr: 0x1405c48d0
-// src: PC_PDB_2019 0x1405c48d0
-// src: public symbol name, PC_PDB_2019 0x1405c48d0
-bool ScatterKernel_1405c48d0::BSTScatterTableKernel_ConditionalRemoveAt(ScatterEntry_1405c48d0* apTable, unsigned int auiHashValue,
-                                            const unsigned int& arKey, ExtractValueFunctor_1405c48d0& arFunctor)
-{
-    bool bRemoved = false;
-    if (apTable) {
-        ScatterEntry_1405c48d0* pEntry = &apTable[auiHashValue & (uiSize - 1)];
-        if (pEntry->next) {
-            ScatterEntry_1405c48d0* pPrev = 0;
-            do {
-                if (pEntry->key == arKey) {
-                    bRemoved = arFunctor(pEntry->value);
-                    if (bRemoved) {
-                        ScatterEntry_1405c48d0* pNext = pEntry->next;
-                        if (pNext == pTerminator) {
-                            if (pPrev)
-                                pPrev->next = pTerminator;
-                            pEntry->next = 0;
-                        } else {
-                            pEntry->next = 0;
-                            memcpy_s(pEntry, sizeof(*pEntry), pNext, sizeof(*pNext));
-                            pNext->next = 0;
-                        }
-                        ++uiFree;
-                    }
-                } else {
-                    pPrev = pEntry;
-                    pEntry = pEntry->next;
-                }
-            } while (!bRemoved && pEntry != pTerminator);
-        }
-    }
-    return bRemoved;
-}
-}   // namespace f4m_1405c48d0
-
 // @f4 0x1405c49a0
 // BSTScatterTableKernel<BSTScatterTableTraits<TESNPC const *,BSTArray<BGSHeadPart *,BSTArrayHeapAllocator> *,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<TESNPC const *>,BSTScatterTa   bstscattertable.h:606
 namespace f4m_1405c49b0 {
@@ -14807,89 +14684,6 @@ void TESNPC_ForEachHeadPart(Container* c, void* target)
     }
 }
 }   // namespace f4m_1405c6c20
-
-// @f4 0x1405c6cb0
-// BSTScatterTableBase<BSTScatterTableTraits<unsigned int,float,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<unsigned int>,BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned i   bstscattertable.h:1505
-namespace f4m_1405c6cc0 {
-extern "C" {
-    void BSCRC32_GenerateCRC_2(void* outHash, uint32_t key, int seed);
-    bool BSTScatterTableKernel_SetAt_2(void* tbl, void* entries, uint32_t hash, const uint32_t* keyPtr, const uint32_t* valPtr, void* outCreated);
-    void BSTScatterTableBase_Rehash_2(void* tbl);
-}
-
-struct Entry_1405c6cc0 {
-    uint32_t key;
-    uint32_t val;
-    Entry_1405c6cc0* next;
-};
-
-struct Table_1405c6cc0 {
-    uint32_t pad00;
-    uint32_t capacity;
-    uint64_t pad08[3];
-    Entry_1405c6cc0* entries;
-
-    void InsertOrGrow(const uint32_t& k, const uint32_t& v)
-    {
-        uint32_t h;
-        bool created;
-        BSCRC32_GenerateCRC_2(&h, k, 0);
-        uint32_t hh = h;
-        if (!BSTScatterTableKernel_SetAt_2(this, entries, hh, &k, &v, &created)) {
-            do {
-                BSTScatterTableBase_Rehash_2(this);
-            } while (!BSTScatterTableKernel_SetAt_2(this, entries, hh, &k, &v, &created));
-        }
-    }
-};
-
-struct Outer_1405c6cc0 {
-    uint64_t pad0;
-    Table_1405c6cc0 tbl;
-};
-
-struct DstWrap_1405c6cc0 {
-    Outer_1405c6cc0* inner;
-};
-
-
-struct SrcTable_1405c6cc0 {
-    uint32_t pad00;
-    uint32_t capacity;
-    uint64_t pad08[3];
-    Entry_1405c6cc0* entries;
-
-    // src: reasoned name
-    void ScatterTable_CopyTo_1405c6cc0(DstWrap_1405c6cc0* dst);
-};
-
-
-// Copies all occupied 16-byte scatter-table entries into a destination wrapper table.
-void SrcTable_1405c6cc0::ScatterTable_CopyTo_1405c6cc0(DstWrap_1405c6cc0* dst)
-{
-    Entry_1405c6cc0* cur = NULL;
-    Entry_1405c6cc0* end = NULL;
-    if (entries) {
-        cur = entries;
-        end = entries + capacity;
-        bool go = true;
-        while (go) {
-            if (cur >= end || cur->next) {
-                go = false;
-            } else {
-                ++cur;
-            }
-        }
-    }
-    Entry_1405c6cc0* end2 = entries ? entries + capacity : NULL;
-    while (cur != end2) {
-        dst->inner->tbl.InsertOrGrow(cur->key, cur->val);
-        do {
-            ++cur;
-        } while (cur < end && !cur->next);
-    }
-}
-}   // namespace f4m_1405c6cc0
 
 // @f4 0x1405c6dd0
 // BSTScatterTableBase<BSTScatterTableTraits<unsigned int,BGSCharacterMorph::Transform,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<unsigned int>,BSTScatterTableHeapAllocator<BSTScatt   bstscattertable.h:1505
@@ -24302,45 +24096,6 @@ void* init_MaxKeyValue_10(void) {
 }
 }   // namespace f4m_1429d5f10
 
-// @f4 0x1429d5f10
-// `dynamic initializer for 'TESNPC::fNPCGeneticVariation''   tesnpc.cpp:380
-namespace f4m_1429d5f20 {
-class Setting;
-
-extern __declspec(thread) unsigned int etMemContextS;
-void SettingT_InitCollection();
-
-class GameSettingCollection
-{
-public:
-    virtual ~GameSettingCollection();
-    virtual void Add(Setting* apSetting);
-    static void Register(Setting* apSetting, float afDefault);
-};
-
-extern GameSettingCollection* SettingT_pCollection;
-
-inline void GameSettingCollection::Register(Setting* apSetting, float afDefault)
-{
-    unsigned int uiSaved = etMemContextS;
-    etMemContextS = 0x63;
-    SettingT_InitCollection();
-    SettingT_pCollection->Add(apSetting);
-    etMemContextS = uiSaved;
-}
-
-extern Setting TESNPC_fNPCGeneticVariation;
-void SettingDestructor_fNPCGeneticVariation();
-int atexit_f(void (*apFunc)());
-
-// src: STRING "fNPCGeneticVariation"
-void InitGameSetting_fNPCGeneticVariation()
-{
-    GameSettingCollection::Register(&TESNPC_fNPCGeneticVariation, 0.5f);
-    atexit_f(SettingDestructor_fNPCGeneticVariation);
-}
-}   // namespace f4m_1429d5f20
-
 // @f4 0x1429d5f80
 // `anonymous namespace'::`dynamic initializer for 'AltActivateTextMap''   tesnpc.cpp:174
 namespace f4m_1429d5f90 {
@@ -25011,36 +24766,6 @@ void destroy_MaxKeyValue_20()
 {
 }
 }   // namespace f4m_142b6e560
-
-// @f4 0x142b6e560
-// `dynamic atexit destructor for 'TESNPC::fNPCGeneticVariation''
-namespace f4m_142b6e570 {
-extern "C" void SettingT_InitCollection();
-extern "C" void Setting_dtor(void *setting);
-extern "C" char DAT_142c4a918;
-
-struct SettingCollection
-{
-    virtual void v0();
-    virtual void v1();
-    virtual void Remove(void *setting);
-};
-extern "C" SettingCollection *SettingT_pCollection;
-
-// src: STRING "fNPCGeneticVariation" - the setting object's key; resets its vptr, removes it from its collection
-// and tail-calls the setting destructor.
-extern "C" void *TESNPC_fNPCGeneticVariation;
-
-void SettingDestructor_fNPCGeneticVariation()
-{
-    TESNPC_fNPCGeneticVariation = &DAT_142c4a918;
-
-    SettingT_InitCollection();
-    SettingT_pCollection->Remove(&TESNPC_fNPCGeneticVariation);
-
-    Setting_dtor(&TESNPC_fNPCGeneticVariation);
-}
-}   // namespace f4m_142b6e570
 
 // @f4 0x142b6e5a0
 // `anonymous namespace'::`dynamic atexit destructor for 'AltActivateTextMap''

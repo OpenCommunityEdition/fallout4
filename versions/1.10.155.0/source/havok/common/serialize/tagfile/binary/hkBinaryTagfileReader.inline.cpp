@@ -38,6 +38,8 @@ template hkArray<hkDataObject_Value, hkContainerHeapAllocator>::hkArray<hkDataOb
 template hkArrayBase<_hkDataObject_MemberHandle const *>::hkArrayBase<_hkDataObject_MemberHandle const *>();
 template hkArrayBase<hkDataArray_Value>::hkArrayBase<hkDataArray_Value>();
 template hkArrayBase<hkDataObject_Value>::hkArrayBase<hkDataObject_Value>();
+template hkLocalArray<_hkDataObject_MemberHandle const *>::hkLocalArray(int);
+template hkLocalArray<hkDataClass_MemberInfo>::hkLocalArray(int);
 template hkArray<unsigned char, hkContainerTempAllocator>::~hkArray<unsigned char, hkContainerTempAllocator>();
 template hkArray<float, hkContainerTempAllocator>::~hkArray<float, hkContainerTempAllocator>();
 template hkArray<hkDataClassImpl *, hkContainerHeapAllocator>::~hkArray<hkDataClassImpl *, hkContainerHeapAllocator>();

@@ -7,6 +7,7 @@ namespace Scaleform { namespace Render { class __declspec(dllexport) Rasterizer;
 #include "scaleform/render/render_rasterizer.h"
 
 template void Scaleform::Alg::QuickSort<Scaleform::Alg::ArrayAdaptor<Scaleform::Render::Rasterizer::Cell *>, bool (*)(Scaleform::Render::Rasterizer::Cell const *, Scaleform::Render::Rasterizer::Cell const *)>(Scaleform::Alg::ArrayAdaptor<Scaleform::Render::Rasterizer::Cell *> &, bool (*)(Scaleform::Render::Rasterizer::Cell const *, Scaleform::Render::Rasterizer::Cell const *));
+template void Scaleform::Alg::QuickSortSliced<Scaleform::Alg::ArrayAdaptor<Scaleform::Render::Rasterizer::Cell *>, bool (*)(Scaleform::Render::Rasterizer::Cell const *, Scaleform::Render::Rasterizer::Cell const *)>(Scaleform::Alg::ArrayAdaptor<Scaleform::Render::Rasterizer::Cell *> &, unsigned __int64, unsigned __int64, bool (*)(Scaleform::Render::Rasterizer::Cell const *, Scaleform::Render::Rasterizer::Cell const *));
 template void Scaleform::Alg::Swap<Scaleform::Render::Rasterizer::Cell *>(Scaleform::Render::Rasterizer::Cell *&, Scaleform::Render::Rasterizer::Cell *&);
 template Scaleform::Alg::ArrayAdaptor<Scaleform::Render::Rasterizer::Cell *>::ArrayAdaptor(Scaleform::Render::Rasterizer::Cell **, unsigned __int64);
 template Scaleform::Render::ArrayPaged<Scaleform::Render::Rasterizer::Cell, 4, 16>::ArrayPaged(Scaleform::Render::LinearHeap *);

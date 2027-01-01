@@ -156,8 +156,6 @@
 "?fTimeSpanSunsetEnd@f4m_142b5b7a0@@3V?$SettingT@VGameSettingCollection@@@@A": "fTimeSpanSunsetEnd",
 "?fTimeSpanSunsetStart@f4m_1429b41c0@@3V?$SettingT@VGameSettingCollection@@@@A": "fTimeSpanSunsetStart",
 "?fTimeSpanSunsetStart@f4m_142b5b7e0@@3V?$SettingT@VGameSettingCollection@@@@A": "fTimeSpanSunsetStart",
-"?lambda_8070c6ed_op_call@Callback_1401e7090@f4m_1401e7090@@QEAAIPEAXPEAUItem_1401e7090@2@@Z": "<lambda_8070c6ed09f52be4e953113e631d0082>::operator()",
-"?lambda_b4f61d57_op_call@f4m_1401e7030@@YAHPEAUFlagHolder14b5@1@PEAX1@Z": "<lambda_b4f61d57904c0ffecd01dc78c216c0cd>::operator()",
 "?sDayFriday@f4m_1429b4230@@3V?$SettingT@VGameSettingCollection@@@@A": "sDayFriday",
 "?sDayFriday@f4m_142b5b820@@3V?$SettingT@VGameSettingCollection@@@@A": "sDayFriday",
 "?sDayMonday@f4m_1429b4290@@3V?$SettingT@VGameSettingCollection@@@@A": "sDayMonday",

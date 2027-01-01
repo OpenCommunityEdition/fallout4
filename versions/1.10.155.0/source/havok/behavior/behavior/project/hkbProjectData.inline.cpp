@@ -2,8 +2,11 @@
 // Once the code there uses them itself, their lines can go.
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/source/behavior/behavior/project/hkbprojectstringdata.h"
+#include "havok/source/behavior/behavior/transitioneffect/hkbtransitioneffect.h"
+#include "havok/source/common/base/types/hkbasetypes.h"
 #include "havok/source/common/base/types/hkrefptr.h"
 
+template hkEnum<hkbTransitionEffect::EventMode, signed char>::hkEnum(hkbTransitionEffect::EventMode);
 template hkRefPtr<hkbProjectStringData>::hkRefPtr(hkFinishLoadedObjectFlag);
 template hkRefPtr<hkbProjectStringData>::hkRefPtr<hkbProjectStringData>();
 template hkRefPtr<hkbProjectStringData>::~hkRefPtr<hkbProjectStringData>();

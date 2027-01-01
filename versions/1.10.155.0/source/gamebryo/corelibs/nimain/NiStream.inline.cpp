@@ -3,6 +3,7 @@
 class __declspec(dllexport) NiStream;
 class __declspec(dllexport) NiMemStream;
 class __declspec(dllexport) NiObjectGroup;
+class __declspec(dllexport) ITextureDB;
 
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
@@ -15,6 +16,7 @@ class __declspec(dllexport) NiObjectGroup;
 #include "gamebryo/corelibs/nimain/nistream.h"
 #include "gamebryo/corelibs/nimain/nitarray.h"
 #include "gamebryo/corelibs/nimain/nitcollection.h"
+#include "gamebryo/corelibs/nimain/nitexture.h"
 #include "gamebryo/corelibs/nimain/nitlargearray.h"
 #include "gamebryo/corelibs/nimain/nitmapbase.h"
 #include "gamebryo/corelibs/nimain/nitpointerallocator.h"

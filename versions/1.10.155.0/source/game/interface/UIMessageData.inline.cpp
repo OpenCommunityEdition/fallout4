@@ -1,0 +1,97 @@
+// The inline functions and templates of headers that the original's compiler wrote out for UIMessageData.cpp, because its code used them.
+// Once the code there uses them itself, their lines can go.
+namespace DialogueMenuUtils { class __declspec(dllexport) DialogueMessageData; }
+struct __declspec(dllexport) FaderData;
+class __declspec(dllexport) InventoryUpdateData;
+
+#include <memory>
+#include <xmemory0>
+#include "bsmenu/bsmenuenums.h"
+#include "bsmenu/iuimessagedata.h"
+#include "bsmenu/uimessagequeue.h"
+#include "bssystem/bsfixedstring.h"
+#include "bssystem/bstsmartpointer.h"
+#include "game/interface/uimessagedata.h"
+
+template void UIMessageQueue::AddMessage<FaderData>(BSFixedString const &, UI_MESSAGE_TYPE, std::unique_ptr<FaderData, std::default_delete<FaderData>> &);
+template void UIMessageQueue::AddMessage<DialogueMenuUtils::DialogueMessageData>(BSFixedString const &, UI_MESSAGE_TYPE, std::unique_ptr<DialogueMenuUtils::DialogueMessageData, std::default_delete<DialogueMenuUtils::DialogueMessageData>> &);
+template void UIMessageQueue::AddMessage<LoadingMenuData>(BSFixedString const &, UI_MESSAGE_TYPE, std::unique_ptr<LoadingMenuData, std::default_delete<LoadingMenuData>> &);
+template void UIMessageQueue::AddMessage<RefHandleUIData>(BSFixedString const &, UI_MESSAGE_TYPE, std::unique_ptr<RefHandleUIData, std::default_delete<RefHandleUIData>> &);
+template void UIMessageQueue::AddMessage<TESFormUIData>(BSFixedString const &, UI_MESSAGE_TYPE, std::unique_ptr<TESFormUIData, std::default_delete<TESFormUIData>> &);
+template std::unique_ptr<FaderData, std::default_delete<FaderData>> UIMessageDataFactory::CreateT<FaderData>();
+template std::unique_ptr<DialogueMenuUtils::DialogueMessageData, std::default_delete<DialogueMenuUtils::DialogueMessageData>> UIMessageDataFactory::CreateT<DialogueMenuUtils::DialogueMessageData>();
+template std::unique_ptr<InventoryUpdateData, std::default_delete<InventoryUpdateData>> UIMessageDataFactory::CreateT<InventoryUpdateData>();
+template std::unique_ptr<LoadingMenuData, std::default_delete<LoadingMenuData>> UIMessageDataFactory::CreateT<LoadingMenuData>();
+template std::unique_ptr<RefHandleUIData, std::default_delete<RefHandleUIData>> UIMessageDataFactory::CreateT<RefHandleUIData>();
+template std::unique_ptr<TESFormUIData, std::default_delete<TESFormUIData>> UIMessageDataFactory::CreateT<TESFormUIData>();
+template FaderData * std::addressof<FaderData>(FaderData &);
+template DialogueMenuUtils::DialogueMessageData * std::addressof<DialogueMenuUtils::DialogueMessageData>(DialogueMenuUtils::DialogueMessageData &);
+template LoadingMenuData * std::addressof<LoadingMenuData>(LoadingMenuData &);
+template RefHandleUIData * std::addressof<RefHandleUIData>(RefHandleUIData &);
+template TESFormUIData * std::addressof<TESFormUIData>(TESFormUIData &);
+template std::default_delete<FaderData> && std::forward<std::default_delete<FaderData>>(std::default_delete<FaderData> &);
+template std::default_delete<DialogueMenuUtils::DialogueMessageData> && std::forward<std::default_delete<DialogueMenuUtils::DialogueMessageData>>(std::default_delete<DialogueMenuUtils::DialogueMessageData> &);
+template std::default_delete<LoadingMenuData> && std::forward<std::default_delete<LoadingMenuData>>(std::default_delete<LoadingMenuData> &);
+template std::default_delete<RefHandleUIData> && std::forward<std::default_delete<RefHandleUIData>>(std::default_delete<RefHandleUIData> &);
+template std::default_delete<TESFormUIData> && std::forward<std::default_delete<TESFormUIData>>(std::default_delete<TESFormUIData> &);
+template std::unique_ptr<FaderData, std::default_delete<FaderData>> && std::move<std::unique_ptr<FaderData, std::default_delete<FaderData>> &>(std::unique_ptr<FaderData, std::default_delete<FaderData>> &);
+template std::unique_ptr<DialogueMenuUtils::DialogueMessageData, std::default_delete<DialogueMenuUtils::DialogueMessageData>> && std::move<std::unique_ptr<DialogueMenuUtils::DialogueMessageData, std::default_delete<DialogueMenuUtils::DialogueMessageData>> &>(std::unique_ptr<DialogueMenuUtils::DialogueMessageData, std::default_delete<DialogueMenuUtils::DialogueMessageData>> &);
+template std::unique_ptr<LoadingMenuData, std::default_delete<LoadingMenuData>> && std::move<std::unique_ptr<LoadingMenuData, std::default_delete<LoadingMenuData>> &>(std::unique_ptr<LoadingMenuData, std::default_delete<LoadingMenuData>> &);
+template std::unique_ptr<RefHandleUIData, std::default_delete<RefHandleUIData>> && std::move<std::unique_ptr<RefHandleUIData, std::default_delete<RefHandleUIData>> &>(std::unique_ptr<RefHandleUIData, std::default_delete<RefHandleUIData>> &);
+template std::unique_ptr<TESFormUIData, std::default_delete<TESFormUIData>> && std::move<std::unique_ptr<TESFormUIData, std::default_delete<TESFormUIData>> &>(std::unique_ptr<TESFormUIData, std::default_delete<TESFormUIData>> &);
+template BSTSmartPointer<IFadeDoneCallback, BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(IFadeDoneCallback *);
+template std::_Unique_ptr_base<FaderData, std::default_delete<FaderData>, 1>::_Unique_ptr_base(FaderData *);
+template std::_Unique_ptr_base<DialogueMenuUtils::DialogueMessageData, std::default_delete<DialogueMenuUtils::DialogueMessageData>, 1>::_Unique_ptr_base(DialogueMenuUtils::DialogueMessageData *);
+template std::_Unique_ptr_base<LoadingMenuData, std::default_delete<LoadingMenuData>, 1>::_Unique_ptr_base(LoadingMenuData *);
+template std::_Unique_ptr_base<RefHandleUIData, std::default_delete<RefHandleUIData>, 1>::_Unique_ptr_base(RefHandleUIData *);
+template std::_Unique_ptr_base<TESFormUIData, std::default_delete<TESFormUIData>, 1>::_Unique_ptr_base(TESFormUIData *);
+template std::default_delete<FaderData>::default_delete<FaderData>();
+template std::default_delete<DialogueMenuUtils::DialogueMessageData>::default_delete<DialogueMenuUtils::DialogueMessageData>();
+template std::default_delete<LoadingMenuData>::default_delete<LoadingMenuData>();
+template std::default_delete<RefHandleUIData>::default_delete<RefHandleUIData>();
+template std::default_delete<TESFormUIData>::default_delete<TESFormUIData>();
+template std::unique_ptr<FaderData, std::default_delete<FaderData>>::unique_ptr(FaderData *);
+template std::unique_ptr<DialogueMenuUtils::DialogueMessageData, std::default_delete<DialogueMenuUtils::DialogueMessageData>>::unique_ptr(DialogueMenuUtils::DialogueMessageData *);
+template std::unique_ptr<LoadingMenuData, std::default_delete<LoadingMenuData>>::unique_ptr(LoadingMenuData *);
+template std::unique_ptr<RefHandleUIData, std::default_delete<RefHandleUIData>>::unique_ptr(RefHandleUIData *);
+template std::unique_ptr<TESFormUIData, std::default_delete<TESFormUIData>>::unique_ptr(TESFormUIData *);
+template std::unique_ptr<FaderData, std::default_delete<FaderData>>::~unique_ptr<FaderData, std::default_delete<FaderData>>();
+template std::unique_ptr<DialogueMenuUtils::DialogueMessageData, std::default_delete<DialogueMenuUtils::DialogueMessageData>>::~unique_ptr<DialogueMenuUtils::DialogueMessageData, std::default_delete<DialogueMenuUtils::DialogueMessageData>>();
+template std::unique_ptr<LoadingMenuData, std::default_delete<LoadingMenuData>>::~unique_ptr<LoadingMenuData, std::default_delete<LoadingMenuData>>();
+template std::unique_ptr<RefHandleUIData, std::default_delete<RefHandleUIData>>::~unique_ptr<RefHandleUIData, std::default_delete<RefHandleUIData>>();
+template std::unique_ptr<TESFormUIData, std::default_delete<TESFormUIData>>::~unique_ptr<TESFormUIData, std::default_delete<TESFormUIData>>();
+template FaderData * std::unique_ptr<FaderData, std::default_delete<FaderData>>::operator->() const;
+template DialogueMenuUtils::DialogueMessageData * std::unique_ptr<DialogueMenuUtils::DialogueMessageData, std::default_delete<DialogueMenuUtils::DialogueMessageData>>::operator->() const;
+template LoadingMenuData * std::unique_ptr<LoadingMenuData, std::default_delete<LoadingMenuData>>::operator->() const;
+template RefHandleUIData * std::unique_ptr<RefHandleUIData, std::default_delete<RefHandleUIData>>::operator->() const;
+template TESFormUIData * std::unique_ptr<TESFormUIData, std::default_delete<TESFormUIData>>::operator->() const;
+template FaderData & std::unique_ptr<FaderData, std::default_delete<FaderData>>::operator*() const;
+template DialogueMenuUtils::DialogueMessageData & std::unique_ptr<DialogueMenuUtils::DialogueMessageData, std::default_delete<DialogueMenuUtils::DialogueMessageData>>::operator*() const;
+template LoadingMenuData & std::unique_ptr<LoadingMenuData, std::default_delete<LoadingMenuData>>::operator*() const;
+template RefHandleUIData & std::unique_ptr<RefHandleUIData, std::default_delete<RefHandleUIData>>::operator*() const;
+template TESFormUIData & std::unique_ptr<TESFormUIData, std::default_delete<TESFormUIData>>::operator*() const;
+template void std::default_delete<FaderData>::operator()(FaderData *) const;
+template void std::default_delete<DialogueMenuUtils::DialogueMessageData>::operator()(DialogueMenuUtils::DialogueMessageData *) const;
+template void std::default_delete<LoadingMenuData>::operator()(LoadingMenuData *) const;
+template void std::default_delete<RefHandleUIData>::operator()(RefHandleUIData *) const;
+template void std::default_delete<TESFormUIData>::operator()(TESFormUIData *) const;
+template void std::unique_ptr<FaderData, std::default_delete<FaderData>>::_Delete();
+template void std::unique_ptr<DialogueMenuUtils::DialogueMessageData, std::default_delete<DialogueMenuUtils::DialogueMessageData>>::_Delete();
+template void std::unique_ptr<LoadingMenuData, std::default_delete<LoadingMenuData>>::_Delete();
+template void std::unique_ptr<RefHandleUIData, std::default_delete<RefHandleUIData>>::_Delete();
+template void std::unique_ptr<TESFormUIData, std::default_delete<TESFormUIData>>::_Delete();
+template std::default_delete<FaderData> & std::_Unique_ptr_base<FaderData, std::default_delete<FaderData>, 1>::get_deleter();
+template std::default_delete<DialogueMenuUtils::DialogueMessageData> & std::_Unique_ptr_base<DialogueMenuUtils::DialogueMessageData, std::default_delete<DialogueMenuUtils::DialogueMessageData>, 1>::get_deleter();
+template std::default_delete<LoadingMenuData> & std::_Unique_ptr_base<LoadingMenuData, std::default_delete<LoadingMenuData>, 1>::get_deleter();
+template std::default_delete<RefHandleUIData> & std::_Unique_ptr_base<RefHandleUIData, std::default_delete<RefHandleUIData>, 1>::get_deleter();
+template std::default_delete<TESFormUIData> & std::_Unique_ptr_base<TESFormUIData, std::default_delete<TESFormUIData>, 1>::get_deleter();
+template FaderData * std::pointer_traits<FaderData *>::pointer_to(FaderData &);
+template DialogueMenuUtils::DialogueMessageData * std::pointer_traits<DialogueMenuUtils::DialogueMessageData *>::pointer_to(DialogueMenuUtils::DialogueMessageData &);
+template LoadingMenuData * std::pointer_traits<LoadingMenuData *>::pointer_to(LoadingMenuData &);
+template RefHandleUIData * std::pointer_traits<RefHandleUIData *>::pointer_to(RefHandleUIData &);
+template TESFormUIData * std::pointer_traits<TESFormUIData *>::pointer_to(TESFormUIData &);
+template FaderData * std::unique_ptr<FaderData, std::default_delete<FaderData>>::release();
+template DialogueMenuUtils::DialogueMessageData * std::unique_ptr<DialogueMenuUtils::DialogueMessageData, std::default_delete<DialogueMenuUtils::DialogueMessageData>>::release();
+template LoadingMenuData * std::unique_ptr<LoadingMenuData, std::default_delete<LoadingMenuData>>::release();
+template RefHandleUIData * std::unique_ptr<RefHandleUIData, std::default_delete<RefHandleUIData>>::release();
+template TESFormUIData * std::unique_ptr<TESFormUIData, std::default_delete<TESFormUIData>>::release();

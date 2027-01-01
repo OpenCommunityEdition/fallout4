@@ -786,53 +786,6 @@ bool hkbVariableBindingSetUtils::copyVariableToMemberInternal<int>(hkbSyncVariab
 }
 }   // namespace f4m_1418d1f20
 
-// @f4 0x1418d2450
-// hkbVariableValue::get<signed char>   hkbvariablevalue.inl:11
-namespace f4m_1418d2460 {
-// src: PC_PDB_2019 0x1418d2460  hkbVariableValue::get<short>
-struct hkbVariableValue
-{
-    uint8_t value;            // 0x00
-    unsigned short get() const;
-};
-
-unsigned short hkbVariableValue::get() const
-{
-    return value;
-}
-}   // namespace f4m_1418d2460
-
-// @f4 0x1418d2460
-// hkbVariableValue::get<short>   hkbvariablevalue.inl:11
-namespace f4m_1418d2470 {
-// src: PC_PDB_2019 0x1418d2470  hkbVariableValue::hkbVariableValue_get<short>
-struct hkbVariableValue
-{
-    uint16_t value;           // 0x00
-    unsigned short hkbVariableValue_get() const;
-};
-
-unsigned short hkbVariableValue::hkbVariableValue_get() const
-{
-    return value;
-}
-}   // namespace f4m_1418d2470
-
-// @f4 0x1418d2470
-// hkbVariableValue::set<signed char>   hkbvariablevalue.inl:57
-namespace f4m_1418d2480 {
-class hkbVariableValue { public: int value; template<class T> void set(T input); };
-// src: PC_PDB_2019 0x1418d2480
-template<> void hkbVariableValue::set<short>(short input) { value = static_cast<signed char>(input); }
-}   // namespace f4m_1418d2480
-
-// @f4 0x1418d2480
-// hkbVariableValue::set<short>   hkbvariablevalue.inl:57
-namespace f4m_1418d2490 {
-struct Obj_1418d2490 { int f; void hkbVariableValue_set(short v); };
-void Obj_1418d2490::hkbVariableValue_set(short v) { f = v; }
-}   // namespace f4m_1418d2490
-
 // @f4 0x1418d2490
 // hkbVariableValueSet::accessObject   hkbvariablevalueset.inl:85
 namespace f4m_1418d24a0 {

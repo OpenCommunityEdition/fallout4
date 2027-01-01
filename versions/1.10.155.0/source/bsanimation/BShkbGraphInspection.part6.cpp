@@ -751,45 +751,6 @@ void AllocateSufficient_f(ScrapArray* array, uint32_t extraCount)
 }
 }   // namespace f4m_14172c970
 
-// @f4 0x14172cb70
-// BSTScrapSet<hkbNode *>::BSTScrapSet<hkbNode *>   bstscrapset.h:49
-namespace f4m_14172cb80 {
-struct TreeBlock
-{
-	uint8_t unk00[0x30];
-	TreeBlock* parent;
-	uint8_t unk38[0x30];
-	uint32_t count;
-};
-
-struct BlockTree
-{
-	void* allocator;
-	uint32_t size;
-	uint32_t depth;
-	TreeBlock* root;
-	TreeBlock* cursor;
-};
-
-void BSTObjectArenaScrapAllocBase_ctor(BlockTree* tree);
-TreeBlock* BSTObjectArenaScrapAlloc_Allocate(BlockTree* tree, uint32_t blockSize);
-
-// Sets up an empty tree with one root block.
-BlockTree* BSTScrapSet_ctor(BlockTree* tree)
-{
-	BSTObjectArenaScrapAllocBase_ctor(tree);
-	tree->depth = 6;
-	tree->size = 0;
-	tree->root = NULL;
-	tree->cursor = NULL;
-	TreeBlock* root = BSTObjectArenaScrapAlloc_Allocate(tree, 0x80);
-	root->count = 0;
-	root->parent = NULL;
-	tree->root = root;
-	return tree;
-}
-}   // namespace f4m_14172cb80
-
 // @f4 0x14172cbf0
 // BSScrapArray<BShkbUtils::StateRecursionData>::~BSScrapArray<BShkbUtils::StateRecursionData>
 namespace f4m_14172cc00 {

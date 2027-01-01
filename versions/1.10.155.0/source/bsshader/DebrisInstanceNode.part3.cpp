@@ -564,20 +564,6 @@ void NVFlex::DebrisInstanceNode::CacheProperties()
 }
 }   // namespace f4m_142834b30
 
-// @f4 0x142834d40
-// <lambda_dde78b9c47f3038b7d6e5940b3fea5d9>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_142834d50 {
-extern unsigned char* DAT_1458d0800;
-void BSResource_Streamer_RescheduleEntry(void* apList, void* apObject, unsigned int auiValue);
-
-bool lambda_dde78b9c_op_call(unsigned int* apValue, void** appObject)
-{
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry(DAT_1458d0800 + 0x200, *appObject, *apValue);
-	return false;
-}
-}   // namespace f4m_142834d50
-
 // @f4 0x142834dd0
 // <lambda_78ff440d70fa2eda6725d89f0d8b464d>::operator()   bsqueuedresourcecollection.h:251
 namespace f4m_142834de0 {
@@ -795,18 +781,6 @@ XMMATRIX BSShaderUtil::GetXMFromNiNoAdjust(const NiTransform& kNi)
     return XMMATRIX(XMVectorMultiply(XMLoadFloat4A(&kNi.r0), s), XMVectorMultiply(XMLoadFloat4A(&kNi.r1), s), XMVectorMultiply(XMLoadFloat4A(&kNi.r2), s), XMVectorOrInt(XMVectorAndInt(DirectX_g_XMMask3, t), DirectX_g_XMIdentityR3));
 }
 }   // namespace f4m_142835090
-
-// @f4 0x1428350d0
-// NiPointer<BSTextureSet>::getPtr   nismartpointer.h:191
-namespace f4m_1428350e0 {
-struct UnkObject {
-    void* unk00;
-};
-
-void* NiPointer_getPtr(UnkObject* self) {
-    return self->unk00;
-}
-}   // namespace f4m_1428350e0
 
 // @f4 0x142b4bd60
 // `dynamic initializer for 'NVFlex::DebrisInstanceNode::ms_RTTI''   debrisinstancenode.cpp:31

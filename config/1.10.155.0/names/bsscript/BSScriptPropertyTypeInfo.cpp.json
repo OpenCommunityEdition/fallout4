@@ -56,9 +56,6 @@
 "QNoneValue_2_destroy_noneVar": "??__FnoneVar@?1??QNoneValue@Variable@BSScript@@SAAEBV12@XZ@YAXXZ"
 },
 "3": {
-"??1BSFixedString@f4m_14276e050@@QEAA@XZ": "??1BSFixedString@@QEAA@XZ",
-"??_7IFunction@BSScript@f4m_14276e020@@6B@": "??_7IFunction@BSScript@@6B@",
-"??_7IFunction@BSScript@f4m_14276e050@@6B@": "??_7IFunction@BSScript@@6B@",
 "?BSFixedString_ctor@f4m_14276d7f0@@YAXPEAX0@Z": "??0BSFixedString@@QEAA@PEBD@Z",
 "?BSFixedString_ctor@f4m_14276da50@@YAXPEAXPEBD@Z": "??0BSFixedString@@QEAA@PEBD@Z",
 "?BSFixedString_ctor@f4m_14276dc40@@YAXPEAX0@Z": "??0BSFixedString@@QEAA@PEBD@Z",
@@ -69,7 +66,6 @@
 "?BSFixedString_ctor@f4m_142b48f60@@YAXPEAVBSFixedString@1@PEBD@Z": "??0BSFixedString@@QEAA@PEBD@Z",
 "?BSFixedString_ctor@f4m_142b48f90@@YAXPEAVBSFixedString@1@PEBD@Z": "??0BSFixedString@@QEAA@PEBD@Z",
 "?BSFixedString_ctor@f4m_142b48fc0@@YAXPEAX0@Z": "??0BSFixedString@@QEAA@PEBD@Z",
-"?BSFixedString_dtor@f4m_14276e020@@YAXPEAUFixedString@1@@Z": "??1BSFixedString@@QEAA@XZ",
 "?BSFixedString_dtor@f4m_142c07aa0@@YAXPEAX@Z": "??1BSFixedString@@QEAA@XZ",
 "?BSFixedString_dtor@f4m_142c07ab0@@YAXPEAX@Z": "??1BSFixedString@@QEAA@XZ",
 "?BSFixedString_dtor@f4m_142c07ac0@@YAXPEAX@Z": "??1BSFixedString@@QEAA@XZ",
@@ -138,7 +134,6 @@
 "?Internal_AutoPropGetFunction_InsertLocals@f4m_14276d850@@YAXPEAVAutoPropGetFunction@Internal@BSScript@1@@Z": "?InsertLocals@AutoPropGetFunction@Internal@BSScript@@UEBAXAEAVStackFrame@3@@Z",
 "?Internal_AutoPropGetFunction_SetCallableFromTasklets@f4m_14276dac0@@YAXPEAVAutoPropGetFunction@Internal@BSScript@1@@Z": "?SetCallableFromTasklets@AutoPropGetFunction@Internal@BSScript@@UEAAX_N@Z",
 "?Internal_AutoPropGetFunction_TranslateIPToLineNumber@f4m_14276da40@@YA_NPEAX0PEAM@Z": "?TranslateIPToLineNumber@AutoPropGetFunction@Internal@BSScript@@UEBA_NIAEAI@Z",
-"?Internal_AutoPropGetFunction_dtor@NamedScriptFunction@f4m_14276e020@@QEAAXXZ": "??1AutoPropGetFunction@Internal@BSScript@@UEAA@XZ",
 "?Internal_AutoPropSetFunction_GetDocString@f4m_14276dc40@@YAPEAXXZ": "?GetDocString@AutoPropSetFunction@Internal@BSScript@@UEBAAEBVBSFixedString@@XZ",
 "?Internal_AutoPropSetFunction_GetName@f4m_14276dad0@@YAPEAXPEAUUnkObject@1@@Z": "?GetName@AutoPropSetFunction@Internal@BSScript@@UEBAAEBVBSFixedString@@XZ",
 "?Internal_AutoPropSetFunction_GetObjectTypeName@f4m_14276dae0@@YAPEAXPEAUUnkObject@1@@Z": "?GetObjectTypeName@AutoPropSetFunction@Internal@BSScript@@UEBAAEBVBSFixedString@@XZ",
@@ -148,7 +143,6 @@
 "?Internal_AutoPropSetFunction_InsertLocals@f4m_14276dca0@@YAXPEAVAutoPropSetFunction@Internal@BSScript@1@@Z": "?InsertLocals@AutoPropSetFunction@Internal@BSScript@@UEBAXAEAVStackFrame@3@@Z",
 "?Internal_AutoPropSetFunction_SetCallableFromTasklets@f4m_14276df50@@YAXPEAVAutoPropSetFunction@Internal@BSScript@1@@Z": "?SetCallableFromTasklets@AutoPropSetFunction@Internal@BSScript@@UEAAX_N@Z",
 "?Internal_AutoPropSetFunction_TranslateIPToLineNumber@f4m_14276dea0@@YA_NPEAX0PEAM@Z": "?TranslateIPToLineNumber@AutoPropSetFunction@Internal@BSScript@@UEBA_NIAEAI@Z",
-"?Internal_AutoPropSetFunction_dtor@f4m_14276e050@@YAXPEAUObject@1@@Z": "??1AutoPropSetFunction@Internal@BSScript@@UEAA@XZ",
 "?Invoke@AutoPropSetFunction@Internal@BSScript@f4m_14276db30@@QEAAXHPEAXPEA_K@Z": "?GetParam@AutoPropSetFunction@Internal@BSScript@@UEBAXIAEAVBSFixedString@@AEAVTypeInfo@3@@Z",
 "?QEmptyString_2_destroy_empty_2@f4m_14276d7f0@@YAXXZ": "??__Fempty@?1??QEmptyString@BSFixedString@@SAAEBV1@XZ@YAXXZ",
 "?QEmptyString_2_destroy_empty_2@f4m_14276da50@@YAXXZ": "??__Fempty@?1??QEmptyString@BSFixedString@@SAAEBV1@XZ@YAXXZ",

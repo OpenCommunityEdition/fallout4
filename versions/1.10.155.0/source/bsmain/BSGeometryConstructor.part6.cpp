@@ -1140,46 +1140,6 @@ void BSGeometryConstructor_FillColorArray(uint64_t argument1,int64_t argument2,u
 }
 }   // namespace f4m_141ce4570
 
-// @f4 0x141ce45d0
-// BSScrapArray<NiColorA>::BSScrapArray<NiColorA>   bsscraparray.inl:23
-namespace f4m_141ce45e0 {
-struct InitializedOwner141ce45e0 { void* first; void* second; uint32_t count; uintptr_t childStorage; };
-void BSTArrayBase_ctor(void* child);
-
-InitializedOwner141ce45e0* BSScrapArray_ctor(InitializedOwner141ce45e0* self)
-{
-    self->first = nullptr;
-    self->second = nullptr;
-    self->count = 0;
-    BSTArrayBase_ctor(&self->childStorage);
-    return self;
-}
-}   // namespace f4m_141ce45e0
-
-// @f4 0x141ce4620
-// BSTArray<NiColorA,BSScrapArrayAllocator>::BSTArray<NiColorA,BSScrapArrayAllocator>   bstarray.inl:43
-namespace f4m_141ce4630 {
-// Zeroes the three plain fields and constructs the embedded array.
-// src: reasoned name (list constructor)
-
-struct PointerListB {
-    void* unk00;                      // 0x00
-    BSTArrayHeapAllocator allocator;  // 0x08 data, 0x10 capacity
-    BSTArrayBase base;                // 0x18 size
-};
-
-void* BSTArrayBase_ctor(BSTArrayBase* base);
-
-PointerListB* BSTArray_ctor(PointerListB* self)
-{
-    self->unk00 = 0;
-    self->allocator.data = 0;
-    self->allocator.capacity = 0;
-    BSTArrayBase_ctor(&self->base);
-    return self;
-}
-}   // namespace f4m_141ce4630
-
 // @f4 0x141ce4840
 // BSScrapArray<NiColorA>::~BSScrapArray<NiColorA>
 namespace f4m_141ce4850 {
@@ -1211,38 +1171,6 @@ void AllocatorArray::BSScrapArray_dtor()
     BSTArrayBase_dtor(&count);
 }
 }   // namespace f4m_141ce4850
-
-// @f4 0x141ce4880
-// BSTArray<NiColorA,BSScrapArrayAllocator>::~BSTArray<NiColorA,BSScrapArrayAllocator>   bstarray.inl:155
-namespace f4m_141ce4890 {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
-struct AllocatorArray {
-    void* allocator;
-    void* data;
-    uint32_t capacity;
-    uint32_t unknown014;
-    ArrayCount count;
-
-    void BSTArray_dtor();
-};
-
-void BSScrapArrayAllocator_Deallocate(AllocatorArray* array);
-void BSTArrayBase_dtor(ArrayCount* count);
-
-// Frees the array's block, empties it and destroys the count.
-void AllocatorArray::BSTArray_dtor()
-{
-    if (data) {
-        BSScrapArrayAllocator_Deallocate(this);
-        count.size = 0;
-    }
-    BSTArrayBase_dtor(&count);
-}
-}   // namespace f4m_141ce4890
 
 // @f4 0x141ce4960
 // BSSupportedShapeConstructor<BSRoundedConeSupportFunctor>::`scalar deleting destructor'
@@ -1561,33 +1489,6 @@ void BSNiLinesConstructor_AddLine_2(unsigned __int64 auiArg0, unsigned __int64 a
 }
 }   // namespace f4m_141ce4df0
 
-// @f4 0x141ce4e00
-// BSTArray<NiColorA,BSScrapArrayAllocator>::Clear   bstarray.inl:1188
-namespace f4m_141ce4e10 {
-class NiAVObject {
-public:
-    uint8_t pad0[0x8];
-    void* unk08;
-};
-
-void BSScrapArrayAllocator_Deallocate(NiAVObject* object);
-
-class NiCamera : public NiAVObject {
-public:
-    void BSTArray_Clear(bool enable);
-};
-
-void NiCamera::BSTArray_Clear(bool enable)
-{
-    if (unk08) {
-        if (enable) {
-            BSScrapArrayAllocator_Deallocate(this);
-        }
-        *((uint32_t*)this + 6) = 0;
-    }
-}
-}   // namespace f4m_141ce4e10
-
 // @f4 0x141ce4e60
 // BSSupportedShapeConstructor<BSRoundedConeSupportFunctor>::CreateTriangleData   bsshapeconstructor.h:234
 namespace f4m_141ce4e70 {
@@ -1679,90 +1580,3 @@ extern "C" bool BSSupportedShapeConstructor_CreateWireData(void* self, List_141c
     return true;
 }
 }   // namespace f4m_141ce4f00
-
-// @f4 0x141ce4ff0
-// BSTArray<NiColorA,BSScrapArrayAllocator>::SetSize   bstarray.inl:380
-namespace f4m_141ce5000 {
-extern "C" {
-bool __fastcall BSScrapArrayAllocator_Allocate(void* alloc, uint32_t newCap, uint32_t elemSize);
-bool __fastcall BSScrapArrayAllocator_Reallocate(void* alloc, uint32_t newCap, uint32_t oldSize, uint32_t a4, uint32_t a5, uint32_t elemSize);
-}
-
-struct Elem_141ce5000 {
-    uint64_t a;
-    uint64_t b;
-    Elem_141ce5000() : a(0), b(0) {}
-};
-
-struct Arr_141ce5000 {
-    void* pHeap;
-    Elem_141ce5000* pData;
-    uint32_t uiCapacity;
-    uint32_t pad14;
-    uint32_t uiSize;
-
-    __forceinline void ConstructRange(uint32_t start, uint32_t count) {
-        Elem_141ce5000* p = pData + start;
-        for (uint32_t i = 0; i < count; ++i) {
-            new (p) Elem_141ce5000();
-            ++p;
-        }
-    }
-
-    bool SetSize(uint32_t auiNewSize);
-};
-
-// Resizes the BSTArray to auiNewSize elements, growing storage and default-initializing new entries.
-// src: PC_PDB_2019 0x141ce5000
-bool Arr_141ce5000::SetSize(uint32_t auiNewSize) {
-    bool bResult = true;
-    if (auiNewSize == 0) {
-        if (pData) {
-            uiSize = 0;
-        }
-    } else if (auiNewSize == uiSize) {
-        bResult = true;
-    } else {
-        if (auiNewSize > uiCapacity) {
-            if (uiCapacity == 0) {
-                bResult = BSScrapArrayAllocator_Allocate(this, auiNewSize, sizeof(Elem_141ce5000));
-            } else {
-                bResult = BSScrapArrayAllocator_Reallocate(this, auiNewSize, uiSize, 0, 0, sizeof(Elem_141ce5000));
-            }
-            if (bResult) {
-                ConstructRange(uiSize, auiNewSize - uiSize);
-            }
-        } else if (auiNewSize >= uiSize) {
-            ConstructRange(uiSize, auiNewSize - uiSize);
-        }
-    }
-    if (bResult) {
-        uiSize = auiNewSize;
-    }
-    return bResult;
-}
-}   // namespace f4m_141ce5000
-
-// @f4 0x142af5400
-// `dynamic initializer for 'DEG_1''   bscoremath.h:44
-namespace f4m_142af5410 {
-extern float DEG_TO_RAD;
-extern float DEG_1_f;
-
-void init_DEG_1()
-{
-    DEG_1_f = DEG_TO_RAD;
-}
-}   // namespace f4m_142af5410
-
-// @f4 0x142af5420
-// `dynamic initializer for 'DEG_360''   bscoremath.h:58
-namespace f4m_142af5430 {
-extern float DEG_360_f;
-extern float DEG_1_f;
-
-void init_DEG_360()
-{
-    DEG_360_f = DEG_1_f * 3.6e+02f;
-}
-}   // namespace f4m_142af5430

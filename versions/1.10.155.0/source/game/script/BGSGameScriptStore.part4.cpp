@@ -440,43 +440,6 @@ void GameScript_LoadScriptFromFullFilename(void* self, void* other)
 }
 }   // namespace f4m_141358990
 
-// @f4 0x141358aa0
-// BSScript::IStore::`scalar deleting destructor'
-namespace f4m_141358ab0 {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
-extern MemoryManager DAT_1438cc980;
-extern int DAT_1438cce00;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-// The base class destructor, called on this object.
-void BSStorage_dtor(void* object);
-
-namespace BSScript
-{
-// src: RTTI (BSScript::IStore, vtable slot 0 is its scalar deleting destructor)
-	class IStore
-	{
-	public:
-		virtual ~IStore() { BSStorage_dtor(this); }
-
-		void* BSScript_IStore_scalar_deleting_destructor(unsigned int flags);
-	};
-
-	void* IStore::BSScript_IStore_scalar_deleting_destructor(unsigned int flags)
-	{
-		this->IStore::~IStore();
-		if (flags & 1) {
-			if (DAT_1438cce00 != 2)
-				MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-			MemoryManager_Deallocate(&DAT_1438cc980, this, false);
-		}
-		return this;
-	}
-}
-}   // namespace f4m_141358ab0
-
 // @f4 0x141358b00
 // GameScript::Store::`scalar deleting destructor'
 namespace f4m_141358b10 {

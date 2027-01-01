@@ -166,36 +166,6 @@ void s_setOffset_f(Obj_1417fa4a0* p, short v)
 }
 }   // namespace f4m_1417fa4a0
 
-// @f4 0x1417fa980
-// hkArrayBase<hkClass *>::_insertAt   hkarray.inl:436
-namespace f4m_1417fa990 {
-// src: PC_PDB_2019 0x1417fa990
-// hkArrayBase<hkClass*>::_insertAt
-// Inserts one element at the given index by forwarding to the counted overload.
-
-class hkMemoryAllocator
-{
-};
-
-class hkClass;
-
-template <class T>
-class hkArrayBase
-{
-public:
-	void _insertAt(hkMemoryAllocator& alloc, int i, T const& t);
-	void _insertAt(hkMemoryAllocator& alloc, int i, T const* t, int count);
-};
-
-template <class T>
-void hkArrayBase<T>::_insertAt(hkMemoryAllocator& alloc, int i, T const& t)
-{
-	_insertAt(alloc, i, &t, 1);
-}
-
-template void hkArrayBase<hkClass*>::_insertAt(hkMemoryAllocator& alloc, int i, hkClass* const& t);
-}   // namespace f4m_1417fa990
-
 // @f4 0x142ae1e60
 // `dynamic initializer for 'hkStructureLayout::HostLayoutRules''   hkstructurelayout.cpp:70
 namespace f4m_142ae1e70 {

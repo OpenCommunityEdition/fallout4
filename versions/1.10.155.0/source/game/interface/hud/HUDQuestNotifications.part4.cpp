@@ -1,108 +1,83 @@
-// @f4 0x140a85310
-// BSTGlobalEvent::RegisterSink<BSTValueRequestEvent<CanDisplayNextHUDObjective> >   bstglobalevent.h:58
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
+#include <intrin.h>
+#include <new>
+#include <stdint.h>
+#include "MemoryManager.h"
+#include <memory>
 
-// What an event sink tells its source after an event.  src: modding community (Buffout 4 PDB)
-enum BSEventNotifyControl {
-    BSEventNotifyControl_Continue = 0,
-    BSEventNotifyControl_Stop = 1
+// @f4 0x140a85db0
+// BSTValueEventSink<HUDNotificationDisplayEvent>::BSTEventValueData::BSTEventValueData
+namespace f4m_140a85dc0 {
+// src: reasoned name. An optional pair of strings (flag at +0x10) followed by a byte at +0x18.
+struct OptionalStringPairWithByte {
+    void* first;      // 00
+    void* second;     // 08
+    bool present;     // 10
+    char unk11[7];    // 11
+    uint8_t trailing; // 18
 };
 
-template <class Event>
-class BSTEventSource;
+void BSFixedStringCS_ctor(void* string, const void* other);  // copies one string
 
-// Receives events of one type.  src: RTTI
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink() {}
-    virtual BSEventNotifyControl ProcessEvent(Event& event, BSTEventSource<Event>* source) = 0;
-};
-
-// BSTArray<BSTEventSink<Event>*>
-template <class Event>
-struct BSTEventSinkArray : BSTArrayHeapAllocator, BSTArrayBase {
-};
-
-// The sinks of one event type, and those waiting to be added or removed while it sends.  src: RTTI
-template <class Event>
-class BSTEventSource {
-public:
-    // BSTEventSource<BSTValueRequestEvent<CanDisplayNextHUDObjective > >::RegisterSink  // src: modding community (Buffout 4 PDB)
-    void BSTEventSource_RegisterSink(BSTEventSink<Event>* sink);
-
-    BSSpinLock lock;
-    BSTEventSinkArray<Event> sinks;
-    BSTEventSinkArray<Event> pendingRegisters;
-    BSTEventSinkArray<Event> pendingUnregisters;
-    bool notifying;
-};
-
-// The singleton bases: empty classes (BSTSingletonSDMBase has two bases, so it takes 8 bytes).  src: RTTI
-template <class T>
-struct BSTSingletonSDMOpStaticBuffer {
-};
-
-template <class T, class Buffer>
-struct BSTSDMTraits {
-};
-
-template <class Traits>
-struct BSTSingletonSDMBase;
-
-template <class T, class Buffer>
-struct BSTSingletonSDMBase<BSTSDMTraits<T, Buffer> > : BSTSDMTraits<T, Buffer>, Buffer {
-};
-
-template <class T, template <class> class Buffer>
-struct BSTSingletonSDM : BSTSingletonSDMBase<BSTSDMTraits<T, Buffer<T> > > {
-};
-
-// Global events: one source for each event type, all torn down together.  src: RTTI
-class BSTGlobalEvent : public BSTSingletonSDM<BSTGlobalEvent, BSTSingletonSDMOpStaticBuffer> {
-public:
-    struct KillSDMEvent;
-    template <class Event>
-    class EventSource;
-
-    // The source of KillSDM events.  src: modding community (Buffout 4 PDB)
-    class KillSDMEventSource : public BSTEventSource<KillSDMEvent> {
-    };
-
-    template <class Event>
-    static void RegisterSink(BSTEventSink<Event>* sink);
-
-    virtual ~BSTGlobalEvent();
-
-    KillSDMEventSource killSDMSource;
-};
-
-template <class T0>
-class BSTValueRequestEvent;
-class CanDisplayNextHUDObjective;
-
-template <class Event>
-class BSTGlobalEvent::EventSource : public BSTSingletonSDM<EventSource<Event>, ::BSTSingletonSDMOpStaticBuffer>,
-                                    public BSTEventSink<KillSDMEvent>,
-                                    public BSTEventSource<Event> {
-};
-
-// BSTGlobalEvent::EventSource<BSTValueRequestEvent<CanDisplayNextHUDObjective > >::EventSource  // src: modding community (Buffout 4 PDB)
-BSTGlobalEvent::EventSource<BSTValueRequestEvent<CanDisplayNextHUDObjective > >* BSTGlobalEvent_EventSource_ctor(void* storage,
-                                                                    BSTGlobalEvent::KillSDMEventSource* killSDMSource);
-
-extern BSTGlobalEvent* g_1458cec18;  // the singleton
-extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<CanDisplayNextHUDObjective > >* g_145a64c20;  // the singleton of this event's source
-extern uint64_t g_145a64f60[13];  // its static buffer
-
-// src: modding community (Buffout 4 PDB)
-template <>
-void BSTGlobalEvent::RegisterSink<BSTValueRequestEvent<CanDisplayNextHUDObjective > >(BSTEventSink<BSTValueRequestEvent<CanDisplayNextHUDObjective > >* sink)
+// src: reasoned name (one instance of a copy constructor, written out as a free function). Copies both strings when
+// the other has a value, then the trailing byte; returns the copy.
+OptionalStringPairWithByte* BSTValueEventSink_BSTEventValueData_ctor(OptionalStringPairWithByte* optional, const OptionalStringPairWithByte* other)
 {
-    if (!g_145a64c20) {
-        g_145a64c20 = BSTGlobalEvent_EventSource_ctor(g_145a64f60, &g_1458cec18->killSDMSource);
+    optional->present = false;
+    if (other->present) {
+        BSFixedStringCS_ctor(&optional->first, &other->first);
+        BSFixedStringCS_ctor(&optional->second, &other->second);
+        optional->present = true;
     }
-    g_145a64c20->BSTEventSource_RegisterSink(sink);
+    optional->trailing = other->trailing;
+    return optional;
 }
+}   // namespace f4m_140a85dc0
+
+// @f4 0x140a85e10
+// BSTValueEventSink<HUDObjectiveDisplayEvent>::BSTEventValueData::BSTEventValueData
+namespace f4m_140a85e20 {
+struct FlagsRecordB;
+
+void BSFixedStringCS_ctor(FlagsRecordB* self, const FlagsRecordB* rhs);
+
+struct FlagsRecordB {
+    uint64_t unk00;
+    uint8_t unk08;
+    uint8_t unk09;
+    uint8_t unk0a;
+    uint8_t unk0b;
+    uint32_t unk0c;
+    uint8_t hasValue;
+    uint8_t unk11;
+    uint8_t unk12;
+    uint8_t unk13;
+    uint8_t unk14;
+    uint8_t unk15;
+    uint8_t unk16;
+    uint8_t unk17;
+    uint8_t flag18;
+};
+
+static inline void CopyTwoFlags_140a85e20(FlagsRecordB* dst, const FlagsRecordB* src)
+{
+    dst->unk08 = src->unk08;
+    dst->unk09 = src->unk09;
+}
+
+FlagsRecordB* BSTValueEventSink_BSTEventValueData_ctor_2(FlagsRecordB* self, const FlagsRecordB* rhs)
+{
+    uint8_t* present = &self->hasValue;
+    *present = 0;
+    if (rhs->hasValue != 0)
+    {
+        BSFixedStringCS_ctor(self, rhs);
+        CopyTwoFlags_140a85e20(self, rhs);
+        *present = 1;
+    }
+    self->flag18 = rhs->flag18;
+    return self;
+}
+}   // namespace f4m_140a85e20

@@ -1881,31 +1881,6 @@ void init_MaxKeyValue_3()
 }
 }   // namespace f4m_142ad5b40
 
-// @f4 0x142ad5b40
-// `dynamic initializer for 'DEG_15''   bscoremath.h:47
-namespace f4m_142ad5b50 {
-extern float DEG_1_f;
-extern float DEG_15_f;
-
-// Derives one global setting from another at startup.
-void init_DEG_15()
-{
-    DEG_15_f = DEG_1_f * 15.0f;
-}
-}   // namespace f4m_142ad5b50
-
-// @f4 0x142ad5b60
-// `dynamic initializer for 'DEG_1''   bscoremath.h:44
-namespace f4m_142ad5b70 {
-extern float DEG_TO_RAD;
-extern float DEG_1_f;
-
-void init_DEG_1()
-{
-    DEG_1_f = DEG_TO_RAD;
-}
-}   // namespace f4m_142ad5b70
-
 // @f4 0x142ad5b80
 // SubgraphDataUtils::`dynamic initializer for 'EmptyIdentifierSC''   bssubgraphdatatypes.h:71
 namespace f4m_142ad5b90 {

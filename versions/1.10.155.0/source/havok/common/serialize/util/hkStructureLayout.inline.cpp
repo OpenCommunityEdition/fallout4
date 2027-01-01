@@ -21,6 +21,7 @@ template hkArray<hkClass *, hkContainerTempAllocator>::~hkArray<hkClass *, hkCon
 template hkArrayBase<hkClass *>::~hkArrayBase<hkClass *>();
 template hkClass *& hkArrayBase<hkClass *>::operator[](int);
 template void hkArrayBase<hkClass *>::_clearAndDeallocate(hkMemoryAllocator &);
+template void hkArrayBase<hkClass *>::_insertAt(hkMemoryAllocator &, int, hkClass *const &);
 template void hkArrayBase<hkClass *>::_insertAt(hkMemoryAllocator &, int, hkClass *const *, int);
 template hkResult hkArrayBase<hkClass *>::_reserve(hkMemoryAllocator &, int);
 template void hkArrayBase<hkClass *>::_spliceInto(hkMemoryAllocator &, int, int, hkClass *const *, int);

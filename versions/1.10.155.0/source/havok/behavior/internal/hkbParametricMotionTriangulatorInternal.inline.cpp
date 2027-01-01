@@ -15,6 +15,7 @@ template hkVector2f * hkAllocateStack<hkVector2f>(int, char const *);
 template void hkDeallocateStack<hkVector2f>(hkVector2f *, int);
 template hkArray<hkVector2f, hkContainerHeapAllocator>::hkArray<hkVector2f, hkContainerHeapAllocator>();
 template hkArrayBase<hkVector2f>::hkArrayBase<hkVector2f>();
+template hkLocalArray<hkVector2f>::hkLocalArray(int);
 template hkArray<hkVector2f, hkContainerHeapAllocator>::~hkArray<hkVector2f, hkContainerHeapAllocator>();
 template hkArrayBase<hkVector2f>::~hkArrayBase<hkVector2f>();
 template hkLocalArray<hkVector2f>::~hkLocalArray<hkVector2f>();

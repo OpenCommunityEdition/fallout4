@@ -1489,17 +1489,6 @@ namespace Scaleform
 }
 }   // namespace f4m_14203d4d0
 
-// @f4 0x14203d4f0
-// Scaleform::ConstructorMov<Scaleform::Waitable::HandlerStruct>::CopyArrayForward   sf_allocator.h:372
-namespace f4m_14203d500 {
-void memmove_f(void* dest, const void* src, size_t count);
-
-void Scaleform_ConstructorMov_CopyArrayForward(void* dest, const void* src, size_t count)
-{
-    memmove_f(dest, src, count << 4);
-}
-}   // namespace f4m_14203d500
-
 // @f4 0x14203d500
 // Scaleform::Semaphore::CreateWaitableIncrement   sf_threads.cpp:927
 namespace f4m_14203d510 {
@@ -2069,56 +2058,6 @@ namespace f4m_14203dac0 {
 void Scaleform_SemaphoreWaitableIncrement_Release() {
 }
 }   // namespace f4m_14203dac0
-
-// @f4 0x14203dba0
-// Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Waitable::HandlerStruct,Scaleform::AllocatorGH<Scaleform::Waitable::HandlerStruct,2>,Scaleform::ArrayConstPolicy<0,16,1> > >::RemoveAt   sf_array.h:578
-namespace f4m_14203dbb0 {
-namespace Scaleform {
-namespace Waitable {
-struct HandlerStruct_03dbb0 {
-    uint8_t data[16];
-};
-}
-
-template <class T, int N>
-struct AllocatorGH_03dbb0 {
-};
-
-template <uint32_t A, uint32_t B, bool C>
-struct ArrayConstPolicy_03dbb0 {
-};
-
-template <class T, class A, class P>
-struct ArrayData_03dbb0 {
-    T* data;
-    uint64_t size;
-};
-
-template <class D>
-struct ArrayBase {
-    D Data;
-
-    void RemoveAt(unsigned __int64 index);
-};
-}
-
-void Scaleform_ArrayData_Resize(Scaleform::ArrayData_03dbb0<Scaleform::Waitable::HandlerStruct_03dbb0, Scaleform::AllocatorGH_03dbb0<Scaleform::Waitable::HandlerStruct_03dbb0, 2>, Scaleform::ArrayConstPolicy_03dbb0<0, 16, true> >* data, uint64_t count);
-void memmove_f(void* dest, const void* src, size_t count);
-
-// src: PC_PDB_2019 0x14203dbb0
-void Scaleform::ArrayBase<Scaleform::ArrayData_03dbb0<Scaleform::Waitable::HandlerStruct_03dbb0, Scaleform::AllocatorGH_03dbb0<Scaleform::Waitable::HandlerStruct_03dbb0, 2>, Scaleform::ArrayConstPolicy_03dbb0<0, 16, true> > >::RemoveAt(unsigned __int64 index)
-{
-    uint64_t remaining = Data.size;
-    if (remaining == 1) {
-        Scaleform_ArrayData_Resize(&Data, 0);
-        return;
-    }
-    uint8_t* dest = reinterpret_cast<uint8_t*>(Data.data) + (index << 4);
-    remaining = remaining - index - 1;
-    memmove_f(dest, dest + 16, remaining << 4);
-    --Data.size;
-}
-}   // namespace f4m_14203dbb0
 
 // @f4 0x14203dd10
 // Scaleform::Waitable::RemoveWaitHandler   sf_threads.cpp:68

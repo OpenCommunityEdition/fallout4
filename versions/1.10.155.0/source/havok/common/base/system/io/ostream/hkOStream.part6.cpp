@@ -1485,17 +1485,6 @@ uint8_t* hkMatrix3d_getColumn(uint8_t* base, int32_t index)
 }
 }   // namespace f4m_14174e000
 
-// @f4 0x14174e000
-// hkSingleton<hkFileSystem>::getInstance   hksingleton.h:28
-namespace f4m_14174e010 {
-extern void* hkSingleton_s_instance;
-
-void* hkSingleton_getInstance()
-{
-    return hkSingleton_s_instance;
-}
-}   // namespace f4m_14174e010
-
 // @f4 0x14174e020
 // hkTransformd::getRotation   hktransformd.inl:42
 namespace f4m_14174e030 {

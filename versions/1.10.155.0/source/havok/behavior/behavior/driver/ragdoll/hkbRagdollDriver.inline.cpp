@@ -1,10 +1,13 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hkbRagdollDriver.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+struct __declspec(dllexport) hkbRagdollControllerSetup;
+
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/container/localarray/hklocalbuffer.h"
 #include "havok/common/base/object/hkreferencedobject.h"
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/source/behavior/behavior/modifier/ragdoll/hkbworldfrommodelmodedata.h"
+#include "havok/source/behavior/utilities/physics/hkbphysicsbasetypes.h"
 #include "havok/source/common/base/container/pointermap/hkpointermap.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
 
@@ -13,6 +16,7 @@ template unsigned __int64 hkPointerMap<hkReferencedObject *, unsigned int, hkCon
 template unsigned __int64 hkPointerMap<hkReferencedObject *, unsigned int, hkContainerHeapAllocator>::StoreCast<hkReferencedObject *>(hkReferencedObject *);
 template float * hkAllocateStack<float>(int, char const *);
 template void hkDeallocateStack<float>(float *, int);
+template hkEnum<hkbRagdollControllerSetup::Type, signed char>::hkEnum(hkbRagdollControllerSetup::Type);
 template hkEnum<hkbWorldFromModelModeData::WorldFromModelMode, signed char>::hkEnum<hkbWorldFromModelModeData::WorldFromModelMode, signed char>();
 template hkFixedArray<int>::hkFixedArray<int>();
 template hkFixedArray<float>::hkFixedArray<float>();

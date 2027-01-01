@@ -9,54 +9,6 @@
 #include "BSHandleRefObject.h"
 #include "NiPointer.h"
 
-// @f4 0x14056a650
-// <lambda_95457f201b91b50493e5e11fbd9c8082>::operator()   bgsbasealias.h:166
-namespace f4m_14056a660 {
-// Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
-struct Closable21e {
-    virtual void open();
-    virtual void close0();
-    virtual void sync0();
-    virtual void query0();
-    virtual void scan0();
-    virtual void mark0();
-    virtual void close();          // 0x30
-};
-
-// Closes the given object when present; the owning cell is untouched.
-int lambda_95457f20_op_call(void* self, Closable21e* target)
-{
-    if (target != NULL) {
-        target->close();
-    }
-    return 1;
-}
-}   // namespace f4m_14056a660
-
-// @f4 0x14056a680
-// <lambda_95457f201b91b50493e5e11fbd9c8082>::<helper_func_cdecl>   bgsbasealias.h:166
-namespace f4m_14056a690 {
-// Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
-struct Closable221 {
-    virtual void open();
-    virtual void close0();
-    virtual void sync0();
-    virtual void query0();
-    virtual void scan0();
-    virtual void mark0();
-    virtual void close();          // 0x30
-};
-
-// Closes the object when it exists; always reports success.
-int lambda_95457f20(Closable221* self)
-{
-    if (self != NULL) {
-        self->close();
-    }
-    return 1;
-}
-}   // namespace f4m_14056a690
-
 // @f4 0x14056a6b0
 // BGSLocAlias::BGSLocAlias   bgslocalias.cpp:45
 namespace f4m_14056a6c0 {
@@ -832,44 +784,6 @@ void* BSTArray_scalar_deleting_destructor(ArrayObject* object, uint32_t flags)
     return object;
 }
 }   // namespace f4m_14056b970
-
-// @f4 0x14056ba80
-// BGSBaseAlias::`scalar deleting destructor'
-namespace f4m_14056ba90 {
-// src: PC_PDB_2019 0x14056ba90
-// BGSBaseAlias::`scalar deleting destructor'
-
-extern "C" {
-    extern char DAT_142cb5488[];
-    extern char DAT_1438cc980[];
-    extern unsigned int DAT_1438cce00;
-    void MemoryManager_UpdateInitState(char*, unsigned int*);
-    void Deallocate(void*, bool);
-    void BSFixedString_dtor(void*);
-}
-
-class BGSBaseAlias
-{
-public:
-    void* AliasName;                     // +0x08
-    char pad[0x18];                      // +0x10 .. +0x28
-};
-
-// src: PC_PDB_2019 0x14056ba90
-void* BGSBaseAlias_scalar_deleting_destructor(BGSBaseAlias* p, unsigned int flags)
-{
-    char* base = (char*)p;
-    *(void**)p = DAT_142cb5488;
-    BSFixedString_dtor(base + 8);
-    if (flags & 1)
-    {
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        ((MemoryManager*)DAT_1438cc980)->Deallocate(p, false);
-    }
-    return p;
-}
-}   // namespace f4m_14056ba90
 
 // @f4 0x14056bc70
 // BGSBaseAlias::DetachFromAlias   bgsbasealias.h:202

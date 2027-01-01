@@ -732,44 +732,6 @@ void* GFx_Loader_GetResourceLib(C* self)
 }
 }   // namespace f4m_142041350
 
-// @f4 0x142041350
-// Scaleform::String::DataDesc::GetSize   sf_string.h:118
-namespace f4m_142041360 {
-struct Object;
-
-struct Object
-{
-	unsigned __int64 u0;
-};
-
-
-
-unsigned __int64 String_DataDesc_GetSize(Object* apThis)
-{
-
-	return apThis->u0 & 0x7fffffffffffffff;
-}
-}   // namespace f4m_142041360
-
-// @f4 0x142041370
-// Scaleform::String::GetSize   sf_string.h:214
-namespace f4m_142041380 {
-extern "C" uint64_t Scaleform_String_GetSize(void* obj)
-{
-    struct DataContainer
-    {
-        uint64_t val00;
-        uint64_t val08;
-    };
-
-    DataContainer* container = static_cast<DataContainer*>(obj);
-    uint64_t masked_ptr = container->val00 & 0xfffffffffffffffcULL;
-    uint64_t final_val = *(uint64_t*)masked_ptr;
-
-    return final_val & 0x7fffffffffffffffULL;
-}
-}   // namespace f4m_142041380
-
 // @f4 0x142041390
 // Scaleform::GFx::StateBag::GetStateAddRef   gfx_loader.h:1271
 namespace f4m_1420413a0 {

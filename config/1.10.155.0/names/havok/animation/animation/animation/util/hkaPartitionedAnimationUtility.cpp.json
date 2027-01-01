@@ -1,17 +1,13 @@
 {
 "2": {
-"??0?$hkLocalArray@VhkStringPtr@f4m_14198a0f0@@@f4m_14198a0f0@@QEAA@H@Z": "??0?$hkLocalArray@VhkStringPtr@@@@QEAA@H@Z",
 "??0hkStringPtr@f4m_141989630@@QEAA@AEBV01@@Z": "??0hkStringPtr@@QEAA@AEBV0@@Z",
 "??1?$hkLocalArray@VhkStringPtr@f4m_14198a180@@@f4m_14198a180@@QEAA@XZ": "??1?$hkLocalArray@VhkStringPtr@@@@QEAA@XZ",
 "??1hkStringPtr@f4m_14198a180@@QEAA@XZ": "??1hkStringPtr@@QEAA@XZ",
 "?_reserveMore@hkArrayUtil@f4m_141989630@@SAXAEAVhkMemoryAllocator@2@PEAXH@Z": "?_reserveMore@hkArrayUtil@@SAXAEAVhkMemoryAllocator@@PEAXH@Z",
-"?allocateFromNewSlab@hkLifoAllocator@f4m_14198a0f0@@IEAAPEAXH@Z": "?allocateFromNewSlab@hkLifoAllocator@@IEAAPEAXH@Z",
 "?getPartitionIndices@hkaPartitionedAnimationUtility@f4m_1419891d0@@SAXPEAVhkStringPtr@@HPEBVhkaSkeleton@2@PEAF@Z": "?getPartitionIndices@hkaPartitionedAnimationUtility@@SAXPEAVhkStringPtr@@HPEBVhkaSkeleton@@PEAF@Z",
 "?getPartitionsFromIndices@hkaPartitionedAnimationUtility@f4m_141989630@@SAXPEBVhkaSkeleton@2@AEBV?$hkArray@FUhkContainerHeapAllocator@f4m_141989630@@@2@AEAV?$hkArray@UPartition@hkaSkeleton@f4m_141989630@@UhkContainerHeapAllocator@3@@2@@Z": "?getPartitionsFromIndices@hkaPartitionedAnimationUtility@@SAXPEBVhkaSkeleton@@AEBV?$hkArray@FUhkContainerHeapAllocator@@@@AEAV?$hkArray@UPartition@hkaSkeleton@@UhkContainerHeapAllocator@@@@@Z",
 "?hkContainerHeapAllocator_s_alloc@f4m_141989630@@3VhkMemoryAllocator@1@A": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
-"?hkContainerHeapAllocator_s_alloc@f4m_14198a0f0@@3VhkMemoryAllocator@1@A": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
 "?hkContainerHeapAllocator_s_alloc@hkContainerHeapAllocator@f4m_14198a180@@2UAllocator@12@A": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
-"?hkMemoryRouter_s_memoryRouter@f4m_14198a0f0@@3KA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
 "?hkMemoryRouter_s_memoryRouter@f4m_14198a180@@3KA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
 "?slowBlockFree@hkLifoAllocator@f4m_14198a180@@IEAAXPEAXH@Z": "?slowBlockFree@hkLifoAllocator@@IEAAXPEAXH@Z",
 "?sortPartitionNames@hkaPartitionedAnimationUtility@f4m_1419891d0@@CAXPEAVhkStringPtr@@HPEBVhkaSkeleton@2@0@Z": "?sortPartitionNames@hkaPartitionedAnimationUtility@@CAXPEAVhkStringPtr@@HPEBVhkaSkeleton@@0@Z",

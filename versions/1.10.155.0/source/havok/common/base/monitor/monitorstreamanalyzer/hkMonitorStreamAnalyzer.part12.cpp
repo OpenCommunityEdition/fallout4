@@ -2358,42 +2358,6 @@ T* hkArrayBase<T>::_expandBy(hkMemoryAllocator& alloc, int n)
 template hkMonitorStreamAnalyzer::Node* hkArrayBase<hkMonitorStreamAnalyzer::Node>::_expandBy(hkMemoryAllocator& alloc, int n);
 }   // namespace f4m_141aa7790
 
-// @f4 0x141aa7890
-// hkArrayBase<hkMonitorStreamAnalyzer::Node *>::_insertAt   hkarray.inl:436
-namespace f4m_141aa78a0 {
-// src: PC_PDB_2019 0x141aa78a0
-// hkArrayBase<hkMonitorStreamAnalyzer::Node*>::_insertAt
-// Inserts one element at the given index by forwarding to the counted overload.
-
-class hkMemoryAllocator
-{
-};
-
-class hkMonitorStreamAnalyzer
-{
-public:
-	struct Node
-	{
-	};
-};
-
-template <class T>
-class hkArrayBase
-{
-public:
-	void _insertAt(hkMemoryAllocator& alloc, int i, T const& t);
-	void _insertAt(hkMemoryAllocator& alloc, int i, T const* t, int count);
-};
-
-template <class T>
-void hkArrayBase<T>::_insertAt(hkMemoryAllocator& alloc, int i, T const& t)
-{
-	_insertAt(alloc, i, &t, 1);
-}
-
-template void hkArrayBase<hkMonitorStreamAnalyzer::Node*>::_insertAt(hkMemoryAllocator& alloc, int i, hkMonitorStreamAnalyzer::Node* const& t);
-}   // namespace f4m_141aa78a0
-
 // @f4 0x141aa7fa0
 // hkArrayBase<`anonymous namespace'::hkMonitorStreamAnalyzer_TimerCollector>::clear   hkarray.inl:90
 namespace f4m_141aa7fb0 {

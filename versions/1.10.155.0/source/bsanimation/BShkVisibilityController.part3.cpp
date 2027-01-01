@@ -57,66 +57,6 @@ Object* BShkVisibilityController_scalar_deleting_destructor(Object* apThis, unsi
 }
 }   // namespace f4m_14171c3e0
 
-// @f4 0x14171c440
-// BSTDerivedCreator<BShkVisibilityController,BShkNonTransformController>::Create   bstcreatefactory.h:110
-namespace f4m_14171c450 {
-// src: RTTI. BSTDerivedCreator<BShkVisibilityController, BShkNonTransformController>, virtual slot 1: creates a new
-// visibility controller (MemoryManager-allocated, fields cleared).
-
-extern int DAT_1438cce00;               // MemoryManager singleton init state
-extern MemoryManager DAT_1438cc980;     // MemoryManager singleton
-void MemoryManager_UpdateInitState(MemoryManager* singleton, int* state);
-
-// src: RTTI (BShkNonTransformController)
-class __declspec(novtable) BShkNonTransformController
-{
-public:
-    BShkNonTransformController() : unk08(0), unk10(0) {}
-    virtual ~BShkNonTransformController();
-
-    static void* operator new(size_t size)
-    {
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        return DAT_1438cc980.Allocate(size, 0, false);
-    }
-    static void operator delete(void* block);
-
-    uint32_t unk08;   // 08
-    void* unk10;      // 10
-};
-
-// src: RTTI (BShkVisibilityController)
-class BShkVisibilityController : public BShkNonTransformController
-{
-public:
-    virtual ~BShkVisibilityController();
-};
-
-class BShkNonTransformControllerCreator
-{
-public:
-    virtual ~BShkNonTransformControllerCreator();
-    virtual BShkNonTransformController* Create() = 0;
-};
-
-// src: RTTI (BSTDerivedCreator<Derived, Base>)
-template <class Derived, class Base>
-class BSTDerivedCreator : public BShkNonTransformControllerCreator
-{
-public:
-    virtual Base* Create();
-};
-
-template <class Derived, class Base>
-Base* BSTDerivedCreator<Derived, Base>::Create()
-{
-    return new Derived;
-}
-
-template class BSTDerivedCreator<BShkVisibilityController, BShkNonTransformController>;
-}   // namespace f4m_14171c450
-
 // @f4 0x14171c4c0
 // BShkVisibilityController::QAVObjectTarget   bshkvisibilitycontroller.cpp:42
 namespace f4m_14171c4d0 {

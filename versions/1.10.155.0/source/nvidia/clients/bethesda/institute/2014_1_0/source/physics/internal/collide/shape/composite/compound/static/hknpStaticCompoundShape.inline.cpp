@@ -67,3 +67,4 @@ template hkResult hkArray<unsigned __int64, hkContainerHeapAllocator>::reserve(i
 template void hkArray<unsigned int, hkContainerHeapAllocator>::setSize(int, unsigned int const &);
 template void hkArray<hknpShapeKeyMask *, hkContainerHeapAllocator>::setSize(int, hknpShapeKeyMask *const &);
 template void hkArray<unsigned __int64, hkContainerHeapAllocator>::setSize(int, unsigned __int64 const &);
+template void hkArray<unsigned __int64, hkContainerHeapAllocator>::swap(hkArray<unsigned __int64, hkContainerHeapAllocator> &);

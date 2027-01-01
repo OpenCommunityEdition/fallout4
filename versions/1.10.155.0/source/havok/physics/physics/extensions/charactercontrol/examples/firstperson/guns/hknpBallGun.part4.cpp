@@ -194,65 +194,6 @@ hkObj* target_141f8b5e0(hkObj* self, uint32_t flags) {
 }
 }   // namespace f4m_141f8b5e0
 
-// @f4 0x141f8b660
-// hkQueue<hknpBodyId>::enqueue   hkqueue.inl:154
-namespace f4m_141f8b670 {
-// Havok 2014.1 hknpTypes.h
-struct hknpBodyIdBaseDiscriminant;
-
-struct hknpBodyId : public hkHandle<hkUint32, 0x7fffffff, hknpBodyIdBaseDiscriminant>
-{
-};
-
-// Havok 2014.1 hkQueue.h / hkQueue.inl
-
-template <typename T>
-class hkQueue
-{
-public:
-	void setCapacity(int n);
-	void enqueue(const T& element);
-
-private:
-	inline void increaseCapacity()
-	{
-		if (m_capacity == 0)
-		{
-			setCapacity(8);
-		}
-		else
-		{
-			setCapacity(m_capacity * 2);
-		}
-	}
-
-	T* m_data;
-	int m_capacity;
-	int m_head;
-	int m_tail;
-	int m_elementsInUse;
-};
-
-// src: PC_PDB_2019 0x141f8b670
-template <>
-void hkQueue<hknpBodyId>::enqueue(const hknpBodyId& element)
-{
-	if (m_elementsInUse >= m_capacity)
-	{
-		increaseCapacity();
-	}
-
-	if (m_tail == m_capacity)
-	{
-		m_tail = 0;
-	}
-
-	m_data[m_tail++] = element;
-
-	m_elementsInUse++;
-}
-}   // namespace f4m_141f8b670
-
 // @f4 0x141f8b700
 // hknpFirstPersonGun::initGun   hknpfirstpersongun.h:94
 namespace f4m_141f8b710 {

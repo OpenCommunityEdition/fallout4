@@ -244,8 +244,6 @@
 "?Movement_Constants_init_fMaxAngleToConsiderForwardC@f4m_142a5ad00@@YAXXZ": "Movement::Constants::`dynamic initializer for 'fMaxAngleToConsiderForwardC''",
 "?Movement_Constants_init_fSmallAngleS@f4m_142a5ad40@@YAXXZ": "Movement::Constants::`dynamic initializer for 'fSmallAngleS''",
 "?Movement_Constants_init_fSmallAngleSpeedS@f4m_142a5ad60@@YAXXZ": "Movement::Constants::`dynamic initializer for 'fSmallAngleSpeedS''",
-"?PathingRequestFlyAction_SetActionType@f4m_1406da370@@YAXPEAUObj@1@H@Z": "?SetActionType@PathingRequestFlyAction@@QEAAXW4DEFAULT_OBJECT@@@Z",
-"?PathingRequestFlyAction_SetDisableCollisionChecks@f4m_1406da390@@YAXPEAUObj@1@E@Z": "?SetDisableCollisionChecks@PathingRequestFlyAction@@QEAAX_N@Z",
 "?PathingRequestFlyAction_SetTarget@Object_1406da3b0@f4m_1406da3b0@@QEAAXAEBI@Z": "?SetTarget@PathingRequestFlyAction@@QEAAXAEBV?$BSPointerHandle@VTESObjectREFR@@V?$BSUntypedPointerHandle@$0BF@$04@@@@@Z",
 "?PathingRequestFly_SetRef@Object_1406da3a0@f4m_1406da3a0@@QEAAXAEBI@Z": "?SetRef@PathingRequestFly@@QEAAXAEBV?$BSPointerHandle@VTESObjectREFR@@V?$BSUntypedPointerHandle@$0BF@$04@@@@@Z",
 "?PathingStreamLoadGame_ctor@f4m_1406d9790@@YAXPEAXPEAUStream_1406d9790@1@@Z": "??0PathingStreamLoadGame@@QEAA@PEAVBGSLoadGameBuffer@@@Z",

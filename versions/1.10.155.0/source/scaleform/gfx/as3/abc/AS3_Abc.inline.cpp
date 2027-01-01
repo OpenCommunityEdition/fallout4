@@ -25,6 +25,7 @@ template void Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::GFx::AS3::Abc
 template void Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::GFx::AS3::Abc::StringView, Scaleform::AllocatorLH<Scaleform::GFx::AS3::Abc::StringView, 339>, Scaleform::ArrayDefaultPolicy>>::Clear();
 template void Scaleform::ConstructorMov<Scaleform::GFx::AS3::Abc::Multiname>::Construct(void *);
 template void Scaleform::ConstructorMov<Scaleform::GFx::AS3::Abc::Multiname>::Construct(void *, Scaleform::GFx::AS3::Abc::Multiname const &);
+template void Scaleform::ConstructorMov<Scaleform::GFx::AS3::Abc::NamespaceInfo>::Construct(void *, Scaleform::GFx::AS3::Abc::NamespaceInfo const &);
 template void Scaleform::ConstructorMov<Scaleform::GFx::AS3::Abc::StringView>::Construct(void *, Scaleform::GFx::AS3::Abc::StringView const &);
 template void Scaleform::ConstructorPOD<long>::Construct(void *, long const &);
 template void Scaleform::ConstructorPOD<unsigned long>::Construct(void *, unsigned long const &);

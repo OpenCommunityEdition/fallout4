@@ -2021,23 +2021,6 @@ bool lambda_c5b81a7e_op_call(const uint32_t& key, void* const& item)
 }
 }   // namespace f4m_140432450
 
-// @f4 0x1404324c0
-// <lambda_f4fade95c1b5e2034c00e5201744aba4>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_1404324d0 {
-extern void* DAT_1458cd0a0;
-
-void BSResource_Streamer_RescheduleEntry_3(void* list, void* item, uint32_t key);
-
-// Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_f4fade95_op_call(const uint32_t& key, void* const& item)
-{
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_3(static_cast<char*>(DAT_1458cd0a0) + 0x200, item, key);
-    }
-    return false;
-}
-}   // namespace f4m_1404324d0
-
 // @f4 0x140432550
 // <lambda_d6d81cc111135a4d2bd239118765fd49>::operator()   bsqueuedresourcecollection.h:251
 namespace f4m_140432560 {
@@ -2131,72 +2114,6 @@ bool lambda_3a911663(void* const& item)
     return true;
 }
 }   // namespace f4m_140432650
-
-// @f4 0x140432690
-// <lambda_0c23e58a071f9bc3ffbd45cf8bc83a1b>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_1404326a0 {
-// Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
-// dispatcher's sink, then reports success.
-
-struct Record {
-    uint32_t field_00;
-    uint32_t field_04;
-    uint32_t field_08;
-    volatile uint32_t flags;
-};
-
-struct DispatchSink {
-    uint32_t field_00;
-};
-
-struct Dispatcher {
-    uint64_t field_00[0x20];
-    DispatchSink sink;
-};
-
-extern Dispatcher* DAT_1458cd0a0;
-
-void BSResource_EntryDBBase_ForceLoadEntry_2(DispatchSink* sink, Record* record);
-
-bool lambda_0c23e58a_op_call(void* unused, Record** recordSlot) {
-    Record* record = *recordSlot;
-    Dispatcher* dispatcher = DAT_1458cd0a0;
-    uint32_t kind = record->flags & 0x70000000;
-    if (kind == 0x10000000 || kind == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_2(&dispatcher->sink, record);
-        record->flags;
-    }
-    return true;
-}
-}   // namespace f4m_1404326a0
-
-// @f4 0x1404326e0
-// <lambda_0c23e58a071f9bc3ffbd45cf8bc83a1b>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_1404326f0 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1458cd0a0;
-
-void BSResource_EntryDBBase_ForceLoadEntry_2(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_0c23e58a(ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1458cd0a0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_2(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_1404326f0
 
 // @f4 0x140432850
 // Find<BSTEventSink<BSActiveGraphIfInactiveEvent> *,ArrayEqualFunctor<BSTEventSink<BSActiveGraphIfInactiveEvent> *,BSTEventSink<BSActiveGraphIfInactiveEvent> *>,BSTArrayHeapAllocator,BSTEventSink<BSActi   bstarrayalg.h:197
@@ -2762,34 +2679,6 @@ void* AnimationStreamSaveGame_scalar_deleting_destructor(void* object, uint32_t 
 }
 }   // namespace f4m_140433330
 
-// @f4 0x140433380
-// BSAnimGraphVisit::BShkbVisitor::`scalar deleting destructor'
-namespace f4m_140433390 {
-struct BShkbVisitor;
-struct MemoryManager;
-extern MemoryManager DAT_1438cc980;
-extern int32_t DAT_1438cce00;
-
-void BSAnimGraphVisit_BShkbVisitor_dtor(BShkbVisitor* visitor);
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* storage, bool aligned);
-
-BShkbVisitor* BSAnimGraphVisit_BShkbVisitor_scalar_deleting_destructor(BShkbVisitor* visitor, uint32_t deletionFlags)
-{
-    BSAnimGraphVisit_BShkbVisitor_dtor(visitor);
-    const uint32_t freeStorage = 1;
-    if (deletionFlags & freeStorage)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(&DAT_1438cc980, visitor, false);
-    }
-    return visitor;
-}
-}   // namespace f4m_140433390
-
 // @f4 0x140433480
 // `anonymous namespace'::InactiveGraphCheckVisitor::`scalar deleting destructor'
 namespace f4m_140433490 {
@@ -3335,28 +3224,6 @@ BSAnimGraphVisit::BSVisitControl InactiveGraphCheckVisitor_Visit(InactiveGraphCh
 }
 }   // namespace f4m_140433ed0
 
-// @f4 0x140433f60
-// hkbNode::getType   hkbnode.inl:35
-namespace f4m_140433f70 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint16_t unk40;
-    uint8_t unk42;
-    uint8_t unk43;
-};
-
-unsigned int hkbNode_getType(UnkObject* self) {
-    return self->unk43;
-}
-}   // namespace f4m_140433f70
-
 // @f4 0x140433f70
 // hkbNode::isTransitionEffect   hkbnode.inl:51
 namespace f4m_140433f80 {
@@ -3407,19 +3274,6 @@ void init_HandleManagerLock()
     BSReadWriteLock_ctor(BSPointerHandleManager_HandleManagerLock);
 }
 }   // namespace f4m_1429ce090
-
-// @f4 0x1429ce090
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::EntryD   bsresourcestreamer.h:162
-namespace f4m_1429ce0a0 {
-void destroy_MaxKeyValue();
-void atexit_f(void (*cleanup)());
-
-// Registers the static object's teardown with the engine atexit helper.
-void init_MaxKeyValue()
-{
-    atexit_f(destroy_MaxKeyValue);
-}
-}   // namespace f4m_1429ce0a0
 
 // @f4 0x1429ce0a0
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTraits<BGSTerrainVisibilityDataDB::DBTraits,BSResource::Ent   bsresourcestreamer.h:162
@@ -3576,16 +3430,6 @@ void DestroyNiPtrArray_142b6a340() {
     }
 }
 }   // namespace f4m_142b6a340
-
-// @f4 0x142b6a390
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::
-namespace f4m_142b6a3a0 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue()
-{
-}
-}   // namespace f4m_142b6a3a0
 
 // @f4 0x142b6a3a0
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTraits<BGSTerrainVisibilityDataDB::DBTraits,BSResourc

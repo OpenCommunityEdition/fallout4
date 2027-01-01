@@ -1,14 +1,8 @@
 {
 "2": {
-"??$make_unique_ptr@VButtonHintBar@f4m_140b32c00@@VBSGFxShaderFXTarget@2@PEAD@BSGFxObject@f4m_140b32c00@@SAXAEAV?$unique_ptr@VButtonHintBar@f4m_140b32c00@@U?$default_delete@VButtonHintBar@f4m_140b32c00@@@std@@@std@@AEAVBSGFxShaderFXTarget@1@AEAPEAD@Z": "??$make_unique_ptr@VButtonHintBar@@VBSGFxShaderFXTarget@@PEBD@BSGFxObject@@SAXAEAV?$unique_ptr@VButtonHintBar@@U?$default_delete@VButtonHintBar@@@std@@@std@@AEAVBSGFxShaderFXTarget@@AEAPEBD@Z",
-"??0ButtonHintBar@f4m_140b32c00@@QEAA@AEBVValue@GFx@Scaleform@1@PEBD@Z": "??0ButtonHintBar@@QEAA@AEBVValue@GFx@Scaleform@@PEBD@Z",
-"?Allocate@MemoryManager@f4m_140b32c00@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
 "?CacheShaderFXQuadsForRenderer_Impl@GameMenuBase@f4m_140b32870@@MEAA_NXZ": "?CacheShaderFXQuadsForRenderer_Impl@GameMenuBase@@MEAA_NXZ",
-"?DAT_1438cc980@MemoryManager@f4m_140b32c00@@1V12@A": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
-"?DAT_1438cce00@MemoryManager@f4m_140b32c00@@1IA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
 "?LockForWrite@BSReadWriteLock@f4m_140b32870@@QEAAXXZ": "?LockForWrite@BSReadWriteLock@@QEAAXXZ",
 "?UnlockWrite@BSReadWriteLock@f4m_140b32870@@QEAAXXZ": "?UnlockWrite@BSReadWriteLock@@QEAAXXZ",
-"?UpdateInitState@MemoryManager@f4m_140b32c00@@KAXPEADPEAI@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
 "?etMemContextS@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A"
 },
 "3": {

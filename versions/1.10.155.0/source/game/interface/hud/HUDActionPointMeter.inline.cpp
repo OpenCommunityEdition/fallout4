@@ -1,5 +1,6 @@
 // The inline functions and templates of headers that the original's compiler wrote out for HUDActionPointMeter.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) HUDDataBase;
 class __declspec(dllexport) HUDComponentBase;
 class __declspec(dllexport) HUDMeter;
 
@@ -18,6 +19,7 @@ class __declspec(dllexport) HUDMeter;
 #include "game/interface/hud/hudevents.h"
 #include "game/interface/hud/hudmeterbase.h"
 #include "game/interface/hud/hudmodes.h"
+#include "game/interface/uimessagedata.h"
 
 template void BSTArray<BSTEventSink<MeleeAttackJustReleasedEvent> *, BSTArrayHeapAllocator>::ConstructItems<BSTEventSink<MeleeAttackJustReleasedEvent> *const &>(unsigned int, unsigned int, BSTEventSink<MeleeAttackJustReleasedEvent> *const &);
 template void BSTArray<BSTEventSink<BSTValueRequestEvent<ShowingWideSubtitleEvent>> *, BSTArrayHeapAllocator>::ConstructItems<BSTEventSink<BSTValueRequestEvent<ShowingWideSubtitleEvent>> *const &>(unsigned int, unsigned int, BSTEventSink<BSTValueRequestEvent<ShowingWideSubtitleEvent>> *const &);
@@ -133,6 +135,7 @@ template void BSTArray<BSTEventSink<BSTValueRequestEvent<ShowingWideSubtitleEven
 template void BSTArray<BSTEventSink<ShowingWideSubtitleEvent> *, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 template void BSTArray<HUDModeType, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 template void BSTOptional<BSFixedStringCS>::DestructValue();
+template bool BSTValueEventSink<ShowingWideSubtitleEvent>::HasValueAndValueIs(bool const &) const;
 template void BSTSingletonSDM<BSTGlobalEvent::EventSource<MeleeAttackJustReleasedEvent>, BSTSingletonSDMOpStaticBuffer>::KillSDM();
 template void BSTSingletonSDM<BSTGlobalEvent::EventSource<BSTValueRequestEvent<ShowingWideSubtitleEvent>>, BSTSingletonSDMOpStaticBuffer>::KillSDM();
 template void BSTSingletonSDM<BSTGlobalEvent::EventSource<ShowingWideSubtitleEvent>, BSTSingletonSDMOpStaticBuffer>::KillSDM();

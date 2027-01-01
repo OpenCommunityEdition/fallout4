@@ -9,11 +9,13 @@ class __declspec(dllexport) hkProcessFactory;
 #include "havok/common/base/types/hktrait.h"
 #include "havok/common/visualize/hkprocessfactory.h"
 #include "havok/source/common/base/container/array/hkarray.h"
+#include "havok/source/common/base/object/hksingleton.h"
 
 template void hkArrayUtil::construct<hkProcessFactory::ProcessIdPair>(hkProcessFactory::ProcessIdPair *, int, hkTrait::TraitBool<0>);
 template void hkArrayUtil::destruct<hkProcessFactory::ProcessIdPair>(hkProcessFactory::ProcessIdPair *, int, hkTrait::TraitBool<0>);
 template hkArray<hkProcessFactory::ProcessIdPair, hkContainerHeapAllocator>::hkArray<hkProcessFactory::ProcessIdPair, hkContainerHeapAllocator>();
 template hkArrayBase<hkProcessFactory::ProcessIdPair>::hkArrayBase<hkProcessFactory::ProcessIdPair>();
+template hkSingleton<hkProcessFactory>::hkSingleton<hkProcessFactory>();
 template hkArray<hkProcessFactory::ProcessIdPair, hkContainerHeapAllocator>::~hkArray<hkProcessFactory::ProcessIdPair, hkContainerHeapAllocator>();
 template hkArrayBase<hkProcessFactory::ProcessIdPair>::~hkArrayBase<hkProcessFactory::ProcessIdPair>();
 template hkProcessFactory::ProcessIdPair & hkArrayBase<hkProcessFactory::ProcessIdPair>::operator[](int);

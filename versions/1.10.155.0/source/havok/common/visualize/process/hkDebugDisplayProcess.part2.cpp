@@ -1505,17 +1505,6 @@ int hkProcess_getConsumableCommands(void* apArg1, Object* apArg2, Object2* apArg
 }
 }   // namespace f4m_1418ea8e0
 
-// @f4 0x1418ea8e0
-// hkSingleton<hkProcessFactory>::getInstance   hksingleton.h:28
-namespace f4m_1418ea8f0 {
-extern void* hkSingleton_s_instance_2;
-
-void* hkSingleton_getInstance()
-{
-    return hkSingleton_s_instance_2;
-}
-}   // namespace f4m_1418ea8f0
-
 // @f4 0x1418ea8f0
 // hkDebugDisplayProcess::getName   hkdebugdisplayprocess.h:44
 namespace f4m_1418ea900 {

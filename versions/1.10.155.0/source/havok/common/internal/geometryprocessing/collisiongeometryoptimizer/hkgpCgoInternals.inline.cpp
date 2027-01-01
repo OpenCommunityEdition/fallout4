@@ -4,8 +4,11 @@
 #include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
+#include "havok/common/base/memory/allocator/hkmemoryallocator.h"
+#include "havok/common/base/types/hkbasetypes.h"
 #include "havok/common/base/types/hktrait.h"
 #include "havok/common/internal/geometryprocessing/collisiongeometryoptimizer/hkgpcgo.h"
+#include "havok/common/internal/geometryprocessing/indexedmesh/hkgpindexedmesh.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 
 template void hkArrayUtil::destruct<hkgpCgo::ClusterData>(hkgpCgo::ClusterData *, int, hkTrait::TraitBool<0>);
@@ -15,10 +18,15 @@ template void hkAlgorithm::quickSort<float>(float *, int);
 template void hkAlgorithm::quickSort<float, hkAlgorithm::less<float>>(float *, int, hkAlgorithm::less<float>);
 template void hkAlgorithm::quickSort<hkgpCgo::ClusterData>(hkgpCgo::ClusterData *, int);
 template void hkAlgorithm::quickSort<hkgpCgo::ClusterData, hkAlgorithm::less<hkgpCgo::ClusterData>>(hkgpCgo::ClusterData *, int, hkAlgorithm::less<hkgpCgo::ClusterData>);
+template void hkAlgorithm::swap<hkgpIndexedMeshDefinitions::Edge>(hkgpIndexedMeshDefinitions::Edge &, hkgpIndexedMeshDefinitions::Edge &);
 template hkInplaceArray<float, 128, hkContainerHeapAllocator>::hkInplaceArray(int);
 template hkInplaceArray<float, 128, hkContainerHeapAllocator>::~hkInplaceArray<float, 128, hkContainerHeapAllocator>();
+template hkgpIndexedMeshDefinitions::Triangle *const & hkArrayBase<hkgpIndexedMeshDefinitions::Triangle *>::operator[](int) const;
 template hkgpCgo::ClusterData & hkArrayBase<hkgpCgo::ClusterData>::operator[](int);
 template unsigned int hkAlgorithm::less<int>::operator()(int const &, int const &);
 template unsigned int hkAlgorithm::less<float>::operator()(float const &, float const &);
+template hkResult hkArrayBase<hkgpIndexedMeshDefinitions::Edge>::_reserve(hkMemoryAllocator &, int);
 template hkgpCgo::ClusterData * hkArrayBase<hkgpCgo::ClusterData>::begin();
 template int hkArrayBase<hkgpCgo::ClusterData>::getSize() const;
+template hkResult hkArray<hkgpIndexedMeshDefinitions::Edge, hkContainerHeapAllocator>::reserve(int);
+template void hkArray<int, hkContainerHeapAllocator>::swap(hkArray<int, hkContainerHeapAllocator> &);

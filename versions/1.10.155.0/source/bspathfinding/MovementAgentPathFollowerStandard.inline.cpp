@@ -13,6 +13,8 @@ class __declspec(dllexport) IMovementQueryPathFollowing;
 #include "bspathfinding/imovementformidmanager.h"
 #include "bspathfinding/imovementparameters.h"
 #include "bspathfinding/imovementquerypathfollowing.h"
+#include "bspathfinding/imovementquerystate.h"
+#include "bspathfinding/imovementregisteragent.h"
 #include "bspathfinding/imovementselectidle.h"
 #include "bspathfinding/ipathfollowerstate.h"
 #include "bspathfinding/movementmessage.h"
@@ -23,6 +25,7 @@ class __declspec(dllexport) IMovementQueryPathFollowing;
 template void BSTArray<ICheckEndReachedFunctor const *, BSScrapArrayAllocator>::ConstructItems<ICheckEndReachedFunctor const *const &>(unsigned int, unsigned int, ICheckEndReachedFunctor const *const &);
 template unsigned int Find<ICheckEndReachedFunctor const *, ArrayEqualFunctor<ICheckEndReachedFunctor const *, ICheckEndReachedFunctor const *>, BSScrapArrayAllocator, ICheckEndReachedFunctor const *>(BSTArray<ICheckEndReachedFunctor const *, BSScrapArrayAllocator> const &, ICheckEndReachedFunctor const *const &, unsigned int, ArrayEqualFunctor<ICheckEndReachedFunctor const *, ICheckEndReachedFunctor const *> const &);
 template unsigned int Find<ICheckEndReachedFunctor const *, BSScrapArrayAllocator, ICheckEndReachedFunctor const *>(BSTArray<ICheckEndReachedFunctor const *, BSScrapArrayAllocator> const &, ICheckEndReachedFunctor const *const &);
+template IMovementQueryState * IMovementControllerRegisterInterface::GetInterface<IMovementQueryState>();
 template bool BSPathingStreamRead::Read<BSTSmartPointer<IMovementPlayIdleResult, BSTSmartPointerIntrusiveRefCount>>(BSTSmartPointer<IMovementPlayIdleResult, BSTSmartPointerIntrusiveRefCount> &);
 template bool BSPathingStreamWrite::Write<BSTSmartPointer<IMovementPlayIdleResult, BSTSmartPointerIntrusiveRefCount>>(BSTSmartPointer<IMovementPlayIdleResult, BSTSmartPointerIntrusiveRefCount> const &);
 template BSScrapArray<ICheckEndReachedFunctor const *>::BSScrapArray(unsigned int);

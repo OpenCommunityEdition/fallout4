@@ -446,8 +446,6 @@
 "?PipboyObject_GetMember@f4m_140c35420@@YAPEAVPipboyArray@1@PEAVPipboyObject@1@AEBVBSFixedString@@@Z": "??$GetMember@VPipboyArray@@@PipboyObject@@QEAAPEAVPipboyArray@@AEBVBSFixedString@@@Z",
 "?PipboyObject_GetMember@f4m_140c36990@@YAPEAUPipboyChildList@1@PEAX0@Z": "??$GetMember@VPipboyArray@@@PipboyObject@@QEAAPEAVPipboyArray@@AEBVBSFixedString@@@Z",
 "?PipboyObject_RemoveMember@f4m_140c36990@@YAXPEAX0@Z": "?RemoveMember@PipboyObject@@QEAAXAEBVBSFixedString@@@Z",
-"?PipboyPrimitiveValue_SerialiseString_2@f4m_140c3a9a0@@YAXPEAX0@Z": "?SerialiseString@?$PipboyPrimitiveValue@VBSFixedString@@@@QEBAXAEAVValue@Json@@@Z",
-"?PipboyPrimitiveValue_Serialize_2@f4m_140c3aa30@@YAXPEAX0@Z": "?Serialize@?$PipboyPrimitiveValue@VBSFixedString@@@@UEBAXAEAVValue@Json@@@Z",
 "?PipboyQuestData_ActiveKeySC@f4m_142a920b0@@3VBSFixedString@1@A": "?ActiveKeySC@PipboyQuestData@@2VBSFixedString@@B",
 "?PipboyQuestData_ActiveKeySC@f4m_142bd3c30@@3DA": "?ActiveKeySC@PipboyQuestData@@2VBSFixedString@@B",
 "?PipboyQuestData_AddObjectiveToQuest@f4m_140c36480@@YAX_K00@Z": "?AddObjectiveToQuest@PipboyQuestData@@AEAAXAEBVBGSInstancedQuestObjective@@PEAVPipboyArray@@@Z",

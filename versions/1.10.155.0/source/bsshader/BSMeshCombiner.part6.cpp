@@ -384,20 +384,6 @@ bool lambda_a07f230e_op_call(unsigned int* apValue, void** appObject)
 }
 }   // namespace f4m_14283e940
 
-// @f4 0x14283e9b0
-// <lambda_66e64f9f3ae067cb50442e28f31171e1>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_14283e9c0 {
-extern unsigned char* DAT_1438ccfd8;
-void BSResource_Streamer_RescheduleEntry_2(void* apList, void* apObject, unsigned int auiValue);
-
-bool lambda_66e64f9f_op_call(unsigned int* apValue, void** appObject)
-{
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_2(DAT_1438ccfd8 + 0x200, *appObject, *apValue);
-	return false;
-}
-}   // namespace f4m_14283e9c0
-
 // @f4 0x14283ea40
 // <lambda_8b4ae03970f72a6a38080ce2d066df0a>::operator()   bsqueuedresourcecollection.h:251
 namespace f4m_14283ea50 {
@@ -834,62 +820,6 @@ bool BSTriShapeScrapTree::InsertEntry(
 }
 }   // namespace f4m_14283f230
 
-// @f4 0x14283f720
-// BSTScatterTableBase<BSTScatterTableTraits<BSStaticTriShapeDB::CpuBuffer *,unsigned int,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<BSStaticTriShapeDB::CpuBuffer *>,BSTScatterTable   bstscattertable.h:962
-namespace f4m_14283f730 {
-struct PoolEntry {
-    char field_00[8];
-    char payload[8];
-    void* handle;
-};
-
-struct PoolOwner {
-    char field_00[4];
-    uint32_t count;
-    uint32_t field_08;
-    uint32_t field_0C;
-    char field_10[0x10];
-    PoolEntry* entries;
-};
-
-struct PoolAllocator;
-
-extern int DAT_1438cce00;
-extern PoolAllocator DAT_1438cc980;
-
-void MemoryManager_UpdateInitState(PoolAllocator* allocator, int* state);
-void MemoryManager_Deallocate(PoolAllocator* allocator, void* block, int flags);
-
-void BSTScatterTableBase_KillTable(PoolOwner* owner, void (*release)(PoolEntry*, void*), bool freeEntries)
-{
-    PoolEntry* entry = owner->entries;
-    if (entry != 0) {
-        uint32_t remaining = owner->count;
-        while (remaining != 0) {
-            remaining--;
-            if (entry->handle != 0) {
-                release(entry, entry->payload);
-                entry->handle = 0;
-            }
-            entry++;
-        }
-        if (freeEntries) {
-            PoolEntry* block = owner->entries;
-            if (DAT_1438cce00 != 2) {
-                MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-            }
-            MemoryManager_Deallocate(&DAT_1438cc980, block, 0);
-            owner->count = 0;
-            owner->entries = 0;
-        }
-    } else {
-        owner->count = 0;
-    }
-    owner->field_08 = owner->count;
-    owner->field_0C = owner->count;
-}
-}   // namespace f4m_14283f730
-
 // @f4 0x14283f8e0
 // BSVisit::TraverseScenegraphAVObjects<<lambda_54fc6ccbc9d5f7f52cf768c3a8d4082c> >   bsnodevisitation.h:431
 namespace f4m_14283f8f0 {
@@ -986,23 +916,6 @@ int BSVisit_TraverseScenegraphGeometries(Object_14283f9c0* object, void* visitor
     return result;
 }
 }   // namespace f4m_14283f9c0
-
-// @f4 0x14283fa80
-// BSTArray<BSPackedCombinedGeomDataExtra::ShapeData,BSTArrayHeapAllocator>::BSTArray<BSPackedCombinedGeomDataExtra::ShapeData,BSTArrayHeapAllocator>   bstarray.inl:43
-namespace f4m_14283fa90 {
-extern "C" {
-void BSTArrayHeapAllocator_ctor(void* self);
-void BSTArrayBase_ctor(void* self);
-}
-
-// BSTArray_ctor: construct the array allocator and base, then return it.
-void* BSTArray_ctor(void* array)
-{
-    BSTArrayHeapAllocator_ctor(array);
-    BSTArrayBase_ctor((char*)array + 0x10);
-    return array;
-}
-}   // namespace f4m_14283fa90
 
 // @f4 0x14283ff10
 // BSMeshCombinerUtility::AutoBuffer::AutoBuffer   bsmeshcombinerutility.h:132
@@ -1127,34 +1040,6 @@ DescEntry::DescEntry()
 }
 }   // namespace f4m_14283ffe0
 
-// @f4 0x142840100
-// BSTArray<BSPackedCombinedGeomDataExtra::ShapeData,BSTArrayHeapAllocator>::~BSTArray<BSPackedCombinedGeomDataExtra::ShapeData,BSTArrayHeapAllocator>   bstarray.inl:155
-namespace f4m_142840110 {
-// The same machine code as BSTArray<BGSProcedureBase::ParameterArray::Parameter,BSTArrayHeapAllocator>::~BSTArray<BGSProcedureBase::ParameterArray::Parameter,BSTArrayHeapAllocator>(void) (0x140010ad0); the declarations below are named after that copy's types.
-
-struct BGSProcedureBase_ParameterArray_Parameter;  // BGSProcedureBase::ParameterArray::Parameter
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<BGSProcedureBase::ParameterArray::Parameter, BSTArrayHeapAllocator>
-struct BGSProcedureBase_ParameterArray_ParameterArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_dtor();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BGSProcedureBase_ParameterArray_ParameterArray::BSTArray_dtor()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
-}   // namespace f4m_142840110
-
 // @f4 0x142840260
 // BSTBTreePolicy<void const *,unsigned short,MeshOffsetsEntry,BSTObjectArenaScrapAlloc,128,0>::~BSTBTreePolicy<void const *,unsigned short,MeshOffsetsEntry,BSTObjectArenaScrapAlloc,128,0>   bstbtree.h:237
 namespace f4m_142840270 {
@@ -1209,90 +1094,6 @@ void Tree_142840270::BSTBTreePolicy_dtor_2() {
     BSTObjectArenaScrapAllocBase_dtor(this);
 }
 }   // namespace f4m_142840270
-
-// @f4 0x1428403c0
-// BSTScatterTableBase<BSTScatterTableTraits<BSStaticTriShapeDB::CpuBuffer *,unsigned int,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<BSStaticTriShapeDB::CpuBuffer *>,BSTScatterTable   bstscattertable.h:1024
-namespace f4m_1428403d0 {
-struct Entry {
-    void* value;
-    void* owner;
-    void* data;
-};
-
-struct Collection {
-    uint32_t type;
-    uint32_t size;
-    uint32_t capacity;
-    uint32_t flags;
-    void* first;
-    void* second;
-    Entry* entries;
-};
-
-void BSTScatterTableKernel_NoOpFunctor(Entry* entry, void** owner);
-extern char DAT_1438cc980;
-extern uint32_t DAT_1438cce00;
-void MemoryManager_UpdateInitState(void* heap, uint32_t* flags);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t flags);
-
-// Releases every entry that still holds data, frees the entry storage and resets the collection.
-void BSTScatterTableBase_dtor(Collection* object)
-{
-    Entry* entry = object->entries;
-    if (entry) {
-        uint32_t count = object->size;
-        while (count-- != 0) {
-            if (entry->data) {
-                BSTScatterTableKernel_NoOpFunctor(entry, &entry->owner);
-                entry->data = 0;
-            }
-            ++entry;
-        }
-        Entry* memory = object->entries;
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        MemoryManager_Deallocate(&DAT_1438cc980, memory, 0);
-        object->size = 0;
-        object->capacity = 0;
-        object->entries = 0;
-        object->flags = 0;
-        return;
-    }
-    object->size = 0;
-    object->capacity = 0;
-    object->flags = 0;
-}
-}   // namespace f4m_1428403d0
-
-// @f4 0x142840770
-// BSTScatterTableEntry<BSStaticTriShapeDB::CpuBuffer *,unsigned int,BSTScatterTableDefaultKVStorage>::`scalar deleting destructor'
-namespace f4m_142840780 {
-extern int DAT_1438cce00;
-extern uint64_t DAT_1438cc980;
-
-struct OwnedObject
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    void* payload;             // 0x10
-};
-
-void MemoryManager_UpdateInitState(uint64_t* heap, int* state);
-void MemoryManager_Deallocate(uint64_t* heap, OwnedObject* object, int mode);
-
-void* BSTScatterTableEntry_scalar_deleting_destructor(OwnedObject* object, uint32_t flags)
-{
-    object->payload = 0;
-
-    if (flags & 1)
-    {
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        MemoryManager_Deallocate(&DAT_1438cc980, object, 0);
-    }
-    return object;
-}
-}   // namespace f4m_142840780
 
 // @f4 0x142840810
 // BSPackedCombinedGeomDataExtra::`scalar deleting destructor'
@@ -1432,48 +1233,6 @@ void BSTBTreePolicy_EntryAccum_AdoptNodeEntry(Object_142840b60* object, const So
 }
 }   // namespace f4m_142840b60
 
-// @f4 0x142840ba0
-// BSTArray<BSPackedCombinedGeomDataExtra::ShapeData,BSTArrayHeapAllocator>::Clear   bstarray.inl:1188
-namespace f4m_142840bb0 {
-struct BSPackedCombinedGeomDataExtra_ShapeData;  // BSPackedCombinedGeomDataExtra::ShapeData
-
-// BSTArray<BSPackedCombinedGeomDataExtra::ShapeData, BSTArrayHeapAllocator>
-struct BSPackedCombinedGeomDataExtra_ShapeDataArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSPackedCombinedGeomDataExtra_ShapeDataArray::Clear(bool freeMemory)
-{
-    if (data) {
-        if (freeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace f4m_142840bb0
-
-// @f4 0x142840de0
-// BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSStaticTriShapeDB::CpuBuffer *,unsigned int,BSTScatterTableDefaultKVStorage> >::Deallocate   bstscattertable.h:1666
-namespace f4m_142840df0 {
-class MemoryManager;
-
-extern MemoryManager DAT_1438cc980;
-extern uint32_t DAT_1438cce00;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-void BSTScatterTableHeapAllocator_Deallocate(void*, void* block)
-{
-    if (DAT_1438cce00 != 2)
-        MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-
-    MemoryManager_Deallocate(&DAT_1438cc980, block, false);
-}
-}   // namespace f4m_142840df0
-
 // @f4 0x142840f10
 // BSPackedCombinedGeomDataExtra::GetRTTI   bspackedcombinedgeomdataextra.h:40
 namespace f4m_142840f20 {
@@ -1498,33 +1257,6 @@ bool BSPackedCombinedGeomDataExtra_KeepForExport(const BSPackedCombinedGeomDataE
     return true;
 }
 }   // namespace f4m_142840f30
-
-// @f4 0x1428410f0
-// BSTScatterTableKernel<BSTScatterTableTraits<BSStaticTriShapeDB::CpuBuffer *,unsigned int,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<BSStaticTriShapeDB::CpuBuffer *>,BSTScatterTab   bstscattertable.h:148
-namespace f4m_142841100 {
-// Does nothing (an empty override or callback).
-void BSTScatterTableKernel_NoOpFunctor()
-{
-}
-}   // namespace f4m_142841100
-
-// @f4 0x142841120
-// BSTScatterTableDefaultKVStorage<BSStaticTriShapeDB::CpuBuffer *,unsigned int>::QKey   bstscattertable.h:1615
-namespace f4m_142841130 {
-// Returns the pointer it is given (identity).
-void* BSTScatterTableDefaultKVStorage_QKey(void* object)
-{
-    return object;
-}
-}   // namespace f4m_142841130
-
-// @f4 0x142841140
-// BSTScatterTableEntry<BSStaticTriShapeDB::CpuBuffer *,unsigned int,BSTScatterTableDefaultKVStorage>::QKey   bstscattertable.h:77
-namespace f4m_142841150 {
-void* BSTScatterTableEntry_QKey(void* self) {
-    return self;
-}
-}   // namespace f4m_142841150
 
 // @f4 0x1428411a0
 // BSMeshLODTriShape::QNumPrimitivesAtLevel   bsmeshlodtrishape.h:96
@@ -1552,49 +1284,6 @@ void* BSMeshCombinerUtility_AutoBuffer_QPtr(UnkObject* self) {
     return self->unk00;
 }
 }   // namespace f4m_1428411c0
-
-// @f4 0x1428411f0
-// BSTScatterTableKernel<BSTScatterTableTraits<BSStaticTriShapeDB::CpuBuffer *,unsigned int,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<BSStaticTriShapeDB::CpuBuffer *>,BSTScatterTab   bstscattertable.h:163
-namespace f4m_142841200 {
-extern char DAT_1438c92c0;
-
-class BGSProcedureRangeExecState
-{
-public:
-    const void* BSTScatterTableKernel_QTerminatorAddr() const;
-};
-
-const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr() const
-{
-    return &DAT_1438c92c0;
-}
-}   // namespace f4m_142841200
-
-// @f4 0x142841210
-// BSTScatterTableDefaultKVStorage<BSStaticTriShapeDB::CpuBuffer *,unsigned int>::QValue   bstscattertable.h:1616
-namespace f4m_142841220 {
-struct UnkObject {
-    uint64_t unk00;
-    uint8_t unk08;
-};
-
-void* BSTScatterTableDefaultKVStorage_QValue(UnkObject* self) {
-    return &self->unk08;
-}
-}   // namespace f4m_142841220
-
-// @f4 0x142841230
-// BSTScatterTableEntry<BSStaticTriShapeDB::CpuBuffer *,unsigned int,BSTScatterTableDefaultKVStorage>::QValue   bstscattertable.h:78
-namespace f4m_142841240 {
-struct UnkObject {
-    uint64_t unk00;
-    uint8_t unk08;
-};
-
-void* BSTScatterTableEntry_QValue(UnkObject* self) {
-    return &self->unk08;
-}
-}   // namespace f4m_142841240
 
 // @f4 0x1428412c0
 // BSTBTreePolicy<BSTriShape const *,BSTriShape const *,BSTScrapSet<BSTriShape const *>::Entry,BSTObjectArenaScrapAlloc,128,0>::SetAtIfNotPresentImpl   bstbtree.h:291
@@ -1668,18 +1357,6 @@ bool BSTBTreePolicy_SetAtIfNotPresentImpl_3(Tree_1428412d0* tree, const uint64_t
 }
 }   // namespace f4m_1428412d0
 
-// @f4 0x142b4be60
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::EntryD   bsresourcestreamer.h:162
-namespace f4m_142b4be70 {
-void atexit_f(void (*)());
-void destroy_MaxKeyValue();
-
-void init_MaxKeyValue()
-{
-    atexit_f(destroy_MaxKeyValue);
-}
-}   // namespace f4m_142b4be70
-
 // @f4 0x142b4be70
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<BSTextureDB::DBTraits,BSResource::EntryDB<BSTextureDB::DBT   bsresourcestreamer.h:162
 namespace f4m_142b4be80 {
@@ -1708,16 +1385,6 @@ void init_MarkerName()
     atexit_f(destroy_MarkerName);
 }
 }   // namespace f4m_142b4be90
-
-// @f4 0x142c094b0
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::
-namespace f4m_142c094c0 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue()
-{
-}
-}   // namespace f4m_142c094c0
 
 // @f4 0x142c094c0
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<BSTextureDB::DBTraits,BSResource::EntryDB<BSTextureD

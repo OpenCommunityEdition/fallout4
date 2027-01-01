@@ -33,6 +33,7 @@ template hkArrayBase<hkPackfileSectionHeader *>::hkArrayBase<hkPackfileSectionHe
 template hkArrayBase<LOCALNAMESPACE::TrackedObjectsArray_Element>::hkArrayBase(LOCALNAMESPACE::TrackedObjectsArray_Element *, int, int);
 template hkArrayBase<hkVariant>::hkArrayBase<hkVariant>();
 template hkArrayBase<hkPackfileSectionHeader>::hkArrayBase(hkPackfileSectionHeader *, int, int);
+template hkLocalArray<hkPackfileSectionHeader *>::hkLocalArray(int);
 template hkArray<hkPackfileSectionHeader *, hkContainerHeapAllocator>::~hkArray<hkPackfileSectionHeader *, hkContainerHeapAllocator>();
 template hkArray<LOCALNAMESPACE::TrackedObjectsArray_Element, hkContainerHeapAllocator>::~hkArray<LOCALNAMESPACE::TrackedObjectsArray_Element, hkContainerHeapAllocator>();
 template hkArray<hkVariant, hkContainerHeapAllocator>::~hkArray<hkVariant, hkContainerHeapAllocator>();
@@ -76,4 +77,5 @@ template void hkArray<hkPackfileSectionHeader *, hkContainerHeapAllocator>::push
 template void hkArray<LOCALNAMESPACE::TrackedObjectsArray_Element, hkContainerHeapAllocator>::pushBack(LOCALNAMESPACE::TrackedObjectsArray_Element const &);
 template void hkArray<hkVariant, hkContainerHeapAllocator>::pushBack(hkVariant const &);
 template void hkArray<char, hkContainerHeapAllocator>::setSize(int);
+template void hkArray<char, hkContainerHeapAllocator>::swap(hkArray<char, hkContainerHeapAllocator> &);
 template hkBool hkLocalArray<hkPackfileSectionHeader *>::wasReallocated() const;

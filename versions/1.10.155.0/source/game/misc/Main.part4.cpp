@@ -3,42 +3,6 @@
 #include "BSTArray.h"
 #include <intrin.h>
 
-// @f4 0x140d488c0
-// SubtitleManager::~SubtitleManager
-namespace f4m_140d488d0 {
-struct Object;
-
-struct Member8_Object
-{
-	char data[0x20];
-};
-
-struct Member28_Object
-{
-	char data[0x8];
-};
-
-struct Object
-{
-	char pad00[0x8];
-	Member8_Object k8;
-	Member28_Object k28;
-};
-
-extern unsigned __int64 DAT_1458d0ae0;
-unsigned __int64 BSTValueEventSource_dtor(void*);
-unsigned __int64 BSTArray_dtor_5(void*);
-
-void SubtitleManager_dtor(Object* apThis)
-{
-	unsigned __int64 r0 = BSTValueEventSource_dtor(&apThis->k28);
-	unsigned __int64 v0 = r0;
-	unsigned __int64 r1 = BSTArray_dtor_5(&apThis->k8);
-	unsigned __int64 v1 = r1;
-	DAT_1458d0ae0 = 0;
-}
-}   // namespace f4m_140d488d0
-
 // @f4 0x140d48910
 // UISaveLoadManager::~UISaveLoadManager   uisaveloadmanager.h:48
 namespace f4m_140d48920 {

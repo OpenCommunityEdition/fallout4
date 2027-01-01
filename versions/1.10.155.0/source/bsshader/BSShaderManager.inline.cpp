@@ -10,16 +10,23 @@ class __declspec(dllexport) BSLightingShaderProperty;
 #include "bsmain/setting.h"
 #include "bsshader/bsinstancegroup.h"
 #include "bsshader/bsshadermanager.h"
+#include "bsshader/bsshadertextureset.h"
 #include "bsshader/shaders/bslightingshaderproperty.h"
 #include "bssystem/bsfixedstring.h"
 #include "gamebryo/corelibs/nimain/bsgeometry.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
+#include "gamebryo/corelibs/nimain/nitexture.h"
 
+template void BSSwap<NiTexture *>(NiTexture *&, NiTexture *&);
 template void BSTArray<BSGeometry *, BSTArrayHeapAllocator>::ConstructItems<BSGeometry *const &>(unsigned int, unsigned int, BSGeometry *const &);
+template void BSTArray<BSShaderTextureSet *, BSTArrayHeapAllocator>::ConstructItems<BSShaderTextureSet *const &>(unsigned int, unsigned int, BSShaderTextureSet *const &);
 template bool BSTScatterTableKernel<BSTScatterTableTraits<unsigned __int64, BSTArray<BSGeometry *, BSTArrayHeapAllocator> *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned __int64>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned __int64, BSTArray<BSGeometry *, BSTArrayHeapAllocator> *, BSTScatterTableDefaultKVStorage>>, 8>>::GetAt<BSTArray<BSGeometry *, BSTArrayHeapAllocator> *>(BSTScatterTableEntry<unsigned __int64, BSTArray<BSGeometry *, BSTArrayHeapAllocator> *, BSTScatterTableDefaultKVStorage> const *, unsigned int, unsigned __int64 const &, BSTArray<BSGeometry *, BSTArrayHeapAllocator> *&) const;
 template void BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, BSReloadShaderI *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, BSReloadShaderI *, BSTScatterTableDefaultKVStorage>>, 8>>::KillTable<void (BSFixedString const &, BSReloadShaderI *const &)>(void (&)(BSFixedString const &, BSReloadShaderI *const &), bool);
 template void BSTScatterTableBase<BSTScatterTableTraits<unsigned __int64, BSTArray<BSGeometry *, BSTArrayHeapAllocator> *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned __int64>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned __int64, BSTArray<BSGeometry *, BSTArrayHeapAllocator> *, BSTScatterTableDefaultKVStorage>>, 8>>::KillTable<void (unsigned __int64 const &, BSTArray<BSGeometry *, BSTArrayHeapAllocator> *const &)>(void (&)(unsigned __int64 const &, BSTArray<BSGeometry *, BSTArrayHeapAllocator> *const &), bool);
+template NiTexture *&& std::move<NiTexture *&>(NiTexture *&);
+template NiPointer<NiTexture> && std::move<NiPointer<NiTexture> &>(NiPointer<NiTexture> &);
 template BSTArray<BSGeometry *, BSTArrayHeapAllocator>::BSTArray<BSGeometry *, BSTArrayHeapAllocator>();
+template BSTArray<BSShaderTextureSet *, BSTArrayHeapAllocator>::BSTArray<BSShaderTextureSet *, BSTArrayHeapAllocator>();
 template BSTArray<NiPointer<BSInstanceGroup>, BSTArrayHeapAllocator>::BSTArray<NiPointer<BSInstanceGroup>, BSTArrayHeapAllocator>();
 template BSTDefaultScatterTable<BSFixedString, BSReloadShaderI *>::BSTDefaultScatterTable<BSFixedString, BSReloadShaderI *>();
 template BSTDefaultScatterTable<unsigned __int64, BSTArray<BSGeometry *, BSTArrayHeapAllocator> *>::BSTDefaultScatterTable<unsigned __int64, BSTArray<BSGeometry *, BSTArrayHeapAllocator> *>();
@@ -38,8 +45,10 @@ template BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, BSReloadShad
 template BSTScatterTableKernel<BSTScatterTableTraits<unsigned __int64, BSTArray<BSGeometry *, BSTArrayHeapAllocator> *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned __int64>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned __int64, BSTArray<BSGeometry *, BSTArrayHeapAllocator> *, BSTScatterTableDefaultKVStorage>>, 8>>::BSTScatterTableKernel<BSTScatterTableTraits<unsigned __int64, BSTArray<BSGeometry *, BSTArrayHeapAllocator> *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned __int64>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned __int64, BSTArray<BSGeometry *, BSTArrayHeapAllocator> *, BSTScatterTableDefaultKVStorage>>, 8>>();
 template NiPointer<BSInstanceGroup>::NiPointer(NiPointer<BSInstanceGroup> const &);
 template NiPointer<BSInstanceGroup>::NiPointer<BSInstanceGroup>();
+template NiPointer<BSTextureSet>::NiPointer(NiPointer<BSTextureSet> const &);
 template SettingT<INIPrefSettingCollection>::SettingT(char const *, char const *);
 template BSTArray<BSGeometry *, BSTArrayHeapAllocator>::~BSTArray<BSGeometry *, BSTArrayHeapAllocator>();
+template BSTArray<BSShaderTextureSet *, BSTArrayHeapAllocator>::~BSTArray<BSShaderTextureSet *, BSTArrayHeapAllocator>();
 template BSTArray<NiPointer<BSInstanceGroup>, BSTArrayHeapAllocator>::~BSTArray<NiPointer<BSInstanceGroup>, BSTArrayHeapAllocator>();
 template BSTDefaultScatterTable<BSFixedString, BSReloadShaderI *>::~BSTDefaultScatterTable<BSFixedString, BSReloadShaderI *>();
 template BSTDefaultScatterTable<unsigned __int64, BSTArray<BSGeometry *, BSTArrayHeapAllocator> *>::~BSTDefaultScatterTable<unsigned __int64, BSTArray<BSGeometry *, BSTArrayHeapAllocator> *>();
@@ -59,16 +68,20 @@ template BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned __int64, BST
 template BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, BSReloadShaderI *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, BSReloadShaderI *, BSTScatterTableDefaultKVStorage>>, 8>>::~BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, BSReloadShaderI *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, BSReloadShaderI *, BSTScatterTableDefaultKVStorage>>, 8>>();
 template BSTScatterTableKernel<BSTScatterTableTraits<unsigned __int64, BSTArray<BSGeometry *, BSTArrayHeapAllocator> *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned __int64>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned __int64, BSTArray<BSGeometry *, BSTArrayHeapAllocator> *, BSTScatterTableDefaultKVStorage>>, 8>>::~BSTScatterTableKernel<BSTScatterTableTraits<unsigned __int64, BSTArray<BSGeometry *, BSTArrayHeapAllocator> *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned __int64>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned __int64, BSTArray<BSGeometry *, BSTArrayHeapAllocator> *, BSTScatterTableDefaultKVStorage>>, 8>>();
 template NiPointer<BSInstanceGroup>::~NiPointer<BSInstanceGroup>();
+template NiPointer<BSTextureSet>::~NiPointer<BSTextureSet>();
 template NiPointer<BSInstanceGroup> & NiPointer<BSInstanceGroup>::operator=(BSInstanceGroup *);
 template NiPointer<BSInstanceGroup> & BSTArray<NiPointer<BSInstanceGroup>, BSTArrayHeapAllocator>::operator[](unsigned int);
 template BSInstanceGroup * NiPointer<BSInstanceGroup>::operator->() const;
 template BSInstanceGroup * NiPointer<BSInstanceGroup>::Acquire(BSInstanceGroup *);
 template unsigned int BSTArray<BSGeometry *, BSTArrayHeapAllocator>::Add(BSGeometry *const &);
+template unsigned int BSTArray<BSShaderTextureSet *, BSTArrayHeapAllocator>::Add(BSShaderTextureSet *const &);
 template unsigned int BSTArray<NiPointer<BSInstanceGroup>, BSTArrayHeapAllocator>::Add();
 template unsigned int BSTArray<BSGeometry *, BSTArrayHeapAllocator>::AddUninitialized();
+template unsigned int BSTArray<BSShaderTextureSet *, BSTArrayHeapAllocator>::AddUninitialized();
 template unsigned int BSTArray<NiPointer<BSInstanceGroup>, BSTArrayHeapAllocator>::AddUninitialized();
 template BSTScatterTableEntry<unsigned __int64, BSTArray<BSGeometry *, BSTArrayHeapAllocator> *, BSTScatterTableDefaultKVStorage> * BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned __int64, BSTArray<BSGeometry *, BSTArrayHeapAllocator> *, BSTScatterTableDefaultKVStorage>>::Allocate(unsigned int) const;
 template void BSTArray<BSGeometry *, BSTArrayHeapAllocator>::Clear(bool);
+template void BSTArray<BSShaderTextureSet *, BSTArrayHeapAllocator>::Clear(bool);
 template void BSTArray<NiPointer<BSInstanceGroup>, BSTArrayHeapAllocator>::Clear(bool);
 template void BSTArray<NiPointer<BSInstanceGroup>, BSTArrayHeapAllocator>::ConstructDefaultItems(unsigned int, unsigned int);
 template void BSTScatterTableKernel<BSTScatterTableTraits<unsigned __int64, BSTArray<BSGeometry *, BSTArrayHeapAllocator> *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned __int64>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned __int64, BSTArray<BSGeometry *, BSTArrayHeapAllocator> *, BSTScatterTableDefaultKVStorage>>, 8>>::ConstructEntry(BSTScatterTableEntry<unsigned __int64, BSTArray<BSGeometry *, BSTArrayHeapAllocator> *, BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<unsigned __int64, BSTArray<BSGeometry *, BSTArrayHeapAllocator> *, BSTScatterTableDefaultKVStorage> *, unsigned __int64 const &, BSTArray<BSGeometry *, BSTArrayHeapAllocator> *const &);
@@ -77,6 +90,7 @@ template void BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned __int64
 template void BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, BSReloadShaderI *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, BSReloadShaderI *, BSTScatterTableDefaultKVStorage>>, 8>>::DestructEntry(BSTScatterTableEntry<BSFixedString, BSReloadShaderI *, BSTScatterTableDefaultKVStorage> *);
 template void BSTScatterTableKernel<BSTScatterTableTraits<unsigned __int64, BSTArray<BSGeometry *, BSTArrayHeapAllocator> *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned __int64>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned __int64, BSTArray<BSGeometry *, BSTArrayHeapAllocator> *, BSTScatterTableDefaultKVStorage>>, 8>>::DestructEntry(BSTScatterTableEntry<unsigned __int64, BSTArray<BSGeometry *, BSTArrayHeapAllocator> *, BSTScatterTableDefaultKVStorage> *);
 template void BSTArray<BSGeometry *, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
+template void BSTArray<BSShaderTextureSet *, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 template void BSTArray<NiPointer<BSInstanceGroup>, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 template BSGeometry *const & BSTArray<BSGeometry *, BSTArrayHeapAllocator>::GetAt(unsigned int) const;
 template bool BSTHashMapBase<BSTHashMapTraits<unsigned __int64, BSTArray<BSGeometry *, BSTArrayHeapAllocator> *, BSTDefaultScatterTable<unsigned __int64, BSTArray<BSGeometry *, BSTArrayHeapAllocator> *>>>::GetAt(unsigned __int64 const &, BSTArray<BSGeometry *, BSTArrayHeapAllocator> *&) const;
@@ -87,6 +101,7 @@ template BSTScatterTableEntry<unsigned __int64, BSTArray<BSGeometry *, BSTArrayH
 template BSTScatterTableEntry<unsigned __int64, BSTArray<BSGeometry *, BSTArrayHeapAllocator> *, BSTScatterTableDefaultKVStorage> const * BSTScatterTableKernel<BSTScatterTableTraits<unsigned __int64, BSTArray<BSGeometry *, BSTArrayHeapAllocator> *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned __int64>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned __int64, BSTArray<BSGeometry *, BSTArrayHeapAllocator> *, BSTScatterTableDefaultKVStorage>>, 8>>::HashToEntry(BSTScatterTableEntry<unsigned __int64, BSTArray<BSGeometry *, BSTArrayHeapAllocator> *, BSTScatterTableDefaultKVStorage> const *, unsigned int) const;
 template unsigned int BSTScatterTableKernel<BSTScatterTableTraits<unsigned __int64, BSTArray<BSGeometry *, BSTArrayHeapAllocator> *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned __int64>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned __int64, BSTArray<BSGeometry *, BSTArrayHeapAllocator> *, BSTScatterTableDefaultKVStorage>>, 8>>::HashToIndex(unsigned int) const;
 template void BSTScatterTableKernel<BSTScatterTableTraits<unsigned __int64, BSTArray<BSGeometry *, BSTArrayHeapAllocator> *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned __int64>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned __int64, BSTArray<BSGeometry *, BSTArrayHeapAllocator> *, BSTScatterTableDefaultKVStorage>>, 8>>::InitializeTable(BSTScatterTableEntry<unsigned __int64, BSTArray<BSGeometry *, BSTArrayHeapAllocator> *, BSTScatterTableDefaultKVStorage> *);
+template void NiPointer<NiTexture>::MoveAssignHelper(NiPointer<NiTexture> &&);
 template void BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, BSReloadShaderI *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, BSReloadShaderI *, BSTScatterTableDefaultKVStorage>>, 8>>::NoOpFunctor(BSFixedString const &, BSReloadShaderI *const &);
 template void BSTScatterTableKernel<BSTScatterTableTraits<unsigned __int64, BSTArray<BSGeometry *, BSTArrayHeapAllocator> *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned __int64>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned __int64, BSTArray<BSGeometry *, BSTArrayHeapAllocator> *, BSTScatterTableDefaultKVStorage>>, 8>>::NoOpFunctor(unsigned __int64 const &, BSTArray<BSGeometry *, BSTArrayHeapAllocator> *const &);
 template BSFixedString const & BSTScatterTableDefaultKVStorage<BSFixedString, BSReloadShaderI *>::QKey() const;

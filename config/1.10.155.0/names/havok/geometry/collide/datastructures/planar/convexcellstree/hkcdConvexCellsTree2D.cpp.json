@@ -28,10 +28,8 @@
 "hkcdConvexCellsTree_dtor": "??1?$hkcdConvexCellsTree@UPolygon@hkcdPlanarGeometryPolygonCollection@@U?$hkHandle@I$0A@UPolygonIdDiscriminant@hkcdPlanarGeometryPolygonCollection@@@@VhkcdPlanarGeometry@@@@UEAA@XZ"
 },
 "5": {
-"?hkMemoryRouter_s_memoryRouter@f4m_142037c00@@3KA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
 "?hkMemoryRouter_s_memoryRouter@f4m_142037c50@@3KA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
 "?hkcdConvexCellsTree2D_op_delete@f4m_142037c50@@YAXPEAUGameObject@1@_K@Z": "??3hkcdConvexCellsTree2D@@SAXPEAX_K@Z",
-"?hkcdConvexCellsTree_op_delete@f4m_142037c00@@YAXPEAUGameObject@1@_K@Z": "??3?$hkcdConvexCellsTree@UPolygon@hkcdPlanarGeometryPolygonCollection@@U?$hkHandle@I$0A@UPolygonIdDiscriminant@hkcdPlanarGeometryPolygonCollection@@@@VhkcdPlanarGeometry@@@@SAXPEAX_K@Z",
 "?target_142037d00@f4m_142037d00@@YAPEAUhkObj@1@PEAU21@I@Z": "??_EhkcdConvexCellsTree2D@@UEAAPEAXI@Z",
 "hkInt64Vector4Impl_vec2x64_max": "hkInt64Vector4Impl::vec2x64_max",
 "hkMemoryRouter_s_memoryRouter": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",

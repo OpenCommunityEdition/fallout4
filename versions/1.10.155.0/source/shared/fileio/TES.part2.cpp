@@ -415,40 +415,6 @@ bool lambda_bf9ab319_op_call(const uint32_t& key, void* const& item)
 }
 }   // namespace f4m_1401016f0
 
-// @f4 0x140101760
-// <lambda_cdfad3f4fa360f07f9d1e577c41db2bd>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140101770 {
-extern void* DAT_1458d0800;
-
-void BSResource_Streamer_RescheduleEntry_6(void* list, void* item, uint32_t key);
-
-// Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_cdfad3f4_op_call(const uint32_t& key, void* const& item)
-{
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_6(static_cast<char*>(DAT_1458d0800) + 0x200, item, key);
-    }
-    return false;
-}
-}   // namespace f4m_140101770
-
-// @f4 0x1401017e0
-// <lambda_b6ad9bf797d6a5af9b6e15a9f8d0089b>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_1401017f0 {
-extern void* DAT_1458cf070;
-
-void BSResource_Streamer_RescheduleEntry_7(void* list, void* item, uint32_t key);
-
-// Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_b6ad9bf7_op_call(const uint32_t& key, void* const& item)
-{
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_7(static_cast<char*>(DAT_1458cf070) + 0x200, item, key);
-    }
-    return false;
-}
-}   // namespace f4m_1401017f0
-
 // @f4 0x140101870
 // <lambda_9d02b10f8551f81a974a707601efb7b7>::operator()   bsqueuedresourcecollection.h:251
 namespace f4m_140101880 {
@@ -675,34 +641,6 @@ bool lambda_7f75bf8a_op_call(void* context, ManagedObject* const& object)
 }
 }   // namespace f4m_140101be0
 
-// @f4 0x140101c20
-// <lambda_7f75bf8a7c3b8f35807d0b179f75abd0>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140101c30 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1458cd0a0;
-
-void BSResource_EntryDBBase_ForceLoadEntry_4(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_7f75bf8a(ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1458cd0a0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_4(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_140101c30
-
 // @f4 0x140101c80
 // <lambda_a566b5dc66bfb81d5af9c75cbc5bea5c>::operator()   bsqueuedresourcecollection.h:251
 namespace f4m_140101c90 {
@@ -730,34 +668,6 @@ bool lambda_a566b5dc(void* object) {
     return true;
 }
 }   // namespace f4m_140101cb0
-
-// @f4 0x140101cd0
-// <lambda_1c0cdc630c692eaf20b261a0d030aa0c>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140101ce0 {
-extern void* DAT_1458cf070;
-
-void BSResource_EntryDB_Force_3(void* manager, void* const& item);
-
-// Hands the item to the global manager (the first argument is not used); always returns true.
-bool lambda_1c0cdc63_op_call(void* context, void* const& item)
-{
-    BSResource_EntryDB_Force_3(DAT_1458cf070, item);
-    return true;
-}
-}   // namespace f4m_140101ce0
-
-// @f4 0x140101cf0
-// <lambda_1c0cdc630c692eaf20b261a0d030aa0c>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140101d00 {
-extern void* DAT_1458cf070;
-void BSResource_EntryDB_Force_3(void* manager, void* object);
-
-// Hands the object to the global manager and reports success.
-bool lambda_1c0cdc63(void* object) {
-    BSResource_EntryDB_Force_3(DAT_1458cf070, object);
-    return true;
-}
-}   // namespace f4m_140101d00
 
 // @f4 0x140101da0
 // <lambda_d53b31336f2564f8b60ec3eb02c411d2>::operator()   aiprocess.h:1441
@@ -866,36 +776,6 @@ void destroy_HandleEntries()
     }
 }
 }   // namespace f4m_142b554c0
-
-// @f4 0x142b55510
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::
-namespace f4m_142b55520 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue()
-{
-}
-}   // namespace f4m_142b55520
-
-// @f4 0x142b55520
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSDistantObjectBlock *,BSResource::EntryDBTraits<BGSBtoDB::DBTraits,BSResource::EntryDB<BGSBtoDB::
-namespace f4m_142b55530 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_2()
-{
-}
-}   // namespace f4m_142b55530
-
-// @f4 0x142b55530
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSDistantTreeBlock *,BSResource::EntryDBTraits<BGSBttDB::DBTraits,BSResource::EntryDB<BGSBttDB::DB
-namespace f4m_142b55540 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_3()
-{
-}
-}   // namespace f4m_142b55540
 
 // @f4 0x142b55540
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainChunk *,BSResource::EntryDBTraits<BGSBtrDB::DBTraits,BSResource::EntryDB<BGSBtrDB::DBTrai
@@ -1016,55 +896,6 @@ void destroy_MaxKeyValue_15()
 {
 }
 }   // namespace f4m_142b55600
-
-// @f4 0x142b55600
-// `dynamic atexit destructor for 'TES::bSelectivePurgeUnusedOnFastTravel''
-namespace f4m_142b55610 {
-class Setting;
-
-void SettingT_InitCollection();
-void Setting_dtor(Setting* setting);
-
-// The base of every game setting.  src: RTTI
-class Setting {
-public:
-    virtual bool IsPrefSetting();
-
-    void* value;
-    const char* name;
-};
-
-// The collection INI settings register with.  src: RTTI; virtual order: modding community
-class INISettingCollection {
-public:
-    virtual ~INISettingCollection();
-    virtual void InsertSetting(Setting* setting);
-    virtual void RemoveSetting(Setting* setting);
-};
-
-extern INISettingCollection* SettingT_pCollection;
-
-// A setting owned by one collection type.  src: RTTI
-template <class Collection>
-class SettingT : public Setting {
-public:
-    virtual ~SettingT()
-    {
-        SettingT_InitCollection();
-        SettingT_pCollection->RemoveSetting(this);
-        Setting_dtor(this);
-    }
-};
-
-// The INI setting "bSelectivePurgeUnusedOnFastTravel:BackgroundLoad".
-extern SettingT<INISettingCollection> TES_bSelectivePurgeUnusedOnFastTravel;
-
-// Exit-time destructor of the INI setting "bSelectivePurgeUnusedOnFastTravel:BackgroundLoad".  src: STRING "bSelectivePurgeUnusedOnFastTravel:BackgroundLoad" (the setting's key)
-void DestroyINISetting_bSelectivePurgeUnusedOnFastTravel_BackgroundLoad()
-{
-    TES_bSelectivePurgeUnusedOnFastTravel.~SettingT();
-}
-}   // namespace f4m_142b55610
 
 // @f4 0x142b55640
 // `anonymous namespace'::`dynamic atexit destructor for 'LoadedQueuedRefArray''

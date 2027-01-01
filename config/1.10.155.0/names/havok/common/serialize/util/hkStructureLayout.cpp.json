@@ -27,8 +27,6 @@
 },
 "4": {
 "?DAT_143830bfd@f4m_142ae1e70@@3_NA": "?HostLayoutRules@hkStructureLayout@@2ULayoutRules@1@B+0x1",
-"?_insertAt@?$hkArrayBase@PEAVhkClass@f4m_1417fa990@@@f4m_1417fa990@@QEAAXAEAVhkMemoryAllocator@2@HAEBQEAVhkClass@2@@Z": "?_insertAt@?$hkArrayBase@PEAVhkClass@@@@QEAAXAEAVhkMemoryAllocator@@HAEBQEAVhkClass@@@Z",
-"?_insertAt@?$hkArrayBase@PEAVhkClass@f4m_1417fa990@@@f4m_1417fa990@@QEAAXAEAVhkMemoryAllocator@2@HPEBQEAVhkClass@2@H@Z": "?_insertAt@?$hkArrayBase@PEAVhkClass@@@@QEAAXAEAVhkMemoryAllocator@@HPEBQEAVhkClass@@H@Z",
 "?endianChecker@f4m_142ae1e70@@3HA": "endianChecker",
 "?getLayoutAlignment@f4m_1417fa330@@YAHAEBVhkClassMember@@W4Type@2@H@Z": "getLayoutAlignment",
 "?getMember@hkClass@f4m_1417fa330@@QEBAAEBVhkClassMember@@H@Z": "?getMember@hkClass@@QEBAAEBVhkClassMember@@H@Z",

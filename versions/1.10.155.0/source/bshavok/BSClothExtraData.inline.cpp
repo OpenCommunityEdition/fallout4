@@ -1,10 +1,13 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BSClothExtraData.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+struct __declspec(dllexport) hclInstantiationOutput;
+
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
 #include "gamebryo/corelibs/nimain/bsdynamictrishape.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/source/cloth/cloth/cloth/hclclothinstance.h"
+#include "havok/source/cloth/cloth/utilities/instantiation/hclinstantiationutil.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/types/hkrefptr.h"
 #include "havok/source/common/serialize/util/hkrootlevelcontainer.h"

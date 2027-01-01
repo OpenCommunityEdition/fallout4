@@ -1,17 +1,27 @@
 // The inline functions and templates of headers that the original's compiler wrote out for PromptMenu.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) PromptMenuData;
 class __declspec(dllexport) IPromptMenuRequest;
 class __declspec(dllexport) IMenu;
 
 #include <memory>
 #include "bscore/bscoreenums.h"
 #include "bscore/bstvalueevent.h"
+#include "bsmenu/bsmenuenums.h"
+#include "bsmenu/components/bsgfxobject.h"
+#include "bsmenu/components/bsgfxshaderfxtarget.h"
 #include "bsmenu/imenu.h"
 #include "bsmenu/uimessage.h"
+#include "bsmenu/uimessagequeue.h"
+#include "bssystem/bsfixedstring.h"
 #include "bssystem/bstsmartpointer.h"
 #include "game/interface/hud/hudevents.h"
 #include "game/interface/menus/promptmenu.h"
+#include "game/interface/uimessagedata.h"
+#include "scaleform/gfx/gfx_player.h"
 
+template void UIMessageQueue::AddMessage<UIMessage>(BSFixedString const &, UI_MESSAGE_TYPE, std::unique_ptr<UIMessage, std::default_delete<UIMessage>> &);
+template void BSGFxObject::make_unique_ptr<BSGFxShaderFXTarget, Scaleform::GFx::Value, char const[36]>(std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget>> &, Scaleform::GFx::Value &, char const (&)[36]);
 template BSTSmartPointer<IPromptMenuRequest, BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(IPromptMenuRequest *);
 template std::_Unique_ptr_base<UIMessage, std::default_delete<UIMessage>, 1>::_Unique_ptr_base(UIMessage *);
 template std::default_delete<UIMessage>::default_delete<UIMessage>();

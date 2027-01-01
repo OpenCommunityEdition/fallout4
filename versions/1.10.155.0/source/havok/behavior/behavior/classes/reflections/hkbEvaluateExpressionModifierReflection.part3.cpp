@@ -120,18 +120,6 @@ void* getVtablehkbExpressionDataArray_f()
 }
 }   // namespace f4m_141de1e40
 
-// @f4 0x141de1ec0
-// hkbExpressionData::hkbExpressionData   hkbevaluateexpressionmodifier.h:71
-namespace f4m_141de1ed0 {
-void hkStringPtr_ctor(void*);
-
-void* hkbExpressionData_ctor(void* apArg1)
-{
-    hkStringPtr_ctor(apArg1);
-    return apArg1;
-}
-}   // namespace f4m_141de1ed0
-
 // @f4 0x141de1f90
 // hkbExpressionDataArray::~hkbExpressionDataArray
 namespace f4m_141de1fa0 {
@@ -232,45 +220,6 @@ void hkbExpressionDataArray::hkbExpressionDataArray_dtor()
     *slot = DAT_142c4a7c0;
 }
 }   // namespace f4m_141de1fa0
-
-// @f4 0x141de20a0
-// hkbExpressionDataArray::operator delete   hkbevaluateexpressionmodifier.h:80
-namespace f4m_141de20b0 {
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
-
-extern unsigned long hkMemoryRouter_s_memoryRouter;
-
-struct GameObject
-{
-    uint8_t unknown000[0xa];
-    uint16_t storedIndex;
-};
-
-struct Handler;
-
-struct ThreadData
-{
-    uint8_t unknown000[0x58];
-    Handler* handler;
-};
-
-struct Handler
-{
-    virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010(GameObject* object, unsigned int index);
-};
-
-void hkbExpressionDataArray_op_delete(GameObject* object, uint64_t index)
-{
-    uint16_t stored = object->storedIndex;
-    if (stored != 0xffff)
-        index = stored;
-    ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
-}
-}   // namespace f4m_141de20b0
 
 // @f4 0x141de2140
 // hkbExpressionDataArray::`scalar deleting destructor'

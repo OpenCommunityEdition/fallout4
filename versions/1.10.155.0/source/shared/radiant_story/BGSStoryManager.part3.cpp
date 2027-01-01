@@ -1222,59 +1222,6 @@ bool lambda_ab6103e6(ManagedObject* const& object)
 }
 }   // namespace f4m_1407ef5c0
 
-// @f4 0x1407ef650
-// BSTScatterTableKernel<BSTScatterTableTraits<BGSRegisteredStoryEvent const *,BGSStoryManagerEventNode *,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<BGSRegisteredStoryEvent const *>   bstscattertable.h:606
-namespace f4m_1407ef660 {
-// Bucket of a scatter table keyed by an 8-byte value.
-struct ScatterTableEntry64 {
-    uint64_t key;
-    uint64_t value;
-    ScatterTableEntry64* next;
-};
-
-// Scatter table header; the entry storage is passed separately.
-struct ScatterTable64 {
-    uint32_t pad00;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t pad0C;
-    ScatterTableEntry64* sentinel;
-};
-
-// src: reasoned name; BSTScatterTable-style remove: unlinks the entry with the key from its chain.
-bool ScatterTable64_Remove_1407ef660(ScatterTable64* table, ScatterTableEntry64* entries, uint32_t hash, const uint64_t* key)
-{
-    bool removed = false;
-    if (entries) {
-        ScatterTableEntry64* entry = &entries[hash & (table->capacity - 1)];
-        if (entry->next) {
-            ScatterTableEntry64* prev = 0;
-            do {
-                if (entry->key == *key) {
-                    ScatterTableEntry64* next = entry->next;
-                    removed = true;
-                    if (next == table->sentinel) {
-                        if (prev) {
-                            prev->next = table->sentinel;
-                        }
-                        entry->next = 0;
-                    } else {
-                        entry->next = 0;
-                        memcpy_s(entry, sizeof(ScatterTableEntry64), next, sizeof(ScatterTableEntry64));
-                        next->next = 0;
-                    }
-                    ++table->freeCount;
-                } else {
-                    prev = entry;
-                    entry = entry->next;
-                }
-            } while (!removed && entry != table->sentinel);
-        }
-    }
-    return removed;
-}
-}   // namespace f4m_1407ef660
-
 // @f4 0x1407ef850
 // BSTScatterTableBase<BSTScatterTableTraits<TESQuest *,TESQuest *,BSTSetKeyValuePolicy,BSTScatterTableDefaultHashPolicy<TESQuest *>,BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESQuest *,TESQuest    bstscattertable.h:962
 namespace f4m_1407ef860 {
@@ -1515,51 +1462,6 @@ public:
 BGSStoryManagerQuestFinder::BGSStoryManagerQuestFinder()
     : sub60(&DAT_14374ac30), sub90(&DAT_14374ac28) {}
 }   // namespace f4m_1407eff30
-
-// @f4 0x1407effd0
-// BGSStoryManagerTreeVisitor::BGSStoryManagerTreeVisitor   bgsstorymanagertreevisitor.h:41
-namespace f4m_1407effe0 {
-// The CursorAncestry array: a BSTArray of BGSStoryManagerTreeForm pointers with a heap allocator.
-// src: PDB 1.10.155 (BSTArray<BGSStoryManagerTreeForm *,BSTArrayHeapAllocator>)
-struct __declspec(align(8)) StoryManagerFormArray
-{
-    BSTArrayHeapAllocator allocator;  // 0x00
-    BSTArrayBase base;                // 0x10
-};
-
-// BSTArrayHeapAllocator::BSTArrayHeapAllocator and BSTArrayBase::BSTArrayBase are not declared in
-// BSTArray.h yet; call them by placeholder as free functions taking the object pointer.
-void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);  // src: PDB 1.10.155
-void BSTArrayBase_ctor(BSTArrayBase* base);                // src: PDB 1.10.155
-
-// `vftable' of BGSStoryManagerTreeVisitor  // src: PDB 1.10.155
-extern const unsigned char DAT_142d03810[];
-
-// BGSStoryManagerTreeVisitor  // src: PDB 1.10.155
-struct BGSStoryManagerTreeVisitor
-{
-    const void* __vftable;                // 0x00
-    void* pTimer;                         // 0x08
-    int iCurrentCursorDepth;              // 0x10
-    void* pLastQuestParent;               // 0x18
-    StoryManagerFormArray CursorAncestry; // 0x20
-    unsigned int iQueryID;                // 0x38
-};
-
-// BGSStoryManagerTreeVisitor::BGSStoryManagerTreeVisitor  // src: PDB 1.10.155
-BGSStoryManagerTreeVisitor* BGSStoryManagerTreeVisitor_ctor(BGSStoryManagerTreeVisitor* thisPtr)
-{
-    StoryManagerFormArray* cursor = &thisPtr->CursorAncestry;
-    thisPtr->pTimer = nullptr;
-    thisPtr->iCurrentCursorDepth = -1;
-    thisPtr->pLastQuestParent = nullptr;
-    thisPtr->__vftable = DAT_142d03810;
-    BSTArrayHeapAllocator_ctor(&cursor->allocator);
-    BSTArrayBase_ctor(&cursor->base);
-    thisPtr->iQueryID = 0;
-    return thisPtr;
-}
-}   // namespace f4m_1407effe0
 
 // @f4 0x1407f01c0
 // BSTScatterTableBase<BSTScatterTableTraits<TESQuest *,TESQuest *,BSTSetKeyValuePolicy,BSTScatterTableDefaultHashPolicy<TESQuest *>,BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESQuest *,TESQuest    bstscattertable.h:1024
@@ -1866,26 +1768,6 @@ void* BSTSetKeyValuePolicy_QKey(void* object)
 }
 }   // namespace f4m_1407f0cc0
 
-// @f4 0x1407f0cc0
-// BGSStoryManagerNodeBase::QParent   bgsstorymanagernodebase.h:65
-namespace f4m_1407f0cd0 {
-// An object whose 8-byte field at offset 0x28 is read and returned.
-struct Word28Holder
-{
-    uint64_t unk00; // 000
-    uint64_t unk08; // 008
-    uint64_t unk10; // 010
-    uint64_t unk18; // 018
-    uint64_t unk20; // 020
-    uint64_t unk28; // 028
-};
-
-uint64_t BGSStoryManagerNodeBase_QParent(Word28Holder* object)
-{
-    return object->unk28;
-}
-}   // namespace f4m_1407f0cd0
-
 // @f4 0x1407f0ce0
 // BSTScatterTableKernel<BSTScatterTableTraits<TESQuest *,TESQuest *,BSTSetKeyValuePolicy,BSTScatterTableDefaultHashPolicy<TESQuest *>,BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESQuest *,TESQues   bstscattertable.h:163
 namespace f4m_1407f0cf0 {
@@ -1918,73 +1800,6 @@ void* BSTSetKeyValuePolicy_QValue(void* self)
     return self;
 }
 }   // namespace f4m_1407f0d60
-
-// @f4 0x1407f0e70
-// BSTHashMapBase<BSTHashMapTraits<BGSRegisteredStoryEvent const *,BGSStoryManagerEventNode *,BSTDefaultScatterTable<BGSRegisteredStoryEvent const *,BGSStoryManagerEventNode *> > >::Remove   bsthashmap.h:238
-namespace f4m_1407f0e80 {
-struct UnkTable_1407f0e80
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* unk20;
-};
-
-struct UnkOwner_1407f0e80
-{
-    uint64_t unk00;
-    UnkTable_1407f0e80 table;
-};
-
-void BSCRC32_GenerateCRC(uint32_t* hash, uint64_t key, uint32_t seed);
-void BSTScatterTableKernel_ConditionalRemoveAt(UnkTable_1407f0e80* table, void* entries, uint32_t hash, uint64_t* key, bool* result);
-
-void BSTHashMapBase_Remove(UnkOwner_1407f0e80* owner, uint64_t* key)
-{
-    UnkTable_1407f0e80* table = &owner->table;
-    uint32_t hash;
-    bool result;
-    BSCRC32_GenerateCRC(&hash, *key, 0);
-    BSTScatterTableKernel_ConditionalRemoveAt(table, table->unk20, hash, key, &result);
-}
-}   // namespace f4m_1407f0e80
-
-// @f4 0x1407f0ec0
-// BSTScatterTableKernel<BSTScatterTableTraits<BGSRegisteredStoryEvent const *,BGSStoryManagerEventNode *,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<BGSRegisteredStoryEvent const *>   bstscattertable.h:691
-namespace f4m_1407f0ed0 {
-uintptr_t BSTScatterTableKernel_ConditionalRemoveAt(void* self, void* a, void* b, void* c, void* scratch);
-
-uintptr_t BSTScatterTableKernel_Remove(void* self, void* a, void* b, void* c)
-{
-    uintptr_t scratch[1];
-    return BSTScatterTableKernel_ConditionalRemoveAt(self, a, b, c, scratch);
-}
-}   // namespace f4m_1407f0ed0
-
-// @f4 0x1407f0ee0
-// BSTScatterTableBase<BSTScatterTableTraits<BGSRegisteredStoryEvent const *,BGSStoryManagerEventNode *,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<BGSRegisteredStoryEvent const *>,B   bstscattertable.h:1159
-namespace f4m_1407f0ef0 {
-struct HashMap_1407f0ef0
-{
-	uint64_t unk00;  // 00
-	uint64_t unk08;  // 08
-	uint64_t unk10;  // 10
-	uint64_t unk18;  // 18
-	void* entries;   // 20
-};
-
-void BSCRC32_GenerateCRC(uint32_t* a_hash, void* a_key, uint32_t a_seed);
-bool BSTScatterTableKernel_ConditionalRemoveAt(HashMap_1407f0ef0* a_map, void* a_entries, uint32_t a_hash, void** a_key, bool* a_result);
-
-bool BSTScatterTableBase_RemoveImpl(HashMap_1407f0ef0* a_map, void** a_key)
-{
-	uint32_t hash;
-	bool result;
-	BSCRC32_GenerateCRC(&hash, *a_key, 0);
-	return BSTScatterTableKernel_ConditionalRemoveAt(a_map, a_map->entries, hash, a_key, &result);
-}
-}   // namespace f4m_1407f0ef0
 
 // @f4 0x142a6af80
 // `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''   bspointerhandlemanager.h:615

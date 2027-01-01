@@ -12,232 +12,241 @@
 #include <emmintrin.h>
 #include <new>
 
-// @f4 0x140d28490
-// BSTLocklessQueue::PtrMultiProdCons<BSTSmartPointer<BipedAnim,BSTSmartPointerIntrusiveRefCount>,128,0>::PtrMultiProdCons<BSTSmartPointer<BipedAnim,BSTSmartPointerIntrusiveRefCount>,128,0>   bstlocklessqueue.h:193
-namespace f4m_140d284a0 {
-struct CounterBlock
-{
-    uint32_t count;
-    uint32_t slots[31];
-};
+// @f4 0x140d26990
+// BSTLocklessQueue::ObjMultiProdCons<BSTSmartPointer<BSAnimationGraphManager,BSTSmartPointerIntrusiveRefCount>,64,0>::ObjMultiProdCons<BSTSmartPointer<BSAnimationGraphManager,BSTSmartPointerIntrusiveRef
+namespace f4m_140d269a0 {
+void BSTLocklessQueue_ObjQueueBase_ctor_2(void* apThis);
 
-struct CounterTable
+void* BSTLocklessQueue_ObjMultiProdCons_ctor_6(void* apThis)
 {
-    uint32_t values[256];
-    CounterBlock pending;
-    CounterBlock available;
-    CounterBlock completed;
-    CounterBlock recycled;
-
-    CounterTable* BSTLocklessQueue_PtrMultiProdCons_ctor_6();
-};
-
-CounterTable* CounterTable::BSTLocklessQueue_PtrMultiProdCons_ctor_6()
-{
-    memset(values, 0, sizeof(values));
-    pending.count = 0;
-    completed.count = 0;
-    available.count = 0;
-    recycled.count = 0;
-    return this;
+	BSTLocklessQueue_ObjQueueBase_ctor_2(apThis);
+	return apThis;
 }
-}   // namespace f4m_140d284a0
+}   // namespace f4m_140d269a0
 
-// @f4 0x140d29440
-// BSTObjectArena<BSTSmartPointer<BipedAnim,BSTSmartPointerIntrusiveRefCount>,BSTObjectArenaHeapAlloc,256>::~BSTObjectArena<BSTSmartPointer<BipedAnim,BSTSmartPointerIntrusiveRefCount>,BSTObjectArenaHeapA   bstobjectarena.h:149
-namespace f4m_140d29450 {
-// The page allocator of an object arena: pages from the game heap.  src: PC_PDB_2019 (class name)
-struct BSTObjectArenaHeapAlloc {
-    // BSTObjectArenaHeapAlloc::Deallocate  // src: PC_PDB_2019 0x141b137e0
-    void Deallocate(void* block) const;
+// @f4 0x140d28450
+// BSTLocklessQueue::PtrMultiProdCons<BSTSmartPointer<BSAnimationGraphManager,BSTSmartPointerIntrusiveRefCount>,128,0>::PtrMultiProdCons<BSTSmartPointer<BSAnimationGraphManager,BSTSmartPointerIntrusiveRe   bstlocklessqueue.h:193
+namespace f4m_140d28460 {
+extern "C" __declspec(dllimport) void* __stdcall memset(void*, int, size_t);
+
+void* BSTLocklessQueue_PtrMultiProdCons_ctor_5(void* apArg1)
+{
+    memset(apArg1, 0, 0x400);
+    *(int*)((uint8_t*)apArg1 + 0x400) = 0;
+    *(int*)((uint8_t*)apArg1 + 0x500) = 0;
+    *(int*)((uint8_t*)apArg1 + 0x480) = 0;
+    *(int*)((uint8_t*)apArg1 + 0x580) = 0;
+    return apArg1;
+}
+}   // namespace f4m_140d28460
+
+// @f4 0x140d28840
+// QueueWithOverflow<BSTSmartPointer<BSAnimationGraphManager,BSTSmartPointerIntrusiveRefCount>,64>::QueueWithOverflow<BSTSmartPointer<BSAnimationGraphManager,BSTSmartPointerIntrusiveRefCount>,64>   ideferreddeleter.h:261
+namespace f4m_140d28850 {
+extern "C" void __fastcall BSTLocklessQueue_ObjQueueBase_ctor_2(void* self);
+
+struct _140d28850_Base {
+    _140d28850_Base() { BSTLocklessQueue_ObjQueueBase_ctor_2(this); }
+    uint8_t pad[0xe00];
 };
 
-// The game's heap.  src: PC_PDB_2019 (class name)
-class MemoryManager {
+struct _140d28850_Lock {
+    volatile uint32_t threadId;
+    volatile uint32_t lockCount;
+    _140d28850_Lock() : threadId(0), lockCount(0) {}
+};
+
+struct _140d28850_Sub {
+    uint64_t f0;
+    void* f8;
+    uint64_t f10;
+    uint64_t f18;
+    uint64_t f20;
+    uint64_t f28;
+    uint32_t f30;
+    _140d28850_Sub() : f0(0), f8(this), f10(0), f18(0), f20(0), f28(0), f30(0) {}
+};
+
+
+class _140d28850_Cls : public _140d28850_Base {
 public:
-    static MemoryManager& GetSingleton()
-    {
-        if (DAT_1438cce00 != 2) {
-            UpdateInitState(reinterpret_cast<char*>(&DAT_1438cc980), &DAT_1438cce00);
+    // src: reasoned name
+    _140d28850_Cls();
+private:
+    _140d28850_Lock lock_;
+    _140d28850_Sub sub_;
+};
+
+
+// Initializes base state, lock header, and intrusive sub-table.
+_140d28850_Cls::_140d28850_Cls() : _140d28850_Base(), lock_(), sub_() {}
+}   // namespace f4m_140d28850
+
+// @f4 0x140d29320
+// BSTObjectArena<BSTSmartPointer<BSAnimationGraphManager,BSTSmartPointerIntrusiveRefCount>,BSTObjectArenaHeapAlloc,256>::~BSTObjectArena<BSTSmartPointer<BSAnimationGraphManager,BSTSmartPointerIntrusiveR   bstobjectarena.h:149
+namespace f4m_140d29330 {
+struct RefObj_140d29330 {
+    virtual void DeleteObj(int freeMem);
+    volatile long refCount;
+    void DecRef() {
+        if (_InterlockedDecrement(&refCount) == 0) {
+            DeleteObj(1);
         }
-        return DAT_1438cc980;
     }
-
-    // MemoryManager::Deallocate  // src: PC_PDB_2019 0x141b0f2e0
-    void Deallocate(void* block, bool aligned);
-
-protected:
-    // MemoryManager::UpdateInitState  // src: PC_PDB_2019 0x141b0f450
-    static void UpdateInitState(char* instance, unsigned int* state);
-
-    // The singleton and its init state (2 when ready).  src: reasoned
-    static MemoryManager DAT_1438cc980;
-    static unsigned int DAT_1438cce00;
+};
+struct QueueElem_140d29330 {
+    RefObj_140d29330* ptr;
+    ~QueueElem_140d29330() {
+        if (ptr != 0) {
+            ptr->DecRef();
+        }
+    }
 };
 
-// A reference count kept inside the object.  src: PC_PDB_2019 (class name)
-class BSIntrusiveRefCounted {
+struct QueuePage_140d29330 {
+    QueueElem_140d29330 items[256];
+    QueuePage_140d29330* next;
+};
+
+struct PagedQueue_140d29330 {
+    QueuePage_140d29330* headPage;
+    QueuePage_140d29330** tailNextPtr;
+    QueuePage_140d29330* tailPage;
+    QueuePage_140d29330* freePages;
+    QueueElem_140d29330* writePtr;
+    QueueElem_140d29330* readPtr;
+    uint32_t count;
+
+    void ReleaseHeadPage(bool freeMem);
+};
+
+extern void BSTObjectArenaHeapAlloc_Deallocate(PagedQueue_140d29330* queue, QueuePage_140d29330* page);
+
+inline void PagedQueue_140d29330::ReleaseHeadPage(bool freeMem) {
+    QueuePage_140d29330* next = headPage->next;
+    if (headPage == tailPage) {
+        writePtr = 0;
+        readPtr = 0;
+        tailNextPtr = &headPage;
+        tailPage = 0;
+    } else {
+        readPtr = next->items;
+    }
+    if (freeMem) {
+        BSTObjectArenaHeapAlloc_Deallocate(this, headPage);
+    } else {
+        headPage->next = freePages;
+        freePages = headPage;
+    }
+    headPage = next;
+}
+
+// src: reasoned name (destroy refcounted smart-pointer paged queue entries and release all pages)
+void DestroyPagedQueue_140d29330(PagedQueue_140d29330* q) {
+    while (q->count != 0) {
+        q->readPtr->~QueueElem_140d29330();
+        ++q->readPtr;
+        if (q->readPtr >= q->headPage->items + 256) {
+            q->ReleaseHeadPage(true);
+        }
+        --q->count;
+    }
+    while (q->headPage != 0) {
+        q->ReleaseHeadPage(true);
+    }
+    q->tailPage = 0;
+    q->writePtr = 0;
+    q->readPtr = 0;
+    q->tailNextPtr = &q->headPage;
+    while (q->freePages != 0) {
+        QueuePage_140d29330* next = q->freePages->next;
+        BSTObjectArenaHeapAlloc_Deallocate(q, q->freePages);
+        q->freePages = next;
+    }
+}
+}   // namespace f4m_140d29330
+
+// @f4 0x140d2a610
+// BSTLocklessQueue::ObjMultiProdCons<BSTSmartPointer<BSAnimationGraphManager,BSTSmartPointerIntrusiveRefCount>,64,0>::~ObjMultiProdCons<BSTSmartPointer<BSAnimationGraphManager,BSTSmartPointerIntrusiveRe
+namespace f4m_140d2a620 {
+class RefCountedObject
+{
 public:
+    virtual void unknown000(int value) = 0;
     long refCount;
 };
 
-// The release policy of BSTSmartPointer for objects with their own reference count.  src: PC_PDB_2019 (class name)
-struct BSTSmartPointerIntrusiveRefCount {
-    template <class T>
-    static void Release(T* object)
-    {
-        if (_InterlockedDecrement(&object->refCount) == 0) {
-            object->~T();
-            T::operator delete(object);
-        }
-    }
-};
-
-// A pointer that holds a reference to its object.  src: PC_PDB_2019 (class name)
-template <class T, class RefManager = BSTSmartPointerIntrusiveRefCount>
-class BSTSmartPointer {
-public:
-    ~BSTSmartPointer()
-    {
-        if (object) {
-            RefManager::Release(object);
-        }
-    }
-    T* object;
-};
-
-// The biped animation data of an actor.  src: PC_PDB_2019 (class name)
-class BipedAnim : public BSIntrusiveRefCounted {
-public:
-    // BipedAnim::~BipedAnim  // src: PC_PDB_2019 0x1401bdc10
-    ~BipedAnim();
-    void operator delete(void* block) { MemoryManager::GetSingleton().Deallocate(block, false); }
-};
-
-// An arena of objects in pages of N items, used as a queue: items are added at the back and removed from the front.
-// src: PC_PDB_2019 (class name)
-template <class T, class Allocator, uint32_t N>
-class BSTObjectArena : public Allocator {
-public:
-    // One page: N items, then the link to the next page.  src: reasoned (the link follows the items)
-    struct Page {
-        T items[N];
-        Page* next;
-    };
-
-    ~BSTObjectArena();
-
-    // Removes the front item; frees its page when it was the page's last item.  src: PC_PDB_2019 (method name)
-    void ClearFront(bool freePages)
-    {
-        front->~T();
-        ++front;
-        Page* page = head;
-        Page** link = &page->next;
-        if (front >= reinterpret_cast<T*>(link)) {
-            Page* next = *link;
-            if (page == last) {
-                back = 0;
-                front = 0;
-                tail = &head;
-                last = 0;
-            } else {
-                front = next->items;
-            }
-            if (freePages) {
-                this->Deallocate(page);
-                head = next;
-            } else {
-                *link = this->freePages;
-                this->freePages = head;
-                head = next;
-            }
-        }
-        --size;
-    }
-
-    // Removes every item and page; with freePages, also frees the pages kept for reuse.  src: PC_PDB_2019 (method name)
-    void Clear(bool freePages)
-    {
-        while (size) {
-            ClearFront(freePages);
-        }
-        while (head) {
-            Page* next = head->next;
-            if (head == last) {
-                back = 0;
-                front = 0;
-                tail = &head;
-                last = 0;
-            } else {
-                front = next->items;
-            }
-            if (freePages) {
-                this->Deallocate(head);
-            } else {
-                head->next = this->freePages;
-                this->freePages = head;
-            }
-            head = next;
-        }
-        last = 0;
-        back = 0;
-        front = 0;
-        tail = &head;
-        if (freePages) {
-            while (this->freePages) {
-                Page* next = this->freePages->next;
-                this->Deallocate(this->freePages);
-                this->freePages = next;
-            }
-        }
-    }
-
-    // src: reasoned (the field offsets are read from the code)
-    Page* head;
-    Page** tail;
-    Page* last;
-    Page* freePages;
-    T* back;
-    T* front;
-    uint32_t size;
-};
-
-// Frees every item and page.  src: PC_PDB_2019 0x140d29450
-template <>
-BSTObjectArena<BSTSmartPointer<BipedAnim, BSTSmartPointerIntrusiveRefCount>, BSTObjectArenaHeapAlloc, 256>::~BSTObjectArena()
+struct HandleEntry
 {
-    Clear(true);
-}
-}   // namespace f4m_140d29450
+    RefCountedObject* object;
+};
 
-// @f4 0x140d2b7f0
-// BSTObjectArena<BSTSmartPointer<BipedAnim,BSTSmartPointerIntrusiveRefCount>,BSTObjectArenaHeapAlloc,256>::Add   bstobjectarena.h:176
-namespace f4m_140d2b800 {
-char* BSTObjectArena_Reserve_6();
+void BSTLocklessQueue_ObjMultiProdCons_dtor(HandleEntry* entries)
+{
+    HandleEntry* entry = entries + 0x40;
+    for (int count = 0x3f; count >= 0; --count)
+    {
+        RefCountedObject* object = (--entry)->object;
+        if (object != NULL && _InterlockedDecrement(&object->refCount) == 0)
+            object->unknown000(1);
+    }
+}
+}   // namespace f4m_140d2a620
+
+// @f4 0x140d2a800
+// BSTLocklessQueue::ObjQueueBase<BSTLocklessQueue::PtrMultiProdCons<BSTSmartPointer<BSAnimationGraphManager,BSTSmartPointerIntrusiveRefCount>,128,0>,BSTSmartPointer<BSAnimationGraphManager,BSTSmartPoint
+namespace f4m_140d2a810 {
+class RefCountedObject
+{
+public:
+    virtual void unknown000(int value) = 0;
+    long refCount;
+};
+
+struct HandleEntry
+{
+    RefCountedObject* object;
+};
+
+void BSTLocklessQueue_ObjQueueBase_dtor_2(HandleEntry* entries)
+{
+    HandleEntry* entry = entries + 0x40;
+    for (int count = 0x3f; count >= 0; --count)
+    {
+        RefCountedObject* object = (--entry)->object;
+        if (object != NULL && _InterlockedDecrement(&object->refCount) == 0)
+            object->unknown000(1);
+    }
+}
+}   // namespace f4m_140d2a810
+
+// @f4 0x140d2b7b0
+// BSTObjectArena<BSTSmartPointer<BSAnimationGraphManager,BSTSmartPointerIntrusiveRefCount>,BSTObjectArenaHeapAlloc,256>::Add   bstobjectarena.h:176
+namespace f4m_140d2b7c0 {
+char* BSTObjectArena_Reserve_5();
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t BSTObjectArena_Add_6(char* arg0, char* arg1)
+uint32_t BSTObjectArena_Add_5(char* arg0, char* arg1)
 {
-    char* result1 = BSTObjectArena_Reserve_6();
+    char* result1 = BSTObjectArena_Reserve_5();
     if (result1 != 0) {
         char* value2 = *reinterpret_cast<char**>(arg1);
         *reinterpret_cast<char**>(result1) = value2;
         char* value3 = *reinterpret_cast<char**>(arg1);
         if (value3 != 0) {
-            long value4 = _InterlockedIncrement(reinterpret_cast<long*>(value3));
+            long value4 = _InterlockedIncrement(reinterpret_cast<long*>((value3 + 0x8)));
         }
     }
     uint32_t value6 = *reinterpret_cast<uint32_t*>((arg0 + 0x30));
     uint32_t value7 = value6 - 1;
     return value7;
 }
-}   // namespace f4m_140d2b800
+}   // namespace f4m_140d2b7c0
 
-// @f4 0x140d2c0e0
-// BSTLocklessQueue::PtrMultiProdCons<BSTSmartPointer<BipedAnim,BSTSmartPointerIntrusiveRefCount>,128,0>::Add   bstlocklessqueue.h:218
-namespace f4m_140d2c0f0 {
-struct LockFreeQueue_140d2c0f0 {
+// @f4 0x140d2c020
+// BSTLocklessQueue::PtrMultiProdCons<BSTSmartPointer<BSAnimationGraphManager,BSTSmartPointerIntrusiveRefCount>,128,0>::Add   bstlocklessqueue.h:218
+namespace f4m_140d2c030 {
+struct LockFreeQueue_140d2c030 {
     void* items[0x80];
     volatile long readHead;
     uint32_t pad00;
@@ -292,12 +301,12 @@ struct LockFreeQueue_140d2c0f0 {
     uint64_t gap3_14;
     volatile long writeHead;
 
-    void BSTLocklessQueue_PtrMultiProdCons_Add_3(void* item);
+    void BSTLocklessQueue_PtrMultiProdCons_Add_10(void* item);
 };
 
 // Pushes an item into a lock-free ring buffer and advances the write tail.
 // src: reasoned name
-void LockFreeQueue_140d2c0f0::BSTLocklessQueue_PtrMultiProdCons_Add_3(void* item) {
+void LockFreeQueue_140d2c030::BSTLocklessQueue_PtrMultiProdCons_Add_10(void* item) {
     long head;
     for (head = writeHead; ; head = writeHead) {
         if (((readTail ^ (head + 1)) & 0x7f) == 0) {
@@ -320,192 +329,146 @@ void LockFreeQueue_140d2c0f0::BSTLocklessQueue_PtrMultiProdCons_Add_3(void* item
         } while (items[tail & 0x7f]);
     }
 }
-}   // namespace f4m_140d2c0f0
+}   // namespace f4m_140d2c030
 
-// @f4 0x140d2c7e0
-// BSTLocklessQueue::ObjQueueBase<BSTLocklessQueue::PtrMultiProdCons<BSTSmartPointer<BipedAnim,BSTSmartPointerIntrusiveRefCount>,128,0>,BSTSmartPointer<BipedAnim,BSTSmartPointerIntrusiveRefCount>,64,0>::   bstlocklessqueue.h:358
-namespace f4m_140d2c7f0 {
-uint64_t BSTLocklessQueue_PtrMultiProdCons_Next_6(uint64_t);
-void BSTSmartPointer_op_assign(uint64_t, uint64_t);
-void BSTLocklessQueue_PtrMultiProdCons_Add_3(uint64_t, uint64_t);
+// @f4 0x140d2c750
+// BSTLocklessQueue::ObjQueueBase<BSTLocklessQueue::PtrMultiProdCons<BSTSmartPointer<BSAnimationGraphManager,BSTSmartPointerIntrusiveRefCount>,128,0>,BSTSmartPointer<BSAnimationGraphManager,BSTSmartPoint   bstlocklessqueue.h:358
+namespace f4m_140d2c760 {
+struct DshRing_140d30b60;
 
-uint8_t BSTLocklessQueue_ObjQueueBase_AllocAndProduce_5(int64_t argument1,uint64_t argument2)
+void* RingQueuePop_140d30b60(DshRing_140d30b60* ring);
 
-{
-  int64_t value1;
-  
-  value1 = BSTLocklessQueue_PtrMultiProdCons_Next_6((uint64_t)(argument1 + 0x800));
-  if (value1 == 0) {
-    return 0;
-  }
-  BSTSmartPointer_op_assign((uint64_t)(value1),(uint64_t)(argument2));
-  BSTLocklessQueue_PtrMultiProdCons_Add_3((uint64_t)(argument1 + 0x200),(uint64_t)(value1));
-  return 1;
-}
-}   // namespace f4m_140d2c7f0
+struct RefObj_140d2c760 {
+    virtual void unk00(int flags) = 0;
 
-// @f4 0x140d2dd00
-// BSTObjectArena<BSTSmartPointer<BipedAnim,BSTSmartPointerIntrusiveRefCount>,BSTObjectArenaHeapAlloc,256>::Clear   bstobjectarena.h:367
-namespace f4m_140d2dd10 {
-// The page allocator of an object arena: pages from the game heap.  src: PC_PDB_2019 (class name)
-struct BSTObjectArenaHeapAlloc {
-    // BSTObjectArenaHeapAlloc::Deallocate  // src: PC_PDB_2019 0x141b137e0
-    void Deallocate(void* block) const;
-};
-
-// The game's heap.  src: PC_PDB_2019 (class name)
-class MemoryManager {
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (DAT_1438cce00 != 2) {
-            UpdateInitState(reinterpret_cast<char*>(&DAT_1438cc980), &DAT_1438cce00);
-        }
-        return DAT_1438cc980;
-    }
-
-    // MemoryManager::Deallocate  // src: PC_PDB_2019 0x141b0f2e0
-    void Deallocate(void* block, bool aligned);
-
-protected:
-    // MemoryManager::UpdateInitState  // src: PC_PDB_2019 0x141b0f450
-    static void UpdateInitState(char* instance, unsigned int* state);
-
-    // The singleton and its init state (2 when ready).  src: reasoned
-    static MemoryManager DAT_1438cc980;
-    static unsigned int DAT_1438cce00;
-};
-
-// A reference count kept inside the object.  src: PC_PDB_2019 (class name)
-class BSIntrusiveRefCounted {
-public:
     long refCount;
 };
 
-// The release policy of BSTSmartPointer for objects with their own reference count.  src: PC_PDB_2019 (class name)
-struct BSTSmartPointerIntrusiveRefCount {
-    template <class T>
-    static void Release(T* object)
-    {
-        if (_InterlockedDecrement(&object->refCount) == 0) {
-            object->~T();
-            T::operator delete(object);
-        }
-    }
+struct Slot_140d2c760 {
+    RefObj_140d2c760* obj;
 };
 
-// A pointer that holds a reference to its object.  src: PC_PDB_2019 (class name)
-template <class T, class RefManager = BSTSmartPointerIntrusiveRefCount>
-class BSTSmartPointer {
-public:
-    ~BSTSmartPointer()
-    {
-        if (object) {
-            RefManager::Release(object);
-        }
-    }
-    T* object;
+struct Container_140d2c760 {
+    char unk000[0x200];
+    char unk200[0x600];
+    char ring[8];
 };
 
-// The biped animation data of an actor.  src: PC_PDB_2019 (class name)
-class BipedAnim : public BSIntrusiveRefCounted {
-public:
-    // BipedAnim::~BipedAnim  // src: PC_PDB_2019 0x1401bdc10
-    ~BipedAnim();
-    void operator delete(void* block) { MemoryManager::GetSingleton().Deallocate(block, false); }
-};
+void BSTLocklessQueue_PtrMultiProdCons_Add_10(void* queue, Slot_140d2c760* slot);
 
-// An arena of objects in pages of N items, used as a queue: items are added at the back and removed from the front.
-// src: PC_PDB_2019 (class name)
-template <class T, class Allocator, uint32_t N>
-class BSTObjectArena : public Allocator {
-public:
-    // One page: N items, then the link to the next page.  src: reasoned (the link follows the items)
-    struct Page {
-        T items[N];
-        Page* next;
-    };
-
-    void Clear(bool freePages);
-
-    // src: reasoned (the field offsets are read from the code)
-    Page* head;
-    Page** tail;
-    Page* last;
-    Page* freePages;
-    T* back;
-    T* front;
-    uint32_t size;
-};
-
-// Removes every item and page; with freePages, also frees the pages kept for reuse.  src: PC_PDB_2019 0x140d2dd10
-template <>
-void BSTObjectArena<BSTSmartPointer<BipedAnim, BSTSmartPointerIntrusiveRefCount>, BSTObjectArenaHeapAlloc, 256>::Clear(bool freePages)
+bool BSTLocklessQueue_ObjQueueBase_AllocAndProduce_4(Container_140d2c760* self, RefObj_140d2c760** source)
 {
-    while (size) {
-        front->~BSTSmartPointer();
-        ++front;
-        Page* page = head;
-        Page** link = &page->next;
-        if (front >= reinterpret_cast<BSTSmartPointer<BipedAnim, BSTSmartPointerIntrusiveRefCount>*>(link)) {
-            Page* next = *link;
-            if (page == last) {
-                back = 0;
-                front = 0;
-                tail = &head;
-                last = 0;
-            } else {
-                front = next->items;
-            }
-            if (freePages) {
-                this->Deallocate(page);
-                head = next;
-            } else {
-                *link = this->freePages;
-                this->freePages = head;
-                head = next;
-            }
-        }
-        --size;
+    Slot_140d2c760* slot = (Slot_140d2c760*)RingQueuePop_140d30b60((DshRing_140d30b60*)self->ring);
+    if (slot == 0)
+        return false;
+
+    RefObj_140d2c760* incoming = *source;
+    RefObj_140d2c760* previous = slot->obj;
+    if (incoming != previous) {
+        if (incoming != 0)
+            _InterlockedIncrement(&incoming->refCount);
+        slot->obj = incoming;
+        if (previous != 0 && _InterlockedDecrement(&previous->refCount) == 0)
+            previous->unk00(1);
     }
-    while (head) {
-        Page* next = head->next;
-        if (head == last) {
-            back = 0;
-            front = 0;
-            tail = &head;
-            last = 0;
-        } else {
-            front = next->items;
+
+    BSTLocklessQueue_PtrMultiProdCons_Add_10(&self->unk200, slot);
+    return true;
+}
+}   // namespace f4m_140d2c760
+
+// @f4 0x140d2dbb0
+// BSTObjectArena<BSTSmartPointer<BSAnimationGraphManager,BSTSmartPointerIntrusiveRefCount>,BSTObjectArenaHeapAlloc,256>::Clear   bstobjectarena.h:367
+namespace f4m_140d2dbc0 {
+struct RefObj_140d2dbc0 {
+    virtual void DeleteObj(int freeMem);
+    volatile long refCount;
+    void DecRef() {
+        if (_InterlockedDecrement(&refCount) == 0) {
+            DeleteObj(1);
         }
-        if (freePages) {
-            this->Deallocate(head);
-        } else {
-            head->next = this->freePages;
-            this->freePages = head;
-        }
-        head = next;
     }
-    last = 0;
-    back = 0;
-    front = 0;
-    tail = &head;
-    if (freePages) {
-        while (this->freePages) {
-            Page* next = this->freePages->next;
-            this->Deallocate(this->freePages);
-            this->freePages = next;
+};
+struct QueueElem_140d2dbc0 {
+    RefObj_140d2dbc0* ptr;
+    ~QueueElem_140d2dbc0() {
+        if (ptr != 0) {
+            ptr->DecRef();
+        }
+    }
+};
+
+struct QueuePage_140d2dbc0 {
+    QueueElem_140d2dbc0 items[256];
+    QueuePage_140d2dbc0* next;
+};
+
+struct PagedQueue_140d2dbc0 {
+    QueuePage_140d2dbc0* headPage;
+    QueuePage_140d2dbc0** tailNextPtr;
+    QueuePage_140d2dbc0* tailPage;
+    QueuePage_140d2dbc0* freePages;
+    QueueElem_140d2dbc0* writePtr;
+    QueueElem_140d2dbc0* readPtr;
+    uint32_t count;
+
+    void ReleaseHeadPage(bool freeMem);
+};
+
+extern void BSTObjectArenaHeapAlloc_Deallocate(PagedQueue_140d2dbc0* queue, QueuePage_140d2dbc0* page);
+
+inline void PagedQueue_140d2dbc0::ReleaseHeadPage(bool freeMem) {
+    QueuePage_140d2dbc0* next = headPage->next;
+    if (headPage == tailPage) {
+        writePtr = 0;
+        readPtr = 0;
+        tailNextPtr = &headPage;
+        tailPage = 0;
+    } else {
+        readPtr = next->items;
+    }
+    if (freeMem) {
+        BSTObjectArenaHeapAlloc_Deallocate(this, headPage);
+    } else {
+        headPage->next = freePages;
+        freePages = headPage;
+    }
+    headPage = next;
+}
+
+// src: reasoned name (clear refcounted smart-pointer paged queue entries and optionally release page pool)
+void ClearPagedQueue_140d2dbc0(PagedQueue_140d2dbc0* q, bool freeAll) {
+    while (q->count != 0) {
+        q->readPtr->~QueueElem_140d2dbc0();
+        ++q->readPtr;
+        if (q->readPtr >= q->headPage->items + 256) {
+            q->ReleaseHeadPage(freeAll);
+        }
+        --q->count;
+    }
+    while (q->headPage != 0) {
+        q->ReleaseHeadPage(freeAll);
+    }
+    q->tailPage = 0;
+    q->writePtr = 0;
+    q->readPtr = 0;
+    q->tailNextPtr = &q->headPage;
+    if (freeAll) {
+        while (q->freePages != 0) {
+            QueuePage_140d2dbc0* next = q->freePages->next;
+            BSTObjectArenaHeapAlloc_Deallocate(q, q->freePages);
+            q->freePages = next;
         }
     }
 }
-}   // namespace f4m_140d2dd10
+}   // namespace f4m_140d2dbc0
 
-// @f4 0x140d2e550
-// BSTLocklessQueue::PtrMultiProdCons<BSTSmartPointer<BipedAnim,BSTSmartPointerIntrusiveRefCount>,128,0>::Clear   bstlocklessqueue.h:202
-namespace f4m_140d2e560 {
+// @f4 0x140d2e510
+// BSTLocklessQueue::PtrMultiProdCons<BSTSmartPointer<BSAnimationGraphManager,BSTSmartPointerIntrusiveRefCount>,128,0>::Clear   bstlocklessqueue.h:202
+namespace f4m_140d2e520 {
 extern "C" __declspec(dllimport) void* __stdcall memset(void*, int, size_t);
 
-void BSTLocklessQueue_PtrMultiProdCons_Clear_6(void* apArg1)
+void BSTLocklessQueue_PtrMultiProdCons_Clear_5(void* apArg1)
 {
     memset(apArg1, 0, 0x400);
     *(int*)((uint8_t*)apArg1 + 0x400) = 0;
@@ -513,68 +476,73 @@ void BSTLocklessQueue_PtrMultiProdCons_Clear_6(void* apArg1)
     *(int*)((uint8_t*)apArg1 + 0x480) = 0;
     *(int*)((uint8_t*)apArg1 + 0x580) = 0;
 }
-}   // namespace f4m_140d2e560
+}   // namespace f4m_140d2e520
 
-// @f4 0x140d2e970
-// BSTObjectArena<BSTSmartPointer<BipedAnim,BSTSmartPointerIntrusiveRefCount>,BSTObjectArenaHeapAlloc,256>::ClearFront   bstobjectarena.h:346
-namespace f4m_140d2e980 {
-extern "C" void BipedAnim_dtor(void* self);
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool a);
-extern "C" void BSTObjectArena_RemoveHeadPage_2(void* self, bool a);
-extern "C" uint32_t DAT_1438cce00;
-extern "C" void* DAT_1438cc980;
+// @f4 0x140d2e910
+// BSTObjectArena<BSTSmartPointer<BSAnimationGraphManager,BSTSmartPointerIntrusiveRefCount>,BSTObjectArenaHeapAlloc,256>::ClearFront   bstobjectarena.h:346
+namespace f4m_140d2e920 {
+extern "C" void BSTObjectArena_RemoveHeadPage(void* self, uint8_t flag);
 
-struct RefCounted_140d2e980 {
+struct RefCounted_140d2e920 {
+    void* vtable;
     volatile long refCount;
+    uint8_t unk0c[4];
 };
 
-struct Cls_140d2e980 {
-    uint8_t unk00[0x28];
-    void** unk28;
-    uint32_t unk30;
+struct Cls_140d2e920 {
+    void* vtable;
+    uint8_t unk08[0x20];
+    RefCounted_140d2e920** cur;
+    uint32_t count;
 };
 
-extern "C" void BSTObjectArena_ClearFront_3(Cls_140d2e980* self, bool flag)
+extern "C" void BSTObjectArena_ClearFront_2(Cls_140d2e920* self, uint8_t flag)
 {
-    RefCounted_140d2e980* rdi = static_cast<RefCounted_140d2e980*>(*self->unk28);
-    if (rdi != nullptr) {
-        if (_InterlockedDecrement(&rdi->refCount) == 0) {
-            BipedAnim_dtor(rdi);
-            if (DAT_1438cce00 != 2U) {
-                MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-            }
-            MemoryManager_Deallocate(&DAT_1438cc980, rdi, false);
+    RefCounted_140d2e920* p = *self->cur;
+    if (p != nullptr) {
+        if (_InterlockedDecrement(&p->refCount) == 0) {
+            void** vt = *reinterpret_cast<void***>(p);
+            reinterpret_cast<void(__fastcall*)(void*, int)>(vt[0])(p, 1);
         }
     }
-    void* base = *reinterpret_cast<void**>(self);
-    self->unk28 = reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self->unk28) + 8);
-    if (reinterpret_cast<uint8_t*>(self->unk28) >= reinterpret_cast<uint8_t*>(base) + 0x800) {
-        BSTObjectArena_RemoveHeadPage_2(self, flag);
+    self->cur = self->cur + 1;
+    if (self->cur >= reinterpret_cast<RefCounted_140d2e920**>(self->vtable) + 0x100) {
+        BSTObjectArena_RemoveHeadPage(self, flag);
     }
-    --self->unk30;
+    --self->count;
 }
-}   // namespace f4m_140d2e980
+}   // namespace f4m_140d2e920
 
-// @f4 0x140d2f000
-// BSTLocklessQueue::PtrMultiProdCons<BSTSmartPointer<BipedAnim,BSTSmartPointerIntrusiveRefCount>,128,0>::GetNumElements   bstlocklessqueue.h:211
-namespace f4m_140d2f010 {
-// src: REASONED returns the forward distance between two masked ring indices.
-int MeasureRingDistance128At400And500_140d2f010(const int* fields) {
-    const int to = fields[320];
-    const int from = fields[256];
-    if ((to & 127) >= (from & 127)) {
-        return (to & 127) - (from & 127);
-    }
-    return (to & 127) - (from & 127) + 128;
+// @f4 0x140d2efe0
+// BSTLocklessQueue::PtrMultiProdCons<BSTSmartPointer<BSAnimationGraphManager,BSTSmartPointerIntrusiveRefCount>,128,0>::GetNumElements   bstlocklessqueue.h:211
+namespace f4m_140d2eff0 {
+// BSTLocklessQueue::PtrMultiProdCons<BSTSmartPointer<BSAnimationGraphManager,
+// BSTSmartPointerIntrusiveRefCount>,128,0>::GetNumElements  // src: PDB 1.10.155
+struct LocklessQueueState
+{
+    unsigned char pad0[0x400];
+    unsigned int uiQueueStart; // 0x400 // src: PDB 1.10.155
+    unsigned char pad1[0xFC];
+    unsigned int uiQueueEnd;   // 0x500 // src: PDB 1.10.155
+};
+
+__int64 __fastcall BSTLocklessQueue_PtrMultiProdCons_GetNumElements(LocklessQueueState* queue)
+{
+    struct RawIndices { unsigned int end; unsigned int start; };
+    RawIndices raw = { queue->uiQueueEnd, queue->uiQueueStart };
+    signed int start = (signed int)(raw.start & 0x7F);
+    signed int end = (signed int)(raw.end & 0x7F);
+    if (end >= start)
+        return (unsigned int)(end - start);
+    return (unsigned int)(end - start + 128);
 }
-}   // namespace f4m_140d2f010
+}   // namespace f4m_140d2eff0
 
-// @f4 0x140d2f1a0
-// BSTLocklessQueue::ObjQueueBase<BSTLocklessQueue::PtrMultiProdCons<BSTSmartPointer<BipedAnim,BSTSmartPointerIntrusiveRefCount>,128,0>,BSTSmartPointer<BipedAnim,BSTSmartPointerIntrusiveRefCount>,64,0>::   bstlocklessqueue.h:373
-namespace f4m_140d2f1b0 {
+// @f4 0x140d2f180
+// BSTLocklessQueue::ObjQueueBase<BSTLocklessQueue::PtrMultiProdCons<BSTSmartPointer<BSAnimationGraphManager,BSTSmartPointerIntrusiveRefCount>,128,0>,BSTSmartPointer<BSAnimationGraphManager,BSTSmartPoint   bstlocklessqueue.h:373
+namespace f4m_140d2f190 {
 // src: REASONED returns the forward distance between two masked ring indices.
-int MeasureRingDistance128At600And700_140d2f1b0(const int* fields) {
+int MeasureRingDistance128At600And700_140d2f190(const int* fields) {
     const int to = fields[448];
     const int from = fields[384];
     if ((to & 127) >= (from & 127)) {
@@ -582,15 +550,40 @@ int MeasureRingDistance128At600And700_140d2f1b0(const int* fields) {
     }
     return (to & 127) - (from & 127) + 128;
 }
-}   // namespace f4m_140d2f1b0
+}   // namespace f4m_140d2f190
 
-// @f4 0x140d30c00
-// BSTLocklessQueue::PtrMultiProdCons<BSTSmartPointer<BipedAnim,BSTSmartPointerIntrusiveRefCount>,128,0>::Next   bstlocklessqueue.h:289
-namespace f4m_140d30c10 {
+// @f4 0x140d30220
+// QueueWithOverflow<BSTSmartPointer<BSAnimationGraphManager,BSTSmartPointerIntrusiveRefCount>,64>::ItemCount   ideferreddeleter.h:338
+namespace f4m_140d30230 {
+// A 128-entry ring buffer.  src: reasoned name
+struct Owner {
+    char unknown000[0x600];
+    uint32_t tail;
+    char unknown_mid[0xfc];
+    uint32_t head;
+    char unknown_end[0x734];
+    int base;
+
+    int QueueWithOverflow_ItemCount_6() const;
+};
+
+// The base plus the number of entries queued between head and tail.
+int Owner::QueueWithOverflow_ItemCount_6() const
+{
+    int h = head;
+    int t = tail;
+    return base + ((h & 0x7f) >= (t & 0x7f) ? (h & 0x7f) - (t & 0x7f)
+                                            : (h & 0x7f) - (t & 0x7f) + 0x80);
+}
+}   // namespace f4m_140d30230
+
+// @f4 0x140d30b50
+// BSTLocklessQueue::PtrMultiProdCons<BSTSmartPointer<BSAnimationGraphManager,BSTSmartPointerIntrusiveRefCount>,128,0>::Next   bstlocklessqueue.h:289
+namespace f4m_140d30b60 {
 // Lock-free bounded ring queue: claim a slot at the head index with a CAS,
 // detach the entry, then advance the reclaim index while released slots are empty.
 // src: reasoned name
-struct RingQueue_140d30c10 {
+struct DshRing_140d30b60 {
     void* slots[128];
     volatile long head;
     char pad1[124];
@@ -599,7 +592,7 @@ struct RingQueue_140d30c10 {
     volatile long tail;
 };
 
-void* RingQueuePop_140d30c10(RingQueue_140d30c10* q)
+void* RingQueuePop_140d30b60(DshRing_140d30b60* q)
 {
     long head = q->head;
     long tail = q->tail;
@@ -628,32 +621,79 @@ void* RingQueuePop_140d30c10(RingQueue_140d30c10* q)
     }
     return item;
 }
-}   // namespace f4m_140d30c10
+}   // namespace f4m_140d30b60
 
-// @f4 0x140d34c10
-// BSTObjectArena<BSTSmartPointer<BipedAnim,BSTSmartPointerIntrusiveRefCount>,BSTObjectArenaHeapAlloc,256>::RemoveHeadPage   bstobjectarena.h:105
-namespace f4m_140d34c20 {
-struct QueuePage2048140d34c20 {
+// @f4 0x140d33c10
+// QueueWithOverflow<BSTSmartPointer<BSAnimationGraphManager,BSTSmartPointerIntrusiveRefCount>,64>::Push   ideferreddeleter.h:275
+namespace f4m_140d33c20 {
+extern "C" bool BSTLocklessQueue_ObjQueueBase_AllocAndProduce_4(void* self, void* a);
+extern "C" void BSSpinLock_Lock(BSSpinLock* lock, uint32_t a);
+extern "C" void* BSTObjectArena_Reserve_5(void* self);
+
+struct Cls_140d33c20 {
+    uint8_t unk00[0xe00];
+    BSSpinLock lock;
+    uint8_t unk_e08[8];
+};
+
+struct RefCounted_140d33c20 {
+    uint8_t unk00[8];
+    volatile long refCount;
+};
+
+extern "C" void QueueWithOverflow_Push_8(Cls_140d33c20* self, void** value)
+{
+    if (BSTLocklessQueue_ObjQueueBase_AllocAndProduce_4(self, value)) {
+        return;
+    }
+    BSSpinLock* lock = &self->lock;
+    BSSpinLock_Lock(lock, 0);
+    void* slot = BSTObjectArena_Reserve_5(&self->unk_e08);
+    if (slot != nullptr) {
+        *static_cast<void**>(slot) = *value;
+        void* obj = *value;
+        if (obj != nullptr) {
+            _InterlockedIncrement(&reinterpret_cast<RefCounted_140d33c20*>(obj)->refCount);
+        }
+    }
+    if (lock != nullptr) {
+        uint32_t count = lock->lockCount;
+        uint32_t next = count - 1;
+        if (next == 0) {
+            lock->owningThread = next;
+            _mm_mfence();
+            _InterlockedCompareExchange((long*)&lock->lockCount, static_cast<long>(next), static_cast<long>(count));
+        } else {
+            _InterlockedDecrement((long*)&lock->lockCount);
+        }
+    }
+}
+}   // namespace f4m_140d33c20
+
+// @f4 0x140d34b90
+// BSTObjectArena<BSTSmartPointer<BSAnimationGraphManager,BSTSmartPointerIntrusiveRefCount>,BSTObjectArenaHeapAlloc,256>::RemoveHeadPage   bstobjectarena.h:105
+namespace f4m_140d34ba0 {
+struct QueuePage2048 {
     void* entries[256];
-    QueuePage2048140d34c20* next;
+    QueuePage2048* next;
 };
 
-struct PagedPointerQueue2048140d34c20 {
-    QueuePage2048140d34c20* first;
-    QueuePage2048140d34c20** tailLink;
-    QueuePage2048140d34c20* last;
-    QueuePage2048140d34c20* recycled;
+struct PagedPointerQueue2048 {
+    QueuePage2048* first;
+    QueuePage2048** tailLink;
+    QueuePage2048* last;
+    QueuePage2048* recycled;
     void** writeCursor;
-    QueuePage2048140d34c20* readPage;
+    QueuePage2048* readPage;
 };
 
-void BSTObjectArenaHeapAlloc_Deallocate(PagedPointerQueue2048140d34c20* queue, QueuePage2048140d34c20* page);
+void BSTObjectArenaHeapAlloc_Deallocate(PagedPointerQueue2048* queue, QueuePage2048* page);
 
 // src: reasoned name from unlinking the first page and freeing or recycling it.
-void DiscardFrontQueuePage2048_140d34c20(PagedPointerQueue2048140d34c20* queue, bool releaseMemory)
+void DiscardFrontQueuePage2048(PagedPointerQueue2048* queue, bool releaseMemory)
 {
-    QueuePage2048140d34c20* page = queue->first;
-    QueuePage2048140d34c20* next = page->next;
+    QueuePage2048* page = queue->first;
+    QueuePage2048* next = page->next;
     if (page == queue->last) {
         queue->tailLink = &queue->first;
         queue->writeCursor = nullptr;
@@ -668,16 +708,16 @@ void DiscardFrontQueuePage2048_140d34c20(PagedPointerQueue2048140d34c20* queue, 
         queue->first = next;
     } else {
         page->next = queue->recycled;
-        QueuePage2048140d34c20* recycledPage = queue->first;
+        QueuePage2048* recycledPage = queue->first;
         queue->first = next;
         queue->recycled = recycledPage;
     }
 }
-}   // namespace f4m_140d34c20
+}   // namespace f4m_140d34ba0
 
-// @f4 0x140d35160
-// BSTObjectArena<BSTSmartPointer<BipedAnim,BSTSmartPointerIntrusiveRefCount>,BSTObjectArenaHeapAlloc,256>::Reserve   bstobjectarena.h:72
-namespace f4m_140d35170 {
+// @f4 0x140d350d0
+// BSTObjectArena<BSTSmartPointer<BSAnimationGraphManager,BSTSmartPointerIntrusiveRefCount>,BSTObjectArenaHeapAlloc,256>::Reserve   bstobjectarena.h:72
+namespace f4m_140d350e0 {
 extern "C" void* BSTObjectArenaHeapAlloc_Allocate(void*, uint32_t sz);
 struct Block {
     char data[0x800];
@@ -692,7 +732,7 @@ struct Queue {
     char* first;
     uint32_t count;
 };
-void* BSTObjectArena_Reserve_6(Queue* q) {
+void* BSTObjectArena_Reserve_5(Queue* q) {
     Block* t = q->tail;
     if (!t || q->cur == (char*)t + 0x800) {
         Block* blk = q->freeList;
@@ -717,4 +757,4 @@ void* BSTObjectArena_Reserve_6(Queue* q) {
     q->cur += 0x8;
     return slot;
 }
-}   // namespace f4m_140d35170
+}   // namespace f4m_140d350e0

@@ -35,6 +35,7 @@ template hkRefPtr<hkMeshTexture> const & hkArrayBase<hkRefPtr<hkMeshTexture>>::o
 template hkMeshTexture * hkRefPtr<hkMeshTexture>::operator->() const;
 template void hkArrayBase<hkRefPtr<hkMeshTexture>>::_append(hkMemoryAllocator &, hkRefPtr<hkMeshTexture> const *, int);
 template void hkArrayBase<hkRefPtr<hkMeshTexture>>::_clearAndDeallocate(hkMemoryAllocator &);
+template void hkArrayBase<hkRefPtr<hkMeshTexture>>::_insertAt(hkMemoryAllocator &, int, hkRefPtr<hkMeshTexture> const &);
 template void hkArrayBase<hkRefPtr<hkMeshTexture>>::_insertAt(hkMemoryAllocator &, int, hkRefPtr<hkMeshTexture> const *, int);
 template hkResult hkArrayBase<hkRefPtr<hkMeshTexture>>::_reserve(hkMemoryAllocator &, int);
 template void hkArrayBase<hkRefPtr<hkMeshTexture>>::_setSize(hkMemoryAllocator &, int);

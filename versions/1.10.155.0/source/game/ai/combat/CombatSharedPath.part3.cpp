@@ -785,20 +785,6 @@ void init_MaxKeyValue_3()
 }
 }   // namespace f4m_142a73110
 
-// @f4 0x142a73110
-// `dynamic initializer for 'CombatEventT<CombatMovementRequestEvent>::uiEventID''   combatevent.inl:23
-namespace f4m_142a73120 {
-extern uint32_t DAT_145a594e0;
-extern uint32_t CombatEventT_uiEventID;
-
-void init_uiEventID()
-{
-    uint32_t value = DAT_145a594e0;
-    CombatEventT_uiEventID = value;
-    DAT_145a594e0 = value + 1;
-}
-}   // namespace f4m_142a73120
-
 // @f4 0x142a73170
 // SubgraphDataUtils::`dynamic initializer for 'EmptyIdentifierSC''   bssubgraphdatatypes.h:71
 namespace f4m_142a73180 {

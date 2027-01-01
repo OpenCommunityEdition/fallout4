@@ -2,6 +2,7 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) StartMenuBase;
 class __declspec(dllexport) Main;
+class __declspec(dllexport) LoadingMenu;
 
 #include <functional>
 #include <typeinfo>
@@ -10,6 +11,7 @@ class __declspec(dllexport) Main;
 #include <xtr1common>
 #include "bsplatform/bsplatformdefs.h"
 #include "game/gameenums.h"
+#include "game/interface/menus/loadingmenu.h"
 #include "game/interface/menus/startmenubase.h"
 #include "game/misc/main.h"
 

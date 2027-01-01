@@ -12,58 +12,6 @@
 #include <emmintrin.h>
 #include <new>
 
-// @f4 0x140d24110
-// <lambda_3917b636d00e7b1a4c4f23c1c804481b>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140d24120 {
-extern unsigned char* DAT_1458cd0a0;
-void BSResource_Streamer_RescheduleEntry(void* apList, void* apObject, unsigned int auiValue);
-
-bool lambda_3917b636_op_call(unsigned int* apValue, void** appObject)
-{
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry(DAT_1458cd0a0 + 0x200, *appObject, *apValue);
-	return false;
-}
-}   // namespace f4m_140d24120
-
-// @f4 0x140d24160
-// <lambda_4b8419320259b2f2cc53891aa22d910e>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140d24170 {
-struct Asset
-{
-    void* vtable;
-    uint32_t resourceMetadata;
-    volatile uint32_t referenceState;
-};
-
-struct AssetRegistry
-{
-    void* registryState;
-};
-
-struct AssetManager
-{
-    std::aligned_storage<0x100, 8>::type managerState;
-    AssetRegistry registry;
-};
-
-extern AssetManager* DAT_1458cd0a0;
-void BSResource_EntryDBBase_ForceLoadEntry(AssetRegistry* registry, Asset* asset);
-
-bool lambda_4b841932_op_call(const void*, Asset* const& entry)
-{
-    Asset* asset = entry;
-    AssetManager* manager = DAT_1458cd0a0;
-    const uint32_t kind = asset->referenceState & 0x70000000u;
-    if (kind == 0x10000000u || kind == 0x20000000u)
-    {
-        BSResource_EntryDBBase_ForceLoadEntry(&manager->registry, asset);
-        (void)asset->referenceState;
-    }
-    return true;
-}
-}   // namespace f4m_140d24170
-
 // @f4 0x140d241b0
 // DeferredDeleter::Add   deferreddeleter.cpp:713
 namespace f4m_140d241c0 {
@@ -2468,18 +2416,6 @@ void* BSTLocklessQueue_ObjMultiProdCons_ctor_5(void* apThis)
 }
 }   // namespace f4m_140d26980
 
-// @f4 0x140d269b0
-// BSTLocklessQueue::ObjMultiProdCons<BSTSmartPointer<BipedAnim,BSTSmartPointerIntrusiveRefCount>,64,0>::ObjMultiProdCons<BSTSmartPointer<BipedAnim,BSTSmartPointerIntrusiveRefCount>,64,0>
-namespace f4m_140d269c0 {
-void BSTLocklessQueue_ObjQueueBase_ctor_4(void* apThis);
-
-void* BSTLocklessQueue_ObjMultiProdCons_ctor_7(void* apThis)
-{
-	BSTLocklessQueue_ObjQueueBase_ctor_4(apThis);
-	return apThis;
-}
-}   // namespace f4m_140d269c0
-
 // @f4 0x140d26a70
 // BSTLocklessQueue::ObjQueueBase<BSTLocklessQueue::PtrMultiProdCons<TESBoundObject *,128,0>,TESBoundObject *,64,0>::ObjQueueBase<BSTLocklessQueue::PtrMultiProdCons<TESBoundObject *,128,0>,TESBoundObject   bstlocklessqueue.h:386
 namespace f4m_140d26a80 {
@@ -3475,48 +3411,6 @@ private:
 _140d28800_Cls::_140d28800_Cls() : _140d28800_Base(), lock_(), sub_() {}
 }   // namespace f4m_140d28800
 
-// @f4 0x140d28890
-// QueueWithOverflow<BSTSmartPointer<BipedAnim,BSTSmartPointerIntrusiveRefCount>,64>::QueueWithOverflow<BSTSmartPointer<BipedAnim,BSTSmartPointerIntrusiveRefCount>,64>   ideferreddeleter.h:261
-namespace f4m_140d288a0 {
-extern "C" void __fastcall BSTLocklessQueue_ObjQueueBase_ctor_4(void* self);
-
-struct _140d288a0_Base {
-    _140d288a0_Base() { BSTLocklessQueue_ObjQueueBase_ctor_4(this); }
-    uint8_t pad[0xe00];
-};
-
-struct _140d288a0_Lock {
-    volatile uint32_t threadId;
-    volatile uint32_t lockCount;
-    _140d288a0_Lock() : threadId(0), lockCount(0) {}
-};
-
-struct _140d288a0_Sub {
-    uint64_t f0;
-    void* f8;
-    uint64_t f10;
-    uint64_t f18;
-    uint64_t f20;
-    uint64_t f28;
-    uint32_t f30;
-    _140d288a0_Sub() : f0(0), f8(this), f10(0), f18(0), f20(0), f28(0), f30(0) {}
-};
-
-
-class _140d288a0_Cls : public _140d288a0_Base {
-public:
-    // src: reasoned name
-    _140d288a0_Cls();
-private:
-    _140d288a0_Lock lock_;
-    _140d288a0_Sub sub_;
-};
-
-
-// Initializes base state, lock header, and intrusive sub-table.
-_140d288a0_Cls::_140d288a0_Cls() : _140d288a0_Base(), lock_(), sub_() {}
-}   // namespace f4m_140d288a0
-
 // @f4 0x140d28a70
 // `anonymous namespace'::ReferenceHandleProcessPolicy<`anonymous namespace'::ReferenceQueuePolicy>::ReferenceHandleProcessPolicy<`anonymous namespace'::ReferenceQueuePolicy>   deferreddeleter.cpp:356
 namespace f4m_140d28a80 {
@@ -4229,34 +4123,6 @@ void CountAt30PointerArray64::BSTLocklessQueue_ObjMultiProdCons_dtor_6()
 	}
 }
 }   // namespace f4m_140d2a7c0
-
-// @f4 0x140d2a850
-// BSTLocklessQueue::ObjQueueBase<BSTLocklessQueue::PtrMultiProdCons<BSTSmartPointer<BipedAnim,BSTSmartPointerIntrusiveRefCount>,128,0>,BSTSmartPointer<BipedAnim,BSTSmartPointerIntrusiveRefCount>,64,0>::
-namespace f4m_140d2a860 {
-extern "C" {
-void BipedAnim_dtor(void* p);
-void MemoryManager_UpdateInitState(void* a, void* b);
-void MemoryManager_Deallocate(void* a, void* b, uint64_t c);
-extern uint32_t DAT_1438cce00;
-extern uint32_t DAT_1438cc980;
-}
-
-void BSTLocklessQueue_ObjQueueBase_dtor(void** arr)
-{
-    void** cur = arr + 0x40;
-    for (int32_t i = 0x3f; i >= 0; --i) {
-        --cur;
-        long* p = static_cast<long*>(*cur);
-        if (p && _InterlockedDecrement(p) == 0) {
-            BipedAnim_dtor(p);
-            if (DAT_1438cce00 != 2) {
-                MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-            }
-            MemoryManager_Deallocate(&DAT_1438cc980, p, 0);
-        }
-    }
-}
-}   // namespace f4m_140d2a860
 
 // @f4 0x140d2aa10
 // BSTLocklessQueue::ObjQueueBase<BSTLocklessQueue::PtrMultiProdCons<NiPointer<QueuedFile>,128,0>,NiPointer<QueuedFile>,64,0>::~ObjQueueBase<BSTLocklessQueue::PtrMultiProdCons<NiPointer<QueuedFile>,128,0
@@ -5046,32 +4912,6 @@ IDDQueueCollection::~IDDQueueCollection() throw()
 }
 }   // namespace f4m_140d2aed0
 
-// @f4 0x140d2afc0
-// NiPointer<QueuedFile>::operator=   nismartpointer.h:143
-namespace f4m_140d2afd0 {
-struct RefCounted
-{
-	virtual void* Dtor(unsigned int auiFlags);
-	char pad08[0x28];
-	long iRefCount;
-};
-
-RefCounted** NiPointer_op_assign_2(RefCounted** apThis, RefCounted* const* apOther)
-{
-	RefCounted* pNew = *apOther;
-	RefCounted* pOld = *apThis;
-	if (pOld != pNew)
-	{
-		if (pNew)
-			_InterlockedIncrement(&pNew->iRefCount);
-		*apThis = pNew;
-		if (pOld && !_InterlockedDecrement(&pOld->iRefCount))
-			pOld->Dtor(1);
-	}
-	return apThis;
-}
-}   // namespace f4m_140d2afd0
-
 // @f4 0x140d2b0c0
 // CleanupQueue<`anonymous namespace'::Actor3DQueuePolicy,DoNothingCleanupPolicy,DoNothingProcessPolicy,DoNothingPostCleanupPolicy>::`scalar deleting destructor'
 namespace f4m_140d2b0d0 {
@@ -5312,36 +5152,6 @@ void* CleanupQueue_scalar_deleting_destructor_10(void* apArg1, int apArg2)
 }
 }   // namespace f4m_140d2b430
 
-// @f4 0x140d2b4f0
-// NiPointer<QueuedFile>::`scalar deleting destructor'
-namespace f4m_140d2b500 {
-extern "C" {
-extern uint32_t DAT_1438cce00;
-extern uint8_t DAT_1438cc980[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
-}
-
-static inline void HeapFree(void* ptr) {
-    if (DAT_1438cce00 != 2) {
-        MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-    }
-    MemoryManager_Deallocate(DAT_1438cc980, ptr, 0);
-}
-
-void* NiPointer_scalar_deleting_destructor_2(void** self, uint32_t flags) {
-    void** ref = static_cast<void**>(self[0]);
-    if (ref != nullptr && _InterlockedDecrement(reinterpret_cast<long*>(reinterpret_cast<uint8_t*>(ref) + 48)) == 0) {
-        typedef void (*ReleaseFn)(void*, uint32_t);
-        reinterpret_cast<ReleaseFn*>(ref[0])[0](ref, 1);
-    }
-    if (flags & 1) {
-        HeapFree(self);
-    }
-    return self;
-}
-}   // namespace f4m_140d2b500
-
 // @f4 0x140d2b560
 // `anonymous namespace'::DDQueueCollection::`scalar deleting destructor'
 namespace f4m_140d2b570 {
@@ -5408,30 +5218,6 @@ uint32_t BSTObjectArena_Add_4(char* arg0, char* arg1)
     return value4;
 }
 }   // namespace f4m_140d2b790
-
-// @f4 0x140d2b8f0
-// BSTObjectArena<NiPointer<QueuedFile>,BSTObjectArenaHeapAlloc,256>::Add   bstobjectarena.h:176
-namespace f4m_140d2b900 {
-char* BSTObjectArena_Reserve_10();
-
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t BSTObjectArena_Add_10(char* arg0, char* arg1)
-{
-    char* result1 = BSTObjectArena_Reserve_10();
-    if (result1 != 0) {
-        char* value2 = *reinterpret_cast<char**>(arg1);
-        *reinterpret_cast<char**>(result1) = value2;
-        char* value3 = *reinterpret_cast<char**>(arg1);
-        if (value3 != 0) {
-            long value4 = _InterlockedIncrement(reinterpret_cast<long*>((value3 + 0x30)));
-        }
-        *reinterpret_cast<char**>(result1) = value3;
-    }
-    uint32_t value5 = *reinterpret_cast<uint32_t*>((arg0 + 0x30));
-    uint32_t value6 = value5 - 1;
-    return value6;
-}
-}   // namespace f4m_140d2b900
 
 // @f4 0x140d2b930
 // CleanupQueue<`anonymous namespace'::Actor3DQueuePolicy,DoNothingCleanupPolicy,DoNothingProcessPolicy,DoNothingPostCleanupPolicy>::Add   ideferreddeleter.h:541
@@ -8008,54 +7794,6 @@ bool HasRingEntries4096WithPendingAt144B8(const int* fields) {
 }
 }   // namespace f4m_140d2f640
 
-// @f4 0x140d2f670
-// QueueWithOverflow<TESBoundObject *,64>::HasItems   ideferreddeleter.h:326
-namespace f4m_140d2f680 {
-// src: REASONED reports whether either the ring or deferred storage has pending entries.
-bool HasRingEntries128WithPendingAtE38(const int* fields) {
-    const int to = fields[448];
-    const int from = fields[384];
-    const int count = (to & 127) >= (from & 127) ? ((to & 127) - (from & 127)) : ((to & 127) - (from & 127) + 128);
-    bool present = count > 0;
-    if (!present) {
-        present = fields[910] != 0;
-    }
-    return present;
-}
-}   // namespace f4m_140d2f680
-
-// @f4 0x140d2f6b0
-// QueueWithOverflow<MuzzleFlash const *,32>::HasItems   ideferreddeleter.h:326
-namespace f4m_140d2f6c0 {
-// src: REASONED reports whether either the ring or deferred storage has pending entries.
-bool HasRingEntries64WithPendingAt938(const int* fields) {
-    const int to = fields[256];
-    const int from = fields[192];
-    const int count = (to & 63) >= (from & 63) ? ((to & 63) - (from & 63)) : ((to & 63) - (from & 63) + 64);
-    bool present = count > 0;
-    if (!present) {
-        present = fields[590] != 0;
-    }
-    return present;
-}
-}   // namespace f4m_140d2f6c0
-
-// @f4 0x140d2f6f0
-// QueueWithOverflow<MovieResource,4>::HasItems   ideferreddeleter.h:326
-namespace f4m_140d2f700 {
-// src: REASONED reports whether either the ring or deferred storage has pending entries.
-bool HasRingEntries8WithPendingAt5B8(const int* fields) {
-    const int to = fields[128];
-    const int from = fields[64];
-    const int count = (to & 7) >= (from & 7) ? ((to & 7) - (from & 7)) : ((to & 7) - (from & 7) + 8);
-    bool present = count > 0;
-    if (!present) {
-        present = fields[366] != 0;
-    }
-    return present;
-}
-}   // namespace f4m_140d2f700
-
 // @f4 0x140d2f730
 // QueueWithOverflow<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,64>::HasItems   ideferreddeleter.h:326
 namespace f4m_140d2f740 {
@@ -8103,102 +7841,6 @@ bool HasRingEntries128WithPendingAtE38_140d2f7c0(const int* fields) {
     return present;
 }
 }   // namespace f4m_140d2f7c0
-
-// @f4 0x140d2f7f0
-// QueueWithOverflow<BSTSmartPointer<BipedAnim,BSTSmartPointerIntrusiveRefCount>,64>::HasItems   ideferreddeleter.h:326
-namespace f4m_140d2f800 {
-// src: REASONED reports whether either the ring or deferred storage has pending entries.
-bool HasRingEntries128WithPendingAtE38_140d2f800(const int* fields) {
-    const int to = fields[448];
-    const int from = fields[384];
-    const int count = (to & 127) >= (from & 127) ? ((to & 127) - (from & 127)) : ((to & 127) - (from & 127) + 128);
-    bool present = count > 0;
-    if (!present) {
-        present = fields[910] != 0;
-    }
-    return present;
-}
-}   // namespace f4m_140d2f800
-
-// @f4 0x140d2f830
-// QueueWithOverflow<NiPointer<BSCloneReserver>,64>::HasItems   ideferreddeleter.h:326
-namespace f4m_140d2f840 {
-// src: REASONED reports whether either the ring or deferred storage has pending entries.
-bool HasRingEntries128WithPendingAtE38_140d2f840(const int* fields) {
-    const int to = fields[448];
-    const int from = fields[384];
-    const int count = (to & 127) >= (from & 127) ? ((to & 127) - (from & 127)) : ((to & 127) - (from & 127) + 128);
-    bool present = count > 0;
-    if (!present) {
-        present = fields[910] != 0;
-    }
-    return present;
-}
-}   // namespace f4m_140d2f840
-
-// @f4 0x140d2f870
-// QueueWithOverflow<NiPointer<BSTempEffect>,16>::HasItems   ideferreddeleter.h:326
-namespace f4m_140d2f880 {
-// src: REASONED reports whether either the ring or deferred storage has pending entries.
-bool HasRingEntries32WithPendingAt6B8(const int* fields) {
-    const int to = fields[160];
-    const int from = fields[96];
-    const int count = (to & 31) >= (from & 31) ? ((to & 31) - (from & 31)) : ((to & 31) - (from & 31) + 32);
-    bool present = count > 0;
-    if (!present) {
-        present = fields[430] != 0;
-    }
-    return present;
-}
-}   // namespace f4m_140d2f880
-
-// @f4 0x140d2f8b0
-// QueueWithOverflow<NiPointer<BSTempEffect>,2048>::HasItems   ideferreddeleter.h:326
-namespace f4m_140d2f8c0 {
-// src: REASONED reports whether either the ring or deferred storage has pending entries.
-bool HasRingEntries4096WithPendingAt14438(const int* fields) {
-    const int to = fields[12352];
-    const int from = fields[12288];
-    const int count = (to & 4095) >= (from & 4095) ? ((to & 4095) - (from & 4095)) : ((to & 4095) - (from & 4095) + 4096);
-    bool present = count > 0;
-    if (!present) {
-        present = fields[20750] != 0;
-    }
-    return present;
-}
-}   // namespace f4m_140d2f8c0
-
-// @f4 0x140d2f8f0
-// QueueWithOverflow<NiPointer<NiAVObject>,64>::HasItems   ideferreddeleter.h:326
-namespace f4m_140d2f900 {
-// src: REASONED reports whether either the ring or deferred storage has pending entries.
-bool HasRingEntries128WithPendingAtE38_140d2f900(const int* fields) {
-    const int to = fields[448];
-    const int from = fields[384];
-    const int count = (to & 127) >= (from & 127) ? ((to & 127) - (from & 127)) : ((to & 127) - (from & 127) + 128);
-    bool present = count > 0;
-    if (!present) {
-        present = fields[910] != 0;
-    }
-    return present;
-}
-}   // namespace f4m_140d2f900
-
-// @f4 0x140d2f930
-// QueueWithOverflow<NiPointer<QueuedFile>,64>::HasItems   ideferreddeleter.h:326
-namespace f4m_140d2f940 {
-// src: REASONED reports whether either the ring or deferred storage has pending entries.
-bool HasRingEntries128WithPendingAtE38_140d2f940(const int* fields) {
-    const int to = fields[448];
-    const int from = fields[384];
-    const int count = (to & 127) >= (from & 127) ? ((to & 127) - (from & 127)) : ((to & 127) - (from & 127) + 128);
-    bool present = count > 0;
-    if (!present) {
-        present = fields[910] != 0;
-    }
-    return present;
-}
-}   // namespace f4m_140d2f940
 
 // @f4 0x140d2f970
 // BSTSingletonSDM<CleanupQueue<`anonymous namespace'::Actor3DQueuePolicy,DoNothingCleanupPolicy,DoNothingProcessPolicy,DoNothingPostCleanupPolicy>,BSTSingletonSDMOpStaticBuffer>::InitSDM   bstsingleton.h:184
@@ -9252,40 +8894,6 @@ int PendingQueue::QueueWithOverflow_ItemCount_5() const
     return overflow.count + GetRingCount();
 }
 }   // namespace f4m_140d301f0
-
-// @f4 0x140d30250
-// QueueWithOverflow<BSTSmartPointer<BipedAnim,BSTSmartPointerIntrusiveRefCount>,64>::ItemCount   ideferreddeleter.h:338
-namespace f4m_140d30260 {
-// The object holding the two angles and the base value.  src: reasoned name
-struct Self {
-    uint8_t m_pad000[0x600];
-    int32_t m_iField600;    // +0x600
-    uint8_t m_pad604[0xfc];
-    int32_t m_iField700;    // +0x700
-    uint8_t m_pad704[0x734];
-    int32_t m_iFieldE38;    // +0xe38
-};
-
-// Returns the base value advanced by the wrapped difference of the two
-// masked angles.  src: reasoned name
-//
-// The masks are written inline in the comparison so cl keeps the game's
-// order: load edx (+0x700), load eax (+0x600), mask eax, mask edx.  Declaring
-// `int a = ...; int b = ...;` instead masks in load order (edx before eax).
-int QueueWithOverflow_ItemCount_7(Self* self)
-{
-    int32_t iB = self->m_iField700;
-    int32_t iA = self->m_iField600;
-
-    int32_t iDelta;
-    if ((iB & 0x7f) >= (iA & 0x7f))
-        iDelta = (iB & 0x7f) - (iA & 0x7f);
-    else
-        iDelta = (iB & 0x7f) - (iA & 0x7f) + 0x80;
-
-    return self->m_iFieldE38 + iDelta;
-}
-}   // namespace f4m_140d30260
 
 // @f4 0x140d30380
 // BSTSingletonSDM<CleanupQueue<`anonymous namespace'::Actor3DQueuePolicy,DoNothingCleanupPolicy,DoNothingProcessPolicy,DoNothingPostCleanupPolicy>,BSTSingletonSDMOpStaticBuffer>::KillSDM   bstsingleton.h:197
@@ -10738,142 +10346,6 @@ void QueueWithOverflow_Push_11(Owner* pOwner, const uint32_t* puiValue)
 }
 }   // namespace f4m_140d33ac0
 
-// @f4 0x140d33ca0
-// QueueWithOverflow<BSTSmartPointer<BipedAnim,BSTSmartPointerIntrusiveRefCount>,64>::Push   ideferreddeleter.h:275
-namespace f4m_140d33cb0 {
-// QueueWithOverflow<BSTSmartPointer<BipedAnim,BSTSmartPointerIntrusiveRefCount>,64>::Push  // src: PDB 1.10.155
-
-struct BipedAnimSmartPointer  // src: PDB 1.10.155
-{
-    long* pPtr;
-};
-
-struct LocklessItemQueue  // src: PDB 1.10.155
-{
-    char pad00[0x200];
-    char Queued[0x600];  // +0x200 (absolute 0x200)
-    char Free[0x600];    // +0x800 (absolute 0x800)
-};
-
-struct QueueWithOverflow  // src: PDB 1.10.155
-{
-    LocklessItemQueue ItemQueue;  // 0x000
-    BSSpinLock OverflowLock;      // 0xe00
-    char OverflowA[8];            // 0xe08
-};
-
-extern "C" BipedAnimSmartPointer* BSTLocklessQueue_PtrMultiProdCons_Next_6(void* apFree);
-extern "C" void BSTSmartPointer_op_assign(BipedAnimSmartPointer* apDest, const BipedAnimSmartPointer* apItem);
-extern "C" void BSTLocklessQueue_PtrMultiProdCons_Add_3(void* apQueued, BipedAnimSmartPointer* apItem);
-extern "C" void BSSpinLock_Lock(BSSpinLock* apLock, const char* apId);  // BSSpinLock::Lock  // src: PDB 1.10.155
-extern "C" BipedAnimSmartPointer* BSTObjectArena_Reserve_6(void* apArena);
-
-void QueueWithOverflow_Push_5(QueueWithOverflow* apQueue, const BipedAnimSmartPointer* apItem)
-{
-    BipedAnimSmartPointer* slot = BSTLocklessQueue_PtrMultiProdCons_Next_6(&apQueue->ItemQueue.Free);
-    if (slot != nullptr)
-    {
-        BSTSmartPointer_op_assign(slot, apItem);
-        BSTLocklessQueue_PtrMultiProdCons_Add_3(&apQueue->ItemQueue.Queued, slot);
-        return;
-    }
-
-    BSSpinLock* lock = &apQueue->OverflowLock;
-    BSSpinLock_Lock(lock, nullptr);
-
-    BipedAnimSmartPointer* overflow = BSTObjectArena_Reserve_6(&apQueue->OverflowA);
-    if (overflow != nullptr)
-    {
-        overflow->pPtr = apItem->pPtr;
-        if (apItem->pPtr != nullptr)
-            _InterlockedIncrement(apItem->pPtr);
-    }
-
-    if (lock != nullptr)
-    {
-        long lockCount = lock->lockCount;
-        long decremented = lockCount - 1;
-        if (decremented == 0)
-        {
-            lock->owningThread = decremented;
-            _mm_mfence();
-            _InterlockedCompareExchange((long*)&lock->lockCount, decremented, lockCount);
-        }
-        else
-        {
-            _InterlockedDecrement((long*)&lock->lockCount);
-        }
-    }
-}
-}   // namespace f4m_140d33cb0
-
-// @f4 0x140d33ff0
-// QueueWithOverflow<NiPointer<QueuedFile>,64>::Push   ideferreddeleter.h:275
-namespace f4m_140d34000 {
-// Takes the spin lock (0: no timeout).  src: reasoned name
-void BSSpinLock_Lock(BSSpinLock* lock, uint32_t spins) throw();
-
-// Releases one hold of the lock; the last hold clears the owner first.  src: modding community (BSSpinLock::Unlock)
-inline void UnlockSpin(BSSpinLock* lock)
-{
-    lock->Unlock();
-}
-
-// Holds a spin lock for a scope.  src: modding community (BSAutoLock)
-struct AutoLock {
-    BSSpinLock* lock;
-    AutoLock(BSSpinLock* l) : lock(l) { BSSpinLock_Lock(lock, 0); }
-    ~AutoLock() { if (lock) UnlockSpin(lock); }
-};
-
-// A reference-counted object.  src: reasoned name
-struct Counted {
-    char unknown000[0x30];
-    volatile long refCount;
-};
-
-// A counted pointer.  src: reasoned name
-struct CountedPtr {
-    Counted* object;
-    static Counted* Acquire(Counted* o)
-    {
-        if (o)
-            _InterlockedIncrement(&o->refCount);
-        return o;
-    }
-    CountedPtr(const CountedPtr& other) : object(other.object)
-    {
-        object = Acquire(other.object);
-    }
-};
-
-// A pool of queued pointers.  src: reasoned name
-struct PointerPool {
-    char unknown000[8];
-};
-
-// A queue of pointers guarded by a lock.  src: reasoned name
-struct PointerQueue {
-    char unknown000[0xe00];
-    BSSpinLock lock;
-    PointerPool pool;
-};
-
-bool BSTLocklessQueue_ObjQueueBase_AllocAndProduce_10(PointerQueue* queue) throw();
-CountedPtr* BSTObjectArena_Reserve_10(PointerPool* pool) throw();
-
-// Queues a copy of the pointer unless the queue is shut down.
-void QueueWithOverflow_Push_10(PointerQueue* queue, const CountedPtr* item)
-{
-    if (BSTLocklessQueue_ObjQueueBase_AllocAndProduce_10(queue))
-        return;
-    AutoLock guard(&queue->lock);
-    CountedPtr* slot = BSTObjectArena_Reserve_10(&queue->pool);
-    if (slot)
-        new (slot) CountedPtr(*item);
-}
-}   // namespace f4m_140d34000
-
 // @f4 0x140d34620
 // CleanupQueue<`anonymous namespace'::Actor3DQueuePolicy,DoNothingCleanupPolicy,DoNothingProcessPolicy,DoNothingPostCleanupPolicy>::QueueSize   ideferreddeleter.h:603
 namespace f4m_140d34630 {
@@ -11132,37 +10604,6 @@ void* BSTObjectArena_Reserve_4(Queue* q) {
 }
 }   // namespace f4m_140d35050
 
-// @f4 0x140d354b0
-// QueueInternals::ClearItem<BSTSmartPointer<BipedAnim,BSTSmartPointerIntrusiveRefCount>,1>::Run   ideferreddeleter.h:248
-namespace f4m_140d354c0 {
-extern "C" void BipedAnim_dtor(void* self);
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-extern "C" uint32_t DAT_1438cce00;
-extern "C" uint8_t DAT_1438cc980;
-
-struct RefCounted_14066b650 {
-    volatile long refCount;
-};
-
-extern "C" void QueueInternals_ClearItem_Run(RefCounted_14066b650** self)
-{
-    RefCounted_14066b650* obj = *self;
-    if (obj == nullptr) {
-        return;
-    }
-    *self = nullptr;
-    if (_InterlockedDecrement(&obj->refCount) != 0) {
-        return;
-    }
-    BipedAnim_dtor(obj);
-    if (DAT_1438cce00 != 2) {
-        MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-    }
-    MemoryManager_Deallocate(&DAT_1438cc980, obj, false);
-}
-}   // namespace f4m_140d354c0
-
 // @f4 0x142a9efd0
 // `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''   bspointerhandlemanager.h:615
 namespace f4m_142a9efe0 {
@@ -11195,19 +10636,6 @@ void init_HandleManagerLock()
     BSReadWriteLock_ctor(BSPointerHandleManager_HandleManagerLock);
 }
 }   // namespace f4m_142a9f010
-
-// @f4 0x142a9f010
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::EntryD   bsresourcestreamer.h:162
-namespace f4m_142a9f020 {
-void destroy_MaxKeyValue();
-void atexit_f(void (*cleanup)());
-
-// Registers the static object's teardown with the engine atexit helper.
-void init_MaxKeyValue()
-{
-    atexit_f(destroy_MaxKeyValue);
-}
-}   // namespace f4m_142a9f020
 
 // @f4 0x142a9f020
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTraits<BGSTerrainVisibilityDataDB::DBTraits,BSResource::Ent   bsresourcestreamer.h:162
@@ -11396,16 +10824,6 @@ void DestroyNiPtrArray_142bd95b0() {
     }
 }
 }   // namespace f4m_142bd95b0
-
-// @f4 0x142bd9600
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::
-namespace f4m_142bd9610 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue()
-{
-}
-}   // namespace f4m_142bd9610
 
 // @f4 0x142bd9610
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTraits<BGSTerrainVisibilityDataDB::DBTraits,BSResourc

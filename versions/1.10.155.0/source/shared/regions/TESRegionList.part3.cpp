@@ -831,68 +831,6 @@ bool lambda_278cbd02(void** handle)
 }
 }   // namespace f4m_140292e80
 
-// @f4 0x140292eb0
-// BSSimpleList<TESRegion *>::~BSSimpleList<TESRegion *>   bssimplelist.inl:40
-namespace f4m_140292ec0 {
-struct ListNode {
-    void* field_0;
-    ListNode* next;
-};
-
-extern int DAT_1438cce00;
-extern char DAT_1438cc980;
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, int flags);
-
-// Releases every node of a singly linked list, recursively releasing each node's own list.
-void BSSimpleList_dtor(ListNode* list)
-{
-    while (list->next) {
-        ListNode* next = list->next->next;
-        list->next->next = 0;
-        ListNode* node = list->next;
-        if (node) {
-            BSSimpleList_dtor(node);
-            if (DAT_1438cce00 != 2)
-                MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-            MemoryManager_Deallocate(&DAT_1438cc980, node, 0);
-        }
-        list->next = next;
-    }
-    list->field_0 = 0;
-}
-}   // namespace f4m_140292ec0
-
-// @f4 0x140292f50
-// BSSimpleList<TESRegion *>::`scalar deleting destructor'
-namespace f4m_140292f60 {
-extern int DAT_1438cce00;
-extern BSSpinLock DAT_1438cc980;
-extern void MemoryManager_UpdateInitState(BSSpinLock*, int*);
-extern void MemoryManager_Deallocate(BSSpinLock*, void*, int);
-extern void BSSimpleList_RemoveAll(void*, int, int);
-
-// Stand-in (Q5 flagged until include/ has the class).
-class Cls140292f60 {
-public:
-    void* vtbl;             // +0x00 (unused here; shape-compatible)
-
-    Cls140292f60* BSSimpleList_scalar_deleting_destructor(int flags);
-};
-
-Cls140292f60* Cls140292f60::BSSimpleList_scalar_deleting_destructor(int flags)
-{
-    BSSimpleList_RemoveAll(this, 0, 0);
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(&DAT_1438cc980, this, 0);
-    }
-    return this;
-}
-}   // namespace f4m_140292f60
-
 // @f4 0x140292fb0
 // TESRegionList::`scalar deleting destructor'
 namespace f4m_140292fc0 {
@@ -989,52 +927,6 @@ void BSSimpleList_Remove(ListNode* list, void* const* item, NodeDeleter deleter,
     }
 }
 }   // namespace f4m_1402930b0
-
-// @f4 0x1402931d0
-// BSSimpleList<TESRegion *>::RemoveAll   bssimplelist.inl:19
-namespace f4m_1402931e0 {
-struct MemoryManager;
-extern MemoryManager DAT_1438cc980;
-extern int32_t DAT_1438cce00;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
-
-struct ListNode
-{
-    void* item;
-    ListNode* next;
-};
-
-typedef void (*NodeDisposer)(ListNode* node, void* context);
-
-inline void FreeListNode(ListNode* node)
-{
-    if (DAT_1438cce00 != 2)
-        MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-    MemoryManager_Deallocate(&DAT_1438cc980, node, false);
-}
-
-void BSSimpleList_RemoveAll(ListNode* head, NodeDisposer dispose, void* context)
-{
-    while (head->next)
-    {
-        ListNode* following = head->next->next;
-        head->next->next = 0;
-        if (dispose)
-        {
-            dispose(head->next, context);
-        }
-        else if (ListNode* node = head->next)
-        {
-            BSSimpleList_RemoveAll(node, 0, 0);
-            FreeListNode(node);
-        }
-        head->next = following;
-    }
-    head->item = 0;
-}
-}   // namespace f4m_1402931e0
 
 // @f4 0x1402932a0
 // BSSimpleList<TESRegion *>::RemoveHead   bssimplelist.inl:190

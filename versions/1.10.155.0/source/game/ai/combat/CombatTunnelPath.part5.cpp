@@ -1528,81 +1528,6 @@ Registrant* AutoRegisterCombatObject_ctor(Registrant* object)
 }
 }   // namespace f4m_1409bb2b0
 
-// @f4 0x1409bb440
-// CombatBlackboardKey<AITimer>::CombatBlackboardKey<AITimer>   combatblackboard.inl:513
-namespace f4m_1409bb450 {
-extern void* DAT_142d10218[];  // the vtable of CombatBlackboardKey<AITimer> (src: RTTI)
-extern __declspec(thread) uint32_t etMemContextS;  // this thread's context word
-
-class CombatBlackboardKeyRegistry;
-
-// src: RTTI (CombatBlackboardKey<AITimer>), seen as its vtable.
-struct CombatBlackboardKeyView_AITimer {
-    void** vtable;  // 00
-};
-
-void CombatBlackboardMemberBase_ctor(CombatBlackboardKeyView_AITimer* key);  // the base part's constructor
-CombatBlackboardKeyRegistry* BSTSingletonImplicit_QInstance_2();  // the registry
-void CombatBlackboardManager_AddMember(CombatBlackboardKeyRegistry* registry, CombatBlackboardKeyView_AITimer* key);  // registers the key
-
-// src: RTTI (CombatBlackboardKey<AITimer>'s constructor, written out as a free function). Builds the base part,
-// sets the vtable and registers the key with the thread's context word set to 0x71 for the call; returns it.
-CombatBlackboardKeyView_AITimer* CombatBlackboardKey_ctor(CombatBlackboardKeyView_AITimer* key)
-{
-    CombatBlackboardMemberBase_ctor(key);
-    key->vtable = DAT_142d10218;
-    uint32_t saved = etMemContextS;
-    etMemContextS = 0x71;
-    CombatBlackboardManager_AddMember(BSTSingletonImplicit_QInstance_2(), key);
-    etMemContextS = saved;
-    return key;
-}
-}   // namespace f4m_1409bb450
-
-// @f4 0x1409bb4b0
-// CombatBlackboardMember<CombatBlackboardMemberBase,AITimer>::CombatBlackboardMember<CombatBlackboardMemberBase,AITimer>   combatblackboard.h:54
-namespace f4m_1409bb4c0 {
-extern char DAT_142d101c8;
-
-struct VtableObject {
-    void* vtable;
-};
-
-void CombatBlackboardMemberBase_ctor(VtableObject* object);
-
-// Initializes the base part, then stores this type's vtable.
-VtableObject* CombatBlackboardMember_ctor(VtableObject* object)
-{
-    CombatBlackboardMemberBase_ctor(object);
-    object->vtable = &DAT_142d101c8;
-    return object;
-}
-}   // namespace f4m_1409bb4c0
-
-// @f4 0x1409bb4e0
-// CombatDelegate<void __cdecl(CombatPathTeleportEvent const &)>::CombatDelegate<void __cdecl(CombatPathTeleportEvent const &)>   combatdelegate.h:87
-namespace f4m_1409bb4f0 {
-struct Object_1409bb4f0;
-
-Object_1409bb4f0* CombatPtr_ctor(Object_1409bb4f0* object, uint64_t arg); // base constructor
-
-struct Object_1409bb4f0
-{
-    Object_1409bb4f0* CombatDelegate_ctor(uint64_t arg, uint64_t value);
-
-    uint8_t  unk00[0x10];
-    uint64_t value; // 0x10
-};
-
-// Constructor: builds the base, then stores the value.
-Object_1409bb4f0* Object_1409bb4f0::CombatDelegate_ctor(uint64_t arg, uint64_t value)
-{
-    CombatPtr_ctor(this, arg);
-    this->value = value;
-    return this;
-}
-}   // namespace f4m_1409bb4f0
-
 // @f4 0x1409bb620
 // AutoRegisterCombatObject<CombatTunnelPathController>::`scalar deleting destructor'
 namespace f4m_1409bb630 {
@@ -1636,54 +1561,6 @@ void* AutoRegisterCombatObject_scalar_deleting_destructor(PolymorphicObject* obj
     return object;
 }
 }   // namespace f4m_1409bb630
-
-// @f4 0x1409bb760
-// CombatBlackboardKey<AITimer>::`scalar deleting destructor'
-namespace f4m_1409bb770 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void CombatBlackboardMemberBase_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-
-void* CombatBlackboardKey_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    CombatBlackboardMemberBase_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_1409bb770
-
-// @f4 0x1409bb7c0
-// CombatBlackboardMember<CombatBlackboardMemberBase,AITimer>::`scalar deleting destructor'
-namespace f4m_1409bb7d0 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void CombatBlackboardMemberBase_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-
-void* CombatBlackboardMember_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    CombatBlackboardMemberBase_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_1409bb7d0
 
 // @f4 0x1409bb890
 // CombatTunnelPathController::`scalar deleting destructor'
@@ -1843,65 +1720,6 @@ CombatObjectBase* BSTDerivedCreator<CombatTunnelPathController, CombatObjectBase
 }
 }   // namespace f4m_1409bb900
 
-// @f4 0x1409bb990
-// CombatBlackboardMember<CombatBlackboardMemberBase,AITimer>::CreateObject   combatblackboard.h:58
-namespace f4m_1409bb9a0 {
-// src: reasoned name. A pointer-sized item.
-struct PlacedPointerItem {
-    void* value;
-};
-
-// src: reasoned name (one instance of a container template; the first parameter is the unused owner). Copies the
-// value into the slot when there is one (placement new).
-void CombatBlackboardMember_CreateObject(void* owner, PlacedPointerItem* slot, const PlacedPointerItem* value)
-{
-    new (slot) PlacedPointerItem(*value);
-}
-}   // namespace f4m_1409bb9a0
-
-// @f4 0x1409bb9a0
-// CombatBlackboardMember<CombatBlackboardMemberBase,AITimer>::CreateObject   combatblackboard.h:57
-namespace f4m_1409bb9b0 {
-// src: reasoned name. A pair of float bounds.
-struct FloatBounds {
-    float low;   // 00
-    float high;  // 04
-};
-
-// src: reasoned name (one instance of a reset helper). Sets both bounds of a non-null pair to -FLT_MAX; the first
-// argument is unused.
-void CombatBlackboardMember_CreateObject_2(void* unused, FloatBounds* bounds)
-{
-    if (bounds) {
-        bounds->low = -FLT_MAX;
-        bounds->high = -FLT_MAX;
-    }
-}
-}   // namespace f4m_1409bb9b0
-
-// @f4 0x1409bb9e0
-// CombatBlackboardMember<CombatBlackboardMemberBase,AITimer>::DestroyObject   combatblackboard.h:59
-namespace f4m_1409bb9f0 {
-// Does nothing (an empty override or callback).
-void CombatBlackboardMember_DestroyObject()
-{
-}
-}   // namespace f4m_1409bb9f0
-
-// @f4 0x1409bba10
-// CombatEvent::GenerateClassType   combatevent.h:30
-namespace f4m_1409bba20 {
-uint32_t* BSCRC32_GenerateCRC_2(uint32_t* id, const char* name, void* unk1, void* unk2);  // looks the type name up
-
-// src: reasoned name (one instance of a template). Looks the name up and returns the id it gives.
-uint32_t CombatEvent_GenerateClassType(const char* name)
-{
-    uint32_t id;
-    BSCRC32_GenerateCRC_2(&id, name, 0, 0);
-    return id;
-}
-}   // namespace f4m_1409bba20
-
 // @f4 0x1409bba40
 // CombatPathMovementMessageEvent<CombatPathTeleportEvent>::GetClassType   combatpathutilities.h:287
 namespace f4m_1409bba50 {
@@ -1947,28 +1765,6 @@ uint32_t CombatPathMovementMessageEvent<CombatPathTeleportEvent>::GetClassType()
 }
 }   // namespace f4m_1409bba50
 
-// @f4 0x1409bbad0
-// CombatPathTeleportEvent::GetClassType   combatevents.h:127
-namespace f4m_1409bbae0 {
-uint32_t* BSCRC32_GenerateCRC_2(uint32_t* id, const char* name, void* unk1, void* unk2);  // looks the type name up
-
-extern uint32_t DAT_145a5d180;  // initialization flags of the cached id below (bit 0 once computed)
-extern uint32_t DAT_145a5d17c;  // the cached type id
-
-// src: STRING "CombatPathTeleportEvent" (the type name looked up once and cached); reasoned name for the rest. Returns the id of the
-// type, computing it the first time.
-uint32_t CombatPathTeleportEvent_GetClassType()
-{
-    uint32_t id;
-    if (!(DAT_145a5d180 & 1)) {
-        DAT_145a5d180 |= 1;
-        BSCRC32_GenerateCRC_2(&id, "CombatPathTeleportEvent", 0, 0);
-        DAT_145a5d17c = id;
-    }
-    return DAT_145a5d17c;
-}
-}   // namespace f4m_1409bbae0
-
 // @f4 0x1409bbb20
 // CombatTunnelPathController::GetClassType   combattunnelpath.h:78
 namespace f4m_1409bbb30 {
@@ -1986,16 +1782,6 @@ uint32_t CombatTunnelPathController_GetClassType()
     return DAT_145a5d170;
 }
 }   // namespace f4m_1409bbb30
-
-// @f4 0x1409bbb60
-// CombatBlackboardMember<CombatBlackboardMemberBase,AITimer>::GetObjectSize   combatblackboard.h:56
-namespace f4m_1409bbb70 {
-// Returns the fixed value 0x8; what the value means is not known yet.
-int CombatBlackboardMember_GetObjectSize()
-{
-    return 0x8;
-}
-}   // namespace f4m_1409bbb70
 
 // @f4 0x1409bbba0
 // BSPathingNode::IsWaypointNode   bspathingnode.h:258
@@ -2015,47 +1801,6 @@ uint32_t Object_1409bbbb0::BSPathingNode_IsWaypointNode() const
     return flag;
 }
 }   // namespace f4m_1409bbbb0
-
-// @f4 0x1409bbbb0
-// CombatBlackboardMember<CombatBlackboardMemberBase,AITimer>::LoadObject   combatblackboard.inl:488
-namespace f4m_1409bbbc0 {
-void AITimer_LoadGame(void*, void*, void*);
-
-void CombatBlackboardMember_LoadObject(void* apArg1, void* apArg2, void* apArg3)
-{
-    AITimer_LoadGame(apArg3, apArg2, apArg3);
-}
-}   // namespace f4m_1409bbbc0
-
-// @f4 0x1409bbbc0
-// CombatBlackboardMember<CombatBlackboardMemberBase,AITimer>::MergeObjects   combatblackboard.inl:470
-namespace f4m_1409bbbd0 {
-// src: reasoned name. Two floats compared by their sum.
-struct FloatPair {
-    float first;   // 00
-    float second;  // 04
-};
-
-// src: reasoned name (one instance of a min-by-sum template; the first parameter is unused). Keeps in the first
-// pair whichever of the two has the smaller sum.
-void CombatBlackboardMember_MergeObjects(void* owner, FloatPair* pair, const FloatPair* other)
-{
-    const FloatPair* smaller = (pair->second + pair->first > other->second + other->first) ? other : pair;
-    *pair = *smaller;
-}
-}   // namespace f4m_1409bbbd0
-
-// @f4 0x1409bbc00
-// CombatEventT<CombatPathTeleportEvent>::QEventID   combatevent.h:38
-namespace f4m_1409bbc10 {
-extern uint32_t CombatEventT_uiEventID;  // a 32-bit setting or counter
-
-// src: reasoned name (one instance of a value getter). Returns the value.
-uint32_t CombatEventT_QEventID()
-{
-    return CombatEventT_uiEventID;
-}
-}   // namespace f4m_1409bbc10
 
 // @f4 0x1409bbc10
 // CombatTunnelPathController::QFlag   combattunnelpath.h:64
@@ -2113,17 +1858,6 @@ uint32_t bhkCharacterController_QSupportMaterial(const FieldHolder_u32_41c* hold
     return holder->field;
 }
 }   // namespace f4m_1409bbc50
-
-// @f4 0x1409bbc50
-// CombatBlackboardMember<CombatBlackboardMemberBase,AITimer>::SaveObject   combatblackboard.inl:479
-namespace f4m_1409bbc60 {
-void AITimer_SaveGame(void*, void*, void*);
-
-void CombatBlackboardMember_SaveObject(void* apArg1, void* apArg2, void* apArg3)
-{
-    AITimer_SaveGame(apArg3, apArg2, apArg3);
-}
-}   // namespace f4m_1409bbc60
 
 // @f4 0x1409bbc60
 // CombatPathingRequest::SetFlag   combatpathingrequest.h:89
@@ -2254,34 +1988,6 @@ void init_MaxKeyValue_3()
     atexit_f(&destroy_MaxKeyValue_3);
 }
 }   // namespace f4m_142a73590
-
-// @f4 0x142a73590
-// `dynamic initializer for 'CombatEventT<CombatPathStartedEvent>::uiEventID''   combatevent.inl:23
-namespace f4m_142a735a0 {
-extern uint32_t DAT_145a594e0;
-extern uint32_t CombatEventT_uiEventID_2;
-
-void init_uiEventID()
-{
-    uint32_t value = DAT_145a594e0;
-    CombatEventT_uiEventID_2 = value;
-    DAT_145a594e0 = value + 1;
-}
-}   // namespace f4m_142a735a0
-
-// @f4 0x142a735b0
-// `dynamic initializer for 'CombatEventT<CombatPathTeleportEvent>::uiEventID''   combatevent.inl:23
-namespace f4m_142a735c0 {
-extern uint32_t DAT_145a594e0;
-extern uint32_t CombatEventT_uiEventID;
-
-void init_uiEventID_2()
-{
-    uint32_t value = DAT_145a594e0;
-    CombatEventT_uiEventID = value;
-    DAT_145a594e0 = value + 1;
-}
-}   // namespace f4m_142a735c0
 
 // @f4 0x142a735d0
 // `dynamic initializer for 'CombatTunnelPathRestrictTimerKey''   combattunnelpath.cpp:45

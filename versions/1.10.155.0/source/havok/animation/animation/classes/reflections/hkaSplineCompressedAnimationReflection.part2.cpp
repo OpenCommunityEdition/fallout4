@@ -77,19 +77,6 @@ void* getVtablehkaSplineCompressedAnimation_f()
 }
 }   // namespace f4m_141ddf3f0
 
-// @f4 0x141ddf420
-// hkaAnimation::hkaAnimation   hkaanimation.h:251
-namespace f4m_141ddf430 {
-struct DispatchObject141ddf430 { const void* dispatch; };
-extern const char DAT_142de4248[];
-
-DispatchObject141ddf430* hkaAnimation_ctor(DispatchObject141ddf430* self)
-{
-    self->dispatch = DAT_142de4248;
-    return self;
-}
-}   // namespace f4m_141ddf430
-
 // @f4 0x141ddf430
 // hkaSplineCompressedAnimation::hkaSplineCompressedAnimation   hkasplinecompressedanimation.h:190
 namespace f4m_141ddf440 {
@@ -107,42 +94,6 @@ uint64_t hkaSplineCompressedAnimation_ctor(uint64_t arg1, uint64_t arg2)
     return arg1;
 }
 }   // namespace f4m_141ddf440
-
-// @f4 0x141ddf4c0
-// hkaSplineCompressedAnimation::`scalar deleting destructor'
-namespace f4m_141ddf4d0 {
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
-extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
-extern "C" void hkaSplineCompressedAnimation_dtor(void* self);
-
-struct Allocator {
-    virtual void v0();
-    virtual void v1();
-    virtual void Free(void* p, uint32_t size);
-};
-
-struct TlsBlock {
-    uint8_t unk00[0x58];
-    Allocator* alloc58;
-};
-
-struct hkObj {
-    void* vtbl;
-    uint16_t unk08;
-    uint16_t memSizeAndFlags;
-};
-
-hkObj* target_141ddf4d0(hkObj* self, uint32_t flags) {
-    hkaSplineCompressedAnimation_dtor(self);
-    if (flags & 1) {
-        uint16_t sz = self->memSizeAndFlags;
-        uint32_t allocSize = (sz == 0xffff) ? 0xb0 : sz;
-        TlsBlock* tls = reinterpret_cast<TlsBlock*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        tls->alloc58->Free(self, allocSize);
-    }
-    return self;
-}
-}   // namespace f4m_141ddf4d0
 
 // @f4 0x142af9370
 // `dynamic initializer for 'hkaSplineCompressedAnimationAnimationCompressionParamsClass''   hkasplinecompressedanimationreflection.cpp:144

@@ -49,7 +49,6 @@
 "?hkVertexFormat_s_dataTypeToSize@f4m_142002a00@@3QBEB": "?s_dataTypeToSize@hkVertexFormat@@2QBEB"
 },
 "7": {
-"??0?$hkLocalArray@UBuffer@LockedVertices@hkMeshVertexBuffer@f4m_142004f80@@@f4m_142004f80@@QEAA@H@Z": "??0?$hkLocalArray@UBuffer@LockedVertices@hkMeshVertexBuffer@@@@QEAA@H@Z",
 "??0hkVertexFormat@f4m_142001b30@@QEAA@XZ": "??0hkVertexFormat@@QEAA@XZ",
 "??8hkVertexFormat@f4m_142001b30@@QEBA_NAEBU01@@Z": "??8hkVertexFormat@@QEBA_NAEBU0@@Z",
 "?ConvertVertex_142003730@f4m_142003730@@YAXPEBUVertexBuf_142003730@1@PEAU21@H@Z": "hkMeshVertexBufferUtil_convertInt16ToUint8Dword",
@@ -66,7 +65,6 @@
 "?DAT_143828610@f4m_1420002c0@@3VhkVector4f@@B": "?g_vectorfConstants@@3QBT__m128@@B+0x1c0",
 "?DAT_143828610@f4m_142003840@@3T__m128@@B": "?g_vectorfConstants@@3QBT__m128@@B+0x1c0",
 "?addElement@hkVertexFormat@f4m_1420023e0@@QEAAXAEBUElement@12@@Z": "?addElement@hkVertexFormat@@QEAAXAEBUElement@1@@Z",
-"?allocateFromNewSlab@hkLifoAllocator@f4m_142004f80@@IEAAPEAXH@Z": "?allocateFromNewSlab@hkLifoAllocator@@IEAAPEAXH@Z",
 "?convert@hkMeshVertexBufferUtil@f4m_142001ab0@@SAXAEBUBuffer@LockedVertices@hkMeshVertexBuffer@2@0H@Z": "?convert@hkMeshVertexBufferUtil@@SAXAEBUBuffer@LockedVertices@hkMeshVertexBuffer@@0H@Z",
 "?convert@hkMeshVertexBufferUtil@f4m_142001ab0@@SAXAEBULockedVertices@hkMeshVertexBuffer@2@0@Z": "?convert@hkMeshVertexBufferUtil@@SAXAEBULockedVertices@hkMeshVertexBuffer@@0@Z",
 "?convert@hkMeshVertexBufferUtil@f4m_142001b30@@SAXAEBUBuffer@LockedVertices@hkMeshVertexBuffer@2@0H@Z": "?convert@hkMeshVertexBufferUtil@@SAXAEBUBuffer@LockedVertices@hkMeshVertexBuffer@@0H@Z",
@@ -81,7 +79,6 @@
 "?getElementVectorArray@hkMeshVertexBufferUtil@f4m_142000860@@SA?AUhkResult@@AEBUBuffer@LockedVertices@hkMeshVertexBuffer@2@PEAMH@Z": "?getElementVectorArray@hkMeshVertexBufferUtil@@SA?AUhkResult@@AEBUBuffer@LockedVertices@hkMeshVertexBuffer@@PEAMH@Z",
 "?getElementVectorArray@hkMeshVertexBufferUtil@f4m_142000860@@SA?AUhkResult@@AEBULockedVertices@hkMeshVertexBuffer@2@HAEBVhkBitField@2@PEAM@Z": "?getElementVectorArray@hkMeshVertexBufferUtil@@SA?AUhkResult@@AEBULockedVertices@hkMeshVertexBuffer@@HAEBVhkBitField@@PEAM@Z",
 "?getIndexedElementVectorArray@hkMeshVertexBufferUtil@f4m_1420002c0@@SA?AUhkResult@@AEBUBuffer@LockedVertices@hkMeshVertexBuffer@2@PEBHPEAMH@Z": "?getIndexedElementVectorArray@hkMeshVertexBufferUtil@@SA?AUhkResult@@AEBUBuffer@LockedVertices@hkMeshVertexBuffer@@PEBHPEAMH@Z",
-"?hkMemoryRouter_s_memoryRouter@f4m_142004f80@@3KA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
 "?hkMeshVertexBufferUtil_bufferHasWeights@f4m_142003290@@YA_NPEAUObject_142003290@1@@Z": "?bufferHasWeights@hkMeshVertexBufferUtil@@SA_NPEAVhkMeshVertexBuffer@@@Z",
 "?hkMeshVertexBufferUtil_bufferIsSkinnable@f4m_1420031f0@@YA_NPEAUBuffer@1@@Z": "?bufferIsSkinnable@hkMeshVertexBufferUtil@@SA_NPEAVhkMeshVertexBuffer@@@Z",
 "?hkMeshVertexBufferUtil_cloneBuffer@f4m_142003450@@YA_KPEA_J0@Z": "?cloneBuffer@hkMeshVertexBufferUtil@@SAPEAVhkMeshVertexBuffer@@PEAVhkMeshSystem@@PEAV2@@Z",

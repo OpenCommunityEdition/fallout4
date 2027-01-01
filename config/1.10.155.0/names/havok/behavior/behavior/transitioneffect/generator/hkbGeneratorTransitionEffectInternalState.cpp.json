@@ -1,23 +1,10 @@
 {
 "2": {
 "?DAT_142de98a0@f4m_1419be8c0@@3PEAXEA": "??_7hkbGeneratorTransitionEffectInternalState@@6B@",
-"?DAT_142de98a0@f4m_1419be9f0@@3PAEA": "??_7hkbGeneratorTransitionEffectInternalState@@6B@",
 "?hkMemoryRouter_s_memoryRouter@f4m_1419be8c0@@3IA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
-"?hkbGeneratorTransitionEffectInternalState_ctor@f4m_1419be9f0@@YAPEAUObject@1@PEAU21@@Z": "??0hkbGeneratorTransitionEffectInternalState@@QEAA@XZ",
 "?hkbGeneratorTransitionEffect_createInternalState@f4m_1419be8c0@@YAPEAXXZ": "?createInternalState@hkbGeneratorTransitionEffect@@UEAAPEAVhkReferencedObject@@XZ",
 "?hkbGeneratorTransitionEffect_getInternalState@f4m_1419be910@@YAX_J0@Z": "?getInternalState@hkbGeneratorTransitionEffect@@UEBAXAEAVhkReferencedObject@@@Z",
 "?hkbGeneratorTransitionEffect_setInternalState@f4m_1419be980@@YAX_J0@Z": "?setInternalState@hkbGeneratorTransitionEffect@@UEAAXAEBVhkReferencedObject@@@Z",
-"DAT_142c4a7c0": "??_7hkBaseObject@@6B@",
-"hkMemoryRouter_s_memoryRouter": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A"
-},
-"3": {
-"?DAT_142c4a7c0@f4m_1419bea10@@3PAEA": "??_7hkBaseObject@@6B@",
-"?hkMemoryRouter_s_memoryRouter@f4m_1419bea20@@3IA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
-"?hkMemoryRouter_s_memoryRouter@f4m_1419bea50@@3KA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
-"?hkbGeneratorTransitionEffectInternalState_dtor@f4m_1419bea10@@YAPEAXPEAUObject@1@@Z": "??1hkbGeneratorTransitionEffectInternalState@@UEAA@XZ",
-"?hkbGeneratorTransitionEffectInternalState_op_delete@f4m_1419bea50@@YAXPEAUGameObject@1@_K@Z": "??3hkbGeneratorTransitionEffectInternalState@@SAXPEAX_K@Z",
-"?hkbGeneratorTransitionEffectInternalState_op_new@f4m_1419bea20@@YAX_K@Z": "??2hkbGeneratorTransitionEffectInternalState@@SAPEAX_K@Z",
-"?target_1419beaa0@f4m_1419beaa0@@YAPEAUhkObj@1@PEAU21@I@Z": "??_EhkbGeneratorTransitionEffectInternalState@@UEAAPEAXI@Z",
 "DAT_142c4a7c0": "??_7hkBaseObject@@6B@",
 "hkMemoryRouter_s_memoryRouter": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A"
 }

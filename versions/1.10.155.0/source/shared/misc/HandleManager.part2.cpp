@@ -251,47 +251,6 @@ bool lambda_a06b38bf(void** handle)
 }
 }   // namespace f4m_1401d4e80
 
-// @f4 0x1429b2380
-// `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''   bspointerhandlemanager.h:615
-namespace f4m_1429b2390 {
-class BSHandleRefObject;
-
-struct HandleEntry
-{
-    BSHandleRefObject* object;
-    uint64_t unk08;
-};
-
-extern HandleEntry DAT_1438cd038[0x200000];
-
-void destroy_HandleEntries();
-int atexit_f(void (*func)());
-
-// Clears the object pointer of every handle entry and schedules the table's release at exit.
-void init_HandleEntries()
-{
-    int remaining = 0x1fffff;
-    HandleEntry* entry = DAT_1438cd038;
-    do
-    {
-        entry->object = 0;
-        ++entry;
-    } while (--remaining >= 0);
-    atexit_f(destroy_HandleEntries);
-}
-}   // namespace f4m_1429b2390
-
-// @f4 0x1429b23b0
-// `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleManagerLock''   bspointerhandlemanager.h:614
-namespace f4m_1429b23c0 {
-extern uint8_t BSPointerHandleManager_HandleManagerLock;
-void* BSReadWriteLock_ctor(void*);
-
-void* init_HandleManagerLock(void) {
-    return BSReadWriteLock_ctor(&BSPointerHandleManager_HandleManagerLock);
-}
-}   // namespace f4m_1429b23c0
-
 // @f4 0x1429b23c0
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::EntryD   bsresourcestreamer.h:162
 namespace f4m_1429b23d0 {
@@ -325,40 +284,6 @@ void SubgraphDataUtils_init_EmptyIdentifierSC()
 	SubgraphIdentifier_ctor(EmptyIdentifierSC_f, 0);
 }
 }   // namespace f4m_1429b23f0
-
-// @f4 0x142b5aa20
-// `dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''
-namespace f4m_142b5aa30 {
-class BSHandleRefObject142b5aa30 {
-public:
-    virtual ~BSHandleRefObject142b5aa30();
-    virtual void DeleteThis();
-
-    volatile long referenceCountAndFlags;
-};
-
-struct ObjectHandleSlot142b5aa30 {
-    BSHandleRefObject142b5aa30* object;
-    uint64_t handleState;
-};
-
-const int objectHandleSlotCount = 1 << 21;
-extern ObjectHandleSlot142b5aa30 DAT_1438cd038[objectHandleSlotCount];
-
-// src: reasoned name from releasing every object reference in the global handle table.
-void ReleaseObjectHandleTable_142b5aa30()
-{
-    const long referenceCountMask = 0x3ff;
-    int remaining = objectHandleSlotCount - 1;
-    ObjectHandleSlot142b5aa30* slot = DAT_1438cd038 + objectHandleSlotCount;
-    do {
-        BSHandleRefObject142b5aa30* object = (--slot)->object;
-        if (object && (_InterlockedDecrement(&object->referenceCountAndFlags) & referenceCountMask) == 0) {
-            object->DeleteThis();
-        }
-    } while (--remaining >= 0);
-}
-}   // namespace f4m_142b5aa30
 
 // @f4 0x142b5aa80
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::

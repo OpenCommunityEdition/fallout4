@@ -7,6 +7,7 @@
 #include "havok/source/common/base/container/localarray/hklocalarray.h"
 #include "havok/source/common/base/types/hkrefptr.h"
 
+template hkLocalArray<char const *>::hkLocalArray(int);
 template hkLocalArray<char const *>::~hkLocalArray<char const *>();
 template void hkRefPtr<hkbDockingTarget>::operator=(hkbDockingTarget *);
 template hkbVariableBounds & hkArrayBase<hkbVariableBounds>::operator[](int);

@@ -13,9 +13,6 @@
 "NiGeometryData_ms_usNextID": "?ms_usNextID@NiGeometryData@@1GA",
 "NiPoint3_ZERO": "?ZERO@NiPoint3@@2V1@B"
 },
-"3": {
-"?NiColorA_op_differs@f4m_141bb03f0@@YA_NPEBUVector4@1@0@Z": "??9NiColorA@@QEBA_NAEBV0@@Z"
-},
 "4": {
 "?IsEqual@NiGeometryData@f4m_141bae950@@UEAA_NPEAVNiObject@2@@Z": "?IsEqual@NiGeometryData@@UEAA_NPEAVNiObject@@@Z",
 "?IsEqual@NiObject@f4m_141bae950@@UEAA_NPEAV12@@Z": "?IsEqual@NiObject@@UEAA_NPEAV1@@Z",

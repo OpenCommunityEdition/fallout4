@@ -1545,31 +1545,6 @@ int Find_f(SearchObject* object, SearchValue* target, uint32_t startIndex)
 }
 }   // namespace f4m_1406a83a0
 
-// @f4 0x1406a8740
-// BGSPackageDataNameMap::NameMapData::NameMapData   bgsnamedpackagedata.h:174
-namespace f4m_1406a8750 {
-struct FUN_1406a8750_Object;
-void BSFixedString_ctor(FUN_1406a8750_Object* object);
-
-// Reasoned: constructor; after the base part, sets the two bytes at 0x08 (0xff, 0x01).
-struct FUN_1406a8750_Object
-{
-    FUN_1406a8750_Object* BGSPackageDataNameMap_NameMapData_ctor_2();
-
-    uint64_t unk00;
-    uint8_t  low;  // 0x08
-    uint8_t  high; // 0x09
-};
-
-FUN_1406a8750_Object* FUN_1406a8750_Object::BGSPackageDataNameMap_NameMapData_ctor_2()
-{
-    BSFixedString_ctor(this);
-    low = 0xff;
-    high = 1;
-    return this;
-}
-}   // namespace f4m_1406a8750
-
 // @f4 0x1406a8760
 // BSScrapArray<IPackageData *>::~BSScrapArray<IPackageData *>
 namespace f4m_1406a8770 {
@@ -1594,95 +1569,6 @@ void IPackageDataPtrArrayScrap::BSScrapArray_dtor()
     BSTArrayBase_dtor(this);
 }
 }   // namespace f4m_1406a8770
-
-// @f4 0x1406a8b90
-// BSTArray<BGSPackageDataNameMap::NameMapData,BSTArrayHeapAllocator>::Add   bstarray.inl:616
-namespace f4m_1406a8ba0 {
-// BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
-extern const void* DAT_142c4a948[];
-extern const void* DAT_142c496c8[];
-
-// A BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>, its vtable set by hand.
-struct Unknown1406a8ba0Functor {
-    const void* const* vtable;
-    BSTArrayHeapAllocator* allocator;
-};
-
-// The engine's pooled string handle.  src: f4decomp_symbols.json (BSFixedString default constructor)
-class BSFixedString {
-public:
-    BSFixedString() throw();
-
-    const char* data;
-};
-
-// A named package data entry.  src: PC_PDB_2019 BGSPackageDataNameMap::NameMapData
-struct Unknown1406a8ba0NameMapData {
-    Unknown1406a8ba0NameMapData() : ucUID(0xff), bPublic(true) {}
-
-    BSFixedString strName;
-    uint8_t ucUID;
-    bool bPublic;
-};
-
-// A BSTArray of name map entries on the heap allocator.
-class Unknown1406a8ba0Array : public BSTArrayHeapAllocator, public BSTArrayBase {
-public:
-    // Adds a default entry and returns its index.
-    // src: PC_PDB_2019 0x1406a8ba0 (BSTArray<BGSPackageDataNameMap::NameMapData,BSTArrayHeapAllocator>::Add)
-    uint32_t BSTArray_Add();
-};
-
-uint32_t Unknown1406a8ba0Array::BSTArray_Add()
-{
-    Unknown1406a8ba0Functor functor;
-    functor.vtable = DAT_142c4a948;
-    functor.allocator = this;
-    uint32_t index = AddUninitialized(reinterpret_cast<IAllocatorFunctor&>(functor), capacity, sizeof(Unknown1406a8ba0NameMapData));
-    functor.vtable = DAT_142c496c8;
-    if (index != 0xffffffff) {
-        new (static_cast<Unknown1406a8ba0NameMapData*>(data) + index) Unknown1406a8ba0NameMapData();
-    }
-    return index;
-}
-}   // namespace f4m_1406a8ba0
-
-// @f4 0x1406a8d40
-// BSTArray<BGSPackageDataNameMap::NameMapData,BSTArrayHeapAllocator>::ConstructDefaultItems   bstarray.inl:1313
-namespace f4m_1406a8d50 {
-class BSFixedString { const void* entry; };
-extern void BSFixedString_ctor(BSFixedString* string) throw();
-
-class BGSPackageDataNameMap {
-public:
-    struct NameMapData {
-        BSFixedString name;
-        unsigned char index;
-        bool enabled;
-
-        NameMapData() {
-            BSFixedString_ctor(&name);
-            index = 0xff;
-            enabled = true;
-        }
-    };
-};
-
-template <class T, class Allocator> class BSTArray;
-template <> class BSTArray<BGSPackageDataNameMap::NameMapData, BSTArrayHeapAllocator>
-    : public BSTArrayHeapAllocator, public BSTArrayBase {
-    void ConstructDefaultItems(unsigned int aiStartIndex, unsigned int aiCount);
-};
-
-// src: PC_PDB_2019 0x1406a8d50
-void BSTArray<BGSPackageDataNameMap::NameMapData, BSTArrayHeapAllocator>::ConstructDefaultItems(unsigned int aiStartIndex, unsigned int aiCount)
-{
-    typedef BGSPackageDataNameMap::NameMapData Element;
-    Element* next = static_cast<Element*>(data) + aiStartIndex;
-    for (unsigned int i = 0; i < aiCount; ++i, ++next)
-        new (next) Element;
-}
-}   // namespace f4m_1406a8d50
 
 // @f4 0x1406a8d90
 // BSTCreateFactoryManager<BSFixedString,IPackageData,256>::Create   bstcreatefactory.h:79

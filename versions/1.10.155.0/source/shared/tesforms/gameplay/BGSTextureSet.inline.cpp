@@ -1,0 +1,17 @@
+// The inline functions and templates of headers that the original's compiler wrote out for BGSTextureSet.cpp, because its code used them.
+// Once the code there uses them itself, their lines can go.
+#include "shared/formcomponents/tesform.h"
+#include "shared/formcomponents/tesformdef.h"
+#include "shared/tesforms/gameplay/bgstextureset.h"
+#include "shared/tesforms/objects/tesobjectdef.h"
+
+template ConcreteFormFactory<BGSTextureSet, 9>::ConcreteFormFactory(char const *);
+template ConcreteObjectFormFactory<BGSTextureSet, 9, 35, 4>::ConcreteObjectFormFactory(char const *);
+template ConcreteFormFactory<BGSTextureSet, 9>::~ConcreteFormFactory<BGSTextureSet, 9>();
+template ConcreteObjectFormFactory<BGSTextureSet, 9, 35, 4>::~ConcreteObjectFormFactory<BGSTextureSet, 9, 35, 4>();
+template TESForm * ConcreteFormFactory<BGSTextureSet, 9>::Create();
+template ENUM_FORM_ID ConcreteFormFactory<BGSTextureSet, 9>::GetFormID() const;
+template char const * ConcreteFormFactory<BGSTextureSet, 9>::GetFormName() const;
+template OBJECT_CATEGORY_TYPE ConcreteObjectFormFactory<BGSTextureSet, 9, 35, 4>::GetObjectCategory() const;
+template char const * ConcreteObjectFormFactory<BGSTextureSet, 9, 35, 4>::GetObjectName() const;
+template OBJECT_TYPE ConcreteObjectFormFactory<BGSTextureSet, 9, 35, 4>::GetObjectType() const;

@@ -9,6 +9,7 @@
 #include "havok/common/base/types/hktrait.h"
 #include "havok/source/behavior/behavior/event/hkbevent.h"
 #include "havok/source/behavior/behavior/event/hkbeventpayload.h"
+#include "havok/source/behavior/behavior/node/hkbnode.h"
 #include "havok/source/behavior/behavior/node/hkbnodeinfo.h"
 #include "havok/source/behavior/behavior/utils/hkbutils.h"
 #include "havok/source/common/base/container/array/hkarray.h"
@@ -19,6 +20,7 @@ template int hkPointerMap<int, bool, hkContainerHeapAllocator>::LoadCast<int>(un
 template hkbEventPayload * hkPointerMap<int, hkbEventPayload *, hkContainerHeapAllocator>::LoadCast<hkbEventPayload *>(unsigned __int64);
 template unsigned __int64 hkPointerMap<int, hkbEventPayload *, hkContainerHeapAllocator>::StoreCast<int>(int);
 template unsigned __int64 hkPointerMap<int, bool, hkContainerHeapAllocator>::StoreCast<int>(int);
+template unsigned __int64 hkPointerMap<hkbNode const *, int, hkContainerHeapAllocator>::StoreCast<int>(int);
 template unsigned __int64 hkPointerMap<int, hkbEventPayload *, hkContainerHeapAllocator>::StoreCast<hkbEventPayload *>(hkbEventPayload *);
 template unsigned __int64 hkPointerMap<int, bool, hkContainerHeapAllocator>::StoreCast<bool>(bool);
 template void hkArrayUtil::constructWithCopy<hkbUtils::NodeBehaviorPair>(hkbUtils::NodeBehaviorPair *, int, hkbUtils::NodeBehaviorPair const &, hkTrait::TraitBool<0>);
@@ -30,9 +32,11 @@ template hkLocalBuffer<hkbEvent>::hkLocalBuffer(int, char const *);
 template hkLocalPointerMap<int, hkbEventPayload *, hkContainerHeapAllocator>::hkLocalPointerMap(int);
 template hkPadSpu<hkbEvent *>::hkPadSpu<hkbEvent *>();
 template hkPointerMap<int, hkbEventPayload *, hkContainerHeapAllocator>::hkPointerMap(hkPointerMap<int, hkbEventPayload *, hkContainerHeapAllocator>::InternalInitializer);
+template hkPointerMap<hkbNode const *, int, hkContainerHeapAllocator>::hkPointerMap<hkbNode const *, int, hkContainerHeapAllocator>();
 template hkLocalBuffer<hkbEvent>::~hkLocalBuffer<hkbEvent>();
 template hkLocalPointerMap<int, hkbEventPayload *, hkContainerHeapAllocator>::~hkLocalPointerMap<int, hkbEventPayload *, hkContainerHeapAllocator>();
 template hkPointerMap<int, hkbEventPayload *, hkContainerHeapAllocator>::~hkPointerMap<int, hkbEventPayload *, hkContainerHeapAllocator>();
+template hkPointerMap<hkbNode const *, int, hkContainerHeapAllocator>::~hkPointerMap<hkbNode const *, int, hkContainerHeapAllocator>();
 template void hkPadSpu<hkbEvent *>::operator=(hkbEvent *);
 template hkbEvent & hkFixedArray<hkbEvent>::operator[](int);
 template hkPadSpu<hkbEvent *>::operator hkbEvent *() const;
@@ -52,8 +56,10 @@ template hkbEventPayload * hkPointerMap<int, hkbEventPayload *, hkContainerHeapA
 template unsigned int hkLocalPointerMap<int, hkbEventPayload *, hkContainerHeapAllocator>::insert(int, hkbEventPayload *);
 template unsigned int hkPointerMap<int, hkbEventPayload *, hkContainerHeapAllocator>::insert(int, hkbEventPayload *);
 template unsigned int hkPointerMap<int, bool, hkContainerHeapAllocator>::insert(int, bool);
+template unsigned int hkPointerMap<hkbNode const *, int, hkContainerHeapAllocator>::insert(hkbNode const *, int);
 template hkBool hkPointerMap<int, hkbEventPayload *, hkContainerHeapAllocator>::isValid(Dummy *) const;
 template hkBool hkPointerMap<int, bool, hkContainerHeapAllocator>::isValid(Dummy *) const;
+template void hkArray<hkbNode *, hkContainerTempAllocator>::pushBack(hkbNode *const &);
 template void hkArray<hkbUtils::NodeBehaviorPair, hkContainerTempAllocator>::pushBack(hkbUtils::NodeBehaviorPair const &);
 template hkResult hkArray<short, hkContainerHeapAllocator>::reserveExactly(int);
 template hkbEvent * hkPadSpu<hkbEvent *>::val() const;

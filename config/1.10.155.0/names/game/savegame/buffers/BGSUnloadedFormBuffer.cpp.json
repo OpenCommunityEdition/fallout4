@@ -23,7 +23,6 @@
 "?BGSUnloadedFormBuffer_CopyData@f4m_140d0ab10@@YAIPEAPEBEPEAXI@Z": "?CopyData@BGSUnloadedFormBuffer@@QEBAIPEADI@Z",
 "?BGSUnloadedFormBuffer_GetDataSize@f4m_140d0afb0@@YAIPEAD@Z": "?GetDataSize@BGSUnloadedFormBuffer@@QEBAIXZ",
 "?BGSUnloadedFormBuffer_GetOverhead@f4m_140d0b070@@YA_K_K000@Z": "?GetOverhead@BGSUnloadedFormBuffer@@QEBAIXZ",
-"?BGSUnloadedFormBuffer_GetSizeType@f4m_140d0b0d0@@YAIPEAD@Z": "?GetSizeType@BGSUnloadedFormBuffer@@QEBA?AW4SIZE_TYPE@@XZ",
 "?BGSUnloadedFormBuffer_GetUncompressedSize@f4m_140d0aff0@@YAHPEAUReader@1@@Z": "?GetUncompressedSize@BGSUnloadedFormBuffer@@QEBAIXZ",
 "?BGSUnloadedFormBuffer_Load@f4m_140d0aa30@@YAXPEAUObject3_140d0aa30@1@PEAUObject_140d0aa30@1@@Z": "?Load@BGSUnloadedFormBuffer@@QEAAXPEAVBGSSaveLoadFile@@@Z",
 "?BGSUnloadedFormBuffer_QBufferOffset@f4m_140d0b0b0@@YAHXZ": "?QBufferOffset@BGSUnloadedFormBuffer@@QEBAIXZ",

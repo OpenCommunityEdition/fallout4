@@ -1,17 +1,20 @@
 // The inline functions and templates of headers that the original's compiler wrote out for AnimationFileManagerSingleton.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) IAnimationClipLoaderSingleton;
+class __declspec(dllexport) hkbAnimationBindingWithTriggers;
 
-#include "bsanimation/animationfilemanagersingleton.h"
-#include "bscore/bstsingleton.h"
+#include "havok/source/animation/animation/animation/hkaanimationbinding.h"
+#include "havok/source/behavior/behavior/character/hkbanimationbindingset.h"
 #include "havok/source/behavior/behavior/generator/clip/ianimationcliploadersingleton.h"
+#include "havok/source/common/base/types/hkrefptr.h"
 
-template BSTSingletonSDM<AnimationFileManagerSingleton, BSTSingletonSDMOpStaticBuffer>::BSTSingletonSDM<AnimationFileManagerSingleton, BSTSingletonSDMOpStaticBuffer>();
-template BSTSingletonSDMBase<BSTSDMTraits<AnimationFileManagerSingleton, BSTSingletonSDMOpStaticBuffer<AnimationFileManagerSingleton>>>::BSTSingletonSDMBase<BSTSDMTraits<AnimationFileManagerSingleton, BSTSingletonSDMOpStaticBuffer<AnimationFileManagerSingleton>>>();
-template BSTSingletonSDMOpStaticBuffer<AnimationFileManagerSingleton>::BSTSingletonSDMOpStaticBuffer<AnimationFileManagerSingleton>();
-template BSTSingletonSDM<AnimationFileManagerSingleton, BSTSingletonSDMOpStaticBuffer>::~BSTSingletonSDM<AnimationFileManagerSingleton, BSTSingletonSDMOpStaticBuffer>();
-template BSTSingletonSDMBase<BSTSDMTraits<AnimationFileManagerSingleton, BSTSingletonSDMOpStaticBuffer<AnimationFileManagerSingleton>>>::~BSTSingletonSDMBase<BSTSDMTraits<AnimationFileManagerSingleton, BSTSingletonSDMOpStaticBuffer<AnimationFileManagerSingleton>>>();
-template BSTSingletonSDMOpStaticBuffer<AnimationFileManagerSingleton>::~BSTSingletonSDMOpStaticBuffer<AnimationFileManagerSingleton>();
-template void BSTSingletonSDMOpStaticBuffer<AnimationFileManagerSingleton>::Destroy(AnimationFileManagerSingleton *);
-template void BSTSingletonSDM<AnimationFileManagerSingleton, BSTSingletonSDMOpStaticBuffer>::KillSDM();
-template void BSTSingletonSDMBase<BSTSDMTraits<AnimationFileManagerSingleton, BSTSingletonSDMOpStaticBuffer<AnimationFileManagerSingleton>>>::KillSDM();
+template hkRefPtr<hkbAnimationBindingWithTriggers>::hkRefPtr(hkRefPtr<hkbAnimationBindingWithTriggers> const &);
+template hkRefPtr<hkbAnimationBindingWithTriggers>::hkRefPtr(hkbAnimationBindingWithTriggers *);
+template hkRefPtr<hkbAnimationBindingWithTriggers>::hkRefPtr<hkbAnimationBindingWithTriggers>();
+template hkRefPtr<hkbAnimationBindingWithTriggers>::~hkRefPtr<hkbAnimationBindingWithTriggers>();
+template void hkRefPtr<hkaAnimationBinding>::operator=(hkaAnimationBinding *);
+template void hkRefPtr<hkbAnimationBindingWithTriggers>::operator=(hkRefPtr<hkbAnimationBindingWithTriggers> const &);
+template void hkRefPtr<hkbAnimationBindingWithTriggers>::operator=(hkbAnimationBindingWithTriggers *);
+template hkbAnimationBindingWithTriggers * hkRefPtr<hkbAnimationBindingWithTriggers>::operator->() const;
+template void hkRefPtr<hkbAnimationBindingWithTriggers>::setAndDontIncrementRefCount(hkbAnimationBindingWithTriggers *);
+template hkbAnimationBindingWithTriggers * hkRefPtr<hkbAnimationBindingWithTriggers>::val() const;

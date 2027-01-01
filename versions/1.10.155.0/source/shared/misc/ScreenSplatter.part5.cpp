@@ -323,66 +323,6 @@ bool BSRandom_Bool(float value)
 }
 }   // namespace f4m_1401e65e0
 
-// @f4 0x1401e6760
-// BSTSingletonImplicit<ScreenSplatterTextureManager>::QInstance   bstsingleton.h:412
-namespace f4m_1401e6770 {
-// The managed texture instance; only its address and constructor matter here.
-// src: PDB 1.10.155 ScreenSplatterTextureManager
-struct ScreenSplatterTextureManager {
-    unsigned char storage[0x10];
-};
-
-extern "C" {
-    // src: PDB 1.10.155 ScreenSplatterTextureManager::ScreenSplatterTextureManager
-    void __fastcall ScreenSplatterTextureManager_ctor(ScreenSplatterTextureManager* instance);
-    // Register a cleanup callback to run at process exit.
-    int __cdecl atexit_f(void (__cdecl* cleanup)());
-    // src: PDB 1.10.155 `dynamic atexit destructor for 'instance'`
-    void __cdecl QInstance_10_destroy_instance();
-    __declspec(dllimport) void __stdcall Sleep(unsigned long milliseconds);
-}
-
-// Thread-safe initialization state of the function-local static.
-extern "C" volatile long DAT_1458def98;                  // init barrier: 0 idle, 1 initializing, 2 ready
-extern "C" int DAT_1458defc0;                            // local static guard
-extern "C" ScreenSplatterTextureManager DAT_1458defa0;   // the singleton instance
-
-// src: PDB 1.10.155 BSTSingletonImplicit<ScreenSplatterTextureManager>::QInstance
-extern "C" ScreenSplatterTextureManager* BSTSingletonImplicit_QInstance()
-{
-    long state = DAT_1458def98;
-    if (state != 2)
-    {
-        state = _InterlockedCompareExchange(&DAT_1458def98, 1, 0);
-        if (state == 1)
-        {
-            unsigned int spin = 0;
-            do
-            {
-                Sleep(spin < 10000 ? (++spin, 0u) : 1u);
-                state = DAT_1458def98;
-            } while (state == 1);
-        }
-    }
-
-    int guard = DAT_1458defc0;
-    if ((guard & 1) == 0)
-    {
-        DAT_1458defc0 = guard | 1;
-        ScreenSplatterTextureManager_ctor(&DAT_1458defa0);
-        atexit_f(QInstance_10_destroy_instance);
-    }
-
-    ScreenSplatterTextureManager* instance = &DAT_1458defa0;
-    if (state == 0)
-    {
-        _mm_mfence();
-        DAT_1458def98 = 2;
-    }
-    return instance;
-}
-}   // namespace f4m_1401e6770
-
 // @f4 0x1401e6810
 // RandomBool   bsrandom.h:116
 namespace f4m_1401e6820 {
@@ -501,17 +441,6 @@ void init_sTag() {
     atexit_f(destroy_sTag);
 }
 }   // namespace f4m_1429b38a0
-
-// @f4 0x1429b38b0
-// `dynamic initializer for 'ScreenSplatter::spCamera''   screensplatter.cpp:59
-namespace f4m_1429b38c0 {
-extern uint8_t destroy_spCamera;
-void* atexit_f(void*);
-
-void* init_spCamera(void) {
-    return atexit_f(&destroy_spCamera);
-}
-}   // namespace f4m_1429b38c0
 
 // @f4 0x1429b38c0
 // `dynamic initializer for 'ScreenSplatter::spRoot''   screensplatter.cpp:62

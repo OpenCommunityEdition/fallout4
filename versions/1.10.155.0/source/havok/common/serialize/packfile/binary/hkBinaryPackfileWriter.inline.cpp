@@ -69,3 +69,6 @@ template void hkArray<hkRelocationInfo::Local, hkContainerHeapAllocator>::pushBa
 template void hkArrayBase<hkRelocationInfo::Global>::removeAt(int);
 template void hkArray<char, hkContainerHeapAllocator>::setSize(int, char const &);
 template void hkArray<hkRelocationInfo::Global, hkContainerHeapAllocator>::setSize(int);
+template void hkArray<hkRelocationInfo::Finish, hkContainerHeapAllocator>::swap(hkArray<hkRelocationInfo::Finish, hkContainerHeapAllocator> &);
+template void hkArray<hkRelocationInfo::Global, hkContainerHeapAllocator>::swap(hkArray<hkRelocationInfo::Global, hkContainerHeapAllocator> &);
+template void hkArray<hkRelocationInfo::Import, hkContainerHeapAllocator>::swap(hkArray<hkRelocationInfo::Import, hkContainerHeapAllocator> &);

@@ -5,6 +5,8 @@ namespace BSPlatform { struct __declspec(dllexport) BSExternalServerStatusInfo; 
 
 #include <functional>
 #include <vector>
+#include <xmemory0>
+#include <xtr1common>
 #include "bsplatform/bscoreservicesmanager.h"
 #include "bsplatform/bsplatformdefs.h"
 #include "bsplatform/bsplatformenums.h"
@@ -102,6 +104,8 @@ template bnet::UniquePtr<bnet::_impl::FixedVector<bnet::CMS::Message, 5, 1, bnet
 template bnet::UniquePtr<bnet::_impl::FixedVector<bnet::CMS::Message, 5, 1, bnet::_impl::StdAllocator<bnet::CMS::Message>>>::UniquePtr<bnet::_impl::FixedVector<bnet::CMS::Message, 5, 1, bnet::_impl::StdAllocator<bnet::CMS::Message>>>();
 template bnet::UniquePtr<bnet::Status::ExtServerStatusResult>::UniquePtr(bnet::UniquePtr<bnet::Status::ExtServerStatusResult> &&);
 template bnet::UniquePtr<bnet::Status::ExtServerStatusResult>::UniquePtr<bnet::Status::ExtServerStatusResult>();
+template std::allocator<std::_Func_class<void, BSPlatform::BNetResult, unsigned __int64, BSPlatform::BSExternalServerStatusInfo const &, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>>::allocator(std::allocator<std::_Func_class<void, BSPlatform::BNetResult, unsigned __int64, BSPlatform::BSExternalServerStatusInfo const &, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>> const &);
+template std::allocator<std::_Func_class<void, BSPlatform::BNetResult, unsigned __int64, BSPlatform::BSExternalServerStatusInfo const &, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>>::allocator<std::_Func_class<void, BSPlatform::BNetResult, unsigned __int64, BSPlatform::BSExternalServerStatusInfo const &, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>>();
 template std::function<void (BSPlatform::BNetResult, unsigned __int64, BSPlatform::BSExternalServerStatusInfo const &)>::function<void (BSPlatform::BNetResult, unsigned __int64, BSPlatform::BSExternalServerStatusInfo const &)>(std::function<void (BSPlatform::BNetResult, unsigned __int64, BSPlatform::BSExternalServerStatusInfo const &)> &&);
 template bnet::Callback<bnet::UniquePtr<bnet::_impl::FixedVector<bnet::CMS::Message, 5, 1, bnet::_impl::StdAllocator<bnet::CMS::Message>>>, bnet::HttpResponseInfo>::~Callback<bnet::UniquePtr<bnet::_impl::FixedVector<bnet::CMS::Message, 5, 1, bnet::_impl::StdAllocator<bnet::CMS::Message>>>, bnet::HttpResponseInfo>();
 template bnet::Callback<bnet::UniquePtr<bnet::Status::ExtServerStatusResult>, bnet::HttpResponseInfo>::~Callback<bnet::UniquePtr<bnet::Status::ExtServerStatusResult>, bnet::HttpResponseInfo>();
@@ -113,12 +117,14 @@ template bnet::UniquePtr<bnet::CallbackBind<bnet::Callback<bnet::UniquePtr<bnet:
 template bnet::UniquePtr<bnet::CallbackBind<bnet::Callback<bnet::UniquePtr<bnet::Status::ExtServerStatusResult>, bnet::HttpResponseInfo>, BSPlatform::BSCoreServicesManager>>::~UniquePtr<bnet::CallbackBind<bnet::Callback<bnet::UniquePtr<bnet::Status::ExtServerStatusResult>, bnet::HttpResponseInfo>, BSPlatform::BSCoreServicesManager>>();
 template bnet::UniquePtr<bnet::_impl::FixedVector<bnet::CMS::Message, 5, 1, bnet::_impl::StdAllocator<bnet::CMS::Message>>>::~UniquePtr<bnet::_impl::FixedVector<bnet::CMS::Message, 5, 1, bnet::_impl::StdAllocator<bnet::CMS::Message>>>();
 template bnet::UniquePtr<bnet::Status::ExtServerStatusResult>::~UniquePtr<bnet::Status::ExtServerStatusResult>();
+template std::_Func_base<void, BSPlatform::BNetResult, unsigned __int64, BSPlatform::BSExternalServerStatusInfo const &, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>::~_Func_base<void, BSPlatform::BNetResult, unsigned __int64, BSPlatform::BSExternalServerStatusInfo const &, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>();
 template bnet::UniquePtr<bnet::_impl::FixedVector<bnet::CMS::Message, 5, 1, bnet::_impl::StdAllocator<bnet::CMS::Message>>> & bnet::UniquePtr<bnet::_impl::FixedVector<bnet::CMS::Message, 5, 1, bnet::_impl::StdAllocator<bnet::CMS::Message>>>::operator=(bnet::UniquePtr<bnet::_impl::FixedVector<bnet::CMS::Message, 5, 1, bnet::_impl::StdAllocator<bnet::CMS::Message>>> &&);
 template bnet::UniquePtr<bnet::Status::ExtServerStatusResult> & bnet::UniquePtr<bnet::Status::ExtServerStatusResult>::operator=(bnet::UniquePtr<bnet::Status::ExtServerStatusResult> &&);
 template bool bnet::UniquePtr<bnet::_impl::FixedVector<bnet::CMS::Message, 5, 1, bnet::_impl::StdAllocator<bnet::CMS::Message>>>::operator!=(void const *) const;
 template bool bnet::UniquePtr<bnet::Status::ExtServerStatusResult>::operator!=(void const *) const;
 template bnet::_impl::FixedVector<bnet::CMS::Message, 5, 1, bnet::_impl::StdAllocator<bnet::CMS::Message>> * bnet::UniquePtr<bnet::_impl::FixedVector<bnet::CMS::Message, 5, 1, bnet::_impl::StdAllocator<bnet::CMS::Message>>>::operator->() const;
 template bnet::Status::ExtServerStatusResult * bnet::UniquePtr<bnet::Status::ExtServerStatusResult>::operator->() const;
+template void std::_Func_class<void, BSPlatform::BNetResult, unsigned __int64, BSPlatform::BSExternalServerStatusInfo const &, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>::operator()(BSPlatform::BNetResult, unsigned __int64, BSPlatform::BSExternalServerStatusInfo const &) const;
 template bnet::UniquePtr<bnet::BaseCallback> bnet::Callback<bnet::UniquePtr<bnet::_impl::FixedVector<bnet::CMS::Message, 5, 1, bnet::_impl::StdAllocator<bnet::CMS::Message>>>, bnet::HttpResponseInfo>::BaseClone() const;
 template bnet::UniquePtr<bnet::BaseCallback> bnet::Callback<bnet::UniquePtr<bnet::Status::ExtServerStatusResult>, bnet::HttpResponseInfo>::BaseClone() const;
 template void bnet::CallbackBind<bnet::Callback<bnet::UniquePtr<bnet::_impl::FixedVector<bnet::CMS::Message, 5, 1, bnet::_impl::StdAllocator<bnet::CMS::Message>>>, bnet::HttpResponseInfo>, BSPlatform::BSCoreServicesManager>::Call();
@@ -144,6 +150,8 @@ template bnet::UniquePtr<bnet::Callback<bnet::UniquePtr<bnet::Status::ExtServerS
 template bnet::UniquePtr<bnet::Callback<bnet::UniquePtr<bnet::_impl::FixedVector<bnet::CMS::Message, 5, 1, bnet::_impl::StdAllocator<bnet::CMS::Message>>>, bnet::HttpResponseInfo>> bnet::CallbackBind<bnet::Callback<bnet::UniquePtr<bnet::_impl::FixedVector<bnet::CMS::Message, 5, 1, bnet::_impl::StdAllocator<bnet::CMS::Message>>>, bnet::HttpResponseInfo>, BSPlatform::BSCoreServicesManager>::MakePtr();
 template bnet::UniquePtr<bnet::Callback<bnet::UniquePtr<bnet::Status::ExtServerStatusResult>, bnet::HttpResponseInfo>> bnet::CallbackBind<bnet::Callback<bnet::UniquePtr<bnet::Status::ExtServerStatusResult>, bnet::HttpResponseInfo>, BSPlatform::BSCoreServicesManager>::MakePtr();
 template bnet::CMS::Message * bnet::_impl::FixedVector<bnet::CMS::Message, 5, 1, bnet::_impl::StdAllocator<bnet::CMS::Message>>::StaticBuffer(unsigned __int64);
+template bool std::_Func_class<void, BSPlatform::BNetResult, unsigned __int64, BSPlatform::BSExternalServerStatusInfo const &, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>::_Empty() const;
+template void std::_Func_class<void, BSPlatform::BNetResult, unsigned __int64, BSPlatform::BSExternalServerStatusInfo const &, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>::_Resetm(std::_Func_class<void, BSPlatform::BNetResult, unsigned __int64, BSPlatform::BSExternalServerStatusInfo const &, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil> &&);
 template bnet::Status::ExtServerStatusResult::StatusEntry const * bnet::ArrayView<bnet::Status::ExtServerStatusResult::StatusEntry>::begin() const;
 template char const * bnet::_impl::_detail::FixedString<char, 500, 1, 1, bnet::_impl::StdAllocator<char>>::c_str() const;
 template char const * bnet::_impl::_detail::FixedString<char, 50, 1, 1, bnet::_impl::StdAllocator<char>>::c_str() const;

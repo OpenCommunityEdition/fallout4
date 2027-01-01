@@ -2,8 +2,12 @@
 // Once the code there uses them itself, their lines can go.
 #include <memory>
 #include <xmemory0>
+#include "bsmenu/bsmenuenums.h"
 #include "bsmenu/bsuimessagedata.h"
+#include "bsmenu/uimessagequeue.h"
+#include "bssystem/bsfixedstring.h"
 
+template void UIMessageQueue::AddMessage<BSUIScaleformData>(BSFixedString const &, UI_MESSAGE_TYPE, std::unique_ptr<BSUIScaleformData, std::default_delete<BSUIScaleformData>> &);
 template BSUIScaleformData * std::addressof<BSUIScaleformData>(BSUIScaleformData &);
 template std::default_delete<BSUIScaleformData> && std::forward<std::default_delete<BSUIScaleformData>>(std::default_delete<BSUIScaleformData> &);
 template std::unique_ptr<BSUIScaleformData, std::default_delete<BSUIScaleformData>> && std::move<std::unique_ptr<BSUIScaleformData, std::default_delete<BSUIScaleformData>> &>(std::unique_ptr<BSUIScaleformData, std::default_delete<BSUIScaleformData>> &);

@@ -85,6 +85,8 @@ template hkArrayBase<hkSerializeMultiMap<hkDataClassDict *, hkDataObjectDict *, 
 template hkArrayBase<hkDataClass_MemberInfo>::hkArrayBase<hkDataClass_MemberInfo>();
 template hkArrayBase<__int64>::hkArrayBase<__int64>();
 template hkEnum<hkDataWorld::DataWorldType, int>::hkEnum(hkDataWorld::DataWorldType);
+template hkLocalArray<hkDataClassDict *>::hkLocalArray(int);
+template hkLocalArray<hkDataObjectDict *>::hkLocalArray(int);
 template hkPointerMap<hkDataArrayImpl *, int, hkContainerHeapAllocator>::hkPointerMap<hkDataArrayImpl *, int, hkContainerHeapAllocator>();
 template hkPointerMap<hkDataClassDict *, int, hkContainerHeapAllocator>::hkPointerMap<hkDataClassDict *, int, hkContainerHeapAllocator>();
 template hkPointerMap<hkDataClassDict *, hkPointerMap<hkDataArrayImpl *, int, hkContainerHeapAllocator> *, hkContainerHeapAllocator>::hkPointerMap<hkDataClassDict *, hkPointerMap<hkDataArrayImpl *, int, hkContainerHeapAllocator> *, hkContainerHeapAllocator>();

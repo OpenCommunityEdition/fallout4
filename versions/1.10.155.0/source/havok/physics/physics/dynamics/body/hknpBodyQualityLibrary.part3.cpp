@@ -223,29 +223,6 @@ void hknpBodyQualityLibrary::initialize(const hknpBodyQualityLibraryCinfo& cinfo
 }
 }   // namespace f4m_14176f520
 
-// @f4 0x14176f700
-// hknpBodyQualityLibrary::~hknpBodyQualityLibrary
-namespace f4m_14176f710 {
-struct Object;
-
-struct Object
-{
-    void* m0; // +0x0
-    uint8_t pad8[0x8];
-    unsigned char m10; // +0x10
-};
-
-extern unsigned char DAT_142c4a7c0[];
-void hkSignal_destroy(void*);
-
-void* hknpBodyQualityLibrary_dtor(Object* apArg1)
-{
-    hkSignal_destroy(&apArg1->m10);
-    apArg1->m0 = DAT_142c4a7c0;
-    return DAT_142c4a7c0;
-}
-}   // namespace f4m_14176f710
-
 // @f4 0x14176f780
 // hknpBodyQualityLibrary::`scalar deleting destructor'
 namespace f4m_14176f790 {

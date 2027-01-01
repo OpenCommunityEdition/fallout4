@@ -12526,24 +12526,6 @@ struct Obj {
 bool EffectSetting_HasConditions(Obj* self) { return self->m_value != 0; }
 }   // namespace f4m_140c72dd0
 
-// @f4 0x140c72ed0
-// EnchantmentItem::IsExtendDuration   enchantmentitem.h:66
-namespace f4m_140c72ee0 {
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t EnchantmentItem_IsExtendDuration(char* arg0)
-{
-    struct Bits2 {
-        uint8_t below : 2;
-        uint8_t flag : 1;
-    };
-    char* value1 = *reinterpret_cast<char**>(arg0);
-    char* result2 = (*reinterpret_cast<char* (***)(char*)>(arg0))[128](arg0);
-    uint8_t value3 = *reinterpret_cast<uint8_t*>((result2 + 0x4));
-    uint32_t value4 = reinterpret_cast<const Bits2*>((result2 + 0x4))->flag & 1;
-    return value4;
-}
-}   // namespace f4m_140c72ee0
-
 // @f4 0x140c72ef0
 // ActiveEffectList::IsInList   magictarget.h:79
 namespace f4m_140c72f00 {

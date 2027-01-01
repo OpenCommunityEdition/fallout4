@@ -3482,24 +3482,6 @@ struct Obj { char m_pad[1]; };
 Obj* BSShaderAccumulator_QBatchRenderer(Obj* self) { return (Obj*)((char*)self + 0xc8); }
 }   // namespace f4m_1401ed410
 
-// @f4 0x1401ed460
-// VatsEffectTarget::QHasOcclusionQueries   vatseffectcontrol.h:88
-namespace f4m_1401ed470 {
-struct Object
-{
-    uint8_t unknown000[0x88];
-    uint64_t unknown088;
-    uint64_t unknown090;
-};
-
-bool VatsEffectTarget_QHasOcclusionQueries(Object* object)
-{
-    if (object->unknown088 == 0 && object->unknown090 == 0)
-        return false;
-    return true;
-}
-}   // namespace f4m_1401ed470
-
 // @f4 0x1401ed4a0
 // BSGeometrySegmentData::QNumDraws   bsgeometrysegmentdata.h:291
 namespace f4m_1401ed4b0 {
@@ -3518,15 +3500,6 @@ uint32_t BSGeometrySegmentData_QNumDraws(uint64_t arg1)
     return value3;
 }
 }   // namespace f4m_1401ed4b0
-
-// @f4 0x1401ed4d0
-// VatsEffectTarget::QOcclusionQuery   vatseffectcontrol.h:89
-namespace f4m_1401ed4e0 {
-unsigned __int64 VatsEffectTarget_QOcclusionQuery(const unsigned __int64* values, int index)
-{
-    return values[static_cast<__int64>(index) + 17];
-}
-}   // namespace f4m_1401ed4e0
 
 // @f4 0x1401ed4e0
 // VatsEffectTarget::QPartLit   vatseffectcontrol.h:74
@@ -3753,34 +3726,6 @@ void BSGeometrySegmentFlagData::SetAllSegmentBoneNames(const BSFixedString& arBo
     freeCount = count;
 }
 }   // namespace f4m_1401ed8b0
-
-// @f4 0x1401eda70
-// VatsEffectTarget::UnhighlightAll   vatseffectcontrol.h:72
-namespace f4m_1401eda80 {
-struct Object;
-
-struct Member38_Object
-{
-	char data[0x68];
-};
-
-struct Object
-{
-	char pad00[0x38];
-	Member38_Object k38;
-	unsigned char ua0;
-};
-
-extern char BSGeometrySegmentFlagData_SegmentBoneDisabledC[];
-unsigned __int64 BSGeometrySegmentFlagData_SetAllSegmentBoneNames(void*, void*);
-
-void VatsEffectTarget_UnhighlightAll(Object* apThis)
-{
-	unsigned __int64 r0 = BSGeometrySegmentFlagData_SetAllSegmentBoneNames(&apThis->k38, BSGeometrySegmentFlagData_SegmentBoneDisabledC);
-	unsigned __int64 v0 = r0;
-	apThis->ua0 = 0;
-}
-}   // namespace f4m_1401eda80
 
 // @f4 0x1429b8c00
 // `dynamic initializer for 'VatsEffectControl::EffectOccluders''   vatseffectcontrol.cpp:32

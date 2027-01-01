@@ -4311,31 +4311,6 @@ void IOManagerThread_dtor(BSTaskThread* object)
 }
 }   // namespace f4m_141ca6110
 
-// @f4 0x141ca6130
-// NiPointer<IOTask>::operator=   nismartpointer.h:155
-namespace f4m_141ca6140 {
-struct RefCounted
-{
-	virtual void* Dtor(unsigned int auiFlags);
-	char pad08[0x28];
-	long iRefCount;
-};
-
-RefCounted** NiPointer_op_assign(RefCounted** apThis, RefCounted* apObject)
-{
-	RefCounted* pOld = *apThis;
-	if (pOld != apObject)
-	{
-		if (apObject)
-			_InterlockedIncrement(&apObject->iRefCount);
-		*apThis = apObject;
-		if (pOld && !_InterlockedDecrement(&pOld->iRefCount))
-			pOld->Dtor(1);
-	}
-	return apThis;
-}
-}   // namespace f4m_141ca6140
-
 // @f4 0x141ca6270
 // BSTaskThread::`scalar deleting destructor'
 namespace f4m_141ca6280 {

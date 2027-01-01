@@ -1615,38 +1615,6 @@ struct hkArrayBase_1417f8a30 {
 template struct hkArrayBase_1417f8a30<Elem_1417f8a30>;
 }   // namespace f4m_1417f8a30
 
-// @f4 0x1417f8cf0
-// hkArrayBase<UidItem>::_insertAt   hkarray.inl:436
-namespace f4m_1417f8d00 {
-// src: PC_PDB_2019 0x1417f8d00
-// hkArrayBase<UidItem>::_insertAt
-// Inserts one element at the given index by forwarding to the counted overload.
-
-class hkMemoryAllocator
-{
-};
-
-struct UidItem
-{
-};
-
-template <class T>
-class hkArrayBase
-{
-public:
-	void _insertAt(hkMemoryAllocator& alloc, int i, T const& t);
-	void _insertAt(hkMemoryAllocator& alloc, int i, T const* t, int count);
-};
-
-template <class T>
-void hkArrayBase<T>::_insertAt(hkMemoryAllocator& alloc, int i, T const& t)
-{
-	_insertAt(alloc, i, &t, 1);
-}
-
-template void hkArrayBase<UidItem>::_insertAt(hkMemoryAllocator& alloc, int i, UidItem const& t);
-}   // namespace f4m_1417f8d00
-
 // @f4 0x1417f8e80
 // hkArrayBase<`anonymous namespace'::ClassVersion>::_reserveExactly   hkarray.inl:65
 namespace f4m_1417f8e90 {
@@ -2510,27 +2478,6 @@ struct hkDataClass_MemberInfo {
 // src: PC_PDB_2019 0x1417f9d60
 void hkArray_setSize(hkArray<hkDataClass_MemberInfo,hkContainerHeapAllocator>* self,int size){self->setSize(size);}
 }   // namespace f4m_1417f9d60
-
-// @f4 0x1417f9de0
-// hkArray<hkVersionPatchManager::PatchInfo const *,hkContainerHeapAllocator>::swap   hkarray.inl:590
-namespace f4m_1417f9df0 {
-void hkArray_swap(uint64_t *argument1,uint64_t *argument2)
-{
-  uint32_t value1;
-  uint64_t value2;
-
-  value2 = *argument1;
-  *argument1 = *argument2;
-  *argument2 = value2;
-  value1 = *(uint32_t *)(argument1 + 1);
-  *(uint32_t *)(argument1 + 1) = *(uint32_t *)(argument2 + 1);
-  *(uint32_t *)(argument2 + 1) = value1;
-  value1 = *(uint32_t *)((int64_t)argument1 + 0xc);
-  *(uint32_t *)((int64_t)argument1 + 0xc) = *(uint32_t *)((int64_t)argument2 + 0xc);
-  *(uint32_t *)((int64_t)argument2 + 0xc) = value1;
-  return;
-}
-}   // namespace f4m_1417f9df0
 
 // @f4 0x1417f9e10
 // HeapArray<UidItem>::top   hkversionpatchmanager.cpp:566

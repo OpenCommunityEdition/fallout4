@@ -1030,35 +1030,6 @@ uint32_t BGSEquipSlot_ForEachBaseSlot(ItemList* list, void* arg, Key** keyRef)
 }
 }   // namespace f4m_141107090
 
-// @f4 0x141107150
-// CombatStaticBlackboardMemberArray<CombatBehaviorStaticBlackboardBase<CombatBehaviorEquipContext,CombatBehaviorContextBase> >::FindMember   combatblackboard.inl:568
-namespace f4m_141107160 {
-struct Item_141107160;
-struct Key_141107160;
-
-bool FindCombatBlackboardMember(Item_141107160* item, const Key_141107160* key);
-
-struct Array_141107160 : BSTArrayHeapAllocator, BSTArrayBase
-{
-    Item_141107160* CombatStaticBlackboardMemberArray_FindMember(const Key_141107160* key);
-};
-
-// Returns the first item that matches the key; null when none does.
-Item_141107160* Array_141107160::CombatStaticBlackboardMemberArray_FindMember(const Key_141107160* key)
-{
-    uint32_t found = 0xFFFFFFFF;
-    uint32_t count = size;
-    for (uint32_t i = 0; i < count && found == 0xFFFFFFFF; ++i)
-    {
-        if (FindCombatBlackboardMember(static_cast<Item_141107160**>(data)[i], key))
-        {
-            found = i;
-        }
-    }
-    return found != 0xFFFFFFFF ? static_cast<Item_141107160**>(data)[found] : NULL;
-}
-}   // namespace f4m_141107160
-
 // @f4 0x141107280
 // CombatStaticBlackboard<CombatBehaviorStaticBlackboardBase<CombatBehaviorEquipContext,CombatBehaviorContextBase> >::LoadGame   combatblackboard.inl:644
 namespace f4m_141107290 {
@@ -1131,59 +1102,6 @@ void Context140886780::CombatStaticBlackboard_LoadGame(void* arg2)
     } while (--count != 0);
 }
 }   // namespace f4m_141107290
-
-// @f4 0x1411073e0
-// CombatStaticBlackboard<CombatBehaviorStaticBlackboardBase<CombatBehaviorEquipContext,CombatBehaviorContextBase> >::SaveGame   combatblackboard.inl:623
-namespace f4m_1411073f0 {
-struct Stream {
-    uint8_t field_00[0x14];
-    uint32_t position;
-};
-
-struct Entry;
-
-struct EntryVtable {
-    void* slots_00[6];
-    void (*write)(Entry* entry, Stream* stream, uintptr_t base);
-};
-
-struct Entry {
-    EntryVtable* vtable;
-    uint8_t field_08[8];
-    uint32_t offset;
-};
-
-struct EntryList {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-
-    Entry** begin() { return static_cast<Entry**>(allocator.data); }
-};
-
-struct Owner;
-
-EntryList* BSTSingletonImplicit_QInstance(Owner* owner);
-void* BSFixedString_QString(void* object);
-void BGSSaveGameBuffer_SaveString(Stream* stream, void* value, int flag);
-uint32_t BGSSaveGameBuffer_StartVariableSizedValue(Stream* stream);
-void BGSSaveGameBuffer_SaveVariableSizedValue(Stream* stream, uint32_t count);
-void BGSSaveGameBuffer_SaveVariableSizedValue_2(Stream* stream, uint32_t size, uint32_t mark);
-
-// Writes every entry of the owner's list to a stream, bracketed by its element count.
-void CombatStaticBlackboard_SaveGame(Owner* owner, Stream* stream)
-{
-    EntryList* list = BSTSingletonImplicit_QInstance(owner);
-    BGSSaveGameBuffer_SaveVariableSizedValue(stream, list->base.size);
-    for (uint32_t index = 0; index < list->base.size; ++index) {
-        Entry* entry = list->begin()[index];
-        BGSSaveGameBuffer_SaveString(stream, BSFixedString_QString(&entry->field_08), 0);
-        uint32_t mark = BGSSaveGameBuffer_StartVariableSizedValue(stream);
-        uint32_t start = stream->position;
-        entry->vtable->write(entry, stream, entry->offset + reinterpret_cast<uintptr_t>(owner));
-        BGSSaveGameBuffer_SaveVariableSizedValue_2(stream, stream->position - start, mark);
-    }
-}
-}   // namespace f4m_1411073f0
 
 // @f4 0x142abd100
 // `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''   bspointerhandlemanager.h:615
@@ -1265,31 +1183,6 @@ void init_MaxKeyValue_4()
     atexit_f(destroy_MaxKeyValue_4);
 }
 }   // namespace f4m_142abd180
-
-// @f4 0x142abd180
-// `dynamic initializer for 'DEG_15''   bscoremath.h:47
-namespace f4m_142abd190 {
-extern float DEG_1_f;
-extern float DEG_15_f;
-
-// Derives one global setting from another at startup.
-void init_DEG_15()
-{
-    DEG_15_f = DEG_1_f * 15.0f;
-}
-}   // namespace f4m_142abd190
-
-// @f4 0x142abd1a0
-// `dynamic initializer for 'DEG_1''   bscoremath.h:44
-namespace f4m_142abd1b0 {
-extern float DEG_TO_RAD;
-extern float DEG_1_f;
-
-void init_DEG_1()
-{
-    DEG_1_f = DEG_TO_RAD;
-}
-}   // namespace f4m_142abd1b0
 
 // @f4 0x142abd1c0
 // SubgraphDataUtils::`dynamic initializer for 'EmptyIdentifierSC''   bssubgraphdatatypes.h:71

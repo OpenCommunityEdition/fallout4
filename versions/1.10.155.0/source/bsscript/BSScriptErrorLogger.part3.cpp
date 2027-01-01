@@ -1585,33 +1585,6 @@ Object* Internal_CachedErrorMessageImpl_ctor_2(Object* apThis, unsigned __int64 
 }
 }   // namespace f4m_14270c040
 
-// @f4 0x14270c070
-// BSScript::LogEvent::LogEvent   bsscriptevents.h:29
-namespace f4m_14270c080 {
-struct Name_FUN_141b41d70
-{
-    const char* data;
-};
-
-void BSFixedString_ctor_2(Name_FUN_141b41d70* self, const char* s) throw();
-
-struct Obj_14270c080
-{
-    void* owner;            // 0x00
-    uint32_t id;            // 0x08
-    uint32_t pad0c;
-    Name_FUN_141b41d70 name;   // 0x10
-};
-
-Obj_14270c080* BSScript_LogEvent_ctor(Obj_14270c080* self, void* owner, uint32_t id, const char* name)
-{
-    self->owner = owner;
-    self->id = id;
-    BSFixedString_ctor_2(&self->name, name);
-    return self;
-}
-}   // namespace f4m_14270c080
-
 // @f4 0x14270c140
 // BSTEventSource<BSScript::LogEvent>::~BSTEventSource<BSScript::LogEvent>
 namespace f4m_14270c150 {

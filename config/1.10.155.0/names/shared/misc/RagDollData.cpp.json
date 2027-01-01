@@ -119,5 +119,14 @@
 "fBS2HkScaleSC_f": "fBS2HkScaleSC",
 "vBS2HkScaleSC_f": "vBS2HkScaleSC",
 "vHk2BSScaleSC_f": "vHk2BSScaleSC"
+},
+"6": {
+"??$ForEachAnimationGraph@UHasRagdollFunctor@RagdollSystemUtils@f4m_1401e4420@@@BSAnimationGraphManager@f4m_1401e4420@@QEAAXAEAUHasRagdollFunctor@RagdollSystemUtils@1@@Z": "??$ForEachAnimationGraph@UHasRagdollFunctor@RagdollSystemUtils@@@BSAnimationGraphManager@@QEAAXAEAUHasRagdollFunctor@RagdollSystemUtils@@@Z",
+"??RHasRagdollFunctor@RagdollSystemUtils@f4m_1401e4420@@QEAA?AW4ForEachResult@BSContainer@2@AEBV?$BSTSmartPointer@VBShkbAnimationGraph@f4m_1401e4420@@UBSTSmartPointerIntrusiveRefCount@2@@2@@Z": "??RHasRagdollFunctor@RagdollSystemUtils@@QEAA?AW4ForEachResult@BSContainer@@AEBV?$BSTSmartPointer@VBShkbAnimationGraph@@UBSTSmartPointerIntrusiveRefCount@@@@@Z",
+"?BSAnimationGraphManager_ForEachAnimationGraph@f4m_1401e4550@@YAXPEAUContainer@1@PEAX@Z": "??$ForEachAnimationGraph@UInitRagdollFunctor@RagdollSystemUtils@@@BSAnimationGraphManager@@QEAAXAEAUInitRagdollFunctor@RagdollSystemUtils@@@Z",
+"?BSSpinLock_Lock@f4m_1401e4550@@YAXPEAUBSSpinLock@@I@Z": "?Lock@BSSpinLock@@QEAAXPEBD@Z",
+"?RagdollSystemUtils_InitRagdollFunctor_op_call@f4m_1401e4550@@YAIPEAXPEAUElement@1@@Z": "??RInitRagdollFunctor@RagdollSystemUtils@@QEAA?AW4ForEachResult@BSContainer@@AEBV?$BSTSmartPointer@VBShkbAnimationGraph@@UBSTSmartPointerIntrusiveRefCount@@@@@Z",
+"?etMemContextS@f4m_1401e4420@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A",
+"?etMemContextS@f4m_1401e4550@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A"
 }
 }

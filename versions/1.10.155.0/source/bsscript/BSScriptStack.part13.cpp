@@ -1897,84 +1897,6 @@ bool std_Callable_obj_ApplyX(void* self, void* param) {
 }
 }   // namespace f4m_142707e70
 
-// @f4 0x142708130
-// BSScrapArray<BSScript::StackFrame const *>::BSScrapArray<BSScript::StackFrame const *>   bsscraparray.inl:48
-namespace f4m_142708140 {
-struct ScriptObjectData;
-
-void BSTArray_ctor(ScriptObjectData* data);
-
-// Initializes the data in place and returns it.
-ScriptObjectData* BSScrapArray_ctor(ScriptObjectData* data)
-{
-    BSTArray_ctor(data);
-    return data;
-}
-}   // namespace f4m_142708140
-
-// @f4 0x142708150
-// BSTArray<BSScript::StackFrame const *,BSScrapArrayAllocator>::BSTArray<BSScript::StackFrame const *,BSScrapArrayAllocator>   bstarray.inl:72
-namespace f4m_142708160 {
-void BSTArrayBase_ctor(BSTArrayBase* base);
-bool BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t capacity, uint32_t itemSize);
-
-// A BSTArray of 8-byte items on the scrap heap.
-struct ScrapPointerArray {
-    BSScrapArrayAllocator allocator;
-    BSTArrayBase base;
-
-    ScrapPointerArray* BSTArray_ctor(uint32_t capacity, uint32_t count);
-};
-
-ScrapPointerArray* ScrapPointerArray::BSTArray_ctor(uint32_t capacity, uint32_t count)
-{
-    allocator.heap = 0;
-    allocator.data = 0;
-    allocator.capacity = 0;
-    BSTArrayBase_ctor(&base);
-    base.size = 0;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&allocator);
-    if (BSTArrayBase_InitialReserve(&base, functor, capacity > count ? capacity : count, 8) && count != 0) {
-        base.size = count;
-    }
-    return this;
-}
-}   // namespace f4m_142708160
-
-// @f4 0x1427081e0
-// BSTArray<BSScript::Stack::MemoryPageData,BSTSmallArrayHeapAllocator<48> >::BSTArray<BSScript::Stack::MemoryPageData,BSTSmallArrayHeapAllocator<48> >   bstarray.inl:43
-namespace f4m_1427081f0 {
-void BSTArrayBase_ctor(uint32_t*);
-
-struct Object {
-    uint32_t flags;
-};
-
-void* BSTArray_ctor_2(Object* obj)
-{
-    obj->flags = 0x80000000;
-    BSTArrayBase_ctor(reinterpret_cast<uint32_t*>(reinterpret_cast<uintptr_t>(obj) + 0x38));
-    return obj;
-}
-}   // namespace f4m_1427081f0
-
-// @f4 0x1427083f0
-// BSTSmallArray<BSScript::Stack::MemoryPageData,3>::BSTSmallArray<BSScript::Stack::MemoryPageData,3>   bstsmallarray.inl:129
-namespace f4m_142708400 {
-void BSTArrayBase_ctor(uint32_t*);
-
-struct Object {
-    uint32_t flags;
-};
-
-void* BSTSmallArray_ctor(Object* obj)
-{
-    obj->flags = 0x80000000;
-    BSTArrayBase_ctor(reinterpret_cast<uint32_t*>(reinterpret_cast<uintptr_t>(obj) + 0x38));
-    return obj;
-}
-}   // namespace f4m_142708400
-
 // @f4 0x1427085b0
 // BSScript::UnlinkedTypes::Function::Function   bsscriptunlinkedtypes.h:164
 namespace f4m_1427085c0 {
@@ -2093,38 +2015,6 @@ void AllocatorArray::BSScrapArray_dtor()
 }
 }   // namespace f4m_1427086a0
 
-// @f4 0x1427086c0
-// BSTArray<BSScript::StackFrame const *,BSScrapArrayAllocator>::~BSTArray<BSScript::StackFrame const *,BSScrapArrayAllocator>   bstarray.inl:155
-namespace f4m_1427086d0 {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
-struct AllocatorArray {
-    void* allocator;
-    void* data;
-    uint32_t capacity;
-    uint32_t unknown014;
-    ArrayCount count;
-
-    void BSTArray_dtor();
-};
-
-void BSScrapArrayAllocator_Deallocate(AllocatorArray* array);
-void BSTArrayBase_dtor(ArrayCount* count);
-
-// Frees the array's block, empties it and destroys the count.
-void AllocatorArray::BSTArray_dtor()
-{
-    if (data) {
-        BSScrapArrayAllocator_Deallocate(this);
-        count.size = 0;
-    }
-    BSTArrayBase_dtor(&count);
-}
-}   // namespace f4m_1427086d0
-
 // @f4 0x1427086f0
 // BSTArray<BSScript::Stack::MemoryPageData,BSTSmallArrayHeapAllocator<48> >::~BSTArray<BSScript::Stack::MemoryPageData,BSTSmallArrayHeapAllocator<48> >   bstarray.inl:155
 namespace f4m_142708700 {
@@ -2150,27 +2040,6 @@ void BSTSmallArray_dtor(void* apArg1)
     BSTArrayBase_dtor(reinterpret_cast<void*>(reinterpret_cast<uintptr_t>(apArg1) + 0x38));
 }
 }   // namespace f4m_142708810
-
-// @f4 0x142708840
-// BSTSmartPointer<BSScript::MemoryPage,BSTSmartPointerAutoPtr>::~BSTSmartPointer<BSScript::MemoryPage,BSTSmartPointerAutoPtr>   bstsmartpointer.h:165
-namespace f4m_142708850 {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager DAT_1438cc980;  // the heap manager singleton
-extern int DAT_1438cce00;            // its construction state, 2 once constructed
-
-// Frees the held block on the engine heap.
-void BSTSmartPointer_dtor(void** holder)
-{
-    void* block = *holder;
-    if (block) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        DAT_1438cc980.Deallocate(block, false);
-    }
-}
-}   // namespace f4m_142708850
 
 // @f4 0x142708890
 // BSTThreadScrapFunction<bool __cdecl(BSFixedString const &,BSScript::TypeInfo &)>::~BSTThreadScrapFunction<bool __cdecl(BSFixedString const &,BSScript::TypeInfo &)>   bstscrapfunction.h:95
@@ -2210,26 +2079,6 @@ void ObjectStub::BSTThreadScrapFunction_dtor()
     }
 }
 }   // namespace f4m_1427088a0
-
-// @f4 0x142708b50
-// BSScript::MemoryPage::operator delete   bsscriptmemorypagepolicy.h:56
-namespace f4m_142708b60 {
-extern unsigned char DAT_1438cc980[];
-extern uint32_t DAT_1438cce00;
-
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-
-void BSScript_MemoryPage_op_delete(void* object)
-{
-    if (object != 0) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, object, 0);
-    }
-}
-}   // namespace f4m_142708b60
 
 // @f4 0x142708d80
 // std::_Func_impl<std::_Callable_obj<<lambda_07eb95b259b64dbe637196df0095a500>,0>,BSTThreadScrapSTLAllocator<void>,bool,BSFixedString const &,BSScript::TypeInfo &,std::_Nil,std::_Nil,std::_Nil,std::_Nil
@@ -2311,31 +2160,6 @@ void* std_Func_impl_scalar_deleting_destructor_3(void** self, uint32_t flags) {
     return self;
 }
 }   // namespace f4m_142708e30
-
-// @f4 0x142708e70
-// BSScript::MemoryPage::`scalar deleting destructor'
-namespace f4m_142708e80 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-
-void* BSScript_MemoryPage_scalar_deleting_destructor(void* apArg1, unsigned char apArg2)
-{
-    if ((apArg2 & 1) != 0)
-    {
-        if (apArg1 != 0)
-        {
-            if (DAT_1438cce00 != 2)
-            {
-                MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-            }
-            MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-        }
-    }
-    return apArg1;
-}
-}   // namespace f4m_142708e80
 
 // @f4 0x142708ec0
 // BSScript::Stack::MemoryPageData::`scalar deleting destructor'
@@ -2426,59 +2250,6 @@ uint32_t PageArray::BSTArray_Add(MemoryPageData&& amValue) {
     return index;
 }
 }   // namespace f4m_142708f90
-
-// @f4 0x142709000
-// BSTArray<BSScript::Stack::MemoryPageData,BSTSmallArrayHeapAllocator<48> >::AddUninitialized   bstarray.inl:731
-namespace f4m_142709010 {
-// The heap block of a BSTSmallArray with N bytes of local storage.  src: RTTI (the functor's class key)
-template <uint32_t N>
-class BSTSmallArrayHeapAllocator {
-public:
-    uint32_t capacity;  // bit 31: the items are in the local storage
-    char pad04[4];
-    union {
-        void* heap;
-        char local[N];
-    } data;
-};
-
-struct Array_142709010 : public BSTSmallArrayHeapAllocator<48>, public BSTArrayBase {
-};
-
-// Grows the array by one uninitialized 16-byte item (BSTArrayBase::AddUninitialized).
-uint32_t BSTArray_AddUninitialized(Array_142709010* array)
-{
-    BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<48> > functor(array);
-    return array->AddUninitialized(functor, array->capacity & 0x7FFFFFFF, 0x10);
-}
-}   // namespace f4m_142709010
-
-// @f4 0x142709040
-// BSTArray<BSScript::StackFrame const *,BSScrapArrayAllocator>::Clear   bstarray.inl:1188
-namespace f4m_142709050 {
-class NiAVObject {
-public:
-    uint8_t pad0[0x8];
-    void* unk08;
-};
-
-void BSScrapArrayAllocator_Deallocate(NiAVObject* object);
-
-class NiCamera : public NiAVObject {
-public:
-    void BSTArray_Clear_2(bool enable);
-};
-
-void NiCamera::BSTArray_Clear_2(bool enable)
-{
-    if (unk08) {
-        if (enable) {
-            BSScrapArrayAllocator_Deallocate(this);
-        }
-        *((uint32_t*)this + 6) = 0;
-    }
-}
-}   // namespace f4m_142709050
 
 // @f4 0x142709070
 // BSTArray<BSScript::Stack::MemoryPageData,BSTSmallArrayHeapAllocator<48> >::Clear   bstarray.inl:1188
@@ -2623,77 +2394,6 @@ int64_t BSScript_StackFrame_GetVariable(Tail_142709580** arg1, uint32_t arg2, ui
     return *(int64_t*)(value2 + (uint64_t)value4 * 0x10) + value3 + 4;
 }
 }   // namespace f4m_142709580
-
-// @f4 0x1427095d0
-// BSTArray<BSScript::StackFrame const *,BSScrapArrayAllocator>::InitialReserve   bstarray.inl:1486
-namespace f4m_1427095e0 {
-// Reserve the first block through the allocator functor.
-bool BSTArrayBase_InitialReserve(BSTArrayBase* array, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t capacity, uint32_t itemSize);
-
-// A BSScrapArray of pointers: the allocator, then the element count.
-struct ScrapPointerArray1427095e0 {
-    BSScrapArrayAllocator allocator;  // 00
-    BSTArrayBase base;                // 18
-
-    bool BSTArray_InitialReserve(uint32_t capacity);
-};
-
-// Reserve room for `capacity` pointers.
-bool ScrapPointerArray1427095e0::BSTArray_InitialReserve(uint32_t capacity)
-{
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&allocator);
-    return BSTArrayBase_InitialReserve(&base, functor, capacity, sizeof(void*));
-}
-}   // namespace f4m_1427095e0
-
-// @f4 0x142709610
-// BSTArray<BSScript::StackFrame const *,BSScrapArrayAllocator>::InitialSetup   bstarray.inl:1495
-namespace f4m_142709620 {
-uint64_t BSTArrayBase_InitialReserve(uint64_t, uint64_t, uint32_t, uint32_t);
-
-extern unsigned char DAT_142c49db8[];
-
-void BSTArray_InitialSetup(uint64_t arg1, uint32_t arg2, uint32_t arg3)
-{
-    struct LocalHelperState1 {
-        uint64_t value1;
-        uint64_t value2;
-    };
-    LocalHelperState1 localState1;
-    localState1.value2 = arg1;
-    *reinterpret_cast<uint32_t*>(arg1 + 0x18) = 0;
-    localState1.value1 = reinterpret_cast<uintptr_t>(DAT_142c49db8);
-    const uint64_t callResult1 = BSTArrayBase_InitialReserve(arg1 + 0x18, reinterpret_cast<uintptr_t>(&localState1), (arg2 > arg3) ? arg2 : arg3, 8);
-    if (!(static_cast<uint8_t>(callResult1) == 0)) {
-        if (!(arg3 == 0)) {
-            *reinterpret_cast<uint32_t*>(arg1 + 0x18) = arg3;
-            return;
-        }
-        return;
-    }
-    return;
-}
-}   // namespace f4m_142709620
-
-// @f4 0x142709870
-// BSTSmartPointerAutoPtr<BSScript::MemoryPage>::Release   bstsmartpointer.h:547
-namespace f4m_142709880 {
-extern unsigned char DAT_1438cc980[];
-extern uint32_t DAT_1438cce00;
-
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-
-void BSTSmartPointerAutoPtr_Release(void* object)
-{
-    if (object != 0) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, object, 0);
-    }
-}
-}   // namespace f4m_142709880
 
 // @f4 0x1427098e0
 // BSTArray<BSScript::Stack::MemoryPageData,BSTSmallArrayHeapAllocator<48> >::RemoveLast   bstarray.inl:1173
@@ -3494,23 +3194,6 @@ void BSTThreadScrapSTLAllocator_deallocate_3(ScrapAllocator*, void* block)
 }
 }   // namespace f4m_14270a0a0
 
-// @f4 0x142b47bc0
-// BSScript::Constants::`dynamic initializer for 'sBaseObjectNameC''   bsscriptconstants.h:46
-namespace f4m_142b47bd0 {
-class BSFixedString;
-
-extern BSFixedString sBaseObjectNameC_f;
-extern void BSFixedString_ctor(BSFixedString* value, const char* text);
-extern void BSScript_Constants_destroy_sBaseObjectNameC();
-extern int atexit_f(void (*cleanup)());
-
-void BSScript_Constants_init_sBaseObjectNameC()
-{
-    BSFixedString_ctor(&sBaseObjectNameC_f, "ScriptObject");
-    atexit_f(BSScript_Constants_destroy_sBaseObjectNameC);
-}
-}   // namespace f4m_142b47bd0
-
 // @f4 0x142b47bf0
 // BSScript::`anonymous namespace'::`dynamic initializer for 'sEmptyStackTraceC''   bsscriptstack.cpp:36
 namespace f4m_142b47c00 {
@@ -3527,22 +3210,6 @@ void BSScript_init_sEmptyStackTraceC()
     atexit_f(BSScript_destroy_sEmptyStackTraceC);
 }
 }   // namespace f4m_142b47c00
-
-// @f4 0x142b47c20
-// BSScript::Constants::`dynamic initializer for 'sEmptyStateNameC''   bsscriptconstants.h:42
-namespace f4m_142b47c30 {
-extern unsigned char DAT_142c4bb83[];
-extern unsigned char sEmptyStateNameC_f[];
-void BSFixedString_ctor(void*, void*);
-void atexit_f(void (*)());
-void BSScript_Constants_destroy_sEmptyStateNameC();
-
-void BSScript_Constants_init_sEmptyStateNameC()
-{
-    BSFixedString_ctor(sEmptyStateNameC_f, DAT_142c4bb83);
-    atexit_f(BSScript_Constants_destroy_sEmptyStateNameC);
-}
-}   // namespace f4m_142b47c30
 
 // @f4 0x142b47c50
 // BSScript::`anonymous namespace'::`dynamic initializer for 'sSaveFilenameC''   bsscriptstack.cpp:37
@@ -3561,67 +3228,6 @@ void BSScript_init_sSaveFilenameC()
 }
 }   // namespace f4m_142b47c60
 
-// @f4 0x142b47c80
-// BSScript::Constants::`dynamic initializer for 'sSelfVarNameC''   bsscriptconstants.h:45
-namespace f4m_142b47c90 {
-class BSFixedString;
-
-extern BSFixedString sSelfVarNameC_f;
-extern void BSFixedString_ctor(BSFixedString* value, const char* text);
-extern void BSScript_Constants_destroy_sSelfVarNameC();
-extern int atexit_f(void (*cleanup)());
-
-void BSScript_Constants_init_sSelfVarNameC()
-{
-    BSFixedString_ctor(&sSelfVarNameC_f, "self");
-    atexit_f(BSScript_Constants_destroy_sSelfVarNameC);
-}
-}   // namespace f4m_142b47c90
-
-// @f4 0x142b47cb0
-// BSScript::Constants::`dynamic initializer for 'sStateVarNameC''   bsscriptconstants.h:44
-namespace f4m_142b47cc0 {
-class BSFixedString;
-
-extern BSFixedString sStateVarNameC_f;
-extern void BSFixedString_ctor(BSFixedString* value, const char* text);
-extern void BSScript_Constants_destroy_sStateVarNameC();
-extern int atexit_f(void (*cleanup)());
-
-void BSScript_Constants_init_sStateVarNameC()
-{
-    BSFixedString_ctor(&sStateVarNameC_f, "::State");
-    atexit_f(BSScript_Constants_destroy_sStateVarNameC);
-}
-}   // namespace f4m_142b47cc0
-
-// @f4 0x142b47ce0
-// BSScript::Constants::`dynamic initializer for 'sUngroupedPropertyGroupNameC''   bsscriptconstants.h:43
-namespace f4m_142b47cf0 {
-extern unsigned char DAT_142c4bb83[];
-extern unsigned char sUngroupedPropertyGroupNameC_f[];
-void BSFixedString_ctor(void*, void*);
-void atexit_f(void (*)());
-void BSScript_Constants_destroy_sUngroupedPropertyGroupNameC();
-
-void BSScript_Constants_init_sUngroupedPropertyGroupNameC()
-{
-    BSFixedString_ctor(sUngroupedPropertyGroupNameC_f, DAT_142c4bb83);
-    atexit_f(BSScript_Constants_destroy_sUngroupedPropertyGroupNameC);
-}
-}   // namespace f4m_142b47cf0
-
-// @f4 0x142c074e0
-// BSScript::Constants::`dynamic atexit destructor for 'sBaseObjectNameC''
-namespace f4m_142c074f0 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char sBaseObjectNameC_f;
-void BSFixedString_dtor(void *object);
-
-void BSScript_Constants_destroy_sBaseObjectNameC() { BSFixedString_dtor(&sBaseObjectNameC_f); }
-}   // namespace f4m_142c074f0
-
 // @f4 0x142c074f0
 // BSScript::`anonymous namespace'::`dynamic atexit destructor for 'sEmptyStackTraceC''
 namespace f4m_142c07500 {
@@ -3633,17 +3239,6 @@ void BSFixedString_dtor(void *object);
 void BSScript_destroy_sEmptyStackTraceC() { BSFixedString_dtor(&sEmptyStackTraceC_f); }
 }   // namespace f4m_142c07500
 
-// @f4 0x142c07500
-// BSScript::Constants::`dynamic atexit destructor for 'sEmptyStateNameC''
-namespace f4m_142c07510 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char sEmptyStateNameC_f;
-void BSFixedString_dtor(void *object);
-
-void BSScript_Constants_destroy_sEmptyStateNameC() { BSFixedString_dtor(&sEmptyStateNameC_f); }
-}   // namespace f4m_142c07510
-
 // @f4 0x142c07510
 // BSScript::`anonymous namespace'::`dynamic atexit destructor for 'sSaveFilenameC''
 namespace f4m_142c07520 {
@@ -3654,36 +3249,3 @@ void BSFixedString_dtor(void *object);
 
 void BSScript_destroy_sSaveFilenameC() { BSFixedString_dtor(&sSaveFilenameC_f); }
 }   // namespace f4m_142c07520
-
-// @f4 0x142c07520
-// BSScript::Constants::`dynamic atexit destructor for 'sSelfVarNameC''
-namespace f4m_142c07530 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char sSelfVarNameC_f;
-void BSFixedString_dtor(void *object);
-
-void BSScript_Constants_destroy_sSelfVarNameC() { BSFixedString_dtor(&sSelfVarNameC_f); }
-}   // namespace f4m_142c07530
-
-// @f4 0x142c07530
-// BSScript::Constants::`dynamic atexit destructor for 'sStateVarNameC''
-namespace f4m_142c07540 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char sStateVarNameC_f;
-void BSFixedString_dtor(void *object);
-
-void BSScript_Constants_destroy_sStateVarNameC() { BSFixedString_dtor(&sStateVarNameC_f); }
-}   // namespace f4m_142c07540
-
-// @f4 0x142c07540
-// BSScript::Constants::`dynamic atexit destructor for 'sUngroupedPropertyGroupNameC''
-namespace f4m_142c07550 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char sUngroupedPropertyGroupNameC_f;
-void BSFixedString_dtor(void *object);
-
-void BSScript_Constants_destroy_sUngroupedPropertyGroupNameC() { BSFixedString_dtor(&sUngroupedPropertyGroupNameC_f); }
-}   // namespace f4m_142c07550

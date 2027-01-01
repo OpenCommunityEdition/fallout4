@@ -2,6 +2,8 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) TESRegionObject;
 
+#include "bscore/bssimplelist.h"
 #include "shared/regions/tesregionobject.h"
 
-
+template TESRegionObject *const & BSSimpleList<TESRegionObject *>::GetItem() const;
+template BSSimpleList<TESRegionObject *> * BSSimpleList<TESRegionObject *>::GetNext() const;

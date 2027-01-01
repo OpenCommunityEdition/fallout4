@@ -4222,39 +4222,6 @@ void init_WorldCenter()
 }
 }   // namespace f4m_142aa45d0
 
-// @f4 0x142aa4600
-// `dynamic initializer for 'TextureUpdateStage::bUseTextureUpgrade''   texturemanager.cpp:439
-namespace f4m_142aa4610 {
-class Setting;
-
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INISettingCollection
-{
-public:
-    virtual ~INISettingCollection();
-    virtual void Add(Setting* apSetting);
-};
-
-extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
-extern INISettingCollection* SettingT_pCollection;   // the INISettingCollection singleton
-extern Setting TextureUpdateStage_bUseTextureUpgrade;   // INISetting "bUseTextureUpgrade:LOD"
-void SettingT_InitCollection();   // creates the INISettingCollection singleton on first use
-void destroy_bUseTextureUpgrade();   // the setting's atexit destructor
-int atexit_f(void (*apFunc)());   // atexit
-
-// Dynamic initializer of the INISetting "bUseTextureUpgrade:LOD": registers it with the INISettingCollection.
-// src: STRING "bUseTextureUpgrade:LOD" (the key of the setting at TextureUpdateStage_bUseTextureUpgrade)
-void InitINISetting_bUseTextureUpgrade_LOD()
-{
-    unsigned int uiSaved = etMemContextS;
-    etMemContextS = 0x63;
-    SettingT_InitCollection();
-    SettingT_pCollection->Add(&TextureUpdateStage_bUseTextureUpgrade);
-    etMemContextS = uiSaved;
-    atexit_f(destroy_bUseTextureUpgrade);
-}
-}   // namespace f4m_142aa4610
-
 // @f4 0x142aa4660
 // `anonymous namespace'::`dynamic initializer for 'CellWatcher''   texturemanager.cpp:95
 namespace f4m_142aa4670 {
@@ -4614,55 +4581,6 @@ void BSTextureStreamer_TextureModifyBatch_dtor(void *object);
 
 void destroy_TextureBatch() { BSTextureStreamer_TextureModifyBatch_dtor(&TextureUpdateStage_TextureBatch); }
 }   // namespace f4m_142bdcbd0
-
-// @f4 0x142bdcbd0
-// `dynamic atexit destructor for 'TextureUpdateStage::bUseTextureUpgrade''
-namespace f4m_142bdcbe0 {
-class Setting;
-
-void SettingT_InitCollection();
-void Setting_dtor(Setting* setting);
-
-// The base of every game setting.  src: RTTI
-class Setting {
-public:
-    virtual bool IsPrefSetting();
-
-    void* value;
-    const char* name;
-};
-
-// The collection INI settings register with.  src: RTTI; virtual order: modding community
-class INISettingCollection {
-public:
-    virtual ~INISettingCollection();
-    virtual void InsertSetting(Setting* setting);
-    virtual void RemoveSetting(Setting* setting);
-};
-
-extern INISettingCollection* SettingT_pCollection;
-
-// A setting owned by one collection type.  src: RTTI
-template <class Collection>
-class SettingT : public Setting {
-public:
-    virtual ~SettingT()
-    {
-        SettingT_InitCollection();
-        SettingT_pCollection->RemoveSetting(this);
-        Setting_dtor(this);
-    }
-};
-
-// The INI setting "bUseTextureUpgrade:LOD".
-extern SettingT<INISettingCollection> TextureUpdateStage_bUseTextureUpgrade;
-
-// Exit-time destructor of the INI setting "bUseTextureUpgrade:LOD".  src: STRING "bUseTextureUpgrade:LOD" (the setting's key)
-void DestroyINISetting_bUseTextureUpgrade_LOD()
-{
-    TextureUpdateStage_bUseTextureUpgrade.~SettingT();
-}
-}   // namespace f4m_142bdcbe0
 
 // @f4 0x142bdcc10
 // `anonymous namespace'::`dynamic atexit destructor for 'CellWatcher''

@@ -3545,37 +3545,6 @@ void target_1418af370(hkbClipTrigger_1418af370* self) {
 }
 }   // namespace f4m_1418af370
 
-// @f4 0x1418af4b0
-// hkaAnimationBinding::operator new   hkaanimationbinding.h:28
-namespace f4m_1418af4c0 {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
-
-typedef unsigned int uint32_t;
-
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
-
-extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
-
-class Handler
-{
-public:
-    virtual void FirstFunction();  // slot 0, not used here
-    virtual void Handle(uint32_t value);
-};
-
-struct ThreadData
-{
-    unsigned char unknown000[0x58];
-    Handler* handler;
-};
-
-void hkaAnimationBinding_op_new(unsigned long long value)
-{
-    ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(value));
-}
-}   // namespace f4m_1418af4c0
-
 // @f4 0x1418af4e0
 // hkaDefaultAnimationControlMapperData::operator new   hkadefaultanimationcontrol.h:221
 namespace f4m_1418af4f0 {
@@ -3729,45 +3698,6 @@ void hkaAnimationSampleOnlyJob_AnimationData_op_delete(void* object)
     }
 }
 }   // namespace f4m_1418af5b0
-
-// @f4 0x1418af5e0
-// hkaAnimationBinding::operator delete   hkaanimationbinding.h:28
-namespace f4m_1418af5f0 {
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
-
-extern unsigned long hkMemoryRouter_s_memoryRouter;
-
-struct GameObject
-{
-    uint8_t unknown000[0xa];
-    uint16_t storedIndex;
-};
-
-struct Handler;
-
-struct ThreadData
-{
-    uint8_t unknown000[0x58];
-    Handler* handler;
-};
-
-struct Handler
-{
-    virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010(GameObject* object, unsigned int index);
-};
-
-void hkaAnimationBinding_op_delete(GameObject* object, uint64_t index)
-{
-    uint16_t stored = object->storedIndex;
-    if (stored != 0xffff)
-        index = stored;
-    ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
-}
-}   // namespace f4m_1418af5f0
 
 // @f4 0x1418af630
 // hkbClipGenerator::operator delete   hkbclipgenerator.h:110
@@ -4001,77 +3931,6 @@ void* hkaAnimationSampleOnlyJob_AnimationData_scalar_deleting_destructor(void* p
     return pointer;
 }
 }   // namespace f4m_1418afc40
-
-// @f4 0x1418afc70
-// hkaAnimationBinding::`scalar deleting destructor'
-namespace f4m_1418afc80 {
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long tlsIndex);
-
-// Havok's allocator interface: slot 0 is the destructor, slot 2 frees a block.
-class hkMemoryAllocator {
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes) = 0;
-    virtual void blockFree(void* p, int numBytes) = 0;
-};
-
-// Each thread's allocators; heap() serves the class allocators of Havok objects.
-class hkMemoryRouter {
-public:
-    hkMemoryAllocator& heap() { return *m_heap; }
-
-    static hkMemoryRouter& getInstance() { return *static_cast<hkMemoryRouter*>(TlsGetValue(hkMemoryRouter_s_memoryRouter)); }
-
-    char m_stackAndTemp[0x58];
-    hkMemoryAllocator* m_heap;
-
-    // s_memoryRouter: the thread-local slot that holds each thread's router
-    static unsigned long hkMemoryRouter_s_memoryRouter;
-};
-
-class hkBaseObject {
-public:
-    virtual ~hkBaseObject() {}
-};
-
-// The reference-counted base of Havok objects; the allocated size lives in the top half of the count word.
-class hkReferencedObject : public hkBaseObject {
-public:
-    hkReferencedObject() : m_referenceCount(1), m_memSize(0xffff) {}
-    virtual ~hkReferencedObject() {}
-
-    uint16_t m_referenceCount;
-    uint16_t m_memSize;
-};
-
-class hkaAnimation;
-
-// Binds an animation's tracks to a skeleton's bones.  src: PC_PDB_2019
-class hkaAnimationBinding : public hkReferencedObject {
-public:
-    hkaAnimationBinding() {}
-    virtual ~hkaAnimationBinding();
-
-    // The class allocator: blocks go back to the heap of the calling thread's router.
-    static void operator delete(void* p)
-    {
-        hkaAnimationBinding* object = static_cast<hkaAnimationBinding*>(p);
-        hkMemoryRouter::getInstance().heap().blockFree(p, object->m_memSize == 0xffff ? sizeof(hkaAnimationBinding) : object->m_memSize);
-    }
-
-    const char* m_originalSkeletonName;
-    hkaAnimation* m_animation;
-    char m_transformTrackToBoneIndices[16];
-    char m_floatTrackToFloatSlotIndices[16];
-    char m_partitionIndices[16];
-    signed char m_blendHint;
-};
-
-// Constructing one here emits the class's vtable, and with it the scalar deleting destructor.
-// src: PC_PDB_2019 0x1418afc80
-template <class T> void ConstructInPlace(void* where) { ::new (where) T; }
-template void ConstructInPlace<hkaAnimationBinding>(void*);
-}   // namespace f4m_1418afc80
 
 // @f4 0x1418afcd0
 // hkbClipGenerator::`scalar deleting destructor'

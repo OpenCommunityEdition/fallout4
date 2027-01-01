@@ -574,59 +574,6 @@ bool lambda_5a8e17f4(void* apArg)
 }
 }   // namespace f4m_140cfd5c0
 
-// @f4 0x140cfd660
-// BSTScatterTableKernel<BSTScatterTableTraits<unsigned int,BSTArray<unsigned int,BSTArrayHeapAllocator> *,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<unsigned int>,BSTScatterTableHe   bstscattertable.h:606
-namespace f4m_140cfd670 {
-struct ScatterTableEntry140cfd670
-{
-    uint32_t key;
-    uint64_t value;
-    ScatterTableEntry140cfd670* next;
-};
-
-struct ScatterTable140cfd670
-{
-    uint32_t pad00;
-    uint32_t capacity;
-    uint32_t free;
-    uint32_t good;
-    ScatterTableEntry140cfd670* sentinel;
-};
-
-// src: reasoned name (BSTScatterTable remove: finds the key in its bucket chain, hands the value out, unlinks it)
-bool ScatterTable_Remove_140cfd670(ScatterTable140cfd670* table, ScatterTableEntry140cfd670* entries, uint32_t hash, const uint32_t* key, uint64_t** value)
-{
-    bool removed = false;
-    if (entries) {
-        ScatterTableEntry140cfd670* entry = &entries[hash & (table->capacity - 1)];
-        if (entry->next) {
-            ScatterTableEntry140cfd670* previous = 0;
-            do {
-                if (entry->key == *key) {
-                    removed = true;
-                    **value = entry->value;
-                    ScatterTableEntry140cfd670* next = entry->next;
-                    if (next == table->sentinel) {
-                        if (previous)
-                            previous->next = table->sentinel;
-                        entry->next = 0;
-                    } else {
-                        entry->next = 0;
-                        memcpy_s(entry, sizeof(*entry), next, sizeof(*entry));
-                        next->next = 0;
-                    }
-                    ++table->free;
-                } else {
-                    previous = entry;
-                    entry = entry->next;
-                }
-            } while (!removed && entry != table->sentinel);
-        }
-    }
-    return removed;
-}
-}   // namespace f4m_140cfd670
-
 // @f4 0x140cfdab0
 // BSTScatterTableBase<BSTScatterTableTraits<unsigned int,BGSCellNumericIDArrayMap *,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<unsigned int>,BSTScatterTableHeapAllocator<BSTScatter   bstscattertable.h:962
 namespace f4m_140cfdac0 {

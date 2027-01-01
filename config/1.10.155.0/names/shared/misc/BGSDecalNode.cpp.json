@@ -49,7 +49,6 @@
 "?BSFadeNode_FindParentFadeNode@f4m_14018a9a0@@YAPEAUObject@1@PEAX0@Z": "?FindParentFadeNode@BSFadeNode@@SAPEAV1@PEAVNiAVObject@@@Z",
 "?BSFadeNode_FindParentFadeNode@f4m_14018aa50@@YAPEAVResult0@1@XZ": "?FindParentFadeNode@BSFadeNode@@SAPEAV1@PEAVNiAVObject@@@Z",
 "?BSTempEffectGeometryDecal_DetachFromWorld@f4m_14018b230@@YAX_J@Z": "?DetachFromWorld@BSTempEffectGeometryDecal@@QEAAXXZ",
-"?BSTempEffectGeometryDecal_IsFading@f4m_14018b380@@YAEPEAX0@Z": "?IsFading@BSTempEffectGeometryDecal@@QEBA?B_NXZ",
 "?BSTempEffectGeometryDecal_ms_RTTI@f4m_14018abb0@@3DA": "?ms_RTTI@BSTempEffectGeometryDecal@@2VNiRTTI@@B",
 "?BSTempEffectGeometryDecal_ms_RTTI@f4m_14018acc0@@3UNiRTTI@1@B": "?ms_RTTI@BSTempEffectGeometryDecal@@2VNiRTTI@@B",
 "?BSTempEffectGeometryDecal_ms_RTTI@f4m_14018ae10@@3VNiRTTI@1@B": "?ms_RTTI@BSTempEffectGeometryDecal@@2VNiRTTI@@B",

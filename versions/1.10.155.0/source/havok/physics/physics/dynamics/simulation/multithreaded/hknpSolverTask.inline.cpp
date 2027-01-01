@@ -18,6 +18,7 @@ struct __declspec(dllexport) hknpIdxRange;
 #include "havok/source/common/base/types/hkbasetypes.h"
 #include "havok/source/common/base/types/hkhandle.h"
 #include "havok/source/physics/physics/dynamics/body/hknpbodyid.h"
+#include "havok/source/physics/physics/dynamics/motion/hknpmotionid.h"
 #include "havok/source/physics/physics/dynamics/simulation/deactivation/hknpdeactivationmanager.h"
 #include "havok/source/physics/physics/dynamics/simulation/deactivation/hknpdeactivationstate.h"
 #include "havok/source/physics/physics/dynamics/solver/hknpconstraintsolver.h"
@@ -33,6 +34,7 @@ template hkArray<hknpSolverSchedulerTask, hkContainerHeapAllocator>::hkArray<hkn
 template hkArrayBase<hknpIdxRange>::hkArrayBase<hknpIdxRange>();
 template hkArrayBase<hknpSolverSchedulerTask>::hkArrayBase<hknpSolverSchedulerTask>();
 template hkHandle<unsigned char, 255, hkTaskQueue::GraphIdDiscriminant>::hkHandle<unsigned char, 255, hkTaskQueue::GraphIdDiscriminant>();
+template hkLocalArray<hkHandle<unsigned short, 65535, hkTaskGraph::TaskIdDiscriminant>>::hkLocalArray(int);
 template hkArray<hknpIdxRange, hkContainerHeapAllocator>::~hkArray<hknpIdxRange, hkContainerHeapAllocator>();
 template hkArrayBase<hknpIdxRange>::~hkArrayBase<hknpIdxRange>();
 template hkArrayBase<hknpSolverSchedulerTask>::~hkArrayBase<hknpSolverSchedulerTask>();
@@ -47,6 +49,7 @@ template void hkArrayBase<hknpIdxRange>::_clearAndDeallocate(hkMemoryAllocator &
 template hkResult hkArrayBase<hknpIdxRange>::_reserve(hkMemoryAllocator &, int);
 template void hkArrayBase<hkHandle<unsigned short, 65535, hkTaskGraph::TaskIdDiscriminant>>::_setSize(hkMemoryAllocator &, int, hkHandle<unsigned short, 65535, hkTaskGraph::TaskIdDiscriminant> const &);
 template hknpIdxRange * hkArrayBase<hknpIdxRange>::begin();
+template hknpMotionId * hkArrayBase<hknpMotionId>::begin();
 template void hkArrayBase<hknpIdxRange>::clear();
 template void hkArray<hknpIdxRange, hkContainerHeapAllocator>::clearAndDeallocate();
 template int hkArrayBase<hknpIdxRange>::getCapacity() const;

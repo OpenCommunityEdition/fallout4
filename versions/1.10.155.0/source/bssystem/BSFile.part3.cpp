@@ -1785,29 +1785,6 @@ void* AllocatePageCachePages_f(unsigned int blocks)
 }
 }   // namespace f4m_141b56110
 
-// @f4 0x141b56160
-// BSBTreeFile::PageCache<16>::PageCache<16>   bstbtreefile.h:2315
-namespace f4m_141b56170 {
-struct Object;
-
-struct Object
-{
-	char pad00[0x30];
-	unsigned __int64 u30;
-	unsigned int u38;
-};
-
-void BSBTreeFile_PageInfoTable_ctor(Object*, unsigned __int64, unsigned __int64, unsigned __int64, unsigned int);
-
-Object* BSBTreeFile_PageCache_ctor(Object* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, unsigned __int64 auiArg4, unsigned int auiArg5)
-{
-	BSBTreeFile_PageInfoTable_ctor(apThis, auiArg1, auiArg2, auiArg3, (unsigned int)auiArg5);
-	apThis->u30 = auiArg4;
-	apThis->u38 = (unsigned int)auiArg5;
-	return apThis;
-}
-}   // namespace f4m_141b56170
-
 // @f4 0x141b564a0
 // BSFile::PageCache::PhysReadType::`scalar deleting destructor'
 namespace f4m_141b564b0 {
@@ -1847,28 +1824,6 @@ namespace BSFile
 	}
 }
 }   // namespace f4m_141b564b0
-
-// @f4 0x141b56500
-// BSBTreeFile::PageCache<16>::Acquire   bstbtreefile.h:2375
-namespace f4m_141b56510 {
-uint64_t BSBTreeFile_PageInfoTable_AcquireInfo(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
-
-int64_t BSBTreeFile_PageCache_Acquire(int64_t argument1,uint64_t argument2,uint64_t argument3,uint64_t argument4,
-                      uint64_t argument5)
-
-{
-  char value1;
-  int64_t alStack_18 [2];
-  
-  alStack_18[0] = 0;
-  value1 = (char)(BSBTreeFile_PageInfoTable_AcquireInfo((uint64_t)(argument1),(uint64_t)(alStack_18),(uint64_t)(argument2),(uint64_t)(argument3),(uint64_t)(argument4),(uint64_t)(argument5)));
-  if (value1 != '\0') {
-    return ((alStack_18[0] - *(int64_t *)(argument1 + 0x18)) / 0x18) * 0x10000 +
-           *(int64_t *)(argument1 + 0x30);
-  }
-  return 0;
-}
-}   // namespace f4m_141b56510
 
 // @f4 0x141b56570
 // DynamicMemoryManagementPol<wchar_t,-1>::Allocate   bsstring.h:918
@@ -1930,67 +1885,3 @@ void FUN_141b566e0_Object::BSFile_InvalidateFilePointer()
     BSSystemFile_dtor(&temp);
 }
 }   // namespace f4m_141b566e0
-
-// @f4 0x141b567a0
-// BSBTreeFile::PageCache<16>::QPageToInfo   bstbtreefile.h:2428
-namespace f4m_141b567b0 {
-struct FUN_141b567b0_Context {
-    uint8_t unk00[0x18];
-    uint64_t field_0x18;
-    uint8_t unk20[0x8];
-    uint64_t field_0x28;
-    uint64_t field_0x30;
-};
-
-extern "C" uint64_t BSBTreeFile_PageCache_QPageToInfo(FUN_141b567b0_Context* self, uint64_t rdx) {
-    uint64_t base = self->field_0x18;
-    uint64_t offset_val = self->field_0x30;
-
-    uint64_t diff = rdx - offset_val;
-    diff >>= 16;
-    
-    uint64_t rdx_calc = diff + (diff << 1);
-    return base + (rdx_calc << 3);
-}
-}   // namespace f4m_141b567b0
-
-// @f4 0x141b567e0
-// BSBTreeFile::PageCache<16>::Release   bstbtreefile.h:2335
-namespace f4m_141b567f0 {
-struct Arg1;
-struct Local8;
-struct Object;
-
-struct Arg1
-{
-	unsigned __int64 u0;
-};
-
-struct Local8
-{
-	unsigned __int64 u0;
-};
-
-struct Object
-{
-	char pad00[0x18];
-	unsigned __int64 u18;
-	char pad20[0x10];
-	unsigned __int64 u30;
-};
-
-unsigned __int64 BSBTreeFile_PageInfoTable_ReleaseInfo(Object*, void*, unsigned __int64);
-
-unsigned __int64 BSBTreeFile_PageCache_Release(Object* apThis, Arg1* apArg1)
-{
-	Local8 kLocal8;
-	unsigned __int64 v0 = apThis->u18 + ((((apArg1->u0 - apThis->u30) >> 0x10) * 3) * 8);
-	kLocal8.u0 = v0;
-	unsigned __int64 r0 = BSBTreeFile_PageInfoTable_ReleaseInfo(apThis, &kLocal8, v0);
-	if (!kLocal8.u0)
-	{
-	apArg1->u0 = 0;
-	}
-	return r0;
-}
-}   // namespace f4m_141b567f0

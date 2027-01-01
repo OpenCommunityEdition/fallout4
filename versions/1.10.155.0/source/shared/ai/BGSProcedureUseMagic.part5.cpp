@@ -2185,42 +2185,6 @@ uint32_t BSTArray_ForEach(const ProcedureList* procedures, const ProcedureVisito
 }
 }   // namespace f4m_14070e120
 
-// @f4 0x14070e210
-// BGSInventoryList::ForEach<GetObjectbyPackObjTypeFunctor>   bgsinventorylist.h:147
-namespace f4m_14070e220 {
-// The engine's read/write lock (BSReadWriteLock).
-struct ReadWriteLock14070e220 {
-    uint32_t writerThread;
-    uint32_t lockCount;
-};
-void BSReadWriteLock_LockForRead(ReadWriteLock14070e220* lock) throw();  // lock for reading
-void BSReadWriteLock_UnlockRead(ReadWriteLock14070e220* lock);          // unlock after reading
-
-// Holds a read lock for the lifetime of the scope.
-struct ReadLockGuard14070e220 {
-    explicit ReadLockGuard14070e220(ReadWriteLock14070e220* lock) : lock(lock) { BSReadWriteLock_LockForRead(lock); }
-    ~ReadLockGuard14070e220() { if (lock) BSReadWriteLock_UnlockRead(lock); }
-    ReadWriteLock14070e220* lock;
-};
-
-struct Collection14070e220 {
-    char pad00[0x58];
-    char items[0x20];             // 58
-    ReadWriteLock14070e220 lock;  // 78
-
-    void BGSInventoryList_ForEach(void* argument);
-};
-// Work on the items with `argument`.
-void BSTArray_ForEach_2(void* items, void* argument) throw();
-
-// Run BSTArray_ForEach_2 on the items under the read lock.
-void Collection14070e220::BGSInventoryList_ForEach(void* argument)
-{
-    ReadLockGuard14070e220 guard(&lock);
-    BSTArray_ForEach_2(items, argument);
-}
-}   // namespace f4m_14070e220
-
 // @f4 0x14070e260
 // BGSEquipSlot::ForEachBaseSlot<<lambda_4f5e9e35d5480582dbe92c17a11fea95>,<lambda_e66c48023818e17c0ea473e67d2d6c02> >   bgsequipslot.h:126
 namespace f4m_14070e270 {
@@ -2970,19 +2934,6 @@ void Object_14070ec30::BGSProcedureTyped_QExpectedParamTypeName(uint32_t a_index
     DAT_143741b48[a_index].object->Unk01();
 }
 }   // namespace f4m_14070ec30
-
-// @f4 0x14070ec40
-// GetObjectbyPackObjTypeFunctor::QFoundObj   package.h:608
-namespace f4m_14070ec50 {
-struct UnkObject {
-    uint64_t unk00;
-    void* unk08;
-};
-
-void* GetObjectbyPackObjTypeFunctor_QFoundObj(UnkObject* self) {
-    return self->unk08;
-}
-}   // namespace f4m_14070ec50
 
 // @f4 0x14070ec50
 // MagicCaster::QIsCasting   magiccaster.h:186

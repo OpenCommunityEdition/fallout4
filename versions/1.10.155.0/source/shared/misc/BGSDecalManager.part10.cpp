@@ -25,51 +25,6 @@
 #include <dxgiformat.h>
 #include <immintrin.h>
 
-// @f4 0x140180520
-// <lambda_3917b636d00e7b1a4c4f23c1c804481b>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140180530 {
-extern void* DAT_1458cd0a0;
-
-void BSResource_Streamer_RescheduleEntry(void* list, void* item, uint32_t key);
-
-// Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_3917b636_op_call(const uint32_t& key, void* const& item)
-{
-    if (item) {
-        BSResource_Streamer_RescheduleEntry(static_cast<char*>(DAT_1458cd0a0) + 0x200, item, key);
-    }
-    return false;
-}
-}   // namespace f4m_140180530
-
-// @f4 0x140180570
-// <lambda_4b8419320259b2f2cc53891aa22d910e>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140180580 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1458cd0a0;
-
-void BSResource_EntryDBBase_ForceLoadEntry(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_4b841932_op_call(void* context, ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1458cd0a0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_140180580
-
 // @f4 0x1401805e0
 // <lambda_b4f61d57904c0ffecd01dc78c216c0cd>::operator()   setting.h:704
 namespace f4m_1401805f0 {
@@ -4048,28 +4003,6 @@ uint64_t DoAddDecal_ctor(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t a
 }
 }   // namespace f4m_140185c10
 
-// @f4 0x140185c40
-// NiColor::NiColor   nicolor.inl:18
-namespace f4m_140185c50 {
-// Three floats.
-struct Point3_140185c50
-{
-	float m_x;  // 00
-	float m_y;  // 04
-	float m_z;  // 08
-};
-
-// Makes a point of the three coordinates (returned by value).
-Point3_140185c50 NiColor_ctor(float a_x, float a_y, float a_z)
-{
-	Point3_140185c50 result;
-	result.m_x = a_x;
-	result.m_y = a_y;
-	result.m_z = a_z;
-	return result;
-}
-}   // namespace f4m_140185c50
-
 // @f4 0x140185c60
 // BGSDecalManager::PendingSkinnedDecal::PendingSkinnedDecal
 namespace f4m_140185c70 {
@@ -4391,44 +4324,6 @@ RefCell42a* NiPointer_op_assign(RefCell42a* self, RefCounted42a* next)
     return self;
 }
 }   // namespace f4m_140186250
-
-// @f4 0x140186300
-// NiPointer<BSTempEffectParticle>::operator=   nismartpointer.h:155
-namespace f4m_140186310 {
-// Private stand-ins (Q5 debt): reference-counted objects with the count at
-// +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
-// with 1 in edx to free).
-struct RefCounted42a {
-    virtual void reset();
-    virtual void deleteSelf(unsigned long flags);
-    long count;                       // 0x08
-};
-
-struct RefCell42a {
-    RefCounted42a* held;              // 0x00
-};
-
-// Replaces the held pointer: raises the newcomer's count, stores it, then
-// drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_op_assign_4(RefCell42a* self, RefCounted42a* next)
-{
-    RefCounted42a* prev = self->held;
-
-    if (prev != next) {
-        if (next != NULL) {
-            _InterlockedIncrement(&next->count);
-        }
-        self->held = next;
-        if (prev != NULL) {
-            if (_InterlockedDecrement(&prev->count) == 0) {
-                prev->deleteSelf(reinterpret_cast<unsigned long>(next));
-            }
-        }
-    }
-
-    return self;
-}
-}   // namespace f4m_140186310
 
 // @f4 0x1401863e0
 // BGSDecalManager::PendingSkinnedDecal::operator=
@@ -5593,24 +5488,6 @@ Part_140187700* Object_140187700::BSTempEffectScreenSpaceDecal_GetOrigin()
 }
 }   // namespace f4m_140187700
 
-// @f4 0x140187700
-// BSTempEffectParticle::GetParticleObject   bstempeffectparticle.h:78
-namespace f4m_140187710 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    void* unk30;
-};
-
-void* BSTempEffectParticle_GetParticleObject(UnkObject* self) {
-    return self->unk30;
-}
-}   // namespace f4m_140187710
-
 // @f4 0x140187740
 // `anonymous namespace'::BSTempEffectScreenSpaceDecal::GetRTTI   bgsdecalmanager.cpp:127
 namespace f4m_140187750 {
@@ -5865,22 +5742,6 @@ void BSTCommonStaticMessageQueue_Push(PendingSkinnedDecalQueue* queue)
 }
 }   // namespace f4m_140188140
 
-// @f4 0x140188150
-// BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<BSTextureDB::DBTraits,BSResource::EntryDB<BSTextureDB::DBTraits> >::CArgs>::QData   bsresourceentry.h:151
-namespace f4m_140188160 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint8_t unk20;
-};
-
-void* BSResource_Entry_QData(UnkObject* self) {
-    return &self->unk20;
-}
-}   // namespace f4m_140188160
-
 // @f4 0x140188170
 // BSDeferredDecal::BSDFDecal::QDecalDepth   shadowscenenode.h:90
 namespace f4m_140188180 {
@@ -5918,30 +5779,6 @@ struct Obj {
 
 float BSDeferredDecal_BSDFDecal_QDecalHeight(Obj* self) { return self->m_value; }
 }   // namespace f4m_1401881a0
-
-// @f4 0x1401881a0
-// BSTempEffectGeometryDecal::QDecalParent   bstempeffectgeometrydecal.h:139
-namespace f4m_1401881b0 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    void* unk60;
-};
-
-void* BSTempEffectGeometryDecal_QDecalParent(UnkObject* self) {
-    return self->unk60;
-}
-}   // namespace f4m_1401881b0
 
 // @f4 0x1401881b0
 // BSDeferredDecal::BSDFDecal::QDecalWidth   shadowscenenode.h:88
@@ -6232,62 +6069,6 @@ void Object_140188370::NiPointer_Release_2(Inner_140188370* a_object)
     }
 }
 }   // namespace f4m_140188370
-
-// @f4 0x1401883a0
-// NiPointer<BSTempEffectGeometryDecal>::Release   nismartpointer.h:82
-namespace f4m_1401883b0 {
-// NiPointer_Release_4: drops one reference to the given object and lets it delete itself (virtual function 1) at zero.
-// src: reasoned (name unknown)
-
-class Inner_1401883b0 {
-public:
-    virtual void Unk00();
-    virtual void Unk01();  // 08
-
-        volatile long refCount;  // 08
-};
-
-struct Object_1401883b0 {
-    uint64_t unk00;  // 00
-
-    void NiPointer_Release_4(Inner_1401883b0* a_object);
-};
-
-void Object_1401883b0::NiPointer_Release_4(Inner_1401883b0* a_object)
-{
-    if (a_object && _InterlockedDecrement(&a_object->refCount) == 0) {
-        a_object->Unk01();
-    }
-}
-}   // namespace f4m_1401883b0
-
-// @f4 0x1401883c0
-// NiPointer<BSTempEffectParticle>::Release   nismartpointer.h:82
-namespace f4m_1401883d0 {
-// NiPointer_Release_5: drops one reference to the given object and lets it delete itself (virtual function 1) at zero.
-// src: reasoned (name unknown)
-
-class Inner_1401883d0 {
-public:
-    virtual void Unk00();
-    virtual void Unk01();  // 08
-
-        volatile long refCount;  // 08
-};
-
-struct Object_1401883d0 {
-    uint64_t unk00;  // 00
-
-    void NiPointer_Release_5(Inner_1401883d0* a_object);
-};
-
-void Object_1401883d0::NiPointer_Release_5(Inner_1401883d0* a_object)
-{
-    if (a_object && _InterlockedDecrement(&a_object->refCount) == 0) {
-        a_object->Unk01();
-    }
-}
-}   // namespace f4m_1401883d0
 
 // @f4 0x140188400
 // BSTArray<BGSDecalEmitter *,BSTArrayHeapAllocator>::Remove   bstarray.inl:1040
@@ -7389,28 +7170,6 @@ void InitIdentityMatrix_1429ad890()
 }
 }   // namespace f4m_1429ad890
 
-// @f4 0x1429ad8d0
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::EntryD   bsresourcestreamer.h:162
-namespace f4m_1429ad8e0 {
-extern uint8_t destroy_MaxKeyValue;
-void* atexit_f(void*);
-
-void* init_MaxKeyValue(void) {
-    return atexit_f(&destroy_MaxKeyValue);
-}
-}   // namespace f4m_1429ad8e0
-
-// @f4 0x1429ad8e0
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTraits<BGSTerrainVisibilityDataDB::DBTraits,BSResource::Ent   bsresourcestreamer.h:162
-namespace f4m_1429ad8f0 {
-extern uint8_t destroy_MaxKeyValue_2;
-void* atexit_f(void*);
-
-void* init_MaxKeyValue_2(void) {
-    return atexit_f(&destroy_MaxKeyValue_2);
-}
-}   // namespace f4m_1429ad8f0
-
 // @f4 0x1429ad8f0
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::DBTrai   bsresourcestreamer.h:162
 namespace f4m_1429ad900 {
@@ -8060,26 +7819,6 @@ void ReleaseObjectHandleTable_142b58940()
     } while (--remaining >= 0);
 }
 }   // namespace f4m_142b58940
-
-// @f4 0x142b58990
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::
-namespace f4m_142b589a0 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_6()
-{
-}
-}   // namespace f4m_142b589a0
-
-// @f4 0x142b589a0
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTraits<BGSTerrainVisibilityDataDB::DBTraits,BSResourc
-namespace f4m_142b589b0 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_7()
-{
-}
-}   // namespace f4m_142b589b0
 
 // @f4 0x142b589b0
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::

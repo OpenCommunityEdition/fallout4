@@ -1126,60 +1126,6 @@ void* IBSTCreator<MovementArbiter>::AutoRegisterMovementArbiterCreator_scalar_de
 }
 }   // namespace f4m_1424e8d70
 
-// @f4 0x1424e8ea0
-// IMovementAgentDataTracker<IMovementHandlerAgent,MovementHandlerUpdateDataSmallDelta>::`scalar deleting destructor'
-namespace f4m_1424e8eb0 {
-extern "C" {
-extern uint32_t DAT_1438cce00;
-extern uint8_t DAT_1438cc980[];
-extern uint8_t DAT_14302ee28[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
-}
-
-static inline void HeapFree(void* ptr) {
-    if (DAT_1438cce00 != 2) {
-        MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-    }
-    MemoryManager_Deallocate(DAT_1438cc980, ptr, 0);
-}
-
-void* IMovementAgentDataTracker_scalar_deleting_destructor_2(void** self, uint32_t flags) {
-    *self = DAT_14302ee28;
-    if (flags & 1) {
-        HeapFree(self);
-    }
-    return self;
-}
-}   // namespace f4m_1424e8eb0
-
-// @f4 0x1424e8f40
-// MovementAgentNullTracker<IMovementHandlerAgent,MovementHandlerUpdateDataSmallDelta>::`scalar deleting destructor'
-namespace f4m_1424e8f50 {
-extern "C" {
-extern uint32_t DAT_1438cce00;
-extern uint8_t DAT_1438cc980[];
-extern uint8_t DAT_14302ee28[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
-}
-
-static inline void HeapFree(void* ptr) {
-    if (DAT_1438cce00 != 2) {
-        MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-    }
-    MemoryManager_Deallocate(DAT_1438cc980, ptr, 0);
-}
-
-void* MovementAgentNullTracker_scalar_deleting_destructor_2(void** self, uint32_t flags) {
-    *self = DAT_14302ee28;
-    if (flags & 1) {
-        HeapFree(self);
-    }
-    return self;
-}
-}   // namespace f4m_1424e8f50
-
 // @f4 0x1424e8f90
 // IMovementHandlerAgent::`scalar deleting destructor'
 namespace f4m_1424e8fa0 {
@@ -1265,86 +1211,6 @@ void* MovementHandlerArbiter_scalar_deleting_destructor(void* apArg1, int apArg2
     return apArg1;
 }
 }   // namespace f4m_1424e9080
-
-// @f4 0x1424e9440
-// BSTSingletonImplicit<MovementAgentNullTracker<IMovementHandlerAgent,MovementHandlerUpdateDataSmallDelta> >::QInstance   bstsingleton.h:412
-namespace f4m_1424e9450 {
-extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long milliseconds);
-
-struct StaticObject {
-    void* vtable;
-};
-
-extern int DAT_146594644;
-extern uint32_t DAT_146594650;
-extern StaticObject DAT_146594648;
-extern char DAT_14302ee40;
-extern void QInstance_10_destroy_instance_2();
-
-void atexit_f(void (*function)());
-
-static inline int BeginInit(int* flag)
-{
-    int state = *flag;
-    if (state != 2) {
-        state = _InterlockedCompareExchange(reinterpret_cast<long*>(flag), 1, 0);
-        if (state == 1) {
-            unsigned int tries = 0;
-            do {
-                unsigned long delay;
-                if (tries < 10000) {
-                    ++tries;
-                    delay = 0;
-                } else {
-                    delay = 1;
-                }
-                Sleep(delay);
-                state = *flag;
-            } while (state == 1);
-        }
-    }
-    return state;
-}
-
-// Returns a lazily constructed static object, guarded by a spin-wait initialisation flag.
-StaticObject* BSTSingletonImplicit_QInstance()
-{
-    int state = BeginInit(&DAT_146594644);
-    if ((DAT_146594650 & 1) == 0) {
-        DAT_146594650 |= 1;
-        DAT_146594648.vtable = &DAT_14302ee40;
-        atexit_f(QInstance_10_destroy_instance_2);
-    }
-    if (state == 0) {
-        _mm_mfence();
-        DAT_146594644 = 2;
-    }
-    return &DAT_146594648;
-}
-
-
-
-
-
-
-
-
-
-
-}   // namespace f4m_1424e9450
-
-// @f4 0x1424e9a00
-// MovementAgentNullTracker<IMovementHandlerAgent,MovementHandlerUpdateDataSmallDelta>::TrackAgentData   movementagentdatatracker.h:73
-namespace f4m_1424e9a10 {
-struct IMovementHandlerAgent;
-struct MovementHandlerUpdateDataSmallDelta;
-template <class Agent, class Data>
-class MovementAgentNullTracker;
-
-void MovementAgentNullTracker_TrackAgentData_2(MovementAgentNullTracker<IMovementHandlerAgent, MovementHandlerUpdateDataSmallDelta>*)
-{
-}
-}   // namespace f4m_1424e9a10
 
 // @f4 0x142b39580
 // `dynamic initializer for 'IMovementHandlerAgent::StageString''   movementhandlerarbiter.cpp:67
@@ -1517,20 +1383,6 @@ void destroy_autoRegisterMovementHandlerArbiter()
     DAT_146594630 = &DAT_14302ed88;
 }
 }   // namespace f4m_142c022b0
-
-// @f4 0x142c022c0
-// `BSTSingletonImplicit<MovementAgentNullTracker<IMovementHandlerAgent,MovementHandlerUpdateDataSmallDelta> >::QInstance'::`10'::`dynamic atexit destructor for 'instance''
-namespace f4m_142c022d0 {
-// Same code as 0x141b0f540 (matched). Original name unknown.
-
-extern char DAT_14302ee28;
-extern void* DAT_146594648;
-
-void QInstance_10_destroy_instance_4()
-{
-    DAT_146594648 = &DAT_14302ee28;
-}
-}   // namespace f4m_142c022d0
 
 // @f4 0x142c022d0
 // `MovementHandlerArbiter::QClassArbiterType'::`2'::`dynamic atexit destructor for 'typeString''

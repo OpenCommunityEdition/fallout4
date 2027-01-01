@@ -11,6 +11,9 @@ class __declspec(dllexport) BGSWorldLocation;
 #include "bscore/bsttuple.h"
 #include "bspathfinding/bspathinglosgridmap.h"
 #include "bssystem/bstsmartpointer.h"
+#include "game/ai/combat/combatdelegate.h"
+#include "game/ai/combat/combatevent.h"
+#include "game/ai/combat/combatevents.h"
 #include "game/ai/combat/combatgroup.local.h"
 #include "game/ai/combat/combatmathutilities.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
@@ -19,8 +22,17 @@ class __declspec(dllexport) BGSWorldLocation;
 template unsigned int BSTObjectArena<BSTTuple3<unsigned int, unsigned int, float>, BSTObjectArenaScrapAlloc, 128>::Add<unsigned int, unsigned int, float>(unsigned int, unsigned int, float);
 template unsigned int BSTArray<BSTTuple<float, BGSWorldLocation>, BSScrapArrayAllocator>::Add<float, BGSWorldLocation>(float, BGSWorldLocation);
 template unsigned int BSTArray<NiPoint3, BSScrapArrayAllocator>::Add<NiPoint3A>(NiPoint3A);
+template unsigned int ArrayPartitionRecursive<BSTTuple<float, BGSWorldLocation>, TupleUtils::FirstObjectSortingFunctor<float, BGSWorldLocation>, BSScrapArrayAllocator>(BSTArray<BSTTuple<float, BGSWorldLocation>, BSScrapArrayAllocator> &, TupleUtils::FirstObjectSortingFunctor<float, BGSWorldLocation> const &, unsigned int, unsigned int);
+template void ArrayQuickSortRecursive<BSTTuple<float, BGSWorldLocation>, TupleUtils::FirstObjectSortingFunctor<float, BGSWorldLocation>, BSScrapArrayAllocator>(BSTArray<BSTTuple<float, BGSWorldLocation>, BSScrapArrayAllocator> &, TupleUtils::FirstObjectSortingFunctor<float, BGSWorldLocation> const &, unsigned int, unsigned int);
 template void BSTArray<BSTTuple<float, BGSWorldLocation>, BSScrapArrayAllocator>::ConstructItems<float, BGSWorldLocation>(unsigned int, unsigned int, float, BGSWorldLocation);
 template void BSTArray<NiPoint3, BSScrapArrayAllocator>::ConstructItems<NiPoint3A>(unsigned int, unsigned int, NiPoint3A);
+template bool CombatEventSource::IsEventRegistered<CombatActorKilledEvent const>() const;
+template bool CombatEventSource::IsEventRegistered<CombatGroupMergedEvent const>() const;
+template bool CombatEventSource::Notify<CombatActorKilledEvent>(CombatActorKilledEvent const &);
+template bool CombatEventSource::Notify<CombatGroupMergedEvent>(CombatGroupMergedEvent const &);
+template bool CombatEventSource::NotifyInternal<CombatActorKilledEvent const>(CombatActorKilledEvent const &);
+template bool CombatEventSource::NotifyInternal<CombatGroupMergedEvent const>(CombatGroupMergedEvent const &);
+template void QuickSort<BSTTuple<float, BGSWorldLocation>, TupleUtils::FirstObjectSortingFunctor<float, BGSWorldLocation>, BSScrapArrayAllocator>(BSTArray<BSTTuple<float, BGSWorldLocation>, BSScrapArrayAllocator> &, TupleUtils::FirstObjectSortingFunctor<float, BGSWorldLocation> const &);
 template BSScrapArray<float>::BSScrapArray(unsigned int);
 template BSScrapArray<BSTTuple<float, BGSWorldLocation>>::BSScrapArray<BSTTuple<float, BGSWorldLocation>>();
 template BSScrapArray<ClusterMember>::BSScrapArray(unsigned int);
@@ -58,6 +70,8 @@ template BSTTuple3<unsigned int, unsigned int, float> & BSTObjectArena<BSTTuple3
 template BSTArrayConstIterator<CombatStrengthActorData> & BSTArrayConstIterator<CombatStrengthActorData>::operator++();
 template BSTArrayIterator<CombatStrengthActorData> & BSTArrayIterator<CombatStrengthActorData>::operator++();
 template BSTObjectArena<BSTTuple3<unsigned int, unsigned int, float>, BSTObjectArenaScrapAlloc, 128>::Iterator & BSTObjectArena<BSTTuple3<unsigned int, unsigned int, float>, BSTObjectArenaScrapAlloc, 128>::Iterator::operator++();
+template void CombatDelegate<void (CombatActorKilledEvent const &)>::operator()(CombatActorKilledEvent const &) const;
+template void CombatDelegate<void (CombatGroupMergedEvent const &)>::operator()(CombatGroupMergedEvent const &) const;
 template int TupleUtils::FirstObjectSortingFunctor<float, BGSWorldLocation>::operator()(BSTTuple<float, BGSWorldLocation> const &, BSTTuple<float, BGSWorldLocation> const &) const;
 template unsigned int BSTArray<unsigned int, BSScrapArrayAllocator>::AddN(unsigned int const &, unsigned int);
 template unsigned int BSTArray<float, BSScrapArrayAllocator>::AddN(float const &, unsigned int);

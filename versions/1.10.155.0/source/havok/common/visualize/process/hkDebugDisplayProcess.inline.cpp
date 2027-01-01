@@ -6,6 +6,8 @@ class __declspec(dllexport) hkDebugDisplayHandler;
 
 #include "havok/common/visualize/hkdebugdisplayhandler.h"
 #include "havok/common/visualize/hkprocess.h"
+#include "havok/common/visualize/hkprocessfactory.h"
 #include "havok/common/visualize/process/hkdebugdisplayprocess.h"
+#include "havok/source/common/base/object/hksingleton.h"
 
-
+template hkProcessFactory & hkSingleton<hkProcessFactory>::getInstance();

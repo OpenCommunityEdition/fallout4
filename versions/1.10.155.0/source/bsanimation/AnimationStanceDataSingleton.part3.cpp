@@ -195,98 +195,6 @@ bool lambda_3b9aff89(ManagedObject* const& object)
 }
 }   // namespace f4m_1416ab790
 
-// @f4 0x1416ab7e0
-// BSTScatterTableKernel<BSTScatterTableTraits<SubgraphIdentifier,BSTSmartPointer<IAnimationStanceData,BSTSmartPointerIntrusiveRefCount>,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<S   bstscattertable.h:606
-namespace f4m_1416ab7f0 {
-struct RefObj_1416ab7f0 {
-    virtual ~RefObj_1416ab7f0();
-    volatile long refCount;
-};
-
-struct SmartPtr_1416ab7f0 {
-    RefObj_1416ab7f0* ptr;
-
-    __forceinline ~SmartPtr_1416ab7f0() {
-        RefObj_1416ab7f0* p = ptr;
-        if (p && _InterlockedDecrement(&p->refCount) == 0) {
-            delete p;
-        }
-    }
-
-    __forceinline SmartPtr_1416ab7f0& operator=(const SmartPtr_1416ab7f0& o) {
-        RefObj_1416ab7f0* np = o.ptr;
-        RefObj_1416ab7f0* old = ptr;
-        if (np != old) {
-            if (np) {
-                _InterlockedIncrement(&np->refCount);
-            }
-            ptr = np;
-            if (old && _InterlockedDecrement(&old->refCount) == 0) {
-                delete old;
-            }
-        }
-        return *this;
-    }
-};
-
-struct ScatterEntry_1416ab7f0 {
-    uint64_t key;
-    SmartPtr_1416ab7f0 value;
-    ScatterEntry_1416ab7f0* next;
-
-    __forceinline ~ScatterEntry_1416ab7f0() {
-        next = 0;
-    }
-};
-
-struct ExtractFunctor_1416ab7f0 {
-    SmartPtr_1416ab7f0* outValue;
-};
-
-struct ScatterTable_1416ab7f0 {
-    uint32_t flagsOrReserved;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t lastFreeIndex;
-    ScatterEntry_1416ab7f0* sentinel;
-
-    bool ConditionalRemoveAt(ScatterEntry_1416ab7f0* entries, uint32_t hash, const uint64_t* key, ExtractFunctor_1416ab7f0* pred);
-};
-
-// src: PC_PDB_2019 0x1416ab7f0
-bool ScatterTable_1416ab7f0::ConditionalRemoveAt(ScatterEntry_1416ab7f0* entries, uint32_t hash, const uint64_t* key, ExtractFunctor_1416ab7f0* pred) {
-    bool removed = false;
-    if (entries) {
-        ScatterEntry_1416ab7f0* cur = &entries[hash & (capacity - 1)];
-        if (cur->next) {
-            ScatterEntry_1416ab7f0* prev = 0;
-            do {
-                if (cur->key == *key) {
-                    *pred->outValue = cur->value;
-                    ScatterEntry_1416ab7f0* next = cur->next;
-                    removed = true;
-                    if (next == sentinel) {
-                        if (prev) {
-                            prev->next = sentinel;
-                        }
-                        cur->~ScatterEntry_1416ab7f0();
-                    } else {
-                        cur->~ScatterEntry_1416ab7f0();
-                        memcpy_s(cur, sizeof(ScatterEntry_1416ab7f0), next, sizeof(ScatterEntry_1416ab7f0));
-                        next->next = 0;
-                    }
-                    ++freeCount;
-                } else {
-                    prev = cur;
-                    cur = cur->next;
-                }
-            } while (!removed && cur != sentinel);
-        }
-    }
-    return removed;
-}
-}   // namespace f4m_1416ab7f0
-
 // @f4 0x1416ab9b0
 // BSTScatterTableKernel<BSTScatterTableTraits<SubgraphIdentifier,BSTSmartPointer<IAnimationStanceData,BSTSmartPointerIntrusiveRefCount>,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<S   bstscattertable.h:342
 namespace f4m_1416ab9c0 {
@@ -504,20 +412,6 @@ AnimationStanceDataHelperSingleton::AnimationStanceDataHelperSingleton() throw()
 }
 }   // namespace f4m_1416ac220
 
-// @f4 0x1416ac410
-// AnimationStanceDataSingletonDBData::AnimationStanceDataSingletonDBData   animationstancedatasingleton.cpp:133
-namespace f4m_1416ac420 {
-extern void* DAT_142dc08c0[];
-void SubgraphIdentifier_ctor(void* apThis);
-
-void** AnimationStanceDataSingletonDBData_ctor(void** apThis)
-{
-	*apThis = DAT_142dc08c0;
-	SubgraphIdentifier_ctor(apThis + 1);
-	return apThis;
-}
-}   // namespace f4m_1416ac420
-
 // @f4 0x1416ac6c0
 // AnimationStanceDataHelperSingleton::~AnimationStanceDataHelperSingleton   animationstancedatasingleton.cpp:43
 namespace f4m_1416ac6d0 {
@@ -666,45 +560,6 @@ void* CreateByName_1416acc00(const BSFixedString& name)
     return result;
 }
 }   // namespace f4m_1416acc00
-
-// @f4 0x1416acc30
-// BSTDerivedCreator<AnimationStanceDataSingletonDBData,BSAnimationDBData>::Create   bstcreatefactory.h:110
-namespace f4m_1416acc40 {
-struct Result1;
-
-struct Member8_Result1
-{
-	char data[0x8];
-};
-
-struct Result1
-{
-	void** pVtable;
-	Member8_Result1 k8;
-};
-
-extern unsigned int DAT_1438cce00;
-extern MemoryManager DAT_1438cc980;
-extern void* DAT_142dc08c0[];
-void MemoryManager_UpdateInitState(void*, void*);
-void SubgraphIdentifier_ctor(void*);
-
-Result1* BSTDerivedCreator_Create()
-{
-	if (DAT_1438cce00 != 2)
-	{
-	MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-	}
-	Result1* r1 = static_cast<Result1*>(DAT_1438cc980.Allocate(0x10, 0, false));
-	if (r1)
-	{
-	r1->pVtable = DAT_142dc08c0;
-	SubgraphIdentifier_ctor(&r1->k8);
-	return r1;
-	}
-	return r1;
-}
-}   // namespace f4m_1416acc40
 
 // @f4 0x1416acd20
 // BSTSingletonSDMOpStaticBuffer<AnimationStanceDataHelperSingleton>::Destroy   bstsingleton.h:225

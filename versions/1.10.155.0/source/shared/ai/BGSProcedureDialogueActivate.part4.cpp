@@ -1809,24 +1809,6 @@ void* BGSProcedureDialogueActivateExecState_GetDialogueTopicSelection(UnkObject*
 }
 }   // namespace f4m_1406cb910
 
-// @f4 0x1406cb910
-// TESPackage::GetDialogueWait   package.h:164
-namespace f4m_1406cb920 {
-struct Record_1406cb920
-{
-    unsigned __int64 unk00;
-    unsigned __int64 unk08;
-    unsigned __int64 unk10;
-    unsigned __int64 unk18;
-    unsigned int flags;
-};
-unsigned char TESPackage_GetDialogueWait(const Record_1406cb920* record)
-{
-    unsigned char bits = static_cast<unsigned char>(record->flags >> 5);
-    return static_cast<unsigned char>(bits & 0x1ULL);
-}
-}   // namespace f4m_1406cb920
-
 // @f4 0x1406cb920
 // BGSProcedureTyped<BGSProcedureBase,&kProcedureDialogueActivateParamTypes>::GetParamRequired   bgsprocedure.h:354
 namespace f4m_1406cb930 {

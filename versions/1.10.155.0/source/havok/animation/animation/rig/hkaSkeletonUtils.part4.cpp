@@ -579,58 +579,6 @@ Object* hkInplaceBitField_ctor(Object* apArg1)
 }
 }   // namespace f4m_141888160
 
-// @f4 0x1418881e0
-// hkLocalArray<hkBool>::hkLocalArray<hkBool>   hklocalarray.h:35
-namespace f4m_1418881f0 {
-extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
-extern "C" void* hkLifoAllocator_allocateFromNewSlab(void* lifo, int32_t alignedBytes);
-
-struct hkLifoAllocator_1418881f0 {
-    uint8_t pad00[0x10];
-    int32_t m_slabSize;
-    uint32_t pad14;
-    uint8_t* m_cur;
-    uint8_t* m_end;
-};
-
-struct hkLocalArray_1418881f0 {
-    uint8_t* m_data;
-    int32_t m_size;
-    int32_t m_capacityAndFlags;
-    uint8_t* m_localMemory;
-    int32_t m_initialCapacity;
-
-    hkLocalArray_1418881f0(int32_t capacity);
-};
-
-// Constructs a Havok LIFO-backed local array with the requested initial capacity.
-// src: PC_PDB_2019 0x1418881f0
-hkLocalArray_1418881f0::hkLocalArray_1418881f0(int32_t capacity)
-    : m_data(nullptr)
-    , m_size(0)
-    , m_capacityAndFlags(static_cast<int32_t>(0x80000000u))
-    , m_initialCapacity(capacity)
-{
-    uint8_t* mem = nullptr;
-    if (capacity != 0) {
-        hkLifoAllocator_1418881f0* lifo = static_cast<hkLifoAllocator_1418881f0*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        int32_t alignedBytes = ((capacity * static_cast<int32_t>(sizeof(uint8_t))) + 0x7f) & ~0x7f;
-        uint8_t* cur = lifo->m_cur;
-        uint8_t* next = cur + alignedBytes;
-        if (alignedBytes <= lifo->m_slabSize && next <= lifo->m_end) {
-            lifo->m_cur = next;
-            mem = reinterpret_cast<uint8_t*>(cur);
-        } else {
-            mem = static_cast<uint8_t*>(hkLifoAllocator_allocateFromNewSlab(lifo, alignedBytes));
-        }
-    }
-    m_data = mem;
-    m_localMemory = mem;
-    m_capacityAndFlags = capacity | static_cast<int32_t>(0x80000000u);
-}
-}   // namespace f4m_1418881f0
-
 // @f4 0x1418882d0
 // hkBitFieldBase<hkBitFieldInplaceStorage<8> >::~hkBitFieldBase<hkBitFieldInplaceStorage<8> >   hkbitfield.inl:69
 namespace f4m_1418882e0 {

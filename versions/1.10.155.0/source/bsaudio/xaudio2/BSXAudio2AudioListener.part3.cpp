@@ -97,41 +97,6 @@ void BSXAudio2AudioListener_SetOrientation(Object* apThis, Arg1* apArg1, Arg2* a
 }
 }   // namespace f4m_141af56e0
 
-// @f4 0x141af5720
-// D3DXVECTOR3::D3DXVECTOR3   d3dx9math.inl:303
-namespace f4m_141af5730 {
-// src: reasoned; three floats
-struct Point_141af5730 {
-    float x;
-    float y;
-    float z;
-};
-
-// src: reasoned; sets the three coordinates and returns the point. Name unknown.
-Point_141af5730* D3DXVECTOR3_ctor(Point_141af5730* point, float x, float y, float z)
-{
-    point->x = x;
-    point->y = y;
-    point->z = z;
-    return point;
-}
-}   // namespace f4m_141af5730
-
-// @f4 0x141af5740
-// D3DXVECTOR3::operator-=   d3dx9math.inl:336
-namespace f4m_141af5750 {
-struct Vector3 { float x,y,z; Vector3& D3DXVECTOR3_op_subtract(const Vector3& other); };
-Vector3& Vector3::D3DXVECTOR3_op_subtract(const Vector3& other) { x -= other.x; y -= other.y; z -= other.z; return *this; }
-}   // namespace f4m_141af5750
-
-// @f4 0x141af5770
-// D3DXVECTOR3::operator/=   d3dx9math.inl:354
-namespace f4m_141af5780 {
-struct Point3 { float x,y,z; Point3& D3DXVECTOR3_op_divide(float divisor); };
-// Scales each component by the reciprocal divisor.
-Point3& Point3::D3DXVECTOR3_op_divide(float divisor) { float reciprocal=1.0f/divisor; x*=reciprocal; y*=reciprocal; z*=reciprocal; return *this; }
-}   // namespace f4m_141af5780
-
 // @f4 0x141af57b0
 // BSXAudio2AudioListener::`scalar deleting destructor'
 namespace f4m_141af57c0 {

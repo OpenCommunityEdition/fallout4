@@ -12,3 +12,4 @@ template hkResult hkArrayBase<hkStringPtr>::_reserveExactly(hkMemoryAllocator &,
 template hkResult hkArray<hkMeshBoneIndexMapping, hkContainerHeapAllocator>::reserveExactly(int);
 template hkResult hkArray<hkStringPtr, hkContainerHeapAllocator>::reserveExactly(int);
 template void hkArrayBase<short>::setSizeUnchecked(int);
+template void hkArrayBase<hkStringPtr>::setSizeUnchecked(int);

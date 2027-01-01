@@ -1,5 +1,6 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BGSProcedureDialogueActivate.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) TESPackage;
 class __declspec(dllexport) IAIWorldLocationHandle;
 
 #include "bscore/bstsingleton.h"
@@ -9,6 +10,7 @@ class __declspec(dllexport) IAIWorldLocationHandle;
 #include "shared/ai/iaitarget.h"
 #include "shared/ai/iaiworldlocation.h"
 #include "shared/ai/ipackagedata.h"
+#include "shared/ai/package.h"
 
 template IAITarget const * BSBetaDyncast<IAITarget const *, IPackageData *>(IPackageData *);
 template BSTSmartPointer<BSPathingRequest, BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(BSPathingRequest *);

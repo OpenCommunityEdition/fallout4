@@ -363,22 +363,3 @@ void* BSScript_IComplexType_scalar_deleting_destructor(void** self, uint32_t fla
     return self;
 }
 }   // namespace f4m_1426fcdf0
-
-// @f4 0x1426fce60
-// BSScript::StructTypeInfo::AsThisType   bsscriptstructtypeinfo.h:61
-namespace f4m_1426fce70 {
-class Value_1426fce70 {
-public:
-    virtual void Unk00();
-    virtual int32_t GetType();  // slot 1
-};
-
-// The value when it has type 7, otherwise null.
-Value_1426fce70* BSScript_StructTypeInfo_AsThisType(Value_1426fce70* value)
-{
-    if (value && value->GetType() == 7) {
-        return value;
-    }
-    return 0;
-}
-}   // namespace f4m_1426fce70

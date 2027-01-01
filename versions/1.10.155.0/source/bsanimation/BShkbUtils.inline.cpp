@@ -1,0 +1,334 @@
+// The inline functions and templates of headers that the original's compiler wrote out for BShkbUtils.cpp, because its code used them.
+// Once the code there uses them itself, their lines can go.
+struct __declspec(dllexport) BSBoneLODSetting;
+namespace BShkbUtils { struct __declspec(dllexport) StateMachineActivated; }
+namespace BShkbUtils { struct __declspec(dllexport) StateRecursionData; }
+class __declspec(dllexport) hkbEventProperty;
+class __declspec(dllexport) hkbAssetLoader;
+class __declspec(dllexport) NiAVObject;
+class __declspec(dllexport) hkaAnimationControl;
+class __declspec(dllexport) hkbBehaviorReferenceGenerator;
+class __declspec(dllexport) hkbNode;
+class __declspec(dllexport) hkbGeneratorSyncInfo;
+class __declspec(dllexport) hkbBehaviorGraph;
+class __declspec(dllexport) hkbGenerator;
+class __declspec(dllexport) hkaAnimation;
+class __declspec(dllexport) hkbStateMachine;
+class __declspec(dllexport) hkbBehaviorLinkingUtils;
+class __declspec(dllexport) hkPseudoRandomGenerator;
+
+#include "bsanimation/bsanimationgraphdata.h"
+#include "bsanimation/bshkbgraphinspection.h"
+#include "bsanimation/bshkbutils.h"
+#include "bsanimation/bsloadedbehavior.h"
+#include "bscore/bsscraparray.h"
+#include "bscore/bstarray.h"
+#include "bscore/bstarrayalg.h"
+#include "bscore/bstbtree.h"
+#include "bscore/bsthashmap.h"
+#include "bscore/bstobjectarena.h"
+#include "bscore/bstscattertable.h"
+#include "bscore/bstscraphashmap.h"
+#include "bscore/bstscrapset.h"
+#include "bscore/bstsmallarray.h"
+#include "bscore/bsttuple.h"
+#include "bsmain/bsbonelodextradata.h"
+#include "bssystem/bsfixedstring.h"
+#include "bssystem/bstsmartpointer.h"
+#include "gamebryo/corelibs/nimain/bsflattenedbonetree.h"
+#include "gamebryo/corelibs/nimain/niavobject.h"
+#include "havok/common/base/algorithm/pseudorandom/hkpseudorandomgenerator.h"
+#include "havok/common/base/container/array/hkarrayutil.h"
+#include "havok/common/base/container/hkcontainerallocators.h"
+#include "havok/common/base/container/string/hkstringptr.h"
+#include "havok/common/base/memory/allocator/hkmemoryallocator.h"
+#include "havok/common/base/types/hkbasetypes.h"
+#include "havok/common/base/types/hktrait.h"
+#include "havok/source/animation/animation/animation/hkaanimation.h"
+#include "havok/source/animation/animation/animation/hkaanimationbinding.h"
+#include "havok/source/animation/animation/animation/hkaannotationtrack.h"
+#include "havok/source/animation/animation/playback/control/hkaanimationcontrol.h"
+#include "havok/source/behavior/behavior/behaviorgraph/hkbbehaviorgraph.h"
+#include "havok/source/behavior/behavior/character/hkbanimationbindingset.h"
+#include "havok/source/behavior/behavior/event/hkbevent.h"
+#include "havok/source/behavior/behavior/event/hkbeventpayload.h"
+#include "havok/source/behavior/behavior/generator/behaviorreference/hkbbehaviorreferencegenerator.h"
+#include "havok/source/behavior/behavior/generator/hkbgenerator.h"
+#include "havok/source/behavior/behavior/generator/hkbgeneratorsyncinfo.h"
+#include "havok/source/behavior/behavior/node/hkbnode.h"
+#include "havok/source/behavior/behavior/node/hkbnodeinfo.h"
+#include "havok/source/behavior/behavior/project/hkbprojectstringdata.h"
+#include "havok/source/behavior/behavior/statemachine/hkbstatemachine.h"
+#include "havok/source/behavior/behavior/variables/hkbvariablevalue.h"
+#include "havok/source/behavior/utilities/utils/hkbassetloader.h"
+#include "havok/source/behavior/utilities/utils/hkbbehaviorlinkingutils.h"
+#include "havok/source/common/base/container/array/hkarray.h"
+#include "havok/source/common/base/container/localarray/hklocalarray.h"
+#include "havok/source/common/base/container/pointermap/hkpointermap.h"
+#include "havok/source/common/base/types/hkbasetypes.h"
+#include "havok/source/common/base/types/hkrefptr.h"
+
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
+
+template bool BSTSmartPointer<hkbBehaviorGraph, BSTSmartPointerHavokRefCount>::operator==<hkbBehaviorGraph, BSTSmartPointerHavokRefCount>(BSTSmartPointer<hkbBehaviorGraph, BSTSmartPointerHavokRefCount> const &) const;
+template unsigned int BSTObjectArena<BSTTuple<BSFixedString, float>, BSTObjectArenaScrapAlloc, 32>::Add<BSFixedString const &, float>(BSFixedString const &, float);
+template unsigned int BSTArray<BSBoneLODSetting, BSTArrayHeapAllocator>::Add<float, unsigned short, bool>(float, unsigned short, bool);
+template unsigned int BSTArray<hkRefPtr<hkbBehaviorGraph>, BSScrapArrayAllocator>::Add<hkbBehaviorGraph *>(hkbBehaviorGraph *);
+template unsigned int BSTArray<BShkbUtils::StateRecursionData, BSScrapArrayAllocator>::Add<hkbGenerator *, hkbBehaviorGraph *, int, unsigned short>(hkbGenerator *, hkbBehaviorGraph *, int, unsigned short);
+template unsigned int AddUnique<LoadedBehavior, BSTObjectArenaScrapAlloc, 32>(BSTObjectArena<LoadedBehavior, BSTObjectArenaScrapAlloc, 32> &, LoadedBehavior const &);
+template void BSTArray<BSBoneLODSetting, BSTArrayHeapAllocator>::ConstructItems<float, unsigned short, bool>(unsigned int, unsigned int, float, unsigned short, bool);
+template void BSTArray<hkRefPtr<hkbBehaviorGraph>, BSScrapArrayAllocator>::ConstructItems<hkbBehaviorGraph *>(unsigned int, unsigned int, hkbBehaviorGraph *);
+template void BSTArray<BShkbUtils::StateRecursionData, BSScrapArrayAllocator>::ConstructItems<hkbGenerator *, hkbBehaviorGraph *, int, unsigned short>(unsigned int, unsigned int, hkbGenerator *, hkbBehaviorGraph *, int, unsigned short);
+template unsigned int Find<LoadedBehavior, BSTObjectArenaScrapAlloc, LoadedBehavior, 32>(BSTObjectArena<LoadedBehavior, BSTObjectArenaScrapAlloc, 32> const &, LoadedBehavior const &);
+template unsigned int Find<hkRefPtr<hkbBehaviorGraph>, ArrayEqualFunctor<hkRefPtr<hkbBehaviorGraph>, BSTSmartPointer<hkbBehaviorGraph, BSTSmartPointerHavokRefCount>>, BSScrapArrayAllocator, BSTSmartPointer<hkbBehaviorGraph, BSTSmartPointerHavokRefCount>>(BSTArray<hkRefPtr<hkbBehaviorGraph>, BSScrapArrayAllocator> const &, BSTSmartPointer<hkbBehaviorGraph, BSTSmartPointerHavokRefCount> const &, unsigned int, ArrayEqualFunctor<hkRefPtr<hkbBehaviorGraph>, BSTSmartPointer<hkbBehaviorGraph, BSTSmartPointerHavokRefCount>> const &);
+template bool BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, short, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BSFixedString, short, BSTScatterTableDefaultKVStorage>>, 8>>::GetAt<short>(BSTScatterTableEntry<BSFixedString, short, BSTScatterTableDefaultKVStorage> const *, unsigned int, BSFixedString const &, short &) const;
+template bool BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, BSFixedString, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BSFixedString, BSFixedString, BSTScatterTableDefaultKVStorage>>, 8>>::GetAt<BSFixedString>(BSTScatterTableEntry<BSFixedString, BSFixedString, BSTScatterTableDefaultKVStorage> const *, unsigned int, BSFixedString const &, BSFixedString &) const;
+template bool BSTBTreePolicy<hkbNode *, hkbNode *, BSTScrapSet<hkbNode *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::InsertEntry<BSTBTreePolicy<hkbNode *, hkbNode *, BSTScrapSet<hkbNode *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::NoOpFunctor>(BSTBTreePolicy<hkbNode *, hkbNode *, BSTScrapSet<hkbNode *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::Node *&, hkbNode *const &, hkbNode *const &, BSTBTreePolicy<hkbNode *, hkbNode *, BSTScrapSet<hkbNode *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::NoOpFunctor &, bool);
+template bool BSTBTreePolicy<hkbNode *, hkbNode *, BSTScrapSet<hkbNode *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::InsertEntryAtRoot<BSTBTreePolicy<hkbNode *, hkbNode *, BSTScrapSet<hkbNode *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::NoOpFunctor>(hkbNode *const &, hkbNode *const &, BSTBTreePolicy<hkbNode *, hkbNode *, BSTScrapSet<hkbNode *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::NoOpFunctor &, bool);
+template bool IsInArray<hkRefPtr<hkbBehaviorGraph>, ArrayEqualFunctor<hkRefPtr<hkbBehaviorGraph>, BSTSmartPointer<hkbBehaviorGraph, BSTSmartPointerHavokRefCount>>, BSScrapArrayAllocator, BSTSmartPointer<hkbBehaviorGraph, BSTSmartPointerHavokRefCount>>(BSTArray<hkRefPtr<hkbBehaviorGraph>, BSScrapArrayAllocator> const &, BSTSmartPointer<hkbBehaviorGraph, BSTSmartPointerHavokRefCount> const &, ArrayEqualFunctor<hkRefPtr<hkbBehaviorGraph>, BSTSmartPointer<hkbBehaviorGraph, BSTSmartPointerHavokRefCount>> const &);
+template bool IsInArray<hkRefPtr<hkbBehaviorGraph>, BSScrapArrayAllocator, BSTSmartPointer<hkbBehaviorGraph, BSTSmartPointerHavokRefCount>>(BSTArray<hkRefPtr<hkbBehaviorGraph>, BSScrapArrayAllocator> const &, BSTSmartPointer<hkbBehaviorGraph, BSTSmartPointerHavokRefCount> const &);
+template hkbStateMachine * hkPointerMap<unsigned short, hkbStateMachine *, hkContainerHeapAllocator>::LoadCast<hkbStateMachine *>(unsigned __int64);
+template void QuickSort<BSBoneLODSetting, BSTArrayHeapAllocator>(BSTArray<BSBoneLODSetting, BSTArrayHeapAllocator> &);
+template bool BSTBTreePolicy<hkbNode *, hkbNode *, BSTScrapSet<hkbNode *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::SetAtIfNotPresentImpl<BSTBTreePolicy<hkbNode *, hkbNode *, BSTScrapSet<hkbNode *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::NoOpFunctor>(hkbNode *const &, hkbNode *const &, BSTBTreePolicy<hkbNode *, hkbNode *, BSTScrapSet<hkbNode *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::NoOpFunctor &);
+template bool BSTBTreePolicy<hkbNode *, hkbNode *, BSTScrapSet<hkbNode *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::SetAtImpl<BSTBTreePolicy<hkbNode *, hkbNode *, BSTScrapSet<hkbNode *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::NoOpFunctor>(hkbNode *const &, hkbNode *const &, BSTBTreePolicy<hkbNode *, hkbNode *, BSTScrapSet<hkbNode *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::NoOpFunctor &);
+template void hkArrayUtil::constructWithCopy<hkbAnimationBindingWithTriggers *>(hkbAnimationBindingWithTriggers **, int, hkbAnimationBindingWithTriggers *const &, hkTrait::TraitBool<1>);
+template void hkArrayUtil::destruct<hkbStateMachine::ProspectiveTransitionInfo>(hkbStateMachine::ProspectiveTransitionInfo *, int, hkTrait::TraitBool<0>);
+template void hkArrayUtil::destruct<hkbVariableBounds>(hkbVariableBounds *, int, hkTrait::TraitBool<1>);
+template hkbAnimationBindingWithTriggers::Trigger const * hkAddByteOffsetConst<hkbAnimationBindingWithTriggers::Trigger>(hkbAnimationBindingWithTriggers::Trigger const *, __int64);
+template hkbStateMachine::ProspectiveTransitionInfo * hkAllocateStack<hkbStateMachine::ProspectiveTransitionInfo>(int, char const *);
+template void hkDeallocateStack<hkbStateMachine::ProspectiveTransitionInfo>(hkbStateMachine::ProspectiveTransitionInfo *, int);
+template AnimationGraphData::WeightedClipData && std::move<AnimationGraphData::WeightedClipData &>(AnimationGraphData::WeightedClipData &);
+template BSScrapArray<hkRefPtr<hkbBehaviorGraph>>::BSScrapArray(unsigned int);
+template BSTArray<hkRefPtr<hkbBehaviorGraph>, BSScrapArrayAllocator>::BSTArray(unsigned int);
+template BSTArrayConstIterator<LoadedBehavior>::BSTArrayConstIterator(LoadedBehavior const *);
+template BSTArrayIterator<LoadedBehavior>::BSTArrayIterator(LoadedBehavior *);
+template BSTBTree<hkbNode *, hkbNode *, BSTScrapSet<hkbNode *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::BSTBTree<hkbNode *, hkbNode *, BSTScrapSet<hkbNode *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>();
+template BSTBTreePolicy<hkbNode *, hkbNode *, BSTScrapSet<hkbNode *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::BSTBTreePolicy<hkbNode *, hkbNode *, BSTScrapSet<hkbNode *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>();
+template BSTDefaultScrapScatterTable<BSFixedString, BSFixedString>::BSTDefaultScrapScatterTable(unsigned int);
+template BSTHashMapBase<BSTHashMapTraits<hkbNode *, hkbNode *, BSTBTreePolicy<hkbNode *, hkbNode *, BSTScrapSet<hkbNode *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>>>::BSTHashMapBase<BSTHashMapTraits<hkbNode *, hkbNode *, BSTBTreePolicy<hkbNode *, hkbNode *, BSTScrapSet<hkbNode *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>>>();
+template BSTHashMapBase<BSTHashMapTraits<BSFixedString, BSFixedString, BSTDefaultScrapScatterTable<BSFixedString, BSFixedString>>>::BSTHashMapBase(unsigned int);
+template BSTObjectArena<hkbNode *, BSTObjectArenaScrapAlloc, 32>::BSTObjectArena<hkbNode *, BSTObjectArenaScrapAlloc, 32>();
+template BSTObjectArena<BSTTuple<BSFixedString, int>, BSTObjectArenaScrapAlloc, 32>::BSTObjectArena<BSTTuple<BSFixedString, int>, BSTObjectArenaScrapAlloc, 32>();
+template BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, BSFixedString, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BSFixedString, BSFixedString, BSTScatterTableDefaultKVStorage>>, 8>>::BSTScatterTableBase(unsigned int);
+template BSTScatterTableDefaultKVStorage<unsigned short, hkbStateMachine *>::BSTScatterTableDefaultKVStorage(unsigned short const &, hkbStateMachine *const &);
+template BSTScatterTableDefaultKVStorage<BSFixedString, int>::BSTScatterTableDefaultKVStorage(BSFixedString const &, int const &);
+template BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, BSFixedString, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BSFixedString, BSFixedString, BSTScatterTableDefaultKVStorage>>, 8>>::BSTScatterTableKernel(unsigned int);
+template BSTScatterTableScrapAllocator<BSTScatterTableEntry<BSFixedString, BSFixedString, BSTScatterTableDefaultKVStorage>>::BSTScatterTableScrapAllocator<BSTScatterTableEntry<BSFixedString, BSFixedString, BSTScatterTableDefaultKVStorage>>();
+template BSTScrapHashMap<BSFixedString, BSFixedString>::BSTScrapHashMap(unsigned int);
+template BSTScrapSet<hkbNode *>::BSTScrapSet<hkbNode *>();
+template BSTTuple<hkbStateMachine *, hkbBehaviorGraph *>::BSTTuple(hkbStateMachine *const &, hkbBehaviorGraph *const &);
+template BSTTuple<BSFixedString, int>::BSTTuple(BSTTuple<BSFixedString, int> const &);
+template BSTTuple<BSFixedString, int>::BSTTuple<BSFixedString, int>();
+template BSTTuple<BSFixedString, float>::BSTTuple(BSFixedString const &, float const &);
+template BSTBTreePolicy<hkbNode *, hkbNode *, BSTScrapSet<hkbNode *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::PreviousValueInvokedDetect<BSTBTreePolicy<hkbNode *, hkbNode *, BSTScrapSet<hkbNode *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::NoOpFunctor>::PreviousValueInvokedDetect(BSTBTreePolicy<hkbNode *, hkbNode *, BSTScrapSet<hkbNode *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::NoOpFunctor &);
+template hkArray<hkbStateMachine::ProspectiveTransitionInfo, hkContainerHeapAllocator>::hkArray<hkbStateMachine::ProspectiveTransitionInfo, hkContainerHeapAllocator>();
+template hkArrayBase<hkbStateMachine::ProspectiveTransitionInfo>::hkArrayBase<hkbStateMachine::ProspectiveTransitionInfo>();
+template hkLocalArray<hkbStateMachine::ProspectiveTransitionInfo>::hkLocalArray(int);
+template hkRefPtr<hkaAnimation>::hkRefPtr(hkRefPtr<hkaAnimation> const &);
+template hkRefPtr<hkaAnimation>::hkRefPtr(hkaAnimation *);
+template hkRefPtr<hkbBehaviorGraph>::hkRefPtr(hkbBehaviorGraph *);
+template hkRefPtr<hkbStringEventPayload>::hkRefPtr<hkbStringEventPayload>();
+template BSTScrapSet<hkbNode *>::Entry::Entry(BSTScrapSet<hkbNode *>::Entry const &);
+template BSTScrapSet<hkbNode *>::Entry::Entry();
+template BSTBTreePolicy<hkbNode *, hkbNode *, BSTScrapSet<hkbNode *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::EntryAccum::EntryAccum();
+template BSTObjectArena<BSTTuple<BSFixedString, int>, BSTObjectArenaScrapAlloc, 32>::Iterator::Iterator(BSTTuple<BSFixedString, int> *, BSTObjectArena<BSTTuple<BSFixedString, int>, BSTObjectArenaScrapAlloc, 32>::Page *);
+template BSTObjectArena<BSTTuple<BSFixedString, int>, BSTObjectArenaScrapAlloc, 32>::Iterator::Iterator(BSTObjectArena<BSTTuple<BSFixedString, int>, BSTObjectArenaScrapAlloc, 32>::Iterator const &);
+template BSTObjectArena<hkbNode *, BSTObjectArenaScrapAlloc, 32>::Page::Page(BSTObjectArena<hkbNode *, BSTObjectArenaScrapAlloc, 32>::Page **&);
+template BSTObjectArena<BSTTuple<BSFixedString, int>, BSTObjectArenaScrapAlloc, 32>::Page::Page(BSTObjectArena<BSTTuple<BSFixedString, int>, BSTObjectArenaScrapAlloc, 32>::Page **&);
+template BSTObjectArena<BSTTuple<BSFixedString, float>, BSTObjectArenaScrapAlloc, 32>::Page::Page(BSTObjectArena<BSTTuple<BSFixedString, float>, BSTObjectArenaScrapAlloc, 32>::Page **&);
+template BSTObjectArena<LoadedBehavior, BSTObjectArenaScrapAlloc, 32>::Page::Page(BSTObjectArena<LoadedBehavior, BSTObjectArenaScrapAlloc, 32>::Page **&);
+template BSTObjectArena<BShkbUtils::StateMachineActivated, BSTObjectArenaScrapAlloc, 32>::Page::Page(BSTObjectArena<BShkbUtils::StateMachineActivated, BSTObjectArenaScrapAlloc, 32>::Page **&);
+template BSTObjectArena<AnimationGraphData::WeightedClipData, BSTObjectArenaScrapAlloc, 32>::Page::Page(BSTObjectArena<AnimationGraphData::WeightedClipData, BSTObjectArenaScrapAlloc, 32>::Page **&);
+template BSTArray<hkRefPtr<hkbBehaviorGraph>, BSScrapArrayAllocator>::~BSTArray<hkRefPtr<hkbBehaviorGraph>, BSScrapArrayAllocator>();
+template BSTArrayConstIterator<LoadedBehavior>::~BSTArrayConstIterator<LoadedBehavior>();
+template BSTArrayIterator<LoadedBehavior>::~BSTArrayIterator<LoadedBehavior>();
+template BSTDefaultScrapScatterTable<BSFixedString, BSFixedString>::~BSTDefaultScrapScatterTable<BSFixedString, BSFixedString>();
+template BSTHashMapBase<BSTHashMapTraits<BSFixedString, BSFixedString, BSTDefaultScrapScatterTable<BSFixedString, BSFixedString>>>::~BSTHashMapBase<BSTHashMapTraits<BSFixedString, BSFixedString, BSTDefaultScrapScatterTable<BSFixedString, BSFixedString>>>();
+template BSTObjectArena<BSTTuple<BSFixedString, int>, BSTObjectArenaScrapAlloc, 32>::~BSTObjectArena<BSTTuple<BSFixedString, int>, BSTObjectArenaScrapAlloc, 32>();
+template BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, BSFixedString, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BSFixedString, BSFixedString, BSTScatterTableDefaultKVStorage>>, 8>>::~BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, BSFixedString, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BSFixedString, BSFixedString, BSTScatterTableDefaultKVStorage>>, 8>>();
+template BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, BSFixedString, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BSFixedString, BSFixedString, BSTScatterTableDefaultKVStorage>>, 8>>::~BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, BSFixedString, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BSFixedString, BSFixedString, BSTScatterTableDefaultKVStorage>>, 8>>();
+template BSTScatterTableScrapAllocator<BSTScatterTableEntry<BSFixedString, BSFixedString, BSTScatterTableDefaultKVStorage>>::~BSTScatterTableScrapAllocator<BSTScatterTableEntry<BSFixedString, BSFixedString, BSTScatterTableDefaultKVStorage>>();
+template BSTScrapHashMap<BSFixedString, BSFixedString>::~BSTScrapHashMap<BSFixedString, BSFixedString>();
+template BSTTuple<BSFixedString, int>::~BSTTuple<BSFixedString, int>();
+template hkArray<hkbStateMachine::ProspectiveTransitionInfo, hkContainerHeapAllocator>::~hkArray<hkbStateMachine::ProspectiveTransitionInfo, hkContainerHeapAllocator>();
+template hkArrayBase<hkbStateMachine::ProspectiveTransitionInfo>::~hkArrayBase<hkbStateMachine::ProspectiveTransitionInfo>();
+template hkLocalArray<hkbStateMachine::ProspectiveTransitionInfo>::~hkLocalArray<hkbStateMachine::ProspectiveTransitionInfo>();
+template hkRefPtr<hkaAnimation>::~hkRefPtr<hkaAnimation>();
+template hkRefPtr<hkbStringEventPayload>::~hkRefPtr<hkbStringEventPayload>();
+template BSTBTreePolicy<hkbNode *, hkbNode *, BSTScrapSet<hkbNode *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::EntryAccum::~EntryAccum();
+template void * hkRefPtr<hkbBehaviorGraph>::operator new(unsigned __int64, void *);
+template void hkRefPtr<hkbBehaviorGraph>::operator delete(void *, unsigned __int64);
+template BSTBTreePolicy<hkbNode *, hkbNode *, BSTScrapSet<hkbNode *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::PreviousValueInvokedDetect<BSTBTreePolicy<hkbNode *, hkbNode *, BSTScrapSet<hkbNode *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::NoOpFunctor> const & BSTBTreePolicy<hkbNode *, hkbNode *, BSTScrapSet<hkbNode *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::PreviousValueInvokedDetect<BSTBTreePolicy<hkbNode *, hkbNode *, BSTScrapSet<hkbNode *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::NoOpFunctor>::operator=(hkbNode *const &);
+template void hkEnum<hkbBehaviorGraph::VariableMode, signed char>::operator=(hkbBehaviorGraph::VariableMode);
+template BSTScrapSet<hkbNode *>::Entry const & BSTScrapSet<hkbNode *>::Entry::operator=(BSTScrapSet<hkbNode *>::Entry const &);
+template BSTBTreePolicy<hkbNode *, hkbNode *, BSTScrapSet<hkbNode *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::EntryAccum const & BSTBTreePolicy<hkbNode *, hkbNode *, BSTScrapSet<hkbNode *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::EntryAccum::operator=(BSTBTreePolicy<hkbNode *, hkbNode *, BSTScrapSet<hkbNode *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::EntryAccum const &);
+template void BSTBTreePolicy<hkbNode *, hkbNode *, BSTScrapSet<hkbNode *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::NoOpFunctor::operator=(hkbNode *const &);
+template bool BSTObjectArena<BSTTuple<BSFixedString, int>, BSTObjectArenaScrapAlloc, 32>::Iterator::operator==(BSTObjectArena<BSTTuple<BSFixedString, int>, BSTObjectArenaScrapAlloc, 32>::Iterator const &) const;
+template bool BSTArrayConstIterator<LoadedBehavior>::operator!=(BSTArrayConstIterator<LoadedBehavior> const &) const;
+template bool BSTObjectArena<BSTTuple<BSFixedString, int>, BSTObjectArenaScrapAlloc, 32>::Iterator::operator!=(BSTObjectArena<BSTTuple<BSFixedString, int>, BSTObjectArenaScrapAlloc, 32>::Iterator const &) const;
+template hkRefPtr<hkbBehaviorGraph> const & BSTArray<hkRefPtr<hkbBehaviorGraph>, BSScrapArrayAllocator>::operator[](unsigned int) const;
+template BSBoneLODTuple const & BSTArray<BSBoneLODTuple, BSTArrayHeapAllocator>::operator[](unsigned int) const;
+template hkbStateMachine::StateInfo *& hkArrayBase<hkbStateMachine::StateInfo *>::operator[](int);
+template hkbStateMachine::ActiveTransitionInfo const & hkArrayBase<hkbStateMachine::ActiveTransitionInfo>::operator[](int) const;
+template hkaAnnotationTrack::Annotation const & hkArrayBase<hkaAnnotationTrack::Annotation>::operator[](int) const;
+template hkbStateMachine::ProspectiveTransitionInfo & hkArrayBase<hkbStateMachine::ProspectiveTransitionInfo>::operator[](int);
+template hkbAssetBundleStringData const & hkArrayBase<hkbAssetBundleStringData>::operator[](int) const;
+template hkRefPtr<hkaAnimationBinding> & hkArrayBase<hkRefPtr<hkaAnimationBinding>>::operator[](int);
+template hkbStateMachine::TransitionInfo & hkArrayBase<hkbStateMachine::TransitionInfo>::operator[](int);
+template hkbStateMachine::TransitionInfo const & hkArrayBase<hkbStateMachine::TransitionInfo>::operator[](int) const;
+template hkaAnnotationTrack & hkArrayBase<hkaAnnotationTrack>::operator[](int);
+template hkaAnnotationTrack const & hkArrayBase<hkaAnnotationTrack>::operator[](int) const;
+template hkEnum<hkaAnimation::AnimationType, int>::operator hkaAnimation::AnimationType() const;
+template hkEnum<hkbNode::CloneState, signed char>::operator hkbNode::CloneState() const;
+template hkRefPtr<hkaAnimationBinding const>::operator hkaAnimationBinding const *() const;
+template hkRefPtr<hkbStateMachine::TransitionInfoArray>::operator hkbStateMachine::TransitionInfoArray *() const;
+template LoadedBehavior * BSTArrayIterator<LoadedBehavior>::operator->() const;
+template hkbBehaviorGraph * BSTSmartPointer<hkbBehaviorGraph, BSTSmartPointerHavokRefCount>::operator->() const;
+template hkbStateMachine::TransitionInfoArray * hkRefPtr<hkbStateMachine::TransitionInfoArray>::operator->() const;
+template hkbStringEventPayload * hkRefPtr<hkbStringEventPayload>::operator->() const;
+template LoadedBehavior & BSTArrayIterator<LoadedBehavior>::operator*() const;
+template BSTTuple<BSFixedString, int> & BSTObjectArena<BSTTuple<BSFixedString, int>, BSTObjectArenaScrapAlloc, 32>::Iterator::operator*();
+template BSTArrayIterator<LoadedBehavior> & BSTArrayIterator<LoadedBehavior>::operator++();
+template BSTObjectArena<BSTTuple<BSFixedString, int>, BSTObjectArenaScrapAlloc, 32>::Iterator & BSTObjectArena<BSTTuple<BSFixedString, int>, BSTObjectArenaScrapAlloc, 32>::Iterator::operator++();
+template bool ArrayEqualFunctor<hkRefPtr<hkbBehaviorGraph>, BSTSmartPointer<hkbBehaviorGraph, BSTSmartPointerHavokRefCount>>::operator()(hkRefPtr<hkbBehaviorGraph> const &, BSTSmartPointer<hkbBehaviorGraph, BSTSmartPointerHavokRefCount> const &) const;
+template unsigned int BSTObjectArena<hkbNode *, BSTObjectArenaScrapAlloc, 32>::Add(hkbNode *const &);
+template unsigned int BSTObjectArena<BSTTuple<BSFixedString, int>, BSTObjectArenaScrapAlloc, 32>::Add(BSTTuple<BSFixedString, int> const &);
+template unsigned int BSTObjectArena<LoadedBehavior, BSTObjectArenaScrapAlloc, 32>::Add(LoadedBehavior const &);
+template unsigned int BSTObjectArena<BShkbUtils::StateMachineActivated, BSTObjectArenaScrapAlloc, 32>::Add(BShkbUtils::StateMachineActivated const &);
+template unsigned int BSTObjectArena<AnimationGraphData::WeightedClipData, BSTObjectArenaScrapAlloc, 32>::Add(AnimationGraphData::WeightedClipData &&);
+template bool BSTScrapSet<hkbNode *>::AddElement(hkbNode *const &);
+template bool BSTScrapSet<hkbNode *>::AddElementUnique(hkbNode *const &);
+template unsigned int BSTArray<BSBoneLODSetting, BSTArrayHeapAllocator>::AddUninitialized();
+template unsigned int BSTArray<BShkbUtils::StateRecursionData, BSScrapArrayAllocator>::AddUninitialized();
+template unsigned int BSTArray<hkRefPtr<hkbBehaviorGraph>, BSScrapArrayAllocator>::AddUninitialized();
+template void BSTBTreePolicy<hkbNode *, hkbNode *, BSTScrapSet<hkbNode *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::EntryAccum::AdoptNodeEntry(BSTBTreePolicy<hkbNode *, hkbNode *, BSTScrapSet<hkbNode *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::Node *, unsigned int);
+template BSTScatterTableEntry<unsigned short, hkbStateMachine *, BSTScatterTableDefaultKVStorage> * BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned short, hkbStateMachine *, BSTScatterTableDefaultKVStorage>>::Allocate(unsigned int) const;
+template BSTScatterTableEntry<BSFixedString, int, BSTScatterTableDefaultKVStorage> * BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, int, BSTScatterTableDefaultKVStorage>>::Allocate(unsigned int) const;
+template BSTScatterTableEntry<BSFixedString, BSFixedString, BSTScatterTableDefaultKVStorage> * BSTScatterTableScrapAllocator<BSTScatterTableEntry<BSFixedString, BSFixedString, BSTScatterTableDefaultKVStorage>>::Allocate(unsigned int) const;
+template BSTObjectArena<BSTTuple<BSFixedString, int>, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<BSTTuple<BSFixedString, int>, BSTObjectArenaScrapAlloc, 32>::Begin() const;
+template void BSTArray<hkRefPtr<hkbBehaviorGraph>, BSScrapArrayAllocator>::Clear(bool);
+template void BSTObjectArena<BSTTuple<BSFixedString, int>, BSTObjectArenaScrapAlloc, 32>::Clear(bool);
+template void BSTObjectArena<BSTTuple<BSFixedString, int>, BSTObjectArenaScrapAlloc, 32>::ClearFront(bool);
+template void BSTScatterTableKernel<BSTScatterTableTraits<unsigned short, hkbStateMachine *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned short>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned short, hkbStateMachine *, BSTScatterTableDefaultKVStorage>>, 8>>::ConstructEntry(BSTScatterTableEntry<unsigned short, hkbStateMachine *, BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<unsigned short, hkbStateMachine *, BSTScatterTableDefaultKVStorage> *, unsigned short const &, hkbStateMachine *const &);
+template void BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, int, BSTScatterTableDefaultKVStorage>>, 8>>::ConstructEntry(BSTScatterTableEntry<BSFixedString, int, BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<BSFixedString, int, BSTScatterTableDefaultKVStorage> *, BSFixedString const &, int const &);
+template void BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, BSFixedString, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BSFixedString, BSFixedString, BSTScatterTableDefaultKVStorage>>, 8>>::ConstructEntry(BSTScatterTableEntry<BSFixedString, BSFixedString, BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<BSFixedString, BSFixedString, BSTScatterTableDefaultKVStorage> *, BSFixedString const &, BSFixedString const &);
+template void BSTScatterTableScrapAllocator<BSTScatterTableEntry<BSFixedString, BSFixedString, BSTScatterTableDefaultKVStorage>>::Deallocate(BSTScatterTableEntry<BSFixedString, BSFixedString, BSTScatterTableDefaultKVStorage> *) const;
+template void BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, BSFixedString, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BSFixedString, BSFixedString, BSTScatterTableDefaultKVStorage>>, 8>>::DestructEntry(BSTScatterTableEntry<BSFixedString, BSFixedString, BSTScatterTableDefaultKVStorage> *);
+template void BSTArray<hkRefPtr<hkbBehaviorGraph>, BSScrapArrayAllocator>::DestructItems(unsigned int, unsigned int);
+template BSTObjectArena<BSTTuple<BSFixedString, int>, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<BSTTuple<BSFixedString, int>, BSTObjectArenaScrapAlloc, 32>::End() const;
+template bool BSTHashMapBase<BSTHashMapTraits<BSFixedString, short, BSTDefaultScrapScatterTable<BSFixedString, short>>>::GetAt(BSFixedString const &, short &) const;
+template bool BSTHashMapBase<BSTHashMapTraits<BSFixedString, BSFixedString, BSTDefaultScrapScatterTable<BSFixedString, BSFixedString>>>::GetAt(BSFixedString const &, BSFixedString &) const;
+template BSTScatterTableEntry<BSFixedString, short, BSTScatterTableDefaultKVStorage> const * BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, short, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BSFixedString, short, BSTScatterTableDefaultKVStorage>>, 8>>::GetAt(BSTScatterTableEntry<BSFixedString, short, BSTScatterTableDefaultKVStorage> const *, unsigned int, BSFixedString const &) const;
+template BSTScatterTableEntry<BSFixedString, BSFixedString, BSTScatterTableDefaultKVStorage> const * BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, BSFixedString, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BSFixedString, BSFixedString, BSTScatterTableDefaultKVStorage>>, 8>>::GetAt(BSTScatterTableEntry<BSFixedString, BSFixedString, BSTScatterTableDefaultKVStorage> const *, unsigned int, BSFixedString const &) const;
+template bool BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, short, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BSFixedString, short, BSTScatterTableDefaultKVStorage>>, 8>>::GetAtImpl(BSFixedString const &, short &) const;
+template bool BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, BSFixedString, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BSFixedString, BSFixedString, BSTScatterTableDefaultKVStorage>>, 8>>::GetAtImpl(BSFixedString const &, BSFixedString &) const;
+template BSTScatterTableEntry<unsigned short, hkbStateMachine *, BSTScatterTableDefaultKVStorage> * BSTScatterTableKernel<BSTScatterTableTraits<unsigned short, hkbStateMachine *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned short>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned short, hkbStateMachine *, BSTScatterTableDefaultKVStorage>>, 8>>::GetNewEntry(BSTScatterTableEntry<unsigned short, hkbStateMachine *, BSTScatterTableDefaultKVStorage> *);
+template BSTScatterTableEntry<BSFixedString, int, BSTScatterTableDefaultKVStorage> * BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, int, BSTScatterTableDefaultKVStorage>>, 8>>::GetNewEntry(BSTScatterTableEntry<BSFixedString, int, BSTScatterTableDefaultKVStorage> *);
+template BSTScatterTableEntry<BSFixedString, BSFixedString, BSTScatterTableDefaultKVStorage> * BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, BSFixedString, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BSFixedString, BSFixedString, BSTScatterTableDefaultKVStorage>>, 8>>::GetNewEntry(BSTScatterTableEntry<BSFixedString, BSFixedString, BSTScatterTableDefaultKVStorage> *);
+template BSTScatterTableEntry<unsigned short, hkbStateMachine *, BSTScatterTableDefaultKVStorage> * BSTScatterTableKernel<BSTScatterTableTraits<unsigned short, hkbStateMachine *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned short>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned short, hkbStateMachine *, BSTScatterTableDefaultKVStorage>>, 8>>::HashToEntry(BSTScatterTableEntry<unsigned short, hkbStateMachine *, BSTScatterTableDefaultKVStorage> *, unsigned int);
+template BSTScatterTableEntry<BSFixedString, short, BSTScatterTableDefaultKVStorage> const * BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, short, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BSFixedString, short, BSTScatterTableDefaultKVStorage>>, 8>>::HashToEntry(BSTScatterTableEntry<BSFixedString, short, BSTScatterTableDefaultKVStorage> const *, unsigned int) const;
+template BSTScatterTableEntry<BSFixedString, int, BSTScatterTableDefaultKVStorage> * BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, int, BSTScatterTableDefaultKVStorage>>, 8>>::HashToEntry(BSTScatterTableEntry<BSFixedString, int, BSTScatterTableDefaultKVStorage> *, unsigned int);
+template BSTScatterTableEntry<BSFixedString, BSFixedString, BSTScatterTableDefaultKVStorage> * BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, BSFixedString, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BSFixedString, BSFixedString, BSTScatterTableDefaultKVStorage>>, 8>>::HashToEntry(BSTScatterTableEntry<BSFixedString, BSFixedString, BSTScatterTableDefaultKVStorage> *, unsigned int);
+template BSTScatterTableEntry<BSFixedString, BSFixedString, BSTScatterTableDefaultKVStorage> const * BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, BSFixedString, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BSFixedString, BSFixedString, BSTScatterTableDefaultKVStorage>>, 8>>::HashToEntry(BSTScatterTableEntry<BSFixedString, BSFixedString, BSTScatterTableDefaultKVStorage> const *, unsigned int) const;
+template unsigned int BSTScatterTableKernel<BSTScatterTableTraits<unsigned short, hkbStateMachine *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned short>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned short, hkbStateMachine *, BSTScatterTableDefaultKVStorage>>, 8>>::HashToIndex(unsigned int) const;
+template unsigned int BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, BSFixedString, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BSFixedString, BSFixedString, BSTScatterTableDefaultKVStorage>>, 8>>::HashToIndex(unsigned int) const;
+template bool BSTArray<hkRefPtr<hkbBehaviorGraph>, BSScrapArrayAllocator>::InitialReserve(unsigned int);
+template void BSTScatterTableKernel<BSTScatterTableTraits<unsigned short, hkbStateMachine *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned short>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned short, hkbStateMachine *, BSTScatterTableDefaultKVStorage>>, 8>>::InitializeTable(BSTScatterTableEntry<unsigned short, hkbStateMachine *, BSTScatterTableDefaultKVStorage> *);
+template void BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, int, BSTScatterTableDefaultKVStorage>>, 8>>::InitializeTable(BSTScatterTableEntry<BSFixedString, int, BSTScatterTableDefaultKVStorage> *);
+template void BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, BSFixedString, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BSFixedString, BSFixedString, BSTScatterTableDefaultKVStorage>>, 8>>::InitializeTable(BSTScatterTableEntry<BSFixedString, BSFixedString, BSTScatterTableDefaultKVStorage> *);
+template hkbStateMachine * hkPointerMapCast<hkbStateMachine *, unsigned __int64>::LoadCast(unsigned __int64);
+template void BSTBTreePolicy<hkbNode *, hkbNode *, BSTScrapSet<hkbNode *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::MoveToNode(BSTBTreePolicy<hkbNode *, hkbNode *, BSTScrapSet<hkbNode *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::Node *, unsigned int, BSTBTreePolicy<hkbNode *, hkbNode *, BSTScrapSet<hkbNode *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::Node *, unsigned int, unsigned int);
+template BSTBTreePolicy<hkbNode *, hkbNode *, BSTScrapSet<hkbNode *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::Node * BSTBTreePolicy<hkbNode *, hkbNode *, BSTScrapSet<hkbNode *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::NewNode();
+template void BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, BSFixedString, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BSFixedString, BSFixedString, BSTScatterTableDefaultKVStorage>>, 8>>::NoOpFunctor(BSFixedString const &, BSFixedString const &);
+template char const * BSTObjectArena<hkbNode *, BSTObjectArenaScrapAlloc, 32>::PageEnd(BSTObjectArena<hkbNode *, BSTObjectArenaScrapAlloc, 32>::Page const *);
+template char const * BSTObjectArena<BSTTuple<BSFixedString, int>, BSTObjectArenaScrapAlloc, 32>::PageEnd(BSTObjectArena<BSTTuple<BSFixedString, int>, BSTObjectArenaScrapAlloc, 32>::Page const *);
+template char const * BSTObjectArena<BShkbUtils::StateMachineActivated, BSTObjectArenaScrapAlloc, 32>::PageEnd(BSTObjectArena<BShkbUtils::StateMachineActivated, BSTObjectArenaScrapAlloc, 32>::Page const *);
+template BSTTuple<BSFixedString, int> const * BSTObjectArena<BSTTuple<BSFixedString, int>, BSTObjectArenaScrapAlloc, 32>::PageEndT(BSTObjectArena<BSTTuple<BSFixedString, int>, BSTObjectArenaScrapAlloc, 32>::Page const *);
+template bool BSTObjectArena<BSTTuple<BSFixedString, int>, BSTObjectArenaScrapAlloc, 32>::QEmpty() const;
+template hkbNode *& BSTObjectArena<hkbNode *, BSTObjectArenaScrapAlloc, 32>::QFront();
+template BSTBTreePolicy<hkbNode *, hkbNode *, BSTScrapSet<hkbNode *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::Node * BSTBTreePolicy<hkbNode *, hkbNode *, BSTScrapSet<hkbNode *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::Node::QRightEntryNode(unsigned int) const;
+template unsigned int BSTHashMapBase<BSTHashMapTraits<BSFixedString, int, BSTDefaultScatterTable<BSFixedString, int>>>::QSize() const;
+template unsigned int BSTObjectArena<hkbNode *, BSTObjectArenaScrapAlloc, 32>::QSize() const;
+template unsigned int BSTObjectArena<BSTTuple<BSFixedString, int>, BSTObjectArenaScrapAlloc, 32>::QSize() const;
+template unsigned int BSTObjectArena<BShkbUtils::StateMachineActivated, BSTObjectArenaScrapAlloc, 32>::QSize() const;
+template unsigned int BSTObjectArena<AnimationGraphData::WeightedClipData, BSTObjectArenaScrapAlloc, 32>::QSize() const;
+template unsigned int BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, int, BSTScatterTableDefaultKVStorage>>, 8>>::QSizeImpl() const;
+template BSTScatterTableEntry<BSFixedString, BSFixedString, BSTScatterTableDefaultKVStorage> * BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, BSFixedString, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BSFixedString, BSFixedString, BSTScatterTableDefaultKVStorage>>, 8>>::QTerminatorAddr();
+template void BSTScatterTableBase<BSTScatterTableTraits<unsigned short, hkbStateMachine *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned short>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned short, hkbStateMachine *, BSTScatterTableDefaultKVStorage>>, 8>>::Rehash();
+template void BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, int, BSTScatterTableDefaultKVStorage>>, 8>>::Rehash();
+template void BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, BSFixedString, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BSFixedString, BSFixedString, BSTScatterTableDefaultKVStorage>>, 8>>::Rehash();
+template void BSTObjectArena<BSTTuple<BSFixedString, int>, BSTObjectArenaScrapAlloc, 32>::RemoveHeadPage(bool);
+template void * BSTObjectArena<hkbNode *, BSTObjectArenaScrapAlloc, 32>::Reserve();
+template void * BSTObjectArena<BSTTuple<BSFixedString, int>, BSTObjectArenaScrapAlloc, 32>::Reserve();
+template void * BSTObjectArena<BSTTuple<BSFixedString, float>, BSTObjectArenaScrapAlloc, 32>::Reserve();
+template void * BSTObjectArena<LoadedBehavior, BSTObjectArenaScrapAlloc, 32>::Reserve();
+template void * BSTObjectArena<BShkbUtils::StateMachineActivated, BSTObjectArenaScrapAlloc, 32>::Reserve();
+template void * BSTObjectArena<AnimationGraphData::WeightedClipData, BSTObjectArenaScrapAlloc, 32>::Reserve();
+template unsigned int BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, BSFixedString, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BSFixedString, BSFixedString, BSTScatterTableDefaultKVStorage>>, 8>>::RoundUp(unsigned int);
+template void BSTScrapSet<hkbNode *>::Entry::Set(hkbNode *const &, hkbNode *const &);
+template bool BSTArray<BSBoneLODSetting, BSTArrayHeapAllocator>::SetAllocSize(unsigned int);
+template bool BSTArray<BShkbUtils::StateRecursionData, BSScrapArrayAllocator>::SetAllocSize(unsigned int);
+template void BSTArray<BSFlattenedBoneRef, BSTArrayHeapAllocator>::SetAt(unsigned int, BSFlattenedBoneRef const &);
+template bool BSTHashMapBase<BSTHashMapTraits<unsigned short, hkbStateMachine *, BSTDefaultScatterTable<unsigned short, hkbStateMachine *>>>::SetAt(unsigned short const &, hkbStateMachine *const &);
+template bool BSTHashMapBase<BSTHashMapTraits<hkbNode *, hkbNode *, BSTBTreePolicy<hkbNode *, hkbNode *, BSTScrapSet<hkbNode *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>>>::SetAt(hkbNode *const &, hkbNode *const &);
+template bool BSTHashMapBase<BSTHashMapTraits<BSFixedString, int, BSTDefaultScatterTable<BSFixedString, int>>>::SetAt(BSFixedString const &, int const &);
+template bool BSTHashMapBase<BSTHashMapTraits<BSFixedString, BSFixedString, BSTDefaultScrapScatterTable<BSFixedString, BSFixedString>>>::SetAt(BSFixedString const &, BSFixedString const &);
+template bool BSTScatterTableKernel<BSTScatterTableTraits<unsigned short, hkbStateMachine *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned short>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned short, hkbStateMachine *, BSTScatterTableDefaultKVStorage>>, 8>>::SetAt(BSTScatterTableEntry<unsigned short, hkbStateMachine *, BSTScatterTableDefaultKVStorage> *, unsigned int, BSTScatterTableEntry<unsigned short, hkbStateMachine *, BSTScatterTableDefaultKVStorage> *);
+template bool BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, int, BSTScatterTableDefaultKVStorage>>, 8>>::SetAt(BSTScatterTableEntry<BSFixedString, int, BSTScatterTableDefaultKVStorage> *, unsigned int, BSTScatterTableEntry<BSFixedString, int, BSTScatterTableDefaultKVStorage> *);
+template bool BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, BSFixedString, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BSFixedString, BSFixedString, BSTScatterTableDefaultKVStorage>>, 8>>::SetAt(BSTScatterTableEntry<BSFixedString, BSFixedString, BSTScatterTableDefaultKVStorage> *, unsigned int, BSTScatterTableEntry<BSFixedString, BSFixedString, BSTScatterTableDefaultKVStorage> *);
+template bool BSTHashMapBase<BSTHashMapTraits<hkbNode *, hkbNode *, BSTBTreePolicy<hkbNode *, hkbNode *, BSTScrapSet<hkbNode *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>>>::SetAtIfNotPresent(hkbNode *const &, hkbNode *const &);
+template bool BSTScatterTableBase<BSTScatterTableTraits<unsigned short, hkbStateMachine *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned short>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned short, hkbStateMachine *, BSTScatterTableDefaultKVStorage>>, 8>>::SetAtImpl(unsigned short const &, hkbStateMachine *const &);
+template bool BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, int, BSTScatterTableDefaultKVStorage>>, 8>>::SetAtImpl(BSFixedString const &, int const &);
+template bool BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, BSFixedString, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BSFixedString, BSFixedString, BSTScatterTableDefaultKVStorage>>, 8>>::SetAtImpl(BSFixedString const &, BSFixedString const &);
+template void BSTBTreePolicy<hkbNode *, hkbNode *, BSTScrapSet<hkbNode *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::Node::SetFromAccum(unsigned int, BSTBTreePolicy<hkbNode *, hkbNode *, BSTScrapSet<hkbNode *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::EntryAccum const &);
+template void BSTBTreePolicy<hkbNode *, hkbNode *, BSTScrapSet<hkbNode *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::Node::SetRightEntryNode(unsigned int, BSTBTreePolicy<hkbNode *, hkbNode *, BSTScrapSet<hkbNode *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::Node *);
+template void BSTScatterTableKernel<BSTScatterTableTraits<unsigned short, hkbStateMachine *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned short>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned short, hkbStateMachine *, BSTScatterTableDefaultKVStorage>>, 8>>::SetTableCounters(unsigned int);
+template void BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, int, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, int, BSTScatterTableDefaultKVStorage>>, 8>>::SetTableCounters(unsigned int);
+template void BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, BSFixedString, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BSFixedString, BSFixedString, BSTScatterTableDefaultKVStorage>>, 8>>::SetTableCounters(unsigned int);
+template void BSTScatterTableDefaultKVStorage<unsigned short, hkbStateMachine *>::SetValue(hkbStateMachine *const &);
+template void BSTScatterTableDefaultKVStorage<BSFixedString, int>::SetValue(int const &);
+template void BSTScatterTableEntry<unsigned short, hkbStateMachine *, BSTScatterTableDefaultKVStorage>::SetValue(hkbStateMachine *const &);
+template void BSTScatterTableEntry<BSFixedString, int, BSTScatterTableDefaultKVStorage>::SetValue(int const &);
+template void BSTScrapSet<hkbNode *>::Entry::SetValue(hkbNode *const &);
+template void BSTBTreePolicy<hkbNode *, hkbNode *, BSTScrapSet<hkbNode *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::ShiftRight(BSTBTreePolicy<hkbNode *, hkbNode *, BSTScrapSet<hkbNode *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::Node *, unsigned int, unsigned int);
+template void BSTArray<BSBoneLODSetting, BSTArrayHeapAllocator>::Swap(unsigned int, unsigned int);
+template void hkArrayBase<hkbStateMachine::ProspectiveTransitionInfo>::_clearAndDeallocate(hkMemoryAllocator &);
+template void hkArrayBase<hkbAnimationBindingWithTriggers *>::_pushBack(hkMemoryAllocator &, hkbAnimationBindingWithTriggers *const &);
+template BSTArrayIterator<LoadedBehavior> BSTArray<LoadedBehavior, BSTSmallArrayHeapAllocator<8>>::begin();
+template hkbNodeInfo *const * hkArrayBase<hkbNodeInfo *>::begin() const;
+template hkStringPtr * hkArrayBase<hkStringPtr>::begin();
+template hkStringPtr const * hkArrayBase<hkStringPtr>::begin() const;
+template void hkArrayBase<hkbStateMachine::ProspectiveTransitionInfo>::clear();
+template void hkArrayBase<hkbVariableBounds>::clear();
+template void hkArray<hkbStateMachine::ProspectiveTransitionInfo, hkContainerHeapAllocator>::clearAndDeallocate();
+template BSTArrayIterator<LoadedBehavior> BSTArray<LoadedBehavior, BSTSmallArrayHeapAllocator<8>>::end();
+template hkbNodeInfo *const * hkArrayBase<hkbNodeInfo *>::end() const;
+template short hkFlags<hkbStateMachine::TransitionInfo::TransitionFlags, short>::get(short) const;
+template short hkFlags<hkbStateMachine::TransitionInfo::TransitionFlags, short>::get() const;
+template hkResult hkPointerMap<int, hkArray<int, hkContainerHeapAllocator> *, hkContainerHeapAllocator>::get(int, hkArray<int, hkContainerHeapAllocator> **) const;
+template int hkArrayBase<hkbStateMachine::ProspectiveTransitionInfo>::getCapacity() const;
+template int hkArrayBase<hkbAnimationBindingWithTriggers::Trigger>::getCapacity() const;
+template struct Emit<hkbGenerator * (hkbStateMachine::StateInfo::*)() const, &hkbStateMachine::StateInfo::getGenerator>;
+template int hkArrayBase<hkbAnimationBindingWithTriggers *>::getSize() const;
+template int hkArrayBase<hkaAnnotationTrack::Annotation>::getSize() const;
+template int hkArrayBase<hkbStateMachine::ProspectiveTransitionInfo>::getSize() const;
+template int hkArrayBase<hkbAssetBundleStringData>::getSize() const;
+template int hkArrayBase<hkRefPtr<hkaAnimationBinding>>::getSize() const;
+template int hkArrayBase<hkbStateMachine::TransitionInfo>::getSize() const;
+template int hkArrayBase<hkaAnnotationTrack>::getSize() const;
+template struct Emit<hkbStateMachine::TransitionInfoArray * (hkbStateMachine::StateInfo::*)() const, &hkbStateMachine::StateInfo::getTransitions>;
+template hkbStateMachine * hkPointerMap<unsigned short, hkbStateMachine *, hkContainerHeapAllocator>::getWithDefault(unsigned short, hkbStateMachine *) const;
+template short hkPointerMap<int, short, hkContainerHeapAllocator>::getWithDefault(int, short) const;
+template hkBool hkArrayBase<hkbAssetBundleStringData>::isEmpty() const;
+template void hkArray<hkbAnimationBindingWithTriggers *, hkContainerHeapAllocator>::pushBack(hkbAnimationBindingWithTriggers *const &);
+template void hkRefPtr<hkbStringEventPayload>::setAndDontIncrementRefCount(hkbStringEventPayload *);
+template hkaAnimationBinding const * hkRefPtr<hkaAnimationBinding const>::val() const;
+template hkbStateMachine::TransitionInfoArray * hkRefPtr<hkbStateMachine::TransitionInfoArray>::val() const;
+template hkbProjectStringData * hkRefPtr<hkbProjectStringData>::val() const;
+template hkbStringEventPayload * hkRefPtr<hkbStringEventPayload>::val() const;
+template hkBool hkLocalArray<hkbStateMachine::ProspectiveTransitionInfo>::wasReallocated() const;

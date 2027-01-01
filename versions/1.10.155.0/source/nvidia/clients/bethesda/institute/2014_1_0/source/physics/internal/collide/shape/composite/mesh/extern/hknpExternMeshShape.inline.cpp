@@ -7,8 +7,10 @@ class __declspec(dllexport) hkVector4fComparison;
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/math/vector/hkvector4fcomparison.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
+#include "havok/common/base/system/hardware/hkhardwareinfo.h"
 #include "havok/common/base/types/hktrait.h"
 #include "havok/source/common/base/container/array/hkarray.h"
+#include "havok/source/common/base/object/hksingleton.h"
 
 template void hkMemoryAllocator::_bufFree<unsigned int>(void *, int);
 template void hkArrayUtil::constructWithArray<unsigned int>(unsigned int *, int, unsigned int const *, hkTrait::TraitBool<1>);
@@ -32,6 +34,8 @@ template void hkArray<unsigned int, hkContainerHeapAllocator>::append(unsigned i
 template unsigned int & hkArrayBase<unsigned int>::back();
 template void hkArrayBase<unsigned int>::copy(unsigned int *, unsigned int const *, int);
 template hkArrayBase<unsigned int> & hkArrayBase<unsigned int>::copyFromArray(hkMemoryAllocator &, hkArrayBase<unsigned int> const &, hkTrait::TraitBool<1>);
+template hkHardwareInfo & hkSingleton<hkHardwareInfo>::getInstance();
 template void hkArrayBase<unsigned int>::popBack(int);
 template void hkArrayBase<unsigned int>::pushBackUnchecked(unsigned int const &);
 template void hkArrayBase<unsigned int>::removeAt(int);
+template void hkArray<unsigned int, hkContainerHeapAllocator>::swap(hkArray<unsigned int, hkContainerHeapAllocator> &);

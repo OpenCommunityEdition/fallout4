@@ -1,5 +1,7 @@
 // The inline functions and templates of headers that the original's compiler wrote out for MovementPlannerArbiter.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+struct __declspec(dllexport) MovementUpdateDataLargeDelta;
+struct __declspec(dllexport) MovementUpdateDataSmallDelta;
 namespace VelocityObstacle { class __declspec(dllexport) ObstacleMovingSphere; }
 
 #include "bscore/bstarray.h"
@@ -11,6 +13,7 @@ namespace VelocityObstacle { class __declspec(dllexport) ObstacleMovingSphere; }
 #include "bspathfinding/movementarbitrationscheme.h"
 #include "bspathfinding/movementplannerarbiter.h"
 #include "bspathfinding/movementtypes.h"
+#include "bspathfinding/movementupdatedata.h"
 #include "bspathfinding/velocityobstacle.h"
 #include "bssystem/bsfixedstring.h"
 #include "bssystem/bstcreatefactory.h"
@@ -30,6 +33,9 @@ template BSTDerivedCreator<MovementPlannerArbiter, MovementArbiter>::BSTDerivedC
 template BSTSmartPointer<MovementArbitrationScheme<BSTSmartPointer<IMovementParameters, BSTSmartPointerIntrusiveRefCount>>, BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer<MovementArbitrationScheme<BSTSmartPointer<IMovementParameters, BSTSmartPointerIntrusiveRefCount>>, BSTSmartPointerIntrusiveRefCount>();
 template BSTSmartPointer<MovementArbitrationScheme<MovementVector>, BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer<MovementArbitrationScheme<MovementVector>, BSTSmartPointerIntrusiveRefCount>();
 template BSTSmartPointer<MovementArbitrationScheme<NiPoint3>, BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer<MovementArbitrationScheme<NiPoint3>, BSTSmartPointerIntrusiveRefCount>();
+template WeightedModifierVisitor<BSTSmartPointer<IMovementParameters, BSTSmartPointerIntrusiveRefCount>>::WeightedModifierVisitor<BSTSmartPointer<IMovementParameters, BSTSmartPointerIntrusiveRefCount>>();
+template WeightedModifierVisitor<MovementVector>::WeightedModifierVisitor<MovementVector>();
+template WeightedModifierVisitor<NiPoint3>::WeightedModifierVisitor<NiPoint3>();
 template BSTObjectArena<VelocityObstacle::ObstacleMovingSphere, BSTObjectArenaScrapAlloc, 32>::Iterator::Iterator(VelocityObstacle::ObstacleMovingSphere *, BSTObjectArena<VelocityObstacle::ObstacleMovingSphere, BSTObjectArenaScrapAlloc, 32>::Page *);
 template BSTObjectArena<VelocityObstacle::ObstacleMovingSphere, BSTObjectArenaScrapAlloc, 32>::Iterator::Iterator(BSTObjectArena<VelocityObstacle::ObstacleMovingSphere, BSTObjectArenaScrapAlloc, 32>::Iterator const &);
 template BSTObjectArena<VelocityObstacle::ObstaclePolygon, BSTObjectArenaScrapAlloc, 32>::Iterator::Iterator(VelocityObstacle::ObstaclePolygon *, BSTObjectArena<VelocityObstacle::ObstaclePolygon, BSTObjectArenaScrapAlloc, 32>::Page *);
@@ -43,6 +49,9 @@ template BSTDerivedCreator<MovementPlannerArbiter, MovementArbiter>::~BSTDerived
 template BSTSmartPointer<MovementArbitrationScheme<BSTSmartPointer<IMovementParameters, BSTSmartPointerIntrusiveRefCount>>, BSTSmartPointerIntrusiveRefCount>::~BSTSmartPointer<MovementArbitrationScheme<BSTSmartPointer<IMovementParameters, BSTSmartPointerIntrusiveRefCount>>, BSTSmartPointerIntrusiveRefCount>();
 template BSTSmartPointer<MovementArbitrationScheme<MovementVector>, BSTSmartPointerIntrusiveRefCount>::~BSTSmartPointer<MovementArbitrationScheme<MovementVector>, BSTSmartPointerIntrusiveRefCount>();
 template BSTSmartPointer<MovementArbitrationScheme<NiPoint3>, BSTSmartPointerIntrusiveRefCount>::~BSTSmartPointer<MovementArbitrationScheme<NiPoint3>, BSTSmartPointerIntrusiveRefCount>();
+template WeightedModifierVisitor<BSTSmartPointer<IMovementParameters, BSTSmartPointerIntrusiveRefCount>>::~WeightedModifierVisitor<BSTSmartPointer<IMovementParameters, BSTSmartPointerIntrusiveRefCount>>();
+template WeightedModifierVisitor<MovementVector>::~WeightedModifierVisitor<MovementVector>();
+template WeightedModifierVisitor<NiPoint3>::~WeightedModifierVisitor<NiPoint3>();
 template BSTSmartPointer<MovementArbitrationScheme<BSTSmartPointer<IMovementParameters, BSTSmartPointerIntrusiveRefCount>>, BSTSmartPointerIntrusiveRefCount> const & BSTSmartPointer<MovementArbitrationScheme<BSTSmartPointer<IMovementParameters, BSTSmartPointerIntrusiveRefCount>>, BSTSmartPointerIntrusiveRefCount>::operator=(BSTSmartPointer<MovementArbitrationScheme<BSTSmartPointer<IMovementParameters, BSTSmartPointerIntrusiveRefCount>>, BSTSmartPointerIntrusiveRefCount> const &);
 template BSTSmartPointer<MovementArbitrationScheme<MovementVector>, BSTSmartPointerIntrusiveRefCount> const & BSTSmartPointer<MovementArbitrationScheme<MovementVector>, BSTSmartPointerIntrusiveRefCount>::operator=(BSTSmartPointer<MovementArbitrationScheme<MovementVector>, BSTSmartPointerIntrusiveRefCount> const &);
 template BSTSmartPointer<MovementArbitrationScheme<NiPoint3>, BSTSmartPointerIntrusiveRefCount> const & BSTSmartPointer<MovementArbitrationScheme<NiPoint3>, BSTSmartPointerIntrusiveRefCount>::operator=(BSTSmartPointer<MovementArbitrationScheme<NiPoint3>, BSTSmartPointerIntrusiveRefCount> const &);

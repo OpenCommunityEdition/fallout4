@@ -1,5 +1,7 @@
 // The inline functions and templates of headers that the original's compiler wrote out for PipboyCompanionService.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+namespace Json { class __declspec(dllexport) FastWriter; }
+class __declspec(dllexport) PipboyDataManager;
 class __declspec(dllexport) PipboyValue;
 class __declspec(dllexport) BSByteBuffer;
 class __declspec(dllexport) PipboyCommandResult;
@@ -14,7 +16,9 @@ class __declspec(dllexport) PipboyCommandResult;
 #include "game/interface/companionapp/commands/pipboycommandresult.h"
 #include "game/interface/companionapp/pipboycompanionservice.h"
 #include "game/interface/menus/pipboymapmenu.h"
+#include "game/interface/pipboydatamanager.h"
 #include "game/interface/pipboyvalue.h"
+#include "sdk/jsoncpp/include/json/json.h"
 
 template std::basic_string<char, std::char_traits<char>, std::allocator<char>> & std::basic_string<char, std::char_traits<char>, std::allocator<char>>::assign<std::_String_iterator<std::_String_val<std::_Simple_types<char>>>>(std::_String_iterator<std::_String_val<std::_Simple_types<char>>>, std::_String_iterator<std::_String_val<std::_Simple_types<char>>>);
 template std::basic_string<char, std::char_traits<char>, std::allocator<char>> && std::forward<std::basic_string<char, std::char_traits<char>, std::allocator<char>>>(std::basic_string<char, std::char_traits<char>, std::allocator<char>> &);

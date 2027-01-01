@@ -96,6 +96,7 @@ template int hkArrayBase<hkVisualDebuggerClient>::getSize() const;
 template int hkArrayBase<hkVisualDebuggerTrackedObject>::getSize() const;
 template int hkArrayBase<void (*)(void *, hkClass const *, hkBool, unsigned __int64, void *)>::indexOf(void (*const &)(void *, hkClass const *, hkBool, unsigned __int64, void *), int, int) const;
 template int hkArrayBase<hkProcessContext *>::indexOf(hkProcessContext *const &, int, int) const;
+template void hkArray<hkProcess *, hkContainerHeapAllocator>::insertAt(int, hkProcess *const *, int);
 template void hkArray<void (*)(void *, hkClass const *, hkBool, unsigned __int64, void *), hkContainerHeapAllocator>::pushBack(void (*const &)(void *, hkClass const *, hkBool, unsigned __int64, void *));
 template void hkArray<hkProcessContext *, hkContainerHeapAllocator>::pushBack(hkProcessContext *const &);
 template void hkArrayBase<void (*)(void *, hkClass const *, hkBool, unsigned __int64, void *)>::removeAt(int);

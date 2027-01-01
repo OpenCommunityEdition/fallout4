@@ -30,14 +30,18 @@ template void Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Ptr<Scaleform
 template void Scaleform::ConstructorMov<Scaleform::Ptr<Scaleform::Render::Filter>>::Construct(void *);
 template void Scaleform::ConstructorMov<Scaleform::Ptr<Scaleform::Render::Filter>>::Construct(void *, Scaleform::Ptr<Scaleform::Render::Filter> const &);
 template void Scaleform::ConstructorMov<Scaleform::Ptr<Scaleform::Render::Filter>>::ConstructArray(void *, unsigned __int64);
+template void Scaleform::ConstructorMov<Scaleform::Ptr<Scaleform::Render::Filter>>::CopyArrayBackward(Scaleform::Ptr<Scaleform::Render::Filter> *, Scaleform::Ptr<Scaleform::Render::Filter> const *, unsigned __int64);
+template void Scaleform::ConstructorMov<Scaleform::Ptr<Scaleform::Render::Filter>>::CopyArrayForward(Scaleform::Ptr<Scaleform::Render::Filter> *, Scaleform::Ptr<Scaleform::Render::Filter> const *, unsigned __int64);
 template void Scaleform::ConstructorMov<Scaleform::Ptr<Scaleform::Render::Filter>>::Destruct(Scaleform::Ptr<Scaleform::Render::Filter> *);
 template void Scaleform::ConstructorMov<Scaleform::Ptr<Scaleform::Render::Filter>>::DestructArray(Scaleform::Ptr<Scaleform::Render::Filter> *, unsigned __int64);
 template unsigned __int64 Scaleform::ArrayDataBase<Scaleform::Ptr<Scaleform::Render::Filter>, Scaleform::AllocatorGH<Scaleform::Ptr<Scaleform::Render::Filter>, 2>, Scaleform::ArrayDefaultPolicy>::GetCapacity() const;
 template Scaleform::Render::Filter * Scaleform::Ptr<Scaleform::Render::Filter>::GetPtr() const;
 template unsigned __int64 Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Ptr<Scaleform::Render::Filter>, Scaleform::AllocatorGH<Scaleform::Ptr<Scaleform::Render::Filter>, 2>, Scaleform::ArrayDefaultPolicy>>::GetSize() const;
+template void Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Ptr<Scaleform::Render::Filter>, Scaleform::AllocatorGH<Scaleform::Ptr<Scaleform::Render::Filter>, 2>, Scaleform::ArrayDefaultPolicy>>::InsertAt(unsigned __int64, Scaleform::Ptr<Scaleform::Render::Filter> const &);
 template bool Scaleform::ConstructorMov<Scaleform::Ptr<Scaleform::Render::Filter>>::IsMovable();
 template void Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Ptr<Scaleform::Render::Filter>, Scaleform::AllocatorGH<Scaleform::Ptr<Scaleform::Render::Filter>, 2>, Scaleform::ArrayDefaultPolicy>>::PushBack(Scaleform::Ptr<Scaleform::Render::Filter> const &);
 template void Scaleform::ArrayData<Scaleform::Ptr<Scaleform::Render::Filter>, Scaleform::AllocatorGH<Scaleform::Ptr<Scaleform::Render::Filter>, 2>, Scaleform::ArrayDefaultPolicy>::PushBack(Scaleform::Ptr<Scaleform::Render::Filter> const &);
+template void Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Ptr<Scaleform::Render::Filter>, Scaleform::AllocatorGH<Scaleform::Ptr<Scaleform::Render::Filter>, 2>, Scaleform::ArrayDefaultPolicy>>::RemoveAt(unsigned __int64);
 template void Scaleform::ArrayDataBase<Scaleform::Ptr<Scaleform::Render::Filter>, Scaleform::AllocatorGH<Scaleform::Ptr<Scaleform::Render::Filter>, 2>, Scaleform::ArrayDefaultPolicy>::Reserve(void const *, unsigned __int64);
 template void Scaleform::ArrayData<Scaleform::Ptr<Scaleform::Render::Filter>, Scaleform::AllocatorGH<Scaleform::Ptr<Scaleform::Render::Filter>, 2>, Scaleform::ArrayDefaultPolicy>::Resize(unsigned __int64);
 template void Scaleform::ArrayDataBase<Scaleform::Ptr<Scaleform::Render::Filter>, Scaleform::AllocatorGH<Scaleform::Ptr<Scaleform::Render::Filter>, 2>, Scaleform::ArrayDefaultPolicy>::ResizeNoConstruct(void const *, unsigned __int64);

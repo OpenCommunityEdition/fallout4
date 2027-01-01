@@ -627,56 +627,6 @@ void MeterFunctionArray140a0e200::UsesBSGFXFunctionHandler_AddFunction(HUDActorV
 }
 }   // namespace f4m_140a0e200
 
-// @f4 0x140a0e320
-// BSTFunction<HUDActorValueMeterBase>::BSTFunction<HUDActorValueMeterBase>   bsgfxfunctionhandler.h:88
-namespace f4m_140a0e330 {
-extern uint8_t DAT_142d13e78[];
-void BSGFxFunctionBase_ctor(uint64_t, uint64_t, uint64_t, uint64_t);
-
-uint64_t *
-BSTFunction_ctor(uint64_t *argument1,int64_t argument2,uint64_t *argument3,uint64_t argument4,
-             uint64_t argument5)
-
-{
-  int64_t value1;
-  
-  value1 = argument2;
-  if (argument2 != 0) {
-    value1 = argument2 + 0x28;
-  }
-  BSGFxFunctionBase_ctor((uint64_t)(argument1),(uint64_t)(value1),(uint64_t)(argument4),(uint64_t)(argument5));
-  *argument1 = (uint64_t)DAT_142d13e78;
-  argument1[4] = *argument3;
-  argument1[5] = argument3[1];
-  argument1[6] = argument2;
-  return argument1;
-}
-}   // namespace f4m_140a0e330
-
-// @f4 0x140a0e3b0
-// BSTFunction<HUDActorValueMeterBase>::`scalar deleting destructor'
-namespace f4m_140a0e3c0 {
-extern const void* const DAT_142d13e78[];
-void BSGFxFunctionBase_dtor(void* object);
-extern unsigned char DAT_1438cc980[];
-extern int DAT_1438cce00;
-void MemoryManager_UpdateInitState(void* allocator, int* initializationState);
-void MemoryManager_Deallocate(void* allocator, void* storage, bool aligned);
-
-// src: RTTI BSTFunctionOfHUDActorValueMeterBase; REASONED destroys the object and conditionally releases its storage.
-void* DeleteBSTFunctionOfHUDActorValueMeterBase(void* object, uint32_t flags) {
-    *static_cast<const void* const**>(object) = DAT_142d13e78;
-    BSGFxFunctionBase_dtor(object);
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, object, false);
-    }
-    return object;
-}
-}   // namespace f4m_140a0e3c0
-
 // @f4 0x140a0e410
 // HUDActorValueMeterBase::`scalar deleting destructor'
 namespace f4m_140a0e420 {
@@ -717,49 +667,6 @@ void* HUDActorValueMeterBase_scalar_deleting_destructor(HUDActorValueMeterBaseVi
     return object;
 }
 }   // namespace f4m_140a0e420
-
-// @f4 0x140a0e4a0
-// BSTFunction<HUDActorValueMeterBase>::CallFlashFunction   bsgfxfunctionhandler.h:98
-namespace f4m_140a0e4b0 {
-struct VirtualTable_140a0e4b0
-{
-    void* unk00;   
-    void* unk08;   
-    void* unk10;   
-    void* unk18;   
-    void* unk20;   
-    int32_t unk28;   
-    void* unk30;   
-};
-
-void BSTFunction_CallFlashFunction(void* self)
-{
-    VirtualTable_140a0e4b0* vtable = static_cast<VirtualTable_140a0e4b0*>(self);
-    void (*func)(void*) = static_cast<void (*)(void*)>(vtable->unk20);
-    func(static_cast<char*>(vtable->unk30) + vtable->unk28);
-}
-}   // namespace f4m_140a0e4b0
-
-// @f4 0x140a0e4b0
-// HUDDataBase::IsType   uimessagedata.h:56
-namespace f4m_140a0e4c0 {
-// An object that holds a handle-like value at +0x18 (its earlier fields are not known here).
-struct HandleOwner_140a0e4c0
-{
-	void* unk00;
-	void* unk08;
-	void* unk10;
-	void* m_handle;  // 18
-
-	bool HUDDataBase_IsType(void* const& a_handle) const;
-};
-
-// Whether the value held at +0x18 equals the one passed by reference.
-bool HandleOwner_140a0e4c0::HUDDataBase_IsType(void* const& a_handle) const
-{
-	return m_handle == a_handle;
-}
-}   // namespace f4m_140a0e4c0
 
 // @f4 0x142a782a0
 // `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''   bspointerhandlemanager.h:615

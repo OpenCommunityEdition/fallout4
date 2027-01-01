@@ -34,38 +34,6 @@ extern "C" RefCountImplCore_Scaleform* Scaleform_SysFile_ctor(RefCountImplCore_S
 }
 }   // namespace f4m_14235e7f0
 
-// @f4 0x14235e8e0
-// Scaleform::DelegatedFile::`scalar deleting destructor'
-namespace f4m_14235e8f0 {
-extern "C" void Scaleform_RefCountImpl_Release(void* self);
-extern "C" void Scaleform_RefCountImplCore_dtor(void* self);
-extern "C" void* Scaleform_Memory_pGlobalHeap;
-
-struct FUN_14235e8f0_Struct
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    void* unk10;
-};
-
-extern "C" FUN_14235e8f0_Struct* Scaleform_DelegatedFile_scalar_deleting_destructor(FUN_14235e8f0_Struct* self, uint32_t flags)
-{
-    void* ptr = self->unk10;
-    if (ptr != nullptr) {
-        Scaleform_RefCountImpl_Release(ptr);
-    }
-    Scaleform_RefCountImplCore_dtor(self);
-    if ((flags & 1) != 0) {
-        void** mgr = *reinterpret_cast<void***>(&Scaleform_Memory_pGlobalHeap);
-        void** vtable = *reinterpret_cast<void***>(mgr);
-        typedef void (*FreeFunc)(void*, void*);
-        FreeFunc func = reinterpret_cast<FreeFunc>(vtable[0xc]);
-        func(mgr, self);
-    }
-    return self;
-}
-}   // namespace f4m_14235e8f0
-
 // @f4 0x14235e930
 // Scaleform::SysFile::`scalar deleting destructor'
 namespace f4m_14235e940 {
@@ -124,79 +92,12 @@ extern "C" Cls_1423281a0* Scaleform_UnopenedFile_scalar_deleting_destructor(Cls_
 }
 }   // namespace f4m_14235e990
 
-// @f4 0x14235e9d0
-// Scaleform::DelegatedFile::BytesAvailable   sf_file.h:319
-namespace f4m_14235e9e0 {
-// Scaleform_DelegatedFile_BytesAvailable: calls virtual function 12 of the object held at +0x10.
-// src: reasoned (name unknown)
-class Inner_14235e9e0 {
-public:
-    virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
-    virtual void Unk08();
-    virtual void Unk09();
-    virtual void Unk0A();
-    virtual void Unk0B();
-    virtual void Unk0C();  // 60
-};
-
-struct Object_14235e9e0 {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    Inner_14235e9e0* inner;  // 10
-
-    void Scaleform_DelegatedFile_BytesAvailable();
-};
-
-void Object_14235e9e0::Scaleform_DelegatedFile_BytesAvailable()
-{
-    inner->Unk0C();
-}
-}   // namespace f4m_14235e9e0
-
 // @f4 0x14235e9e0
 // Scaleform::UnopenedFile::BytesAvailable   sf_sysfile.cpp:54
 namespace f4m_14235e9f0 {
 // Returns zero.
 int Scaleform_UnopenedFile_BytesAvailable() { return 0; }
 }   // namespace f4m_14235e9f0
-
-// @f4 0x14235e9f0
-// Scaleform::DelegatedFile::ChangeSize   sf_file.h:328
-namespace f4m_14235ea00 {
-struct Base {
-    virtual void a0();
-    virtual void a1();
-    virtual void a2();
-    virtual void a3();
-    virtual void a4();
-    virtual void a5();
-    virtual void a6();
-    virtual void a7();
-    virtual void a8();
-    virtual void a9();
-    virtual void a10();
-    virtual void a11();
-    virtual void a12();
-    virtual void a13();
-    virtual void a14();
-    virtual void a15();
-    virtual void a16();
-    virtual void target();
-};
-struct Obj {
-    char m_pad[0x10];
-    Base* m_obj;
-};
-
-void Scaleform_DelegatedFile_ChangeSize(Obj* self) { self->m_obj->target(); }
-}   // namespace f4m_14235ea00
 
 // @f4 0x14235ea00
 // Scaleform::UnopenedFile::ChangeSize   sf_sysfile.cpp:59
@@ -207,46 +108,6 @@ bool Scaleform_UnopenedFile_ChangeSize()
     return false;
 }
 }   // namespace f4m_14235ea10
-
-// @f4 0x14235ea10
-// Scaleform::DelegatedFile::Close   sf_file.h:332
-namespace f4m_14235ea20 {
-// The object reached through the field at 0x10 is polymorphic; the call is made
-// through vtable slot 0x98 (index 19).
-struct ForwardTarget {
-    virtual void slot00();
-    virtual void slot01();
-    virtual void slot02();
-    virtual void slot03();
-    virtual void slot04();
-    virtual void slot05();
-    virtual void slot06();
-    virtual void slot07();
-    virtual void slot08();
-    virtual void slot09();
-    virtual void slot10();
-    virtual void slot11();
-    virtual void slot12();
-    virtual void slot13();
-    virtual void slot14();
-    virtual void slot15();
-    virtual void slot16();
-    virtual void slot17();
-    virtual void slot18();
-    virtual void forward();
-};
-
-struct ForwardHolder {
-    void* unused0;
-    void* unused8;
-    ForwardTarget* target;
-};
-
-void Scaleform_DelegatedFile_Close(ForwardHolder* holder)
-{
-    holder->target->forward();
-}
-}   // namespace f4m_14235ea20
 
 // @f4 0x14235ea20
 // Scaleform::SysFile::Close   sf_sysfile.cpp:142
@@ -385,38 +246,6 @@ bool Scaleform_UnopenedFile_CloseCancel()
 }
 }   // namespace f4m_14235ead0
 
-// @f4 0x14235ead0
-// Scaleform::DelegatedFile::CopyFromStream   sf_file.h:329
-namespace f4m_14235eae0 {
-struct Base {
-    virtual void a0();
-    virtual void a1();
-    virtual void a2();
-    virtual void a3();
-    virtual void a4();
-    virtual void a5();
-    virtual void a6();
-    virtual void a7();
-    virtual void a8();
-    virtual void a9();
-    virtual void a10();
-    virtual void a11();
-    virtual void a12();
-    virtual void a13();
-    virtual void a14();
-    virtual void a15();
-    virtual void a16();
-    virtual void a17();
-    virtual void target();
-};
-struct Obj {
-    char m_pad[0x10];
-    Base* m_obj;
-};
-
-void Scaleform_DelegatedFile_CopyFromStream(Obj* self) { self->m_obj->target(); }
-}   // namespace f4m_14235eae0
-
 // @f4 0x14235eae0
 // Scaleform::UnopenedFile::CopyFromStream   sf_sysfile.cpp:60
 namespace f4m_14235eaf0 {
@@ -425,43 +254,6 @@ int Scaleform_UnopenedFile_CopyFromStream()
     return -1;
 }
 }   // namespace f4m_14235eaf0
-
-// @f4 0x14235eaf0
-// Scaleform::DelegatedFile::Flush   sf_file.h:321
-namespace f4m_14235eb00 {
-// Scaleform_DelegatedFile_Flush: calls virtual function 13 of the object held at +0x10.
-// src: reasoned (name unknown)
-class Inner_14235eb00 {
-public:
-    virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
-    virtual void Unk08();
-    virtual void Unk09();
-    virtual void Unk0A();
-    virtual void Unk0B();
-    virtual void Unk0C();
-    virtual void Unk0D();  // 68
-};
-
-struct Object_14235eb00 {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    Inner_14235eb00* inner;  // 10
-
-    void Scaleform_DelegatedFile_Flush();
-};
-
-void Object_14235eb00::Scaleform_DelegatedFile_Flush()
-{
-    inner->Unk0D();
-}
-}   // namespace f4m_14235eb00
 
 // @f4 0x14235eb00
 // Scaleform::UnopenedFile::Flush   sf_sysfile.cpp:55
@@ -472,38 +264,6 @@ bool Scaleform_UnopenedFile_Flush()
     return false;
 }
 }   // namespace f4m_14235eb10
-
-// @f4 0x14235eb10
-// Scaleform::DelegatedFile::GetErrorCode   sf_file.h:311
-namespace f4m_14235eb20 {
-// Scaleform_DelegatedFile_GetErrorCode: calls virtual function 8 of the object held at +0x10.
-// src: reasoned (name unknown)
-class Inner_14235eb20 {
-public:
-    virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
-    virtual void Unk08();  // 40
-};
-
-struct Object_14235eb20 {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    Inner_14235eb20* inner;  // 10
-
-    void Scaleform_DelegatedFile_GetErrorCode();
-};
-
-void Object_14235eb20::Scaleform_DelegatedFile_GetErrorCode()
-{
-    inner->Unk08();
-}
-}   // namespace f4m_14235eb20
 
 // @f4 0x14235eb20
 // Scaleform::SysFile::GetErrorCode   sf_sysfile.cpp:131
@@ -546,31 +306,6 @@ int Scaleform_UnopenedFile_GetErrorCode()
 }
 }   // namespace f4m_14235eb50
 
-// @f4 0x14235eb50
-// Scaleform::DelegatedFile::GetFilePath   sf_file.h:296
-namespace f4m_14235eb60 {
-// Scaleform_DelegatedFile_GetFilePath: calls virtual function 1 of the object held at +0x10.
-// src: reasoned (name unknown)
-class Inner_14235eb60 {
-public:
-    virtual void Unk00();
-    virtual void Unk01();  // 08
-};
-
-struct Object_14235eb60 {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    Inner_14235eb60* inner;  // 10
-
-    void Scaleform_DelegatedFile_GetFilePath();
-};
-
-void Object_14235eb60::Scaleform_DelegatedFile_GetFilePath()
-{
-    inner->Unk01();
-}
-}   // namespace f4m_14235eb60
-
 // @f4 0x14235eb60
 // Scaleform::UnopenedFile::GetFilePath   sf_sysfile.cpp:35
 namespace f4m_14235eb70 {
@@ -584,31 +319,6 @@ namespace f4m_14235eb80 {
 // Returns zero.
 int Scaleform_UnopenedFile_GetLength() { return 0; }
 }   // namespace f4m_14235eb80
-
-// @f4 0x14235eb80
-// Scaleform::DelegatedFile::IsValid   sf_file.h:299
-namespace f4m_14235eb90 {
-// Answers a yes/no question.  src: reasoned name
-struct Part {
-    virtual void Unknown00();
-    virtual void Unknown01();
-    virtual bool Check() = 0;  // vtable +0x10
-};
-
-// An object with an optional part at +0x10.  src: reasoned name
-struct Owner {
-    char unknown000[0x10];
-    Part* part;
-
-    bool Scaleform_DelegatedFile_IsValid() const;
-};
-
-// True when there is a part and it says yes.
-bool Owner::Scaleform_DelegatedFile_IsValid() const
-{
-    return part && part->Check();
-}
-}   // namespace f4m_14235eb90
 
 // @f4 0x14235ebb0
 // Scaleform::SysFile::IsValid   sf_sysfile.cpp:138
@@ -645,33 +355,6 @@ bool Scaleform_UnopenedFile_IsValid()
 }
 }   // namespace f4m_14235ebf0
 
-// @f4 0x14235ebf0
-// Scaleform::DelegatedFile::IsWritable   sf_file.h:300
-namespace f4m_14235ec00 {
-// Scaleform_DelegatedFile_IsWritable: calls virtual function 3 of the object held at +0x10.
-// src: reasoned (name unknown)
-class Inner_14235ec00 {
-public:
-    virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();  // 18
-};
-
-struct Object_14235ec00 {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    Inner_14235ec00* inner;  // 10
-
-    void Scaleform_DelegatedFile_IsWritable();
-};
-
-void Object_14235ec00::Scaleform_DelegatedFile_IsWritable()
-{
-    inner->Unk03();
-}
-}   // namespace f4m_14235ec00
-
 // @f4 0x14235ec00
 // Scaleform::UnopenedFile::IsWritable   sf_sysfile.cpp:39
 namespace f4m_14235ec10 {
@@ -689,45 +372,6 @@ namespace f4m_14235ec20 {
 int Scaleform_UnopenedFile_LGetLength() { return 0; }
 }   // namespace f4m_14235ec20
 
-// @f4 0x14235ec20
-// Scaleform::DelegatedFile::LSeek   sf_file.h:325
-namespace f4m_14235ec30 {
-// Scaleform_DelegatedFile_LSeek: calls virtual function 15 of the object held at +0x10.
-// src: reasoned (name unknown)
-class Inner_14235ec30 {
-public:
-    virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
-    virtual void Unk08();
-    virtual void Unk09();
-    virtual void Unk0A();
-    virtual void Unk0B();
-    virtual void Unk0C();
-    virtual void Unk0D();
-    virtual void Unk0E();
-    virtual void Unk0F();  // 78
-};
-
-struct Object_14235ec30 {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    Inner_14235ec30* inner;  // 10
-
-    void Scaleform_DelegatedFile_LSeek();
-};
-
-void Object_14235ec30::Scaleform_DelegatedFile_LSeek()
-{
-    inner->Unk0F();
-}
-}   // namespace f4m_14235ec30
-
 // @f4 0x14235ec30
 // Scaleform::UnopenedFile::LSeek   sf_sysfile.cpp:57
 namespace f4m_14235ec40 {
@@ -737,35 +381,6 @@ int64_t Scaleform_UnopenedFile_LSeek(void)
     return -1;
 }
 }   // namespace f4m_14235ec40
-
-// @f4 0x14235ec40
-// Scaleform::DelegatedFile::LTell   sf_file.h:304
-namespace f4m_14235ec50 {
-// Scaleform_DelegatedFile_LTell: calls virtual function 5 of the object held at +0x10.
-// src: reasoned (name unknown)
-class Inner_14235ec50 {
-public:
-    virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();  // 28
-};
-
-struct Object_14235ec50 {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    Inner_14235ec50* inner;  // 10
-
-    void Scaleform_DelegatedFile_LTell();
-};
-
-void Object_14235ec50::Scaleform_DelegatedFile_LTell()
-{
-    inner->Unk05();
-}
-}   // namespace f4m_14235ec50
 
 // @f4 0x14235ec50
 // Scaleform::UnopenedFile::LTell   sf_sysfile.cpp:43
@@ -864,44 +479,6 @@ int Scaleform_UnopenedFile_Read()
 }
 }   // namespace f4m_14235ed80
 
-// @f4 0x14235ed80
-// Scaleform::DelegatedFile::Seek   sf_file.h:324
-namespace f4m_14235ed90 {
-// Scaleform_DelegatedFile_Seek: calls virtual function 14 of the object held at +0x10.
-// src: reasoned (name unknown)
-class Inner_14235ed90 {
-public:
-    virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
-    virtual void Unk08();
-    virtual void Unk09();
-    virtual void Unk0A();
-    virtual void Unk0B();
-    virtual void Unk0C();
-    virtual void Unk0D();
-    virtual void Unk0E();  // 70
-};
-
-struct Object_14235ed90 {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    Inner_14235ed90* inner;  // 10
-
-    void Scaleform_DelegatedFile_Seek();
-};
-
-void Object_14235ed90::Scaleform_DelegatedFile_Seek()
-{
-    inner->Unk0E();
-}
-}   // namespace f4m_14235ed90
-
 // @f4 0x14235ed90
 // Scaleform::UnopenedFile::Seek   sf_sysfile.cpp:56
 namespace f4m_14235eda0 {
@@ -912,75 +489,12 @@ int32_t Scaleform_UnopenedFile_Seek()
 }
 }   // namespace f4m_14235eda0
 
-// @f4 0x14235eda0
-// Scaleform::DelegatedFile::SkipBytes   sf_file.h:317
-namespace f4m_14235edb0 {
-// Scaleform_DelegatedFile_SkipBytes: calls virtual function 11 of the object held at +0x10.
-// src: reasoned (name unknown)
-class Inner_14235edb0 {
-public:
-    virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
-    virtual void Unk08();
-    virtual void Unk09();
-    virtual void Unk0A();
-    virtual void Unk0B();  // 58
-};
-
-struct Object_14235edb0 {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    Inner_14235edb0* inner;  // 10
-
-    void Scaleform_DelegatedFile_SkipBytes();
-};
-
-void Object_14235edb0::Scaleform_DelegatedFile_SkipBytes()
-{
-    inner->Unk0B();
-}
-}   // namespace f4m_14235edb0
-
 // @f4 0x14235edb0
 // Scaleform::UnopenedFile::SkipBytes   sf_sysfile.cpp:53
 namespace f4m_14235edc0 {
 // Returns zero.
 int Scaleform_UnopenedFile_SkipBytes() { return 0; }
 }   // namespace f4m_14235edc0
-
-// @f4 0x14235edc0
-// Scaleform::DelegatedFile::Tell   sf_file.h:303
-namespace f4m_14235edd0 {
-// Scaleform_DelegatedFile_Tell: calls virtual function 4 of the object held at +0x10.
-// src: reasoned (name unknown)
-class Inner_14235edd0 {
-public:
-    virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();  // 20
-};
-
-struct Object_14235edd0 {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    Inner_14235edd0* inner;  // 10
-
-    void Scaleform_DelegatedFile_Tell();
-};
-
-void Object_14235edd0::Scaleform_DelegatedFile_Tell()
-{
-    inner->Unk04();
-}
-}   // namespace f4m_14235edd0
 
 // @f4 0x14235edd0
 // Scaleform::UnopenedFile::Tell   sf_sysfile.cpp:42

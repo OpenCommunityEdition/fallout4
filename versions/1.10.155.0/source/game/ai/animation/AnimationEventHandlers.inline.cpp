@@ -1,17 +1,27 @@
 // The inline functions and templates of headers that the original's compiler wrote out for AnimationEventHandlers.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 namespace RagdollSystemUtils { struct __declspec(dllexport) GetRagdollPhysicsWorldFunctor; }
+class __declspec(dllexport) PipboyManager;
 class __declspec(dllexport) ActorValue;
 class __declspec(dllexport) BGSIronSights;
+class __declspec(dllexport) BSTerrainEffect;
 class __declspec(dllexport) PlayerCamera;
 
-#include "bsanimation/bsanimationgraphmanager.h"
 #include "game/ai/camera/playercamera.h"
+#include "game/ai/combat/combatdelegate.h"
+#include "game/ai/combat/combatevent.h"
+#include "game/ai/combat/combatevents.h"
+#include "game/interface/pipboymanager.h"
 #include "shared/ai/actorvalue.h"
 #include "shared/animation/ragdollsystemutils.h"
 #include "shared/events/bgsmiscevents.h"
 #include "shared/events/bgsstoryeventmanager.h"
+#include "shared/tempeffects/bsterraineffect.h"
 
 template unsigned int BGSStoryEventManager::AddEvent<BGSIronSights>(BGSIronSights const &);
-template void BSAnimationGraphManager::ForEachAnimationGraph<RagdollSystemUtils::EaseInRagdollConstraints>(RagdollSystemUtils::EaseInRagdollConstraints &);
-template void BSAnimationGraphManager::ForEachAnimationGraph<RagdollSystemUtils::GetRagdollPhysicsWorldFunctor>(RagdollSystemUtils::GetRagdollPhysicsWorldFunctor &);
+template unsigned int CombatEventUtilities::GetEventID<CombatMotionStateChangeEvent const>();
+template bool CombatEventSource::IsEventRegistered<CombatMotionStateChangeEvent const>() const;
+template bool CombatEventSource::Notify<CombatMotionStateChangeEvent>(CombatMotionStateChangeEvent const &);
+template bool CombatEventSource::NotifyInternal<CombatMotionStateChangeEvent const>(CombatMotionStateChangeEvent const &);
+template void CombatDelegate<void (CombatMotionStateChangeEvent const &)>::operator()(CombatMotionStateChangeEvent const &) const;
+template unsigned int CombatEventT<CombatMotionStateChangeEvent>::QEventID();

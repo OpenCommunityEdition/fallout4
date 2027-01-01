@@ -8364,32 +8364,6 @@ unsigned int BSTObjectArena<T, Allocator, PageSize>::Add(T1 aP0, T2 aP1) throw()
 template unsigned int BSTObjectArena<BSTTuple<Actor*, CombatMember*>, BSTObjectArenaScrapAlloc, 32>::Add<CombatHandlePtr<Actor>, CombatMember*>(CombatHandlePtr<Actor>, CombatMember*) throw();
 }   // namespace f4m_1410333c0
 
-// @f4 0x141033600
-// ArrayQuickSortRecursive<BSTTuple<float,BGSWorldLocation>,TupleUtils::FirstObjectSortingFunctor<float,BGSWorldLocation>,BSScrapArrayAllocator>   bstarrayalg.inl:75
-namespace f4m_141033610 {
-struct Sorter {
-    uint32_t field_00[6];
-    uint32_t count;
-};
-
-uint32_t ArrayPartitionRecursive(Sorter* sorter, void* data, uint32_t low, uint32_t high);
-
-// Recursive quicksort over the range [low, high): partitions, recurses on the left, loops on the right.
-void ArrayQuickSortRecursive_f(Sorter* sorter, void* data, uint32_t low, uint32_t high)
-{
-    if (low < high) {
-        do {
-            uint32_t pivot = ArrayPartitionRecursive(sorter, data, low, high);
-            if (pivot != 0)
-                ArrayQuickSortRecursive_f(sorter, data, low, pivot - 1);
-            if (pivot >= sorter->count - 1)
-                break;
-            low = pivot + 1;
-        } while (low < high);
-    }
-}
-}   // namespace f4m_141033610
-
 // @f4 0x1410336b0
 // CombatUtilities::CheckDistance<Actor *,Actor *>   combatutilities.h:209
 namespace f4m_1410336c0 {
@@ -13351,37 +13325,6 @@ void CombatGroup::NotifyMembers_141037830(const T& arEvent, Actor* apIgnoreMembe
 template void CombatGroup::NotifyMembers_141037830<CombatSuppressiveFireRequest>(const CombatSuppressiveFireRequest& arEvent, Actor* apIgnoreMember) const;
 }   // namespace f4m_141037830
 
-// @f4 0x1410378e0
-// QuickSort<BSTTuple<float,BGSWorldLocation>,TupleUtils::FirstObjectSortingFunctor<float,BGSWorldLocation>,BSScrapArrayAllocator>   bstarrayalg.inl:99
-namespace f4m_1410378f0 {
-struct SortList
-{
-    uint8_t field_00[0x18];
-    uint32_t count;
-};
-
-uint32_t ArrayPartitionRecursive(SortList* list, void* context, uint32_t low, uint32_t high);
-void ArrayQuickSortRecursive_f(SortList* list, void* context, uint32_t low, uint32_t high);
-
-// Sorts a counted list by partitioning once and then sorting each side.
-void QuickSort_f(SortList* list, void* context)
-{
-    uint32_t count = list->count;
-    if (count > 1)
-    {
-        uint32_t last = count - 1;
-        if (last != 0)
-        {
-            uint32_t pivot = ArrayPartitionRecursive(list, context, 0, last);
-            if (pivot != 0)
-                ArrayQuickSortRecursive_f(list, context, 0, pivot - 1);
-            if (pivot < list->count - 1)
-                ArrayQuickSortRecursive_f(list, context, pivot + 1, last);
-        }
-    }
-}
-}   // namespace f4m_1410378f0
-
 // @f4 0x1410379d0
 // CombatBlackboardUtilities::SaveObject<BSTSet<BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> >,BSTScatterTableDefaultHashPolicy> >   combatblackboard.inl:403
 namespace f4m_1410379e0 {
@@ -15644,43 +15587,6 @@ uintptr_t* AdvanceChunkIteratorBy10ToBoundary200(uintptr_t* fields) {
     return fields;
 }
 }   // namespace f4m_141039d40
-
-// @f4 0x141039d60
-// CombatDelegate<void __cdecl(CombatActorKilledEvent const &)>::operator()   combatdelegate.h:87
-namespace f4m_141039d70 {
-void CombatDelegate_op_call(__int64 a0)
-{
-    ((void (*)(__int64))(*(__int64*)((char*)((__int64)(a0)) + 16)))((__int64)((__int64)(a0)));
-    return;
-}
-}   // namespace f4m_141039d70
-
-// @f4 0x141039d70
-// CombatDelegate<void __cdecl(CombatGroupMergedEvent const &)>::operator()   combatdelegate.h:87
-namespace f4m_141039d80 {
-class CombatGroupMergedEvent;
-
-template <class Signature>
-class CombatDelegate;
-
-template <>
-class CombatDelegate<void (CombatGroupMergedEvent const&)>
-{
-public:
-    typedef void (*Callback)(CombatDelegate*, CombatGroupMergedEvent const&);
-    Callback callback;
-    unsigned char padding[8];
-    Callback target;
-
-    void operator()(CombatGroupMergedEvent const& aArgument1) const;
-};
-
-// src: PC_PDB_2019 0x141039d80
-void CombatDelegate<void (CombatGroupMergedEvent const&)>::operator()(CombatGroupMergedEvent const& aArgument1) const
-{
-    target(const_cast<CombatDelegate*>(this), aArgument1);
-}
-}   // namespace f4m_141039d80
 
 // @f4 0x141039d80
 // BSTSetBase<BSTSetTraits<BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> >,BSTScatterTableDefaultHashPolicy,BSTScatterTableHeapAllocator> >::CopyValues<BSTSetTraits<BSPointerHandle<Actor,BSUntypedPo   bstset.h:171
@@ -19015,36 +18921,6 @@ void init_MaxKeyValue_4()
     atexit_f(destroy_MaxKeyValue_4);
 }
 }   // namespace f4m_142ab8d70
-
-// @f4 0x142ab8d70
-// `dynamic initializer for 'CombatEventT<CombatActorKilledEvent>::uiEventID''   combatevent.inl:23
-namespace f4m_142ab8d80 {
-extern uint32_t DAT_145a594e0;
-extern uint32_t CombatEventT_uiEventID;
-
-void init_uiEventID() {
-    const uint32_t nextId = DAT_145a594e0;
-    CombatEventT_uiEventID = nextId;
-    DAT_145a594e0 = nextId + 1;
-}
-}   // namespace f4m_142ab8d80
-
-// @f4 0x142ab8d90
-// `dynamic initializer for 'CombatEventT<CombatGroupMergedEvent>::uiEventID''   combatevent.inl:23
-namespace f4m_142ab8da0 {
-extern "C" uint32_t DAT_145a594e0;
-extern "C" uint32_t CombatEventT_uiEventID_2;
-
-extern "C" uint32_t init_uiEventID_2()
-{
-    uint32_t value = DAT_145a594e0;
-    CombatEventT_uiEventID_2 = value;
-    value++;
-    DAT_145a594e0 = value;
-
-    return value;
-}
-}   // namespace f4m_142ab8da0
 
 // @f4 0x142ab8db0
 // `dynamic initializer for 'CombatGroupMemberKilledSetKey''   combatgroup.cpp:189

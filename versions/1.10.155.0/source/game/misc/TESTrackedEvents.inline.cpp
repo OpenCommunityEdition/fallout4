@@ -4,6 +4,7 @@
 #include "game/ai/custompackages/trespasspackage.h"
 #include "game/interface/menus/sleepwaitmenu.h"
 #include "game/misc/calendar.h"
+#include "shared/magic/spellitem.h"
 #include "shared/misc/bgsinventoryinterface.h"
 #include "shared/tesforms/character/bgsquestobjective.h"
 #include "shared/tesforms/gameplay/bgsdefaultobject.h"
@@ -11,6 +12,7 @@
 #include "shared/tesforms/world/bgslocation.h"
 #include "shared/tesforms/world/tesworldspace.h"
 
+template SpellItem * BGSDefaultObject::QFormT<SpellItem>() const;
 template TESWorldSpace * BGSDefaultObject::QFormT<TESWorldSpace>() const;
 template BSTEventSink<InventoryInterface::CountChangedEvent>::~BSTEventSink<InventoryInterface::CountChangedEvent>();
 template BSTEventSink<BooksRead::Event>::~BSTEventSink<BooksRead::Event>();

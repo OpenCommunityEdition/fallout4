@@ -30,8 +30,6 @@
 "?destroy_JetpackThrustSoundDO_SC@f4m_142b5aad0@@YAXXZ": "`dynamic atexit destructor for 'JetpackThrustSoundDO_SC''",
 "?init_ActionJetpackDO_SC@f4m_1429b2400@@YAXXZ": "`dynamic initializer for 'ActionJetpackDO_SC''",
 "?init_ActionPostJetpackDO_SC@f4m_1429b2440@@YAXXZ": "`dynamic initializer for 'ActionPostJetpackDO_SC''",
-"?init_JetpackThrustSoundDO_SC@f4m_1429b2480@@YAXXZ": "`dynamic initializer for 'JetpackThrustSoundDO_SC''",
-"?lambda_8070c6ed_op_call@Callback_1401d5040@f4m_1401d5040@@QEAAIPEAXPEAUItem_1401d5040@2@@Z": "<lambda_8070c6ed09f52be4e953113e631d0082>::operator()",
-"?lambda_b4f61d57_op_call@f4m_1401d4fe0@@YAHPEAUFlagHolder14b5@1@PEAX1@Z": "<lambda_b4f61d57904c0ffecd01dc78c216c0cd>::operator()"
+"?init_JetpackThrustSoundDO_SC@f4m_1429b2480@@YAXXZ": "`dynamic initializer for 'JetpackThrustSoundDO_SC''"
 }
 }

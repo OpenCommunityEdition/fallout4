@@ -56,7 +56,6 @@
 },
 "4": {
 "??0NiObject@f4m_141bc0520@@IEAA@XZ": "??0NiObject@@IEAA@XZ",
-"??1BSFixedString@f4m_141bc0950@@QEAA@XZ": "??1BSFixedString@@QEAA@XZ",
 "??_7NiDefaultAVObjectPalette@f4m_141bc0520@@6B@": "??_7NiDefaultAVObjectPalette@@6B@",
 "?Allocate@MemoryManager@f4m_141bc0520@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
 "?BSCRC32_GenerateCRC@f4m_141bc25c0@@YAXAEAI_KI@Z": "?GenerateCRC@BSCRC32@@YAXAEAI_KI@Z",
@@ -93,7 +92,6 @@
 "?RecurseAndAddObjectsToPalette_f@f4m_141bbf9d0@@YAXPEAVNiAVObject@1@PEAVNiDefaultAVObjectPalette@1@@Z": "?RecurseAndAddObjectsToPalette@@YAXPEAVNiAVObject@@PEAVNiDefaultAVObjectPalette@@@Z",
 "?RecurseAndAddObjectsToPalette_f@f4m_141bc08a0@@YAXPEAUEntryPool@1@PEAUEntryTable@1@@Z": "?RecurseAndAddObjectsToPalette@@YAXPEAVNiAVObject@@PEAVNiDefaultAVObjectPalette@@@Z",
 "?RecurseAndRemoveObjectsFromPalette_f@f4m_141bbfa70@@YAXPEAVNiAVObject@1@PEAVNameVisitor@1@@Z": "?RecurseAndRemoveObjectsFromPalette@@YAXPEAVNiAVObject@@PEAVNiDefaultAVObjectPalette@@@Z",
-"?ScatterTable_Remove_141bc0950@f4m_141bc0950@@YA_NPEAUScatterTable141bc0950@1@PEAUScatterTableEntry141bc0950@1@IPEBVBSFixedString@1@PEAPEA_K@Z": "??$ConditionalRemoveAt@UAlwaysMatchExtractValueFunctor@?$BSTScatterTableKernel@U?$BSTScatterTableTraits@VBSFixedString@@PEAVNiAVObject@@UBSTScatterTableDefaultKVStorage@@U?$BSTScatterTableDefaultHashPolicy@VBSFixedString@@@@U?$BSTScatterTableHeapAllocator@U?$BSTScatterTableEntry@VBSFixedString@@PEAVNiAVObject@@UBSTScatterTableDefaultKVStorage@@@@@@$07@@@@@?$BSTScatterTableKernel@U?$BSTScatterTableTraits@VBSFixedString@@PEAVNiAVObject@@UBSTScatterTableDefaultKVStorage@@U?$BSTScatterTableDefaultHashPolicy@VBSFixedString@@@@U?$BSTScatterTableHeapAllocator@U?$BSTScatterTableEntry@VBSFixedString@@PEAVNiAVObject@@UBSTScatterTableDefaultKVStorage@@@@@@$07@@@@QEAA_NPEAU?$BSTScatterTableEntry@VBSFixedString@@PEAVNiAVObject@@UBSTScatterTableDefaultKVStorage@@@@IAEBVBSFixedString@@AEAUAlwaysMatchExtractValueFunctor@0@@Z",
 "?SetAVObject@NiDefaultAVObjectPalette@f4m_141bc25c0@@UEAAXAEBVBSFixedString@@PEAVNiAVObject@2@@Z": "?SetAVObject@NiDefaultAVObjectPalette@@UEAAXAEBVBSFixedString@@PEAVNiAVObject@@@Z",
 "?UpdateInitState@MemoryManager@f4m_141bc0520@@KAXPEADPEAI@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
 "?etMemContextS@f4m_141bc0520@@3W4MEM_CONTEXT@1@A": "?etMemContextS@@3W4MEM_CONTEXT@@A",

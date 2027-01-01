@@ -2764,30 +2764,6 @@ void* BGSProcedurePatrolExecState_scalar_deleting_destructor(void* apArg1, int a
 }
 }   // namespace f4m_1406f1be0
 
-// @f4 0x1406f1c30
-// BSPathingLocation::`scalar deleting destructor'
-namespace f4m_1406f1c40 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-void BSPathingLocation_dtor(void*, int);
-
-void* BSPathingLocation_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    BSPathingLocation_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_1406f1c40
-
 // @f4 0x1406f1f10
 // BSTDerivedCreator<BGSProcedurePatrol,IProcedure>::Destroy   bstcreatefactory.h:111
 #pragma push_macro("IProcedure_DESTRUCTOR_DECLARED")
@@ -3379,31 +3355,6 @@ void init_TypeName_14()
     atexit_f(destroy_TypeName_14);
 }
 }   // namespace f4m_142a5e0c0
-
-// @f4 0x142a5e0d0
-// `dynamic initializer for 'DEG_15''   bscoremath.h:47
-namespace f4m_142a5e0e0 {
-extern float DEG_1_f;
-extern float DAT_142c494e8;
-extern float DEG_15_f;
-
-void init_DEG_15()
-{
-	DEG_15_f = DAT_142c494e8 * DEG_1_f;
-}
-}   // namespace f4m_142a5e0e0
-
-// @f4 0x142a5e0f0
-// `dynamic initializer for 'DEG_1''   bscoremath.h:44
-namespace f4m_142a5e100 {
-extern float DEG_TO_RAD;
-extern float DEG_1_f;
-
-void init_DEG_1()
-{
-    DEG_1_f = DEG_TO_RAD;
-}
-}   // namespace f4m_142a5e100
 
 // @f4 0x142a5e110
 // SubgraphDataUtils::`dynamic initializer for 'EmptyIdentifierSC''   bssubgraphdatatypes.h:71

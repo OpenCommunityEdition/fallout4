@@ -21,12 +21,16 @@ struct __declspec(dllexport) hkContainerHeapAllocator;
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/common/base/types/hktrait.h"
 #include "havok/source/common/base/container/array/hkarray.h"
+#include "havok/source/common/base/object/hksingleton.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
+#include "havok/source/common/base/types/hkhandle.h"
 #include "havok/source/common/base/types/hkrefptr.h"
 #include "havok/source/common/base/types/properties/hkrefcountedproperties.h"
 #include "havok/source/common/serialize/resource/hkobjectresource.h"
+#include "havok/source/common/serialize/util/hkbuiltintyperegistry.h"
 #include "havok/source/common/serialize/util/hkserializeutil.h"
 #include "havok/source/physics/physics/dynamics/material/hknpmaterial.h"
+#include "havok/source/physics/physics/dynamics/motion/hknpmotionid.h"
 #include "havok/source/physics/physics/dynamics/motion/hknpmotionproperties.h"
 
 template unsigned int BSTArray<NiPointer<bhkNPCollisionObject>, BSTArrayHeapAllocator>::Add<bhkNPCollisionObject *>(bhkNPCollisionObject *);
@@ -53,6 +57,8 @@ template hkArrayBase<hkRefPtr<hkReferencedObject const>>::hkArrayBase<hkRefPtr<h
 template hkArrayBase<hknpMaterial>::hkArrayBase<hknpMaterial>();
 template hkArrayBase<hknpMotionProperties>::hkArrayBase<hknpMotionProperties>();
 template hkFlags<hkSerializeUtil::LoadOptionBits, int>::hkFlags(int);
+template hkHandle<unsigned int, 2147483647, hknpMotionIdBaseDiscriminant>::hkHandle(int);
+template hkHandle<unsigned int, 2147483647, hknpMotionIdBaseDiscriminant>::hkHandle<unsigned int, 2147483647, hknpMotionIdBaseDiscriminant>();
 template hkRefPtr<hkReferencedObject const>::hkRefPtr(hkRefPtr<hkReferencedObject const> const &);
 template hkRefPtr<hkReferencedObject const>::hkRefPtr(hkReferencedObject const *);
 template hkRefPtr<hkObjectResource>::hkRefPtr<hkObjectResource>();
@@ -74,6 +80,7 @@ template hkRefPtr<hkReferencedObject const>::~hkRefPtr<hkReferencedObject const>
 template hkRefPtr<hkObjectResource>::~hkRefPtr<hkObjectResource>();
 template void hkRefPtr<hkReferencedObject const>::operator delete(void *, unsigned __int64);
 template NiPointer<NiCollisionObject> & NiPointer<NiCollisionObject>::operator=(NiCollisionObject *);
+template hkHandle<unsigned int, 2147483647, hknpMotionIdBaseDiscriminant> & hkHandle<unsigned int, 2147483647, hknpMotionIdBaseDiscriminant>::operator=(hkHandle<unsigned int, 2147483647, hknpMotionIdBaseDiscriminant>);
 template bool BSTArrayConstIterator<NiPointer<bhkNPCollisionObject>>::operator!=(BSTArrayConstIterator<NiPointer<bhkNPCollisionObject>> const &) const;
 template NiCollisionObject * NiPointer<NiCollisionObject>::operator->() const;
 template hkObjectResource * hkRefPtr<hkObjectResource>::operator->() const;
@@ -116,7 +123,10 @@ template int hkArrayBase<unsigned int>::getCapacity() const;
 template int hkArrayBase<hkRefPtr<hkReferencedObject const>>::getCapacity() const;
 template int hkArrayBase<hknpMaterial>::getCapacity() const;
 template int hkArrayBase<hknpMotionProperties>::getCapacity() const;
+template hkBuiltinTypeRegistry & hkSingleton<hkBuiltinTypeRegistry>::getInstance();
+template hkHandle<unsigned int, 2147483647, hknpMotionIdBaseDiscriminant> hkHandle<unsigned int, 2147483647, hknpMotionIdBaseDiscriminant>::invalid();
 template void hkArray<hkRefPtr<hkReferencedObject const>, hkContainerHeapAllocator>::pushBack(hkRefPtr<hkReferencedObject const> const &);
 template void hkArray<hknpMaterial, hkContainerHeapAllocator>::pushBack(hknpMaterial const &);
 template void hkRefPtr<hkObjectResource>::setAndDontIncrementRefCount(hkObjectResource *);
 template hkObjectResource * hkRefPtr<hkObjectResource>::val() const;
+template unsigned int hkHandle<unsigned int, 2147483647, hknpMotionIdBaseDiscriminant>::valueUnchecked() const;

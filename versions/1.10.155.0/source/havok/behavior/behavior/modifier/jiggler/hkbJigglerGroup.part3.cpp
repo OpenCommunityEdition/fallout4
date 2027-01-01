@@ -98,34 +98,3 @@ void hkbJigglerGroup_collectBindables(Object2* apArg1, Object* apArg2)
     }
 }
 }   // namespace f4m_141ee58c0
-
-// @f4 0x141ee5a00
-// hkbBoneIndexArray::operator new   hkbboneindexarray.h:23
-namespace f4m_141ee5a10 {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
-
-typedef unsigned int uint32_t;
-
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
-
-extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
-
-class Handler
-{
-public:
-    virtual void FirstFunction();  // slot 0, not used here
-    virtual void Handle(uint32_t value);
-};
-
-struct ThreadData
-{
-    unsigned char unknown000[0x58];
-    Handler* handler;
-};
-
-void hkbBoneIndexArray_op_new(unsigned long long value)
-{
-    ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    data->handler->Handle(static_cast<uint32_t>(value));
-}
-}   // namespace f4m_141ee5a10

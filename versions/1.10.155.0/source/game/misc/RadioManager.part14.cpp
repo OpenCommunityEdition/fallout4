@@ -12819,37 +12819,6 @@ void StaticObjectCache_Release_3(Pool64* self, Item64* item) {
 }
 }   // namespace f4m_140cd4720
 
-// @f4 0x140cd47c0
-// BSTHashMapBase<BSTHashMapTraits<float,int,BSTDefaultScatterTable<float,int> > >::Remove   bsthashmap.h:238
-namespace f4m_140cd47d0 {
-struct UnkMap_140cd47d0
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* entries;  // 20
-};
-
-struct UnkOwner_140cd47d0
-{
-    uint64_t unk00;
-    UnkMap_140cd47d0 map;  // 08
-};
-
-void BSCRC32_GenerateCRC(uint32_t* a_hash, uint32_t a_key, uint32_t a_seed);
-bool BSTScatterTableKernel_ConditionalRemoveAt_4(UnkMap_140cd47d0* a_map, void* a_entries, uint32_t a_hash, const uint32_t* a_key, bool* a_result);
-
-bool BSTHashMapBase_Remove(UnkOwner_140cd47d0* a_this, const uint32_t* a_key)
-{
-    UnkMap_140cd47d0* map = &a_this->map;
-    bool result;
-    uint32_t hash;
-    BSCRC32_GenerateCRC(&hash, *a_key, 0);
-    return BSTScatterTableKernel_ConditionalRemoveAt_4(map, map->entries, hash, a_key, &result);
-}
-}   // namespace f4m_140cd47d0
-
 // @f4 0x140cd4810
 // BSTHashMapBase<BSTHashMapTraits<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,`anonymous namespace'::TransmitterData *,BSTDefaultScatterTable<BSPointerHandle<TESObjectREFR,BSUntypedPoin   bsthashmap.h:238
 namespace f4m_140cd4820 {
@@ -12880,28 +12849,6 @@ bool BSTHashMapBase_Remove_2(UnkOwner_140cd4820* a_this, const uint32_t* a_key)
     return BSTScatterTableKernel_ConditionalRemoveAt_3(map, map->entries, hash, a_key, &result);
 }
 }   // namespace f4m_140cd4820
-
-// @f4 0x140cd4860
-// BSTScatterTableKernel<BSTScatterTableTraits<float,int,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<float>,BSTScatterTableHeapAllocator<BSTScatterTableEntry<float,int,BSTScatterTabl   bstscattertable.h:691
-namespace f4m_140cd4870 {
-struct ScatterTable64;
-struct ScatterTableEntry64;
-
-// The removed entry's copy.  src: reasoned name
-struct RemovedEntry {
-    uint64_t key;
-    uint64_t value;
-};
-
-bool BSTScatterTableKernel_ConditionalRemoveAt_4(ScatterTable64* table, ScatterTableEntry64* entries, uint32_t count, const uint64_t* key, RemovedEntry* removed);
-
-// Removes the key, discarding the removed entry.
-bool BSTScatterTableKernel_Remove(ScatterTable64* table, ScatterTableEntry64* entries, uint32_t count, const uint64_t* key)
-{
-    RemovedEntry removed;
-    return BSTScatterTableKernel_ConditionalRemoveAt_4(table, entries, count, key, &removed);
-}
-}   // namespace f4m_140cd4870
 
 // @f4 0x140cd4880
 // BSTScatterTableKernel<BSTScatterTableTraits<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,`anonymous namespace'::TransmitterData *,BSTScatterTableDefaultKVStorage,BSTScatterTableDefault   bstscattertable.h:691
@@ -13338,30 +13285,6 @@ void Table_140cd4d30::BSTScatterTableBase_RemoveAtImpl_4(const uint32_t& a_key, 
 	t->BSTScatterTableKernel_ConditionalRemoveAt(t->entries, hash, a_key, value);
 }
 }   // namespace f4m_140cd4d30
-
-// @f4 0x140cd4ea0
-// BSTScatterTableBase<BSTScatterTableTraits<float,int,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<float>,BSTScatterTableHeapAllocator<BSTScatterTableEntry<float,int,BSTScatterTableD   bstscattertable.h:1159
-namespace f4m_140cd4eb0 {
-struct UnkMap_140cd4eb0
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* entries;
-};
-
-void BSCRC32_GenerateCRC(uint32_t* out, uint32_t key, uint32_t seed);
-void* BSTScatterTableKernel_ConditionalRemoveAt_4(UnkMap_140cd4eb0* map, void* entries, uint32_t hash, const uint32_t* key, bool* found);
-
-void* BSTScatterTableBase_RemoveImpl(UnkMap_140cd4eb0* map, const uint32_t* key)
-{
-    uint32_t hash;
-    BSCRC32_GenerateCRC(&hash, *key, 0);
-    bool found;
-    return BSTScatterTableKernel_ConditionalRemoveAt_4(map, map->entries, hash, key, &found);
-}
-}   // namespace f4m_140cd4eb0
 
 // @f4 0x140cd4ef0
 // BSTScatterTableBase<BSTScatterTableTraits<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,`anonymous namespace'::TransmitterData *,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHa   bstscattertable.h:1159

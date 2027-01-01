@@ -420,48 +420,6 @@ hkObj* target_141f5a7c0(hkObj* self, uint32_t flags) {
 }
 }   // namespace f4m_141f5a7c0
 
-// @f4 0x141f5aa10
-// hkArrayBase<hkRefPtr<hkMeshTexture> >::_insertAt   hkarray.inl:436
-namespace f4m_141f5aa20 {
-// src: PC_PDB_2019 0x141f5aa20
-
-class hkMemoryAllocator;
-class hkMeshTexture;
-
-// A counted reference to an engine object.
-template <class T>
-class hkRefPtr
-{
-public:
-    T* m_pntr; // 0x00
-};
-
-// The engine's dynamic array base: the storage, its size and its capacity with
-// flags.
-template <class T>
-class hkArrayBase
-{
-public:
-    void _insertAt(hkMemoryAllocator& alloc, int i, T const& t);
-    void _insertAt(hkMemoryAllocator& alloc, int i, T const* t, int count);
-
-private:
-    T* m_data;              // 0x00
-    int m_size;             // 0x08
-    int m_capacityAndFlags; // 0x0c
-};
-
-// Inserts one element: the reference overload forwards to the counted one.
-template <class T>
-void hkArrayBase<T>::_insertAt(hkMemoryAllocator& alloc, int i, T const& t)
-{
-    _insertAt(alloc, i, &t, 1);
-}
-
-template void hkArrayBase<hkRefPtr<hkMeshTexture> >::_insertAt(hkMemoryAllocator& alloc, int i,
-                                                               hkRefPtr<hkMeshTexture> const& t);
-}   // namespace f4m_141f5aa20
-
 // @f4 0x141f5b010
 // hkMemoryMeshMaterial::getClassType   hkmemorymeshmaterial.h:40
 namespace f4m_141f5b020 {

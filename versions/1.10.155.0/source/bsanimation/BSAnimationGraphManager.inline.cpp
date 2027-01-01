@@ -4,11 +4,9 @@ class __declspec(dllexport) BSAnimationGraphChannel;
 
 #include "bsanimation/bsanimationgraph.h"
 #include "bsanimation/bsanimationgraphchannel.h"
-#include "bsanimation/bsanimationgraphmanager.h"
 #include "bsanimation/bsanimationstream.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
-#include "bscore/bstarrayalg.h"
 #include "bscore/bsthashmap.h"
 #include "bscore/bstobjectarena.h"
 #include "bscore/bstscattertable.h"
@@ -17,45 +15,26 @@ class __declspec(dllexport) BSAnimationGraphChannel;
 #include "bscore/bsttuple.h"
 #include "bssystem/bsfixedstring.h"
 #include "bssystem/bstfactory.h"
-#include "bssystem/bstpointerandflags.h"
 #include "bssystem/bstsmartpointer.h"
 
-template <class Function, Function pFunction>
-struct Emit {
-    static Function pAddress;
-};
-template <class Function, Function pFunction>
-Function Emit<Function, pFunction>::pAddress = pFunction;
-
-template unsigned int BSTArray<BSAnimationGraphManager::DependentManagerSmartPtr, BSTArrayHeapAllocator>::Add<BSTSmartPointer<BSAnimationGraphManager, BSTSmartPointerIntrusiveRefCount>, bool>(BSTSmartPointer<BSAnimationGraphManager, BSTSmartPointerIntrusiveRefCount>, bool);
-template void AllocateSufficient<BSTTuple<BSFixedString, BSFixedString>, BSScrapArrayAllocator>(BSTArray<BSTTuple<BSFixedString, BSFixedString>, BSScrapArrayAllocator> &, unsigned int);
-template void AllocateSufficient<BSTTuple<BSFixedString, BSFixedString>, BSTArrayHeapAllocator>(BSTArray<BSTTuple<BSFixedString, BSFixedString>, BSTArrayHeapAllocator> &, unsigned int);
 template void BSTArray<BSTTuple<BSFixedString, BSFixedString>, BSScrapArrayAllocator>::ConstructItems<BSTTuple<BSFixedString, BSFixedString> const &>(unsigned int, unsigned int, BSTTuple<BSFixedString, BSFixedString> const &);
 template void BSTArray<BSTTuple<BSFixedString, BSFixedString>, BSTArrayHeapAllocator>::ConstructItems<BSTTuple<BSFixedString, BSFixedString> const &>(unsigned int, unsigned int, BSTTuple<BSFixedString, BSFixedString> const &);
 template void BSTArray<BSTSmartPointer<BSAnimationGraphChannel, BSTSmartPointerIntrusiveRefCount>, BSScrapArrayAllocator>::ConstructItems<BSTSmartPointer<BSAnimationGraphChannel, BSTSmartPointerIntrusiveRefCount> const &>(unsigned int, unsigned int, BSTSmartPointer<BSAnimationGraphChannel, BSTSmartPointerIntrusiveRefCount> const &);
 template void BSTArray<BSTSmartPointer<BSAnimationGraphChannel, BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::ConstructItems<BSTSmartPointer<BSAnimationGraphChannel, BSTSmartPointerIntrusiveRefCount> const &>(unsigned int, unsigned int, BSTSmartPointer<BSAnimationGraphChannel, BSTSmartPointerIntrusiveRefCount> const &);
-template void BSTArray<BSAnimationGraphManager::DependentManagerSmartPtr, BSTArrayHeapAllocator>::ConstructItems<BSTSmartPointer<BSAnimationGraphManager, BSTSmartPointerIntrusiveRefCount>, bool>(unsigned int, unsigned int, BSTSmartPointer<BSAnimationGraphManager, BSTSmartPointerIntrusiveRefCount>, bool);
-template unsigned int Find<BSTSmartPointer<BSAnimationGraphChannel, BSTSmartPointerIntrusiveRefCount>, bool (BSTSmartPointer<BSAnimationGraphChannel, BSTSmartPointerIntrusiveRefCount>, BSFixedString const &), BSTArrayHeapAllocator, BSFixedString>(BSTArray<BSTSmartPointer<BSAnimationGraphChannel, BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator> const &, BSFixedString const &, unsigned int, bool (&)(BSTSmartPointer<BSAnimationGraphChannel, BSTSmartPointerIntrusiveRefCount>, BSFixedString const &));
-template unsigned int Find<BSAnimationGraphManager::DependentManagerSmartPtr, ArrayEqualFunctor<BSAnimationGraphManager::DependentManagerSmartPtr, BSTSmartPointer<BSAnimationGraphManager, BSTSmartPointerIntrusiveRefCount>>, BSTArrayHeapAllocator, BSTSmartPointer<BSAnimationGraphManager, BSTSmartPointerIntrusiveRefCount>>(BSTArray<BSAnimationGraphManager::DependentManagerSmartPtr, BSTArrayHeapAllocator> const &, BSTSmartPointer<BSAnimationGraphManager, BSTSmartPointerIntrusiveRefCount> const &, unsigned int, ArrayEqualFunctor<BSAnimationGraphManager::DependentManagerSmartPtr, BSTSmartPointer<BSAnimationGraphManager, BSTSmartPointerIntrusiveRefCount>> const &);
-template unsigned int Find<BSAnimationGraphManager::DependentManagerSmartPtr, BSTArrayHeapAllocator, BSTSmartPointer<BSAnimationGraphManager, BSTSmartPointerIntrusiveRefCount>>(BSTArray<BSAnimationGraphManager::DependentManagerSmartPtr, BSTArrayHeapAllocator> const &, BSTSmartPointer<BSAnimationGraphManager, BSTSmartPointerIntrusiveRefCount> const &);
 template bool BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, BSAnimationGraphLoadScrapper const *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTStaticHashMapBase<BSFixedString, BSAnimationGraphLoadScrapper const *, 2, BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<BSFixedString, BSAnimationGraphLoadScrapper const *, BSTScatterTableDefaultKVStorage>>, 8>>::GetAt<BSAnimationGraphLoadScrapper const *>(BSTScatterTableEntry<BSFixedString, BSAnimationGraphLoadScrapper const *, BSTScatterTableDefaultKVStorage> const *, unsigned int, BSFixedString const &, BSAnimationGraphLoadScrapper const *&) const;
-template bool IsInArray<BSTSmartPointer<BSAnimationGraphChannel, BSTSmartPointerIntrusiveRefCount>, bool (BSTSmartPointer<BSAnimationGraphChannel, BSTSmartPointerIntrusiveRefCount>, BSFixedString const &), BSTArrayHeapAllocator, BSFixedString>(BSTArray<BSTSmartPointer<BSAnimationGraphChannel, BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator> const &, BSFixedString const &, bool (&)(BSTSmartPointer<BSAnimationGraphChannel, BSTSmartPointerIntrusiveRefCount>, BSFixedString const &));
 template void BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, BSAnimationGraphLoadScrapper const *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTStaticHashMapBase<BSFixedString, BSAnimationGraphLoadScrapper const *, 2, BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<BSFixedString, BSAnimationGraphLoadScrapper const *, BSTScatterTableDefaultKVStorage>>, 8>>::KillTable<void (BSFixedString const &, BSAnimationGraphLoadScrapper const *const &)>(void (&)(BSFixedString const &, BSAnimationGraphLoadScrapper const *const &), bool);
 template bool IAnimationStreamRead::Read<BSFixedString>(BSFixedString &);
-template unsigned int ReverseFind<BSTSmartPointer<BSAnimationGraphChannel, BSTSmartPointerIntrusiveRefCount>, bool (BSTSmartPointer<BSAnimationGraphChannel, BSTSmartPointerIntrusiveRefCount>, BSFixedString const &), BSTArrayHeapAllocator, BSFixedString>(BSTArray<BSTSmartPointer<BSAnimationGraphChannel, BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator> const &, BSFixedString const &, bool (&)(BSTSmartPointer<BSAnimationGraphChannel, BSTSmartPointerIntrusiveRefCount>, BSFixedString const &));
 template bool IAnimationStreamWrite::Write<BSFixedString>(BSFixedString const &);
 template BSScrapArray<BSTTuple<BSFixedString, BSFixedString>>::BSScrapArray(unsigned int);
 template BSScrapArray<BSTObjectArena<BSFixedString, BSTObjectArenaScrapAlloc, 32>>::BSScrapArray(unsigned int, unsigned int);
 template BSTArray<BSTTuple<BSFixedString, BSFixedString>, BSScrapArrayAllocator>::BSTArray(unsigned int);
 template BSTArray<BSTObjectArena<BSFixedString, BSTObjectArenaScrapAlloc, 32>, BSScrapArrayAllocator>::BSTArray(unsigned int, unsigned int);
 template BSTArray<BSTSmartPointer<BSAnimationGraphChannel, BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::BSTArray<BSTSmartPointer<BSAnimationGraphChannel, BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>();
-template BSTArray<BSAnimationGraphManager::DependentManagerSmartPtr, BSTArrayHeapAllocator>::BSTArray<BSAnimationGraphManager::DependentManagerSmartPtr, BSTArrayHeapAllocator>();
 template BSTArrayConstIterator<BSTSmartPointer<BSAnimationGraphChannel, BSTSmartPointerIntrusiveRefCount>>::BSTArrayConstIterator(BSTSmartPointer<BSAnimationGraphChannel, BSTSmartPointerIntrusiveRefCount> const *);
 template BSTArrayIterator<BSTSmartPointer<BSAnimationGraphChannel, BSTSmartPointerIntrusiveRefCount>>::BSTArrayIterator(BSTSmartPointer<BSAnimationGraphChannel, BSTSmartPointerIntrusiveRefCount> *);
 template BSTFactoryManager<BSFixedString, BSAnimationGraphLoadScrapper, 2, BSTSingletonImplicit>::BSTFactoryManager<BSFixedString, BSAnimationGraphLoadScrapper, 2, BSTSingletonImplicit>();
 template BSTHashMap<BSFixedString, BSAnimationGraphLoadScrapper const *, BSTStaticHashMapBase<BSFixedString, BSAnimationGraphLoadScrapper const *, 2, BSTScatterTableDefaultHashPolicy>::ScatterTableType>::BSTHashMap<BSFixedString, BSAnimationGraphLoadScrapper const *, BSTStaticHashMapBase<BSFixedString, BSAnimationGraphLoadScrapper const *, 2, BSTScatterTableDefaultHashPolicy>::ScatterTableType>();
 template BSTHashMapBase<BSTHashMapTraits<BSFixedString, BSAnimationGraphLoadScrapper const *, BSTStaticHashMapBase<BSFixedString, BSAnimationGraphLoadScrapper const *, 2, BSTScatterTableDefaultHashPolicy>::ScatterTableType<BSFixedString, BSAnimationGraphLoadScrapper const *>>>::BSTHashMapBase<BSTHashMapTraits<BSFixedString, BSAnimationGraphLoadScrapper const *, BSTStaticHashMapBase<BSFixedString, BSAnimationGraphLoadScrapper const *, 2, BSTScatterTableDefaultHashPolicy>::ScatterTableType<BSFixedString, BSAnimationGraphLoadScrapper const *>>>();
-template BSTPointerAndFlags<BSTSmartPointer<BSAnimationGraphManager, BSTSmartPointerIntrusiveRefCount>, 1>::BSTPointerAndFlags(BSTSmartPointer<BSAnimationGraphManager, BSTSmartPointerIntrusiveRefCount> const &);
 template BSTScatterTable<BSFixedString, BSAnimationGraphLoadScrapper const *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy, BSTStaticHashMapBase<BSFixedString, BSAnimationGraphLoadScrapper const *, 2, BSTScatterTableDefaultHashPolicy>::Allocator, 8>::BSTScatterTable<BSFixedString, BSAnimationGraphLoadScrapper const *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy, BSTStaticHashMapBase<BSFixedString, BSAnimationGraphLoadScrapper const *, 2, BSTScatterTableDefaultHashPolicy>::Allocator, 8>();
 template BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, BSAnimationGraphLoadScrapper const *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTStaticHashMapBase<BSFixedString, BSAnimationGraphLoadScrapper const *, 2, BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<BSFixedString, BSAnimationGraphLoadScrapper const *, BSTScatterTableDefaultKVStorage>>, 8>>::BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, BSAnimationGraphLoadScrapper const *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTStaticHashMapBase<BSFixedString, BSAnimationGraphLoadScrapper const *, 2, BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<BSFixedString, BSAnimationGraphLoadScrapper const *, BSTScatterTableDefaultKVStorage>>, 8>>();
 template BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, BSAnimationGraphLoadScrapper const *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTStaticHashMapBase<BSFixedString, BSAnimationGraphLoadScrapper const *, 2, BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<BSFixedString, BSAnimationGraphLoadScrapper const *, BSTScatterTableDefaultKVStorage>>, 8>>::BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, BSAnimationGraphLoadScrapper const *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTStaticHashMapBase<BSFixedString, BSAnimationGraphLoadScrapper const *, 2, BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<BSFixedString, BSAnimationGraphLoadScrapper const *, BSTScatterTableDefaultKVStorage>>, 8>>();
@@ -66,7 +45,6 @@ template BSTTuple<BSFixedString, BSFixedString>::BSTTuple(BSTTuple<BSFixedString
 template BSTStaticHashMapBase<BSFixedString, BSAnimationGraphLoadScrapper const *, 2, BSTScatterTableDefaultHashPolicy>::ScatterTableType<BSFixedString, BSAnimationGraphLoadScrapper const *>::ScatterTableType<BSFixedString, BSAnimationGraphLoadScrapper const *>();
 template BSTArray<BSTTuple<BSFixedString, BSFixedString>, BSScrapArrayAllocator>::~BSTArray<BSTTuple<BSFixedString, BSFixedString>, BSScrapArrayAllocator>();
 template BSTArray<BSTObjectArena<BSFixedString, BSTObjectArenaScrapAlloc, 32>, BSScrapArrayAllocator>::~BSTArray<BSTObjectArena<BSFixedString, BSTObjectArenaScrapAlloc, 32>, BSScrapArrayAllocator>();
-template BSTArray<BSAnimationGraphManager::DependentManagerSmartPtr, BSTArrayHeapAllocator>::~BSTArray<BSAnimationGraphManager::DependentManagerSmartPtr, BSTArrayHeapAllocator>();
 template BSTArrayConstIterator<BSTSmartPointer<BSAnimationGraphChannel, BSTSmartPointerIntrusiveRefCount>>::~BSTArrayConstIterator<BSTSmartPointer<BSAnimationGraphChannel, BSTSmartPointerIntrusiveRefCount>>();
 template BSTArrayIterator<BSTSmartPointer<BSAnimationGraphChannel, BSTSmartPointerIntrusiveRefCount>>::~BSTArrayIterator<BSTSmartPointer<BSAnimationGraphChannel, BSTSmartPointerIntrusiveRefCount>>();
 template BSTFactoryManager<BSFixedString, BSAnimationGraphLoadScrapper, 2, BSTSingletonImplicit>::~BSTFactoryManager<BSFixedString, BSAnimationGraphLoadScrapper, 2, BSTSingletonImplicit>();
@@ -86,31 +64,24 @@ template BSTObjectArena<BSFixedString, BSTObjectArenaScrapAlloc, 32> & BSTArray<
 template BSTSmartPointer<BSAnimationGraphChannel, BSTSmartPointerIntrusiveRefCount> const & BSTArray<BSTSmartPointer<BSAnimationGraphChannel, BSTSmartPointerIntrusiveRefCount>, BSScrapArrayAllocator>::operator[](unsigned int) const;
 template BSTSmartPointer<BSAnimationGraphChannel, BSTSmartPointerIntrusiveRefCount> & BSTArray<BSTSmartPointer<BSAnimationGraphChannel, BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::operator[](unsigned int);
 template BSTSmartPointer<BSAnimationGraphChannel, BSTSmartPointerIntrusiveRefCount> const & BSTArray<BSTSmartPointer<BSAnimationGraphChannel, BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::operator[](unsigned int) const;
-template BSAnimationGraphManager::DependentManagerSmartPtr & BSTArray<BSAnimationGraphManager::DependentManagerSmartPtr, BSTArrayHeapAllocator>::operator[](unsigned int);
-template BSAnimationGraphManager::DependentManagerSmartPtr const & BSTArray<BSAnimationGraphManager::DependentManagerSmartPtr, BSTArrayHeapAllocator>::operator[](unsigned int) const;
-template BSAnimationGraphManager * BSTPointerAndFlags<BSTSmartPointer<BSAnimationGraphManager, BSTSmartPointerIntrusiveRefCount>, 1>::operator->() const;
 template BSAnimationGraphChannel * BSTSmartPointer<BSAnimationGraphChannel, BSTSmartPointerIntrusiveRefCount>::operator->() const;
 template BSTSmartPointer<BSAnimationGraphChannel, BSTSmartPointerIntrusiveRefCount> const & BSTArrayConstIterator<BSTSmartPointer<BSAnimationGraphChannel, BSTSmartPointerIntrusiveRefCount>>::operator*() const;
 template BSTSmartPointer<BSAnimationGraphChannel, BSTSmartPointerIntrusiveRefCount> & BSTArrayIterator<BSTSmartPointer<BSAnimationGraphChannel, BSTSmartPointerIntrusiveRefCount>>::operator*() const;
 template BSTArrayConstIterator<BSTSmartPointer<BSAnimationGraphChannel, BSTSmartPointerIntrusiveRefCount>> & BSTArrayConstIterator<BSTSmartPointer<BSAnimationGraphChannel, BSTSmartPointerIntrusiveRefCount>>::operator++();
 template BSTArrayIterator<BSTSmartPointer<BSAnimationGraphChannel, BSTSmartPointerIntrusiveRefCount>> & BSTArrayIterator<BSTSmartPointer<BSAnimationGraphChannel, BSTSmartPointerIntrusiveRefCount>>::operator++();
-template bool ArrayEqualFunctor<BSAnimationGraphManager::DependentManagerSmartPtr, BSTSmartPointer<BSAnimationGraphManager, BSTSmartPointerIntrusiveRefCount>>::operator()(BSAnimationGraphManager::DependentManagerSmartPtr const &, BSTSmartPointer<BSAnimationGraphManager, BSTSmartPointerIntrusiveRefCount> const &) const;
 template BSAnimationGraphChannel * BSTSmartPointerIntrusiveRefCount<BSAnimationGraphChannel>::Acquire(BSAnimationGraphChannel *);
 template unsigned int BSTArray<BSTTuple<BSFixedString, BSFixedString>, BSScrapArrayAllocator>::Add(BSTTuple<BSFixedString, BSFixedString> const &);
 template unsigned int BSTArray<BSTTuple<BSFixedString, BSFixedString>, BSTArrayHeapAllocator>::Add(BSTTuple<BSFixedString, BSFixedString> const &);
 template unsigned int BSTArray<BSTSmartPointer<BSAnimationGraphChannel, BSTSmartPointerIntrusiveRefCount>, BSScrapArrayAllocator>::Add(BSTSmartPointer<BSAnimationGraphChannel, BSTSmartPointerIntrusiveRefCount> const &);
 template unsigned int BSTArray<BSTSmartPointer<BSAnimationGraphChannel, BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::Add(BSTSmartPointer<BSAnimationGraphChannel, BSTSmartPointerIntrusiveRefCount> const &);
 template unsigned int BSTArray<BSTTuple<BSFixedString, BSFixedString>, BSScrapArrayAllocator>::AddUninitialized();
-template unsigned int BSTArray<BSAnimationGraphManager::DependentManagerSmartPtr, BSTArrayHeapAllocator>::AddUninitialized();
 template void BSTArray<BSTTuple<BSFixedString, BSFixedString>, BSScrapArrayAllocator>::Clear(bool);
 template void BSTArray<BSTObjectArena<BSFixedString, BSTObjectArenaScrapAlloc, 32>, BSScrapArrayAllocator>::Clear(bool);
-template void BSTArray<BSAnimationGraphManager::DependentManagerSmartPtr, BSTArrayHeapAllocator>::Clear(bool);
 template void BSTArray<BSTObjectArena<BSFixedString, BSTObjectArenaScrapAlloc, 32>, BSScrapArrayAllocator>::ConstructDefaultItems(unsigned int, unsigned int);
 template void StaticAllocator<BSTScatterTableEntry<BSFixedString, BSAnimationGraphLoadScrapper const *, BSTScatterTableDefaultKVStorage>, 8>::Deallocate(BSTScatterTableEntry<BSFixedString, BSAnimationGraphLoadScrapper const *, BSTScatterTableDefaultKVStorage> *) const;
 template void BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, BSAnimationGraphLoadScrapper const *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTStaticHashMapBase<BSFixedString, BSAnimationGraphLoadScrapper const *, 2, BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<BSFixedString, BSAnimationGraphLoadScrapper const *, BSTScatterTableDefaultKVStorage>>, 8>>::DestructEntry(BSTScatterTableEntry<BSFixedString, BSAnimationGraphLoadScrapper const *, BSTScatterTableDefaultKVStorage> *);
 template void BSTArray<BSTTuple<BSFixedString, BSFixedString>, BSScrapArrayAllocator>::DestructItems(unsigned int, unsigned int);
 template void BSTArray<BSTObjectArena<BSFixedString, BSTObjectArenaScrapAlloc, 32>, BSScrapArrayAllocator>::DestructItems(unsigned int, unsigned int);
-template void BSTArray<BSAnimationGraphManager::DependentManagerSmartPtr, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 template bool BSTHashMapBase<BSTHashMapTraits<BSFixedString, BSAnimationGraphLoadScrapper const *, BSTStaticHashMapBase<BSFixedString, BSAnimationGraphLoadScrapper const *, 2, BSTScatterTableDefaultHashPolicy>::ScatterTableType<BSFixedString, BSAnimationGraphLoadScrapper const *>>>::GetAt(BSFixedString const &, BSAnimationGraphLoadScrapper const *&) const;
 template BSTScatterTableEntry<BSFixedString, BSAnimationGraphLoadScrapper const *, BSTScatterTableDefaultKVStorage> const * BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, BSAnimationGraphLoadScrapper const *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTStaticHashMapBase<BSFixedString, BSAnimationGraphLoadScrapper const *, 2, BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<BSFixedString, BSAnimationGraphLoadScrapper const *, BSTScatterTableDefaultKVStorage>>, 8>>::GetAt(BSTScatterTableEntry<BSFixedString, BSAnimationGraphLoadScrapper const *, BSTScatterTableDefaultKVStorage> const *, unsigned int, BSFixedString const &) const;
 template bool BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, BSAnimationGraphLoadScrapper const *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTStaticHashMapBase<BSFixedString, BSAnimationGraphLoadScrapper const *, 2, BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<BSFixedString, BSAnimationGraphLoadScrapper const *, BSTScatterTableDefaultKVStorage>>, 8>>::GetAtImpl(BSFixedString const &, BSAnimationGraphLoadScrapper const *&) const;
@@ -121,13 +92,10 @@ template bool BSTArray<BSTTuple<BSFixedString, BSFixedString>, BSScrapArrayAlloc
 template bool BSTArray<BSTObjectArena<BSFixedString, BSTObjectArenaScrapAlloc, 32>, BSScrapArrayAllocator>::InitialReserve(unsigned int);
 template bool BSTArray<BSTObjectArena<BSFixedString, BSTObjectArenaScrapAlloc, 32>, BSScrapArrayAllocator>::InitialSetup(unsigned int, unsigned int);
 template void BSTArray<BSTSmartPointer<BSAnimationGraphChannel, BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
-template void BSTArray<BSAnimationGraphManager::DependentManagerSmartPtr, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 template void BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, BSAnimationGraphLoadScrapper const *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTStaticHashMapBase<BSFixedString, BSAnimationGraphLoadScrapper const *, 2, BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<BSFixedString, BSAnimationGraphLoadScrapper const *, BSTScatterTableDefaultKVStorage>>, 8>>::NoOpFunctor(BSFixedString const &, BSAnimationGraphLoadScrapper const *const &);
 template unsigned int BSTArray<BSTTuple<BSFixedString, BSFixedString>, BSScrapArrayAllocator>::QAllocSize() const;
 template unsigned int BSTArray<BSTTuple<BSFixedString, BSFixedString>, BSTArrayHeapAllocator>::QAllocSize() const;
 template unsigned int BSTArray<BSTSmartPointer<BSAnimationGraphChannel, BSTSmartPointerIntrusiveRefCount>, BSScrapArrayAllocator>::QAllocSize() const;
-template struct Emit<bool (BSAnimationGraphManager::DependentManagerSmartPtr::*)() const, &BSAnimationGraphManager::DependentManagerSmartPtr::QChannelsLinked>;
-template bool BSTPointerAndFlags<BSTSmartPointer<BSAnimationGraphManager, BSTSmartPointerIntrusiveRefCount>, 1>::QFlag(unsigned int) const;
 template BSTFactoryManager<BSFixedString, BSAnimationGraphLoadScrapper, 2, BSTSingletonImplicit> & BSTSingletonImplicit<BSTFactoryManager<BSFixedString, BSAnimationGraphLoadScrapper, 2, BSTSingletonImplicit>>::QInstance();
 template BSFixedString const & BSTScatterTableDefaultKVStorage<BSFixedString, BSAnimationGraphLoadScrapper const *>::QKey() const;
 template BSFixedString const & BSTScatterTableEntry<BSFixedString, BSAnimationGraphLoadScrapper const *, BSTScatterTableDefaultKVStorage>::QKey() const;
@@ -135,11 +103,9 @@ template BSTScatterTableEntry<BSFixedString, BSAnimationGraphLoadScrapper const 
 template BSAnimationGraphLoadScrapper const *const & BSTScatterTableDefaultKVStorage<BSFixedString, BSAnimationGraphLoadScrapper const *>::QValue() const;
 template BSAnimationGraphLoadScrapper const *const & BSTScatterTableEntry<BSFixedString, BSAnimationGraphLoadScrapper const *, BSTScatterTableDefaultKVStorage>::QValue() const;
 template void BSTArray<BSTSmartPointer<BSAnimationGraphChannel, BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::Remove(unsigned int, unsigned int);
-template void BSTArray<BSAnimationGraphManager::DependentManagerSmartPtr, BSTArrayHeapAllocator>::Remove(unsigned int, unsigned int);
 template void BSTArray<BSTSmartPointer<BSAnimationGraphChannel, BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 template bool BSTArray<BSTTuple<BSFixedString, BSFixedString>, BSScrapArrayAllocator>::SetAllocSize(unsigned int);
 template bool BSTArray<BSTTuple<BSFixedString, BSFixedString>, BSTArrayHeapAllocator>::SetAllocSize(unsigned int);
-template void BSTPointerAndFlags<BSTSmartPointer<BSAnimationGraphManager, BSTSmartPointerIntrusiveRefCount>, 1>::SetFlag(unsigned int, bool);
 template BSTArrayIterator<BSTTuple<BSFixedString, BSFixedString>> BSTArray<BSTTuple<BSFixedString, BSFixedString>, BSScrapArrayAllocator>::begin();
 template BSTArrayConstIterator<BSTSmartPointer<BSAnimationGraphChannel, BSTSmartPointerIntrusiveRefCount>> BSTArray<BSTSmartPointer<BSAnimationGraphChannel, BSTSmartPointerIntrusiveRefCount>, BSScrapArrayAllocator>::begin() const;
 template BSTArrayIterator<BSTSmartPointer<BSAnimationGraphChannel, BSTSmartPointerIntrusiveRefCount>> BSTArray<BSTSmartPointer<BSAnimationGraphChannel, BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::begin();

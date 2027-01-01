@@ -16,24 +16,6 @@
 #include "BSHandleRefObject.h"
 #include "NiPointer.h"
 
-// @f4 0x1405a42d0
-// <lambda_3763db3ea44bebb6b5a5ba80abe5d030>::<lambda_3763db3ea44bebb6b5a5ba80abe5d030>   bsmodeldb.h:365
-namespace f4m_1405a42e0 {
-// Private stand-in (Q5 debt): a two-pointer record.
-struct PairB220 {
-    void* first;
-    void* second;
-};
-
-// Initializes the record from the two arguments and returns it.
-PairB220* lambda_3763db3e_ctor(PairB220* self, void* first, void* second)
-{
-    self->first = first;
-    self->second = second;
-    return self;
-}
-}   // namespace f4m_1405a42e0
-
 // @f4 0x1405a42f0
 // <lambda_3763db3ea44bebb6b5a5ba80abe5d030>::operator()   bsmodeldb.h:365
 namespace f4m_1405a4300 {
@@ -130,63 +112,6 @@ bool lambda_4b841932_op_call(void* unused, Record** recordSlot) {
     return true;
 }
 }   // namespace f4m_1405a43a0
-
-// @f4 0x1405a4400
-// <lambda_b4f61d57904c0ffecd01dc78c216c0cd>::operator()   setting.h:704
-namespace f4m_1405a4410 {
-struct MaskResponder14b5 {
-    virtual void open();
-    virtual void close();
-    virtual void sync();
-    virtual unsigned char consult(void* arg);   // 0x18
-};
-
-struct FlagHolder14b5 {
-    unsigned char* flags;            // 0x00
-    MaskResponder14b5* consulted;    // 0x08
-};
-
-int lambda_b4f61d57_op_call(FlagHolder14b5* self, void* unused, void* arg)
-{
-    if (arg != NULL) {
-        void* a = arg;
-        MaskResponder14b5* responder = self->consulted;
-        unsigned char* flags = self->flags;
-        unsigned char answer = responder->consult(a);
-        *flags &= answer;
-    }
-    return true;
-}
-}   // namespace f4m_1405a4410
-
-// @f4 0x1405a4460
-// <lambda_8070c6ed09f52be4e953113e631d0082>::operator()   setting.h:728
-namespace f4m_1405a4470 {
-struct Arg;
-
-// Receives the argument and reports whether it was accepted.
-struct Handler {
-    virtual void Unused0();
-    virtual void Unused1();
-    virtual void Unused2();
-    virtual void Unused3();
-    virtual bool Process(Arg* arg);
-};
-
-// Holds a running flag and the handler that updates it.
-struct Owner {
-    bool* flag;        // +0x00
-    Handler* handler;  // +0x08
-};
-
-int lambda_8070c6ed_op_call(Owner* self, void* unused, Arg* arg)
-{
-    if (arg) {
-        *self->flag &= self->handler->Process(arg);
-    }
-    return 1;
-}
-}   // namespace f4m_1405a4470
 
 // @f4 0x1405a44a0
 // FACTION_RANK::LoadFrom   tesfaction.cpp:979
@@ -2770,59 +2695,6 @@ bool lambda_b10d39e0(ManagedObject* const& object)
 }
 }   // namespace f4m_1405a6870
 
-// @f4 0x1405a6900
-// BSTScatterTableKernel<BSTScatterTableTraits<TESNPC const *,unsigned int,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<TESNPC const *>,BSTScatterTableHeapAllocator<BSTScatterTableEnt   bstscattertable.h:606
-namespace f4m_1405a6910 {
-// Bucket of a scatter table keyed by an 8-byte value.
-struct ScatterTableEntry64 {
-    uint64_t key;
-    uint64_t value;
-    ScatterTableEntry64* next;
-};
-
-// Scatter table header; the entry storage is passed separately.
-struct ScatterTable64 {
-    uint32_t pad00;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t pad0C;
-    ScatterTableEntry64* sentinel;
-};
-
-// src: reasoned name; BSTScatterTable-style remove: unlinks the entry with the key from its chain.
-bool ScatterTable64_Remove_1405a6910(ScatterTable64* table, ScatterTableEntry64* entries, uint32_t hash, const uint64_t* key)
-{
-    bool removed = false;
-    if (entries) {
-        ScatterTableEntry64* entry = &entries[hash & (table->capacity - 1)];
-        if (entry->next) {
-            ScatterTableEntry64* prev = 0;
-            do {
-                if (entry->key == *key) {
-                    ScatterTableEntry64* next = entry->next;
-                    removed = true;
-                    if (next == table->sentinel) {
-                        if (prev) {
-                            prev->next = table->sentinel;
-                        }
-                        entry->next = 0;
-                    } else {
-                        entry->next = 0;
-                        memcpy_s(entry, sizeof(ScatterTableEntry64), next, sizeof(ScatterTableEntry64));
-                        next->next = 0;
-                    }
-                    ++table->freeCount;
-                } else {
-                    prev = entry;
-                    entry = entry->next;
-                }
-            } while (!removed && entry != table->sentinel);
-        }
-    }
-    return removed;
-}
-}   // namespace f4m_1405a6910
-
 // @f4 0x1405a69d0
 // TESReactionForm::ForEachReaction<`anonymous namespace'::ReactionsFunctor>   tesreactionform.h:84
 namespace f4m_1405a69e0 {
@@ -3000,38 +2872,6 @@ Object* RANK_DATA_ctor(Object* self)
 }
 }   // namespace f4m_1405a7090
 
-// @f4 0x1405a70c0
-// BSSimpleList<RANK_DATA *>::~BSSimpleList<RANK_DATA *>   bssimplelist.inl:40
-namespace f4m_1405a70d0 {
-struct ListNode {
-    void* field_0;
-    ListNode* next;
-};
-
-extern int DAT_1438cce00;
-extern char DAT_1438cc980;
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, int flags);
-
-// Releases every node of a singly linked list, recursively releasing each node's own list.
-void BSSimpleList_dtor(ListNode* list)
-{
-    while (list->next) {
-        ListNode* next = list->next->next;
-        list->next->next = 0;
-        ListNode* node = list->next;
-        if (node) {
-            BSSimpleList_dtor(node);
-            if (DAT_1438cce00 != 2)
-                MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-            MemoryManager_Deallocate(&DAT_1438cc980, node, 0);
-        }
-        list->next = next;
-    }
-    list->field_0 = 0;
-}
-}   // namespace f4m_1405a70d0
-
 // @f4 0x1405a7300
 // RANK_DATA::~RANK_DATA
 namespace f4m_1405a7310 {
@@ -3182,36 +3022,6 @@ TESFaction::TESFaction()
 {}
 }   // namespace f4m_1405a7444
 
-// @f4 0x1405a7440
-// BSSimpleList<RANK_DATA *>::`scalar deleting destructor'
-namespace f4m_1405a7450 {
-extern int DAT_1438cce00;
-extern BSSpinLock DAT_1438cc980;
-extern void MemoryManager_UpdateInitState(BSSpinLock*, int*);
-extern void MemoryManager_Deallocate(BSSpinLock*, void*, int);
-extern void BSSimpleList_RemoveAll(void*, int, int);
-
-// Stand-in (Q5 flagged until include/ has the class).
-class Cls1405a7450 {
-public:
-    void* vtbl;             // +0x00 (unused here; shape-compatible)
-
-    Cls1405a7450* BSSimpleList_scalar_deleting_destructor(int flags);
-};
-
-Cls1405a7450* Cls1405a7450::BSSimpleList_scalar_deleting_destructor(int flags)
-{
-    BSSimpleList_RemoveAll(this, 0, 0);
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(&DAT_1438cc980, this, 0);
-    }
-    return this;
-}
-}   // namespace f4m_1405a7450
-
 // @f4 0x1405a74a0
 // BSTHashMap<TESNPC const *,unsigned int,BSTDefaultScatterTable>::`scalar deleting destructor'
 namespace f4m_1405a74b0 {
@@ -3286,130 +3096,6 @@ void* TESFaction_scalar_deleting_destructor(void* object, uint32_t flags)
     return object;
 }
 }   // namespace f4m_1405a76b0
-
-// @f4 0x1405a7700
-// BSSimpleList<RANK_DATA *>::AddHead   bssimplelist.inl:93
-namespace f4m_1405a7710 {
-// Chain link: a stored value and the next link.
-struct ValueChainNode {
-    ValueChainNode(void* initialValue) {
-        next = 0;
-        value = initialValue;
-    }
-    void* value;
-    ValueChainNode* next;
-};
-
-
-extern char DAT_1438cc980;
-extern int DAT_1438cce00;
-
-void* MemoryManager_Allocate(void* heap, size_t size, int alignment, bool zeroed);
-void MemoryManager_UpdateInitState(void* heap, int* guard);
-
-// Pushes the current value of the head onto the chain when the head holds one, then stores the new value.
-void BSSimpleList_AddHead(ValueChainNode* head, void** source, ValueChainNode* (*makeNode)(void* value, void* context),
-                   void* context)
-{
-    void* value = *source;
-    if (value == 0) {
-        return;
-    }
-    if (head->value == 0) {
-        head->value = value;
-        return;
-    }
-    ValueChainNode* node;
-    if (makeNode != 0) {
-        node = makeNode(head->value, context);
-    } else {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        void* memory = MemoryManager_Allocate(&DAT_1438cc980, sizeof(ValueChainNode), 0, false);
-        node = memory ? new (memory) ValueChainNode(head->value) : 0;
-    }
-    node->next = head->next;
-    head->next = node;
-    head->value = *source;
-}
-}   // namespace f4m_1405a7710
-
-// @f4 0x1405a77a0
-// BSSimpleList<RANK_DATA *>::AddTail   bssimplelist.inl:237
-namespace f4m_1405a77b0 {
-struct MemoryManager;
-struct ListNode;
-
-typedef ListNode* (*NodeFactory)(void* item, void* context);
-
-// A singly linked list whose first node is the list object itself.
-struct ListNode
-{
-    void* item;
-    ListNode* next;
-};
-
-extern MemoryManager DAT_1438cc980;
-extern int32_t DAT_1438cce00; // 2 once the memory manager is initialised
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
-
-inline void* AllocateNode(size_t size)
-{
-    if (DAT_1438cce00 != 2)
-    {
-        MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-    }
-    return MemoryManager_Allocate(&DAT_1438cc980, size, 0, false);
-}
-
-inline ListNode* ConstructNode(void* memory, void* item)
-{
-    ListNode* node = static_cast<ListNode*>(memory);
-    node->next = 0;
-    node->item = item;
-    return node;
-}
-
-// Appends the item to the end of the list; an empty first node is filled instead of linking a new one.
-void BSSimpleList_AddTail(ListNode* list, void** itemSlot, NodeFactory factory, void* context)
-{
-    if (!*itemSlot)
-    {
-        return;
-    }
-    ListNode* last = list;
-    while (last->next)
-    {
-        last = last->next;
-    }
-    if (last->item)
-    {
-        if (factory)
-        {
-            last->next = factory(*itemSlot, context);
-        }
-        else
-        {
-            void* memory = AllocateNode(sizeof(ListNode));
-            last->next = memory ? ConstructNode(memory, *itemSlot) : 0;
-        }
-    }
-    else
-    {
-        last->item = *itemSlot;
-    }
-}
-}   // namespace f4m_1405a77b0
-
-// @f4 0x1405a7ab0
-// BSSimpleList<RANK_DATA *>::GetItem   bssimplelist.inl:80
-namespace f4m_1405a7ac0 {
-// Returns the object itself.
-void* BSSimpleList_GetItem(void* self) { return self; }
-}   // namespace f4m_1405a7ac0
 
 // @f4 0x1405a7c50
 // TESFaction::QIgnoreAssault   tesfaction.h:286
@@ -3608,89 +3294,6 @@ void BSSimpleList_Remove(ListNode* list, void* const* item, NodeDeleter deleter,
 }
 }   // namespace f4m_1405a7e30
 
-// @f4 0x1405a7f50
-// BSTHashMapBase<BSTHashMapTraits<TESNPC const *,unsigned int,BSTDefaultScatterTable<TESNPC const *,unsigned int> > >::Remove   bsthashmap.h:238
-namespace f4m_1405a7f60 {
-struct UnkTable_1405a7f60
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* unk20;
-};
-
-struct UnkOwner_1405a7f60
-{
-    uint64_t unk00;
-    UnkTable_1405a7f60 table;
-};
-
-void BSCRC32_GenerateCRC(uint32_t* hash, uint64_t key, uint32_t seed);
-void BSTScatterTableKernel_ConditionalRemoveAt(UnkTable_1405a7f60* table, void* entries, uint32_t hash, uint64_t* key, bool* result);
-
-void BSTHashMapBase_Remove(UnkOwner_1405a7f60* owner, uint64_t* key)
-{
-    UnkTable_1405a7f60* table = &owner->table;
-    uint32_t hash;
-    bool result;
-    BSCRC32_GenerateCRC(&hash, *key, 0);
-    BSTScatterTableKernel_ConditionalRemoveAt(table, table->unk20, hash, key, &result);
-}
-}   // namespace f4m_1405a7f60
-
-// @f4 0x1405a7fa0
-// BSTScatterTableKernel<BSTScatterTableTraits<TESNPC const *,unsigned int,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<TESNPC const *>,BSTScatterTableHeapAllocator<BSTScatterTableEnt   bstscattertable.h:691
-namespace f4m_1405a7fb0 {
-uintptr_t BSTScatterTableKernel_ConditionalRemoveAt(void* self, void* a, void* b, void* c, void* scratch);
-
-uintptr_t BSTScatterTableKernel_Remove(void* self, void* a, void* b, void* c)
-{
-    uintptr_t scratch[1];
-    return BSTScatterTableKernel_ConditionalRemoveAt(self, a, b, c, scratch);
-}
-}   // namespace f4m_1405a7fb0
-
-// @f4 0x1405a7fc0
-// BSSimpleList<RANK_DATA *>::RemoveAll   bssimplelist.inl:19
-namespace f4m_1405a7fd0 {
-extern "C" {
-extern uint32_t DAT_1438cce00;
-extern uint8_t DAT_1438cc980[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
-}
-
-static inline void HeapFree(void* ptr) {
-    if (DAT_1438cce00 != 2) {
-        MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-    }
-    MemoryManager_Deallocate(DAT_1438cc980, ptr, 0);
-}
-
-void BSSimpleList_RemoveAll(void** self, void (*fn)(void*, void*), void* ctx) {
-    if (self[1] != nullptr) {
-        void* next;
-        do {
-            void** node = static_cast<void**>(self[1]);
-            next = node[1];
-            node[1] = nullptr;
-            if (fn != nullptr) {
-                fn(self[1], ctx);
-            } else {
-                void* p = self[1];
-                if (p != nullptr) {
-                    BSSimpleList_RemoveAll(static_cast<void**>(p), nullptr, nullptr);
-                    HeapFree(p);
-                }
-            }
-            self[1] = next;
-        } while (next != nullptr);
-    }
-    self[0] = nullptr;
-}
-}   // namespace f4m_1405a7fd0
-
 // @f4 0x1405a8090
 // BSSimpleList<RANK_DATA *>::RemoveHead   bssimplelist.inl:190
 namespace f4m_1405a80a0 {
@@ -3745,39 +3348,6 @@ void BSSimpleList_RemoveHead(ItemList* list, NodeCallback callback, void* contex
     }
 }
 }   // namespace f4m_1405a80a0
-
-// @f4 0x1405a8120
-// BSTScatterTableBase<BSTScatterTableTraits<TESNPC const *,unsigned int,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<TESNPC const *>,BSTScatterTableHeapAllocator<BSTScatterTableEntry   bstscattertable.h:1159
-namespace f4m_1405a8130 {
-// Match functor that accepts every entry; the key comparison in
-// ConditionalRemoveAt decides the match on its own. // src: PDB 1.10.155
-struct AlwaysMatchFunctor
-{
-};
-
-// BSCRC32::GenerateCRC  // src: PDB 1.10.155
-void __cdecl BSCRC32_GenerateCRC(uint32_t* crcOut, uint64_t key, uint32_t init);
-
-// BSTScatterTableKernel<...>::ConditionalRemoveAt  // src: PDB 1.10.155
-bool __cdecl BSTScatterTableKernel_ConditionalRemoveAt(void* table, void* pTable, uint32_t crc,
-                           const void* key, AlwaysMatchFunctor* functor);
-
-// BSTScatterTableBase template instantiation for TESNPC const*, unsigned int
-// pTable at offset 0x20 (from disassembly: mov rdx, [rdi + 0x20]) // src: PDB 1.10.155
-struct ScatterTable {
-    char pad0[0x20];
-    void* pTable;
-};
-
-// BSTScatterTableBase<...>::RemoveImpl  // src: PDB 1.10.155
-bool BSTScatterTableBase_RemoveImpl(ScatterTable* self, const void* aKey)
-{
-    uint32_t aiCRC;
-    BSCRC32_GenerateCRC(&aiCRC, *(const uint64_t*)aKey, 0);
-    AlwaysMatchFunctor functor;
-    return BSTScatterTableKernel_ConditionalRemoveAt(self, self->pTable, aiCRC, aKey, &functor);
-}
-}   // namespace f4m_1405a8130
 
 // @f4 0x1429d5a60
 // SubgraphDataUtils::`dynamic initializer for 'EmptyIdentifierSC''   bssubgraphdatatypes.h:71

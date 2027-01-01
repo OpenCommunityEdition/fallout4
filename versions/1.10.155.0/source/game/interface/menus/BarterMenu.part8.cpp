@@ -6134,37 +6134,6 @@ void* BarterMenuTentativeInventoryUIInterface_ctor(void* apThis)
 }
 }   // namespace f4m_140b02550
 
-// @f4 0x140b02640
-// InventoryUpdateData::InventoryUpdateData   uimessagedata.h:293
-namespace f4m_140b02650 {
-extern "C" void UIMessage_ctor(void* self);
-extern "C" int BSUntypedPointerHandle_hNull;
-
-struct __declspec(novtable) UIMessage
-{
-    virtual void MessageVirtual();
-    uint8_t m_auGap08[0x10];
-    __forceinline UIMessage() { UIMessage_ctor(this); }
-};
-
-struct InventoryUpdateData : UIMessage
-{
-    uint32_t m_uField18;    // 0x18
-    uint8_t  m_auGap1c[4];
-    void*    m_pField20;    // 0x20
-
-    InventoryUpdateData();
-    virtual void UpdateVirtual();
-};
-
-InventoryUpdateData::InventoryUpdateData()
-{
-    m_uField18 = BSUntypedPointerHandle_hNull;
-    void** slot = &m_pField20;
-    *slot = NULL;
-}
-}   // namespace f4m_140b02650
-
 // @f4 0x140b02770
 // BSTScatterTableBase<BSTScatterTableTraits<InventoryInterface::Handle const ,BarterMenu::ItemBarterData *,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<InventoryInterface::Handle con   bstscattertable.h:1024
 namespace f4m_140b02780 {
@@ -6757,40 +6726,6 @@ void* ScalarDeletingDestructor(nsBarterMenu::HideMenuCallback* object, unsigned 
     return object;
 }
 }   // namespace f4m_140b031b0
-
-// @f4 0x140b031f0
-// InventoryUpdateData::`scalar deleting destructor'
-namespace f4m_140b03200 {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
-extern MemoryManager DAT_1438cc980;
-extern int DAT_1438cce00;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-// The base class destructor, called on this object.
-void UIMessage_dtor(void* object);
-
-// src: RTTI (IUIMessageData, vtable slot 0 is its scalar deleting destructor)
-class IUIMessageData
-{
-public:
-	virtual ~IUIMessageData() { UIMessage_dtor(this); }
-
-	void* InventoryUpdateData_scalar_deleting_destructor(unsigned int flags);
-};
-
-void* IUIMessageData::InventoryUpdateData_scalar_deleting_destructor(unsigned int flags)
-{
-	this->IUIMessageData::~IUIMessageData();
-	if (flags & 1) {
-		if (DAT_1438cce00 != 2)
-			MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-		MemoryManager_Deallocate(&DAT_1438cc980, this, false);
-	}
-	return this;
-}
-}   // namespace f4m_140b03200
 
 // @f4 0x140b03250
 // BarterMenu::ItemBarterData::`scalar deleting destructor'

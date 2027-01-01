@@ -1535,42 +1535,6 @@ int std_basic_filebuf_underflow(StreamBuffer_140263a50* streamBuf)
 }
 }   // namespace f4m_140263a50
 
-// @f4 0x1429bd370
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::EntryD   bsresourcestreamer.h:162
-namespace f4m_1429bd380 {
-extern uint8_t destroy_MaxKeyValue;
-void* atexit_f(void*);
-
-void* init_MaxKeyValue(void) {
-    return atexit_f(&destroy_MaxKeyValue);
-}
-}   // namespace f4m_1429bd380
-
-// @f4 0x1429bd380
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::DBTrai   bsresourcestreamer.h:162
-namespace f4m_1429bd390 {
-extern uint8_t destroy_MaxKeyValue_2;
-void* atexit_f(void*);
-
-void* init_MaxKeyValue_2(void) {
-    return atexit_f(&destroy_MaxKeyValue_2);
-}
-}   // namespace f4m_1429bd390
-
-// @f4 0x1429bd390
-// `dynamic initializer for 'std::_Error_objects<int>::_Iostream_object''   bsresourceentrydb.h:534
-namespace f4m_1429bd3a0 {
-void destroy_Iostream_object();
-int atexit_f(void (*fn)());
-
-// src: RTTI (the destroyed object std_Error_objects_Iostream_object is statically initialised with the std::_Iostream_error_category vtable)
-// Registers the exit-time destructor of that std::_Iostream_error_category object (this unit's copy of the registration).
-int RegisterExitDestructor_std_Iostream_error_category_1429bd3a0()
-{
-    return atexit_f(destroy_Iostream_object);
-}
-}   // namespace f4m_1429bd3a0
-
 // @f4 0x1429bd3a0
 // SubgraphDataUtils::`dynamic initializer for 'EmptyIdentifierSC''   bssubgraphdatatypes.h:71
 namespace f4m_1429bd3b0 {
@@ -1782,20 +1746,6 @@ void destroy_MaxKeyValue_4()
 {
 }
 }   // namespace f4m_142b60be0
-
-// @f4 0x142b60be0
-// `dynamic atexit destructor for 'std::_Error_objects<int>::_Iostream_object''
-namespace f4m_142b60bf0 {
-// Same code as 0x141b0f540 (matched). Original name unknown.
-
-extern char DAT_142c67040;
-extern void* std_Error_objects_Iostream_object;
-
-void destroy_Iostream_object_2()
-{
-    std_Error_objects_Iostream_object = &DAT_142c67040;
-}
-}   // namespace f4m_142b60bf0
 
 // @f4 0x142b60bf0
 // NVFlex::`dynamic atexit destructor for 'creatureTemplates''

@@ -15,7 +15,6 @@ class __declspec(dllexport) ActorValue;
 #include "scaleform/kernel/sf_refcount.h"
 #include "shared/ai/actorvalue.h"
 #include "shared/formcomponents/tesform.h"
-#include "shared/magic/effectitem.h"
 #include "shared/misc/bgsinventoryitem.h"
 #include "shared/tesforms/gameplay/bgscomponent.h"
 #include "shared/tesforms/objects/bgsobjectinstance.h"
@@ -44,7 +43,6 @@ template BSTArrayConstIterator<TESBoundObject const *>::BSTArrayConstIterator(TE
 template BSTArrayConstIterator<BSTTuple<unsigned int, float>>::BSTArrayConstIterator(BSTTuple<unsigned int, float> const *);
 template BSTArrayConstIterator<BSTTuple<float, TESForm *>>::BSTArrayConstIterator(BSTTuple<float, TESForm *> const *);
 template BSTArrayConstIterator<BSTTuple<BGSInventoryItem const *, unsigned int>>::BSTArrayConstIterator(BSTTuple<BGSInventoryItem const *, unsigned int> const *);
-template BSTArrayIterator<EffectItem *>::BSTArrayIterator(EffectItem **);
 template BSTArrayIterator<BSTTuple<unsigned int, float>>::BSTArrayIterator(BSTTuple<unsigned int, float> *);
 template BSTArrayIterator<BSTTuple<BGSInventoryItem const *, unsigned int>>::BSTArrayIterator(BSTTuple<BGSInventoryItem const *, unsigned int> *);
 template BSTOptional<BGSObjectInstanceT<TESObjectWEAP>>::BSTOptional<BGSObjectInstanceT<TESObjectWEAP>>();
@@ -60,7 +58,6 @@ template BSTArrayConstIterator<TESBoundObject const *>::~BSTArrayConstIterator<T
 template BSTArrayConstIterator<BSTTuple<unsigned int, float>>::~BSTArrayConstIterator<BSTTuple<unsigned int, float>>();
 template BSTArrayConstIterator<BSTTuple<float, TESForm *>>::~BSTArrayConstIterator<BSTTuple<float, TESForm *>>();
 template BSTArrayConstIterator<BSTTuple<BGSInventoryItem const *, unsigned int>>::~BSTArrayConstIterator<BSTTuple<BGSInventoryItem const *, unsigned int>>();
-template BSTArrayIterator<EffectItem *>::~BSTArrayIterator<EffectItem *>();
 template BSTArrayIterator<BSTTuple<unsigned int, float>>::~BSTArrayIterator<BSTTuple<unsigned int, float>>();
 template BSTArrayIterator<BSTTuple<BGSInventoryItem const *, unsigned int>>::~BSTArrayIterator<BSTTuple<BGSInventoryItem const *, unsigned int>>();
 template BSTOptional<BGSObjectInstanceT<TESObjectWEAP>>::~BSTOptional<BGSObjectInstanceT<TESObjectWEAP>>();
@@ -76,14 +73,12 @@ template BSTTuple<BGSInventoryItem const *, unsigned int> & BSTArray<BSTTuple<BG
 template Scaleform::GFx::Movie * Scaleform::Ptr<Scaleform::GFx::Movie>::operator->() const;
 template TESBoundObject const *const & BSTArrayConstIterator<TESBoundObject const *>::operator*() const;
 template BSTTuple<float, TESForm *> const & BSTArrayConstIterator<BSTTuple<float, TESForm *>>::operator*() const;
-template EffectItem *& BSTArrayIterator<EffectItem *>::operator*() const;
 template BSTTuple<unsigned int, float> & BSTArrayIterator<BSTTuple<unsigned int, float>>::operator*() const;
 template BSTTuple<BGSInventoryItem const *, unsigned int> & BSTArrayIterator<BSTTuple<BGSInventoryItem const *, unsigned int>>::operator*() const;
 template BSTArrayConstIterator<TESBoundObject const *> & BSTArrayConstIterator<TESBoundObject const *>::operator++();
 template BSTArrayConstIterator<BSTTuple<float, TESForm *>> & BSTArrayConstIterator<BSTTuple<float, TESForm *>>::operator++();
 template BSTArrayIterator<BSTTuple<unsigned int, float>> & BSTArrayIterator<BSTTuple<unsigned int, float>>::operator++();
 template BSTArrayIterator<BSTTuple<BGSInventoryItem const *, unsigned int>> & BSTArrayIterator<BSTTuple<BGSInventoryItem const *, unsigned int>>::operator++();
-template BSTArrayIterator<EffectItem *> & BSTArrayIterator<EffectItem *>::operator--();
 template bool ArrayEqualFunctor<TESBoundObject const *, TESBoundObject const *>::operator()(TESBoundObject const *const &, TESBoundObject const *const &) const;
 template unsigned int BSTArray<BSTTuple<float, TESForm *>, BSTArrayHeapAllocator>::Add(BSTTuple<float, TESForm *> const &);
 template unsigned int BSTArray<BSTTuple<float, TESForm *>, BSTArrayHeapAllocator>::AddUninitialized();
@@ -104,8 +99,6 @@ template void BSTOptional<BGSObjectInstanceT<TESObjectWEAP>>::OnDestructed();
 template void * BSTOptional<BGSObjectInstanceT<TESObjectWEAP>>::QBuffer();
 template bool BSTOptional<BGSObjectInstanceT<TESObjectWEAP>>::QHasValue() const;
 template BGSObjectInstanceT<TESObjectWEAP> & BSTOptional<BGSObjectInstanceT<TESObjectWEAP>>::QValue();
-template BSTArrayIterator<EffectItem *> BSTArray<EffectItem *, BSTArrayHeapAllocator>::RBegin();
-template BSTArrayIterator<EffectItem *> BSTArray<EffectItem *, BSTArrayHeapAllocator>::REnd();
 template bool BSTArray<BSTTuple<float, TESForm *>, BSTArrayHeapAllocator>::SetSize(unsigned int);
 template void BSTOptional<BGSObjectInstanceT<TESObjectWEAP>>::SetValue(BGSObjectInstanceT<TESObjectWEAP> &&);
 template BSTArrayConstIterator<TESBoundObject const *> BSTArray<TESBoundObject const *, BSTArrayHeapAllocator>::begin() const;

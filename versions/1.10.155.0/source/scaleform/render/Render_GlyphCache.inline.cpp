@@ -130,6 +130,7 @@ template Scaleform::Render::FontCacheHandleManager * Scaleform::Ptr<Scaleform::R
 template Scaleform::Render::GlyphRaster * Scaleform::Ptr<Scaleform::Render::GlyphRaster>::operator->() const;
 template Scaleform::Render::GlyphShape * Scaleform::Ptr<Scaleform::Render::GlyphShape>::operator->() const;
 template Scaleform::Render::GlyphTextureImage * Scaleform::Ptr<Scaleform::Render::GlyphTextureImage>::operator->() const;
+template Scaleform::Render::Matrix2x4<float> & Scaleform::Render::Matrix2x4<float>::AppendShearing(float, float);
 template void Scaleform::HashSetBase<Scaleform::Ptr<Scaleform::Render::VectorGlyphShape>, Scaleform::Render::VectorGlyphShape::PtrHashFunctor, Scaleform::Render::VectorGlyphShape::PtrHashFunctor, Scaleform::AllocatorLH<Scaleform::Ptr<Scaleform::Render::VectorGlyphShape>, 2>, Scaleform::HashsetCachedEntry<Scaleform::Ptr<Scaleform::Render::VectorGlyphShape>, Scaleform::Render::VectorGlyphShape::PtrHashFunctor>>::CheckExpand(void *);
 template void Scaleform::ArrayPagedBase<Scaleform::Render::GlyphCache::UpdateRect, 6, 16, Scaleform::AllocatorPagedLH_POD<Scaleform::Render::GlyphCache::UpdateRect, 2>>::Clear();
 template void Scaleform::ArrayUnsafeBase<Scaleform::Render::Texture::UpdateDesc, Scaleform::AllocatorLH_POD<Scaleform::Render::Texture::UpdateDesc, 2>>::Clear();

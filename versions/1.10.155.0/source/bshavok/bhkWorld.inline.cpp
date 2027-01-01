@@ -15,13 +15,11 @@
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
-#include "havok/common/base/types/hkbasetypes.h"
 #include "havok/common/base/types/hktrait.h"
 #include "havok/source/cloth/cloth/cloth/hclclothinstance.h"
 #include "havok/source/cloth/cloth/job/fullcloth/hclfullclothjob.h"
 #include "havok/source/cloth/cloth/operator/hcloperator.h"
 #include "havok/source/cloth/cloth/state/hclclothstate.h"
-#include "havok/source/cloth/cloth/transformset/hcltransformset.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/container/blockstream/hkblockstreambaseblock.h"
 #include "havok/source/common/base/thread/task/hktaskqueue.h"
@@ -62,7 +60,6 @@ template bool BSTArrayConstIterator<BSTArray<NiPointer<bhkNPCollisionObject>, BS
 template bool BSTArrayConstIterator<hkRefPtr<hclClothInstance>>::operator!=(BSTArrayConstIterator<hkRefPtr<hclClothInstance>> const &) const;
 template bhkIWorldStepListener *& BSTArray<bhkIWorldStepListener *, BSTArrayHeapAllocator>::operator[](unsigned int);
 template bhkIWorldStepListener *const & BSTArray<bhkIWorldStepListener *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
-template hclTransformSet *& hkArrayBase<hclTransformSet *>::operator[](int);
 template hclClothState const *const & hkArrayBase<hclClothState const *>::operator[](int) const;
 template hclOperator const *const & hkArrayBase<hclOperator const *>::operator[](int) const;
 template hkRefPtr<hclClothInstance> const & BSTArrayConstIterator<hkRefPtr<hclClothInstance>>::operator*() const;
@@ -106,20 +103,16 @@ template bool BSTLocklessQueue::PtrMultiProdCons<hkBlockStreamBase::Block, 4096,
 template BSTArrayIterator<BSTArray<NiPointer<bhkNPCollisionObject>, BSTArrayHeapAllocator>> BSTArray<BSTArray<NiPointer<bhkNPCollisionObject>, BSTArrayHeapAllocator>, BSTArrayHeapAllocator>::begin();
 template BSTArrayConstIterator<hkRefPtr<hclClothInstance>> BSTArray<hkRefPtr<hclClothInstance>, BSTArrayHeapAllocator>::begin() const;
 template hclClothInstance ** hkArrayBase<hclClothInstance *>::begin();
-template hclTransformSet ** hkArrayBase<hclTransformSet *>::begin();
 template hclFullClothJob * hkArrayBase<hclFullClothJob>::begin();
 template void hkArrayBase<hclFullClothJob>::clear();
 template BSTArrayIterator<BSTArray<NiPointer<bhkNPCollisionObject>, BSTArrayHeapAllocator>> BSTArray<BSTArray<NiPointer<bhkNPCollisionObject>, BSTArrayHeapAllocator>, BSTArrayHeapAllocator>::end();
 template BSTArrayConstIterator<hkRefPtr<hclClothInstance>> BSTArray<hkRefPtr<hclClothInstance>, BSTArrayHeapAllocator>::end() const;
 template unsigned int const * hkArrayBase<unsigned int>::end() const;
 template hclClothInstance ** hkArrayBase<hclClothInstance *>::end();
-template hclTransformSet ** hkArrayBase<hclTransformSet *>::end();
 template int hkArrayBase<hclFullClothJob>::getCapacity() const;
 template int hkArrayBase<hclClothInstance *>::getSize() const;
-template int hkArrayBase<hclTransformSet *>::getSize() const;
 template int hkArrayBase<hclFullClothJob>::getSize() const;
 template int hkArrayBase<hclClothInstance *>::indexOf(hclClothInstance *const &, int, int) const;
-template hkBool hkArrayBase<hclTransformSet *>::isEmpty() const;
 template void hkRefPtr<hkTaskQueue>::setAndDontIncrementRefCount(hkTaskQueue *);
 template void hkRefPtr<hknpBroadPhaseConfig>::setAndDontIncrementRefCount(hknpBroadPhaseConfig *);
 template hclClothInstance * hkRefPtr<hclClothInstance>::val() const;

@@ -1466,32 +1466,3 @@ int hknpRagdoll::getBoneIndexOfBody(hknpBodyId bodyId) const
 	return -1;
 }
 }   // namespace f4m_141739420
-
-// @f4 0x141739810
-// hkArray<hkReferencedObject *,hkContainerHeapAllocator>::swap   hkarray.inl:590
-namespace f4m_141739820 {
-struct DataBlockSwap
-{
-    uint64_t field00;
-    uint32_t field08;
-    uint32_t field0c;
-};
-
-extern "C" void hkArray_swap(DataBlockSwap* dest, DataBlockSwap* src)
-{
-    uint64_t src_f00 = src->field00;
-    uint64_t dest_f00 = dest->field00;
-    dest->field00 = src_f00;
-    src->field00 = dest_f00;
-
-    uint32_t src_f08 = src->field08;
-    uint32_t dest_f08 = dest->field08;
-    dest->field08 = src_f08;
-    src->field08 = dest_f08;
-
-    uint32_t src_f0c = src->field0c;
-    uint32_t dest_f0c = dest->field0c;
-    dest->field0c = src_f0c;
-    src->field0c = dest_f0c;
-}
-}   // namespace f4m_141739820

@@ -5896,107 +5896,6 @@ int lambda_3859da8f_op_call(TypeMatcher* matcher, Form** slot)
 }
 }   // namespace f4m_1402b7d00
 
-// @f4 0x1402b7e00
-// BSTBTreePolicy<NiPointer<bhkNPCollisionObject>,NiPointer<bhkNPCollisionObject>,BSTScrapSet<NiPointer<bhkNPCollisionObject> >::Entry,BSTObjectArenaScrapAlloc,128,0>::ClearEachImpl<BSTBTreePolicy<NiPoin   bstbtree.h:359
-namespace f4m_1402b7e10 {
-extern void BSTBTreePolicy_ClearNode(void* self, void* a2, void* arg, bool flag);
-extern void BSTObjectArenaScrapAlloc_Deallocate(void* self, void* node);
-
-void BSTBTreePolicy_ClearEachImpl(void* self, void* arg, bool freeNodes)
-{
-    uint8_t* base = static_cast<uint8_t*>(self);
-    BSTBTreePolicy_ClearNode(self, base + 0x10, arg, freeNodes);
-    if (freeNodes) {
-        for (uint8_t* node = *reinterpret_cast<uint8_t**>(base + 0x18); node != nullptr; ) {
-            uint8_t* cur = node;
-            node = *reinterpret_cast<uint8_t**>(node + 0x30);
-            BSTObjectArenaScrapAlloc_Deallocate(self, cur);
-        }
-    }
-    *reinterpret_cast<uint32_t*>(base + 8) = 0;
-}
-}   // namespace f4m_1402b7e10
-
-// @f4 0x1402b7e60
-// BSTBTreePolicy<BSFixedString,unsigned int,BSDismember::BoneMapEntry,BSTObjectArenaScrapAlloc,128,0>::ClearEachImpl<BSTBTreePolicy<BSFixedString,unsigned int,BSDismember::BoneMapEntry,BSTObjectArenaScr   bstbtree.h:359
-namespace f4m_1402b7e70 {
-extern void BSTBTreePolicy_ClearNode_2(void* self, void* a2, void* arg, bool flag);
-extern void BSTObjectArenaScrapAlloc_Deallocate(void* self, void* node);
-
-void BSTBTreePolicy_ClearEachImpl_2(void* self, void* arg, bool freeNodes)
-{
-    uint8_t* base = static_cast<uint8_t*>(self);
-    BSTBTreePolicy_ClearNode_2(self, base + 0x10, arg, freeNodes);
-    if (freeNodes) {
-        for (uint8_t* node = *reinterpret_cast<uint8_t**>(base + 0x18); node != nullptr; ) {
-            uint8_t* cur = node;
-            node = *reinterpret_cast<uint8_t**>(node + 0x30);
-            BSTObjectArenaScrapAlloc_Deallocate(self, cur);
-        }
-    }
-    *reinterpret_cast<uint32_t*>(base + 0x8) = 0;
-}
-}   // namespace f4m_1402b7e70
-
-// @f4 0x1402b7ed0
-// BSTBTreePolicy<NiPointer<bhkNPCollisionObject>,NiPointer<bhkNPCollisionObject>,BSTScrapSet<NiPointer<bhkNPCollisionObject> >::Entry,BSTObjectArenaScrapAlloc,128,0>::ClearNode<BSTBTreePolicy<NiPointer<   bstbtree.h:1145
-namespace f4m_1402b7ee0 {
-
-// src: PC_PDB_2019 0x1402b7ee0
-
-struct Node;
-struct NoOpFunctor {};
-
-struct Pool {
-    uint8_t pad0[0x0C];
-    uint32_t used_bytes_0x0c;
-    uint8_t pad10[0x08];
-    Node* free_head_0x18;
-
-    void BSTBTreePolicy_ClearNode(Node** appNode, NoOpFunctor& arFunctor, bool abFreeMemory);
-};
-
-struct Node {
-    NiRefObject* entries_0x00[6];
-    Node* children_0x30[7];
-    uint32_t count_0x68;
-};
-
-void BSTObjectArenaScrapAlloc_Deallocate(Pool* pool, Node* node);
-
-void Pool::BSTBTreePolicy_ClearNode(Node** appNode, NoOpFunctor& arFunctor, bool abFreeMemory) {
-    Node* node = *appNode;
-    if (node != nullptr) {
-        unsigned int count = node->count_0x68;
-        if (count != 0) {
-            Node** cursor = node->children_0x30;
-            long long offset = (long long)(char*)node - (long long)(char*)cursor;
-            do {
-                BSTBTreePolicy_ClearNode(cursor, arFunctor, abFreeMemory);
-                NiRefObject* object = *(NiRefObject**)((char*)cursor + offset);
-                if (object != nullptr) {
-                    object->DecRefCount();
-                }
-                ++cursor;
-            } while (--count != 0);
-            BSTBTreePolicy_ClearNode(cursor, arFunctor, abFreeMemory);
-        }
-        if (abFreeMemory) {
-            BSTObjectArenaScrapAlloc_Deallocate(this, node);
-            used_bytes_0x0c -= 6;
-            *appNode = nullptr;
-            return;
-        }
-        node->children_0x30[0] = free_head_0x18;
-        node->count_0x68 = 0;
-        free_head_0x18 = node;
-        *appNode = nullptr;
-        return;
-    }
-    *appNode = nullptr;
-}
-}   // namespace f4m_1402b7ee0
-
 // @f4 0x1402b7fd0
 // BSTBTreePolicy<BSFixedString,unsigned int,BSDismember::BoneMapEntry,BSTObjectArenaScrapAlloc,128,0>::ClearNode<BSTBTreePolicy<BSFixedString,unsigned int,BSDismember::BoneMapEntry,BSTObjectArenaScrapAl   bstbtree.h:1145
 namespace f4m_1402b7fe0 {
@@ -6120,84 +6019,6 @@ bool ScatterTable_Remove_1402b80d0(ScatterTable1402b80d0* table, ScatterTableEnt
     return removed;
 }
 }   // namespace f4m_1402b80d0
-
-// @f4 0x1402b81f0
-// BSTArray<BSDismember::SeveredLimbData,BSTAlignedHeapArrayAllocator<16>::Allocator>::ConstructItems<BSDismember::SeveredLimbData const &>   bstarray.inl:1352
-namespace f4m_1402b8200 {
-class NiAVObject {
-public:
-    virtual ~NiAVObject();
-    volatile long refCount;
-};
-
-template<class T> class NiPointer {
-    T* ptr;
-public:
-    NiPointer(const NiPointer& other) : ptr(other.ptr) {
-        T* object = other.ptr;
-        if (object)
-            _InterlockedIncrement(&object->refCount);
-        ptr = object;
-    }
-};
-
-struct __declspec(align(16)) NiPoint4 {
-    float m_pt[4];
-    NiPoint4() {}
-    NiPoint4(const NiPoint4& v) { _mm_store_ps(m_pt, _mm_load_ps(v.m_pt)); }
-    NiPoint4& operator=(const NiPoint4& v) {
-        _mm_store_ps(m_pt, _mm_load_ps(v.m_pt));
-        return *this;
-    }
-};
-
-struct NiMatrix3 {
-    NiPoint4 m_pEntry[3];
-    NiMatrix3(const NiMatrix3& other) {
-        m_pEntry[0] = other.m_pEntry[0];
-        m_pEntry[1] = other.m_pEntry[1];
-        m_pEntry[2] = other.m_pEntry[2];
-    }
-};
-
-struct NiTransform {
-    NiMatrix3 m_Rotate;
-    union {
-        __m128 translationAndScale;
-        struct { float x, y, z, m_fScale; };
-    };
-    NiTransform(const NiTransform& other) : m_Rotate(other.m_Rotate), m_fScale(1.0f) {
-        _mm_store_ps(&x, _mm_load_ps(&other.x));
-    }
-};
-
-namespace BSDismember {
-struct SeveredLimbData {
-    NiPointer<NiAVObject> limb;
-    NiTransform localTransform, worldTransform;
-    NiPoint4 linearVelocity, angularVelocity;
-    unsigned char flags;
-};
-}
-
-template <int Alignment> class BSTAlignedHeapArrayAllocator {
-public:
-    class Allocator : public BSTArrayHeapAllocator {};
-};
-template <class T, class Allocator> class BSTArray : public Allocator, public BSTArrayBase {
-    template <class Arg> void ConstructItems(unsigned aiStartIndex, unsigned aiCount, Arg aP0);
-};
-typedef BSDismember::SeveredLimbData Limb;
-template <> template <>
-// src: PC_PDB_2019 0x1402b8200
-void BSTArray<Limb, BSTAlignedHeapArrayAllocator<16>::Allocator>::ConstructItems<const Limb&>(
-    unsigned aiStartIndex, unsigned aiCount, const Limb& aP0)
-{
-    Limb *next = static_cast<Limb*>(data) + aiStartIndex;
-    for (unsigned i = 0; i < aiCount; ++i, ++next)
-        new (next) Limb(aP0);
-}
-}   // namespace f4m_1402b8200
 
 // @f4 0x1402b8480
 // BSTObjectArena<unsigned int,BSTObjectArenaScrapAlignAlloc<16>,32>::ForEach<<lambda_086fc42dfd32dab8aae499d4f14f3ac5> >   bstobjectarena.h:401
@@ -10312,33 +10133,6 @@ OwnedRef** NiPointer_op_assign(OwnedRef** destination, OwnedRef* const* source) 
 }
 }   // namespace f4m_1402bd150
 
-// @f4 0x1402bd200
-// NiPointer<bhkNPCollisionObject>::operator=   nismartpointer.h:143
-namespace f4m_1402bd210 {
-class OwnedRef {
-public:
-    virtual ~OwnedRef();
-    virtual void OnLastReference();
-    volatile long referenceCount;
-};
-
-// src: REASONED; Retains the new reference before releasing the old one.
-OwnedRef** NiPointer_op_assign_4(OwnedRef** destination, OwnedRef* const* source) {
-    auto next = *source;
-    auto previous = *destination;
-    if (previous != next) {
-        if (next) {
-            _InterlockedIncrement(&next->referenceCount);
-        }
-        *destination = next;
-        if (previous && _InterlockedDecrement(&previous->referenceCount) == 0) {
-            previous->OnLastReference();
-        }
-    }
-    return destination;
-}
-}   // namespace f4m_1402bd210
-
 // @f4 0x1402bd260
 // BSDismember::BoneMapEntry::operator=   bsdismember.cpp:202
 namespace f4m_1402bd270 {
@@ -10350,96 +10144,6 @@ void* BSDismember_BoneMapEntry_op_assign(void* apThis)
 	return apThis;
 }
 }   // namespace f4m_1402bd270
-
-// @f4 0x1402bd280
-// BSTScrapSet<NiPointer<bhkNPCollisionObject> >::Entry::operator=   bstscrapset.h:33
-namespace f4m_1402bd290 {
-class OwnedRef {
-public:
-    virtual ~OwnedRef();
-    virtual void OnLastReference();
-    volatile long referenceCount;
-};
-
-// src: REASONED; Retains the new reference before releasing the old one.
-OwnedRef** BSTScrapSet_Entry_op_assign(OwnedRef** destination, OwnedRef* const* source) {
-    auto next = *source;
-    auto previous = *destination;
-    if (previous != next) {
-        if (next) {
-            _InterlockedIncrement(&next->referenceCount);
-        }
-        *destination = next;
-        if (previous && _InterlockedDecrement(&previous->referenceCount) == 0) {
-            previous->OnLastReference();
-        }
-    }
-    return destination;
-}
-}   // namespace f4m_1402bd290
-
-// @f4 0x1402bd2c0
-// BSTBTreePolicy<NiPointer<bhkNPCollisionObject>,NiPointer<bhkNPCollisionObject>,BSTScrapSet<NiPointer<bhkNPCollisionObject> >::Entry,BSTObjectArenaScrapAlloc,128,0>::EntryAccum::operator=   bstbtree.h:144
-namespace f4m_1402bd2d0 {
-// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
-class NiRefObject
-{
-public:
-	virtual ~NiRefObject();
-	virtual void DeleteThis();
-
-	long DecRefCount()
-	{
-		long count = _InterlockedDecrement(&m_refCount);
-		if (count == 0) {
-			DeleteThis();
-		}
-		return count;
-	}
-
-	volatile long m_refCount;  // 08
-};
-
-template <class T>
-class NiPointer
-{
-public:
-	void Release()
-	{
-		if (m_object) {
-			m_object->DecRefCount();
-		}
-	}
-
-	T* m_object;
-};
-// A reference-counted pointer and a pointer-sized value; BSTBTreePolicy_EntryAccum_op_assign is its copy assignment: the pointer as a counted
-// assignment written out (new reference taken before the old one is dropped), then the value.
-struct PointerWithValuebd2d0
-{
-	NiPointer<NiRefObject> m_object;  // 00
-	void*                  m_value;   // 08
-
-	PointerWithValuebd2d0& BSTBTreePolicy_EntryAccum_op_assign(const PointerWithValuebd2d0& a_source);
-};
-
-PointerWithValuebd2d0& PointerWithValuebd2d0::BSTBTreePolicy_EntryAccum_op_assign(const PointerWithValuebd2d0& a_source)
-{
-	NiRefObject* object = a_source.m_object.m_object;
-	NiRefObject* old = m_object.m_object;
-	if (old != object) {
-		if (object) {
-			_InterlockedIncrement(&object->m_refCount);
-		}
-		m_object.m_object = object;
-		if (old) {
-			old->DecRefCount();
-		}
-	}
-	m_value = a_source.m_value;
-	return *this;
-}
-}   // namespace f4m_1402bd2d0
 
 // @f4 0x1402bd310
 // BSTBTreePolicy<BSFixedString,unsigned int,BSDismember::BoneMapEntry,BSTObjectArenaScrapAlloc,128,0>::EntryAccum::operator=   bstbtree.h:144
@@ -10559,24 +10263,6 @@ bool FUN_1402bd590_Writer::BSTScatterTableKernel_AlwaysMatchExtractValueFunctor_
     return true;
 }
 }   // namespace f4m_1402bd590
-
-// @f4 0x1402bd590
-// BSTBTreePolicy<NiPointer<bhkNPCollisionObject>,NiPointer<bhkNPCollisionObject>,BSTScrapSet<NiPointer<bhkNPCollisionObject> >::Entry,BSTObjectArenaScrapAlloc,128,0>::NoOpFunctor::operator()   bstbtree.h:113
-namespace f4m_1402bd5a0 {
-// Always reports the same state value.
-int BSTBTreePolicy_NoOpFunctor_op_call()
-{
-    return 1;
-}
-}   // namespace f4m_1402bd5a0
-
-// @f4 0x1402bd5a0
-// BSTBTreePolicy<BSFixedString,unsigned int,BSDismember::BoneMapEntry,BSTObjectArenaScrapAlloc,128,0>::NoOpFunctor::operator()   bstbtree.h:113
-namespace f4m_1402bd5b0 {
-// BSTBTreePolicy_NoOpFunctor_op_call_2: returns the constant 1.
-// src: reasoned â€” immediate-return shape.
-int BSTBTreePolicy_NoOpFunctor_op_call_2(void* self) { return 1; }
-}   // namespace f4m_1402bd5b0
 
 // @f4 0x1402bd5b0
 // BSTBTreePolicy<BSFixedString,unsigned int,BSDismember::BoneMapEntry,BSTObjectArenaScrapAlloc,128,0>::NoOpFunctor::operator()   bstbtree.h:114
@@ -10821,42 +10507,6 @@ void* BGSDismembermentManager_DismemberState_scalar_deleting_destructor(void* ob
     return object;
 }
 }   // namespace f4m_1402bd8f0
-
-// @f4 0x1402bd940
-// BSTScrapSet<NiPointer<bhkNPCollisionObject> >::Entry::`scalar deleting destructor'
-#pragma push_macro("NI_REF_OBJECT_DECLARED")
-namespace f4m_1402bd950 {
-extern unsigned char DAT_1438cc980[];
-extern uint32_t DAT_1438cce00;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
-
-#ifndef NI_REF_OBJECT_DECLARED
-#define NI_REF_OBJECT_DECLARED
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-    long refCount;
-};
-#endif
-
-NiRefObject** BSTScrapSet_Entry_scalar_deleting_destructor(NiRefObject** object, unsigned int flags)
-{
-    NiRefObject* referenced = *object;
-    if (referenced && _InterlockedDecrement(&referenced->refCount) == 0) {
-        referenced->DeleteThis();
-    }
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, object, false);
-    }
-    return object;
-}
-}   // namespace f4m_1402bd950
-#pragma pop_macro("NI_REF_OBJECT_DECLARED")
 
 // @f4 0x1402bd9b0
 // FinalizeDismembermentData::`scalar deleting destructor'
@@ -11161,42 +10811,6 @@ uint32_t AppendAlignedEntryOfSizeC0(uint8_t* fields) {
         *reinterpret_cast<BSTArrayBase::IAllocatorFunctor*>(callback), capacity, 0xc0);
 }
 }   // namespace f4m_1402bdf00
-
-// @f4 0x1402bdf70
-// BSTBTreePolicy<NiPointer<bhkNPCollisionObject>,NiPointer<bhkNPCollisionObject>,BSTScrapSet<NiPointer<bhkNPCollisionObject> >::Entry,BSTObjectArenaScrapAlloc,128,0>::EntryAccum::AdoptNodeEntry   bstbtree.h:151
-namespace f4m_1402bdf80 {
-struct BoundObject
-{
-    virtual ~BoundObject();
-    virtual void DeleteThis();
-
-    long references;
-};
-
-struct BindingSlots
-{
-    BoundObject* objects[6];
-    void* contexts[7];
-};
-
-struct ObjectBinding
-{
-    BoundObject* object;
-    void* context;
-
-    void BSTBTreePolicy_EntryAccum_AdoptNodeEntry(const BindingSlots& source, uint32_t index);
-};
-
-void ObjectBinding::BSTBTreePolicy_EntryAccum_AdoptNodeEntry(const BindingSlots& source, uint32_t index)
-{
-    BoundObject* previous = object;
-    if (previous && !_InterlockedDecrement(&previous->references))
-        previous->DeleteThis();
-
-    memcpy_s(&object, sizeof(object), &source.objects[index], sizeof(object));
-    context = source.contexts[index + 1];
-}
-}   // namespace f4m_1402bdf80
 
 // @f4 0x1402bdfd0
 // BSTBTreePolicy<BSFixedString,unsigned int,BSDismember::BoneMapEntry,BSTObjectArenaScrapAlloc,128,0>::EntryAccum::AdoptNodeEntry   bstbtree.h:151
@@ -11527,65 +11141,6 @@ long ReleaseSelfOwnedReference(void *state) {
   return _InterlockedDecrement(reinterpret_cast<long *>(data));
 }
 }   // namespace f4m_1402beab0
-
-// @f4 0x1402beae0
-// BSTBTreePolicy<NiPointer<bhkNPCollisionObject>,NiPointer<bhkNPCollisionObject>,BSTScrapSet<NiPointer<bhkNPCollisionObject> >::Entry,BSTObjectArenaScrapAlloc,128,0>::DeleteNode   bstbtree.h:1122
-namespace f4m_1402beaf0 {
-struct Entry
-{
-    uint8_t unknown000[0x30];
-    Entry* unknown030;
-    uint8_t unknown038[0x30];
-    int32_t unknown068;
-};
-
-struct Object
-{
-    uint8_t unknown000[0xc];
-    int32_t unknown00c;
-    uint8_t unknown010[0x8];
-    Entry* unknown018;
-};
-
-void BSTObjectArenaScrapAlloc_Deallocate(Object*, Entry*, bool);
-
-void BSTBTreePolicy_DeleteNode(Object* object, Entry* entry, bool flag)
-{
-    if (flag)
-    {
-        BSTObjectArenaScrapAlloc_Deallocate(object, entry, flag);
-        object->unknown00c -= 6;
-        return;
-    }
-    Entry* previous = object->unknown018;
-    entry->unknown068 = 0;
-    entry->unknown030 = previous;
-    object->unknown018 = entry;
-}
-}   // namespace f4m_1402beaf0
-
-// @f4 0x1402beb20
-// BSTBTreePolicy<BSFixedString,unsigned int,BSDismember::BoneMapEntry,BSTObjectArenaScrapAlloc,128,0>::DeleteNode   bstbtree.h:1122
-namespace f4m_1402beb30 {
-void BSTObjectArenaScrapAlloc_Deallocate(void);
-
-void BSTBTreePolicy_DeleteNode_2(void* apArg1, void* apArg2, uint8_t apArg3)
-{
-    void* obj = apArg1;
-    if (apArg3 != 0)
-    {
-        BSTObjectArenaScrapAlloc_Deallocate();
-        *((int32_t*)((uintptr_t)obj + 0xc)) -= 6;
-    }
-    else
-    {
-        void* value = *((void**)((uintptr_t)obj + 0x18));
-        *((int32_t*)((uintptr_t)apArg2 + 0x68)) = 0;
-        *((void**)((uintptr_t)apArg2 + 0x30)) = value;
-        *((void**)((uintptr_t)obj + 0x18)) = apArg2;
-    }
-}
-}   // namespace f4m_1402beb30
 
 // @f4 0x1402beb90
 // BSTArray<BSDismember::SeveredLimbData,BSTAlignedHeapArrayAllocator<16>::Allocator>::DestructItems   bstarray.inl:1452
@@ -12140,30 +11695,6 @@ void NiTransform_InvertNonUniform(const Transform* input, Transform* inverse)
 }
 }   // namespace f4m_1402bf370
 
-// @f4 0x1402bf4d0
-// BSTBTreePolicy<NiPointer<bhkNPCollisionObject>,NiPointer<bhkNPCollisionObject>,BSTScrapSet<NiPointer<bhkNPCollisionObject> >::Entry,BSTObjectArenaScrapAlloc,128,0>::MoveToNode   bstbtree.h:952
-namespace f4m_1402bf4e0 {
-// BSTBTreePolicy_MoveToNode: copies count items from one block to another, from and to the given indices, in both of the block's
-// parallel arrays of seven 8-byte items. The block is a private stand-in; the item type is known only by its width.
-
-struct ItemBlock
-{
-    uint64_t first[7];
-    uint64_t second[7];
-};
-
-void BSTBTreePolicy_MoveToNode(ItemBlock* target, uint32_t targetIndex, const ItemBlock* source, uint32_t sourceIndex,
-                   uint32_t count)
-{
-    if (count)
-    {
-        size_t size = count * sizeof(uint64_t);
-        memcpy_s(&target->first[targetIndex], size, &source->first[sourceIndex], size);
-        memcpy_s(&target->second[targetIndex], size, &source->second[sourceIndex], size);
-    }
-}
-}   // namespace f4m_1402bf4e0
-
 // @f4 0x1402bf550
 // BSTBTreePolicy<BSFixedString,unsigned int,BSDismember::BoneMapEntry,BSTObjectArenaScrapAlloc,128,0>::MoveToNode   bstbtree.h:952
 namespace f4m_1402bf560 {
@@ -12179,27 +11710,6 @@ void BSTBTreePolicy_MoveToNode_2(uint64_t* destination, uint32_t destinationInde
     }
 }
 }   // namespace f4m_1402bf560
-
-// @f4 0x1402bf5d0
-// BSTBTreePolicy<NiPointer<bhkNPCollisionObject>,NiPointer<bhkNPCollisionObject>,BSTScrapSet<NiPointer<bhkNPCollisionObject> >::Entry,BSTObjectArenaScrapAlloc,128,0>::NewNode   bstbtree.h:1100
-namespace f4m_1402bf5e0 {
-extern void* BSTObjectArenaScrapAlloc_Allocate(void* pool, uint32_t size);
-
-void* BSTBTreePolicy_NewNode(void* pool)
-{
-    uint8_t* node = *reinterpret_cast<uint8_t**>(static_cast<uint8_t*>(pool) + 0x18);
-    if (node != nullptr) {
-        *reinterpret_cast<void**>(static_cast<uint8_t*>(pool) + 0x18) =
-            *reinterpret_cast<void**>(node + 0x30);
-    } else {
-        node = static_cast<uint8_t*>(BSTObjectArenaScrapAlloc_Allocate(pool, 0x80));
-        *reinterpret_cast<uint32_t*>(static_cast<uint8_t*>(pool) + 0xc) += 6;
-    }
-    *reinterpret_cast<void**>(node + 0x30) = nullptr;
-    *reinterpret_cast<uint32_t*>(node + 0x68) = 0;
-    return node;
-}
-}   // namespace f4m_1402bf5e0
 
 // @f4 0x1402bf620
 // BSTBTreePolicy<BSFixedString,unsigned int,BSDismember::BoneMapEntry,BSTObjectArenaScrapAlloc,128,0>::NewNode   bstbtree.h:1100
@@ -12911,22 +12421,6 @@ extern "C" void BSTBTreePolicy_Node_SetFromAccum(uint8_t* self, uint32_t index, 
     *reinterpret_cast<uint64_t*>(self + static_cast<uint64_t>(next) * 8 + 0x30) = value;
 }
 }   // namespace f4m_1402c05b0
-
-// @f4 0x1402c0720
-// BSTBTreePolicy<NiPointer<bhkNPCollisionObject>,NiPointer<bhkNPCollisionObject>,BSTScrapSet<NiPointer<bhkNPCollisionObject> >::Entry,BSTObjectArenaScrapAlloc,128,0>::ShiftRight   bstbtree.h:883
-namespace f4m_1402c0730 {
-extern "C" __declspec(dllimport) int __cdecl memmove_s(void* destination, uint64_t destinationSize, const void* source, uint64_t count);
-
-void BSTBTreePolicy_ShiftRight(uint64_t* elements, uint32_t index, uint32_t count)
-{
-    uint32_t remaining = count - index;
-    if (remaining == 0)
-        return;
-    uint64_t size = (uint64_t)remaining * 8;
-    memmove_s(elements + index + 1, size, elements + index, size);
-    memmove_s(elements + index + 8, size, elements + index + 7, size);
-}
-}   // namespace f4m_1402c0730
 
 // @f4 0x1402c0790
 // BSTBTreePolicy<BSFixedString,unsigned int,BSDismember::BoneMapEntry,BSTObjectArenaScrapAlloc,128,0>::ShiftRight   bstbtree.h:883

@@ -5,4 +5,3 @@
 template hkSimdFloat32 const hkSimdFloat32::getConstant<25>();
 template hkSimdFloat32 const hkSimdFloat32::getConstant<28>();
 template hkSimdFloat32 const hkSimdFloat32::getConstant<11>();
-template char const * hkAddByteOffsetConst<char>(char const *, __int64);

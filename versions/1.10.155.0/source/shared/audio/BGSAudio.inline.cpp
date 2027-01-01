@@ -10,8 +10,10 @@ class __declspec(dllexport) BGSSoundCategory;
 #include "shared/formcomponents/tesform.h"
 #include "shared/tesforms/character/bgskeyword.h"
 #include "shared/tesforms/gameplay/bgssoundcategory.h"
+#include "shared/tesforms/gameplay/bgssounddescriptorform.h"
 #include "shared/tesforms/gameplay/tessound.h"
 
+template BGSSoundDescriptorForm * BSBetaDyncast<BGSSoundDescriptorForm *, TESForm *>(TESForm *);
 template TESSound * BSBetaDyncast<TESSound *, TESForm *>(TESForm *);
 template bool BSTArray<BGSKeyword const *, BSScrapArrayAllocator>::CopyTo<BGSKeyword const *, BSScrapArrayAllocator>(BSTArray<BGSKeyword const *, BSScrapArrayAllocator> &) const;
 template BSTEventSink<BSResource::NameFoundEvent>::~BSTEventSink<BSResource::NameFoundEvent>();

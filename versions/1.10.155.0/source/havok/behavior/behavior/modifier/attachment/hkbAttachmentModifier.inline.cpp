@@ -1,17 +1,24 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hkbAttachmentModifier.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) hkbAttachmentModifier;
 class __declspec(dllexport) hkbAttachmentSetup;
 
 #include "havok/behavior/behavior/attachment/hkbattachmentsetup.h"
+#include "havok/behavior/behavior/modifier/attachment/hkbattachmentmodifier.h"
 #include "havok/common/base/types/hkbasetypes.h"
+#include "havok/source/behavior/utilities/physics/hkbphysicsbasetypes.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
 #include "havok/source/common/base/types/hkrefptr.h"
 
+template hkEnum<hkbRigidBodySetup::Type, unsigned char>::hkEnum(hkbRigidBodySetup::Type);
+template hkEnum<hkbRigidBodySetup::Type, unsigned char>::hkEnum<hkbRigidBodySetup::Type, unsigned char>();
 template hkRefPtr<hkbAttachmentSetup>::hkRefPtr(hkFinishLoadedObjectFlag);
 template hkRefPtr<hkbAttachmentSetup>::hkRefPtr<hkbAttachmentSetup>();
 template hkRefPtr<hkbAttachmentSetup>::~hkRefPtr<hkbAttachmentSetup>();
+template void hkEnum<hkbRigidBodySetup::Type, unsigned char>::operator=(hkbRigidBodySetup::Type);
 template void hkRefPtr<hkbAttachmentSetup>::operator=(hkbAttachmentSetup *);
 template hkBool hkEnum<hkbAttachmentSetup::AttachmentType, signed char>::operator==(hkbAttachmentSetup::AttachmentType) const;
+template hkBool hkEnum<hkbRigidBodySetup::Type, unsigned char>::operator!=(hkbRigidBodySetup::Type) const;
 template hkbAttachmentSetup * hkRefPtr<hkbAttachmentSetup>::operator->() const;
 template void hkRefPtr<hkbAttachmentSetup>::setAndDontIncrementRefCount(hkbAttachmentSetup *);
 template hkbAttachmentSetup * hkRefPtr<hkbAttachmentSetup>::val() const;

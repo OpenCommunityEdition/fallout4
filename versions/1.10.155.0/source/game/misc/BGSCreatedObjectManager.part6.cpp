@@ -13,447 +13,264 @@
 #include <stdint.h>
 #include <cstdint>
 
-// @f4 0x140d16220
-// BSTArray<BGSCreatedObjectManager::CreatedMagicItemData,BSTArrayHeapAllocator>::Add<EnchantmentItem *,int>   bstarray.inl:641
-namespace f4m_140d16230 {
-struct Entry {
-    void* field_00;
-    uint32_t field_08;
-};
-
-struct ArrayWrapper {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-uint32_t BSTArray_Add(ArrayWrapper* array, void* a, uint32_t b)
+// @f4 0x140d170c0
+// BSTArray<EffectItem,BSTArrayHeapAllocator>::BSTArray<EffectItem,BSTArrayHeapAllocator>   bstarray.inl:43
+namespace f4m_140d170d0 {
+void BSTArrayHeapAllocator_ctor(void* alloc);
+void BSTArrayBase_ctor(void* base);
+struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
+// Constructs the array's allocator and base.
+Obj* BSTArray_ctor_2(Obj* self)
 {
-    uint32_t capacity = array->allocator.capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t index = array->base.AddUninitialized(functor, capacity, sizeof(Entry));
-    if (index != -1) {
-        Entry* entry = &static_cast<Entry*>(array->allocator.data)[index];
-        if (entry != 0) {
-            entry->field_00 = a;
-            entry->field_08 = b;
-        }
-    }
-    return index;
+    BSTArrayHeapAllocator_ctor(self);
+    BSTArrayBase_ctor(&self->base);
+    return self;
 }
-}   // namespace f4m_140d16230
+}   // namespace f4m_140d170d0
 
-// @f4 0x140d16290
-// BSTArray<BGSCreatedObjectManager::CreatedMagicItemData,BSTArrayHeapAllocator>::Add<EnchantmentItem *,unsigned int>   bstarray.inl:641
-namespace f4m_140d162a0 {
-struct Entry {
-    void* field_00;
-    uint32_t field_08;
-};
+// @f4 0x140d173d0
+// BSTArray<EffectItem,BSTArrayHeapAllocator>::~BSTArray<EffectItem,BSTArrayHeapAllocator>   bstarray.inl:155
+namespace f4m_140d173e0 {
+extern void EffectItem_dtor(void* elem);
+extern void BSTArrayBase_dtor(void* base);
+extern void BSTArrayHeapAllocator_dtor(void* alloc);
 
-struct ArrayWrapper {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-uint32_t BSTArray_Add_2(ArrayWrapper* array, void* a, uint32_t b)
+void BSTArray_dtor_2(BSTArrayHeapAllocator* self)
 {
-    uint32_t capacity = array->allocator.capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t index = array->base.AddUninitialized(functor, capacity, sizeof(Entry));
-    if (index != -1) {
-        Entry* entry = &static_cast<Entry*>(array->allocator.data)[index];
-        if (entry != 0) {
-            entry->field_00 = a;
-            entry->field_08 = b;
-        }
-    }
-    return index;
-}
-}   // namespace f4m_140d162a0
-
-// @f4 0x140d16a50
-// BSTScatterTableBase<BSTScatterTableTraits<MagicItem *,MagicItem *,BSTSetKeyValuePolicy,BSTScatterTableDefaultHashPolicy<MagicItem *>,BSTScatterTableHeapAllocator<BSTScatterTableEntry<MagicItem *,Magic   bstscattertable.h:962
-namespace f4m_140d16a60 {
-struct Entry {
-    void* field_00;
-    void* payload;
-};
-
-struct EntryTable {
-    uint32_t field_00;
-    uint32_t count;
-    uint32_t field_08;
-    uint32_t field_0c;
-    uint64_t field_10;
-    uint64_t field_18;
-    Entry* entries;
-};
-
-extern uint32_t DAT_1438cce00;
-extern char DAT_1438cc980;
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, int flags);
-
-// Runs a callback on every occupied entry, clears it, and optionally frees the storage.
-void BSTScatterTableBase_KillTable_2(EntryTable* table, void (*callback)(Entry*, Entry*), bool freeStorage)
-{
-    Entry* entry = table->entries;
-    if (entry) {
-        uint32_t remaining = table->count;
-        if (remaining != 0) {
+    uint8_t* data = static_cast<uint8_t*>(self->data);
+    if (data != nullptr) {
+        uint32_t count = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(self) + 0x10);
+        if (count != 0) {
+            uint64_t n = count;
             do {
-                --remaining;
-                if (entry->payload) {
-                    callback(entry, entry);
-                    entry->payload = 0;
-                }
-                ++entry;
-            } while (remaining != 0);
+                EffectItem_dtor(data);
+                data += 0x28;
+                --n;
+            } while (n != 0);
         }
-        if (freeStorage) {
-            void* memory = table->entries;
-            if (DAT_1438cce00 != 2)
-                MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-            MemoryManager_Deallocate(&DAT_1438cc980, memory, 0);
-            table->count = 0;
-            table->entries = 0;
-        }
-    } else {
-        table->count = 0;
+        self->Deallocate();
+        *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(self) + 0x10) = 0;
     }
-    table->field_08 = table->count;
-    table->field_0c = table->count;
+    BSTArrayBase_dtor(reinterpret_cast<uint8_t*>(self) + 0x10);
+    BSTArrayHeapAllocator_dtor(self);
 }
-}   // namespace f4m_140d16a60
+}   // namespace f4m_140d173e0
 
-// @f4 0x140d17570
-// BSTScatterTableBase<BSTScatterTableTraits<MagicItem *,MagicItem *,BSTSetKeyValuePolicy,BSTScatterTableDefaultHashPolicy<MagicItem *>,BSTScatterTableHeapAllocator<BSTScatterTableEntry<MagicItem *,Magic   bstscattertable.h:1024
-namespace f4m_140d17580 {
-struct Entry {
-    uint64_t field_00;
-    void* resource;
+// @f4 0x140d17d40
+// BSTArray<EffectItem,BSTArrayHeapAllocator>::Clear   bstarray.inl:1188
+namespace f4m_140d17d50 {
+extern "C" void EffectItem_dtor(void*);
+extern "C" void BSTArrayHeapAllocator_Deallocate(void*);
+struct Elem {
+    uint64_t v0;
+    uint64_t v1;
+    uint64_t v2;
+    uint64_t v3;
+    uint64_t v4;
 };
-
-struct Counts {
-    uint32_t count;
-    uint32_t field_08;
+struct Arr {
+    Elem* data;
+    uint32_t cap;
+    uint32_t unk14;
+    uint32_t size;
 };
-
-struct Container {
-    uint32_t field_00;
-    Counts counts;
-    uint32_t field_0c;
-    uint8_t field_10[16];
-    Entry* entries;
-};
-
-void BSTScatterTableKernel_NoOpFunctor_2(Entry* entry, Entry* source);
-void MemoryManager_UpdateInitState(void* heap, void* guard);
-void MemoryManager_Deallocate(void* heap, void* memory, bool flag);
-extern char DAT_1438cc980;
-extern int DAT_1438cce00;
-
-// Releases every entry's resource, frees the entry block and clears the counts.
-void BSTScatterTableBase_dtor_2(Container* container)
-{
-    Entry* entries = container->entries;
-    if (entries) {
-        Entry* entry = entries;
-        uint32_t remaining = container->counts.count;
-        if (remaining != 0) {
+void BSTArray_Clear(Arr* arr, bool freeMem) {
+    Elem* p = arr->data;
+    if (p) {
+        uint32_t n = arr->size;
+        if (n) {
+            uint64_t cnt = n;
             do {
-                --remaining;
-                if (entry->resource) {
-                    BSTScatterTableKernel_NoOpFunctor_2(entry, entry);
-                    entry->resource = 0;
-                }
-                ++entry;
-            } while (remaining != 0);
+                EffectItem_dtor(p);
+                ++p;
+                --cnt;
+            } while (cnt);
         }
-        void* block = container->entries;
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        MemoryManager_Deallocate(&DAT_1438cc980, block, false);
-        container->counts.count = 0;
-        container->counts.field_08 = 0;
-        container->entries = 0;
-        container->field_0c = 0;
-    } else {
-        container->counts.count = 0;
-        container->counts.field_08 = 0;
-        container->field_0c = 0;
+        if (freeMem) {
+            BSTArrayHeapAllocator_Deallocate(arr);
+        }
+        arr->size = 0;
     }
 }
-}   // namespace f4m_140d17580
+}   // namespace f4m_140d17d50
 
-// @f4 0x140d17a50
-// BSTScatterTableEntry<MagicItem *,MagicItem *,BSTSetKeyValuePolicy>::`scalar deleting destructor'
-namespace f4m_140d17a60 {
-struct MemoryManager;
+// @f4 0x140d17e10
+// BSTArray<EffectItem,BSTArrayHeapAllocator>::ConstructDefaultItems   bstarray.inl:1313
+namespace f4m_140d17e20 {
+// EffectItem (40 bytes)
+struct EffectItem {
+    // EffectItem::EffectItem  // src: modding community (Buffout 4 PDB)
+    void EffectItem_ctor_2();
 
-struct EventSink
-{
-    const void* dispatch;
-    void* listener;
+    uint8_t bytes[40];
 };
 
-extern MemoryManager DAT_1438cc980;
-extern int32_t DAT_1438cce00;
+// BSTArray<EffectItem, BSTArrayHeapAllocator>
+struct EffectItemArray : BSTArrayHeapAllocator, BSTArrayBase {
+    void ConstructDefaultItems(uint32_t start, uint32_t count);  // BSTArray::ConstructDefaultItems  // src: modding community (Buffout 4 PDB)
+};
 
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* object, bool aligned);
-
-EventSink* BSTScatterTableEntry_scalar_deleting_destructor_2(EventSink* sink, uint32_t deleteFlags)
+// Default-constructs count items from start, in place (placement new: the address is tested for null first).
+void EffectItemArray::ConstructDefaultItems(uint32_t start, uint32_t count)
 {
-    sink->listener = 0;
-    if (deleteFlags & 1)
-    {
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        MemoryManager_Deallocate(&DAT_1438cc980, sink, false);
+    EffectItem* item = &static_cast<EffectItem*>(data)[start];
+    for (uint32_t i = 0; i < count; i++) {
+        if (item) {
+            item->EffectItem_ctor_2();
+        }
+        ++item;
     }
-    return sink;
 }
-}   // namespace f4m_140d17a60
+}   // namespace f4m_140d17e20
 
-// @f4 0x140d17b80
-// BSTScatterTableHeapAllocator<BSTScatterTableEntry<MagicItem *,MagicItem *,BSTSetKeyValuePolicy> >::Allocate   bstscattertable.h:1665
-namespace f4m_140d17b90 {
-class MemoryManager;
-class ArrayAllocator;
+// @f4 0x140d17f50
+// BSTArray<EffectItem,BSTArrayHeapAllocator>::DestructItems   bstarray.inl:1452
+namespace f4m_140d17f60 {
+// EffectItem (40 bytes)
+struct EffectItem {
+    // EffectItem::~EffectItem  // src: modding community (Buffout 4 PDB)
+    void EffectItem_dtor();
 
-extern MemoryManager DAT_1438cc980;
-extern uint32_t DAT_1438cce00;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
-
-void* BSTScatterTableHeapAllocator_Allocate_2(ArrayAllocator*, uint32_t count)
-{
-    if (DAT_1438cce00 != 2)
-        MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-
-    const size_t elementSize = 16;
-    return MemoryManager_Allocate(&DAT_1438cc980, count * elementSize, 0, false);
-}
-}   // namespace f4m_140d17b90
-
-// @f4 0x140d17ee0
-// BSTScatterTableHeapAllocator<BSTScatterTableEntry<MagicItem *,MagicItem *,BSTSetKeyValuePolicy> >::Deallocate   bstscattertable.h:1666
-namespace f4m_140d17ef0 {
-class MemoryManager;
-
-extern MemoryManager DAT_1438cc980;
-extern uint32_t DAT_1438cce00;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-void BSTScatterTableHeapAllocator_Deallocate_2(void*, void* block)
-{
-    if (DAT_1438cce00 != 2)
-        MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-
-    MemoryManager_Deallocate(&DAT_1438cc980, block, false);
-}
-}   // namespace f4m_140d17ef0
-
-// @f4 0x140d18230
-// BSTScatterTableKernel<BSTScatterTableTraits<MagicItem *,MagicItem *,BSTSetKeyValuePolicy,BSTScatterTableDefaultHashPolicy<MagicItem *>,BSTScatterTableHeapAllocator<BSTScatterTableEntry<MagicItem *,Mag   bstscattertable.h:236
-namespace f4m_140d18240 {
-struct HashEntry_140d18240
-{
-    uint64_t value;     // 00
-    HashEntry_140d18240* next;    // 08
+    uint8_t bytes[40];
 };
 
-struct HashTable_140d18240
-{
-    uint32_t unk00;       // 00
-    uint32_t capacity;    // 04
-    uint32_t freeCount;   // 08
-    uint32_t freeOffset;  // 0C
+// BSTArray<EffectItem, BSTArrayHeapAllocator>
+struct EffectItemArray : BSTArrayHeapAllocator, BSTArrayBase {
+    void DestructItems(uint32_t start, uint32_t count);  // BSTArray::DestructItems  // src: modding community (Buffout 4 PDB)
 };
 
-// Finds an unused entry in the table's storage, scanning down from the last free slot.
-HashEntry_140d18240* BSTScatterTableKernel_GetNewEntry_2(HashTable_140d18240* table, HashEntry_140d18240* entries)
+// Runs the destructor of count items from start (the block stays).
+void EffectItemArray::DestructItems(uint32_t start, uint32_t count)
 {
-    HashEntry_140d18240* result = 0;
-    if (table->freeCount != 0) {
-        uint32_t mask = table->capacity - 1;
-        do {
-            table->freeOffset = (table->freeOffset - 1) & mask;
-            HashEntry_140d18240* entry = &entries[table->freeOffset];
-            if (entry->next == 0) {
-                result = entry;
+    EffectItem* item = &static_cast<EffectItem*>(data)[start];
+    for (uint32_t i = 0; i < count; i++) {
+        item->EffectItem_dtor();
+        ++item;
+    }
+}
+}   // namespace f4m_140d17f60
+
+// @f4 0x140d183b0
+// BSTArray<EffectItem,BSTArrayHeapAllocator>::MoveItems   bstarray.inl:1478
+namespace f4m_140d183c0 {
+struct EffectItem;  // EffectItem
+
+// BSTArray<EffectItem, BSTArrayHeapAllocator>
+struct EffectItemArray : BSTArrayHeapAllocator, BSTArrayBase {
+    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
+};
+
+// Moves count items from srcIndex to destIndex inside the block.
+void EffectItemArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+{
+    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, 40  /* sizeof(EffectItem) */);
+}
+}   // namespace f4m_140d183c0
+
+// @f4 0x140d18720
+// BSTArray<EffectItem,BSTArrayHeapAllocator>::Remove   bstarray.inl:1040
+namespace f4m_140d18730 {
+// BSTArray_Remove: removes `count` elements starting at `index` from an array of
+// DualBufferContext.  This unit only needs the element size, not its fields.
+
+struct DualBufferContext {
+    uint8_t bytes[0x28];
+};
+
+void DestroyDualBufferContext(DualBufferContext* context);
+
+struct DualBufferContextArray : BSTArrayHeapAllocator, BSTArrayBase {
+};
+
+void BSTArray_Remove(DualBufferContextArray* array, uint32_t index, uint32_t count)
+{
+    if (count == array->size) {
+        if (array->data) {
+            DualBufferContext* item = static_cast<DualBufferContext*>(array->data);
+            uint32_t n = array->size;
+            for (uint32_t i = 0; i < n; ++i) {
+                DestroyDualBufferContext(&item[i]);
             }
-        } while (result == 0);
-        --table->freeCount;
-    }
-    return result;
-}
-}   // namespace f4m_140d18240
-
-// @f4 0x140d182a0
-// BSTScatterTableKernel<BSTScatterTableTraits<MagicItem *,MagicItem *,BSTSetKeyValuePolicy,BSTScatterTableDefaultHashPolicy<MagicItem *>,BSTScatterTableHeapAllocator<BSTScatterTableEntry<MagicItem *,Mag   bstscattertable.h:171
-namespace f4m_140d182b0 {
-// BSTScatterTableKernel_GetOccupied_2: the first entry in [a_begin, a_end) whose pointer at +0x08 is set (a_end when none is).
-// src: reasoned (name unknown); the skip test as a call keeps the loop top-tested (chaosen3)
-struct Entry_140d182b0 {
-    uint64_t unk00;  // 00
-    void*    value;  // 08
-};
-
-// An entry is skipped while it is inside the range and its pointer is empty.
-static bool IsEmpty_140d182b0(const Entry_140d182b0* a_it, const Entry_140d182b0* a_end)
-{
-    return a_it < a_end && a_it->value == 0;
-}
-
-Entry_140d182b0* BSTScatterTableKernel_GetOccupied_2(Entry_140d182b0* a_begin, Entry_140d182b0* a_end)
-{
-    while (IsEmpty_140d182b0(a_begin, a_end)) {
-        ++a_begin;
-    }
-    return a_begin;
-}
-}   // namespace f4m_140d182b0
-
-// @f4 0x140d18300
-// BSTScatterTableKernel<BSTScatterTableTraits<MagicItem *,MagicItem *,BSTSetKeyValuePolicy,BSTScatterTableDefaultHashPolicy<MagicItem *>,BSTScatterTableHeapAllocator<BSTScatterTableEntry<MagicItem *,Mag   bstscattertable.h:217
-namespace f4m_140d18310 {
-void *BSTScatterTableKernel_HashToEntry_3(const void *object, void *base, uint32_t mask) {
-  const char *bytes = static_cast<const char *>(object);
-  uint64_t index = (*reinterpret_cast<const uint32_t *>(bytes + 4) - 1) & mask;
-  return static_cast<char *>(base) + index * 16;
-}
-}   // namespace f4m_140d18310
-
-// @f4 0x140d18330
-// BSTScatterTableKernel<BSTScatterTableTraits<MagicItem *,MagicItem *,BSTSetKeyValuePolicy,BSTScatterTableDefaultHashPolicy<MagicItem *>,BSTScatterTableHeapAllocator<BSTScatterTableEntry<MagicItem *,Mag   bstscattertable.h:213
-namespace f4m_140d18340 {
-// Maps an index onto this ring's live slot range (wrap size stored at +0x04).
-unsigned int BSTScatterTableKernel_HashToIndex_2(unsigned int* ring, unsigned int index)
-{
-    return (ring[1] - 1) & index;
-}
-}   // namespace f4m_140d18340
-
-// @f4 0x140d18360
-// BSTScatterTableKernel<BSTScatterTableTraits<MagicItem *,MagicItem *,BSTSetKeyValuePolicy,BSTScatterTableDefaultHashPolicy<MagicItem *>,BSTScatterTableHeapAllocator<BSTScatterTableEntry<MagicItem *,Mag   bstscattertable.h:701
-namespace f4m_140d18370 {
-// One 0x10-byte slot of a BSTScatterTable: the stored value, then the chain link (null marks a free slot).
-struct ScatterTableSlot16
-{
-    void* value;
-    ScatterTableSlot16* next;
-};
-
-struct ScatterTableHeader
-{
-    unsigned int pad00;
-    unsigned int capacity;
-};
-
-// src: reasoned name (marks every slot of a scatter table's entry block free)
-void ScatterTable_ClearSlots_140d18370(ScatterTableHeader* table, ScatterTableSlot16* slots)
-{
-    if (slots)
-    {
-        for (unsigned int i = table->capacity; i != 0; --i, ++slots)
-            slots->next = 0;
+            array->size = 0;
+        }
+    } else {
+        DualBufferContext* item = static_cast<DualBufferContext*>(array->data) + index;
+        for (uint32_t i = 0; i < count; ++i) {
+            DestroyDualBufferContext(&item[i]);
+        }
+        array->MoveItems(array->data, index, index + count, array->size - index - count,
+                         sizeof(DualBufferContext));
+        array->size -= count;
     }
 }
-}   // namespace f4m_140d18370
+}   // namespace f4m_140d18730
 
-// @f4 0x140d183f0
-// BSTScatterTableKernel<BSTScatterTableTraits<MagicItem *,MagicItem *,BSTSetKeyValuePolicy,BSTScatterTableDefaultHashPolicy<MagicItem *>,BSTScatterTableHeapAllocator<BSTScatterTableEntry<MagicItem *,Mag   bstscattertable.h:148
-namespace f4m_140d18400 {
-// Does nothing (an empty override or callback).
-void BSTScatterTableKernel_NoOpFunctor_2()
-{
-}
-}   // namespace f4m_140d18400
+// @f4 0x140d18e50
+// BSTArray<EffectItem,BSTArrayHeapAllocator>::SetSize   bstarray.inl:380
+namespace f4m_140d18e60 {
+// src: PC_PDB_2019 0x140d18e60
 
-// @f4 0x140d18420
-// BSTScatterTableEntry<MagicItem *,MagicItem *,BSTSetKeyValuePolicy>::QKey   bstscattertable.h:77
-namespace f4m_140d18430 {
-// Identity accessor: hands the object pointer back unchanged.
-void* BSTScatterTableEntry_QKey_2(void* object)
-{
-    return object;
-}
-}   // namespace f4m_140d18430
-
-// @f4 0x140d18430
-// BSTSetKeyValuePolicy<MagicItem *,MagicItem *>::QKey   bstset.h:32
-namespace f4m_140d18440 {
-// Returns its argument unchanged; the identity accessor.
-void* BSTSetKeyValuePolicy_QKey(void* object)
-{
-    return object;
-}
-}   // namespace f4m_140d18440
-
-// @f4 0x140d18470
-// BSTScatterTableKernel<BSTScatterTableTraits<MagicItem *,MagicItem *,BSTSetKeyValuePolicy,BSTScatterTableDefaultHashPolicy<MagicItem *>,BSTScatterTableHeapAllocator<BSTScatterTableEntry<MagicItem *,Mag   bstscattertable.h:163
-namespace f4m_140d18480 {
-extern char DAT_14378a7a0;
-
-class BGSProcedureRangeExecState
+class EffectItem
 {
 public:
-    const void* BSTScatterTableKernel_QTerminatorAddr_2() const;
+    uint8_t aucData[0x28];
 };
 
-const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_2() const
-{
-    return &DAT_14378a7a0;
-}
-}   // namespace f4m_140d18480
+void EffectItem_dtor(EffectItem* apItem);
+bool BSTArrayHeapAllocator_Allocate(BSTArrayHeapAllocator* apAllocator, uint32_t auiCount, uint32_t auiItemSize);
+bool BSTArrayHeapAllocator_Reallocate(BSTArrayHeapAllocator* apAllocator, uint32_t auiMinCount, uint32_t auiFrontCount, uint32_t auiShiftCount, uint32_t auiBackCount, uint32_t auiItemSize);
 
-// @f4 0x140d184a0
-// BSTScatterTableEntry<MagicItem *,MagicItem *,BSTSetKeyValuePolicy>::QValue   bstscattertable.h:78
-namespace f4m_140d184b0 {
-// Returns its argument unchanged; the identity accessor.
-void* BSTScatterTableEntry_QValue_2(void* object)
-{
-    return object;
-}
-}   // namespace f4m_140d184b0
+template <class T, class Allocator>
+class BSTArray;
 
-// @f4 0x140d184b0
-// BSTSetKeyValuePolicy<MagicItem *,MagicItem *>::QValue   bstset.h:33
-namespace f4m_140d184c0 {
-void* BSTSetKeyValuePolicy_QValue(void* value)
-{
-    return value;
-}
-}   // namespace f4m_140d184c0
+void BSTArray_ConstructDefaultItems(BSTArray<EffectItem, BSTArrayHeapAllocator>* apArray, uint32_t auiStart, uint32_t auiCount);
+void BSTArray_DestructItems(BSTArray<EffectItem, BSTArrayHeapAllocator>* apArray, uint32_t auiStart, uint32_t auiCount);
 
-// @f4 0x140d18dc0
-// BSTScatterTableBase<BSTScatterTableTraits<MagicItem *,MagicItem *,BSTSetKeyValuePolicy,BSTScatterTableDefaultHashPolicy<MagicItem *>,BSTScatterTableHeapAllocator<BSTScatterTableEntry<MagicItem *,Magic   bstscattertable.h:1077
-namespace f4m_140d18dd0 {
-struct HashMap_140d18dd0
+template <class T, class Allocator>
+class BSTArray : public Allocator, public BSTArrayBase
 {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* entries;  // 20
+public:
+    bool SetSize(unsigned int aiNewSize);
 };
 
-void BSCRC32_GenerateCRC_2(uint32_t* hash, void* key, uint32_t seed);
-bool BSTScatterTableKernel_SetAt(HashMap_140d18dd0* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
-void BSTScatterTableBase_Rehash(HashMap_140d18dd0* map);
-
-void BSTScatterTableBase_SetAtImpl_4(HashMap_140d18dd0* map, void** key, void** value)
+template <>
+bool BSTArray<EffectItem, BSTArrayHeapAllocator>::SetSize(unsigned int aiNewSize)
 {
-    bool result;
-    uint32_t hash;
-    BSCRC32_GenerateCRC_2(&hash, *key, 0);
-    const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt(map, map->entries, keyHash, key, value, &result))
-        BSTScatterTableBase_Rehash(map);
+    bool bResult = true;
+    if (aiNewSize == 0)
+    {
+        EffectItem* items = static_cast<EffectItem*>(data);
+        if (items)
+        {
+            uint32_t count = size;
+            for (uint32_t i = 0; i < count; ++i)
+                EffectItem_dtor(&items[i]);
+            size = 0;
+        }
+    }
+    else if (aiNewSize == size)
+    {
+        bResult = true;
+    }
+    else if (aiNewSize > capacity)
+    {
+        if (capacity == 0)
+            bResult = BSTArrayHeapAllocator_Allocate(this, aiNewSize, sizeof(EffectItem));
+        else
+            bResult = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, sizeof(EffectItem));
+        if (bResult)
+            BSTArray_ConstructDefaultItems(this, size, aiNewSize - size);
+    }
+    else if (aiNewSize < size)
+    {
+        BSTArray_DestructItems(this, aiNewSize, size - aiNewSize);
+    }
+    else
+    {
+        BSTArray_ConstructDefaultItems(this, size, aiNewSize - size);
+    }
+    if (bResult)
+        size = aiNewSize;
+    return bResult;
 }
-}   // namespace f4m_140d18dd0
+}   // namespace f4m_140d18e60

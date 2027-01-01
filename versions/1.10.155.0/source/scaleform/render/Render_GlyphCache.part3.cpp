@@ -1,43 +1,6 @@
 #include "f4_common.h"
 #include <xmmintrin.h>
 
-// @f4 0x142433720
-// Scaleform::Render::Matrix2x4<float>::AppendShearing   render_matrix2x4.h:677
-namespace f4m_142433730 {
-extern "C" float tanf(float);
-
-void* Render_Matrix2x4_Append(void* obj, const void* matrix);
-
-namespace Scaleform
-{
-namespace Render
-{
-
-class Matrix2x4Float
-{
-public:
-    Matrix2x4Float& AppendShearing(float sh, float sv);
-};
-
-}
-}
-
-// src: PC_PDB_2019 0x142433730
-Scaleform::Render::Matrix2x4Float& Scaleform::Render::Matrix2x4Float::AppendShearing(float sh, float sv)
-{
-    float shear[8];
-    shear[0] = 1.0f;
-    shear[1] = tanf(sv);
-    shear[2] = 0.0f;
-    shear[3] = 0.0f;
-    shear[4] = tanf(sh);
-    shear[5] = 1.0f;
-    shear[6] = 0.0f;
-    shear[7] = 0.0f;
-    return *(Scaleform::Render::Matrix2x4Float*)Render_Matrix2x4_Append(this, shear);
-}
-}   // namespace f4m_142433730
-
 // @f4 0x142436030
 // Scaleform::Render::PathDataDecoder<Scaleform::ArrayLH_POD<unsigned char,2,Scaleform::ArrayDefaultPolicy> >::ReadEdge   render_pathdatapacker.h:837
 namespace f4m_142436040 {

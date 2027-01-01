@@ -25,18 +25,5 @@
 "?target_141fa0d30@f4m_141fa0d30@@YAPEAUhkObj@1@PEAU21@I@Z": "??_EhkaFootstepAnalysisInfo@@UEAAPEAXI@Z",
 "hkMemoryRouter_s_memoryRouter": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
 "hkaFootstepAnalysisInfo_dtor": "??1hkaFootstepAnalysisInfo@@UEAA@XZ"
-},
-"4": {
-"??2hkaFootstepAnalysisInfo@f4m_141fa0c80@@SAPEAX_K@Z": "??2hkaFootstepAnalysisInfo@@SAPEAX_K@Z",
-"?_pushBack@?$hkArrayBase@V?$hkRefPtr@VhkaFootstepAnalysisInfo@f4m_141fa0d90@@@f4m_141fa0d90@@@f4m_141fa0d90@@QEAAXAEAVhkMemoryAllocator@2@AEBV?$hkRefPtr@VhkaFootstepAnalysisInfo@f4m_141fa0d90@@@2@@Z": "?_pushBack@?$hkArrayBase@V?$hkRefPtr@VhkaFootstepAnalysisInfo@@@@@@QEAAXAEAVhkMemoryAllocator@@AEBV?$hkRefPtr@VhkaFootstepAnalysisInfo@@@@@Z",
-"?_reserveMore@hkArrayUtil@f4m_141fa0d90@@SAXAEAVhkMemoryAllocator@2@PEAXH@Z": "?_reserveMore@hkArrayUtil@@SAXAEAVhkMemoryAllocator@@PEAXH@Z",
-"?_reserveMore@hkArrayUtil@f4m_141fa0e30@@SAXAEAVhkMemoryAllocator@2@PEAXH@Z": "?_reserveMore@hkArrayUtil@@SAXAEAVhkMemoryAllocator@@PEAXH@Z",
-"?hkContainerHeapAllocator_s_alloc@f4m_141fa0e30@@3VhkContainerHeapAllocator@1@A": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
-"?hkMemoryRouter_s_memoryRouter@f4m_141fa0c80@@3KA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
-"?hkMemoryRouter_s_memoryRouter@f4m_141fa0cb0@@3KA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
-"?hkaFootstepAnalysisInfo_op_delete@f4m_141fa0cb0@@YAXPEAUGameObject@1@_K@Z": "??3hkaFootstepAnalysisInfo@@SAXPEAX_K@Z",
-"?pushBack@?$hkArray@V?$hkRefPtr@VhkaFootstepAnalysisInfo@f4m_141fa0e30@@@f4m_141fa0e30@@VhkContainerHeapAllocator@2@@f4m_141fa0e30@@QEAAXAEBV?$hkRefPtr@VhkaFootstepAnalysisInfo@f4m_141fa0e30@@@2@@Z": "?pushBack@?$hkArray@V?$hkRefPtr@VhkaFootstepAnalysisInfo@@@@UhkContainerHeapAllocator@@@@QEAAXAEBV?$hkRefPtr@VhkaFootstepAnalysisInfo@@@@@Z",
-"hkMemoryRouter_s_memoryRouter": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
-"hkaFootstepAnalysisInfo_dtor": "??1hkaFootstepAnalysisInfo@@UEAA@XZ"
 }
 }

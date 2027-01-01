@@ -522,20 +522,6 @@ bool lambda_ad93d846_op_call(unsigned int* apValue, void** appObject)
 }
 }   // namespace f4m_140cbea20
 
-// @f4 0x140cbea90
-// <lambda_e8fbcecc433484616192df11008382e4>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140cbeaa0 {
-extern unsigned char* DAT_1458cf070;
-void BSResource_Streamer_RescheduleEntry_5(void* apList, void* apObject, unsigned int auiValue);
-
-bool lambda_e8fbcecc_op_call(unsigned int* apValue, void** appObject)
-{
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_5(DAT_1458cf070 + 0x200, *appObject, *apValue);
-	return false;
-}
-}   // namespace f4m_140cbeaa0
-
 // @f4 0x140cbeb10
 // <lambda_1d1cdcb257793d0dc070ed10130ecffc>::operator()   bsqueuedresourcecollection.h:216
 namespace f4m_140cbeb20 {
@@ -734,33 +720,6 @@ bool lambda_ad7a689b(void* apArg)
 	return true;
 }
 }   // namespace f4m_140cbee20
-
-// @f4 0x140cbee40
-// <lambda_a231e2849dca5a9dbecbcb6bb5a37d18>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140cbee50 {
-// The singleton is BSResource::EntryDB for BSMaterialDB (src: constructor RTTI).
-extern unsigned char* DAT_1458cf070;
-extern void BSResource_EntryDB_Force_3(void* database, void** handle);
-
-bool lambda_a231e284_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force_3(DAT_1458cf070, handle);
-    return true;
-}
-}   // namespace f4m_140cbee50
-
-// @f4 0x140cbee60
-// <lambda_a231e2849dca5a9dbecbcb6bb5a37d18>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140cbee70 {
-extern void* DAT_1458cf070;
-void BSResource_EntryDB_Force_3(void* apManager, void* apArg);
-
-bool lambda_a231e284(void* apArg)
-{
-	BSResource_EntryDB_Force_3(DAT_1458cf070, apArg);
-	return true;
-}
-}   // namespace f4m_140cbee70
 
 // @f4 0x140cbef70
 // <lambda_442e236275db14ec2f8f36f527e361fb>::operator()   bsqueuedresourcecollection.h:251

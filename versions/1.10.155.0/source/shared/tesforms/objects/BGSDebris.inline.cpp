@@ -3,6 +3,7 @@
 class __declspec(dllexport) BGSPreloadable;
 struct __declspec(dllexport) BGSDebrisData;
 
+#include "bscore/bssimplelist.h"
 #include "bscore/bstarray.h"
 #include "bsresource/bsresourceid.h"
 #include "shared/formcomponents/bgspreloadable.h"
@@ -11,16 +12,24 @@ struct __declspec(dllexport) BGSDebrisData;
 #include "shared/tesforms/objects/bgsdebris.h"
 #include "shared/tesforms/objects/tesobjectdef.h"
 
+template BSSimpleList<BGSDebrisData *>::BSSimpleList(BGSDebrisData *const &);
+template BSSimpleList<BGSDebrisData *>::BSSimpleList<BGSDebrisData *>();
 template BSTArray<BSResource::ID, BSTArrayHeapAllocator>::BSTArray<BSResource::ID, BSTArrayHeapAllocator>();
 template ConcreteFormFactory<BGSDebris, 91>::ConcreteFormFactory(char const *);
 template ConcreteObjectFormFactory<BGSDebris, 91, 36, 6>::ConcreteObjectFormFactory(char const *);
+template BSSimpleList<BGSDebrisData *>::~BSSimpleList<BGSDebrisData *>();
 template BSTArray<BSResource::ID, BSTArrayHeapAllocator>::~BSTArray<BSResource::ID, BSTArrayHeapAllocator>();
 template ConcreteFormFactory<BGSDebris, 91>::~ConcreteFormFactory<BGSDebris, 91>();
 template ConcreteObjectFormFactory<BGSDebris, 91, 36, 6>::~ConcreteObjectFormFactory<BGSDebris, 91, 36, 6>();
+template void BSSimpleList<BGSDebrisData *>::AddHead(BGSDebrisData *const &, BSSimpleList<BGSDebrisData *> * (*)(BGSDebrisData *, void *), void *);
 template void BSTArray<BSResource::ID, BSTArrayHeapAllocator>::Clear(bool);
 template void BSTArray<BSResource::ID, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 template ENUM_FORM_ID ConcreteFormFactory<BGSDebris, 91>::GetFormID() const;
 template char const * ConcreteFormFactory<BGSDebris, 91>::GetFormName() const;
+template BGSDebrisData *const & BSSimpleList<BGSDebrisData *>::GetItem() const;
+template BSSimpleList<BGSDebrisData *> * BSSimpleList<BGSDebrisData *>::GetNext() const;
 template OBJECT_CATEGORY_TYPE ConcreteObjectFormFactory<BGSDebris, 91, 36, 6>::GetObjectCategory() const;
 template char const * ConcreteObjectFormFactory<BGSDebris, 91, 36, 6>::GetObjectName() const;
 template OBJECT_TYPE ConcreteObjectFormFactory<BGSDebris, 91, 36, 6>::GetObjectType() const;
+template void BSSimpleList<BGSDebrisData *>::Insert(BGSDebrisData *, int (*)(BGSDebrisData *, BGSDebrisData *), BSSimpleList<BGSDebrisData *> * (*)(BGSDebrisData *, void *), void *);
+template bool BSSimpleList<BGSDebrisData *>::IsEmpty() const;

@@ -977,68 +977,6 @@ bool lambda_f9728c43(ManagedObject* const& object)
 }
 }   // namespace f4m_1403ab820
 
-// @f4 0x1403ab910
-// BSSimpleList<TESGrass *>::~BSSimpleList<TESGrass *>   bssimplelist.inl:40
-namespace f4m_1403ab920 {
-struct ListNode {
-    void* field_0;
-    ListNode* next;
-};
-
-extern int DAT_1438cce00;
-extern char DAT_1438cc980;
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, int flags);
-
-// Releases every node of a singly linked list, recursively releasing each node's own list.
-void BSSimpleList_dtor(ListNode* list)
-{
-    while (list->next) {
-        ListNode* next = list->next->next;
-        list->next->next = 0;
-        ListNode* node = list->next;
-        if (node) {
-            BSSimpleList_dtor(node);
-            if (DAT_1438cce00 != 2)
-                MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-            MemoryManager_Deallocate(&DAT_1438cc980, node, 0);
-        }
-        list->next = next;
-    }
-    list->field_0 = 0;
-}
-}   // namespace f4m_1403ab920
-
-// @f4 0x1403aba10
-// BSSimpleList<TESGrass *>::`scalar deleting destructor'
-namespace f4m_1403aba20 {
-extern int DAT_1438cce00;
-extern BSSpinLock DAT_1438cc980;
-extern void MemoryManager_UpdateInitState(BSSpinLock*, int*);
-extern void MemoryManager_Deallocate(BSSpinLock*, void*, int);
-extern void BSSimpleList_RemoveAll(void*, int, int);
-
-// Stand-in (Q5 flagged until include/ has the class).
-class Cls1403aba20 {
-public:
-    void* vtbl;             // +0x00 (unused here; shape-compatible)
-
-    Cls1403aba20* BSSimpleList_scalar_deleting_destructor(int flags);
-};
-
-Cls1403aba20* Cls1403aba20::BSSimpleList_scalar_deleting_destructor(int flags)
-{
-    BSSimpleList_RemoveAll(this, 0, 0);
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(&DAT_1438cc980, this, 0);
-    }
-    return this;
-}
-}   // namespace f4m_1403aba20
-
 // @f4 0x1403abb50
 // TESLandTexture::`scalar deleting destructor'
 namespace f4m_1403abb60 {
@@ -1077,106 +1015,6 @@ Object* TESLandTexture_scalar_deleting_destructor(Object* apThis, unsigned int a
 	return apThis;
 }
 }   // namespace f4m_1403abb60
-
-// @f4 0x1403abbc0
-// BSSimpleList<TESGrass *>::AddHead   bssimplelist.inl:93
-namespace f4m_1403abbd0 {
-struct ListEntry
-{
-    void* item;
-    ListEntry* next;
-
-    explicit ListEntry(void* value) : item(value), next(0) {}
-};
-
-struct MemoryManager;
-extern MemoryManager DAT_1438cc980;
-extern int32_t DAT_1438cce00;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
-
-inline void* AllocateListEntry()
-{
-    if (DAT_1438cce00 != 2)
-        MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-    return MemoryManager_Allocate(&DAT_1438cc980, sizeof(ListEntry), 0, false);
-}
-
-typedef ListEntry* (*CreateEntry)(void* item, void* context);
-
-void BSSimpleList_AddHead(ListEntry* head, void* const& item, CreateEntry create, void* context)
-{
-    void* value = item;
-    if (value)
-    {
-        if (head->item)
-        {
-            ListEntry* previous;
-            if (create)
-                previous = create(head->item, context);
-            else
-                previous = new (AllocateListEntry()) ListEntry(head->item);
-            previous->next = head->next;
-            head->next = previous;
-            value = item;
-        }
-        head->item = value;
-    }
-}
-}   // namespace f4m_1403abbd0
-
-// @f4 0x1403abc60
-// BSSimpleList<TESGrass *>::AddTail   bssimplelist.inl:237
-namespace f4m_1403abc70 {
-struct ListItem;
-
-struct ListNode
-{
-    ListItem* item;
-    ListNode* next;
-
-    explicit ListNode(ListItem* value) : item(value), next(0) {}
-};
-
-struct MemoryManager;
-extern MemoryManager DAT_1438cc980;
-extern int32_t DAT_1438cce00;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
-
-typedef ListNode* (*CreateListNode)(ListItem* item, void* context);
-
-void BSSimpleList_AddTail(ListNode* head, ListItem* const& item, CreateListNode createNode, void* context)
-{
-    if (item)
-    {
-        ListNode* tail = head;
-        while (tail->next)
-        {
-            tail = tail->next;
-        }
-        if (tail->item)
-        {
-            if (createNode)
-            {
-                tail->next = createNode(item, context);
-                return;
-            }
-            if (DAT_1438cce00 != 2)
-            {
-                MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-            }
-            void* storage = MemoryManager_Allocate(&DAT_1438cc980, sizeof(ListNode), 0, false);
-            tail->next = storage ? new (storage) ListNode(item) : 0;
-        }
-        else
-        {
-            tail->item = item;
-        }
-    }
-}
-}   // namespace f4m_1403abc70
 
 // @f4 0x1403abd30
 // ConcreteFormFactory<TESLandTexture,23>::Create   tesform.h:210
@@ -1265,23 +1103,6 @@ TESForm* ConcreteFormFactory<TESLandTexture, 23>::Create()
 }
 }   // namespace f4m_1403abd40
 
-// @f4 0x1403abe20
-// BSSimpleList<TESGrass *>::IsInList   bssimplelist.inl:52
-namespace f4m_1403abe30 {
-struct ListNode
-{
-    uint64_t value;
-    ListNode* next;
-};
-
-bool BSSimpleList_IsInList(ListNode* node, const uint64_t& value)
-{
-    while (node != NULL && node->value != value)
-        node = node->next;
-    return node != NULL;
-}
-}   // namespace f4m_1403abe30
-
 // @f4 0x1403abe40
 // BSSimpleList<TESGrass *>::Remove   bssimplelist.inl:125
 namespace f4m_1403abe50 {
@@ -1353,46 +1174,6 @@ void BSSimpleList_Remove(ListNode* list, void* const* item, NodeDeleter deleter,
     }
 }
 }   // namespace f4m_1403abe50
-
-// @f4 0x1403abf70
-// BSSimpleList<TESGrass *>::RemoveAll   bssimplelist.inl:19
-namespace f4m_1403abf80 {
-extern "C" {
-extern uint32_t DAT_1438cce00;
-extern uint8_t DAT_1438cc980[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
-}
-
-static inline void HeapFree(void* ptr) {
-    if (DAT_1438cce00 != 2) {
-        MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-    }
-    MemoryManager_Deallocate(DAT_1438cc980, ptr, 0);
-}
-
-void BSSimpleList_RemoveAll(void** self, void (*fn)(void*, void*), void* ctx) {
-    if (self[1] != nullptr) {
-        void* next;
-        do {
-            void** node = static_cast<void**>(self[1]);
-            next = node[1];
-            node[1] = nullptr;
-            if (fn != nullptr) {
-                fn(self[1], ctx);
-            } else {
-                void* p = self[1];
-                if (p != nullptr) {
-                    BSSimpleList_RemoveAll(static_cast<void**>(p), nullptr, nullptr);
-                    HeapFree(p);
-                }
-            }
-            self[1] = next;
-        } while (next != nullptr);
-    }
-    self[0] = nullptr;
-}
-}   // namespace f4m_1403abf80
 
 // @f4 0x1403ac040
 // BSSimpleList<TESGrass *>::RemoveHead   bssimplelist.inl:190

@@ -463,36 +463,6 @@ Obj* BSTArray_ctor(Obj* self)
 }
 }   // namespace f4m_140269c50
 
-// @f4 0x140269d50
-// BSSemaphore::BSSemaphore   bssemaphore.h:60
-namespace f4m_140269d60 {
-struct Semaphore
-{
-    HANDLE handle;
-};
-
-Semaphore* BSSemaphore_ctor(Semaphore* semaphore)
-{
-    semaphore->handle = CreateSemaphoreA(nullptr, 0, 1, nullptr);
-    return semaphore;
-}
-}   // namespace f4m_140269d60
-
-// @f4 0x140269d80
-// BSSemaphoreBase::BSSemaphoreBase   bssemaphore_win32.inl:22
-namespace f4m_140269d90 {
-// A counting semaphore.
-struct Semaphore {
-    HANDLE handle;
-};
-
-// Creates the semaphore with the given initial and maximum count.
-Semaphore* BSSemaphoreBase_ctor(Semaphore* semaphore, LONG initialCount, LONG maximumCount) {
-    semaphore->handle = CreateSemaphoreA(0, initialCount, maximumCount, 0);
-    return semaphore;
-}
-}   // namespace f4m_140269d90
-
 // @f4 0x140269da0
 // NVFlex::FlexThread::FlexThread   nvflex.cpp:240
 namespace f4m_140269db0 {
@@ -579,28 +549,6 @@ void NVFlex_SimulationPtrArray::BSTArray_dtor()
     BSTArrayHeapAllocator_dtor(this);
 }
 }   // namespace f4m_140269f50
-
-// @f4 0x14026a0f0
-// BSSemaphore::~BSSemaphore
-namespace f4m_14026a100 {
-extern "C" __declspec(dllimport) int __stdcall CloseHandle(void* apHandle);
-
-int BSSemaphore_dtor(void** apThis)
-{
-	return CloseHandle(*apThis);
-}
-}   // namespace f4m_14026a100
-
-// @f4 0x14026a100
-// BSSemaphoreBase::~BSSemaphoreBase   bssemaphore_win32.inl:28
-namespace f4m_14026a110 {
-extern "C" __declspec(dllimport) int __stdcall CloseHandle(void* apHandle);
-
-int BSSemaphoreBase_dtor(void** apThis)
-{
-	return CloseHandle(*apThis);
-}
-}   // namespace f4m_14026a110
 
 // @f4 0x14026a110
 // NVFlex::FlexThread::~FlexThread
@@ -752,17 +700,6 @@ void BSTArray_DestructItems()
 }
 }   // namespace f4m_14026a8b0
 
-// @f4 0x14026a910
-// BGSExplosion::GetForce   bgsexplosion.h:156
-namespace f4m_14026a920 {
-struct Obj {
-    char m_pad_0x0[0x11c];
-    float m_value;
-};
-
-float BGSExplosion_GetForce(Obj* self) { return self->m_value; }
-}   // namespace f4m_14026a920
-
 // @f4 0x14026aa70
 // NVFlex::FlexThread::ThreadProc   nvflex.cpp:246
 namespace f4m_14026aa80 {
@@ -870,17 +807,6 @@ void* init_HandleManagerLock(void) {
     return BSReadWriteLock_ctor(&BSPointerHandleManager_HandleManagerLock);
 }
 }   // namespace f4m_1429bd850
-
-// @f4 0x1429bd850
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::EntryD   bsresourcestreamer.h:162
-namespace f4m_1429bd860 {
-extern uint8_t destroy_MaxKeyValue;
-void* atexit_f(void*);
-
-void* init_MaxKeyValue(void) {
-    return atexit_f(&destroy_MaxKeyValue);
-}
-}   // namespace f4m_1429bd860
 
 // @f4 0x1429bd860
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTraits<BGSTerrainVisibilityDataDB::DBTraits,BSResource::Ent   bsresourcestreamer.h:162
@@ -1359,25 +1285,6 @@ void destroy_MaxKeyValue_10()
 {
 }
 }   // namespace f4m_142b60e50
-
-// @f4 0x142b60e50
-// `dynamic atexit destructor for 'NVFlex::SingletonSDMOpShared<NVFlex::DebrisInstanceManager>::s_instance''
-namespace f4m_142b60e60 {
-struct RefObject_142b60e60
-{
-    virtual ~RefObject_142b60e60();
-    virtual void DeleteThis();
-    volatile long refs;
-};
-extern RefObject_142b60e60* NVFlex_SingletonSDMOpShared_s_instance;
-
-void destroy_s_instance_2()
-{
-    RefObject_142b60e60* object = NVFlex_SingletonSDMOpShared_s_instance;
-    if (object && _InterlockedDecrement(&object->refs) == 0)
-        object->DeleteThis();
-}
-}   // namespace f4m_142b60e60
 
 // @f4 0x142b60eb0
 // NVFlex::`dynamic atexit destructor for 'creatureEvents''

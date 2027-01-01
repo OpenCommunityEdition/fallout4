@@ -1024,8 +1024,6 @@
 "?atexit_f@f4m_1429b8b80@@YAHP6AXXZ@Z": "atexit",
 "?atexit_f@f4m_1429b8bb0@@YAHP6AXXZ@Z": "atexit",
 "?atexit_f@f4m_1429b8be0@@YAHP6AXXZ@Z": "atexit",
-"?lambda_8070c6ed_op_call@Callback_1401e7140@f4m_1401e7140@@QEAAIPEAXPEAUItem_1401e7140@2@@Z": "<lambda_8070c6ed09f52be4e953113e631d0082>::operator()",
-"?lambda_b4f61d57_op_call@f4m_1401e70e0@@YAHPEAUFlagHolder14b5@1@PEAX1@Z": "<lambda_b4f61d57904c0ffecd01dc78c216c0cd>::operator()",
 "?strCombat_f@f4m_1429b7aa0@@3VBSFixedString@1@A": "strCombat",
 "?strCombat_f@f4m_142b5dcf0@@3DA": "strCombat",
 "?strCraftingCS_f@f4m_1429b7b60@@3VBSFixedString@1@A": "strCraftingCS",

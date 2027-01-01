@@ -292,49 +292,6 @@ bool lambda_cb9a9228(EventSink* sink)
 }
 }   // namespace f4m_140ba9810
 
-// @f4 0x140ba9920
-// BSGFxObject::make_unique_ptr<BSGFxShaderFXTarget,Scaleform::GFx::Value,char const [36]>   bsgfxobject.h:91
-namespace f4m_140ba9930 {
-struct Object {
-    virtual void* Destroy(uint32_t flags);
-};
-
-struct Holder {
-    Object* object;
-
-    Holder(Object* value) : object(value) {}
-
-    void Replace(const Holder& other)
-    {
-        if (this != &other) {
-            if (other.object != object) {
-                if (object)
-                    object->Destroy(1);
-                object = other.object;
-            }
-        } else if (other.object) {
-            other.object->Destroy(1);
-        }
-    }
-};
-
-extern char DAT_1438cc980;
-extern int DAT_1438cce00;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool flag);
-Object* BSGFxShaderFXTarget_ctor(void* memory, void* first, void* second);
-
-// Replaces the owned object of a holder with a newly created one.
-void BSGFxObject_make_unique_ptr(Holder* target, void* first, void* second)
-{
-    if (DAT_1438cce00 != 2)
-        MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-    void* memory = MemoryManager_Allocate(&DAT_1438cc980, 0xb0, 0, false);
-    target->Replace(Holder(memory ? BSGFxShaderFXTarget_ctor(memory, first, second) : 0));
-}
-}   // namespace f4m_140ba9930
-
 // @f4 0x140ba9a00
 // TMenuFactory<PromptMenu,&g_pPromptMenuNameA>::TMenuFactory<PromptMenu,&g_pPromptMenuNameA>   tmenufactory.h:39
 namespace f4m_140ba9a10 {
@@ -359,47 +316,6 @@ Registration* TMenuFactory_ctor(Registration* registration, Argument* argument)
     return registration;
 }
 }   // namespace f4m_140ba9a10
-
-// @f4 0x140ba9a90
-// PromptMenuData::PromptMenuData   uimessagedata.h:103
-namespace f4m_140ba9aa0 {
-extern uint8_t DAT_142d24630[];
-void UIMessage_ctor();
-
-uint64_t * PromptMenuData_ctor(uint64_t *argument1,int64_t argument2)
-
-{
-  UIMessage_ctor();
-  *argument1 = (uint64_t)DAT_142d24630;
-  argument1[3] = argument2;
-  if (argument2 != 0) {
-        _InterlockedIncrement((long *)((int *)(argument2 + 8)));
-  }
-  return argument1;
-}
-}   // namespace f4m_140ba9aa0
-
-// @f4 0x140ba9af0
-// PromptMenuData::~PromptMenuData
-namespace f4m_140ba9b00 {
-void UIMessage_dtor(char*);
-extern char DAT_142c9c110[];
-
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void PromptMenuData_dtor(char* arg0)
-{
-    char* value1 = *reinterpret_cast<char**>((arg0 + 0x18));
-    if (value1 != 0) {
-        long value2 = _InterlockedDecrement(reinterpret_cast<long*>((value1 + 0x8)));
-        if (value2 == 0) {
-            char* value3 = *reinterpret_cast<char**>(value1);
-            (*reinterpret_cast<void (***)(char*, uint32_t)>(value1))[0](value1, 1);
-        }
-    }
-    *reinterpret_cast<char**>(arg0) = DAT_142c9c110;
-    UIMessage_dtor(arg0);
-}
-}   // namespace f4m_140ba9b00
 
 // @f4 0x140ba9bc0
 // IPromptMenuRequest::`scalar deleting destructor'
@@ -480,57 +396,6 @@ void *ObjectStub::PromptMenu_scalar_deleting_destructor(unsigned int flag)
     return this;
 }
 }   // namespace f4m_140ba9c40
-
-// @f4 0x140ba9c70
-// PromptMenuData::`scalar deleting destructor'
-namespace f4m_140ba9c80 {
-struct Object;
-struct Object2;
-
-struct Object
-{
-    void* m0; // +0x0
-    uint8_t pad8[0x10];
-    Object2* m18; // +0x18
-};
-
-struct Object2
-{
-    virtual void* vf0(int);
-    int m8; // +0x8
-};
-
-
-extern int DAT_1438cce00;
-extern unsigned char DAT_142c9c110[];
-extern unsigned char DAT_1438cc980[];
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
-void* UIMessage_dtor(void*);
-
-void* PromptMenuData_scalar_deleting_destructor(Object* apArg1, int apArg2)
-{
-    if (apArg1->m18 != 0)
-    {
-        Object2* value = apArg1->m18;
-        if (_InterlockedDecrement((long*)&apArg1->m18->m8) == 0)
-        {
-            value->vf0(1);
-        }
-    }
-    apArg1->m0 = DAT_142c9c110;
-    UIMessage_dtor(apArg1);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_140ba9c80
 
 // @f4 0x142a8a0b0
 // `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''   bspointerhandlemanager.h:615

@@ -1,9 +1,13 @@
 // The inline functions and templates of headers that the original's compiler wrote out for NVFlex.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) BSSemaphore;
+class __declspec(dllexport) BSSemaphoreBase;
 class __declspec(dllexport) Setting;
+class __declspec(dllexport) BGSExplosion;
 class __declspec(dllexport) BGSProjectile;
 class __declspec(dllexport) BSTimer;
 
+#include "bscore/bssemaphore.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstimer.h"
 #include "bscore/bstsingleton.h"
@@ -12,6 +16,7 @@ class __declspec(dllexport) BSTimer;
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "shared/nvflex/debrisinstancemanager.h"
 #include "shared/nvflex/nvflex.local.h"
+#include "shared/tesforms/objects/bgsexplosion.h"
 #include "shared/tesforms/objects/bgsprojectile.h"
 
 template void BSTArray<NVFlex::SpawnCreatureEvent, BSTArrayHeapAllocator>::ConstructItems<NVFlex::SpawnCreatureEvent const &>(unsigned int, unsigned int, NVFlex::SpawnCreatureEvent const &);

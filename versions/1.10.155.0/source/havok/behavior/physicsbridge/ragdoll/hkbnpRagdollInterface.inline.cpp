@@ -55,3 +55,4 @@ template int hkArrayBase<int>::indexOf(int const &, int, int) const;
 template void hkArray<hkReferencedObject *, hkContainerHeapAllocator>::pushBack(hkReferencedObject *const &);
 template hkResult hkArray<hkRefPtr<hkReferencedObject>, hkContainerHeapAllocator>::reserve(int);
 template hkResult hkArray<hkReferencedObject *, hkContainerHeapAllocator>::reserveExactly(int);
+template void hkArray<hkReferencedObject *, hkContainerHeapAllocator>::swap(hkArray<hkReferencedObject *, hkContainerHeapAllocator> &);

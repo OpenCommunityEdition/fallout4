@@ -1519,33 +1519,6 @@ void BSTThreadScrapFunction_dtor(F4Owner* self)
 }
 }   // namespace f4m_1426ee470
 
-// @f4 0x1426ee5c0
-// std::_Func_base<bool,BSScript::Object const &,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::`scalar deleting destructor'
-namespace f4m_1426ee5d0 {
-extern "C" {
-extern uint32_t DAT_1438cce00;
-extern uint8_t DAT_1438cc980[];
-extern uint8_t DAT_143079ac8[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
-}
-
-static inline void HeapFree(void* ptr) {
-    if (DAT_1438cce00 != 2) {
-        MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-    }
-    MemoryManager_Deallocate(DAT_1438cc980, ptr, 0);
-}
-
-void* std_Func_base_scalar_deleting_destructor(void** self, uint32_t flags) {
-    *self = DAT_143079ac8;
-    if (flags & 1) {
-        HeapFree(self);
-    }
-    return self;
-}
-}   // namespace f4m_1426ee5d0
-
 // @f4 0x1426ee610
 // std::_Func_impl<std::_Callable_obj<<lambda_aa508c0490b5d03f84e8df305b079f1d>,0>,BSTThreadScrapSTLAllocator<void>,bool,BSScript::Object const &,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_N
 namespace f4m_1426ee620 {
@@ -1609,30 +1582,6 @@ void* std_Func_impl_scalar_deleting_destructor_2(void** self, uint32_t flags) {
     return self;
 }
 }   // namespace f4m_1426ee670
-
-// @f4 0x1426ee6b0
-// BSScript::Stack::`scalar deleting destructor'
-namespace f4m_1426ee6c0 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-void BSScript_Stack_dtor(void*, int);
-
-void* BSScript_Stack_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    BSScript_Stack_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_1426ee6c0
 
 // @f4 0x1426ee8f0
 // std::_Func_impl<std::_Callable_obj<<lambda_aa508c0490b5d03f84e8df305b079f1d>,0>,BSTThreadScrapSTLAllocator<void>,bool,BSScript::Object const &,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_N   functional:239

@@ -24,6 +24,7 @@ template hkArrayBase<hknpHybridAabbTree<unsigned int, unsigned int, hkAabb16>::L
 template hkArrayBase<hknpHybridAabbTree<unsigned int, unsigned int, hkAabb16>::Node>::hkArrayBase<hknpHybridAabbTree<unsigned int, unsigned int, hkAabb16>::Node>();
 template hkArrayBase<hknpHybridAabbTree<unsigned int, unsigned int, hkAabb16>::PtrPair>::hkArrayBase(hknpHybridAabbTree<unsigned int, unsigned int, hkAabb16>::PtrPair *, int, int);
 template hkInplaceArray<hknpHybridAabbTree<unsigned int, unsigned int, hkAabb16>::Node const *, 128, hkContainerHeapAllocator>::hkInplaceArray(int);
+template hkLocalArray<hkAabb16>::hkLocalArray(int);
 template hkArray<hknpHybridAabbTree<unsigned int, unsigned int, hkAabb16>::PtrPair, hkContainerHeapAllocator>::~hkArray<hknpHybridAabbTree<unsigned int, unsigned int, hkAabb16>::PtrPair, hkContainerHeapAllocator>();
 template hkArrayBase<hknpHybridAabbTree<unsigned int, unsigned int, hkAabb16>::LeafData>::~hkArrayBase<hknpHybridAabbTree<unsigned int, unsigned int, hkAabb16>::LeafData>();
 template hkArrayBase<hknpHybridAabbTree<unsigned int, unsigned int, hkAabb16>::Node>::~hkArrayBase<hknpHybridAabbTree<unsigned int, unsigned int, hkAabb16>::Node>();

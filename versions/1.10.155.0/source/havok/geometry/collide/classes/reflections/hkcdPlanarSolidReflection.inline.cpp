@@ -1,0 +1,19 @@
+// The inline functions and templates of headers that the original's compiler wrote out for hkcdPlanarSolidReflection.cpp, because its code used them.
+// Once the code there uses them itself, their lines can go.
+#include "havok/common/base/container/array/hkarrayutil.h"
+#include "havok/common/base/container/hkcontainerallocators.h"
+#include "havok/common/base/memory/allocator/hkmemoryallocator.h"
+#include "havok/common/base/types/hkbasetypes.h"
+#include "havok/common/base/types/hktrait.h"
+#include "havok/geometry/collide/datastructures/planar/solid/hkcdplanarsolid.h"
+#include "havok/source/common/base/container/array/hkarray.h"
+
+template void hkArrayUtil::destruct<hkcdPlanarSolid::Node>(hkcdPlanarSolid::Node *, int, hkTrait::TraitBool<0>);
+template hkArray<hkcdPlanarSolid::Node, hkContainerHeapAllocator>::hkArray(hkFinishLoadedObjectFlag);
+template hkArrayBase<hkcdPlanarSolid::Node>::hkArrayBase(hkFinishLoadedObjectFlag);
+template hkArray<hkcdPlanarSolid::Node, hkContainerHeapAllocator>::~hkArray<hkcdPlanarSolid::Node, hkContainerHeapAllocator>();
+template hkArrayBase<hkcdPlanarSolid::Node>::~hkArrayBase<hkcdPlanarSolid::Node>();
+template void hkArrayBase<hkcdPlanarSolid::Node>::_clearAndDeallocate(hkMemoryAllocator &);
+template void hkArrayBase<hkcdPlanarSolid::Node>::clear();
+template void hkArray<hkcdPlanarSolid::Node, hkContainerHeapAllocator>::clearAndDeallocate();
+template int hkArrayBase<hkcdPlanarSolid::Node>::getCapacity() const;

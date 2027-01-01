@@ -1482,69 +1482,6 @@ public:
 template void hkArray<hkRelocationInfo, hkContainerHeapAllocator>::setSize(int n);
 }   // namespace f4m_1417e27d0
 
-// @f4 0x1417e28d0
-// hkArray<hkRelocationInfo::Finish,hkContainerHeapAllocator>::swap   hkarray.inl:590
-namespace f4m_1417e28e0 {
-void hkArray_swap(uint64_t *argument1,uint64_t *argument2)
-{
-  uint32_t value1;
-  uint64_t value2;
-
-  value2 = *argument1;
-  *argument1 = *argument2;
-  *argument2 = value2;
-  value1 = *(uint32_t *)(argument1 + 1);
-  *(uint32_t *)(argument1 + 1) = *(uint32_t *)(argument2 + 1);
-  *(uint32_t *)(argument2 + 1) = value1;
-  value1 = *(uint32_t *)((int64_t)argument1 + 0xc);
-  *(uint32_t *)((int64_t)argument1 + 0xc) = *(uint32_t *)((int64_t)argument2 + 0xc);
-  *(uint32_t *)((int64_t)argument2 + 0xc) = value1;
-  return;
-}
-}   // namespace f4m_1417e28e0
-
-// @f4 0x1417e2900
-// hkArray<hkRelocationInfo::Global,hkContainerHeapAllocator>::swap   hkarray.inl:590
-namespace f4m_1417e2910 {
-void hkArray_swap_2(uint64_t *argument1,uint64_t *argument2)
-{
-  uint32_t value1;
-  uint64_t value2;
-
-  value2 = *argument1;
-  *argument1 = *argument2;
-  *argument2 = value2;
-  value1 = *(uint32_t *)(argument1 + 1);
-  *(uint32_t *)(argument1 + 1) = *(uint32_t *)(argument2 + 1);
-  *(uint32_t *)(argument2 + 1) = value1;
-  value1 = *(uint32_t *)((int64_t)argument1 + 0xc);
-  *(uint32_t *)((int64_t)argument1 + 0xc) = *(uint32_t *)((int64_t)argument2 + 0xc);
-  *(uint32_t *)((int64_t)argument2 + 0xc) = value1;
-  return;
-}
-}   // namespace f4m_1417e2910
-
-// @f4 0x1417e2930
-// hkArray<hkRelocationInfo::Import,hkContainerHeapAllocator>::swap   hkarray.inl:590
-namespace f4m_1417e2940 {
-void hkArray_swap_3(uint64_t *argument1,uint64_t *argument2)
-{
-  uint32_t value1;
-  uint64_t value2;
-
-  value2 = *argument1;
-  *argument1 = *argument2;
-  *argument2 = value2;
-  value1 = *(uint32_t *)(argument1 + 1);
-  *(uint32_t *)(argument1 + 1) = *(uint32_t *)(argument2 + 1);
-  *(uint32_t *)(argument2 + 1) = value1;
-  value1 = *(uint32_t *)((int64_t)argument1 + 0xc);
-  *(uint32_t *)((int64_t)argument1 + 0xc) = *(uint32_t *)((int64_t)argument2 + 0xc);
-  *(uint32_t *)((int64_t)argument2 + 0xc) = value1;
-  return;
-}
-}   // namespace f4m_1417e2940
-
 // @f4 0x1417e2960
 // hkSubStreamWriter::tell   hksubstreamwriter.h:67
 namespace f4m_1417e2970 {

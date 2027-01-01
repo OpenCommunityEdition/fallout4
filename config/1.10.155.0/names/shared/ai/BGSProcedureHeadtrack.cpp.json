@@ -384,7 +384,6 @@
 "?QInstanceS_2_destroy_Instance_6@f4m_142b519f0@@YAXXZ": "??__FInstance@?1??QInstanceS@?$BGSPackageDataTypeCheck@VIAITarget@@VBGSPackageDataRef@@@@SAPEBV1@XZ@YAXXZ",
 "?QTypeS_2_destroy_str@f4m_140011d60@@3PAEA": "??__Fstr@?1??QTypeS@IAITarget@@SAAEBVBSFixedString@@XZ@YAXXZ",
 "?RegisterProcedureHeadtrackFactory@f4m_14000f870@@YAXXZ": "?InitSDM@BGSProcedureHeadtrack@@SAXXZ",
-"?ReleaseEntry@EntryDBBase_1400124f0@BSResource@f4m_1400124f0@@QEAAXPEAUEntry_1400124f0@23@I@Z": "?ReleaseEntry@?$EntryDBBase@U?$EntryDBTraits@UDBTraits@LipSynchAnimDB@@V?$EntryDB@UDBTraits@LipSynchAnimDB@@@BSResource@@@BSResource@@@BSResource@@AEAAXPEAV?$Entry@PEAVLipSynchAnim@@UCArgs@?$EntryDBTraits@UDBTraits@LipSynchAnimDB@@V?$EntryDB@UDBTraits@LipSynchAnimDB@@@BSResource@@@BSResource@@@2@I@Z",
 "?SubgraphDataUtils_init_EmptyIdentifierSC@f4m_1429a0410@@YAXXZ": "SubgraphDataUtils::`dynamic initializer for 'EmptyIdentifierSC''",
 "?SubgraphIdentifier_ctor@f4m_1429a0410@@YAXPEAXH@Z": "??0SubgraphIdentifier@@QEAA@_K@Z",
 "?atexit_f@f4m_140011d60@@YAHPEAX@Z": "atexit",

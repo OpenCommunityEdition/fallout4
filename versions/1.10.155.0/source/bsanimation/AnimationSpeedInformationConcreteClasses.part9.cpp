@@ -898,33 +898,6 @@ unsigned char ResolveEntryAndInvoke_1416f17d0(EntryOwner_1416f17d0* self, void**
 }
 }   // namespace f4m_1416f17d0
 
-// @f4 0x1416f1ba0
-// BSTTuple<float,AnimationSpeedInformationTypes::RequestedSpeed>::BSTTuple<float,AnimationSpeedInformationTypes::RequestedSpeed>   bsttuple.h:29
-namespace f4m_1416f1bb0 {
-// A member object whose layout is not known yet.
-struct Member_1416f1bb0
-{
-    uint8_t unk00;
-};
-
-void AnimationSpeedInformationTypes_RequestedSpeed_ctor(Member_1416f1bb0* member); // constructor
-
-struct Object_1416f1bb0
-{
-    Object_1416f1bb0* BSTTuple_ctor();
-
-    uint32_t unk00;
-    Member_1416f1bb0 member; // 0x04
-};
-
-// Constructor: builds the member at 0x04.
-Object_1416f1bb0* Object_1416f1bb0::BSTTuple_ctor()
-{
-    AnimationSpeedInformationTypes_RequestedSpeed_ctor(&member);
-    return this;
-}
-}   // namespace f4m_1416f1bb0
-
 // @f4 0x1416f2330
 // CollectionAnimationSpeedContour::`scalar deleting destructor'
 namespace f4m_1416f2340 {
@@ -1036,28 +1009,6 @@ void* SpeedSampledAnimationSpeedContour_scalar_deleting_destructor(void* apArg1,
     return apArg1;
 }
 }   // namespace f4m_1416f24a0
-
-// @f4 0x1416f2750
-// BSTArray<BSTTuple<float,AnimationSpeedInformationTypes::RequestedSpeed>,BSTArrayHeapAllocator>::ConstructDefaultItems   bstarray.inl:1313
-namespace f4m_1416f2760 {
-void AnimationSpeedInformationTypes_RequestedSpeed_ctor(void* item);
-
-struct Owner_1416f2760
-{
-    uint64_t* items;
-};
-
-void BSTArray_ConstructDefaultItems(Owner_1416f2760* owner, uint32_t start, uint32_t count)
-{
-    uint8_t* item = (uint8_t*)&owner->items[start];
-    for (uint32_t i = 0; i < count; ++i)
-    {
-        if (item != 0)
-            AnimationSpeedInformationTypes_RequestedSpeed_ctor(item + 4);
-        item += 8;
-    }
-}
-}   // namespace f4m_1416f2760
 
 // @f4 0x1416f27f0
 // BSTDerivedCreator<CollectionAnimationSpeedContour,AnimationSpeedContour>::Create   bstcreatefactory.h:110
@@ -1252,52 +1203,6 @@ AnimationSpeedContour* BSTDerivedCreator<SpeedSampledAnimationSpeedContour, Anim
     return (AnimationSpeedContour*)new SpeedSampledAnimationSpeedContour();
 }
 }   // namespace f4m_1416f2930
-
-// @f4 0x1416f3000
-// BSTArray<BSTTuple<float,AnimationSpeedInformationTypes::RequestedSpeed>,BSTArrayHeapAllocator>::SetSize   bstarray.inl:380
-namespace f4m_1416f3010 {
-struct BSTTupleFloatAnimationSpeedInformationTypes_RequestedSpeed;  // BSTTuple<float,AnimationSpeedInformationTypes::RequestedSpeed>
-// BSTArrayHeapAllocator::Allocate  // src: modding community (Buffout 4 PDB)
-bool BSTArrayHeapAllocator_Allocate(BSTArrayHeapAllocator* allocator, uint32_t count, uint32_t itemSize);
-// BSTArrayHeapAllocator::Reallocate  // src: modding community (Buffout 4 PDB)
-bool BSTArrayHeapAllocator_Reallocate(BSTArrayHeapAllocator* allocator, uint32_t minCount, uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize);
-
-// BSTArray<BSTTuple<float,AnimationSpeedInformationTypes::RequestedSpeed>, BSTArrayHeapAllocator>
-struct BSTTupleFloatAnimationSpeedInformationTypes_RequestedSpeedArray : BSTArrayHeapAllocator, BSTArrayBase {
-    bool SetSize(uint32_t newSize);  // BSTArray::SetSize  // src: modding community (Buffout 4 PDB)
-    // BSTArray::ConstructItems  // src: modding community (Buffout 4 PDB)
-    void BSTArray_ConstructDefaultItems(uint32_t start, uint32_t count);
-};
-
-// Sets the item count, growing the block when needed and constructing the new items (the items need no
-// destructor); false when the block could not grow.
-bool BSTTupleFloatAnimationSpeedInformationTypes_RequestedSpeedArray::SetSize(uint32_t newSize)
-{
-    bool result = true;
-    if (newSize == 0) {
-        if (data) {
-            size = 0;
-        }
-    } else if (newSize == size) {
-        result = true;
-    } else if (newSize > capacity) {
-        if (capacity == 0) {
-            result = BSTArrayHeapAllocator_Allocate(this, newSize, 8  /* sizeof(BSTTuple<float,AnimationSpeedInformationTypes::RequestedSpeed>) */);
-        } else {
-            result = BSTArrayHeapAllocator_Reallocate(this, newSize, size, 0, 0, 8  /* sizeof(BSTTuple<float,AnimationSpeedInformationTypes::RequestedSpeed>) */);
-        }
-        if (result) {
-            BSTArray_ConstructDefaultItems(size, newSize - size);
-        }
-    } else if (newSize >= size) {
-        BSTArray_ConstructDefaultItems(size, newSize - size);
-    }
-    if (result) {
-        size = newSize;
-    }
-    return result;
-}
-}   // namespace f4m_1416f3010
 
 // @f4 0x142ae0e20
 // `anonymous namespace'::`dynamic initializer for 'CollectionAnimationSpeedContourNameSC''   animationspeedinformationconcreteclasses.cpp:28

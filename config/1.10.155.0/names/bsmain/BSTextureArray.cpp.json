@@ -587,6 +587,7 @@
 "?DAT_14609a150@f4m_141cec5d0@@3PAEA": "?cBuffer@?1??QBuffer@?$BSTSingletonSDMOpStaticBuffer@VMasterTextureDB@BSTextureArray@@@@SAPEAXXZ@4PADA",
 "?DAT_14609a150@f4m_141cec600@@3PAEA": "?cBuffer@?1??QBuffer@?$BSTSingletonSDMOpStaticBuffer@VMasterTextureDB@BSTextureArray@@@@SAPEAXXZ@4PADA",
 "?Deallocate@MemoryManager@@QEAAXPEAX_N@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
+"?SetSize@Arr_141cee2e0@f4m_141cee2e0@@QEAA_NI@Z": "?SetSize@?$BSTArray@UID@BSResource@@VBSTArrayHeapAllocator@@@@QEAA_NI@Z",
 "BSBTreeFile_MemoryPager_dtor": "??1MemoryPager@BSBTreeFile@@IEAA@XZ",
 "BSBTreeFile_PGFSEDL_MoveToNode": "?MoveToNode@?$PGFSEDL@UIDToVirtualEntry@MasterTexture@BSTextureArray@@UID@BSResource@@$0IAA@@BSBTreeFile@@CAXPEIAULeafNode@12@I0II@Z",
 "BSBTreeFile_PGFSEDL_TryInsertAt": "?TryInsertAt@?$PGFSEDL@UIDToVirtualEntry@MasterTexture@BSTextureArray@@UID@BSResource@@$0IAA@@BSBTreeFile@@SA_NPEAULeafNode@12@AEBUIDToVirtualEntry@MasterTexture@BSTextureArray@@I@Z",

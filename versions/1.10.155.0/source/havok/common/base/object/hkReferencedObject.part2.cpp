@@ -388,20 +388,6 @@ void* getVtablehkBaseObject_f()
 }
 }   // namespace f4m_1414ba380
 
-// @f4 0x1414ba390
-// hkSingleton<hkReferencedObjectLock>::hkSingleton<hkReferencedObjectLock>   hksingleton.h:61
-namespace f4m_1414ba3a0 {
-// src: PC_PDB_2019 0x1414ba3a0  hkSingleton<hkReferencedObjectLock>::hkSingleton<hkReferencedObjectLock>()
-struct hkSingleton_ctor
-{
-    hkSingleton_ctor();
-};
-
-hkSingleton_ctor::hkSingleton_ctor()
-{
-}
-}   // namespace f4m_1414ba3a0
-
 // @f4 0x1414ba3c0
 // hkMultiThreadCheck::hkMultiThreadCheck   hkmultithreadcheck.h:208
 namespace f4m_1414ba3d0 {
@@ -624,41 +610,6 @@ extern "C" void hkReferencedObjectLock_lock(Cls_1414ba600* self)
     tls->marker = 0x23df4554U;
 }
 }   // namespace f4m_1414ba600
-
-// @f4 0x1414ba650
-// hkSingleton<hkReferencedObjectLock>::replaceInstance   hksingleton.h:34
-namespace f4m_1414ba660 {
-extern "C" void* hkSingleton_s_instance;
-
-struct Cls_1414ba660 {
-    void* vtable;
-    volatile long refCount;
-    uint16_t unk0c;
-    uint16_t unk0e;
-    uint16_t unk10;
-};
-
-extern "C" void hkSingleton_replaceInstance(Cls_1414ba660* obj)
-{
-    Cls_1414ba660* p = static_cast<Cls_1414ba660*>(hkSingleton_s_instance);
-    if (p != nullptr && *reinterpret_cast<uint16_t*>(reinterpret_cast<uint8_t*>(p) + 0xa) != 0) {
-        long old;
-        long val;
-        do {
-            old = p->refCount;
-            val = (old - 1) ^ old;
-            val = (val & 0xFFFF) ^ old;
-        } while (_InterlockedCompareExchange(&p->refCount, val, old) != old);
-        if ((val & 0xFFFF) == 0) {
-            void** vt = static_cast<void**>(p->vtable);
-            typedef void (*Fn)(Cls_1414ba660*);
-            Fn fn = reinterpret_cast<Fn>(vt[3]);
-            fn(p);
-        }
-    }
-    hkSingleton_s_instance = obj;
-}
-}   // namespace f4m_1414ba660
 
 // @f4 0x1414ba6b0
 // hkReferencedObjectLock::unlock   hkreferencedobject.cpp:75

@@ -1398,42 +1398,6 @@ BSContainer::ForEachResult BSTArray<BGSInventoryItem, BSTArrayHeapAllocator>::Fo
 }
 }   // namespace f4m_1406d32f0
 
-// @f4 0x1406d3390
-// BGSInventoryList::ForEach<ValidateAndAddToObjectListFunctor>   bgsinventorylist.h:147
-namespace f4m_1406d33a0 {
-// The engine's read/write lock (BSReadWriteLock).
-struct ReadWriteLock1406d33a0 {
-    uint32_t writerThread;
-    uint32_t lockCount;
-};
-void BSReadWriteLock_LockForRead(ReadWriteLock1406d33a0* lock) throw();  // lock for reading
-void BSReadWriteLock_UnlockRead(ReadWriteLock1406d33a0* lock);          // unlock after reading
-
-// Holds a read lock for the lifetime of the scope.
-struct ReadLockGuard1406d33a0 {
-    explicit ReadLockGuard1406d33a0(ReadWriteLock1406d33a0* lock) : lock(lock) { BSReadWriteLock_LockForRead(lock); }
-    ~ReadLockGuard1406d33a0() { if (lock) BSReadWriteLock_UnlockRead(lock); }
-    ReadWriteLock1406d33a0* lock;
-};
-
-struct Collection1406d33a0 {
-    char pad00[0x58];
-    char items[0x20];             // 58
-    ReadWriteLock1406d33a0 lock;  // 78
-
-    void BGSInventoryList_ForEach(void* argument);
-};
-// Work on the items with `argument`.
-void BSTArray_ForEach(void* items, void* argument) throw();
-
-// Run BSTArray_ForEach on the items under the read lock.
-void Collection1406d33a0::BGSInventoryList_ForEach(void* argument)
-{
-    ReadLockGuard1406d33a0 guard(&lock);
-    BSTArray_ForEach(items, argument);
-}
-}   // namespace f4m_1406d33a0
-
 // @f4 0x1406d33e0
 // TESContainer::ForEachContainerObject<<lambda_c4051fff2e1a86eb81d786504a110ee9> >   tescontainer.h:183
 namespace f4m_1406d33f0 {
@@ -1943,19 +1907,6 @@ void BSTDerivedCreator_Destroy(void*, IProcedure* product)
 }   // namespace f4m_1406d3a90
 #pragma pop_macro("IProcedure_DESTRUCTOR_DECLARED")
 
-// @f4 0x1406d3aa0
-// BGSPackageDataTypeCheck<BGSPackageDataObjectList,BGSPackageDataObjectList>::GetDefaultTypeName   ipackagedata.h:148
-namespace f4m_1406d3ab0 {
-// src: reasoned name
-
-extern unsigned char kPackageDataObjectListTypeName[];
-
-void* BGSPackageDataTypeCheck_GetDefaultTypeName()
-{
-    return kPackageDataObjectListTypeName;
-}
-}   // namespace f4m_1406d3ab0
-
 // @f4 0x1406d3ab0
 // BGSProcedureFind::GetMentalOnly   bgsprocedurefind.h:72
 namespace f4m_1406d3ac0 {
@@ -1991,19 +1942,6 @@ uint8_t BGSProcedureTyped_GetParamRequired(const void*, uint32_t index)
     return kProcedureFindParamTypes_f[index].type;
 }
 }   // namespace f4m_1406d3ad0
-
-// @f4 0x1406d3ae0
-// BGSPackageDataTypeCheck<BGSPackageDataObjectList,BGSPackageDataObjectList>::GetTypeName   ipackagedata.h:143
-namespace f4m_1406d3af0 {
-// src: reasoned name
-
-extern unsigned char kPackageDataObjectListTypeName[];
-
-void* BGSPackageDataTypeCheck_GetTypeName()
-{
-    return kPackageDataObjectListTypeName;
-}
-}   // namespace f4m_1406d3af0
 
 // @f4 0x1406d3af0
 // BGSProcedureTyped<BGSProcedureBase,&kProcedureFindParamTypes>::QExpectedParamName   bgsprocedure.h:342

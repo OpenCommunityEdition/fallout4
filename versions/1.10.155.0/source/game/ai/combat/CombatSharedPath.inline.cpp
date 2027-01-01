@@ -3,9 +3,16 @@
 class __declspec(dllexport) CombatPathingRequest;
 
 #include "game/ai/combat/combatdefs.h"
+#include "game/ai/combat/combatdelegate.h"
+#include "game/ai/combat/combatevent.h"
+#include "game/ai/combat/combatevents.h"
 #include "game/ai/combat/combatpathingrequest.h"
 #include "game/ai/combat/combattacticalutilities.h"
 
 template CombatTacticalUtilities::FIND_PARTNER_FLAGS CombatFlagsT<__int64>::ConvertFlag<CombatTacticalUtilities::FIND_PARTNER_FLAGS>(__int64, CombatTacticalUtilities::FIND_PARTNER_FLAGS) const;
+template bool CombatEventSource::IsEventRegistered<CombatMovementRequestEvent const>() const;
+template bool CombatEventSource::Notify<CombatMovementRequestEvent>(CombatMovementRequestEvent const &);
+template bool CombatEventSource::NotifyInternal<CombatMovementRequestEvent const>(CombatMovementRequestEvent const &);
+template void CombatDelegate<void (CombatMovementRequestEvent const &)>::operator()(CombatMovementRequestEvent const &) const;
 template bool CombatFlagsT<__int64>::CheckAll(__int64) const;
 template __int64 CombatFlagsT<__int64>::GetValue(unsigned int, __int64) const;

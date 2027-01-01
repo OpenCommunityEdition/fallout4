@@ -15,6 +15,7 @@ struct __declspec(dllexport) IMovementSetPlayerControls;
 #include "bspathfinding/bspathingstream.h"
 #include "bspathfinding/imovementmessageinterface.h"
 #include "bspathfinding/imovementquerydesireddeltas.h"
+#include "bspathfinding/imovementregisteragent.h"
 #include "bspathfinding/imovementselectidle.h"
 #include "bspathfinding/movementagent.h"
 #include "bspathfinding/movementdefines.h"
@@ -26,6 +27,10 @@ struct __declspec(dllexport) IMovementSetPlayerControls;
 #include "shared/pathfinding/movement/imovementplayercontrols.h"
 #include "shared/pathfinding/movement/movementhandleragentplayercontrols.h"
 
+template IMovementPlayerControls * IMovementControllerRegisterInterface::GetInterface<IMovementPlayerControls>();
+template IMovementPlayerControlsFilter * IMovementControllerRegisterInterface::GetInterface<IMovementPlayerControlsFilter>();
+template IMovementMessageInterface * IMovementControllerRegisterInterface::GetInterface<IMovementMessageInterface>();
+template IMovementSelectIdle * IMovementControllerRegisterInterface::GetInterface<IMovementSelectIdle>();
 template bool BSPathingStreamRead::Read<bool>(bool &);
 template bool BSPathingStreamRead::ReadEnum<IMovementSetPlayerControls::PLAYER_CONTROLLED_INPUT>(IMovementSetPlayerControls::PLAYER_CONTROLLED_INPUT &);
 template bool BSPathingStreamWrite::WriteEnum<IMovementSetPlayerControls::PLAYER_CONTROLLED_INPUT>(IMovementSetPlayerControls::PLAYER_CONTROLLED_INPUT);

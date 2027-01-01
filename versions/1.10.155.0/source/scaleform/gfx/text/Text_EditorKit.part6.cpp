@@ -84,88 +84,6 @@ Object* EditorKit_RestrictParams_ctor(Object* apThis)
 }
 }   // namespace f4m_1423ec7f0
 
-// @f4 0x1423ec890
-// Scaleform::AutoPtr<Scaleform::GFx::Text::EditorKit::RestrictParams>::~AutoPtr<Scaleform::GFx::Text::EditorKit::RestrictParams>   sf_autoptr.h:43
-namespace f4m_1423ec8a0 {
-class DispatchInterface1423ec8a0_47 {
-public:
-    virtual void ReservedSlot0() = 0;
-    virtual void ReservedSlot1() = 0;
-    virtual void ReservedSlot2() = 0;
-    virtual void ReservedSlot3() = 0;
-    virtual void ReservedSlot4() = 0;
-    virtual void ReservedSlot5() = 0;
-    virtual void ReservedSlot6() = 0;
-    virtual void ReservedSlot7() = 0;
-    virtual void ReservedSlot8() = 0;
-    virtual void ReservedSlot9() = 0;
-    virtual void ReservedSlot10() = 0;
-    virtual void ReservedSlot11() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
-};
-class DispatchInterface1423ec8a0_57 {
-public:
-    virtual void ReservedSlot0() = 0;
-    virtual void ReservedSlot1() = 0;
-    virtual void ReservedSlot2() = 0;
-    virtual void ReservedSlot3() = 0;
-    virtual void ReservedSlot4() = 0;
-    virtual void ReservedSlot5() = 0;
-    virtual void ReservedSlot6() = 0;
-    virtual void ReservedSlot7() = 0;
-    virtual void ReservedSlot8() = 0;
-    virtual void ReservedSlot9() = 0;
-    virtual void ReservedSlot10() = 0;
-    virtual void ReservedSlot11() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
-};
-class DispatchInterface1423ec8a0_37 {
-public:
-    virtual void ReservedSlot0() = 0;
-    virtual void ReservedSlot1() = 0;
-    virtual void ReservedSlot2() = 0;
-    virtual void ReservedSlot3() = 0;
-    virtual void ReservedSlot4() = 0;
-    virtual void ReservedSlot5() = 0;
-    virtual void ReservedSlot6() = 0;
-    virtual void ReservedSlot7() = 0;
-    virtual void ReservedSlot8() = 0;
-    virtual void ReservedSlot9() = 0;
-    virtual void ReservedSlot10() = 0;
-    virtual void ReservedSlot11() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
-};
-
-extern uint64_t Scaleform_Memory_pGlobalHeap;
-
-void Scaleform_AutoPtr_dtor(uint64_t arg1)
-{
-    const uint64_t value101 = *reinterpret_cast<const uint64_t*>(arg1);
-    if (!(value101 == 0)) {
-        const uint8_t value211 = *reinterpret_cast<const uint8_t*>(arg1 + 0x8);
-        if (!(value211 == 0)) {
-            *reinterpret_cast<uint8_t*>(arg1 + 0x8) = 0;
-            const uint64_t value311 = *reinterpret_cast<const uint64_t*>(value101 + 0x18);
-            const uint32_t atomicValue391 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>((value311 & 0xfffffffffffffffcULL) + 0x8)->fetch_sub(1) - 1);
-            if (!(atomicValue391 != 0)) {
-                const uint64_t value451 = Scaleform_Memory_pGlobalHeap;
-                const uint64_t value521 = *reinterpret_cast<const uint64_t*>(value451);
-                reinterpret_cast<DispatchInterface1423ec8a0_37*>(value451)->Invoke((value311 & 0xfffffffffffffffcULL));
-            }
-            const uint64_t value581 = Scaleform_Memory_pGlobalHeap;
-            const uint64_t value651 = *reinterpret_cast<const uint64_t*>(value101);
-            const uint64_t value681 = *reinterpret_cast<const uint64_t*>(value581);
-            reinterpret_cast<DispatchInterface1423ec8a0_47*>(value581)->Invoke(value651);
-            const uint64_t value741 = Scaleform_Memory_pGlobalHeap;
-            const uint64_t value841 = *reinterpret_cast<const uint64_t*>(value741);
-            reinterpret_cast<DispatchInterface1423ec8a0_57*>(value741)->Invoke(value101);
-        }
-        *reinterpret_cast<uint64_t*>(arg1) = 0;
-    }
-    *reinterpret_cast<uint8_t*>(arg1 + 0x8) = 0;
-}
-}   // namespace f4m_1423ec8a0
-
 // @f4 0x1423ec950
 // Scaleform::GFx::Text::CompositionString::~CompositionString   text_editorkit.cpp:1543
 namespace f4m_1423ec960 {
@@ -359,40 +277,6 @@ void Text_EditorKit_dtor(Object* apThis)
 	Scaleform_RefCountImplCore_dtor(apThis);
 }
 }   // namespace f4m_1423ecac0
-
-// @f4 0x1423ecb30
-// Scaleform::GFx::Text::EditorKit::RestrictParams::~RestrictParams
-namespace f4m_1423ecb40 {
-extern "C" void* Scaleform_Memory_pGlobalHeap;
-
-struct RefCounted_1423ecb40 {
-    void* unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t refAndFlags;
-};
-
-struct RefBlock_1423ecb40 {
-    uint32_t unk00;
-    uint32_t unk04;
-    volatile long refCount;
-};
-
-extern "C" void EditorKit_RestrictParams_dtor(RefCounted_1423ecb40* self)
-{
-    RefBlock_1423ecb40* ref = reinterpret_cast<RefBlock_1423ecb40*>(self->refAndFlags & 0xFFFFFFFFFFFFFFFCULL);
-    if (_InterlockedDecrement(&ref->refCount) == 0) {
-        void** vtable = *reinterpret_cast<void***>(Scaleform_Memory_pGlobalHeap);
-        typedef void (*ReleaseFunc)(void*);
-        ReleaseFunc release = reinterpret_cast<ReleaseFunc>(vtable[0x60 / 8]);
-        release(Scaleform_Memory_pGlobalHeap);
-    }
-    void** vtable = *reinterpret_cast<void***>(Scaleform_Memory_pGlobalHeap);
-    typedef void (*ReleaseFunc)(void*, void*);
-    ReleaseFunc release = reinterpret_cast<ReleaseFunc>(vtable[0x60 / 8]);
-    release(Scaleform_Memory_pGlobalHeap, self->unk00);
-}
-}   // namespace f4m_1423ecb40
 
 // @f4 0x1423ecba0
 // Scaleform::AutoPtr<Scaleform::GFx::Text::EditorKit::RestrictParams>::operator=   sf_autoptr.h:57
@@ -718,40 +602,6 @@ extern "C" Cls_1423281a0* Text_EditorKitBase_scalar_deleting_destructor(Cls_1423
     return self;
 }
 }   // namespace f4m_1423ecfe0
-
-// @f4 0x1423ed020
-// Scaleform::GFx::Text::EditorKit::RestrictParams::`scalar deleting destructor'
-namespace f4m_1423ed030 {
-extern "C" void* Scaleform_Memory_pGlobalHeap;
-
-struct Cls_1423ed030 {
-    void* vtable;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-};
-
-struct RefCount_1423ed030 {
-    uint64_t unk00;
-    volatile long refCount;
-};
-
-extern "C" Cls_1423ed030* EditorKit_RestrictParams_scalar_deleting_destructor(Cls_1423ed030* self, uint32_t flags)
-{
-    RefCount_1423ed030* ref = reinterpret_cast<RefCount_1423ed030*>(self->unk18 & 0xFFFFFFFFFFFFFFFCULL);
-    if (_InterlockedDecrement(&ref->refCount) == 0) {
-        void** vt = *reinterpret_cast<void***>(Scaleform_Memory_pGlobalHeap);
-        reinterpret_cast<void(*)(void*, void*)>(vt[0xC])(Scaleform_Memory_pGlobalHeap, ref);
-    }
-    void** vt2 = *reinterpret_cast<void***>(Scaleform_Memory_pGlobalHeap);
-    reinterpret_cast<void(*)(void*, void*)>(vt2[0xC])(Scaleform_Memory_pGlobalHeap, self->vtable);
-    if (flags & 1) {
-        void** vt3 = *reinterpret_cast<void***>(Scaleform_Memory_pGlobalHeap);
-        reinterpret_cast<void(*)(void*, void*)>(vt3[0xC])(Scaleform_Memory_pGlobalHeap, self);
-    }
-    return self;
-}
-}   // namespace f4m_1423ed030
 
 // @f4 0x1423ed3b0
 // Scaleform::GFx::Text::EditorKit::Advance   text_editorkit.cpp:120
@@ -2410,65 +2260,6 @@ void CompositionString::HighlightText(unsigned __int64 pos, unsigned __int64 len
 } // namespace GFx
 } // namespace Scaleform
 }   // namespace f4m_1423eeaf0
-
-// @f4 0x1423eec40
-// Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::RangeData<void *>,Scaleform::AllocatorLH<Scaleform::RangeData<void *>,2>,Scaleform::ArrayDefaultPolicy> >::InsertAt   sf_array.h:597
-namespace f4m_1423eec50 {
-extern "C" void* memmove_f(void* dst, const void* src, size_t n);
-
-namespace sf_ia_1423eec50 {
-
-struct SpanHeader {
-    uint64_t a;
-    uint64_t b;
-    SpanHeader(const SpanHeader& o) {
-        uint64_t t0 = o.a;
-        uint64_t t1 = o.b;
-        a = t0;
-        b = t1;
-    }
-};
-
-struct RangeItem {
-    SpanHeader p;
-    uint64_t c;
-    RangeItem(const RangeItem& o) : p(o.p), c(o.c) {}
-};
-
-struct ArrayData {
-    RangeItem* Data;
-    size_t Size;
-    size_t Policy;
-};
-
-struct ArrayBase {
-    ArrayData Data;
-    __forceinline void InsertAt(size_t index, const RangeItem& val);
-};
-
-} // namespace sf_ia_1423eec50
-
-extern "C" void Scaleform_ArrayData_Resize(sf_ia_1423eec50::ArrayData* self, size_t newSize);
-
-namespace sf_ia_1423eec50 {
-
-__forceinline void ArrayBase::InsertAt(size_t index, const RangeItem& val) {
-    Scaleform_ArrayData_Resize(&Data, Data.Size + 1);
-    if (index < Data.Size - 1) {
-        memmove_f(Data.Data + index + 1, Data.Data + index, (Data.Size - index - 1) * sizeof(RangeItem));
-    }
-    RangeItem* dst = Data.Data + index;
-    if (dst) {
-        ::new (dst) RangeItem(val);
-    }
-}
-
-} // namespace sf_ia_1423eec50
-
-extern "C" void Scaleform_ArrayBase_InsertAt(sf_ia_1423eec50::ArrayBase* self, size_t index, const sf_ia_1423eec50::RangeItem& val) {
-    self->InsertAt(index, val);
-}
-}   // namespace f4m_1423eec50
 
 // @f4 0x1423eecf0
 // Scaleform::GFx::Text::EditorKit::InvalidateSelectionColors   text_editorkit.cpp:1338
@@ -4378,97 +4169,6 @@ extern "C" void Text_EditorKit_ReleaseCompositionString(Cls_1423f0540* self)
     }
 }
 }   // namespace f4m_1423f0540
-
-// @f4 0x1423f0590
-// Scaleform::RangeDataArray<void *,Scaleform::ArrayLH<Scaleform::RangeData<void *>,2,Scaleform::ArrayDefaultPolicy> >::Iterator::Remove   sf_range.h:448
-namespace f4m_1423f05a0 {
-// src: Scaleform GFx 4.3.28, Kernel/SF_Range.h, RangeDataArray<T,Array>::Iterator::Remove (ArrayLH::RemoveAt inline)
-namespace Scaleform
-{
-typedef unsigned __int64 UPInt;
-typedef __int64 SPInt;
-
-extern "C" void* memmove(void* dst, const void* src, UPInt n);
-
-struct RangeDataStub
-{
-    void* pData;
-    UPInt Length;
-    SPInt Index;
-};
-
-class ArrayLHStub;
-void Scaleform_ArrayData_Resize(ArrayLHStub* array, int mode);
-
-class ArrayLHStub
-{
-public:
-    RangeDataStub* pData;
-    UPInt Size;
-    UPInt GetSize() const { return Size; }
-
-    void RemoveAt(UPInt index)
-    {
-        UPInt count = Size;
-        if (count == 1)
-        {
-            Scaleform_ArrayData_Resize(this, 0);
-            return;
-        }
-        memmove(pData + index, pData + index + 1, (count - index - 1) * sizeof(RangeDataStub));
-        --Size;
-    }
-};
-
-class RangeDataArrayStub
-{
-public:
-    class Iterator
-    {
-    public:
-        RangeDataArrayStub* pArray;
-        SPInt Index;
-        void Remove();
-    };
-
-    UPInt Count() const { return Ranges.GetSize(); }
-
-    ArrayLHStub Ranges;
-};
-
-void RangeDataArrayStub::Iterator::Remove()
-{
-    if (Index >= 0 && UPInt(Index) < pArray->Count())
-        pArray->Ranges.RemoveAt(Index);
-}
-} // Scaleform
-}   // namespace f4m_1423f05a0
-
-// @f4 0x1423f0600
-// Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::RangeData<void *>,Scaleform::AllocatorLH<Scaleform::RangeData<void *>,2>,Scaleform::ArrayDefaultPolicy> >::RemoveAt   sf_array.h:578
-namespace f4m_1423f0610 {
-extern "C" void* memmove_f(void* dest, const void* src, size_t count);
-extern "C" void Scaleform_ArrayData_Resize(void* self, uint64_t index);
-
-struct Cls_1423f0610 {
-    void* data;
-    uint64_t size;
-};
-
-extern "C" void Scaleform_ArrayBase_RemoveAt(Cls_1423f0610* self, uint64_t index)
-{
-    uint64_t count = self->size;
-    if (count == 1) {
-        Scaleform_ArrayData_Resize(self, 0);
-        return;
-    }
-    uint8_t* base = static_cast<uint8_t*>(self->data);
-    uint64_t remaining = count - index - 1;
-    uint8_t* dest = base + (index + index * 2) * 8;
-    memmove_f(dest, dest + 0x18, remaining * 0x18);
-    --self->size;
-}
-}   // namespace f4m_1423f0610
 
 // @f4 0x1423f06f0
 // Scaleform::AutoPtr<Scaleform::GFx::Text::EditorKit::RestrictParams>::Reset   sf_autoptr.h:74

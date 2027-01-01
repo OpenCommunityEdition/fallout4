@@ -22,24 +22,6 @@ hkEnum_ctor::hkEnum_ctor()
 }
 }   // namespace f4m_141993280
 
-// @f4 0x1419932a0
-// hkRefPtr<hkbAssetLoader>::hkRefPtr<hkbAssetLoader>   hkrefptr.inl:11
-namespace f4m_1419932b0 {
-struct Object;
-
-struct Object
-{
-    void* m0; // +0x0
-};
-
-
-Object* hkRefPtr_ctor(Object* apArg1)
-{
-    apArg1->m0 = 0;
-    return apArg1;
-}
-}   // namespace f4m_1419932b0
-
 // @f4 0x1419932b0
 // hkRefPtr<hkbCharacterSetup>::hkRefPtr<hkbCharacterSetup>   hkrefptr.inl:49
 namespace f4m_1419932c0 {
@@ -162,46 +144,6 @@ void* hkStringMap_ctor(void* p) {
 }
 }   // namespace f4m_141993410
 
-// @f4 0x141993420
-// hkStringMap<hkbBehaviorGraph *,hkContainerHeapAllocator>::hkStringMap<hkbBehaviorGraph *,hkContainerHeapAllocator>   hkstringmap.h:48
-namespace f4m_141993430 {
-// src: PC_PDB_2019 0x141993430
-
-struct hkStringMapOperations
-{
-};
-
-struct hkContainerHeapAllocator
-{
-};
-
-class hkbProjectData
-{
-};
-
-template<class Ops, class Alloc>
-class hkCachedHashMap
-{
-public:
-    hkCachedHashMap(Ops ops);
-};
-
-template<class T, class Alloc>
-class hkStringMap : public hkCachedHashMap<hkStringMapOperations, Alloc>
-{
-public:
-    hkStringMap();
-};
-
-template<class T, class Alloc>
-hkStringMap<T, Alloc>::hkStringMap()
-    : hkCachedHashMap<hkStringMapOperations, Alloc>(hkStringMapOperations())
-{
-}
-
-template class hkStringMap<hkbProjectData *, hkContainerHeapAllocator>;
-}   // namespace f4m_141993430
-
 // @f4 0x141993440
 // hkStringMap<hkbProjectData *,hkContainerHeapAllocator>::hkStringMap<hkbProjectData *,hkContainerHeapAllocator>   hkstringmap.h:48
 namespace f4m_141993450 {
@@ -217,45 +159,6 @@ void* hkStringMap_ctor_2(void* pThis)
     return pThis;
 }
 }   // namespace f4m_141993450
-
-// @f4 0x1419934d0
-// hkRefPtr<hkbAssetLoader>::~hkRefPtr<hkbAssetLoader>   hkrefptr.inl:61
-namespace f4m_1419934e0 {
-struct hkReferencedObject {
-    virtual ~hkReferencedObject();
-    virtual void calcContentStatistics();
-    virtual void getClassType();
-    virtual void deleteObj();
-    union {
-        struct {
-            uint16_t m_referenceCount;
-            uint16_t m_memSizeAndFlags;
-        };
-        long m_memSizeAndRefCount;
-    };
-};
-
-struct hkRefPtr_1419934e0 {
-    hkReferencedObject* m_pntr;
-    ~hkRefPtr_1419934e0();
-};
-
-hkRefPtr_1419934e0::~hkRefPtr_1419934e0() {
-    hkReferencedObject* ptr = m_pntr;
-    if (ptr && ptr->m_memSizeAndFlags != 0) {
-        long oldVal;
-        long newVal;
-        do {
-            oldVal = ptr->m_memSizeAndRefCount;
-            newVal = oldVal ^ ((oldVal ^ (oldVal - 1)) & 0xFFFF);
-        } while (_InterlockedCompareExchange(&ptr->m_memSizeAndRefCount, newVal, oldVal) != oldVal);
-        if ((uint16_t)newVal == 0) {
-            ptr->deleteObj();
-        }
-    }
-    m_pntr = nullptr;
-}
-}   // namespace f4m_1419934e0
 
 // @f4 0x141993590
 // hkStorageStringMap<hkbProjectAssetManager::CharacterInfo *,hkContainerHeapAllocator>::~hkStorageStringMap<hkbProjectAssetManager::CharacterInfo *,hkContainerHeapAllocator>   hkstoragestringmap.h:25
@@ -283,19 +186,6 @@ void hkStorageStringMap_dtor_2(void* apArg1)
 }
 }   // namespace f4m_1419935c0
 
-// @f4 0x1419935d0
-// hkStorageStringMap<hkbBehaviorGraph *,hkContainerHeapAllocator>::~hkStorageStringMap<hkbBehaviorGraph *,hkContainerHeapAllocator>   hkstoragestringmap.h:25
-namespace f4m_1419935e0 {
-void hkCachedHashMap_dtor(void*);
-void hkStorageStringMap_clear_3(void*);
-
-void hkStorageStringMap_dtor_3(void* apArg1)
-{
-    hkStorageStringMap_clear_3(apArg1);
-    hkCachedHashMap_dtor(apArg1);
-}
-}   // namespace f4m_1419935e0
-
 // @f4 0x1419935f0
 // hkStorageStringMap<hkbProjectData *,hkContainerHeapAllocator>::~hkStorageStringMap<hkbProjectData *,hkContainerHeapAllocator>   hkstoragestringmap.h:25
 namespace f4m_141993600 {
@@ -308,74 +198,6 @@ void hkStorageStringMap_dtor_4(void* apArg1)
     hkCachedHashMap_dtor(apArg1);
 }
 }   // namespace f4m_141993600
-
-// @f4 0x1419939f0
-// hkRefPtr<hkbAssetLoader>::operator=   hkrefptr.inl:109
-namespace f4m_141993a00 {
-class hkReferencedObject {
-public:
-    virtual ~hkReferencedObject();
-    virtual void calcContentStatistics();
-    virtual void getClassType();
-    virtual void deleteObj();
-
-    union {
-        struct {
-            uint16_t m_referenceCount;
-            uint16_t m_memSizeAndFlags;
-        };
-        long m_memSizeAndRefCount;
-    };
-
-    void addReference() const {
-        if (m_memSizeAndFlags != 0) {
-            long* word = const_cast<long*>(&m_memSizeAndRefCount);
-            long oldVal;
-            long newVal;
-            do {
-                oldVal = *word;
-                newVal = oldVal ^ ((oldVal ^ (oldVal + 1)) & 0xFFFF);
-            } while (_InterlockedCompareExchange(word, newVal, oldVal) != oldVal);
-        }
-    }
-
-    void removeReference() const {
-        if (m_memSizeAndFlags != 0) {
-            long* word = const_cast<long*>(&m_memSizeAndRefCount);
-            long oldVal;
-            long newVal;
-            do {
-                oldVal = *word;
-                newVal = oldVal ^ ((oldVal ^ (oldVal - 1)) & 0xFFFF);
-            } while (_InterlockedCompareExchange(word, newVal, oldVal) != oldVal);
-            if (static_cast<uint16_t>(newVal) == 0) {
-                const_cast<hkReferencedObject*>(this)->deleteObj();
-            }
-        }
-    }
-};
-
-class Obj_141993a00 : public hkReferencedObject {};
-
-template <typename T>
-class hkRefPtr {
-public:
-    T* m_pntr;
-    void operator=(T* e);
-};
-
-// src: PC_PDB_2019 0x141993a00
-template <>
-void hkRefPtr<Obj_141993a00>::operator=(Obj_141993a00* e) {
-    if (e) {
-        e->addReference();
-    }
-    if (m_pntr) {
-        m_pntr->removeReference();
-    }
-    m_pntr = e;
-}
-}   // namespace f4m_141993a00
 
 // @f4 0x141993d60
 // hkStorageStringMap<hkbProjectAssetManager::CharacterInfo *,hkContainerHeapAllocator>::clear   hkstoragestringmap.h:85
@@ -484,68 +306,6 @@ extern "C" void hkStorageStringMap_clear_2(hkCachedHashMap<hkStringMapOperations
     table->clear();
 }
 }   // namespace f4m_141993e00
-
-// @f4 0x141993e80
-// hkStorageStringMap<hkbBehaviorGraph *,hkContainerHeapAllocator>::clear   hkstoragestringmap.h:85
-namespace f4m_141993e90 {
-// src: PC_PDB_2019 0x1417f0620
-// hkStorageStringMap<int,hkContainerHeapAllocator>::clear
-// Original source: Havok/Common/Serialize/Tagfile/Xml/hkXmlTagfileReader.cpp
-
-class Dummy;
-class hkbBehaviorGraph;
-
-struct hkStringMapOperations
-{
-};
-
-template <class OPS, class ALLOC>
-class hkCachedHashMap
-{
-public:
-	Dummy* getIterator() const;
-	hkBool isValid(Dummy* apDummy) const;
-	hk_size_t getKey(Dummy* apDummy) const;
-	Dummy* getNext(Dummy* apDummy) const;
-	void clear();
-};
-
-template <class KEY, class ALLOC>
-class hkStringMap : public hkCachedHashMap<hkStringMapOperations, ALLOC>
-{
-};
-
-template <class KEY, class ALLOC>
-class hkStorageStringMap : public hkStringMap<KEY, ALLOC>
-{
-public:
-	void clear();
-};
-
-namespace hkString
-{
-	void strFree(char* apString, hkMemoryAllocator& arAllocator);
-}
-
-template <>
-void hkStorageStringMap<hkbBehaviorGraph*,hkContainerHeapAllocator>::clear()
-{
-	hkCachedHashMap<hkStringMapOperations, hkContainerHeapAllocator>& rThis = *this;
-	Dummy* pKey = rThis.getIterator();
-
-	for (;;)
-	{
-		hkBool bValid = rThis.isValid(pKey);
-		if (!static_cast<bool>(bValid))
-			break;
-
-		hkString::strFree(reinterpret_cast<char*>(rThis.getKey(pKey)), hkContainerHeapAllocator::s_alloc);
-		pKey = rThis.getNext(pKey);
-	}
-
-	rThis.clear();
-}
-}   // namespace f4m_141993e90
 
 // @f4 0x141993f10
 // hkStorageStringMap<hkbProjectData *,hkContainerHeapAllocator>::clear   hkstoragestringmap.h:85
@@ -760,95 +520,6 @@ const char* hkStorageStringMap<T, A>::insert(const char* key, hkbProjectAssetMan
 template const char* hkStorageStringMap<hkbProjectAssetManager_9942c0::ProjectDependencies*, hkContainerHeapAllocator>::insert(const char*, hkbProjectAssetManager_9942c0::ProjectDependencies*);
 }   // namespace f4m_1419942c0
 
-// @f4 0x141994350
-// hkStorageStringMap<hkbBehaviorGraph *,hkContainerHeapAllocator>::insert   hkstoragestringmap.h:33
-namespace f4m_141994360 {
-typedef size_t hkUlong;
-
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-};
-
-class hkBool
-{
-public:
-    hkBool() {}
-    operator bool() const { return m_bool != 0; }
-
-    char m_bool;
-};
-
-namespace hkString
-{
-    char* strDup(const char* src, hkMemoryAllocator& a);
-}
-
-struct hkContainerHeapAllocator
-{
-    struct Allocator : public hkMemoryAllocator
-    {
-    };
-
-    static hkMemoryAllocator& get(const void*) { return hkContainerHeapAllocator_s_alloc; }
-
-    // hkContainerHeapAllocator::s_alloc
-    static Allocator hkContainerHeapAllocator_s_alloc;
-};
-
-struct hkStringMapOperations;
-
-class Dummy;
-
-template<typename OPS, typename Allocator>
-class hkCachedHashMap
-{
-public:
-    typedef class Dummy* Iterator;
-
-    Iterator findKey(hkUlong key) const;
-    hkBool isValid(Iterator it) const;
-    hkUlong getKey(Iterator it) const;
-    void insert(hkUlong key, hkUlong val);
-    // hkCachedHashMap::setValue (not named in the symbol map)
-    void hkCachedHashMap_setValue(Iterator it, hkUlong val);
-
-    void* m_elem;
-    int m_numElems;
-    int m_hashMod;
-};
-
-template<typename V, typename Allocator>
-class hkStorageStringMap
-{
-public:
-    // Inserts or updates key; new keys are duplicated into the map. Returns the stored key.
-    // src: PC_PDB_2019 0x141994360
-    const char* insert(const char* key, V val)
-    {
-        typename hkCachedHashMap<hkStringMapOperations, Allocator>::Iterator it = m_map.findKey(hkUlong(key));
-        const hkBool valid = m_map.isValid(it);
-        if (!valid)
-        {
-            char* k = hkString::strDup(key, hkContainerHeapAllocator::hkContainerHeapAllocator_s_alloc);
-            m_map.insert(hkUlong(k), hkUlong(val));
-            return k;
-        }
-        const char* k = reinterpret_cast<const char*>(m_map.getKey(it));
-        m_map.hkCachedHashMap_setValue(it, hkUlong(val));
-        return k;
-    }
-
-    hkCachedHashMap<hkStringMapOperations, Allocator> m_map;
-};
-
-class hkbBehaviorGraph;
-class hkbProjectData;
-
-template const char* hkStorageStringMap<hkbBehaviorGraph*, hkContainerHeapAllocator>::insert(const char* key, hkbBehaviorGraph* val);
-}   // namespace f4m_141994360
-
 // @f4 0x1419943f0
 // hkStorageStringMap<hkbProjectData *,hkContainerHeapAllocator>::insert   hkstoragestringmap.h:33
 namespace f4m_141994400 {
@@ -961,18 +632,6 @@ void* hkStringMap_isValid_2(void* apArg1, void* apArg2)
     return apArg2;
 }
 }   // namespace f4m_141994510
-
-// @f4 0x141994520
-// hkStringMap<hkbBehaviorGraph *,hkContainerHeapAllocator>::isValid   hkstringmap.h:161
-namespace f4m_141994530 {
-void hkCachedHashMap_isValid(void*, void*);
-
-void* hkStringMap_isValid_3(void* apArg1, void* apArg2)
-{
-    hkCachedHashMap_isValid(apArg1, apArg2);
-    return apArg2;
-}
-}   // namespace f4m_141994530
 
 // @f4 0x141994540
 // hkStringMap<hkbProjectData *,hkContainerHeapAllocator>::isValid   hkstringmap.h:161

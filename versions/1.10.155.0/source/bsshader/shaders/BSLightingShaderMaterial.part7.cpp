@@ -10920,20 +10920,6 @@ void BSLightingShaderMaterialMultiLayerParallax_OnLoadTextureSet_2(MultiLayerPar
 }
 }   // namespace f4m_14282b300
 
-// @f4 0x14282b380
-// <lambda_a0c30ccb32627e5b15659e18703fd6de>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_14282b390 {
-extern unsigned char* DAT_1458d0800;
-void BSResource_Streamer_RescheduleEntry(void* apList, void* apObject, unsigned int auiValue);
-
-bool lambda_a0c30ccb_op_call(unsigned int* apValue, void** appObject)
-{
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry(DAT_1458d0800 + 0x200, *appObject, *apValue);
-	return false;
-}
-}   // namespace f4m_14282b390
-
 // @f4 0x14282b400
 // <lambda_f565485964f39554d9cc514a873ae33b>::operator()   bsqueuedresourcecollection.h:216
 namespace f4m_14282b410 {
@@ -11175,33 +11161,6 @@ uint32_t BSCRC32_CRC_12(const void* object, uint32_t seed, void* unused)
     return result;
 }
 }   // namespace f4m_14282b750
-
-// @f4 0x14282b860
-// NiPointer<BSTextureSet>::operator=   nismartpointer.h:143
-namespace f4m_14282b870 {
-class OwnedRef {
-public:
-    virtual ~OwnedRef();
-    virtual void OnLastReference();
-    volatile long referenceCount;
-};
-
-// src: REASONED; Retains the new reference before releasing the old one.
-OwnedRef** NiPointer_op_assign(OwnedRef** destination, OwnedRef* const* source) {
-    auto next = *source;
-    auto previous = *destination;
-    if (previous != next) {
-        if (next) {
-            _InterlockedIncrement(&next->referenceCount);
-        }
-        *destination = next;
-        if (previous && _InterlockedDecrement(&previous->referenceCount) == 0) {
-            previous->OnLastReference();
-        }
-    }
-    return destination;
-}
-}   // namespace f4m_14282b870
 
 // @f4 0x14282b8b0
 // BSLightingShaderMaterialBase::`scalar deleting destructor'
@@ -11962,18 +11921,6 @@ void* BSLightingShaderMaterialBase_PrefetchBaseTextures(void* unused1, void* b, 
 }
 }   // namespace f4m_14282c1d0
 
-// @f4 0x142b4b870
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSShaderData *,BSResource::EntryDBTraits<BSMaterialDB::DBTraits,BSResource::EntryDB<BSMaterialDB::DBTrait   bsresourcestreamer.h:162
-namespace f4m_142b4b880 {
-void atexit_f(void (*)());
-void destroy_MaxKeyValue();
-
-void init_MaxKeyValue()
-{
-    atexit_f(destroy_MaxKeyValue);
-}
-}   // namespace f4m_142b4b880
-
 // @f4 0x142b4b880
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<BSTextureDB::DBTraits,BSResource::EntryDB<BSTextureDB::DBT   bsresourcestreamer.h:162
 namespace f4m_142b4b890 {
@@ -11985,16 +11932,6 @@ void init_MaxKeyValue_2()
     atexit_f(destroy_MaxKeyValue_2);
 }
 }   // namespace f4m_142b4b890
-
-// @f4 0x142c091a0
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSShaderData *,BSResource::EntryDBTraits<BSMaterialDB::DBTraits,BSResource::EntryDB<BSMaterialDB::D
-namespace f4m_142c091b0 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue()
-{
-}
-}   // namespace f4m_142c091b0
 
 // @f4 0x142c091b0
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<BSTextureDB::DBTraits,BSResource::EntryDB<BSTextureD

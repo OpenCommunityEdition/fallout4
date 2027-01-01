@@ -31,41 +31,6 @@ void MovementArbitrationVectorAdd_dtor(void* self)
 }
 }   // namespace f4m_14256a300
 
-// @f4 0x14256a510
-// MovementArbitrationScheme<MovementVector>::`scalar deleting destructor'
-namespace f4m_14256a520 {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
-extern MemoryManager DAT_1438cc980;
-extern int DAT_1438cce00;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-class MovementVector;
-
-// src: RTTI (MovementArbitrationScheme<MovementVector>, vtable slot 0 is its scalar deleting destructor)
-template <class T>
-class MovementArbitrationScheme
-{
-public:
-	virtual ~MovementArbitrationScheme() {}
-
-	void* MovementArbitrationScheme_scalar_deleting_destructor(unsigned int flags);
-};
-
-template <>
-void* MovementArbitrationScheme<MovementVector>::MovementArbitrationScheme_scalar_deleting_destructor(unsigned int flags)
-{
-	this->MovementArbitrationScheme::~MovementArbitrationScheme();
-	if (flags & 1) {
-		if (DAT_1438cce00 != 2)
-			MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-		MemoryManager_Deallocate(&DAT_1438cc980, this, false);
-	}
-	return this;
-}
-}   // namespace f4m_14256a520
-
 // @f4 0x14256a560
 // MovementArbitrationVectorAdd::`scalar deleting destructor'
 namespace f4m_14256a570 {
@@ -166,31 +131,6 @@ bool MovementArbitrationMaxWeight<T>::DoArbitrate(WeightedModifierVisitor<T>& ar
 
 template bool MovementArbitrationMaxWeight<MovementVector>::DoArbitrate(WeightedModifierVisitor<MovementVector>&, MovementVector&);
 }   // namespace f4m_14256a5c0
-
-// @f4 0x142b40b30
-// `dynamic initializer for 'DEG_15''   bscoremath.h:47
-namespace f4m_142b40b40 {
-extern float DEG_1_f;
-extern float DEG_15_f;
-
-// Derives one global setting from another at startup.
-void init_DEG_15()
-{
-    DEG_15_f = DEG_1_f * 15.0f;
-}
-}   // namespace f4m_142b40b40
-
-// @f4 0x142b40b50
-// `dynamic initializer for 'DEG_1''   bscoremath.h:44
-namespace f4m_142b40b60 {
-extern float DEG_TO_RAD;
-extern float DEG_1_f;
-
-void init_DEG_1()
-{
-    DEG_1_f = DEG_TO_RAD;
-}
-}   // namespace f4m_142b40b60
 
 // @f4 0x142b40b70
 // Movement::Constants::`dynamic initializer for 'fMaxAngleToConsiderForwardC''   movementdefines.h:247

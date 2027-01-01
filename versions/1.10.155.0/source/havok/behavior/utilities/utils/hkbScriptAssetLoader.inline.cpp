@@ -9,7 +9,6 @@ class __declspec(dllexport) hkbScriptAssetLoader;
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 
-template hkStorageStringMap<hkbScriptAssetLoader::ScriptEntry *, hkContainerHeapAllocator>::hkStorageStringMap<hkbScriptAssetLoader::ScriptEntry *, hkContainerHeapAllocator>();
 template hkStringMap<hkbScriptAssetLoader::ScriptEntry *, hkContainerHeapAllocator>::hkStringMap<hkbScriptAssetLoader::ScriptEntry *, hkContainerHeapAllocator>();
 template hkStorageStringMap<hkbScriptAssetLoader::ScriptEntry *, hkContainerHeapAllocator>::~hkStorageStringMap<hkbScriptAssetLoader::ScriptEntry *, hkContainerHeapAllocator>();
 template hkStringMap<hkbScriptAssetLoader::ScriptEntry *, hkContainerHeapAllocator>::~hkStringMap<hkbScriptAssetLoader::ScriptEntry *, hkContainerHeapAllocator>();

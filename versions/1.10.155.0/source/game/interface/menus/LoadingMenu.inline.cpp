@@ -21,7 +21,6 @@ template BSTArray<TESLoadScreen *, BSTArrayHeapAllocator>::~BSTArray<TESLoadScre
 template TESLoadScreen *& BSTArray<TESLoadScreen *, BSScrapArrayAllocator>::operator[](unsigned int);
 template TESLoadScreen *& BSTArray<TESLoadScreen *, BSTArrayHeapAllocator>::operator[](unsigned int);
 template TESLoadScreen *const & BSTArray<TESLoadScreen *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
-template bool ArrayEqualFunctor<TESLoadScreen *, TESLoadScreen *>::operator()(TESLoadScreen *const &, TESLoadScreen *const &) const;
 template unsigned int BSTArray<TESLoadScreen *, BSScrapArrayAllocator>::Add(TESLoadScreen *const &);
 template unsigned int BSTArray<TESLoadScreen *, BSTArrayHeapAllocator>::Add(TESLoadScreen *const &);
 template unsigned int BSTArray<TESLoadScreen *, BSScrapArrayAllocator>::AddUninitialized();
@@ -30,7 +29,6 @@ template void BSTArray<TESLoadScreen *, BSScrapArrayAllocator>::Clear(bool);
 template void BSTArray<TESLoadScreen *, BSTArrayHeapAllocator>::Clear(bool);
 template void BSTArray<TESLoadScreen *, BSScrapArrayAllocator>::DestructItems(unsigned int, unsigned int);
 template void BSTArray<TESLoadScreen *, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
-template void BSTArray<TESLoadScreen *, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 template void BSTArray<TESLoadScreen *, BSTArrayHeapAllocator>::Remove(unsigned int, unsigned int);
 template void BSTArray<TESLoadScreen *, BSScrapArrayAllocator>::Swap(unsigned int, unsigned int);
 template void BSTArray<TESLoadScreen *, BSTArrayHeapAllocator>::Swap(unsigned int, unsigned int);

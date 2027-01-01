@@ -2667,25 +2667,6 @@ void BSTDerivedCreator_Destroy(void*, IProcedure* product)
 }   // namespace f4m_1407055e0
 #pragma pop_macro("IProcedure_DESTRUCTOR_DECLARED")
 
-// @f4 0x1407055f0
-// TESPackage::GetMustReachLocation   package.h:137
-namespace f4m_140705600 {
-// Stand-in for the object whose flags word sits at +0x20.
-struct Unk705600 {
-    void* unk00;
-    void* unk08;
-    void* unk10;
-    void* unk18;
-    unsigned int unk20;
-};
-
-// src: reasoned name - returns bit 1 of the flags word at +0x20.
-bool TESPackage_GetMustReachLocation(Unk705600* obj)
-{
-    return ((obj->unk20 >> 1) & 1) ? true : false;
-}
-}   // namespace f4m_140705600
-
 // @f4 0x140705600
 // BGSProcedureTyped<BGSProcedureBase,&kProcedureTravelParamTypes>::GetParamRequired   bgsprocedure.h:354
 namespace f4m_140705610 {

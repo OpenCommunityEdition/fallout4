@@ -71,6 +71,8 @@ template BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy>::BSAutoLock(BSRea
 template BSAutoLock<BSSpinLock, BSAutoLockDefaultPolicy>::BSAutoLock(BSSpinLock &);
 template BSAutoLockDefaultPolicy<BSSpinLock>::BSAutoLockDefaultPolicy<BSSpinLock>();
 template BSAutoLockReadLockPolicy<BSReadWriteLock>::BSAutoLockReadLockPolicy<BSReadWriteLock>();
+template BSSimpleList<Setting *>::BSSimpleList(Setting *const &);
+template BSSimpleList<Setting *>::BSSimpleList<Setting *>();
 template BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>::BSTArrayAllocatorFunctor(BSTArrayHeapAllocator *);
 template BSTArrayConstIterator<BSNavmeshWaypoint>::BSTArrayConstIterator(BSNavmeshWaypoint const *);
 template BSTArrayIterator<BSNavmeshWaypoint>::BSTArrayIterator(BSNavmeshWaypoint *);
@@ -80,6 +82,7 @@ template BSTHashMapBase<BSTHashMapTraits<BSFixedString, Setting *, BSTBTreePolic
 template NiPointer<NiNode>::NiPointer<NiNode>();
 template BSTBTreePolicy<BSFixedString, Setting *, SettingCollectionMap<Setting>::Entry, BSTObjectArenaHeapAlloc, 128, 0>::PreviousValueInvokedDetect<BSTBTreePolicy<BSFixedString, Setting *, SettingCollectionMap<Setting>::Entry, BSTObjectArenaHeapAlloc, 128, 0>::NoOpFunctor>::PreviousValueInvokedDetect(BSTBTreePolicy<BSFixedString, Setting *, SettingCollectionMap<Setting>::Entry, BSTObjectArenaHeapAlloc, 128, 0>::NoOpFunctor &);
 template SettingCollection<Setting>::SettingCollection<Setting>();
+template SettingCollectionList<Setting>::SettingCollectionList<Setting>();
 template SettingCollectionMap<Setting>::SettingCollectionMap(unsigned int);
 template SettingT<GameSettingCollection>::SettingT(char const *, unsigned int);
 template SettingT<GameSettingCollection>::SettingT(char const *, float);
@@ -100,6 +103,7 @@ template BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy>::~BSAutoLock<BSRe
 template BSAutoLock<BSSpinLock, BSAutoLockDefaultPolicy>::~BSAutoLock<BSSpinLock, BSAutoLockDefaultPolicy>();
 template BSAutoLockDefaultPolicy<BSSpinLock>::~BSAutoLockDefaultPolicy<BSSpinLock>();
 template BSAutoLockReadLockPolicy<BSReadWriteLock>::~BSAutoLockReadLockPolicy<BSReadWriteLock>();
+template BSSimpleList<Setting *>::~BSSimpleList<Setting *>();
 template BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>::~BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>();
 template BSTArrayConstIterator<BSNavmeshWaypoint>::~BSTArrayConstIterator<BSNavmeshWaypoint>();
 template BSTArrayIterator<BSNavmeshWaypoint>::~BSTArrayIterator<BSNavmeshWaypoint>();
@@ -110,6 +114,7 @@ template BSTHashMapBase<BSTHashMapTraits<BSFixedString, Setting *, BSTBTreePolic
 template NiPointer<NiAVObject>::~NiPointer<NiAVObject>();
 template NiPointer<NiNode>::~NiPointer<NiNode>();
 template SettingCollection<Setting>::~SettingCollection<Setting>();
+template SettingCollectionList<Setting>::~SettingCollectionList<Setting>();
 template SettingCollectionMap<Setting>::~SettingCollectionMap<Setting>();
 template SettingT<GameSettingCollection>::~SettingT<GameSettingCollection>();
 template SettingT<INISettingCollection>::~SettingT<INISettingCollection>();
@@ -135,6 +140,8 @@ template bool ArrayEqualFunctor<BSTEventSink<MovementMessageUpdateRequestImmedia
 template void BSTBTreePolicy<BSFixedString, Setting *, SettingCollectionMap<Setting>::Entry, BSTObjectArenaHeapAlloc, 128, 0>::ExtractValueFunctor::operator()(Setting *const &);
 template BSContainer::ForEachResult BSTBTreePolicy<BSFixedString, Setting *, SettingCollectionMap<Setting>::Entry, BSTObjectArenaHeapAlloc, 128, 0>::NoOpFunctor::operator()(BSFixedString const &, Setting *const &);
 template unsigned int BSTArray<BSTEventSink<MovementMessageUpdateRequestImmediate> *, BSTArrayHeapAllocator>::Add(BSTEventSink<MovementMessageUpdateRequestImmediate> *const &);
+template void SettingCollectionList<Setting>::Add(Setting *);
+template void BSSimpleList<Setting *>::AddHead(Setting *const &, BSSimpleList<Setting *> * (*)(Setting *, void *), void *);
 template unsigned int BSTArray<BSTEventSink<MovementMessageUpdateRequestImmediate> *, BSTArrayHeapAllocator>::AddUninitialized();
 template void BSTBTreePolicy<BSFixedString, Setting *, SettingCollectionMap<Setting>::Entry, BSTObjectArenaHeapAlloc, 128, 0>::EntryAccum::AdoptNodeEntry(BSTBTreePolicy<BSFixedString, Setting *, SettingCollectionMap<Setting>::Entry, BSTObjectArenaHeapAlloc, 128, 0>::Node *, unsigned int);
 template bool BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>::Allocate(unsigned int, unsigned int) const;
@@ -145,15 +152,20 @@ template void BSTBTreePolicy<BSFixedString, Setting *, SettingCollectionMap<Sett
 template void BSTArray<BSTEventSink<MovementMessageUpdateRequestImmediate> *, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 template bool BSTHashMapBase<BSTHashMapTraits<BSFixedString, Setting *, BSTBTreePolicy<BSFixedString, Setting *, SettingCollectionMap<Setting>::Entry, BSTObjectArenaHeapAlloc, 128, 0>>>::GetAt(BSFixedString const &, Setting *&) const;
 template bool BSTBTreePolicy<BSFixedString, Setting *, SettingCollectionMap<Setting>::Entry, BSTObjectArenaHeapAlloc, 128, 0>::GetAtImpl(BSFixedString const &, Setting *&) const;
+template Setting *const & BSSimpleList<Setting *>::GetItem() const;
+template BSSimpleList<Setting *> * BSSimpleList<Setting *>::GetNext() const;
 template BSSimpleList<Setting *> * SettingCollectionList<Setting>::Head();
 template void SettingT<GameSettingCollection>::InitCollection();
+template void SettingT<INISettingCollection>::InitCollection();
 template bool BSTArray<BSPathingNode, BSTArrayHeapAllocator>::Insert(unsigned int, BSPathingNode const &);
 template bool BSTArray<BSPathingNode, BSTArrayHeapAllocator>::InsertUninitialized(unsigned int);
+template bool BSSimpleList<Setting *>::IsEmpty() const;
 template void BSAutoLockDefaultPolicy<BSSpinLock>::Lock(BSSpinLock &);
 template void BSAutoLockReadLockPolicy<BSReadWriteLock>::Lock(BSReadWriteLock &);
 template void BSTArray<BSTEventSink<MovementMessageUpdateRequestImmediate> *, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 template void BSTBTreePolicy<BSFixedString, Setting *, SettingCollectionMap<Setting>::Entry, BSTObjectArenaHeapAlloc, 128, 0>::MoveToNode(BSTBTreePolicy<BSFixedString, Setting *, SettingCollectionMap<Setting>::Entry, BSTObjectArenaHeapAlloc, 128, 0>::Node *, unsigned int, BSTBTreePolicy<BSFixedString, Setting *, SettingCollectionMap<Setting>::Entry, BSTObjectArenaHeapAlloc, 128, 0>::Node *, unsigned int, unsigned int);
 template BSTBTreePolicy<BSFixedString, Setting *, SettingCollectionMap<Setting>::Entry, BSTObjectArenaHeapAlloc, 128, 0>::Node * BSTBTreePolicy<BSFixedString, Setting *, SettingCollectionMap<Setting>::Entry, BSTObjectArenaHeapAlloc, 128, 0>::NewNode();
+template BSSimpleList<Setting *> * SettingCollectionList<Setting>::Next(BSSimpleList<Setting *> *);
 template bool SettingCollection<Setting>::Open(bool);
 template GameSettingCollection & SettingT<GameSettingCollection>::QCollection();
 template INISettingCollection & SettingT<INISettingCollection>::QCollection();
@@ -170,13 +182,13 @@ template BSTBTreePolicy<BSFixedString, Setting *, SettingCollectionMap<Setting>:
 template Setting * SettingCollectionMap<Setting>::Entry::QValue() const;
 template BSPathing *& BSTSingletonExplicit<BSPathing>::QinstancePtr();
 template bool SettingCollection<Setting>::ReadSettings();
+template bool SettingCollectionList<Setting>::ReadSettings();
 template bool SettingCollectionMap<Setting>::ReadSettings();
 template bool SettingCollection<Setting>::ReadSettingsFromProfile();
 template void BSTEventSource<MovementMessageUpdateRequestImmediate>::RegisterSink(BSTEventSink<MovementMessageUpdateRequestImmediate> *);
 template void NiPointer<NiAVObject>::Release(NiAVObject *);
 template void NiPointer<NiNode>::Release(NiNode *);
 template bool BSTHashMapBase<BSTHashMapTraits<BSFixedString, Setting *, BSTBTreePolicy<BSFixedString, Setting *, SettingCollectionMap<Setting>::Entry, BSTObjectArenaHeapAlloc, 128, 0>>>::Remove(BSFixedString const &);
-template void SettingCollectionList<Setting>::Remove(Setting *);
 template void BSTArray<BSTEventSink<MovementMessageUpdateRequestImmediate> *, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 template bool BSTBTreePolicy<BSFixedString, Setting *, SettingCollectionMap<Setting>::Entry, BSTObjectArenaHeapAlloc, 128, 0>::RemoveImpl(BSFixedString const &);
 template void BSTBTreePolicy<BSFixedString, Setting *, SettingCollectionMap<Setting>::Entry, BSTObjectArenaHeapAlloc, 128, 0>::Node::SetFromAccum(unsigned int, BSTBTreePolicy<BSFixedString, Setting *, SettingCollectionMap<Setting>::Entry, BSTObjectArenaHeapAlloc, 128, 0>::EntryAccum const &);
@@ -186,6 +198,7 @@ template void BSAutoLockReadLockPolicy<BSReadWriteLock>::Unlock(BSReadWriteLock 
 template void BSTEventSource<MovementMessageUpdateRequestImmediate>::UnregisterSink(BSTEventSink<MovementMessageUpdateRequestImmediate> *);
 template bool BSPathingStream::Trait<BSPathingLocation>::Write(BSPathingStreamWrite &, BSPathingLocation const &);
 template bool SettingCollection<Setting>::WriteSettings();
+template bool SettingCollectionList<Setting>::WriteSettings();
 template bool SettingCollectionMap<Setting>::WriteSettings();
 template BSTArrayIterator<BSNavmeshWaypoint> BSTArray<BSNavmeshWaypoint, BSTArrayHeapAllocator>::begin();
 template BSTArrayIterator<BSNavmeshWaypoint> BSTArray<BSNavmeshWaypoint, BSTArrayHeapAllocator>::end();

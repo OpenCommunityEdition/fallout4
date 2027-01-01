@@ -57,35 +57,6 @@ void* getVtablehkbBehaviorGraphStringData_f()
 }
 }   // namespace f4m_141a6a540
 
-// @f4 0x141a6a540
-// hkbBehaviorGraphStringData::hkbBehaviorGraphStringData   hkbbehaviorgraphstringdata.h:49
-namespace f4m_141a6a550 {
-struct Object;
-
-struct Object
-{
-    void* m0; // +0x0
-};
-
-extern unsigned char DAT_142dce780[];
-
-Object* hkbBehaviorGraphStringData_ctor(Object* apArg1)
-{
-    apArg1->m0 = DAT_142dce780;
-    return apArg1;
-}
-}   // namespace f4m_141a6a550
-
-// @f4 0x141a6a550
-// hkbBehaviorGraphStringData::operator new   hkbbehaviorgraphstringdata.h:25
-namespace f4m_141a6a560 {
-// src: PC_PDB_2019 0x141a6a560  static void* hkbBehaviorGraphStringData::operator new(unsigned __int64, void* p)
-void* hkbBehaviorGraphStringData_op_new(unsigned __int64 size, void* p)
-{
-    return p;
-}
-}   // namespace f4m_141a6a560
-
 // @f4 0x142ae8230
 // `dynamic initializer for 'hkbBehaviorGraphStringDataClass''   hkbbehaviorgraphstringdatareflection.cpp:62
 namespace f4m_142ae8240 {

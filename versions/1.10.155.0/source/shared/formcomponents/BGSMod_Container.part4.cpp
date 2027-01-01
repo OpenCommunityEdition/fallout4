@@ -1107,83 +1107,6 @@ void BGSMod::Container::Init(TESForm* apOwner) {
 }
 }   // namespace f4m_14004b390
 
-// @f4 0x14004b460
-// <lambda_3917b636d00e7b1a4c4f23c1c804481b>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_14004b460 {
-extern void* DAT_1458cd0a0;
-
-void BSResource_Streamer_RescheduleEntry(void* list, void* item, uint32_t key);
-
-// Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_3917b636_op_call(const uint32_t& key, void* const& item)
-{
-    if (item) {
-        BSResource_Streamer_RescheduleEntry(static_cast<char*>(DAT_1458cd0a0) + 0x200, item, key);
-    }
-    return false;
-}
-}   // namespace f4m_14004b460
-
-// @f4 0x14004b4b0
-// <lambda_4b8419320259b2f2cc53891aa22d910e>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_14004b4b0 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1458cd0a0;
-
-void BSResource_EntryDBBase_ForceLoadEntry(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_4b841932_op_call(void* context, ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1458cd0a0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_14004b4b0
-
-// @f4 0x14004b520
-// <lambda_b4f61d57904c0ffecd01dc78c216c0cd>::operator()   setting.h:704
-namespace f4m_14004b520 {
-struct S { uint8_t* flag; void* obj; };
-int lambda_b4f61d57_op_call(S* self, void* a, void* b) {
-    if (b) {
-        void* obj = self->obj;
-        uint8_t* flag = self->flag;
-        void** vt = *(void***)obj;
-        bool r = ((bool(*)(void*, void*))vt[3])(obj, b);
-        *flag &= (uint8_t)r;
-    }
-    return 1;
-}
-}   // namespace f4m_14004b520
-
-// @f4 0x14004b580
-// <lambda_8070c6ed09f52be4e953113e631d0082>::operator()   setting.h:728
-namespace f4m_14004b580 {
-struct S { uint8_t* flag; void* obj; };
-int lambda_8070c6ed_op_call(S* self, void* a, void* b) {
-    if (b) {
-        void* obj = self->obj;
-        uint8_t* flag = self->flag;
-        void** vt = *(void***)obj;
-        bool r = ((bool(*)(void*, void*))vt[4])(obj, b);
-        *flag &= (uint8_t)r;
-    }
-    return 1;
-}
-}   // namespace f4m_14004b580
-
 // @f4 0x14004b860
 // <lambda_cb3a24975f4f8ba7ea7f0b697a2c0e06>::operator()   bgsmod_container.cpp:316
 namespace f4m_14004b860 {
@@ -3190,19 +3113,6 @@ void BSTDataBuffer_AllocateBuffer(Buffer_14004eb70* buffer, uint32_t count)
 }
 }   // namespace f4m_14004eb70
 
-// @f4 0x1429a27f0
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::EntryD   bsresourcestreamer.h:162
-namespace f4m_1429a2800 {
-void destroy_MaxKeyValue();
-int atexit_f(void (*fn)());
-
-// Registers an exit-time cleanup routine.
-int init_MaxKeyValue()
-{
-    return atexit_f(destroy_MaxKeyValue);
-}
-}   // namespace f4m_1429a2800
-
 // @f4 0x1429a2800
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::DBTrai   bsresourcestreamer.h:162
 namespace f4m_1429a2810 {
@@ -3240,16 +3150,6 @@ void SubgraphDataUtils_init_EmptyIdentifierSC()
 	SubgraphIdentifier_ctor(EmptyIdentifierSC_f, 0);
 }
 }   // namespace f4m_1429a2830
-
-// @f4 0x142b527b0
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::
-namespace f4m_142b527c0 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_4()
-{
-}
-}   // namespace f4m_142b527c0
 
 // @f4 0x142b527c0
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::

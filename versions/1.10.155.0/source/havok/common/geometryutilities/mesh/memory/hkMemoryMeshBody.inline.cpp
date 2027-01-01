@@ -23,6 +23,7 @@ template hkArray<hkMeshVertexBuffer *, hkContainerHeapAllocator>::hkArray(hkFini
 template hkArray<hkMeshVertexBuffer *, hkContainerHeapAllocator>::hkArray<hkMeshVertexBuffer *, hkContainerHeapAllocator>();
 template hkArrayBase<hkMeshVertexBuffer *>::hkArrayBase(hkFinishLoadedObjectFlag);
 template hkArrayBase<hkMeshVertexBuffer *>::hkArrayBase<hkMeshVertexBuffer *>();
+template hkLocalArray<hkMeshVertexBuffer *>::hkLocalArray(int);
 template hkRefPtr<hkMeshShape const>::hkRefPtr(hkFinishLoadedObjectFlag);
 template hkRefPtr<hkMeshShape const>::hkRefPtr<hkMeshShape const>();
 template hkRefPtr<hkIndexedTransformSet>::hkRefPtr(hkFinishLoadedObjectFlag);

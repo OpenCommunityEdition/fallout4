@@ -7,24 +7,6 @@
 #include "TESForm.h"
 #include <new>
 
-// @f4 0x140306ce0
-// <lambda_3763db3ea44bebb6b5a5ba80abe5d030>::<lambda_3763db3ea44bebb6b5a5ba80abe5d030>   bsmodeldb.h:365
-namespace f4m_140306cf0 {
-// Private stand-in (Q5 debt): a two-pointer record.
-struct PairB220 {
-    void* first;
-    void* second;
-};
-
-// Initializes the record from the two arguments and returns it.
-PairB220* lambda_3763db3e_ctor(PairB220* self, void* first, void* second)
-{
-    self->first = first;
-    self->second = second;
-    return self;
-}
-}   // namespace f4m_140306cf0
-
 // @f4 0x140306d00
 // <lambda_3763db3ea44bebb6b5a5ba80abe5d030>::operator()   bsmodeldb.h:365
 namespace f4m_140306d10 {
@@ -107,60 +89,6 @@ bool lambda_4b841932_op_call(void* context, ManagedObject* const& object)
     return true;
 }
 }   // namespace f4m_140306db0
-
-// @f4 0x140306e10
-// <lambda_b4f61d57904c0ffecd01dc78c216c0cd>::operator()   setting.h:704
-namespace f4m_140306e20 {
-struct MaskResponder14b5 {
-    virtual void open();
-    virtual void close();
-    virtual void sync();
-    virtual unsigned char consult(void* arg);   // 0x18
-};
-
-struct FlagHolder14b5 {
-    unsigned char* flags;            // 0x00
-    MaskResponder14b5* consulted;    // 0x08
-};
-
-int lambda_b4f61d57_op_call(FlagHolder14b5* self, void* unused, void* arg)
-{
-    if (arg != NULL) {
-        void* a = arg;
-        MaskResponder14b5* responder = self->consulted;
-        unsigned char* flags = self->flags;
-        unsigned char answer = responder->consult(a);
-        *flags &= answer;
-    }
-    return true;
-}
-}   // namespace f4m_140306e20
-
-// @f4 0x140306e70
-// <lambda_8070c6ed09f52be4e953113e631d0082>::operator()   setting.h:728
-namespace f4m_140306e80 {
-// Vtable of the allocator callback used by the owner below.  src: RTTI (vtable slot order)
-struct AllocatorCallback {
-    virtual bool allocate(unsigned int count, unsigned int itemSize) = 0;
-    virtual bool reallocate(unsigned int minCount, unsigned int frontCount, unsigned int shiftCount, unsigned int backCount, unsigned int itemSize) = 0;
-    virtual void deallocate() = 0;
-    virtual void unusedEntry() = 0;
-    virtual bool test(void* arg) = 0;
-};
-
-// Owner keeps a validity flag and the callback object.  src: reasoned name
-struct Owner {
-    bool* flag;
-    AllocatorCallback* callback;
-};
-
-int lambda_8070c6ed_op_call(Owner* self, void* unused, void* arg) {
-    if (arg) {
-        *self->flag &= self->callback->test(arg);
-    }
-    return 1;
-}
-}   // namespace f4m_140306e80
 
 // @f4 0x140306eb0
 // BGSTerminal::BodyTextItem::BodyTextItem   bgsterminal.cpp:617

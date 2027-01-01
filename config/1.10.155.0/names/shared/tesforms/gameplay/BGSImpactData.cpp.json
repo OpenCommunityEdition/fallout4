@@ -67,8 +67,6 @@
 "?destroy_sImpactDataFactory@f4m_1429cfd70@@YAXXZ": "`anonymous namespace'::`dynamic atexit destructor for 'sImpactDataFactory''",
 "?etMemContextS@f4m_1404aba30@@3HA": "?etMemContextS@@3W4MEM_CONTEXT@@A",
 "?init_sImpactDataFactory@f4m_1429cfd70@@YAHXZ": "`anonymous namespace'::`dynamic initializer for 'sImpactDataFactory''",
-"?lambda_8070c6ed_op_call@Callback_1404ab880@f4m_1404ab880@@QEAAIPEAXPEAUItem_1404ab880@2@@Z": "<lambda_8070c6ed09f52be4e953113e631d0082>::operator()",
-"?lambda_b4f61d57_op_call@f4m_1404ab820@@YAHPEAUFlagHolder14b5@1@PEAX1@Z": "<lambda_b4f61d57904c0ffecd01dc78c216c0cd>::operator()",
 "?sImpactDataFactory_f@f4m_1429cfd70@@3V?$ConcreteObjectFormFactory@VBGSImpactData@f4m_1429cfd70@@$0GH@$0CM@$05@1@A": "sImpactDataFactory",
 "AiFormulas_GetSoundLevelValue": "?GetSoundLevelValue@AiFormulas@@SAHW4SOUND_LEVEL@@M@Z",
 "BGSImpactData_GetMaxFootstepParticleDist": "?GetMaxFootstepParticleDist@BGSImpactData@@QEBAMXZ",

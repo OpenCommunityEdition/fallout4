@@ -49,25 +49,6 @@ void* getVtablehkbSequenceStringData_f()
 }
 }   // namespace f4m_1419ccee0
 
-// @f4 0x1419ccee0
-// hkbSequenceStringData::hkbSequenceStringData   hkbsequencestringdata.h:36
-namespace f4m_1419ccef0 {
-struct Object;
-
-struct Object
-{
-    void* m0; // +0x0
-};
-
-extern unsigned char DAT_142def528[];
-
-Object* hkbSequenceStringData_ctor(Object* apArg1)
-{
-    apArg1->m0 = DAT_142def528;
-    return apArg1;
-}
-}   // namespace f4m_1419ccef0
-
 // @f4 0x1419ccef0
 // hkbSequenceStringData::~hkbSequenceStringData
 namespace f4m_1419ccf00 {
@@ -85,45 +66,6 @@ hkbSequenceStringData::~hkbSequenceStringData() throw()
 {
 }
 }   // namespace f4m_1419ccf00
-
-// @f4 0x1419cd000
-// hkbSequenceStringData::operator delete   hkbsequencestringdata.h:23
-namespace f4m_1419cd010 {
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
-
-extern unsigned long hkMemoryRouter_s_memoryRouter;
-
-struct GameObject
-{
-    uint8_t unknown000[0xa];
-    uint16_t storedIndex;
-};
-
-struct Handler;
-
-struct ThreadData
-{
-    uint8_t unknown000[0x58];
-    Handler* handler;
-};
-
-struct Handler
-{
-    virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010(GameObject* object, unsigned int index);
-};
-
-void hkbSequenceStringData_op_delete(GameObject* object, uint64_t index)
-{
-    uint16_t stored = object->storedIndex;
-    if (stored != 0xffff)
-        index = stored;
-    ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
-}
-}   // namespace f4m_1419cd010
 
 // @f4 0x1419cd050
 // hkbSequenceStringData::`scalar deleting destructor'

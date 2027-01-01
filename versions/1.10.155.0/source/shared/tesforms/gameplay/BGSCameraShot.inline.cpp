@@ -7,20 +7,17 @@ class __declspec(dllexport) NiAVObject;
 class __declspec(dllexport) PlayerCamera;
 class __declspec(dllexport) NiPoint3A;
 
-#include "bsanimation/bsanimationgraphmanager.h"
 #include "game/ai/camera/playercamera.h"
 #include "gamebryo/corelibs/nianimation/nitransformdata.h"
 #include "gamebryo/corelibs/nimain/niavobject.h"
 #include "gamebryo/corelibs/nimain/nibound.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
-#include "shared/animation/ragdollsystemutils.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/formcomponents/tesformdef.h"
 #include "shared/tesforms/gameplay/bgscamerashot.h"
 #include "shared/tesforms/objects/tesobjectdef.h"
 
-template void BSAnimationGraphManager::ForEachAnimationGraph<RagdollSystemUtils::GetRagdollPoseAABBFunctor>(RagdollSystemUtils::GetRagdollPoseAABBFunctor &);
 template ConcreteFormFactory<BGSCameraShot, 99>::ConcreteFormFactory(char const *);
 template ConcreteObjectFormFactory<BGSCameraShot, 99, 43, 6>::ConcreteObjectFormFactory(char const *);
 template ConcreteFormFactory<BGSCameraShot, 99>::~ConcreteFormFactory<BGSCameraShot, 99>();

@@ -1,11 +1,14 @@
 // The inline functions and templates of headers that the original's compiler wrote out for MovementAgentActorState.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 #include "bspathfinding/bspathingstream.h"
+#include "bspathfinding/imovementparameters.h"
 #include "bspathfinding/movementagent.h"
 #include "bspathfinding/movementagentactorstate.h"
+#include "bspathfinding/movementmodifiers.h"
 #include "bssystem/bsfixedstring.h"
 #include "bssystem/bstcreatefactory.h"
 #include "bssystem/bstfactory.h"
+#include "bssystem/bstsmartpointer.h"
 
 template bool BSPathingStreamRead::ReadEnum<MovementAgentActorState::FACE_TARGET_PRIORITY>(MovementAgentActorState::FACE_TARGET_PRIORITY &);
 template bool BSPathingStreamRead::ReadEnum<MovementAgentActorState::STATE>(MovementAgentActorState::STATE &);
@@ -18,5 +21,6 @@ template AutoRegisterCreator<MovementAgentActorState, BSTCreateFactoryManager<BS
 template AutoRegisterFactory<BSTDerivedCreator<MovementAgentActorState, MovementAgent>, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>::~AutoRegisterFactory<BSTDerivedCreator<MovementAgentActorState, MovementAgent>, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>();
 template AutoRegisterMovementAgentCreator<MovementAgentActorState>::~AutoRegisterMovementAgentCreator<MovementAgentActorState>();
 template BSTDerivedCreator<MovementAgentActorState, MovementAgent>::~BSTDerivedCreator<MovementAgentActorState, MovementAgent>();
+template WeightedModifier<BSTSmartPointer<IMovementParameters, BSTSmartPointerIntrusiveRefCount>> const & WeightedModifier<BSTSmartPointer<IMovementParameters, BSTSmartPointerIntrusiveRefCount>>::operator=(WeightedModifier<BSTSmartPointer<IMovementParameters, BSTSmartPointerIntrusiveRefCount>> const &);
 template MovementAgent * BSTDerivedCreator<MovementAgentActorState, MovementAgent>::Create() const;
 template void BSTDerivedCreator<MovementAgentActorState, MovementAgent>::Destroy(MovementAgent const *) const;

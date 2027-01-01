@@ -13,4 +13,5 @@ namespace Scaleform { namespace Render { class __declspec(dllexport) ViewMatrix3
 #include "scaleform/render/render_cacheeffect.h"
 #include "scaleform/render/render_matrix2x4.h"
 
+template bool Scaleform::Alg::ToleranceEqual<float>(float, float, float);
 template Scaleform::Render::Matrix2x4<float>::Matrix2x4(float const *);

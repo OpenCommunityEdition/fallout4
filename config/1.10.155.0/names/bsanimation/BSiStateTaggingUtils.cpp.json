@@ -29,14 +29,5 @@
 "?lambda_fc4d154b_op_call@f4m_1418b1100@@YA_NPEAXPEAPEAUEntry1418b1100@1@@Z": "<lambda_fc4d154b933763602051642b1c037e80>::operator()",
 "BShkbUtils_GraphInspection": "?GraphInspection@BShkbUtils@@YA_NAEBUGraphInspectionConfiguration@1@AEAVhkbCharacter@@AEAVGraphInspectionFunctor@1@@Z",
 "DAT_142dce638": "??_7iStateTaggingFunctor@?A0x051e5afc@@6B@"
-},
-"4": {
-"?BSiStateTaggingStateListener_op_new@f4m_1418b1240@@YAPEAX_K@Z": "??2BSiStateTaggingStateListener@@SAPEAX_K@Z",
-"?Deallocate@MemoryManager@@QEAAXPEAX_N@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
-"?hkMemoryRouter_s_memoryRouter@f4m_1418b1240@@3V?$hkThreadLocalData@PEAVhkMemoryRouter@f4m_1418b1240@@@1@A": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
-"?hkRefPtr_dtor@f4m_1418b11d0@@YAXPEAPEAUSharedObject@1@@Z": "??1?$hkRefPtr@VBSiStateTaggingStateListener@@@@QEAA@XZ",
-"?hkRefPtr_setAndDontIncrementRefCount@f4m_1418b1490@@YAXPEAPEAVRefCountedObject@1@PEAV21@@Z": "?setAndDontIncrementRefCount@?$hkRefPtr@VBSiStateTaggingStateListener@@@@QEAAXPEAVBSiStateTaggingStateListener@@@Z",
-"BShkbUtils_GraphInspection": "?GraphInspection@BShkbUtils@@YA_NAEBUGraphInspectionConfiguration@1@AEAVhkbCharacter@@AEAVGraphInspectionFunctor@1@@Z",
-"DAT_142dce638": "??_7iStateTaggingFunctor@?A0x051e5afc@@6B@"
 }
 }

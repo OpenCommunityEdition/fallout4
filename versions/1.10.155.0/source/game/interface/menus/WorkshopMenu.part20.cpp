@@ -19,48 +19,6 @@
 #include "BSHandleRefObject.h"
 #include "NiPointer.h"
 
-// @f4 0x140bedde0
-// <lambda_3917b636d00e7b1a4c4f23c1c804481b>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140beddf0 {
-extern unsigned char* DAT_1458cd0a0;
-void BSResource_Streamer_RescheduleEntry(void* apList, void* apObject, unsigned int auiValue);
-
-bool lambda_3917b636_op_call(unsigned int* apValue, void** appObject)
-{
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry(DAT_1458cd0a0 + 0x200, *appObject, *apValue);
-	return false;
-}
-}   // namespace f4m_140beddf0
-
-// @f4 0x140bede30
-// <lambda_4b8419320259b2f2cc53891aa22d910e>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140bede40 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1458cd0a0;
-
-void BSResource_EntryDBBase_ForceLoadEntry(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_4b841932_op_call(void* context, ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1458cd0a0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_140bede40
-
 // @f4 0x140befcd0
 // WorkshopMenu::PreDisplay   workshopmenu.cpp:871
 namespace f4m_140befce0 {
@@ -2723,48 +2681,6 @@ bool lambda_639634d0_op_call(HandleOwner* owner, void** handle)
 }
 }   // namespace f4m_140bf9ab0
 
-// @f4 0x140bf9b20
-// <lambda_a19fbef3dd7a2fb3520778f9d0f18793>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140bf9b30 {
-extern unsigned char* DAT_1458cd0a0;
-void BSResource_Streamer_RescheduleEntry(void* apList, void* apObject, unsigned int auiValue);
-
-bool lambda_a19fbef3_op_call(unsigned int* apValue, void** appObject)
-{
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry(DAT_1458cd0a0 + 0x200, *appObject, *apValue);
-	return false;
-}
-}   // namespace f4m_140bf9b30
-
-// @f4 0x140bf9ba0
-// <lambda_dd38faa96a7a814c2476c870b8bcc1ae>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140bf9bb0 {
-extern unsigned char* DAT_1458d0800;
-void BSResource_Streamer_RescheduleEntry_3(void* apList, void* apObject, unsigned int auiValue);
-
-bool lambda_dd38faa9_op_call(unsigned int* apValue, void** appObject)
-{
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_3(DAT_1458d0800 + 0x200, *appObject, *apValue);
-	return false;
-}
-}   // namespace f4m_140bf9bb0
-
-// @f4 0x140bf9c20
-// <lambda_bca58df6215d37a2d48613eba47e9c6e>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140bf9c30 {
-extern unsigned char* DAT_1458cf070;
-void BSResource_Streamer_RescheduleEntry_4(void* apList, void* apObject, unsigned int auiValue);
-
-bool lambda_bca58df6_op_call(unsigned int* apValue, void** appObject)
-{
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_4(DAT_1458cf070 + 0x200, *appObject, *apValue);
-	return false;
-}
-}   // namespace f4m_140bf9c30
-
 // @f4 0x140bf9ca0
 // <lambda_6eceace3bd3c93576ed3a977a158f2a6>::operator()   bsqueuedresourcecollection.h:216
 namespace f4m_140bf9cb0 {
@@ -2835,62 +2751,6 @@ bool lambda_5cc3d3e4(ManagedObject* const& object)
 }
 }   // namespace f4m_140bf9d90
 
-// @f4 0x140bf9de0
-// <lambda_88470b574d7dbad0a43b55c45f800126>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140bf9df0 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1458cd0a0;
-
-void BSResource_EntryDBBase_ForceLoadEntry(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_88470b57_op_call(void* context, ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1458cd0a0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_140bf9df0
-
-// @f4 0x140bf9e30
-// <lambda_88470b574d7dbad0a43b55c45f800126>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140bf9e40 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1458cd0a0;
-
-void BSResource_EntryDBBase_ForceLoadEntry(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_88470b57(ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1458cd0a0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_140bf9e40
-
 // @f4 0x140bf9e90
 // <lambda_fe78ffa1954bb4eef129ee5a43e68bb8>::operator()   bsqueuedresourcecollection.h:251
 namespace f4m_140bf9ea0 {
@@ -2921,37 +2781,6 @@ bool lambda_fe78ffa1(EventSink* sink)
     return true;
 }
 }   // namespace f4m_140bf9ec0
-
-// @f4 0x140bf9ee0
-// <lambda_083309fed70abd63f213dd242525f285>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140bf9ef0 {
-// The singleton is BSResource::EntryDB for BSMaterialDB (src: constructor RTTI).
-extern unsigned char* DAT_1458cf070;
-extern void BSResource_EntryDB_Force_2(void* database, void** handle);
-
-bool lambda_083309fe_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force_2(DAT_1458cf070, handle);
-    return true;
-}
-}   // namespace f4m_140bf9ef0
-
-// @f4 0x140bf9f00
-// <lambda_083309fed70abd63f213dd242525f285>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140bf9f10 {
-struct EventSource;
-struct EventSink;
-
-extern EventSource* DAT_1458cf070;
-void BSResource_EntryDB_Force_2(EventSource* source, EventSink* sink);
-
-// Hands the sink to the global source; always succeeds.
-bool lambda_083309fe(EventSink* sink)
-{
-    BSResource_EntryDB_Force_2(DAT_1458cf070, sink);
-    return true;
-}
-}   // namespace f4m_140bf9f10
 
 // @f4 0x140bf9f50
 // <lambda_94bf4b688d55335a164e21fa8589cf48>::operator()   bsqueuedresourcecollection.h:251
@@ -3633,479 +3462,6 @@ int lambda_9ec0138a_op_call(Context* ctx, void* unused)
 }
 }   // namespace f4m_140bfaed0
 
-// @f4 0x140bfaf70
-// BSGFxObject::AcquireMember<BSGFxShaderFXTarget,char const [16]>   bsgfxobject.h:97
-namespace f4m_140bfaf80 {
-struct Object;
-
-extern char DAT_1438cc980;
-extern int DAT_1438cce00;
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void* MemoryManager_Allocate(void* heap, size_t size, uint32_t alignment, bool aligned);
-Object* BSGFxShaderFXTarget_ctor_2(void* memory, void* first, void* second);
-
-// Allocates and constructs an object, stores it through the output pointer (null on failure) and returns the pointer.
-Object** BSGFxObject_AcquireMember_10(void* first, Object** result, void* second)
-{
-    if (DAT_1438cce00 != 2)
-        MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-    void* memory = MemoryManager_Allocate(&DAT_1438cc980, 0xb0, 0, false);
-    Object* object = 0;
-    if (memory)
-        object = BSGFxShaderFXTarget_ctor_2(memory, first, second);
-    *result = object;
-    return result;
-}
-}   // namespace f4m_140bfaf80
-
-// @f4 0x140bfb000
-// BSGFxObject::AcquireMember<BSGFxShaderFXTarget,char const [17]>   bsgfxobject.h:97
-namespace f4m_140bfb010 {
-struct Object;
-
-extern char DAT_1438cc980;
-extern int DAT_1438cce00;
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void* MemoryManager_Allocate(void* heap, size_t size, uint32_t alignment, bool aligned);
-Object* BSGFxShaderFXTarget_ctor_2(void* memory, void* first, void* second);
-
-// Allocates and constructs an object, stores it through the output pointer (null on failure) and returns the pointer.
-Object** BSGFxObject_AcquireMember_11(void* first, Object** result, void* second)
-{
-    if (DAT_1438cce00 != 2)
-        MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-    void* memory = MemoryManager_Allocate(&DAT_1438cc980, 0xb0, 0, false);
-    Object* object = 0;
-    if (memory)
-        object = BSGFxShaderFXTarget_ctor_2(memory, first, second);
-    *result = object;
-    return result;
-}
-}   // namespace f4m_140bfb010
-
-// @f4 0x140bfb090
-// BSGFxObject::AcquireMember<BSGFxShaderFXTarget,char const [18]>   bsgfxobject.h:97
-namespace f4m_140bfb0a0 {
-struct Object;
-
-extern char DAT_1438cc980;
-extern int DAT_1438cce00;
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void* MemoryManager_Allocate(void* heap, size_t size, uint32_t alignment, bool aligned);
-Object* BSGFxShaderFXTarget_ctor_2(void* memory, void* first, void* second);
-
-// Allocates and constructs an object, stores it through the output pointer (null on failure) and returns the pointer.
-Object** BSGFxObject_AcquireMember_18(void* first, Object** result, void* second)
-{
-    if (DAT_1438cce00 != 2)
-        MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-    void* memory = MemoryManager_Allocate(&DAT_1438cc980, 0xb0, 0, false);
-    Object* object = 0;
-    if (memory)
-        object = BSGFxShaderFXTarget_ctor_2(memory, first, second);
-    *result = object;
-    return result;
-}
-}   // namespace f4m_140bfb0a0
-
-// @f4 0x140bfb120
-// BSGFxObject::AcquireMember<BSGFxShaderFXTarget,char const [19]>   bsgfxobject.h:97
-namespace f4m_140bfb130 {
-struct Object;
-
-extern char DAT_1438cc980;
-extern int DAT_1438cce00;
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void* MemoryManager_Allocate(void* heap, size_t size, uint32_t alignment, bool aligned);
-Object* BSGFxShaderFXTarget_ctor_2(void* memory, void* first, void* second);
-
-// Allocates and constructs an object, stores it through the output pointer (null on failure) and returns the pointer.
-Object** BSGFxObject_AcquireMember_16(void* first, Object** result, void* second)
-{
-    if (DAT_1438cce00 != 2)
-        MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-    void* memory = MemoryManager_Allocate(&DAT_1438cc980, 0xb0, 0, false);
-    Object* object = 0;
-    if (memory)
-        object = BSGFxShaderFXTarget_ctor_2(memory, first, second);
-    *result = object;
-    return result;
-}
-}   // namespace f4m_140bfb130
-
-// @f4 0x140bfb1b0
-// BSGFxObject::AcquireMember<BSGFxShaderFXTarget,char const [20]>   bsgfxobject.h:97
-namespace f4m_140bfb1c0 {
-struct Object;
-
-extern char DAT_1438cc980;
-extern int DAT_1438cce00;
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void* MemoryManager_Allocate(void* heap, size_t size, uint32_t alignment, bool aligned);
-Object* BSGFxShaderFXTarget_ctor_2(void* memory, void* first, void* second);
-
-// Allocates and constructs an object, stores it through the output pointer (null on failure) and returns the pointer.
-Object** BSGFxObject_AcquireMember_2(void* first, Object** result, void* second)
-{
-    if (DAT_1438cce00 != 2)
-        MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-    void* memory = MemoryManager_Allocate(&DAT_1438cc980, 0xb0, 0, false);
-    Object* object = 0;
-    if (memory)
-        object = BSGFxShaderFXTarget_ctor_2(memory, first, second);
-    *result = object;
-    return result;
-}
-}   // namespace f4m_140bfb1c0
-
-// @f4 0x140bfb240
-// BSGFxObject::AcquireMember<BSGFxShaderFXTarget,char const [21]>   bsgfxobject.h:97
-namespace f4m_140bfb250 {
-struct Object;
-
-extern char DAT_1438cc980;
-extern int DAT_1438cce00;
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void* MemoryManager_Allocate(void* heap, size_t size, uint32_t alignment, bool aligned);
-Object* BSGFxShaderFXTarget_ctor_2(void* memory, void* first, void* second);
-
-// Allocates and constructs an object, stores it through the output pointer (null on failure) and returns the pointer.
-Object** BSGFxObject_AcquireMember_5(void* first, Object** result, void* second)
-{
-    if (DAT_1438cce00 != 2)
-        MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-    void* memory = MemoryManager_Allocate(&DAT_1438cc980, 0xb0, 0, false);
-    Object* object = 0;
-    if (memory)
-        object = BSGFxShaderFXTarget_ctor_2(memory, first, second);
-    *result = object;
-    return result;
-}
-}   // namespace f4m_140bfb250
-
-// @f4 0x140bfb2d0
-// BSGFxObject::AcquireMember<BSGFxShaderFXTarget,char const [22]>   bsgfxobject.h:97
-namespace f4m_140bfb2e0 {
-struct Object;
-
-extern char DAT_1438cc980;
-extern int DAT_1438cce00;
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void* MemoryManager_Allocate(void* heap, size_t size, uint32_t alignment, bool aligned);
-Object* BSGFxShaderFXTarget_ctor_2(void* memory, void* first, void* second);
-
-// Allocates and constructs an object, stores it through the output pointer (null on failure) and returns the pointer.
-Object** BSGFxObject_AcquireMember_6(void* first, Object** result, void* second)
-{
-    if (DAT_1438cce00 != 2)
-        MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-    void* memory = MemoryManager_Allocate(&DAT_1438cc980, 0xb0, 0, false);
-    Object* object = 0;
-    if (memory)
-        object = BSGFxShaderFXTarget_ctor_2(memory, first, second);
-    *result = object;
-    return result;
-}
-}   // namespace f4m_140bfb2e0
-
-// @f4 0x140bfb360
-// BSGFxObject::AcquireMember<BSGFxShaderFXTarget,char const [23]>   bsgfxobject.h:97
-namespace f4m_140bfb370 {
-struct Object;
-
-extern char DAT_1438cc980;
-extern int DAT_1438cce00;
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void* MemoryManager_Allocate(void* heap, size_t size, uint32_t alignment, bool aligned);
-Object* BSGFxShaderFXTarget_ctor_2(void* memory, void* first, void* second);
-
-// Allocates and constructs an object, stores it through the output pointer (null on failure) and returns the pointer.
-Object** BSGFxObject_AcquireMember(void* first, Object** result, void* second)
-{
-    if (DAT_1438cce00 != 2)
-        MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-    void* memory = MemoryManager_Allocate(&DAT_1438cc980, 0xb0, 0, false);
-    Object* object = 0;
-    if (memory)
-        object = BSGFxShaderFXTarget_ctor_2(memory, first, second);
-    *result = object;
-    return result;
-}
-}   // namespace f4m_140bfb370
-
-// @f4 0x140bfb3f0
-// BSGFxObject::AcquireMember<BSGFxShaderFXTarget,char const [24]>   bsgfxobject.h:97
-namespace f4m_140bfb400 {
-struct Object;
-
-extern char DAT_1438cc980;
-extern int DAT_1438cce00;
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void* MemoryManager_Allocate(void* heap, size_t size, uint32_t alignment, bool aligned);
-Object* BSGFxShaderFXTarget_ctor_2(void* memory, void* first, void* second);
-
-// Allocates and constructs an object, stores it through the output pointer (null on failure) and returns the pointer.
-Object** BSGFxObject_AcquireMember_9(void* first, Object** result, void* second)
-{
-    if (DAT_1438cce00 != 2)
-        MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-    void* memory = MemoryManager_Allocate(&DAT_1438cc980, 0xb0, 0, false);
-    Object* object = 0;
-    if (memory)
-        object = BSGFxShaderFXTarget_ctor_2(memory, first, second);
-    *result = object;
-    return result;
-}
-}   // namespace f4m_140bfb400
-
-// @f4 0x140bfb480
-// BSGFxObject::AcquireMember<BSGFxShaderFXTarget,char const [33]>   bsgfxobject.h:97
-namespace f4m_140bfb490 {
-struct Object;
-
-extern char DAT_1438cc980;
-extern int DAT_1438cce00;
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void* MemoryManager_Allocate(void* heap, size_t size, uint32_t alignment, bool aligned);
-Object* BSGFxShaderFXTarget_ctor_2(void* memory, void* first, void* second);
-
-// Allocates and constructs an object, stores it through the output pointer (null on failure) and returns the pointer.
-Object** BSGFxObject_AcquireMember_12(void* first, Object** result, void* second)
-{
-    if (DAT_1438cce00 != 2)
-        MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-    void* memory = MemoryManager_Allocate(&DAT_1438cc980, 0xb0, 0, false);
-    Object* object = 0;
-    if (memory)
-        object = BSGFxShaderFXTarget_ctor_2(memory, first, second);
-    *result = object;
-    return result;
-}
-}   // namespace f4m_140bfb490
-
-// @f4 0x140bfb510
-// BSGFxObject::AcquireMember<BSGFxShaderFXTarget,char const [34]>   bsgfxobject.h:97
-namespace f4m_140bfb520 {
-struct Object;
-
-extern char DAT_1438cc980;
-extern int DAT_1438cce00;
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void* MemoryManager_Allocate(void* heap, size_t size, uint32_t alignment, bool aligned);
-Object* BSGFxShaderFXTarget_ctor_2(void* memory, void* first, void* second);
-
-// Allocates and constructs an object, stores it through the output pointer (null on failure) and returns the pointer.
-Object** BSGFxObject_AcquireMember_14(void* first, Object** result, void* second)
-{
-    if (DAT_1438cce00 != 2)
-        MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-    void* memory = MemoryManager_Allocate(&DAT_1438cc980, 0xb0, 0, false);
-    Object* object = 0;
-    if (memory)
-        object = BSGFxShaderFXTarget_ctor_2(memory, first, second);
-    *result = object;
-    return result;
-}
-}   // namespace f4m_140bfb520
-
-// @f4 0x140bfb5a0
-// BSGFxObject::AcquireMember<BSGFxShaderFXTarget,char const [35]>   bsgfxobject.h:97
-namespace f4m_140bfb5b0 {
-struct Object;
-
-extern char DAT_1438cc980;
-extern int DAT_1438cce00;
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void* MemoryManager_Allocate(void* heap, size_t size, uint32_t alignment, bool aligned);
-Object* BSGFxShaderFXTarget_ctor_2(void* memory, void* first, void* second);
-
-// Allocates and constructs an object, stores it through the output pointer (null on failure) and returns the pointer.
-Object** BSGFxObject_AcquireMember_8(void* first, Object** result, void* second)
-{
-    if (DAT_1438cce00 != 2)
-        MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-    void* memory = MemoryManager_Allocate(&DAT_1438cc980, 0xb0, 0, false);
-    Object* object = 0;
-    if (memory)
-        object = BSGFxShaderFXTarget_ctor_2(memory, first, second);
-    *result = object;
-    return result;
-}
-}   // namespace f4m_140bfb5b0
-
-// @f4 0x140bfb630
-// BSGFxObject::AcquireMember<BSGFxShaderFXTarget,char const [36]>   bsgfxobject.h:97
-namespace f4m_140bfb640 {
-struct Object;
-
-extern char DAT_1438cc980;
-extern int DAT_1438cce00;
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void* MemoryManager_Allocate(void* heap, size_t size, uint32_t alignment, bool aligned);
-Object* BSGFxShaderFXTarget_ctor_2(void* memory, void* first, void* second);
-
-// Allocates and constructs an object, stores it through the output pointer (null on failure) and returns the pointer.
-Object** BSGFxObject_AcquireMember_7(void* first, Object** result, void* second)
-{
-    if (DAT_1438cce00 != 2)
-        MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-    void* memory = MemoryManager_Allocate(&DAT_1438cc980, 0xb0, 0, false);
-    Object* object = 0;
-    if (memory)
-        object = BSGFxShaderFXTarget_ctor_2(memory, first, second);
-    *result = object;
-    return result;
-}
-}   // namespace f4m_140bfb640
-
-// @f4 0x140bfb6c0
-// BSGFxObject::AcquireMember<BSGFxShaderFXTarget,char const [38]>   bsgfxobject.h:97
-namespace f4m_140bfb6d0 {
-extern char DAT_1438cc980;
-extern int DAT_1438cce00;
-
-void MemoryManager_UpdateInitState(void* manager, int* state);
-void* MemoryManager_Allocate(void* manager, size_t size, uint32_t alignment, bool aligned);
-
-class Owner_140bfb6d0;
-
-// Stand-in for the created object; its constructor is BSGFxShaderFXTarget_ctor_2.
-class Created_FUN_1420f1890
-{
-public:
-    Created_FUN_1420f1890(Owner_140bfb6d0* owner, void* argument) throw();
-
-    static void* operator new(size_t size)
-    {
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        return MemoryManager_Allocate(&DAT_1438cc980, size, 0, false);
-    }
-    static void operator delete(void* memory);
-
-    char data[0xb0];
-};
-
-struct Handle_140bfb6d0
-{
-    Created_FUN_1420f1890* object;
-
-    Handle_140bfb6d0(Created_FUN_1420f1890* created) : object(created) {}
-};
-
-class Owner_140bfb6d0
-{
-public:
-    Handle_140bfb6d0 BSGFxObject_AcquireMember_3(void* argument);
-};
-
-// Creates the owner's 0xB0-byte object for the argument.
-Handle_140bfb6d0 Owner_140bfb6d0::BSGFxObject_AcquireMember_3(void* argument)
-{
-    return Handle_140bfb6d0(new Created_FUN_1420f1890(this, argument));
-}
-}   // namespace f4m_140bfb6d0
-
-// @f4 0x140bfb750
-// BSGFxObject::AcquireMember<BSGFxShaderFXTarget,char const [50]>   bsgfxobject.h:97
-namespace f4m_140bfb760 {
-struct Object;
-
-extern char DAT_1438cc980;
-extern int DAT_1438cce00;
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void* MemoryManager_Allocate(void* heap, size_t size, uint32_t alignment, bool aligned);
-Object* BSGFxShaderFXTarget_ctor_2(void* memory, void* first, void* second);
-
-// Allocates and constructs an object, stores it through the output pointer (null on failure) and returns the pointer.
-Object** BSGFxObject_AcquireMember_4(void* first, Object** result, void* second)
-{
-    if (DAT_1438cce00 != 2)
-        MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-    void* memory = MemoryManager_Allocate(&DAT_1438cc980, 0xb0, 0, false);
-    Object* object = 0;
-    if (memory)
-        object = BSGFxShaderFXTarget_ctor_2(memory, first, second);
-    *result = object;
-    return result;
-}
-}   // namespace f4m_140bfb760
-
-// @f4 0x140bfb7e0
-// BSGFxObject::AcquireMember<BSGFxShaderFXTarget,char const [53]>   bsgfxobject.h:97
-namespace f4m_140bfb7f0 {
-struct Object;
-
-extern char DAT_1438cc980;
-extern int DAT_1438cce00;
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void* MemoryManager_Allocate(void* heap, size_t size, uint32_t alignment, bool aligned);
-Object* BSGFxShaderFXTarget_ctor_2(void* memory, void* first, void* second);
-
-// Allocates and constructs an object, stores it through the output pointer (null on failure) and returns the pointer.
-Object** BSGFxObject_AcquireMember_13(void* first, Object** result, void* second)
-{
-    if (DAT_1438cce00 != 2)
-        MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-    void* memory = MemoryManager_Allocate(&DAT_1438cc980, 0xb0, 0, false);
-    Object* object = 0;
-    if (memory)
-        object = BSGFxShaderFXTarget_ctor_2(memory, first, second);
-    *result = object;
-    return result;
-}
-}   // namespace f4m_140bfb7f0
-
-// @f4 0x140bfb870
-// BSGFxObject::AcquireMember<BSGFxShaderFXTarget,char const [14]>   bsgfxobject.h:97
-namespace f4m_140bfb880 {
-struct Object;
-
-extern char DAT_1438cc980;
-extern int DAT_1438cce00;
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void* MemoryManager_Allocate(void* heap, size_t size, uint32_t alignment, bool aligned);
-Object* BSGFxShaderFXTarget_ctor_2(void* memory, void* first, void* second);
-
-// Allocates and constructs an object, stores it through the output pointer (null on failure) and returns the pointer.
-Object** BSGFxObject_AcquireMember_17(void* first, Object** result, void* second)
-{
-    if (DAT_1438cce00 != 2)
-        MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-    void* memory = MemoryManager_Allocate(&DAT_1438cc980, 0xb0, 0, false);
-    Object* object = 0;
-    if (memory)
-        object = BSGFxShaderFXTarget_ctor_2(memory, first, second);
-    *result = object;
-    return result;
-}
-}   // namespace f4m_140bfb880
-
-// @f4 0x140bfb900
-// BSGFxObject::AcquireMember<BSGFxShaderFXTarget,char const [15]>   bsgfxobject.h:97
-namespace f4m_140bfb910 {
-struct Object;
-
-extern char DAT_1438cc980;
-extern int DAT_1438cce00;
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void* MemoryManager_Allocate(void* heap, size_t size, uint32_t alignment, bool aligned);
-Object* BSGFxShaderFXTarget_ctor_2(void* memory, void* first, void* second);
-
-// Allocates and constructs an object, stores it through the output pointer (null on failure) and returns the pointer.
-Object** BSGFxObject_AcquireMember_15(void* first, Object** result, void* second)
-{
-    if (DAT_1438cce00 != 2)
-        MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-    void* memory = MemoryManager_Allocate(&DAT_1438cc980, 0xb0, 0, false);
-    Object* object = 0;
-    if (memory)
-        object = BSGFxShaderFXTarget_ctor_2(memory, first, second);
-    *result = object;
-    return result;
-}
-}   // namespace f4m_140bfb910
-
 // @f4 0x140bfba20
 // BSTArray<BSGFxShaderFXTarget *,BSTArrayHeapAllocator>::Add<WorkshopMenu::FXWorkshopMenu *>   bstarray.inl:629
 namespace f4m_140bfba30 {
@@ -4127,48 +3483,6 @@ uint32_t BSTArray_Add_2(PointerArray* array, void* value)
     return index;
 }
 }   // namespace f4m_140bfba30
-
-// @f4 0x140bfba80
-// BSTArray<BSTTuple<NiPointer<nsInventory3DManager::NewInventoryMenuItemLoadTask>,NiPoint3>,BSTArrayHeapAllocator>::Add<nsInventory3DManager::WorkshopMenuItemLoadTask *,NiPoint3>   bstarray.inl:641
-namespace f4m_140bfba90 {
-// addr: 0x140bfba90
-// src: PC_PDB_2019 0x140bfba90
-// src: public symbol BSTArray Add of a workshop menu item load task and a point
-
-struct NiPoint3_140bfba90
-{
-    float x;  // 0x00
-    float y;  // 0x04
-    float z;  // 0x08
-};
-
-class WorkshopMenuItemLoadTask_140bfba90;
-
-struct LoadTaskArray_140bfba90 : public BSTArrayHeapAllocator
-{
-    BSTArrayBase base;  // 0x10
-};
-
-void BSTArray_ConstructItems(LoadTaskArray_140bfba90* arr, unsigned int auiIndex, unsigned int auiCount,
-                   WorkshopMenuItemLoadTask_140bfba90* aP0, NiPoint3_140bfba90 const& aP1);
-
-unsigned int BSTArray_Add_3(LoadTaskArray_140bfba90* arr, WorkshopMenuItemLoadTask_140bfba90* aP0,
-                           NiPoint3_140bfba90 aP1)
-{
-    unsigned int cap = arr->capacity;
-    unsigned int index = arr->base.AddUninitialized(
-        BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>(arr), cap, 0x18);
-    if (index != 0xffffffff)
-    {
-        NiPoint3_140bfba90 point;
-        point.x = aP1.x;
-        point.y = aP1.y;
-        point.z = aP1.z;
-        BSTArray_ConstructItems(arr, index, 1, aP0, point);
-    }
-    return index;
-}
-}   // namespace f4m_140bfba90
 
 // @f4 0x140bfbb30
 // AddUnique<BSTTuple<NiPointer<nsInventory3DManager::NewInventoryMenuItemLoadTask>,NiPoint3>,<lambda_b71821519e895cfb56f50548de25bcb5>,BSTArrayHeapAllocator>   bstarrayalg.h:381
@@ -4251,83 +3565,6 @@ void BSTArray<DisplayEntry, BSTArrayHeapAllocator>::ConstructItems<const Display
         new (next) DisplayEntry(aP0);
 }
 }   // namespace f4m_140bfbe00
-
-// @f4 0x140bfbf40
-// BSTArray<BSTTuple<NiPointer<nsInventory3DManager::NewInventoryMenuItemLoadTask>,NiPoint3>,BSTArrayHeapAllocator>::ConstructItems<nsInventory3DManager::WorkshopMenuItemLoadTask *,NiPoint3>   bstarray.inl:1366
-namespace f4m_140bfbf50 {
-namespace nsInventory3DManager {
-class NewInventoryMenuItemLoadTask {
-public:
-    virtual ~NewInventoryMenuItemLoadTask();
-
-    void IncRefCount() { _InterlockedIncrement(&refCount); }
-
-    long DecRefCount() {
-        return _InterlockedDecrement(&refCount);
-    }
-
-private:
-    unsigned char taskState[0x28];
-    long refCount;
-};
-class WorkshopMenuItemLoadTask : public NewInventoryMenuItemLoadTask {};
-}
-
-template <class T> class NiPointer {
-public:
-    NiPointer(T* task) : ptr(task) {
-        if (task)
-            task->IncRefCount();
-    }
-    NiPointer(const NiPointer& other) : ptr(other.ptr) {
-        T* task = other.ptr;
-        if (task)
-            task->IncRefCount();
-        ptr = task;
-    }
-
-    ~NiPointer() {
-        T* task = ptr;
-        if (task) {
-            const long newRefCount = task->DecRefCount();
-            if (newRefCount == 0)
-                delete task;
-        }
-    }
-
-private:
-    T* ptr;
-};
-
-class NiPoint3 { public: float x, y, z;
-    NiPoint3(const NiPoint3& p) : x(p.x), y(p.y), z(p.z) {}
-};
-template<class First, class Second>
-struct BSTTuple {
-    First first;
-    Second second;
-    BSTTuple(const First& a, const Second& b) : first(a), second(b) {}
-};
-typedef BSTTuple<NiPointer<nsInventory3DManager::NewInventoryMenuItemLoadTask>, NiPoint3> LoadEntry;
-
-typedef nsInventory3DManager::WorkshopMenuItemLoadTask WorkshopTask;
-
-template<class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-    template<class P0, class P1>
-    void ConstructItems(unsigned aiStartIndex, unsigned aiCount, P0 aP0, P1 aP1);
-};
-
-template<> template<>
-// src: PC_PDB_2019 0x140bfbf50
-void BSTArray<LoadEntry, BSTArrayHeapAllocator>::ConstructItems<WorkshopTask*, NiPoint3>(
-    unsigned aiStartIndex, unsigned aiCount, WorkshopTask* aP0, NiPoint3 aP1)
-{
-    LoadEntry* next = static_cast<LoadEntry*>(data) + aiStartIndex;
-    for (unsigned i = 0; i < aiCount; ++i, ++next)
-        new (next) LoadEntry(aP0, aP1);
-}
-}   // namespace f4m_140bfbf50
 
 // @f4 0x140bfc020
 // Find<BSTTuple<DisplayItemModel,TESObjectREFR *>,<lambda_09f6a210ec1ef9c343be8cd7f7cee69a>,BSTArrayHeapAllocator,unsigned short>   bstarrayalg.h:197
@@ -6155,21 +5392,6 @@ uint8_t* InitializeHeapArrayFor60ByteEntries(uint8_t* fields, uint32_t count) {
 }
 }   // namespace f4m_140bfe270
 
-// @f4 0x140bfe2c0
-// BSTArray<BSTTuple<NiPointer<nsInventory3DManager::NewInventoryMenuItemLoadTask>,NiPoint3>,BSTArrayHeapAllocator>::BSTArray<BSTTuple<NiPointer<nsInventory3DManager::NewInventoryMenuItemLoadTask>,NiPoin   bstarray.inl:43
-namespace f4m_140bfe2d0 {
-void BSTArrayHeapAllocator_ctor(void* alloc);
-void BSTArrayBase_ctor(void* base);
-struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
-// Constructs the array's allocator and base.
-Obj* BSTArray_ctor_2(Obj* self)
-{
-    BSTArrayHeapAllocator_ctor(self);
-    BSTArrayBase_ctor(&self->base);
-    return self;
-}
-}   // namespace f4m_140bfe2d0
-
 // @f4 0x140bfe3a0
 // BSTSmartPointer<TESForm,BGSCreatedObjectManager::BSTCreatedObjectSmartPointerPolicy>::BSTSmartPointer<TESForm,BGSCreatedObjectManager::BSTCreatedObjectSmartPointerPolicy>   bstsmartpointer.h:126
 namespace f4m_140bfe3b0 {
@@ -6395,81 +5617,6 @@ char* HappinessBarData_ctor(char* arg0, char* arg1)
     return arg0;
 }
 }   // namespace f4m_140bfe740
-
-// @f4 0x140bfe810
-// nsInventory3DManager::NewInventoryMenuItemLoadTask::NewInventoryMenuItemLoadTask   inventory3dmanager.h:258
-namespace f4m_140bfe820 {
-struct NewInventoryMenuItemLoadTask;
-
-struct NewInventoryMenuItemLoadTask
-{
-    void* m0; // +0x0
-    uint8_t pad8[0x58];
-    void* m60; // +0x60
-    uint8_t pad68[0x20];
-    unsigned int m88; // +0x88
-    uint8_t pad8c[0x1c];
-    unsigned char ma8; // +0xa8
-    uint8_t pada9[0x7];
-    unsigned int mb0; // +0xb0
-    uint8_t padb4[0x4];
-    void* mb8; // +0xb8
-    void* mc0; // +0xc0
-    void* mc8; // +0xc8
-    void* md0; // +0xd0
-    void* md8; // +0xd8
-    void* me0; // +0xe0
-    float me8; // +0xe8
-    int mec; // +0xec
-    int mf0; // +0xf0
-};
-
-extern unsigned char DAT_142c6f038[];
-extern unsigned char DAT_142c6f0f0[];
-extern unsigned char DAT_142d28c78[];
-extern unsigned char DAT_142d28d30[];
-void BSTArrayBase_ctor(void*);
-void BSQueuedResourceCollectionBase_ctor(void*, int, int, unsigned char);
-
-void* nsInventory3DManager_NewInventoryMenuItemLoadTask_ctor(NewInventoryMenuItemLoadTask* apThis, void* apFormToLoad, void* apBound, void* apTempRef, int auiUniqueIndex, float afAlpha, int aCount)
-{
-    BSQueuedResourceCollectionBase_ctor(apThis, 0 + 3, 0, 1);
-    apThis->m0 = DAT_142c6f038;
-    apThis->m60 = DAT_142c6f0f0;
-    apThis->m88 = 0x80000000;
-    BSTArrayBase_ctor(&apThis->ma8);
-    apThis->mb0 = 0xffffffff;
-    apThis->m0 = DAT_142d28c78;
-    apThis->m60 = DAT_142d28d30;
-    apThis->mb8 = 0;
-    apThis->mc0 = 0;
-    apThis->mc8 = 0;
-    (&apThis->me8)[0] = afAlpha;
-    apThis->md0 = apFormToLoad;
-    apThis->mec = auiUniqueIndex;
-    apThis->md8 = apBound;
-    apThis->me0 = apTempRef;
-    apThis->mf0 = aCount;
-    return apThis;
-}
-}   // namespace f4m_140bfe820
-
-// @f4 0x140bfe900
-// nsInventory3DManager::WorkshopMenuItemLoadTask::WorkshopMenuItemLoadTask   inventory3dmanager.h:299
-namespace f4m_140bfe910 {
-uint64_t nsInventory3DManager_NewInventoryMenuItemLoadTask_ctor(float, uint64_t, uint64_t, uint64_t, uint32_t, float, uint32_t);
-
-extern unsigned char DAT_142d28d58[];
-extern unsigned char DAT_142d28e10[];
-
-uint64_t nsInventory3DManager_WorkshopMenuItemLoadTask_ctor(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4, uint64_t arg5, float arg6, uint64_t arg7)
-{
-    nsInventory3DManager_NewInventoryMenuItemLoadTask_ctor(arg6, arg2, arg3, arg4, static_cast<uint32_t>(arg5), arg6, static_cast<uint32_t>(arg7));
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(DAT_142d28d58);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x60) = reinterpret_cast<uintptr_t>(DAT_142d28e10);
-    return arg1;
-}
-}   // namespace f4m_140bfe910
 
 // @f4 0x140bfe950
 // nsWorkshopMenu::WorkshopMenuPromptRequest::WorkshopMenuPromptRequest   workshopmenu.cpp:301
@@ -7213,31 +6360,6 @@ RefPtr* RefPtr::BSTSmartPointer_op_assign(RefObject* other)
 }
 }   // namespace f4m_140bff150
 
-// @f4 0x140bff180
-// NiPointer<nsInventory3DManager::NewInventoryMenuItemLoadTask>::operator=   nismartpointer.h:155
-namespace f4m_140bff190 {
-struct RefCounted
-{
-	virtual void* Dtor(unsigned int auiFlags);
-	char pad08[0x28];
-	long iRefCount;
-};
-
-RefCounted** NiPointer_op_assign(RefCounted** apThis, RefCounted* apObject)
-{
-	RefCounted* pOld = *apThis;
-	if (pOld != apObject)
-	{
-		if (apObject)
-			_InterlockedIncrement(&apObject->iRefCount);
-		*apThis = apObject;
-		if (pOld && !_InterlockedDecrement(&pOld->iRefCount))
-			pOld->Dtor(1);
-	}
-	return apThis;
-}
-}   // namespace f4m_140bff190
-
 // @f4 0x140bff1c0
 // std::unique_ptr<WorkshopMenu::FXWorkshopMenu,std::default_delete<WorkshopMenu::FXWorkshopMenu> >::operator=   memory:1381
 namespace f4m_140bff1d0 {
@@ -7364,36 +6486,6 @@ void* BSTTuple_scalar_deleting_destructor(void* apArg1, int apArg2)
 }
 }   // namespace f4m_140bff540
 
-// @f4 0x140bff590
-// BSTTuple<NiPointer<nsInventory3DManager::NewInventoryMenuItemLoadTask>,NiPoint3>::`scalar deleting destructor'
-namespace f4m_140bff5a0 {
-extern "C" {
-extern uint32_t DAT_1438cce00;
-extern uint8_t DAT_1438cc980[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
-}
-
-static inline void HeapFree(void* ptr) {
-    if (DAT_1438cce00 != 2) {
-        MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-    }
-    MemoryManager_Deallocate(DAT_1438cc980, ptr, 0);
-}
-
-void* BSTTuple_scalar_deleting_destructor_2(void** self, uint32_t flags) {
-    void** ref = static_cast<void**>(self[0]);
-    if (ref != nullptr && _InterlockedDecrement(reinterpret_cast<long*>(reinterpret_cast<uint8_t*>(ref) + 48)) == 0) {
-        typedef void (*ReleaseFn)(void*, uint32_t);
-        reinterpret_cast<ReleaseFn*>(ref[0])[0](ref, 1);
-    }
-    if (flags & 1) {
-        HeapFree(self);
-    }
-    return self;
-}
-}   // namespace f4m_140bff5a0
-
 // @f4 0x140bff600
 // WorkshopMenu::FXWorkshopMenu::`scalar deleting destructor'
 namespace f4m_140bff610 {
@@ -7417,35 +6509,6 @@ void* WorkshopMenu_FXWorkshopMenu_scalar_deleting_destructor(void* apArg1, int a
     return apArg1;
 }
 }   // namespace f4m_140bff610
-
-// @f4 0x140bff660
-// nsInventory3DManager::NewInventoryMenuItemLoadTask::`scalar deleting destructor'
-namespace f4m_140bff670 {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager DAT_1438cc980;  // the heap manager singleton
-extern int DAT_1438cce00;            // its construction state, 2 once constructed
-
-namespace nsInventory3DManager {
-    class NewInventoryMenuItemLoadTask;
-}
-
-void nsInventory3DManager_NewInventoryMenuItemLoadTask_dtor(nsInventory3DManager::NewInventoryMenuItemLoadTask* object);  // nsInventory3DManager::NewInventoryMenuItemLoadTask's destructor
-
-// src: RTTI (slot 0 of nsInventory3DManager::NewInventoryMenuItemLoadTask's vtable, .?AVNewInventoryMenuItemLoadTask@nsInventory3DManager@@: its scalar deleting destructor, written out). Destroys the object and
-// returns its memory to the engine heap when bit 0 of flags is set.
-void* ScalarDeletingDestructor(nsInventory3DManager::NewInventoryMenuItemLoadTask* object, unsigned int flags)
-{
-    nsInventory3DManager_NewInventoryMenuItemLoadTask_dtor(object);
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        DAT_1438cc980.Deallocate(object, false);
-    }
-    return object;
-}
-}   // namespace f4m_140bff670
 
 // @f4 0x140bff6c0
 // WorkshopMenu::`scalar deleting destructor'
@@ -7555,35 +6618,6 @@ void* WorkshopMenuGeometry_scalar_deleting_destructor(Object* apArg1, int apArg2
 }
 }   // namespace f4m_140bff710
 
-// @f4 0x140bff790
-// nsInventory3DManager::WorkshopMenuItemLoadTask::`scalar deleting destructor'
-namespace f4m_140bff7a0 {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager DAT_1438cc980;  // the heap manager singleton
-extern int DAT_1438cce00;            // its construction state, 2 once constructed
-
-namespace nsInventory3DManager {
-    class WorkshopMenuItemLoadTask;
-}
-
-void nsInventory3DManager_WorkshopMenuItemLoadTask_dtor(nsInventory3DManager::WorkshopMenuItemLoadTask* object);  // nsInventory3DManager::WorkshopMenuItemLoadTask's destructor
-
-// src: RTTI (slot 0 of nsInventory3DManager::WorkshopMenuItemLoadTask's vtable, .?AVWorkshopMenuItemLoadTask@nsInventory3DManager@@: its scalar deleting destructor, written out). Destroys the object and
-// returns its memory to the engine heap when bit 0 of flags is set.
-void* ScalarDeletingDestructor(nsInventory3DManager::WorkshopMenuItemLoadTask* object, unsigned int flags)
-{
-    nsInventory3DManager_WorkshopMenuItemLoadTask_dtor(object);
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        DAT_1438cc980.Deallocate(object, false);
-    }
-    return object;
-}
-}   // namespace f4m_140bff7a0
-
 // @f4 0x140bff7f0
 // nsWorkshopMenu::WorkshopMenuPromptRequest::`scalar deleting destructor'
 namespace f4m_140bff800 {
@@ -7633,72 +6667,6 @@ extern "C" void* BGSCreatedObjectManager_BSTCreatedObjectSmartPointerPolicy_Acqu
 }
 }   // namespace f4m_140bff860
 
-// @f4 0x140bff9e0
-// BSTArray<BSTTuple<NiPointer<nsInventory3DManager::NewInventoryMenuItemLoadTask>,NiPoint3>,BSTArrayHeapAllocator>::Add   bstarray.inl:584
-namespace f4m_140bff9f0 {
-struct Object;
-struct Arg1;
-struct Elem2_0;
-struct Type3_0;
-
-struct Object
-{
-	BSTArrayHeapAllocator k0;
-	BSTArrayBase k10;
-};
-
-struct Arg1
-{
-	Type3_0* p0;
-	unsigned int u8;
-	unsigned int uc;
-	unsigned int u10;
-};
-
-struct Elem2_0
-{
-	Type3_0* p0;
-	unsigned int u8;
-	unsigned int uc;
-	unsigned int u10;
-	char pad14[0x4];
-};
-
-struct Type3_0
-{
-	char pad00[0x30];
-	volatile long u30;
-};
-
-
-
-unsigned int BSTArray_Add_4(Object* apThis, Arg1* apArg1)
-{
-	unsigned int v0 = apThis->k0.capacity;
-	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm18(&apThis->k0);
-	unsigned int r0 = apThis->k10.AddUninitialized(kLocalm18, v0, 0x18);
-	unsigned int v1 = (unsigned int)r0;
-	if ((unsigned int)r0 != 0xffffffff)
-	{
-	Elem2_0* v2 = (Elem2_0*)&((Elem2_0*)apThis->k0.data)[(unsigned __int64)v1];
-	if (v2)
-	{
-	v2->p0 = apArg1->p0;
-	Type3_0* v3 = (Type3_0*)apArg1->p0;
-	if (v3)
-	{
-	_InterlockedIncrement(&v3->u30);
-	}
-	v2->p0 = v3;
-	v2->u8 = apArg1->u8;
-	v2->uc = apArg1->uc;
-	v2->u10 = apArg1->u10;
-	}
-	}
-	return v1;
-}
-}   // namespace f4m_140bff9f0
-
 // @f4 0x140bffab0
 // BSTArray<BSTTuple<DisplayItemModel,TESObjectREFR *>,BSTArrayHeapAllocator>::AddUninitialized   bstarray.inl:731
 namespace f4m_140bffac0 {
@@ -7717,25 +6685,6 @@ uint32_t BSTTupleDisplayItemModelTESObjectREFRArray::AddUninitialized()
     return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 96  /* sizeof(BSTTuple<DisplayItemModel,TESObjectREFR*>) */);
 }
 }   // namespace f4m_140bffac0
-
-// @f4 0x140bffaf0
-// BSTArray<BSTTuple<NiPointer<nsInventory3DManager::NewInventoryMenuItemLoadTask>,NiPoint3>,BSTArrayHeapAllocator>::AddUninitialized   bstarray.inl:731
-namespace f4m_140bffb00 {
-struct BSTTupleNiPointerNsInventory3DManager_NewInventoryMenuItemLoadTaskNiPoint3;  // BSTTuple<NiPointer<nsInventory3DManager::NewInventoryMenuItemLoadTask>,NiPoint3>
-
-// BSTArray<BSTTuple<NiPointer<nsInventory3DManager::NewInventoryMenuItemLoadTask>,NiPoint3>, BSTArrayHeapAllocator>
-struct BSTTupleNiPointerNsInventory3DManager_NewInventoryMenuItemLoadTaskNiPoint3Array : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTTupleNiPointerNsInventory3DManager_NewInventoryMenuItemLoadTaskNiPoint3Array::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 24  /* sizeof(BSTTuple<NiPointer<nsInventory3DManager::NewInventoryMenuItemLoadTask>,NiPoint3>) */);
-}
-}   // namespace f4m_140bffb00
 
 // @f4 0x140bffb30
 // WorkshopMenuGeometry::BackgroundTaskFinishedLoading   workshopmenu.h:250
@@ -7934,36 +6883,6 @@ struct Element96Array_140bffd50 { Element96_140bffd50* data; void DestroyRange(u
 void Element96Array_140bffd50::DestroyRange(uint32_t index, uint32_t count) { Element96_140bffd50* p = data + index; for (uint32_t i = 0; i < count; i++) BaseLoadedInventoryModel_dtor(&p[i]); }
 }   // namespace f4m_140bffd50
 
-// @f4 0x140bffd80
-// BSTArray<BSTTuple<NiPointer<nsInventory3DManager::NewInventoryMenuItemLoadTask>,NiPoint3>,BSTArrayHeapAllocator>::DestructItems   bstarray.inl:1452
-namespace f4m_140bffd90 {
-class RefCounted {
-public:
-    virtual void DeleteThis(int32_t flags);
-    uint8_t m_pad08[0x28];
-    long m_count;
-};
-struct Element { RefCounted* m_pRef; uint8_t m_pad08[0x10]; };
-struct ElementArray { Element* m_pData; };
-
-void ReleaseRange(ElementArray* self, uint32_t index, uint32_t count)
-{
-    Element* element = self->m_pData + index;
-    if (count == 0)
-        return;
-    size_t remaining = count;
-    do {
-        RefCounted* ref = element->m_pRef;
-        if (ref != NULL) {
-            long left = _InterlockedDecrement(&ref->m_count);
-            if (left == 0)
-                ref->DeleteThis(1);
-        }
-        element = (Element*)((char*)element + 0x18);
-    } while (--remaining);
-}
-}   // namespace f4m_140bffd90
-
 // @f4 0x140bffdd0
 // BSTInterpolator<float,EaseOutInterpolator,GetCurrentPositionFunctor>::GetCurrent   bstinterpolator.inl:49
 namespace f4m_140bffde0 {
@@ -8061,23 +6980,6 @@ void BSTTupleDisplayItemModelTESObjectREFRArray::MoveItems(uint32_t destIndex, u
     BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, 96  /* sizeof(BSTTuple<DisplayItemModel,TESObjectREFR*>) */);
 }
 }   // namespace f4m_140bfffb0
-
-// @f4 0x140bfffd0
-// BSTArray<BSTTuple<NiPointer<nsInventory3DManager::NewInventoryMenuItemLoadTask>,NiPoint3>,BSTArrayHeapAllocator>::MoveItems   bstarray.inl:1478
-namespace f4m_140bfffe0 {
-struct BSTTupleNiPointerNsInventory3DManager_NewInventoryMenuItemLoadTaskNiPoint3;  // BSTTuple<NiPointer<nsInventory3DManager::NewInventoryMenuItemLoadTask>,NiPoint3>
-
-// BSTArray<BSTTuple<NiPointer<nsInventory3DManager::NewInventoryMenuItemLoadTask>,NiPoint3>, BSTArrayHeapAllocator>
-struct BSTTupleNiPointerNsInventory3DManager_NewInventoryMenuItemLoadTaskNiPoint3Array : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BSTTupleNiPointerNsInventory3DManager_NewInventoryMenuItemLoadTaskNiPoint3Array::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
-{
-    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, 24  /* sizeof(BSTTuple<NiPointer<nsInventory3DManager::NewInventoryMenuItemLoadTask>,NiPoint3>) */);
-}
-}   // namespace f4m_140bfffe0
 
 // @f4 0x140c00030
 // UserEvents::QAlternateControlsKey   usereventdefines.h:102
@@ -8266,82 +7168,6 @@ void BSTArray<LoadEntry, BSTArrayHeapAllocator>::Remove(unsigned int aiIndex, un
     }
 }
 }   // namespace f4m_140c00320
-
-// @f4 0x140c00400
-// BSTArray<BSTTuple<NiPointer<nsInventory3DManager::NewInventoryMenuItemLoadTask>,NiPoint3>,BSTArrayHeapAllocator>::RemoveAt   bstarray.inl:1076
-namespace f4m_140c00410 {
-// An element of 24 bytes.
-struct Entry18
-{
-	uint64_t m_value00;
-	uint64_t m_value08;
-	uint64_t m_value10;
-};
-
-// An iterator over the array: a pointer to the element.
-struct EntryIterator
-{
-	EntryIterator(Entry18* a_entry) : m_entry(a_entry) {}
-
-	Entry18* m_entry;
-};
-
-// A BSTArray of 24-byte elements.
-struct EntryArray_140c00410 : public BSTArrayHeapAllocator, public BSTArrayBase
-{
-
-	void BSTArray_Remove_2(uint32_t a_index, uint32_t a_count);
-	EntryIterator BSTArray_RemoveAt(const EntryIterator& a_where);
-};
-
-// Removes the element the iterator points at and returns an iterator to the element that took its place.
-EntryIterator EntryArray_140c00410::BSTArray_RemoveAt(const EntryIterator& a_where)
-{
-	uint32_t index = (uint32_t)(a_where.m_entry - (Entry18*)data);
-	BSTArray_Remove_2(index, 1);
-	if (size == 0)
-		return EntryIterator(0);
-	return EntryIterator((Entry18*)data + index);
-}
-}   // namespace f4m_140c00410
-
-// @f4 0x140c00490
-// BSTArray<BSTTuple<NiPointer<nsInventory3DManager::NewInventoryMenuItemLoadTask>,NiPoint3>,BSTArrayHeapAllocator>::RemoveFast   bstarray.inl:1121
-namespace f4m_140c004a0 {
-// An element of 24 bytes.
-struct Entry18
-{
-	uint64_t m_value00;
-	uint64_t m_value08;
-	uint64_t m_value10;
-};
-
-// An iterator over the array: a pointer to the element.
-struct EntryIterator
-{
-	EntryIterator(Entry18* a_entry) : m_entry(a_entry) {}
-
-	Entry18* m_entry;
-};
-
-// A BSTArray of 24-byte elements.
-struct EntryArray_140c004a0 : public BSTArrayHeapAllocator, public BSTArrayBase
-{
-
-	void BSTArray_RemoveFast(uint32_t a_index, uint32_t a_count);
-	EntryIterator BSTArray_RemoveFast_2(const EntryIterator& a_where);
-};
-
-// Removes the element the iterator points at and returns an iterator to the element that took its place.
-EntryIterator EntryArray_140c004a0::BSTArray_RemoveFast_2(const EntryIterator& a_where)
-{
-	uint32_t index = (uint32_t)(a_where.m_entry - (Entry18*)data);
-	BSTArray_RemoveFast(index, 1);
-	if (size == 0)
-		return EntryIterator(0);
-	return EntryIterator((Entry18*)data + index);
-}
-}   // namespace f4m_140c004a0
 
 // @f4 0x140c00520
 // BSTArray<BSTTuple<NiPointer<nsInventory3DManager::NewInventoryMenuItemLoadTask>,NiPoint3>,BSTArrayHeapAllocator>::RemoveFast   bstarray.inl:1146
@@ -8550,42 +7376,6 @@ void InitIdentityMatrix_142a8dbd0()
     Render_Matrix3x4_Identity[2][2] = 1.0f;
 }
 }   // namespace f4m_142a8dbd0
-
-// @f4 0x142a8dc10
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::EntryD   bsresourcestreamer.h:162
-namespace f4m_142a8dc20 {
-void atexit_f(void (*)());
-void destroy_MaxKeyValue();
-
-void init_MaxKeyValue()
-{
-    atexit_f(destroy_MaxKeyValue);
-}
-}   // namespace f4m_142a8dc20
-
-// @f4 0x142a8dc20
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::DBTrai   bsresourcestreamer.h:162
-namespace f4m_142a8dc30 {
-void atexit_f(void (*)());
-void destroy_MaxKeyValue_2();
-
-void init_MaxKeyValue_2()
-{
-    atexit_f(destroy_MaxKeyValue_2);
-}
-}   // namespace f4m_142a8dc30
-
-// @f4 0x142a8dc30
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSShaderData *,BSResource::EntryDBTraits<BSMaterialDB::DBTraits,BSResource::EntryDB<BSMaterialDB::DBTrait   bsresourcestreamer.h:162
-namespace f4m_142a8dc40 {
-void atexit_f(void (*)());
-void destroy_MaxKeyValue_3();
-
-void init_MaxKeyValue_3()
-{
-    atexit_f(destroy_MaxKeyValue_3);
-}
-}   // namespace f4m_142a8dc40
 
 // @f4 0x142a8dc40
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits,BSResource::EntryDB<LipSynchAnimDB::DBT   bsresourcestreamer.h:162
@@ -8856,36 +7646,6 @@ void destroy_HandleEntries()
     }
 }
 }   // namespace f4m_142bd1d90
-
-// @f4 0x142bd1de0
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::
-namespace f4m_142bd1df0 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue()
-{
-}
-}   // namespace f4m_142bd1df0
-
-// @f4 0x142bd1df0
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::
-namespace f4m_142bd1e00 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_2()
-{
-}
-}   // namespace f4m_142bd1e00
-
-// @f4 0x142bd1e00
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSShaderData *,BSResource::EntryDBTraits<BSMaterialDB::DBTraits,BSResource::EntryDB<BSMaterialDB::D
-namespace f4m_142bd1e10 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_3()
-{
-}
-}   // namespace f4m_142bd1e10
 
 // @f4 0x142bd1e10
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits,BSResource::EntryDB<LipSynchAnimD

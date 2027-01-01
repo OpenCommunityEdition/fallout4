@@ -1916,28 +1916,6 @@ void* BGSProcedureTyped_QTypeS()
 }
 }   // namespace f4m_1406da320
 
-// @f4 0x1406da360
-// PathingRequestFlyAction::SetActionType   pathingrequestflyaction.h:109
-namespace f4m_1406da370 {
-struct Obj {
-    char m_pad[0x160];
-    int m_value;
-};
-
-void PathingRequestFlyAction_SetActionType(Obj* self, int v) { self->m_value = v; }
-}   // namespace f4m_1406da370
-
-// @f4 0x1406da380
-// PathingRequestFlyAction::SetDisableCollisionChecks   pathingrequestflyaction.h:193
-namespace f4m_1406da390 {
-struct Obj {
-    char m_pad[0x190];
-    unsigned char m_value;
-};
-
-void PathingRequestFlyAction_SetDisableCollisionChecks(Obj* self, unsigned char v) { self->m_value = v; }
-}   // namespace f4m_1406da390
-
 // @f4 0x1406da390
 // PathingRequestFly::SetRef   pathingrequestfly.h:100
 namespace f4m_1406da3a0 {

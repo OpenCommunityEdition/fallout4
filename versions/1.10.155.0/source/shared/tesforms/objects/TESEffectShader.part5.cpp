@@ -5,24 +5,6 @@
 #include <math.h>
 #include <new>
 
-// @f4 0x14030fe30
-// <lambda_3763db3ea44bebb6b5a5ba80abe5d030>::<lambda_3763db3ea44bebb6b5a5ba80abe5d030>   bsmodeldb.h:365
-namespace f4m_14030fe40 {
-// Private stand-in (Q5 debt): a two-pointer record.
-struct PairB220 {
-    void* first;
-    void* second;
-};
-
-// Initializes the record from the two arguments and returns it.
-PairB220* lambda_3763db3e_ctor(PairB220* self, void* first, void* second)
-{
-    self->first = first;
-    self->second = second;
-    return self;
-}
-}   // namespace f4m_14030fe40
-
 // @f4 0x14030fe50
 // <lambda_3763db3ea44bebb6b5a5ba80abe5d030>::operator()   bsmodeldb.h:365
 namespace f4m_14030fe60 {
@@ -49,86 +31,6 @@ bool HolderStub::lambda_3763db3e_op_call(void **item)
     return *this->slot == 0;
 }
 }   // namespace f4m_14030fe60
-
-// @f4 0x14030fe90
-// <lambda_b4f61d57904c0ffecd01dc78c216c0cd>::<lambda_b4f61d57904c0ffecd01dc78c216c0cd>   setting.h:704
-namespace f4m_14030fea0 {
-// Private stand-in (Q5 debt): a two-pointer record.
-struct PairB220 {
-    void* first;
-    void* second;
-};
-
-// Initializes the record from the two arguments and returns it.
-PairB220* lambda_b4f61d57_ctor(PairB220* self, void* first, void* second)
-{
-    self->first = first;
-    self->second = second;
-    return self;
-}
-}   // namespace f4m_14030fea0
-
-// @f4 0x14030feb0
-// <lambda_b4f61d57904c0ffecd01dc78c216c0cd>::operator()   setting.h:704
-namespace f4m_14030fec0 {
-struct VisitEntry;
-struct EntryPredicate
-{
-    virtual void Destroy();
-    virtual void Begin();
-    virtual void End();
-    virtual bool Accept(const VisitEntry* entry);
-};
-
-struct AccumulatingVisitor
-{
-    bool* passed;
-    EntryPredicate* predicate;
-
-    uint32_t lambda_b4f61d57_op_call(const void* collection, const VisitEntry* entry);
-};
-
-uint32_t AccumulatingVisitor::lambda_b4f61d57_op_call(const void*, const VisitEntry* entry)
-{
-    if (entry)
-        *passed &= predicate->Accept(entry);
-    return 1;
-}
-}   // namespace f4m_14030fec0
-
-// @f4 0x14030ff10
-// <lambda_8070c6ed09f52be4e953113e631d0082>::operator()   setting.h:728
-namespace f4m_14030ff20 {
-// lambda_8070c6ed_op_call: a for-each callback: asks the checker at +0x08 about each item (its virtual function 4) and ANDs the
-// answer into the result flag at +0x00. Always asks to continue (returns 1).
-// src: reasoned (name unknown)
-
-struct Item_14030ff20;
-
-class Checker_14030ff20 {
-public:
-    virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual bool Unk04(Item_14030ff20* a_item);  // 20
-};
-
-struct Callback_14030ff20 {
-    bool*              result;   // 00
-    Checker_14030ff20* checker;  // 08
-
-    uint32_t lambda_8070c6ed_op_call(void* a_key, Item_14030ff20* a_item);
-};
-
-uint32_t Callback_14030ff20::lambda_8070c6ed_op_call(void* a_key, Item_14030ff20* a_item)
-{
-    if (a_item) {
-        *result &= checker->Unk04(a_item);
-    }
-    return 1;
-}
-}   // namespace f4m_14030ff20
 
 // @f4 0x14030ff70
 // EffectShaderData::LoadFrom   teseffectshader.cpp:759

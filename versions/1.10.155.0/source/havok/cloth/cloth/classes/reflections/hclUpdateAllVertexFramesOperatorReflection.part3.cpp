@@ -59,45 +59,6 @@ hclUpdateAllVertexFramesOperator::hclUpdateAllVertexFramesOperator()
 }
 }   // namespace f4m_141e04160
 
-// @f4 0x141e04380
-// hclUpdateAllVertexFramesOperator::`scalar deleting destructor'
-namespace f4m_141e04390 {
-struct PhysicsAllocator {
-    virtual void* Allocate(uint32_t bytes);
-    virtual void* Reallocate(void* storage, uint32_t bytes);
-    virtual void Free(void* storage, uint32_t bytes);
-};
-
-struct PhysicsMemoryRouter {
-    unsigned char routerState[0x58];
-    PhysicsAllocator* heap;
-};
-
-struct PhysicsObject {
-    const void* dispatch;
-    uint16_t referenceCount;
-    uint16_t allocationSize;
-};
-
-extern "C" {
-    extern uint32_t hkMemoryRouter_s_memoryRouter;
-    __declspec(dllimport) void* TlsGetValue(uint32_t index);
-    void hclUpdateAllVertexFramesOperator_dtor(PhysicsObject*);
-}
-
-PhysicsObject* hclUpdateAllVertexFramesOperator_scalar_deleting_destructor(PhysicsObject* object, unsigned flags)
-{
-    hclUpdateAllVertexFramesOperator_dtor(object);
-    if (flags & 1) {
-        const uint16_t size = object->allocationSize;
-        const uint32_t bytes = size == uint16_t(-1) ? 0x90 : size;
-        PhysicsMemoryRouter* router = static_cast<PhysicsMemoryRouter*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        router->heap->Free(object, bytes);
-    }
-    return object;
-}
-}   // namespace f4m_141e04390
-
 // @f4 0x142b0fbd0
 // `dynamic initializer for 'hclUpdateAllVertexFramesOperatorClass''   hclupdateallvertexframesoperatorreflection.cpp:67
 namespace f4m_142b0fbe0 {

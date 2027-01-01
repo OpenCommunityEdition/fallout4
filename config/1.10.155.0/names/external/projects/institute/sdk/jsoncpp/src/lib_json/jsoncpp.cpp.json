@@ -462,21 +462,8 @@
 "?Json_Value_null@f4m_142adf6e0@@3_KA": "?null@Value@Json@@2AEBV12@EB",
 "?Json_Value_nullRef@f4m_142adf6e0@@3_KA": "?nullRef@Value@Json@@2AEBV12@EB",
 "?Json_kNullRef@f4m_142adf6d0@@3_KA": "?kNullRef@Json@@3AEBEEB",
-"?RegisterExitDestructor_std_Generic_error_category_142adf680@f4m_142adf680@@YAHXZ": "`dynamic initializer for 'std::_Error_objects<int>::_Generic_object''",
-"?RegisterExitDestructor_std_Iostream_error_category_142adf690@f4m_142adf690@@YAHXZ": "`dynamic initializer for 'std::_Error_objects<int>::_Iostream_object''",
-"?RegisterExitDestructor_std_System_error_category_142adf6a0@f4m_142adf6a0@@YAHXZ": "`dynamic initializer for 'std::_Error_objects<int>::_System_object''",
-"?atexit_f@f4m_142adf680@@YAHP6AXXZ@Z": "atexit",
-"?atexit_f@f4m_142adf690@@YAHP6AXXZ@Z": "atexit",
-"?atexit_f@f4m_142adf6a0@@YAHP6AXXZ@Z": "atexit",
-"?destroy_Generic_object@f4m_142adf680@@YAXXZ": "`dynamic atexit destructor for 'std::_Error_objects<int>::_Generic_object''",
-"?destroy_Iostream_object@f4m_142adf690@@YAXXZ": "`dynamic atexit destructor for 'std::_Error_objects<int>::_Iostream_object''",
-"?destroy_System_object@f4m_142adf6a0@@YAXXZ": "`dynamic atexit destructor for 'std::_Error_objects<int>::_System_object''",
-"?init_id@f4m_142adf6b0@@YAXXZ": "`dynamic initializer for 'std::num_put<char,std::back_insert_iterator<std::basic_string<char,std::char_traits<char>,std::allocator<char> > > >::id''",
-"?init_id_2@f4m_142adf6c0@@YAXXZ": "`dynamic initializer for 'std::num_put<wchar_t,std::back_insert_iterator<std::basic_string<wchar_t,std::char_traits<wchar_t>,std::allocator<wchar_t> > > >::id''",
 "?init_null@f4m_142adf6d0@@YAXXZ": "`dynamic initializer for 'Json::Value::null''",
-"?init_nullRef@f4m_142adf6e0@@YAXXZ": "`dynamic initializer for 'Json::Value::nullRef''",
-"?std_num_put_id@f4m_142adf6b0@@3PEAXEA": "?id@?$num_put@DV?$back_insert_iterator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@std@@@std@@2V0locale@2@A",
-"?std_num_put_id_2@f4m_142adf6c0@@3PEAXEA": "?id@?$num_put@_WV?$back_insert_iterator@V?$basic_string@_WU?$char_traits@_W@std@@V?$allocator@_W@2@@std@@@std@@@std@@2V0locale@2@A"
+"?init_nullRef@f4m_142adf6e0@@YAXXZ": "`dynamic initializer for 'Json::Value::nullRef''"
 },
 "22": {
 "??AValue@Json@f4m_1414a3130@@QEBAAEBV012@I@Z": "??AValue@Json@@QEBAAEBV01@I@Z",
@@ -715,17 +702,6 @@
 "?std_basic_string_append@f4m_1414a59a0@@YAXPEAXPEBD_K2@Z": "?append@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QEAAAEAV12@AEBV12@_K1@Z",
 "?writeWithIndent@BuiltStyledStreamWriter@Json@f4m_1414a58e0@@QEAAXAEBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z": "?writeWithIndent@BuiltStyledStreamWriter@Json@@AEAAXAEBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z",
 "?writeWithIndent@StyledStreamWriter@f4m_1414a5940@@QEAAXAEBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z": "?writeWithIndent@StyledStreamWriter@Json@@AEAAXAEBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z"
-},
-"35": {
-"?DAT_142c67040@f4m_142bfbeb0@@3DA": "??_7error_category@std@@6B@",
-"?DAT_142c67040@f4m_142bfbec0@@3DA": "??_7error_category@std@@6B@",
-"?DAT_142c67040@f4m_142bfbed0@@3DA": "??_7error_category@std@@6B@",
-"?destroy_Generic_object@f4m_142bfbeb0@@YAXXZ": "`dynamic atexit destructor for 'std::_Error_objects<int>::_Generic_object''",
-"?destroy_Iostream_object@f4m_142bfbec0@@YAXXZ": "`dynamic atexit destructor for 'std::_Error_objects<int>::_Iostream_object''",
-"?destroy_System_object@f4m_142bfbed0@@YAXXZ": "`dynamic atexit destructor for 'std::_Error_objects<int>::_System_object''",
-"?std_Error_objects_Generic_object@f4m_142bfbeb0@@3PEAXEA": "?_Generic_object@?$_Error_objects@H@std@@2V_Generic_error_category@2@A",
-"?std_Error_objects_Iostream_object@f4m_142bfbec0@@3PEAXEA": "?_Iostream_object@?$_Error_objects@H@std@@2V_Iostream_error_category@2@A",
-"?std_Error_objects_System_object@f4m_142bfbed0@@3PEAXEA": "?_System_object@?$_Error_objects@H@std@@2V_System_error_category@2@A"
 },
 "36": {
 "??4Value@Json@f4m_141492300@@QEAAAEAV012@V012@@Z": "??4Value@Json@@QEAAAEAV01@V01@@Z",

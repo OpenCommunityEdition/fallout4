@@ -1,5 +1,6 @@
 // The inline functions and templates of headers that the original's compiler wrote out for NiPSysMeshEmitter.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) NiPSysMeshEmitter;
 class __declspec(dllexport) BSPositionData;
 class __declspec(dllexport) NiPSysModifier;
 class __declspec(dllexport) NiPoint3;
@@ -10,10 +11,21 @@ class __declspec(dllexport) NiPoint3;
 #include "gamebryo/corelibs/nimain/nigeometry.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
+#include "gamebryo/corelibs/nimain/nistream.h"
 #include "gamebryo/corelibs/nimain/nitarray.h"
 #include "gamebryo/corelibs/nimain/nitcollection.h"
+#include "gamebryo/corelibs/niparticle/nipsysmeshemitter.h"
 #include "gamebryo/corelibs/niparticle/nipsysmodifier.h"
+#include "gamebryo/corelibs/nisystem/nibinarystream.h"
 
+template void NiBinaryStreamLoadEnum<NiPSysMeshEmitter::InitialVelocityType>(NiBinaryStream &, NiPSysMeshEmitter::InitialVelocityType *);
+template void NiBinaryStreamLoadEnum<NiPSysMeshEmitter::MeshEmissionType>(NiBinaryStream &, NiPSysMeshEmitter::MeshEmissionType *);
+template void NiBinaryStreamSaveEnum<NiPSysMeshEmitter::InitialVelocityType>(NiBinaryStream &, NiPSysMeshEmitter::InitialVelocityType const &);
+template void NiBinaryStreamSaveEnum<NiPSysMeshEmitter::MeshEmissionType>(NiBinaryStream &, NiPSysMeshEmitter::MeshEmissionType const &);
+template void NiStreamLoadEnum<NiPSysMeshEmitter::InitialVelocityType>(NiStream &, NiPSysMeshEmitter::InitialVelocityType &);
+template void NiStreamLoadEnum<NiPSysMeshEmitter::MeshEmissionType>(NiStream &, NiPSysMeshEmitter::MeshEmissionType &);
+template void NiStreamSaveEnum<NiPSysMeshEmitter::InitialVelocityType>(NiStream &, NiPSysMeshEmitter::InitialVelocityType const &);
+template void NiStreamSaveEnum<NiPSysMeshEmitter::MeshEmissionType>(NiStream &, NiPSysMeshEmitter::MeshEmissionType const &);
 template BSTArray<BSTArray<float, BSTArrayHeapAllocator>, BSTArrayHeapAllocator>::BSTArray<BSTArray<float, BSTArrayHeapAllocator>, BSTArrayHeapAllocator>();
 template NiPointer<NiGeometry>::NiPointer(NiGeometry *);
 template NiPointer<NiGeometry>::NiPointer<NiGeometry>();

@@ -25,20 +25,6 @@ void cleanupLoadedObjecthkbMessageLog_f(void)
 }
 }   // namespace f4m_141de9890
 
-// @f4 0x141de9890
-// hkbMessageLog::hkbMessageLog   hkbmessagelog.h:48
-namespace f4m_141de98a0 {
-struct Obj_141de98a0
-{
-    void* hkbMessageLog_ctor();
-};
-
-void* Obj_141de98a0::hkbMessageLog_ctor()
-{
-    return this;
-}
-}   // namespace f4m_141de98a0
-
 // @f4 0x141de98f0
 // hkbMessageLog::`scalar deleting destructor'
 namespace f4m_141de9900 {

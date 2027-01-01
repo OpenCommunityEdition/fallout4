@@ -973,50 +973,6 @@ int hkArrayBase<T>::indexOf(const T& t, int startIdx, int endIdx) const
 template int hkArrayBase<hkStringPtr>::indexOf(const hkStringPtr& t, int startIdx, int endIdx) const;
 }   // namespace f4m_1419c7d90
 
-// @f4 0x1419c7e20
-// hkArray<hkProcess *,hkContainerHeapAllocator>::insertAt   hkarray.h:355
-namespace f4m_1419c7e30 {
-// src: PC_PDB_2019 0x1419c7e30
-// hkArray<hkProcess*, hkContainerHeapAllocator>::insertAt
-// Inserts count elements at the given index through the array base's splice path.
-
-class hkMemoryAllocator
-{
-};
-
-struct hkContainerHeapAllocator
-{
-};
-
-class hkProcess;
-
-// The engine's allocator instances.
-extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
-extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
-
-template <class T>
-class hkArrayBase
-{
-public:
-	void _insertAt(hkMemoryAllocator& alloc, int i, T const* t, int count);
-};
-
-template <class T, class ALLOC>
-class hkArray : public hkArrayBase<T>
-{
-public:
-	void insertAt(int i, T const* t, int count);
-};
-
-template <class T, class ALLOC>
-void hkArray<T, ALLOC>::insertAt(int i, T const* t, int count)
-{
-	_insertAt(hkContainerHeapAllocator_s_alloc, i, t, count);
-}
-
-template void hkArray<hkProcess*, hkContainerHeapAllocator>::insertAt(int i, hkProcess* const* t, int count);
-}   // namespace f4m_1419c7e30
-
 // @f4 0x1419c8060
 // hkArrayBase<hkStringPtr>::removeAtAndCopy   hkarray.inl:215
 namespace f4m_1419c8070 {

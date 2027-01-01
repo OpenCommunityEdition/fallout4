@@ -78,16 +78,6 @@ Object* hkbBlenderGeneratorChild_ctor(Object* apArg1)
 }
 }   // namespace f4m_141a6b710
 
-// @f4 0x141a6b720
-// hkbBlenderGeneratorChild::operator new   hkbblendergeneratorchild.h:26
-namespace f4m_141a6b730 {
-// src: PC_PDB_2019 0x141a6b730  static void* hkbBlenderGeneratorChild::operator new(unsigned __int64, void* p)
-void* hkbBlenderGeneratorChild_op_new(unsigned __int64 size, void* p)
-{
-    return p;
-}
-}   // namespace f4m_141a6b730
-
 // @f4 0x142ae8560
 // `dynamic initializer for 'hkbBlenderGeneratorChildClass''   hkbblendergeneratorchildreflection.cpp:105
 namespace f4m_142ae8570 {

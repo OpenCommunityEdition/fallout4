@@ -1,5 +1,9 @@
 // The inline functions and templates of headers that the original's compiler wrote out for CombatThreatMap.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) CombatThreatExplosion;
+class __declspec(dllexport) CombatThreatLOF;
+class __declspec(dllexport) CombatThreatMelee;
+class __declspec(dllexport) CombatThreatProjectile;
 class __declspec(dllexport) CombatThreat;
 class __declspec(dllexport) BGSAttackData;
 
@@ -13,10 +17,13 @@ class __declspec(dllexport) BGSAttackData;
 #include "game/ai/combat/combatmathutilities.h"
 #include "game/ai/combat/combatobject.h"
 #include "game/ai/combat/combatthreatmap.h"
+#include "game/savegame/buffers/bgsloadgamebuffer.h"
+#include "game/savegame/buffers/bgssavegamebuffer.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "shared/ai/bgsattackdata.h"
 
+template bool BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, NiPointer<CombatThreat>, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, NiPointer<CombatThreat>, BSTScatterTableDefaultKVStorage>>, 8>>::ConditionalRemoveAt<BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, NiPointer<CombatThreat>, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, NiPointer<CombatThreat>, BSTScatterTableDefaultKVStorage>>, 8>>::AlwaysMatchExtractValueFunctor>(BSTScatterTableEntry<unsigned int, NiPointer<CombatThreat>, BSTScatterTableDefaultKVStorage> *, unsigned int, unsigned int const &, BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, NiPointer<CombatThreat>, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, NiPointer<CombatThreat>, BSTScatterTableDefaultKVStorage>>, 8>>::AlwaysMatchExtractValueFunctor &);
 template void BSTArray<NiPointer<CombatThreat>, BSScrapArrayAllocator>::ConstructItems<NiPointer<CombatThreat> const &>(unsigned int, unsigned int, NiPointer<CombatThreat> const &);
 template CombatMathUtilities::GenericShape CombatMathUtilities::CreateGenericMovingShape<CombatMathUtilities::SweptShape<CombatMathUtilities::Capsule>>(CombatMathUtilities::SweptShape<CombatMathUtilities::Capsule> const &, NiPoint3 const &);
 template CombatMathUtilities::GenericShape CombatMathUtilities::CreateGenericMovingShape<CombatMathUtilities::SweptShape<CombatMathUtilities::Cone>>(CombatMathUtilities::SweptShape<CombatMathUtilities::Cone> const &, NiPoint3 const &);
@@ -25,6 +32,11 @@ template CombatMathUtilities::GenericShape CombatMathUtilities::CreateGenericMov
 template CombatMathUtilities::GenericShape CombatMathUtilities::CreateGenericMovingShape<CombatMathUtilities::Sphere>(CombatMathUtilities::Sphere const &, NiPoint3 const &);
 template bool BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, NiPointer<CombatThreat>, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, NiPointer<CombatThreat>, BSTScatterTableDefaultKVStorage>>, 8>>::GetAt<NiPointer<CombatThreat>>(BSTScatterTableEntry<unsigned int, NiPointer<CombatThreat>, BSTScatterTableDefaultKVStorage> const *, unsigned int, unsigned int const &, NiPointer<CombatThreat> &) const;
 template void BSTScatterTableBase<BSTScatterTableTraits<unsigned int, NiPointer<CombatThreat>, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, NiPointer<CombatThreat>, BSTScatterTableDefaultKVStorage>>, 8>>::KillTable<void (unsigned int const &, NiPointer<CombatThreat> const &)>(void (&)(unsigned int const &, NiPointer<CombatThreat> const &), bool);
+template void CombatObjectT<CombatObject, CombatObjectSaveLoadManager, BGSSaveGameBuffer, BGSLoadGameBuffer>::Load<CombatThreat>(BGSLoadGameBuffer *, NiPointer<CombatThreat> &);
+template AutoRegisterCombatObject<CombatThreatExplosion>::AutoRegisterCombatObject<CombatThreatExplosion>();
+template AutoRegisterCombatObject<CombatThreatLOF>::AutoRegisterCombatObject<CombatThreatLOF>();
+template AutoRegisterCombatObject<CombatThreatMelee>::AutoRegisterCombatObject<CombatThreatMelee>();
+template AutoRegisterCombatObject<CombatThreatProjectile>::AutoRegisterCombatObject<CombatThreatProjectile>();
 template AutoRegisterCreator<CombatThreatExplosion, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::AutoRegisterCreator(unsigned int const &);
 template AutoRegisterCreator<CombatThreatLOF, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::AutoRegisterCreator(unsigned int const &);
 template AutoRegisterCreator<CombatThreatMelee, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::AutoRegisterCreator(unsigned int const &);
@@ -52,6 +64,10 @@ template CombatMathUtilities::SweptShape<CombatMathUtilities::Capsule>::SweptSha
 template BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, NiPointer<CombatThreat>, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, NiPointer<CombatThreat>, BSTScatterTableDefaultKVStorage>>, 8>>::AlwaysMatchExtractValueFunctor::AlwaysMatchExtractValueFunctor(NiPointer<CombatThreat> *);
 template BSTScatterTableBase<BSTScatterTableTraits<unsigned int, NiPointer<CombatThreat>, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, NiPointer<CombatThreat>, BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::ConstIterator(BSTScatterTableEntry<unsigned int, NiPointer<CombatThreat>, BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<unsigned int, NiPointer<CombatThreat>, BSTScatterTableDefaultKVStorage> const *);
 template BSTScatterTableBase<BSTScatterTableTraits<unsigned int, NiPointer<CombatThreat>, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, NiPointer<CombatThreat>, BSTScatterTableDefaultKVStorage>>, 8>>::Iterator::Iterator(BSTScatterTableEntry<unsigned int, NiPointer<CombatThreat>, BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<unsigned int, NiPointer<CombatThreat>, BSTScatterTableDefaultKVStorage> const *);
+template AutoRegisterCombatObject<CombatThreatExplosion>::~AutoRegisterCombatObject<CombatThreatExplosion>();
+template AutoRegisterCombatObject<CombatThreatLOF>::~AutoRegisterCombatObject<CombatThreatLOF>();
+template AutoRegisterCombatObject<CombatThreatMelee>::~AutoRegisterCombatObject<CombatThreatMelee>();
+template AutoRegisterCombatObject<CombatThreatProjectile>::~AutoRegisterCombatObject<CombatThreatProjectile>();
 template AutoRegisterCreator<CombatThreatExplosion, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterCreator<CombatThreatExplosion, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>();
 template AutoRegisterCreator<CombatThreatLOF, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterCreator<CombatThreatLOF, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>();
 template AutoRegisterCreator<CombatThreatMelee, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterCreator<CombatThreatMelee, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>();

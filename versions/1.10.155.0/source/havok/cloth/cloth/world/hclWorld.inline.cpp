@@ -13,7 +13,6 @@ class __declspec(dllexport) hclWorldListener;
 #include "havok/source/cloth/cloth/job/fullcloth/hclfullclothjob.h"
 #include "havok/source/cloth/cloth/operator/hcloperatorexecutiondata.h"
 #include "havok/source/cloth/cloth/state/hclclothstate.h"
-#include "havok/source/cloth/cloth/transformset/hcltransformset.h"
 #include "havok/source/cloth/cloth/world/hclworldlistener.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 
@@ -39,7 +38,6 @@ template hkArrayBase<hclWorldListener *>::~hkArrayBase<hclWorldListener *>();
 template hkArrayBase<hclAction const *>::~hkArrayBase<hclAction const *>();
 template hclClothInstance *& hkArrayBase<hclClothInstance *>::operator[](int);
 template hclClothInstance *const & hkArrayBase<hclClothInstance *>::operator[](int) const;
-template hclTransformSet *const & hkArrayBase<hclTransformSet *>::operator[](int) const;
 template hclWorldListener *& hkArrayBase<hclWorldListener *>::operator[](int);
 template hclAction const *& hkArrayBase<hclAction const *>::operator[](int);
 template hclClothState::BufferAccess const & hkArrayBase<hclClothState::BufferAccess>::operator[](int) const;

@@ -2188,34 +2188,6 @@ unsigned int SortedInsert(BSTArray<ObjectListItem, BSTArrayHeapAllocator>& arArr
 }
 }   // namespace f4m_1406b02a0
 
-// @f4 0x1406b0620
-// BGSPackageDataObjectList::~BGSPackageDataObjectList   bgspackagedataobjectlist.h:168
-namespace f4m_1406b0630 {
-uint64_t BSTArray_dtor(uint64_t);
-uint64_t BSFixedString_dtor(uint64_t);
-
-extern unsigned char DAT_142cef078[];
-extern unsigned char DAT_142cef0e8[];
-extern unsigned char DAT_142cee638[];
-extern unsigned char DAT_142cee6a8[];
-extern unsigned char DAT_142cee048[];
-extern unsigned char DAT_142cee0b8[];
-
-uint64_t BGSPackageDataObjectList_dtor(uint64_t arg1)
-{
-    *reinterpret_cast<uint64_t*>((arg1 + 0x20) - 0x20) = reinterpret_cast<uintptr_t>(DAT_142cef078);
-    *reinterpret_cast<uint64_t*>((arg1 + 0x20) - 0x18) = reinterpret_cast<uintptr_t>(DAT_142cef0e8);
-    BSTArray_dtor((arg1 + 0x20));
-    *reinterpret_cast<uint64_t*>(arg1 + 0x10) = (*reinterpret_cast<const uint64_t*>(arg1 + 0x10) & 0xfffffffffffffffcULL);
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(DAT_142cee638);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x8) = reinterpret_cast<uintptr_t>(DAT_142cee6a8);
-    BSFixedString_dtor(arg1 + 0x10);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x8) = reinterpret_cast<uintptr_t>(DAT_142cee048);
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(DAT_142cee0b8);
-    return reinterpret_cast<uintptr_t>(DAT_142cee0b8);
-}
-}   // namespace f4m_1406b0630
-
 // @f4 0x1406b0740
 // ObjectListValidTargetFunctor::operator()   bgspackagedataobjectlist.cpp:535
 namespace f4m_1406b0750 {
@@ -2373,24 +2345,6 @@ void BSTArray<ObjectListItem, BSTArrayHeapAllocator>::ConstructDefaultItems(unsi
         new (next) ObjectListItem;
 }
 }   // namespace f4m_1406b0b10
-
-// @f4 0x1406b0dc0
-// BGSPackageDataObjectList::QType   bgspackagedataobjectlist.h:178
-namespace f4m_1406b0dd0 {
-class BSFixedString;
-extern const BSFixedString kPackageDataObjectListTypeName_f;
-
-class BGSPackageDataObjectList {
-public:
-    virtual const BSFixedString& GetTypeName() const;
-};
-
-// src: RTTI identifies the class. The static fixed string names the package data type.
-const BSFixedString& BGSPackageDataObjectList::GetTypeName() const
-{
-    return kPackageDataObjectListTypeName_f;
-}
-}   // namespace f4m_1406b0dd0
 
 // @f4 0x142a569c0
 // `dynamic initializer for 'BGSTypedItem<BGSAIWorldLocationPrimitive,BGSAIWorldLocation>::TypeName''   bgstypeditem.h:57

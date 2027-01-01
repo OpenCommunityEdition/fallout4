@@ -10,6 +10,7 @@ template hkQueue<hknpBodyId>::hkQueue<hknpBodyId>();
 template hkQueue<hknpBodyId>::~hkQueue<hknpBodyId>();
 template void * hkQueue<hknpBodyId>::operator new(unsigned __int64);
 template void hkQueue<hknpBodyId>::operator delete(void *, unsigned __int64);
+template void hkQueue<hknpBodyId>::enqueue(hknpBodyId const &);
 template int hkQueue<hknpBodyId>::getSize() const;
 template void hkQueue<hknpBodyId>::increaseCapacity();
 template hkBool hkQueue<hknpBodyId>::isEmpty() const;

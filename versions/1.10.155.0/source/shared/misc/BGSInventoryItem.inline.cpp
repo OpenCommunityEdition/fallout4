@@ -1,12 +1,31 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BGSInventoryItem.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) BGSInventoryEquipSlotIndex;
+class __declspec(dllexport) BGSInventoryEquipSlots;
+class __declspec(dllexport) BGSInventoryItem;
+class __declspec(dllexport) TESObjectWEAP;
+class __declspec(dllexport) BGSLoadFormData;
+
+#include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
 #include "bscore/bstevent.h"
 #include "bssystem/bstsmartpointer.h"
+#include "game/savegame/buffers/bgsloadformbuffer.h"
 #include "game/savegame/buffers/bgsloadgamebuffer.h"
+#include "shared/extradata/extradatalist.h"
+#include "shared/misc/bgsinventoryequipslots.h"
 #include "shared/misc/bgsinventoryitem.h"
+#include "shared/tesforms/character/bgsequipslot.h"
 #include "shared/tesforms/objects/tesobject.h"
+#include "shared/tesforms/objects/tesobjectweap.h"
+
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
 
 template bool BSTSmartPointer<BGSInventoryItem::Stack, BSTSmartPointerIntrusiveRefCount>::operator==<BGSInventoryItem::Stack, BSTSmartPointerIntrusiveRefCount>(BSTSmartPointer<BGSInventoryItem::Stack, BSTSmartPointerIntrusiveRefCount> const &) const;
 template bool BSTSmartPointer<BGSInventoryItem::Stack, BSTSmartPointerIntrusiveRefCount>::operator!=<BGSInventoryItem::Stack, BSTSmartPointerIntrusiveRefCount>(BSTSmartPointer<BGSInventoryItem::Stack, BSTSmartPointerIntrusiveRefCount> const &) const;
@@ -18,3 +37,54 @@ template bool IsInArray<BSTEventSink<BGSInventoryItemEvent::Event> *, ArrayEqual
 template bool IsInArray<BSTEventSink<BGSInventoryItemEvent::Event> *, BSTArrayHeapAllocator, BSTEventSink<BGSInventoryItemEvent::Event> *>(BSTArray<BSTEventSink<BGSInventoryItemEvent::Event> *, BSTArrayHeapAllocator> const &, BSTEventSink<BGSInventoryItemEvent::Event> *const &);
 template bool BGSLoadGameBuffer::LoadFormID<TESBoundObject>(TESBoundObject *&);
 template TESBoundObject *&& std::move<TESBoundObject *&>(TESBoundObject *&);
+template BGSEquipSlot const *&& std::move<BGSEquipSlot const *&>(BGSEquipSlot const *&);
+template BSTSmartPointer<BGSInventoryItem::Stack, BSTSmartPointerIntrusiveRefCount> && std::move<BSTSmartPointer<BGSInventoryItem::Stack, BSTSmartPointerIntrusiveRefCount> &>(BSTSmartPointer<BGSInventoryItem::Stack, BSTSmartPointerIntrusiveRefCount> &);
+template BSTArray<BSTEventSink<BGSInventoryItemEvent::Event> *, BSTArrayHeapAllocator>::BSTArray<BSTEventSink<BGSInventoryItemEvent::Event> *, BSTArrayHeapAllocator>();
+template BSTArrayConstIterator<BSTEventSink<BGSInventoryItemEvent::Event> *>::BSTArrayConstIterator(BSTEventSink<BGSInventoryItemEvent::Event> *const *);
+template BSTArrayIterator<BSTEventSink<BGSInventoryItemEvent::Event> *>::BSTArrayIterator(BSTEventSink<BGSInventoryItemEvent::Event> **);
+template BSTEventSource<BGSInventoryItemEvent::Event>::BSTEventSource<BGSInventoryItemEvent::Event>();
+template BSTSmartPointer<ExtraDataList, BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(BSTSmartPointer<ExtraDataList, BSTSmartPointerIntrusiveRefCount> const &);
+template BSTSmartPointer<BGSInventoryItem::Stack, BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(BSTSmartPointer<BGSInventoryItem::Stack, BSTSmartPointerIntrusiveRefCount> &&);
+template BSTSmartPointer<BGSInventoryItem::Stack, BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(BSTSmartPointer<BGSInventoryItem::Stack, BSTSmartPointerIntrusiveRefCount> const &);
+template BSTSmartPointer<BGSInventoryItem::Stack, BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(BGSInventoryItem::Stack *);
+template BSTSmartPointer<BGSInventoryItem::Stack, BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer<BGSInventoryItem::Stack, BSTSmartPointerIntrusiveRefCount>();
+template BSTArray<BSTEventSink<BGSInventoryItemEvent::Event> *, BSTArrayHeapAllocator>::~BSTArray<BSTEventSink<BGSInventoryItemEvent::Event> *, BSTArrayHeapAllocator>();
+template BSTArrayConstIterator<BSTEventSink<BGSInventoryItemEvent::Event> *>::~BSTArrayConstIterator<BSTEventSink<BGSInventoryItemEvent::Event> *>();
+template BSTArrayIterator<BSTEventSink<BGSInventoryItemEvent::Event> *>::~BSTArrayIterator<BSTEventSink<BGSInventoryItemEvent::Event> *>();
+template BSTSmartPointer<BGSInventoryItem::Stack, BSTSmartPointerIntrusiveRefCount>::~BSTSmartPointer<BGSInventoryItem::Stack, BSTSmartPointerIntrusiveRefCount>();
+template BSTSmartPointer<BGSInventoryItem::Stack, BSTSmartPointerIntrusiveRefCount> const & BSTSmartPointer<BGSInventoryItem::Stack, BSTSmartPointerIntrusiveRefCount>::operator=(BSTSmartPointer<BGSInventoryItem::Stack, BSTSmartPointerIntrusiveRefCount> &&);
+template BSTSmartPointer<BGSInventoryItem::Stack, BSTSmartPointerIntrusiveRefCount> const & BSTSmartPointer<BGSInventoryItem::Stack, BSTSmartPointerIntrusiveRefCount>::operator=(BSTSmartPointer<BGSInventoryItem::Stack, BSTSmartPointerIntrusiveRefCount> const &);
+template BSTSmartPointer<BGSInventoryItem::Stack, BSTSmartPointerIntrusiveRefCount> const & BSTSmartPointer<BGSInventoryItem::Stack, BSTSmartPointerIntrusiveRefCount>::operator=(BGSInventoryItem::Stack *);
+template bool BSTSmartPointer<BGSInventoryItem::Stack, BSTSmartPointerIntrusiveRefCount>::operator!() const;
+template bool BSTArrayConstIterator<BSTEventSink<BGSInventoryItemEvent::Event> *>::operator!=(BSTArrayConstIterator<BSTEventSink<BGSInventoryItemEvent::Event> *> const &) const;
+template BSTEventSink<BGSInventoryItemEvent::Event> *const & BSTArray<BSTEventSink<BGSInventoryItemEvent::Event> *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
+template BSTEventSink<BGSInventoryItemEvent::Event> *& BSTArrayIterator<BSTEventSink<BGSInventoryItemEvent::Event> *>::operator*() const;
+template BSTArrayIterator<BSTEventSink<BGSInventoryItemEvent::Event> *> & BSTArrayIterator<BSTEventSink<BGSInventoryItemEvent::Event> *>::operator++();
+template bool ArrayEqualFunctor<BSTEventSink<BGSInventoryItemEvent::Event> *, BSTEventSink<BGSInventoryItemEvent::Event> *>::operator()(BSTEventSink<BGSInventoryItemEvent::Event> *const &, BSTEventSink<BGSInventoryItemEvent::Event> *const &) const;
+template BGSInventoryItem::Stack * BSTSmartPointerIntrusiveRefCount<BGSInventoryItem::Stack>::Acquire(BGSInventoryItem::Stack *);
+template unsigned int BSTArray<BSTEventSink<BGSInventoryItemEvent::Event> *, BSTArrayHeapAllocator>::Add(BSTEventSink<BGSInventoryItemEvent::Event> *const &);
+template unsigned int BSTArray<BGSEquipSlot const *, BSScrapArrayAllocator>::Add(BGSEquipSlot const *&&);
+template unsigned int BSTArray<BSTEventSink<BGSInventoryItemEvent::Event> *, BSTArrayHeapAllocator>::AddUninitialized();
+template unsigned int BSTArray<BGSEquipSlot const *, BSScrapArrayAllocator>::AddUninitialized();
+template void BSTArray<BSTEventSink<BGSInventoryItemEvent::Event> *, BSTArrayHeapAllocator>::Clear(bool);
+template void BSTArray<BSTEventSink<BGSInventoryItemEvent::Event> *, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
+template struct Emit<unsigned short (BGSInventoryItem::Stack::*)(unsigned short) const, &BGSInventoryItem::Stack::GetFlags>;
+template struct Emit<void (BGSInventoryItem::Stack::*)(BGSInventoryItem::Stack *), &BGSInventoryItem::Stack::InsertStack>;
+template struct Emit<bool (BGSInventoryItem::Stack::*)(BGSInventoryEquipSlotIndex) const, &BGSInventoryItem::Stack::IsEquipped>;
+template struct Emit<bool (BGSInventoryItem::Stack::*)() const, &BGSInventoryItem::Stack::IsEquipped>;
+template void BSTArray<BSTEventSink<BGSInventoryItemEvent::Event> *, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
+template void BSTEventSource<BGSInventoryItemEvent::Event>::Notify(BGSInventoryItemEvent::Event const &);
+template struct Emit<int (BGSInventoryItem::ModCountFunctor::*)() const, &BGSInventoryItem::ModCountFunctor::QDelta>;
+template struct Emit<const BGSInventoryItem::Stack * (BGSInventoryItem::GetEquippedStackFunctor::*)() const, &BGSInventoryItem::GetEquippedStackFunctor::QFoundStack>;
+template struct Emit<bool (BGSInventoryItem::StackDataWriteFunctor::*)() const, &BGSInventoryItem::StackDataWriteFunctor::QShouldSplitStacks>;
+template struct Emit<unsigned int (BGSInventoryItem::GetEquippedStackFunctor::*)() const, &BGSInventoryItem::GetEquippedStackFunctor::QStackID>;
+template struct Emit<bool (BGSInventoryItem::StackDataWriteFunctor::*)() const, &BGSInventoryItem::StackDataWriteFunctor::QTransferEquippedToSplitStack>;
+template void BSTEventSource<BGSInventoryItemEvent::Event>::RegisterSink(BSTEventSink<BGSInventoryItemEvent::Event> *);
+template void BSTSmartPointerIntrusiveRefCount<BGSInventoryItem::Stack>::Release(BGSInventoryItem::Stack *);
+template void BSTArray<BSTEventSink<BGSInventoryItemEvent::Event> *, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
+template struct Emit<void (BGSInventoryItem::Stack::*)(ExtraDataList *), &BGSInventoryItem::Stack::SetExtra>;
+template struct Emit<void (BGSInventoryItem::Stack::*)(BGSInventoryItem::Stack::Flag, bool), &BGSInventoryItem::Stack::SetFlag>;
+template struct Emit<void (BGSInventoryItem::Stack::*)(unsigned short, bool), &BGSInventoryItem::Stack::SetFlags>;
+template void BSTEventSource<BGSInventoryItemEvent::Event>::UnregisterSink(BSTEventSink<BGSInventoryItemEvent::Event> *);
+template BSTArrayIterator<BSTEventSink<BGSInventoryItemEvent::Event> *> BSTArray<BSTEventSink<BGSInventoryItemEvent::Event> *, BSTArrayHeapAllocator>::begin();
+template BSTArrayIterator<BSTEventSink<BGSInventoryItemEvent::Event> *> BSTArray<BSTEventSink<BGSInventoryItemEvent::Event> *, BSTArrayHeapAllocator>::end();

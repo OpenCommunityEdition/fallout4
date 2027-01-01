@@ -11,51 +11,6 @@
 #include <atomic>
 #include <xmmintrin.h>
 
-// @f4 0x1402fc760
-// <lambda_3917b636d00e7b1a4c4f23c1c804481b>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_1402fc770 {
-extern void* DAT_1458cd0a0;
-
-void BSResource_Streamer_RescheduleEntry(void* list, void* item, uint32_t key);
-
-// Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_3917b636_op_call(const uint32_t& key, void* const& item)
-{
-    if (item) {
-        BSResource_Streamer_RescheduleEntry(static_cast<char*>(DAT_1458cd0a0) + 0x200, item, key);
-    }
-    return false;
-}
-}   // namespace f4m_1402fc770
-
-// @f4 0x1402fc7b0
-// <lambda_4b8419320259b2f2cc53891aa22d910e>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_1402fc7c0 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1458cd0a0;
-
-void BSResource_EntryDBBase_ForceLoadEntry(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_4b841932_op_call(void* context, ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1458cd0a0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_1402fc7c0
-
 // @f4 0x1402fc800
 // BGSStaticCollection::BGSStaticCollection   bgsstaticcollection.cpp:146
 namespace f4m_1402fc810 {
@@ -2461,37 +2416,6 @@ int BSVisit_TraverseScenegraphNPCollision(Node* node, Context* context)
 }
 }   // namespace f4m_140301690
 
-// @f4 0x1403019b0
-// BSTArray<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTraits> >::CArgs>,BSResource::EntryDB<BSModelDB::DBT   bstarray.inl:56
-namespace f4m_1403019c0 {
-// One element of the pointer array: a single word.  src: reasoned name
-struct PointerEntry
-{
-    void* value;
-};
-
-// BSTArray<PointerEntry, BSTArrayHeapAllocator>
-struct PointerEntryArray : BSTArrayHeapAllocator
-{
-    BSTArrayBase count;
-};
-
-void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
-void BSTArrayBase_ctor(BSTArrayBase* count);
-bool BSTArrayBase_InitialReserve(BSTArrayBase* count, BSTArrayBase::IAllocatorFunctor* reserve,
-                   uint32_t capacity, uint32_t elementSize);
-
-// Builds an empty array of pointers with room for capacity elements.
-PointerEntryArray* BSTArray_ctor_3(PointerEntryArray* array, uint32_t capacity)
-{
-    BSTArrayHeapAllocator_ctor(array);
-    BSTArrayBase_ctor(&array->count);
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> reserve(array);
-    BSTArrayBase_InitialReserve(&array->count, &reserve, capacity, sizeof(PointerEntry));
-    return array;
-}
-}   // namespace f4m_1403019c0
-
 // @f4 0x140301c20
 // ConcreteFormFactory<BGSStaticCollection,37>::ConcreteFormFactory<BGSStaticCollection,37>   tesform.h:206
 namespace f4m_140301c30 {
@@ -2867,21 +2791,6 @@ void BSSimpleList_dtor(BSSimpleList<BGSStaticCollection::REF_COL_DATA>* apList)
     apList->m_item = BGSStaticCollection::REF_COL_DATA();
 }
 }   // namespace f4m_140302120
-
-// @f4 0x140302340
-// BSTArray<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTraits> >::CArgs>,BSResource::EntryDB<BSModelDB::DBT   bstarray.inl:155
-namespace f4m_140302350 {
-void BSTArray_Clear(void*, unsigned char);
-void BSTArrayBase_dtor(unsigned char*);
-void BSTArrayHeapAllocator_dtor(void*);
-
-void BSTArray_dtor_5(void* apArg1)
-{
-    BSTArray_Clear(apArg1, 1);
-    BSTArrayBase_dtor(reinterpret_cast<unsigned char*>(apArg1) + 0x10);
-    BSTArrayHeapAllocator_dtor(apArg1);
-}
-}   // namespace f4m_140302350
 
 // @f4 0x140302730
 // BSTScatterTableBase<BSTScatterTableTraits<TESBoundObject *,BSSimpleList<BGSStaticCollection::REF_COL_DATA> *,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<TESBoundObject *>,BSTScatt   bstscattertable.h:1024
@@ -3780,68 +3689,6 @@ ConcreteFormFactory<BGSStaticCollection, 37>* ConcreteObjectFormFactory_scalar_d
 }   // namespace f4m_1403036b0
 #pragma pop_macro("CONCRETE_FORM_FACTORY_DECLARED")
 
-// @f4 0x1403037f0
-// BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTraits> >::CArgs>,BSResource::EntryDB<BSModelDB::DBTraits> >:
-namespace f4m_140303800 {
-// solved-twin starting_draft (f4decomp maintainers), ported by TW-twin-1 (kylechoidev)
-
-extern unsigned char DAT_1438cc980[];
-extern unsigned DAT_1438cce00;
-extern unsigned __int64 DAT_1458cd0a0;
-
-struct HandleBucket_1401c7e90
-{
-    unsigned __int64 unk00;
-    unsigned __int64 unk08;
-    unsigned __int64 unk10;
-};
-
-struct HandleRegistry_1401c7e90
-{
-    unsigned char pad[0x88700];
-    HandleBucket_1401c7e90 buckets[512];
-    unsigned uiStep;
-};
-
-struct HandleList_1401c7e90
-{
-    void* hHandle;
-    HandleList_1401c7e90* pNext;
-};
-
-bool BSResource_EntryDBBaseUtil_ReleaseEntryAction(void* entry);
-void BSResource_EntryQueue_Push(HandleBucket_1401c7e90* bucket, void* entry);
-void MemoryManager_UpdateInitState(void* cbuffer, unsigned* fence);
-void MemoryManager_Deallocate(void* cbuffer, void* self, bool freeMemory);
-
-// BSModelDB::HandleListHead::HandleList::`scalar deleting destructor'  // src: PC_PDB_2019 0x1401c7e90
-// src: PC_PDB_2019 0x140303800 (BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTraits> >::CArgs>,BSResource::EntryDB<BSModelDB::DBTraits> > scalar deleting destructor)
-void* RHandleType_CArgs_ScalarDeletingDestructor(HandleList_1401c7e90* self, unsigned int flags)
-{
-    void* entry = self->hHandle;
-    if (entry != nullptr)
-    {
-        HandleRegistry_1401c7e90* registry =
-            (HandleRegistry_1401c7e90*)DAT_1458cd0a0;
-        if (BSResource_EntryDBBaseUtil_ReleaseEntryAction(entry))
-        {
-            unsigned current = registry->uiStep;
-            const unsigned* pCurrent = &current;
-            const unsigned& queueStep = *pCurrent + 0x1ff;
-            unsigned index = queueStep & 0x1ff;
-            BSResource_EntryQueue_Push(&registry->buckets[index], entry);
-        }
-    }
-    if (flags & 1)
-    {
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        MemoryManager_Deallocate(DAT_1438cc980, self, false);
-    }
-    return self;
-}
-}   // namespace f4m_140303800
-
 // @f4 0x1403038a0
 // BGSStaticCollection::`scalar deleting destructor'
 namespace f4m_1403038b0 {
@@ -3943,72 +3790,6 @@ void* BGSStaticCollection_RootFacade_scalar_deleting_destructor(void* apArg1, in
 }
 }   // namespace f4m_140303a50
 
-// @f4 0x140303b30
-// BSQueuedResourceCollection<BSResource::EntryDB<BSModelDB::DBTraits>,2>::Add   bsqueuedresourcecollection.h:167
-namespace f4m_140303b40 {
-extern void BSQueuedResourceCollection_Add(uint64_t, uint64_t, uint64_t, uint64_t);
-extern uint64_t BSFixedString_ctor(uint64_t);
-extern void BSFixedString_dtor(uint64_t);
-
-void BSQueuedResourceCollection_Add_2(uint64_t argument1,int64_t *argument2)
-{
-  uint64_t value1;
-  bool value2;
-  uint8_t buffer10 [8];
-  uint32_t kind;
-
-  value2 = false;
-  if (*argument2 != 0) {
-    kind = *(uint32_t *)(*argument2 + 0xc) & 0x70000000;
-    value2 = (kind == 0x10000000 || kind == 0x20000000);
-  }
-  value1 = BSFixedString_ctor((uint64_t)(buffer10));
-  BSQueuedResourceCollection_Add((uint64_t)(argument1), (uint64_t)(argument2), (uint64_t)(value2), (uint64_t)(value1));
-  BSFixedString_dtor((uint64_t)(buffer10));
-  return;
-}
-}   // namespace f4m_140303b40
-
-// @f4 0x140303ba0
-// BSTArray<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTraits> >::CArgs>,BSResource::EntryDB<BSModelDB::DBT   bstarray.inl:602
-namespace f4m_140303bb0 {
-struct Object;
-struct Arg1;
-struct Elem2_0;
-
-struct Object
-{
-	BSTArrayHeapAllocator k0;
-	BSTArrayBase k10;
-};
-
-struct Arg1
-{
-	unsigned __int64 u0;
-};
-
-struct Elem2_0
-{
-	unsigned __int64 u0;
-};
-
-
-
-unsigned int BSTArray_Add_2(Object* apThis, Arg1* apArg1)
-{
-	unsigned int v0 = apThis->k0.capacity;
-	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm18(&apThis->k0);
-	unsigned int r0 = apThis->k10.AddUninitialized(kLocalm18, v0, 8);
-	Elem2_0* v1 = (Elem2_0*)&((Elem2_0*)apThis->k0.data)[(unsigned __int64)((unsigned int)r0)];
-	if (v1)
-	{
-	v1->u0 = apArg1->u0;
-	apArg1->u0 = 0;
-	}
-	return r0;
-}
-}   // namespace f4m_140303bb0
-
 // @f4 0x140303ce0
 // BGSStaticCollection::RootFacade::HandleArray::AddHandle   bgsstaticcollection.cpp:82
 namespace f4m_140303cf0 {
@@ -4108,25 +3889,6 @@ void MoveIntoArray(ArrayOwner* self, void** item)
 }
 }   // namespace f4m_140303d50
 
-// @f4 0x140303fb0
-// BSTArray<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTraits> >::CArgs>,BSResource::EntryDB<BSModelDB::DBT   bstarray.inl:731
-namespace f4m_140303fc0 {
-struct BSResource_RHandleTypeBSResource_EntryNiPointerNiNodeBSResource_EntryDBTraitsBSModelDB_DBTraitsBSResource_EntryDBBSModelDB_DBTraits_CArgsBSResource_EntryDBBSModelDB_DBTraits;  // BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTraits>>::CArgs>,BSResource::EntryDB<BSModelDB::DBTraits>>
-
-// BSTArray<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTraits>>::CArgs>,BSResource::EntryDB<BSModelDB::DBTraits>>, BSTArrayHeapAllocator>
-struct BSResource_RHandleTypeBSResource_EntryNiPointerNiNodeBSResource_EntryDBTraitsBSModelDB_DBTraitsBSResource_EntryDBBSModelDB_DBTraits_CArgsBSResource_EntryDBBSModelDB_DBTraitsArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSResource_RHandleTypeBSResource_EntryNiPointerNiNodeBSResource_EntryDBTraitsBSModelDB_DBTraitsBSResource_EntryDBBSModelDB_DBTraits_CArgsBSResource_EntryDBBSModelDB_DBTraitsArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 8  /* sizeof(BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTraits>>::CArgs>,BSResource::EntryDB<BSModelDB::DBTraits>>) */);
-}
-}   // namespace f4m_140303fc0
-
 // @f4 0x140303ff0
 // BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESBoundObject *,BSSimpleList<BGSStaticCollection::REF_COL_DATA> *,BSTScatterTableDefaultKVStorage> >::Allocate   bstscattertable.h:1665
 namespace f4m_140304000 {
@@ -4169,99 +3931,6 @@ void* TESBoundObjectBSSimpleListBGSStaticCollection_REF_COL_DATAEntryAllocator::
     return GetMemoryManager().MemoryManager_Allocate(count * sizeof(TESBoundObjectBSSimpleListBGSStaticCollection_REF_COL_DATAEntry), 0, false);
 }
 }   // namespace f4m_140304000
-
-// @f4 0x140304260
-// BSTArray<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTraits> >::CArgs>,BSResource::EntryDB<BSModelDB::DBT   bstarray.inl:1188
-namespace f4m_140304270 {
-
-class NiNode;
-template <class T> class NiPointer {
-public:
-    T* m_pObject;
-};
-
-namespace BSModelDB {
-    struct DBTraits {};
-}
-
-namespace BSResource {
-    struct EntryBase;
-
-    template <class T, class A> class Entry {};
-
-    template <class D> class EntryDB;
-
-    template <class D, class DB> struct EntryDBTraits {
-        struct CArgs {};
-    };
-
-    struct EntryDBBaseUtil {
-        static bool ReleaseEntryAction(EntryBase* apEntry);
-    };
-
-    template <class T> class EntryQueue {
-    public:
-        void* head;
-        void* tail;
-        uint32_t count;
-        void Push(T* apEntry);
-    };
-
-    template <class T, class DB> class RHandleType {
-    public:
-        T* pEntry;
-        ~RHandleType();
-    };
-}
-
-typedef BSResource::EntryDB<BSModelDB::DBTraits> ModelDB;
-typedef BSResource::Entry<NiPointer<NiNode>, BSResource::EntryDBTraits<BSModelDB::DBTraits, ModelDB>::CArgs> ModelEntry;
-typedef BSResource::RHandleType<ModelEntry, ModelDB> ModelHandle;
-
-namespace BSResource {
-    template <> class EntryDB<BSModelDB::DBTraits> {
-    public:
-        uint8_t unk000[0x88700];
-        EntryQueue<ModelEntry> aQueues[512];
-        uint32_t uiQueueIndex;
-    };
-}
-
-extern "C" ModelDB* DAT_1458cd0a0;
-
-template <>
-inline ModelHandle::~RHandleType() {
-    ModelEntry* pEntry = this->pEntry;
-    if (pEntry) {
-        ModelDB* pDB = DAT_1458cd0a0;
-        if (BSResource::EntryDBBaseUtil::ReleaseEntryAction((BSResource::EntryBase*)pEntry)) {
-            // The ring slot before the current one; kept as add/and like the shipped code.
-            const uint64_t& ruiPrev = pDB->uiQueueIndex + 511;
-            pDB->aQueues[ruiPrev & 511].Push(pEntry);
-        }
-    }
-}
-
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    void Clear(bool abFreeMemory);
-};
-
-// src: PC_PDB_2019 0x140304270
-template <>
-void BSTArray<ModelHandle, BSTArrayHeapAllocator>::Clear(bool abFreeMemory) {
-    ModelHandle* pData = (ModelHandle*)this->data;
-    if (pData) {
-        uint32_t uiSize = size;
-        for (uint32_t i = 0; i < uiSize; ++i)
-            pData[i].~ModelHandle();
-        if (abFreeMemory)
-            Deallocate();
-        size = 0;
-    }
-}
-}   // namespace f4m_140304270
 
 // @f4 0x1403047e0
 // BSTObjectArena<enum COL_LAYER,BSTObjectArenaScrapAlloc,32>::ClearFront   bstobjectarena.h:346
@@ -4481,75 +4150,6 @@ void BSTScatterTableHeapAllocator_Deallocate(void*, void* block)
     MemoryManager_Deallocate(&DAT_1438cc980, block, false);
 }
 }   // namespace f4m_140304a70
-
-// @f4 0x140304b90
-// BSTArray<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTraits> >::CArgs>,BSResource::EntryDB<BSModelDB::DBT   bstarray.inl:1452
-namespace f4m_140304ba0 {
-class NiNode;
-template<class T> class NiPointer;
-namespace BSModelDB { struct DBTraits; }
-namespace BSResource {
-template<class Value, class Args> class Entry;
-template<class Traits> class EntryDB;
-template<class Traits, class DB> struct EntryDBTraits { struct CArgs; };
-typedef EntryDB<BSModelDB::DBTraits> ModelDB;
-typedef Entry<NiPointer<NiNode>, EntryDBTraits<BSModelDB::DBTraits, ModelDB>::CArgs> ModelEntry;
-template<class T> class EntryQueue {
-    unsigned lock;
-    T* head;
-    T** tail;
-public:
-    void BSResource_EntryQueue_Push(T*) throw();
-};
-template<class T, unsigned Count> struct EntryBucketQueue {
-    EntryQueue<T> Buckets[Count];
-    volatile unsigned uiStep;
-    void PushAbsolute(T* apEntry, unsigned step) {
-        Buckets[step % Count].BSResource_EntryQueue_Push(apEntry);
-    }
-    void Push(T* apEntry, unsigned auiStepDelay) {
-        PushAbsolute(apEntry, uiStep + auiStepDelay);
-    }
-};
-template<> class EntryDB<BSModelDB::DBTraits> {
-    unsigned char databaseInterface[0x100];
-    unsigned char baseState[0x80];
-    unsigned char ECache[0x80];
-    unsigned char EStreamer[0x88500];
-public:
-    EntryBucketQueue<ModelEntry, 512> ReleaseQueue;
-};
-}
-extern BSResource::ModelDB* DAT_1458cd0a0;
-extern bool BSResource_EntryDBBaseUtil_ReleaseEntryAction(BSResource::ModelEntry*) throw();
-
-namespace BSResource {
-template<class T, class DB> class RHandleType {
-    T* pEntry;
-public:
-    ~RHandleType() {
-        T* entry = pEntry;
-        if (entry) {
-            DB* db = DAT_1458cd0a0;
-            if (BSResource_EntryDBBaseUtil_ReleaseEntryAction(entry)) {
-                db->ReleaseQueue.Push(entry, 511);
-            }
-        }
-    }
-};
-}
-template<class T, class Allocator> class BSTArray : public Allocator, public BSTArrayBase {
-    void DestructItems(unsigned aiStartIndex, unsigned aiCount);
-};
-typedef BSResource::RHandleType<BSResource::ModelEntry, BSResource::ModelDB> ModelHandle;
-template<>
-// src: PC_PDB_2019 0x140304ba0
-void BSTArray<ModelHandle, BSTArrayHeapAllocator>::DestructItems(unsigned aiStartIndex, unsigned aiCount) {
-    ModelHandle* next = static_cast<ModelHandle*>(data) + aiStartIndex;
-    for (unsigned i = 0; i < aiCount; ++i, ++next)
-        next->~ModelHandle();
-}
-}   // namespace f4m_140304ba0
 
 // @f4 0x140304cb0
 // BSTScatterTableKernel<BSTScatterTableTraits<TESBoundObject *,BSSimpleList<BGSStaticCollection::REF_COL_DATA> *,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<TESBoundObject *>,BSTSca   bstscattertable.h:301
@@ -4793,20 +4393,6 @@ void* BGSStaticCollection_RootFacade_GetRTTI()
     return BGSStaticCollection_RootFacade_ms_RTTI;
 }
 }   // namespace f4m_140304eb0
-
-// @f4 0x140304f30
-// BSTArray<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTraits> >::CArgs>,BSResource::EntryDB<BSModelDB::DBT   bstarray.inl:1486
-namespace f4m_140304f40 {
-struct DispatchView140304f40 { const void* dispatch; void* receiver; };
-extern const char DAT_142c4a948[];
-void BSTArrayBase_InitialReserve(void* storage, const DispatchView140304f40* view, uint32_t index, uint32_t width);
-
-void BSTArray_InitialReserve(void* self, uint32_t index)
-{
-    DispatchView140304f40 view = { DAT_142c4a948, self };
-    BSTArrayBase_InitialReserve(static_cast<unsigned char*>(self) + 0x10, &view, index, 8);
-}
-}   // namespace f4m_140304f40
 
 // @f4 0x140304fd0
 // BSTScatterTableKernel<BSTScatterTableTraits<TESBoundObject *,BSSimpleList<BGSStaticCollection::REF_COL_DATA> *,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<TESBoundObject *>,BSTSca   bstscattertable.h:148
@@ -5171,51 +4757,6 @@ void InsertHashedName_140305590(HashedNameTable* table, const char** name)
 }
 }   // namespace f4m_140305590
 
-// @f4 0x1403055d0
-// BSResource::EntryDB<BSModelDB::DBTraits>::RequestUserCreate   bsresourceentrydb.h:1483
-namespace f4m_1403055e0 {
-struct Resource;
-struct ResourceKey;
-struct ResourceCache;
-struct ResourcePtr
-{
-    Resource* resource;
-};
-
-typedef void (*ResourceInitializer)(Resource* resource);
-
-Resource* BSResource_REntryCache_Acquire(ResourceCache* cache, const ResourceKey& key, ResourceInitializer initialize);
-void BSResource_REntryCache_NoOpFunctor(Resource* resource);
-ResourcePtr* BSResource_RHandleType_op_assign_2(ResourcePtr* pointer, Resource* replacement);
-uint32_t BSResource_EntryDBBaseUtil_RequestUserCreateAction(Resource* resource);
-
-struct ResourceManager
-{
-    ResourceCache* Cache()
-    {
-        const size_t cacheOffset = 0x180;
-        return reinterpret_cast<ResourceCache*>(reinterpret_cast<char*>(this) + cacheOffset);
-    }
-
-    uint32_t BSResource_EntryDB_RequestUserCreate(const ResourceKey& key, ResourcePtr& output);
-};
-
-uint32_t ResourceManager::BSResource_EntryDB_RequestUserCreate(const ResourceKey& key, ResourcePtr& output)
-{
-    const uint32_t missingResource = 8;
-    uint32_t status = missingResource;
-    Resource* resource = BSResource_REntryCache_Acquire(Cache(), key, BSResource_REntryCache_NoOpFunctor);
-    if (resource)
-    {
-        if (output.resource == resource)
-            BSResource_RHandleType_op_assign_2(&output, 0);
-        status = BSResource_EntryDBBaseUtil_RequestUserCreateAction(resource);
-    }
-    BSResource_RHandleType_op_assign_2(&output, resource);
-    return status;
-}
-}   // namespace f4m_1403055e0
-
 // @f4 0x140305890
 // BSTScatterTableKernel<BSTScatterTableTraits<TESBoundObject *,BSSimpleList<BGSStaticCollection::REF_COL_DATA> *,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<TESBoundObject *>,BSTSca   bstscattertable.h:370
 namespace f4m_1403058a0 {
@@ -5331,17 +4872,6 @@ void std_Func_class_Tidy(OwnerBlock239D* self)
     }
 }
 }   // namespace f4m_140305ba0
-
-// @f4 0x1429c26a0
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::EntryD   bsresourcestreamer.h:162
-namespace f4m_1429c26b0 {
-extern uint8_t destroy_MaxKeyValue;
-void* atexit_f(void*);
-
-void* init_MaxKeyValue(void) {
-    return atexit_f(&destroy_MaxKeyValue);
-}
-}   // namespace f4m_1429c26b0
 
 // @f4 0x1429c26b0
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::DBTrai   bsresourcestreamer.h:162
@@ -5459,16 +4989,6 @@ void bhkConvert_init_vHk2BSScaleSC()
     DAT_1458e3138 = v;
 }
 }   // namespace f4m_1429c28b0
-
-// @f4 0x142b63600
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::
-namespace f4m_142b63610 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_4()
-{
-}
-}   // namespace f4m_142b63610
 
 // @f4 0x142b63610
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::

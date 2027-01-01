@@ -1,14 +1,11 @@
 {
 "2": {
 "??$AddMessage@VBSUIScaleformData@f4m_14204fd90@@@UIMessageQueue@f4m_14204fd90@@QEAAXAEBVBSFixedString@1@W4UI_MESSAGE_TYPE@1@AEAV?$unique_ptr@VBSUIScaleformData@f4m_14204fd90@@U?$default_delete@VBSUIScaleformData@f4m_14204fd90@@@std@@@std@@@Z": "??$AddMessage@VBSUIScaleformData@@@UIMessageQueue@@QEAAXAEBVBSFixedString@@W4UI_MESSAGE_TYPE@@AEAV?$unique_ptr@VBSUIScaleformData@@U?$default_delete@VBSUIScaleformData@@@std@@@std@@@Z",
-"??$AddMessage@VBSUIScaleformData@f4m_14204fee0@@@UIMessageQueue@f4m_14204fee0@@QEAAXAEBVBSFixedString@1@W4UI_MESSAGE_TYPE@1@AEAV?$unique_ptr@VBSUIScaleformData@f4m_14204fee0@@U?$default_delete@VBSUIScaleformData@f4m_14204fee0@@@std@@@std@@@Z": "??$AddMessage@VBSUIScaleformData@@@UIMessageQueue@@QEAAXAEBVBSFixedString@@W4UI_MESSAGE_TYPE@@AEAV?$unique_ptr@VBSUIScaleformData@@U?$default_delete@VBSUIScaleformData@@@std@@@std@@@Z",
 "??0UIMessage@f4m_14204fd90@@IEAA@XZ": "??0UIMessage@@IEAA@XZ",
-"??_7?$BSTArrayAllocatorFunctor@V?$BSTSmallArrayHeapAllocator@$0CAA@@f4m_14204fee0@@@@6B@": "??_7?$BSTArrayAllocatorFunctor@V?$BSTSmallArrayHeapAllocator@$0CAA@@@@@6B@",
 "??_7BSUIScaleformData@f4m_14204fd90@@6B@": "??_7BSUIScaleformData@@6B@",
 "?AddUninitialized@BSTArrayBase@@QEAAIAEAUIAllocatorFunctor@1@II@Z": "?AddUninitialized@BSTArrayBase@@QEAAIAEBUIAllocatorFunctor@1@II@Z",
 "?Allocate@MemoryManager@f4m_14204fd90@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
 "?SendUIScaleformEvent@BSUIScaleformData@f4m_14204fd90@@SAXAEBVBSFixedString@2@PEAVEvent@GFx@Scaleform@2@@Z": "?SendUIScaleformEvent@BSUIScaleformData@@SAXAEBVBSFixedString@@PEAVEvent@GFx@Scaleform@@@Z",
-"?SetMenuAndType@UIMessage@f4m_14204fee0@@QEAAXAEBVBSFixedString@2@W4UI_MESSAGE_TYPE@2@@Z": "?SetMenuAndType@UIMessage@@QEAAXAEBVBSFixedString@@W4UI_MESSAGE_TYPE@@@Z",
 "?UpdateInitState@MemoryManager@f4m_14204fd90@@KAXPEADPEAI@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
 "DAT_1438cc980": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
 "DAT_1438cce00": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",

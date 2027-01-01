@@ -1,14 +1,10 @@
 {
 "2": {
-"??0?$hkLocalArray@UDependency@hkTaskGraph@f4m_1419e2080@@@f4m_1419e2080@@QEAA@H@Z": "??0?$hkLocalArray@UDependency@hkTaskGraph@@@@QEAA@H@Z",
 "??_7hknpSolverSchedulerTask@f4m_1419e0980@@6B@": "??_7hknpSolverSchedulerTask@@6B@",
 "?DAT_142df0050@f4m_1419e0980@@3QBDB": "??_C@_0DC@MBDKDLHF@Dynamics?2Solver?2Scheduler?2hknpSo@",
 "?addSolverTasks@hknpSolverScheduler@f4m_1419e0980@@SAXAEAV?$hkArray@U?$hkHandle@G$0PPPP@UTaskIdDiscriminant@hkTaskGraph@f4m_1419e0980@@@@UhkContainerHeapAllocator@@@@PEAUhkTaskGraph@2@AEAV?$hkArray@UhknpSolverSchedulerTask@f4m_1419e0980@@UhkContainerHeapAllocator@@@@HHPEAVhknpSpaceSplitter@2@PEBVhknpCsJacGridSchedulerInfo@2@PEAVhknpCsAbstractJacGrid@2@EPEAV?$hknpGrid@UhknpIdxRange@f4m_1419e0980@@@2@W4ScheduleType@12@PEAVhknpSolverStepInfo@2@@Z": "?addSolverTasks@hknpSolverScheduler@@SAXAEAV?$hkArray@U?$hkHandle@G$0PPPP@UTaskIdDiscriminant@hkTaskGraph@@@@UhkContainerHeapAllocator@@@@PEAUhkTaskGraph@@AEAV?$hkArray@UhknpSolverSchedulerTask@@UhkContainerHeapAllocator@@@@HHPEAVhknpSpaceSplitter@@PEBVhknpCsJacGridSchedulerInfo@@PEAVhknpCsAbstractJacGrid@@EPEAV?$hknpGrid@UhknpIdxRange@@@@W4ScheduleType@1@PEAVhknpSolverStepInfo@@@Z",
-"?allocateFromNewSlab@hkLifoAllocator@f4m_1419e2080@@IEAAPEAXH@Z": "?allocateFromNewSlab@hkLifoAllocator@@IEAAPEAXH@Z",
 "?hasMoreElements_f@?A0x@f4m_1419e0980@@YA_NAEBUCellInfo@12@0@Z": "`anonymous namespace'::hasMoreElements",
-"?hkAlgorithm_quickSortRecursive@f4m_1419e0980@@YAXPEAEHHUJacGridPrioritySorter@?A0x@1@@Z": "??$quickSortRecursive@EUJacGridPrioritySorter@?A0x6fd71d6e@@@hkAlgorithm@@YAXPEAEHHUJacGridPrioritySorter@?A0x6fd71d6e@@@Z",
-"?hkContainerHeapAllocator_s_alloc@f4m_1419e2080@@3VhkMemoryAllocator@1@A": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
-"?hkMemoryRouter_s_memoryRouter@f4m_1419e2080@@3KA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A"
+"?hkAlgorithm_quickSortRecursive@f4m_1419e0980@@YAXPEAEHHUJacGridPrioritySorter@?A0x@1@@Z": "??$quickSortRecursive@EUJacGridPrioritySorter@?A0x6fd71d6e@@@hkAlgorithm@@YAXPEAEHHUJacGridPrioritySorter@?A0x6fd71d6e@@@Z"
 },
 "3": {
 "??_7hknpSolverSchedulerTask@f4m_1419e19c0@@6B@": "??_7hknpSolverSchedulerTask@@6B@",

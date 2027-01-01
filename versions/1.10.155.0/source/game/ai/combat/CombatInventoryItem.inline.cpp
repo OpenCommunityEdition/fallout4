@@ -1,10 +1,33 @@
 // The inline functions and templates of headers that the original's compiler wrote out for CombatInventoryItem.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) CombatRange;
+class __declspec(dllexport) CombatInventoryItemGrenade;
+class __declspec(dllexport) CombatInventoryItemMelee;
+class __declspec(dllexport) CombatInventoryItemOneHandedBlock;
+class __declspec(dllexport) CombatInventoryItemRanged;
+class __declspec(dllexport) CombatInventoryItemShield;
+class __declspec(dllexport) CombatInventoryItemThrown;
+class __declspec(dllexport) CombatInventoryItemTorch;
+class __declspec(dllexport) CombatController;
+class __declspec(dllexport) CombatInventory;
+
 #include "bssystem/bstcreatefactory.h"
 #include "bssystem/bstfactory.h"
+#include "game/ai/combat/combatcontroller.h"
+#include "game/ai/combat/combatdefs.h"
+#include "game/ai/combat/combatinventory.h"
 #include "game/ai/combat/combatinventoryitem.h"
 #include "game/ai/combat/combatobject.h"
+#include "game/savegame/buffers/bgsloadformbuffer.h"
+#include "game/savegame/buffers/bgssaveformbuffer.h"
 
+template AutoRegisterCombatObject<CombatInventoryItemGrenade>::AutoRegisterCombatObject<CombatInventoryItemGrenade>();
+template AutoRegisterCombatObject<CombatInventoryItemMelee>::AutoRegisterCombatObject<CombatInventoryItemMelee>();
+template AutoRegisterCombatObject<CombatInventoryItemOneHandedBlock>::AutoRegisterCombatObject<CombatInventoryItemOneHandedBlock>();
+template AutoRegisterCombatObject<CombatInventoryItemRanged>::AutoRegisterCombatObject<CombatInventoryItemRanged>();
+template AutoRegisterCombatObject<CombatInventoryItemShield>::AutoRegisterCombatObject<CombatInventoryItemShield>();
+template AutoRegisterCombatObject<CombatInventoryItemThrown>::AutoRegisterCombatObject<CombatInventoryItemThrown>();
+template AutoRegisterCombatObject<CombatInventoryItemTorch>::AutoRegisterCombatObject<CombatInventoryItemTorch>();
 template AutoRegisterCreator<CombatInventoryItemGrenade, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::AutoRegisterCreator(unsigned int const &);
 template AutoRegisterCreator<CombatInventoryItemMelee, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::AutoRegisterCreator(unsigned int const &);
 template AutoRegisterCreator<CombatInventoryItemOneHandedBlock, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::AutoRegisterCreator(unsigned int const &);
@@ -26,6 +49,13 @@ template BSTDerivedCreator<CombatInventoryItemRanged, CombatObjectBase>::BSTDeri
 template BSTDerivedCreator<CombatInventoryItemShield, CombatObjectBase>::BSTDerivedCreator<CombatInventoryItemShield, CombatObjectBase>();
 template BSTDerivedCreator<CombatInventoryItemThrown, CombatObjectBase>::BSTDerivedCreator<CombatInventoryItemThrown, CombatObjectBase>();
 template BSTDerivedCreator<CombatInventoryItemTorch, CombatObjectBase>::BSTDerivedCreator<CombatInventoryItemTorch, CombatObjectBase>();
+template AutoRegisterCombatObject<CombatInventoryItemGrenade>::~AutoRegisterCombatObject<CombatInventoryItemGrenade>();
+template AutoRegisterCombatObject<CombatInventoryItemMelee>::~AutoRegisterCombatObject<CombatInventoryItemMelee>();
+template AutoRegisterCombatObject<CombatInventoryItemOneHandedBlock>::~AutoRegisterCombatObject<CombatInventoryItemOneHandedBlock>();
+template AutoRegisterCombatObject<CombatInventoryItemRanged>::~AutoRegisterCombatObject<CombatInventoryItemRanged>();
+template AutoRegisterCombatObject<CombatInventoryItemShield>::~AutoRegisterCombatObject<CombatInventoryItemShield>();
+template AutoRegisterCombatObject<CombatInventoryItemThrown>::~AutoRegisterCombatObject<CombatInventoryItemThrown>();
+template AutoRegisterCombatObject<CombatInventoryItemTorch>::~AutoRegisterCombatObject<CombatInventoryItemTorch>();
 template AutoRegisterCreator<CombatInventoryItemGrenade, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterCreator<CombatInventoryItemGrenade, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>();
 template AutoRegisterCreator<CombatInventoryItemMelee, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterCreator<CombatInventoryItemMelee, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>();
 template AutoRegisterCreator<CombatInventoryItemOneHandedBlock, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterCreator<CombatInventoryItemOneHandedBlock, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>();
@@ -47,6 +77,7 @@ template BSTDerivedCreator<CombatInventoryItemRanged, CombatObjectBase>::~BSTDer
 template BSTDerivedCreator<CombatInventoryItemShield, CombatObjectBase>::~BSTDerivedCreator<CombatInventoryItemShield, CombatObjectBase>();
 template BSTDerivedCreator<CombatInventoryItemThrown, CombatObjectBase>::~BSTDerivedCreator<CombatInventoryItemThrown, CombatObjectBase>();
 template BSTDerivedCreator<CombatInventoryItemTorch, CombatObjectBase>::~BSTDerivedCreator<CombatInventoryItemTorch, CombatObjectBase>();
+template CombatObjectT<CombatFormObject, CombatObjectSaveLoadManager, BGSSaveFormBuffer, BGSLoadFormBuffer>::~CombatObjectT<CombatFormObject, CombatObjectSaveLoadManager, BGSSaveFormBuffer, BGSLoadFormBuffer>();
 template CombatObjectBase * BSTDerivedCreator<CombatInventoryItemGrenade, CombatObjectBase>::Create() const;
 template CombatObjectBase * BSTDerivedCreator<CombatInventoryItemMelee, CombatObjectBase>::Create() const;
 template CombatObjectBase * BSTDerivedCreator<CombatInventoryItemOneHandedBlock, CombatObjectBase>::Create() const;

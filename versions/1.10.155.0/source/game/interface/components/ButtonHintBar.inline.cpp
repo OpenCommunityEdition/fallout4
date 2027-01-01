@@ -1,15 +1,22 @@
 // The inline functions and templates of headers that the original's compiler wrote out for ButtonHintBar.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) BSGFxObject;
 class __declspec(dllexport) ButtonHintBar;
 
 #include <memory>
 #include "bscore/bstarray.h"
 #include "bsmenu/components/bsgfxfunctionhandler.h"
+#include "bsmenu/components/bsgfxobject.h"
+#include "bssystem/bsfixedstring.h"
 #include "game/interface/components/buttonhintbar.h"
+#include "scaleform/gfx/gfx_player.h"
 
 template unsigned int BSTArray<std::unique_ptr<BSGFxFunctionBase, std::default_delete<BSGFxFunctionBase>>, BSTArrayHeapAllocator>::Add<BSTFunction<ButtonHintBar> *>(BSTFunction<ButtonHintBar> *);
 template void BSTArray<std::unique_ptr<BSGFxFunctionBase, std::default_delete<BSGFxFunctionBase>>, BSTArrayHeapAllocator>::ConstructItems<BSTFunction<ButtonHintBar> *>(unsigned int, unsigned int, BSTFunction<ButtonHintBar> *);
+template BSTFunction<ButtonHintBar>::BSTFunction(ButtonHintBar &, void (ButtonHintBar::*)(Scaleform::GFx::FunctionHandler::Params const &), BSFixedStringCS const &, Scaleform::GFx::Value const &);
 template std::_Unique_ptr_base<BSGFxFunctionBase, std::default_delete<BSGFxFunctionBase>, 1>::_Unique_ptr_base(BSGFxFunctionBase *);
 template std::default_delete<BSGFxFunctionBase>::default_delete<BSGFxFunctionBase>();
 template std::unique_ptr<BSGFxFunctionBase, std::default_delete<BSGFxFunctionBase>>::unique_ptr(BSGFxFunctionBase *);
+template BSTFunction<ButtonHintBar>::~BSTFunction<ButtonHintBar>();
 template unsigned int BSTArray<std::unique_ptr<BSGFxFunctionBase, std::default_delete<BSGFxFunctionBase>>, BSTArrayHeapAllocator>::AddUninitialized();
+template void BSTFunction<ButtonHintBar>::CallFlashFunction(Scaleform::GFx::FunctionHandler::Params const &);

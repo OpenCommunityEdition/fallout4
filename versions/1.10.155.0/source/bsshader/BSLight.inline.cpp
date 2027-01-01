@@ -1,5 +1,6 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BSLight.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+namespace DirectX { struct __declspec(dllexport) XMFLOAT4X4A; }
 class __declspec(dllexport) BSLight;
 
 #include "bscore/bstarray.h"

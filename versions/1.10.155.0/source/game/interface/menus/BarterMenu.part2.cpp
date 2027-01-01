@@ -3750,67 +3750,6 @@ int lambda_e3a3b7fb_op_call(BarterListClosure* closure, const BarterEntryArg* ar
 }
 }   // namespace f4m_140afe940
 
-// @f4 0x140aff8d0
-// UIMessageQueue::AddMessage<InventoryUpdateData>   uimessagequeue.h:69
-namespace f4m_140aff8e0 {
-template <uint32_t Size>
-class BSTSmallArrayHeapAllocator {
-public:
-    uint32_t capacity;
-    union {
-        void* heapData;
-        char localData[Size];
-    };
-};
-
-struct Object {
-    virtual ~Object();
-};
-
-struct SmallArray {
-    BSTSmallArrayHeapAllocator<512> allocator;
-    BSTArrayBase base;
-};
-
-struct Container {
-    char field_000[8];
-    SmallArray array;
-    BSSpinLock lock;
-};
-
-void BSSpinLock_Lock(BSSpinLock* lock, int spin);
-void UIMessage_SetMenuAndType(Object* object, void* source, int count);
-
-struct SpinLockGuard {
-    BSSpinLock* lock;
-    SpinLockGuard(BSSpinLock* target) : lock(target) { BSSpinLock_Lock(lock, 0); }
-    ~SpinLockGuard()
-    {
-        if (lock) {
-            lock->Unlock();
-        }
-    }
-};
-
-// Hands an object to a helper, then appends it to the container's array under the lock.
-void UIMessageQueue_AddMessage(Container* self, void* source, int count, Object** objectSlot)
-{
-    SpinLockGuard guard(&self->lock);
-    UIMessage_SetMenuAndType(*objectSlot, source, count);
-    Object* object = *objectSlot;
-    *objectSlot = 0;
-    SmallArray* array = &self->array;
-    BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<512> > functor(&array->allocator);
-    uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity & 0x7fffffff, 8);
-    Object** data = (array->allocator.capacity & 0x80000000) ? reinterpret_cast<Object**>(&array->allocator.localData) : static_cast<Object**>(array->allocator.heapData);
-    Object** slot = &data[index];
-    if (slot)
-        *slot = object;
-    else if (object)
-        delete object;
-}
-}   // namespace f4m_140aff8e0
-
 // @f4 0x140aff9c0
 // UIMessageQueue::AddMessage<OpenBarterMenuMessage>   uimessagequeue.h:69
 namespace f4m_140aff9d0 {

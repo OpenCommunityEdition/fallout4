@@ -14,6 +14,7 @@
 #include "bspathfinding/movementarbiter.h"
 #include "bspathfinding/movementhandlerarbiter.h"
 #include "bspathfinding/movementhandleroutputdata.h"
+#include "bspathfinding/movementhandlerupdatedata.h"
 #include "bssystem/bsfixedstring.h"
 #include "bssystem/bstcreatefactory.h"
 #include "bssystem/bstfactory.h"
@@ -29,17 +30,23 @@ template BSTArray<IMovementHandlerAgent *, BSTArrayHeapAllocator>::BSTArray<IMov
 template BSTDerivedCreator<MovementHandlerArbiter, MovementArbiter>::BSTDerivedCreator<MovementHandlerArbiter, MovementArbiter>();
 template BSTScatterTableDefaultKVStorage<BSFixedString, IBSTCreator<MovementArbiter> const *>::BSTScatterTableDefaultKVStorage(BSFixedString const &, IBSTCreator<MovementArbiter> const *const &);
 template BSTSingletonImplicit<MovementAgentNullTracker<IMovementHandlerAgent, MovementHandlerOutputDataSmallDelta>>::BSTSingletonImplicit<MovementAgentNullTracker<IMovementHandlerAgent, MovementHandlerOutputDataSmallDelta>>();
+template BSTSingletonImplicit<MovementAgentNullTracker<IMovementHandlerAgent, MovementHandlerUpdateDataSmallDelta>>::BSTSingletonImplicit<MovementAgentNullTracker<IMovementHandlerAgent, MovementHandlerUpdateDataSmallDelta>>();
 template IBSTCreator<MovementArbiter>::IBSTCreator<MovementArbiter>();
 template IMovementAgentDataTracker<IMovementHandlerAgent, MovementHandlerOutputDataSmallDelta>::IMovementAgentDataTracker<IMovementHandlerAgent, MovementHandlerOutputDataSmallDelta>();
+template IMovementAgentDataTracker<IMovementHandlerAgent, MovementHandlerUpdateDataSmallDelta>::IMovementAgentDataTracker<IMovementHandlerAgent, MovementHandlerUpdateDataSmallDelta>();
 template MovementAgentNullTracker<IMovementHandlerAgent, MovementHandlerOutputDataSmallDelta>::MovementAgentNullTracker<IMovementHandlerAgent, MovementHandlerOutputDataSmallDelta>();
+template MovementAgentNullTracker<IMovementHandlerAgent, MovementHandlerUpdateDataSmallDelta>::MovementAgentNullTracker<IMovementHandlerAgent, MovementHandlerUpdateDataSmallDelta>();
 template AutoRegisterCreator<MovementHandlerArbiter, BSTCreateFactoryManager<BSFixedString, MovementArbiter, 32>>::~AutoRegisterCreator<MovementHandlerArbiter, BSTCreateFactoryManager<BSFixedString, MovementArbiter, 32>>();
 template AutoRegisterFactory<BSTDerivedCreator<MovementHandlerArbiter, MovementArbiter>, BSTCreateFactoryManager<BSFixedString, MovementArbiter, 32>>::~AutoRegisterFactory<BSTDerivedCreator<MovementHandlerArbiter, MovementArbiter>, BSTCreateFactoryManager<BSFixedString, MovementArbiter, 32>>();
 template BSTArray<IMovementHandlerAgent *, BSTArrayHeapAllocator>::~BSTArray<IMovementHandlerAgent *, BSTArrayHeapAllocator>();
 template BSTDerivedCreator<MovementHandlerArbiter, MovementArbiter>::~BSTDerivedCreator<MovementHandlerArbiter, MovementArbiter>();
 template BSTSingletonImplicit<MovementAgentNullTracker<IMovementHandlerAgent, MovementHandlerOutputDataSmallDelta>>::~BSTSingletonImplicit<MovementAgentNullTracker<IMovementHandlerAgent, MovementHandlerOutputDataSmallDelta>>();
+template BSTSingletonImplicit<MovementAgentNullTracker<IMovementHandlerAgent, MovementHandlerUpdateDataSmallDelta>>::~BSTSingletonImplicit<MovementAgentNullTracker<IMovementHandlerAgent, MovementHandlerUpdateDataSmallDelta>>();
 template IBSTCreator<MovementArbiter>::~IBSTCreator<MovementArbiter>();
 template IMovementAgentDataTracker<IMovementHandlerAgent, MovementHandlerOutputDataSmallDelta>::~IMovementAgentDataTracker<IMovementHandlerAgent, MovementHandlerOutputDataSmallDelta>();
+template IMovementAgentDataTracker<IMovementHandlerAgent, MovementHandlerUpdateDataSmallDelta>::~IMovementAgentDataTracker<IMovementHandlerAgent, MovementHandlerUpdateDataSmallDelta>();
 template MovementAgentNullTracker<IMovementHandlerAgent, MovementHandlerOutputDataSmallDelta>::~MovementAgentNullTracker<IMovementHandlerAgent, MovementHandlerOutputDataSmallDelta>();
+template MovementAgentNullTracker<IMovementHandlerAgent, MovementHandlerUpdateDataSmallDelta>::~MovementAgentNullTracker<IMovementHandlerAgent, MovementHandlerUpdateDataSmallDelta>();
 template IMovementHandlerAgent *& BSTArray<IMovementHandlerAgent *, BSTArrayHeapAllocator>::operator[](unsigned int);
 template IMovementHandlerAgent *const & BSTArray<IMovementHandlerAgent *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template bool ArrayEqualFunctor<IMovementHandlerAgent *, IMovementHandlerAgent *>::operator()(IMovementHandlerAgent *const &, IMovementHandlerAgent *const &) const;
@@ -56,6 +63,7 @@ template BSTScatterTableEntry<BSFixedString, IBSTCreator<MovementArbiter> const 
 template void BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, IBSTCreator<MovementArbiter> const *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTStaticHashMapBase<BSFixedString, IBSTCreator<MovementArbiter> const *, 32, BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<BSFixedString, IBSTCreator<MovementArbiter> const *, BSTScatterTableDefaultKVStorage>>, 32>>::InitializeTable(BSTScatterTableEntry<BSFixedString, IBSTCreator<MovementArbiter> const *, BSTScatterTableDefaultKVStorage> *);
 template void BSTArray<IMovementHandlerAgent *, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 template MovementAgentNullTracker<IMovementHandlerAgent, MovementHandlerOutputDataSmallDelta> & BSTSingletonImplicit<MovementAgentNullTracker<IMovementHandlerAgent, MovementHandlerOutputDataSmallDelta>>::QInstance();
+template MovementAgentNullTracker<IMovementHandlerAgent, MovementHandlerUpdateDataSmallDelta> & BSTSingletonImplicit<MovementAgentNullTracker<IMovementHandlerAgent, MovementHandlerUpdateDataSmallDelta>>::QInstance();
 template bool BSPathingStream::Trait<BSTArray<BSFixedString, BSScrapArrayAllocator>>::Read(BSPathingStreamRead &, BSTArray<BSFixedString, BSScrapArrayAllocator> &);
 template bool BSTFactoryManager<BSFixedString, IBSTCreator<MovementArbiter>, 32, BSTSingletonImplicit>::RegisterFactory(BSFixedString const &, IBSTCreator<MovementArbiter> const *);
 template void BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, IBSTCreator<MovementArbiter> const *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTStaticHashMapBase<BSFixedString, IBSTCreator<MovementArbiter> const *, 32, BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<BSFixedString, IBSTCreator<MovementArbiter> const *, BSTScatterTableDefaultKVStorage>>, 32>>::Rehash();
@@ -69,3 +77,4 @@ template void BSTScatterTableDefaultKVStorage<BSFixedString, IBSTCreator<Movemen
 template void BSTScatterTableEntry<BSFixedString, IBSTCreator<MovementArbiter> const *, BSTScatterTableDefaultKVStorage>::SetValue(IBSTCreator<MovementArbiter> const *const &);
 template void BSTArray<IMovementHandlerAgent *, BSTArrayHeapAllocator>::Swap(unsigned int, unsigned int);
 template void MovementAgentNullTracker<IMovementHandlerAgent, MovementHandlerOutputDataSmallDelta>::TrackAgentData(IMovementHandlerAgent const &, MovementHandlerOutputDataSmallDelta const &);
+template void MovementAgentNullTracker<IMovementHandlerAgent, MovementHandlerUpdateDataSmallDelta>::TrackAgentData(IMovementHandlerAgent const &, MovementHandlerUpdateDataSmallDelta const &);

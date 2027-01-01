@@ -978,59 +978,6 @@ bool lambda_0b6d3ac0(void* const& item)
 }
 }   // namespace f4m_140737cc0
 
-// @f4 0x140737d20
-// BSTScatterTableKernel<BSTScatterTableTraits<BGSShaderParticleGeometryData *,BSTempEffectSPG *,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<BGSShaderParticleGeometryData *>,BSTScatt   bstscattertable.h:606
-namespace f4m_140737d30 {
-// Bucket of a scatter table keyed by an 8-byte value.
-struct ScatterTableEntry64 {
-    uint64_t key;
-    uint64_t value;
-    ScatterTableEntry64* next;
-};
-
-// Scatter table header; the entry storage is passed separately.
-struct ScatterTable64 {
-    uint32_t pad00;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t pad0C;
-    ScatterTableEntry64* sentinel;
-};
-
-// src: reasoned name; BSTScatterTable-style remove: unlinks the entry with the key from its chain.
-bool ScatterTable64_Remove_140737d30(ScatterTable64* table, ScatterTableEntry64* entries, uint32_t hash, const uint64_t* key)
-{
-    bool removed = false;
-    if (entries) {
-        ScatterTableEntry64* entry = &entries[hash & (table->capacity - 1)];
-        if (entry->next) {
-            ScatterTableEntry64* prev = 0;
-            do {
-                if (entry->key == *key) {
-                    ScatterTableEntry64* next = entry->next;
-                    removed = true;
-                    if (next == table->sentinel) {
-                        if (prev) {
-                            prev->next = table->sentinel;
-                        }
-                        entry->next = 0;
-                    } else {
-                        entry->next = 0;
-                        memcpy_s(entry, sizeof(ScatterTableEntry64), next, sizeof(ScatterTableEntry64));
-                        next->next = 0;
-                    }
-                    ++table->freeCount;
-                } else {
-                    prev = entry;
-                    entry = entry->next;
-                }
-            } while (!removed && entry != table->sentinel);
-        }
-    }
-    return removed;
-}
-}   // namespace f4m_140737d30
-
 // @f4 0x140737f80
 // BSTScatterTableKernel<BSTScatterTableTraits<BGSShaderParticleGeometryData *,BSTempEffectSPG *,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<BGSShaderParticleGeometryData *>,BSTScatt   bstscattertable.h:438
 namespace f4m_140737f90 {
@@ -1216,73 +1163,6 @@ Result1* ConcreteTempEffectFactory_Create()
 	return r1;
 }
 }   // namespace f4m_140738600
-
-// @f4 0x140738a50
-// BSTHashMapBase<BSTHashMapTraits<BGSShaderParticleGeometryData *,BSTempEffectSPG *,BSTDefaultScatterTable<BGSShaderParticleGeometryData *,BSTempEffectSPG *> > >::Remove   bsthashmap.h:238
-namespace f4m_140738a60 {
-struct UnkTable_140738a60
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* unk20;
-};
-
-struct UnkOwner_140738a60
-{
-    uint64_t unk00;
-    UnkTable_140738a60 table;
-};
-
-void BSCRC32_GenerateCRC(uint32_t* hash, uint64_t key, uint32_t seed);
-void BSTScatterTableKernel_ConditionalRemoveAt(UnkTable_140738a60* table, void* entries, uint32_t hash, uint64_t* key, bool* result);
-
-void BSTHashMapBase_Remove(UnkOwner_140738a60* owner, uint64_t* key)
-{
-    UnkTable_140738a60* table = &owner->table;
-    uint32_t hash;
-    bool result;
-    BSCRC32_GenerateCRC(&hash, *key, 0);
-    BSTScatterTableKernel_ConditionalRemoveAt(table, table->unk20, hash, key, &result);
-}
-}   // namespace f4m_140738a60
-
-// @f4 0x140738aa0
-// BSTScatterTableKernel<BSTScatterTableTraits<BGSShaderParticleGeometryData *,BSTempEffectSPG *,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<BGSShaderParticleGeometryData *>,BSTScatt   bstscattertable.h:691
-namespace f4m_140738ab0 {
-uintptr_t BSTScatterTableKernel_ConditionalRemoveAt(void* self, void* a, void* b, void* c, void* scratch);
-
-uintptr_t BSTScatterTableKernel_Remove(void* self, void* a, void* b, void* c)
-{
-    uintptr_t scratch[1];
-    return BSTScatterTableKernel_ConditionalRemoveAt(self, a, b, c, scratch);
-}
-}   // namespace f4m_140738ab0
-
-// @f4 0x140738ac0
-// BSTScatterTableBase<BSTScatterTableTraits<BGSShaderParticleGeometryData *,BSTempEffectSPG *,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<BGSShaderParticleGeometryData *>,BSTScatter   bstscattertable.h:1159
-namespace f4m_140738ad0 {
-struct HashMap_140738ad0
-{
-	uint64_t unk00;  // 00
-	uint64_t unk08;  // 08
-	uint64_t unk10;  // 10
-	uint64_t unk18;  // 18
-	void* entries;   // 20
-};
-
-void BSCRC32_GenerateCRC(uint32_t* a_hash, void* a_key, uint32_t a_seed);
-bool BSTScatterTableKernel_ConditionalRemoveAt(HashMap_140738ad0* a_map, void* a_entries, uint32_t a_hash, void** a_key, bool* a_result);
-
-bool BSTScatterTableBase_RemoveImpl(HashMap_140738ad0* a_map, void** a_key)
-{
-	uint32_t hash;
-	bool result;
-	BSCRC32_GenerateCRC(&hash, *a_key, 0);
-	return BSTScatterTableKernel_ConditionalRemoveAt(a_map, a_map->entries, hash, a_key, &result);
-}
-}   // namespace f4m_140738ad0
 
 // @f4 0x142a64090
 // `dynamic initializer for 'BSTempEffectSPG::AllEffectsMap''   bstempeffectspg.cpp:40

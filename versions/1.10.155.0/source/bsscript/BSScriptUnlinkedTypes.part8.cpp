@@ -3532,72 +3532,6 @@ void* NativeFunctionStub_CreationParameters_ctor(Object* apArg1)
 }
 }   // namespace f4m_142791670
 
-// @f4 0x142791710
-// BSScript::Internal::NativeFunctionStub::NativeFunctionStub   bsscriptutilities.h:288
-namespace f4m_142791720 {
-struct Object;
-struct Object2;
-
-struct Object
-{
-    void* m0; // +0x0
-    int m8; // +0x8
-    uint8_t padc[0x4];
-    unsigned char m10; // +0x10
-    uint8_t pad11[0x7];
-    unsigned char m18; // +0x18
-    uint8_t pad19[0x7];
-    unsigned char m20; // +0x20
-    uint8_t pad21[0x7];
-    void* m28; // +0x28
-    unsigned char m30; // +0x30
-    uint8_t pad31[0xf];
-    unsigned char m40; // +0x40
-    unsigned char m41; // +0x41
-    uint8_t pad42[0x2];
-    int m44; // +0x44
-    unsigned char m48; // +0x48
-};
-
-struct Object2
-{
-    uint8_t pad0[0x8];
-    unsigned char m8; // +0x8
-    uint8_t pad9[0x7];
-    unsigned char m10; // +0x10
-    uint8_t pad11[0x7];
-    void* m18; // +0x18
-    unsigned char m20; // +0x20
-    uint8_t pad21[0xf];
-    unsigned char m30; // +0x30
-    uint8_t pad31[0x3];
-    int m34; // +0x34
-    unsigned char m38; // +0x38
-};
-
-extern unsigned char DAT_143082038[];
-void BSFixedString_ctor_3(void*, void*);
-void Internal_VDescTable_ctor(void*);
-void Internal_VDescTable_Adopt(void*, void*);
-
-Object* Internal_NativeFunctionStub_ctor(Object* apArg1, Object2* apArg2)
-{
-    apArg1->m8 = 0;
-    (&apArg1->m0)[0] = DAT_143082038;
-    BSFixedString_ctor_3(&apArg1->m10, apArg2);
-    BSFixedString_ctor_3(&apArg1->m18, &apArg2->m8);
-    BSFixedString_ctor_3(&apArg1->m20, &apArg2->m10);
-    apArg1->m28 = apArg2->m18;
-    Internal_VDescTable_ctor(&apArg1->m30);
-    apArg1->m40 = apArg2->m30;
-    apArg1->m41 = 0;
-    apArg1->m44 = apArg2->m34;
-    BSFixedString_ctor_3(&apArg1->m48, &apArg2->m38);
-    Internal_VDescTable_Adopt(&apArg1->m30, &apArg2->m20);
-    return apArg1;
-}
-}   // namespace f4m_142791720
-
 // @f4 0x1427917b0
 // BSScript::UnlinkedTypes::`anonymous namespace'::UnpackInstructionsFunctor::UnpackInstructionsFunctor   bsscriptunlinkedtypes.cpp:272
 namespace f4m_1427917c0 {
@@ -4125,59 +4059,6 @@ Holder_FUN_142791dd0::~Holder_FUN_142791dd0() throw()
 {
 }
 }   // namespace f4m_142791dd0
-
-// @f4 0x142791f00
-// BSScript::Internal::NativeFunctionStub::~NativeFunctionStub
-namespace f4m_142791f10 {
-// Interned engine string.
-struct BSFixedString
-{
-    const char* data;
-
-    ~BSFixedString() { BSFixedString_dtor(this); }
-    static void BSFixedString_dtor(BSFixedString* string) throw();
-};
-
-// Parameter list of a script function.
-struct FunctionParams
-{
-    uint8_t bytes[0x18];
-
-    ~FunctionParams() { Internal_VDescTable_dtor(this); }
-    static void Internal_VDescTable_dtor(FunctionParams* params) throw();
-};
-
-namespace BSScript
-{
-// Script-callable function interface.
-class IFunction
-{
-public:
-    virtual ~IFunction() {}
-};
-
-// Common part of native script functions: names and parameters.
-class __declspec(novtable) NativeFunctionBase : public IFunction
-{
-public:
-    void Internal_NativeFunctionStub_dtor();
-
-    uint64_t unk08;
-    BSFixedString name;        // 0x10
-    BSFixedString className;   // 0x18
-    BSFixedString stateName;   // 0x20
-    uint64_t unk28;
-    FunctionParams params;     // 0x30
-    BSFixedString docString;   // 0x48
-};
-
-// Destroys the function's names and parameters.
-void NativeFunctionBase::Internal_NativeFunctionStub_dtor()
-{
-    this->NativeFunctionBase::~NativeFunctionBase();
-}
-}  // namespace BSScript
-}   // namespace f4m_142791f10
 
 // @f4 0x142792240
 // BSContainer::HashMapDeleter<BSFixedString,BSScript::UnlinkedTypes::Property *>::operator()   bsthashmaputils.h:36
@@ -4969,54 +4850,6 @@ void* InstructionStream_InstructionFunctor_scalar_deleting_destructor(void** sel
     return self;
 }
 }   // namespace f4m_142792a00
-
-// @f4 0x142792a40
-// BSScript::Internal::NativeFunctionStub::`scalar deleting destructor'
-namespace f4m_142792a50 {
-struct Object;
-
-struct Object
-{
-    void* m0; // +0x0
-    uint8_t pad8[0x8];
-    unsigned char m10; // +0x10
-    uint8_t pad11[0x7];
-    unsigned char m18; // +0x18
-    uint8_t pad19[0x7];
-    unsigned char m20; // +0x20
-    uint8_t pad21[0xf];
-    unsigned char m30; // +0x30
-    uint8_t pad31[0x17];
-    unsigned char m48; // +0x48
-};
-
-extern int DAT_1438cce00;
-extern unsigned char DAT_14307b7c8[];
-extern unsigned char DAT_1438cc980[];
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
-void* BSFixedString_dtor(void*);
-void* Internal_VDescTable_dtor(void*);
-
-void* Internal_NativeFunctionStub_scalar_deleting_destructor(Object* apArg1, int apArg2)
-{
-    BSFixedString_dtor(&apArg1->m48);
-    Internal_VDescTable_dtor(&apArg1->m30);
-    BSFixedString_dtor(&apArg1->m20);
-    BSFixedString_dtor(&apArg1->m18);
-    BSFixedString_dtor(&apArg1->m10);
-    apArg1->m0 = DAT_14307b7c8;
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_142792a50
 
 // @f4 0x142792b40
 // BSScript::UnlinkedTypes::Property::`scalar deleting destructor'

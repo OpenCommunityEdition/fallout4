@@ -1427,68 +1427,6 @@ bool lambda_b0cc8873(ManagedObject* const& object)
 }
 }   // namespace f4m_1408c2680
 
-// @f4 0x1408c2770
-// BSTScatterTableKernel<BSTScatterTableTraits<CombatPositionMap::Key,CombatPosition,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<CombatPositionMap::Key>,BSTScatterTableHeapAllocator<   bstscattertable.h:606
-namespace f4m_1408c2780 {
-struct ScatterKey
-{
-    uint32_t low;   // 00
-    uint32_t high;  // 04
-};
-
-struct ScatterEntry
-{
-    ScatterKey key;       // 00
-    uint64_t value;       // 08
-    uint64_t extra;       // 10
-    ScatterEntry* next;   // 18
-};
-
-struct ScatterTable
-{
-    uint32_t unk00;           // 00
-    uint32_t capacity;        // 04
-    uint32_t freeCount;       // 08
-    uint32_t unk0C;           // 0C
-    ScatterEntry* sentinel;   // 10
-
-    bool BSTScatterTableKernel_ConditionalRemoveAt(ScatterEntry* entries, uint32_t hash, const ScatterKey& key);
-};
-
-// Removes the entry with the given key from its bucket chain; returns whether one was found.
-bool ScatterTable::BSTScatterTableKernel_ConditionalRemoveAt(ScatterEntry* entries, uint32_t hash, const ScatterKey& key)
-{
-    bool removed = false;
-    if (entries) {
-        ScatterEntry* entry = &entries[hash & (capacity - 1)];
-        if (entry->next) {
-            ScatterEntry* previous = 0;
-            do {
-                if (entry->key.low == key.low && entry->key.high == key.high) {
-                    ScatterEntry* end = sentinel;
-                    removed = true;
-                    if (entry->next == end) {
-                        if (previous)
-                            previous->next = end;
-                        entry->next = 0;
-                    } else {
-                        ScatterEntry* next = entry->next;
-                        entry->next = 0;
-                        memcpy_s(entry, sizeof(ScatterEntry), next, sizeof(ScatterEntry));
-                        next->next = 0;
-                    }
-                    ++freeCount;
-                } else {
-                    previous = entry;
-                    entry = entry->next;
-                }
-            } while (!removed && entry != sentinel);
-        }
-    }
-    return removed;
-}
-}   // namespace f4m_1408c2780
-
 // @f4 0x1408c2840
 // CombatDelegateUtilities::CombatDelegateFactory1<CombatPositionTracker,void,CombatMovementEvent const &>::CreateDelegate<&CombatPositionTracker::ProcessEvent>   combatdelegate.h:88
 namespace f4m_1408c2850 {
@@ -1723,58 +1661,6 @@ void BSTScatterTableBase_SetAtImpl(ScatterTable* table, const uint64_t* key, uin
 }
 }   // namespace f4m_1408c2d70
 
-// @f4 0x1408c2e00
-// AutoRegisterCombatObject<CombatPositionTracker>::AutoRegisterCombatObject<CombatPositionTracker>   combatobject.h:106
-namespace f4m_1408c2e10 {
-struct Manager {
-    char field_0000[0x3018];
-    void* table;
-};
-
-struct Holder {
-    void* field_0000;
-    Manager manager;
-};
-
-struct Registrant {
-    void* vtable;
-};
-
-extern char DAT_142d0f810;
-extern char DAT_142d0f850;
-extern unsigned int DAT_145a5cf30;
-extern unsigned int DAT_145a5cf34;
-
-unsigned int CombatObjectBase_GenerateClassType(const char* name);
-Holder* BSTSingletonImplicit_QInstance();
-void BSCRC32_GenerateCRC_2(unsigned int* result, unsigned int key, int flag);
-bool BSTScatterTableKernel_SetAt_2(Manager* manager, void* table, unsigned int handle, unsigned int* key, Registrant** object, char* extra);
-void BSTScatterTableBase_Rehash_2(Manager* manager);
-
-// Registers the object with the factory manager, retrying until it is accepted.
-Registrant* AutoRegisterCombatObject_ctor(Registrant* object)
-{
-    if ((DAT_145a5cf34 & 1) == 0) {
-        DAT_145a5cf34 |= 1;
-        DAT_145a5cf30 = CombatObjectBase_GenerateClassType("CombatPositionTracker");
-    }
-    unsigned int handle;
-    unsigned int id = DAT_145a5cf30;
-    unsigned int key = id;
-    char extra;
-    Registrant* target = object;
-    object->vtable = &DAT_142d0f810;
-    Manager* manager = &BSTSingletonImplicit_QInstance()->manager;
-    BSCRC32_GenerateCRC_2(&handle, id, 0);
-    id = handle;
-    while (!BSTScatterTableKernel_SetAt_2(manager, manager->table, id, &key, &target, &extra)) {
-        BSTScatterTableBase_Rehash_2(manager);
-    }
-    object->vtable = &DAT_142d0f850;
-    return object;
-}
-}   // namespace f4m_1408c2e10
-
 // @f4 0x1408c3130
 // CombatDelegate<void __cdecl(CombatMovementEvent const &)>::CombatDelegate<void __cdecl(CombatMovementEvent const &)>   combatdelegate.h:87
 namespace f4m_1408c3140 {
@@ -1795,40 +1681,6 @@ TargetObject* CombatDelegate_ctor(TargetObject* self, void* unk_arg1, void* unk_
     return self;
 }
 }   // namespace f4m_1408c3140
-
-// @f4 0x1408c3660
-// AutoRegisterCombatObject<CombatPositionTracker>::`scalar deleting destructor'
-namespace f4m_1408c3670 {
-// Heap singleton and its initialisation state.
-extern uint32_t DAT_1438cce00;
-extern uint8_t DAT_1438cc980;
-extern char DAT_142d096b8;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
-
-// Stores the base class vtable, then frees the object when the low flag bit is set.
-void* AutoRegisterCombatObject_scalar_deleting_destructor(PolymorphicObject* object, uint32_t flags)
-{
-    object->vtable = &DAT_142d096b8;
-
-    if ((flags & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-
-        MemoryManager_Deallocate(&DAT_1438cc980, object, 0);
-    }
-
-    return object;
-}
-}   // namespace f4m_1408c3670
 
 // @f4 0x1408c37f0
 // CombatPositionTracker::`scalar deleting destructor'
@@ -1957,39 +1809,6 @@ CombatObjectBase* BSTDerivedCreator<CombatPositionTracker, CombatObjectBase>::Cr
     return memory ? new (memory) CombatPositionTracker : 0;
 }
 }   // namespace f4m_1408c3990
-
-// @f4 0x1408c3c50
-// CombatPositionTracker::GetClassType   combatpositionmap.h:101
-namespace f4m_1408c3c60 {
-extern uint32_t DAT_145a5cf34;
-extern const char DAT_142d0f7a8[];
-extern uint32_t DAT_145a5cf30;
-uint32_t CombatObjectBase_GenerateClassType(const void* argument);
-
-uint32_t CombatPositionTracker_GetClassType()
-{
-    if ((DAT_145a5cf34 & 1) == 0) {
-        DAT_145a5cf34 |= 1;
-        DAT_145a5cf30 = CombatObjectBase_GenerateClassType(DAT_142d0f7a8);
-    }
-    return DAT_145a5cf30;
-}
-}   // namespace f4m_1408c3c60
-
-// @f4 0x1408c3da0
-// CombatMovementEvent::QActor   combatevents.h:137
-namespace f4m_1408c3db0 {
-// src: reasoned name. An object with a void* field at +0x0.
-struct FieldHolder_ptr_0 {
-    void* field;  // 0
-};
-
-// src: reasoned name (one instance of a field getter). Returns the field.
-void* CombatMovementEvent_QActor(const FieldHolder_ptr_0* holder)
-{
-    return holder->field;
-}
-}   // namespace f4m_1408c3db0
 
 // @f4 0x1408c3db0
 // CombatPositionMap::Key::QActor   combatpositionmap.h:54
@@ -2182,20 +2001,6 @@ void init_MaxKeyValue_3()
     atexit_f(&destroy_MaxKeyValue_3);
 }
 }   // namespace f4m_142a72850
-
-// @f4 0x142a72850
-// `dynamic initializer for 'CombatEventT<CombatMovementEvent>::uiEventID''   combatevent.inl:23
-namespace f4m_142a72860 {
-extern uint32_t DAT_145a594e0;
-extern uint32_t CombatEventT_uiEventID_2;
-
-void init_uiEventID()
-{
-    uint32_t value = DAT_145a594e0;
-    CombatEventT_uiEventID_2 = value;
-    DAT_145a594e0 = value + 1;
-}
-}   // namespace f4m_142a72860
 
 // @f4 0x142a72870
 // `dynamic initializer for 'CombatEventT<CombatPathStateChangeEvent>::uiEventID''   combatevent.inl:23

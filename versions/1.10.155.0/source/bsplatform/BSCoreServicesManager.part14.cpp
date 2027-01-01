@@ -435,29 +435,6 @@ extern "C" void ExtServerStatusResult_StatusEntry_dtor(Cls_1425dcbf0* self)
 }
 }   // namespace f4m_1425dcbf0
 
-// @f4 0x1425dcd80
-// std::_Func_class<void,enum BSPlatform::BNetResult,unsigned __int64,BSPlatform::BSExternalServerStatusInfo const &,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_   functional:516
-namespace f4m_1425dcd90 {
-namespace std
-{
-	__declspec(dllimport) __declspec(noreturn) void _Xbad_function_call();
-}
-struct Virtual3
-{
-	virtual void F0();
-	virtual void F1();
-	virtual void F2(void* apA, void* apB);
-};
-
-void std_Func_class_op_call(char* apThis, int aiA, void* apB)
-{
-	Virtual3* pImpl = *reinterpret_cast<Virtual3**>(apThis + 0x18);
-	if (!pImpl)
-		std::_Xbad_function_call();
-	pImpl->F2(&aiA, &apB);
-}
-}   // namespace f4m_1425dcd90
-
 // @f4 0x1425dcdc0
 // BSPlatform::BSAsyncRequest<std::function<void __cdecl(enum BSPlatform::BNetResult,unsigned __int64,BSPlatform::BSExternalServerStatusInfo const &)> >::`scalar deleting destructor'
 namespace f4m_1425dcdd0 {
@@ -481,33 +458,6 @@ void* BSPlatform_BSAsyncRequest_scalar_deleting_destructor(void* apArg1, int apA
     return apArg1;
 }
 }   // namespace f4m_1425dcdd0
-
-// @f4 0x1425dd060
-// std::_Func_base<void,enum BSPlatform::BNetResult,unsigned __int64,BSPlatform::BSExternalServerStatusInfo const &,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_N
-namespace f4m_1425dd070 {
-extern "C" {
-extern uint32_t DAT_1438cce00;
-extern uint8_t DAT_1438cc980[];
-extern uint8_t DAT_143049658[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
-}
-
-static inline void HeapFree(void* ptr) {
-    if (DAT_1438cce00 != 2) {
-        MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-    }
-    MemoryManager_Deallocate(DAT_1438cc980, ptr, 0);
-}
-
-void* std_Func_base_scalar_deleting_destructor(void** self, uint32_t flags) {
-    *self = DAT_143049658;
-    if (flags & 1) {
-        HeapFree(self);
-    }
-    return self;
-}
-}   // namespace f4m_1425dd070
 
 // @f4 0x1425dd0b0
 // std::_Func_impl<std::_Callable_obj<<lambda_b868380e375d6a4b1a942c4a999c5d04>,0>,std::allocator<std::_Func_class<void,enum BSPlatform::BNetResult,unsigned __int64,char const *,std::_Nil,std::_Nil,std::
@@ -822,24 +772,6 @@ void std_Func_impl_Do_call_2(Captures_1425dd970* captures, const int* code, void
 }
 }   // namespace f4m_1425dd970
 
-// @f4 0x1425dd980
-// std::_Func_class<void,enum BSPlatform::BNetResult,unsigned __int64,BSPlatform::BSExternalServerStatusInfo const &,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_   functional:516
-namespace f4m_1425dd990 {
-class NiRefObject {
-public:
-    bool std_Func_class_Empty();
-
-    void* vtable;
-    uint8_t pad8[0x10];
-    void* reference;
-};
-
-bool NiRefObject::std_Func_class_Empty()
-{
-    return reference == 0;
-}
-}   // namespace f4m_1425dd990
-
 // @f4 0x1425dd990
 // std::_Callable_base<<lambda_b868380e375d6a4b1a942c4a999c5d04>,0>::_Get   xrefwrap:326
 namespace f4m_1425dd9a0 {
@@ -986,44 +918,6 @@ FuncImpl* FuncImpl::std_Func_impl_Move_2(FuncImpl* dest)
 	return dest;
 }
 }   // namespace f4m_1425dda80
-
-// @f4 0x1425ddaf0
-// std::_Func_class<void,enum BSPlatform::BNetResult,unsigned __int64,BSPlatform::BSExternalServerStatusInfo const &,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_   functional:516
-namespace f4m_1425ddb00 {
-struct Obj_1412d4400;
-
-typedef Obj_1412d4400* (*VFunc_8)(Obj_1412d4400*, Obj_1412d4400*);
-typedef void (*VFunc_20)(Obj_1412d4400*, bool);
-
-struct Obj_1412d4400 {
-    void** vtable;
-    uint64_t unk08;
-    uint64_t unk10;
-    Obj_1412d4400* unk18;
-};
-
-extern "C" void std_Func_class_Resetm(Obj_1412d4400* self, Obj_1412d4400* other)
-{
-    Obj_1412d4400* src = other->unk18;
-    if (src == nullptr) {
-        self->unk18 = src;
-        return;
-    }
-    if (src == other) {
-        Obj_1412d4400* result = reinterpret_cast<VFunc_8>(src->vtable[1])(src, self);
-        self->unk18 = result;
-        Obj_1412d4400* p = other->unk18;
-        if (p != nullptr) {
-            bool flag = (p != other);
-            reinterpret_cast<VFunc_20>(p->vtable[4])(p, flag);
-            other->unk18 = nullptr;
-        }
-        return;
-    }
-    self->unk18 = src;
-    other->unk18 = nullptr;
-}
-}   // namespace f4m_1425ddb00
 
 // @f4 0x1425ddb70
 // std::_Func_impl<std::_Callable_obj<<lambda_b868380e375d6a4b1a942c4a999c5d04>,0>,std::allocator<std::_Func_class<void,enum BSPlatform::BNetResult,unsigned __int64,char const *,std::_Nil,std::_Nil,std::   functional:239

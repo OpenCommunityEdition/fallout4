@@ -25,7 +25,6 @@
 "?BGSStoryManagerEventNode_GetFormEditorID@BGSStoryManagerEventNode@f4m_1407f19d0@@QEBAPEBDXZ": "?GetFormEditorID@BGSStoryManagerEventNode@@UEBAPEBDXZ",
 "?BGSStoryManagerEventNode_InitializeData@BGSStoryManagerEventNode@f4m_1407f1890@@QEAAXXZ": "?InitializeData@BGSStoryManagerEventNode@@UEAAXXZ",
 "?BGSStoryManagerEventNode_Load@f4m_1407f18d0@@YAEPEAUObject@1@_K@Z": "?Load@BGSStoryManagerEventNode@@UEAA_NPEAVTESFile@@@Z",
-"?BGSStoryManagerEventNode_QEvent@f4m_1407f1d70@@YAPEAXPEAUUnkObject@1@@Z": "?QEvent@BGSStoryManagerEventNode@@QEBAPEBVBGSRegisteredStoryEvent@@XZ",
 "?BGSStoryManagerEventNode_dtor@f4m_1407f1b50@@YAXPEAPEAX@Z": "??1BGSStoryManagerEventNode@@UEAA@XZ",
 "?BGSStoryManagerNodeBase_ClearData@f4m_1407f18c0@@YAXXZ": "?ClearData@BGSStoryManagerNodeBase@@UEAAXXZ",
 "?BGSStoryManagerNodeBase_ClearData@f4m_1407f1b50@@YAXPEAX@Z": "?ClearData@BGSStoryManagerNodeBase@@UEAAXXZ",

@@ -1,0 +1,36 @@
+// The inline functions and templates of headers that the original's compiler wrote out for DialogueMenu.cpp, because its code used them.
+// Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) ShowingDialogueSpeechChallengeAnim;
+
+#include "bscore/bstarray.h"
+#include "bscore/bstevent.h"
+#include "bscore/bstglobalevent.h"
+#include "bscore/bstvalueevent.h"
+#include "bsmenu/iuimessagedata.h"
+#include "game/interface/hud/hudevents.h"
+#include "game/interface/uimessagedata.h"
+
+template DialogueMenuUtils::DialogueMessageData * BSBetaDyncast<DialogueMenuUtils::DialogueMessageData *, IUIMessageData *>(IUIMessageData *);
+template void BSTGlobalEvent::Notify<ShowingDialogueSpeechChallengeAnim>(ShowingDialogueSpeechChallengeAnim const &);
+template void BSTGlobalEvent::RegisterSink<BSTValueRequestEvent<ShowingDialogueSpeechChallengeAnim>>(BSTEventSink<BSTValueRequestEvent<ShowingDialogueSpeechChallengeAnim>> *);
+template void BSTGlobalEvent::UnregisterSink<BSTValueRequestEvent<ShowingDialogueSpeechChallengeAnim>>(BSTEventSink<BSTValueRequestEvent<ShowingDialogueSpeechChallengeAnim>> *);
+template BSTArrayConstIterator<BSTEventSink<ShowingDialogueSpeechChallengeAnim> *>::BSTArrayConstIterator(BSTEventSink<ShowingDialogueSpeechChallengeAnim> *const *);
+template BSTArrayIterator<BSTEventSink<ShowingDialogueSpeechChallengeAnim> *>::BSTArrayIterator(BSTEventSink<ShowingDialogueSpeechChallengeAnim> **);
+template BSTEventSink<BSTValueRequestEvent<ShowingDialogueSpeechChallengeAnim>>::BSTEventSink<BSTValueRequestEvent<ShowingDialogueSpeechChallengeAnim>>();
+template BSTValueEventSource<ShowingDialogueSpeechChallengeAnim>::BSTValueEventSource(bool const &);
+template BSTArrayConstIterator<BSTEventSink<ShowingDialogueSpeechChallengeAnim> *>::~BSTArrayConstIterator<BSTEventSink<ShowingDialogueSpeechChallengeAnim> *>();
+template BSTArrayIterator<BSTEventSink<ShowingDialogueSpeechChallengeAnim> *>::~BSTArrayIterator<BSTEventSink<ShowingDialogueSpeechChallengeAnim> *>();
+template BSTEventSink<BSTValueRequestEvent<ShowingDialogueSpeechChallengeAnim>>::~BSTEventSink<BSTValueRequestEvent<ShowingDialogueSpeechChallengeAnim>>();
+template BSTValueEventSource<ShowingDialogueSpeechChallengeAnim>::~BSTValueEventSource<ShowingDialogueSpeechChallengeAnim>();
+template bool BSTArrayConstIterator<BSTEventSink<ShowingDialogueSpeechChallengeAnim> *>::operator!=(BSTArrayConstIterator<BSTEventSink<ShowingDialogueSpeechChallengeAnim> *> const &) const;
+template BSTEventSink<ShowingDialogueSpeechChallengeAnim> *& BSTArrayIterator<BSTEventSink<ShowingDialogueSpeechChallengeAnim> *>::operator*() const;
+template BSTArrayIterator<BSTEventSink<ShowingDialogueSpeechChallengeAnim> *> & BSTArrayIterator<BSTEventSink<ShowingDialogueSpeechChallengeAnim> *>::operator++();
+template void BSTValueEventSource<ShowingDialogueSpeechChallengeAnim>::BroadcastEvent();
+template void BSTValueEventSource<ShowingDialogueSpeechChallengeAnim>::ClearValue();
+template void BSTEventSource<ShowingDialogueSpeechChallengeAnim>::Notify(ShowingDialogueSpeechChallengeAnim const &);
+template void BSTEventSource<BSTValueRequestEvent<ShowingDialogueSpeechChallengeAnim>>::RegisterSink(BSTEventSink<BSTValueRequestEvent<ShowingDialogueSpeechChallengeAnim>> *);
+template void BSTValueEventSource<ShowingDialogueSpeechChallengeAnim>::SetValue(bool const &);
+template bool BSTValueEventSource<ShowingDialogueSpeechChallengeAnim>::SetValueIfDifferent(bool const &);
+template void BSTEventSource<BSTValueRequestEvent<ShowingDialogueSpeechChallengeAnim>>::UnregisterSink(BSTEventSink<BSTValueRequestEvent<ShowingDialogueSpeechChallengeAnim>> *);
+template BSTArrayIterator<BSTEventSink<ShowingDialogueSpeechChallengeAnim> *> BSTArray<BSTEventSink<ShowingDialogueSpeechChallengeAnim> *, BSTArrayHeapAllocator>::begin();
+template BSTArrayIterator<BSTEventSink<ShowingDialogueSpeechChallengeAnim> *> BSTArray<BSTEventSink<ShowingDialogueSpeechChallengeAnim> *, BSTArrayHeapAllocator>::end();

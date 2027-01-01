@@ -1,5 +1,9 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BGSStoryManagerQuestFinder.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) BGSStoryManagerTreeForm;
+class __declspec(dllexport) BGSStoryManagerQuestNode;
+class __declspec(dllexport) BGSStoryManagerNodeBase;
+
 #include "bscore/bscoretypes.h"
 #include "bscore/bstarray.h"
 #include "bscore/bsthashmap.h"

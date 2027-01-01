@@ -125,5 +125,8 @@
 "?lambda_1a5743d2@f4m_1428cd140@@YA_NPEAX@Z": "<lambda_1a5743d27a555a5769ebc2dac664bd28>::<helper_func_cdecl>",
 "?lambda_1a5743d2_op_call@f4m_1428cd120@@YA_NPEAXPEAPEAX@Z": "<lambda_1a5743d27a555a5769ebc2dac664bd28>::operator()",
 "?lambda_4c3908ae_op_call@f4m_1428cd090@@YA_NPEAIPEAPEAX@Z": "<lambda_4c3908ae0f61b754a2215d8ff47edece>::operator()"
+},
+"2": {
+"?NiCullingProcess_SetIgnorePreprocess@f4m_1428cd260@@YAXPEAUObj@1@E@Z": "?SetIgnorePreprocess@NiCullingProcess@@QEAAX_N@Z"
 }
 }

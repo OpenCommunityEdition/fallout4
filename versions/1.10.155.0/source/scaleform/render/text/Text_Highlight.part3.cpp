@@ -2335,31 +2335,6 @@ template void ArrayData<Render::Text::HighlightDesc, AllocatorGH<Render::Text::H
 }
 }   // namespace f4m_1423e8850
 
-// @f4 0x1423e8ad0
-// Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Render::Text::HighlightDesc,Scaleform::AllocatorLH<Scaleform::Render::Text::HighlightDesc,2>,Scaleform::ArrayDefaultPolicy> >::RemoveAt   sf_array.h:578
-namespace f4m_1423e8ae0 {
-extern "C" void* memmove_f(void* dest, const void* src, size_t count);
-extern "C" void Scaleform_ArrayData_Resize(void* self, uint32_t index);
-
-struct FUN_1423e8ae0_Struct {
-    uint8_t* data;
-    uint64_t count;
-};
-
-extern "C" void Scaleform_ArrayBase_RemoveAt(FUN_1423e8ae0_Struct* self, uint64_t index)
-{
-    uint64_t count = self->count;
-    if (count == 1) {
-        Scaleform_ArrayData_Resize(self, 0);
-        return;
-    }
-    uint8_t* dest = self->data + (index << 6);
-    uint64_t remaining = count - index - 1;
-    memmove_f(dest, dest + 0x40, remaining << 6);
-    --self->count;
-}
-}   // namespace f4m_1423e8ae0
-
 // @f4 0x1423e8c60
 // Scaleform::ArrayData<Scaleform::Render::Text::HighlightDesc,Scaleform::AllocatorLH<Scaleform::Render::Text::HighlightDesc,2>,Scaleform::ArrayDefaultPolicy>::Resize   sf_array.h:234
 namespace f4m_1423e8c70 {

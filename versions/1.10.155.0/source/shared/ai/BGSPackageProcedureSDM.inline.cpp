@@ -1,12 +1,18 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BGSPackageProcedureSDM.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) BGSProcedureTreeBranch;
 class __declspec(dllexport) BGSProcedureTreeConditionalItem;
 class __declspec(dllexport) BGSProcedureTreeOneChildExecState;
-class __declspec(dllexport) BGSProcedureTreeSimultaneousExecState;
-class __declspec(dllexport) BGSProcedureTreeBranch;
-class __declspec(dllexport) BGSProcedureTreeSimultaneous;
+class __declspec(dllexport) BGSProcedureTreeRandom;
 class __declspec(dllexport) BGSProcedureTreeSequenceExecState;
+class __declspec(dllexport) BGSProcedureTreeSimultaneous;
+class __declspec(dllexport) BGSProcedureTreeSimultaneousExecState;
 class __declspec(dllexport) BGSProcedureTreeStackedExecState;
+class __declspec(dllexport) BGSProcedureTreeRandomExecState;
+class __declspec(dllexport) BGSAIWorldLocationInteriorCell;
+class __declspec(dllexport) BGSAIWorldLocationPointRadius;
+class __declspec(dllexport) BGSAIWorldLocationPrimitive;
+class __declspec(dllexport) BGSAIWorldLocationRefRadius;
 
 #include "bscore/bstarray.h"
 #include "bscore/bsthashmap.h"
@@ -33,8 +39,10 @@ template AutoRegisterFactory<BSTDerivedCreator<BGSAIWorldLocationInteriorCell, I
 template AutoRegisterFactory<BSTDerivedCreator<BGSAIWorldLocationPointRadius, IAIWorldLocation>, BGSAIWorldLocationFactory>::AutoRegisterFactory(BSFixedString const &);
 template AutoRegisterFactory<BSTDerivedCreator<BGSAIWorldLocationPrimitive, IAIWorldLocation>, BGSAIWorldLocationFactory>::AutoRegisterFactory(BSFixedString const &);
 template AutoRegisterFactory<BSTDerivedCreator<BGSAIWorldLocationRefRadius, IAIWorldLocation>, BGSAIWorldLocationFactory>::AutoRegisterFactory(BSFixedString const &);
+template BGSTypedItem<BGSProcedureTreeRandom, BGSProcedureTreeBranch>::BGSTypedItem<BGSProcedureTreeRandom, BGSProcedureTreeBranch>();
 template BGSTypedItem<BGSProcedureTreeRandomExecState, BGSProcedureTreeOneChildExecState>::BGSTypedItem<BGSProcedureTreeRandomExecState, BGSProcedureTreeOneChildExecState>();
 template BGSTypedItem<BGSProcedureTreeSequenceExecState, BGSProcedureTreeOneChildExecState>::BGSTypedItem<BGSProcedureTreeSequenceExecState, BGSProcedureTreeOneChildExecState>();
+template BGSTypedItem<BGSProcedureTreeSimultaneous, BGSProcedureTreeBranch>::BGSTypedItem<BGSProcedureTreeSimultaneous, BGSProcedureTreeBranch>();
 template BGSTypedItem<BGSProcedureTreeStackedExecState, BGSProcedureTreeOneChildExecState>::BGSTypedItem<BGSProcedureTreeStackedExecState, BGSProcedureTreeOneChildExecState>();
 template BSTArray<BGSProcedureTreeSimultaneousExecState::ChildInfo, BSTArrayHeapAllocator>::BSTArray<BGSProcedureTreeSimultaneousExecState::ChildInfo, BSTArrayHeapAllocator>();
 template BSTArrayConstIterator<BGSProcedureTreeSimultaneousExecState::ChildInfo>::BSTArrayConstIterator(BGSProcedureTreeSimultaneousExecState::ChildInfo const *);

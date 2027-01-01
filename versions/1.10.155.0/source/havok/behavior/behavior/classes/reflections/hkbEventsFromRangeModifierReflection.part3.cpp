@@ -387,64 +387,6 @@ void target_141de2ca0(hkbClipTrigger_141de2ca0* self) {
 }
 }   // namespace f4m_141de2ca0
 
-// @f4 0x141de2e10
-// hkbEventRangeData::operator delete   hkbeventsfromrangemodifier.h:24
-namespace f4m_141de2e20 {
-typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
-extern uint32_t hkMemoryRouter_s_memoryRouter;
-extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
-
-void hkbEventRangeData_op_delete(int64_t argument1)
-{
-  int64_t value1;
-
-  if (argument1 != 0) {
-    value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(argument1), (uint64_t)(0x20));
-  }
-  return;
-}
-}   // namespace f4m_141de2e20
-
-// @f4 0x141de2e50
-// hkbEventRangeDataArray::operator delete   hkbeventsfromrangemodifier.h:64
-namespace f4m_141de2e60 {
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
-
-extern unsigned long hkMemoryRouter_s_memoryRouter;
-
-struct GameObject
-{
-    uint8_t unknown000[0xa];
-    uint16_t storedIndex;
-};
-
-struct Handler;
-
-struct ThreadData
-{
-    uint8_t unknown000[0x58];
-    Handler* handler;
-};
-
-struct Handler
-{
-    virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010(GameObject* object, unsigned int index);
-};
-
-void hkbEventRangeDataArray_op_delete(GameObject* object, uint64_t index)
-{
-    uint16_t stored = object->storedIndex;
-    if (stored != 0xffff)
-        index = stored;
-    ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
-}
-}   // namespace f4m_141de2e60
-
 // @f4 0x141de2ea0
 // hkbEventRangeData::`scalar deleting destructor'
 namespace f4m_141de2eb0 {

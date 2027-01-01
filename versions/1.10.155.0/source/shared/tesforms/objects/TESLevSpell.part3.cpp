@@ -883,38 +883,6 @@ bool lambda_480acfb0(ManagedObject* const& object)
 }
 }   // namespace f4m_14031f330
 
-// @f4 0x14031f420
-// BSSimpleList<SpellItem *>::~BSSimpleList<SpellItem *>   bssimplelist.inl:40
-namespace f4m_14031f430 {
-struct ListNode {
-    void* field_0;
-    ListNode* next;
-};
-
-extern int DAT_1438cce00;
-extern char DAT_1438cc980;
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, int flags);
-
-// Releases every node of a singly linked list, recursively releasing each node's own list.
-void BSSimpleList_dtor(ListNode* list)
-{
-    while (list->next) {
-        ListNode* next = list->next->next;
-        list->next->next = 0;
-        ListNode* node = list->next;
-        if (node) {
-            BSSimpleList_dtor(node);
-            if (DAT_1438cce00 != 2)
-                MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-            MemoryManager_Deallocate(&DAT_1438cc980, node, 0);
-        }
-        list->next = next;
-    }
-    list->field_0 = 0;
-}
-}   // namespace f4m_14031f430
-
 // @f4 0x14031f530
 // BSSimpleList<SpellItem *>::`scalar deleting destructor'
 namespace f4m_14031f540 {
@@ -970,54 +938,6 @@ extern "C" void* TESLevSpell_scalar_deleting_destructor(void* self, uint32_t fla
     return p;
 }
 }   // namespace f4m_14031f680
-
-// @f4 0x14031f700
-// BSSimpleList<SpellItem *>::AddHead   bssimplelist.inl:93
-namespace f4m_14031f710 {
-// Chain link: a stored value and the next link.
-struct ValueChainNode {
-    ValueChainNode(void* initialValue) {
-        next = 0;
-        value = initialValue;
-    }
-    void* value;
-    ValueChainNode* next;
-};
-
-
-extern char DAT_1438cc980;
-extern int DAT_1438cce00;
-
-void* MemoryManager_Allocate(void* heap, size_t size, int alignment, bool zeroed);
-void MemoryManager_UpdateInitState(void* heap, int* guard);
-
-// Pushes the current value of the head onto the chain when the head holds one, then stores the new value.
-void BSSimpleList_AddHead(ValueChainNode* head, void** source, ValueChainNode* (*makeNode)(void* value, void* context),
-                   void* context)
-{
-    void* value = *source;
-    if (value == 0) {
-        return;
-    }
-    if (head->value == 0) {
-        head->value = value;
-        return;
-    }
-    ValueChainNode* node;
-    if (makeNode != 0) {
-        node = makeNode(head->value, context);
-    } else {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        void* memory = MemoryManager_Allocate(&DAT_1438cc980, sizeof(ValueChainNode), 0, false);
-        node = memory ? new (memory) ValueChainNode(head->value) : 0;
-    }
-    node->next = head->next;
-    head->next = node;
-    head->value = *source;
-}
-}   // namespace f4m_14031f710
 
 // @f4 0x14031f7a0
 // ConcreteFormFactory<TESLevSpell,85>::Create   tesform.h:210
@@ -1083,43 +1003,6 @@ TESLevSpell* ConcreteFormFactory_Create()
     return new TESLevSpell;
 }
 }   // namespace f4m_14031f7b0
-
-// @f4 0x14031f850
-// BSSimpleList<SpellItem *>::GetItem   bssimplelist.inl:80
-namespace f4m_14031f860 {
-// Returns the object itself.
-void* BSSimpleList_GetItem(void* self) { return self; }
-}   // namespace f4m_14031f860
-
-// @f4 0x14031f860
-// BSSimpleList<SpellItem *>::GetNext   bssimplelist.inl:86
-namespace f4m_14031f870 {
-struct UnkObject {
-    uint64_t unk00;
-    void* unk08;
-};
-
-void* BSSimpleList_GetNext(UnkObject* self) {
-    return self->unk08;
-}
-}   // namespace f4m_14031f870
-
-// @f4 0x14031f8a0
-// BSSimpleList<SpellItem *>::IsInList   bssimplelist.inl:52
-namespace f4m_14031f8b0 {
-struct ListNode
-{
-    uint64_t value;
-    ListNode* next;
-};
-
-bool BSSimpleList_IsInList(ListNode* node, const uint64_t& value)
-{
-    while (node != NULL && node->value != value)
-        node = node->next;
-    return node != NULL;
-}
-}   // namespace f4m_14031f8b0
 
 // @f4 0x14031f8c0
 // BSSimpleList<SpellItem *>::RemoveAll   bssimplelist.inl:19

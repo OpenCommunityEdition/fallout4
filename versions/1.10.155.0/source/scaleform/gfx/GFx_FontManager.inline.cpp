@@ -3,8 +3,11 @@
 #include "scaleform/gfx/gfx_fontmanager.h"
 #include "scaleform/kernel/sf_allocator.h"
 #include "scaleform/kernel/sf_hash.h"
+#include "scaleform/kernel/sf_msgformat.h"
 #include "scaleform/kernel/sf_string.h"
 
+template unsigned __int64 Scaleform::Format<char const *, char const *>(Scaleform::MsgFormat::Sink const &, char const *, char const *const &, char const *const &);
+template unsigned __int64 Scaleform::Format<char const *, char const *, Scaleform::String>(Scaleform::MsgFormat::Sink const &, char const *, char const *const &, char const *const &, Scaleform::String const &);
 template void Scaleform::HashSetBase<Scaleform::GFx::FontManager::NodePtr, Scaleform::GFx::FontManager::NodePtrHashOp, Scaleform::GFx::FontManager::NodePtrHashOp, Scaleform::AllocatorLH<Scaleform::GFx::FontManager::NodePtr, 2>, Scaleform::HashsetCachedEntry<Scaleform::GFx::FontManager::NodePtr, Scaleform::GFx::FontManager::NodePtrHashOp>>::Remove<Scaleform::GFx::FontHandle *>(Scaleform::GFx::FontHandle *const &);
 template Scaleform::HashSet<Scaleform::GFx::FontManager::NodePtr, Scaleform::GFx::FontManager::NodePtrHashOp, Scaleform::GFx::FontManager::NodePtrHashOp, Scaleform::AllocatorLH<Scaleform::GFx::FontManager::NodePtr, 2>, Scaleform::HashsetCachedEntry<Scaleform::GFx::FontManager::NodePtr, Scaleform::GFx::FontManager::NodePtrHashOp>>::HashSet<Scaleform::GFx::FontManager::NodePtr, Scaleform::GFx::FontManager::NodePtrHashOp, Scaleform::GFx::FontManager::NodePtrHashOp, Scaleform::AllocatorLH<Scaleform::GFx::FontManager::NodePtr, 2>, Scaleform::HashsetCachedEntry<Scaleform::GFx::FontManager::NodePtr, Scaleform::GFx::FontManager::NodePtrHashOp>>();
 template Scaleform::HashSet<Scaleform::String, Scaleform::String::NoCaseHashFunctor, Scaleform::String::NoCaseHashFunctor, Scaleform::AllocatorGH<Scaleform::String, 2>, Scaleform::HashsetCachedEntry<Scaleform::String, Scaleform::String::NoCaseHashFunctor>>::HashSet<Scaleform::String, Scaleform::String::NoCaseHashFunctor, Scaleform::String::NoCaseHashFunctor, Scaleform::AllocatorGH<Scaleform::String, 2>, Scaleform::HashsetCachedEntry<Scaleform::String, Scaleform::String::NoCaseHashFunctor>>();

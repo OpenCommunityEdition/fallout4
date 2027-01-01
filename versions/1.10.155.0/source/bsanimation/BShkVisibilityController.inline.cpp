@@ -12,4 +12,5 @@ template BSTDerivedCreator<BShkVisibilityController, BShkNonTransformController>
 template AutoRegisterCreator<BShkVisibilityController, BSTCreateFactoryManager<BSFixedString, BShkNonTransformController, 32>>::~AutoRegisterCreator<BShkVisibilityController, BSTCreateFactoryManager<BSFixedString, BShkNonTransformController, 32>>();
 template AutoRegisterFactory<BSTDerivedCreator<BShkVisibilityController, BShkNonTransformController>, BSTCreateFactoryManager<BSFixedString, BShkNonTransformController, 32>>::~AutoRegisterFactory<BSTDerivedCreator<BShkVisibilityController, BShkNonTransformController>, BSTCreateFactoryManager<BSFixedString, BShkNonTransformController, 32>>();
 template BSTDerivedCreator<BShkVisibilityController, BShkNonTransformController>::~BSTDerivedCreator<BShkVisibilityController, BShkNonTransformController>();
+template BShkNonTransformController * BSTDerivedCreator<BShkVisibilityController, BShkNonTransformController>::Create() const;
 template void BSTDerivedCreator<BShkVisibilityController, BShkNonTransformController>::Destroy(BShkNonTransformController const *) const;

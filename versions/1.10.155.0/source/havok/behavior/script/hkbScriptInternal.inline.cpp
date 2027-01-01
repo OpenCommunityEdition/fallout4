@@ -23,6 +23,7 @@ namespace hkbInternal { namespace hks { class __declspec(dllexport) StringTable;
 namespace hkbInternal { namespace hks { class __declspec(dllexport) CallStack; } }
 namespace hkbInternal { namespace hks { struct __declspec(dllexport) HashTable; } }
 namespace hkbInternal { namespace hks { class __declspec(dllexport) CodeGenerator; } }
+namespace hkbInternal { namespace hks { struct __declspec(dllexport) UserData; } }
 namespace hkbInternal { namespace hks { class __declspec(dllexport) CompilerLexer; } }
 namespace hkbInternal { namespace hks { class __declspec(dllexport) LookaheadReader; } }
 namespace hkbInternal { namespace hks { class __declspec(dllexport) ChunkHeader; } }
@@ -53,6 +54,7 @@ namespace hkbInternal { namespace hks { class __declspec(dllexport) ReachableChu
 #include "havok/script/vm/virtualmachine/memoryutils.h"
 #include "havok/script/vm/virtualmachine/state.h"
 #include "havok/script/vm/virtualmachine/string/internstring.h"
+#include "havok/script/vm/virtualmachine/userdata.h"
 #include "havok/script/vm/virtualmachine/visitors/chunkvisitor.h"
 #include "havok/script/vm/virtualmachine/visitors/heapvisitor.h"
 #include "havok/script/vm/virtualmachine/visitors/memoryallocationsbytype.h"

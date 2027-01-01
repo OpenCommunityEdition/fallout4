@@ -802,4 +802,5 @@ template unsigned __int64 std::vector<Json::Reader::StructuredError, std::alloca
 template unsigned __int64 std::vector<std::basic_string<char, std::char_traits<char>, std::allocator<char>>, std::allocator<std::basic_string<char, std::char_traits<char>, std::allocator<char>>>>::size() const;
 template unsigned __int64 std::vector<Json::PathArgument, std::allocator<Json::PathArgument>>::size() const;
 template std::basic_string<char, std::char_traits<char>, std::allocator<char>> std::basic_ostringstream<char, std::char_traits<char>, std::allocator<char>>::str() const;
+template std::basic_string<char, std::char_traits<char>, std::allocator<char>> std::basic_stringbuf<char, std::char_traits<char>, std::allocator<char>>::str() const;
 template Json::Value *& std::stack<Json::Value *, std::deque<Json::Value *, std::allocator<Json::Value *>>>::top();

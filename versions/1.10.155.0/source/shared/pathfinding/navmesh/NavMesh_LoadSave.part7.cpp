@@ -687,32 +687,6 @@ void AllocatorArray::BSScrapArray_dtor()
 }
 }   // namespace f4m_14074b150
 
-// @f4 0x14074b1a0
-// BSTArray<NavMeshWarningData,BSTArrayHeapAllocator>::~BSTArray<NavMeshWarningData,BSTArrayHeapAllocator>   bstarray.inl:155
-namespace f4m_14074b1b0 {
-struct NavMeshWarningData;  // NavMeshWarningData
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<NavMeshWarningData, BSTArrayHeapAllocator>
-struct NavMeshWarningDataArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_dtor_2();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void NavMeshWarningDataArray::BSTArray_dtor_2()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
-}   // namespace f4m_14074b1b0
-
 // @f4 0x14074b240
 // BSTArray<unsigned short,BSTArrayHeapAllocator>::`scalar deleting destructor'
 namespace f4m_14074b250 {
@@ -748,50 +722,6 @@ void* BSTArray_scalar_deleting_destructor(ArrayObject* object, uint32_t flags)
     return object;
 }
 }   // namespace f4m_14074b250
-
-// @f4 0x14074b310
-// NavMeshWarningData::`scalar deleting destructor'
-namespace f4m_14074b320 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-
-void* NavMeshWarningData_scalar_deleting_destructor(void* apArg1, unsigned char apArg2)
-{
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_14074b320
-
-// @f4 0x14074b390
-// BSTArray<NavMeshWarningData,BSTArrayHeapAllocator>::Clear   bstarray.inl:1188
-namespace f4m_14074b3a0 {
-struct NavMeshWarningData;  // NavMeshWarningData
-
-// BSTArray<NavMeshWarningData, BSTArrayHeapAllocator>
-struct NavMeshWarningDataArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void NavMeshWarningDataArray::Clear(bool freeMemory)
-{
-    if (data) {
-        if (freeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace f4m_14074b3a0
 
 // @f4 0x14074b430
 // BSNavmeshCoverEdge::QContinuous   bsnavmeshcoveredge.h:79

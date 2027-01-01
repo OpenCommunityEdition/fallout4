@@ -3,14 +3,23 @@
 class __declspec(dllexport) BSFadeNode;
 
 #include "bsshader/bsfadenode.h"
+#include "bssystem/bstsmartpointer.h"
 #include "game/interface/menus/scopemenu.h"
+#include "game/interface/menus/scopemenu.local.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "scaleform/kernel/sf_refcount.h"
 #include "shared/tesforms/world/imagespacemodifierinstance.h"
 
+template BSTSmartPointer<ScopeMenuUtil::FadeCallback, BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer<ScopeMenuUtil::FadeCallback, BSTSmartPointerIntrusiveRefCount>();
 template NiPointer<ImageSpaceModifierInstance>::NiPointer<ImageSpaceModifierInstance>();
 template Scaleform::Ptr<ScopeMenu>::Ptr(ScopeMenu *);
+template BSTSmartPointer<ScopeMenuUtil::FadeCallback, BSTSmartPointerIntrusiveRefCount>::~BSTSmartPointer<ScopeMenuUtil::FadeCallback, BSTSmartPointerIntrusiveRefCount>();
 template Scaleform::Ptr<ScopeMenu>::~Ptr<ScopeMenu>();
+template BSTSmartPointer<ScopeMenuUtil::FadeCallback, BSTSmartPointerIntrusiveRefCount> const & BSTSmartPointer<ScopeMenuUtil::FadeCallback, BSTSmartPointerIntrusiveRefCount>::operator=(ScopeMenuUtil::FadeCallback *);
 template Scaleform::Ptr<ScopeMenu> const & Scaleform::Ptr<ScopeMenu>::operator=(ScopeMenu *);
+template bool BSTSmartPointer<ScopeMenuUtil::FadeCallback, BSTSmartPointerIntrusiveRefCount>::operator!() const;
+template ScopeMenuUtil::FadeCallback * BSTSmartPointer<ScopeMenuUtil::FadeCallback, BSTSmartPointerIntrusiveRefCount>::operator->() const;
 template ScopeMenu * Scaleform::Ptr<ScopeMenu>::operator->() const;
+template ScopeMenuUtil::FadeCallback * BSTSmartPointerIntrusiveRefCount<ScopeMenuUtil::FadeCallback>::Acquire(ScopeMenuUtil::FadeCallback *);
+template void BSTSmartPointerIntrusiveRefCount<ScopeMenuUtil::FadeCallback>::Release(ScopeMenuUtil::FadeCallback *);
 template ImageSpaceModifierInstance * NiPointer<ImageSpaceModifierInstance>::getPtr() const;

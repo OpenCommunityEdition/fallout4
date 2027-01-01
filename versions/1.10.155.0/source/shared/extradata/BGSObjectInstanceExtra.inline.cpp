@@ -1,19 +1,20 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BGSObjectInstanceExtra.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) BSExtraData;
 class __declspec(dllexport) NiAVObject;
 class __declspec(dllexport) NiPoint4;
 class __declspec(dllexport) MemoryManager;
 class __declspec(dllexport) TESForm;
 class __declspec(dllexport) BSGeometrySegmentData;
 class __declspec(dllexport) BGSBodyPart;
-class __declspec(dllexport) BSExtraData;
+class __declspec(dllexport) ExtraDataList;
 class __declspec(dllexport) TESModel;
 class __declspec(dllexport) NiObjectNET;
 class __declspec(dllexport) BGSLoadGameBuffer;
 namespace BGSMod { namespace Template { class __declspec(dllexport) Item; } }
 class __declspec(dllexport) BGSDefaultObject;
 namespace BSConnectPoint { class __declspec(dllexport) ChildOrigin; }
-class __declspec(dllexport) ExtraDataList;
+class __declspec(dllexport) TESRace;
 class __declspec(dllexport) BGSSaveGameBuffer;
 
 #include "bscore/bscoretypes.h"
@@ -24,11 +25,13 @@ class __declspec(dllexport) BGSSaveGameBuffer;
 #include "bscore/bsthashmap.h"
 #include "bscore/bstscattertable.h"
 #include "bscore/bstscraphashmap.h"
+#include "bscore/bstsingleton.h"
 #include "bscore/bsttuple.h"
 #include "bscore/memorymanager.h"
 #include "bshavok/bsconnectpoint.h"
 #include "bsshader/bsfadenode.h"
 #include "bssystem/bstsmartpointer.h"
+#include "game/ai/processlists.h"
 #include "game/savegame/buffers/bgsloadgamebuffer.h"
 #include "game/savegame/buffers/bgssavegamebuffer.h"
 #include "gamebryo/corelibs/nimain/bsgeometrysegmentdata.h"
@@ -41,6 +44,7 @@ class __declspec(dllexport) BGSSaveGameBuffer;
 #include "gamebryo/corelibs/nimain/nitarray.h"
 #include "gamebryo/corelibs/nimain/nitcollection.h"
 #include "shared/extradata/extradatalist.h"
+#include "shared/fileio/modelloader.h"
 #include "shared/formcomponents/bgsattachparentarray.h"
 #include "shared/formcomponents/bgsinstancenamingrulesform.h"
 #include "shared/formcomponents/bgsmod_container.h"
@@ -49,6 +53,7 @@ class __declspec(dllexport) BGSSaveGameBuffer;
 #include "shared/formcomponents/tesmodel.h"
 #include "shared/tesforms/character/bgsbodypart.h"
 #include "shared/tesforms/character/bgskeyword.h"
+#include "shared/tesforms/character/tesrace.h"
 #include "shared/tesforms/gameplay/bgsdefaultobject.h"
 #include "shared/tesforms/objects/tesobject.h"
 
@@ -145,6 +150,12 @@ template unsigned int BSTScatterTableKernel<BSTScatterTableTraits<BGSKeyword *, 
 template bool BSTArray<BGSMod::Container const *, BSScrapArrayAllocator>::InitialReserve(unsigned int);
 template void BSTScatterTableKernel<BSTScatterTableTraits<BGSKeyword *, BGSAttachParentArray const *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSKeyword *>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BGSKeyword *, BGSAttachParentArray const *, BSTScatterTableDefaultKVStorage>>, 8>>::InitializeTable(BSTScatterTableEntry<BGSKeyword *, BGSAttachParentArray const *, BSTScatterTableDefaultKVStorage> *);
 template void BSTScatterTableKernel<BSTScatterTableTraits<BGSKeyword *, BGSAttachParentArray const *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSKeyword *>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BGSKeyword *, BGSAttachParentArray const *, BSTScatterTableDefaultKVStorage>>, 8>>::NoOpFunctor(BGSKeyword *const &, BGSAttachParentArray const *const &);
+template ModelLoader & BSTSingletonSDM<ModelLoader, BSTSingletonSDMOpStaticBuffer>::QInstance();
+template ProcessLists & BSTSingletonSDM<ProcessLists, BSTSingletonSDMOpStaticBuffer>::QInstance();
+template ModelLoader & BSTSingletonSDMBase<BSTSDMTraits<ModelLoader, BSTSingletonSDMOpStaticBuffer<ModelLoader>>>::QInstance();
+template ProcessLists & BSTSingletonSDMBase<BSTSDMTraits<ProcessLists, BSTSingletonSDMOpStaticBuffer<ProcessLists>>>::QInstance();
+template ModelLoader *& BSTSingletonSDMBase<BSTSDMTraits<ModelLoader, BSTSingletonSDMOpStaticBuffer<ModelLoader>>>::QInstancePtr();
+template ProcessLists *& BSTSingletonSDMBase<BSTSDMTraits<ProcessLists, BSTSingletonSDMOpStaticBuffer<ProcessLists>>>::QInstancePtr();
 template BGSKeyword *const & BSTScatterTableDefaultKVStorage<BGSKeyword *, BGSAttachParentArray const *>::QKey() const;
 template BGSKeyword *const & BSTScatterTableEntry<BGSKeyword *, BGSAttachParentArray const *, BSTScatterTableDefaultKVStorage>::QKey() const;
 template unsigned __int64 BSStringT<char, -1, DynamicMemoryManagementPol>::QMaxLength() const;

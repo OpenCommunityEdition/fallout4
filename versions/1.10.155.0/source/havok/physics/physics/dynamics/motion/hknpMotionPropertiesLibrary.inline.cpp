@@ -1,8 +1,5 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hknpMotionPropertiesLibrary.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
-class __declspec(dllexport) hknpMotionPropertiesLibrary;
-class __declspec(dllexport) hknpMotionProperties;
-
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
@@ -12,7 +9,6 @@ class __declspec(dllexport) hknpMotionProperties;
 #include "havok/source/common/base/container/freelistarray/hkfreelistarray.h"
 #include "havok/source/common/base/container/localarray/hklocalarray.h"
 #include "havok/source/physics/physics/dynamics/motion/hknpmotionproperties.h"
-#include "havok/source/physics/physics/dynamics/motion/hknpmotionpropertieslibrary.h"
 
 template void hkArrayUtil::construct<hkFreeListArrayElement<hknpMotionProperties>>(hkFreeListArrayElement<hknpMotionProperties> *, int, hkTrait::TraitBool<1>);
 template void hkArrayUtil::destruct<hkFreeListArrayElement<hknpMotionProperties>>(hkFreeListArrayElement<hknpMotionProperties> *, int, hkTrait::TraitBool<1>);
@@ -22,6 +18,7 @@ template hkArray<hkFreeListArrayElement<hknpMotionProperties>, hkContainerHeapAl
 template hkArray<hkFreeListArrayElement<hknpMotionProperties>, hkContainerHeapAllocator>::hkArray<hkFreeListArrayElement<hknpMotionProperties>, hkContainerHeapAllocator>();
 template hkArrayBase<hkFreeListArrayElement<hknpMotionProperties>>::hkArrayBase(hkFinishLoadedObjectFlag);
 template hkArrayBase<hkFreeListArrayElement<hknpMotionProperties>>::hkArrayBase<hkFreeListArrayElement<hknpMotionProperties>>();
+template hkLocalArray<unsigned int>::hkLocalArray(int);
 template hkArray<hkFreeListArrayElement<hknpMotionProperties>, hkContainerHeapAllocator>::~hkArray<hkFreeListArrayElement<hknpMotionProperties>, hkContainerHeapAllocator>();
 template hkArrayBase<hkFreeListArrayElement<hknpMotionProperties>>::~hkArrayBase<hkFreeListArrayElement<hknpMotionProperties>>();
 template hkLocalArray<unsigned int>::~hkLocalArray<unsigned int>();

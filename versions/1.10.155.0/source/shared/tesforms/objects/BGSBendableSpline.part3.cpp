@@ -388,57 +388,6 @@ void BGSBendableSpline::BGSBendableSpline_InitItemImpl()
 }
 }   // namespace f4m_1402e6fe0
 
-// @f4 0x1402e7150
-// TESForm::InitItemTT<BGSTextureSet,TESForm::DefaultFormIDResolver<BGSTextureSet> >   tesform.h:1165
-namespace f4m_1402e7160 {
-// src: PDB 1.10.155
-class BGSTextureSet : public TESForm {
-public:
-    virtual ~BGSTextureSet();
-};
-
-struct TESFile; // src: PDB 1.10.155
-
-// Callees // src: PDB 1.10.155
-extern TESFile * __fastcall TESForm_GetFile(TESForm *apOwner, int32_t aIndex); // src: PDB 1.10.155 TESForm::GetFile
-extern void __fastcall TESForm_AddCompileIndex(uint32_t *auiID, TESFile *apFile); // src: PDB 1.10.155 TESForm::AddCompileIndex
-extern TESForm * __fastcall TESForm_GetFormByNumericID(uint32_t formID); // src: PDB 1.10.155 TESForm::GetFormByNumericID
-
-// TESForm_InitItemTT // src: PDB 1.10.155 TESForm::InitItemTT<BGSTextureSet,TESForm::DefaultFormIDResolver<BGSTextureSet>>
-bool TESForm_InitItemTT(BGSTextureSet **apData, uint32_t *auiID, TESForm *apOwner) {
-    uint32_t formID = *(uint32_t *)apData;
-    *auiID = formID;
-    if (formID == 0 || apOwner == nullptr) {
-        return true;
-    }
-
-    TESFile *file = TESForm_GetFile(apOwner, -1);
-    TESForm_AddCompileIndex(auiID, file);
-    TESForm *formByNumericID = TESForm_GetFormByNumericID(*auiID);
-    if ((*apData = dynamic_cast<BGSTextureSet *>(formByNumericID)) != nullptr) {
-        return true;
-    }
-    return false;
-}
-}   // namespace f4m_1402e7160
-
-// @f4 0x1402e72a0
-// TESForm::DefaultFormIDResolver<BGSTextureSet>::operator()   tesform.h:1147
-namespace f4m_1402e72b0 {
-// src: RTTI
-class BGSTextureSet : public TESForm {
-};
-
-struct Context;
-TESForm* TESForm_GetFormByNumericID(uint32_t formID);
-
-// Looks the form id up and returns it only if it is a BGSTextureSet.
-BGSTextureSet* TESForm_DefaultFormIDResolver_op_call(Context* context, const uint32_t* formID)
-{
-    return dynamic_cast<BGSTextureSet*>(TESForm_GetFormByNumericID(*formID));
-}
-}   // namespace f4m_1402e72b0
-
 // @f4 0x1402e73b0
 // BGSBendableSpline::`scalar deleting destructor'
 namespace f4m_1402e73c0 {

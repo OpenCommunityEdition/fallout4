@@ -485,84 +485,6 @@ Tessellator* Tessellator::Render_Tessellator_ctor(LinearHeap* workHeap, LinearHe
 }
 }   // namespace f4m_142371a20
 
-// @f4 0x142372320
-// Scaleform::Render::Tessellator::CmpScanbeams::operator()   render_tessellator.h:321
-namespace f4m_142372330 {
-namespace Scaleform {
-namespace Render {
-namespace Tessellator {
-
-struct SrcVertexType // src: PC_PDB_2019 0x142372330
-{
-    float unk0;
-    float y;
-};
-
-struct ArrayPagedVer // src: PC_PDB_2019 0x142372330
-{
-    char pad[0x20];
-    SrcVertexType** Pages;
-};
-
-struct CmpScanbeams // src: PC_PDB_2019 0x142372330
-{
-    const ArrayPagedVer& Ver;
-
-    bool Tessellator_CmpScanbeams_op_call(unsigned int a, unsigned int b) const;
-};
-
-// Scaleform::Render::Tessellator::CmpScanbeams::operator()  // src: PC_PDB_2019 0x142372330
-bool CmpScanbeams::Tessellator_CmpScanbeams_op_call(unsigned int a, unsigned int b) const
-{
-    unsigned __int64 bFull = b;
-    return Ver.Pages[(unsigned __int64)a >> 4][a & 0xF].y <
-           Ver.Pages[bFull >> 4][bFull & 0xF].y;
-}
-
-} // namespace Tessellator
-} // namespace Render
-} // namespace Scaleform
-}   // namespace f4m_142372330
-
-// @f4 0x142372360
-// Scaleform::Render::Tessellator::CmpVer1::operator()   render_tessellator.h:335
-namespace f4m_142372370 {
-struct Entry
-{
-    float unknown000;
-    float unknown004;
-    uint8_t unknown008[0xc];
-};
-
-struct TableHolder
-{
-    uint8_t unknown000[0x20];
-    Entry** entries;
-};
-
-struct Object
-{
-    TableHolder* holder;
-};
-
-bool Tessellator_CmpVer1_op_call(Object* object, const uint32_t& first, const uint32_t& second)
-{
-    uint64_t firstIndex = first;
-    TableHolder* holder = object->holder;
-    Entry** entries = holder->entries;
-    uint64_t firstSlot = firstIndex & 0xf;
-    uint64_t firstBucket = firstIndex >> 4;
-    Entry* firstEntry = entries[firstBucket] + firstSlot;
-    uint64_t secondIndex = second;
-    uint64_t secondSlot = secondIndex & 0xf;
-    uint64_t secondBucket = secondIndex >> 4;
-    Entry* secondEntry = entries[secondBucket] + secondSlot;
-    if (firstEntry->unknown004 == secondEntry->unknown004)
-        return secondEntry->unknown000 > firstEntry->unknown000;
-    return secondEntry->unknown004 > firstEntry->unknown004;
-}
-}   // namespace f4m_142372370
-
 // @f4 0x1423723c0
 // Scaleform::Render::Tessellator::`scalar deleting destructor'
 namespace f4m_1423723d0 {
@@ -1412,44 +1334,6 @@ void FUN_1423746c0_Object::Render_Tessellator_SetFillRule(int32_t m)
     }
 }
 }   // namespace f4m_1423746c0
-
-// @f4 0x1423746d0
-// Scaleform::Render::Matrix2x4<float>::SetRectToRect   render_matrix2x4.h:1141
-namespace f4m_1423746e0 {
-namespace Scaleform
-{
-namespace Render
-{
-class Matrix2x4DataFloat
-{
-public:
-    float m[8];
-};
-
-class Matrix2x4Float : public Matrix2x4DataFloat
-{
-public:
-    Matrix2x4Float& SetRectToRect(float srcX1, float srcY1, float srcX2, float srcY2,
-                                  float dstX1, float dstY1, float dstX2, float dstY2);
-    Matrix2x4Float& SetParlToParl(const float* src, const float* dst);
-};
-}
-}
-
-extern "C" Scaleform::Render::Matrix2x4Float& Render_Matrix2x4_SetParlToParl(Scaleform::Render::Matrix2x4Float* obj,
-                                                            const float* src, const float* dst);
-
-// src: PC_PDB_2019 0x1423746e0
-Scaleform::Render::Matrix2x4Float& Scaleform::Render::Matrix2x4Float::SetRectToRect(
-    float srcX1, float srcY1, float srcX2, float srcY2,
-    float dstX1, float dstY1, float dstX2, float dstY2)
-{
-    float src[6] = {srcX1, srcY1, srcX2, srcY1, srcX2, srcY2};
-    float dst[6] = {dstX1, dstY1, dstX2, dstY1, dstX2, dstY2};
-
-    return Render_Matrix2x4_SetParlToParl(this, src, dst);
-}
-}   // namespace f4m_1423746e0
 
 // @f4 0x142374760
 // Scaleform::Render::Tessellator::SetToleranceParam   render_tessellator.cpp:186

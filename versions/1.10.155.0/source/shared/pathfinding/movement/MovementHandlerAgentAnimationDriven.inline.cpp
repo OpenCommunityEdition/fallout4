@@ -11,6 +11,7 @@ class __declspec(dllexport) MovementAgent;
 #include "bscore/bststatichashmap.h"
 #include "bspathfinding/bspathingstream.h"
 #include "bspathfinding/imovementmotiondrivencontrol.h"
+#include "bspathfinding/imovementregisteragent.h"
 #include "bspathfinding/movementagent.h"
 #include "bspathfinding/movementtypes.h"
 #include "bssystem/bsfixedstring.h"
@@ -19,6 +20,7 @@ class __declspec(dllexport) MovementAgent;
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "shared/pathfinding/movement/movementhandleragentanimationdriven.h"
 
+template IMovementMotionDrivenControl * IMovementControllerRegisterInterface::GetInterface<IMovementMotionDrivenControl>();
 template void BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, IBSTCreator<MovementAgent> const *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTStaticHashMapBase<BSFixedString, IBSTCreator<MovementAgent> const *, 64, BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<BSFixedString, IBSTCreator<MovementAgent> const *, BSTScatterTableDefaultKVStorage>>, 64>>::KillTable<void (BSFixedString const &, IBSTCreator<MovementAgent> const *const &)>(void (&)(BSFixedString const &, IBSTCreator<MovementAgent> const *const &), bool);
 template bool BSPathingStreamRead::Read<unsigned int>(unsigned int &);
 template bool BSPathingStreamRead::ReadEnum<MovementHandlerAgentAnimationDriven::StateData::TRANSITION_STATE>(MovementHandlerAgentAnimationDriven::StateData::TRANSITION_STATE &);

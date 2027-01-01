@@ -243,59 +243,6 @@ bool lambda_b4b30a1e(void* apArg)
 }
 }   // namespace f4m_14283a6a0
 
-// @f4 0x14283a6c0
-// BSTArray<BSDismember::Blade,BSTArrayHeapAllocator>::ConstructItems<BSDismember::Blade const &>   bstarray.inl:1352
-namespace f4m_14283a6d0 {
-struct NiPoint3 {
-    float x, y, z;
-    NiPoint3(const NiPoint3& rhs) : x(rhs.x), y(rhs.y), z(rhs.z) {}
-};
-struct NiMatrix3 {
-    __declspec(align(16)) float rows[3][4];
-    NiMatrix3(const NiMatrix3& rhs) {
-        _mm_store_ps(rows[0], _mm_load_ps(rhs.rows[0]));
-        _mm_store_ps(rows[1], _mm_load_ps(rhs.rows[1]));
-        _mm_store_ps(rows[2], _mm_load_ps(rhs.rows[2]));
-    }
-};
-struct NiTransform {
-    NiMatrix3 rotate;
-    union {
-        struct { float x, y, z, scale; };
-        float translationAndScale[4];
-    };
-    NiTransform(const NiTransform& rhs) : rotate(rhs.rotate), scale(1.0f) {
-        _mm_store_ps(translationAndScale, _mm_load_ps(rhs.translationAndScale));
-    }
-};
-class NiAVObject;
-namespace BSDismember {
-struct Blade {
-    NiTransform localTransform, worldTransform;
-    NiPoint3 origin, direction, normal, start, end;
-    NiAVObject* object;
-    NiPoint3 dimensions;
-    bool active;
-};
-}
-
-template<class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-    template<class P0>
-    void ConstructItems(unsigned, unsigned, P0);
-};
-
-template<> template<>
-// src: PC_PDB_2019 0x14283a6d0
-void BSTArray<BSDismember::Blade, BSTArrayHeapAllocator>::ConstructItems<const BSDismember::Blade&>(
-    unsigned aiStartIndex, unsigned aiCount, const BSDismember::Blade& aP0)
-{
-    BSDismember::Blade* next = static_cast<BSDismember::Blade*>(data) + aiStartIndex;
-    for (unsigned i = 0; i < aiCount; ++i, ++next)
-        new (next) BSDismember::Blade(aP0);
-}
-}   // namespace f4m_14283a6d0
-
 // @f4 0x14283a9e0
 // BSDismember::BSShaderDismembermentExtraData::`scalar deleting destructor'
 namespace f4m_14283a9f0 {

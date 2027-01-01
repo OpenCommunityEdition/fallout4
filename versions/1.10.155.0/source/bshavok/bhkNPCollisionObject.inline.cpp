@@ -1,10 +1,6 @@
 // The inline functions and templates of headers that the original's compiler wrote out for bhkNPCollisionObject.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) NiCollisionObject;
-class __declspec(dllexport) bhkNPCollisionObject;
-class __declspec(dllexport) bhkNPCollisionObjectBase;
-class __declspec(dllexport) bhkNPCollisionObjectUnlinked;
-class __declspec(dllexport) bhkNPCollisionProxyObject;
 
 #include "bscore/bscoretypes.h"
 #include "bscore/bstscattertable.h"
@@ -19,6 +15,7 @@ class __declspec(dllexport) bhkNPCollisionProxyObject;
 
 template unsigned int BSCRC32::CRC<NiPointer<bhkNPCollisionObjectUnlinked>>(NiPointer<bhkNPCollisionObjectUnlinked> const &, unsigned int);
 template unsigned int BSCRC32::CRC<NiPointer<bhkNPCollisionObjectUnlinked>>(NiPointer<bhkNPCollisionObjectUnlinked> const &, unsigned int, BSIntToType<8>);
+template bool BSTScatterTableKernel<BSTScatterTableTraits<NiPointer<bhkNPCollisionObjectUnlinked>, NiPointer<bhkNPCollisionObjectUnlinked>, BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<NiPointer<bhkNPCollisionObjectUnlinked>>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiPointer<bhkNPCollisionObjectUnlinked>, NiPointer<bhkNPCollisionObjectUnlinked>, BSTSetKeyValuePolicy>>, 8>>::ConditionalRemoveAt<BSTScatterTableKernel<BSTScatterTableTraits<NiPointer<bhkNPCollisionObjectUnlinked>, NiPointer<bhkNPCollisionObjectUnlinked>, BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<NiPointer<bhkNPCollisionObjectUnlinked>>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiPointer<bhkNPCollisionObjectUnlinked>, NiPointer<bhkNPCollisionObjectUnlinked>, BSTSetKeyValuePolicy>>, 8>>::AlwaysMatchFunctor>(BSTScatterTableEntry<NiPointer<bhkNPCollisionObjectUnlinked>, NiPointer<bhkNPCollisionObjectUnlinked>, BSTSetKeyValuePolicy> *, unsigned int, NiPointer<bhkNPCollisionObjectUnlinked> const &, BSTScatterTableKernel<BSTScatterTableTraits<NiPointer<bhkNPCollisionObjectUnlinked>, NiPointer<bhkNPCollisionObjectUnlinked>, BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<NiPointer<bhkNPCollisionObjectUnlinked>>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiPointer<bhkNPCollisionObjectUnlinked>, NiPointer<bhkNPCollisionObjectUnlinked>, BSTSetKeyValuePolicy>>, 8>>::AlwaysMatchFunctor &);
 template void NiBinaryStreamLoad<NiTFlags<unsigned short, bhkNPCollisionObjectBase>>(NiBinaryStream &, NiTFlags<unsigned short, bhkNPCollisionObjectBase> *, unsigned int);
 template void NiBinaryStreamSave<NiTFlags<unsigned short, bhkNPCollisionObjectBase>>(NiBinaryStream &, NiTFlags<unsigned short, bhkNPCollisionObjectBase> const *, unsigned int);
 template void NiStreamLoadBinary<NiTFlags<unsigned short, bhkNPCollisionObjectBase>>(NiStream &, NiTFlags<unsigned short, bhkNPCollisionObjectBase> &);

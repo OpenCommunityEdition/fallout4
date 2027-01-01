@@ -532,40 +532,6 @@ template unsigned int RemoveAllEqual<BGSSceneFillerData, BGSSceneFillerData::Mat
     const BGSSceneFillerData::MatchFunctor&);
 }   // namespace f4m_14002a610
 
-// @f4 0x14002a840
-// BSTArray<BGSSceneFillerData,BSTArrayHeapAllocator>::ConstructDefaultItems   bstarray.inl:1313
-namespace f4m_14002a840 {
-struct ObjectHandle {
-    unsigned int value;
-    ObjectHandle(const ObjectHandle& other) : value(other.value) {}
-};
-extern ObjectHandle BSUntypedPointerHandle_hNull;
-
-class BGSSceneFillerData {
-    ObjectHandle handle;
-    float value;
-    bool active;
-
-public:
-    BGSSceneFillerData() : handle(BSUntypedPointerHandle_hNull), value(0.0f), active(false) {}
-};
-
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-    void ConstructDefaultItems(unsigned int aiStartIndex, unsigned int aiCount);
-};
-
-template <>
-// src: PC_PDB_2019 0x14002a840
-void BSTArray<BGSSceneFillerData, BSTArrayHeapAllocator>::ConstructDefaultItems(
-    unsigned int aiStartIndex, unsigned int aiCount)
-{
-    BGSSceneFillerData* next = static_cast<BGSSceneFillerData*>(data) + aiStartIndex;
-    for (unsigned int i = 0; i < aiCount; ++i)
-        new (next + i) BGSSceneFillerData;
-}
-}   // namespace f4m_14002a840
-
 // @f4 0x14002a8d0
 // Actor::GetWasInFrustum   actor.h:755
 namespace f4m_14002a8d0 {

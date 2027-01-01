@@ -1214,39 +1214,6 @@ int init_WaterColorMult()
 }
 }   // namespace f4m_142b4bbe0
 
-// @f4 0x142b4bc10
-// `dynamic initializer for 'BSWaterShaderProperty::bForceLowDetailWater''   bswatershaderproperty.cpp:23
-namespace f4m_142b4bc20 {
-class Setting;
-
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
-class INISettingCollection
-{
-public:
-    virtual ~INISettingCollection();
-    virtual void Add(Setting* apSetting);
-};
-
-extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
-extern INISettingCollection* SettingT_pCollection;   // the INISettingCollection singleton
-extern Setting BSWaterShaderProperty_bForceLowDetailWater;   // INISetting "bForceLowDetailWater:Water"
-void SettingT_InitCollection();   // creates the INISettingCollection singleton on first use
-void destroy_bForceLowDetailWater();   // the setting's atexit destructor
-int atexit_f(void (*apFunc)());   // atexit
-
-// Dynamic initializer of the INISetting "bForceLowDetailWater:Water": registers it with the INISettingCollection.
-// src: STRING "bForceLowDetailWater:Water" (the key of the setting at BSWaterShaderProperty_bForceLowDetailWater)
-void InitINISetting_bForceLowDetailWater_Water()
-{
-    unsigned int uiSaved = etMemContextS;
-    etMemContextS = 0x63;
-    SettingT_InitCollection();
-    SettingT_pCollection->Add(&BSWaterShaderProperty_bForceLowDetailWater);
-    etMemContextS = uiSaved;
-    atexit_f(destroy_bForceLowDetailWater);
-}
-}   // namespace f4m_142b4bc20
-
 // @f4 0x142b4bc70
 // `dynamic initializer for 'BSWaterShaderProperty::ms_RTTI''   bswatershaderproperty.cpp:106
 namespace f4m_142b4bc80 {
@@ -1262,33 +1229,3 @@ void init_ms_RTTI()
     NiRTTI_ctor(&BSWaterShaderProperty_ms_RTTI, "BSWaterShaderProperty", &BSShaderProperty_ms_RTTI);
 }
 }   // namespace f4m_142b4bc80
-
-// @f4 0x142c093a0
-// `dynamic atexit destructor for 'BSWaterShaderProperty::bForceLowDetailWater''
-namespace f4m_142c093b0 {
-class Setting;
-
-// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
-class INISettingCollection
-{
-public:
-	virtual ~INISettingCollection();
-	virtual void Add(Setting* apSetting);
-	virtual void Remove(Setting* apSetting);
-};
-
-extern INISettingCollection* SettingT_pCollection;
-extern void* BSWaterShaderProperty_bForceLowDetailWater;
-extern unsigned char DAT_142c4a930[];
-void SettingT_InitCollection();
-void Setting_dtor(void* apSetting);
-
-// src: STRING "bForceLowDetailWater:Water" (the key of the setting at BSWaterShaderProperty_bForceLowDetailWater)
-void DestroyINISetting_bForceLowDetailWater_Water()
-{
-	BSWaterShaderProperty_bForceLowDetailWater = DAT_142c4a930;
-	SettingT_InitCollection();
-	SettingT_pCollection->Remove(reinterpret_cast<Setting*>(&BSWaterShaderProperty_bForceLowDetailWater));
-	Setting_dtor(&BSWaterShaderProperty_bForceLowDetailWater);
-}
-}   // namespace f4m_142c093b0

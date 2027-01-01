@@ -2938,63 +2938,6 @@ RefPtr* RefPtr::BSTSmartPointer_op_assign(RefObject* other)
 }
 }   // namespace f4m_141713df0
 
-// @f4 0x141713e20
-// BSTSmartPointer<hkbAnimationBindingWithTriggers,BSTSmartPointerHavokRefCount>::operator=   bstsmartpointer.h:175
-namespace f4m_141713e30 {
-class hkReferencedObject_141713e30 {
-public:
-    virtual void Reserved0();
-    virtual void Reserved1();
-    virtual void Reserved2();
-    virtual void Destroy();
-    union {
-        volatile long referenceState;
-        struct { unsigned short count; unsigned short memSizeAndFlags; };
-    };
-    void AddReference() {
-        if (memSizeAndFlags) {
-            long expected;
-            long updated;
-            do {
-                expected = referenceState;
-                updated = expected ^ (((expected + 1) ^ expected) & 0xffff);
-            } while (_InterlockedCompareExchange(&referenceState, updated, expected) != expected);
-        }
-    }
-    void RemoveReference() {
-        if (memSizeAndFlags) {
-            long expected;
-            long updated;
-            do {
-                expected = referenceState;
-                updated = expected ^ (((expected - 1) ^ expected) & 0xffff);
-            } while (_InterlockedCompareExchange(&referenceState, updated, expected) != expected);
-            if (static_cast<unsigned short>(updated) == 0)
-                Destroy();
-        }
-    }
-};
-
-struct Reference_141713e30 {
-    hkReferencedObject_141713e30* object;
-    Reference_141713e30* BSTSmartPointer_op_assign_2(hkReferencedObject_141713e30* incoming);
-};
-
-Reference_141713e30* Reference_141713e30::BSTSmartPointer_op_assign_2(hkReferencedObject_141713e30* incoming)
-{
-    hkReferencedObject_141713e30* old = object;
-    if (incoming != old)
-    {
-        if (incoming)
-            incoming->AddReference();
-        object = incoming;
-        if (old)
-            old->RemoveReference();
-    }
-    return this;
-}
-}   // namespace f4m_141713e30
-
 // @f4 0x141713eb0
 // NiPointer<BSSubBehaviorGraphSingletonData>::operator=   nismartpointer.h:143
 namespace f4m_141713ec0 {
@@ -4618,22 +4561,6 @@ void BSTSingletonSDM_InitSDM()
 }
 }   // namespace f4m_141715d40
 
-// @f4 0x141715d60
-// BSTSingletonSDM<BSSubBehaviorGraphSingleton,BSTSingletonSDMOpStaticBuffer>::InitSDM   bstsingleton.h:184
-namespace f4m_141715d70 {
-extern unsigned char DAT_145b04790[];
-extern void* DAT_145b03590;
-void* BSSubBehaviorGraphSingleton_ctor(void*);
-
-void BSTSingletonSDM_InitSDM_2()
-{
-    if (DAT_145b03590 == 0)
-    {
-        DAT_145b03590 = BSSubBehaviorGraphSingleton_ctor(DAT_145b04790);
-    }
-}
-}   // namespace f4m_141715d70
-
 // @f4 0x141715d90
 // BSTSingletonSDMBase<BSTSDMTraits<CleanupQueue<`anonymous namespace'::BSSubBehaviorGraphSingletonDataQueuePolicy,DoNothingCleanupPolicy,DoNothingProcessPolicy,DoNothingPostCleanupPolicy>,BSTSingletonSD   bstsingleton.h:101
 namespace f4m_141715da0 {
@@ -4649,22 +4576,6 @@ void BSTSingletonSDMBase_InitSDM()
     }
 }
 }   // namespace f4m_141715da0
-
-// @f4 0x141715dc0
-// BSTSingletonSDMBase<BSTSDMTraits<BSSubBehaviorGraphSingleton,BSTSingletonSDMOpStaticBuffer<BSSubBehaviorGraphSingleton> > >::InitSDM   bstsingleton.h:101
-namespace f4m_141715dd0 {
-extern unsigned char DAT_145b04790[];
-extern void* DAT_145b03590;
-void* BSSubBehaviorGraphSingleton_ctor(void*);
-
-void BSTSingletonSDMBase_InitSDM_2()
-{
-    if (DAT_145b03590 == 0)
-    {
-        DAT_145b03590 = BSSubBehaviorGraphSingleton_ctor(DAT_145b04790);
-    }
-}
-}   // namespace f4m_141715dd0
 
 // @f4 0x141715e70
 // CleanupQueue<`anonymous namespace'::BSSubBehaviorGraphSingletonDataQueuePolicy,DoNothingCleanupPolicy,DoNothingProcessPolicy,DoNothingPostCleanupPolicy>::ItemCount   ideferreddeleter.h:595

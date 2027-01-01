@@ -1,10 +1,15 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BSClothUtils.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+struct __declspec(dllexport) hclInstantiationInput;
+class __declspec(dllexport) hclInstantiationUtil;
+class __declspec(dllexport) NiMatrix3;
+
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstobjectarena.h"
 #include "gamebryo/corelibs/nimain/bsdynamictrishape.h"
 #include "gamebryo/corelibs/nimain/niavobject.h"
+#include "gamebryo/corelibs/nimain/nimatrix3.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "havok/common/base/algorithm/sort/hksort.h"
@@ -17,6 +22,7 @@
 #include "havok/source/cloth/cloth/state/hclclothstate.h"
 #include "havok/source/cloth/cloth/transformset/hcltransformsetdefinition.h"
 #include "havok/source/cloth/cloth/transformset/usage/hcltransformsetusage.h"
+#include "havok/source/cloth/cloth/utilities/instantiation/hclinstantiationutil.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
 

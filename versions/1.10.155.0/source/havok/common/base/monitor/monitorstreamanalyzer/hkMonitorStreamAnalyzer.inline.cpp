@@ -74,6 +74,7 @@ template hkFlags<hkMonitorStreamAnalyzer::Node::NodeFlags, unsigned short>::hkFl
 template hkInplaceArray<hkMonitorStreamAnalyzer::Node *, 6, hkContainerHeapAllocator>::hkInplaceArray(int);
 template hkInplaceArray<hkMonitorStreamAnalyzer::Node *, 16, hkContainerHeapAllocator>::hkInplaceArray(int);
 template hkInplaceArray<hkMonitorStream::TimerCommand, 16, hkContainerHeapAllocator>::hkInplaceArray(int);
+template hkLocalArray<hkMonitorStreamAnalyzer::Node *>::hkLocalArray(int);
 template hkPointerMap<char const *, unsigned int, hkContainerHeapAllocator>::hkPointerMap<char const *, unsigned int, hkContainerHeapAllocator>();
 template hkStringMap<hkMonitorStreamAnalyzerPrintByTypeInfo *, hkContainerHeapAllocator>::hkStringMap<hkMonitorStreamAnalyzerPrintByTypeInfo *, hkContainerHeapAllocator>();
 template hkArray<double, hkContainerHeapAllocator>::~hkArray<double, hkContainerHeapAllocator>();
@@ -121,6 +122,7 @@ template void hkArrayBase<hkMonitorStream::TimerCommand>::_clearAndDeallocate(hk
 template void hkArrayBase<hkMonitorStreamFrameInfo>::_clearAndDeallocate(hkMemoryAllocator &);
 template void hkArrayBase<hkArray<hkMonitorStreamFrameInfo, hkContainerHeapAllocator>>::_clearAndDeallocate(hkMemoryAllocator &);
 template hkMonitorStreamFrameInfo & hkArrayBase<hkMonitorStreamFrameInfo>::_expandOne(hkMemoryAllocator &);
+template void hkArrayBase<hkMonitorStreamAnalyzer::Node *>::_insertAt(hkMemoryAllocator &, int, hkMonitorStreamAnalyzer::Node *const &);
 template void hkArrayBase<hkMonitorStreamAnalyzer::Node *>::_insertAt(hkMemoryAllocator &, int, hkMonitorStreamAnalyzer::Node *const *, int);
 template void hkArrayBase<hkMonitorStreamAnalyzer::Node *>::_pushBack(hkMemoryAllocator &, hkMonitorStreamAnalyzer::Node *const &);
 template void hkArrayBase<hkMonitorStreamColorTable::ColorPair>::_pushBack(hkMemoryAllocator &, hkMonitorStreamColorTable::ColorPair const &);

@@ -3,5 +3,12 @@
 class __declspec(dllexport) hkbGeneratorOutputListener;
 
 #include "havok/behavior/behavior/generator/hkbgeneratoroutputlistener.h"
+#include "havok/common/base/container/hkcontainerallocators.h"
+#include "havok/source/behavior/behavior/node/hkbnode.h"
+#include "havok/source/common/base/container/pointermap/hkpointermap.h"
 
-
+template int hkPointerMap<hkbNode const *, int, hkContainerHeapAllocator>::LoadCast<int>(unsigned __int64);
+template void hkPointerMap<hkbNode const *, int, hkContainerHeapAllocator>::operator delete(void *, unsigned __int64);
+template void hkPointerMap<hkbNode const *, int, hkContainerHeapAllocator>::clear();
+template int hkPointerMap<hkbNode const *, int, hkContainerHeapAllocator>::getWithDefault(hkbNode const *, int) const;
+template void hkPointerMap<hkbNode const *, int, hkContainerHeapAllocator>::reserve(int);

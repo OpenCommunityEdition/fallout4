@@ -4098,38 +4098,6 @@ uint64_t SCRIPT_WORD_ctor(uint64_t arg1)
 }
 }   // namespace f4m_1404ee250
 
-// @f4 0x1404ee280
-// BSSimpleList<SCRIPT_LINE *>::~BSSimpleList<SCRIPT_LINE *>   bssimplelist.inl:40
-namespace f4m_1404ee290 {
-struct ListNode {
-    void* field_0;
-    ListNode* next;
-};
-
-extern int DAT_1438cce00;
-extern char DAT_1438cc980;
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, int flags);
-
-// Releases every node of a singly linked list, recursively releasing each node's own list.
-void BSSimpleList_dtor(ListNode* list)
-{
-    while (list->next) {
-        ListNode* next = list->next->next;
-        list->next->next = 0;
-        ListNode* node = list->next;
-        if (node) {
-            BSSimpleList_dtor(node);
-            if (DAT_1438cce00 != 2)
-                MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-            MemoryManager_Deallocate(&DAT_1438cc980, node, 0);
-        }
-        list->next = next;
-    }
-    list->field_0 = 0;
-}
-}   // namespace f4m_1404ee290
-
 // @f4 0x1404ee340
 // `anonymous namespace'::FindMovementIdleEnumHelper::operator()   tesscriptcompiler.cpp:2260
 namespace f4m_1404ee350 {
@@ -4227,36 +4195,6 @@ unsigned int FindMovementIdleEnumHelper_op_call_2(Object* apThis, Arg1* apArg1)
 }
 }   // namespace f4m_1404ee3d0
 
-// @f4 0x1404ee440
-// BSSimpleList<SCRIPT_LINE *>::`scalar deleting destructor'
-namespace f4m_1404ee450 {
-extern int DAT_1438cce00;
-extern BSSpinLock DAT_1438cc980;
-extern void MemoryManager_UpdateInitState(BSSpinLock*, int*);
-extern void MemoryManager_Deallocate(BSSpinLock*, void*, int);
-extern void BSSimpleList_RemoveAll(void*, int, int);
-
-// Stand-in (Q5 flagged until include/ has the class).
-class Cls1404ee450 {
-public:
-    void* vtbl;             // +0x00 (unused here; shape-compatible)
-
-    Cls1404ee450* BSSimpleList_scalar_deleting_destructor(int flags);
-};
-
-Cls1404ee450* Cls1404ee450::BSSimpleList_scalar_deleting_destructor(int flags)
-{
-    BSSimpleList_RemoveAll(this, 0, 0);
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(&DAT_1438cc980, this, 0);
-    }
-    return this;
-}
-}   // namespace f4m_1404ee450
-
 // @f4 0x1404ee4a0
 // `anonymous namespace'::FindMovementIdleEnumHelper::`scalar deleting destructor'
 namespace f4m_1404ee4b0 {
@@ -4343,113 +4281,6 @@ void* MovementLargeDelta_IEnumVisitor_scalar_deleting_destructor(void* object, u
     return object;
 }
 }   // namespace f4m_1404ee570
-
-// @f4 0x1404ee5c0
-// BSSimpleList<SCRIPT_LINE *>::AddTail   bssimplelist.inl:237
-namespace f4m_1404ee5d0 {
-// The global heap and its singleton state (2 = initialised).
-extern char DAT_1438cc980[];
-extern int DAT_1438cce00;
-void MemoryManager_UpdateInitState(void* heap, int* state);
-void* MemoryManager_Allocate(void* heap, size_t size, uint32_t alignment, bool aligned);
-
-// BSSimpleList<T*> node: the item and the next node.
-struct ListNode1404ee5d0 {
-    explicit ListNode1404ee5d0(void* const& value)
-    {
-        void* copy = value;
-        next = NULL;
-        item = copy;
-    }
-
-    void* item;               // 00
-    ListNode1404ee5d0* next;  // 08
-
-    void BSSimpleList_AddTail(void* const& value, ListNode1404ee5d0* (*createNode)(void* value, void* context), void* context);
-};
-
-// BSSimpleList::push_back: store `value` in the empty head, or append a node (from `createNode` when given).
-void ListNode1404ee5d0::BSSimpleList_AddTail(void* const& value, ListNode1404ee5d0* (*createNode)(void* value, void* context), void* context)
-{
-    if (value == NULL)
-    {
-        return;
-    }
-    ListNode1404ee5d0* node = this;
-    while (node->next != NULL)
-    {
-        node = node->next;
-    }
-    if (node->item != NULL)
-    {
-        if (createNode != NULL)
-        {
-            node->next = createNode(value, context);
-            return;
-        }
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        void* memory = MemoryManager_Allocate(DAT_1438cc980, sizeof(ListNode1404ee5d0), 0, false);
-        node->next = memory ? new (memory) ListNode1404ee5d0(value) : NULL;
-        return;
-    }
-    node->item = value;
-}
-}   // namespace f4m_1404ee5d0
-
-// @f4 0x1404ee6e0
-// BSSimpleList<SCRIPT_LINE *>::IsEmpty   bssimplelist.inl:46
-namespace f4m_1404ee6f0 {
-class StandInClass {
-public:
-    bool BSSimpleList_IsEmpty();
-    void* ptr1;
-    void* ptr2;
-};
-
-bool StandInClass::BSSimpleList_IsEmpty()
-{
-    return ptr2 == nullptr && ptr1 == nullptr;
-}
-}   // namespace f4m_1404ee6f0
-
-// @f4 0x1404ee700
-// BSSimpleList<SCRIPT_LINE *>::RemoveAll   bssimplelist.inl:19
-namespace f4m_1404ee710 {
-extern MemoryManager DAT_1438cc980;
-extern int32_t DAT_1438cce00;
-void MemoryManager_UpdateInitState(MemoryManager* a_manager, int32_t* a_state);
-
-struct ListNode_1404ee710
-{
-    void* item;      // 00
-    ListNode_1404ee710* next;  // 08
-
-    void BSSimpleList_RemoveAll(void (*a_func)(ListNode_1404ee710*, void*), void* a_context);
-};
-
-void ListNode_1404ee710::BSSimpleList_RemoveAll(void (*a_func)(ListNode_1404ee710*, void*), void* a_context)
-{
-    while (next) {
-        ListNode_1404ee710* node = next;
-        ListNode_1404ee710* following = node->next;
-        node->next = 0;
-        if (a_func) {
-            a_func(next, a_context);
-        } else if (ListNode_1404ee710* doomed = next) {
-            doomed->BSSimpleList_RemoveAll(0, 0);
-            if (DAT_1438cce00 != 2) {
-                MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-            }
-            DAT_1438cc980.Deallocate(doomed, false);
-        }
-        next = following;
-    }
-    item = 0;
-}
-}   // namespace f4m_1404ee710
 
 // @f4 0x1404ee7d0
 // BSSimpleList<SCRIPT_LINE *>::RemoveHead   bssimplelist.inl:190

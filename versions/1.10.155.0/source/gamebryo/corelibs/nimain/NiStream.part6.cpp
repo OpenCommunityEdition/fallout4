@@ -2859,17 +2859,6 @@ void** NiTArray_GetAt(void** apThis, unsigned int auiIndex)
 }
 }   // namespace f4m_141bbe510
 
-// @f4 0x141bbe9b0
-// ITextureDB::QInstance   nitexture.h:71
-namespace f4m_141bbe9c0 {
-extern void* ITextureDB_pHandler;
-
-void* ITextureDB_QInstance()
-{
-    return ITextureDB_pHandler;
-}
-}   // namespace f4m_141bbe9c0
-
 // @f4 0x142aef410
 // `dynamic initializer for 'NiStream::ms_kCleanupCriticalSection''   nistream.cpp:70
 namespace f4m_142aef420 {

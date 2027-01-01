@@ -1,12 +1,19 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hkbSequence.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) hkbModifier;
+class __declspec(dllexport) hkbSequence;
+
+#include "havok/behavior/behavior/sequence/hkbsequence.h"
 #include "havok/behavior/behavior/sequence/hkbsequenceddata.h"
+#include "havok/behavior/behavior/sequence/hkbsequencestringdata.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/common/base/types/hktrait.h"
+#include "havok/source/behavior/behavior/modifier/hkbmodifier.h"
 #include "havok/source/common/base/container/array/hkarray.h"
+#include "havok/source/common/base/types/hkrefptr.h"
 
 template void hkArrayUtil::constructWithCopy<hkbBoolVariableSequencedData *>(hkbBoolVariableSequencedData **, int, hkbBoolVariableSequencedData *const &, hkTrait::TraitBool<1>);
 template void hkArrayUtil::constructWithCopy<hkbEventSequencedData *>(hkbEventSequencedData **, int, hkbEventSequencedData *const &, hkTrait::TraitBool<1>);
@@ -32,6 +39,9 @@ template hkArrayBase<hkbIntVariableSequencedData *>::hkArrayBase(hkFinishLoadedO
 template hkArrayBase<hkbIntVariableSequencedData *>::hkArrayBase<hkbIntVariableSequencedData *>();
 template hkArrayBase<hkbRealVariableSequencedData *>::hkArrayBase(hkFinishLoadedObjectFlag);
 template hkArrayBase<hkbRealVariableSequencedData *>::hkArrayBase<hkbRealVariableSequencedData *>();
+template hkRefPtr<hkbSequenceStringData>::hkRefPtr(hkRefPtr<hkbSequenceStringData> const &);
+template hkRefPtr<hkbSequenceStringData>::hkRefPtr(hkFinishLoadedObjectFlag);
+template hkRefPtr<hkbSequenceStringData>::hkRefPtr<hkbSequenceStringData>();
 template hkArray<hkbBoolVariableSequencedData *, hkContainerHeapAllocator>::~hkArray<hkbBoolVariableSequencedData *, hkContainerHeapAllocator>();
 template hkArray<hkbEventSequencedData *, hkContainerHeapAllocator>::~hkArray<hkbEventSequencedData *, hkContainerHeapAllocator>();
 template hkArray<hkbIntVariableSequencedData *, hkContainerHeapAllocator>::~hkArray<hkbIntVariableSequencedData *, hkContainerHeapAllocator>();
@@ -40,6 +50,7 @@ template hkArrayBase<hkbBoolVariableSequencedData *>::~hkArrayBase<hkbBoolVariab
 template hkArrayBase<hkbEventSequencedData *>::~hkArrayBase<hkbEventSequencedData *>();
 template hkArrayBase<hkbIntVariableSequencedData *>::~hkArrayBase<hkbIntVariableSequencedData *>();
 template hkArrayBase<hkbRealVariableSequencedData *>::~hkArrayBase<hkbRealVariableSequencedData *>();
+template hkRefPtr<hkbSequenceStringData>::~hkRefPtr<hkbSequenceStringData>();
 template hkbBoolVariableSequencedData *& hkArrayBase<hkbBoolVariableSequencedData *>::operator[](int);
 template hkbBoolVariableSequencedData *const & hkArrayBase<hkbBoolVariableSequencedData *>::operator[](int) const;
 template hkbEventSequencedData *& hkArrayBase<hkbEventSequencedData *>::operator[](int);

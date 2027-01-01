@@ -1090,17 +1090,6 @@ bool GFx_Clipboard_ContainsRichText(Object* apArg1)
 }
 }   // namespace f4m_1422f78e0
 
-// @f4 0x1422f78e0
-// Scaleform::ConstructorMov<Scaleform::GFx::TextKeyMap::KeyMapEntry>::CopyArrayBackward   sf_allocator.h:377
-namespace f4m_1422f78f0 {
-void memmove_f(void* dest, const void* src, size_t count);
-
-void Scaleform_ConstructorMov_CopyArrayBackward(void* dest, const void* src, size_t count)
-{
-    memmove_f(dest, src, count << 4);
-}
-}   // namespace f4m_1422f78f0
-
 // @f4 0x1422f7910
 // Scaleform::GFx::TextKeyMap::Find   gfx_textfielddef.cpp:237
 namespace f4m_1422f7920 {
@@ -1549,52 +1538,6 @@ TextKeyMap* TextKeyMap::InitWindowsKeyMap()
 
 }}
 }   // namespace f4m_1422f7ec0
-
-// @f4 0x1422f8e00
-// Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::GFx::TextKeyMap::KeyMapEntry,Scaleform::AllocatorGH<Scaleform::GFx::TextKeyMap::KeyMapEntry,2>,Scaleform::ArrayDefaultPolicy> >::InsertAt   sf_array.h:597
-namespace f4m_1422f8e10 {
-namespace Scaleform {
-namespace GFx {
-namespace TextKeyMap {
-struct KeyMapEntry {
-    unsigned int Action;
-    unsigned int KeyCode;
-    unsigned int SpecKeysPressed;
-    unsigned int mState;
-};
-}
-}
-template<class T, int N> struct AllocatorGH {};
-struct ArrayDefaultPolicy {};
-
-template<class T, class A, class P>
-struct ArrayData {
-    T* Data;
-    unsigned __int64 Size;
-    void Resize(unsigned __int64);
-};
-
-template<class T>
-struct ArrayBase {
-    T Data;
-    void InsertAt(unsigned __int64 index, Scaleform::GFx::TextKeyMap::KeyMapEntry const& val);
-};
-}
-
-void __cdecl memmove_f(void* dst, const void* src, unsigned __int64 n);
-
-// src: PC_PDB_2019 0x1422f8e10
-void Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::GFx::TextKeyMap::KeyMapEntry, Scaleform::AllocatorGH<Scaleform::GFx::TextKeyMap::KeyMapEntry, 2>, Scaleform::ArrayDefaultPolicy> >::InsertAt(unsigned __int64 index, Scaleform::GFx::TextKeyMap::KeyMapEntry const& val)
-{
-    Data.Resize(Data.Size + 1);
-    unsigned __int64 size = Data.Size;
-    if (index < size - 1) {
-        memmove_f(Data.Data + index + 1, Data.Data + index, (size - index - 1) * sizeof(Scaleform::GFx::TextKeyMap::KeyMapEntry));
-    }
-    Scaleform::GFx::TextKeyMap::KeyMapEntry* dest = Data.Data + index;
-    if (dest) *dest = val;
-}
-}   // namespace f4m_1422f8e10
 
 // @f4 0x1422f8eb0
 // Scaleform::GFx::Clipboard::OnTextStore   gfx_loader.h:1013

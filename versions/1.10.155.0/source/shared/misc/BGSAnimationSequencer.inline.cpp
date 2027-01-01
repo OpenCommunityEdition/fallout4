@@ -1,13 +1,13 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BGSAnimationSequencer.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
-class __declspec(dllexport) BGSAnimationSequencer;
+class __declspec(dllexport) ActionOutput;
 
 #include "bscore/bsthashmap.h"
 #include "bscore/bstscattertable.h"
 #include "bssystem/bsfixedstring.h"
 #include "shared/misc/bgsactiondata.h"
-#include "shared/misc/bgsanimationsequencer.h"
 
+template bool BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, BGSActionData *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, BGSActionData *, BSTScatterTableDefaultKVStorage>>, 8>>::ConditionalRemoveAt<BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, BGSActionData *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, BGSActionData *, BSTScatterTableDefaultKVStorage>>, 8>>::AlwaysMatchExtractValueFunctor>(BSTScatterTableEntry<BSFixedString, BGSActionData *, BSTScatterTableDefaultKVStorage> *, unsigned int, BSFixedString const &, BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, BGSActionData *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, BGSActionData *, BSTScatterTableDefaultKVStorage>>, 8>>::AlwaysMatchExtractValueFunctor &);
 template BSTScatterTableDefaultKVStorage<BSFixedString, BGSActionData *>::BSTScatterTableDefaultKVStorage(BSFixedString const &, BGSActionData *const &);
 template BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, BGSActionData *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, BGSActionData *, BSTScatterTableDefaultKVStorage>>, 8>>::AlwaysMatchExtractValueFunctor::AlwaysMatchExtractValueFunctor(BGSActionData **);
 template bool BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, BGSActionData *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, BGSActionData *, BSTScatterTableDefaultKVStorage>>, 8>>::AlwaysMatchExtractValueFunctor::operator()(BSFixedString const &, BGSActionData *const &) const;

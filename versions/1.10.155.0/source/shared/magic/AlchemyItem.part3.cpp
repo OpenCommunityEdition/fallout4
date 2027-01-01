@@ -857,22 +857,6 @@ bool lambda_b0dcce42(ManagedObject* const& object)
 }
 }   // namespace f4m_14006a510
 
-// @f4 0x14006a690
-// TESFile::GetChunkFormID<BGSSoundDescriptorForm>   tesfile.h:600
-namespace f4m_14006a690 {
-extern bool TESFile_GetChunkData(void* stream, void* destination, uint32_t bytes);
-
-// src: reasoned name; reads a 32-bit value and widens it when the stream read succeeds.
-bool ReadWidenedUnsignedValue(void* stream, uint64_t* output)
-{
-    uint32_t value = 0;
-    bool result = TESFile_GetChunkData(stream, &value, sizeof(value));
-    if (result)
-        *output = value;
-    return result;
-}
-}   // namespace f4m_14006a690
-
 // @f4 0x14006a7f0
 // AlchemyItem::Data::Data   alchemyitem.h:200
 namespace f4m_14006a7f0 {
@@ -899,47 +883,6 @@ Obj* AlchemyItem_Data_ctor(Obj* self)
     return self;
 }
 }   // namespace f4m_14006a7f0
-
-// @f4 0x14006a910
-// BGSLocalizedString::operator=
-namespace f4m_14006a910 {
-struct InternedStringStorage;
-extern void BSFixedStringCS_op_assign(InternedStringStorage* target, const InternedStringStorage* source);
-
-InternedStringStorage* BGSLocalizedString_op_assign(InternedStringStorage* target, const InternedStringStorage* source)
-{
-    BSFixedStringCS_op_assign(target, source);
-    return target;
-}
-}   // namespace f4m_14006a910
-
-// @f4 0x14006a930
-// AlchemyItem::Data::operator=   alchemyitem.h:239
-namespace f4m_14006a930 {
-struct InternedStringStorage {
-    const char* text;
-};
-struct FormRecord {
-    uint32_t type;
-    uint32_t flags;
-    void* primaryObject;
-    uint32_t count;
-    void* secondaryObject;
-    InternedStringStorage name;
-};
-extern void BSFixedStringCS_op_assign(InternedStringStorage* target, const InternedStringStorage* source);
-
-FormRecord* AlchemyItem_Data_op_assign(FormRecord* target, const FormRecord* source)
-{
-    target->type = source->type;
-    target->flags = source->flags;
-    target->primaryObject = source->primaryObject;
-    target->count = source->count;
-    target->secondaryObject = source->secondaryObject;
-    BSFixedStringCS_op_assign(&target->name, &source->name);
-    return target;
-}
-}   // namespace f4m_14006a930
 
 // @f4 0x14006ab20
 // AlchemyItem::`scalar deleting destructor'
@@ -968,38 +911,6 @@ void* AlchemyItem::AlchemyItem_scalar_deleting_destructor(unsigned int flags)
 }
 }   // namespace f4m_14006ab20
 
-// @f4 0x14006ac60
-// AlchemyItem::GetCastingType   alchemyitem.h:112
-namespace f4m_14006ac60 {
-class AlchemyItem;
-
-unsigned int AlchemyItem_GetCastingType(const AlchemyItem*)
-{
-    return 0x1u;
-}
-}   // namespace f4m_14006ac60
-
-// @f4 0x14006ac70
-// MagicItem::GetChargeTime   magicitem.h:334
-namespace f4m_14006ac70 {
-// Returns a zero-valued option or vector component.
-float MagicItem_GetChargeTime()
-{
-    return 0.0f;
-}
-}   // namespace f4m_14006ac70
-
-// @f4 0x14006ac80
-// AlchemyItem::GetChunkID   alchemyitem.h:161
-namespace f4m_14006ac80 {
-class AlchemyItem;
-
-unsigned int AlchemyItem_GetChunkID(const AlchemyItem*)
-{
-    return 0x54494e45u;
-}
-}   // namespace f4m_14006ac80
-
 // @f4 0x14006ac90
 // TESForm::GetDangerous   tesform.h:514
 namespace f4m_14006ac90 {
@@ -1024,42 +935,6 @@ bool TESForm::TESForm_GetDangerous() const
 }
 }   // namespace f4m_14006ac90
 
-// @f4 0x14006aca0
-// AlchemyItem::GetData   alchemyitem.h:165
-namespace f4m_14006aca0 {
-// An object with an embedded member at offset 0x1A8.
-struct Object14006aca0 {
-    uint8_t unk000[0x1A8];
-    uint8_t unk1A8[8];
-
-    void* AlchemyItem_GetData();
-};
-
-// Returns the address of the embedded member at 0x1A8.
-void* Object14006aca0::AlchemyItem_GetData()
-{
-    return unk1A8;
-}
-}   // namespace f4m_14006aca0
-
-// @f4 0x14006acb0
-// AlchemyItem::GetData   alchemyitem.h:166
-namespace f4m_14006acb0 {
-struct Obj { char m_pad[1]; };
-Obj* AlchemyItem_GetData_2(Obj* self) { return (Obj*)((char*)self + 0x1a8); }
-}   // namespace f4m_14006acb0
-
-// @f4 0x14006acc0
-// AlchemyItem::GetDataSize   alchemyitem.h:170
-namespace f4m_14006acc0 {
-class AlchemyItem;
-
-unsigned int AlchemyItem_GetDataSize(const AlchemyItem*)
-{
-    return 0x28u;
-}
-}   // namespace f4m_14006acc0
-
 // @f4 0x14006acd0
 // BGSDefaultObjectManager::GetDefaultObject   bgsdefaultobjectmanager.h:547
 namespace f4m_14006acd0 {
@@ -1071,16 +946,6 @@ void* GetIndexedRegistryEntry(int32_t index)
     return reinterpret_cast<void**>(static_cast<uint8_t*>(registry) + 0x20)[index];
 }
 }   // namespace f4m_14006acd0
-
-// @f4 0x14006acf0
-// AlchemyItem::GetDelivery   alchemyitem.h:115
-namespace f4m_14006acf0 {
-// Returns zero.
-int AlchemyItem_GetDelivery()
-{
-    return 0;
-}
-}   // namespace f4m_14006acf0
 
 // @f4 0x14006adb0
 // TESForm::GetKnown   tesform.h:491
@@ -1105,16 +970,6 @@ bool TESForm::TESForm_GetKnown() const
     return ((formFlags >> 6) & 1) ? true : false;
 }
 }   // namespace f4m_14006adb0
-
-// @f4 0x14006add0
-// MagicItem::GetMaxEffectCount   magicitem.h:340
-namespace f4m_14006add0 {
-// Returns zero.
-int MagicItem_GetMaxEffectCount()
-{
-    return 0;
-}
-}   // namespace f4m_14006add0
 
 // @f4 0x14006ade0
 // TESForm::GetMustUpdate   tesform.h:533
@@ -1231,58 +1086,6 @@ bool TESForm_GetRandomAnim(Self14006ae90* self)
 }
 }   // namespace f4m_14006ae90
 
-// @f4 0x14006aec0
-// AlchemyItem::GetSpellType   alchemyitem.h:109
-namespace f4m_14006aec0 {
-class AlchemyItem;
-
-unsigned int AlchemyItem_GetSpellType(const AlchemyItem*)
-{
-    return 0x7u;
-}
-}   // namespace f4m_14006aec0
-
-// @f4 0x14006af00
-// AlchemyItem::Data::Initialize   alchemyitem.h:205
-namespace f4m_14006af00 {
-struct HandleSlot14006af00 {
-    int32_t index;
-    uint32_t count;
-    void* data;
-    uint32_t flags;
-    void* next;
-
-    void Reset();
-};
-
-// src: reasoned name (returns the slot to its empty state)
-void HandleSlot14006af00::Reset()
-{
-    index = -1;
-    count = 0;
-    data = 0;
-    flags = 0;
-    next = 0;
-}
-}   // namespace f4m_14006af00
-
-// @f4 0x14006af20
-// MagicItem::Data::Initialize   magicitem.h:87
-namespace f4m_14006af20 {
-struct Object
-{
-	unsigned int u0;
-	unsigned int u4;
-};
-
-
-void MagicItem_Data_Initialize(Object* apThis)
-{
-	apThis->u0 = 0xffffffff;
-	apThis->u4 = 0;
-}
-}   // namespace f4m_14006af20
-
 // @f4 0x14006af30
 // MagicItem::IsAutoCalc   magicitem.h:195
 namespace f4m_14006af30 {
@@ -1304,255 +1107,6 @@ bool MagicItem_IsAutoCalc(uint8_t* self)
     return !data->IsFlagSet(0);
 }
 }   // namespace f4m_14006af30
-
-// @f4 0x14006af70
-// MagicItem::Data::IsFlagSet   magicitem.h:127
-namespace f4m_14006af70 {
-struct S {
-    char unk00[4];
-    uint32_t flags;
-};
-
-bool MagicItem_Data_IsFlagSet(S* self, uint32_t bit)
-{
-    if (bit >= 32)
-        goto fail;
-    if ((self->flags & (1u << bit)) == 0)
-        goto fail;
-    return true;
-fail:
-    return false;
-}
-}   // namespace f4m_14006af70
-
-// @f4 0x14006af90
-// MagicItem::IsFlagSet   magicitem.h:172
-namespace f4m_14006af90 {
-// src: reasoned bounds-checked lookup of one of 32 virtual property flags.
-bool HasIndexedVirtualFlag(void *object, uint32_t index) {
-  typedef const uint8_t *(*Query)(void *);
-  const uint8_t *property = reinterpret_cast<Query>(
-      (*static_cast<void ***>(object))[128])(object);
-  if (index < 32 &&
-      (*reinterpret_cast<const uint32_t *>(property + 4) & (1u << index)))
-    return true;
-  return false;
-}
-}   // namespace f4m_14006af90
-
-// @f4 0x14006afc0
-// AlchemyItem::IsFood   alchemyitem.h:98
-namespace f4m_14006afc0 {
-struct S { void* vtbl; };
-
-bool AlchemyItem_IsFood(S* self)
-{
-    void** vt = *(void***)self;
-    void* r = ((void*(*)(void*))vt[0x400/8])(self);
-    if (!(*(uint8_t*)((char*)r + 4) & 2)) goto fail;
-    void** vt2 = *(void***)self;
-    if (((bool(*)(void*))vt2[0x3a8/8])(self)) goto fail;
-    return true;
-fail:
-    return false;
-}
-}   // namespace f4m_14006afc0
-
-// @f4 0x14006b030
-// MagicItem::IsMagicItem   magicitem.h:250
-namespace f4m_14006b030 {
-// Always true (a trivial override).
-bool MagicItem_IsMagicItem()
-{
-    return true;
-}
-}   // namespace f4m_14006b030
-
-// @f4 0x14006b040
-// AlchemyItem::IsMedicine   alchemyitem.h:104
-namespace f4m_14006b040 {
-// addr: 0x14006b040
-// src: reasoned name
-
-struct Result14006b040 { uint32_t field0; volatile uint32_t flags; };
-
-struct Vtable14006b040 {
-    char pad[0x400];
-    Result14006b040* (*getResult)(void*);
-};
-
-struct Self14006b040 {
-    Vtable14006b040* vtable;
-};
-
-uint32_t AlchemyItem_IsMedicine(Self14006b040* self)
-{
-    Result14006b040* result = self->vtable->getResult(self);
-    return (result->flags >> 16) & 1u;
-}
-}   // namespace f4m_14006b040
-
-// @f4 0x14006b070
-// AlchemyItem::IsPoison   alchemyitem.h:118
-namespace f4m_14006b070 {
-struct I {
-    virtual void* f0();
-    virtual void* f1();
-    virtual void* f2();
-    virtual void* f3();
-    virtual void* f4();
-    virtual void* f5();
-    virtual void* f6();
-    virtual void* f7();
-    virtual void* f8();
-    virtual void* f9();
-    virtual void* f10();
-    virtual void* f11();
-    virtual void* f12();
-    virtual void* f13();
-    virtual void* f14();
-    virtual void* f15();
-    virtual void* f16();
-    virtual void* f17();
-    virtual void* f18();
-    virtual void* f19();
-    virtual void* f20();
-    virtual void* f21();
-    virtual void* f22();
-    virtual void* f23();
-    virtual void* f24();
-    virtual void* f25();
-    virtual void* f26();
-    virtual void* f27();
-    virtual void* f28();
-    virtual void* f29();
-    virtual void* f30();
-    virtual void* f31();
-    virtual void* f32();
-    virtual void* f33();
-    virtual void* f34();
-    virtual void* f35();
-    virtual void* f36();
-    virtual void* f37();
-    virtual void* f38();
-    virtual void* f39();
-    virtual void* f40();
-    virtual void* f41();
-    virtual void* f42();
-    virtual void* f43();
-    virtual void* f44();
-    virtual void* f45();
-    virtual void* f46();
-    virtual void* f47();
-    virtual void* f48();
-    virtual void* f49();
-    virtual void* f50();
-    virtual void* f51();
-    virtual void* f52();
-    virtual void* f53();
-    virtual void* f54();
-    virtual void* f55();
-    virtual void* f56();
-    virtual void* f57();
-    virtual void* f58();
-    virtual void* f59();
-    virtual void* f60();
-    virtual void* f61();
-    virtual void* f62();
-    virtual void* f63();
-    virtual void* f64();
-    virtual void* f65();
-    virtual void* f66();
-    virtual void* f67();
-    virtual void* f68();
-    virtual void* f69();
-    virtual void* f70();
-    virtual void* f71();
-    virtual void* f72();
-    virtual void* f73();
-    virtual void* f74();
-    virtual void* f75();
-    virtual void* f76();
-    virtual void* f77();
-    virtual void* f78();
-    virtual void* f79();
-    virtual void* f80();
-    virtual void* f81();
-    virtual void* f82();
-    virtual void* f83();
-    virtual void* f84();
-    virtual void* f85();
-    virtual void* f86();
-    virtual void* f87();
-    virtual void* f88();
-    virtual void* f89();
-    virtual void* f90();
-    virtual void* f91();
-    virtual void* f92();
-    virtual void* f93();
-    virtual void* f94();
-    virtual void* f95();
-    virtual void* f96();
-    virtual void* f97();
-    virtual void* f98();
-    virtual void* f99();
-    virtual void* f100();
-    virtual void* f101();
-    virtual void* f102();
-    virtual void* f103();
-    virtual void* f104();
-    virtual void* f105();
-    virtual void* f106();
-    virtual void* f107();
-    virtual void* f108();
-    virtual void* f109();
-    virtual void* f110();
-    virtual void* f111();
-    virtual void* f112();
-    virtual void* f113();
-    virtual void* f114();
-    virtual void* f115();
-    virtual void* f116();
-    virtual void* f117();
-    virtual void* f118();
-    virtual void* f119();
-    virtual void* f120();
-    virtual void* f121();
-    virtual void* f122();
-    virtual void* f123();
-    virtual void* f124();
-    virtual void* f125();
-    virtual void* f126();
-    virtual void* f127();
-    virtual void* f128();
-};
-
-uint32_t AlchemyItem_IsPoison(I* self)
-{
-    void* p = self->f128();
-    uint32_t bits = *(uint32_t*)((char*)p + 4);
-    return (bits >> 0x11) & 1;
-}
-}   // namespace f4m_14006b070
-
-// @f4 0x14006b0c0
-// AlchemyItem::Data::LoadAddictionName   alchemyitem.h:262
-namespace f4m_14006b0c0 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x20];
-    unsigned char m20; // +0x20
-};
-
-void BGSLocalizedString_LoadChunk(void*);
-
-void AlchemyItem_Data_LoadAddictionName(Object* apArg1)
-{
-    BGSLocalizedString_LoadChunk(&apArg1->m20);
-}
-}   // namespace f4m_14006b0c0
 
 // @f4 0x14006b0d0
 // TESForm::LoadEdit   tesform.h:298
@@ -1578,33 +1132,6 @@ void TESForm_LoadEdit(__int64 a0)
     return;
 }
 }   // namespace f4m_14006b0d0
-
-// @f4 0x14006b1b0
-// AlchemyItem::QConsumptionSound   alchemyitem.h:135
-namespace f4m_14006b1b0 {
-struct SharedEffectResources;
-
-void* AlchemyItem_QConsumptionSound(const SharedEffectResources* resources)
-{
-    return *reinterpret_cast<void* const*>(reinterpret_cast<const uint8_t*>(resources) + 0x1c0);
-}
-}   // namespace f4m_14006b1b0
-
-// @f4 0x14006b1c0
-// AlchemyItem::Data::QConsumptionSound   alchemyitem.h:253
-namespace f4m_14006b1c0 {
-struct Object_14006b1c0
-{
-    uint8_t unk00[0x18];
-    uint64_t value; // 0x18
-};
-
-// Returns the 64-bit field at offset 0x18.
-uint64_t AlchemyItem_Data_QConsumptionSound(const Object_14006b1c0* object)
-{
-    return object->value;
-}
-}   // namespace f4m_14006b1c0
 
 // @f4 0x14006b1d0
 // BGSDefaultObjectManager::QDefaultObject   bgsdefaultobjectmanager.h:546
@@ -1643,78 +1170,6 @@ bool AlchemyItem::IsFlagged() const
     return false;
 }
 }   // namespace f4m_14006b1e0
-
-// @f4 0x14006b390
-// AlchemyItem::SetAddictionItem   alchemyitem.h:122
-namespace f4m_14006b390 {
-struct Obj {
-    char m_pad_0x0[0x1b0];
-    void* m_value;
-};
-
-void AlchemyItem_SetAddictionItem(Obj* self, void* v) { self->m_value = v; }
-}   // namespace f4m_14006b390
-
-// @f4 0x14006b3a0
-// AlchemyItem::Data::SetAddictionItem   alchemyitem.h:256
-namespace f4m_14006b3a0 {
-struct Object
-{
-    uint64_t unk00;
-    void*    unk08;
-};
-
-void AlchemyItem_Data_SetAddictionItem(Object* self, void* value)
-{
-    self->unk08 = value;
-}
-}   // namespace f4m_14006b3a0
-
-// @f4 0x14006b3d0
-// AlchemyItem::SetConsumptionSound   alchemyitem.h:138
-namespace f4m_14006b3d0 {
-struct Obj {
-    char m_pad_0x0[0x1c0];
-    void* m_value;
-};
-
-void AlchemyItem_SetConsumptionSound(Obj* self, void* v) { self->m_value = v; }
-}   // namespace f4m_14006b3d0
-
-// @f4 0x14006b3e0
-// AlchemyItem::Data::SetConsumptionSound   alchemyitem.h:259
-namespace f4m_14006b3e0 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    void* unk18;
-};
-
-void AlchemyItem_Data_SetConsumptionSound(UnkObject* self, void* value) {
-    self->unk18 = value;
-}
-}   // namespace f4m_14006b3e0
-
-// @f4 0x14006b3f0
-// MagicItem::Data::SetCostOverride   magicitem.h:148
-namespace f4m_14006b3f0 {
-// Writes a 32-bit value through the given pointer.
-void MagicItem_Data_SetCostOverride(int* target, int value)
-{
-    *target = value;
-}
-}   // namespace f4m_14006b3f0
-
-// @f4 0x14006b410
-// MagicItem::Data::SetFlags   magicitem.h:137
-namespace f4m_14006b410 {
-// Stores a 32-bit value in the field after the first one in the object.
-void MagicItem_Data_SetFlags(int* object, int value)
-{
-    object[1] = value;
-}
-}   // namespace f4m_14006b410
 
 // @f4 0x1429a2f80
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::EntryD   bsresourcestreamer.h:162

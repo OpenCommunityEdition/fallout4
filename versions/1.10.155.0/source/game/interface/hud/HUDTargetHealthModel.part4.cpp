@@ -59,66 +59,6 @@ bool lambda_4b841932_op_call(void* context, ManagedObject* const& object)
 }
 }   // namespace f4m_140ad9a20
 
-// @f4 0x140ad9a80
-// <lambda_b4f61d57904c0ffecd01dc78c216c0cd>::operator()   setting.h:704
-namespace f4m_140ad9a90 {
-struct MaskResponder14b5 {
-    virtual void open();
-    virtual void close();
-    virtual void sync();
-    virtual unsigned char consult(void* arg);   // 0x18
-};
-
-struct FlagHolder14b5 {
-    unsigned char* flags;            // 0x00
-    MaskResponder14b5* consulted;    // 0x08
-};
-
-int lambda_b4f61d57_op_call(FlagHolder14b5* self, void* unused, void* arg)
-{
-    if (arg != NULL) {
-        void* a = arg;
-        MaskResponder14b5* responder = self->consulted;
-        unsigned char* flags = self->flags;
-        unsigned char answer = responder->consult(a);
-        *flags &= answer;
-    }
-    return true;
-}
-}   // namespace f4m_140ad9a90
-
-// @f4 0x140ad9ae0
-// <lambda_8070c6ed09f52be4e953113e631d0082>::operator()   setting.h:728
-namespace f4m_140ad9af0 {
-class AllTestItem;
-
-// src: reasoned name. The test asked about each item (virtual slot 4).
-class AllTestTesterS4 {
-public:
-    virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual bool Test(AllTestItem* item);  // 04 (reasoned name)
-};
-
-// src: reasoned name. A visitor that ANDs the tester's answer for every item into a result flag.
-struct AllTestVisitorS4 {
-    bool* result;           // 00
-    AllTestTesterS4* tester;  // 08
-};
-
-// src: reasoned name (one instance of a visitor template). ANDs the tester's answer for a non-null item into the
-// result and asks for the next item.
-uint32_t lambda_8070c6ed_op_call(AllTestVisitorS4* visitor, void* unused, AllTestItem* item)
-{
-    if (item) {
-        *visitor->result &= visitor->tester->Test(item);
-    }
-    return 1;
-}
-}   // namespace f4m_140ad9af0
-
 // @f4 0x140ada620
 // <lambda_ab606b13b4bfb5741054d8316ffc9709>::operator()   hudtargethealthmodel.cpp:100
 namespace f4m_140ada630 {
@@ -7240,78 +7180,6 @@ void* BSTValueEventSink_BSTEventValueData_scalar_deleting_destructor_2(Sink* sel
 }
 }   // namespace f4m_140adf3d0
 
-// @f4 0x140adf550
-// BSTValueEventSource<HUDEnemyHealthDisplayEvent>::ClearValueIfHasValue   bstvalueevent.h:400
-namespace f4m_140adf560 {
-void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseAttempts) throw();  // BSSpinLock::Lock (spins, then yields)
-
-// Holds a spin lock for its lifetime; the last release of the owning thread clears the owner first.
-class BSAutoSpinLock {
-public:
-    explicit BSAutoSpinLock(BSSpinLock* lock) : lock(lock) { BSSpinLock_Lock(lock, 0); }
-    ~BSAutoSpinLock()
-    {
-        if (lock) {
-            uint32_t count = lock->lockCount;
-            uint32_t remaining = count - 1;
-            if (remaining == 0) {
-                lock->owningThread = 0;
-                _mm_mfence();
-                _InterlockedCompareExchange((long*)&lock->lockCount, remaining, count);
-            } else {
-                _InterlockedDecrement((long*)&lock->lockCount);
-            }
-        }
-    }
-
-    BSSpinLock* lock;
-};
-
-void BSFixedString_dtor(void* value) throw();  // destroys the value
-
-// src: reasoned name. The kept value (0x18 bytes): destroying it releases what it holds.
-struct KeptSourceValue_18_141b41e60 {
-    ~KeptSourceValue_18_141b41e60() { BSFixedString_dtor(this); }
-
-    char unk[0x18];
-};
-
-// src: reasoned name. A value that may be absent; resetting it destroys the value when present.
-template <class T>
-struct OptionalKeptValue {
-    void Reset()
-    {
-        if (present) {
-            reinterpret_cast<T*>(storage)->~T();
-            present = false;
-        }
-    }
-
-    char storage[sizeof(T)];
-    bool present;
-};
-
-// src: reasoned name. An object keeping an optional value at +8 (flag at +0x20) under its spin lock at +0x28.
-struct LockedValueSource_28_20 {
-    char unk000[0x8];
-    OptionalKeptValue<KeptSourceValue_18_141b41e60> value;  // 8
-    char unk021[0x7];
-    BSSpinLock lock;  // 28
-};
-
-void BSTValueEventSource_BroadcastEvent(LockedValueSource_28_20* source) throw();  // tells the sinks
-
-// src: reasoned name (one instance of a template). Under the lock, destroys the value and, when there was one, tells the sinks.
-void BSTValueEventSource_ClearValueIfHasValue(LockedValueSource_28_20* source)
-{
-    BSAutoSpinLock locker(&source->lock);
-    if (source->value.present) {
-        source->value.Reset();
-        BSTValueEventSource_BroadcastEvent(source);
-    }
-}
-}   // namespace f4m_140adf560
-
 // @f4 0x140adf5c0
 // BSTValueEventSink<PlayerActivatePickRefEvent>::CopyEventData   bstvalueevent.h:238
 namespace f4m_140adf5d0 {
@@ -7578,49 +7446,6 @@ BSTValueEventSink<VATSCommandTargetEvent>::CopyEventData(CopyEventDataAction eAc
     return result;
 }
 }   // namespace f4m_140adf710
-
-// @f4 0x140adfb80
-// BSTValueEventSource<HUDEnemyHealthDisplayEvent>::QHasValue   bstvalueevent.h:385
-namespace f4m_140adfb90 {
-void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseAttempts);  // BSSpinLock::Lock (spins, then yields)
-
-// Holds a spin lock for its lifetime; the last release of the owning thread clears the owner first.
-class BSAutoSpinLock {
-public:
-    explicit BSAutoSpinLock(BSSpinLock* lock) : lock(lock) { BSSpinLock_Lock(lock, 0); }
-    ~BSAutoSpinLock()
-    {
-        if (lock) {
-            uint32_t count = lock->lockCount;
-            uint32_t remaining = count - 1;
-            if (remaining == 0) {
-                lock->owningThread = 0;
-                _mm_mfence();
-                _InterlockedCompareExchange((long*)&lock->lockCount, remaining, count);
-            } else {
-                _InterlockedDecrement((long*)&lock->lockCount);
-            }
-        }
-    }
-
-    BSSpinLock* lock;
-};
-
-// src: reasoned name. An object with a flag at +0x20 guarded by the lock at +0x28.
-struct LockedFlagF20L28 {
-    char unk00[0x20];
-    bool flag;            // 20
-    char pad[0x7];
-    BSSpinLock lock;      // 28
-};
-
-// src: reasoned name (one instance of a template). Reads the flag under the lock.
-bool BSTValueEventSource_QHasValue(LockedFlagF20L28* object)
-{
-    BSAutoSpinLock locker(&object->lock);
-    return object->flag;
-}
-}   // namespace f4m_140adfb90
 
 // @f4 0x142a81b80
 // SubgraphDataUtils::`dynamic initializer for 'EmptyIdentifierSC''   bssubgraphdatatypes.h:71

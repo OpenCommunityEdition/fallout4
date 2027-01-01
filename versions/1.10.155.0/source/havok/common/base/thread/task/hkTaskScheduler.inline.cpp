@@ -24,6 +24,7 @@ template void hkDeallocateStack<hkTaskScheduler::TaskDepth>(hkTaskScheduler::Tas
 template void hkAlgorithm::quickSort<hkTaskScheduler::TaskDepth, bool (*)(hkTaskScheduler::TaskDepth const &, hkTaskScheduler::TaskDepth const &)>(hkTaskScheduler::TaskDepth *, int, bool (*)(hkTaskScheduler::TaskDepth const &, hkTaskScheduler::TaskDepth const &));
 template hkArray<hkTaskScheduler::TaskDepth, hkContainerHeapAllocator>::hkArray<hkTaskScheduler::TaskDepth, hkContainerHeapAllocator>();
 template hkArrayBase<hkTaskScheduler::TaskDepth>::hkArrayBase<hkTaskScheduler::TaskDepth>();
+template hkLocalArray<hkTaskScheduler::TaskDepth>::hkLocalArray(int);
 template hkArray<hkTaskScheduler::TaskDepth, hkContainerHeapAllocator>::~hkArray<hkTaskScheduler::TaskDepth, hkContainerHeapAllocator>();
 template hkArrayBase<hkTaskScheduler::TaskDepth>::~hkArrayBase<hkTaskScheduler::TaskDepth>();
 template hkLocalArray<hkTaskScheduler::TaskDepth>::~hkLocalArray<hkTaskScheduler::TaskDepth>();
@@ -53,5 +54,7 @@ template hkResult hkArray<hkHandle<unsigned short, 65535, hkTaskGraph::TaskIdDis
 template void hkArray<hkHandle<unsigned short, 65535, hkTaskGraph::TaskIdDiscriminant>, hkContainerHeapAllocator>::setSize(int);
 template void hkArray<hkTaskScheduler::TaskDepth, hkContainerHeapAllocator>::setSize(int);
 template void hkArray<hkTaskScheduler::TaskInfo, hkContainerHeapAllocator>::setSize(int);
+template void hkArray<hkHandle<unsigned short, 65535, hkTaskGraph::TaskIdDiscriminant>, hkContainerHeapAllocator>::swap(hkArray<hkHandle<unsigned short, 65535, hkTaskGraph::TaskIdDiscriminant>, hkContainerHeapAllocator> &);
+template void hkArray<hkTaskScheduler::TaskInfo, hkContainerHeapAllocator>::swap(hkArray<hkTaskScheduler::TaskInfo, hkContainerHeapAllocator> &);
 template hkTask * hkRefPtr<hkTask>::val() const;
 template hkBool hkLocalArray<hkTaskScheduler::TaskDepth>::wasReallocated() const;

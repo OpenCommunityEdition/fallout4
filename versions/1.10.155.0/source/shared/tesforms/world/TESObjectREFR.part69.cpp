@@ -36,61 +36,6 @@
 #include <stdarg.h>
 #include <stdio.h>
 
-// @f4 0x1403eb0b0
-// <lambda_3917b636d00e7b1a4c4f23c1c804481b>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_1403eb0c0 {
-extern void* DAT_1458cd0a0;
-
-void BSResource_Streamer_RescheduleEntry(void* list, void* item, uint32_t key);
-
-// Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_3917b636_op_call(const uint32_t& key, void* const& item)
-{
-    if (item) {
-        BSResource_Streamer_RescheduleEntry(static_cast<char*>(DAT_1458cd0a0) + 0x200, item, key);
-    }
-    return false;
-}
-}   // namespace f4m_1403eb0c0
-
-// @f4 0x1403eb100
-// <lambda_4b8419320259b2f2cc53891aa22d910e>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_1403eb110 {
-// Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
-// dispatcher's sink, then reports success.
-
-struct Record {
-    uint32_t field_00;
-    uint32_t field_04;
-    uint32_t field_08;
-    volatile uint32_t flags;
-};
-
-struct DispatchSink {
-    uint32_t field_00;
-};
-
-struct Dispatcher {
-    uint64_t field_00[0x20];
-    DispatchSink sink;
-};
-
-extern Dispatcher* DAT_1458cd0a0;
-
-void BSResource_EntryDBBase_ForceLoadEntry(DispatchSink* sink, Record* record);
-
-bool lambda_4b841932_op_call(void* unused, Record** recordSlot) {
-    Record* record = *recordSlot;
-    Dispatcher* dispatcher = DAT_1458cd0a0;
-    uint32_t kind = record->flags & 0x70000000;
-    if (kind == 0x10000000 || kind == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry(&dispatcher->sink, record);
-        record->flags;
-    }
-    return true;
-}
-}   // namespace f4m_1403eb110
-
 // @f4 0x1403eb170
 // <lambda_b4f61d57904c0ffecd01dc78c216c0cd>::operator()   setting.h:704
 namespace f4m_1403eb180 {
@@ -35267,34 +35212,6 @@ bool lambda_705518d7_op_call(void* unused, Record** recordSlot) {
 }
 }   // namespace f4m_140418b70
 
-// @f4 0x140418bb0
-// <lambda_705518d7b99404696485b20219be43e3>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140418bc0 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1458cd0a0;
-
-void BSResource_EntryDBBase_ForceLoadEntry(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_705518d7(ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1458cd0a0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_140418bc0
-
 // @f4 0x140418c10
 // <lambda_93352f543b870761c91f640ee3bcace6>::operator()   bsqueuedresourcecollection.h:251
 namespace f4m_140418c20 {
@@ -37029,76 +36946,6 @@ uint32_t Find_9(BSTEventSinkActivation_EventPtrArray& array, BSTEventSinkActivat
     return index;
 }
 }   // namespace f4m_14041aeb0
-
-// @f4 0x14041b000
-// Find<EquipSlotData,ArrayEqualFunctor<EquipSlotData,BGSEquipSlot const *>,BSTArrayHeapAllocator,BGSEquipSlot const *>   bstarrayalg.h:197
-namespace f4m_14041b010 {
-struct SearchEntry
-{
-    void* value;
-    uint8_t unknown008[0x8];
-};
-
-struct SearchArray
-{
-    SearchEntry* entries;
-    uint8_t unknown008[0x8];
-    uint32_t count;
-};
-
-struct SearchValue
-{
-    void* value;
-};
-
-int Find_12(SearchArray* object, SearchValue* target, uint32_t startIndex)
-{
-    uint32_t count = object->count;
-    int result = -1;
-    for (; startIndex < count; ++startIndex)
-    {
-        if (result != -1)
-            break;
-        if (object->entries[startIndex].value == target->value)
-            result = (int)startIndex;
-    }
-    return result;
-}
-}   // namespace f4m_14041b010
-
-// @f4 0x14041b050
-// Find<EquipSlotData,BSTArrayHeapAllocator,BGSEquipSlot const *>   bstarrayalg.h:220
-namespace f4m_14041b060 {
-struct Entry
-{
-    void* value;
-    uint8_t unknown008[0x8];
-};
-
-struct SearchArray
-{
-    Entry* entries;
-    uint8_t unknown008[0x8];
-    uint32_t count;
-};
-
-struct SearchValue
-{
-    void* value;
-};
-
-int Find_13(SearchArray* array, SearchValue* target)
-{
-    int found = -1;
-    uint32_t count = array->count;
-    for (uint32_t i = 0; i < count && found == -1; ++i)
-    {
-        if (array->entries[i].value == target->value)
-            found = (int)i;
-    }
-    return found;
-}
-}   // namespace f4m_14041b060
 
 // @f4 0x14041b290
 // InitActionI::ForEach<<lambda_0f865b128aec08ab0d45a3e2298e9759> >   extrainitactions.h:77
@@ -51850,72 +51697,6 @@ Reference* BSTSmartPointer_op_assign(Reference* reference, RefCounted** source)
 }
 }   // namespace f4m_140427350
 
-// @f4 0x1404273f0
-// BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits,BSResource::EntryDB<LipSynchAnimDB::DBTraits> >::CArgs>,BSResource::EntryDB<LipSynchAnimDB::   bsresourceentrydb.h:363
-namespace f4m_140427400 {
-struct Entry;
-
-extern "C" bool BSResource_EntryDBBaseUtil_ReleaseEntryAction(Entry *apEntry);
-extern "C" void BSResource_EntryQueue_Push(void *apBucket, Entry *apEntry);
-
-extern "C" void *DAT_1458d0790;
-
-struct Bucket
-{
-    char m_pad[0x18];
-};
-
-struct EntryBucketQueue
-{
-    Bucket       m_Buckets[2];          // +0x0000
-    unsigned int m_uiCount;             // +0x0030
-};
-
-struct EntryDBBase
-{
-    char             m_pad00[0x2700];
-    EntryBucketQueue ReleaseQueue;      // +0x2700
-};
-
-struct Holder2
-{
-    Entry *m_pEntry;
-
-    Holder2 &operator=(Holder2 &aOther);
-};
-
-// src: PC_PDB_2019 0x140427400 (distinct copy)
-Holder2 &Holder2::operator=(Holder2 &aOther)
-{
-    Entry *entry = aOther.m_pEntry;
-    Entry *old   = m_pEntry;
-
-    if (entry != old)
-    {
-        aOther.m_pEntry = 0;
-        m_pEntry = entry;
-
-        if (old)
-        {
-            EntryDBBase *db = (EntryDBBase *)DAT_1458d0790;
-
-            if (BSResource_EntryDBBaseUtil_ReleaseEntryAction(old))
-            {
-                EntryBucketQueue &queue = db->ReleaseQueue;
-
-                unsigned int a[1];
-                a[0] = queue.m_uiCount + 1;
-
-                Bucket *bucket = &queue.m_Buckets[a[0] & 1];
-                BSResource_EntryQueue_Push(bucket, old);
-            }
-        }
-    }
-
-    return *this;
-}
-}   // namespace f4m_140427400
-
 // @f4 0x140427940
 // BSInputEnableManager::DebugNameFunctor<<lambda_9011be17262ef553c8f6835cfb8451c9> >::operator()   bsinputenablemanager.h:148
 namespace f4m_140427950 {
@@ -53614,40 +53395,6 @@ void* BSTEventSink_scalar_deleting_destructor_2(PolymorphicObject* object, uint3
     return object;
 }
 }   // namespace f4m_140428c00
-
-// @f4 0x140428c40
-// BSTEventSink<BGSInventoryListEvent::Event>::`scalar deleting destructor'
-namespace f4m_140428c50 {
-// Heap singleton and its initialisation state.
-extern uint32_t DAT_1438cce00;
-extern uint8_t DAT_1438cc980;
-extern char DAT_142c87ab0;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
-
-// Stores the base class vtable, then frees the object when the low flag bit is set.
-void* BSTEventSink_scalar_deleting_destructor_3(PolymorphicObject* object, uint32_t flags)
-{
-    object->vtable = &DAT_142c87ab0;
-
-    if ((flags & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-
-        MemoryManager_Deallocate(&DAT_1438cc980, object, 0);
-    }
-
-    return object;
-}
-}   // namespace f4m_140428c50
 
 // @f4 0x140428ce0
 // BSTScatterTableEntry<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,BSTSmartPointer<RefrAudioUtils::RefrLoopingSoundEntry,BSTSmartPointerIntrusiveRefCount>,BSTScatterTableDefaultKVStorag
@@ -58896,77 +58643,6 @@ void BSTEventSource_RegisterSink(EventSinkLists* source, void* sink)
 }
 }   // namespace f4m_14042d7f0
 
-// @f4 0x14042d990
-// BSTEventSource<BGSInventoryListEvent::Event>::RegisterSink   bstevent.h:131
-namespace f4m_14042d9a0 {
-struct PointerArray
-{
-	BSTArrayHeapAllocator allocator;
-	BSTArrayBase base;
-
-	__forceinline uint32_t Find(void* item) const
-	{
-		uint32_t index = 0xFFFFFFFF;
-		for (uint32_t i = 0; i < base.size && index == 0xFFFFFFFF; ++i)
-		{
-			if (static_cast<void**>(allocator.data)[i] == item)
-				index = i;
-		}
-		return index;
-	}
-
-	__forceinline void PushBack(void* item)
-	{
-		BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&allocator);
-		uint32_t index = base.AddUninitialized(functor, allocator.capacity, sizeof(void*));
-		if (index != 0xFFFFFFFF)
-			new (&static_cast<void**>(allocator.data)[index]) void*(item);
-	}
-
-	__forceinline void AddUnique(void* item)
-	{
-		if (Find(item) == 0xFFFFFFFF)
-			PushBack(item);
-	}
-
-	__forceinline void RemoveAt(uint32_t index)
-	{
-		uint32_t size = base.size;
-		uint32_t after = size - index - 1;
-		uint32_t count = after < 1 ? after : 1;
-		base.MoveItems(allocator.data, index, size - count, count, sizeof(void*));
-		--base.size;
-	}
-};
-
-void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseCount);
-
-struct RegistrationLists
-{
-	BSSpinLock lock;
-	PointerArray inactive;
-	PointerArray active;
-	PointerArray pending;
-	uint8_t useActive;
-};
-
-// Registers item in the active or inactive list (once) and drops it from the pending list.
-void BSTEventSource_RegisterSink_2(RegistrationLists* lists, void* item)
-{
-	if (!item)
-		return;
-	BSSpinLock_Lock(&lists->lock, 0);
-	if (lists->useActive > 0)
-		lists->active.AddUnique(item);
-	else
-		lists->inactive.AddUnique(item);
-	uint32_t index = lists->pending.Find(item);
-	if (index != 0xFFFFFFFF)
-		lists->pending.RemoveAt(index);
-	lists->lock.Unlock();
-}
-}   // namespace f4m_14042d9a0
-
 // @f4 0x14042dc50
 // BSTScatterTableBase<BSTScatterTableTraits<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,BSTSmartPointer<RefrAudioUtils::RefrLoopingSoundEntry,BSTSmartPointerIntrusiveRefCount>,BSTScatte   bstscattertable.h:916
 #pragma push_macro("F4_SCATTER_GROW_SLOT_DEFINED")
@@ -59566,26 +59242,6 @@ struct Owner_14042e830 {
 // Stores the incoming value into the object's field.
 void bhkPhysicsSystem_SetActivateOnAdd(Owner_14042e830* p, bool value) { p->value = value; }
 }   // namespace f4m_14042e830
-
-// @f4 0x14042e880
-// BSTArray<TESObjectCELL *,BSTArrayHeapAllocator>::SetAllocSize   bstarray.inl:451
-namespace f4m_14042e890 {
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
-public:
-    void BSTArray_SetAllocSize(uint32_t count);
-};
-
-void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
-
-// Resizes to the count, growing through the allocator.
-void Array::BSTArray_SetAllocSize(uint32_t count)
-{
-    uint32_t oldCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, count, 8);
-}
-}   // namespace f4m_14042e890
 
 // @f4 0x14042e940
 // BSTScatterTableKernel<BSTScatterTableTraits<unsigned short,bool,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<unsigned short>,BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsig   bstscattertable.h:370
@@ -60458,94 +60114,6 @@ void BSTEventSource_UnregisterSink(ObjectLists* lists, ListedObject* object)
 }
 }   // namespace f4m_14042f2e0
 
-// @f4 0x14042f470
-// BSTEventSource<BGSInventoryListEvent::Event>::UnregisterSink   bstevent.h:166
-namespace f4m_14042f480 {
-struct ListedObject;
-
-// A BSTArray<ListedObject*> laid out as the engine's arrays are.
-struct ListedObjectArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// A lock-guarded set of object lists.
-struct ObjectLists {
-    BSSpinLock lock;
-    ListedObjectArray activeObjects;
-    ListedObjectArray pendingObjects;
-    ListedObjectArray deferredObjects;
-    uint8_t deferring;
-};
-
-void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-void BSTArray_RemoveFast_5(ListedObjectArray* array, uint32_t index, uint32_t count);
-
-void BSTEventSource_UnregisterSink_2(ObjectLists* lists, ListedObject* object)
-{
-    if (!object) {
-        return;
-    }
-    BSSpinLock_Lock(&lists->lock, NULL);
-
-    uint32_t index = 0xFFFFFFFF;
-    if (lists->deferring > 0) {
-        ListedObjectArray& deferred = lists->deferredObjects;
-        for (uint32_t i = 0; i < deferred.base.size && index == 0xFFFFFFFF; ++i) {
-            if (static_cast<ListedObject**>(deferred.allocator.data)[i] == object) {
-                index = i;
-            }
-        }
-        if (index == 0xFFFFFFFF) {
-            BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&deferred.allocator);
-            uint32_t slot = deferred.base.AddUninitialized(functor, deferred.allocator.capacity, sizeof(ListedObject*));
-            if (slot != 0xFFFFFFFF) {
-                ListedObject** entry = &static_cast<ListedObject**>(deferred.allocator.data)[slot];
-                if (entry) {
-                    *entry = object;
-                }
-            }
-        }
-    } else {
-        ListedObjectArray& active = lists->activeObjects;
-        for (uint32_t i = 0; i < active.base.size && index == 0xFFFFFFFF; ++i) {
-            if (static_cast<ListedObject**>(active.allocator.data)[i] == object) {
-                index = i;
-            }
-        }
-        if (index != 0xFFFFFFFF) {
-            BSTArray_RemoveFast_5(&active, index, 1);
-        }
-    }
-
-    ListedObjectArray& pending = lists->pendingObjects;
-    uint32_t pendingIndex = 0xFFFFFFFF;
-    for (int j = 0; static_cast<uint32_t>(j) < pending.base.size && pendingIndex == 0xFFFFFFFF; ++j) {
-        if (static_cast<ListedObject**>(pending.allocator.data)[j] == object) {
-            pendingIndex = j;
-        }
-    }
-    if (pendingIndex != 0xFFFFFFFF) {
-        uint32_t count = 1;
-        uint32_t tail = pending.base.size - pendingIndex - 1;
-        if (tail < count) {
-            count = tail;
-        }
-        pending.base.MoveItems(pending.allocator.data, pendingIndex, pending.base.size - count, count, sizeof(ListedObject*));
-        --pending.base.size;
-    }
-
-    uint32_t lockCount = lists->lock.lockCount;
-    if (lockCount - 1 == 0) {
-        lists->lock.owningThread = 0;
-        _mm_mfence();
-        _InterlockedCompareExchange((long*)&lists->lock.lockCount, 0, lockCount);
-    } else {
-        _InterlockedDecrement((long*)&lists->lock.lockCount);
-    }
-}
-}   // namespace f4m_14042f480
-
 // @f4 0x14042f740
 // `anonymous namespace'::ClearOriginalReferenceFunctor::WriteDataImpl   tesobjectrefr.cpp:4469
 namespace f4m_14042f750 {
@@ -60903,32 +60471,6 @@ void InitIdentityMatrix_1429cce10()
     Render_Matrix3x4_Identity[2][2] = 1.0f;
 }
 }   // namespace f4m_1429cce10
-
-// @f4 0x1429cce50
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::EntryD   bsresourcestreamer.h:162
-namespace f4m_1429cce60 {
-void destroy_MaxKeyValue();
-void atexit_f(void (*cleanup)());
-
-// Registers the static object's teardown with the engine atexit helper.
-void init_MaxKeyValue()
-{
-    atexit_f(destroy_MaxKeyValue);
-}
-}   // namespace f4m_1429cce60
-
-// @f4 0x1429cce60
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTraits<BGSTerrainVisibilityDataDB::DBTraits,BSResource::Ent   bsresourcestreamer.h:162
-namespace f4m_1429cce70 {
-void destroy_MaxKeyValue_2();
-void atexit_f(void (*cleanup)());
-
-// Registers the static object's teardown with the engine atexit helper.
-void init_MaxKeyValue_2()
-{
-    atexit_f(destroy_MaxKeyValue_2);
-}
-}   // namespace f4m_1429cce70
 
 // @f4 0x1429cce70
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::DBTrai   bsresourcestreamer.h:162
@@ -61516,18 +61058,6 @@ void InitINISetting_fDefaultWaterfallCurrentVelocity_HAVOK()
 }
 }   // namespace f4m_1429cd720
 
-// @f4 0x1429cd8d0
-// Movement::Constants::`dynamic initializer for 'fMaxAngleToConsiderForwardC''   movementdefines.h:247
-namespace f4m_1429cd8e0 {
-extern float DEG_15_f;
-extern float fMaxAngleToConsiderForwardC_f;
-
-void Movement_Constants_init_fMaxAngleToConsiderForwardC()
-{
-    fMaxAngleToConsiderForwardC_f = DEG_15_f;
-}
-}   // namespace f4m_1429cd8e0
-
 // @f4 0x1429cd8f0
 // AnimationSpeedInformationConstants::`dynamic initializer for 'fMaxDirectionAngleDifferenceToDetermineAlignedSC''   animationspeedinformation.h:148
 namespace f4m_1429cd900 {
@@ -61539,30 +61069,6 @@ void AnimationSpeedInformationConstants_init_fMaxDirectionAngleDifferenceToDeter
     fMaxDirectionAngleDifferenceToDetermineAlignedSC_f = DEG_15_f;
 }
 }   // namespace f4m_1429cd900
-
-// @f4 0x1429cdec0
-// Movement::Constants::`dynamic initializer for 'fSmallAngleS''   movementdefines.h:205
-namespace f4m_1429cded0 {
-extern float DEG_1_f;
-extern float fSmallAngleS_f;
-
-void Movement_Constants_init_fSmallAngleS()
-{
-    fSmallAngleS_f = DEG_1_f;
-}
-}   // namespace f4m_1429cded0
-
-// @f4 0x1429cdee0
-// Movement::Constants::`dynamic initializer for 'fSmallAngleSpeedS''   movementdefines.h:208
-namespace f4m_1429cdef0 {
-extern float DEG_1_f;
-extern float fSmallAngleSpeedS_f;
-
-void Movement_Constants_init_fSmallAngleSpeedS()
-{
-    fSmallAngleSpeedS_f = DEG_1_f;
-}
-}   // namespace f4m_1429cdef0
 
 // @f4 0x1429cdf00
 // `anonymous namespace'::`dynamic initializer for 'sReferenceFactory''   tesobjectrefr.cpp:380
@@ -61717,26 +61223,6 @@ void destroy_HandleEntries()
     }
 }
 }   // namespace f4m_142b698d0
-
-// @f4 0x142b69920
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::
-namespace f4m_142b69930 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue()
-{
-}
-}   // namespace f4m_142b69930
-
-// @f4 0x142b69930
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTraits<BGSTerrainVisibilityDataDB::DBTraits,BSResourc
-namespace f4m_142b69940 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_2()
-{
-}
-}   // namespace f4m_142b69940
 
 // @f4 0x142b69940
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::

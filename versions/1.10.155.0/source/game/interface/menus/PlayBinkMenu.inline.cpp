@@ -9,11 +9,15 @@ class __declspec(dllexport) MoviePlayer;
 #include "bscore/bstevent.h"
 #include "bscore/bstglobalevent.h"
 #include "bscore/bstsingleton.h"
+#include "bsmenu/bsmenuenums.h"
 #include "bsmenu/iuimessagedata.h"
+#include "bsmenu/uimessagequeue.h"
 #include "bsmovie/movieplayer.h"
+#include "bssystem/bsfixedstring.h"
 #include "game/interface/menus/playbinkmenu.h"
 #include "game/interface/menus/playbinkmenu.local.h"
 
+template void UIMessageQueue::AddMessage<nsPlayBinkMenu::InitDataMessage>(BSFixedString const &, UI_MESSAGE_TYPE, std::unique_ptr<nsPlayBinkMenu::InitDataMessage, std::default_delete<nsPlayBinkMenu::InitDataMessage>> &);
 template nsPlayBinkMenu::InitDataMessage const * BSBetaDyncast<nsPlayBinkMenu::InitDataMessage const *, IUIMessageData const *>(IUIMessageData const *);
 template void BSTArray<BSTEventSink<BinkMovieStoppedPlayingEvent> *, BSTArrayHeapAllocator>::ConstructItems<BSTEventSink<BinkMovieStoppedPlayingEvent> *const &>(unsigned int, unsigned int, BSTEventSink<BinkMovieStoppedPlayingEvent> *const &);
 template BSTGlobalEvent::EventSource<BinkMovieStoppedPlayingEvent> * BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<BinkMovieStoppedPlayingEvent>>::Create<BSTGlobalEvent::KillSDMEventSource *>(BSTGlobalEvent::KillSDMEventSource *);

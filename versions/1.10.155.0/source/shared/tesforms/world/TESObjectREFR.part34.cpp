@@ -36,35 +36,6 @@
 #include <stdarg.h>
 #include <stdio.h>
 
-// @f4 0x14041a290
-// AddUnique<BSTSmartPointer<BipedAnim,BSTSmartPointerIntrusiveRefCount>,BSScrapArrayAllocator>   bstarrayalg.h:351
-namespace f4m_14041a2a0 {
-struct Array_14041a2a0
-{
-    char pad00[8];
-    void** data;      // 0x08
-    char pad10[8];
-    uint32_t size;    // 0x18
-
-    int BSTArray_Add_8(void** item) throw();   // push back
-    int AddUnique_4(void** item);
-};
-
-int Array_14041a2a0::AddUnique_4(void** item)
-{
-    int found = -1;
-    for (uint32_t i = 0; i < size && found == -1; ++i)
-    {
-        if (data[i] == *item)
-            found = i;
-    }
-    int result = found;
-    if (found == -1)
-        result = BSTArray_Add_8(item);
-    return result;
-}
-}   // namespace f4m_14041a2a0
-
 // @f4 0x14041ad10
 // Find<BSTEventSink<BSAnimationGraphEvent> *,ArrayEqualFunctor<BSTEventSink<BSAnimationGraphEvent> *,BSTEventSink<BSAnimationGraphEvent> *>,BSTArrayHeapAllocator,BSTEventSink<BSAnimationGraphEvent> *>   bstarrayalg.h:197
 namespace f4m_14041ad20 {
@@ -115,53 +86,6 @@ uint32_t Find_5(BSTEventSinkBSAnimationGraphEventPtrArray& array, BSTEventSinkBS
     return index;
 }
 }   // namespace f4m_14041ad70
-
-// @f4 0x14041b0a0
-// Find<BSTSmartPointer<BipedAnim,BSTSmartPointerIntrusiveRefCount>,ArrayEqualFunctor<BSTSmartPointer<BipedAnim,BSTSmartPointerIntrusiveRefCount>,BSTSmartPointer<BipedAnim,BSTSmartPointerIntrusiveRefCoun   bstarrayalg.h:197
-namespace f4m_14041b0b0 {
-int32_t Find_14(const void* self, const uint64_t* val, uint32_t startIdx) {
-    const uint32_t size = *reinterpret_cast<const uint32_t*>(
-        static_cast<const uint8_t*>(self) + 0x18);
-    int32_t idx = -1;
-    for (uint32_t i = startIdx; i < size && idx == -1; ++i) {
-        const uint64_t* data = *reinterpret_cast<uint64_t* const*>(
-            static_cast<const uint8_t*>(self) + 8);
-        if (data[i] == *val) {
-            idx = static_cast<int32_t>(i);
-        }
-    }
-    return idx;
-}
-}   // namespace f4m_14041b0b0
-
-// @f4 0x14041b0f0
-// Find<BSTSmartPointer<BipedAnim,BSTSmartPointerIntrusiveRefCount>,BSScrapArrayAllocator,BSTSmartPointer<BipedAnim,BSTSmartPointerIntrusiveRefCount> >   bstarrayalg.h:220
-namespace f4m_14041b100 {
-struct LookupKey {
-    const void* object;
-};
-
-struct PointerArray {
-    void* vtbl;
-    const void** items;
-    signed char pad10[8];
-    uint32_t size;
-};
-
-int Find_15(PointerArray* array, LookupKey* key)
-{
-    int found = -1;
-    for (unsigned int index = 0; index < array->size; ++index)
-    {
-        if (found != -1)
-            break;
-        const void** slot = array->items + index;
-        if (*slot == key->object)
-            found = index;
-    }
-    return found;
-}
-}   // namespace f4m_14041b100
 
 // @f4 0x1404223b0
 // IsInArray<BSTEventSink<BSAnimationGraphEvent> *,ArrayEqualFunctor<BSTEventSink<BSAnimationGraphEvent> *,BSTEventSink<BSAnimationGraphEvent> *>,BSTArrayHeapAllocator,BSTEventSink<BSAnimationGraphEvent>   bstarrayalg.h:305
@@ -360,46 +284,6 @@ void ScatterTable::BSTScatterTableBase_SetAtImpl(const uint16_t& key, const Tabl
 }
 }   // namespace f4m_140422db0
 
-// @f4 0x140424a00
-// BSScrapArray<BSTSmartPointer<BipedAnim,BSTSmartPointerIntrusiveRefCount> >::BSScrapArray<BSTSmartPointer<BipedAnim,BSTSmartPointerIntrusiveRefCount> >   bsscraparray.inl:35
-#pragma push_macro("F4_ARRAY_STORAGE_DECLARED")
-#pragma push_macro("F4_BS_SCRAP_ARRAY_ALLOCATOR_DECLARED")
-namespace f4m_140424a10 {
-#ifndef F4_BS_SCRAP_ARRAY_ALLOCATOR_DECLARED
-#define F4_BS_SCRAP_ARRAY_ALLOCATOR_DECLARED
-class ScrapHeap;
-
-#endif
-
-extern void BSTArrayBase_ctor(BSTArrayBase* array);
-
-extern void BSTArrayBase_InitialReserve(BSTArrayBase* array, BSTArrayBase::IAllocatorFunctor& allocator,
-                          uint32_t count, uint32_t elementSize);
-
-#ifndef F4_ARRAY_STORAGE_DECLARED
-#define F4_ARRAY_STORAGE_DECLARED
-template <class Allocator>
-struct ArrayStorage {
-    Allocator allocator;
-    BSTArrayBase array;
-};
-#endif
-
-// Initialize empty backing storage, then allocate space for the requested element count.
-ArrayStorage<BSScrapArrayAllocator>* BSScrapArray_ctor_7(ArrayStorage<BSScrapArrayAllocator>* storage, uint32_t count)
-{
-    storage->allocator.heap = 0;
-    storage->allocator.data = 0;
-    storage->allocator.capacity = 0;
-    BSTArrayBase_ctor(&storage->array);
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocate(&storage->allocator);
-    BSTArrayBase_InitialReserve(&storage->array, allocate, count, 8);
-    return storage;
-}
-}   // namespace f4m_140424a10
-#pragma pop_macro("F4_ARRAY_STORAGE_DECLARED")
-#pragma pop_macro("F4_BS_SCRAP_ARRAY_ALLOCATOR_DECLARED")
-
 // @f4 0x140424af0
 // BSTArray<BSTEventSource<BSAnimationGraphEvent> *,BSScrapArrayAllocator>::BSTArray<BSTEventSource<BSAnimationGraphEvent> *,BSScrapArrayAllocator>   bstarray.inl:56
 namespace f4m_140424b00 {
@@ -447,46 +331,6 @@ Obj* BSTArray_ctor_4(Obj* self)
 }
 }   // namespace f4m_140424b70
 
-// @f4 0x140424d40
-// BSTArray<BSTSmartPointer<BipedAnim,BSTSmartPointerIntrusiveRefCount>,BSScrapArrayAllocator>::BSTArray<BSTSmartPointer<BipedAnim,BSTSmartPointerIntrusiveRefCount>,BSScrapArrayAllocator>   bstarray.inl:56
-#pragma push_macro("F4_ARRAY_STORAGE_DECLARED")
-#pragma push_macro("F4_BS_SCRAP_ARRAY_ALLOCATOR_DECLARED")
-namespace f4m_140424d50 {
-#ifndef F4_BS_SCRAP_ARRAY_ALLOCATOR_DECLARED
-#define F4_BS_SCRAP_ARRAY_ALLOCATOR_DECLARED
-class ScrapHeap;
-
-#endif
-
-extern void BSTArrayBase_ctor(BSTArrayBase* array);
-
-extern void BSTArrayBase_InitialReserve(BSTArrayBase* array, BSTArrayBase::IAllocatorFunctor& allocator,
-                          uint32_t count, uint32_t elementSize);
-
-#ifndef F4_ARRAY_STORAGE_DECLARED
-#define F4_ARRAY_STORAGE_DECLARED
-template <class Allocator>
-struct ArrayStorage {
-    Allocator allocator;
-    BSTArrayBase array;
-};
-#endif
-
-// Initialize empty backing storage, then allocate space for the requested element count.
-ArrayStorage<BSScrapArrayAllocator>* BSTArray_ctor_12(ArrayStorage<BSScrapArrayAllocator>* storage, uint32_t count)
-{
-    storage->allocator.heap = 0;
-    storage->allocator.data = 0;
-    storage->allocator.capacity = 0;
-    BSTArrayBase_ctor(&storage->array);
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocate(&storage->allocator);
-    BSTArrayBase_InitialReserve(&storage->array, allocate, count, 8);
-    return storage;
-}
-}   // namespace f4m_140424d50
-#pragma pop_macro("F4_ARRAY_STORAGE_DECLARED")
-#pragma pop_macro("F4_BS_SCRAP_ARRAY_ALLOCATOR_DECLARED")
-
 // @f4 0x140426480
 // BSTArray<BSTEventSource<BSAnimationGraphEvent> *,BSScrapArrayAllocator>::~BSTArray<BSTEventSource<BSAnimationGraphEvent> *,BSScrapArrayAllocator>   bstarray.inl:155
 namespace f4m_140426490 {
@@ -519,66 +363,6 @@ void AllocatorArray::BSTArray_dtor_4()
 }
 }   // namespace f4m_140426490
 
-// @f4 0x140426620
-// BSTArray<BSTSmartPointer<BipedAnim,BSTSmartPointerIntrusiveRefCount>,BSScrapArrayAllocator>::~BSTArray<BSTSmartPointer<BipedAnim,BSTSmartPointerIntrusiveRefCount>,BSScrapArrayAllocator>   bstarray.inl:155
-namespace f4m_140426630 {
-void BSTArray_Clear(void*, unsigned char);
-void BSTArrayBase_dtor(void*);
-
-void BSTArray_dtor_12(void* apArg1)
-{
-    BSTArray_Clear(apArg1, 1);
-    BSTArrayBase_dtor(reinterpret_cast<void*>(reinterpret_cast<uintptr_t>(apArg1) + 0x18));
-}
-}   // namespace f4m_140426630
-
-// @f4 0x140428d80
-// BSTSmartPointer<BipedAnim,BSTSmartPointerIntrusiveRefCount>::`scalar deleting destructor'
-namespace f4m_140428d90 {
-// Releases the object held by a smart pointer and reports the release to the
-// allocation tracker.  The tracker is bypassed while its state is 2.
-
-extern "C" {
-void BipedAnim_dtor(void* ptr);
-void MemoryManager_UpdateInitState(void* tracker, void* state);
-void MemoryManager_Deallocate(void* tracker, void* ptr, void* tag);
-extern int DAT_1438cce00;
-extern char DAT_1438cc980;
-}
-
-extern "C" long _InterlockedDecrement(volatile long* value);
-
-struct RefCounted {
-    long refCount;
-};
-
-struct ManagedPointer {
-    RefCounted* object;
-
-    ManagedPointer* BSTSmartPointer_scalar_deleting_destructor(unsigned int flags);
-};
-
-ManagedPointer* ManagedPointer::BSTSmartPointer_scalar_deleting_destructor(unsigned int flags) {
-    RefCounted* object = this->object;
-    if (object) {
-        if (_InterlockedDecrement(&object->refCount) == 0) {
-            BipedAnim_dtor(object);
-            if (DAT_1438cce00 != 2) {
-                MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-            }
-            MemoryManager_Deallocate(&DAT_1438cc980, object, 0);
-        }
-    }
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(&DAT_1438cc980, this, 0);
-    }
-    return this;
-}
-}   // namespace f4m_140428d90
-
 // @f4 0x1404293a0
 // BSTArray<BSTEventSink<BSAnimationGraphEvent> *,BSTArrayHeapAllocator>::Add   bstarray.inl:584
 namespace f4m_1404293b0 {
@@ -600,72 +384,6 @@ uint32_t BSTEventSinkBSAnimationGraphEventPtrArray::BSTArray_Add_10(BSTEventSink
     return index;
 }
 }   // namespace f4m_1404293b0
-
-// @f4 0x140429750
-// BSTArray<BSTSmartPointer<BipedAnim,BSTSmartPointerIntrusiveRefCount>,BSScrapArrayAllocator>::Add   bstarray.inl:584
-namespace f4m_140429760 {
-class ScrapHeap; // src: PDB 1.10.155
-
-// The object held by an intrusive smart pointer; its first word is the ref count.  // src: PDB 1.10.155
-struct BipedAnim
-{
-    volatile long refCount;
-};
-
-// BSTSmartPointer<BipedAnim,BSTSmartPointerIntrusiveRefCount>  // src: PDB 1.10.155
-struct BipedAnimPtr
-{
-    BipedAnim* pPtr;
-};
-
-// BSScrapArrayAllocator  // src: PDB 1.10.155
-struct BSScrapArrayAllocator
-{
-    ScrapHeap* pScrapHeap;
-    BipedAnimPtr* pBuffer;
-    uint32_t uiAllocSize;
-};
-
-// BSTArrayAllocatorFunctor<BSScrapArrayAllocator>  // src: PDB 1.10.155
-struct ScrapAllocatorFunctor
-{
-    const void* vftable;
-    BSScrapArrayAllocator* pAllocator;
-};
-
-// BSTArrayAllocatorFunctor<BSScrapArrayAllocator>::`vftable'  // src: PDB 1.10.155
-extern const unsigned char DAT_142c49db8[];
-
-// BSTArrayBase::AddUninitialized  // src: PDB 1.10.155
-uint32_t BSTArrayBase_AddUninitialized(BSTArrayBase* base, ScrapAllocatorFunctor* functor, uint32_t allocSize, uint32_t itemSize);
-
-// BSTArray<BSTSmartPointer<BipedAnim,BSTSmartPointerIntrusiveRefCount>,BSScrapArrayAllocator>  // src: PDB 1.10.155
-struct BipedAnimScrapArray
-{
-    BSScrapArrayAllocator allocator;
-    BSTArrayBase base;
-};
-
-// BSTArray<BSTSmartPointer<BipedAnim,BSTSmartPointerIntrusiveRefCount>,BSScrapArrayAllocator>::Add  // src: PDB 1.10.155
-uint32_t BSTArray_Add_8(BipedAnimScrapArray* array, const BipedAnimPtr* value)
-{
-    ScrapAllocatorFunctor functor;
-    functor.vftable = DAT_142c49db8;
-    functor.pAllocator = &array->allocator;
-    uint32_t index = BSTArrayBase_AddUninitialized(&array->base, &functor, array->allocator.uiAllocSize, 8u);
-    if (index != 0xFFFFFFFFu)
-    {
-        BipedAnimPtr* dest = &array->allocator.pBuffer[index];
-        if (dest != nullptr)
-        {
-            dest->pPtr = value->pPtr;
-            if (value->pPtr != nullptr)
-                _InterlockedIncrement(&value->pPtr->refCount);
-        }
-    }
-    return index;
-}
-}   // namespace f4m_140429760
 
 // @f4 0x140429be0
 // BSTArray<BSTEventSink<BSAnimationGraphEvent> *,BSTArrayHeapAllocator>::AddUninitialized   bstarray.inl:731
@@ -705,26 +423,6 @@ uint32_t BSTEventSourceBSAnimationGraphEventPtrArrayScrap::AddUninitialized()
     return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSourceBSAnimationGraphEvent*));
 }
 }   // namespace f4m_140429cb0
-
-// @f4 0x140429ea0
-// BSTArray<BSTSmartPointer<BipedAnim,BSTSmartPointerIntrusiveRefCount>,BSScrapArrayAllocator>::AddUninitialized   bstarray.inl:731
-namespace f4m_140429eb0 {
-struct BSTSmartPointerBipedAnimBSTSmartPointerIntrusiveRefCount;  // BSTSmartPointer<BipedAnim,BSTSmartPointerIntrusiveRefCount>
-class ScrapHeap;
-
-// BSTArray<BSTSmartPointer<BipedAnim,BSTSmartPointerIntrusiveRefCount>, BSScrapArrayAllocator>
-struct BSTSmartPointerBipedAnimBSTSmartPointerIntrusiveRefCountArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTSmartPointerBipedAnimBSTSmartPointerIntrusiveRefCountArrayScrap::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 8  /* sizeof(BSTSmartPointer<BipedAnim,BSTSmartPointerIntrusiveRefCount>) */);
-}
-}   // namespace f4m_140429eb0
 
 // @f4 0x14042a0e0
 // BSTArray<BSTEventSink<BSAnimationGraphEvent> *,BSTArrayHeapAllocator>::Clear   bstarray.inl:1188
@@ -775,70 +473,6 @@ void NiCamera::BSTArray_Clear_2(bool enable)
 }
 }   // namespace f4m_14042a180
 
-// @f4 0x14042a300
-// BSTArray<BSTSmartPointer<BipedAnim,BSTSmartPointerIntrusiveRefCount>,BSScrapArrayAllocator>::Clear   bstarray.inl:1188
-namespace f4m_14042a310 {
-class MemoryManager
-{
-public:
-    void Deallocate(void* memory, bool aligned);
-};
-
-extern MemoryManager DAT_1438cc980;
-extern int DAT_1438cce00;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-
-struct SharedData;
-void BipedAnim_dtor(SharedData* data);
-
-struct SharedData
-{
-    long refCount;
-
-    ~SharedData() { BipedAnim_dtor(this); }
-
-    static void operator delete(void* memory)
-    {
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        DAT_1438cc980.Deallocate(memory, false);
-    }
-};
-
-class BSScrapArrayAllocator
-{
-public:
-    void* heap;
-    void* data;
-    uint32_t capacity;
-};
-
-struct SharedDataArray : BSScrapArrayAllocator, BSTArrayBase
-{
-    void BSScrapArrayAllocator_Deallocate();
-    void BSTArray_Clear(bool freeMemory);
-};
-
-// Releases every element, optionally frees the block, and empties the array.
-void SharedDataArray::BSTArray_Clear(bool freeMemory)
-{
-    SharedData** items = static_cast<SharedData**>(data);
-    if (items)
-    {
-        uint32_t count = size;
-        for (uint32_t i = 0; i < count; ++i)
-        {
-            SharedData* item = items[i];
-            if (item && _InterlockedDecrement(&item->refCount) == 0)
-                delete item;
-        }
-        if (freeMemory)
-            BSScrapArrayAllocator_Deallocate();
-        size = 0;
-    }
-}
-}   // namespace f4m_14042a310
-
 // @f4 0x14042a9b0
 // BSTArray<BSTEventSource<BSAnimationGraphEvent> *,BSScrapArrayAllocator>::DestructItems   bstarray.inl:1452
 namespace f4m_14042a9c0 {
@@ -847,63 +481,6 @@ void BSTArray_DestructItems_2()
 {
 }
 }   // namespace f4m_14042a9c0
-
-// @f4 0x14042aa30
-// BSTArray<BSTSmartPointer<BipedAnim,BSTSmartPointerIntrusiveRefCount>,BSScrapArrayAllocator>::DestructItems   bstarray.inl:1452
-namespace f4m_14042aa40 {
-class MemoryManager;
-extern MemoryManager DAT_1438cc980;
-extern int DAT_1438cce00;
-void MemoryManager_UpdateInitState(MemoryManager*, int*);
-void MemoryManager_Deallocate(MemoryManager*, void*, bool);
-
-class BipedAnim {
-public:
-    long refCount;
-    void BipedAnim_dtor() throw();
-    ~BipedAnim() { BipedAnim_dtor(); }
-    static void operator delete(void* storage) {
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        MemoryManager_Deallocate(&DAT_1438cc980, storage, false);
-    }
-};
-
-class ScrapHeap;
-class BSScrapArrayAllocator {
-protected:
-    ScrapHeap* allocator;
-    void* data;
-    unsigned capacity;
-};
-
-struct BSTSmartPointerIntrusiveRefCount;
-template<class T, class Policy> class BSTSmartPointer {
-    T* pPtr;
-public:
-    ~BSTSmartPointer() {
-        T* entry = pPtr;
-        if (entry && _InterlockedDecrement(&entry->refCount) == 0)
-            delete entry;
-    }
-};
-
-template<class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-    void DestructItems(unsigned aiStartIndex, unsigned aiCount);
-};
-
-typedef BSTSmartPointer<BipedAnim, BSTSmartPointerIntrusiveRefCount> BipedPtr;
-
-template<>
-// src: PC_PDB_2019 0x14042aa40
-void BSTArray<BipedPtr, BSScrapArrayAllocator>::DestructItems(unsigned aiStartIndex, unsigned aiCount)
-{
-    BipedPtr* next = static_cast<BipedPtr*>(data) + aiStartIndex;
-    for (unsigned i = 0; i < aiCount; ++i, ++next)
-        next->~BipedPtr();
-}
-}   // namespace f4m_14042aa40
 
 // @f4 0x14042b870
 // BSTArray<BSTEventSource<BSAnimationGraphEvent> *,BSScrapArrayAllocator>::InitialReserve   bstarray.inl:1486
@@ -926,20 +503,6 @@ bool ScrapPointerArray14042b880::BSTArray_InitialReserve(uint32_t capacity)
     return BSTArrayBase_InitialReserve(&base, functor, capacity, sizeof(void*));
 }
 }   // namespace f4m_14042b880
-
-// @f4 0x14042b930
-// BSTArray<BSTSmartPointer<BipedAnim,BSTSmartPointerIntrusiveRefCount>,BSScrapArrayAllocator>::InitialReserve   bstarray.inl:1486
-namespace f4m_14042b940 {
-struct DispatchView14042b940 { const void* dispatch; void* receiver; };
-extern const char DAT_142c49db8[];
-void BSTArrayBase_InitialReserve(void* storage, const DispatchView14042b940* view, uint32_t index, uint32_t width);
-
-void BSTArray_InitialReserve_4(void* self, uint32_t index)
-{
-    DispatchView14042b940 view = { DAT_142c49db8, self };
-    BSTArrayBase_InitialReserve(static_cast<unsigned char*>(self) + 0x18, &view, index, 8);
-}
-}   // namespace f4m_14042b940
 
 // @f4 0x14042bea0
 // BSTArray<BSTEventSink<BSAnimationGraphEvent> *,BSTArrayHeapAllocator>::MoveItems   bstarray.inl:1478
@@ -1027,19 +590,3 @@ uint64_t** Object::BSTArray_end_5(uint64_t** result)
     return result;
 }
 }   // namespace f4m_14042fa50
-
-// @f4 0x14042fbf0
-// BSTArray<BSTSmartPointer<BipedAnim,BSTSmartPointerIntrusiveRefCount>,BSScrapArrayAllocator>::end   bstarray.inl:308
-namespace f4m_14042fc00 {
-uint64_t BSTArray_end_14(uint64_t arg1, uint64_t arg2)
-{
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg1 + 0x18);
-    if (!(value1 != 0)) {
-        *reinterpret_cast<uint64_t*>(arg2) = 0;
-        return arg2;
-    }
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
-    *reinterpret_cast<uint64_t*>(arg2) = value2 + (static_cast<uint64_t>(value1) * 8);
-    return arg2;
-}
-}   // namespace f4m_14042fc00

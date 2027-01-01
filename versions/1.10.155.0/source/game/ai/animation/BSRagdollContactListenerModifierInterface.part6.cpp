@@ -64,50 +64,6 @@ bool KeyedTable::BSTScatterTableBase_SetAtIfNotPresentImpl(const KeyPointer& key
 }
 }   // namespace f4m_140f9e130
 
-// @f4 0x140f9ee70
-// hkRefPtr<BSRagdollContactListenerModifier>::~hkRefPtr<BSRagdollContactListenerModifier>   hkrefptr.inl:61
-namespace f4m_140f9ee80 {
-class hkClass;
-
-class hkReferencedObject140f9ee80 {
-public:
-    virtual ~hkReferencedObject140f9ee80();
-    virtual void ReservedVirtual();
-    virtual const hkClass* GetClassType() const;
-    virtual void DeleteThisReferencedObject();
-
-    struct ReferenceFields140f9ee80 {
-        uint16_t referenceCount;
-        uint16_t memorySizeAndFlags;
-    };
-
-    union ReferenceState {
-        ReferenceFields140f9ee80 fields;
-        volatile long packed;
-    } reference;
-};
-
-// src: reasoned name from decrementing the packed Havok reference count and clearing the slot.
-void ResetHavokReferenceSlot_140f9ee80(hkReferencedObject140f9ee80*& slot)
-{
-    const uint32_t referenceCountMask = 0xffff;
-    hkReferencedObject140f9ee80* object = slot;
-    if (object && object->reference.fields.memorySizeAndFlags != 0) {
-        long previous;
-        long next;
-        do {
-            previous = object->reference.packed;
-            const uint32_t bits = static_cast<uint32_t>(previous);
-            next = static_cast<long>(bits ^ ((bits ^ (bits - 1)) & referenceCountMask));
-        } while (_InterlockedCompareExchange(&object->reference.packed, next, previous) != previous);
-        if ((next & referenceCountMask) == 0) {
-            object->DeleteThisReferencedObject();
-        }
-    }
-    slot = nullptr;
-}
-}   // namespace f4m_140f9ee80
-
 // @f4 0x140f9eed0
 // hkRefPtr<hknpRagdoll>::~hkRefPtr<hknpRagdoll>   hkrefptr.inl:61
 namespace f4m_140f9eee0 {

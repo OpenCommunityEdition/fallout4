@@ -15,65 +15,6 @@
 #include "MemoryManager.h"
 #include <stdexcept>
 
-// @f4 0x1406877a0
-// <lambda_3917b636d00e7b1a4c4f23c1c804481b>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_1406877b0 {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
-extern OwnerStandIn* DAT_1458cd0a0;
-void BSResource_Streamer_RescheduleEntry(void* queue, uint64_t value, uint32_t key);
-
-// Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_3917b636_op_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry(&DAT_1458cd0a0->field_0200, *value, *key);
-    }
-    return false;
-}
-}   // namespace f4m_1406877b0
-
-// @f4 0x1406877f0
-// <lambda_4b8419320259b2f2cc53891aa22d910e>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140687800 {
-// Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
-// dispatcher's sink, then reports success.
-
-struct Record {
-    uint32_t field_00;
-    uint32_t field_04;
-    uint32_t field_08;
-    volatile uint32_t flags;
-};
-
-struct DispatchSink {
-    uint32_t field_00;
-};
-
-struct Dispatcher {
-    uint64_t field_00[0x20];
-    DispatchSink sink;
-};
-
-extern Dispatcher* DAT_1458cd0a0;
-
-void BSResource_EntryDBBase_ForceLoadEntry(DispatchSink* sink, Record* record);
-
-bool lambda_4b841932_op_call(void* unused, Record** recordSlot) {
-    Record* record = *recordSlot;
-    Dispatcher* dispatcher = DAT_1458cd0a0;
-    uint32_t kind = record->flags & 0x70000000;
-    if (kind == 0x10000000 || kind == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry(&dispatcher->sink, record);
-        record->flags;
-    }
-    return true;
-}
-}   // namespace f4m_140687800
-
 // @f4 0x140687840
 // BSFaceGenUtils::FaceGenData::FaceGenData   bsfacegenutils.cpp:3575
 namespace f4m_140687850 {
@@ -4959,27 +4900,6 @@ BSContainer::ForEachResult_1406907f0 ClothLambda_1406907f0::lambda_70f6e012_op_c
 }
 }   // namespace f4m_1406907f0
 
-// @f4 0x1406908d0
-// <lambda_a8dc1c3c8d08c8f020feaa69277f457d>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_1406908e0 {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
-extern OwnerStandIn* DAT_1458d08a0;
-void BSResource_Streamer_RescheduleEntry_2(void* queue, uint64_t value, uint32_t key);
-
-// Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_a8dc1c3c_op_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_2(&DAT_1458d08a0->field_0200, *value, *key);
-    }
-    return false;
-}
-}   // namespace f4m_1406908e0
-
 // @f4 0x140690950
 // <lambda_855723b0ac0c505c33124875870b0440>::operator()   bsqueuedresourcecollection.h:216
 namespace f4m_140690960 {
@@ -5021,72 +4941,6 @@ bool lambda_2d29e79c_op_call(uint32_t* key, uint64_t* value) {
     return false;
 }
 }   // namespace f4m_1406909e0
-
-// @f4 0x140690a90
-// <lambda_d4a4b0ac75977fca2655570bed6f2cd7>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140690aa0 {
-// Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
-// dispatcher's sink, then reports success.
-
-struct Record {
-    uint32_t field_00;
-    uint32_t field_04;
-    uint32_t field_08;
-    volatile uint32_t flags;
-};
-
-struct DispatchSink {
-    uint32_t field_00;
-};
-
-struct Dispatcher {
-    uint64_t field_00[0x20];
-    DispatchSink sink;
-};
-
-extern Dispatcher* DAT_1458d08a0;
-
-void BSResource_EntryDBBase_ForceLoadEntry_2(DispatchSink* sink, Record* record);
-
-bool lambda_d4a4b0ac_op_call(void* unused, Record** recordSlot) {
-    Record* record = *recordSlot;
-    Dispatcher* dispatcher = DAT_1458d08a0;
-    uint32_t kind = record->flags & 0x70000000;
-    if (kind == 0x10000000 || kind == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_2(&dispatcher->sink, record);
-        record->flags;
-    }
-    return true;
-}
-}   // namespace f4m_140690aa0
-
-// @f4 0x140690ae0
-// <lambda_d4a4b0ac75977fca2655570bed6f2cd7>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140690af0 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1458d08a0;
-
-void BSResource_EntryDBBase_ForceLoadEntry_2(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_d4a4b0ac(ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1458d08a0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_2(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_140690af0
 
 // @f4 0x140690ba0
 // <lambda_e0b6b66a240feeb7bb97097ed27b43a6>::operator()   bsqueuedresourcecollection.h:251
@@ -5581,31 +5435,6 @@ CacheWrapper::TEntry* CacheWrapper::AcquireImpl(
 
 } // namespace anon_140690de0
 }   // namespace f4m_140690de0
-
-// @f4 0x140691180
-// AllocateSufficient<BGSHeadPart *,BSScrapArrayAllocator>   bstarrayalg.h:162
-namespace f4m_140691190 {
-struct BGSHeadPart;  // BGSHeadPart
-class ScrapHeap;
-
-// BSTArrayBase::SetAllocSize  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_SetAllocSize(BSTArrayBase& array, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t capacity, uint32_t newSize, uint32_t itemSize);
-
-// BSTArray<BGSHeadPart*, BSScrapArrayAllocator>
-struct BGSHeadPartPtrArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    
-};
-
-// Grows the block so that count more items fit.  src: modding community (Buffout 4 PDB)
-void AllocateSufficient(BGSHeadPartPtrArrayScrap& array, uint32_t count)
-{
-    uint32_t needed = array.size + count;
-    if (needed > array.capacity) {
-        BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(&array);
-        BSTArrayBase_SetAllocSize(array, allocator, array.capacity, needed, sizeof(BGSHeadPart*));
-    }
-}
-}   // namespace f4m_140691190
 
 // @f4 0x140691330
 // ArrayQuickSortRecursive<BSFaceGenUtils::`anonymous namespace'::BoneData,BSFaceGenUtils::A0xaf892cc2::SortFunctor,BSTArrayHeapAllocator>   bstarrayalg.inl:75
@@ -7878,120 +7707,6 @@ uint32_t BSVisit_TraverseScenegraphNodes(NiAVObject* object, Visitor* visitor)
 }
 }   // namespace f4m_1406929f0
 
-// @f4 0x140692aa0
-// std::_Allocate<float>   xmemory0:22
-namespace f4m_140692ab0 {
-// std_Allocate: allocates room for a_count 4-byte items from the engine heap; throws bad_alloc when the size
-// overflows or the heap has no room, returns null for a count of zero.
-// src: reasoned (the shape of an STL allocator's allocate over the engine heap)
-
-extern MemoryManager DAT_1438cc980;  // the heap
-extern int32_t DAT_1438cce00;        // the heap start-up state: 2 once it is ready
-void MemoryManager_UpdateInitState(MemoryManager* a_heap, int32_t* a_state);  // starts the heap on first use
-
-struct Item_140692ab0 {
-    uint32_t unk00;  // 00
-};
-
-// The engine's allocation: start the heap if needed, then take the block from it.
-inline void* HeapAllocate_140692ab0(size_t a_size)
-{
-    if (DAT_1438cce00 != 2) {
-        MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-    }
-    return DAT_1438cc980.Allocate(a_size, 0, false);
-}
-
-Item_140692ab0* std_Allocate(size_t a_count)
-{
-    void* block = 0;
-    if (a_count == 0) {
-    } else if (static_cast<size_t>(-1) / sizeof(Item_140692ab0) < a_count ||
-               (block = HeapAllocate_140692ab0(a_count * sizeof(Item_140692ab0))) == 0) {
-        std::_Xbad_alloc();
-    }
-    return static_cast<Item_140692ab0*>(block);
-}
-}   // namespace f4m_140692ab0
-
-// @f4 0x140692b40
-// std::_Move<float *,float *>   xutility:2485
-namespace f4m_140692b50 {
-// src: reasoned name - moves a range of 4-byte elements onto another buffer and returns the position after them.
-unsigned int *std_Move(unsigned int *source, unsigned int *end, unsigned int *target)
-{
-    size_t count = (size_t)(end - source);
-    memmove(target, source, count * sizeof(unsigned int));
-    return target + count;
-}
-}   // namespace f4m_140692b50
-
-// @f4 0x140692b80
-// std::_Move<float *,float *>   xutility:2474
-namespace f4m_140692b90 {
-// src: reasoned name - moves a range of 4-byte elements onto another buffer and returns the position after them.
-unsigned int *std_Move_2(unsigned int *source, unsigned int *end, unsigned int *target)
-{
-    size_t count = (size_t)(end - source);
-    memmove(target, source, count * sizeof(unsigned int));
-    return target + count;
-}
-}   // namespace f4m_140692b90
-
-// @f4 0x140692bc0
-// std::vector<float,std::allocator<float> >::_Umove<float *>   vector:1557
-namespace f4m_140692bd0 {
-uint32_t* std_vector_Umove(uint32_t* object, uint32_t* sourceBegin, uint32_t* sourceEnd, uint32_t* destination)
-{
-    size_t count = sourceEnd - sourceBegin;
-    return (uint32_t*)memmove(destination, sourceBegin, count * sizeof(uint32_t)) + count;
-}
-}   // namespace f4m_140692bd0
-
-// @f4 0x140692bf0
-// std::_Uninit_def_fill_n<float,unsigned __int64,float>   xmemory:659
-namespace f4m_140692c00 {
-void std_Uninit_def_fill_n(uint32_t* destination, uint64_t count)
-{
-    for (uint64_t index = 0; index < count; ++index)
-    {
-        destination[index] = 0;
-    }
-}
-}   // namespace f4m_140692c00
-
-// @f4 0x140692c10
-// std::_Uninit_move<float,float,float>   xmemory:458
-namespace f4m_140692c20 {
-uint32_t* std_Uninit_move(uint32_t* sourceBegin, uint32_t* sourceEnd, uint32_t* destination)
-{
-    size_t count = sourceEnd - sourceBegin;
-    return (uint32_t*)memmove(destination, sourceBegin, count * sizeof(uint32_t)) + count;
-}
-}   // namespace f4m_140692c20
-
-// @f4 0x140692c40
-// std::_Uninitialized_default_fill_n<float *,unsigned __int64,std::_Wrap_alloc<std::allocator<float> > >   xmemory:668
-namespace f4m_140692c50 {
-void std_Uninitialized_default_fill_n(uint32_t* destination, uint64_t count)
-{
-    for (uint64_t index = 0; index < count; ++index)
-    {
-        destination[index] = 0;
-    }
-}
-}   // namespace f4m_140692c50
-
-// @f4 0x140692c60
-// std::_Uninitialized_move<float *,float *,std::_Wrap_alloc<std::allocator<float> > >   xmemory:471
-namespace f4m_140692c70 {
-uint32_t* std_Uninitialized_move(uint32_t* sourceBegin, uint32_t* sourceEnd, uint32_t* destination)
-{
-    size_t count = sourceEnd - sourceBegin;
-    return (uint32_t*)memmove(destination, sourceBegin, count * sizeof(uint32_t)) + count;
-}
-}   // namespace f4m_140692c70
-
 // @f4 0x140692cf0
 // BSTArray<BSFaceGenUtils::`anonymous namespace'::BoneData,BSTArrayHeapAllocator>::BSTArray<BSFaceGenUtils::`anonymous namespace'::BoneData,BSTArrayHeapAllocator>   bstarray.inl:43
 namespace f4m_140692d00 {
@@ -8102,44 +7817,6 @@ FR2MatrixVTC<float>& FR2MatrixVTC<float>::operator=(const FR2MatrixVTC<float>& o
     return *this;
 }
 }   // namespace f4m_140693070
-
-// @f4 0x1406930c0
-// NiPointer<BSTextureArray::StaticTextureIndexed>::operator=   nismartpointer.h:155
-namespace f4m_1406930d0 {
-// Private stand-ins (Q5 debt): reference-counted objects with the count at
-// +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
-// with 1 in edx to free).
-struct RefCounted42a {
-    virtual void reset();
-    virtual void deleteSelf(unsigned long flags);
-    long count;                       // 0x08
-};
-
-struct RefCell42a {
-    RefCounted42a* held;              // 0x00
-};
-
-// Replaces the held pointer: raises the newcomer's count, stores it, then
-// drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_op_assign(RefCell42a* self, RefCounted42a* next)
-{
-    RefCounted42a* prev = self->held;
-
-    if (prev != next) {
-        if (next != NULL) {
-            _InterlockedIncrement(&next->count);
-        }
-        self->held = next;
-        if (prev != NULL) {
-            if (_InterlockedDecrement(&prev->count) == 0) {
-                prev->deleteSelf(reinterpret_cast<unsigned long>(next));
-            }
-        }
-    }
-
-    return self;
-}
-}   // namespace f4m_1406930d0
 
 // @f4 0x140693110
 // FR2MatrixVTC<float>::operator==   matrixvt.hpp:232
@@ -8903,35 +8580,6 @@ bool List::TESNPC_IsHeadPartInArray(void* item) {
 }
 }   // namespace f4m_1406940a0
 
-// @f4 0x1406942f0
-// BSTArray<BGSHeadPart *,BSScrapArrayAllocator>::SetAllocSize   bstarray.inl:451
-namespace f4m_140694300 {
-// The scrap-heap block of an array.  src: RTTI (class key); layout: modding community
-class BSScrapArrayAllocator {
-public:
-    void* allocator;
-    void* data;
-    uint32_t capacity;
-    uint32_t unknown014;
-};
-
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-class Array : public BSScrapArrayAllocator, public BSTArrayBase {
-public:
-    void BSTArray_SetAllocSize(uint32_t count);
-};
-
-void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
-
-// Resizes to the count, growing through the allocator.
-void Array::BSTArray_SetAllocSize(uint32_t count)
-{
-    uint32_t oldCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, count, 8);
-}
-}   // namespace f4m_140694300
-
 // @f4 0x140694420
 // BSTArray<BSFaceGenUtils::`anonymous namespace'::BoneData,BSTArrayHeapAllocator>::SetSize   bstarray.inl:380
 namespace f4m_140694430 {
@@ -9175,135 +8823,6 @@ void FloatVector_1406946f0::std_vector_Reallocate(unsigned __int64 count)
 }
 }   // namespace f4m_1406946f0
 
-// @f4 0x1406947f0
-// std::vector<float,std::allocator<float> >::_Reserve   vector:1525
-namespace f4m_140694800 {
-// std::vector<float>::_Reserve(unsigned___int64)  // src: modding community (Buffout 4 PDB)
-struct float_Vector {
-    // float: 4 bytes (from max_size()).  src: modding community (Buffout 4 PDB)
-    struct Item {
-        uint8_t bytes[4];
-    };
-
-    size_t size() const { return _Mylast - _Myfirst; }
-    size_t max_size() const { return (size_t)-1 / sizeof(Item); }
-    size_t _Unused_capacity() const { return _Myend - _Mylast; }
-    size_t capacity() const { return _Myend - _Myfirst; }
-
-    void _Reserve(size_t count);
-    // Grows by half, or at least to count.  src: modding community (Buffout 4 PDB)
-    size_t _Grow_to(size_t count) const
-    {
-        size_t newCapacity = capacity();
-        newCapacity = max_size() - newCapacity / 2 < newCapacity ? 0 : newCapacity + newCapacity / 2;
-        if (newCapacity < count)
-            newCapacity = count;
-        return newCapacity;
-    }
-    // std::vector::_Reallocate  // src: modding community (Buffout 4 PDB)
-    void std_vector_Reallocate(size_t count);
-
-    Item* _Myfirst;
-    Item* _Mylast;
-    Item* _Myend;
-};
-
-// Makes room for count more elements, growing the block exponentially.  src: modding community (Buffout 4 PDB)
-void float_Vector::_Reserve(size_t count)
-{
-    if (_Unused_capacity() < count) {
-        if (max_size() - size() < count)
-            std::_Xlength_error("vector<T> too long");
-        std_vector_Reallocate(_Grow_to(size() + count));
-    }
-}
-}   // namespace f4m_140694800
-
-// @f4 0x140694890
-// std::vector<float,std::allocator<float> >::_Xlen   vector:1666
-namespace f4m_1406948a0 {
-// std_vector_Xlen: a std::vector growth check that failed: throws length_error("vector<T> too long").
-// src: the string in the executable; std::vector<T>::_Xlen in the Visual C++ 2012 library
-
-void std_vector_Xlen()
-{
-    std::_Xlength_error("vector<T> too long");
-}
-}   // namespace f4m_1406948a0
-
-// @f4 0x1406948b0
-// std::_Wrap_alloc<std::allocator<float> >::allocate   xmemory0:875
-namespace f4m_1406948c0 {
-// std_Wrap_alloc_allocate: allocates room for a_count 4-byte items from the engine heap; throws bad_alloc when the size
-// overflows or the heap has no room, returns null for a count of zero.
-// src: reasoned (the shape of an STL allocator's allocate over the engine heap)
-
-extern MemoryManager DAT_1438cc980;  // the heap
-extern int32_t DAT_1438cce00;        // the heap start-up state: 2 once it is ready
-void MemoryManager_UpdateInitState(MemoryManager* a_heap, int32_t* a_state);  // starts the heap on first use
-
-struct Item_1406948c0 {
-    uint32_t unk00;  // 00
-};
-
-// The engine's allocation: start the heap if needed, then take the block from it.
-inline void* HeapAllocate_1406948c0(size_t a_size)
-{
-    if (DAT_1438cce00 != 2) {
-        MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-    }
-    return DAT_1438cc980.Allocate(a_size, 0, false);
-}
-
-// The allocator object; this function does not use it.
-struct Allocator_1406948c0 {
-    Item_1406948c0* std_Wrap_alloc_allocate(size_t a_count);
-};
-
-Item_1406948c0* Allocator_1406948c0::std_Wrap_alloc_allocate(size_t a_count)
-{
-    void* block = 0;
-    if (a_count == 0) {
-    } else if (static_cast<size_t>(-1) / sizeof(Item_1406948c0) < a_count ||
-               (block = HeapAllocate_1406948c0(a_count * sizeof(Item_1406948c0))) == 0) {
-        std::_Xbad_alloc();
-    }
-    return static_cast<Item_1406948c0*>(block);
-}
-}   // namespace f4m_1406948c0
-
-// @f4 0x140694920
-// std::allocator<float>::allocate   xmemory0:590
-namespace f4m_140694930 {
-namespace std {
-__declspec(noreturn) __declspec(dllimport) void __cdecl _Xbad_alloc();
-}
-
-void* MemoryManager_Allocate(void* pool, size_t size, size_t alignment, int flags);
-void MemoryManager_UpdateInitState(void* pool, void* flag);
-
-extern int DAT_1438cce00;
-extern char DAT_1438cc980;
-
-// Allocates storage for the given number of 4-byte elements; throws std::bad_alloc when too large or out of memory.
-void* std_allocator_allocate(void* unused, size_t count)
-{
-    void* result = 0;
-    if (count) {
-        if (count <= 0x3fffffffffffffff) {
-            if (DAT_1438cce00 != 2) {
-                MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-            }
-            result = MemoryManager_Allocate(&DAT_1438cc980, count * 4, 0, 0);
-        }
-        if (!result) {
-            std::_Xbad_alloc();
-        }
-    }
-    return result;
-}
-}   // namespace f4m_140694930
-
 // @f4 0x140694a20
 // std::vector<float,std::allocator<float> >::erase   vector:1381
 namespace f4m_140694a30 {
@@ -9380,45 +8899,6 @@ float Matrix::FR2MatrixVTC_lengthSqr() const
 }
 }   // namespace f4m_140694af0
 
-// @f4 0x140694c30
-// std::vector<float,std::allocator<float> >::push_back   vector:836
-namespace f4m_140694c40 {
-// A std::vector<uint32_t> (VC11 layout: first, last, end).
-struct UIntVector140694c40 {
-    uint32_t* first;  // 00
-    uint32_t* last;   // 08
-    uint32_t* end;    // 10
-
-    void std_vector_push_back(const uint32_t& value);
-};
-// vector::_Reserve(count).
-void std_vector_Reserve(UIntVector140694c40* vector, size_t count);
-
-// src: VC11 <vector> - std::vector<uint32_t>::push_back (handles a value that lives inside the vector).
-void UIntVector140694c40::std_vector_push_back(const uint32_t& value)
-{
-    if (&value < last && first <= &value)
-    {
-        size_t index = &value - first;
-        if (last == end)
-        {
-            std_vector_Reserve(this, 1);
-        }
-        new (last) uint32_t(first[index]);
-        ++last;
-    }
-    else
-    {
-        if (last == end)
-        {
-            std_vector_Reserve(this, 1);
-        }
-        new (last) uint32_t(value);
-        ++last;
-    }
-}
-}   // namespace f4m_140694c40
-
 // @f4 0x142a54350
 // SubgraphDataUtils::`dynamic initializer for 'EmptyIdentifierSC''   bssubgraphdatatypes.h:71
 namespace f4m_142a54360 {
@@ -9478,18 +8958,6 @@ float bhkConvert_init_fBS2HkScaleSC()
 }
 }   // namespace f4m_142a543d0
 
-// @f4 0x142a54610
-// Movement::Constants::`dynamic initializer for 'fMaxAngleToConsiderForwardC''   movementdefines.h:247
-namespace f4m_142a54620 {
-extern float DEG_15_f;
-extern float fMaxAngleToConsiderForwardC_f;
-
-void Movement_Constants_init_fMaxAngleToConsiderForwardC()
-{
-    fMaxAngleToConsiderForwardC_f = DEG_15_f;
-}
-}   // namespace f4m_142a54620
-
 // @f4 0x142a54630
 // AnimationSpeedInformationConstants::`dynamic initializer for 'fMaxDirectionAngleDifferenceToDetermineAlignedSC''   animationspeedinformation.h:148
 namespace f4m_142a54640 {
@@ -9501,30 +8969,6 @@ void AnimationSpeedInformationConstants_init_fMaxDirectionAngleDifferenceToDeter
     fMaxDirectionAngleDifferenceToDetermineAlignedSC_f = DEG_15_f;
 }
 }   // namespace f4m_142a54640
-
-// @f4 0x142a54650
-// Movement::Constants::`dynamic initializer for 'fSmallAngleS''   movementdefines.h:205
-namespace f4m_142a54660 {
-extern float DEG_1_f;
-extern float fSmallAngleS_f;
-
-void Movement_Constants_init_fSmallAngleS()
-{
-    fSmallAngleS_f = DEG_1_f;
-}
-}   // namespace f4m_142a54660
-
-// @f4 0x142a54670
-// Movement::Constants::`dynamic initializer for 'fSmallAngleSpeedS''   movementdefines.h:208
-namespace f4m_142a54680 {
-extern float DEG_1_f;
-extern float fSmallAngleSpeedS_f;
-
-void Movement_Constants_init_fSmallAngleSpeedS()
-{
-    fSmallAngleSpeedS_f = DEG_1_f;
-}
-}   // namespace f4m_142a54680
 
 // @f4 0x142a54690
 // bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61

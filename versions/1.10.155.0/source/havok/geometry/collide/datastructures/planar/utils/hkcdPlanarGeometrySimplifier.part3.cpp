@@ -606,58 +606,6 @@ begin:
 } // namespace hkAlgorithm
 }   // namespace f4m_141ff02d0
 
-// @f4 0x141ff0510
-// hkLocalArray<hkHandle<unsigned int,0,hkcdPlanarGeometryPolygonCollection::PolygonIdDiscriminant> >::hkLocalArray<hkHandle<unsigned int,0,hkcdPlanarGeometryPolygonCollection::PolygonIdDiscriminant> >   hklocalarray.h:35
-namespace f4m_141ff0520 {
-extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
-extern "C" void* hkLifoAllocator_allocateFromNewSlab(void* lifo, int32_t alignedBytes);
-
-struct hkLifoAllocator_141ff0520 {
-    uint8_t pad00[0x10];
-    int32_t m_slabSize;
-    uint32_t pad14;
-    uint8_t* m_cur;
-    uint8_t* m_end;
-};
-
-struct hkLocalArray_141ff0520 {
-    uint32_t* m_data;
-    int32_t m_size;
-    int32_t m_capacityAndFlags;
-    uint32_t* m_localMemory;
-    int32_t m_initialCapacity;
-
-    hkLocalArray_141ff0520(int32_t capacity);
-};
-
-// Constructs a Havok LIFO-backed local array with the requested initial capacity.
-// src: PC_PDB_2019 0x141ff0520
-hkLocalArray_141ff0520::hkLocalArray_141ff0520(int32_t capacity)
-    : m_data(nullptr)
-    , m_size(0)
-    , m_capacityAndFlags(static_cast<int32_t>(0x80000000u))
-    , m_initialCapacity(capacity)
-{
-    uint32_t* mem = nullptr;
-    if (capacity != 0) {
-        hkLifoAllocator_141ff0520* lifo = static_cast<hkLifoAllocator_141ff0520*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        int32_t alignedBytes = ((capacity * static_cast<int32_t>(sizeof(uint32_t))) + 0x7f) & ~0x7f;
-        uint8_t* cur = lifo->m_cur;
-        uint8_t* next = cur + alignedBytes;
-        if (alignedBytes <= lifo->m_slabSize && next <= lifo->m_end) {
-            lifo->m_cur = next;
-            mem = reinterpret_cast<uint32_t*>(cur);
-        } else {
-            mem = static_cast<uint32_t*>(hkLifoAllocator_allocateFromNewSlab(lifo, alignedBytes));
-        }
-    }
-    m_data = mem;
-    m_localMemory = mem;
-    m_capacityAndFlags = capacity | static_cast<int32_t>(0x80000000u);
-}
-}   // namespace f4m_141ff0520
-
 // @f4 0x141ff0860
 // hkndPlanarSimplificationImpl::Simplifier::~Simplifier
 namespace f4m_141ff0870 {

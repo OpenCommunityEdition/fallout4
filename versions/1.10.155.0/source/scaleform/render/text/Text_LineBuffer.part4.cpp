@@ -1786,33 +1786,6 @@ void LineBuffer::Line::InitLine8()
 }}}
 }   // namespace f4m_1423eaee0
 
-// @f4 0x1423eaef0
-// Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Render::Text::LineBuffer::Line *,Scaleform::AllocatorLH<Scaleform::Render::Text::LineBuffer::Line *,2>,Scaleform::ArrayDefaultPolicy> >::InsertAt   sf_array.h:597
-namespace f4m_1423eaf00 {
-struct Buffer
-{
-    void** items;
-    uint64_t count;
-};
-
-extern "C" void Scaleform_ArrayData_Resize(Buffer* object, uint64_t count);
-extern "C" void memmove_f(void* destination, const void* source, uint64_t size);
-
-void Scaleform_ArrayBase_InsertAt(Buffer* object, uint64_t index, void* const& source)
-{
-    Scaleform_ArrayData_Resize(object, object->count + 1);
-    uint64_t count = object->count;
-    if (index < count - 1)
-    {
-        void** items = object->items;
-        memmove_f(&items[index + 1], &items[index], (count - index - 1) * 8);
-    }
-    void** slot = &object->items[index];
-    if (slot != NULL)
-        *slot = source;
-}
-}   // namespace f4m_1423eaf00
-
 // @f4 0x1423eaf60
 // Scaleform::Render::Text::LineBuffer::InsertNewLine   text_linebuffer.cpp:257
 namespace f4m_1423eaf70 {
@@ -2918,89 +2891,6 @@ void LineBuffer::RemoveLines(unsigned index, unsigned count)
 }
 }}}
 }   // namespace f4m_1423eb5f0
-
-// @f4 0x1423eb6f0
-// Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Render::Text::LineBuffer::Line *,Scaleform::AllocatorLH<Scaleform::Render::Text::LineBuffer::Line *,2>,Scaleform::ArrayDefaultPolicy> >::RemoveMult   sf_array.h:558
-namespace f4m_1423eb700 {
-struct vc0 {
-    virtual void s0();
-    virtual void s1();
-    virtual void s2();
-    virtual void s3();
-    virtual void s4();
-    virtual void s5();
-    virtual void s6();
-    virtual void s7();
-    virtual void s8();
-    virtual void s9();
-    virtual void s10();
-    virtual void s11();
-    virtual __int64 s12(__int64, __int64, __int64);
-};
-
-extern unsigned char Scaleform_Memory_pGlobalHeap[];
-extern "C" void* memmove(void*, const void*, __int64);
-
-void Scaleform_ArrayBase_RemoveMultipleAt(__int64 a0, __int64 a1, __int64 a2)
-{
-    __int64 v1004;
-    __int64 v1005;
-    __int64 v1006;
-    __int64 v1007;
-    __int64 v1008;
-    __int64 v1009;
-    __int64 v1010;
-    __int64 v1011;
-    __int64 v1001;
-    __int64 v1026;
-    __int64 v1027;
-    __int64 v1028;
-    __int64 v1029;
-    __int64 v1030;
-    __int64 v1031;
-    __int64 v1032;
-    __int64 t3;
-    __int64 t10;
-    __int64 t11;
-    v1004 = (__int64)((__int64)(a2));
-    v1005 = (__int64)(*(__int64*)((char*)((__int64)(a0)) + 8));
-    v1006 = (__int64)((__int64)(a1));
-    v1007 = (__int64)((__int64)(a0));
-    if (v1005 == v1004) {
-        v1008 = (unsigned int)((unsigned int)0);
-        if (v1005 != (__int64)0) {
-            t3 = (__int64)((__int64)*(__int64*)((char*)((__int64)(a0)) + 16) & (__int64)(-2));
-            if ((unsigned __int64)(t3) > (unsigned __int64)0) {
-                v1009 = (__int64)(*(__int64*)((char*)((__int64)(a0))));
-                if (v1009 != (__int64)0) {
-                    v1010 = (__int64)((__int64)(*(__int64*)Scaleform_Memory_pGlobalHeap));
-                    v1011 = (__int64)(*(__int64*)((char*)(v1010)));
-                    v1001 = (__int64)((vc0*)(v1010))->s12((__int64)(v1009), (__int64)(v1005), (__int64)(v1006));
-                    *(__int64*)((char*)(v1007)) = (__int64)(v1008);
-                }
-                *(__int64*)((char*)(v1007) + 16) = (__int64)(v1008);
-            }
-        }
-        do {
-            *(__int64*)((char*)(v1007) + 8) = (__int64)(v1008);
-            v1004 = (__int64)((__int64)0);
-        } while (v1004 != (__int64)0);
-        return;
-    }
-    v1026 = (__int64)(*(__int64*)((char*)((__int64)(a0))));
-    v1027 = (__int64)(v1005 - (__int64)(a1));
-    v1028 = (__int64)((__int64)(a1) + v1004);
-    t10 = (__int64)(v1028 << (int)3);
-    v1029 = (__int64)(v1026 + t10);
-    v1030 = (__int64)(v1027 - v1004);
-    t11 = (__int64)(v1006 << (int)3);
-    v1031 = (__int64)(v1026 + t11);
-    v1032 = (__int64)(v1030 << (unsigned char)3);
-    memmove((void*)v1031, (void*)v1029, v1032);
-    *(__int64*)((char*)(v1007) + 8) -= v1004;
-    return;
-}
-}   // namespace f4m_1423eb700
 
 // @f4 0x1423eb830
 // Scaleform::Render::Text::LineBuffer::GlyphInserter::ResetTo   text_linebuffer.cpp:75

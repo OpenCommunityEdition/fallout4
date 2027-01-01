@@ -96,7 +96,6 @@
 "?MemoryManager_UpdateInitState@f4m_140cfe4d0@@YAXPEAVMemoryManager@@PEAH@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
 "?MemoryManager_UpdateInitState@f4m_140cfe5e0@@YAXPEAVMemoryManager@@PEAH@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
 "?RemoveReference@BGSCellNumericIDArrayMap@f4m_140cfcb90@@QEAAXII@Z": "?RemoveReference@BGSCellNumericIDArrayMap@@QEAAXII@Z",
-"?ScatterTable_Remove_140cfd670@f4m_140cfd670@@YA_NPEAUScatterTable140cfd670@1@PEAUScatterTableEntry140cfd670@1@IPEBIPEAPEA_K@Z": "??$ConditionalRemoveAt@UAlwaysMatchExtractValueFunctor@?$BSTScatterTableKernel@U?$BSTScatterTableTraits@IPEAV?$BSTArray@IVBSTArrayHeapAllocator@@@@UBSTScatterTableDefaultKVStorage@@U?$BSTScatterTableDefaultHashPolicy@I@@U?$BSTScatterTableHeapAllocator@U?$BSTScatterTableEntry@IPEAV?$BSTArray@IVBSTArrayHeapAllocator@@@@UBSTScatterTableDefaultKVStorage@@@@@@$07@@@@@?$BSTScatterTableKernel@U?$BSTScatterTableTraits@IPEAV?$BSTArray@IVBSTArrayHeapAllocator@@@@UBSTScatterTableDefaultKVStorage@@U?$BSTScatterTableDefaultHashPolicy@I@@U?$BSTScatterTableHeapAllocator@U?$BSTScatterTableEntry@IPEAV?$BSTArray@IVBSTArrayHeapAllocator@@@@UBSTScatterTableDefaultKVStorage@@@@@@$07@@@@QEAA_NPEAU?$BSTScatterTableEntry@IPEAV?$BSTArray@IVBSTArrayHeapAllocator@@@@UBSTScatterTableDefaultKVStorage@@@@IAEBIAEAUAlwaysMatchExtractValueFunctor@0@@Z",
 "?atexit_f@f4m_142a9d890@@YAXP6AXXZ@Z": "atexit",
 "?atexit_f@f4m_142a9d8a0@@YAXP6AXXZ@Z": "atexit",
 "?atexit_f@f4m_142a9d8b0@@YAXP6AXXZ@Z": "atexit",

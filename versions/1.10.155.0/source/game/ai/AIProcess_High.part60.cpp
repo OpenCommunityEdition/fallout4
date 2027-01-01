@@ -28,48 +28,6 @@
 #include "BSTSmallArrayHeapAllocator_16.h"
 #include <windows.h>
 
-// @f4 0x140e34a10
-// <lambda_3917b636d00e7b1a4c4f23c1c804481b>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140e34a20 {
-extern unsigned char* DAT_1458cd0a0;
-void BSResource_Streamer_RescheduleEntry(void* apList, void* apObject, unsigned int auiValue);
-
-bool lambda_3917b636_op_call(unsigned int* apValue, void** appObject)
-{
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry(DAT_1458cd0a0 + 0x200, *appObject, *apValue);
-	return false;
-}
-}   // namespace f4m_140e34a20
-
-// @f4 0x140e34a60
-// <lambda_4b8419320259b2f2cc53891aa22d910e>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140e34a70 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1458cd0a0;
-
-void BSResource_EntryDBBase_ForceLoadEntry(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_4b841932_op_call(void* context, ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1458cd0a0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_140e34a70
-
 // @f4 0x140e34ab0
 // AIProcessUtils::ClearWanderStarted   aiprocess_high.cpp:562
 namespace f4m_140e34ac0 {
@@ -27288,34 +27246,6 @@ bool lambda_c7db568b_op_call(void* context, ManagedObject* const& object)
 }
 }   // namespace f4m_140e655d0
 
-// @f4 0x140e65610
-// <lambda_c7db568be1905ceb0a61a9d821056486>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140e65620 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1458cd0a0;
-
-void BSResource_EntryDBBase_ForceLoadEntry(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_c7db568b(ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1458cd0a0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_140e65620
-
 // @f4 0x140e656d0
 // <lambda_087eb0f05ebb488900329f6655867850>::operator()   aiprocess.h:1441
 namespace f4m_140e656e0 {
@@ -30788,25 +30718,6 @@ void AIProcess_EndMoveMessage()
 }
 }   // namespace f4m_140e6c5e0
 
-// @f4 0x140e6c5e0
-// TESPackage::FlyGetUseHeightOffset   package.h:256
-namespace f4m_140e6c5f0 {
-struct Object_140e6c5f0
-{
-    bool TESPackage_FlyGetUseHeightOffset() const;
-
-    uint8_t unk00[0x2A];
-    uint16_t unkBits : 12; // 0x2A
-    uint16_t flag : 1;    // bit 12
-};
-
-// Returns flag bit 12.
-bool Object_140e6c5f0::TESPackage_FlyGetUseHeightOffset() const
-{
-    return flag;
-}
-}   // namespace f4m_140e6c5f0
-
 // @f4 0x140e6c5f0
 // BSTArray<QueuedDialogueType *,BSTArrayHeapAllocator>::GetAt   bstarray.inl:481
 namespace f4m_140e6c600 {
@@ -31455,32 +31366,6 @@ void InitIdentityMatrix_142aa7f50()
 }
 }   // namespace f4m_142aa7f50
 
-// @f4 0x142aa7f90
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::EntryD   bsresourcestreamer.h:162
-namespace f4m_142aa7fa0 {
-void destroy_MaxKeyValue();
-void atexit_f(void (*cleanup)());
-
-// Registers the static object's teardown with the engine atexit helper.
-void init_MaxKeyValue()
-{
-    atexit_f(destroy_MaxKeyValue);
-}
-}   // namespace f4m_142aa7fa0
-
-// @f4 0x142aa7fa0
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTraits<BGSTerrainVisibilityDataDB::DBTraits,BSResource::Ent   bsresourcestreamer.h:162
-namespace f4m_142aa7fb0 {
-void destroy_MaxKeyValue_2();
-void atexit_f(void (*cleanup)());
-
-// Registers the static object's teardown with the engine atexit helper.
-void init_MaxKeyValue_2()
-{
-    atexit_f(destroy_MaxKeyValue_2);
-}
-}   // namespace f4m_142aa7fb0
-
 // @f4 0x142aa7fb0
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::DBTrai   bsresourcestreamer.h:162
 namespace f4m_142aa7fc0 {
@@ -31957,26 +31842,6 @@ void DestroyNiPtrArray_142bdf470() {
     }
 }
 }   // namespace f4m_142bdf470
-
-// @f4 0x142bdf4c0
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTraits,BSResource::
-namespace f4m_142bdf4d0 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue()
-{
-}
-}   // namespace f4m_142bdf4d0
-
-// @f4 0x142bdf4d0
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTraits<BGSTerrainVisibilityDataDB::DBTraits,BSResourc
-namespace f4m_142bdf4e0 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_2()
-{
-}
-}   // namespace f4m_142bdf4e0
 
 // @f4 0x142bdf4e0
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::

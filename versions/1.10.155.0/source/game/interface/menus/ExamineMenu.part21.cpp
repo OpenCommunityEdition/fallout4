@@ -19,55 +19,6 @@
 #include "BSHandleRefObject.h"
 #include "NiPointer.h"
 
-// @f4 0x140b17610
-// <lambda_3917b636d00e7b1a4c4f23c1c804481b>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140b17620 {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
-extern OwnerStandIn* DAT_1458cd0a0;
-void BSResource_Streamer_RescheduleEntry(void* queue, uint64_t value, uint32_t key);
-
-// Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_3917b636_op_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry(&DAT_1458cd0a0->field_0200, *value, *key);
-    }
-    return false;
-}
-}   // namespace f4m_140b17620
-
-// @f4 0x140b17660
-// <lambda_4b8419320259b2f2cc53891aa22d910e>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140b17670 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1458cd0a0;
-
-void BSResource_EntryDBBase_ForceLoadEntry(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_4b841932_op_call(void* context, ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1458cd0a0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_140b17670
-
 // @f4 0x140b19350
 // ExamineMenu::MapCodeObjectFunctions   examinemenu.cpp:1200
 namespace f4m_140b19360 {
@@ -5373,69 +5324,6 @@ bool lambda_c852bc8b_op_call(uint32_t* key, uint64_t* value) {
 }
 }   // namespace f4m_140b27c60
 
-// @f4 0x140b27cd0
-// <lambda_62da51822ea405a7ca1199384f897bf1>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140b27ce0 {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
-extern OwnerStandIn* DAT_1458cd0a0;
-void BSResource_Streamer_RescheduleEntry(void* queue, uint64_t value, uint32_t key);
-
-// Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_62da5182_op_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry(&DAT_1458cd0a0->field_0200, *value, *key);
-    }
-    return false;
-}
-}   // namespace f4m_140b27ce0
-
-// @f4 0x140b27d50
-// <lambda_a8a1aecf5d873e91afa6b62b239b7cc7>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140b27d60 {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
-extern OwnerStandIn* DAT_1458d0800;
-void BSResource_Streamer_RescheduleEntry_3(void* queue, uint64_t value, uint32_t key);
-
-// Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_a8a1aecf_op_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_3(&DAT_1458d0800->field_0200, *value, *key);
-    }
-    return false;
-}
-}   // namespace f4m_140b27d60
-
-// @f4 0x140b27dd0
-// <lambda_1820dcb144597cd190c709a586bba0c2>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140b27de0 {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
-extern OwnerStandIn* DAT_1458cf070;
-void BSResource_Streamer_RescheduleEntry_4(void* queue, uint64_t value, uint32_t key);
-
-// Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_1820dcb1_op_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_4(&DAT_1458cf070->field_0200, *value, *key);
-    }
-    return false;
-}
-}   // namespace f4m_140b27de0
-
 // @f4 0x140b27e50
 // <lambda_72f604ab213d86ca08853a3e850fcfec>::operator()   bsqueuedresourcecollection.h:216
 namespace f4m_140b27e60 {
@@ -5521,67 +5409,6 @@ bool lambda_c53d70e7(ManagedObject* const& object)
 }
 }   // namespace f4m_140b27f40
 
-// @f4 0x140b27f90
-// <lambda_ad6b0286bbfe9ac433797083f355ab05>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140b27fa0 {
-// An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
-struct Entry140b27fa0 {
-    char pad00[0xc];
-    volatile uint32_t flags;  // 0C
-};
-
-struct EntryManager140b27fa0 {
-    char pad000[0x100];
-    char pending[1];  // 100
-};
-
-extern EntryManager140b27fa0* DAT_1458cd0a0;
-// Queue an entry on the manager's pending list.
-void BSResource_EntryDBBase_ForceLoadEntry(void* list, Entry140b27fa0* entry);
-
-// Visitor: queue entries in state 1 or 2; always continue.
-bool lambda_ad6b0286_op_call(void* context, Entry140b27fa0** item)
-{
-    EntryManager140b27fa0* manager = DAT_1458cd0a0;
-    Entry140b27fa0* entry = *item;
-    uint32_t state = entry->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000)
-    {
-        BSResource_EntryDBBase_ForceLoadEntry(manager->pending, entry);
-        entry->flags;
-    }
-    return true;
-}
-}   // namespace f4m_140b27fa0
-
-// @f4 0x140b27fe0
-// <lambda_ad6b0286bbfe9ac433797083f355ab05>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140b27ff0 {
-// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
-struct ManagedObject {
-    uint64_t unk00;
-    uint32_t unk08;
-    volatile uint32_t flags;
-};
-
-extern void* DAT_1458cd0a0;
-
-void BSResource_EntryDBBase_ForceLoadEntry(void* list, ManagedObject* object);
-
-// Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_ad6b0286(ManagedObject* const& object)
-{
-    char* manager = static_cast<char*>(DAT_1458cd0a0);
-    ManagedObject* item = object;
-    uint32_t state = item->flags & 0x70000000;
-    if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry(manager + 0x100, item);
-        item->flags;  // the state word is read once more after the hand-over
-    }
-    return true;
-}
-}   // namespace f4m_140b27ff0
-
 // @f4 0x140b28040
 // <lambda_12cfeae7d068c45e4c4628a81d3a72a6>::operator()   bsqueuedresourcecollection.h:251
 namespace f4m_140b28050 {
@@ -5612,37 +5439,6 @@ bool lambda_12cfeae7(EventSink* sink)
     return true;
 }
 }   // namespace f4m_140b28070
-
-// @f4 0x140b28090
-// <lambda_484e29d598b289e581303f25bad23fcc>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140b280a0 {
-// The singleton is BSResource::EntryDB for BSMaterialDB (src: constructor RTTI).
-extern unsigned char* DAT_1458cf070;
-extern void BSResource_EntryDB_Force_2(void* database, void** handle);
-
-bool lambda_484e29d5_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force_2(DAT_1458cf070, handle);
-    return true;
-}
-}   // namespace f4m_140b280a0
-
-// @f4 0x140b280b0
-// <lambda_484e29d598b289e581303f25bad23fcc>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140b280c0 {
-struct EventSource;
-struct EventSink;
-
-extern EventSource* DAT_1458cf070;
-void BSResource_EntryDB_Force_2(EventSource* source, EventSink* sink);
-
-// Hands the sink to the global source; always succeeds.
-bool lambda_484e29d5(EventSink* sink)
-{
-    BSResource_EntryDB_Force_2(DAT_1458cf070, sink);
-    return true;
-}
-}   // namespace f4m_140b280c0
 
 // @f4 0x140b28100
 // <lambda_54a342da1069e7e53b41ce52dc0af38b>::operator()   bsqueuedresourcecollection.h:251
@@ -6803,78 +6599,6 @@ extern "C" FUN_140b298e0_Struct* std_unique_ptr_op_assign(FUN_140b298e0_Struct* 
 }
 }   // namespace f4m_140b298e0
 
-// @f4 0x140b29910
-// BSTArray<WorkbenchMenuBase::ModChoiceData,BSTArrayHeapAllocator>::Add<std::nullptr_t,BGSMod::Attachment::Mod *,unsigned char>   bstarray.inl:653
-namespace f4m_140b29920 {
-extern void* DAT_142c4a948;
-extern void* DAT_142c496c8;
-extern unsigned int BSTArrayBase_AddUninitialized(void* pThis, void* pFunctor, unsigned int uiCapacity, unsigned int uiElementSize);
-extern void WorkbenchMenuBase_ModChoiceData_ctor(void* pElem, unsigned int arg2, void* arg3, unsigned char arg4);
-
-struct Struct_140b29920 {
-    char* m_o00;
-    unsigned int m_o08;
-    unsigned int m_o0c;
-    char m_o10[1];
-};
-
-struct Functor_140b29920 {
-    void* vftable;
-    void* m_o08;
-};
-
-unsigned int BSTArray_Add(Struct_140b29920* pThis, void* arg2, void* arg3, unsigned char arg4) {
-    Functor_140b29920 functor;
-    functor.vftable = &DAT_142c4a948;
-    functor.m_o08 = pThis;
-    unsigned int idx = BSTArrayBase_AddUninitialized(pThis->m_o10, &functor, pThis->m_o08, 0x38);
-    functor.vftable = &DAT_142c496c8;
-    if (idx != 0xFFFFFFFF) {
-        char* elem = pThis->m_o00 + (unsigned long long)idx * 0x38;
-        if (elem) {
-            WorkbenchMenuBase_ModChoiceData_ctor(elem, 0, arg3, arg4);
-        }
-    }
-    return idx;
-}
-}   // namespace f4m_140b29920
-
-// @f4 0x140b29a10
-// BSTArray<WorkbenchMenuBase::ModChoiceData,BSTArrayHeapAllocator>::Add<BGSConstructibleObject *,BGSMod::Attachment::Mod *,unsigned char>   bstarray.inl:653
-namespace f4m_140b29a20 {
-struct Functor_140b29a20 {
-    void* vftable;
-    void* alloc;
-};
-
-struct Obj_140b29a20 {
-    char* m_o0;
-    uint32_t m_o8;
-    uint32_t m_oC;
-    uint32_t m_o10;
-};
-
-extern void* DAT_142c4a948;
-extern void* DAT_142c496c8;
-extern uint32_t BSTArrayBase_AddUninitialized(void* arr, void* functor, uint32_t cap, uint32_t elemSize);
-extern void WorkbenchMenuBase_ModChoiceData_ctor(void* slot, void* a2, void* a3, uint8_t a4);
-
-uint32_t BSTArray_Add_5(Obj_140b29a20* self, void* a2, void* a3, uint8_t a4) {
-    Functor_140b29a20 functor;
-    functor.vftable = &DAT_142c4a948;
-    functor.alloc = self;
-    uint32_t idx = BSTArrayBase_AddUninitialized(&self->m_o10, &functor, self->m_o8, 0x38);
-    functor.vftable = &DAT_142c496c8;
-    if (idx != 0xFFFFFFFF) {
-        char* slot = self->m_o0 + (uint64_t)idx * 0x38;
-        if (slot) {
-            WorkbenchMenuBase_ModChoiceData_ctor(slot, a2, a3, a4);
-        }
-    }
-    return idx;
-}
-}   // namespace f4m_140b29a20
-
 // @f4 0x140b29b20
 // BSTArray<BSGFxShaderFXTarget *,BSTArrayHeapAllocator>::Add<ExamineMenu::FXExamineMenu::FXExamineSubMenu *>   bstarray.inl:629
 namespace f4m_140b29b30 {
@@ -6968,54 +6692,6 @@ void ArrayQuickSortRecursive_f(SortedRange* range, void* items, unsigned int low
 }
 }   // namespace f4m_140b29de0
 
-// @f4 0x140b29fe0
-// BSTArray<WorkbenchMenuBase::ModChoiceData,BSTArrayHeapAllocator>::ConstructItems<std::nullptr_t,BGSMod::Attachment::Mod *,unsigned char>   bstarray.inl:1380
-namespace f4m_140b29ff0 {
-class TESForm;
-class TESBoundObject;
-class BGSPerk;
-class BGSConstructibleObject;
-namespace BGSMod { namespace Attachment { class Mod; } }
-namespace BGSTypedFormValuePair { union SharedVal; }
-template<class First, class Second> struct BSTTuple;
-
-template<class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-    template<class A, class B, class C>
-    void ConstructItems(unsigned aiStartIndex, unsigned aiCount, A aP0, B aP1, C aP2);
-};
-
-class WorkbenchMenuBase {
-public:
-    struct ModChoiceData {
-        union {
-            BGSMod::Attachment::Mod* mod;
-            TESBoundObject* object;
-        };
-        const BGSConstructibleObject* recipe;
-        BSTArray<BSTTuple<TESForm*, BGSTypedFormValuePair::SharedVal> >* requiredItems;
-        BSTArray<BSTTuple<BGSPerk*, unsigned> > requiredPerks;
-        unsigned char rank;
-        unsigned char index;
-    };
-};
-
-typedef WorkbenchMenuBase::ModChoiceData ModChoice;
-extern ModChoice* WorkbenchMenuBase_ModChoiceData_ctor(ModChoice*, const BGSConstructibleObject*, BGSMod::Attachment::Mod*, unsigned char);
-
-template<> template<>
-// src: PC_PDB_2019 0x140b29ff0
-void BSTArray<ModChoice>::ConstructItems<std::nullptr_t, BGSMod::Attachment::Mod*, unsigned char>(
-    unsigned aiStartIndex, unsigned aiCount, std::nullptr_t aP0, BGSMod::Attachment::Mod* aP1, unsigned char aP2)
-{
-    ModChoice* next = static_cast<ModChoice*>(data) + aiStartIndex;
-    for (unsigned i = 0; i < aiCount; ++i, ++next) {
-        if (next)
-            WorkbenchMenuBase_ModChoiceData_ctor(next, aP0, aP1, aP2);
-    }
-}
-}   // namespace f4m_140b29ff0
-
 // @f4 0x140b2a080
 // BSTArray<BSTTuple<BSStringT<char,-1,DynamicMemoryManagementPol>,ExamineMenu::PropertyModInfo>,BSScrapArrayAllocator>::ConstructItems<BSTTuple<BSStringT<char,-1,DynamicMemoryManagementPol>,ExamineMenu:   bstarray.inl:1352
 namespace f4m_140b2a090 {
@@ -7058,55 +6734,6 @@ void BSTArray<Item, BSScrapArrayAllocator>::ConstructItems<const Item&>(
         new (next) Item(aP0);
 }
 }   // namespace f4m_140b2a090
-
-// @f4 0x140b2a140
-// BSTArray<WorkbenchMenuBase::ModChoiceData,BSTArrayHeapAllocator>::ConstructItems<BGSConstructibleObject *,BGSMod::Attachment::Mod *,unsigned char>   bstarray.inl:1380
-namespace f4m_140b2a150 {
-class BGSConstructibleObject;
-class TESBoundObject;
-class TESForm;
-class BGSPerk;
-namespace BGSMod { namespace Attachment { class Mod; } }
-namespace BGSTypedFormValuePair { union SharedVal; }
-template<class A, class B> struct BSTTuple;
-
-template<class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-    template<class P0, class P1, class P2>
-    void ConstructItems(unsigned aiStartIndex, unsigned aiCount, P0 aP0, P1 aP1, P2 aP2);
-};
-
-class WorkbenchMenuBase {
-public:
-    struct ModChoiceData {
-        union {
-            BGSMod::Attachment::Mod* mod;
-            TESBoundObject* object;
-        };
-        const BGSConstructibleObject* recipe;
-        BSTArray<BSTTuple<TESForm*, BGSTypedFormValuePair::SharedVal> >* requiredItems;
-        BSTArray<BSTTuple<BGSPerk*, unsigned> > requiredPerks;
-        unsigned char rank;
-        unsigned char index;
-
-        void WorkbenchMenuBase_ModChoiceData_ctor(BGSConstructibleObject*, BGSMod::Attachment::Mod*, unsigned char) throw();
-        ModChoiceData(BGSConstructibleObject* recipe, BGSMod::Attachment::Mod* mod, unsigned char rank) {
-            WorkbenchMenuBase_ModChoiceData_ctor(recipe, mod, rank);
-        }
-    };
-};
-
-template<> template<>
-// src: PC_PDB_2019 0x140b2a150
-void BSTArray<WorkbenchMenuBase::ModChoiceData>::ConstructItems<BGSConstructibleObject*, BGSMod::Attachment::Mod*, unsigned char>(
-    unsigned aiStartIndex, unsigned aiCount, BGSConstructibleObject* aP0, BGSMod::Attachment::Mod* aP1, unsigned char aP2)
-{
-    typedef WorkbenchMenuBase::ModChoiceData ModChoiceData;
-    ModChoiceData* next = static_cast<ModChoiceData*>(data) + aiStartIndex;
-    for (unsigned i = 0; i < aiCount; ++i, ++next)
-        new (next) ModChoiceData(aP0, aP1, aP2);
-}
-}   // namespace f4m_140b2a150
 
 // @f4 0x140b2a480
 // Find<BSTTuple<TESForm *,unsigned int>,<lambda_b4b60dbe6a9fb03220b0748bea6105dd>,BSTArrayHeapAllocator,TESForm *>   bstarrayalg.h:197
@@ -12843,52 +12470,6 @@ struct BSTTuple
 template struct BSTTuple<BSStringT<char, -1, DynamicMemoryManagementPol>, ExamineMenu::PropertyModInfo>;
 }   // namespace f4m_140b2e990
 
-// @f4 0x140b2ea00
-// BSTValueEventSource<ShowingFeaturedItemVaultBoyEvent>::BSTValueEventSource<ShowingFeaturedItemVaultBoyEvent>   bstvalueevent.h:323
-namespace f4m_140b2ea10 {
-extern "C" void* DAT_142d1c140[];
-extern "C" uint8_t* DAT_145a61ba8;
-extern "C" uint8_t* DAT_1458cec18;
-extern "C" uint8_t DAT_145a61f40[];
-extern "C" uint8_t* BSTGlobalEvent_EventSource_ctor_2(void* guard, uint8_t* arg);
-extern "C" void BSTEventSource_RegisterSink(void* mgrPlus10, void* self);
-extern "C" void BSTValueEventSource_BroadcastEvent(void* self);
-
-struct LockFields_140b2ea10 {
-    volatile uint32_t owningThread;
-    volatile uint32_t lockCount;
-    LockFields_140b2ea10() : owningThread(0), lockCount(0) {}
-};
-
-struct PadBase_140b2ea10 {
-    uint8_t pad00[0x1];
-    uint8_t flag;
-    PadBase_140b2ea10() { flag = 0; }
-};
-
-struct EventSink_140b2ea10 {
-    void* vtbl;
-    EventSink_140b2ea10() { vtbl = DAT_142d1c140; }
-};
-
-struct EventSource_140b2ea10 : EventSink_140b2ea10, PadBase_140b2ea10 {
-    uint8_t pad_mid[0x2];
-    LockFields_140b2ea10 lock;
-    EventSource_140b2ea10();
-};
-
-// Constructs the 7_BSTValueEventSource_VShowingFeaturedItemVaultB value event source and registers it with its manager.
-// src: reasoned name
-EventSource_140b2ea10::EventSource_140b2ea10()
-{
-    if (!DAT_145a61ba8) {
-        DAT_145a61ba8 = BSTGlobalEvent_EventSource_ctor_2(DAT_145a61f40, DAT_1458cec18 + 0x10);
-    }
-    BSTEventSource_RegisterSink(DAT_145a61ba8 + 0x10, this);
-    BSTValueEventSource_BroadcastEvent(this);
-}
-}   // namespace f4m_140b2ea10
-
 // @f4 0x140b2ea70
 // TMenuFactory<ExamineMenu,&g_pExamineMenuNameA>::TMenuFactory<ExamineMenu,&g_pExamineMenuNameA>   tmenufactory.h:39
 namespace f4m_140b2ea80 {
@@ -13099,75 +12680,6 @@ void BSTTuple_dtor(char* arg0)
     }
 }
 }   // namespace f4m_140b2f2b0
-
-// @f4 0x140b2f300
-// BSTValueEventSource<ShowingFeaturedItemVaultBoyEvent>::~BSTValueEventSource<ShowingFeaturedItemVaultBoyEvent>   bstvalueevent.h:343
-namespace f4m_140b2f310 {
-extern "C" void* DAT_142d1c140[];
-extern "C" void* DAT_142d1c128[];
-extern "C" uint8_t* DAT_145a61ba8;
-extern "C" void BSTEventSource_UnregisterSink(void* mgr, void* sink);
-extern "C" void BSSpinLock_Lock(BSSpinLock* lock, uint32_t arg);
-extern "C" void BSTValueEventSource_BroadcastEvent(void* self);
-
-struct AutoSpinLock_140b2f310 {
-    BSSpinLock* lock;
-    AutoSpinLock_140b2f310(BSSpinLock* l) : lock(l) {
-        BSSpinLock_Lock(l, 0);
-    }
-    ~AutoSpinLock_140b2f310() {
-        if (lock) {
-            uint32_t old = lock->lockCount;
-            uint32_t next = old - 1;
-            if (next == 0) {
-                lock->owningThread = next;
-                _mm_mfence();
-                _InterlockedCompareExchange((long*)&lock->lockCount, next, old);
-            } else {
-                _InterlockedDecrement((long*)&lock->lockCount);
-            }
-        }
-    }
-};
-
-struct FlagWrap_140b2f310 {
-    uint8_t val;
-    ~FlagWrap_140b2f310() {
-        if (val) val = 0;
-    }
-};
-
-struct EventSink_140b2f310 {
-    void* vtbl;
-    ~EventSink_140b2f310() {
-        vtbl = DAT_142d1c128;
-    }
-};
-
-struct EventSource_140b2f310 : EventSink_140b2f310 {
-    uint8_t pad08[0x1];
-    FlagWrap_140b2f310 flag28;
-    uint8_t padMid[0x2];
-    BSSpinLock lock;
-
-    ~EventSource_140b2f310();
-};
-
-// Unregisters and clears the VShowingFeaturedItemVaultBoyEvent value event source under spin-lock.
-// src: reasoned name
-EventSource_140b2f310::~EventSource_140b2f310()
-{
-    vtbl = DAT_142d1c140;
-    if (DAT_145a61ba8) {
-        BSTEventSource_UnregisterSink(DAT_145a61ba8 + 0x10, this);
-    }
-    {
-        AutoSpinLock_140b2f310 guard(&lock);
-        if (flag28.val) flag28.val = 0;
-        BSTValueEventSource_BroadcastEvent(this);
-    }
-}
-}   // namespace f4m_140b2f310
 
 // @f4 0x140b2f3d0
 // ExamineMenu::ComponentBuilderFunctor::~ComponentBuilderFunctor
@@ -13466,35 +12978,6 @@ int ExamineMenu_ComponentBuilderFunctor_op_call(Handler* self, Event* event)
     return 1;
 }
 }   // namespace f4m_140b2f890
-
-// @f4 0x140b2ff40
-// BSTValueEventSource<ShowingFeaturedItemVaultBoyEvent>::`scalar deleting destructor'
-namespace f4m_140b2ff50 {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager DAT_1438cc980;  // the heap manager singleton
-extern int DAT_1438cce00;            // its construction state, 2 once constructed
-
-class ShowingFeaturedItemVaultBoyEvent;
-
-template <class T> class BSTValueEventSource;
-
-void BSTValueEventSource_dtor(BSTValueEventSource<ShowingFeaturedItemVaultBoyEvent>* object);  // BSTValueEventSource<ShowingFeaturedItemVaultBoyEvent>'s destructor
-
-// src: RTTI (slot 0 of BSTValueEventSource<ShowingFeaturedItemVaultBoyEvent>'s vtable, .?AV?$BSTValueEventSource@VShowingFeaturedItemVaultBoyEvent@@@@: its scalar deleting destructor, written out). Destroys the object and
-// returns its memory to the engine heap when bit 0 of flags is set.
-void* ScalarDeletingDestructor(BSTValueEventSource<ShowingFeaturedItemVaultBoyEvent>* object, unsigned int flags)
-{
-    BSTValueEventSource_dtor(object);
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        DAT_1438cc980.Deallocate(object, false);
-    }
-    return object;
-}
-}   // namespace f4m_140b2ff50
 
 // @f4 0x140b2ffa0
 // Scaleform::GFx::Value::ObjectInterface::ArrVisitor::`scalar deleting destructor'
@@ -13971,99 +13454,6 @@ uint32_t BSTTupleBSStringTChar1DynamicMemoryManagementPolExamineMenu_PropertyMod
     return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 64  /* sizeof(BSTTuple<BSStringT<char,-1,DynamicMemoryManagementPol>,ExamineMenu::PropertyModInfo>) */);
 }
 }   // namespace f4m_140b30680
-
-// @f4 0x140b306b0
-// BSTValueEventSource<ShowingFeaturedItemVaultBoyEvent>::BroadcastEvent   bstvalueevent.h:412
-namespace f4m_140b306c0 {
-struct Request {
-    uint8_t value;
-    uint8_t hasValue;
-};
-
-struct Registry {
-    char field_00[8];
-};
-
-struct Manager {
-    char field_00[0x10];
-    Registry registry;
-};
-
-struct LockedObject {
-    char field_00[8];
-    uint8_t value;
-    uint8_t hasValue;
-    char field_0a[2];
-    BSSpinLock lock;
-};
-
-extern Manager* DAT_145a61ba0;
-extern char DAT_145a61ed0;
-extern char* DAT_1458cec18;
-
-void BSSpinLock_Lock(BSSpinLock* lock, uint32_t spins);
-Manager* BSTGlobalEvent_EventSource_ctor(void* table, char* name);
-void BSTEventSource_Notify(Registry* registry, Request* request);
-
-inline void Release(BSSpinLock* lock)
-{
-    if (lock) {
-        lock->Unlock();
-    }
-}
-
-// Sends a request carrying the object's value, if it has one, to the shared manager while holding the lock.
-void BSTValueEventSource_BroadcastEvent(LockedObject* object)
-{
-    BSSpinLock* lock = &object->lock;
-    BSSpinLock_Lock(lock, 0);
-    if (object->hasValue) {
-        Request request;
-        request.value = object->value;
-        request.hasValue = 1;
-        if (!DAT_145a61ba0)
-            DAT_145a61ba0 = BSTGlobalEvent_EventSource_ctor(&DAT_145a61ed0, DAT_1458cec18 + 0x10);
-        BSTEventSource_Notify(&DAT_145a61ba0->registry, &request);
-    } else {
-        Request request;
-        request.hasValue = 0;
-        if (!DAT_145a61ba0)
-            DAT_145a61ba0 = BSTGlobalEvent_EventSource_ctor(&DAT_145a61ed0, DAT_1458cec18 + 0x10);
-        BSTEventSource_Notify(&DAT_145a61ba0->registry, &request);
-    }
-    Release(lock);
-}
-}   // namespace f4m_140b306c0
-
-// @f4 0x140b30ab0
-// WorkbenchMenuBase::HandleEvent   workbenchmenubase.h:104
-namespace f4m_140b30ac0 {
-void IMenu_HandleEvent();
-
-void WorkbenchMenuBase_HandleEvent(void)
-{
-    IMenu_HandleEvent();
-    return;
-}
-}   // namespace f4m_140b30ac0
-
-// @f4 0x140b30ac0
-// WorkbenchMenuBase::HandleEvent   workbenchmenubase.h:103
-namespace f4m_140b30ad0 {
-struct Base {
-    virtual void a0();
-    virtual void a1();
-    virtual void a2();
-    virtual void a3();
-    virtual void target();
-};
-struct Obj {
-    char m_pad_0[0x100];
-    Base m_base;
-};
-
-void WorkbenchMenuBase_HandleEvent_2(Obj* self) { self->m_base.target(); }
-}   // namespace f4m_140b30ad0
 
 // @f4 0x140b30ed0
 // `anonymous namespace'::ExitCallback::OnAccept   examinemenu.cpp:389

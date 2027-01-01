@@ -131,16 +131,3 @@ void* TESRegionData_scalar_deleting_destructor(PolymorphicObject* object, uint32
     return object;
 }
 }   // namespace f4m_14028c530
-
-// @f4 0x14028c580
-// TESRegionData::SetOverride   tesregiondata.h:93
-namespace f4m_14028c590 {
-// Stand-in for the owner class until include/ defines it.
-struct Owner_14028c590 {
-    uint8_t unknown0[8];
-    bool value;
-};
-
-// Stores the incoming value into the object's field.
-void TESRegionData_SetOverride(Owner_14028c590* p, bool value) { p->value = value; }
-}   // namespace f4m_14028c590

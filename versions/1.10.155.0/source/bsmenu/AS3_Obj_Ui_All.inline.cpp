@@ -1,5 +1,7 @@
 // The inline functions and templates of headers that the original's compiler wrote out for AS3_Obj_Ui_All.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+namespace Scaleform { namespace GFx { namespace AS3 { namespace Instances { namespace fl_ui { class __declspec(dllexport) ContextMenuBuiltInItems; } } } } }
+
 #include "scaleform/gfx/as3/abc/as3_abc_type.h"
 #include "scaleform/gfx/as3/as3_marshalling.h"
 #include "scaleform/gfx/as3/as3_stringmanager.h"
@@ -18,6 +20,7 @@ template Scaleform::GFx::AS3::Value & Scaleform::GFx::AS3::Value::operator=<Scal
 template Scaleform::GFx::AS3::Value & Scaleform::GFx::AS3::Value::operator=<Scaleform::GFx::AS3::Instances::fl_ui::ContextMenuBuiltInItems>(Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl_ui::ContextMenuBuiltInItems>);
 template Scaleform::GFx::AS3::Value & Scaleform::GFx::AS3::Value::operator=<Scaleform::GFx::AS3::Instances::fl_ui::ContextMenuClipboardItems>(Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl_ui::ContextMenuClipboardItems>);
 template void Scaleform::GFx::AS3::Value::AssignUnsafe<Scaleform::GFx::AS3::Instances::fl_ui::ContextMenuBuiltInItems>(Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_ui::ContextMenuBuiltInItems> const &);
+template void Scaleform::GFx::AS3::Convert<Scaleform::GFx::AS3::Instances::fl_ui::ContextMenuBuiltInItems *, Scaleform::GFx::AS3::Value>(Scaleform::GFx::AS3::VM &, Scaleform::GFx::AS3::Instances::fl_ui::ContextMenuBuiltInItems *&, Scaleform::GFx::AS3::Value const &);
 template void Scaleform::GFx::AS3::ConvertUnsafe<Scaleform::GFx::AS3::Value, Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_ui::ContextMenuBuiltInItems>>(Scaleform::GFx::AS3::Value &, Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_ui::ContextMenuBuiltInItems> const &);
 template Scaleform::GFx::AS3::Instances::fl_ui::ContextMenuBuiltInItems * Scaleform::GFx::AS3::DefaultValue<Scaleform::GFx::AS3::Instances::fl_ui::ContextMenuBuiltInItems *>(Scaleform::GFx::AS3::StringManager &);
 template Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_ui::ContextMenuBuiltInItems> Scaleform::GFx::AS3::DefaultValue<Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_ui::ContextMenuBuiltInItems>>(Scaleform::GFx::AS3::StringManager &);
@@ -28,6 +31,8 @@ template Scaleform::GFx::ASString Scaleform::GFx::AS3::Impl::GetMethodDefArg<Sca
 template void Scaleform::GFx::AS3::Value::Pick<Scaleform::GFx::AS3::Instances::fl_ui::ContextMenu>(Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl_ui::ContextMenu>);
 template void Scaleform::GFx::AS3::Value::Pick<Scaleform::GFx::AS3::Instances::fl_ui::ContextMenuBuiltInItems>(Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl_ui::ContextMenuBuiltInItems>);
 template void Scaleform::GFx::AS3::Value::Pick<Scaleform::GFx::AS3::Instances::fl_ui::ContextMenuClipboardItems>(Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl_ui::ContextMenuClipboardItems>);
+template void Scaleform::GFx::AS3::ReadArg<Scaleform::GFx::AS3::Instances::fl_ui::ContextMenuBuiltInItems *>(Scaleform::GFx::AS3::VM &, unsigned int, Scaleform::GFx::AS3::Instances::fl_ui::ContextMenuBuiltInItems *&, unsigned int, Scaleform::GFx::AS3::Value const *);
+template Scaleform::GFx::AS3::Impl::Coerce<Scaleform::GFx::AS3::Value, Scaleform::GFx::AS3::Instances::fl_ui::ContextMenuBuiltInItems *>::Coerce(Scaleform::GFx::AS3::VM &, Scaleform::GFx::AS3::Instances::fl_ui::ContextMenuBuiltInItems *&, Scaleform::GFx::AS3::Value const &);
 template Scaleform::GFx::AS3::Impl::ConvertUnsafe<Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_ui::ContextMenuBuiltInItems>, Scaleform::GFx::AS3::Value>::ConvertUnsafe(Scaleform::GFx::AS3::Value &, Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_ui::ContextMenuBuiltInItems>);
 template Scaleform::GFx::AS3::DefArgs1<Scaleform::GFx::AS3::Instances::fl_ui::ContextMenuBuiltInItems *>::DefArgs1(Scaleform::GFx::AS3::Instances::fl_ui::ContextMenuBuiltInItems *);
 template Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl_ui::ContextMenu>::Pickable(Scaleform::GFx::AS3::Instances::fl_ui::ContextMenu *);
@@ -35,15 +40,20 @@ template Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl_ui::ContextMenuB
 template Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl_ui::ContextMenuClipboardItems>::Pickable(Scaleform::GFx::AS3::Instances::fl_ui::ContextMenuClipboardItems *);
 template Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_ui::ContextMenuBuiltInItems>::SPtr(Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_ui::ContextMenuBuiltInItems> const &);
 template Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_ui::ContextMenuBuiltInItems>::SPtr(Scaleform::GFx::AS3::Instances::fl_ui::ContextMenuBuiltInItems *);
+template Scaleform::GFx::AS3::UnboxArgV0<Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_ui::ContextMenuBuiltInItems>>::UnboxArgV0(Scaleform::GFx::AS3::VM &, Scaleform::GFx::AS3::Value &);
+template Scaleform::GFx::AS3::UnboxArgV1<Scaleform::GFx::AS3::Value const, Scaleform::GFx::AS3::Instances::fl_ui::ContextMenuBuiltInItems *>::UnboxArgV1(Scaleform::GFx::AS3::VM &, Scaleform::GFx::AS3::Value &, unsigned int, Scaleform::GFx::AS3::Value const *, Scaleform::GFx::AS3::DefArgs1<Scaleform::GFx::AS3::Instances::fl_ui::ContextMenuBuiltInItems *> const &);
 template Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_ui::ContextMenuBuiltInItems>::~SPtr<Scaleform::GFx::AS3::Instances::fl_ui::ContextMenuBuiltInItems>();
 template Scaleform::GFx::AS3::UnboxArgV1<Scaleform::GFx::AS3::Value const, Scaleform::GFx::AS3::Instances::fl_ui::ContextMenuBuiltInItems *>::~UnboxArgV1<Scaleform::GFx::AS3::Value const, Scaleform::GFx::AS3::Instances::fl_ui::ContextMenuBuiltInItems *>();
 template void Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_ui::ContextMenuBuiltInItems>::AddRef() const;
 template void Scaleform::GFx::AS3::ThunkFunc0<Scaleform::GFx::AS3::Instances::fl_ui::ContextMenu, 5, Scaleform::GFx::AS3::Value const>::Func(Scaleform::GFx::AS3::ThunkInfo const &, Scaleform::GFx::AS3::VM &, Scaleform::GFx::AS3::Value const &, Scaleform::GFx::AS3::Value &, unsigned int, Scaleform::GFx::AS3::Value const *);
 template void Scaleform::GFx::AS3::ThunkFunc0<Scaleform::GFx::AS3::Classes::fl_ui::Mouse, 2, Scaleform::GFx::AS3::Value const>::Func(Scaleform::GFx::AS3::ThunkInfo const &, Scaleform::GFx::AS3::VM &, Scaleform::GFx::AS3::Value const &, Scaleform::GFx::AS3::Value &, unsigned int, Scaleform::GFx::AS3::Value const *);
 template void Scaleform::GFx::AS3::ThunkFunc0<Scaleform::GFx::AS3::Classes::fl_ui::Mouse, 3, Scaleform::GFx::AS3::Value const>::Func(Scaleform::GFx::AS3::ThunkInfo const &, Scaleform::GFx::AS3::VM &, Scaleform::GFx::AS3::Value const &, Scaleform::GFx::AS3::Value &, unsigned int, Scaleform::GFx::AS3::Value const *);
+template void Scaleform::GFx::AS3::ThunkFunc1<Scaleform::GFx::AS3::Instances::fl_ui::ContextMenu, 1, Scaleform::GFx::AS3::Value const, Scaleform::GFx::AS3::Instances::fl_ui::ContextMenuBuiltInItems *>::Func(Scaleform::GFx::AS3::ThunkInfo const &, Scaleform::GFx::AS3::VM &, Scaleform::GFx::AS3::Value const &, Scaleform::GFx::AS3::Value &, unsigned int, Scaleform::GFx::AS3::Value const *);
+template void Scaleform::GFx::AS3::ThunkFunc1<Scaleform::GFx::AS3::Instances::fl_ui::ContextMenu, 3, Scaleform::GFx::AS3::Value const, Scaleform::GFx::AS3::Instances::fl::Array *>::Func(Scaleform::GFx::AS3::ThunkInfo const &, Scaleform::GFx::AS3::VM &, Scaleform::GFx::AS3::Value const &, Scaleform::GFx::AS3::Value &, unsigned int, Scaleform::GFx::AS3::Value const *);
 template Scaleform::GFx::AS3::Instances::fl_ui::ContextMenu * Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl_ui::ContextMenu>::GetPtr() const;
 template Scaleform::GFx::AS3::Instances::fl_ui::ContextMenuBuiltInItems * Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl_ui::ContextMenuBuiltInItems>::GetPtr() const;
 template Scaleform::GFx::AS3::Instances::fl_ui::ContextMenuClipboardItems * Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl_ui::ContextMenuClipboardItems>::GetPtr() const;
 template Scaleform::GFx::AS3::Instances::fl_ui::ContextMenuBuiltInItems * Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_ui::ContextMenuBuiltInItems>::GetPtr() const;
+template Scaleform::GFx::AS3::StringManager & Scaleform::GFx::AS3::UnboxArgV0<Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_ui::ContextMenuBuiltInItems>>::GetStringManager() const;
 template Scaleform::GFx::AS3::VM & Scaleform::GFx::AS3::UnboxArgV0<Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_ui::ContextMenuBuiltInItems>>::GetVM() const;
 template void Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_ui::ContextMenuBuiltInItems>::Release();

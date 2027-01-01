@@ -3,5 +3,6 @@
 class __declspec(dllexport) hkSerializeDeprecated;
 
 #include "havok/common/serialize/util/hkserializedeprecated.h"
+#include "havok/source/common/base/object/hksingleton.h"
 
-
+template hkSingleton<hkSerializeDeprecated>::hkSingleton<hkSerializeDeprecated>();

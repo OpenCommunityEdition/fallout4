@@ -23,10 +23,14 @@ template void Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Render::Text:
 template void Scaleform::ConstructorMov<Scaleform::Render::Text::LineBuffer::Line *>::Construct(void *);
 template void Scaleform::ConstructorMov<Scaleform::Render::Text::LineBuffer::Line *>::Construct(void *, Scaleform::Render::Text::LineBuffer::Line *const &);
 template void Scaleform::ConstructorMov<Scaleform::Render::Text::LineBuffer::Line *>::ConstructArray(void *, unsigned __int64);
+template void Scaleform::ConstructorMov<Scaleform::Render::Text::LineBuffer::Line *>::CopyArrayBackward(Scaleform::Render::Text::LineBuffer::Line **, Scaleform::Render::Text::LineBuffer::Line *const *, unsigned __int64);
+template void Scaleform::ConstructorMov<Scaleform::Render::Text::LineBuffer::Line *>::CopyArrayForward(Scaleform::Render::Text::LineBuffer::Line **, Scaleform::Render::Text::LineBuffer::Line *const *, unsigned __int64);
 template void Scaleform::ConstructorMov<Scaleform::Render::Text::LineBuffer::Line *>::Destruct(Scaleform::Render::Text::LineBuffer::Line **);
 template void Scaleform::ConstructorMov<Scaleform::Render::Text::LineBuffer::Line *>::DestructArray(Scaleform::Render::Text::LineBuffer::Line **, unsigned __int64);
 template unsigned __int64 Scaleform::ArrayDataBase<Scaleform::Render::Text::LineBuffer::Line *, Scaleform::AllocatorLH<Scaleform::Render::Text::LineBuffer::Line *, 2>, Scaleform::ArrayDefaultPolicy>::GetCapacity() const;
+template void Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Render::Text::LineBuffer::Line *, Scaleform::AllocatorLH<Scaleform::Render::Text::LineBuffer::Line *, 2>, Scaleform::ArrayDefaultPolicy>>::InsertAt(unsigned __int64, Scaleform::Render::Text::LineBuffer::Line *const &);
 template bool Scaleform::ConstructorMov<Scaleform::Render::Text::LineBuffer::Line *>::IsMovable();
+template void Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Render::Text::LineBuffer::Line *, Scaleform::AllocatorLH<Scaleform::Render::Text::LineBuffer::Line *, 2>, Scaleform::ArrayDefaultPolicy>>::RemoveMultipleAt(unsigned __int64, unsigned __int64);
 template void Scaleform::ArrayDataBase<Scaleform::Render::Text::LineBuffer::Line *, Scaleform::AllocatorLH<Scaleform::Render::Text::LineBuffer::Line *, 2>, Scaleform::ArrayDefaultPolicy>::Reserve(void const *, unsigned __int64);
 template void Scaleform::ArrayData<Scaleform::Render::Text::LineBuffer::Line *, Scaleform::AllocatorLH<Scaleform::Render::Text::LineBuffer::Line *, 2>, Scaleform::ArrayDefaultPolicy>::Resize(unsigned __int64);
 template void Scaleform::ArrayDataBase<Scaleform::Render::Text::LineBuffer::Line *, Scaleform::AllocatorLH<Scaleform::Render::Text::LineBuffer::Line *, 2>, Scaleform::ArrayDefaultPolicy>::ResizeNoConstruct(void const *, unsigned __int64);

@@ -1,29 +1,44 @@
 // The inline functions and templates of headers that the original's compiler wrote out for CombatTunnelPath.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
-class __declspec(dllexport) CombatPathController;
+class __declspec(dllexport) CombatEvent;
+class __declspec(dllexport) CombatPathTeleportEvent;
 class __declspec(dllexport) AITimer;
 class __declspec(dllexport) BGSMaterialType;
 
 #include "bspathfinding/movementmessage.h"
-#include "bssystem/bstcreatefactory.h"
-#include "bssystem/bstfactory.h"
 #include "bssystem/bstsmartpointer.h"
 #include "game/ai/aitimer.h"
 #include "game/ai/combat/combatbehaviorstack.h"
-#include "game/ai/combat/combatobject.h"
-#include "game/ai/combat/combatpath.h"
-#include "game/ai/combat/combattunnelpath.h"
+#include "game/ai/combat/combatblackboard.h"
+#include "game/ai/combat/combatdelegate.h"
+#include "game/ai/combat/combatevent.h"
+#include "game/ai/combat/combatevents.h"
+#include "game/ai/combat/combatptr.h"
+#include "game/savegame/buffers/bgsloadgamebuffer.h"
+#include "game/savegame/buffers/bgssavegamebuffer.h"
 #include "shared/tesforms/gameplay/bgsmaterialtype.h"
 
+template unsigned int CombatEventUtilities::GetEventID<CombatPathStartedEvent>();
+template unsigned int CombatEventUtilities::GetEventID<CombatPathTeleportEvent>();
 template AITimer * CombatBehaviorStack::GetObjectA<AITimer>(unsigned int) const;
 template unsigned int CombatBehaviorStack::GetObjectSize<AITimer>();
 template unsigned int CombatBehaviorStackUtilities::GetObjectSize<AITimer>();
-template AutoRegisterCreator<CombatTunnelPathController, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::AutoRegisterCreator(unsigned int const &);
-template AutoRegisterFactory<BSTDerivedCreator<CombatTunnelPathController, CombatObjectBase>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::AutoRegisterFactory(unsigned int const &);
-template BSTDerivedCreator<CombatTunnelPathController, CombatObjectBase>::BSTDerivedCreator<CombatTunnelPathController, CombatObjectBase>();
-template AutoRegisterCreator<CombatTunnelPathController, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterCreator<CombatTunnelPathController, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>();
-template AutoRegisterFactory<BSTDerivedCreator<CombatTunnelPathController, CombatObjectBase>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterFactory<BSTDerivedCreator<CombatTunnelPathController, CombatObjectBase>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>();
-template BSTDerivedCreator<CombatTunnelPathController, CombatObjectBase>::~BSTDerivedCreator<CombatTunnelPathController, CombatObjectBase>();
+template void CombatBlackboardUtilities::LoadObject<AITimer>(BGSLoadGameBuffer *, AITimer &);
+template void CombatBlackboardUtilities::SaveObject<AITimer>(BGSSaveGameBuffer *, AITimer &);
+template void CombatEventSource::Unregister<CombatPathStartedEvent>(CombatPtr const &);
+template void CombatEventSource::Unregister<CombatPathTeleportEvent>(CombatPtr const &);
+template CombatBlackboardKey<AITimer>::CombatBlackboardKey(char const *);
+template CombatBlackboardMember<CombatBlackboardMemberBase, AITimer>::CombatBlackboardMember(char const *);
+template CombatDelegate<void (CombatPathTeleportEvent const &)>::CombatDelegate<void (CombatPathTeleportEvent const &)>(void const *, void (*)(CombatPtr const &, CombatPathTeleportEvent const &));
+template CombatBlackboardKey<AITimer>::~CombatBlackboardKey<AITimer>();
+template CombatBlackboardMember<CombatBlackboardMemberBase, AITimer>::~CombatBlackboardMember<CombatBlackboardMemberBase, AITimer>();
 template bool BSTSmartPointer<MovementMessage, BSTSmartPointerIntrusiveRefCount>::operator!() const;
 template MovementMessage * BSTSmartPointer<MovementMessage, BSTSmartPointerIntrusiveRefCount>::operator->() const;
-template void BSTDerivedCreator<CombatTunnelPathController, CombatObjectBase>::Destroy(CombatObjectBase const *) const;
+template void CombatBlackboardMember<CombatBlackboardMemberBase, AITimer>::CreateObject(void *, void *) const;
+template void CombatBlackboardMember<CombatBlackboardMemberBase, AITimer>::CreateObject(void *) const;
+template void CombatBlackboardMember<CombatBlackboardMemberBase, AITimer>::DestroyObject(void *) const;
+template unsigned int CombatBlackboardMember<CombatBlackboardMemberBase, AITimer>::GetObjectSize() const;
+template void CombatBlackboardMember<CombatBlackboardMemberBase, AITimer>::LoadObject(BGSLoadGameBuffer *, void *) const;
+template void CombatBlackboardMember<CombatBlackboardMemberBase, AITimer>::MergeObjects(void *, void const *) const;
+template unsigned int CombatEventT<CombatPathTeleportEvent>::QEventID();
+template void CombatBlackboardMember<CombatBlackboardMemberBase, AITimer>::SaveObject(BGSSaveGameBuffer *, void *) const;

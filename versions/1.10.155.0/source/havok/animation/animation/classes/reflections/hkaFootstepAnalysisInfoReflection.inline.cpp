@@ -1,7 +1,7 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hkaFootstepAnalysisInfoReflection.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
-class __declspec(dllexport) hkaFootstepAnalysisInfo;
 class __declspec(dllexport) hkaFootstepAnalysisInfoContainer;
+class __declspec(dllexport) hkaFootstepAnalysisInfo;
 
 #include "havok/animation/animation/motionanalysis/hkafootstepanalysisinfo.h"
 #include "havok/common/base/container/array/hkarrayutil.h"

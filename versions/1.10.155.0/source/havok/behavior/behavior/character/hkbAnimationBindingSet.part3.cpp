@@ -4,39 +4,6 @@
 #include "hkPlanarPrelude.h"
 #include <intrin.h>
 
-// @f4 0x141878460
-// hkbAnimationBindingWithTriggers::hkbAnimationBindingWithTriggers   hkbanimationbindingset.cpp:13
-namespace f4m_141878470 {
-extern void* DAT_142dcc490;
-
-struct Object_141878470
-{
-    void* vtable;               
-    uint32_t unk08;             
-    uint32_t unk0c;             
-    uint64_t unk10;             
-    uint64_t unk18;             
-    uint32_t unk20;             
-    uint32_t unk24;             
-};
-
-void hkStringPtr_ctor(void* arg);
-
-Object_141878470* hkbAnimationBindingWithTriggers_ctor(Object_141878470* object)
-{
-    object->unk08 = 0xffff0001;
-    object->vtable = &DAT_142dcc490;
-    uint8_t* base = (uint8_t*)object;
-    uint64_t* p10 = (uint64_t*)(base + 0x10);
-    *p10 = 0;
-    *(uint64_t*)(base + 0x18) = 0;
-    *(uint32_t*)(base + 0x20) = 0;
-    *(uint32_t*)(base + 0x24) = 0x80000000;
-    hkStringPtr_ctor(base + 0x28);
-    return object;
-}
-}   // namespace f4m_141878470
-
 // @f4 0x141878760
 // hkbAnimationBindingSet::clear   hkbanimationbindingset.cpp:31
 namespace f4m_141878770 {
@@ -280,45 +247,6 @@ hkArray<T, A>::~hkArray()
 template hkArray<Elem_1418789a0, hkContainerHeapAllocator>::~hkArray();
 }   // namespace f4m_1418789a0
 
-// @f4 0x141878ae0
-// hkbAnimationBindingWithTriggers::operator delete   hkbanimationbindingset.h:27
-namespace f4m_141878af0 {
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
-
-extern unsigned long hkMemoryRouter_s_memoryRouter;
-
-struct GameObject
-{
-    uint8_t unknown000[0xa];
-    uint16_t storedIndex;
-};
-
-struct Handler;
-
-struct ThreadData
-{
-    uint8_t unknown000[0x58];
-    Handler* handler;
-};
-
-struct Handler
-{
-    virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010(GameObject* object, unsigned int index);
-};
-
-void hkbAnimationBindingWithTriggers_op_delete(GameObject* object, uint64_t index)
-{
-    uint16_t stored = object->storedIndex;
-    if (stored != 0xffff)
-        index = stored;
-    ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
-}
-}   // namespace f4m_141878af0
-
 // @f4 0x141878b40
 // hkbAnimationBindingWithTriggers::Trigger::`scalar deleting destructor'
 namespace f4m_141878b50 {
@@ -375,42 +303,6 @@ Object* hkbAnimationBindingWithTriggers_Trigger_scalar_deleting_destructor(Objec
     return apArg1;
 }
 }   // namespace f4m_141878b50
-
-// @f4 0x141878bc0
-// hkbAnimationBindingWithTriggers::`scalar deleting destructor'
-namespace f4m_141878bd0 {
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
-extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
-extern "C" void hkbAnimationBindingWithTriggers_dtor(void* self);
-
-struct Allocator {
-    virtual void v0();
-    virtual void v1();
-    virtual void Free(void* p, uint32_t size);
-};
-
-struct TlsBlock {
-    uint8_t unk00[0x58];
-    Allocator* alloc58;
-};
-
-struct hkObj {
-    void* vtbl;
-    uint16_t unk08;
-    uint16_t memSizeAndFlags;
-};
-
-hkObj* target_141878bd0(hkObj* self, uint32_t flags) {
-    hkbAnimationBindingWithTriggers_dtor(self);
-    if (flags & 1) {
-        uint16_t sz = self->memSizeAndFlags;
-        uint32_t allocSize = (sz == 0xffff) ? 0x30 : sz;
-        TlsBlock* tls = reinterpret_cast<TlsBlock*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        tls->alloc58->Free(self, allocSize);
-    }
-    return self;
-}
-}   // namespace f4m_141878bd0
 
 // @f4 0x141878c20
 // hkArrayBase<hkbAnimationBindingWithTriggers::Trigger>::_clearAndDeallocate   hkarray.inl:169

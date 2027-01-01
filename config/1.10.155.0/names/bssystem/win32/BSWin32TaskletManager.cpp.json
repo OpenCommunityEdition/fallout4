@@ -1,9 +1,7 @@
 {
 "2": {
-"??0BSCountedSemaphore@f4m_141b6c420@@QEAA@HH@Z": "??0BSCountedSemaphore@@QEAA@HH@Z",
 "??0BSWin32TaskletManager@f4m_141b6bb10@@QEAA@I@Z": "??0BSWin32TaskletManager@@QEAA@I@Z",
 "?AttachTaskData@BSWin32TaskletManager@f4m_141b6bfd0@@UEAA_NPEAVBSTaskletGroupData@2@PEAVBSTaskletData@2@_N@Z": "?AttachTaskData@BSWin32TaskletManager@@EEAA_NPEAVBSTaskletGroupData@@PEAVBSTaskletData@@_N@Z",
-"?BSCountedSemaphore_Wait@f4m_141b6c640@@YAXPEAUSemaphore_141b6c640@1@@Z": "?Wait@BSCountedSemaphore@@QEAAHXZ",
 "?BSTaskletManager_OnExit@f4m_141b6c3f0@@YAXPEAX@Z": "?OnExit@BSTaskletManager@@IEAAXXZ",
 "?BSTaskletManager_OnStartup@f4m_141b6c3f0@@YAXPEAX@Z": "?OnStartup@BSTaskletManager@@IEAAXXZ",
 "?BSTaskletManager_QInstance@f4m_141b6bd70@@YAXXZ": "?QInstance@BSTaskletManager@@SAAEAV1@XZ",

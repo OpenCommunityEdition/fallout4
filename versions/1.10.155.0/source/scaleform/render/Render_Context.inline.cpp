@@ -88,6 +88,7 @@ template void Scaleform::List<Scaleform::Render::ContextImpl::Snapshot::HeapNode
 template void Scaleform::List<Scaleform::Render::ContextImpl::Entry::PropagateNode, Scaleform::Render::ContextImpl::Entry::PropagateNode>::PushBack(Scaleform::Render::ContextImpl::Entry::PropagateNode *);
 template void Scaleform::List<Scaleform::Render::ContextImpl::SnapshotPage, Scaleform::Render::ContextImpl::SnapshotPage>::PushBack(Scaleform::Render::ContextImpl::SnapshotPage *);
 template void Scaleform::List<Scaleform::Render::ContextImpl::ContextCaptureNotify, Scaleform::Render::ContextImpl::ContextCaptureNotify>::PushBack(Scaleform::Render::ContextImpl::ContextCaptureNotify *);
+template void Scaleform::List2<Scaleform::Render::ContextImpl::Entry, Scaleform::Render::ContextImpl::EntryListAccessor>::PushFront(Scaleform::Render::ContextImpl::Entry *);
 template void Scaleform::List2<Scaleform::Render::ContextImpl::Entry, Scaleform::Render::ContextImpl::EntryListAccessor>::PushListToFront(Scaleform::List2<Scaleform::Render::ContextImpl::Entry, Scaleform::Render::ContextImpl::EntryListAccessor> &);
 template void Scaleform::List<Scaleform::Render::ContextImpl::Snapshot::HeapNode, Scaleform::Render::ContextImpl::Snapshot::HeapNode>::PushListToFront(Scaleform::List<Scaleform::Render::ContextImpl::Snapshot::HeapNode, Scaleform::Render::ContextImpl::Snapshot::HeapNode> &);
 template void Scaleform::List2<Scaleform::Render::ContextImpl::Entry, Scaleform::Render::ContextImpl::EntryListAccessor>::Remove(Scaleform::Render::ContextImpl::Entry *);

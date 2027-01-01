@@ -43,45 +43,6 @@ struct hkArray_14198df40 {
 template struct hkArray_14198df40<Elem_14198df40>;
 }   // namespace f4m_14198df40
 
-// @f4 0x14198e010
-// hkRefPtr<hkbCharacterStringData>::~hkRefPtr<hkbCharacterStringData>   hkrefptr.inl:61
-namespace f4m_14198e020 {
-struct hkReferencedObject {
-    virtual ~hkReferencedObject();
-    virtual void calcContentStatistics();
-    virtual void getClassType();
-    virtual void deleteObj();
-    union {
-        struct {
-            uint16_t m_referenceCount;
-            uint16_t m_memSizeAndFlags;
-        };
-        long m_memSizeAndRefCount;
-    };
-};
-
-struct hkRefPtr_14198e020 {
-    hkReferencedObject* m_pntr;
-    ~hkRefPtr_14198e020();
-};
-
-hkRefPtr_14198e020::~hkRefPtr_14198e020() {
-    hkReferencedObject* ptr = m_pntr;
-    if (ptr && ptr->m_memSizeAndFlags != 0) {
-        long oldVal;
-        long newVal;
-        do {
-            oldVal = ptr->m_memSizeAndRefCount;
-            newVal = oldVal ^ ((oldVal ^ (oldVal - 1)) & 0xFFFF);
-        } while (_InterlockedCompareExchange(&ptr->m_memSizeAndRefCount, newVal, oldVal) != oldVal);
-        if ((uint16_t)newVal == 0) {
-            ptr->deleteObj();
-        }
-    }
-    m_pntr = nullptr;
-}
-}   // namespace f4m_14198e020
-
 // @f4 0x14198e070
 // hkRefPtr<hkbHandIkDriverInfo>::~hkRefPtr<hkbHandIkDriverInfo>   hkrefptr.inl:61
 namespace f4m_14198e080 {
@@ -237,57 +198,6 @@ void hkbCharacterData_op_delete(GameObject* object, uint64_t index)
     handler->unknown010(object, (unsigned int)index);
 }
 }   // namespace f4m_14198e220
-
-// @f4 0x14198e280
-// hkRefPtr<hkbCharacterStringData>::operator=   hkrefptr.inl:109
-namespace f4m_14198e290 {
-// src: PC_PDB_2019 0x14198e290
-
-class hkbCharacterStringData {
-public:
-    virtual void Method0();
-    virtual void Method1();
-    virtual void Method2();
-    virtual void DeleteThis();
-
-    unsigned short m_referenceCount;
-    unsigned short m_memSizeAndFlags;
-};
-
-class CharacterStringDataPtr {
-public:
-    hkbCharacterStringData* m_pntr;
-};
-
-void hkRefPtr_op_assign(CharacterStringDataPtr* self, hkbCharacterStringData* e) {
-    if (e && e->m_memSizeAndFlags != 0) {
-        unsigned int* refCount = reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(e) + 8);
-        unsigned int oldValue;
-        unsigned int newValue;
-        do {
-            oldValue = *refCount;
-            newValue = (((oldValue + 1) ^ oldValue) & 0xffff) ^ oldValue;
-        } while (_InterlockedCompareExchange(reinterpret_cast<long*>(refCount),
-                     static_cast<long>(newValue), static_cast<long>(oldValue)) !=
-                 static_cast<long>(oldValue));
-    }
-    hkbCharacterStringData* old = self->m_pntr;
-    if (old && old->m_memSizeAndFlags != 0) {
-        unsigned int* refCount = reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(old) + 8);
-        unsigned int oldValue;
-        unsigned int newValue;
-        do {
-            oldValue = *refCount;
-            newValue = (((oldValue - 1) ^ oldValue) & 0xffff) ^ oldValue;
-        } while (_InterlockedCompareExchange(reinterpret_cast<long*>(refCount),
-                     static_cast<long>(newValue), static_cast<long>(oldValue)) !=
-                 static_cast<long>(oldValue));
-        if (static_cast<unsigned short>(newValue) == 0)
-            old->DeleteThis();
-    }
-    self->m_pntr = e;
-}
-}   // namespace f4m_14198e290
 
 // @f4 0x14198e310
 // hkRefPtr<hkbMirroredSkeletonInfo>::operator=   hkrefptr.inl:109

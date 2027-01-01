@@ -614,22 +614,3 @@ void* ScalarDeletingDestructor(BSTaskletManagerCallback* object, unsigned int fl
     return object;
 }
 }   // namespace f4m_141b6cba0
-
-// @f4 0x141b6cc60
-// BSCountedSemaphore::Signal   bssemaphore_win32.inl:84
-namespace f4m_141b6cc70 {
-extern "C" __declspec(dllimport) int __stdcall ReleaseSemaphore(void* semaphore, long count, long* previous);
-
-struct Semaphore_141b6cc70 {
-    void* handle;             // 00
-    volatile long count;      // 08
-};
-
-// src: Windows import (ReleaseSemaphore); releases one unit of the semaphore and counts it. Name unknown.
-void BSCountedSemaphore_Signal(Semaphore_141b6cc70* semaphore)
-{
-    if (ReleaseSemaphore(semaphore->handle, 1, 0)) {
-        _InterlockedIncrement(&semaphore->count);
-    }
-}
-}   // namespace f4m_141b6cc70

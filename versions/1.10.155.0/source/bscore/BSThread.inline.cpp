@@ -1,5 +1,7 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BSThread.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+namespace BSThreadEvent { struct __declspec(dllexport) ThreadEvent; }
+
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
 #include "bscore/bstevent.h"

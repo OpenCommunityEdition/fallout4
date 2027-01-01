@@ -115,8 +115,6 @@
 "?atexit_f@f4m_142ad6ef0@@YAHP6AXXZ@Z": "atexit",
 "?etMemContextS@f4m_1413a97c0@@3HA": "?etMemContextS@@3W4MEM_CONTEXT@@A",
 "?etMemContextS@f4m_1413a9dd0@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A",
-"?lambda_14a2d0ab@f4m_1413a9660@@YAHPEAUClosable221@1@@Z": "<lambda_14a2d0ab7914fd26717ff675a4f8f56d>::<helper_func_cdecl>",
-"?lambda_14a2d0ab_op_call@f4m_1413a9630@@YAHPEAXPEAUClosable21e@1@@Z": "<lambda_14a2d0ab7914fd26717ff675a4f8f56d>::operator()",
 "?mem_LocationAlias_Clear@?A0x@GameScript@f4m_1413a9690@@YAXPEAVIVirtualMachine@BSScript@3@IPEAVBGSLocAlias@3@@Z": "?mem_LocationAlias_Clear@?A0x55afe67e@GameScript@@YAXPEAVIVirtualMachine@BSScript@@IPEAVBGSLocAlias@@@Z",
 "?sUserFlagConditional_f@f4m_142ad6ef0@@3VBSFixedString@1@A": "sUserFlagConditional",
 "?sUserFlagConditional_f@f4m_142bf8a30@@3DA": "sUserFlagConditional",

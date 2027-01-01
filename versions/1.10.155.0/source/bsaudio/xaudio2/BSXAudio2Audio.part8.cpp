@@ -1525,22 +1525,6 @@ uint32_t ElementArray_141af2f10::BSTArray_Add(const Element_141af2f10* source)
 }
 }   // namespace f4m_141af2f10
 
-// @f4 0x141af2f90
-// CXAPOBase::AddRef   xapobase.h:179
-namespace f4m_141af2fa0 {
-// src: reasoned layout: a reference count at +0x2c
-struct Counted_141af2fa0 {
-    char unk00[0x2c];
-    volatile long refCount;  // 2c
-};
-
-// src: reasoned; atomically increments the reference count and returns the new value. Name unknown.
-long CXAPOBase_AddRef(Counted_141af2fa0* object)
-{
-    return _InterlockedIncrement(&object->refCount);
-}
-}   // namespace f4m_141af2fa0
-
 // @f4 0x141af2fa0
 // BSTArray<XAUDIO2_SEND_DESCRIPTOR,BSScrapArrayAllocator>::AddUninitialized   bstarray.inl:731
 namespace f4m_141af2fb0 {
@@ -1669,33 +1653,6 @@ void ChannelSet::BSXAudio2Graph_ApplyReverbType(uint8_t index, Provider* source,
     c->valueK = source->Get50();
 }
 }   // namespace f4m_141af3040
-
-// @f4 0x141af33f0
-// CXAPOBase::CalcInputFrames   xapobase.h:234
-namespace f4m_141af3400 {
-// src: RTTI — MonitorAPO lives in an anonymous namespace in the game's type info.
-namespace {
-
-class MonitorAPO {
-public:
-    virtual int CXAPOBase_CalcInputFrames(int value);
-};
-
-}
-
-// Hands back the value it was given.
-int MonitorAPO::CXAPOBase_CalcInputFrames(int value)
-{
-    return value;
-}
-}   // namespace f4m_141af3400
-
-// @f4 0x141af3400
-// CXAPOBase::CalcOutputFrames   xapobase.h:238
-namespace f4m_141af3410 {
-// Returns the second argument unchanged.
-int CXAPOBase_CalcOutputFrames(int, int value) { return value; }
-}   // namespace f4m_141af3410
 
 // @f4 0x141af3440
 // BSTArray<`anonymous namespace'::XAudio2Monitor,BSTSmallArrayHeapAllocator<128> >::Clear   bstarray.inl:1188
@@ -1912,17 +1869,6 @@ void BSXAudio2Graph_GetDeviceInfo(Context_141af3840* context, void* output)
     BSStringT_op_add(output, buffer);
 }
 }   // namespace f4m_141af3840
-
-// @f4 0x141af3b10
-// CXAPOBase::Initialize   xapobase.h:212
-namespace f4m_141af3b20 {
-class BSCXAPOWrapper;
-
-int CXAPOBase_Initialize(const BSCXAPOWrapper*)
-{
-    return 0;
-}
-}   // namespace f4m_141af3b20
 
 // @f4 0x141af3b40
 // `anonymous namespace'::MonitorAPO::LockForProcess   bsxaudio2audio.cpp:161
@@ -2237,71 +2183,6 @@ void* BSXAudio2Graph_QXAudio2Instance(UnkObject* self) {
 }
 }   // namespace f4m_141af4310
 
-// @f4 0x141af4310
-// CXAPOBase::QueryInterface   xapobase.h:159
-namespace f4m_141af4320 {
-extern const GUID GUID_a90bc001_e897_e897_55e4_9e4700000000;
-extern const GUID GUID_00000000_0000_0000_c000_000000000046;
-
-class CXAPOBase : public IXAPO {
-public:
-    HRESULT STDMETHODCALLTYPE QueryInterface(REFIID riid, void** ppInterface);
-    ULONG STDMETHODCALLTYPE AddRef();
-};
-
-// src: PC_PDB_2019 0x141af4320
-HRESULT CXAPOBase::QueryInterface(REFIID riid, void** ppInterface)
-{
-    HRESULT result = S_OK;
-    if (riid == GUID_a90bc001_e897_e897_55e4_9e4700000000) {
-        *ppInterface = static_cast<IXAPO*>(this);
-        AddRef();
-    } else if (riid == GUID_00000000_0000_0000_c000_000000000046) {
-        *ppInterface = static_cast<IUnknown*>(this);
-        AddRef();
-    } else {
-        *ppInterface = NULL;
-        result = E_NOINTERFACE;
-    }
-    return result;
-}
-}   // namespace f4m_141af4320
-
-// @f4 0x141af4470
-// CXAPOBase::Release   xapobase.h:185
-namespace f4m_141af4480 {
-class Counted_141af4480 {
-public:
-    virtual void Slot00();
-    virtual void Slot01();
-    virtual void Slot02();
-    virtual void Slot03();
-    virtual void Slot04();
-    virtual void Slot05();
-    virtual void Slot06();
-    virtual void Slot07();
-    virtual void Slot08();
-    virtual void Slot09();
-    virtual void Slot10();
-    virtual void Slot11();
-    virtual void Slot12();
-    virtual void Slot13();
-    virtual void DeletingDestructor(unsigned int flags);
-    char unk08[0x24];
-    volatile long refCount;  // 2c
-};
-
-// src: reasoned; drops a reference, deleting the object (slot 14) at zero; returns the new count. Name unknown.
-long CXAPOBase_Release(Counted_141af4480* object)
-{
-    long count = _InterlockedDecrement(&object->refCount);
-    if (count == 0 && object) {
-        object->DeletingDestructor(1);
-    }
-    return count;
-}
-}   // namespace f4m_141af4480
-
 // @f4 0x141af44a0
 // BSTArray<`anonymous namespace'::XAudio2Monitor,BSTSmallArrayHeapAllocator<128> >::RemoveFast   bstarray.inl:1146
 namespace f4m_141af44b0 {
@@ -2318,16 +2199,6 @@ void EraseInlineRangeByMovingTailOfItemSize10_141af44b0(uint8_t* fields, uint32_
     entries->size -= count;
 }
 }   // namespace f4m_141af44b0
-
-// @f4 0x141af4510
-// CXAPOBase::Reset   xapobase.h:220
-namespace f4m_141af4520 {
-class BSCXAPOWrapper;
-
-void CXAPOBase_Reset(BSCXAPOWrapper*)
-{
-}
-}   // namespace f4m_141af4520
 
 // @f4 0x141af4520
 // `anonymous namespace'::MonitorAPO::Reset   bsxaudio2audio.cpp:126

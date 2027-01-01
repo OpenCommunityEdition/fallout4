@@ -889,22 +889,6 @@ int init_MaxKeyValue_4()
 }
 }   // namespace f4m_14299fe90
 
-// @f4 0x14299fe90
-// `dynamic initializer for 'BGSTypedItem<BGSAIWorldLocationPointRadius,BGSAIWorldLocation>::TypeName''   bgstypeditem.h:57
-namespace f4m_14299fea0 {
-void BSFixedString_ctor(void* object);
-void atexit_f(void (*callback)());
-void destroy_TypeName();
-extern uint64_t BGSTypedItem_TypeName;
-
-// Runs the setup routine on the static object, then hands the completion
-// callback to the registrar.
-void init_TypeName() {
-    BSFixedString_ctor(&BGSTypedItem_TypeName);
-    atexit_f(destroy_TypeName);
-}
-}   // namespace f4m_14299fea0
-
 // @f4 0x14299feb0
 // SubgraphDataUtils::`dynamic initializer for 'EmptyIdentifierSC''   bssubgraphdatatypes.h:71
 namespace f4m_14299fec0 {
@@ -952,15 +936,3 @@ void destroy_MaxKeyValue_4()
 {
 }
 }   // namespace f4m_142b51660
-
-// @f4 0x142b51660
-// `dynamic atexit destructor for 'BGSTypedItem<BGSAIWorldLocationPointRadius,BGSAIWorldLocation>::TypeName''
-namespace f4m_142b51670 {
-void BSFixedString_dtor(void* object);
-extern char BGSTypedItem_TypeName;
-
-void destroy_TypeName()
-{
-    BSFixedString_dtor(&BGSTypedItem_TypeName);
-}
-}   // namespace f4m_142b51670

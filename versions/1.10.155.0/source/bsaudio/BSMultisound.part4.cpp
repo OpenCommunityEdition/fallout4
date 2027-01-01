@@ -513,22 +513,6 @@ Obj* BSTArray_ctor(Obj* self, uint32_t a, uint32_t b) {
 }
 }   // namespace f4m_141af0a60
 
-// @f4 0x141af0aa0
-// BSTArray<BSMultisoundComponent,BSTArrayHeapAllocator>::BSTArray<BSMultisoundComponent,BSTArrayHeapAllocator>   bstarray.inl:72
-namespace f4m_141af0ab0 {
-void BSTArray_InitialSetup_2(void*, int, int);
-void BSTArrayBase_ctor(void*);
-void BSTArrayHeapAllocator_ctor(void*);
-
-void* BSTArray_ctor_2(void* apArg1, int apArg2, int apArg3)
-{
-    BSTArrayHeapAllocator_ctor(apArg1);
-    BSTArrayBase_ctor((uint8_t*)apArg1 + 0x10);
-    BSTArray_InitialSetup_2(apArg1, apArg2, apArg3);
-    return apArg1;
-}
-}   // namespace f4m_141af0ab0
-
 // @f4 0x141af0b20
 // BSMultisoundComponent::BSMultisoundComponent   bsmultisound.h:30
 namespace f4m_141af0b30 {
@@ -700,27 +684,6 @@ bool ScrapPointerArray141af0d20::BSTArray_InitialReserve(uint32_t capacity)
     return BSTArrayBase_InitialReserve(&base, functor, capacity, sizeof(void*));
 }
 }   // namespace f4m_141af0d20
-
-// @f4 0x141af0d50
-// BSTArray<BSMultisoundComponent,BSTArrayHeapAllocator>::InitialReserve   bstarray.inl:1486
-namespace f4m_141af0d60 {
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-struct Array {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-
-    void BSTArray_InitialReserve_2(uint32_t count);
-};
-
-void BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t count, uint32_t itemSize);
-
-// Reserves room for the count, growing through the allocator.
-void Array::BSTArray_InitialReserve_2(uint32_t count)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&allocator);
-    BSTArrayBase_InitialReserve(&base, functor, count, 104);
-}
-}   // namespace f4m_141af0d60
 
 // @f4 0x141af0d90
 // BSTArray<`anonymous namespace'::AttenIndexPair,BSScrapArrayAllocator>::InitialSetup   bstarray.inl:1495

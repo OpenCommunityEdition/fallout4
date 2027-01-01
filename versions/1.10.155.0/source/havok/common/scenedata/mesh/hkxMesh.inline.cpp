@@ -42,5 +42,6 @@ template int hkArrayBase<hkRefPtr<hkxMesh::UserChannelInfo>>::getCapacity() cons
 template int hkArrayBase<hkRefPtr<hkxMeshSection>>::getCapacity() const;
 template int hkArrayBase<hkRefPtr<hkxMesh::UserChannelInfo>>::getSize() const;
 template int hkArrayBase<hkRefPtr<hkxMeshSection>>::getSize() const;
+template void hkArray<hkGeometry::Triangle, hkContainerHeapAllocator>::insertAt(int, hkGeometry::Triangle const *, int);
 template void hkArrayBase<hkRefPtr<hkxMesh::UserChannelInfo>>::removeAt(int);
 template hkxMeshSection * hkRefPtr<hkxMeshSection>::val() const;

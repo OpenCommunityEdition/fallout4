@@ -115,8 +115,6 @@
 "?lambda_505546e7_op_call@f4m_14082e080@@YA_NPEBURegistryKey@1@AEBQEAVRegistryItem@1@@Z": "<lambda_505546e75363e432d074653390f065d9>::operator()",
 "?lambda_6e1fb29e@f4m_14082e270@@YA_NAEBQEAUManagedObject@1@@Z": "<lambda_6e1fb29ef2ce3f298a0f35bc3b614ddd>::<helper_func_cdecl>",
 "?lambda_6e1fb29e_op_call@f4m_14082e220@@YA_NPEAXAEBQEAUManagedObject@1@@Z": "<lambda_6e1fb29ef2ce3f298a0f35bc3b614ddd>::operator()",
-"?lambda_8070c6ed_op_call@f4m_14082db40@@YAIPEAUAllTestVisitorS4@1@PEAXPEAVAllTestItem@1@@Z": "<lambda_8070c6ed09f52be4e953113e631d0082>::operator()",
-"?lambda_b4f61d57_op_call@f4m_14082dae0@@YAIPEAUAllTestVisitor@1@PEAXPEAVAllTestItem@1@@Z": "<lambda_b4f61d57904c0ffecd01dc78c216c0cd>::operator()",
 "DAT_1458cd038": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@VPathing@@U?$BSTSingletonSDMOpStaticBuffer@VPathing@@@@@@@@CAAEAPEAVPathing@@XZ@4PEAV3@EA"
 }
 }

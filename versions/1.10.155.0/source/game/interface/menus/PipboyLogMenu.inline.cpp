@@ -1,5 +1,6 @@
 // The inline functions and templates of headers that the original's compiler wrote out for PipboyLogMenu.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) PipboyDataManager;
 class __declspec(dllexport) PipboyLogData;
 
 #include "bscore/bstarray.h"
@@ -7,6 +8,7 @@ class __declspec(dllexport) PipboyLogData;
 #include "bssystem/bsfixedstring.h"
 #include "game/interface/pipboyarray.h"
 #include "game/interface/pipboydatagroup.h"
+#include "game/interface/pipboydatamanager.h"
 #include "game/interface/pipboylogdata.h"
 #include "game/interface/pipboyobject.h"
 #include "game/interface/pipboyprimitivevalue.h"

@@ -1,6 +1,10 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BGSAnimationSystemUtils.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
-#include "bsanimation/animationfilemanagersingleton.h"
+class __declspec(dllexport) BSILookAtModifierSingleton;
+class __declspec(dllexport) BSIPassByTargetTriggerModifierSingleton;
+class __declspec(dllexport) BSIRagdollContactListenerModifierSingleton;
+class __declspec(dllexport) IAnimationClipLoaderSingleton;
+
 #include "bsanimation/bssubgraphdatatypes.h"
 #include "bscore/bscoretypes.h"
 #include "bscore/bsstring.h"
@@ -17,6 +21,10 @@
 #include "game/ai/animation/bspassbytargettriggermodifierinterface.h"
 #include "game/ai/animation/bsragdollcontactlistenermodifierinterface.h"
 #include "havok/common/base/object/hkreferencedobject.h"
+#include "havok/source/behavior/behavior/generator/clip/ianimationcliploadersingleton.h"
+#include "havok/source/behavior/custom/modifier/bslookat/bsilookatmodifiersingleton.h"
+#include "havok/source/behavior/custom/modifier/bspassbytargettrigger/bsipassbytargettriggermodifiersingleton.h"
+#include "havok/source/behavior/custom/modifier/bsragdollcontactlistener/bsiragdollcontactlistenermodifiersingleton.h"
 #include "havok/source/behavior/utilities/physics/interface/hkbragdollinterface.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/types/hkrefptr.h"
@@ -66,7 +74,6 @@ template void BSTObjectArena<SubgraphHandle, BSTObjectArenaScrapAlloc, 32>::Clea
 template void BSTObjectArena<BSTTuple<BSTTuple<BSFixedString, bool>, SubgraphIdentifier>, BSTObjectArenaScrapAlloc, 32>::ClearFront(bool);
 template void BSTObjectArena<BGSBehaviorRootData, BSTObjectArenaScrapAlloc, 32>::ClearFront(bool);
 template void BSTArray<BSFixedString, BSTSmallArrayHeapAllocator<8>>::ConstructDefaultItems(unsigned int, unsigned int);
-template AnimationFileManagerSingleton * BSTSingletonSDMOpStaticBuffer<AnimationFileManagerSingleton>::Create();
 template AnimationGraph * BSTSingletonSDMOpStaticBuffer<AnimationGraph>::Create();
 template BSLookAtModifierInterface * BSTSingletonSDMOpStaticBuffer<BSLookAtModifierInterface>::Create();
 template BSPassByTargetTriggerModifierInterface * BSTSingletonSDMOpStaticBuffer<BSPassByTargetTriggerModifierInterface>::Create();
@@ -81,12 +88,10 @@ template bool BSTScatterTableBase<BSTScatterTableTraits<short, short, BSTScatter
 template unsigned int BSTScatterTableDefaultHashPolicy<short>::Hash(short const &) const;
 template BSTScatterTableEntry<short, short, BSTScatterTableDefaultKVStorage> const * BSTScatterTableKernel<BSTScatterTableTraits<short, short, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<short>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<short, short, BSTScatterTableDefaultKVStorage>>, 8>>::HashToEntry(BSTScatterTableEntry<short, short, BSTScatterTableDefaultKVStorage> const *, unsigned int) const;
 template unsigned int BSTScatterTableKernel<BSTScatterTableTraits<short, short, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<short>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<short, short, BSTScatterTableDefaultKVStorage>>, 8>>::HashToIndex(unsigned int) const;
-template void BSTSingletonSDM<AnimationFileManagerSingleton, BSTSingletonSDMOpStaticBuffer>::InitSDM();
 template void BSTSingletonSDM<AnimationGraph, BSTSingletonSDMOpStaticBuffer>::InitSDM();
 template void BSTSingletonSDM<BSLookAtModifierInterface, BSTSingletonSDMOpStaticBuffer>::InitSDM();
 template void BSTSingletonSDM<BSPassByTargetTriggerModifierInterface, BSTSingletonSDMOpStaticBuffer>::InitSDM();
 template void BSTSingletonSDM<BSRagdollContactListenerModifierInterface, BSTSingletonSDMOpStaticBuffer>::InitSDM();
-template void BSTSingletonSDMBase<BSTSDMTraits<AnimationFileManagerSingleton, BSTSingletonSDMOpStaticBuffer<AnimationFileManagerSingleton>>>::InitSDM();
 template void BSTSingletonSDMBase<BSTSDMTraits<AnimationGraph, BSTSingletonSDMOpStaticBuffer<AnimationGraph>>>::InitSDM();
 template void BSTSingletonSDMBase<BSTSDMTraits<BSLookAtModifierInterface, BSTSingletonSDMOpStaticBuffer<BSLookAtModifierInterface>>>::InitSDM();
 template void BSTSingletonSDMBase<BSTSDMTraits<BSPassByTargetTriggerModifierInterface, BSTSingletonSDMOpStaticBuffer<BSPassByTargetTriggerModifierInterface>>>::InitSDM();
@@ -102,7 +107,6 @@ template char const * BSTObjectArena<BSTTuple<BSTTuple<BSFixedString, bool>, Sub
 template BSTTuple<BSTTuple<BSFixedString, bool>, SubgraphIdentifier> const * BSTObjectArena<BSTTuple<BSTTuple<BSFixedString, bool>, SubgraphIdentifier>, BSTObjectArenaHeapAlloc, 32>::PageEndT(BSTObjectArena<BSTTuple<BSTTuple<BSFixedString, bool>, SubgraphIdentifier>, BSTObjectArenaHeapAlloc, 32>::Page const *);
 template BSTTuple<BSTTuple<BSFixedString, bool>, SubgraphIdentifier> const * BSTObjectArena<BSTTuple<BSTTuple<BSFixedString, bool>, SubgraphIdentifier>, BSTObjectArenaScrapAlloc, 32>::PageEndT(BSTObjectArena<BSTTuple<BSTTuple<BSFixedString, bool>, SubgraphIdentifier>, BSTObjectArenaScrapAlloc, 32>::Page const *);
 template BGSBehaviorRootData const * BSTObjectArena<BGSBehaviorRootData, BSTObjectArenaScrapAlloc, 32>::PageEndT(BSTObjectArena<BGSBehaviorRootData, BSTObjectArenaScrapAlloc, 32>::Page const *);
-template void * BSTSingletonSDMOpStaticBuffer<AnimationFileManagerSingleton>::QBuffer();
 template void * BSTSingletonSDMOpStaticBuffer<AnimationGraph>::QBuffer();
 template void * BSTSingletonSDMOpStaticBuffer<BSLookAtModifierInterface>::QBuffer();
 template void * BSTSingletonSDMOpStaticBuffer<BSPassByTargetTriggerModifierInterface>::QBuffer();

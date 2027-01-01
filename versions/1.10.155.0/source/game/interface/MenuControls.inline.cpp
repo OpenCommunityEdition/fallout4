@@ -3,6 +3,7 @@
 struct __declspec(dllexport) BGSAppPausedEvent;
 class __declspec(dllexport) CharacterEvent;
 class __declspec(dllexport) DeviceConnectEvent;
+class __declspec(dllexport) PipboyManager;
 class __declspec(dllexport) ControlMap;
 
 #include "bscore/bstarray.h"
@@ -17,6 +18,7 @@ class __declspec(dllexport) ControlMap;
 #include "bsmenu/bsgfxeventbuffer.h"
 #include "game/interface/hud/hudevents.h"
 #include "game/interface/menucontrols.h"
+#include "game/interface/pipboymanager.h"
 #include "shared/events/bgsapppausedevent.h"
 
 template void BSTArray<BSTEventSink<BGSAppPausedEvent> *, BSTArrayHeapAllocator>::ConstructItems<BSTEventSink<BGSAppPausedEvent> *const &>(unsigned int, unsigned int, BSTEventSink<BGSAppPausedEvent> *const &);

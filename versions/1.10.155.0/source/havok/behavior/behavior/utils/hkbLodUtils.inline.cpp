@@ -3,5 +3,6 @@
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/source/common/base/container/localarray/hklocalarray.h"
 
+template hkLocalArray<float>::hkLocalArray(int);
 template hkLocalArray<float>::~hkLocalArray<float>();
 template hkBool hkLocalArray<float>::wasReallocated() const;

@@ -2,6 +2,8 @@
 // Once the code there uses them itself, their lines can go.
 struct __declspec(dllexport) AutoLoadDoorRolloverData;
 struct __declspec(dllexport) AutoLoadDoorRolloverEvent;
+class __declspec(dllexport) IFadeDoneCallback;
+class __declspec(dllexport) ProcessLists;
 class __declspec(dllexport) TESObjectDOOR;
 class __declspec(dllexport) ActorValue;
 class __declspec(dllexport) BGSEncounterZone;
@@ -13,7 +15,9 @@ class __declspec(dllexport) BGSEncounterZone;
 #include "bscore/bstoptional.h"
 #include "bscore/bstsingleton.h"
 #include "bscore/bstvalueevent.h"
+#include "game/ai/processlists.h"
 #include "game/interface/hud/hudevents.h"
+#include "game/interface/uimessagedata.h"
 #include "gamebryo/corelibs/nimain/ninode.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "shared/ai/actorvalue.h"
