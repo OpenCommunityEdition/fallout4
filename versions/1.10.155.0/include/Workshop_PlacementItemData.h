@@ -7,7 +7,7 @@
 // bound in the symbol map yet: flag the claim if you need it.
 // The arrays and the smart pointer are layout only (no inline clear, reset or reference counting): a function that needs
 // that inline code keeps its private copies (accepted, counted as Q5 debt).
-// Havok type inside (hkAabb): it uses the shared hkPlanarPrelude.h (the Havok 2014.1 SDK text). Include this header (or the
+// Havok type inside (hkAabb): it uses the shared hkPlanarPrelude.h. Include this header (or the
 // prelude) before havok_base.h, never after it (havok_base.h then adds only what the prelude lacks; the other order is a C2011).
 #pragma once
 #include "f4_common.h"

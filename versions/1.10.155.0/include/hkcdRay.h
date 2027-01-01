@@ -4,7 +4,7 @@
 // The verified sources that declared it privately agree with it. Flag-only under Q5: a private copy stays accepted
 // (counted as Q5 debt); including this header is preferred. Data members only: static members and methods are left
 // out (call a method you need through its FUN_<address> name).
-// Havok type: it uses the shared hkPlanarPrelude.h (the Havok 2014.1 SDK text). Include this header (or the prelude) before
+// Havok type: it uses the shared hkPlanarPrelude.h. Include this header (or the prelude) before
 // havok_base.h, never after it (havok_base.h then adds only what the prelude lacks; the other order is a C2011).
 #pragma once
 #include "f4_common.h"
