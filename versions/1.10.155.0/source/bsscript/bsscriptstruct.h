@@ -6,7 +6,11 @@
 #include "bssystem/bstsmartpointer.h"
 
 #undef BS_FILE
+#ifdef BS_ALT_BSSCRIPTSTRUCT   // some objects found this header by another path
+#define BS_FILE "g:\\_F4\\Code\\GameSln\\BSScript/BSScriptStruct.h"
+#else
 #define BS_FILE "g:\\_f4\\code\\gamesln\\bsscript\\BSScriptStruct.h"
+#endif
 
 class BSFixedString;
 class BSStorage;

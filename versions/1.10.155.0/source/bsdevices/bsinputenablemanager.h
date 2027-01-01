@@ -96,7 +96,7 @@ public:
     private:
         IDebugNameFunctor(const BSInputEnableManager::IDebugNameFunctor &);
     protected:
-        IDebugNameFunctor();
+        IDebugNameFunctor() {}
     private:
         BSInputEnableManager::IDebugNameFunctor & operator=(const BSInputEnableManager::IDebugNameFunctor &);
     };
@@ -110,15 +110,33 @@ public:
     class EnableLayer {
         EnableLayer(const BSInputEnableManager::EnableLayer &);
     public:
-        EnableLayer();
-        unsigned int QInputUserEventFlags() const;
-        unsigned int QOtherInputEventFlags() const;
-        void Reset();
-        void MergeWithFlags(unsigned int & aruiUserFlags, unsigned int & aruiOtherFlags) const;
-        void SetUserFlag(unsigned int auiFlags, bool abSet);
-        bool UserFlagsSet(unsigned int auiUserEventFlags) const;
-        void SetOtherFlag(unsigned int auiFlags, bool abSet);
-        bool OtherFlagsSet(unsigned int auiOtherEventFlags) const;
+        EnableLayer() : uiInputUserEvents(0), uiOtherInputEvents(0) {}
+        unsigned int QInputUserEventFlags() const { return uiInputUserEvents; }
+        unsigned int QOtherInputEventFlags() const { return uiOtherInputEvents; }
+        void Reset() {
+            uiInputUserEvents = 0xFFFFFFFF;
+            uiOtherInputEvents = 0xFFFFFFFF;
+        }
+        void MergeWithFlags(unsigned int & aruiUserFlags, unsigned int & aruiOtherFlags) const {
+            aruiUserFlags &= uiInputUserEvents;
+            aruiOtherFlags &= uiOtherInputEvents;
+        }
+        void SetUserFlag(unsigned int auiFlags, bool abSet) {
+            if (abSet)
+                uiInputUserEvents |= auiFlags;
+            else
+                uiInputUserEvents &= ~auiFlags;
+        }
+        bool UserFlagsSet(unsigned int auiUserEventFlags) const { return (uiInputUserEvents & auiUserEventFlags) == auiUserEventFlags; }
+        void SetOtherFlag(unsigned int auiFlags, bool abSet) {
+            if (abSet)
+                uiOtherInputEvents |= auiFlags;
+            else
+                uiOtherInputEvents &= ~auiFlags;
+        }
+        bool OtherFlagsSet(unsigned int auiOtherEventFlags) const {
+            return (uiOtherInputEvents & auiOtherEventFlags) == auiOtherEventFlags;
+        }
         bool Save(BSStorage & arkSaveBuffer) const;
         bool Load(const BSStorage & akLoadBuffer);
     private:
@@ -196,7 +214,7 @@ public:
     void EnableOtherEvent(unsigned int auiOtherEventFlags, bool abEnable, UserEvents::SENDER_ID aeSenderID) {
         BSInputEnableManager::QInstance().EnableOtherEvent(uiLayerID, auiOtherEventFlags, abEnable, aeSenderID);
     }
-    void GetDebugName(BSFixedString & arsDebugName) const;
+    void GetDebugName(BSFixedString & arsDebugName) const { BSInputEnableManager::QInstance().GetLayerDebugName(uiLayerID, arsDebugName); }
     void Reset() const;
     void IncRef();
     unsigned int DecRef();

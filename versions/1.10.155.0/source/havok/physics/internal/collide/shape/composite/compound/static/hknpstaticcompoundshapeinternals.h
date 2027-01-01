@@ -14,7 +14,7 @@ public:
     typedef hknpStaticCompoundShape ShapeType;
     HK_DECLARE_CLASS_ALLOCATOR(hknpStaticCompoundShapeInternals);
     static const hkClass &staticClass();
-    hknpStaticCompoundShapeInternals(hkFinishLoadedObjectFlag flag);
+    hknpStaticCompoundShapeInternals(hkFinishLoadedObjectFlag flag) : hknpStaticCompoundShape(flag) {}
     hknpStaticCompoundShapeInternals();
     static const hknpStaticCompoundShapeTree &getTree(const hknpStaticCompoundShape &scs);
     static hknpStaticCompoundShapeTree &getTree(hknpStaticCompoundShape &scs);

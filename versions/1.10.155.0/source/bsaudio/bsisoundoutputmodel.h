@@ -7,7 +7,7 @@ template <class T, class U, int V> class BSTObjectArena;
 class BSISoundOutputModel {
 public:
     struct BSAttenuationCurvePoint {
-        BSAttenuationCurvePoint(float afDistance, float afVolume);
+        BSAttenuationCurvePoint(float afDistance, float afVolume) : fDistance(afDistance), fVolume(afVolume) {}
         BSAttenuationCurvePoint();
         float fDistance;  // 0x0
         float fVolume;  // 0x4

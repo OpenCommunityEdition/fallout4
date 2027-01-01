@@ -47,7 +47,7 @@ public:
         Shift_ChangedFlags = 16,
     };
     struct FillTabableParams {
-        FillTabableParams();
+        FillTabableParams() : TabIndexed(false), InclFocusEnabled(false), TabChildrenInProto() { }
         Scaleform::ArrayDH<Scaleform::Ptr<Scaleform::GFx::InteractiveObject>, 327, Scaleform::ArrayDefaultPolicy> * Array;  // 0x0
         bool TabIndexed;  // 0x8
         bool InclFocusEnabled;  // 0x9
@@ -63,15 +63,15 @@ public:
     virtual void OnFocus(Scaleform::GFx::InteractiveObject::FocusEventType, Scaleform::GFx::InteractiveObject *, unsigned int, Scaleform::GFx::FocusMovedType);
     virtual void OnGettingKeyboardFocus(unsigned int, Scaleform::GFx::FocusMovedType) { }
     virtual bool OnLosingKeyboardFocus(Scaleform::GFx::InteractiveObject *, unsigned int, Scaleform::GFx::FocusMovedType) { return true; }
-    virtual Scaleform::Render::Rect<float> GetFocusRect() const;
+    virtual Scaleform::Render::Rect<float> GetFocusRect() const { return GetBounds(Render::Matrix2x4<float>()); }
     virtual void CloneInternalData(const Scaleform::GFx::InteractiveObject *);
     virtual void SetPause(bool) { }
-    virtual bool OnKeyEvent(const Scaleform::GFx::EventId &, int *);
+    virtual bool OnKeyEvent(const Scaleform::GFx::EventId & id, int * pkeyMask) { return OnEvent(id); }
     virtual bool OnCharEvent(unsigned long, unsigned int) { return false; }
     virtual bool OnMouseWheelEvent(int) { return false; }
-    virtual void PropagateMouseEvent(const Scaleform::GFx::EventId &);
-    virtual bool OnMouseEvent(const Scaleform::GFx::EventId &);
-    virtual void PropagateKeyEvent(const Scaleform::GFx::EventId &, int *);
+    virtual void PropagateMouseEvent(const Scaleform::GFx::EventId & id) { OnEvent(id); }
+    virtual bool OnMouseEvent(const Scaleform::GFx::EventId & id) { return OnEvent(id); }
+    virtual void PropagateKeyEvent(const Scaleform::GFx::EventId & id, int * pkeyMask) { OnKeyEvent(id, pkeyMask); }
     virtual void SetDisplayCallback(void (*pdisplayCallback)(void *), void * displayCallbackUserPtr) {
         pDisplayCallback = pdisplayCallback;
         DisplayCallbackUserPtr = displayCallbackUserPtr;
@@ -94,67 +94,161 @@ public:
 protected:
     virtual Scaleform::Ptr<Scaleform::Render::TreeNode> CreateRenderNode(Scaleform::Render::ContextImpl::Context &) const;
 public:
-    void SetNoAdvanceLocalFlag(bool);
-    void ClearNoAdvanceLocalFlag();
+    void SetNoAdvanceLocalFlag(bool v) {
+        if (v)
+            Flags |= Mask_NoAdvanceLocal;
+        else
+            Flags &= ~Mask_NoAdvanceLocal;
+    }
+
+    void ClearNoAdvanceLocalFlag() { SetNoAdvanceLocalFlag(false); }
     bool IsNoAdvanceLocalFlagSet() const { return (Flags >> 2) & 1; }
-    void SetOptAdvListFlag(bool);
+    void SetOptAdvListFlag(bool v) {
+        if (v)
+            Flags |= Mask_OptAdvList;
+        else
+            Flags &= ~Mask_OptAdvList;
+    }
+
     void ClearOptAdvListFlag() { Flags &= ~0x200000; }
     bool IsOptAdvListFlagSet() const { return (Flags >> 21) & 1; }
-    void SetReqPartialAdvanceFlag(bool);
+    void SetReqPartialAdvanceFlag(bool v) {
+        if (v)
+            Flags |= Mask_ReqPartialAdvance;
+        else
+            Flags &= ~Mask_ReqPartialAdvance;
+    }
+
     void ClearReqPartialAdvanceFlag() { Flags &= ~0x100000; }
     bool IsReqPartialAdvanceFlagSet() const { return (Flags >> 20) & 1; }
     unsigned short GetFocusGroupMask();
     unsigned short GetFocusGroupMask() const;
-    bool IsAdvanceDisabled() const;
-    void SetNoAdvanceGlobalFlag(bool);
-    void ClearNoAdvanceGlobalFlag();
+    bool IsAdvanceDisabled() const { return (Flags & (Mask_NoAdvanceLocal | Mask_NoAdvanceGlobal)) != 0; }
+    void SetNoAdvanceGlobalFlag(bool v) {
+        if (v)
+            Flags |= Mask_NoAdvanceGlobal;
+        else
+            Flags &= ~Mask_NoAdvanceGlobal;
+    }
+
+    void ClearNoAdvanceGlobalFlag() { SetNoAdvanceGlobalFlag(false); }
     bool IsNoAdvanceGlobalFlagSet() const { return (Flags >> 3) & 1; }
-    void SetTrackAsMenuFlag(bool);
-    void ClearTrackAsMenuFlag();
+    void SetTrackAsMenuFlag(bool v) {
+        if (v)
+            Flags |= Mask_TrackAsMenu;
+        else
+            Flags &= ~Mask_TrackAsMenu;
+    }
+
+    void ClearTrackAsMenuFlag() { SetTrackAsMenuFlag(false); }
     bool IsTrackAsMenuFlagSet() const { return (Flags >> 14) & 1; }
-    void SetEnabledFlag(bool);
-    void ClearEnabledFlag();
+    void SetEnabledFlag(bool v) {
+        if (v)
+            Flags |= Mask_Enabled;
+        else
+            Flags &= ~Mask_Enabled;
+    }
+
+    void ClearEnabledFlag() { SetEnabledFlag(false); }
     bool IsEnabledFlagSet() const { return (Flags >> 4) & 1; }
-    void SetMouseDisabledFlag(bool);
-    void ClearMouseDisabledFlag();
+    void SetMouseDisabledFlag(bool v) {
+        if (v)
+            Flags |= Mask_MouseDisabled;
+        else
+            Flags &= ~Mask_MouseDisabled;
+    }
+
+    void ClearMouseDisabledFlag() { SetMouseDisabledFlag(false); }
     bool IsMouseDisabledFlagSet() const { return (Flags >> 12) & 1; }
-    void SetMouseChildrenDisabledFlag(bool);
-    void ClearMouseChildrenDisabledFlag();
+    void SetMouseChildrenDisabledFlag(bool v) {
+        if (v)
+            Flags |= Mask_MouseChildrenDisabled;
+        else
+            Flags &= ~Mask_MouseChildrenDisabled;
+    }
+
+    void ClearMouseChildrenDisabledFlag() { SetMouseChildrenDisabledFlag(false); }
     bool IsMouseChildrenDisabledFlagSet() const { return (Flags >> 13) & 1; }
-    void SetTabChildrenDisabledFlag(bool);
-    void ClearTabChildrenDisabledFlag();
+    void SetTabChildrenDisabledFlag(bool v) {
+        if (v)
+            Flags |= Mask_TabChildrenDisabled;
+        else
+            Flags &= ~Mask_TabChildrenDisabled;
+    }
+
+    void ClearTabChildrenDisabledFlag() { SetTabChildrenDisabledFlag(false); }
     bool IsTabChildrenDisabledFlagSet() const { return (Flags >> 15) & 1; }
-    void SetTabEnabledFlag(bool);
-    void ClearTabEnabledFlag();
+    void SetTabEnabledFlag(bool v) {
+        if (v)
+            Flags |= Mask_TabEnabled;
+        else {
+            Flags &= ~0x20;
+            Flags |= 0x40;
+        }
+    }
+
+    void ClearTabEnabledFlag() { SetTabEnabledFlag(false); }
     void UndefineTabEnabledFlag() { Flags &= ~0x60; }
-    bool IsTabEnabledFlagDefined() const;
-    bool IsTabEnabledFlagTrue() const;
-    bool IsTabEnabledFlagFalse() const;
-    void SetFocusRectFlag(bool);
-    void ClearFocusRectFlag();
-    void UndefineFocusRectFlag();
+    bool IsTabEnabledFlagDefined() const { return (Flags & Mask_TabEnabled) != 0; }
+    bool IsTabEnabledFlagTrue() const { return (Flags & Mask_TabEnabled) == Mask_TabEnabled; }
+    bool IsTabEnabledFlagFalse() const { return IsTabEnabledFlagDefined() && !IsTabEnabledFlagTrue(); }
+    void SetFocusRectFlag(bool v) {
+        if (v)
+            Flags |= Mask_FocusRect;
+        else {
+            Flags &= ~0x80;
+            Flags |= 0x100;
+        }
+    }
+
+    void ClearFocusRectFlag() { SetFocusRectFlag(false); }
+    void UndefineFocusRectFlag() { Flags &= ~Mask_FocusRect; }
     bool IsFocusRectFlagDefined() const { return (Flags & 0x180) != 0; }
-    bool IsFocusRectFlagTrue() const;
-    bool IsFocusRectFlagFalse() const;
-    void SetUseHandCursorFlag(bool);
-    void ClearUseHandCursorFlag();
-    void UndefineUseHandCursorFlag();
-    bool IsUseHandCursorFlagDefined() const;
-    bool IsUseHandCursorFlagTrue() const;
-    bool IsUseHandCursorFlagFalse() const;
-    void SetHitTestDisableFlag(bool);
-    void ClearHitTestDisableFlag();
+    bool IsFocusRectFlagTrue() const { return (Flags & Mask_FocusRect) == Mask_FocusRect; }
+    bool IsFocusRectFlagFalse() const { return IsFocusRectFlagDefined() && !IsFocusRectFlagTrue(); }
+    void SetUseHandCursorFlag(bool v) {
+        if (v)
+            Flags |= Mask_UseHandCursor;
+        else {
+            Flags &= ~0x200;
+            Flags |= 0x400;
+        }
+    }
+
+    void ClearUseHandCursorFlag() { SetUseHandCursorFlag(false); }
+    void UndefineUseHandCursorFlag() { Flags &= ~Mask_UseHandCursor; }
+    bool IsUseHandCursorFlagDefined() const { return (Flags & Mask_UseHandCursor) != 0; }
+    bool IsUseHandCursorFlagTrue() const { return (Flags & Mask_UseHandCursor) == Mask_UseHandCursor; }
+    bool IsUseHandCursorFlagFalse() const { return IsUseHandCursorFlagDefined() && !IsUseHandCursorFlagTrue(); }
+    void SetHitTestDisableFlag(bool v) {
+        if (v)
+            Flags |= Mask_HitTestDisable;
+        else
+            Flags &= ~Mask_HitTestDisable;
+    }
+
+    void ClearHitTestDisableFlag() { SetHitTestDisableFlag(false); }
     bool IsHitTestDisableFlagSet() const { return (Flags >> 11) & 1; }
     void MarkToRemoveFromOptimizedPlayList() { Flags |= 0x400000; }
     void ClearMarkToRemoveFromOptimizedPlayListFlag() { Flags &= ~0x400000; }
     bool IsMarkedToRemoveFromOptimizedPlayList() const { return (Flags >> 22) & 1; }
     bool GetOptAdvListMarker() const { return (Flags >> 23) & 1; }
-    void SetOptAdvListMarker(bool);
+    void SetOptAdvListMarker(bool v) {
+        if (v)
+            Flags |= Mask_OptAdvListMarker;
+        else
+            Flags &= ~Mask_OptAdvListMarker;
+    }
+
     bool IsValidOptAdvListMember(Scaleform::GFx::MovieImpl *) const;
     InteractiveObject(Scaleform::GFx::MovieDefImpl *, Scaleform::GFx::ASMovieRootBase *, Scaleform::GFx::InteractiveObject *, Scaleform::GFx::ResourceId);
     virtual ~InteractiveObject();
     virtual Scaleform::GFx::MovieDefImpl * GetResourceMovieDef() const;
-    virtual void SetBlendMode(Scaleform::Render::BlendMode);
+    virtual void SetBlendMode(Scaleform::Render::BlendMode blend) {
+        DisplayObjectBase::SetBlendMode(blend);
+        SetDirtyFlag();
+    }
+
     virtual Scaleform::Render::TreeContainer * GetRenderContainer();
     bool GetTrackAsMenu() const { return (Flags >> 14) & 1; }
     bool GetEnabled() const;
@@ -164,12 +258,26 @@ public:
     virtual void OnEventLoad();
     virtual void OnEventUnload();
     virtual bool OnUnloading();
-    virtual void DoDisplayCallback();
+    virtual void DoDisplayCallback() {
+        if (pDisplayCallback)
+            (*pDisplayCallback)(DisplayCallbackUserPtr);
+    }
+
     void DoMouseDrag(unsigned int);
-    void ModifyOptimizedPlayList();
+    void ModifyOptimizedPlayList() {
+        switch (CheckAdvanceStatus(IsOptAdvListFlagSet() && !IsMarkedToRemoveFromOptimizedPlayList())) {
+        case 1:
+            AddToOptimizedPlayList();
+            break;
+        case -1:
+            MarkToRemoveFromOptimizedPlayList();
+            break;
+        }
+    }
+
     void AddToPlayList();
     void InsertToPlayListAfter(Scaleform::GFx::InteractiveObject *);
-    bool IsInPlayList() const;
+    bool IsInPlayList() const { return pPlayPrev || pPlayNext; }
     void AddToOptimizedPlayList();
     void RemoveFromPlayList();
     void RemoveFromOptimizedPlayList();
@@ -179,18 +287,21 @@ public:
         Flags &= ~0xF0000;
         Flags |= (ch & 0xF) << 16;
     }
-    virtual unsigned char GetStateChangeFlags() const;
-    unsigned int IncrementRollOverCnt();
-    unsigned int DecrementRollOverCnt();
+    virtual unsigned char GetStateChangeFlags() const {
+        return static_cast<unsigned char>((Flags & Mask_ChangedFlags) >> Shift_ChangedFlags);
+    }
+
+    unsigned int IncrementRollOverCnt() { return RollOverCnt++; }
+    unsigned int DecrementRollOverCnt() { return RollOverCnt > 0 ? --RollOverCnt : ~0u; }
     Scaleform::GFx::ASStringManager * GetStringManager() const;
     void RemoveDisplayObject();
-    Scaleform::GFx::MovieDefImpl * GetDefImpl() const;
-    Scaleform::GFx::MovieImpl * GetMovieImpl() const;
-    int GetAVMVersion() const;
-    bool IsAVM1() const;
-    bool IsAVM2() const;
+    Scaleform::GFx::MovieDefImpl * GetDefImpl() const { return pDefImpl; }
+    Scaleform::GFx::MovieImpl * GetMovieImpl() const { return pASRoot->GetMovieImpl(); }
+    int GetAVMVersion() const { return pASRoot->GetAVMVersion(); }
+    bool IsAVM1() const { return GetAVMVersion() == 1; }
+    bool IsAVM2() const { return GetAVMVersion() == 2; }
     bool ActsAsButton() const;
-    void SetNextUnloaded(Scaleform::GFx::InteractiveObject *);
+    void SetNextUnloaded(Scaleform::GFx::InteractiveObject * pnext) { pNextUnloaded = pnext; }
     const Scaleform::GFx::AvmInteractiveObjBase * GetAvmIntObj() const;
     Scaleform::GFx::AvmInteractiveObjBase * GetAvmIntObj();
     Scaleform::GFx::InteractiveObject * pPlayNext;  // 0x90
@@ -224,6 +335,18 @@ public:
     virtual bool IsFocusEnabled(Scaleform::GFx::FocusMovedType) const = 0;
     virtual bool IsTabable() const = 0;
 };
+
+inline bool InteractiveObject::ActsAsButton() const {
+    return HasAvmObject() && GetAvmIntObj()->ActsAsButton();
+}
+
+inline const Scaleform::GFx::AvmInteractiveObjBase * InteractiveObject::GetAvmIntObj() const {
+    return GetAvmObjImpl()->ToAvmInteractiveObjBase();
+}
+
+inline Scaleform::GFx::AvmInteractiveObjBase * InteractiveObject::GetAvmIntObj() {
+    return GetAvmObjImpl()->ToAvmInteractiveObjBase();
+}
 
 }  // namespace GFx
 

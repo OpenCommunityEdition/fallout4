@@ -13,10 +13,13 @@ public:
     class Iterator {
     public:
         Iterator(const Scaleform::Render::RenderQueue::Iterator &);
-        Iterator(Scaleform::Render::RenderQueue *, unsigned int);
-        void operator=(const Scaleform::Render::RenderQueue::Iterator &);
+        Iterator(Scaleform::Render::RenderQueue *apRenderQueue, unsigned int auiValue) : pQueue(apRenderQueue), QueuePos(auiValue) {}
+        void operator=(const Scaleform::Render::RenderQueue::Iterator &arIterator) {
+            pQueue = arIterator.pQueue;
+            QueuePos = arIterator.QueuePos;
+        }
         bool operator==(const Scaleform::Render::RenderQueue::Iterator &) const;
-        bool operator!=(const Scaleform::Render::RenderQueue::Iterator &) const;
+        bool operator!=(const Scaleform::Render::RenderQueue::Iterator &arIterator) const { return QueuePos != arIterator.QueuePos; }
         void operator++();
         Scaleform::Render::RenderQueueItem * GetItem() const { return &pQueue->pQueue[QueuePos]; }
         bool IsAtTail() const;
@@ -80,7 +83,9 @@ public:
     void Flush();
     void ProcessQueue(Scaleform::Render::RenderQueueProcessor::QueueProcessMode);
     Scaleform::Render::RenderQueueProcessor::QueueProcessFilter GetQueuePrepareFilter() const { return QueuePrepareFilter; }
-    void SetQueuePrepareFilter(Scaleform::Render::RenderQueueProcessor::QueueProcessFilter);
+    void SetQueuePrepareFilter(Scaleform::Render::RenderQueueProcessor::QueueProcessFilter aeQueueProcessFilter) {
+        QueuePrepareFilter = aeQueueProcessFilter;
+    }
     Scaleform::Render::RenderQueueProcessor::QueueProcessFilter GetQueueEmitFilter() const { return QueueEmitFilter; }
     void SetQueueEmitFilter(Scaleform::Render::RenderQueueProcessor::QueueProcessFilter aeQueueProcessFilter) {
         QueueEmitFilter = aeQueueProcessFilter;

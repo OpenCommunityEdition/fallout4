@@ -76,10 +76,10 @@ public:
     void SetBehaviorGraphName(const char *);
     const BSFixedString &QAnimEventName() const { return AnimEventName; }
     const char *GetAnimEventNameString() const;
-    void SetAnimEventName(const char *apName);
+    void SetAnimEventName(const char *apName) { AnimEventName = BSFixedString(apName); }
     const BSFixedString &QAnimFileName() const { return AnimFileName; }
     const char *GetAnimFileNameString() const;
-    void SetAnimFileName(const char *apName);
+    void SetAnimFileName(const char *apName) { AnimFileName = BSFixedString(apName); }
     unsigned char GetLoopMin() const;
     unsigned char GetLoopMax() const;
     unsigned char GetLoops() const;

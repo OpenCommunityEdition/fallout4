@@ -3,6 +3,9 @@
 #include "bscore/bsspinlock.h"
 #include "bscore/bstarray.h"
 #include "bsresource/bsresourceentrydb.h"
+#ifdef BETAVERSION
+#include "bsmain/bsmultistreaminstancetrishape.h"
+#endif
 #include "bsshader/bslight.h"
 #include "gamebryo/corelibs/nimain/nimatrix3.h"
 #include "gamebryo/corelibs/nimain/ninode.h"

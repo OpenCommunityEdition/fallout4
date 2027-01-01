@@ -75,7 +75,7 @@ public:
     FindObjectIterator(TESBoundObject *aeFormType, TESObjectREFR *apActivatingRef, const NiPoint3 &arSearchCenter, float afSearchRadius);
     FindObjectIterator(ENUM_FORM_ID aeFormType, TESObjectREFR *apActivatingRef, const NiPoint3 &arSearchCenter, float afSearchRadius);
     unsigned int QCount() const { return ObjectArray.QSize(); }
-    const FindObjectIterator::ObjectData &QObject(unsigned int auiIndex) { return ObjectArray[auiIndex]; }
+    const FindObjectIterator::ObjectData &QObject(unsigned int auiIndex) { return ObjectArray.GetAt(auiIndex); }
     bool IsValidObject(TESBoundObject *apObject) const;
     BSContainer::ForEachResult operator()(const BGSInventoryItem &arItem);
 protected:

@@ -53,7 +53,7 @@ enum LogConstants {
 class Log : public Scaleform::RefCountBase<Scaleform::Log, 2> {
 public:
     virtual void LogMessageVarg(Scaleform::LogMessageId, const char *, char *);
-    Log();
+    Log() {}
     virtual ~Log();
     void LogMessageById(Scaleform::LogMessageId, const char *, ...);
     static void FormatLog(char *, unsigned int, Scaleform::LogMessageId, const char *, char *);

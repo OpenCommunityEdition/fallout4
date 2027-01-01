@@ -151,7 +151,12 @@ protected:
 
 class RangeFollowerInfo {
 public:
-    RangeFollowerInfo() : iGroup(0), fRelativeRowSpacing(0.0f), fAbsoluteRowSpacing(0.0f), fNormalizedSideOffset(1.0f) {}
+    RangeFollowerInfo()
+        : iGroup(0),
+#ifdef BETAVERSION
+          iFollowerArrayIndex(0),
+#endif
+          fRelativeRowSpacing(0.0f), fAbsoluteRowSpacing(0.0f), fNormalizedSideOffset(1.0f) {}
     void SaveGame(BGSSaveGameBuffer * apSaveGameBuffer) const;
     void LoadGame(BGSLoadGameBuffer * apLoadGameBuffer);
     bool QIsSet() const { return fAbsoluteRowSpacing != 0.0f || fNormalizedSideOffset != 1.0f; }

@@ -28,7 +28,7 @@ public:
     const NiPoint3 & QHoverLocation() const { return HoverLocation; }
     void AddProspectiveGoal(const BSPathingGoal & arGoal) { ProspectiveGoalsA.Add(arGoal); }
     unsigned int QProspectiveGoalCount() const { return ProspectiveGoalsA.QSize(); }
-    const BSPathingGoal &QProspectiveGoal(unsigned int auiIndex) const { return ProspectiveGoalsA[auiIndex]; }
+    const BSPathingGoal &QProspectiveGoal(unsigned int auiIndex) const { return ProspectiveGoalsA.GetAt(auiIndex); }
 private:
     NiPoint3 HoverLocation;  // 0x160
     BSTArray<BSPathingGoal, BSTArrayHeapAllocator> ProspectiveGoalsA;  // 0x170

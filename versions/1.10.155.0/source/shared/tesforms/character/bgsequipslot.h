@@ -25,7 +25,11 @@ public:
     bool CheckForSlotConflict(const BGSEquipSlot *apCheckSlot) const;
     bool UsesSlot(const BGSEquipSlot *apCheckSlot, bool abIgnoreOptional) const;
     bool SlotRequired(const BGSEquipSlot *) const;
-    bool ConditionRequired(const ActorValueInfo *apCondition) const;
+    bool ConditionRequired(const ActorValueInfo *apCondition) const {
+        return ForEachRequiredBaseSlot([&](const BGSEquipSlot *apEquipSlot) -> BSContainer::ForEachResult {
+            return apEquipSlot->QConditionActorValue() == apCondition ? BSContainer::Stop : BSContainer::Continue;
+        }) == BSContainer::Stop;
+    }
     unsigned int GetBaseSlotCount() const;
     unsigned int GetBaseSlotIndex(const BGSEquipSlot *apEquipSlot) const;
     const BGSEquipSlot *GetBaseSlot(unsigned int auiSlotIndex) const;
@@ -52,7 +56,7 @@ public:
     }
     template <class Functor>
     BSContainer::ForEachResult ForEachRequiredBaseSlot(const Functor &arFunctor) const {
-        return ForEachBaseSlot([](const BGSEquipSlot *apEquipSlot) { return apEquipSlot->QParentsOptional(); }, arFunctor);
+        return ForEachBaseSlot([](const BGSEquipSlot *apEquipSlot) { return !apEquipSlot->QParentsOptional(); }, arFunctor);
     }
     template <class Functor>
     BSContainer::ForEachResult ForEachSlot(const Functor &arFunctor) const {

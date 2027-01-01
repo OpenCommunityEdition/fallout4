@@ -36,7 +36,13 @@ public:
         if (pEffect)
             updateBundleChain(pEffect, apBundleEntryRange, apBundleEntryRange2);
     }
-    bool GetRange(Scaleform::Render::BundleEntryRange *);
+    bool GetRange(Scaleform::Render::BundleEntryRange *apBundleEntryRange) {
+        if (pEffect) {
+            pEffect->GetRange(apBundleEntryRange);
+            return true;
+        }
+        return false;
+    }
 private:
     void updateBundleChain(Scaleform::Render::CacheEffect *, Scaleform::Render::BundleEntryRange *, Scaleform::Render::BundleEntryRange *);
     Scaleform::Render::CacheEffect * pEffect;  // 0x0

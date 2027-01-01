@@ -16,7 +16,9 @@ public:
     GradientRecord() : Ratio(0) {}
     Scaleform::Render::GradientRecord LerpTo(const Scaleform::Render::GradientRecord &, float) const;
     unsigned int GetHashValue() const { return ColorV.Raw >> 16 ^ Ratio ^ ColorV.Raw; }
-    bool operator==(const Scaleform::Render::GradientRecord &) const;
+    bool operator==(const Scaleform::Render::GradientRecord &arGradientRecord) const {
+        return Ratio == arGradientRecord.Ratio && ColorV.Raw == arGradientRecord.ColorV.Raw;
+    }
     bool operator!=(const Scaleform::Render::GradientRecord &) const;
     unsigned char Ratio;  // 0x0
     Scaleform::Render::Color ColorV;  // 0x4
@@ -32,7 +34,7 @@ class GradientData : public Scaleform::RefCountBase<Scaleform::Render::GradientD
 public:
     GradientData(Scaleform::Render::GradientType, unsigned short, bool);
     virtual ~GradientData();
-    void SetMorphTo(const Scaleform::Render::GradientData *);
+    void SetMorphTo(const Scaleform::Render::GradientData *apGradientData) { pMorphTo = apGradientData; }
     const Scaleform::Render::GradientData * GetMorphTo() const { return pMorphTo; }
     bool SetRecordCount(unsigned short, bool);
     unsigned short GetRecordCount() const { return RecordCount; }
@@ -62,7 +64,7 @@ private:
 };
 
 struct GradientKey {
-    GradientKey(const Scaleform::Render::GradientData *, float);
+    GradientKey(const Scaleform::Render::GradientData *apGradientData, float afValue) : pData(apGradientData), MorphRatio(afValue) {}
     unsigned __int64 operator()() const;
     bool operator==(const Scaleform::Render::GradientKey &);
     const Scaleform::Render::GradientData * pData;  // 0x0

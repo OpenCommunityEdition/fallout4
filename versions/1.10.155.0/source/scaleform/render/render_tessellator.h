@@ -248,7 +248,9 @@ private:
     Scaleform::Render::Tessellator::MonotoneType * startMonotone(unsigned int);
     void replaceMonotone(Scaleform::Render::Tessellator::PendingEndType *, unsigned int);
     void replaceMonotone(Scaleform::Render::Tessellator::ScanChainType *, unsigned int);
-    static int pendingMonotoneStyle(const Scaleform::Render::Tessellator::PendingEndType *);
+    static int pendingMonotoneStyle(const Scaleform::Render::Tessellator::PendingEndType *apPendingEndType) {
+        return apPendingEndType->monotone ? apPendingEndType->monotone->style : 0;
+    }
     static int startingMonotoneStyle(const Scaleform::Render::Tessellator::ScanChainType *apScanChainType) {
         return apScanChainType->chain->rightAbove;
     }

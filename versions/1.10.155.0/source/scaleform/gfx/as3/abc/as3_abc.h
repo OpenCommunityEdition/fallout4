@@ -261,7 +261,10 @@ public:
     bool IsData() const;
     bool IsCode() const;
     bool IsSlotOrConst() const;
-    bool HasMethodInd() const;
+    bool HasMethodInd() const {
+        int iValue = kind & 0xF;
+        return iValue >= 1 && iValue <= 3;
+    }
     bool HasSlotID() const;
     long GetSlotID() const { return SlotId; }
     Scaleform::GFx::AS3::Abc::MiInd GetMethodInd() const { return Scaleform::GFx::AS3::Abc::MiInd(Ind); }
@@ -637,7 +640,7 @@ public:
         unsigned char pop_mn : 1;  // 0x1
     };
     virtual ~Code() {}
-    Code();
+    Code() {}
     Scaleform::GFx::AS3::Abc::StringView GetCode() const { return code; }
     static const Scaleform::GFx::AS3::Abc::Code::OpCodeInfo & GetOpCodeInfo(const Scaleform::GFx::AS3::Abc::Code::OpCode);
     void Clear() {}

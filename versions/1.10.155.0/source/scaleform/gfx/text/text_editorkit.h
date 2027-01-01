@@ -1,4 +1,5 @@
 #pragma once
+#include "scaleform/gfx/gfx_loader.h"
 #include "scaleform/kernel/sf_autoptr.h"
 #include "scaleform/kernel/sf_memory.h"
 #include "scaleform/kernel/sf_range.h"
@@ -34,11 +35,21 @@ struct IMEStyle : public Scaleform::NewOverrideBase<325> {
         SC_LowConfSegment,
         SC_MaxNum,
     };
-    IMEStyle();
-    const Scaleform::Render::Text::HighlightInfo & GetElement(unsigned __int64) const;
-    bool HasElement(unsigned __int64) const;
-    void SetElement(unsigned __int64, const Scaleform::Render::Text::HighlightInfo &);
-    void Unite(const Scaleform::GFx::Text::IMEStyle &);
+    IMEStyle() : PresenceMask(0) { }
+    const Scaleform::Render::Text::HighlightInfo & GetElement(unsigned __int64 num) const { return HighlightStyles[num]; }
+    bool HasElement(unsigned __int64 num) const { return (PresenceMask & (1 << num)) != 0; }
+    void SetElement(unsigned __int64 num, const Scaleform::Render::Text::HighlightInfo & styleInfo) {
+        PresenceMask |= 1 << num;
+        HighlightStyles[num] = styleInfo;
+    }
+
+    void Unite(const Scaleform::GFx::Text::IMEStyle & style) {
+        for (unsigned i = 0; i < SC_MaxNum; ++i) {
+            if (style.HasElement(i))
+                SetElement(i, style.GetElement(i));
+        }
+    }
+
     Scaleform::Render::Text::HighlightInfo HighlightStyles[5];  // 0x0
     unsigned char PresenceMask;  // 0x50
 };
@@ -49,21 +60,21 @@ public:
     void Reformat();
     CompositionString(Scaleform::GFx::Text::EditorKit * const);
     virtual ~CompositionString();
-    virtual Scaleform::Render::Text::Allocator * GetAllocator() const;
+    virtual Scaleform::Render::Text::Allocator * GetAllocator() const { return pAllocator; }
     void SetText(const wchar_t *, unsigned __int64);
-    virtual const wchar_t * GetText() const;
+    virtual const wchar_t * GetText() const { return String.GetText(); }
     void SetPosition(unsigned __int64);
-    virtual unsigned __int64 GetPosition() const;
+    virtual unsigned __int64 GetPosition() const { return String.GetStartIndex(); }
     virtual unsigned __int64 GetLength() const { return String.GetLength(); }
-    Scaleform::Render::Text::Paragraph & GetParagraph();
+    Scaleform::Render::Text::Paragraph & GetParagraph() { return String; }
     virtual Scaleform::Render::Text::TextFormat * GetTextFormat(unsigned __int64 index) { return String.GetTextFormatPtr(index); }
-    Scaleform::Render::Text::TextFormat * GetDefaultTextFormat() const;
+    Scaleform::Render::Text::TextFormat * GetDefaultTextFormat() const { return pDefaultFormat; }
     void SetCursorPosition(unsigned __int64);
     unsigned __int64 GetCursorPosition() const { return CursorPos; }
     void HighlightText(unsigned __int64, unsigned __int64, Scaleform::GFx::Text::IMEStyle::Category);
     void UseStyles(const Scaleform::GFx::Text::IMEStyle &);
     void ClearHighlighting();
-    bool HasHighlighting() const;
+    bool HasHighlighting() const { return HasHighlightingFlag; }
     static Scaleform::GFx::Text::IMEStyle GetDefaultStyles();
     Scaleform::Ptr<Scaleform::Render::Text::TextFormat> pDefaultFormat;  // 0x10
     Scaleform::GFx::Text::EditorKit * pEditorKit;  // 0x18
@@ -84,22 +95,37 @@ public:
         Scaleform::StringLH RestrictString;  // 0x18
     };
     typedef Scaleform::Render::Matrix2x4<float> Matrix;
+
 protected:
+    enum {
+        Flags_ReadOnly = 1,
+        Flags_Selectable = 2,
+        Flags_UseRichClipboard = 4,
+        Flags_CursorBlink = 8,
+        Flags_CursorTimerBlocked = 0x10,
+        Flags_MouseCaptured = 0x20,
+        Flags_ShiftPressed = 0x40,
+        Flags_OverwriteMode = 0x80,
+        Flags_WideCursor = 0x100,
+        Flags_LastDoubleClick = 0x200,
+        Flags_Focused = 0x400
+    };
+
     virtual void OnDocumentChanged(unsigned int);
-    void SetCursorBlink();
-    void ClearCursorBlink();
-    bool IsCursorBlink() const;
-    void SetCursorTimerBlocked();
-    void ClearCursorTimerBlocked();
-    bool IsCursorTimerBlocked() const;
-    void SetMouseCaptured();
-    void ClearMouseCaptured();
-    void SetShiftPressed();
-    void ClearShiftPressed();
-    bool IsShiftPressed() const;
-    void SetLastDoubleClickFlag();
-    void ClearLastDoubleClickFlag();
-    bool IsLastDoubleClickFlagSet() const;
+    void SetCursorBlink() { Flags |= Flags_CursorBlink; }
+    void ClearCursorBlink() { Flags &= ~Flags_CursorBlink; }
+    bool IsCursorBlink() const { return (Flags & Flags_CursorBlink) != 0; }
+    void SetCursorTimerBlocked() { Flags |= Flags_CursorTimerBlocked; }
+    void ClearCursorTimerBlocked() { Flags &= ~Flags_CursorTimerBlocked; }
+    bool IsCursorTimerBlocked() const { return (Flags & Flags_CursorTimerBlocked) != 0; }
+    void SetMouseCaptured() { Flags |= Flags_MouseCaptured; }
+    void ClearMouseCaptured() { Flags &= ~Flags_MouseCaptured; }
+    void SetShiftPressed() { Flags |= Flags_ShiftPressed; }
+    void ClearShiftPressed() { Flags &= ~Flags_ShiftPressed; }
+    bool IsShiftPressed() const { return (Flags & Flags_ShiftPressed) != 0; }
+    void SetLastDoubleClickFlag() { Flags |= Flags_LastDoubleClick; }
+    void ClearLastDoubleClickFlag() { Flags &= ~Flags_LastDoubleClick; }
+    bool IsLastDoubleClickFlagSet() const { return (Flags & Flags_LastDoubleClick) != 0; }
     const Scaleform::Render::Text::LineBuffer::GlyphEntry * GetGlyphEntryAtIndex(unsigned __int64, unsigned __int64 *);
     void InvalidateSelectionColors();
     bool ParseRestrict(const char *, unsigned __int64);
@@ -107,38 +133,38 @@ public:
     EditorKit(Scaleform::Render::Text::DocView *);
     virtual ~EditorKit();
     virtual void AddDrawCursorInfo(Scaleform::Render::TextLayout::Builder &);
-    virtual bool IsReadOnly() const;
+    virtual bool IsReadOnly() const { return (Flags & Flags_ReadOnly) != 0; }
     virtual unsigned __int64 TextPos2GlyphOffset(unsigned __int64);
     virtual unsigned __int64 TextPos2GlyphPos(unsigned __int64);
     virtual unsigned __int64 GlyphPos2TextPos(unsigned __int64);
-    void SetReadOnly();
-    void ClearReadOnly();
-    void SetSelectable();
-    void ClearSelectable();
-    bool IsSelectable() const;
-    void SetUseRichClipboard();
-    void ClearUseRichClipboard();
-    bool DoesUseRichClipboard() const;
-    void SetOverwriteMode();
-    void ClearOverwriteMode();
-    bool IsOverwriteMode() const;
-    void SetWideCursor();
-    void ClearWideCursor();
-    bool IsWideCursor() const;
-    void SetFocused();
-    void ClearFocused();
-    bool IsFocused() const;
-    bool IsMouseCaptured() const;
+    void SetReadOnly() { Flags |= Flags_ReadOnly; }
+    void ClearReadOnly() { Flags &= ~Flags_ReadOnly; }
+    void SetSelectable() { Flags |= Flags_Selectable; }
+    void ClearSelectable() { Flags &= ~Flags_Selectable; }
+    bool IsSelectable() const { return (Flags & Flags_Selectable) != 0; }
+    void SetUseRichClipboard() { Flags |= Flags_UseRichClipboard; }
+    void ClearUseRichClipboard() { Flags &= ~Flags_UseRichClipboard; }
+    bool DoesUseRichClipboard() const { return (Flags & Flags_UseRichClipboard) != 0; }
+    void SetOverwriteMode() { Flags |= Flags_OverwriteMode; }
+    void ClearOverwriteMode() { Flags &= ~Flags_OverwriteMode; }
+    bool IsOverwriteMode() const { return (Flags & Flags_OverwriteMode) != 0; }
+    void SetWideCursor() { Flags |= Flags_WideCursor; }
+    void ClearWideCursor() { Flags &= ~Flags_WideCursor; }
+    bool IsWideCursor() const { return (Flags & Flags_WideCursor) != 0; }
+    void SetFocused() { Flags |= Flags_Focused; }
+    void ClearFocused() { Flags &= ~Flags_Focused; }
+    bool IsFocused() const { return (Flags & Flags_Focused) != 0; }
+    bool IsMouseCaptured() const { return (Flags & Flags_MouseCaptured) != 0; }
     void Advance(double);
     void UpdateWideCursor();
     void ResetBlink(bool, bool);
-    bool HasCursor() const;
-    void SetCursorPos(unsigned __int64);
+    bool HasCursor() const { return !IsReadOnly(); }
+    void SetCursorPos(unsigned __int64 pos) { SetCursorPos(pos, IsSelectable()); }
     void SetCursorPos(unsigned __int64, bool);
-    unsigned __int64 GetCursorPos() const;
-    Scaleform::Render::Text::CachedValue<Scaleform::Render::Rect<float> > GetCursorRect() const;
+    unsigned __int64 GetCursorPos() const { return CursorPos; }
+    Scaleform::Render::Text::CachedValue<Scaleform::Render::Rect<float> > GetCursorRect() const { return CursorRect; }
     bool ScrollToPosition(unsigned __int64, bool, bool);
-    bool ScrollToCursor();
+    bool ScrollToCursor() { return ScrollToPosition(CursorPos, true, IsWideCursor()); }
     void OnMouseDown(float, float, int);
     void OnMouseUp(float, float, int);
     void OnMouseMove(float, float);
@@ -147,27 +173,49 @@ public:
     bool OnChar(unsigned long);
     void OnSetFocus();
     void OnKillFocus();
-    Scaleform::Render::Text::DocView * GetDocument() const;
-    void SetClipboard(Scaleform::GFx::Clipboard *);
-    void SetKeyMap(Scaleform::GFx::TextKeyMap *);
+    Scaleform::Render::Text::DocView * GetDocument() const { return pDocView; }
+    void SetClipboard(Scaleform::GFx::Clipboard * pclipbrd) { pClipboard = pclipbrd; }
+    void SetKeyMap(Scaleform::GFx::TextKeyMap * pmap) { pKeyMap = pmap; }
     bool CalcCursorRectInLineBuffer(unsigned __int64, Scaleform::Render::Rect<float> *, unsigned int *, unsigned int *, bool, Scaleform::Render::Text::LineBuffer::Line::Alignment *);
-    bool CalcAbsCursorRectInLineBuffer(unsigned __int64, Scaleform::Render::Rect<float> *, unsigned int *, unsigned int *);
+    bool CalcAbsCursorRectInLineBuffer(unsigned __int64 charPos, Scaleform::Render::Rect<float> * pcursorRect, unsigned int * plineIndex, unsigned int * pglyphIndex) {
+        return CalcCursorRectInLineBuffer(charPos, pcursorRect, plineIndex, pglyphIndex, false, NULL);
+    }
+
     bool CalcCursorRectOnScreen(unsigned __int64, Scaleform::Render::Rect<float> *, unsigned int *, unsigned int *, bool, Scaleform::Render::Text::LineBuffer::Line::Alignment *);
-    bool CalcAbsCursorRectOnScreen(unsigned __int64, Scaleform::Render::Rect<float> *, unsigned int *, unsigned int *);
+    bool CalcAbsCursorRectOnScreen(unsigned __int64 charPos, Scaleform::Render::Rect<float> * pcursorRect, unsigned int * plineIndex, unsigned int * pglyphIndex) {
+        return CalcCursorRectOnScreen(charPos, pcursorRect, plineIndex, pglyphIndex, false, NULL);
+    }
+
     void SetSelection(unsigned __int64, unsigned __int64);
-    void ClearSelection();
-    unsigned __int64 GetBeginSelection() const;
-    unsigned __int64 GetEndSelection() const;
+    void ClearSelection() { pDocView->ClearSelection(); }
+    unsigned __int64 GetBeginSelection() const { return pDocView->GetBeginSelection(); }
+    unsigned __int64 GetEndSelection() const { return pDocView->GetEndSelection(); }
     void SetBeginSelection(unsigned __int64);
     void SetEndSelection(unsigned __int64);
-    void SetActiveSelectionTextColor(unsigned long);
-    void SetActiveSelectionBackgroundColor(unsigned long);
-    void SetInactiveSelectionTextColor(unsigned long);
-    void SetInactiveSelectionBackgroundColor(unsigned long);
-    unsigned long GetActiveSelectionTextColor() const;
-    unsigned long GetActiveSelectionBackgroundColor() const;
-    unsigned long GetInactiveSelectionTextColor() const;
-    unsigned long GetInactiveSelectionBackgroundColor() const;
+    void SetActiveSelectionTextColor(unsigned long color) {
+        ActiveSelectionTextColor = color;
+        InvalidateSelectionColors();
+    }
+
+    void SetActiveSelectionBackgroundColor(unsigned long color) {
+        ActiveSelectionBkColor = color;
+        InvalidateSelectionColors();
+    }
+
+    void SetInactiveSelectionTextColor(unsigned long color) {
+        InactiveSelectionTextColor = color;
+        InvalidateSelectionColors();
+    }
+
+    void SetInactiveSelectionBackgroundColor(unsigned long color) {
+        InactiveSelectionBkColor = color;
+        InvalidateSelectionColors();
+    }
+
+    unsigned long GetActiveSelectionTextColor() const { return ActiveSelectionTextColor; }
+    unsigned long GetActiveSelectionBackgroundColor() const { return ActiveSelectionBkColor; }
+    unsigned long GetInactiveSelectionTextColor() const { return InactiveSelectionTextColor; }
+    unsigned long GetInactiveSelectionBackgroundColor() const { return InactiveSelectionBkColor; }
     void CopyToClipboard(unsigned __int64, unsigned __int64, bool);
     void CutToClipboard(unsigned __int64, unsigned __int64, bool);
     unsigned __int64 PasteFromClipboard(unsigned __int64, unsigned __int64, bool);
@@ -175,11 +223,11 @@ public:
     const Scaleform::String * GetRestrict() const;
     void ClearRestrict();
     bool CheckRestrict(wchar_t) const;
-    bool HasRestrict() const;
+    bool HasRestrict() const { return pRestrict.GetPtr() != NULL; }
     Scaleform::GFx::Text::CompositionString * CreateCompositionString();
     void ReleaseCompositionString();
-    virtual bool HasCompositionString() const;
-    virtual Scaleform::GFx::Text::CompositionString * GetCompositionString();
+    virtual bool HasCompositionString() const { return pComposStr && pComposStr->GetText(); }
+    virtual Scaleform::GFx::Text::CompositionString * GetCompositionString() { return pComposStr; }
 protected:
     Scaleform::Ptr<Scaleform::Render::Text::DocView> pDocView;  // 0x10
     Scaleform::Ptr<Scaleform::GFx::Clipboard> pClipboard;  // 0x18

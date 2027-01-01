@@ -101,9 +101,11 @@ public:
     void RemoveNode(Scaleform::Render::MeshCacheItem *);
     void PushListToFront(Scaleform::Render::MeshCacheListType, Scaleform::Render::MeshCacheListType);
     Scaleform::Render::MeshCache * GetCache() const { return pCache; }
-    Scaleform::Render::MeshCacheListSet::ListSlot & GetSlot(Scaleform::Render::MeshCacheListType);
+    Scaleform::Render::MeshCacheListSet::ListSlot &GetSlot(Scaleform::Render::MeshCacheListType aeMeshCacheListType) {
+        return Slots[aeMeshCacheListType];
+    }
     Scaleform::Render::MeshCacheListSet::ListSlot * GetSlots();
-    unsigned __int64 GetSlotSize(Scaleform::Render::MeshCacheListType) const;
+    unsigned __int64 GetSlotSize(Scaleform::Render::MeshCacheListType aeMeshCacheListType) const { return Slots[aeMeshCacheListType].Size; }
     bool EvictLRU(Scaleform::Render::MeshCacheListType, Scaleform::AllocAddr &, unsigned __int64);
     bool EvictLRU(Scaleform::Render::MeshCacheListSet::ListSlot &, Scaleform::AllocAddr &, unsigned __int64);
     bool EvictLRUTillLimit(Scaleform::Render::MeshCacheListType, Scaleform::AllocAddr &, unsigned __int64, unsigned __int64);
@@ -125,7 +127,7 @@ public:
     void Reset();
     unsigned char * GetBuffer() const { return pBuffer; }
     unsigned __int64 GetBufferSize() const;
-    bool IsCached(Scaleform::Render::MeshBase *);
+    bool IsCached(Scaleform::Render::MeshBase *apMeshBase) { return apMeshBase->StagingBufferSize != 0; }
     void PinMesh(Scaleform::Render::MeshBase *);
     void UnpinMesh(Scaleform::Render::MeshBase *);
     bool AllocateMesh(Scaleform::Render::Mesh *, unsigned __int64, unsigned __int64, unsigned __int64);
@@ -153,7 +155,7 @@ public:
         pData(0) {
     }
     Scaleform::Render::MeshBuffer::AllocType GetType() const { return Type; }
-    unsigned __int64 GetSize() const;
+    unsigned __int64 GetSize() const { return Size; }
     unsigned int GetArena() const;
     unsigned int Arena;  // 0x18
     Scaleform::Render::MeshBuffer::AllocType Type;  // 0x1c
@@ -201,8 +203,8 @@ public:
             Fail_LargeMesh_ThisFrame = 7,
             Fail_General = 6,
         };
-        MeshResult(const Scaleform::Render::MeshCache::MeshResult &);
-        MeshResult(Scaleform::Render::MeshCache::MeshResult::ResultType);
+        MeshResult(const Scaleform::Render::MeshCache::MeshResult &arMeshResult) { Value = arMeshResult.Value; }
+        MeshResult(Scaleform::Render::MeshCache::MeshResult::ResultType aeResultType) : Value(aeResultType) {}
         bool operator==(Scaleform::Render::MeshCache::MeshResult::ResultType aeResultType) { return Value == aeResultType; }
         bool operator==(const Scaleform::Render::MeshCache::MeshResult &);
         bool operator!=(Scaleform::Render::MeshCache::MeshResult::ResultType aeResultType) { return Value != aeResultType; }
@@ -241,11 +243,11 @@ public:
         unsigned __int64 UsedSize[7];  // 0x38
     };
     typedef Scaleform::HashSetLH<Scaleform::Render::MeshCacheItem *, Scaleform::Render::MeshCacheItem::HashFunctor, Scaleform::Render::MeshCacheItem::HashFunctor, 2, Scaleform::HashsetCachedEntry<Scaleform::Render::MeshCacheItem *, Scaleform::Render::MeshCacheItem::HashFunctor> > CacheItemHashType;
-    virtual Scaleform::Render::MeshCache::QueueMode GetQueueMode() const;
+    virtual Scaleform::Render::MeshCache::QueueMode GetQueueMode() const { return QM_WaitForFences; }
     virtual void BeginFrame();
     virtual void EndFrame() = 0;
     virtual bool LockBuffers();
-    virtual bool AreBuffersLocked() const;
+    virtual bool AreBuffersLocked() const { return false; }
     virtual Scaleform::Render::MeshUseStatus GetItemUseStatus(const Scaleform::Render::MeshCacheItem *);
     virtual unsigned __int64 Evict(Scaleform::Render::MeshCacheItem *, Scaleform::AllocAddr *, Scaleform::Render::MeshBase *) = 0;
     virtual bool PreparePrimitive(Scaleform::Render::PrimitiveBatch *, Scaleform::Render::MeshCacheItem::MeshContent &, bool) = 0;
@@ -253,12 +255,12 @@ public:
     virtual bool SetLargeMeshIndices(Scaleform::Render::MeshCacheItem *, const Scaleform::Render::VertexFormat *, unsigned __int64, const unsigned short *, unsigned int, const Scaleform::Render::VertexFormat *, unsigned char *);
     virtual Scaleform::Render::MeshCache::AllocResult AllocCacheItem(Scaleform::Render::MeshCacheItem **, unsigned char **, unsigned short **, Scaleform::Render::MeshCacheItem::MeshType, Scaleform::Render::MeshCacheItem::MeshBaseContent &, unsigned __int64, unsigned int, unsigned int, bool, const Scaleform::Render::VertexFormat *) = 0;
     virtual void PostUpdateMesh(Scaleform::Render::MeshCacheItem *);
-    virtual void GetStats(Scaleform::Render::MeshCache::Stats *);
+    virtual void GetStats(Scaleform::Render::MeshCache::Stats *apStats) {}
     MeshCache(Scaleform::MemoryHeap *, const Scaleform::Render::MeshCacheParams &);
     virtual ~MeshCache();
     void SetRQCacheInterface(Scaleform::Render::RQCacheInterface *);
-    virtual const Scaleform::Render::MeshCacheParams & GetParams() const;
-    virtual void UnlockBuffers();
+    virtual const Scaleform::Render::MeshCacheParams & GetParams() const { return Params; }
+    virtual void UnlockBuffers() {}
     void MoveToCacheListFront(Scaleform::Render::MeshCacheListType, Scaleform::Render::MeshCacheItem *);
     bool GetHashPrimitive(Scaleform::Render::PrimitiveBatch *, Scaleform::Render::MeshCacheItem::MeshContent &);
     Scaleform::Render::MeshCache::MeshResult GenerateMesh(Scaleform::Render::Mesh *, const Scaleform::Render::VertexFormat *, const Scaleform::Render::VertexFormat *, const Scaleform::Render::VertexFormat *, bool);

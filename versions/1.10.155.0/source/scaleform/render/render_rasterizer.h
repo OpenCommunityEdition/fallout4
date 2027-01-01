@@ -35,7 +35,7 @@ public:
     virtual void Clear();
     void MoveTo(float, float);
     void LineTo(float, float);
-    virtual void AddVertex(float, float);
+    virtual void AddVertex(float afValue, float afValue2) { LineTo(afValue, afValue2); }
     virtual float GetLastX() const { return LastXf; }
     virtual float GetLastY() const { return LastYf; }
     virtual void ClosePath();
@@ -61,8 +61,19 @@ private:
     void setGamma(int, float);
     void line(int, int, int, int);
     void horLine(int, int, int, int, int);
-    void setCurrCell(int, int);
-    static bool cellXLess(const Scaleform::Render::Rasterizer::Cell *, const Scaleform::Render::Rasterizer::Cell *);
+    void setCurrCell(int aiValue, int aiValue2) {
+        if ((CurrCell.x - aiValue | CurrCell.y - aiValue2) != 0) {
+            if ((CurrCell.Cover | CurrCell.Area) != 0)
+                Cells.PushBack(CurrCell);
+            CurrCell.x = aiValue;
+            CurrCell.y = aiValue2;
+            CurrCell.Cover = 0;
+            CurrCell.Area = 0;
+        }
+    }
+    static bool cellXLess(const Scaleform::Render::Rasterizer::Cell *apCell, const Scaleform::Render::Rasterizer::Cell *apCell2) {
+        return apCell->x < apCell2->x;
+    }
     unsigned int calcAlpha(int, unsigned int) const;
     unsigned int calcAlpha(int, int) const;
     Scaleform::Render::LinearHeap LHeap;  // 0x8

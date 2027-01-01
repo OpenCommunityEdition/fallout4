@@ -99,15 +99,14 @@ struct BSTEventSourceLockTypeTraits<BSCoreMessage::Event> {
 #ifdef BETAVERSION
 namespace mustDerefHelper {
 
-inline bool PassesPatternTest(const void *p) {
-    return (p != (const void *)0xABABABABABABABABULL) & (p != nullptr) & (p != (const void *)0xEFEFEFEFEFEFEFEFULL) &
-           (p != (const void *)0xABADCAFEABADCAFEULL) & (p != (const void *)0xBAADF00DBAADF00DULL) &
-           (p != (const void *)0xCCCCCCCCCCCCCCCCULL) & (p != (const void *)0xCDCDCDCDCDCDCDCDULL) &
-           (p != (const void *)0xFDFDFDFDFDFDFDFDULL) & (p != (const void *)0xFEEEFEEEFEEEFEEEULL);
+inline bool PassesPatternTest(unsigned __int64 auiAddress) {
+    return (auiAddress != 0xABABABABABABABABULL) & (auiAddress != 0) & (auiAddress != 0xEFEFEFEFEFEFEFEFULL) &
+           (auiAddress != 0xABADCAFEABADCAFEULL) & (auiAddress != 0xBAADF00DBAADF00DULL) & (auiAddress != 0xCCCCCCCCCCCCCCCCULL) &
+           (auiAddress != 0xCDCDCDCDCDCDCDCDULL) & (auiAddress != 0xFDFDFDFDFDFDFDFDULL) & (auiAddress != 0xFEEEFEEEFEEEFEEEULL);
 }
 
 inline void TestPointer(const void *p, const char *szVarName) {
-    BSASSERT(389, PassesPatternTest(p), "Attempting to Dereference Bad Pointer [0x%p] for [%s]!", p, szVarName);
+    BSASSERT(389, PassesPatternTest(reinterpret_cast<unsigned __int64>(p)), "Attempting to Dereference Bad Pointer [0x%p] for [%s]!", p, szVarName);
 }
 
 template <class T>
@@ -118,8 +117,7 @@ inline T &mustDerefT(T *p, const char *szVarName) {
 
 template <class T>
 inline T &mustDerefT(const std::unique_ptr<T> &p, const char *szVarName) {
-    TestPointer(p.get(), szVarName);
-    return *p;
+    return mustDerefT(p.get(), szVarName);
 }
 
 }  // namespace mustDerefHelper

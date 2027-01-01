@@ -30,7 +30,7 @@ public:
 
     hclSimulateOperator();
 
-    virtual ~hclSimulateOperator();
+    virtual ~hclSimulateOperator() {}
     virtual void notifyPreExecution(const hclOperatorExecutionData &) const;
     virtual unsigned int spuElfsSupported() const;
     virtual hkBool spuSupported(const hclClothInstance *) const;

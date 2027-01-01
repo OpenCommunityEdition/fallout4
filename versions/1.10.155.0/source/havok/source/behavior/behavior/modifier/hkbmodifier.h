@@ -21,7 +21,7 @@ public:
     static const hkClass & staticClass();
     hkbModifier(hkFinishLoadedObjectFlag flag) : hkbNode(flag) {}
 protected:
-    hkbModifier(const hkbModifier &);
+    hkbModifier(const hkbModifier &arHkbModifier) : hkbNode(arHkbModifier), m_enable(arHkbModifier.m_enable) {}
 public:
     hkbModifier(hkbNodeType type) : hkbNode(type), m_enable(true) {}
     static const hkInternalClassMember Members[0];

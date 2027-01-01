@@ -37,7 +37,9 @@ protected:
     virtual void getRigidBodyCenterOfMassImpl(hkReferencedObject *, hkVector4f &) const = 0;
     virtual void setRigidBodyTransformImpl(hkReferencedObject *, const hkQsTransformf &) const = 0;
     virtual void getRigidBodyTransformImpl(hkReferencedObject *, hkQsTransformf &) const = 0;
-    virtual void getRigidBodyFutureTransformImpl(hkReferencedObject *, float, hkQsTransformf &) const;
+    virtual void getRigidBodyFutureTransformImpl(hkReferencedObject *apReferencedObject, float afValue, hkQsTransformf &arQsTransformf) const {
+        getRigidBodyTransformImpl(apReferencedObject, arQsTransformf);
+    }
     virtual const hkLocalFrame * getRigidBodyLocalFrameImpl(hkReferencedObject *) const { return 0; }
     virtual void setRigidBodyLinearVelocityImpl(hkReferencedObject *, const hkVector4f &) const = 0;
     virtual void getRigidBodyLinearVelocityImpl(hkReferencedObject *, hkVector4f &) const = 0;

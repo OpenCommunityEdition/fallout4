@@ -20,11 +20,11 @@ public:
     static char getAlphaAsChar(unsigned int);
     static float getAlphaAsFloat(unsigned int auiValue) { return static_cast<float>(auiValue >> 24) * 0.003921569f; }
     static char getRedAsChar(unsigned int);
-    static float getRedAsFloat(unsigned int);
+    static float getRedAsFloat(unsigned int auiValue) { return static_cast<float>(auiValue >> 16 & 0xFF) * 0.003921569f; }
     static char getGreenAsChar(unsigned int);
-    static float getGreenAsFloat(unsigned int);
+    static float getGreenAsFloat(unsigned int auiValue) { return static_cast<float>(auiValue >> 8 & 0xFF) * 0.003921569f; }
     static char getBlueAsChar(unsigned int);
-    static float getBlueAsFloat(unsigned int);
+    static float getBlueAsFloat(unsigned int auiValue) { return static_cast<float>(auiValue & 0xFF) * 0.003921569f; }
     static unsigned int average(unsigned int, unsigned int);
     static unsigned int semiTransparent(unsigned int, int);
     static unsigned int darken(unsigned int auiValue, int aiValue) {

@@ -126,7 +126,7 @@ public:
     }
 
     unsigned __int64 size() const { return m_length; }
-    unsigned __int64 length() const { return m_length; }
+    unsigned __int64 length() const { return size(); }
 
     unsigned __int64 capacity() const {
         return IsUsingDynamicBuffer() ? m_dynamicBuffer.capacity() - 1 : CAPACITY;
@@ -181,7 +181,7 @@ private:
         if (pSrc) {
             if (count == 0)
                 return;
-            const unsigned __int64 newLength = m_length + count;
+            const unsigned __int64 newLength = length() + count;
             const bool wasDynamic = IsUsingDynamicBuffer();
             if (IsOverflowEnabled() && (wasDynamic || newLength > capacity())) {
                 m_dynamicBuffer.resize(newLength + 1);

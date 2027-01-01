@@ -21,33 +21,45 @@ namespace AS3 {
 class AvmTextField : public Scaleform::GFx::AS3::AvmInteractiveObj, public Scaleform::GFx::AvmTextFieldBase {
 public:
     struct CSSHolder : public Scaleform::GFx::TextField::CSSHolderBase {
-        virtual bool HasASStyleSheet() const;
+        virtual bool HasASStyleSheet() const { return pASStyleSheet != 0; }
         virtual const Scaleform::GFx::Text::StyleManager * GetTextStyleManager() const;
         Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_text::StyleSheet> pASStyleSheet;  // 0x28
     };
-    Scaleform::GFx::AS3::AvmTextField::CSSHolder * GetCSSData() const;
+    Scaleform::GFx::AS3::AvmTextField::CSSHolder * GetCSSData() const {
+        return static_cast<Scaleform::GFx::AS3::AvmTextField::CSSHolder *>(static_cast<Scaleform::GFx::TextField *>(pDispObj)->GetCSSData());
+    }
     AvmTextField(Scaleform::GFx::TextField *);
     virtual const char * GetDefaultASClassName() const { return "flash.text.TextField"; }
     virtual Scaleform::GFx::AvmInteractiveObjBase * ToAvmInteractiveObjBase();
     virtual Scaleform::GFx::AvmSpriteBase * ToAvmSpriteBase() { return 0; }
     virtual Scaleform::GFx::AvmButtonBase * ToAvmButttonBase() { return 0; }
-    virtual Scaleform::GFx::AvmTextFieldBase * ToAvmTextFieldBase();
+    virtual Scaleform::GFx::AvmTextFieldBase * ToAvmTextFieldBase() {
+        if (this)
+            return this;
+        return 0;
+    }
     virtual Scaleform::GFx::AvmDisplayObjContainerBase * ToAvmDispContainerBase() { return 0; }
-    virtual bool OnEvent(const Scaleform::GFx::EventId &);
+    virtual bool OnEvent(const Scaleform::GFx::EventId &arEventId) { return Scaleform::GFx::AS3::AvmDisplayObj::OnEvent(arEventId); }
     virtual void OnEventLoad();
-    virtual void OnEventUnload();
+    virtual void OnEventUnload() { Scaleform::GFx::AS3::AvmDisplayObj::OnEventUnload(); }
     virtual bool OnUnloading(bool) { return true; }
     virtual bool HasEventHandler(const Scaleform::GFx::EventId &) const { return false; }
     virtual bool ActsAsButton() const { return false; }
     virtual void CloneInternalData(const Scaleform::GFx::InteractiveObject *) { }
     virtual void CopyPhysicalProperties(const Scaleform::GFx::InteractiveObject *) { }
-    virtual const char * GetAbsolutePath(Scaleform::String *) const;
+    virtual const char *GetAbsolutePath(Scaleform::String *apString) const {
+        return Scaleform::GFx::AS3::AvmDisplayObj::GetAbsolutePath(apString);
+    }
     virtual unsigned int GetCursorType() const { return 0; }
     virtual void OnFocus(Scaleform::GFx::InteractiveObject::FocusEventType, Scaleform::GFx::InteractiveObject *, unsigned int, Scaleform::GFx::FocusMovedType);
     virtual void OnGettingKeyboardFocus(unsigned int, Scaleform::GFx::FocusMovedType) { }
     virtual bool OnKeyEvent(const Scaleform::GFx::EventId &, int *);
     virtual bool OnLosingKeyboardFocus(Scaleform::GFx::InteractiveObject *, unsigned int, Scaleform::GFx::FocusMovedType) { return true; }
-    virtual bool IsFocusEnabled(Scaleform::GFx::FocusMovedType) const;
+    virtual bool IsFocusEnabled(Scaleform::GFx::FocusMovedType aeFocusMovedType) const {
+        if (aeFocusMovedType == Scaleform::GFx::GFx_FocusMovedByKeyboard)
+            return !static_cast<Scaleform::GFx::TextField *>(pDispObj)->IsReadOnly();
+        return true;
+    }
     virtual bool IsTabable() const;
     virtual bool HasStyleSheet() const;
     virtual void NotifyChanged();
@@ -60,9 +72,9 @@ public:
     virtual bool UpdateTextFromVariable() { return false; }
     virtual void UpdateVariable() { }
     virtual const Scaleform::GFx::Text::StyleManager * GetStyleSheet() const;
-    Scaleform::GFx::TextField * GetTextField() const;
+    Scaleform::GFx::TextField * GetTextField() const { return static_cast<Scaleform::GFx::TextField *>(pDispObj); }
     Scaleform::GFx::TextFieldDef * GetTextFieldDef() const;
-    void SetDirtyFlag();
+    void SetDirtyFlag() { static_cast<Scaleform::GFx::TextField *>(pDispObj)->SetDirtyFlag(); }
     void UpdateAutosizeSettings();
     void ProceedImageSubstitution(Scaleform::GFx::AS3::VM &, int, const Scaleform::GFx::AS3::Value &);
 };

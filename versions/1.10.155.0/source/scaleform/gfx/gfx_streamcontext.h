@@ -7,16 +7,36 @@ namespace Scaleform {
 namespace GFx {
 
 struct StreamContext {
-    StreamContext(const unsigned char *, unsigned __int64);
+    StreamContext(const unsigned char *apValue, unsigned __int64 aiValue) :
+        pData(apValue),
+        DataSize(aiValue),
+        CurByteIndex(0),
+        CurBitIndex(0) {
+    }
     unsigned long ReadU32();
     unsigned short ReadU16();
-    unsigned char ReadU8();
+    unsigned char ReadU8() {
+        if (CurBitIndex != 0)
+            ++CurByteIndex;
+        CurBitIndex = 0;
+        const unsigned char ucValue = pData[CurByteIndex];
+        ++CurByteIndex;
+        return ucValue;
+    }
     char ReadS8();
     unsigned int ReadUInt4();
     unsigned int ReadUInt5();
     unsigned int ReadUInt(unsigned int);
     int ReadSInt(unsigned int);
-    bool ReadUInt1();
+    bool ReadUInt1() {
+        unsigned int uiValue = (1 << 7 - CurBitIndex) & pData[CurByteIndex];
+        ++CurBitIndex;
+        if (CurBitIndex >= 8) {
+            CurBitIndex = 0;
+            ++CurByteIndex;
+        }
+        return uiValue != 0;
+    }
     float ReadFloat();
     void ReadRgb(Scaleform::Render::Color *);
     void ReadRgba(Scaleform::Render::Color *);

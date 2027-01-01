@@ -81,8 +81,8 @@ bool CombatEventSource::IsEventRegistered() const {
 
 template <class T>
 bool CombatEventSource::IsRegistered(const CombatDelegateBase &arDelegate) const {
-    bool bResult = false;
     BSAutoLock<BSSpinLock, BSAutoLockDefaultPolicy> lock(Lock);
+    bool bResult = false;
     DelegateArray *pArray;
     if (Map.GetAt(CombatEventUtilities::GetEventID<T>(), pArray))
         bResult = IsInArray(*pArray, arDelegate);

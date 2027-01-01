@@ -17,7 +17,7 @@ public:
         TARGET_PERSISTENCY_NEVER,
     };
     struct TargetHandle {
-        TargetHandle();
+        TargetHandle() : TargetId(0xFFFFFFFF), AcquireCount(0), Reserved(-1) {}
         unsigned int TargetId;  // 0x0
         BSTAtomicValue<int> AcquireCount;  // 0x4
         BSTAtomicValue<int> Reserved;  // 0x8
@@ -74,9 +74,15 @@ public:
     bool GetUseDynamicResolutionViewportAsDefaultViewport() const { return bUseDynamicResolutionViewportAsDefaultViewport; }
     void UpdateDynamicResolution(NiPoint3 aCurrentWorldPos, NiPoint3 aPreviousWorldPos, NiPoint3 aCurrentWorldDir, NiPoint3 aPreviousWorldDir);
     float QGetDynamicWidthRatio() { return fDynamicWidthRatio; }
-    void SetDynamicWidthRatio(float afDynamicWidthRatio);
+    void SetDynamicWidthRatio(float afDynamicWidthRatio) {
+        *reinterpret_cast<unsigned int *>(&afDynamicWidthRatio) &= 0xFFFFC000;
+        fDynamicWidthRatio = afDynamicWidthRatio;
+    }
     float QGetDynamicHeightRatio() { return fDynamicHeightRatio; }
-    void SetDynamicHeightRatio(float afDynamicHeightRatio);
+    void SetDynamicHeightRatio(float afDynamicHeightRatio) {
+        *reinterpret_cast<unsigned int *>(&afDynamicHeightRatio) &= 0xFFFFC000;
+        fDynamicHeightRatio = afDynamicHeightRatio;
+    }
     bool QIsDynamicResolutionCurrentlyActivated() { return bIsDynamicResolutionCurrentlyActivated; }
     void SetLowestWidthRatio(float afLowestWidthRatio) { fLowestWidthRatio = afLowestWidthRatio; }
     void SetLowestHeightRatio(float afLowestHeightRatio) { fLowestHeightRatio = afLowestHeightRatio; }

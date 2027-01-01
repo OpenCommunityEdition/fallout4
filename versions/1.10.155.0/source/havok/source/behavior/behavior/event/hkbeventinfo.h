@@ -14,7 +14,7 @@ public:
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkbEventInfo);
     static const hkClass & staticClass();
     hkbEventInfo() : m_flags(static_cast<hkbEventInfo::Flags>(0)) {}
-    bool isSyncPoint();
+    bool isSyncPoint() { return ((m_flags.get() >> 1) & 1) != 0; }
     bool isSilent() { return (m_flags.get() & 1) != 0; }
     static const hkInternalClassMember Members[0];
     hkFlags<hkbEventInfo::Flags, unsigned int> m_flags;  // 0x0

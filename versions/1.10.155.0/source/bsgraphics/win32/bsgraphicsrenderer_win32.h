@@ -365,7 +365,7 @@ public:
 
 class VertexShader {
 public:
-    void * GetByteCodeBuffer() const;
+    void * GetByteCodeBuffer() const { return const_cast<VertexShader *>(this + 1); }
     unsigned int uiID;  // 0x0
     ID3D11VertexShader * pShader;  // 0x8
     unsigned int uiByteCodeSize;  // 0x10
@@ -376,7 +376,7 @@ public:
 
 class HullShader {
 public:
-    void * GetByteCodeBuffer() const;
+    void * GetByteCodeBuffer() const { return const_cast<HullShader *>(this + 1); }
     unsigned int uiID;  // 0x0
     ID3D11HullShader * pShader;  // 0x8
     unsigned int uiByteCodeSize;  // 0x10
@@ -387,7 +387,7 @@ public:
 
 class DomainShader {
 public:
-    void * GetByteCodeBuffer() const;
+    void * GetByteCodeBuffer() const { return const_cast<DomainShader *>(this + 1); }
     unsigned int uiID;  // 0x0
     ID3D11DomainShader * pShader;  // 0x8
     unsigned int uiByteCodeSize;  // 0x10
@@ -406,7 +406,7 @@ public:
 
 class ComputeShader {
 public:
-    void * GetByteCodeBuffer() const;
+    void * GetByteCodeBuffer() const { return const_cast<ComputeShader *>(this + 1); }
     unsigned int uiID;  // 0x0
     ID3D11ComputeShader * pShader;  // 0x8
     unsigned int uiByteCodeSize;  // 0x10

@@ -31,7 +31,10 @@ public:
     BSOcclusionShape();
     const NiPoint3 &QCenter() const { return kCenter; }
     const NiMatrix3 QRotation() const;
-    void SetCenter(const NiPoint3 &arCenter);
+    void SetCenter(const NiPoint3 &arCenter) {
+        kCenter = arCenter;
+        bDirtyVertices = true;
+    }
     void SetRotation(const NiMatrix3 &arRotation);
     BSMultiBoundShape::BSMBCullResult QCullResult() { return kCullResult; }
     void SetCullResult(BSMultiBoundShape::BSMBCullResult kcullres) { kCullResult = kcullres; }

@@ -32,12 +32,14 @@ public:
     typedef unsigned int ID;
     Handle(const unsigned int & arhCopy);
     Handle(const InventoryInterface::Handle & arhCopy);
-    Handle(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahItemOwner, unsigned int auiInventoryIndex);
+    Handle(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahItemOwner, unsigned int auiInventoryIndex) {
+        ConstructHandle(ahItemOwner, auiInventoryIndex);
+    }
     Handle(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahItemOwner, TESBoundObject * auiInventoryIndex);
     InventoryInterface::Handle & operator=(const InventoryInterface::Handle & arhAssignee) { return *this = arhAssignee.uiID; }
     InventoryInterface::Handle & operator=(const unsigned int & arhAssignee);
     ~Handle();
-    operator const unsigned int &() const;
+    operator const unsigned int &() const { return uiID; }
     bool operator==(const InventoryInterface::Handle &arhTest) const { return uiID == arhTest.uiID; }
     void Invalidate();
 protected:

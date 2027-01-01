@@ -10,7 +10,7 @@ namespace Scaleform {
 class FmtResource {
 public:
     struct TAttrs {
-        TAttrs();
+        TAttrs() : Num(0), Attrs(0) {}
         unsigned int Num;  // 0x0
         unsigned __int64 * Attrs;  // 0x8
     };
@@ -50,7 +50,7 @@ protected:
     virtual void SetParentRef(Scaleform::Formatter::ParentRef);
     virtual void SetParentPos(unsigned char);
 public:
-    Formatter(Scaleform::MsgFormat &);
+    Formatter(Scaleform::MsgFormat &arMsgFormat) : pParentFmt(&arMsgFormat), IsConverted(false) {}
     Formatter() : pParentFmt(0), IsConverted(false) {}
     virtual ~Formatter();
     bool Converted() const { return IsConverted; }
@@ -101,14 +101,14 @@ public:
     NumericBase();
     char * ToCStr() const { return ValueStr; }
     void SetPrecision(unsigned int auiValue) { Precision = auiValue; }
-    void SetWidth(unsigned int);
-    void SetShowSign(bool);
-    void SetPrefixChar(char);
-    void SetSeparatorChar(char);
+    void SetWidth(unsigned int auiValue) { Width = auiValue; }
+    void SetShowSign(bool abValue) { ShowSign = abValue; }
+    void SetPrefixChar(char acValue) { PrefixChar = acValue; }
+    void SetSeparatorChar(char acValue) { SeparatorChar = acValue; }
     void SetBigLetters(bool abValue) { BigLetters = abValue; }
     void SetBlankPrefix(bool);
     void SetAlignLeft(bool abValue) { AlignLeft = abValue; }
-    void SetSharpSign(bool);
+    void SetSharpSign(bool abValue) { SharpSign = abValue; }
 protected:
     void ReadPrintFormat(Scaleform::StringDataPtr);
     void ReadWidth(Scaleform::StringDataPtr);
@@ -153,7 +153,10 @@ public:
         return *this;
     }
     Scaleform::LongFormatter & SetPrefixChar(char);
-    Scaleform::LongFormatter & SetSeparatorChar(char);
+    Scaleform::LongFormatter &SetSeparatorChar(char acValue) {
+        SeparatorChar = acValue;
+        return *this;
+    }
     Scaleform::LongFormatter &SetBigLetters(bool abValue) {
         BigLetters = abValue;
         return *this;
@@ -194,8 +197,14 @@ public:
     Scaleform::DoubleFormatter & SetWidth(unsigned int);
     Scaleform::DoubleFormatter & SetShowSign(bool);
     Scaleform::DoubleFormatter & SetPrefixChar(char);
-    Scaleform::DoubleFormatter & SetSeparatorChar(char);
-    Scaleform::DoubleFormatter & SetBigLetters(bool);
+    Scaleform::DoubleFormatter &SetSeparatorChar(char acValue) {
+        SeparatorChar = acValue;
+        return *this;
+    }
+    Scaleform::DoubleFormatter &SetBigLetters(bool abValue) {
+        BigLetters = abValue;
+        return *this;
+    }
     Scaleform::DoubleFormatter & SetAlignLeft(bool);
 private:
     Scaleform::DoubleFormatter & operator=(const Scaleform::DoubleFormatter &);
@@ -263,7 +272,11 @@ private:
 class FormatterFactory {
 public:
     struct Args {
-        Args(Scaleform::MsgFormat &, const Scaleform::StringDataPtr &, const Scaleform::ResourceFormatter::ValueType &);
+        Args(Scaleform::MsgFormat &arMsgFormat, const Scaleform::StringDataPtr &arStringDataPtr, const Scaleform::ResourceFormatter::ValueType &arValueType) :
+            Fmt(arMsgFormat),
+            Name(arStringDataPtr),
+            Value(arValueType) {
+        }
     private:
         Scaleform::FormatterFactory::Args & operator=(const Scaleform::FormatterFactory::Args &);
     public:
@@ -376,7 +389,10 @@ public:
     };
     class fmt_record {
     public:
-        fmt_record(Scaleform::MsgFormat::ERecType, const Scaleform::MsgFormat::fmt_value &);
+        fmt_record(Scaleform::MsgFormat::ERecType aeERecType, const Scaleform::MsgFormat::fmt_value &arFmt_value) :
+            RecType(aeERecType) {
+            RecValue.Formatter = arFmt_value.Formatter;
+        }
         Scaleform::MsgFormat::ERecType GetType() const { return RecType; }
         const Scaleform::MsgFormat::fmt_value & GetValue() const { return RecValue; }
     private:

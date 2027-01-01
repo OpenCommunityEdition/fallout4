@@ -121,7 +121,11 @@ public:
     }
     void setCapabilities(int);
     void optimizeCapabilities();
-    bool isCapableOf(int) const;
+    bool isCapableOf(int aiValue) const {
+        int iEffectiveCapabilities = m_effectiveCapabilities;
+        clearUnsupportedBits(iEffectiveCapabilities, false);
+        return (iEffectiveCapabilities & aiValue) == aiValue;
+    }
     void setLod(short, short);
     void setAssetManager(hkbProjectAssetManager *);
     hkbProjectAssetManager * getAssetManager() const { return m_assetManager; }

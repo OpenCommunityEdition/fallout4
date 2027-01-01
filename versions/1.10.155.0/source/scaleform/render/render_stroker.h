@@ -9,7 +9,7 @@ namespace Scaleform {
 namespace Render {
 
 struct StrokeVertex {
-    StrokeVertex(float, float);
+    StrokeVertex(float afValue, float afValue2) : x(afValue), y(afValue2), dist(0.0f) {}
     StrokeVertex() {}
     bool Distance(const Scaleform::Render::StrokeVertex &);
     float x;  // 0x0
@@ -78,7 +78,13 @@ public:
     virtual void Clear();
     virtual float GetLastX() const;
     virtual float GetLastY() const;
-    virtual void AddVertex(float, float);
+    virtual void AddVertex(float afValue, float afValue2) {
+        Scaleform::Render::StrokeVertex kStrokeVertex;
+        kStrokeVertex.x = afValue;
+        kStrokeVertex.y = afValue2;
+        kStrokeVertex.dist = 0.0f;
+        Path.AddVertex(kStrokeVertex);
+    }
     virtual void ClosePath();
     void GenerateStroke(Scaleform::Render::TessBase *);
     virtual void FinalizePath(unsigned int, unsigned int, bool, bool) {}
@@ -123,7 +129,11 @@ public:
     virtual void Clear() {}
     virtual float GetLastX() const { return LastX; }
     virtual float GetLastY() const { return LastY; }
-    virtual void AddVertex(float, float);
+    virtual void AddVertex(float afValue, float afValue2) {
+        LastX = afValue;
+        LastY = afValue2;
+        Str.AddVertex(afValue * ScaleX, afValue2 * ScaleY);
+    }
     virtual void ClosePath() {}
     virtual void FinalizePath(unsigned int, unsigned int, bool, bool) {}
     virtual void Transform(const Scaleform::Render::Matrix2x4<float> &) {}

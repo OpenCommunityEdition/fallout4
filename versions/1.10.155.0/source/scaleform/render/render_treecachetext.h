@@ -27,7 +27,7 @@ public:
     virtual void RemoveMesh() {}
     Scaleform::Render::TextMeshProvider * GetMeshProvider();
     Scaleform::Render::TextMeshProvider * CreateMeshProvider();
-    Scaleform::Render::Bundle * GetBundle() const;
+    Scaleform::Render::Bundle * GetBundle() const { return SorterShapeNode.pBundle; }
 protected:
     virtual void propagateEdgeAA(Scaleform::Render::EdgeAAMode);
     virtual void propagate3DFlag(unsigned int);

@@ -78,6 +78,8 @@ public:
     // The message is a string or a functor that writes it to a BSFixedString.
     template <class T>
     void PostError(const T &aFunctorOrString, Severity aSeverity);
+    template <class T>
+    void PostError(const T &aFunctorOrString, const char *apFilename, Severity aSeverity);
 
     static void SeverityAsString(Severity aeSeverity, BSFixedString &arsString);
 private:
@@ -162,6 +164,11 @@ private:
 template <class T>
 void ErrorLogger::PostError(const T &aFunctorOrString, Severity aSeverity) {
     PostCachedError(Internal::CachedErrorMessageImpl<typename std::decay<T>::type>(aFunctorOrString), aSeverity);
+}
+
+template <class T>
+void ErrorLogger::PostError(const T &aFunctorOrString, const char *apFilename, Severity aSeverity) {
+    PostCachedError(Internal::CachedErrorMessageImpl<typename std::decay<T>::type>(aFunctorOrString), apFilename, aSeverity);
 }
 
 }  // namespace BSScript

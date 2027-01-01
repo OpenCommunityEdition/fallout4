@@ -201,7 +201,7 @@ public:
     void writeObject(const Scaleform::GFx::AS3::Value &, const Scaleform::GFx::AS3::Value &);
     void writeShort(long);
     void writeShort(const Scaleform::GFx::AS3::Value &, long);
-    void writeUnsignedInt(unsigned long);
+    void writeUnsignedInt(unsigned long aiValue) { writeUnsignedInt(Scaleform::GFx::AS3::Value::GetUndefined(), aiValue); }
     void writeUnsignedInt(const Scaleform::GFx::AS3::Value &, unsigned long);
     void writeUTF(const Scaleform::GFx::ASString &);
     void writeUTF(const Scaleform::GFx::AS3::Value &, const Scaleform::GFx::ASString &);

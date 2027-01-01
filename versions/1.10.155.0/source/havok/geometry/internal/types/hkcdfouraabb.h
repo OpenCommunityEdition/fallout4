@@ -22,7 +22,7 @@ struct hkcdFourAabb {
     hkcdFourAabb() {}
     void setEmpty();
     void getAabb(int index, hkAabb *aabb) const;
-    void getCompoundAabb(hkAabb *aabb) const;
+    void getCompoundAabb(hkAabb *__restrict aabb) const;
     void setAllAabbs(const hkAabb &, const hkAabb &, const hkAabb &, const hkAabb &);
     void setAabb(int index, const hkAabb &aabb);
     static const hkInternalClassMember Members[];
@@ -33,3 +33,5 @@ struct hkcdFourAabb {
     hkVector4f m_lz;
     hkVector4f m_hz;
 };
+
+#include "havok/geometry/internal/types/hkcdfouraabb.inl"

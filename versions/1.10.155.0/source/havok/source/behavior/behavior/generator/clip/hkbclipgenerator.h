@@ -138,7 +138,10 @@ private:
     void computeBeginAndEndLocalTime(const float, float &, float &, float &, int &, bool &) const;
     void computeFinalFrameTimes(const float, const unsigned int, float &, float &) const;
     void computeMotion(const hkaMirroredSkeleton *, const float, const float, const float, const int, hkQsTransformf &) const;
-    float getEndOfClipLocalTime() const;
+    float getEndOfClipLocalTime() const {
+        float fDurationLocalTime = getDurationLocalTime();
+        return fDurationLocalTime + m_animationControl->getCropStartAmountLocalTime();
+    }
     float computeSpeed() const;
     float computeStartTime() const;
     void sortTriggers();

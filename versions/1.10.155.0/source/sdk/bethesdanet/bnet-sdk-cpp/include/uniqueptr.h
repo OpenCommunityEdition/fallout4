@@ -36,8 +36,8 @@ public:
     T *operator->() const { return m_ptr; }
     T &operator[](unsigned __int64 index) const { return m_ptr[index]; }
 
-    bool operator==(const void *ptr) const { return m_ptr == ptr; }
-    bool operator!=(const void *ptr) const { return m_ptr != ptr; }
+    bool operator==(const void *ptr) const { return get() == ptr; }
+    bool operator!=(const void *ptr) const { return get() != ptr; }
 
     UniquePtr(UniquePtr &&other) : m_ptr(other.m_ptr), m_deleter(other.m_deleter) {
         other.m_ptr = nullptr;

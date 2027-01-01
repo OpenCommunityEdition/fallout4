@@ -1,6 +1,9 @@
 #pragma once
 #include "sdk/directx/include/d3d9types.h"
 
+// As in the SDK: no padding in the structures of XAudio2
+#pragma pack(push, 1)
+
 struct X3DAUDIO_CONE;
 struct X3DAUDIO_DISTANCE_CURVE;
 struct X3DAUDIO_DISTANCE_CURVE_POINT;
@@ -68,3 +71,5 @@ struct X3DAUDIO_DSP_SETTINGS {
     float EmitterVelocityComponent;  // 0x30
     float ListenerVelocityComponent;  // 0x34
 };
+
+#pragma pack(pop)

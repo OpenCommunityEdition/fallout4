@@ -54,7 +54,12 @@ public:
     ResponseListWrapper() : pHead(0) {}
     ~ResponseListWrapper() { ClearResponseList(); }
     TESResponse *QResponseList() const { return pHead; }
-    void AddTail(TESResponse *apRes);
+    void AddTail(TESResponse *apRes) {
+        if (!pHead)
+            pHead = apRes;
+        else
+            pHead->AddTail(apRes);
+    }
     void Remove(TESResponse *);
     unsigned int GetListCount() const;
     void ClearResponseList();

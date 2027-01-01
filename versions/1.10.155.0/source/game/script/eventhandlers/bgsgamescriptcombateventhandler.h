@@ -90,12 +90,12 @@ public:
 private:
     CombatEventHandler &operator=(const CombatEventHandler &);
     BSTSmartPointer<BSScript::IVirtualMachine> pVM;
-    BSSpinLock HitLock;
+    mutable BSSpinLock HitLock;
     BSTHashMap<unsigned __int64, BSTSmartPointer<Internal::HitRegistrationList>, BSTDefaultScatterTable> HitEvents;
-    BSSpinLock MagicEffectApplyLock;
+    mutable BSSpinLock MagicEffectApplyLock;
     BSTHashMap<unsigned __int64, BSTSmartPointer<Internal::MagicEffectApplyRegistrationList>, BSTDefaultScatterTable>
         MagicEffectApplyEvents;
-    BSSpinLock RadiationDamageLock;
+    mutable BSSpinLock RadiationDamageLock;
     BSTHashMap<unsigned __int64, BSTSmartPointer<Internal::RadiationDamageRegistrationList>, BSTDefaultScatterTable> RadiationDamageEvents;
 };
 

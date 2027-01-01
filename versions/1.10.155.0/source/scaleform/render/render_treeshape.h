@@ -25,7 +25,9 @@ public:
         Scaleform::Ptr<Scaleform::Render::ShapeMeshProvider> pMeshProvider;  // 0x90
         float MorphRatio;  // 0x98
     };
-    Scaleform::Render::TreeShape::NodeData * GetWritableData(unsigned int);
+    Scaleform::Render::TreeShape::NodeData *GetWritableData(unsigned int auiValue) {
+        return static_cast<Scaleform::Render::TreeShape::NodeData *>(getWritableData(auiValue));
+    }
     const Scaleform::Render::TreeShape::NodeData * GetReadOnlyData() const;
     const Scaleform::Render::TreeShape::NodeData * GetDisplayData() const;
     Scaleform::Render::ShapeMeshProvider * GetShape() const;

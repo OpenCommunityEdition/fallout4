@@ -10,6 +10,7 @@
 #include "bssystem/bsfixedstring.h"
 #include "bssystem/bstsmartpointer.h"
 
+class Object;
 class BSFixedString;
 class BSStorage;
 template <class T> class BSScrapArray;
@@ -22,6 +23,8 @@ class ObjectTypeInfo;
 class Stack;
 class StackFrame;
 class StructTypeInfo;
+bool IsTypeOrParentType(const BSFixedString &asType, const Object &arObjToCheck);
+
 }
 
 namespace BSScript {

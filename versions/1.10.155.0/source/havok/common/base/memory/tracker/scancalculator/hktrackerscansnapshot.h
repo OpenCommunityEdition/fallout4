@@ -18,7 +18,10 @@ public:
     struct Block {
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(Block);
         hkBool isNamedType(const char *) const;
-        Block(const hkTrackerTypeTreeNode *, const void *, unsigned __int64);
+
+        Block(const hkTrackerTypeTreeNode *type, const void *start, unsigned __int64 size)
+            : m_type(type), m_start(static_cast<const unsigned char *>(start)), m_size(size), m_arraySize(-1), m_startReferenceIndex(0), m_numReferences(0) {}
+
         const hkTrackerTypeTreeNode *m_type;
         const unsigned char *m_start;
         unsigned __int64 m_size;
@@ -29,7 +32,7 @@ public:
     typedef hkTrackerTypeTreeNode Node;
     HK_DECLARE_CLASS_ALLOCATOR(hkTrackerScanSnapshot);
     Block *addBlock(const hkTrackerTypeTreeNode *, const void *, unsigned __int64);
-    Block *getBlock(const void *) const;
+    Block *getBlock(const void *ptr) const { return m_blockMap.getWithDefault(ptr, 0); }
     Block *findBlock(const void *) const;
     void clear();
     static void orderBlocks(const Block **, int);
@@ -38,11 +41,11 @@ public:
     unsigned __int64 calcTotalUsed() const;
     void findBlocksByType(const char *, hkArray<Block *, hkContainerHeapAllocator> &) const;
     hkTrackerLayoutCalculator *getLayoutCalculator() const;
-    const hkArray<Block *, hkContainerHeapAllocator> &getBlocks() const;
+    const hkArray<Block *, hkContainerHeapAllocator> &getBlocks() const { return m_blocks; }
     const hkMemorySnapshot &getRawSnapshot() const { return m_rawSnapshot; }
-    const hkArray<Block *, hkContainerHeapAllocator> &getReferences() const;
-    hkArray<Block *, hkContainerHeapAllocator> &getReferences();
-    Block *const *getBlockReferences(const Block *) const;
+    const hkArray<Block *, hkContainerHeapAllocator> &getReferences() const { return m_references; }
+    hkArray<Block *, hkContainerHeapAllocator> &getReferences() { return m_references; }
+    Block *const *getBlockReferences(const Block *block) const { return &m_references[block->m_startReferenceIndex]; }
     int findReferenceIndex(const Block *, const Block *) const;
     hkBool hasTraceText() const;
     const char *getTraceText(unsigned __int64) const;

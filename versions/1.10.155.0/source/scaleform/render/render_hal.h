@@ -47,7 +47,13 @@ struct StereoParams {
 
 class StereoImplBase : public Scaleform::RefCountBase<Scaleform::Render::StereoImplBase, 2> {
 public:
-    virtual void SetParams(const Scaleform::Render::StereoParams &);
+    virtual void SetParams(const Scaleform::Render::StereoParams &arStereoParams) {
+        S3DParams.DisplayWidthCm = arStereoParams.DisplayWidthCm;
+        S3DParams.Distortion = arStereoParams.Distortion;
+        S3DParams.DisplayDiagInches = arStereoParams.DisplayDiagInches;
+        S3DParams.DisplayAspectRatio = arStereoParams.DisplayAspectRatio;
+        S3DParams.EyeSeparationCm = arStereoParams.EyeSeparationCm;
+    }
     virtual const Scaleform::Render::StereoParams & GetParams();
     virtual void GetStereoProj(const Scaleform::Render::Matrix4x4<float> &, float, Scaleform::Render::Matrix4x4<float> *, Scaleform::Render::Matrix4x4<float> *, float) const;
 protected:

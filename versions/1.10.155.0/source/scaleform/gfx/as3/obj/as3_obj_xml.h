@@ -150,7 +150,7 @@ public:
     Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl::XMLList> MakeXMLListInstance(Scaleform::GFx::AS3::Instances::fl::Object &, const Scaleform::GFx::ASString &, Scaleform::GFx::AS3::Instances::fl::Namespace &);
     Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl::XMLList> MakeXMLListInstance(const Scaleform::GFx::AS3::Multiname &);
     Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl::XMLList> MakeXMLListInstance();
-    bool Equals(const Scaleform::GFx::AS3::Instances::fl::XML &);
+    bool Equals(const Scaleform::GFx::AS3::Instances::fl::XML &arXML) { return EqualsInternal(arXML) == Scaleform::GFx::AS3::true3; }
     bool Matches(const Scaleform::GFx::AS3::Multiname &) const;
     static void AppendIdent(Scaleform::StringBuffer &, long);
     static void EscapeElementValue(Scaleform::StringBuffer &, const Scaleform::GFx::ASString &);
@@ -230,7 +230,7 @@ public:
     void AS3setChildren(Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl::XML> &, const Scaleform::GFx::AS3::Value &);
     void AS3setLocalName(const Scaleform::GFx::AS3::Value &);
     void AS3setLocalName(const Scaleform::GFx::AS3::Value &, const Scaleform::GFx::AS3::Value &);
-    void AS3setName(const Scaleform::GFx::AS3::Value &);
+    void AS3setName(const Scaleform::GFx::AS3::Value &arValue) { AS3setName(Scaleform::GFx::AS3::Value::GetUndefined(), arValue); }
     void AS3setName(const Scaleform::GFx::AS3::Value &, const Scaleform::GFx::AS3::Value &);
     void AS3setNamespace(const Scaleform::GFx::AS3::Value &);
     void AS3setNamespace(const Scaleform::GFx::AS3::Value &, const Scaleform::GFx::AS3::Value &);
@@ -505,7 +505,7 @@ public:
     XMLParser(Scaleform::GFx::AS3::InstanceTraits::fl::XML &);
     ~XMLParser();
     Scaleform::GFx::AS3::CheckResult Parse(const Scaleform::StringDataPtr &, unsigned __int64 &, bool);
-    Scaleform::GFx::AS3::Instances::fl::XML * GetCurrNode() const;
+    Scaleform::GFx::AS3::Instances::fl::XML * GetCurrNode() const { return pCurrElem; }
     void GetRootNodes(Scaleform::ArrayLH<Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl::XML>, 2, Scaleform::ArrayDefaultPolicy> &) const;
 private:
     Scaleform::GFx::AS3::XMLParser & operator=(const Scaleform::GFx::AS3::XMLParser &);

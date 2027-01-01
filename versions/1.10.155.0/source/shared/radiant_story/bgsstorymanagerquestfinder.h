@@ -13,7 +13,7 @@ template <class T> struct BSTScatterTableDefaultHashPolicy;
 
 class BGSStoryManagerQuestFinder : public BGSStoryManagerTreeVisitor {
 public:
-    BGSStoryManagerQuestFinder();
+    BGSStoryManagerQuestFinder() : uiEventID(0), pEvent(0), pFoundQuestA(0), bSharedEvent(false) {}
     virtual BGSStoryManagerTreeVisitor::VisitControl VisitBranchNode(BGSStoryManagerBranchNode & aNode);
     virtual BGSStoryManagerTreeVisitor::VisitControl VisitQuestNode(BGSStoryManagerQuestNode & aNode, bool abCanReset);
     virtual BGSStoryManagerTreeVisitor::VisitControl VisitQuest(TESQuest & aQuest);

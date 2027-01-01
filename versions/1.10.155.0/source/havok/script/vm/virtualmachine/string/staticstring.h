@@ -58,7 +58,7 @@ enum StaticStringIndex {
 class StaticStringCache {
 public:
     void initialize(hkbInternal::lua_State *);
-    hkbInternal::HksObject & getStringObject(int);
+    hkbInternal::HksObject &getStringObject(int aiValue) { return m_objects[aiValue]; }
     hkbInternal::hks::InternString * getInternString(int);
     hkbInternal::HksObject getRegister(int);
     static const hkbInternal::hks::InternString s_strings[41];

@@ -173,19 +173,19 @@ public:
     virtual void RemoveAllEventRelays(const BSTSmartPointer<Object> &) = 0;
     virtual void SendEvent(unsigned __int64, const BSFixedString &, const BSTThreadScrapFunction<bool __cdecl(BSScrapArray<Variable> &)> &,
                            const BSTThreadScrapFunction<bool __cdecl(BSTSmartPointer<Object> const &)> &,
-                           const BSTSmartPointer<IStackCallbackFunctor> &) = 0;
+                           const BSTSmartPointer<IStackCallbackFunctor> & = BSTSmartPointer<IStackCallbackFunctor>()) = 0;
     virtual bool DispatchStaticCall(const BSFixedString &, const BSFixedString &,
                                     const BSTThreadScrapFunction<bool __cdecl(BSScrapArray<Variable> &)> &,
-                                    const BSTSmartPointer<IStackCallbackFunctor> &) = 0;
+                                    const BSTSmartPointer<IStackCallbackFunctor> & = BSTSmartPointer<IStackCallbackFunctor>()) = 0;
     virtual bool DispatchMethodCall(unsigned __int64, const BSFixedString &, const BSFixedString &,
                                     const BSTThreadScrapFunction<bool __cdecl(BSScrapArray<Variable> &)> &,
-                                    const BSTSmartPointer<IStackCallbackFunctor> &) = 0;
+                                    const BSTSmartPointer<IStackCallbackFunctor> & = BSTSmartPointer<IStackCallbackFunctor>()) = 0;
     virtual bool DispatchMethodCall(const BSTSmartPointer<Object> &, const BSFixedString &,
                                     const BSTThreadScrapFunction<bool __cdecl(BSScrapArray<Variable> &)> &,
-                                    const BSTSmartPointer<IStackCallbackFunctor> &) = 0;
+                                    const BSTSmartPointer<IStackCallbackFunctor> & = BSTSmartPointer<IStackCallbackFunctor>()) = 0;
     virtual bool DispatchUnboundMethodCall(unsigned __int64, const BSTSmartPointer<BoundScript> &, const BSFixedString &,
                                            const BSTThreadScrapFunction<bool __cdecl(BSScrapArray<Variable> &)> &,
-                                           const BSTSmartPointer<IStackCallbackFunctor> &) = 0;
+                                           const BSTSmartPointer<IStackCallbackFunctor> & = BSTSmartPointer<IStackCallbackFunctor>()) = 0;
     virtual bool IsWaitingOnLatent(unsigned int) const = 0;
     virtual void ReturnFromLatent(unsigned int, const Variable &) = 0;
     virtual ErrorLogger &GetErrorLogger() const = 0;

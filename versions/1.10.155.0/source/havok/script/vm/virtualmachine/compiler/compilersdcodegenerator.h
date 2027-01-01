@@ -91,10 +91,10 @@ public:
         void setInfo(int);
         void setInfoABC(unsigned int, unsigned int, unsigned int);
         void setAux(int aiValue) { m_data.d.m_aux = aiValue; }
-        void setNumericValue(float);
-        void setProto(const hkbInternal::hks::StructProto *);
+        void setNumericValue(float afValue) { m_data.m_numericValue = afValue; }
+        void setProto(const hkbInternal::hks::StructProto *apStructProto) { m_data.d.m_proto = apStructProto; }
         const hkbInternal::hks::StructProto * getProto() const { return m_data.d.m_proto; }
-        void setStructIndex(hkbInternal::HksObject &);
+        void setStructIndex(hkbInternal::HksObject &arHksObject) { m_data.d.m_structIndex = arHksObject; }
         hkbInternal::HksObject getStructIndex() const;
         hkbInternal::hks::CodeGenerator::ExpressionKind m_kind;  // 0x0
         union {
@@ -281,7 +281,11 @@ public:
     CodeGenerator(hkbInternal::lua_State *, hkbInternal::hks::CompilerStateInterface *, const hkbInternal::HksCompilerSettings &);
     virtual ~CodeGenerator();
     void markMethods(void (*)(hkbInternal::lua_State *, hkbInternal::hks::Method *));
-    virtual hkbInternal::hks::CompilerStateInterface * setStateInterface(hkbInternal::hks::CompilerStateInterface *);
+    virtual hkbInternal::hks::CompilerStateInterface *setStateInterface(hkbInternal::hks::CompilerStateInterface *apCompilerStateInterface) {
+        hkbInternal::hks::CompilerStateInterface *pStateInterface = m_stateInterface;
+        m_stateInterface = apCompilerStateInterface;
+        return pStateInterface;
+    }
     virtual hkbInternal::hks::Method * getCompiledFunction() { return m_parseResult; }
     virtual void onParseStart();
     virtual void onParseEnd();

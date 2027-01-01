@@ -103,7 +103,13 @@ public:
     SortKey(Scaleform::Render::SortKeyMaskType);
     SortKey(Scaleform::Render::MeshProvider *, bool);
     SortKey(Scaleform::Render::PrimitiveFill *, bool);
-    SortKey(const Scaleform::Render::SortKey &);
+    SortKey(const Scaleform::Render::SortKey &arSortKey) {
+        Scaleform::Render::SortKeyInterface *pImpl2 = arSortKey.pImpl;
+        pImpl = pImpl2;
+        void *pData = arSortKey.Data;
+        Data = pData;
+        pImpl2->AddRef(pData);
+    }
     SortKey(Scaleform::Render::SortKeyInterface *, void *);
     SortKey();
     ~SortKey() { pImpl->Release(Data); }
@@ -112,7 +118,13 @@ public:
     void * GetData() const { return Data; }
     Scaleform::Render::PrimitiveFill * GetPrimitiveFill() const { return static_cast<Scaleform::Render::PrimitiveFill *>(Data); }
     Scaleform::Render::MeshProvider * GetMeshProvider() const;
-    Scaleform::Render::SortKey & operator=(const Scaleform::Render::SortKey &);
+    Scaleform::Render::SortKey &operator=(const Scaleform::Render::SortKey &arSortKey) {
+        arSortKey.pImpl->AddRef(arSortKey.Data);
+        pImpl->Release(Data);
+        pImpl = arSortKey.pImpl;
+        Data = arSortKey.Data;
+        return *this;
+    }
     bool operator==(const SortKey &other) const { return pImpl == other.pImpl && Data == other.Data; }
     bool operator!=(const SortKey &other) const { return !(*this == other); }
     void SetData(void *);
@@ -122,7 +134,9 @@ public:
     Scaleform::Render::SortKeyTransition GetRangeTransition(const Scaleform::Render::SortKey &arSortKey) const {
         return pImpl->GetRangeTransition(Data, arSortKey);
     }
-    bool UpdateBundleEntry(Scaleform::Render::BundleEntry *, Scaleform::Render::TreeCacheRoot *, Scaleform::Render::Renderer2DImpl *, const Scaleform::Render::BundleIterator &);
+    bool UpdateBundleEntry(Scaleform::Render::BundleEntry *apBundleEntry, Scaleform::Render::TreeCacheRoot *apTreeCacheRoot, Scaleform::Render::Renderer2DImpl *apRenderer2DImpl, const Scaleform::Render::BundleIterator &arBundleIterator) {
+        return pImpl->UpdateBundleEntry(Data, apBundleEntry, apTreeCacheRoot, apRenderer2DImpl, arBundleIterator);
+    }
     void DrawBundleEntry(Scaleform::Render::BundleEntry *apBundleEntry, Scaleform::Render::Renderer2DImpl *apRenderer2DImpl) {
         pImpl->DrawBundleEntry(Data, apBundleEntry, apRenderer2DImpl);
     }
@@ -137,7 +151,7 @@ public:
     void ClearBundle();
     BundleEntry(Scaleform::Render::TreeCacheNode *, const Scaleform::Render::SortKey &);
     ~BundleEntry();
-    void SetNextPattern(Scaleform::Render::BundleEntry *);
+    void SetNextPattern(Scaleform::Render::BundleEntry *apBundleEntry) { pNextPattern = apBundleEntry; }
     bool HasNextPattern() const { return pNextPattern != 0; }
     Scaleform::Render::BundleEntry * GetNextPattern() const { return pNextPattern; }
     bool UpdateBundleEntry(Scaleform::Render::TreeCacheRoot *, Scaleform::Render::Renderer2DImpl *, const Scaleform::Render::BundleIterator &);
@@ -192,13 +206,17 @@ enum BundleRangeType {
 class BundleEntryRange {
 public:
     BundleEntryRange(Scaleform::Render::BundleRangeType aeBundleRangeType) : pFirst(0), pLast(0), Length(aeBundleRangeType) {}
-    Scaleform::Render::BundleIterator GetIterator() const;
+    Scaleform::Render::BundleIterator GetIterator() const { return Scaleform::Render::BundleIterator(pFirst, pLast); }
     void Clear(Scaleform::Render::BundleRangeType aeBundleRangeType) {
         Length = aeBundleRangeType;
         pLast = 0;
         pFirst = 0;
     }
-    void Init(Scaleform::Render::BundleEntry *, Scaleform::Render::BundleEntry *, unsigned long);
+    void Init(Scaleform::Render::BundleEntry *apBundleEntry, Scaleform::Render::BundleEntry *apBundleEntry2, unsigned long aiValue) {
+        pFirst = apBundleEntry;
+        pLast = apBundleEntry2;
+        Length = aiValue;
+    }
     bool IsEmpty() const { return pFirst == 0; }
     bool IsValid() const { return Length != 0x80000000; }
     unsigned int GetLength() const;
@@ -237,8 +255,13 @@ public:
     virtual void InsertEntry(unsigned __int64, Scaleform::Render::BundleEntry *);
     virtual void RemoveEntries(unsigned __int64, unsigned __int64);
     virtual void UpdateMesh(Scaleform::Render::BundleEntry *);
-    Bundle(Scaleform::Render::BundleEntry *);
-    virtual ~Bundle();
+    Bundle(Scaleform::Render::BundleEntry *apBundleEntry) :
+        NeedUpdate(true),
+        FrameId(0) {
+        UpdateChain(apBundleEntry);
+        NeedUpdate = true;
+    }
+    virtual ~Bundle() {}
     void SetNeedsUpdate() { NeedUpdate = true; }
     bool NeedsUpdate() const { return NeedUpdate; }
     unsigned int GetEntryCount() const;

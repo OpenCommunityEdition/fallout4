@@ -12,7 +12,7 @@ int hksi_luaL_error(lua_State *, const char *, ...);
 namespace hks {
 
 extern HksObject NilValue;
-extern const char * const s_compilerTypeName[];
+extern const char * s_compilerTypeName[];
 
 inline int StructSlot::checkAssignmentType(const HksObject * object) const {
     const int type = object->t & 0xf;

@@ -140,7 +140,14 @@ public:
         static const hkClass & staticClass();
         ProspectiveTransitionInfo(hkFinishLoadedObjectFlag flag) : m_transitionInfoReference(flag), m_transitionInfoReferenceForTE(flag) {}
         ProspectiveTransitionInfo() {}
-        void clear();
+        void clear() {
+            m_transitionInfoReference.m_fromStateIndex = -2;
+            m_transitionInfoReference.m_transitionIndex = -1;
+            m_transitionInfoReference.m_stateMachineId = -1;
+            m_transitionInfoReferenceForTE.m_fromStateIndex = -2;
+            m_transitionInfoReferenceForTE.m_transitionIndex = -1;
+            m_transitionInfoReferenceForTE.m_stateMachineId = -1;
+        }
         static const hkInternalClassMember Members[0];
         hkbStateMachine::TransitionInfoReference m_transitionInfoReference;  // 0x0
         hkbStateMachine::TransitionInfoReference m_transitionInfoReferenceForTE;  // 0x6
@@ -185,7 +192,7 @@ public:
         virtual ~StateInfo();
         void setGenerator(hkbGenerator *);
         hkbGenerator * getGenerator() const { return m_generator; }
-        int getNumTransitions() const;
+        int getNumTransitions() const { return !m_transitions ? 0 : m_transitions->m_transitions.getSize(); }
         hkbStateMachine::TransitionInfo & getTransitionInfo(int index) const { return m_transitions->m_transitions.begin()[index]; }
         hkbStateMachine::TransitionInfoArray * getTransitions() const { return m_transitions; }
         int getStateId() const { return m_stateId; }
@@ -267,7 +274,11 @@ public:
     virtual void startEcho(float);
     hkbStateMachine::TransitionInfo * getTransitionInfo(const hkbBehaviorGraph &, const hkbStateMachine::TransitionInfoReference &) const;
     hkbTransitionEffect * createTransitionEffect(const hkbContext &, const hkbStateMachine::TransitionInfoReference &) const;
-    const unsigned char * getInternalFlags(const hkbStateMachine::TransitionInfoReference &) const;
+    const unsigned char *getInternalFlags(const hkbStateMachine::TransitionInfoReference &arTransitionInfoReference) const {
+        if (arTransitionInfoReference.m_fromStateIndex == -1)
+            return &m_wildcardTransitionFlags[arTransitionInfoReference.m_transitionIndex];
+        return &m_transitionFlags[arTransitionInfoReference.m_transitionIndex];
+    }
     void addState(int, hkbGenerator *, const char *);
     void removeState(int);
     void setState(int, const hkbContext &, bool, bool, bool);
@@ -299,7 +310,10 @@ public:
     void beginGlobalTransition(const hkbContext &, hkbStateMachine::ProspectiveTransitionInfo &);
     void setNextStartStateIndexOverride(int value) { m_nextStartStateIndexOverride = value; }
 private:
-    bool isReturnToPreviousStateTransition(hkbStateMachine::TransitionInfo &, int);
+    bool isReturnToPreviousStateTransition(hkbStateMachine::TransitionInfo &arTransitionInfo, int aiValue) {
+        return aiValue != -1 && aiValue == m_returnToPreviousStateEventId && arTransitionInfo.m_toStateId == m_previousStateId &&
+            m_previousStateId != m_currentStateId && (arTransitionInfo.m_flags.get() & 0x40) == 0;
+    }
     bool isThereNextClosestStateId(const int, int, int &);
     bool shouldTransition(const hkbStateMachine *, hkbStateMachine::TransitionInfo &, int, int, bool, bool, bool, bool, const hkbContext &);
     bool canTransition(const hkbBehaviorGraph &) const;
@@ -317,10 +331,20 @@ private:
     void setStateInternal(int, bool, const hkbContext &, bool);
     hkbStateMachine::TransitionInfo * addTransitionInternal(int, int, hkbTransitionEffect *, hkbCondition *, hkArray<hkbStateMachine::TransitionInfo, hkContainerHeapAllocator> &);
     void removeTransitionInternal(int, int, bool, hkArray<hkbStateMachine::TransitionInfo, hkContainerHeapAllocator> &);
-    static void initTransitionInterval(const hkbStateMachine::TimeInterval &, unsigned char, unsigned char &);
+    static void initTransitionInterval(const hkbStateMachine::TimeInterval &arTimeInterval, unsigned char aucValue, unsigned char &arValue) {
+        arValue &= ~aucValue;
+        if (arTimeInterval.m_enterEventId == -1 && (arTimeInterval.m_exitEventId != -1 || 0.0f >= arTimeInterval.m_enterTime))
+            arValue |= aucValue;
+    }
     void initTransitionIntervals(const hkbStateMachine::TransitionInfoArray *, hkArray<unsigned char, hkContainerHeapAllocator> &);
     static unsigned char initTransitionIntervals(const hkbStateMachine::TransitionInfo &);
-    void updateTransitionIntervalForTime(float, const hkbStateMachine::TimeInterval &, unsigned char, unsigned char &);
+    void updateTransitionIntervalForTime(float afValue, const hkbStateMachine::TimeInterval &arTimeInterval, unsigned char aucValue, unsigned char &arValue) {
+        if (m_timeInState + afValue >= arTimeInterval.m_enterTime &&
+            (arTimeInterval.m_exitTime <= 0.0f || m_timeInState <= arTimeInterval.m_exitTime))
+            arValue |= aucValue;
+        else
+            arValue &= ~aucValue;
+    }
     void updateTransitionIntervalsForTime(float);
     void updateTransitionIntervalsForTime(float, const hkbStateMachine::TransitionInfoArray *, hkArray<unsigned char, hkContainerHeapAllocator> &);
     void updateTransitionIntervalsForTime(float, const hkbStateMachine::TransitionInfo &, unsigned char &);
@@ -333,7 +357,9 @@ private:
     const hkbBehaviorGraph::StateMachineInfo * getNestedStateMachineInfo(const hkbBehaviorGraph &, int);
     void setCurrentStateID(int);
     hkbStateMachine * getNestedStateMachineTemplate(const hkbBehaviorGraph &, int);
-    bool isCurrentNestedStateId(const hkbStateMachine *, int);
+    bool isCurrentNestedStateId(const hkbStateMachine *apHkbStateMachine, int aiValue) {
+        return apHkbStateMachine && aiValue == apHkbStateMachine->m_currentStateId;
+    }
     const hkbGenerator * getCurrentActiveChild() const;
     bool allowDelayedAbuttedTransition(const hkbBehaviorGraph &, float);
     bool isTransitionInAbutmentRange(const hkbGeneratorSyncInfo &, hkbTransitionEffect *) const;

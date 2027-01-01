@@ -425,7 +425,7 @@ protected:
     void SyncRenderTarget(const unsigned int auiTargetC, const unsigned int auiSlotC);
     void SyncDepthTarget(const unsigned int auiDepthTargetC);
 public:
-    static void SetContextRollOptimEnabled(const bool abContextRollOptim);
+    static void SetContextRollOptimEnabled(const bool abContextRollOptim) { bContextRollOptimEnabledS = abContextRollOptim; }
     static const bool QContextRollOptimEnabled();
 protected:
     static bool bContextRollOptimEnabledS;

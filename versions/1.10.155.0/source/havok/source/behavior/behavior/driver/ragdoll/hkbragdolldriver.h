@@ -39,9 +39,14 @@ public:
     bool isRagdollActive();
     void setRagdollInterface(hkbRagdollInterface *);
     hkbRagdollInterface * getRagdollInterface() const { return m_ragdollInterface; }
-    const hkQsTransformf * getRagdollPoseWS();
+    const hkQsTransformf * getRagdollPoseWS() {
+        m_ragdollPoseWasUsed = true;
+        return m_ragdollPoseWS;
+    }
     void setRagdollPoseFromHighResLocal(const hkQsTransformf *, int);
-    void extractRagdollPose(const hkbContext &, hkbGeneratorOutput &, bool, int, int, int);
+    void extractRagdollPose(const hkbContext &arHkbContext, hkbGeneratorOutput &arHkbGeneratorOutput, bool abValue, int aiValue, int aiValue2, int aiValue3) {
+        extractRagdollPoseInternal(arHkbContext, arHkbGeneratorOutput, 0.0f, 0.0f, false, abValue, aiValue, aiValue2, aiValue3);
+    }
     void preGenerate(const hkbContext &, float);
     void driveToPose(float, const hkbContext &, hkbGeneratorOutput &);
     void postPhysics(const hkbContext &, float, hkbGeneratorOutput &);
@@ -117,7 +122,11 @@ public:
             pInstanceS->TransformCharacterWorldSpacePoseToWorldSpaceImpl(a0, a1, a2);
     }
 
-    static short GetRagdollBoneIndex(const hkbContext &, short);
+    static short GetRagdollBoneIndex(const hkbContext &arHkbContext, short asValue) {
+        if (pInstanceS)
+            return pInstanceS->GetRagdollBoneIndexImpl(arHkbContext, asValue);
+        return asValue;
+    }
     static hkBool QInitialized() { return pInstanceS != nullptr; }
 private:
     BSIRagdollDriverSingleton(const BSIRagdollDriverSingleton &);

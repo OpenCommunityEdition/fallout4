@@ -43,7 +43,7 @@ public:
 
     virtual unsigned int GetObjectSize() const { return sizeof(U); }
     virtual void CreateObject(void *apObject, void *apCopyObject) const { new (apObject) U(*static_cast<U *>(apCopyObject)); }
-    virtual void CreateObject(void *apObject) const { new (apObject) U; }
+    virtual void CreateObject(void *apObject) const { new (apObject) U(); }
     virtual void DestroyObject(void *apObject) const { static_cast<U *>(apObject)->~U(); }
     virtual void MergeObjects(void *apObject1, const void *apObject2) const;
 #ifdef BETAVERSION

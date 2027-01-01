@@ -35,7 +35,7 @@ class MemoryContext : public Scaleform::RefCountBase<Scaleform::GFx::MemoryConte
 public:
     virtual ~MemoryContext() {}
 protected:
-    MemoryContext();
+    MemoryContext() { }
 };
 
 struct MemoryParams {
@@ -78,7 +78,7 @@ public:
         virtual void Visit(Scaleform::GFx::MovieDef *, Scaleform::GFx::MovieDef *, const char *) = 0;
     };
     struct ResourceVisitor : public Scaleform::GFx::FileTypeConstants {
-        virtual ~ResourceVisitor();
+        virtual ~ResourceVisitor() { }
         virtual void Visit(Scaleform::GFx::MovieDef *, Scaleform::GFx::Resource *, Scaleform::GFx::ResourceId, const char *) = 0;
     };
     enum VisitResourceMask {
@@ -153,24 +153,90 @@ public:
         DisplayInfo();
         void Clear();
         void Initialize(unsigned short, double, double, double, double, double, double, bool, double, double, double, double, double, const Scaleform::Render::Matrix3x4<float> *, const Scaleform::Render::Matrix4x4<float> *, Scaleform::Render::EdgeAAMode);
-        void SetX(double x);
-        void SetY(double y);
-        void SetRotation(double degrees);
-        void SetXScale(double xscale);
-        void SetYScale(double yscale);
-        void SetAlpha(double alpha);
-        void SetVisible(bool visible);
+        void SetX(double x) {
+            VarsSet |= 1;
+            X = x;
+        }
+        void SetY(double y) {
+            VarsSet |= 2;
+            Y = y;
+        }
+        void SetRotation(double degrees) {
+            VarsSet |= 4;
+            Rotation = degrees;
+        }
+        void SetXScale(double xscale) {
+            VarsSet |= 8;
+            XScale = xscale;
+        }
+        void SetYScale(double yscale) {
+            VarsSet |= 0x10;
+            YScale = yscale;
+        }
+        void SetAlpha(double alpha) {
+            VarsSet |= 0x20;
+            Alpha = alpha;
+        }
+        void SetVisible(bool visible) {
+            VarsSet |= 0x40;
+            Visible = visible;
+        }
         void SetZ(double);
-        void SetXRotation(double degrees);
-        void SetYRotation(double degrees);
-        void SetZScale(double zscale);
-        void SetFOV(double);
-        void SetProjectionMatrix3D(const Scaleform::Render::Matrix4x4<float> *);
-        void SetViewMatrix3D(const Scaleform::Render::Matrix3x4<float> *);
-        void SetEdgeAAMode(Scaleform::Render::EdgeAAMode);
+        void SetXRotation(double degrees) {
+            XRotation = degrees;
+            VarsSet |= 0x100;
+        }
+        void SetYRotation(double degrees) {
+            YRotation = degrees;
+            VarsSet |= 0x200;
+        }
+        void SetZScale(double zscale) {
+            ZScale = zscale;
+            VarsSet |= 0x400;
+        }
+        void SetFOV(double fov) {
+            FOV = fov;
+            VarsSet |= 0x800;
+        }
+        void SetProjectionMatrix3D(const Scaleform::Render::Matrix4x4<float> * pmat) {
+            if (pmat) {
+                VarsSet |= V_projMatrix3D;
+                ProjectionMatrix3D = *pmat;
+            }
+            else
+                VarsSet &= ~V_projMatrix3D;
+        }
+
+        void SetViewMatrix3D(const Scaleform::Render::Matrix3x4<float> * pmat) {
+            if (pmat) {
+                VarsSet |= V_viewMatrix3D;
+                ViewMatrix3D = *pmat;
+            }
+            else
+                VarsSet &= ~V_viewMatrix3D;
+        }
+
+        void SetEdgeAAMode(Scaleform::Render::EdgeAAMode edgeAAMode) {
+            EdgeAAMode = edgeAAMode;
+            VarsSet |= 0x4000;
+        }
         void SetPosition(double, double);
         void SetScale(double, double);
-        void Set(double, double, double, double, double, double, bool, double, double, double, double);
+        void Set(double x, double y, double rotation, double xscale, double yscale, double alpha, bool visible, double z, double xrotation, double yrotation, double zscale) {
+            X = x;
+            Y = y;
+            Rotation = rotation;
+            XScale = xscale;
+            YScale = yscale;
+            Alpha = alpha;
+            Visible = visible;
+            Z = z;
+            XRotation = xrotation;
+            YRotation = yrotation;
+            ZScale = zscale;
+            VarsSet |= V_x | V_y | V_rotation | V_xscale | V_yscale | V_alpha | V_visible | V_z | V_xrotation | V_yrotation | V_zscale;
+        }
+
         void Set(double, double, double, double, double, double, bool);
         double GetX() const { return X; }
         double GetY() const { return Y; }
@@ -178,19 +244,22 @@ public:
         double GetXScale() const { return XScale; }
         double GetYScale() const { return YScale; }
         double GetAlpha() const { return Alpha; }
-        bool GetVisible() const;
+        bool GetVisible() const { return Visible; }
         double GetZ() const { return Z; }
         double GetXRotation() const { return XRotation; }
         double GetYRotation() const { return YRotation; }
         double GetZScale() const { return ZScale; }
         double GetFOV() const { return FOV; }
-        const Scaleform::Render::Matrix4x4<float> * GetProjectionMatrix3D() const;
-        const Scaleform::Render::Matrix3x4<float> * GetViewMatrix3D() const;
-        Scaleform::Render::EdgeAAMode GetEdgeAAMode() const;
-        bool IsFlagSet(unsigned int) const;
+        const Scaleform::Render::Matrix4x4<float> * GetProjectionMatrix3D() const {
+            return IsFlagSet(V_projMatrix3D) ? &ProjectionMatrix3D : NULL;
+        }
+
+        const Scaleform::Render::Matrix3x4<float> * GetViewMatrix3D() const { return IsFlagSet(V_viewMatrix3D) ? &ViewMatrix3D : NULL; }
+        Scaleform::Render::EdgeAAMode GetEdgeAAMode() const { return EdgeAAMode; }
+        bool IsFlagSet(unsigned int value) const { return (value & VarsSet) != 0; }
     private:
-        void SetFlags(unsigned int flags);
-        void ClearFlags(unsigned int);
+        void SetFlags(unsigned int flags) { VarsSet |= flags; }
+        void ClearFlags(unsigned int flags) { VarsSet &= ~flags; }
         double X;  // 0x0
         double Y;  // 0x8
         double Rotation;  // 0x10
@@ -227,8 +296,8 @@ public:
             virtual ~ArrVisitor();
             virtual void Visit(unsigned int, const Scaleform::GFx::Value &) = 0;
         };
-        virtual ~ObjectInterface();
-        ObjectInterface(Scaleform::GFx::MovieImpl *);
+        virtual ~ObjectInterface() { }
+        ObjectInterface(Scaleform::GFx::MovieImpl * pmovieRoot) : pMovieRoot(pmovieRoot) { }
         void ObjectAddRef(Scaleform::GFx::Value *, void *);
         void ObjectRelease(Scaleform::GFx::Value *, void *);
         bool HasMember(void *, const char *, bool) const;
@@ -446,7 +515,7 @@ public:
     bool GotoAndStop(const char * frame) { return pObjectInterface->GotoAndPlay(const_cast<char *>(mValue.pString), frame, true); }
     Scaleform::GFx::Movie * GetMovie() const;
 protected:
-    bool IsManagedValue() const;
+    bool IsManagedValue() const { return (Type >> 6) & 1; }
     void ChangeType(Scaleform::GFx::Value::ValueType type);
     void AcquireManagedValue(const Scaleform::GFx::Value & src) {
         Scaleform::GFx::Value::ObjectInterface * pObjectInterface2 = src.pObjectInterface;

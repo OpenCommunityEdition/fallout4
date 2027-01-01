@@ -174,7 +174,7 @@ protected:
     void UpdateGMT();
     void SetDate(__int64);
 public:
-    double LocalTime() const;
+    double LocalTime() const { return static_cast<double>(GetLocalTZA()) + TimeValue; }
     double AS3valueOf();
     void AS3valueOf(double &);
     double AS3setTime(double);

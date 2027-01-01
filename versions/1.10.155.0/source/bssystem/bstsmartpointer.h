@@ -35,7 +35,8 @@ public:
 
     BSTSmartPointer(T *apRhs) : pPtr(apRhs) { PolicyType::Acquire(apRhs); }
 
-    BSTSmartPointer(const BSTSmartPointer<T, RefManager> &apRhs) : pPtr(apRhs.pPtr) { PolicyType::Acquire(apRhs.pPtr); }
+    // Explicit: where a pointer is only initialized from another of its type, the template below is used.
+    explicit BSTSmartPointer(const BSTSmartPointer<T, RefManager> &apRhs) : pPtr(apRhs.pPtr) { PolicyType::Acquire(apRhs.pPtr); }
 
     BSTSmartPointer(BSTSmartPointer<T, RefManager> &&apRhs) : pPtr(apRhs.pPtr) { apRhs.pPtr = 0; }
 

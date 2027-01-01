@@ -25,8 +25,12 @@ public:
         Scaleform::Render::Point<float> Origin;  // 0x30
     };
     struct GlyphGeometryKey {
-        GlyphGeometryKey(const Scaleform::GFx::FontResource *, const Scaleform::Render::ShapeDataInterface *, unsigned long);
-        GlyphGeometryKey();
+        GlyphGeometryKey(const Scaleform::GFx::FontResource *apFontResource, const Scaleform::Render::ShapeDataInterface *apShapeDataInterface, unsigned long aiValue) :
+            pFont(apFontResource),
+            pShape(apShapeDataInterface),
+            Hash(aiValue) {
+        }
+        GlyphGeometryKey() : pFont(0), pShape(0), Hash(0) {}
         unsigned __int64 operator()(const Scaleform::GFx::FontGlyphPacker::GlyphGeometryKey &) const;
         bool operator==(const Scaleform::GFx::FontGlyphPacker::GlyphGeometryKey &) const;
         const Scaleform::GFx::FontResource * pFont;  // 0x0

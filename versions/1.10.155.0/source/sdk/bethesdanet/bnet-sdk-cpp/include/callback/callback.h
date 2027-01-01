@@ -34,7 +34,7 @@ public:
     }
 
     Callback(Callback &&other)
-        : m_operationId(other.m_operationId), m_dataSet(other.m_dataSet), m_data(std::move(other.m_data)), m_error(other.m_error) {}
+        : BaseCallback(std::move(other)), m_operationId(other.m_operationId), m_dataSet(other.m_dataSet), m_data(std::move(other.m_data)), m_error(other.m_error) {}
 
     Callback &operator=(const Callback &other);
     Callback &operator=(Callback &&other);

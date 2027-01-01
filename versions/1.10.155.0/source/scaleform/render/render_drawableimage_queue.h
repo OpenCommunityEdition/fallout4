@@ -73,7 +73,7 @@ struct DICommand {
         RC_CPU_Return = 16,
         RC_CPU_NoModify = 32,
     };
-    virtual ~DICommand();
+    virtual ~DICommand() {}
     virtual Scaleform::Render::DICommandType GetType() const = 0;
     virtual unsigned int GetCPUCaps() const = 0;
     virtual unsigned int GetRenderCaps() const;
@@ -81,7 +81,7 @@ struct DICommand {
     virtual unsigned int GetSourceImages(Scaleform::Render::DISourceImages *) const;
     virtual void ExecuteHW(Scaleform::Render::DICommandContext &) const;
     virtual void ExecuteSW(Scaleform::Render::DICommandContext &, Scaleform::Render::ImageData &, Scaleform::Render::ImageData **) const;
-    virtual void ExecuteDiscard();
+    virtual void ExecuteDiscard() {}
     DICommand(Scaleform::Render::DrawableImage *);
     void ExecuteRT(Scaleform::Render::DICommandContext &) const;
     bool ExecuteSWOnAddCommand(Scaleform::Render::DrawableImage *) const;
@@ -139,7 +139,10 @@ public:
     public:
         ExecuteCommand(Scaleform::Render::DICommandQueue *);
         virtual void Execute();
-        void WaitDoneAndReset();
+        void WaitDoneAndReset() {
+            ExecuteDone.Wait(0xFFFFFFFF);
+            ExecuteDone.ResetEvent();
+        }
     private:
         Scaleform::Render::DICommandQueue * pQueue;  // 0x10
         Scaleform::Event ExecuteDone;  // 0x18
@@ -180,15 +183,15 @@ protected:
 
 struct DICommand_CreateTexture : public Scaleform::Render::DICommandImpl<Scaleform::Render::DICommand_CreateTexture, Scaleform::Render::DICommand> {
     DICommand_CreateTexture(Scaleform::Render::DrawableImage *);
-    virtual Scaleform::Render::DICommandType GetType() const;
+    virtual Scaleform::Render::DICommandType GetType() const { return Scaleform::Render::DICommandType_CreateTexture; }
     virtual unsigned int GetCPUCaps() const;
     virtual void ExecuteHW(Scaleform::Render::DICommandContext &) const;
 };
 
 struct DICommand_Clear : public Scaleform::Render::DICommandImpl<Scaleform::Render::DICommand_Clear, Scaleform::Render::DICommand> {
     DICommand_Clear(Scaleform::Render::DrawableImage *, Scaleform::Render::Color);
-    virtual Scaleform::Render::DICommandType GetType() const;
-    virtual unsigned int GetCPUCaps() const;
+    virtual Scaleform::Render::DICommandType GetType() const { return Scaleform::Render::DICommandType_Clear; }
+    virtual unsigned int GetCPUCaps() const { return 1; }
     virtual void ExecuteSW(Scaleform::Render::DICommandContext &, Scaleform::Render::ImageData &, Scaleform::Render::ImageData **) const;
     virtual void ExecuteHW(Scaleform::Render::DICommandContext &) const;
     Scaleform::Render::Color FillColor;  // 0x10
@@ -227,7 +230,7 @@ struct DICommand_ApplyFilter : public Scaleform::Render::DICommand_SourceRectImp
 
 struct DICommand_Draw : public Scaleform::Render::DICommandImpl<Scaleform::Render::DICommand_Draw, Scaleform::Render::DICommand> {
     DICommand_Draw(Scaleform::Render::DrawableImage *, Scaleform::Render::TreeRoot *, const Scaleform::Render::Rect<long> *);
-    virtual Scaleform::Render::DICommandType GetType() const;
+    virtual Scaleform::Render::DICommandType GetType() const { return Scaleform::Render::DICommandType_Draw; }
     virtual unsigned int GetCPUCaps() const;
     virtual void ExecuteHW(Scaleform::Render::DICommandContext &) const;
     virtual void ExecuteDiscard();
@@ -238,20 +241,20 @@ struct DICommand_Draw : public Scaleform::Render::DICommandImpl<Scaleform::Rende
 
 struct DICommand_CopyChannel : public Scaleform::Render::DICommand_SourceRectImpl<Scaleform::Render::DICommand_CopyChannel> {
     DICommand_CopyChannel(Scaleform::Render::DrawableImage *, Scaleform::Render::DrawableImage *, const Scaleform::Render::Rect<long> &, const Scaleform::Render::Point<long> &, Scaleform::Render::DrawableImage::ChannelBits, Scaleform::Render::DrawableImage::ChannelBits);
-    virtual Scaleform::Render::DICommandType GetType() const;
-    virtual unsigned int GetCPUCaps() const;
+    virtual Scaleform::Render::DICommandType GetType() const { return Scaleform::Render::DICommandType_CopyChannel; }
+    virtual unsigned int GetCPUCaps() const { return 1; }
     virtual void ExecuteHWCopyAction(Scaleform::Render::DICommandContext &, Scaleform::Render::Texture **, const Scaleform::Render::Matrix2x4<float> *) const;
-    virtual bool GetRequireSourceRead() const;
+    virtual bool GetRequireSourceRead() const { return true; }
     virtual void ExecuteSW(Scaleform::Render::DICommandContext &, Scaleform::Render::ImageData &, Scaleform::Render::ImageData **) const;
     Scaleform::Render::DrawableImage::ChannelBits SourceChannel;  // 0x30
     Scaleform::Render::DrawableImage::ChannelBits DestChannel;  // 0x34
 };
 
 struct DICommand_CopyPixels : public Scaleform::Render::DICommand_SourceRectImpl<Scaleform::Render::DICommand_CopyPixels> {
-    virtual void Execute(Scaleform::Render::DICommandContext &) const;
+    virtual void Execute(Scaleform::Render::DICommandContext &arDICommandContext) const {}
     DICommand_CopyPixels(Scaleform::Render::DrawableImage *, Scaleform::Render::DrawableImage *, const Scaleform::Render::Rect<long> &, const Scaleform::Render::Point<long> &, Scaleform::Render::DrawableImage *, const Scaleform::Render::Point<long> *, bool);
     virtual Scaleform::Render::DICommandType GetType() const;
-    virtual unsigned int GetCPUCaps() const;
+    virtual unsigned int GetCPUCaps() const { return 1; }
     virtual void ExecuteHWGetImages(Scaleform::Render::DrawableImage **, Scaleform::Render::Size<float> *) const;
     virtual void ExecuteHWCopyAction(Scaleform::Render::DICommandContext &, Scaleform::Render::Texture **, const Scaleform::Render::Matrix2x4<float> *) const;
     virtual bool GetRequireSourceRead() const;
@@ -264,7 +267,7 @@ struct DICommand_CopyPixels : public Scaleform::Render::DICommand_SourceRectImpl
 
 struct DICommand_ColorTransform : public Scaleform::Render::DICommand_SourceRectImpl<Scaleform::Render::DICommand_ColorTransform> {
     DICommand_ColorTransform(Scaleform::Render::DrawableImage *, const Scaleform::Render::Rect<long> &, const Scaleform::Render::Cxform &);
-    virtual Scaleform::Render::DICommandType GetType() const;
+    virtual Scaleform::Render::DICommandType GetType() const { return Scaleform::Render::DICommandType_ColorTransform; }
     virtual unsigned int GetCPUCaps() const;
     virtual void ExecuteHWCopyAction(Scaleform::Render::DICommandContext &, Scaleform::Render::Texture **, const Scaleform::Render::Matrix2x4<float> *) const;
     virtual bool GetRequireSourceRead() const;
@@ -274,19 +277,23 @@ struct DICommand_ColorTransform : public Scaleform::Render::DICommand_SourceRect
 
 struct DICommand_Compare : public Scaleform::Render::DICommand_SourceRectImpl<Scaleform::Render::DICommand_Compare> {
     DICommand_Compare(Scaleform::Render::DrawableImage *, Scaleform::Render::DrawableImage *, Scaleform::Render::DrawableImage *);
-    virtual unsigned int GetSourceImages(Scaleform::Render::DISourceImages *) const;
-    virtual Scaleform::Render::DICommandType GetType() const;
+    virtual unsigned int GetSourceImages(Scaleform::Render::DISourceImages *apDISourceImages) const {
+        apDISourceImages->pImages[0] = pSource;
+        apDISourceImages->pImages[1] = pImageCompare1;
+        return 2;
+    }
+    virtual Scaleform::Render::DICommandType GetType() const { return Scaleform::Render::DICommandType_Compare; }
     virtual unsigned int GetCPUCaps() const;
     virtual void ExecuteHWCopyAction(Scaleform::Render::DICommandContext &, Scaleform::Render::Texture **, const Scaleform::Render::Matrix2x4<float> *) const;
-    virtual bool GetRequireSourceRead() const;
+    virtual bool GetRequireSourceRead() const { return pSource == pImage || pImageCompare1 == pImage; }
     virtual void ExecuteSW(Scaleform::Render::DICommandContext &, Scaleform::Render::ImageData &, Scaleform::Render::ImageData **) const;
     Scaleform::Ptr<Scaleform::Render::DrawableImage> pImageCompare1;  // 0x30
 };
 
 struct DICommand_FillRect : public Scaleform::Render::DICommandImpl<Scaleform::Render::DICommand_FillRect, Scaleform::Render::DICommand> {
     DICommand_FillRect(Scaleform::Render::DrawableImage *, const Scaleform::Render::Rect<long> &, Scaleform::Render::Color);
-    virtual Scaleform::Render::DICommandType GetType() const;
-    virtual unsigned int GetCPUCaps() const;
+    virtual Scaleform::Render::DICommandType GetType() const { return Scaleform::Render::DICommandType_FillRect; }
+    virtual unsigned int GetCPUCaps() const { return 1; }
     virtual void ExecuteSW(Scaleform::Render::DICommandContext &, Scaleform::Render::ImageData &, Scaleform::Render::ImageData **) const;
     virtual void ExecuteHW(Scaleform::Render::DICommandContext &) const;
     Scaleform::Render::Rect<long> ApplyRect;  // 0x10
@@ -295,7 +302,7 @@ struct DICommand_FillRect : public Scaleform::Render::DICommandImpl<Scaleform::R
 
 struct DICommand_FloodFill : public Scaleform::Render::DICommandImpl<Scaleform::Render::DICommand_FloodFill, Scaleform::Render::DICommand> {
     DICommand_FloodFill(Scaleform::Render::DrawableImage *, const Scaleform::Render::Point<long> &, Scaleform::Render::Color);
-    virtual Scaleform::Render::DICommandType GetType() const;
+    virtual Scaleform::Render::DICommandType GetType() const { return Scaleform::Render::DICommandType_FloodFill; }
     virtual unsigned int GetCPUCaps() const;
     virtual void ExecuteSW(Scaleform::Render::DICommandContext &, Scaleform::Render::ImageData &, Scaleform::Render::ImageData **) const;
     Scaleform::Render::Point<long> Pt;  // 0x10
@@ -304,7 +311,7 @@ struct DICommand_FloodFill : public Scaleform::Render::DICommandImpl<Scaleform::
 
 struct DICommand_GetColorBoundsRect : public Scaleform::Render::DICommandImpl<Scaleform::Render::DICommand_GetColorBoundsRect, Scaleform::Render::DICommand> {
     DICommand_GetColorBoundsRect(Scaleform::Render::DrawableImage *, unsigned long, unsigned long, bool, Scaleform::Render::Rect<long> *);
-    virtual Scaleform::Render::DICommandType GetType() const;
+    virtual Scaleform::Render::DICommandType GetType() const { return Scaleform::Render::DICommandType_GetColorBoundsRect; }
     virtual unsigned int GetCPUCaps() const;
     virtual void ExecuteSW(Scaleform::Render::DICommandContext &, Scaleform::Render::ImageData &, Scaleform::Render::ImageData **) const;
     unsigned long Mask;  // 0x10
@@ -315,8 +322,8 @@ struct DICommand_GetColorBoundsRect : public Scaleform::Render::DICommandImpl<Sc
 
 struct DICommand_GetPixel32 : public Scaleform::Render::DICommandImpl<Scaleform::Render::DICommand_GetPixel32, Scaleform::Render::DICommand> {
     DICommand_GetPixel32(Scaleform::Render::DrawableImage *, long, long, Scaleform::Render::Color *);
-    virtual Scaleform::Render::DICommandType GetType() const;
-    virtual unsigned int GetCPUCaps() const;
+    virtual Scaleform::Render::DICommandType GetType() const { return Scaleform::Render::DICommandType_GetPixel32; }
+    virtual unsigned int GetCPUCaps() const { return 49; }
     virtual void ExecuteSW(Scaleform::Render::DICommandContext &, Scaleform::Render::ImageData &, Scaleform::Render::ImageData **) const;
     unsigned long X;  // 0x10
     unsigned long Y;  // 0x14
@@ -327,7 +334,7 @@ struct DICommand_GetPixels : public Scaleform::Render::DICommandImpl<Scaleform::
     DICommand_GetPixels(Scaleform::Render::DrawableImage *, Scaleform::Render::Rect<long>, Scaleform::Render::DIPixelProvider &, bool *);
     Scaleform::Render::DICommand_GetPixels & operator=(const Scaleform::Render::DICommand_GetPixels &);
     virtual Scaleform::Render::DICommandType GetType() const;
-    virtual unsigned int GetCPUCaps() const;
+    virtual unsigned int GetCPUCaps() const { return 49; }
     virtual void ExecuteSW(Scaleform::Render::DICommandContext &, Scaleform::Render::ImageData &, Scaleform::Render::ImageData **) const;
     Scaleform::Render::Rect<long> SourceRect;  // 0x10
     Scaleform::Render::DIPixelProvider & Provider;  // 0x20
@@ -348,7 +355,7 @@ struct DICommand_HitTest : public Scaleform::Render::DICommandImpl<Scaleform::Re
     DICommand_HitTest(Scaleform::Render::DrawableImage *, const Scaleform::Render::Point<long> &, Scaleform::Render::Rect<long> &, unsigned int, bool *);
     virtual unsigned int GetSourceImages(Scaleform::Render::DISourceImages *) const;
     virtual Scaleform::Render::DICommandType GetType() const;
-    virtual unsigned int GetCPUCaps() const;
+    virtual unsigned int GetCPUCaps() const { return 49; }
     virtual void ExecuteSW(Scaleform::Render::DICommandContext &, Scaleform::Render::ImageData &, Scaleform::Render::ImageData **) const;
     Scaleform::Ptr<Scaleform::Render::Image> SecondImage;  // 0x10
     Scaleform::Render::Rect<long> SecondArea;  // 0x18
@@ -361,8 +368,8 @@ struct DICommand_HitTest : public Scaleform::Render::DICommandImpl<Scaleform::Re
 
 struct DICommand_Merge : public Scaleform::Render::DICommand_SourceRectImpl<Scaleform::Render::DICommand_Merge> {
     DICommand_Merge(Scaleform::Render::DrawableImage *, Scaleform::Render::DrawableImage *, const Scaleform::Render::Rect<long> &, const Scaleform::Render::Point<long> &, unsigned int, unsigned int, unsigned int, unsigned int);
-    virtual Scaleform::Render::DICommandType GetType() const;
-    virtual unsigned int GetCPUCaps() const;
+    virtual Scaleform::Render::DICommandType GetType() const { return Scaleform::Render::DICommandType_Merge; }
+    virtual unsigned int GetCPUCaps() const { return 1; }
     virtual void ExecuteHWCopyAction(Scaleform::Render::DICommandContext &, Scaleform::Render::Texture **, const Scaleform::Render::Matrix2x4<float> *) const;
     virtual bool GetRequireSourceRead() const;
     virtual void ExecuteSW(Scaleform::Render::DICommandContext &, Scaleform::Render::ImageData &, Scaleform::Render::ImageData **) const;
@@ -374,8 +381,8 @@ struct DICommand_Merge : public Scaleform::Render::DICommand_SourceRectImpl<Scal
 
 struct DICommand_Noise : public Scaleform::Render::DICommandImpl<Scaleform::Render::DICommand_Noise, Scaleform::Render::DICommand> {
     DICommand_Noise(Scaleform::Render::DrawableImage *, unsigned int, unsigned int, unsigned int, unsigned int, bool);
-    virtual Scaleform::Render::DICommandType GetType() const;
-    virtual unsigned int GetCPUCaps() const;
+    virtual Scaleform::Render::DICommandType GetType() const { return Scaleform::Render::DICommandType_Noise; }
+    virtual unsigned int GetCPUCaps() const { return 1; }
     virtual void ExecuteSW(Scaleform::Render::DICommandContext &, Scaleform::Render::ImageData &, Scaleform::Render::ImageData **) const;
     unsigned int RandomSeed;  // 0x10
     unsigned int Low;  // 0x14
@@ -389,7 +396,7 @@ struct DICommand_PaletteMap : public Scaleform::Render::DICommand_SourceRectImpl
     DICommand_PaletteMap(Scaleform::Render::DrawableImage *, Scaleform::Render::DrawableImage *, const Scaleform::Render::Rect<long> &, const Scaleform::Render::Point<long> &, unsigned long **);
     virtual ~DICommand_PaletteMap();
     virtual Scaleform::Render::DICommandType GetType() const;
-    virtual unsigned int GetCPUCaps() const;
+    virtual unsigned int GetCPUCaps() const { return 1; }
     virtual void ExecuteHWCopyAction(Scaleform::Render::DICommandContext &, Scaleform::Render::Texture **, const Scaleform::Render::Matrix2x4<float> *) const;
     virtual bool GetRequireSourceRead() const;
     virtual void ExecuteSW(Scaleform::Render::DICommandContext &, Scaleform::Render::ImageData &, Scaleform::Render::ImageData **) const;
@@ -402,8 +409,8 @@ struct DICommand_PaletteMap : public Scaleform::Render::DICommand_SourceRectImpl
 struct DICommand_PerlinNoise : public Scaleform::Render::DICommandImpl<Scaleform::Render::DICommand_PerlinNoise, Scaleform::Render::DICommand> {
     DICommand_PerlinNoise(const Scaleform::Render::DICommand_PerlinNoise &);
     DICommand_PerlinNoise(Scaleform::Render::DrawableImage *, float, float, unsigned int, unsigned int, bool, bool, unsigned int, bool, float *, unsigned int);
-    virtual Scaleform::Render::DICommandType GetType() const;
-    virtual unsigned int GetCPUCaps() const;
+    virtual Scaleform::Render::DICommandType GetType() const { return Scaleform::Render::DICommandType_PerlinNoise; }
+    virtual unsigned int GetCPUCaps() const { return 1; }
     virtual void ExecuteSW(Scaleform::Render::DICommandContext &, Scaleform::Render::ImageData &, Scaleform::Render::ImageData **) const;
     static const unsigned int MaximumOffsetOctaves;
     float FrequencyX;  // 0x10
@@ -420,8 +427,11 @@ struct DICommand_PerlinNoise : public Scaleform::Render::DICommandImpl<Scaleform
 
 struct DICommand_PixelDissolve : public Scaleform::Render::DICommandImpl<Scaleform::Render::DICommand_PixelDissolve, Scaleform::Render::DICommand> {
     DICommand_PixelDissolve(Scaleform::Render::DrawableImage *, Scaleform::Render::DrawableImage *, const Scaleform::Render::Rect<long> &, const Scaleform::Render::Point<long> &, unsigned int, unsigned int, Scaleform::Render::Color, unsigned int *);
-    virtual unsigned int GetSourceImages(Scaleform::Render::DISourceImages *) const;
-    virtual Scaleform::Render::DICommandType GetType() const;
+    virtual unsigned int GetSourceImages(Scaleform::Render::DISourceImages *apDISourceImages) const {
+        apDISourceImages->pImages[0] = pSource;
+        return 1;
+    }
+    virtual Scaleform::Render::DICommandType GetType() const { return Scaleform::Render::DICommandType_PixelDissolve; }
     virtual unsigned int GetCPUCaps() const;
     virtual void ExecuteSW(Scaleform::Render::DICommandContext &, Scaleform::Render::ImageData &, Scaleform::Render::ImageData **) const;
     Scaleform::Ptr<Scaleform::Render::DrawableImage> pSource;  // 0x10
@@ -436,7 +446,7 @@ struct DICommand_PixelDissolve : public Scaleform::Render::DICommandImpl<Scalefo
 struct DICommand_SetPixel32 : public Scaleform::Render::DICommandImpl<Scaleform::Render::DICommand_SetPixel32, Scaleform::Render::DICommand> {
     DICommand_SetPixel32(Scaleform::Render::DrawableImage *, unsigned long, unsigned long, Scaleform::Render::Color, bool);
     virtual Scaleform::Render::DICommandType GetType() const;
-    virtual unsigned int GetCPUCaps() const;
+    virtual unsigned int GetCPUCaps() const { return 1; }
     virtual void ExecuteSW(Scaleform::Render::DICommandContext &, Scaleform::Render::ImageData &, Scaleform::Render::ImageData **) const;
     unsigned long X;  // 0x10
     unsigned long Y;  // 0x14
@@ -449,7 +459,7 @@ struct DICommand_SetPixels : public Scaleform::Render::DICommandImpl<Scaleform::
     DICommand_SetPixels(Scaleform::Render::DrawableImage *, Scaleform::Render::Rect<long>, Scaleform::Render::DIPixelProvider &, bool *);
     Scaleform::Render::DICommand_SetPixels & operator=(const Scaleform::Render::DICommand_SetPixels &);
     virtual Scaleform::Render::DICommandType GetType() const;
-    virtual unsigned int GetCPUCaps() const;
+    virtual unsigned int GetCPUCaps() const { return 17; }
     virtual void ExecuteSW(Scaleform::Render::DICommandContext &, Scaleform::Render::ImageData &, Scaleform::Render::ImageData **) const;
     Scaleform::Render::Rect<long> DestRect;  // 0x10
     Scaleform::Render::DIPixelProvider & Provider;  // 0x20
@@ -461,7 +471,7 @@ struct DICommand_Scroll : public Scaleform::Render::DICommand_SourceRectImpl<Sca
     virtual Scaleform::Render::DICommandType GetType() const;
     virtual unsigned int GetCPUCaps() const;
     virtual void ExecuteHWCopyAction(Scaleform::Render::DICommandContext &, Scaleform::Render::Texture **, const Scaleform::Render::Matrix2x4<float> *) const;
-    virtual bool GetRequireSourceRead() const;
+    virtual bool GetRequireSourceRead() const { return true; }
     virtual void ExecuteSW(Scaleform::Render::DICommandContext &, Scaleform::Render::ImageData &, Scaleform::Render::ImageData **) const;
     int X;  // 0x30
     int Y;  // 0x34
@@ -470,7 +480,7 @@ struct DICommand_Scroll : public Scaleform::Render::DICommand_SourceRectImpl<Sca
 struct DICommand_Threshold : public Scaleform::Render::DICommand_SourceRectImpl<Scaleform::Render::DICommand_Threshold> {
     DICommand_Threshold(Scaleform::Render::DrawableImage *, Scaleform::Render::DrawableImage *, const Scaleform::Render::Rect<long> &, const Scaleform::Render::Point<long> &, Scaleform::Render::DrawableImage::OperationType, unsigned int, unsigned int, unsigned int, bool);
     virtual Scaleform::Render::DICommandType GetType() const;
-    virtual unsigned int GetCPUCaps() const;
+    virtual unsigned int GetCPUCaps() const { return 1; }
     virtual void ExecuteHWCopyAction(Scaleform::Render::DICommandContext &, Scaleform::Render::Texture **, const Scaleform::Render::Matrix2x4<float> *) const;
     virtual bool GetRequireSourceRead() const;
     virtual void ExecuteSW(Scaleform::Render::DICommandContext &, Scaleform::Render::ImageData &, Scaleform::Render::ImageData **) const;

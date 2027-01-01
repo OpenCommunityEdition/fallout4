@@ -210,7 +210,8 @@ public:
     };
     class FindCenterPointFunctor {
     public:
-        FindCenterPointFunctor(BGSScene *apParentScene);
+        FindCenterPointFunctor(BGSScene *apParentScene)
+            : pParentScene(apParentScene), MinLocation(FLT_MAX, FLT_MAX, FLT_MAX), MaxLocation(FLT_MIN, FLT_MIN, FLT_MIN), usCount(0), bIgnoreParentScene(false) {}
         BSContainer::ForEachResult operator()(unsigned int auiAliasID);
         BGSScene *pParentScene;
         NiPoint3 MinLocation;

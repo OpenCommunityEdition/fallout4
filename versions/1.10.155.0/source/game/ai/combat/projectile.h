@@ -243,11 +243,11 @@ public:
             NiPointer<Projectile> spProjectile;
             unsigned int iindex = ::Find(UnlimitedA, arData, 0, arFunctor);
             if (iindex < UnlimitedA.QSize()) {
-                spProjectile = UnlimitedA[iindex].GetPtr();
+                spProjectile = UnlimitedA[iindex];
             } else {
                 iindex = ::Find(LimitedA, arData, 0, arFunctor);
                 if (iindex < LimitedA.QSize())
-                    spProjectile = LimitedA[iindex].GetPtr();
+                    spProjectile = LimitedA[iindex];
             }
 
             return spProjectile;

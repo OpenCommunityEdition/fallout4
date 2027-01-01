@@ -54,7 +54,7 @@ public:
     virtual ~BGSGamebryoSequenceGenerator();
     virtual void generate(const hkbContext &, const hkbGeneratorOutput **, hkbGeneratorOutput &, float) const;
     virtual bool canRecycleOutput() const { return true; }
-    virtual void setLocalTime(const hkbContext &, float);
+    virtual void setLocalTime(const hkbContext &arHkbContext, float afValue) { m_fTime = afValue; }
     virtual void activate(const hkbContext &);
     virtual void update(const hkbContext &, float);
     virtual void deactivate(const hkbContext &);

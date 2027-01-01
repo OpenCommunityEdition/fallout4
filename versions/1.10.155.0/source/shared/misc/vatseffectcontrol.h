@@ -41,13 +41,20 @@ public:
     VatsEffectTarget(NiAVObject * apObject);
     ~VatsEffectTarget();
     void HighlightPart(const unsigned int auiPart, const unsigned int auiSubSegmentIndex);
-    void HighlightPart(unsigned int auiPart);
+    void HighlightPart(unsigned int auiPart) {
+        if (!bPartiallyLit)
+            Parts.SetAllSegmentBoneNames(BSGeometrySegmentFlagData::SegmentBoneDisabledC);
+        Parts.SetSegmentBoneName(static_cast<unsigned char>(auiPart) << 16 | 0xFF00, BSGeometrySegmentFlagData::SegmentBoneDefaultC);
+        bPartiallyLit = true;
+    }
     void HighlightAll();
     void UnhighlightAll() {
         Parts.SetAllSegmentBoneNames(BSGeometrySegmentFlagData::SegmentBoneDisabledC);
         bPartiallyLit = false;
     }
-    bool QPartLit(unsigned int auiPart) const;
+    bool QPartLit(unsigned int auiPart) const {
+        return BSGeometrySegmentFlagData::SegmentBoneDisabledC != Parts.GetSegmentBoneName(static_cast<unsigned char>(auiPart) << 16 | 0xFF00);
+    }
     bool QPartiallyLit() const { return bPartiallyLit; }
     const BSGeometrySegmentFlagData &QEnabledParts() const { return Parts; }
     BSTSmallArray<NiPointer<NiAVObject>, 4> &QObjects() { return Objects; }

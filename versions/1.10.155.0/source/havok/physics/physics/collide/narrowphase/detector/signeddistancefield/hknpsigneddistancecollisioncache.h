@@ -9,7 +9,10 @@ class hknpWorld;
 class hknpSignedDistanceFieldChildCollisionCache : public hknpManifoldCollisionCache {
 public:
     void init();
-    void getPointIds(unsigned int *) const;
+    void getPointIds(unsigned int *apValue) const {
+        for (int i = 0; i < m_numContactPoints; ++i)
+            apValue[i] = m_vertexIds[i];
+    }
     unsigned short m_vertexIds[4];
     unsigned short m_shapeTag;
     unsigned char m_padding4[6];

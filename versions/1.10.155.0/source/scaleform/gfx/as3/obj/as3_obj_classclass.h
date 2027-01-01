@@ -18,7 +18,9 @@ namespace InstanceTraits {
 
 class ClassClass : public Scaleform::GFx::AS3::InstanceTraits::CTraits {
 public:
-    ClassClass(Scaleform::GFx::AS3::VM &, const Scaleform::GFx::AS3::ClassInfo &);
+    ClassClass(Scaleform::GFx::AS3::VM &arVM, const Scaleform::GFx::AS3::ClassInfo &arClassInfo) :
+        Scaleform::GFx::AS3::InstanceTraits::CTraits(arVM, arClassInfo) {
+    }
     virtual void MakeObject(Scaleform::GFx::AS3::Value &, Scaleform::GFx::AS3::InstanceTraits::Traits &);
 };
 

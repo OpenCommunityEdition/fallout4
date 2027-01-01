@@ -34,14 +34,14 @@ class MemoryBufferImage : public Scaleform::Render::Image {
 public:
     MemoryBufferImage(Scaleform::Render::ImageFormat, const Scaleform::Render::Size<unsigned long> &, unsigned int, Scaleform::Render::ImageUpdateSync *, const unsigned char *, unsigned __int64);
     MemoryBufferImage(Scaleform::Render::ImageFormat, const Scaleform::Render::Size<unsigned long> &, unsigned int, Scaleform::Render::ImageUpdateSync *, Scaleform::File *, __int64, unsigned __int64);
-    virtual Scaleform::Render::ImageFormat GetFormat() const;
-    virtual unsigned int GetUse() const;
-    virtual Scaleform::Render::Size<unsigned long> GetSize() const;
+    virtual Scaleform::Render::ImageFormat GetFormat() const { return Format; }
+    virtual unsigned int GetUse() const { return Use; }
+    virtual Scaleform::Render::Size<unsigned long> GetSize() const { return Size; }
     virtual Scaleform::Render::Texture * GetTexture(Scaleform::Render::TextureManager *);
-    virtual unsigned int GetMipmapCount() const;
+    virtual unsigned int GetMipmapCount() const { return 1; }
     virtual bool Decode(Scaleform::Render::ImageData *, void (*)(unsigned char *, const unsigned char *, unsigned __int64, Scaleform::Render::Palette *, void *), void *) const = 0;
-    virtual Scaleform::Render::Image * GetAsImage();
-    virtual Scaleform::Render::MemoryBufferImage * GetAsMemoryImage();
+    virtual Scaleform::Render::Image * GetAsImage() { return this; }
+    virtual Scaleform::Render::MemoryBufferImage * GetAsMemoryImage() { return this; }
     bool GetImageDataBits(const unsigned char **, unsigned __int64 *);
     void SetImageSize(Scaleform::Render::Size<unsigned long>);
     void SetFormat(Scaleform::Render::ImageFormat);
@@ -56,7 +56,7 @@ protected:
 class FileHeaderReaderImpl {
 public:
     FileHeaderReaderImpl(Scaleform::File *, unsigned char *, unsigned __int64, unsigned char *, unsigned char);
-    unsigned char * GetPtr() const;
+    unsigned char * GetPtr() const { return pHeader; }
 protected:
     unsigned char * pHeader;  // 0x0
 };
@@ -78,8 +78,8 @@ public:
     ImageScanlineBufferImpl(Scaleform::Render::ImageFormat, unsigned int, Scaleform::Render::ImageFormat, unsigned char *, unsigned __int64);
     ~ImageScanlineBufferImpl();
     bool IsValid() const;
-    unsigned char * GetReadBuffer() const;
-    unsigned __int64 GetReadSize() const;
+    unsigned char * GetReadBuffer() const { return pReadScanline; }
+    unsigned __int64 GetReadSize() const { return ReadScanlineSize; }
     void ConvertReadBuffer(unsigned char *, Scaleform::Render::Palette *, void (*)(unsigned char *, const unsigned char *, unsigned __int64, Scaleform::Render::Palette *, void *), void *);
 private:
     Scaleform::Render::ImageFormat ReadFormat;  // 0x0

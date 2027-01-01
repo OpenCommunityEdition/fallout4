@@ -100,7 +100,7 @@ class DepthStencilBuffer : public Scaleform::Render::RenderBuffer {
 public:
     virtual Scaleform::Render::DepthStencilSurface * GetSurface() const { return 0; }
     DepthStencilBuffer(Scaleform::Render::RenderBufferManager *, const Scaleform::Render::Size<unsigned long> &, bool);
-    virtual ~DepthStencilBuffer();
+    virtual ~DepthStencilBuffer() {}
 };
 
 class RenderBufferManager : public Scaleform::RefCountBase<Scaleform::Render::RenderBufferManager, 72> {

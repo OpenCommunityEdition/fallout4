@@ -16,7 +16,7 @@ namespace Render {
 namespace Text {
 
 struct Style : public Scaleform::NewOverrideBase<74> {
-    Style(Scaleform::MemoryHeap *);
+    Style(MemoryHeap *pheap) : mTextFormat(pheap) { }
     void Reset();
     Scaleform::Render::Text::TextFormat mTextFormat;  // 0x0
     Scaleform::Render::Text::ParagraphFormat mParagraphFormat;  // 0x50
@@ -46,7 +46,7 @@ public:
     public:
         ~TextBuffer();
         wchar_t * ToWStr() const { return pText; }
-        unsigned __int64 GetSize() const;
+        UPInt GetSize() const { return Size; }
         unsigned __int64 GetLength() const;
         const wchar_t * GetCharPtrAt(unsigned __int64) const;
         void SetString(Scaleform::Render::Text::Allocator *, const wchar_t *, unsigned __int64);
@@ -67,9 +67,15 @@ public:
         unsigned __int64 Allocated;  // 0x10
     };
     struct StyledTextRun {
-        StyledTextRun(const wchar_t *, __int64, unsigned __int64, Scaleform::Render::Text::TextFormat *);
-        StyledTextRun();
-        Scaleform::Render::Text::Paragraph::StyledTextRun & Set(const wchar_t *, __int64, unsigned __int64, Scaleform::Render::Text::TextFormat *);
+        StyledTextRun(const wchar_t *ptext, SPInt index, UPInt length, TextFormat *pformat) : pText(ptext), Index(index), Length(length), pFormat(pformat) { }
+        StyledTextRun() : pText(0), Index(0), Length(0) { }
+        StyledTextRun &Set(const wchar_t *ptext, SPInt index, UPInt length, TextFormat *pformat) {
+            pText = ptext;
+            Index = index;
+            Length = length;
+            pFormat = pformat;
+            return *this;
+        }
         const wchar_t * pText;  // 0x0
         __int64 Index;  // 0x8
         unsigned __int64 Length;  // 0x10
@@ -81,7 +87,7 @@ public:
         FormatRunIterator(const Scaleform::RangeDataArray<Scaleform::Ptr<Scaleform::Render::Text::TextFormat>, Scaleform::ArrayLH<Scaleform::RangeData<Scaleform::Ptr<Scaleform::Render::Text::TextFormat> >, 2, Scaleform::ArrayDefaultPolicy> > &, const Scaleform::Render::Text::Paragraph::TextBuffer &, unsigned __int64);
         FormatRunIterator(const Scaleform::RangeDataArray<Scaleform::Ptr<Scaleform::Render::Text::TextFormat>, Scaleform::ArrayLH<Scaleform::RangeData<Scaleform::Ptr<Scaleform::Render::Text::TextFormat> >, 2, Scaleform::ArrayDefaultPolicy> > &, const Scaleform::Render::Text::Paragraph::TextBuffer &);
         Scaleform::Render::Text::Paragraph::FormatRunIterator & operator=(const Scaleform::Render::Text::Paragraph::FormatRunIterator &);
-        bool IsFinished() const;
+        bool IsFinished() const { return CurTextIndex >= pText->GetSize(); }
         const Scaleform::Render::Text::Paragraph::StyledTextRun & operator*();
         const Scaleform::Render::Text::Paragraph::StyledTextRun * operator->() { return &**this; }
         void operator++(int);
@@ -110,11 +116,11 @@ public:
         CharactersIterator(const Scaleform::Render::Text::Paragraph *, unsigned __int64);
         CharactersIterator(const Scaleform::Render::Text::Paragraph *);
         CharactersIterator(const Scaleform::Render::Text::Paragraph::TextBuffer &);
-        CharactersIterator();
-        bool IsFinished() const;
-        const Scaleform::Render::Text::Paragraph::CharacterInfo & operator*() const;
+        CharactersIterator() : pFormatInfo(0), pText(0), CurTextIndex(0) { }
+        bool IsFinished() const { return !pText || CurTextIndex >= pText->GetSize(); }
+        const CharacterInfo &operator*() const { return const_cast<CharactersIterator *>(this)->operator*(); }
         Scaleform::Render::Text::Paragraph::CharacterInfo & operator*();
-        const Scaleform::Render::Text::Paragraph::CharacterInfo * operator->() const;
+        const CharacterInfo *operator->() const { return &const_cast<CharactersIterator *>(this)->operator*(); }
         Scaleform::Render::Text::Paragraph::CharacterInfo * operator->() { return &**this; }
         void operator++(int);
         void operator++();
@@ -139,33 +145,33 @@ public:
     bool HasTermNull() const;
     bool HasNewLine() const;
     void SetTermNullFormat();
-    bool IsEmpty() const;
+    bool IsEmpty() const { return GetLength() == 0; }
     void MarkToReformat() { ++ModCounter; }
-    Scaleform::Render::Text::Paragraph::CharactersIterator GetCharactersIterator(unsigned __int64) const;
-    Scaleform::Render::Text::Paragraph::CharactersIterator GetCharactersIterator() const;
+    CharactersIterator GetCharactersIterator(UPInt index) const { return CharactersIterator(this, index); }
+    CharactersIterator GetCharactersIterator() const { return CharactersIterator(this); }
     Paragraph();
     Paragraph(const Scaleform::Render::Text::Paragraph &, Scaleform::Render::Text::Allocator *);
     Paragraph(Scaleform::Render::Text::Allocator *);
 private:
     Paragraph(const Scaleform::Render::Text::Paragraph &);
 public:
-    ~Paragraph();
+    ~Paragraph() { }
     Scaleform::Render::Text::Paragraph::FormatRunIterator GetIterator() const;
     Scaleform::Render::Text::Paragraph::FormatRunIterator GetIteratorAt(unsigned __int64) const;
     unsigned __int64 GetStartIndex() const { return StartIndex; }
     unsigned __int64 GetLength() const;
-    unsigned __int64 GetSize() const;
+    UPInt GetSize() const { return Text.GetSize(); }
     unsigned __int64 GetNextIndex() const;
     wchar_t * GetText() { return Text.ToWStr(); }
     const wchar_t * GetText() const { return Text.ToWStr(); }
     wchar_t * CreatePosition(Scaleform::Render::Text::Allocator *, unsigned __int64, unsigned __int64);
-    void InsertString(Scaleform::Render::Text::Allocator *, const wchar_t *, unsigned __int64, unsigned __int64);
+    void InsertString(Allocator *pallocator, const wchar_t *pstr, UPInt pos, UPInt length = SF_MAX_UPINT);
     void InsertString(Scaleform::Render::Text::Allocator *, const wchar_t *, unsigned __int64, unsigned __int64, const Scaleform::Render::Text::TextFormat *);
     void AppendPlainText(Scaleform::Render::Text::Allocator *, const char *, unsigned __int64);
     void AppendPlainText(Scaleform::Render::Text::Allocator *, const wchar_t *, unsigned __int64);
     void Remove(unsigned __int64, unsigned __int64);
     void Clear();
-    void FreeText(Scaleform::Render::Text::Allocator *);
+    void FreeText(Allocator *pallocator) { Text.Free(pallocator); }
     void SetText(Scaleform::Render::Text::Allocator *, const wchar_t *, unsigned __int64);
     void SetTextFormat(Scaleform::Render::Text::Allocator *, const Scaleform::Render::Text::TextFormat &, unsigned __int64, unsigned __int64);
     Scaleform::Render::Text::TextFormat GetTextFormat(unsigned __int64, unsigned __int64) const;
@@ -186,17 +192,19 @@ private:
 };
 
 class StyledText : public Scaleform::RefCountBaseNTS<Scaleform::Render::Text::StyledText, 74> {
+    friend class DocView;
+
 public:
     class ParagraphPtrWrapper {
     public:
-        ParagraphPtrWrapper(const Scaleform::Render::Text::StyledText::ParagraphPtrWrapper &);
-        ParagraphPtrWrapper(const Scaleform::Render::Text::Paragraph *);
-        ParagraphPtrWrapper(Scaleform::Render::Text::Paragraph *);
+        ParagraphPtrWrapper(const ParagraphPtrWrapper &other) : pPara(other.pPara) { const_cast<ParagraphPtrWrapper &>(other).pPara = 0; }
+        ParagraphPtrWrapper(const Paragraph *ppara) : pPara(const_cast<Paragraph *>(ppara)) { }
+        ParagraphPtrWrapper(Paragraph *ppara) : pPara(ppara) { }
         ParagraphPtrWrapper() : pPara(0) {}
-        ~ParagraphPtrWrapper();
-        const Scaleform::Render::Text::Paragraph & operator*() const;
-        Scaleform::Render::Text::Paragraph & operator*();
-        const Scaleform::Render::Text::Paragraph * operator->() const;
+        ~ParagraphPtrWrapper() { delete pPara; }
+        const Paragraph &operator*() const { return *pPara; }
+        Paragraph &operator*() { return *pPara; }
+        const Paragraph *operator->() const { return pPara; }
         Scaleform::Render::Text::Paragraph * operator->() { return pPara; }
         const Scaleform::Render::Text::Paragraph * GetPtr() const { return pPara; }
         Scaleform::Render::Text::Paragraph * GetPtr() { return pPara; }
@@ -205,13 +213,28 @@ public:
         Scaleform::Render::Text::StyledText::ParagraphPtrWrapper & operator=(const Scaleform::Render::Text::StyledText::ParagraphPtrWrapper &);
         Scaleform::Render::Text::StyledText::ParagraphPtrWrapper & operator=(Scaleform::Render::Text::Paragraph *);
         Scaleform::Render::Text::StyledText::ParagraphPtrWrapper & operator=(const Scaleform::Render::Text::Paragraph *);
-        bool operator==(const Scaleform::Render::Text::Paragraph *) const;
-        bool operator==(const Scaleform::Render::Text::StyledText::ParagraphPtrWrapper &) const;
+        bool operator==(const Paragraph *ppara) const { return pPara == ppara; }
+        bool operator==(const ParagraphPtrWrapper &other) const { return pPara == other.pPara; }
     private:
         Scaleform::Render::Text::Paragraph * pPara;  // 0x0
     };
     struct HTMLImageTagInfo : public Scaleform::NewOverrideBase<74> {
-        HTMLImageTagInfo(Scaleform::MemoryHeap *);
+        enum {
+            Align_BaseLine,
+            Align_Right,
+            Align_Left,
+        };
+
+        HTMLImageTagInfo(MemoryHeap *pheap) :
+            Url(pheap),
+            Id(pheap),
+            Width(0),
+            Height(0),
+            VSpace(0),
+            HSpace(0),
+            ParaId(~0u),
+            Alignment(Align_BaseLine) {
+        }
         Scaleform::Ptr<Scaleform::Render::Text::ImageDesc> pTextImageDesc;  // 0x0
         Scaleform::StringDH Url;  // 0x8
         Scaleform::StringDH Id;  // 0x18
@@ -237,7 +260,7 @@ public:
     public:
         CharactersIterator(Scaleform::Render::Text::StyledText *, int);
         CharactersIterator(Scaleform::Render::Text::StyledText *);
-        bool IsFinished() const;
+        bool IsFinished() const { return Characters.IsFinished(); }
         Scaleform::Render::Text::StyledText::CharacterInfo & operator*();
         void operator++(int);
         void operator++();
@@ -248,9 +271,14 @@ public:
         unsigned __int64 FirstCharInParagraphIndex;  // 0x58
         Scaleform::Render::Text::StyledText::CharacterInfo CharInfoPlaceHolder;  // 0x60
     };
+    // Finds the paragraph of a text position with a binary search.
     struct ParagraphComparator {
-        static int Compare(const Scaleform::Render::Text::Paragraph *, unsigned __int64);
-        static int Less(const Scaleform::Render::Text::Paragraph *, unsigned __int64);
+        static int Compare(const Paragraph *ppara, UPInt index) {
+            if (index >= ppara->GetStartIndex() && index < ppara->GetStartIndex() + ppara->GetSize())
+                return 0;
+            return int(ppara->GetStartIndex() - index);
+        }
+        static int Less(const Paragraph *ppara, UPInt index) { return Compare(ppara, index) < 0; }
     };
     enum NewLinePolicy {
         NLP_CompressCRLF,
@@ -262,18 +290,18 @@ public:
     typedef Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Render::Text::StyledText::ParagraphPtrWrapper, Scaleform::AllocatorLH<Scaleform::Render::Text::StyledText::ParagraphPtrWrapper, 2>, Scaleform::ArrayDefaultPolicy> >::Iterator ParagraphsIterator;
     typedef Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Render::Text::StyledText::ParagraphPtrWrapper, Scaleform::AllocatorLH<Scaleform::Render::Text::StyledText::ParagraphPtrWrapper, 2>, Scaleform::ArrayDefaultPolicy> >::ConstIterator ParagraphsConstIterator;
 protected:
-    virtual void OnTextInserting(unsigned __int64, unsigned __int64, const wchar_t *);
+    virtual void OnTextInserting(UPInt, UPInt, const wchar_t *) { }
     virtual void OnTextInserting(unsigned __int64, unsigned __int64, const char *) {}
-    virtual void OnTextRemoving(unsigned __int64, unsigned __int64);
+    virtual void OnTextRemoving(UPInt, UPInt) { }
     virtual void OnTextInserted(unsigned __int64, unsigned __int64, const wchar_t *) {}
-    virtual void OnParagraphRemoving(const Scaleform::Render::Text::Paragraph &);
+    virtual void OnParagraphRemoving(const Paragraph &) { }
     virtual void OnDocumentChanged() {}
 private:
     void EnsureTermNull();
 public:
     StyledText(Scaleform::Render::Text::Allocator *);
     StyledText();
-    virtual ~StyledText();
+    virtual ~StyledText() { Clear(); }
     void Clear();
     unsigned __int64 GetLength() const;
     void SetText(const wchar_t *, unsigned __int64);
@@ -300,13 +328,17 @@ public:
     void SetDefaultParagraphFormat(const Scaleform::Render::Text::ParagraphFormat *);
     const Scaleform::Render::Text::TextFormat * GetDefaultTextFormat() const { return pDefaultTextFormat; }
     const Scaleform::Render::Text::ParagraphFormat * GetDefaultParagraphFormat() const { return pDefaultParagraphFormat; }
-    const Scaleform::Render::Text::Paragraph * GetParagraph(unsigned int) const;
-    unsigned int GetParagraphsCount() const;
+    const Paragraph *GetParagraph(unsigned index) const { return index < GetParagraphsCount() ? Paragraphs[index].GetPtr() : 0; }
+    unsigned GetParagraphsCount() const { return (unsigned)Paragraphs.GetSize(); }
     wchar_t * CreatePosition(unsigned __int64, unsigned __int64);
-    unsigned __int64 AppendString(const wchar_t *, unsigned __int64, const Scaleform::Render::Text::TextFormat *, const Scaleform::Render::Text::ParagraphFormat *);
+    UPInt AppendString(const wchar_t *pstr, UPInt length, const TextFormat *pdefTextFmt, const ParagraphFormat *pdefParaFmt) {
+        return AppendString(pstr, length, NLP_ReplaceCRLF, pdefTextFmt, pdefParaFmt);
+    }
     unsigned __int64 AppendString(const wchar_t *, unsigned __int64, Scaleform::Render::Text::StyledText::NewLinePolicy, const Scaleform::Render::Text::TextFormat *, const Scaleform::Render::Text::ParagraphFormat *);
     unsigned __int64 AppendString(const wchar_t *, unsigned __int64, Scaleform::Render::Text::StyledText::NewLinePolicy);
-    unsigned __int64 AppendString(const char *, unsigned __int64, const Scaleform::Render::Text::TextFormat *, const Scaleform::Render::Text::ParagraphFormat *);
+    UPInt AppendString(const char *putf8str, UPInt length, const TextFormat *pdefTextFmt, const ParagraphFormat *pdefParaFmt) {
+        return AppendString(putf8str, length, NLP_ReplaceCRLF, pdefTextFmt, pdefParaFmt);
+    }
     unsigned __int64 AppendString(const char *, unsigned __int64, Scaleform::Render::Text::StyledText::NewLinePolicy, const Scaleform::Render::Text::TextFormat *, const Scaleform::Render::Text::ParagraphFormat *);
     unsigned __int64 AppendString(const char *, unsigned __int64, Scaleform::Render::Text::StyledText::NewLinePolicy);
     unsigned __int64 InsertString(const wchar_t *, unsigned __int64, unsigned __int64, const Scaleform::Render::Text::TextFormat *, const Scaleform::Render::Text::ParagraphFormat *);
@@ -315,36 +347,50 @@ public:
     unsigned __int64 InsertStyledText(const Scaleform::Render::Text::StyledText &, unsigned __int64, unsigned __int64);
     void Remove(unsigned __int64, unsigned __int64);
     Scaleform::Render::Text::StyledText::CharactersIterator GetCharactersIterator();
-    void SetNewLine0D() { RTFlags |= 2; }
-    void ClearNewLine0D();
-    bool IsNewLine0D() const { return (RTFlags >> 1) & 1; }
-    unsigned char NewLineChar() const { return (RTFlags & 2) != 0 ? 13 : 10; }
-    const char * NewLineStr() const { return (RTFlags & 2) != 0 ? "\r" : "\n"; }
+    void SetNewLine0D() { RTFlags |= RTFlags_NewLine0D; }
+    void ClearNewLine0D() { RTFlags &= ~RTFlags_NewLine0D; }
+    bool IsNewLine0D() const { return (RTFlags & RTFlags_NewLine0D) != 0; }
+    UByte NewLineChar() const { return (RTFlags & RTFlags_NewLine0D) ? '\r' : '\n'; }
+    const char *NewLineStr() const { return (RTFlags & RTFlags_NewLine0D) ? "\r" : "\n"; }
     void CheckIntegrity() const {}
-    Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Render::Text::StyledText::ParagraphPtrWrapper, Scaleform::AllocatorLH<Scaleform::Render::Text::StyledText::ParagraphPtrWrapper, 2>, Scaleform::ArrayDefaultPolicy> >::Iterator GetParagraphByIndex(unsigned __int64, unsigned __int64 *) const;
-    Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Render::Text::StyledText::ParagraphPtrWrapper, Scaleform::AllocatorLH<Scaleform::Render::Text::StyledText::ParagraphPtrWrapper, 2>, Scaleform::ArrayDefaultPolicy> >::Iterator GetParagraphByIndex(unsigned __int64, unsigned __int64 *);
+    ParagraphsIterator GetParagraphByIndex(UPInt index, UPInt *pindexInParagraph = 0) const {
+        return const_cast<StyledText *>(this)->GetParagraphByIndex(index, pindexInParagraph);
+    }
+    ParagraphsIterator GetParagraphByIndex(UPInt index, UPInt *pindexInParagraph = 0);
 protected:
     bool ParseHtml(const wchar_t *, unsigned __int64, Scaleform::ArrayDH<Scaleform::Render::Text::StyledText::HTMLImageTagInfo, 2, Scaleform::ArrayDefaultPolicy> *, bool, bool, const Scaleform::Render::Text::StyleManagerBase *, const Scaleform::Render::Text::TextFormat *, const Scaleform::Render::Text::ParagraphFormat *);
     bool ParseHtml(const char *, unsigned __int64, Scaleform::ArrayDH<Scaleform::Render::Text::StyledText::HTMLImageTagInfo, 2, Scaleform::ArrayDefaultPolicy> *, bool, bool, const Scaleform::Render::Text::StyleManagerBase *, const Scaleform::Render::Text::TextFormat *, const Scaleform::Render::Text::ParagraphFormat *);
     void RemoveParagraph(Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Render::Text::StyledText::ParagraphPtrWrapper, Scaleform::AllocatorLH<Scaleform::Render::Text::StyledText::ParagraphPtrWrapper, 2>, Scaleform::ArrayDefaultPolicy> >::Iterator &, Scaleform::Render::Text::Paragraph *);
-    Scaleform::MemoryHeap * GetHeap() const;
-    Scaleform::Render::Text::Allocator * GetAllocator() const;
-    void SetMayHaveUrl() { RTFlags |= 1; }
-    void ClearMayHaveUrl() { RTFlags &= ~0x1; }
-    bool MayHaveUrl() const { return RTFlags & 1; }
-    Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Render::Text::StyledText::ParagraphPtrWrapper, Scaleform::AllocatorLH<Scaleform::Render::Text::StyledText::ParagraphPtrWrapper, 2>, Scaleform::ArrayDefaultPolicy> >::Iterator GetNearestParagraphByIndex(unsigned __int64, unsigned __int64 *) const;
-    Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Render::Text::StyledText::ParagraphPtrWrapper, Scaleform::AllocatorLH<Scaleform::Render::Text::StyledText::ParagraphPtrWrapper, 2>, Scaleform::ArrayDefaultPolicy> >::Iterator GetNearestParagraphByIndex(unsigned __int64, unsigned __int64 *);
-    Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Render::Text::StyledText::ParagraphPtrWrapper, Scaleform::AllocatorLH<Scaleform::Render::Text::StyledText::ParagraphPtrWrapper, 2>, Scaleform::ArrayDefaultPolicy> >::Iterator GetParagraphIterator() const;
-    Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Render::Text::StyledText::ParagraphPtrWrapper, Scaleform::AllocatorLH<Scaleform::Render::Text::StyledText::ParagraphPtrWrapper, 2>, Scaleform::ArrayDefaultPolicy> >::Iterator GetParagraphIterator() {
-        return Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Render::Text::StyledText::ParagraphPtrWrapper, Scaleform::AllocatorLH<Scaleform::Render::Text::StyledText::ParagraphPtrWrapper, 2>, Scaleform::ArrayDefaultPolicy> >::Iterator(&Paragraphs, 0);
+    MemoryHeap *GetHeap() const { return !pTextAllocator ? Memory::GetHeapByAddress(this) : pTextAllocator->GetHeap(); }
+    Allocator *GetAllocator() const {
+        if (!pTextAllocator) {
+            MemoryHeap *pheap = Memory::GetHeapByAddress(this);
+            pTextAllocator = *SF_HEAP_NEW(pheap) Allocator(pheap);
+        }
+        return pTextAllocator;
     }
+    void SetMayHaveUrl() { RTFlags |= RTFlags_MayHaveUrl; }
+    void ClearMayHaveUrl() { RTFlags &= ~RTFlags_MayHaveUrl; }
+    bool MayHaveUrl() const { return (RTFlags & RTFlags_MayHaveUrl) != 0; }
+    ParagraphsIterator GetNearestParagraphByIndex(UPInt index, UPInt *pindexInParagraph = 0) const {
+        return const_cast<StyledText *>(this)->GetNearestParagraphByIndex(index, pindexInParagraph);
+    }
+    ParagraphsIterator GetNearestParagraphByIndex(UPInt index, UPInt *pindexInParagraph = 0);
+    ParagraphsIterator GetParagraphIterator() const { return const_cast<StyledText *>(this)->GetParagraphIterator(); }
+    ParagraphsIterator GetParagraphIterator() { return Paragraphs.Begin(); }
     Scaleform::Render::Text::Paragraph * AppendNewParagraph(const Scaleform::Render::Text::ParagraphFormat *);
     Scaleform::Render::Text::Paragraph * InsertNewParagraph(Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Render::Text::StyledText::ParagraphPtrWrapper, Scaleform::AllocatorLH<Scaleform::Render::Text::StyledText::ParagraphPtrWrapper, 2>, Scaleform::ArrayDefaultPolicy> >::Iterator &, const Scaleform::Render::Text::ParagraphFormat *);
     Scaleform::Render::Text::Paragraph * AppendCopyOfParagraph(const Scaleform::Render::Text::Paragraph &);
     Scaleform::Render::Text::Paragraph * InsertCopyOfParagraph(Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Render::Text::StyledText::ParagraphPtrWrapper, Scaleform::AllocatorLH<Scaleform::Render::Text::StyledText::ParagraphPtrWrapper, 2>, Scaleform::ArrayDefaultPolicy> >::Iterator &, const Scaleform::Render::Text::Paragraph &);
     const Scaleform::Render::Text::Paragraph * GetLastParagraph() const;
     Scaleform::Render::Text::Paragraph * GetLastParagraph();
-    Scaleform::Ptr<Scaleform::Render::Text::Allocator> pTextAllocator;  // 0x10
+
+        enum {
+            RTFlags_MayHaveUrl = 1,
+            RTFlags_NewLine0D = 2,
+        };
+
+    mutable Ptr<Allocator> pTextAllocator;
     Scaleform::ArrayLH<Scaleform::Render::Text::StyledText::ParagraphPtrWrapper, 2, Scaleform::ArrayDefaultPolicy> Paragraphs;  // 0x18
     Scaleform::Ptr<Scaleform::Render::Text::ParagraphFormat> pDefaultParagraphFormat;  // 0x30
     Scaleform::Ptr<Scaleform::Render::Text::TextFormat> pDefaultTextFormat;  // 0x38

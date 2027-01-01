@@ -32,7 +32,7 @@ public:
     virtual void Clear();
     void MoveTo(float, float);
     void LineTo(float, float);
-    virtual void AddVertex(float, float);
+    virtual void AddVertex(float afValue, float afValue2) { LineTo(afValue, afValue2); }
     virtual float GetLastX() const { return LastXf; }
     virtual float GetLastY() const { return LastYf; }
     virtual void ClosePath();

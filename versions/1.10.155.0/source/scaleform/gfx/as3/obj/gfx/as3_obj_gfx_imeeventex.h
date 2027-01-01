@@ -30,7 +30,7 @@ public:
 protected:
     IMEEventEx(Scaleform::GFx::AS3::InstanceTraits::Traits &);
 public:
-    void SetMessage(const char *);
+    void SetMessage(const char *apString) { message = apString; }
     Scaleform::GFx::ASString message;  // 0x60
 };
 

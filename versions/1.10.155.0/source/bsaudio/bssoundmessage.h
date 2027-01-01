@@ -1,9 +1,10 @@
 #pragma once
 #include "bsaudio/bsaudiodefines.h"
+#include "gamebryo/corelibs/nimain/niavobject.h"
+#include "gamebryo/corelibs/nimain/niobjectgarbage.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 
 class BSSoundMessage;
-class NiAVObject;
 class NiPoint3;
 
 class BSSoundMessage {
@@ -11,11 +12,15 @@ public:
     BSSoundMessage(const BSSoundMessage &);
     BSSoundMessage(SOUND_MSG aeMsg, unsigned int auiID, __int64 aiData, void * apData, NiAVObject * apAVObjData, const NiPoint3 & aVec);
     BSSoundMessage();
-    ~BSSoundMessage();
+    ~BSSoundMessage() {
+        if (spData)
+            NiObjectGarbage::Add(NiPointer<NiRefObject>(static_cast<NiAVObject *>(spData)));
+        spData = 0;
+    }
     SOUND_MSG QMessage() const;
-    void SetMessage(SOUND_MSG aeNewMsg);
+    void SetMessage(SOUND_MSG aeNewMsg) { uiMessage = aeNewMsg; }
     bool QForwarded() const { return bitForwarded != 0; }
-    void SetForwarded(bool abIn);
+    void SetForwarded(bool abIn) { bitForwarded = abIn ? 1 : 0; }
     unsigned int QID() const { return uiID; }
     void SetSID(unsigned int auiID) { uiID = auiID; }
     __int64 QIData() const { return iData; }

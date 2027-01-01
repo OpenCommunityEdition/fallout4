@@ -13,9 +13,20 @@ public:
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkaBone);
     static const hkClass & staticClass();
     hkaBone(hkFinishLoadedObjectFlag flag) : m_name(flag) {}
-    hkaBone(const hkaBone & other);
+    hkaBone(const hkaBone & other) {
+        if (this != &other) {
+            m_name = other.m_name;
+            m_lockTranslation = other.m_lockTranslation;
+        }
+    }
     hkaBone() : m_lockTranslation(false) {}
-    hkaBone & operator=(const hkaBone & other);
+    hkaBone & operator=(const hkaBone & other) {
+        if (this != &other) {
+            m_name = other.m_name;
+            m_lockTranslation = other.m_lockTranslation;
+        }
+        return *this;
+    }
     static const hkInternalClassMember Members[0];
     hkStringPtr m_name;  // 0x0
     hkBool m_lockTranslation;  // 0x8

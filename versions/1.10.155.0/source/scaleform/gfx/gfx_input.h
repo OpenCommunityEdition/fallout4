@@ -63,7 +63,7 @@ public:
         unsigned int GetMouseIndex() const;
         bool IsButtonsStateChanged() const { return ButtonsState != 0; }
         bool IsAnyButtonPressed() const { return (Flags & 0xC0) == 0 && ButtonsState != 0; }
-        bool IsAnyButtonReleased() const;
+        bool IsAnyButtonReleased() const { return !(Flags & MouseButton_Move) && (Flags & MouseButton_Released) && ButtonsState != 0; }
         bool IsMoved() const;
         bool IsLeftButton() const { return ButtonsState & 1; }
         bool IsRightButton() const;
@@ -197,12 +197,27 @@ public:
     void AddMouseMove(unsigned int, const Scaleform::Render::Point<float> &);
     void AddMouseButtonEvent(unsigned int, const Scaleform::Render::Point<float> &, unsigned int, unsigned int);
     void AddMouseWheel(unsigned int, const Scaleform::Render::Point<float> &, int);
-    void AddMousePress(unsigned int, const Scaleform::Render::Point<float> &, unsigned int);
-    void AddMouseRelease(unsigned int, const Scaleform::Render::Point<float> &, unsigned int);
+    void AddMousePress(unsigned int mouseIndex, const Scaleform::Render::Point<float> & pos, unsigned int buttonsMask) {
+        AddMouseButtonEvent(mouseIndex, pos, buttonsMask, 0);
+    }
+
+    void AddMouseRelease(unsigned int mouseIndex, const Scaleform::Render::Point<float> & pos, unsigned int buttonsMask) {
+        AddMouseButtonEvent(mouseIndex, pos, buttonsMask, InputEventsQueueEntry::MouseButton_Released);
+    }
+
     void AddKeyEvent(unsigned long, unsigned char, unsigned long, bool, Scaleform::KeyModifiers, unsigned char);
-    void AddKeyDown(unsigned long, unsigned char, Scaleform::KeyModifiers, unsigned char);
-    void AddKeyUp(unsigned long, unsigned char, Scaleform::KeyModifiers, unsigned char);
-    void AddCharTyped(unsigned long, unsigned char);
+    void AddKeyDown(unsigned long code, unsigned char ascii, Scaleform::KeyModifiers specialKeysState, unsigned char keyboardIndex) {
+        AddKeyEvent(code, ascii, 0, true, specialKeysState, keyboardIndex);
+    }
+
+    void AddKeyUp(unsigned long code, unsigned char ascii, Scaleform::KeyModifiers specialKeysState, unsigned char keyboardIndex) {
+        AddKeyEvent(code, ascii, 0, false, specialKeysState, keyboardIndex);
+    }
+
+    void AddCharTyped(unsigned long wcharCode, unsigned char keyboardIndex) {
+        AddKeyEvent(0, 0, wcharCode, true, KeyModifiers(0x80), keyboardIndex);
+    }
+
     void AddGamePadAnalogEvent(unsigned long, float, float, unsigned int);
     void AddAccelerometerEvent(int, double, double, double, double);
     void AddGeolocationEvent(int, double, double, double, double, double, double, double, double);
@@ -235,7 +250,7 @@ public:
     void ResetState();
     void UpdateState(const Scaleform::GFx::InputEventsQueueEntry &);
     bool IsMouseMoved() const { return MouseMoved; }
-    void SetCursorType(unsigned int);
+    void SetCursorType(unsigned int cursorType) { CursorType = mPresetCursorType == ~0u ? cursorType : mPresetCursorType; }
     unsigned int GetCursorType() const { return CursorType; }
     void PresetCursorType(unsigned int value) {
         mPresetCursorType = value;
@@ -248,10 +263,12 @@ public:
     Scaleform::Ptr<Scaleform::GFx::InteractiveObject> GetActiveEntity() const;
     Scaleform::Ptr<Scaleform::GFx::InteractiveObject> GetTopmostEntity() const;
     Scaleform::Ptr<Scaleform::GFx::InteractiveObject> GetMouseButtonDownEntity(unsigned int) const;
-    void SetActiveEntity(Scaleform::GFx::InteractiveObject *);
-    void SetTopmostEntity(Scaleform::GFx::InteractiveObject *);
+    void SetActiveEntity(Scaleform::GFx::InteractiveObject * pentity);
+    void SetTopmostEntity(Scaleform::GFx::InteractiveObject * pentity);
+
     void SetMouseButtonDownEntity(unsigned int, Scaleform::GFx::InteractiveObject *);
     bool IsTopmostEntityChanged() const;
+
     void SetMouseInsideEntityLast(bool abValue) { MouseInsideEntityLast = abValue; }
     bool IsMouseInsideEntityLast() const { return MouseInsideEntityLast; }
     bool IsActivated() const { return Activated; }
@@ -353,7 +370,10 @@ public:
         Event_End,
         Event_COUNT = 64,
     };
-    EventId(unsigned long, unsigned long, unsigned char, unsigned long, unsigned char);
+    EventId(unsigned long id, unsigned long key, unsigned char ascii, unsigned long wcharCode, unsigned char keyboardIndex) : Id(id), WcharCode(wcharCode), KeyCode(key), AsciiCode(ascii), RollOverCnt(0), MouseWheelDelta(0) {
+        KeyboardIndex = static_cast<char>(keyboardIndex);
+    }
+
     EventId(unsigned long aiValue) :
         Id(aiValue),
         RollOverCnt(0),
@@ -412,12 +432,20 @@ public:
 
 class ButtonEventId : public Scaleform::GFx::EventId {
 public:
-    ButtonEventId(unsigned long, int, unsigned int, unsigned char);
+    ButtonEventId(unsigned long id, int controllerIdx, unsigned int rollOverCnt, unsigned char buttonId) : EventId(id) {
+        
+            RollOverCnt = static_cast<UByte>(rollOverCnt);
+            ControllerIndex = static_cast<char>(controllerIdx);
+            ButtonId = buttonId;
+        
+    }
 };
 
 class GamePadAnalogEventId : public Scaleform::GFx::EventId {
 public:
-    GamePadAnalogEventId(unsigned long, int, float, float);
+    GamePadAnalogEventId(unsigned long key, int controllerIdx, float x, float y) : EventId(Event_GamePadAnalogChange, key, 0, 0, static_cast<UByte>(controllerIdx)), AnalogX(x), AnalogY(y) {
+    }
+
     float AnalogX;  // 0x14
     float AnalogY;  // 0x18
 };
@@ -457,7 +485,9 @@ public:
 
 class AccelerometerEventId : public Scaleform::GFx::EventId {
 public:
-    AccelerometerEventId(int, double, double, double, double);
+    AccelerometerEventId(int idAcc, double timestamp, double accelerationX, double accelerationY, double accelerationZ) : EventId(Event_AccelerometerUpdate), IdAcc(idAcc), Timestamp(timestamp), AccelerationX(accelerationX), AccelerationY(accelerationY), AccelerationZ(accelerationZ) {
+    }
+
     int IdAcc;  // 0x14
     double Timestamp;  // 0x18
     double AccelerationX;  // 0x20
@@ -467,7 +497,9 @@ public:
 
 class GeolocationEventId : public Scaleform::GFx::EventId {
 public:
-    GeolocationEventId(int, double, double, double, double, double, double, double, double);
+    GeolocationEventId(int idGeo, double latitude, double longitude, double altitude, double hAccuracy, double vAccuracy, double speed, double heading, double timestamp) : EventId(Event_GeolocationUpdate), IdGeo(idGeo), Latitude(latitude), Longitude(longitude), Altitude(altitude), HAccuracy(hAccuracy), VAccuracy(vAccuracy), Speed(speed), Heading(heading), Timestamp(timestamp) {
+    }
+
     int IdGeo;  // 0x14
     double Latitude;  // 0x18
     double Longitude;  // 0x20
@@ -481,7 +513,9 @@ public:
 
 class StatusEventId : public Scaleform::GFx::EventId {
 public:
-    StatusEventId(Scaleform::String *, Scaleform::String *, Scaleform::String *, Scaleform::String *);
+    StatusEventId(Scaleform::String * code, Scaleform::String * level, Scaleform::String * extensionId, Scaleform::String * contextId) : EventId(Event_Status), Code(code), Level(level), ExtensionId(extensionId), ContextId(contextId) {
+    }
+
     Scaleform::String * Code;  // 0x18
     Scaleform::String * Level;  // 0x20
     Scaleform::String * ExtensionId;  // 0x28
@@ -491,6 +525,41 @@ public:
 struct EventIdHashFunctor {
     unsigned __int64 operator()(const Scaleform::GFx::EventId &) const;
 };
+
+}  // namespace GFx
+
+}  // namespace Scaleform
+
+#include "scaleform/gfx/gfx_interactiveobject.h"
+
+namespace Scaleform {
+
+namespace GFx {
+
+inline Scaleform::Ptr<Scaleform::GFx::InteractiveObject> MouseState::GetActiveEntity() const {
+    return ActiveEntity;
+}
+
+inline Scaleform::Ptr<Scaleform::GFx::InteractiveObject> MouseState::GetTopmostEntity() const {
+    return TopmostEntity;
+}
+
+inline void MouseState::SetActiveEntity(Scaleform::GFx::InteractiveObject * pentity) {
+    ActiveEntity = pentity;
+}
+
+inline void MouseState::SetTopmostEntity(Scaleform::GFx::InteractiveObject * pentity) {
+    PrevTopmostEntity = TopmostEntity;
+    PrevTopmostEntityWasNull = TopmostEntityIsNull;
+    TopmostEntity = pentity;
+    TopmostEntityIsNull = pentity == NULL;
+}
+
+inline bool MouseState::IsTopmostEntityChanged() const {
+    const Ptr<InteractiveObject> topmost = TopmostEntity;
+    const Ptr<InteractiveObject> prev = PrevTopmostEntity;
+    return topmost != prev || (!topmost && !TopmostEntityIsNull) || (!prev && !PrevTopmostEntityWasNull);
+}
 
 }  // namespace GFx
 

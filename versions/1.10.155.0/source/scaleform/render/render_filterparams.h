@@ -33,12 +33,21 @@ struct BlurFilterParams {
     };
     BlurFilterParams(unsigned int, float, float, unsigned int, float);
     BlurFilterParams(unsigned int, float, float, unsigned int, Scaleform::Render::Point<float>, Scaleform::Render::Color, float);
-    BlurFilterParams();
-    bool operator==(const Scaleform::Render::BlurFilterParams &) const;
-    bool EqualsAll(const Scaleform::Render::BlurFilterParams &) const;
-    Scaleform::Render::FilterType GetFilterType() const;
+    BlurFilterParams() : Mode(0), Passes(1), BlurX(100), BlurY(100), Offset(0), Strength(1.0f) {
+        Colors[0] = Color(0, 0, 0, 255);
+        Colors[1] = Color(0, 0, 0, 0);
+    }
+    bool operator==(const BlurFilterParams &other) const {
+        return Mode == other.Mode && BlurX == other.BlurX && BlurY == other.BlurY && Passes == other.Passes;
+    }
+    bool EqualsAll(const BlurFilterParams &other) const {
+        return *this == other && Offset == other.Offset && Strength == other.Strength && Colors[0] == other.Colors[0] && Colors[1] == other.Colors[1];
+    }
+    FilterType GetFilterType() const { return (FilterType)(Mode & Mode_FilterMask); }
     Scaleform::Render::BlurFilterParams & Scale(float, float);
-    static Scaleform::Render::Point<float> CalcOffsetByAngleDistance(float, float);
+    static Point<float> CalcOffsetByAngleDistance(float angle, float distance) {
+        return Point<float>(cosf(angle) * distance, sinf(angle) * distance);
+    }
     unsigned int Mode;  // 0x0
     unsigned int Passes;  // 0x4
     float BlurX;  // 0x8

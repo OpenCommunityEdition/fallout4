@@ -65,7 +65,7 @@ public:
     void InitializeData(Script *apScript);
     void SetVariable(unsigned int auiID, float value);
     float GetVariable(unsigned int auiID, const Script *apScript) const;
-    const BSSimpleList<SCRIPT_LOCAL *> *GetLocalList() const;
+    const BSSimpleList<SCRIPT_LOCAL *> *GetLocalList() const { return m_pLocalList; }
     BSSimpleList<SCRIPT_LOCAL *> *GetLocalList() { return m_pLocalList; }
     bool IsReferenceVariable(unsigned int auiID) const;
     void SaveGame(BGSSaveFormBuffer *apSaveGameBuffer);

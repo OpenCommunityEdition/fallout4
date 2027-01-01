@@ -27,13 +27,19 @@ public:
     void RemoveAllScriptAddedForms();
     void AddScriptAddedForm(TESForm *apAddedForm);
     void RemoveScriptAddedForm(TESForm *apAddedForm);
-    unsigned int QScriptAddedTempFormCount() const;
+    unsigned int QScriptAddedTempFormCount() const {
+        if (pScriptAddedTempFormA)
+            return pScriptAddedTempFormA->QSize();
+        return 0;
+    }
     virtual void SaveGame(BGSSaveFormBuffer *apSaveGameBuffer);
     virtual void LoadGame(BGSLoadFormBuffer *apLoadGameBuffer);
     virtual void Revert(BGSLoadFormBuffer *apLoadGameBuffer);
 protected:
     BSContainer::ForEachResult SaveGameFormIDByID(const unsigned int &, unsigned int) const;
     TESForm *FindItemAtIndex(unsigned int auiIndex) const;
+
+public:
     template <class Functor>
     void ForEachInList(Functor &arFunc) {
         for (TESForm *pform : ArrayOfForms) {
@@ -74,7 +80,7 @@ protected:
             }
         }
     }
-public:
+
     static const unsigned int uiTypeID = FLST_ID;
 protected:
     BSTArray<TESForm *, BSTArrayHeapAllocator> ArrayOfForms;

@@ -23,50 +23,67 @@ struct HighlightInfo : public Scaleform::NewOverrideBase<74> {
         Underline_DitheredSingle,
         Underline_DitheredThick,
     };
-    HighlightInfo(Scaleform::Render::Text::HighlightInfo::UnderlineStyle);
-    HighlightInfo();
+    enum {
+        Flag_UnderlineStyle = 7,
+        Flag_Background = 8,
+        Flag_TextColor = 0x10,
+        Flag_UnderlineColor = 0x20,
+    };
+
+    HighlightInfo(UnderlineStyle style) {
+        Reset();
+        SetUnderlineStyle(style);
+    }
+    HighlightInfo() { Reset(); }
     void Reset() {
-        TextColor.Raw = 0;
-        UnderlineColor.Raw = 0;
-        BackgroundColor.Raw = 0;
+        TextColor = 0;
+        UnderlineColor = 0;
+        BackgroundColor = 0;
         Flags = 0;
     }
     void Append(const Scaleform::Render::Text::HighlightInfo &);
     void Prepend(const Scaleform::Render::Text::HighlightInfo &);
     bool IsEqualWithFlags(const Scaleform::Render::Text::HighlightInfo &, unsigned int);
-    void SetSingleUnderline();
-    bool IsSingleUnderline() const;
-    void SetThickUnderline();
-    bool IsThickUnderline() const;
-    void SetDottedUnderline();
-    bool IsDottedUnderline() const;
-    void SetDottedThickUnderline();
-    bool IsDottedThickUnderline() const;
-    void SetDitheredSingleUnderline();
-    bool IsDitheredSingleUnderline() const;
-    void SetDitheredThickUnderline();
-    bool IsDitheredThickUnderline() const;
-    Scaleform::Render::Text::HighlightInfo::UnderlineStyle GetUnderlineStyle() const {
-        return static_cast<Scaleform::Render::Text::HighlightInfo::UnderlineStyle>(Flags & 7);
+    void SetSingleUnderline() { SetUnderlineStyle(Underline_Single); }
+    bool IsSingleUnderline() const { return GetUnderlineStyle() == Underline_Single; }
+    void SetThickUnderline() { SetUnderlineStyle(Underline_Thick); }
+    bool IsThickUnderline() const { return GetUnderlineStyle() == Underline_Thick; }
+    void SetDottedUnderline() { SetUnderlineStyle(Underline_Dotted); }
+    bool IsDottedUnderline() const { return GetUnderlineStyle() == Underline_Dotted; }
+    void SetDottedThickUnderline() { SetUnderlineStyle(Underline_DottedThick); }
+    bool IsDottedThickUnderline() const { return GetUnderlineStyle() == Underline_DottedThick; }
+    void SetDitheredSingleUnderline() { SetUnderlineStyle(Underline_DitheredSingle); }
+    bool IsDitheredSingleUnderline() const { return GetUnderlineStyle() == Underline_DitheredSingle; }
+    void SetDitheredThickUnderline() { SetUnderlineStyle(Underline_DitheredThick); }
+    bool IsDitheredThickUnderline() const { return GetUnderlineStyle() == Underline_DitheredThick; }
+    UnderlineStyle GetUnderlineStyle() const { return (UnderlineStyle)(Flags & Flag_UnderlineStyle); }
+    bool HasUnderlineStyle() const { return (Flags & Flag_UnderlineStyle) != 0; }
+    void ClearUnderlineStyle() { Flags &= ~Flag_UnderlineStyle; }
+    void SetUnderlineStyle(UnderlineStyle style) {
+        Flags &= ~Flag_UnderlineStyle;
+        Flags |= (UByte)(style & Flag_UnderlineStyle);
     }
-    bool HasUnderlineStyle() const { return (Flags & 7) != 0; }
-    void ClearUnderlineStyle() { Flags &= ~0x7; }
-    void SetUnderlineStyle(Scaleform::Render::Text::HighlightInfo::UnderlineStyle);
-    void SetBackgroundColor(const Scaleform::Render::Color &);
-    Scaleform::Render::Color GetBackgroundColor() const;
-    void ClearBackgroundColor();
-    bool HasBackgroundColor() const;
+    void SetBackgroundColor(const Color &color) {
+        Flags |= Flag_Background;
+        BackgroundColor = color;
+    }
+    Color GetBackgroundColor() const { return HasBackgroundColor() ? BackgroundColor : Color(0, 0, 0, 0); }
+    void ClearBackgroundColor() { Flags &= ~Flag_Background; }
+    bool HasBackgroundColor() const { return (Flags & Flag_Background) != 0; }
     void SetTextColor(const Scaleform::Render::Color &arColor) {
-        Flags |= 0x10;
-        TextColor.Raw = arColor.Raw;
+        Flags |= Flag_TextColor;
+        TextColor = arColor;
     }
-    Scaleform::Render::Color GetTextColor() const;
-    void ClearTextColor();
-    bool HasTextColor() const;
-    void SetUnderlineColor(const Scaleform::Render::Color &);
-    Scaleform::Render::Color GetUnderlineColor() const;
-    void ClearUnderlineColor();
-    bool HasUnderlineColor() const { return (Flags >> 5) & 1; }
+    Color GetTextColor() const { return HasTextColor() ? TextColor : Color(0, 0, 0, 0); }
+    void ClearTextColor() { Flags &= ~Flag_TextColor; }
+    bool HasTextColor() const { return (Flags & Flag_TextColor) != 0; }
+    void SetUnderlineColor(const Color &color) {
+        Flags |= Flag_UnderlineColor;
+        UnderlineColor = color;
+    }
+    Color GetUnderlineColor() const { return HasUnderlineColor() ? UnderlineColor : Color(0, 0, 0, 0); }
+    void ClearUnderlineColor() { Flags &= ~Flag_UnderlineColor; }
+    bool HasUnderlineColor() const { return (Flags & Flag_UnderlineColor) != 0; }
     Scaleform::Render::Color BackgroundColor;  // 0x0
     Scaleform::Render::Color TextColor;  // 0x4
     Scaleform::Render::Color UnderlineColor;  // 0x8
@@ -75,7 +92,7 @@ struct HighlightInfo : public Scaleform::NewOverrideBase<74> {
 
 struct HighlightDesc {
     HighlightDesc(__int64, unsigned __int64);
-    HighlightDesc();
+    HighlightDesc() : StartPos(~(UPInt)0), Length(0), Offset(-1), AdjStartPos(0), GlyphNum(0), Id(0) { }
     bool ContainsPos(unsigned __int64 aiValue) const { return Length != 0 && aiValue >= StartPos && aiValue < StartPos + Length; }
     bool ContainsIndex(unsigned __int64 aiValue) const {
         return GlyphNum != 0 && aiValue >= AdjStartPos && aiValue < AdjStartPos + GlyphNum;
@@ -94,10 +111,10 @@ class HighlighterPosIterator {
     void InitCurDesc();
 public:
     HighlighterPosIterator(const Scaleform::Render::Text::Highlighter *, unsigned __int64, unsigned __int64);
-    HighlighterPosIterator();
+    HighlighterPosIterator() { CurAdjStartPos = NumGlyphs = 0; }
     const Scaleform::Render::Text::HighlightDesc & operator*() const { return CurDesc; }
     void operator++();
-    void operator++(int);
+    void operator++(int) { operator++(); }
     void operator+=(unsigned __int64);
     bool IsFinished() const;
 private:
@@ -113,7 +130,7 @@ public:
     HighlighterRangeIterator(const Scaleform::Render::Text::Highlighter *, unsigned __int64, unsigned int);
     HighlighterRangeIterator(const Scaleform::Render::Text::Highlighter *, unsigned int);
     Scaleform::Render::Text::HighlightDesc operator*();
-    void operator++();
+    void operator++() { operator++(0); }
     void operator++(int);
     bool IsFinished() const;
 private:
@@ -127,7 +144,7 @@ private:
 class Highlighter : public Scaleform::NewOverrideBase<74> {
 public:
     Highlighter();
-    bool IsEmpty() const;
+    bool IsEmpty() const { return Highlighters.GetSize() == 0; }
     Scaleform::Render::Text::HighlightDesc * CreateNewHighlighter(Scaleform::Render::Text::HighlightDesc *);
     Scaleform::Render::Text::HighlightDesc * CreateHighlighter(const Scaleform::Render::Text::HighlightDesc &);
     Scaleform::Render::Text::HighlightDesc * CreateEmptyHighlighter(unsigned int *);

@@ -1,8 +1,10 @@
 #pragma once
 #include "havok/common/base/memory/router/hkmemoryrouter.h"
+#include "havok/common/base/thread/thread/hkthreadlocaldata.h"
 #include "havok/common/base/types/hkbasetypes.h"
 
 class hkMonitorStream;
+extern hkThreadLocalData<hkMonitorStream *> hkMonitorStream__m_instance;
 
 struct hkTimerData {
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkTimerData);
@@ -23,8 +25,21 @@ public:
     struct TimerCommand : public Command {
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(TimerCommand);
         void setTime();
-        static unsigned int subtract(unsigned int, unsigned int);
-        TimerCommand &operator+=(const TimerCommand &);
+        
+        // The counter starts again at zero.
+        static unsigned int subtract(unsigned int a, unsigned int b) {
+            if (b > a) {
+                return a - b - 1;
+            }
+            return a - b;
+        }
+
+        TimerCommand &operator+=(const TimerCommand &other) {
+            m_time0 += other.m_time0;
+            m_time1 += other.m_time1;
+            return *this;
+        }
+
         TimerCommand &operator-=(const TimerCommand &);
         unsigned int m_time0;
         unsigned int m_time1;
@@ -50,18 +65,18 @@ public:
     };
     typedef unsigned int TimerValue;
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkMonitorStream);
-    static hkMonitorStream *getInstancePtr();
-    static hkMonitorStream &getInstance();
+    static hkMonitorStream *getInstancePtr() { return hkMonitorStream__m_instance.getData(); }
+    static hkMonitorStream &getInstance() { return *hkMonitorStream__m_instance.getData(); }
     void reset();
     void resize(int);
-    char *getStart();
-    char *getEnd();
-    char *getCapacityMinus16();
-    char *getCapacity();
-    hkBool memoryAvailable();
+    char *getStart() { return m_start; }
+    char *getEnd() { return m_end; }
+    char *getCapacityMinus16() { return m_capacityMinus16; }
+    char *getCapacity() { return m_capacity; }
+    hkBool memoryAvailable() { return m_end.val() < m_capacityMinus16.val(); }
     int getCurrentMonitorDataSize();
     void *expandby(int);
-    void setEnd(char *ptr);
+    void setEnd(char *ptr) { m_end = ptr; }
     hkBool isBufferAllocatedOnTheHeap();
     void setStaticBuffer(char *, int, bool);
     void clear();

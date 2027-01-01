@@ -1,5 +1,6 @@
 #pragma once
 #include "bscore/bstarray.h"
+#include "bscore/bstarrayalg.h"
 #include "bssystem/bsfixedstring.h"
 #include "shared/ai/tescondition.h"
 #include "shared/formcomponents/bgsmodelmaterialswap.h"
@@ -69,7 +70,7 @@ public:
     bool QCanBeFemale() const { return (~(static_cast<unsigned int>(cFlags) >> 1) & 1) != 0; }
     void SetCanBeMale(bool);
     void SetCanBeFemale(bool);
-    bool GetIsValidForSex(SEX aeSex);
+    bool GetIsValidForSex(SEX aeSex) { return aeSex == SEX_MALE ? ((cFlags & 0x4) ? false : true) : ((cFlags & 0x2) ? false : true); }
     bool QIsExtraPart() const { return (cFlags & 8u) >> 3; }
     void SetIsExtraPart(bool);
     bool QUseSolidTint() const { return (cFlags & 0x10u) >> 4; }
@@ -77,7 +78,9 @@ public:
     bool QUseBodyTexture() const { return (cFlags & 0x20u) >> 5; }
     void SetUseBodyTexture(bool);
     const TESCondition &QChargenConditions() const { return ChargenConditions; }
-    bool IsHeadPartInList(BGSHeadPart *apPart) const;
+    bool IsHeadPartInList(BGSHeadPart *apPart) const {
+        return Find(ExtraParts, apPart) != 0xFFFFFFFF;
+    }
 #ifndef BETAVERSION
     virtual unsigned int GetFormEditorIDLength() const { return cFormEditorID.QLength(); }
     virtual const char *GetFormEditorID() const {

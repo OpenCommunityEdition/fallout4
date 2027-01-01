@@ -64,7 +64,7 @@ struct TransformArgs {
         Mat3D.M[2][2] = arMatrix3x4.M[2][2];
         Mat3D.M[2][3] = arMatrix3x4.M[2][3];
     }
-    void AppendMatrix3D(const Scaleform::Render::Matrix3x4<float> &);
+    void AppendMatrix3D(const Scaleform::Render::Matrix3x4<float> &arMatrix3x4) { Mat3D.Append(arMatrix3x4); }
     void PrependMatrix3D(const Scaleform::Render::Matrix3x4<float> &arMatrix3x4) { Mat3D.Prepend(arMatrix3x4); }
     void GetMatrix3D(Scaleform::Render::TransformFlags, Scaleform::Render::Matrix3x4<float> *) const;
     const Scaleform::Render::Matrix3x4<float> & GetMat3DDirect() const { return Mat3D; }
@@ -253,7 +253,10 @@ public:
     TreeCacheMeshBase(Scaleform::Render::TreeNode *, const Scaleform::Render::SortKey &, Scaleform::Render::Renderer2DImpl *, unsigned int);
     virtual ~TreeCacheMeshBase();
     const Scaleform::Render::Matrix2x4<float> & GetMatrixSafe();
-    virtual void HandleRemoveNode();
+    virtual void HandleRemoveNode() {
+        Scaleform::Render::TreeCacheNode::HandleRemoveNode();
+        SorterShapeNode.Removed = true;
+    }
     virtual void HandleChanges(unsigned int);
     virtual bool GetPatternChain(Scaleform::Render::BundleEntryRange *, unsigned int);
     virtual void UpdateBundlePattern(unsigned int);

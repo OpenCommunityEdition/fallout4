@@ -44,7 +44,7 @@ public:
     void VisitMem(Scaleform::Heap::MemVisitor *, unsigned int) const;
     void VisitSegments(Scaleform::Heap::SegVisitor *) const;
     void GetHeapOtherStats(Scaleform::HeapPT::HeapOtherStats *) const;
-    void CheckIntegrity() const;
+    void CheckIntegrity() const { Allocator.CheckIntegrity(); }
 private:
     static void compilerAsserts();
     Scaleform::Heap::HeapSegment * allocSegment(unsigned int, unsigned __int64, unsigned __int64, unsigned __int64, bool *);

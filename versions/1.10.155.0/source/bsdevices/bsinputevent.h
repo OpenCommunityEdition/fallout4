@@ -46,15 +46,15 @@ public:
     InputEvent * QNext() const { return pNext; }
     bool GetHandled() const;
     bool QStopped() const { return eHandled == HR_HANDLED_STOP; }
-    void SetHandled_Continue() const;
-    void SetHandled_Stop() const;
+    void SetHandled_Continue() const { eHandled = HR_HANDLED_CONTINUE; }
+    void SetHandled_Stop() const { eHandled = HR_HANDLED_STOP; }
 protected:
     INPUT_DEVICE eDevice;  // 0x8
     int _DeviceID;  // 0xc
     INPUT_EVENT_TYPE eEventType;  // 0x10
     InputEvent * pNext;  // 0x18
     unsigned int uiTimeCode;  // 0x20
-    InputEvent::HANDLED_RESULT eHandled;  // 0x24
+    mutable InputEvent::HANDLED_RESULT eHandled;  // 0x24
 };
 
 class IDEvent : public InputEvent {
@@ -166,7 +166,7 @@ protected:
 
 class CharacterEvent : public InputEvent {
 public:
-    CharacterEvent();
+    CharacterEvent() : uiChar(0) { eEventType = IET_CHAR; }
     void Init(unsigned int auiChar);
     unsigned int QChar() const { return uiChar; }
 protected:
@@ -175,7 +175,7 @@ protected:
 
 class DeviceConnectEvent : public InputEvent {
 public:
-    DeviceConnectEvent();
+    DeviceConnectEvent() : bConnected(true) { eEventType = IET_DEVICE_CONNECT; }
     void Init(INPUT_DEVICE aeDevice, int aDeviceID, bool abConnected);
     bool QConnected() const { return bConnected; }
 protected:

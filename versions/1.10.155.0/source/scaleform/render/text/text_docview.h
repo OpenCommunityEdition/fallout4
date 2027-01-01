@@ -1,5 +1,7 @@
 #pragma once
+#include "scaleform/kernel/sf_alg.h"
 #include "scaleform/kernel/sf_array.h"
+#include "scaleform/kernel/sf_log.h"
 #include "scaleform/kernel/sf_memory.h"
 #include "scaleform/kernel/sf_refcount.h"
 #include "scaleform/render/render_textlayout.h"
@@ -71,50 +73,62 @@ public:
         TAS_Fit,
     };
     struct InsertCharCommand {
-        InsertCharCommand(unsigned __int64, wchar_t);
+        InsertCharCommand(UPInt posAt, wchar_t ch) : PosAt(posAt), CharCode(ch) { }
         unsigned __int64 PosAt;  // 0x0
         wchar_t CharCode;  // 0x8
     };
     struct InsertPlainTextCommand {
-        InsertPlainTextCommand(unsigned __int64, const wchar_t *, unsigned __int64);
+        InsertPlainTextCommand(UPInt posAt, const wchar_t *pstr, UPInt length) : PosAt(posAt), pStr(pstr), Length(length) { }
         unsigned __int64 PosAt;  // 0x0
         const wchar_t * pStr;  // 0x8
         unsigned __int64 Length;  // 0x10
     };
     struct InsertStyledTextCommand {
-        InsertStyledTextCommand(unsigned __int64, const Scaleform::Render::Text::StyledText *);
+        InsertStyledTextCommand(UPInt posAt, const StyledText *ptext) : PosAt(posAt), pText(ptext) { }
         unsigned __int64 PosAt;  // 0x0
         const Scaleform::Render::Text::StyledText * pText;  // 0x8
     };
     struct DeleteCharCommand {
-        DeleteCharCommand(unsigned __int64);
+        DeleteCharCommand(UPInt posAt) : PosAt(posAt) { }
         unsigned __int64 PosAt;  // 0x0
     };
     struct DeleteTextCommand {
-        DeleteTextCommand(unsigned __int64, unsigned __int64);
+        DeleteTextCommand(UPInt beginPos, UPInt endPos) : BeginPos(beginPos), EndPos(endPos) { }
         unsigned __int64 BeginPos;  // 0x0
         unsigned __int64 EndPos;  // 0x8
     };
     struct ReplaceTextByCharCommand {
-        ReplaceTextByCharCommand(unsigned __int64, unsigned __int64, wchar_t);
+        ReplaceTextByCharCommand(UPInt beginPos, UPInt endPos, wchar_t ch) : BeginPos(beginPos), EndPos(endPos), CharCode(ch) { }
         unsigned __int64 BeginPos;  // 0x0
         unsigned __int64 EndPos;  // 0x8
         wchar_t CharCode;  // 0x10
     };
     struct ReplaceTextByPlainTextCommand {
-        ReplaceTextByPlainTextCommand(unsigned __int64, unsigned __int64, const wchar_t *, unsigned __int64);
+        ReplaceTextByPlainTextCommand(UPInt beginPos, UPInt endPos, const wchar_t *pstr, UPInt length) :
+            BeginPos(beginPos),
+            EndPos(endPos),
+            pStr(pstr),
+            Length(length) {
+        }
         unsigned __int64 BeginPos;  // 0x0
         unsigned __int64 EndPos;  // 0x8
         const wchar_t * pStr;  // 0x10
         unsigned __int64 Length;  // 0x18
     };
     struct ReplaceTextByStyledTextCommand {
-        ReplaceTextByStyledTextCommand(unsigned __int64, unsigned __int64, const Scaleform::Render::Text::StyledText *);
+        ReplaceTextByStyledTextCommand(UPInt beginPos, UPInt endPos, const StyledText *ptext) : BeginPos(beginPos), EndPos(endPos), pText(ptext) { }
         unsigned __int64 BeginPos;  // 0x0
         unsigned __int64 EndPos;  // 0x8
         const Scaleform::Render::Text::StyledText * pText;  // 0x10
     };
     struct LineFormatDesc {
+        enum {
+                Align_Left,
+                Align_Right,
+                Align_Center,
+                Align_Justify,
+            };
+
         const wchar_t * pParaText;  // 0x0
         unsigned __int64 ParaTextLen;  // 0x8
         float * pWidths;  // 0x10
@@ -130,26 +144,40 @@ public:
     };
     class DocumentListener : public Scaleform::RefCountBaseNTS<Scaleform::Render::Text::DocView::DocumentListener, 74> {
     public:
-        virtual bool View_OnLineFormat(Scaleform::Render::Text::DocView &, Scaleform::Render::Text::DocView::LineFormatDesc &);
-        virtual bool View_PrepareBidiText(Scaleform::Render::Text::DocView &, const wchar_t *, unsigned __int64, wchar_t *, unsigned int *, bool *);
-        virtual void View_OnHScroll(Scaleform::Render::Text::DocView &, unsigned int);
-        virtual void View_OnVScroll(Scaleform::Render::Text::DocView &, unsigned int);
-        virtual void View_OnMaxScrollChanged(Scaleform::Render::Text::DocView &);
-        virtual void View_OnChanged(Scaleform::Render::Text::DocView &);
-        virtual unsigned int Editor_OnKey(Scaleform::Render::Text::EditorKitBase &, unsigned int);
-        virtual wchar_t Editor_OnCharacter(Scaleform::Render::Text::EditorKitBase &, wchar_t);
-        virtual void Editor_OnChanged(Scaleform::Render::Text::EditorKitBase &);
-        virtual void Editor_OnCursorMoved(Scaleform::Render::Text::EditorKitBase &);
-        virtual void Editor_OnCursorBlink(Scaleform::Render::Text::EditorKitBase &, bool);
-        virtual bool Editor_OnInsertingText(Scaleform::Render::Text::EditorKitBase &, unsigned __int64, unsigned __int64, const wchar_t *);
-        virtual bool Editor_OnRemovingText(Scaleform::Render::Text::EditorKitBase &, unsigned __int64, unsigned __int64);
-        virtual Scaleform::String GetCharacterPath();
-        DocumentListener(unsigned char);
-        bool DoesHandleLineFormat() const;
-        bool DoesHandleOnScroll() const;
-        bool DoesHandleOnMaxScrollChanged() const;
-        bool DoesHandleOnViewChanged() const;
-        bool DoesHandleBidirectionalText() const;
+    enum {
+        Mask_OnLineFormat = 1,
+        Mask_OnScroll = 2,
+        Mask_OnMaxScrollChanged = 4,
+        Mask_OnViewChanged = 8,
+        Mask_BidirectionalText = 0x10,
+        Mask_All = 0xF,
+    };
+
+        // Each handler is called only when its bit is in the mask. A result of true means that the listener did the work.
+        virtual bool View_OnLineFormat(DocView &, LineFormatDesc &) { return false; }
+        virtual bool View_PrepareBidiText(DocView &, const wchar_t *, UPInt, wchar_t *, unsigned *, bool *) { return false; }
+        virtual void View_OnHScroll(DocView &, unsigned) { }
+        virtual void View_OnVScroll(DocView &, unsigned) { }
+        virtual void View_OnMaxScrollChanged(DocView &) { }
+        virtual void View_OnChanged(DocView &) { }
+
+        virtual unsigned Editor_OnKey(EditorKitBase &, unsigned keyCode) { return keyCode; }
+        virtual wchar_t Editor_OnCharacter(EditorKitBase &, wchar_t wc) { return wc; }
+        virtual void Editor_OnChanged(EditorKitBase &) { }
+        virtual void Editor_OnCursorMoved(EditorKitBase &) { }
+        virtual void Editor_OnCursorBlink(EditorKitBase &, bool) { }
+        virtual bool Editor_OnInsertingText(EditorKitBase &, UPInt, UPInt, const wchar_t *) { return true; }
+        virtual bool Editor_OnRemovingText(EditorKitBase &, UPInt, UPInt) { return true; }
+
+        virtual String GetCharacterPath() { return String(); }
+
+        DocumentListener(UByte handlersMask = Mask_All) : HandlersMask(handlersMask) { }
+        bool DoesHandleLineFormat() const { return (HandlersMask & Mask_OnLineFormat) != 0; }
+        bool DoesHandleOnScroll() const { return (HandlersMask & Mask_OnScroll) != 0; }
+        bool DoesHandleOnMaxScrollChanged() const { return (HandlersMask & Mask_OnMaxScrollChanged) != 0; }
+        bool DoesHandleOnViewChanged() const { return (HandlersMask & Mask_OnViewChanged) != 0; }
+        bool DoesHandleBidirectionalText() const { return (HandlersMask & Mask_BidirectionalText) != 0; }
+
     protected:
         unsigned char HandlersMask;  // 0x10
     };
@@ -164,9 +192,13 @@ public:
         void RemoveImageDesc(Scaleform::Render::Text::ImageDesc *);
         Scaleform::ArrayLH<Scaleform::Render::Text::DocView::ImageSubstitutor::Element, 2, Scaleform::ArrayDefaultPolicy> Elements;  // 0x0
     };
+    typedef Scaleform::HashIdentityDH<const Scaleform::Render::Text::TextFormat *, Scaleform::Ptr<Scaleform::Render::Text::FontHandle>, 74, Scaleform::IdentityHash<const Scaleform::Render::Text::TextFormat *> > FontCache;
     struct FindFontInfo {
-        FindFontInfo(Scaleform::HashIdentityDH<const Scaleform::Render::Text::TextFormat *, Scaleform::Ptr<Scaleform::Render::Text::FontHandle>, 74, Scaleform::IdentityHash<const Scaleform::Render::Text::TextFormat *> > *);
-        void init();
+        FindFontInfo(FontCache *pcache) : pFontCache(pcache) { init(); }
+        void init() {
+            pCurrentFormat = pPrevFormat = 0;
+            pCurrentFont = 0;
+        }
         Scaleform::HashIdentityDH<const Scaleform::Render::Text::TextFormat *, Scaleform::Ptr<Scaleform::Render::Text::FontHandle>, 74, Scaleform::IdentityHash<const Scaleform::Render::Text::TextFormat *> > * pFontCache;  // 0x0
         const Scaleform::Render::Text::TextFormat * pCurrentFormat;  // 0x8
         const Scaleform::Render::Text::TextFormat * pPrevFormat;  // 0x10
@@ -194,7 +226,7 @@ public:
     };
     class DocumentText : public Scaleform::Render::Text::StyledText {
     public:
-        DocumentText(Scaleform::Render::Text::DocView *, Scaleform::Render::Text::Allocator *);
+        DocumentText(DocView *pdoc, Allocator *pallocator) : StyledText(pallocator), pDocument(pdoc) { }
         virtual void OnParagraphRemoving(const Scaleform::Render::Text::Paragraph &);
         virtual void OnTextInserting(unsigned __int64, unsigned __int64, const char *);
         virtual void OnTextInserting(unsigned __int64, unsigned __int64, const wchar_t *);
@@ -203,29 +235,30 @@ public:
         Scaleform::Render::Text::DocView * pDocument;  // 0x48
     };
     struct HighlightDescLoc : public Scaleform::NewOverrideBase<74> {
-        HighlightDescLoc();
-        void Invalidate();
-        void Validate();
-        bool IsValid() const;
+        HighlightDescLoc() : HScrollOffset(-1), VScrollOffset(-1), FormatCounter(0) { }
+        void Invalidate() { HighlightManager.Invalidate(); }
+        void Validate() { HighlightManager.Validate(); }
+        bool IsValid() const { return HighlightManager.IsValid(); }
         Scaleform::Render::Text::Highlighter HighlightManager;  // 0x0
         float HScrollOffset;  // 0x38
         float VScrollOffset;  // 0x3c
         unsigned short FormatCounter;  // 0x40
     };
     typedef Scaleform::Render::Matrix2x4<float> Matrix;
-    typedef Scaleform::HashIdentityDH<const Scaleform::Render::Text::TextFormat *, Scaleform::Ptr<Scaleform::Render::Text::FontHandle>, 74, Scaleform::IdentityHash<const Scaleform::Render::Text::TextFormat *> > FontCache;
     virtual void OnDocumentChanged(unsigned int);
     virtual void OnDocumentParagraphRemoving(const Scaleform::Render::Text::Paragraph &);
-    Scaleform::Render::Text::Allocator * GetAllocator();
+    Allocator *GetAllocator() { return pDocument->GetAllocator(); }
 protected:
-    void ClearReformatReq();
-    void ClearCompleteReformatReq();
-    bool IsCompleteReformatReq() const;
+    void ClearReformatReq() { RTFlags &= ~(RTFlags_ReformatReq | RTFlags_CompleteReformatReq); }
+    void ClearCompleteReformatReq() { RTFlags &= ~RTFlags_CompleteReformatReq; }
+    bool IsCompleteReformatReq() const { return (RTFlags & RTFlags_CompleteReformatReq) != 0; }
     Scaleform::Render::Text::FontHandle * FindFont(Scaleform::Render::Text::DocView::FindFontInfo *, bool);
     unsigned __int64 GetCursorPosInLineByOffset(unsigned int, float);
-    Scaleform::Render::Text::StyledText::NewLinePolicy GetNewLinePolicy() const;
+    StyledText::NewLinePolicy GetNewLinePolicy() const {
+        return (RTFlags & RTFlags_CompressCRLF) ? StyledText::NLP_CompressCRLF : StyledText::NLP_ReplaceCRLF;
+    }
 public:
-    void SetViewRect(const Scaleform::Render::Rect<float> &);
+    void SetViewRect(const Rect<float> &rect) { SetViewRect(rect, UseExternally); }
 protected:
     void SetViewRect(const Scaleform::Render::Rect<float> &, Scaleform::Render::Text::DocView::UseType);
     Scaleform::Render::Text::HighlightDesc * GetSelectionHighlighterDesc() const;
@@ -234,116 +267,136 @@ protected:
     unsigned __int64 TextPos2GlyphPos(unsigned __int64);
     unsigned __int64 GlyphPos2TextPos(unsigned __int64);
     bool ContainsNonLeftAlignment() const;
-    void SetBitmapFontFlag();
-    void ClearBitmapFontFlag();
-    bool IsBitmapFontFlagSet() const;
-    void SetBidirectionalTextRTFlag();
-    void ClearBidirectionalTextRTFlag();
-    bool IsBidirectionalTextRTFlagSet() const;
+    void SetBitmapFontFlag() { RTFlags |= RTFlags_BitmapFontUsed; }
+    void ClearBitmapFontFlag() { RTFlags &= ~RTFlags_BitmapFontUsed; }
+    bool IsBitmapFontFlagSet() const { return (RTFlags & RTFlags_BitmapFontUsed) != 0; }
+    void SetBidirectionalTextRTFlag() { RTFlags |= RTFlags_HasBidirectionalText; }
+    void ClearBidirectionalTextRTFlag() { RTFlags &= ~RTFlags_HasBidirectionalText; }
+    bool IsBidirectionalTextRTFlagSet() const { return (RTFlags & RTFlags_HasBidirectionalText) != 0; }
 public:
     DocView(Scaleform::Render::Text::Allocator *, Scaleform::Render::Text::FontManagerBase *, Scaleform::Log *);
     virtual ~DocView();
-    bool IsReformatReq() const;
-    Scaleform::MemoryHeap * GetHeap() const;
-    unsigned __int64 GetLength() const;
+    bool IsReformatReq() const { return (RTFlags & (RTFlags_ReformatReq | RTFlags_CompleteReformatReq)) != 0; }
+    MemoryHeap *GetHeap() const { return pDocument->GetHeap(); }
+    UPInt GetLength() const { return pDocument->GetLength(); }
     Scaleform::String & GetText(Scaleform::String *) const;
     Scaleform::String GetText() const;
     Scaleform::StringBuffer & GetHtml(Scaleform::StringBuffer *) const;
     Scaleform::String & GetHtml(Scaleform::String *) const;
     Scaleform::String GetHtml() const;
-    Scaleform::Render::Text::StyledText * GetStyledText() const;
-    Scaleform::Render::Text::FontManagerBase * GetFontManager() const;
+    StyledText *GetStyledText() const { return pDocument; }
+    FontManagerBase *GetFontManager() const { return pFontManager; }
     void SetText(const wchar_t *, unsigned __int64);
     void SetText(const char *, unsigned __int64);
     void ParseHtml(const wchar_t *, unsigned __int64, bool, Scaleform::ArrayDH<Scaleform::Render::Text::StyledText::HTMLImageTagInfo, 2, Scaleform::ArrayDefaultPolicy> *, const Scaleform::Render::Text::StyleManagerBase *, const Scaleform::Render::Text::TextFormat *, const Scaleform::Render::Text::ParagraphFormat *);
     void ParseHtml(const char *, unsigned __int64, Scaleform::ArrayDH<Scaleform::Render::Text::StyledText::HTMLImageTagInfo, 2, Scaleform::ArrayDefaultPolicy> *, const Scaleform::Render::Text::StyleManagerBase *, const Scaleform::Render::Text::TextFormat *, const Scaleform::Render::Text::ParagraphFormat *);
     void ParseHtml(const char *, unsigned __int64, bool, Scaleform::ArrayDH<Scaleform::Render::Text::StyledText::HTMLImageTagInfo, 2, Scaleform::ArrayDefaultPolicy> *, const Scaleform::Render::Text::StyleManagerBase *, const Scaleform::Render::Text::TextFormat *, const Scaleform::Render::Text::ParagraphFormat *);
     void ParseHtml(const Scaleform::String &, bool, Scaleform::ArrayDH<Scaleform::Render::Text::StyledText::HTMLImageTagInfo, 2, Scaleform::ArrayDefaultPolicy> *, const Scaleform::Render::Text::StyleManagerBase *, const Scaleform::Render::Text::TextFormat *, const Scaleform::Render::Text::ParagraphFormat *);
-    bool MayHaveUrl() const;
+    bool MayHaveUrl() const { return pDocument->MayHaveUrl(); }
     void SetTextFormat(const Scaleform::Render::Text::TextFormat &, unsigned __int64, unsigned __int64);
     void SetParagraphFormat(const Scaleform::Render::Text::ParagraphFormat &, unsigned __int64, unsigned __int64);
-    bool GetTextAndParagraphFormat(const Scaleform::Render::Text::TextFormat **, const Scaleform::Render::Text::ParagraphFormat **, unsigned __int64);
-    void GetTextAndParagraphFormat(Scaleform::Render::Text::TextFormat *, Scaleform::Render::Text::ParagraphFormat *, unsigned __int64, unsigned __int64);
+    bool GetTextAndParagraphFormat(const TextFormat **ppdestTextFmt, const ParagraphFormat **ppdestParaFmt, UPInt pos) {
+        return pDocument->GetTextAndParagraphFormat(ppdestTextFmt, ppdestParaFmt, pos);
+    }
+    void GetTextAndParagraphFormat(TextFormat *pdestTextFmt, ParagraphFormat *pdestParaFmt, UPInt startPos = 0, UPInt endPos = SF_MAX_UPINT) {
+        pDocument->GetTextAndParagraphFormat(pdestTextFmt, pdestParaFmt, startPos, endPos);
+    }
     void ClearAndSetTextFormat(const Scaleform::Render::Text::TextFormat &, unsigned __int64, unsigned __int64);
-    void SetDefaultTextFormat(const Scaleform::Render::Text::TextFormat &);
-    void SetDefaultTextFormat(const Scaleform::Render::Text::TextFormat *);
-    void SetDefaultParagraphFormat(const Scaleform::Render::Text::ParagraphFormat &);
-    void SetDefaultParagraphFormat(const Scaleform::Render::Text::ParagraphFormat *);
-    const Scaleform::Render::Text::TextFormat * GetDefaultTextFormat() const;
-    const Scaleform::Render::Text::ParagraphFormat * GetDefaultParagraphFormat() const;
-    void SetDocumentListener(Scaleform::Render::Text::DocView::DocumentListener *);
-    Scaleform::Render::Text::DocView::DocumentListener * GetDocumentListener() const;
+    void SetDefaultTextFormat(const TextFormat &fmt) { pDocument->SetDefaultTextFormat(fmt); }
+    void SetDefaultTextFormat(const TextFormat *pfmt) { pDocument->SetDefaultTextFormat(pfmt); }
+    void SetDefaultParagraphFormat(const ParagraphFormat &fmt) { pDocument->SetDefaultParagraphFormat(fmt); }
+    void SetDefaultParagraphFormat(const ParagraphFormat *pfmt) { pDocument->SetDefaultParagraphFormat(pfmt); }
+    const TextFormat *GetDefaultTextFormat() const { return pDocument->GetDefaultTextFormat(); }
+    const ParagraphFormat *GetDefaultParagraphFormat() const { return pDocument->GetDefaultParagraphFormat(); }
+    void SetDocumentListener(DocumentListener *plistener) { pDocumentListener = plistener; }
+    DocumentListener *GetDocumentListener() const { return pDocumentListener; }
     void AppendText(const char *, unsigned __int64);
     void AppendText(const wchar_t *, unsigned __int64);
     void AppendHtml(const char *, unsigned __int64, bool, Scaleform::ArrayDH<Scaleform::Render::Text::StyledText::HTMLImageTagInfo, 2, Scaleform::ArrayDefaultPolicy> *);
     void AppendHtml(const wchar_t *, unsigned __int64, bool, Scaleform::ArrayDH<Scaleform::Render::Text::StyledText::HTMLImageTagInfo, 2, Scaleform::ArrayDefaultPolicy> *);
     unsigned __int64 InsertText(const wchar_t *, unsigned __int64, unsigned __int64);
     unsigned __int64 ReplaceTextA(const wchar_t *, unsigned __int64, unsigned __int64, unsigned __int64);
-    void RemoveText(unsigned __int64, unsigned __int64);
-    unsigned __int64 InsertStyledText(const Scaleform::Render::Text::StyledText &, unsigned __int64, unsigned __int64);
+    void RemoveText(UPInt startPos = 0, UPInt endPos = SF_MAX_UPINT) { pDocument->Remove(startPos, endPos >= startPos ? endPos - startPos : 0); }
+    UPInt InsertStyledText(const StyledText &text, UPInt pos, UPInt length = SF_MAX_UPINT) { return pDocument->InsertStyledText(text, pos, length); }
     unsigned __int64 EditCommand(Scaleform::Render::Text::DocView::CommandType, const void *);
-    Scaleform::Render::Text::DocView::ImageSubstitutor * CreateImageSubstitutor();
-    Scaleform::Render::Text::DocView::ImageSubstitutor * GetImageSubstitutor() const;
-    void ClearImageSubstitutor();
+    ImageSubstitutor *CreateImageSubstitutor() {
+        if (!pImageSubstitutor)
+            pImageSubstitutor = new ImageSubstitutor;
+        return pImageSubstitutor;
+    }
+    ImageSubstitutor *GetImageSubstitutor() const { return pImageSubstitutor; }
+    void ClearImageSubstitutor() {
+        delete pImageSubstitutor;
+        pImageSubstitutor = 0;
+    }
     void Close();
-    void SetReformatReq();
-    void SetCompleteReformatReq();
+    void SetReformatReq() { RTFlags |= RTFlags_ReformatReq; }
+    void SetCompleteReformatReq() { RTFlags |= RTFlags_CompleteReformatReq; }
     void Format();
     void CreateVisibleTextLayout(Scaleform::Render::TextLayout::Builder &);
-    void SetBorderColor(unsigned long);
-    unsigned long GetBorderColor() const;
-    void SetBackgroundColor(unsigned long);
-    unsigned long GetBackgroundColor() const;
-    void SetAutoSizeX();
-    void ClearAutoSizeX();
-    bool IsAutoSizeX() const;
-    void SetAutoSizeY();
-    void ClearAutoSizeY();
-    bool IsAutoSizeY() const;
-    void SetMultiline();
-    void ClearMultiline();
-    bool IsMultiline() const;
-    void SetWordWrap();
-    void ClearWordWrap();
-    bool IsWordWrap() const;
-    void SetPasswordMode();
-    void ClearPasswordMode();
-    bool IsPasswordMode() const;
-    void SetUseDeviceFont();
-    void ClearUseDeviceFont();
-    bool DoesUseDeviceFont() const;
-    void SetAAForReadability();
-    void ClearAAForReadability();
-    bool IsAAForReadability() const;
-    void SetAutoFit();
-    void ClearAutoFit();
-    bool IsAutoFit() const;
-    bool IsBidirectionalTextEnabled() const;
-    void EnableBidirectionalText();
-    void DisableBidirectionalText();
-    bool SetFilters(const Scaleform::Render::Text::TextFilter &);
-    const Scaleform::Render::Text::TextFilter & GetFilters() const;
-    void SetDefaultShadow();
-    void EnableSoftShadow();
-    void DisableSoftShadow();
+    void SetBorderColor(unsigned long color) { BorderColor = color; }
+    unsigned long GetBorderColor() const { return BorderColor; }
+    void SetBackgroundColor(unsigned long color) { BackgroundColor = color; }
+    unsigned long GetBackgroundColor() const { return BackgroundColor; }
+
+    void SetAutoSizeX() { Flags |= Flags_AutoSizeX; }
+    void ClearAutoSizeX() { Flags &= ~Flags_AutoSizeX; }
+    bool IsAutoSizeX() const { return (Flags & Flags_AutoSizeX) != 0; }
+    void SetAutoSizeY() { Flags |= Flags_AutoSizeY; }
+    void ClearAutoSizeY() { Flags &= ~Flags_AutoSizeY; }
+    bool IsAutoSizeY() const { return (Flags & Flags_AutoSizeY) != 0; }
+    void SetMultiline() { Flags |= Flags_Multiline; }
+    void ClearMultiline() { Flags &= ~Flags_Multiline; }
+    bool IsMultiline() const { return (Flags & Flags_Multiline) != 0; }
+    void SetWordWrap() { Flags |= Flags_WordWrap; }
+    void ClearWordWrap() { Flags &= ~Flags_WordWrap; }
+    bool IsWordWrap() const { return (Flags & Flags_WordWrap) != 0; }
+    void SetPasswordMode() { Flags |= Flags_PasswordMode; }
+    void ClearPasswordMode() { Flags &= ~Flags_PasswordMode; }
+    bool IsPasswordMode() const { return (Flags & Flags_PasswordMode) != 0; }
+    void SetUseDeviceFont() { Flags |= Flags_UseDeviceFont; }
+    void ClearUseDeviceFont() { Flags &= ~Flags_UseDeviceFont; }
+    bool DoesUseDeviceFont() const { return (Flags & Flags_UseDeviceFont) != 0; }
+    void SetAAForReadability() { Flags |= Flags_AAReadability; }
+    void ClearAAForReadability() { Flags &= ~Flags_AAReadability; }
+    bool IsAAForReadability() const { return (Flags & Flags_AAReadability) != 0; }
+    void SetAutoFit() { Flags |= Flags_AutoFit; }
+    void ClearAutoFit() { Flags &= ~Flags_AutoFit; }
+    bool IsAutoFit() const { return (Flags & Flags_AutoFit) != 0; }
+    bool IsBidirectionalTextEnabled() const {
+        return (FlagsEx & FlagsEx_BidiEnabled) && pDocumentListener && pDocumentListener->DoesHandleBidirectionalText();
+    }
+    void EnableBidirectionalText() { FlagsEx |= FlagsEx_BidiEnabled; }
+    void DisableBidirectionalText() { FlagsEx &= ~FlagsEx_BidiEnabled; }
+
+    bool SetFilters(const TextFilter &filter) {
+        if (Filter == filter)
+            return false;
+        Filter = filter;
+        return true;
+    }
+    const TextFilter &GetFilters() const { return Filter; }
+    void SetDefaultShadow() { Filter.SetDefaultShadow(); }
+    void EnableSoftShadow() { Filter.ShadowFlags &= ~TextFieldParam::ShadowDisabled; }
+    void DisableSoftShadow() { Filter.ShadowFlags |= TextFieldParam::ShadowDisabled; }
     void SetBlurX(float);
-    float GetBlurX() const;
+    float GetBlurX() const { return Filter.BlurX; }
     void SetBlurY(float);
-    float GetBlurY() const;
+    float GetBlurY() const { return Filter.BlurY; }
     void SetFauxBold(bool);
-    bool GetFauxBold() const;
+    bool GetFauxBold() const { return (FlagsEx & FlagsEx_FauxBold) != 0; }
     void SetFauxItalic(bool);
-    bool GetFauxItalic() const;
+    bool GetFauxItalic() const { return (FlagsEx & FlagsEx_FauxItalic) != 0; }
     void SetOutline(float);
-    float GetOutline() const;
+    float GetOutline() const { return Outline; }
     void SetBlurStrength(float);
-    float GetBlurStrength() const;
+    float GetBlurStrength() const { return Filter.BlurStrength; }
     void SetShadowBlurX(float);
-    float GetShadowBlurX() const;
+    float GetShadowBlurX() const { return Filter.ShadowParams.BlurX; }
     void SetShadowBlurY(float);
-    float GetShadowBlurY() const;
+    float GetShadowBlurY() const { return Filter.ShadowParams.BlurY; }
     void SetShadowStrength(float);
-    float GetShadowStrength() const;
+    float GetShadowStrength() const { return Filter.ShadowParams.Strength; }
     void SetKnockOut(bool);
     bool IsKnockOut() const;
     void SetHideObject(bool);
@@ -351,15 +404,17 @@ public:
     void SetShadowQuality(unsigned int);
     unsigned int GetShadowQuality() const;
     void SetShadowAngle(float);
-    float GetShadowAngle() const;
+    float GetShadowAngle() const { return Filter.ShadowAngle; }
     void SetShadowDistance(float);
-    float GetShadowDistance() const;
-    void SetShadowColor(unsigned int);
-    unsigned int GetShadowColor() const;
+    float GetShadowDistance() const { return Filter.ShadowDistance; }
+    void SetShadowColor(unsigned color) {
+        Filter.ShadowParams.Colors[0] = Color((color & 0xFFFFFF) | ((unsigned long)Filter.ShadowAlpha << 24));
+    }
+    unsigned GetShadowColor() const { return Filter.ShadowParams.Colors[0].Raw & 0xFFFFFF; }
     void SetShadowAlpha(float);
     float GetShadowAlpha() const;
     const Scaleform::Render::Rect<float> & GetViewRect();
-    const Scaleform::Render::Rect<float> & GetTextRect() const;
+    const Rect<float> &GetTextRect() const { return mLineBuffer.Geom.VisibleRect; }
     bool SetHScrollOffset(unsigned int);
     bool SetVScrollOffset(unsigned int);
     unsigned int GetHScrollOffset();
@@ -369,21 +424,33 @@ public:
     unsigned int GetLinesCount();
     unsigned int GetMaxHScroll();
     unsigned int GetMaxVScroll();
-    void SetMaxLength(unsigned __int64);
-    unsigned __int64 GetMaxLength() const;
-    bool HasMaxLength() const;
+    void SetMaxLength(UPInt maxLength) { MaxLength = (unsigned)maxLength; }
+    UPInt GetMaxLength() const { return MaxLength; }
+    bool HasMaxLength() const { return MaxLength != 0; }
     bool ForceReformat();
-    void SetAlignment(Scaleform::Render::Text::DocView::ViewAlignment);
-    Scaleform::Render::Text::DocView::ViewAlignment GetAlignment() const;
-    void SetVAlignment(Scaleform::Render::Text::DocView::ViewVAlignment);
-    Scaleform::Render::Text::DocView::ViewVAlignment GetVAlignment() const;
-    void SetTextAutoSize(Scaleform::Render::Text::DocView::ViewTextAutoSize);
-    Scaleform::Render::Text::DocView::ViewTextAutoSize GetTextAutoSize() const;
+    void SetAlignment(ViewAlignment align) {
+        AlignProps &= ~(Align_Mask << Align_Shift);
+        AlignProps |= (align & Align_Mask) << Align_Shift;
+        SetReformatReq();
+    }
+    ViewAlignment GetAlignment() const { return (ViewAlignment)((AlignProps >> Align_Shift) & Align_Mask); }
+    void SetVAlignment(ViewVAlignment align) {
+        AlignProps &= ~(VAlign_Mask << VAlign_Shift);
+        AlignProps |= (align & VAlign_Mask) << VAlign_Shift;
+        SetReformatReq();
+    }
+    ViewVAlignment GetVAlignment() const { return (ViewVAlignment)((AlignProps >> VAlign_Shift) & VAlign_Mask); }
+    void SetTextAutoSize(ViewTextAutoSize autoSize) {
+        AlignProps &= ~(TAS_Mask << TAS_Shift);
+        AlignProps |= (autoSize & TAS_Mask) << TAS_Shift;
+        SetReformatReq();
+    }
+    ViewTextAutoSize GetTextAutoSize() const { return (ViewTextAutoSize)((AlignProps >> TAS_Shift) & TAS_Mask); }
     bool IsUrlAtPoint(float, float, Scaleform::Range *);
     bool IsReadOnly() const;
     void SetFontScaleFactor(float);
-    float GetFontScaleFactor() const;
-    bool HasFontScaleFactor() const;
+    float GetFontScaleFactor() const { return FixpToPixels((float)FontScaleFactor); }
+    bool HasFontScaleFactor() const { return (RTFlags & RTFlags_HasFontScaleFactor) != 0; }
     unsigned __int64 GetCharIndexAtPoint(float, float);
     unsigned __int64 GetCursorPosAtPoint(float, float);
     unsigned __int64 GetCursorPosInLine(unsigned int, float);
@@ -399,39 +466,73 @@ public:
     bool GetExactCharBoundaries(Scaleform::Render::Rect<float> *, unsigned __int64);
     unsigned int GetBottomVScroll();
     bool SetBottomVScroll(unsigned int);
-    void SetEditorKit(Scaleform::Render::Text::EditorKitBase *);
-    const Scaleform::Render::Text::EditorKitBase * GetEditorKit() const;
-    Scaleform::Render::Text::EditorKitBase * GetEditorKit();
-    bool HasEditorKit() const;
-    unsigned char NewLineChar() const;
-    const char * NewLineStr() const;
-    void SetCompressCRLF();
-    void ClearCompressCRLF();
-    bool DoesCompressCRLF() const;
+    void SetEditorKit(EditorKitBase *peditor) { pEditorKit = peditor; }
+    const EditorKitBase *GetEditorKit() const { return pEditorKit; }
+    EditorKitBase *GetEditorKit() { return pEditorKit; }
+    bool HasEditorKit() const { return pEditorKit != 0; }
+
+    UByte NewLineChar() const { return pDocument->NewLineChar(); }
+    const char *NewLineStr() const { return pDocument->NewLineStr(); }
+    void SetCompressCRLF() { RTFlags |= RTFlags_CompressCRLF; }
+    void ClearCompressCRLF() { RTFlags &= ~RTFlags_CompressCRLF; }
+    bool DoesCompressCRLF() const { return (RTFlags & RTFlags_CompressCRLF) != 0; }
     bool AddHighlight(Scaleform::Render::Text::HighlightDesc *);
     bool RemoveHighlight(int);
-    Scaleform::Render::Text::Highlighter * GetHighlighterManager() const;
+    Highlighter *GetHighlighterManager() const { return pHighlight ? &pHighlight->HighlightManager : 0; }
     void UpdateHighlight(const Scaleform::Render::Text::HighlightDesc &);
-    void SetSelection(unsigned __int64, unsigned __int64, bool);
-    void ClearSelection();
-    unsigned __int64 GetBeginSelection() const;
-    unsigned __int64 GetEndSelection() const;
-    void SetBeginSelection(unsigned __int64);
-    void SetEndSelection(unsigned __int64);
+    void SetSelection(UPInt startPos, UPInt endPos, bool highlightSelection = true);
+    void ClearSelection() { SetSelection(0, 0); }
+    UPInt GetBeginSelection() const { return Alg::Min(BeginSelection, EndSelection); }
+    UPInt GetEndSelection() const { return Alg::Max(BeginSelection, EndSelection); }
+    void SetBeginSelection(UPInt beginPos) { SetSelection(beginPos, EndSelection); }
+    void SetEndSelection(UPInt endPos) { SetSelection(BeginSelection, endPos); }
     void SetSelectionTextColor(unsigned long);
     void SetSelectionBackgroundColor(unsigned long);
     unsigned long GetSelectionTextColor() const;
     unsigned long GetSelectionBackgroundColor() const;
-    const Scaleform::Render::Text::LineBuffer & GetLineBuffer() const;
+    const LineBuffer &GetLineBuffer() const { return mLineBuffer; }
     void SetDefaultTextAndParaFormat(unsigned __int64);
     unsigned int GetMaxHScrollValue() const;
     unsigned int GetMaxVScrollValue() const;
-    unsigned int GetHScrollOffsetValue() const;
-    unsigned int GetVScrollOffsetValue() const;
+    unsigned GetHScrollOffsetValue() const { return mLineBuffer.GetHScrollOffset(); }
+    unsigned GetVScrollOffsetValue() const { return mLineBuffer.GetFirstVisibleLineIndex(); }
     unsigned int GetVScrollOffsetValueInFixp() const;
-    unsigned short GetFormatCounter() const;
+    UInt16 GetFormatCounter() const { return FormatCounter; }
     Scaleform::Render::Text::Highlighter * CreateHighlighterManager();
 protected:
+enum {
+    Align_Mask = 3,
+    Align_Shift = 0,
+    VAlign_Mask = 3,
+    VAlign_Shift = 2,
+    TAS_Mask = 3,
+    TAS_Shift = 4,
+};
+enum {
+    Flags_AutoSizeX = 1,
+    Flags_AutoSizeY = 2,
+    Flags_Multiline = 4,
+    Flags_WordWrap = 8,
+    Flags_PasswordMode = 0x10,
+    Flags_UseDeviceFont = 0x20,
+    Flags_AAReadability = 0x40,
+    Flags_AutoFit = 0x80,
+};
+enum {
+    FlagsEx_FauxBold = 1,
+    FlagsEx_FauxItalic = 2,
+    FlagsEx_BidiEnabled = 4,
+};
+enum {
+    RTFlags_ReformatReq = 1,
+    RTFlags_CompleteReformatReq = 2,
+    RTFlags_HasFontScaleFactor = 4,
+    RTFlags_CompressCRLF = 8,
+    RTFlags_FontErrorDetected = 0x10,
+    RTFlags_BitmapFontUsed = 0x20,
+    RTFlags_HasBidirectionalText = 0x40,
+};
+
     Scaleform::Ptr<Scaleform::Render::Text::DocView::DocumentText> pDocument;  // 0x10
     Scaleform::Ptr<Scaleform::Render::Text::FontManagerBase> pFontManager;  // 0x18
     Scaleform::Ptr<Scaleform::Render::Text::DocView::DocumentListener> pDocumentListener;  // 0x20

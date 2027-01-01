@@ -5,7 +5,11 @@
 #include "bscore/bstsmallarray.h"
 
 #undef BS_FILE
+#ifdef BS_ALT_TESAUDIO   // some objects found this header by another path
+#define BS_FILE "g:\\_f4\\code\\gamesln\\game\\misc\\../Audio/TESAudio.h"
+#else
 #define BS_FILE "g:\\_f4\\code\\gamesln\\game\\audio\\TESAudio.h"
+#endif
 
 class BGSLoadGameBuffer;
 class BGSMusicType;

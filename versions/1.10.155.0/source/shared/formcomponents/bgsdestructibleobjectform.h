@@ -193,7 +193,10 @@ public:
     static void SetLastUpdateTime(float afTime) { fLastTime = afTime; }
 protected:
     void ClearStages();
-    void CreateData();
+    void CreateData() {
+        if (!pData)
+            pData = new DestructibleObjectData;
+    }
     void RemoveData() {
         delete pData;
         pData = 0;

@@ -10,7 +10,9 @@ template <class T> class NiPointer;
 class BSMaterialObject {
 public:
     struct DIRECTIONAL_DATA {
-        DIRECTIONAL_DATA();
+        DIRECTIONAL_DATA() :
+            fFalloffScale(0.4f), fFalloffBias(0.4f), fNoiseUVScale(512.0f), fMaterialUVScale(512.0f), ProjectionDir(0.0f, 0.0f, -1.0f),
+            fNormalDampener(1.0f), fRed(0.0f), fGreen(0.0f), fBlue(0.0f), biSinglePass(0) {}
         float fFalloffScale;
         float fFalloffBias;
         float fNoiseUVScale;
@@ -25,14 +27,18 @@ public:
     virtual ~BSMaterialObject();
     virtual void EnsureLoaded();
     BSMaterialObject();
-    float QDirectionalFalloffScale() const;
-    float QDirectionalFalloffBias() const;
-    float QDirectionalNoiseUVScale() const;
-    float QDirectionalMaterialUVScale() const;
-    const NiPoint3 &QDirectionalProjectionDir() const;
-    float QDirectionalNormalDampener() const;
-    void QDirectionalMaterialColor(NiColor &arOutColor) const;
-    int QSinglePass() const;
+    float QDirectionalFalloffScale() const { return DirectionalData.fFalloffScale; }
+    float QDirectionalFalloffBias() const { return DirectionalData.fFalloffBias; }
+    float QDirectionalNoiseUVScale() const { return DirectionalData.fNoiseUVScale; }
+    float QDirectionalMaterialUVScale() const { return DirectionalData.fMaterialUVScale; }
+    const NiPoint3 &QDirectionalProjectionDir() const { return DirectionalData.ProjectionDir; }
+    float QDirectionalNormalDampener() const { return DirectionalData.fNormalDampener; }
+    void QDirectionalMaterialColor(NiColor &arOutColor) const {
+        arOutColor.r = DirectionalData.fRed;
+        arOutColor.g = DirectionalData.fGreen;
+        arOutColor.b = DirectionalData.fBlue;
+    }
+    int QSinglePass() const { return DirectionalData.biSinglePass; }
 protected:
     BSMaterialObject::DIRECTIONAL_DATA DirectionalData;
     BSTArray<NiPointer<NiProperty>, BSTArrayHeapAllocator> PropertyA;

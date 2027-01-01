@@ -18,7 +18,7 @@ public:
     virtual Scaleform::Render::Filter * Clone(Scaleform::MemoryHeap *) const = 0;
     virtual bool IsContributing() const = 0;
     virtual bool CanCacheAcrossTransform(bool, bool, bool) const = 0;
-    Filter(Scaleform::Render::FilterType);
+    Filter(Scaleform::Render::FilterType aeFilterType) : Type(aeFilterType), Frozen(false) {}
     Scaleform::Render::FilterType GetFilterType() const { return Type; }
     bool IsFrozen() const;
     void Freeze() { Frozen = true; }
@@ -98,7 +98,7 @@ public:
     virtual Scaleform::Render::Filter * Clone(Scaleform::MemoryHeap *) const;
     Scaleform::Render::ColorMatrixFilter & operator=(const Scaleform::Render::ColorMatrixFilter &);
     virtual bool IsContributing() const;
-    virtual bool CanCacheAcrossTransform(bool, bool, bool) const;
+    virtual bool CanCacheAcrossTransform(bool abValue, bool abValue2, bool abValue3) const { return !abValue3; }
     static const unsigned int ColorMatrixEntries;
 protected:
     float MatrixData[20];  // 0x18
@@ -110,7 +110,7 @@ public:
     virtual Scaleform::Render::Filter * Clone(Scaleform::MemoryHeap *) const;
     Scaleform::Render::CacheAsBitmapFilter & operator=(const Scaleform::Render::CacheAsBitmapFilter &);
     virtual bool IsContributing() const { return true; }
-    virtual bool CanCacheAcrossTransform(bool, bool, bool) const;
+    virtual bool CanCacheAcrossTransform(bool abValue, bool abValue2, bool abValue3) const { return !abValue3; }
 };
 
 class DisplacementMapFilter : public Scaleform::Render::Filter {
@@ -124,7 +124,7 @@ public:
     };
     DisplacementMapFilter(Scaleform::Render::Image *, Scaleform::Render::Point<float>, Scaleform::Render::DrawableImage::ChannelBits, Scaleform::Render::DrawableImage::ChannelBits, Scaleform::Render::DisplacementMapFilter::DisplacementMode, float, float, Scaleform::Render::Color);
     virtual bool IsContributing() const { return true; }
-    virtual bool CanCacheAcrossTransform(bool, bool, bool) const;
+    virtual bool CanCacheAcrossTransform(bool abValue, bool abValue2, bool abValue3) const { return !abValue3; }
     virtual Scaleform::Render::Filter * Clone(Scaleform::MemoryHeap *) const;
     Scaleform::Ptr<Scaleform::Render::Image> DisplacementMap;  // 0x18
     Scaleform::Render::Point<float> MapPoint;  // 0x20

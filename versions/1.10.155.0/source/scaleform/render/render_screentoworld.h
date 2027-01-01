@@ -15,8 +15,38 @@ public:
         Sx = afValue;
         Sy = -afValue2;
     }
-    void SetView(const Scaleform::Render::Matrix3x4<float> &);
-    void SetProjection(const Scaleform::Render::Matrix4x4<float> &);
+    void SetView(const Scaleform::Render::Matrix3x4<float> &arMatrix3x4) {
+        MatView.M[0][0] = arMatrix3x4.M[0][0];
+        MatView.M[0][1] = arMatrix3x4.M[0][1];
+        MatView.M[0][2] = arMatrix3x4.M[0][2];
+        MatView.M[0][3] = arMatrix3x4.M[0][3];
+        MatView.M[1][0] = arMatrix3x4.M[1][0];
+        MatView.M[1][1] = arMatrix3x4.M[1][1];
+        MatView.M[1][2] = arMatrix3x4.M[1][2];
+        MatView.M[1][3] = arMatrix3x4.M[1][3];
+        MatView.M[2][0] = arMatrix3x4.M[2][0];
+        MatView.M[2][1] = arMatrix3x4.M[2][1];
+        MatView.M[2][2] = arMatrix3x4.M[2][2];
+        MatView.M[2][3] = arMatrix3x4.M[2][3];
+    }
+    void SetProjection(const Scaleform::Render::Matrix4x4<float> &arMatrix4x4) {
+        MatProj.M[0][0] = arMatrix4x4.M[0][0];
+        MatProj.M[0][1] = arMatrix4x4.M[0][1];
+        MatProj.M[0][2] = arMatrix4x4.M[0][2];
+        MatProj.M[0][3] = arMatrix4x4.M[0][3];
+        MatProj.M[1][0] = arMatrix4x4.M[1][0];
+        MatProj.M[1][1] = arMatrix4x4.M[1][1];
+        MatProj.M[1][2] = arMatrix4x4.M[1][2];
+        MatProj.M[1][3] = arMatrix4x4.M[1][3];
+        MatProj.M[2][0] = arMatrix4x4.M[2][0];
+        MatProj.M[2][1] = arMatrix4x4.M[2][1];
+        MatProj.M[2][2] = arMatrix4x4.M[2][2];
+        MatProj.M[2][3] = arMatrix4x4.M[2][3];
+        MatProj.M[3][0] = arMatrix4x4.M[3][0];
+        MatProj.M[3][1] = arMatrix4x4.M[3][1];
+        MatProj.M[3][2] = arMatrix4x4.M[3][2];
+        MatProj.M[3][3] = arMatrix4x4.M[3][3];
+    }
     void SetWorld(const Scaleform::Render::Matrix3x4<float> &arMatrix3x4) {
         MatWorld.M[0][0] = arMatrix3x4.M[0][0];
         MatWorld.M[0][1] = arMatrix3x4.M[0][1];

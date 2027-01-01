@@ -19,16 +19,22 @@ public:
     AvmButton(Scaleform::GFx::Button *);
     virtual Scaleform::GFx::AvmInteractiveObjBase * ToAvmInteractiveObjBase();
     virtual Scaleform::GFx::AvmSpriteBase * ToAvmSpriteBase() { return 0; }
-    virtual Scaleform::GFx::AvmButtonBase * ToAvmButttonBase();
+    virtual Scaleform::GFx::AvmButtonBase * ToAvmButttonBase() {
+        if (this)
+            return this;
+        return 0;
+    }
     virtual Scaleform::GFx::AvmTextFieldBase * ToAvmTextFieldBase() { return 0; }
     virtual Scaleform::GFx::AvmDisplayObjContainerBase * ToAvmDispContainerBase() { return 0; }
-    virtual bool OnEvent(const Scaleform::GFx::EventId &);
+    virtual bool OnEvent(const Scaleform::GFx::EventId &arEventId) { return Scaleform::GFx::AS3::AvmInteractiveObj::OnEvent(arEventId); }
     virtual void OnEventLoad();
-    virtual void OnEventUnload();
+    virtual void OnEventUnload() { Scaleform::GFx::AS3::AvmDisplayObj::OnEventUnload(); }
     virtual bool OnUnloading(bool) { return true; }
     virtual bool HasEventHandler(const Scaleform::GFx::EventId &) const { return false; }
     virtual bool ActsAsButton() const { return true; }
-    virtual const char * GetAbsolutePath(Scaleform::String *) const;
+    virtual const char *GetAbsolutePath(Scaleform::String *apString) const {
+        return Scaleform::GFx::AS3::AvmDisplayObj::GetAbsolutePath(apString);
+    }
     virtual unsigned int GetCursorType() const;
     virtual void CloneInternalData(const Scaleform::GFx::InteractiveObject *) { }
     virtual void CopyPhysicalProperties(const Scaleform::GFx::InteractiveObject *) { }
@@ -54,7 +60,7 @@ public:
     virtual bool DetachChild(Scaleform::GFx::DisplayObjectBase *);
 private:
     Scaleform::GFx::ButtonDef * GetButtonDef() const;
-    Scaleform::GFx::Button * GetButton() const;
+    Scaleform::GFx::Button * GetButton() const { return static_cast<Scaleform::GFx::Button *>(pDispObj); }
     void SetStateObject(Scaleform::GFx::Button::ButtonState, Scaleform::GFx::DisplayObject *);
     void SwitchStateIntl(Scaleform::GFx::Button::ButtonState);
 };

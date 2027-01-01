@@ -24,47 +24,51 @@ public:
         virtual void CopyGeomData(Scaleform::Render::TreeNode *, const Scaleform::Render::TreeNode &);
         virtual Scaleform::Render::TreeNode * CloneCreate(Scaleform::Render::ContextImpl::Context *) const;
         virtual bool CloneInit(Scaleform::Render::TreeNode *, Scaleform::Render::ContextImpl::Context *) const;
-        NodeData(Scaleform::Render::ContextImpl::NonlocalCloneArg<Scaleform::Render::TreeNode::NodeData>);
-        NodeData(Scaleform::Render::ContextImpl::EntryData::EntryType);
+        NodeData(ContextImpl::NonlocalCloneArg<NodeData> src) :
+            EntryData(ContextImpl::NonlocalCloneArg<EntryData>(*src.pC)),
+            M34(src->M34),
+            States(src->States),
+            Cx(src->Cx),
+            AproxLocalBounds(src->AproxLocalBounds),
+            AproxParentBounds(src->AproxParentBounds) {
+        }
+        NodeData(EntryType type) : EntryData(type, NF_Visible) { }
         static void expandByFilterBounds(const Scaleform::Render::Filter *, Scaleform::Render::Rect<float> *);
         bool expandByFilterBounds(Scaleform::Render::Rect<float> *, bool) const;
         void updateOriginalBoundState(const Scaleform::Render::Rect<float> &);
         virtual void ReleaseNodes() const;
-        void SetVisible(bool);
-        bool IsVisible() const { return (Flags & ET_Root) != 0; }
-        bool IsMaskNode() const;
-        bool HasMask() const;
-        bool HasFilter() const;
-        bool HasProjectionMatrix3D() const;
-        bool HasViewMatrix3D() const;
-        bool Is3D() const;
-        void Clear3D() { Flags &= ~0x200; }
+        void SetVisible(bool visible) {
+            Flags &= ~NF_Visible;
+            Flags |= visible ? NF_Visible : 0;
+        }
+        bool IsVisible() const { return (Flags & NF_Visible) != 0; }
+        bool IsMaskNode() const { return (Flags & NF_MaskNode) != 0; }
+        bool HasMask() const { return (Flags & NF_HasMask) != 0; }
+        bool HasFilter() const { return (Flags & NF_HasFilter) != 0; }
+        bool HasProjectionMatrix3D() const { return (Flags & NF_HasProjectionMatrix3D) != 0; }
+        bool HasViewMatrix3D() const { return (Flags & NF_HasViewMatrix3D) != 0; }
+        bool Is3D() const { return (Flags & NF_3D) != 0; }
+        void Clear3D() { Flags &= ~NF_3D; }
         unsigned int GetFlags() const { return Flags; }
-        Scaleform::Render::EdgeAAMode GetEdgeAAMode() const { return static_cast<Scaleform::Render::EdgeAAMode>(Flags & 0xC); }
+        EdgeAAMode GetEdgeAAMode() const { return (EdgeAAMode)(Flags & NF_EdgeAA_Mask); }
         void SetEdgeAAMode(Scaleform::Render::EdgeAAMode aeEdgeAAMode) {
-            Flags &= ~0xC;
+            Flags &= ~NF_EdgeAA_Mask;
             Flags |= static_cast<unsigned short>(aeEdgeAAMode);
         }
+
+            template <class S>
+            const S *GetState() const { return States.GetState<S>(); }
+
         Scaleform::Render::TreeNode * GetMaskOwner() const;
-        Scaleform::Render::Matrix2x4<float> & M2D();
-        const Scaleform::Render::Matrix2x4<float> & M2D() const;
-        Scaleform::Render::Matrix3x4<float> & M3D();
+        // Nodes that are not 3D use only the first two rows of the matrix.
+        Matrix2x4<float> &M2D() { return *(Matrix2x4<float> *)&M34; }
+        const Matrix2x4<float> &M2D() const { return *(const Matrix2x4<float> *)&M34; }
+        Matrix3x4<float> &M3D() { return M34; }
         const Scaleform::Render::Matrix3x4<float> & M3D() const { return M34; }
-        void SetMatrix(const Scaleform::Render::Matrix2x4<float> &);
-        void SetMatrix3D(const Scaleform::Render::Matrix3x4<float> &arMatrix3x4) {
-            M34.M[0][0] = arMatrix3x4.M[0][0];
-            M34.M[0][1] = arMatrix3x4.M[0][1];
-            M34.M[0][2] = arMatrix3x4.M[0][2];
-            M34.M[0][3] = arMatrix3x4.M[0][3];
-            M34.M[1][0] = arMatrix3x4.M[1][0];
-            M34.M[1][1] = arMatrix3x4.M[1][1];
-            M34.M[1][2] = arMatrix3x4.M[1][2];
-            M34.M[1][3] = arMatrix3x4.M[1][3];
-            M34.M[2][0] = arMatrix3x4.M[2][0];
-            M34.M[2][1] = arMatrix3x4.M[2][1];
-            M34.M[2][2] = arMatrix3x4.M[2][2];
-            M34.M[2][3] = arMatrix3x4.M[2][3];
-            Flags |= 0x200;
+        void SetMatrix(const Matrix2x4<float> &m) { M2D() = m; }
+        void SetMatrix3D(const Matrix3x4<float> &m) {
+            M34 = m;
+            Flags |= NF_3D;
         }
     private:
         Scaleform::Render::Matrix3x4<float> M34;  // 0x10
@@ -74,53 +78,80 @@ public:
         Scaleform::Render::Rect<float> AproxLocalBounds;  // 0x70
         Scaleform::Render::Rect<float> AproxParentBounds;  // 0x80
     };
-    Scaleform::Render::TreeNode::NodeData * GetWritableData(unsigned int);
-    const Scaleform::Render::TreeNode::NodeData * GetReadOnlyData() const;
-    const Scaleform::Render::TreeNode::NodeData * GetDisplayData() const;
+    SF_RENDER_CONTEXT_ENTRY_INLINES(NodeData)
+
     void CopyGeomData(const Scaleform::Render::TreeNode &);
     Scaleform::Render::TreeNode * Clone(Scaleform::Render::ContextImpl::Context *) const;
-    bool HasChanges(unsigned int) const;
+    bool HasChanges(unsigned changeBits) const {
+        ContextImpl::EntryChange *pchange = GetChange();
+        return pchange ? (pchange->ChangeBits & changeBits) != 0 : false;
+    }
+
     void SetMatrix(const Scaleform::Render::Matrix2x4<float> &);
-    const Scaleform::Render::Matrix2x4<float> & M2D() const;
+    const Matrix2x4<float> &M2D() const { return GetReadOnlyData()->M2D(); }
     void SetMatrix3D(const Scaleform::Render::Matrix3x4<float> &);
-    const Scaleform::Render::Matrix3x4<float> & M3D() const;
+    const Matrix3x4<float> &M3D() const { return GetReadOnlyData()->M3D(); }
     void SetViewMatrix3D(const Scaleform::Render::Matrix3x4<float> &);
     void ClearViewMatrix3D();
-    bool GetViewMatrix3D(Scaleform::Render::Matrix3x4<float> *) const;
+    bool GetViewMatrix3D(Matrix3x4<float> *pmatrix) const {
+        const ViewMatrix3DState *pstate = GetState<ViewMatrix3DState>();
+        if (!pstate)
+            return false;
+        *pmatrix = *pstate->GetViewMatrix3D();
+        return true;
+    }
     void SetProjectionMatrix3D(const Scaleform::Render::Matrix4x4<float> &);
     void ClearProjectionMatrix3D();
-    bool GetProjectionMatrix3D(Scaleform::Render::Matrix4x4<float> *) const;
+    bool GetProjectionMatrix3D(Matrix4x4<float> *pmatrix) const {
+        const ProjectionMatrix3DState *pstate = GetState<ProjectionMatrix3DState>();
+        if (!pstate)
+            return false;
+        *pmatrix = *pstate->GetProjectionMatrix3D();
+        return true;
+    }
     void CalcViewMatrix(Scaleform::Render::Matrix2x4<float> *) const;
-    void SetCxform(const Scaleform::Render::Cxform &);
-    const Scaleform::Render::Cxform & GetCxform() const;
+    void SetCxform(const Cxform &cx) { GetWritableData(Change_CxForm)->Cx = cx; }
+    const Cxform &GetCxform() const { return GetReadOnlyData()->Cx; }
     void SetVisible(bool);
-    bool IsVisible() const;
-    unsigned int GetFlags() const;
+    bool IsVisible() const { return GetReadOnlyData()->IsVisible(); }
+    unsigned GetFlags() const { return GetReadOnlyData()->GetFlags(); }
     void SetEdgeAAMode(Scaleform::Render::EdgeAAMode);
-    Scaleform::Render::EdgeAAMode GetEdgeAAMode() const;
-    const Scaleform::Render::State * GetState(Scaleform::Render::StateType) const;
+    EdgeAAMode GetEdgeAAMode() const { return GetReadOnlyData()->GetEdgeAAMode(); }
+    const State *GetState(StateType state) const;
+    template <class S>
+    const S *GetState() const { return GetReadOnlyData()->GetState<S>(); }
+
     void SetScale9Grid(const Scaleform::Render::Rect<float> &);
-    Scaleform::Render::Rect<float> GetScale9Grid() const;
-    bool HasScale9Grid() const;
+    Rect<float> GetScale9Grid() const {
+        const Scale9State *pstate = GetState<Scale9State>();
+        return pstate ? pstate->GetRect() : Rect<float>();
+    }
+    bool HasScale9Grid() const { return GetState<Scale9State>() != 0; }
     void SetBlendMode(Scaleform::Render::BlendMode);
-    Scaleform::Render::BlendMode GetBlendMode() const;
+    BlendMode GetBlendMode() const {
+        const BlendState *pstate = GetState<BlendState>();
+        return pstate ? pstate->GetBlendMode() : Blend_None;
+    }
     void SetMaskNode(Scaleform::Render::TreeNode *);
     Scaleform::Render::TreeNode * GetMaskNode() const;
     void SetFilters(const Scaleform::Render::FilterSet *);
-    const Scaleform::Render::FilterSet * GetFilters() const;
+    const FilterSet *GetFilters() const {
+        const FilterState *pstate = (const FilterState *)GetState(State_Filter);
+        return pstate ? pstate->GetFilters() : 0;
+    }
     void SetOrigScale9Parent(Scaleform::Render::TreeNode *);
     Scaleform::Render::TreeNode * GetOrigScale9Parent() const;
     void Clear3D();
-    bool Is3D() const;
-    bool IsMaskNode() const;
-    bool HasMask() const;
-    bool HasFilter() const;
-    bool HasProjectionMatrix3D() const;
-    bool HasViewMatrix3D() const;
+    bool Is3D() const { return GetReadOnlyData()->Is3D(); }
+    bool IsMaskNode() const { return GetReadOnlyData()->IsMaskNode(); }
+    bool HasMask() const { return GetReadOnlyData()->HasMask(); }
+    bool HasFilter() const { return GetReadOnlyData()->HasFilter(); }
+    bool HasProjectionMatrix3D() const { return GetReadOnlyData()->HasProjectionMatrix3D(); }
+    bool HasViewMatrix3D() const { return GetReadOnlyData()->HasViewMatrix3D(); }
     bool IsPartOfMask();
     Scaleform::Render::TreeNode * GetParent() const { return static_cast<Scaleform::Render::TreeNode *>(pParent); }
-    const Scaleform::Render::Rect<float> & GetAproxLocalBounds() const;
-    const Scaleform::Render::Rect<float> & GetAproxParentBounds() const;
+    const Rect<float> &GetAproxLocalBounds() const { return GetReadOnlyData()->AproxLocalBounds; }
+    const Rect<float> &GetAproxParentBounds() const { return GetReadOnlyData()->AproxParentBounds; }
     void SetRendererString(const char *);
     const char * GetRendererString() const;
     void SetRendererFloat(float);
@@ -135,6 +166,8 @@ protected:
     static void Release_Multiple(Scaleform::Render::TreeNode **, unsigned __int64);
 };
 
+// The children of a node. Up to two are stored here; more of them are in an array that copies share, and then bit 0 of pData[0] is set
+// and pData[1] is the capacity, or 0 when the array may not be changed.
 class TreeNodeArray {
 public:
     struct ArrayData {
@@ -147,15 +180,16 @@ public:
         unsigned __int64 Size;  // 0x8
         Scaleform::Render::TreeNode * pNodes[2];  // 0x10
     };
-    static bool hasArrayDataBit(unsigned __int64 aiValue) { return (static_cast<unsigned int>(aiValue) & 1) != 0; }
-    static Scaleform::Render::TreeNodeArray::ArrayData *toArrayData(unsigned __int64 aiValue) {
-        return reinterpret_cast<Scaleform::Render::TreeNodeArray::ArrayData *>(aiValue & ~0x1);
+    static bool hasArrayDataBit(UPInt data) { return (data & 1) != 0; }
+    static ArrayData *toArrayData(UPInt data) { return (ArrayData *)(data & ~(UPInt)1); }
+    bool hasArrayData() const { return hasArrayDataBit(pData[0]); }
+    ArrayData *getArrayData() const { return toArrayData(pData[0]); }
+    UPInt getCapacity() const { return pData[1]; }
+    void setArrayData(ArrayData *p, UPInt capacity) {
+        pData[0] = (UPInt)p | 1;
+        pData[1] = capacity;
     }
-    bool hasArrayData() const;
-    Scaleform::Render::TreeNodeArray::ArrayData * getArrayData() const;
-    unsigned __int64 getCapacity() const;
-    void setArrayData(Scaleform::Render::TreeNodeArray::ArrayData *, unsigned __int64);
-    void setCapacity(unsigned __int64 aiValue) { pNodes[1] = reinterpret_cast<Scaleform::Render::TreeNode *>(aiValue); }
+    void setCapacity(UPInt capacity) { pData[1] = capacity; }
     unsigned __int64 roundUpSize(unsigned __int64 aiValue) { return (aiValue + 1 & ~0x3) + 2; }
     unsigned __int64 calcIncreasedCapacity(unsigned __int64 aiValue) { return ((aiValue >> 1) + 1 + aiValue & ~0x3) + 2; }
     unsigned __int64 calcRemoveCapacity(unsigned __int64 aiValue, unsigned __int64 aiValue2) {
@@ -169,15 +203,27 @@ public:
         pNodes[1] = 0;
         pNodes[0] = 0;
     }
-    ~TreeNodeArray();
+    ~TreeNodeArray() {
+        if (hasArrayData())
+            getArrayData()->Release();
+    }
     void operator=(const Scaleform::Render::TreeNodeArray &);
-    unsigned __int64 GetSize() const;
-    Scaleform::Render::TreeNode * GetAt(unsigned __int64) const;
-    Scaleform::Render::TreeNode * operator[](unsigned __int64) const;
+    UPInt GetSize() const {
+        if (!pNodes[0])
+            return 0;
+        if (hasArrayData())
+            return getArrayData()->Size;
+        return pNodes[1] ? 2 : 1;
+    }
+    TreeNode *GetAt(UPInt index) const { return hasArrayData() ? getArrayData()->pNodes[index] : pNodes[index]; }
+    TreeNode *operator[](UPInt index) const { return GetAt(index); }
     Scaleform::Render::TreeNode * const * GetMultipleAt(unsigned __int64) const;
     bool Insert(unsigned __int64, Scaleform::Render::TreeNode *);
     bool Remove(unsigned __int64, unsigned __int64);
-    void SignalFrameCapture();
+    void SignalFrameCapture() {
+        if (hasArrayData())
+            setCapacity(0);
+    }
     union {
         Scaleform::Render::TreeNode * pNodes[2];  // 0x0
         unsigned __int64 pData[2];  // 0x0
@@ -189,10 +235,10 @@ public:
     class NodeData : public Scaleform::Render::ContextImpl::ContextData_ImplMixin<Scaleform::Render::TreeContainer::NodeData, Scaleform::Render::TreeNode::NodeData> {
     public:
         typedef Scaleform::Render::ContextImpl::ContextData_ImplMixin<Scaleform::Render::TreeContainer::NodeData, Scaleform::Render::TreeNode::NodeData> BaseClass;
-        NodeData(Scaleform::Render::ContextImpl::NonlocalCloneArg<Scaleform::Render::TreeContainer::NodeData>);
-        NodeData();
+        NodeData(ContextImpl::NonlocalCloneArg<NodeData> src) : BaseClass(ContextImpl::NonlocalCloneArg<BaseClass>(*src.pC)) { }
+        NodeData() : BaseClass(ET_Container) { }
     protected:
-        NodeData(Scaleform::Render::ContextImpl::EntryData::EntryType);
+        NodeData(EntryType type) : BaseClass(type) { }
     public:
         virtual void ReleaseNodes() const;
         virtual bool PropagateUp(Scaleform::Render::ContextImpl::Entry *) const;
@@ -201,34 +247,36 @@ public:
         virtual bool CloneInit(Scaleform::Render::TreeNode *, Scaleform::Render::ContextImpl::Context *) const;
         Scaleform::Render::TreeNodeArray Children;  // 0x90
     };
-    Scaleform::Render::TreeContainer::NodeData * GetWritableData(unsigned int);
-    const Scaleform::Render::TreeContainer::NodeData * GetReadOnlyData() const;
-    const Scaleform::Render::TreeContainer::NodeData * GetDisplayData() const;
+    SF_RENDER_CONTEXT_ENTRY_INLINES(NodeData)
+
     bool Insert(unsigned __int64, Scaleform::Render::TreeNode *);
     void Remove(unsigned __int64, unsigned __int64);
-    bool Add(Scaleform::Render::TreeNode *);
-    Scaleform::Render::TreeNode * GetAt(unsigned __int64) const;
-    unsigned __int64 GetSize() const;
+    bool Add(TreeNode *pnode) { return Insert(GetSize(), pnode); }
+    TreeNode *GetAt(UPInt index) const { return GetReadOnlyData()->Children.GetAt(index); }
+    UPInt GetSize() const { return GetReadOnlyData()->Children.GetSize(); }
 };
 
 class TreeRoot : public Scaleform::Render::TreeContainer {
 public:
     class NodeData : public Scaleform::Render::ContextImpl::ContextData_ImplMixin<Scaleform::Render::TreeRoot::NodeData, Scaleform::Render::TreeContainer::NodeData> {
     public:
-        NodeData();
-        Scaleform::Render::Color GetBackgroundColor() const;
+        typedef ContextImpl::ContextData_ImplMixin<NodeData, TreeContainer::NodeData> BaseClass;
+        NodeData() : BaseClass(ET_Root), BGColor(0) { }
+        Color GetBackgroundColor() const { return BGColor; }
         bool HasViewport() const { return VP.BufferWidth != 0 && VP.BufferHeight != 0; }
         Scaleform::Render::Viewport VP;  // 0xa0
         Scaleform::Render::Color BGColor;  // 0xcc
     };
-    Scaleform::Render::TreeRoot::NodeData * GetWritableData(unsigned int);
-    const Scaleform::Render::TreeRoot::NodeData * GetReadOnlyData() const;
-    const Scaleform::Render::TreeRoot::NodeData * GetDisplayData() const;
-    bool HasViewport() const;
-    const Scaleform::Render::Viewport & GetViewport() const;
-    Scaleform::Render::Color GetBackgroundColor() const;
+    SF_RENDER_CONTEXT_ENTRY_INLINES(NodeData)
+
+    bool HasViewport() const { return GetReadOnlyData()->HasViewport(); }
+    const Viewport &GetViewport() const { return GetReadOnlyData()->VP; }
+    Color GetBackgroundColor() const { return GetReadOnlyData()->BGColor; }
     void SetViewport(const Scaleform::Render::Viewport &);
-    void SetBackgroundColor(const Scaleform::Render::Color &);
+    void SetBackgroundColor(const Color &color) {
+        if (GetReadOnlyData()->BGColor != color)
+            GetWritableData(Change_Viewport)->BGColor = color;
+    }
 };
 
 }  // namespace Render

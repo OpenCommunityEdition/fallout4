@@ -34,6 +34,27 @@ public:
             m_data = apValue;
             m_size = auiValue;
         }
+        template <class T>
+        const T * getPtr() const { return reinterpret_cast<const T *>(m_data); }
+        template <class T>
+        void setObject(const T * object) {
+            m_data = reinterpret_cast<const unsigned char *>(object);
+            m_size = sizeof(T);
+        }
+        template <class T>
+        void setArray(const T * array, unsigned int size) {
+            m_data = reinterpret_cast<const unsigned char *>(array);
+            m_size = sizeof(T) * size;
+        }
+        template <class T>
+        void setArray(const hkArray<T, hkContainerHeapAllocator> & array) {
+            setArray<T>(array.isEmpty() ? 0 : array.begin(), array.getSize());
+        }
+        template <class T>
+        void getArray(hkArray<T, hkContainerHeapAllocator> & array) const {
+            int size = m_size / sizeof(T);
+            array.setDataUserFree(const_cast<T *>(getPtr<T>()), size, size);
+        }
         void * getDMAStart() const;
         int getDMASize() const;
         void setDMAStart(void *);
@@ -55,8 +76,12 @@ public:
     virtual void getDataChunks(unsigned int, float, hkaAnimation::DataChunk *, int) const;
     virtual int getMaxSizeOfCombinedDataChunks() const;
     virtual int getMaxDecompressionTempBytes() const;
-    virtual void getExtractedMotionReferenceFrame(float, hkQsTransformf &) const;
-    virtual void getExtractedMotionDeltaReferenceFrame(float, float, int, hkQsTransformf &, float, float) const;
+    virtual void getExtractedMotionReferenceFrame(float afValue, hkQsTransformf &arQsTransformf) const {
+        m_extractedMotion->getReferenceFrame(afValue, arQsTransformf);
+    }
+    virtual void getExtractedMotionDeltaReferenceFrame(float afValue, float afValue2, int aiValue, hkQsTransformf &arQsTransformf, float afValue3, float afValue4) const {
+        m_extractedMotion->getDeltaReferenceFrame(afValue, afValue2, aiValue, arQsTransformf, afValue3, afValue4);
+    }
     virtual unsigned int getNumAnnotations(float, float) const;
     virtual unsigned int getAnnotations(float, float, hkaAnimation::TrackAnnotation *, unsigned int) const;
     virtual bool requiresSkeleton() const;

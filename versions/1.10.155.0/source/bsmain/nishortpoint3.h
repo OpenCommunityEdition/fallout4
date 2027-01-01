@@ -83,9 +83,9 @@ public:
     NiNPShortPoint3 & operator-=(const NiNPShortPoint3 &);
     NiNPShortPoint3 & operator*=(float);
     NiNPShortPoint3 & operator/=(float);
-    float Length() const;
+    float Length() const { return NiSqrt(static_cast<float>(x * x + y * y + z * z)); }
     short SqrLength() const;
-    float XYLength() const;
+    float XYLength() const { return NiSqrt(static_cast<float>(x * x + y * y)); }
     short SqrXYLength() const;
     short Dot(const NiNPShortPoint3 &) const;
     NiNPShortPoint3 Cross(const NiNPShortPoint3 &) const;
@@ -95,7 +95,10 @@ public:
     void SetFloatX(float afX) { x = static_cast<int>(afX); }
     void SetFloatY(float afY) { y = static_cast<int>(afY); }
     void SetFloatZ(float afZ) { z = static_cast<int>(afZ); }
-    static const NiNPShortPoint3 &GetZERO();
+    static const NiNPShortPoint3 &GetZERO() {
+        static const NiNPShortPoint3 ZERO(0, 0, 0);
+        return ZERO;
+    }
     static const NiNPShortPoint3 &GetUNIT_X();
     static const NiNPShortPoint3 &GetUNIT_Y();
     static const NiNPShortPoint3 &GetUNIT_Z();

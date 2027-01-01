@@ -542,7 +542,7 @@ struct TextureStreamData {
 };
 
 struct ViewData {
-    ViewData();
+    ViewData() : kViewPort(0.0f, 1.0f, 1.0f, 0.0f), kViewDepthRange(NiPoint2::ZERO) {}
     NiRect<float> kViewPort;  // 0x0
     NiPoint2 kViewDepthRange;  // 0x10
     __m128 kViewUp;  // 0x20

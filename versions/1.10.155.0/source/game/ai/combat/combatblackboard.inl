@@ -1,8 +1,17 @@
 #include <new>
 #include <string.h>
+#include <type_traits>
 #include "bscore/bsassert.h"
+#include "bscore/bstset.h"
+#include "bscore/bsttuple.h"
 #include "bscore/memorycontexttracker.h"
+#include "bsmain/bspointerhandle.h"
 #include "game/ai/combat/combatobject.h"
+#ifdef BETAVERSION
+#include "game/ai/combat/combatdebugtext.h"
+#include "bsmain/bspointerhandlesmartpointer.h"
+#include "shared/misc/handlemanager.h"
+#endif
 #include "game/savegame/buffers/bgsloadgamebuffer.h"
 #include "game/savegame/buffers/bgssavegamebuffer.h"
 
@@ -100,17 +109,112 @@ bool CombatBlackboard::HasData(const CombatBlackboardKey<BSTSet<T> > &arKey, con
     return pSet && pSet->GetIsElement(arData);
 }
 
-// How the types of values are saved, loaded and merged. A value of a class saves itself unless there is a function for it here.
+// How the types of values are saved, loaded and merged: a reference to a form by the ID of the form, an object of the combat AI through its manager,
+// and anything else by itself.
 namespace CombatBlackboardUtilities {
 
+enum VALUE_TYPE {
+    VT_OBJECT,
+    VT_FORM,
+    VT_COMBAT_OBJECT,
+    VT_TUPLE,
+    VT_SET,
+};
+
 template <class T>
-void SaveObject(BGSSaveGameBuffer *apSaveGameBuffer, T &arObject) {
+struct ValueType {
+    static const VALUE_TYPE eType = VT_OBJECT;
+};
+
+template <class T>
+struct ValueType<const T> : public ValueType<T> {};
+
+template <class T>
+struct ValueType<T *> {
+    static const VALUE_TYPE eType = std::is_base_of<TESForm, T>::value ? VT_FORM : VT_COMBAT_OBJECT;
+};
+
+template <class T, class U>
+struct ValueType<BSPointerHandle<T, U> > {
+    static const VALUE_TYPE eType = VT_FORM;
+};
+
+template <class T>
+struct ValueType<NiPointer<T> > {
+    static const VALUE_TYPE eType = VT_COMBAT_OBJECT;
+};
+
+template <class T, class U>
+struct ValueType<BSTTuple<T, U> > {
+    static const VALUE_TYPE eType = VT_TUPLE;
+};
+
+template <class T>
+struct ValueType<BSTSet<T> > {
+    static const VALUE_TYPE eType = VT_SET;
+};
+
+template <class T>
+typename std::enable_if<ValueType<T>::eType == VT_OBJECT>::type SaveObject(BGSSaveGameBuffer *apSaveGameBuffer, T &arObject) {
     arObject.SaveGame(apSaveGameBuffer);
 }
 
 template <class T>
-void LoadObject(BGSLoadGameBuffer *apLoadGameBuffer, T &arObject) {
+typename std::enable_if<ValueType<T>::eType == VT_OBJECT>::type LoadObject(BGSLoadGameBuffer *apLoadGameBuffer, T &arObject) {
     arObject.LoadGame(apLoadGameBuffer);
+}
+
+template <class T>
+typename std::enable_if<ValueType<T>::eType == VT_FORM>::type SaveObject(BGSSaveGameBuffer *apSaveGameBuffer, T &arObject) {
+    apSaveGameBuffer->SaveFormID(arObject, 0);
+}
+
+template <class T>
+typename std::enable_if<ValueType<T>::eType == VT_FORM>::type LoadObject(BGSLoadGameBuffer *apLoadGameBuffer, T &arObject) {
+    apLoadGameBuffer->LoadFormID(arObject);
+}
+
+template <class T>
+typename std::enable_if<ValueType<T>::eType == VT_TUPLE>::type SaveObject(BGSSaveGameBuffer *apSaveGameBuffer, T &arObject) {
+    SaveObject(apSaveGameBuffer, arObject.First);
+    SaveObject(apSaveGameBuffer, arObject.Second);
+}
+
+template <class T>
+typename std::enable_if<ValueType<T>::eType == VT_TUPLE>::type LoadObject(BGSLoadGameBuffer *apLoadGameBuffer, T &arObject) {
+    LoadObject(apLoadGameBuffer, arObject.First);
+    LoadObject(apLoadGameBuffer, arObject.Second);
+}
+
+template <class T>
+typename std::enable_if<ValueType<T>::eType == VT_SET>::type SaveObject(BGSSaveGameBuffer *apSaveGameBuffer, T &arObject) {
+    const T *pset = &arObject;
+    unsigned int isaveGameCount = pset ? pset->QSize() : 0;
+    apSaveGameBuffer->SaveVariableSizedValue(isaveGameCount);
+    arObject.ForEach([&](const typename T::ElemType &arElement) -> BSContainer::ForEachResult {
+        SaveObject(apSaveGameBuffer, arElement);
+        return BSContainer::Continue;
+    });
+}
+
+template <class T>
+typename std::enable_if<ValueType<T>::eType == VT_SET>::type LoadObject(BGSLoadGameBuffer *apLoadGameBuffer, T &arObject) {
+    unsigned int isaveGameCount = apLoadGameBuffer->LoadVariableSizedValue();
+    for (unsigned int i = 0; i < isaveGameCount; i++) {
+        typename T::ElemType data;
+        LoadObject(apLoadGameBuffer, data);
+        arObject.AddElement(data);
+    }
+}
+
+template <class T>
+typename std::enable_if<ValueType<T>::eType == VT_COMBAT_OBJECT>::type SaveObject(BGSSaveGameBuffer *apSaveGameBuffer, T &arObject) {
+    arObject->Save(apSaveGameBuffer, arObject);
+}
+
+template <class T>
+typename std::enable_if<ValueType<T>::eType == VT_COMBAT_OBJECT>::type LoadObject(BGSLoadGameBuffer *apLoadGameBuffer, T &arObject) {
+    arObject->Load(apLoadGameBuffer, arObject);
 }
 
 // What both blackboards have keeps the first value, except times, where the later one wins. True if the second value was taken.
@@ -119,39 +223,116 @@ inline bool MergeObjects(...) {
 }
 
 template <class T>
-bool MergeObjects(T &arObject1, const T &arObject2) {
+typename std::enable_if<ValueType<T>::eType == VT_COMBAT_OBJECT && !std::is_pointer<T>::value, bool>::type MergeObjects(T &arObject1, const T &arObject2) {
     return false;
 }
 
-template <>
-inline bool MergeObjects(AITimer &arObject1, const AITimer &arObject2) {
+template <class T>
+typename std::enable_if<std::is_same<T, AITimer>::value, bool>::type MergeObjects(T &arObject1, const T &arObject2) {
     bool bResult = arObject1.QEndTime() > arObject2.QEndTime();
     arObject1 = bResult ? arObject2 : arObject1;
     return bResult;
 }
 
-template <>
-inline bool MergeObjects(AITimeStamp &arObject1, const AITimeStamp &arObject2) {
+template <class T>
+typename std::enable_if<std::is_same<T, AITimeStamp>::value, bool>::type MergeObjects(T &arObject1, const T &arObject2) {
     bool bResult = arObject1 < arObject2;
     arObject1 = bResult ? arObject2 : arObject1;
     return bResult;
 }
 
+template <class T>
+typename std::enable_if<ValueType<T>::eType == VT_TUPLE, bool>::type MergeObjects(T &arObject1, const T &arObject2) {
+    return MergeObjects(arObject1.First, arObject2.First) | MergeObjects(arObject1.Second, arObject2.Second);
+}
+
+template <class T>
+typename std::enable_if<ValueType<T>::eType == VT_SET, bool>::type MergeObjects(T &arObject1, const T &arObject2) {
+    arObject2.ForEach([&](const typename T::ElemType &arElement) -> BSContainer::ForEachResult {
+        arObject1.AddElement(arElement);
+        return BSContainer::Continue;
+    });
+    return true;
+}
+
+#ifdef BETAVERSION
+inline void DisplayDebugText(const CombatDebugText &arDebugText, ...) {
+    arDebugText.Print("Unknown");
+}
+
+template <class T>
+typename std::enable_if<std::is_same<T, TESObjectREFR *>::value>::type DisplayDebugText(const CombatDebugText &arDebugText, const T &arObject) {
+    arDebugText.Print("%s (%08X)", arObject ? arObject->GetFormEditorID() : "NONE", arObject ? arObject->GetFormID() : 0);
+}
+
+template <class T>
+typename std::enable_if<ValueType<T>::eType == VT_FORM && !std::is_pointer<T>::value>::type DisplayDebugText(const CombatDebugText &arDebugText,
+                                                                                                             const T &arObject) {
+    BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > spref(arObject);
+    DisplayDebugText(arDebugText, static_cast<TESObjectREFR *>(spref));
+}
+
+template <class T>
+typename std::enable_if<std::is_same<T, AITimer>::value>::type DisplayDebugText(const CombatDebugText &arDebugText, const T &arObject) {
+    arDebugText.Print("%.2f/%.2f", arObject.DisplayElapsedTime(), arObject.QTargetTime());
+}
+
+template <class T>
+typename std::enable_if<std::is_same<T, AITimeStamp>::value>::type DisplayDebugText(const CombatDebugText &arDebugText, const T &arObject) {
+    arDebugText.Print("%.2fs", arObject.DisplayElapsedTime());
+}
+
+template <class T>
+typename std::enable_if<ValueType<T>::eType == VT_TUPLE>::type DisplayDebugText(const CombatDebugText &arDebugText, const T &arObject) {
+    DisplayDebugText(arDebugText, arObject.First);
+    arDebugText.Print(" ");
+    DisplayDebugText(arDebugText, arObject.Second);
+}
+
+template <class T>
+typename std::enable_if<ValueType<T>::eType == VT_COMBAT_OBJECT && !std::is_pointer<T>::value>::type DisplayDebugText(const CombatDebugText &arDebugText,
+                                                                                                                      const T &arObject) {
+    arDebugText.Print("Unknown");
+}
+
+template <class T>
+typename std::enable_if<ValueType<T>::eType == VT_SET>::type DisplayDebugText(const CombatDebugText &arDebugText, const T &arObject) {
+    unsigned int uicount = 0;
+    arDebugText.Indent(8);
+    arObject.ForEach([&](const typename T::ElemType &arData) -> BSContainer::ForEachResult {
+        arDebugText.FlushLine();
+        arDebugText.Print("Element %u: ", uicount++);
+        DisplayDebugText(arDebugText, arData);
+        return BSContainer::Continue;
+    });
+    arDebugText.Indent(-8);
+}
+#endif
+
 }  // namespace CombatBlackboardUtilities
 
 template <class T, class U>
 void CombatBlackboardMember<T, U>::MergeObjects(void *apObject1, const void *apObject2) const {
-    CombatBlackboardUtilities::MergeObjects<U>(*static_cast<U *>(apObject1), *static_cast<const U *>(apObject2));
+    CombatBlackboardUtilities::MergeObjects(*static_cast<U *>(apObject1), *static_cast<const U *>(apObject2));
 }
+
+#ifdef BETAVERSION
+template <class T, class U>
+void CombatBlackboardMember<T, U>::DisplayDebugText(const CombatDebugText &arDebugText, void *apObject) const {
+    arDebugText.Print("%s: ", this->QName().QString());
+    CombatBlackboardUtilities::DisplayDebugText(arDebugText, *static_cast<U *>(apObject));
+    arDebugText.FlushLine();
+}
+#endif
 
 template <class T, class U>
 void CombatBlackboardMember<T, U>::SaveObject(BGSSaveGameBuffer *apSaveGameBuffer, void *apObject) const {
-    CombatBlackboardUtilities::SaveObject<U>(apSaveGameBuffer, *static_cast<U *>(apObject));
+    CombatBlackboardUtilities::SaveObject(apSaveGameBuffer, *static_cast<U *>(apObject));
 }
 
 template <class T, class U>
 void CombatBlackboardMember<T, U>::LoadObject(BGSLoadGameBuffer *apLoadGameBuffer, void *apObject) const {
-    CombatBlackboardUtilities::LoadObject<U>(apLoadGameBuffer, *static_cast<U *>(apObject));
+    CombatBlackboardUtilities::LoadObject(apLoadGameBuffer, *static_cast<U *>(apObject));
 }
 
 template <class T>

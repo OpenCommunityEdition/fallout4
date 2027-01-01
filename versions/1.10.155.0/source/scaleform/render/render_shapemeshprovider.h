@@ -62,11 +62,13 @@ public:
     void AttachShape(Scaleform::Render::ShapeDataInterface *, Scaleform::Render::ShapeDataInterface *);
     virtual bool GetData(Scaleform::Render::MeshBase *, Scaleform::Render::VertexOutput *, unsigned int);
     virtual void OnEvict(Scaleform::Render::MeshBase *) {}
-    virtual Scaleform::Render::Rect<float> GetIdentityBounds() const;
+    virtual Scaleform::Render::Rect<float> GetIdentityBounds() const { return IdentityBounds; }
     virtual Scaleform::Render::Rect<float> GetBounds(const Scaleform::Render::Matrix2x4<float> &) const;
     virtual Scaleform::Render::Rect<float> GetCorrectBounds(const Scaleform::Render::Matrix2x4<float> &, float, Scaleform::Render::StrokeGenerator *, const Scaleform::Render::ToleranceParams *) const;
     bool HitTestShape(const Scaleform::Render::Matrix2x4<float> &, float, float, float, Scaleform::Render::StrokeGenerator *, const Scaleform::Render::ToleranceParams *, Scaleform::Render::Scale9GridInfo *) const;
-    virtual bool HitTestShape(const Scaleform::Render::Matrix2x4<float> &, float, float, float, Scaleform::Render::StrokeGenerator *, const Scaleform::Render::ToleranceParams *) const;
+    virtual bool HitTestShape(const Scaleform::Render::Matrix2x4<float> &arMatrix2x4, float afValue, float afValue2, float afValue3, Scaleform::Render::StrokeGenerator *apStrokeGenerator, const Scaleform::Render::ToleranceParams *apToleranceParams) const {
+        return HitTestShape(arMatrix2x4, afValue, afValue2, afValue3, apStrokeGenerator, apToleranceParams, 0);
+    }
     virtual unsigned int GetLayerCount() const;
     virtual unsigned int GetFillCount(unsigned int, unsigned int) const;
     virtual void GetFillData(Scaleform::Render::FillData *, unsigned int, unsigned int, unsigned int);
@@ -75,9 +77,11 @@ public:
     unsigned int GetStrokeStyleCount() const { return pShapeData->GetStrokeStyleCount(); }
     void GetFillStyle(unsigned int, Scaleform::Render::FillStyleType *, float) const;
     void GetStrokeStyle(unsigned int, Scaleform::Render::StrokeStyleType *, float) const;
-    unsigned int GetLayerStroke(unsigned int) const;
-    unsigned int GetLayerStartPos(unsigned int) const;
-    unsigned int GetStyleByFillIdx(unsigned int, unsigned int) const;
+    unsigned int GetLayerStroke(unsigned int auiValue) const { return DrawLayers[auiValue].StrokeStyle; }
+    unsigned int GetLayerStartPos(unsigned int auiValue) const { return DrawLayers[auiValue].StartPos; }
+    unsigned int GetStyleByFillIdx(unsigned int auiValue, unsigned int auiValue2) const {
+        return FillToStyleTable[DrawLayers[auiValue].StartFill + auiValue2];
+    }
     bool HasGradientMorph() const;
     bool HasStrokes() const;
     const Scaleform::Render::ShapeDataInterface * GetShapeData() const { return pShapeData; }

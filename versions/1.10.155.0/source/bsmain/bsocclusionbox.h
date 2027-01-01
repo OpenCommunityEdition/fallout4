@@ -26,7 +26,10 @@ public:
     virtual unsigned int GetDebugGeomShapeSize();
 #endif
     const NiPoint3 &QHalfExtents() const;
-    void SetHalfExtents(const NiPoint3 &arHalfExtents);
+    void SetHalfExtents(const NiPoint3 &arHalfExtents) {
+        kHalfExtents = arHalfExtents;
+        bDirtyVertices = true;
+    }
     void UpdateVertices();
     void GetVertices(NiPoint3 *apPoints);
     bool UpdateFrustumPlanes(const NiCamera &aCamera);
@@ -36,7 +39,7 @@ public:
         return kCachedPlanes[1];
     }
     bool GetFrustumPlanes(const NiCamera &aCamera, NiFrustumPlanes &akPlanes0, NiFrustumPlanes &akPlanes1);
-    const NiFrustumPlanes &QCachedPlanes(unsigned int auiIndex);
+    const NiFrustumPlanes &QCachedPlanes(unsigned int auiIndex) { return kCachedPlanes[auiIndex]; }
     bool WithinFrustum(const NiCamera &aCamera, const NiFrustumPlanes &aPlanes);
     bool WithinFrustumFullTest(const NiCamera &aCamera, const NiFrustumPlanes &aPlanes);
     bool CompletelyWithinFrustum(const NiFrustumPlanes &aPlanes);

@@ -87,11 +87,15 @@ public:
 
 class MeshBase : public Scaleform::RefCountBase<Scaleform::Render::MeshBase, 68>, public Scaleform::Render::MeshStagingNode {
 public:
-    virtual bool IsEvicted() const;
+    virtual bool IsEvicted() const { return StagingBufferSize == 0; }
     MeshBase(Scaleform::Render::Renderer2DImpl *, Scaleform::Render::MeshProvider *, const Scaleform::Render::Matrix2x4<float> &, float, unsigned int, unsigned int);
     Scaleform::Render::MeshProvider * GetProvider() const;
     void ClearProvider();
-    void OnEvictProviderNotify();
+    void OnEvictProviderNotify() {
+        Scaleform::Render::MeshProvider *pProvider2 = pProvider;
+        if (pProvider2)
+            pProvider2->OnEvict(this);
+    }
     Scaleform::Render::Renderer2DImpl * GetRenderer() const;
     const Scaleform::Render::Matrix2x4<float> & GetViewMatrix() const;
     float GetMorphRatio() const;
@@ -261,7 +265,10 @@ public:
     unsigned char GetTextureCount() const;
     unsigned char GetTextureMatrixCount() const;
     unsigned __int64 GetHashValue() const;
-    bool RequiresBlend() const;
+    bool RequiresBlend() const {
+        bool bRequiresBlend = Data.RequiresBlend();
+        return bRequiresBlend;
+    }
     static bool IsSolid(Scaleform::Render::PrimitiveFillType);
     static bool HasTexture(Scaleform::Render::PrimitiveFillType);
     const Scaleform::Render::PrimitiveFillData & GetData() const;
@@ -280,7 +287,7 @@ class PrimitiveFillManager : public Scaleform::RefCountBase<Scaleform::Render::P
 public:
     typedef Scaleform::HashSetLH<Scaleform::Render::PrimitiveFill *, Scaleform::Render::PrimitiveFill::PtrHashFunctor, Scaleform::Render::PrimitiveFill::PtrHashFunctor, 2, Scaleform::HashsetCachedEntry<Scaleform::Render::PrimitiveFill *, Scaleform::Render::PrimitiveFill::PtrHashFunctor> > FillHashSet;
     typedef Scaleform::HashSetLH<Scaleform::Render::GradientImage *, Scaleform::Render::GradientImage::PtrHashFunctor, Scaleform::Render::GradientImage::PtrHashFunctor, 2, Scaleform::HashsetCachedEntry<Scaleform::Render::GradientImage *, Scaleform::Render::GradientImage::PtrHashFunctor> > GradientHashSet;
-    PrimitiveFillManager(Scaleform::Render::HAL *);
+    PrimitiveFillManager(Scaleform::Render::HAL *apHAL) : pHAL(apHAL) {}
     virtual ~PrimitiveFillManager();
     Scaleform::Render::PrimitiveFill * CreateFill(const Scaleform::Render::FillData &, Scaleform::Ptr<Scaleform::Render::Image> *, Scaleform::Render::TextureManager *, float);
     Scaleform::Render::PrimitiveFill * CreateFill(const Scaleform::Render::PrimitiveFillData &);
@@ -329,12 +336,16 @@ enum CacheType {
 
 class RQCacheInterface {
 public:
-    RQCacheInterface();
+    RQCacheInterface() {
+        LockFlags = 0;
+        pCaches[0] = 0;
+        pCaches[1] = 0;
+    }
     Scaleform::Render::CacheBase * GetCache(Scaleform::Render::CacheType) const;
     void SetCache(Scaleform::Render::CacheType aeCacheType, Scaleform::Render::CacheBase *apCacheBase) {
         pCaches[aeCacheType] = apCacheBase;
     }
-    bool AreCachesLocked() const;
+    bool AreCachesLocked() const { return LockFlags != 0; }
     void UnlockCaches();
     void SetCacheLocked(Scaleform::Render::CacheType);
     void ClearCacheLocked(Scaleform::Render::CacheType);
@@ -439,8 +450,8 @@ public:
     void ClearCacheItem();
     Scaleform::Render::MeshCacheItem * GetCacheItem() const;
     void SetCacheItem(Scaleform::Render::MeshCacheItem *apMeshCacheItem) { MeshNode.SetMeshItem(apMeshCacheItem); }
-    bool IsVirtual() const;
-    bool IsInstanced() const;
+    bool IsVirtual() const { return (Type == DP_Virtual) ? true : false; }
+    bool IsInstanced() const { return (Type == DP_Instanced) ? true : false; }
     static Scaleform::Render::PrimitiveBatch * Create(Scaleform::Render::Primitive *, Scaleform::Render::PrimitiveBatch::BatchType, unsigned int, unsigned int);
     void RemoveAndFree();
     void CalcMeshSizes(unsigned int *, unsigned int *);
@@ -479,7 +490,7 @@ public:
     virtual ~ComplexMesh();
     Scaleform::Render::PrimitiveFillManager * GetFillManager();
     void RemoveMeshCacheItem(Scaleform::Render::MeshCacheItem *);
-    virtual bool IsEvicted() const;
+    virtual bool IsEvicted() const { return (!pCacheMeshItem && StagingBufferSize == 0) ? true : false; }
     bool IsAllocTooBig() const;
     void SetAllocTooBig();
     Scaleform::Render::HAL * GetHAL() const;
@@ -507,7 +518,7 @@ private:
 
 class MaskPrimitive : public Scaleform::RefCountBase<Scaleform::Render::MaskPrimitive, 67>, public Scaleform::Render::RenderQueueItem::Interface {
 public:
-    MaskPrimitive();
+    MaskPrimitive() {}
     unsigned __int64 GetMaskCount() const;
     const Scaleform::Render::MatrixPoolImpl::HMatrix * GetMaskAreaMatrices() const;
     const Scaleform::Render::MatrixPoolImpl::HMatrix & GetMaskAreaMatrix(unsigned __int64) const;

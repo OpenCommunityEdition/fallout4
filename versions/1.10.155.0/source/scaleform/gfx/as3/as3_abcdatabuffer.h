@@ -14,7 +14,11 @@ namespace AS3 {
 
 class AbcDataBuffer : public Scaleform::RefCountBase<Scaleform::GFx::AS3::AbcDataBuffer, 263> {
 public:
-    AbcDataBuffer(const Scaleform::String &, unsigned int, unsigned int);
+    AbcDataBuffer(const Scaleform::String &arString, unsigned int auiValue, unsigned int auiValue2) :
+        Name(arString),
+        DataSize(auiValue2),
+        Flags(static_cast<unsigned char>(auiValue)) {
+    }
     SF_MEMORY_REDEFINE_NEW(AbcDataBuffer, 2)
     static void *operator new(Scaleform::UPInt, void *ptr) { return ptr; }
     static void operator delete(void *, void *) { }

@@ -8,7 +8,8 @@ namespace BSStreamer { class ScrapStreamer; }
 class BGSGodRays : public TESForm {
 public:
     struct GodRaysData {
-        GodRaysData();
+        GodRaysData()
+            : ColorAir(0.18f, 0.46f, 1.0f), ColorBack(1.0f, 1.0f, 1.0f), ColorFwd(1.0f, 0.5f, 0.25f), Intensity(1.0f), ScatterAir(3.0f), ScatterBack(2.0f), ScatterFwd(4.0f), PhaseBack(0.0f), PhaseFwd(0.75f) {}
         void Clear();
         void LoadFrom(const BSStreamer::ScrapStreamer &arStreamer);
         NiColor ColorAir;

@@ -20,7 +20,10 @@ public:
     void SetLinearWFloat(float);
     const __m128 & QLinear() const { return Linear; }
     const __m128 & QAngular() const { return Angular; }
-    void operator+=(const BSCurrent::Velocities & arSource);
+    void operator+=(const BSCurrent::Velocities & arSource) {
+        Linear = _mm_add_ps(Linear, arSource.Linear);
+        Angular = _mm_add_ps(Angular, arSource.Angular);
+    }
 protected:
     static void SetVel(const __m128 &arVel, __m128 &arDest);
     static void SetWAsFloat(__m128 &arDest, float afFloat);
@@ -78,11 +81,11 @@ public:
     const BSCurrent::Action *GetNext() const;
     bool TestAndApply(const BSCurrent::Point &arPoint, BSCurrent::Velocities &arAccum) const;
     void Clear();
-    const __m128 &Get(unsigned int auiIndex) const;
+    const __m128 &Get(unsigned int auiIndex) const { return ParamA[auiIndex]; }
 private:
-    void Set(unsigned int auiIndex, const __m128 &arValue);
+    void Set(unsigned int auiIndex, const __m128 &arValue) { ParamA[auiIndex] = arValue; }
     void SetType(BSCurrent::Action::TYPE aeType);
-    void ApplySimple(BSCurrent::Velocities &arDest) const;
+    void ApplySimple(BSCurrent::Velocities &arDest) const { arDest += *this; }
     void Apply(BSCurrent::Velocities &arDest, const __m128 &arRes) const;
     bool SphereVsPoint(const BSCurrent::Point &arPoint, __m128 &arResult) const;
     bool CapsuleVsPoint(const BSCurrent::Point &arPoint, __m128 &arResult) const;
@@ -101,7 +104,7 @@ public:
     void Clear();
     BSCurrent::Action *QFirst() const { return reinterpret_cast<BSCurrent::Action *>(pBuffer); }
     const BSCurrent::Action *GetNext(const BSCurrent::Action *apAction) const;
-    BSCurrent::Action *GetAt(unsigned int auiSize) const;
+    BSCurrent::Action *GetAt(unsigned int auiSize) const { return reinterpret_cast<BSCurrent::Action *>(pBuffer + auiSize); }
     unsigned int QCount() const { return uiCount; }
     const __m128 *QBase() const { return pBuffer; }
     unsigned int QEffectiveSize() const { return uiEffectiveSize; }

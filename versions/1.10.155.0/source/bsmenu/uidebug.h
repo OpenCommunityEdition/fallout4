@@ -2,6 +2,7 @@
 #include "bscore/bstcachedcalculation.h"
 #ifdef BETAVERSION
 #include "bscore/bsstring.h"
+#include "bscore/bstglobalevent.h"
 #include "bscore/bstobjectarena.h"
 #include "bssystem/bsfixedstring.h"
 #endif
@@ -17,17 +18,26 @@ public:
 #ifdef BETAVERSION
 template <class T>
 struct OverlayEventT {
-    OverlayEventT(const BSTObjectArena<BSStaticStringT<384>, BSTObjectArenaHeapAlloc, 64> &arMessages);
+    OverlayEventT(const BSTObjectArena<BSStaticStringT<384>, BSTObjectArenaHeapAlloc, 64> &arMessages) : pMessages(&arMessages) {}
     const BSTObjectArena<BSStaticStringT<384>, BSTObjectArenaHeapAlloc, 64> *pMessages;
 };
 
 template <class T>
 class UIDebugLoggerT {
 public:
-    UIDebugLoggerT();
-    ~UIDebugLoggerT();
-    void SendDebugLogEvent();
-    void ClearLogStrings();
+    UIDebugLoggerT() {}
+
+    ~UIDebugLoggerT() {
+        ClearLogStrings();
+        BSTGlobalEvent::Notify(T(LogStringsArena));
+    }
+
+    void SendDebugLogEvent() {
+        BSTGlobalEvent::Notify(T(LogStringsArena));
+        ClearLogStrings();
+    }
+
+    void ClearLogStrings() { LogStringsArena.Clear(false); }
 protected:
     void AddLine(const char *apLine);
     void PrintStringArray(const char *asHeader, const char *asEmptyText, const char *asSeperator, const BSTObjectArena<BSFixedString, BSTObjectArenaScrapAlloc, 32> &arkStringArray);

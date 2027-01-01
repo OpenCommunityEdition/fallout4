@@ -4,6 +4,7 @@
 #include "bsscript/bsscriptobject.h"
 #include "bsscript/bsscriptobjectbindpolicy.h"
 #include "bsscript/bsscriptobjecttypeinfo.h"
+#include "bsscript/bsscripttypetraits.h"
 
 // The classes of the game that scripts can use. Each has uiTypeID, by which the virtual machine knows its script type. A script variable
 // holds an object of

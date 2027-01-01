@@ -52,7 +52,7 @@ public:
 class ScopedRenderEvent {
 public:
     ScopedRenderEvent(Scaleform::Render::RenderEvent &, Scaleform::String, bool);
-    ~ScopedRenderEvent();
+    ~ScopedRenderEvent() { EventObj.End(); }
     Scaleform::Render::ScopedRenderEvent & operator=(const Scaleform::Render::ScopedRenderEvent &);
 private:
     Scaleform::Render::RenderEvent & EventObj;  // 0x0

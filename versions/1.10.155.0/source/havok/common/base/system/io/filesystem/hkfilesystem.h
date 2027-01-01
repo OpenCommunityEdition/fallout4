@@ -36,8 +36,8 @@ public:
         OPEN_DEFAULT_WRITE = 3,
     };
     struct TimeStamp {
-        TimeStamp(unsigned __int64);
-        TimeStamp();
+        TimeStamp() : m_time(0) {}
+        TimeStamp(unsigned __int64 time) : m_time(time) {}
         unsigned int operator==(const TimeStamp &) const;
         unsigned int operator<(const TimeStamp &) const;
         unsigned int operator>(const TimeStamp &) const;
@@ -55,13 +55,13 @@ public:
         };
         typedef hkFlags<Entry::FlagValues, unsigned int> Flags;
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(Entry);
-        Entry();
+        Entry() : m_fs(0), m_size(-1), m_flags(0) {}
         unsigned int isDir() const;
         unsigned int isFile() const;
         const char *getPath() const;
         const char *getName() const;
         TimeStamp getMtime() const;
-        __int64 getSize() const;
+        __int64 getSize() const { return m_size; }
         void setPath(hkFileSystem *, const char *);
         void setMtime(TimeStamp);
         void setSize(__int64);
@@ -85,7 +85,7 @@ public:
         HK_DECLARE_PLACEMENT_ALLOCATOR();
         Iterator(hkFileSystem *, const char *, const char *);
         bool advance();
-        const Entry &current() const;
+        const Entry &current() const { return m_entry; }
         void recurseInto(const char *);
         static bool nameAcceptable(const char *, const char *);
     private:
@@ -99,11 +99,11 @@ public:
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(DirectoryListing);
         DirectoryListing(hkMemoryAllocator *, const char *);
         void clear();
-        void addEntry(const Entry &);
+        void addEntry(const Entry &entry) { m_entries.pushBack(entry); }
         void addDirectory(const char *);
         void addFile(const char *, TimeStamp, __int64);
         const hkArrayBase<Entry> &getEntries() const;
-        void setFs(hkFileSystem *);
+        void setFs(hkFileSystem *fs) { m_fs = fs; }
         hkBool isEmpty() const;
     private:
         hkArray<Entry, hkContainerHeapAllocator> m_entries;
@@ -112,8 +112,8 @@ public:
     };
     virtual hkRefNew<hkStreamReader> openReader(const char *, OpenFlags) = 0;
     virtual hkRefNew<hkStreamWriter> openWriter(const char *, OpenFlags) = 0;
-    virtual Result remove(const char *path);
-    virtual Result mkdir(const char *path);
+    virtual Result remove(const char *path) { return RESULT_NOT_IMPLEMENTED; }
+    virtual Result mkdir(const char *path) { return RESULT_NOT_IMPLEMENTED; }
     virtual Result stat(const char *, Entry &) = 0;
     virtual hkRefNew<Iterator::Impl> createIterator(const char *, const char *) = 0;
     HK_DECLARE_CLASS_ALLOCATOR(hkFileSystem);

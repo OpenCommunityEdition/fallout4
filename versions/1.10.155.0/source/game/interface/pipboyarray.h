@@ -7,7 +7,11 @@
 #include "game/interface/pipboyprimitivevalue.h"
 
 #undef BS_FILE
+#ifdef BS_ALT_PIPBOYARRAY   // some objects found this header by another path
+#define BS_FILE "g:\\_f4\\code\\gamesln\\game\\interface\\menus\\../PipboyArray.h"
+#else
 #define BS_FILE "g:\\_f4\\code\\gamesln\\game\\interface\\PipboyArray.h"
+#endif
 
 class BSBinarySerializer;
 class BSTArrayHeapAllocator;

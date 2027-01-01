@@ -113,7 +113,7 @@ public:
     float QFlickerMovementAmplitude() const;
     void SetFlickerMovementAmplitude(float);
     unsigned int GetColor() { return data.color; }
-    void SetColor(int aiRed, int aiGreen, int aiBlue);
+    void SetColor(int aiRed, int aiGreen, int aiBlue) { data.color = RGB(aiRed, aiGreen, aiBlue); }
     void SetColor(unsigned int);
     float GetFade() { return fFade; }
     void SetFade(float);

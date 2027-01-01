@@ -1,5 +1,6 @@
 #pragma once
 #include "gamebryo/corelibs/nimain/nipoint3.h"
+#include <string.h>
 
 class NiBox;
 class NiStream;
@@ -7,9 +8,7 @@ class NiStream;
 class NiBox {
 public:
     NiBox() : m_kCenter(NiPoint3::ZERO) {
-        for (int i = 0; i < 9; i++) {
-            ((float *)m_akAxis)[i] = 0.0f;
-        }
+        memset(m_akAxis, 0, sizeof(m_akAxis));
 
         for (int i = 0; i < 3; i++) {
             m_afExtent[i] = 0.0f;

@@ -1,4 +1,7 @@
 #pragma once
+#include "havok/common/base/math/matrix/hkmatrix3f.h"
+#include "havok/common/base/math/vector/hkvector4f.h"
+#include "havok/common/base/types/geometry/aabb/hkaabb.h"
 
 template <class T, class Allocator>
 __forceinline void hkGeometryProcessing::HashTable<T, Allocator>::setBucketsCount(int numBuckets) {
@@ -104,4 +107,54 @@ __forceinline void hkGeometryProcessing::PoolAllocator<T, N, Allocator>::clear()
     while (m_firstPool) {
         releasePool(m_firstPool);
     }
+}
+
+// The cross product of two edges that start in the same point.
+__forceinline void hkGeometryProcessing::crossOffset(const hkVector4f &o, const hkVector4f &a, const hkVector4f &b, hkVector4f &c) {
+    hkVector4f oa;
+    oa.setSub(a, o);
+    hkVector4f ob;
+    ob.setSub(b, o);
+    c.setCross(oa, ob);
+}
+
+__forceinline hkSimdFloat32 hkGeometryProcessing::triangleArea2(const hkVector4f &a, const hkVector4f &b, const hkVector4f &c) {
+    hkVector4f n;
+    crossOffset(a, b, c, n);
+    return n.length<3>();
+}
+
+__forceinline hkSimdFloat32 hkGeometryProcessing::tetrahedronVolume6(const hkVector4f &a, const hkVector4f &b, const hkVector4f &c, const hkVector4f &d) {
+    hkMatrix3f m;
+    m.getColumn(0).setSub(b, a);
+    m.getColumn(1).setSub(c, a);
+    m.getColumn(2).setSub(d, a);
+    return m.getDeterminant();
+}
+
+// The eight corners, and the center for any other index.
+inline void hkGeometryProcessing::getVertex(const hkAabb &aabb, int index, hkVector4f &v) {
+    switch (index) {
+    case 0: v = aabb.m_min; break;
+    case 1: v.setSelect<hkVector4ComparisonMask::MASK_X>(aabb.m_max, aabb.m_min); break;
+    case 2: v.setSelect<hkVector4ComparisonMask::MASK_XY>(aabb.m_max, aabb.m_min); break;
+    case 3: v.setSelect<hkVector4ComparisonMask::MASK_Y>(aabb.m_max, aabb.m_min); break;
+    case 4: v.setSelect<hkVector4ComparisonMask::MASK_Z>(aabb.m_max, aabb.m_min); break;
+    case 5: v.setSelect<hkVector4ComparisonMask::MASK_XZ>(aabb.m_max, aabb.m_min); break;
+    case 6: v = aabb.m_max; break;
+    case 7: v.setSelect<hkVector4ComparisonMask::MASK_YZ>(aabb.m_max, aabb.m_min); break;
+    default: aabb.getCenter(v); break;
+    }
+    v.zeroComponent<3>();
+}
+
+template <class A, class B>
+__forceinline unsigned __int64 hkGeometryProcessing::makeHash(A a, B b) {
+    return b * 0x1958e9 ^ a * 0x3442a5;
+}
+
+// The same for (a, b) and (b, a).
+template <class A, class B>
+__forceinline unsigned __int64 hkGeometryProcessing::makeSymmetricHash(A a, B b) {
+    return a < b ? makeHash(a, b) : makeHash(b, a);
 }

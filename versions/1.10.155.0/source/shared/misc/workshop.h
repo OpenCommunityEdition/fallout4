@@ -65,7 +65,7 @@ struct DeletedItemInfo {
 class ExtraData : public BSExtraData {
     ExtraData(const Workshop::ExtraData &);
 public:
-    ExtraData();
+    ExtraData() : BSExtraData(191), pCurrentPowerGrid(0), PowerRating(0), OffGridItems(false) {}
     virtual ~ExtraData();
     void AddItem(TESObjectREFR & arRefr);
     void RemoveItem(TESObjectREFR & arRefr);
@@ -84,6 +84,15 @@ public:
     int QPowerRating() const { return PowerRating; }
     void SetPowerRating(int aPowerRating) { PowerRating = aPowerRating; }
     void SetOffGridItems(bool aValue) { OffGridItems = aValue; }
+
+    template <class Functor>
+    void ForEachDeletedItem(const Functor &arVisitor) const {
+        for (const Workshop::DeletedItemInfo *pinfo : DeletedItemA) {
+            if (arVisitor(pinfo) == BSContainer::Stop)
+                break;
+        }
+    }
+
     void SaveGame(BGSSaveFormBuffer * apSaveGameBuffer);
     void LoadGame(BGSLoadFormBuffer * apLoadGameBuffer);
     void FinishLoadGame(TESObjectREFR &);
@@ -91,6 +100,15 @@ public:
     void Load(TESFile * apFile);
     void InitItem(TESForm * apOwner);
     unsigned int QNumPowerGrids() const;
+
+    template <class Functor>
+    void ForEachPowerGrid(const Functor &arVisitor) const {
+        for (PowerUtils::PowerGrid *pgrid : PowerGridA) {
+            if (arVisitor(pgrid) == BSContainer::Stop)
+                break;
+        }
+    }
+
 private:
     Workshop::ExtraData & operator=(const Workshop::ExtraData &);
     void CleanUpEmptyPowerGrids();

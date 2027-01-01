@@ -68,7 +68,12 @@ public:
         NiUpdateData &rData;
     };
 
-    NiUpdateData(float aTime = 0.0f, unsigned int aFlags = 0) : fTime(aTime), pCamera(0), Flags(aFlags), RenderObjects(0), FadeNodeDepth(0) {}
+    NiUpdateData(float aTime = 0.0f, unsigned int aFlags = 0)
+        : fTime(aTime),
+#ifdef BETAVERSION
+          RenderUseDepth(0), bParentsChecked(false),
+#endif
+          pCamera(0), Flags(aFlags), RenderObjects(0), FadeNodeDepth(0) {}
 
     void Reset() {
         Flags &= ~UF_SETONUPDATE_MASK;

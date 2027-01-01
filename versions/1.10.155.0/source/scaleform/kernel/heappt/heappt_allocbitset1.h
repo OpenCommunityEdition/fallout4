@@ -12,7 +12,7 @@ class AllocBitSet1 {
 public:
     AllocBitSet1(unsigned __int64);
     static unsigned long * GetBitSet(const Scaleform::Heap::HeapSegment *);
-    unsigned __int64 GetBitSetWords(unsigned __int64) const;
+    unsigned __int64 GetBitSetWords(unsigned __int64 aiValue) const { return (MinAlignMask + aiValue >> MinAlignShift) + 31 >> 5; }
     unsigned __int64 GetBitSetBytes(unsigned __int64) const;
     void InitSegment(Scaleform::Heap::HeapSegment *);
     void ReleaseSegment(Scaleform::Heap::HeapSegment *);

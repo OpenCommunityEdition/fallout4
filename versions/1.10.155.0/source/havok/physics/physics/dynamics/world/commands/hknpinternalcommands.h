@@ -78,7 +78,11 @@ struct hknpAddContactConstraintRangeCommand : public hknpInternalCommand {
 class hknpInternalCommandProcessor : public hkSecondaryCommandDispatcher {
 public:
     HK_DECLARE_CLASS_ALLOCATOR(hknpInternalCommandProcessor);
-    hknpInternalCommandProcessor(hknpWorld *);
+    hknpInternalCommandProcessor(hknpWorld *apHknpWorld) {
+        m_world = apHknpWorld;
+        m_simulationThreadContext = 0;
+        m_solverData = 0;
+    }
     void beginDispatch(hknpSolverData *solverData, hknpSimulationThreadContext *simulationThreadContext) {
         m_solverData = solverData;
         m_simulationThreadContext = simulationThreadContext;

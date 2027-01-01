@@ -24,7 +24,7 @@ public:
     float ElapsedTime() const { return fTimer - fStartTime; }
     float RemainingTime() const { return QEndTime() - fTimer; }
     float ExcessTime() const { return fTimer - QEndTime(); }
-    float DisplayElapsedTime() const { return BSMIN(ElapsedTime(), 1000.0f); }
+    float DisplayElapsedTime() const { return BSMIN(1000.0f, ElapsedTime()); }
     float ElapsedTimePercent() const { return IsSet() ? ElapsedTime() / fTargetTime : 0.0f; }
 
     float QStartTime() const { return fStartTime; }
@@ -86,7 +86,7 @@ public:
     }
 
     float ElapsedTime() const { return AITimer::QTimer() - fTimeStamp; }
-    float DisplayElapsedTime() const { return BSMIN(ElapsedTime(), 1000.0f); }
+    float DisplayElapsedTime() const { return BSMIN(1000.0f, ElapsedTime()); }
     float RemainingTime() const { return fTimeStamp - AITimer::QTimer(); }
     float SetRemainingTime(float afSeconds) { return fTimeStamp = AITimer::QTimer() + afSeconds; }
     operator float() const { return fTimeStamp; }

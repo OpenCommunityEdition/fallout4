@@ -31,7 +31,7 @@ struct BoneData {
 };
 
 struct BaseTreeData : public BSIntrusiveRefCounted {
-    BaseTreeData(unsigned int auiBranches);
+    BaseTreeData(unsigned int auiBranches) : kBranchBoneData(auiBranches, auiBranches) {}
     BSTArray<BoneData, BSTArrayHeapAllocator> kBranchBoneData;
     BSTArray<NiMatrix3, BSTArrayHeapAllocator> kParentWorldBoneRotations;
 };

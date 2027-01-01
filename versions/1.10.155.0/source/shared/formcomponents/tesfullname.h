@@ -3,6 +3,9 @@
 #include "shared/formcomponents/baseformcomponent.h"
 #include "shared/misc/bgslocalizedstring.h"
 
+#undef BS_FILE
+#define BS_FILE "g:\\_f4\\code\\gamesln\\shared\\formcomponents\\TESFullName.h"
+
 class TESFile;
 class TESForm;
 class TESFullName;
@@ -20,7 +23,7 @@ public:
     static const char *GetFullName(const TESForm *apObj);
     const BGSLocalizedString &GetFullNameString() const { return strFullName; }
     void SetFullName(const char *apFullName) {
-        AutoMemContext kcontext(MC_GAME_FORMS, true, __FILE__, 67);
+        AutoMemContext kcontext(MC_GAME_FORMS, true, BS_FILE, 67);
         strFullName.SetString(apFullName);
     }
     static void LoadFullNameChunk(TESFullName *apFullName, TESFile *apFile);

@@ -1,10 +1,17 @@
 #pragma once
+#include "bscore/bscoremessage.h"
 #include "bsmain/bstexturedb.h"
 #include "bsresource/bsresourceentrydb.h"
 #include "gamebryo/corelibs/nimain/bsgeometry.h"
 #include "gamebryo/corelibs/nimain/nicolor.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "shared/sky/skyobject.h"
+
+#ifdef BETAVERSION
+namespace BSCoreMessage {
+void Warning(WARNING_TYPES aeType, const char *apFormat, ...);
+}
+#endif
 
 class BSGeometry;
 class NiNode;
@@ -33,8 +40,10 @@ public:
     int GetNumLayers() const { return usNumLayers; }
     void SetNumLayers(int aiNumLayers) {
         int inumLayers = aiNumLayers;
-        if (inumLayers > MAX_LAYERS)
+        if (inumLayers > MAX_LAYERS) {
+            BSWARNING(WARN_MODELS, "Too many cloud layers");
             inumLayers = MAX_LAYERS;
+        }
         usNumLayers = inumLayers;
     }
     void SetColor(int aiLayer, NiColor &aColor) { pColors[aiLayer] = aColor; }

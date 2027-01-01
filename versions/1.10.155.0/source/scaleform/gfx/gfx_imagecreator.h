@@ -52,7 +52,9 @@ public:
 };
 
 struct ImageCreateExportInfo : public Scaleform::GFx::ImageCreateInfo {
-    ImageCreateExportInfo(Scaleform::MemoryHeap *, unsigned int, Scaleform::GFx::Resource::ResourceUse);
+    ImageCreateExportInfo(Scaleform::MemoryHeap *apMemoryHeap, unsigned int auiValue, Scaleform::GFx::Resource::ResourceUse aeResourceUse) :
+        Scaleform::GFx::ImageCreateInfo(Scaleform::GFx::ImageCreateInfo::Create_ExportImage, apMemoryHeap, auiValue, aeResourceUse) {
+    }
     Scaleform::Render::ImageFileFormat Format;  // 0x38
     const Scaleform::GFx::ExporterInfo * pExporterInfo;  // 0x40
     Scaleform::String ExportName;  // 0x48

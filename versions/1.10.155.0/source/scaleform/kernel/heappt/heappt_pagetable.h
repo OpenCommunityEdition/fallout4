@@ -29,7 +29,7 @@ class PageTable {
 public:
     PageTable();
     static void Init();
-    void SetStarter(Scaleform::HeapPT::Starter *);
+    void SetStarter(Scaleform::HeapPT::Starter *apStarter) { pStarter = apStarter; }
     Scaleform::HeapPT::Starter * GetStarter();
     Scaleform::Heap::HeapSegment * GetSegment(unsigned __int64) const;
     Scaleform::Heap::HeapSegment * GetSegmentSafe(unsigned __int64) const;

@@ -61,7 +61,7 @@ struct Scale9GridTess {
     unsigned int GetVertexCount() const { return VerCount; }
     Scaleform::Render::Image9GridVertex * GetVertices() { return Vertices; }
     unsigned int GetIndexCount() const;
-    unsigned short * GetIndices();
+    unsigned short * GetIndices() { return &Indices[0]; }
 private:
     unsigned int getAreaCode(const Scaleform::Render::Rect<float> &, float, float) const;
     void addVertex(Scaleform::ArrayStaticBuffPOD<Scaleform::Render::Scale9GridTess::TmpVertexType, 72, 2> &, float, float, float, float, unsigned int);
@@ -69,8 +69,12 @@ private:
     void addCorner(Scaleform::ArrayStaticBuffPOD<Scaleform::Render::Scale9GridTess::TmpVertexType, 72, 2> &, const float *, float, float, const Scaleform::Render::Matrix2x4<float> &, unsigned int, unsigned int, unsigned int, unsigned int);
     void transformVertex(const Scaleform::Render::Scale9GridInfo &, Scaleform::Render::Image9GridVertex &) const;
     void tessellateArea(Scaleform::ArrayStaticBuffPOD<Scaleform::Render::Scale9GridTess::TmpVertexType, 72, 2> &, unsigned int, unsigned int);
-    static bool cmpCodes(const Scaleform::Render::Scale9GridTess::TmpVertexType &, const Scaleform::Render::Scale9GridTess::TmpVertexType &);
-    static bool cmpSlopes(const Scaleform::Render::Scale9GridTess::TmpVertexType &, const Scaleform::Render::Scale9GridTess::TmpVertexType &);
+    static bool cmpCodes(const Scaleform::Render::Scale9GridTess::TmpVertexType &arTmpVertexType, const Scaleform::Render::Scale9GridTess::TmpVertexType &arTmpVertexType2) {
+        return arTmpVertexType.AreaCode < arTmpVertexType2.AreaCode;
+    }
+    static bool cmpSlopes(const Scaleform::Render::Scale9GridTess::TmpVertexType &arTmpVertexType, const Scaleform::Render::Scale9GridTess::TmpVertexType &arTmpVertexType2) {
+        return arTmpVertexType2.Slope > arTmpVertexType.Slope;
+    }
     Scaleform::Render::Image9GridVertex Vertices[24];  // 0x0
     unsigned int VerCount;  // 0x180
     Scaleform::ArrayStaticBuffPOD<unsigned short, 72, 2> Indices;  // 0x188

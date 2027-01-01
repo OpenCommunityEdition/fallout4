@@ -18,7 +18,11 @@ template <class T> class SingleSimpleArgument;
 }
 
 #undef BS_FILE
+#ifdef BS_ALT_BGSGAMESCRIPTARGUMENTHELPERS   // some objects found this header by another path
 #define BS_FILE "g:\\_f4\\code\\gamesln\\game\\script\\BGSGameScriptArgumentHelpers.h"
+#else
+#define BS_FILE "g:\\_f4\\code\\gamesln\\game\\script\\eventhandlers\\../BGSGameScriptArgumentHelpers.h"
+#endif
 
 namespace GameScript {
 

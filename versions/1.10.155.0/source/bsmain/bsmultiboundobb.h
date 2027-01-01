@@ -33,7 +33,7 @@ public:
     BSMultiBoundOBB();
     virtual BSMultiBoundShape::BSMBShapeType QType() const;
     const NiMatrix3 & QAxis() const { return Axis; }
-    void SetAxis(const NiMatrix3 &arAxis);
+    void SetAxis(const NiMatrix3 &arAxis) { Axis = arAxis; }
     void GetVertices(NiPoint3 *apPoints) const;
     void GetPlanes(NiPlane *apPlanes) const;
     virtual BSMultiBoundShape::BSMBIntersectResult CheckBound(const BSMultiBound &aTargetBound) const;

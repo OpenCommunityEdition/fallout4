@@ -14,7 +14,7 @@ public:
     bool RemoveChild(BGSStoryManagerNodeBase * apChild, bool abUpdatePointers);
     const BSTArray<BGSStoryManagerNodeBase *, BSTArrayHeapAllocator> &QChildren() const { return Children; }
     virtual unsigned int QChildCount() const { return Children.QSize(); }
-    virtual BGSStoryManagerTreeForm *GetChild(unsigned int uiIndex) const { return Children[uiIndex]; }
+    virtual BGSStoryManagerTreeForm *GetChild(unsigned int uiIndex) const { return Children.GetAt(uiIndex); }
     virtual void ClearData();
     virtual void InitItemImpl();
     virtual BGSStoryManagerTreeVisitor::VisitControl AcceptVisitor(BGSStoryManagerTreeVisitor & aVisitor);

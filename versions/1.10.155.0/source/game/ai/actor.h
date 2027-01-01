@@ -1379,7 +1379,7 @@ public:
     BGSObjectInstanceT<TESObjectWEAP> GetCurrentWeapon(BGSEquipIndex aEquipIndex) const;
     BGSObjectInstanceT<TESObjectWEAP> GetCurrentMeleeAttackWeapon() const;
     BGSObjectInstanceT<TESObjectWEAP> GetUnarmedWeapon() const;
-    BGSEquipIndex GetWeaponEquipIndex(const BGSObjectInstanceT<TESObjectWEAP> &arWeapon = BGSObjectInstanceT<TESObjectWEAP>()) const;
+    BGSEquipIndex GetWeaponEquipIndex(const BGSObjectInstanceT<TESObjectWEAP> &arWeapon) const;
     BGSEquipIndex GetRangedWeaponEquipIndex() const;
     BGSEquipIndex GetCurrentMeleeAttackEquipIndex() const;
     BGSEquipIndex GetAttackEquipIndex(ATTACK_STATE_ENUM aeAttackState) const;

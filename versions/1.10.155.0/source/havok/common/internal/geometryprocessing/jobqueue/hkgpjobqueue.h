@@ -9,17 +9,17 @@ struct hkContainerHeapAllocator;
 
 struct hkgpJobQueue {
     struct IJob {
-        virtual ~IJob();
+        IJob(int multiplicity) : m_id(-1), m_multiplicity(multiplicity) {}
+        virtual ~IJob() {}
         virtual void run() const = 0;
-        IJob(int);
         int m_id;
         int m_multiplicity;
         hkInplaceArray<int, 8, hkContainerHeapAllocator> m_dependencies;
     };
     template <class T>
     struct ReferenceWrapper {
-        ReferenceWrapper(T &);
-        T *operator->();
+        ReferenceWrapper(T &ref) : m_ref(ref) {}
+        T *operator->() { return &m_ref; }
         T &m_ref;
     };
     template <class T>
@@ -29,13 +29,19 @@ struct hkgpJobQueue {
     template <class T>
     struct Box : public IJob {
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(Box);
-        Box(const T &, int);
-        virtual void run() const;
+        Box(const T &job, int multiplicity) : IJob(multiplicity), m_job(job) {}
+        virtual void run() const { typename WrapType<T>::Wrapper(const_cast<T &>(m_job))->run(); }
         T m_job;
     };
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkgpJobQueue);
     hkgpJobQueue(int);
     ~hkgpJobQueue();
+
+    template <class T>
+    void appendJob(const T &job, int multiplicity) {
+        push(new Box<T>(job, multiplicity));
+    }
+
     void waitForCompletion();
     int getNumThreads() const;
 private:

@@ -14,9 +14,9 @@ public:
     LuaObject(hkbInternal::LuaPlus::LuaState *, int);
     LuaObject(const hkbInternal::LuaPlus::LuaStackObject &);
     LuaObject(hkbInternal::LuaPlus::LuaState *);
-    LuaObject() : m_state(0), m_next(0) {}
+    LuaObject();
     ~LuaObject();
-    hkbInternal::lua_State * GetCState() const { return reinterpret_cast<hkbInternal::lua_State *>(m_state); }
+    hkbInternal::lua_State * GetCState() const;
     hkbInternal::LuaPlus::LuaState * GetState() const { return m_state; }
     hkbInternal::LuaPlus::LuaObject & operator=(const hkbInternal::LuaPlus::LuaObject &);
     bool operator==(const hkbInternal::LuaPlus::LuaObject &);
@@ -50,7 +50,7 @@ public:
     void AssignString(hkbInternal::LuaPlus::LuaState *, const char *);
     void AssignThread(hkbInternal::LuaPlus::LuaState *);
     hkbInternal::LuaPlus::LuaObject GetMetaTable() const;
-    int Type() const { return (m_object.t & 0xF) - 9 > 1 ? m_object.t & 0xF : 6; }
+    int Type() const;
     const char * TypeName() const;
     bool GetBoolean() const;
     int GetInteger() const;
@@ -70,8 +70,8 @@ public:
     bool IsUserData() const;
     bool IsCFunction() const;
     bool IsInteger() const;
-    bool IsNumber() const { return ((m_object.t & 0xF) - 9 > 1 ? m_object.t & 0xF : 6) == 3; }
-    bool IsString() const { return ((m_object.t & 0xF) - 9 > 1 ? m_object.t & 0xF : 6) == 4; }
+    bool IsNumber() const;
+    bool IsString() const;
     bool IsConvertibleToInteger() const;
     bool IsConvertibleToNumber() const;
     bool IsConvertibleToString() const;
@@ -112,10 +112,7 @@ public:
     void Unregister(const char *);
     void RegisterHelper(const char *, int (*)(hkbInternal::lua_State *), int, const void *, unsigned int, void *, unsigned int);
     void AddToLinkedList(hkbInternal::LuaPlus::LuaState *);
-    void SetInvalidObject() {
-        m_object.t = 0;
-        m_object.v.number = 0;
-    }
+    void SetInvalidObject();
     void RemoveFromLinkedList();
     void ChangeState(hkbInternal::LuaPlus::LuaState *);
     void SimplePush() const;
@@ -128,3 +125,5 @@ public:
 }  // namespace LuaPlus
 
 }  // namespace hkbInternal
+
+#include "havok/script/vm/luaplus/luaobject.inl"

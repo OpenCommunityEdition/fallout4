@@ -43,11 +43,14 @@ public:
     virtual ~hknpRagdoll();
     const hknpRagdollData * getData() const;
     int getNumBones() const { return m_skeleton->m_bones.getSize(); }
-    hknpBodyId getBodyOfBone(int boneIdx) const;
+    hknpBodyId getBodyOfBone(int boneIdx) const {
+        return m_boneToBodyMap[boneIdx] != -1 ?
+            hknpBodyId(static_cast<hknpBodyId::Preset>(m_bodyIds[m_boneToBodyMap[boneIdx]].value())) : hknpBodyId(hknpBodyId::INVALID);
+    }
     int getBoneIndexOfBody(hknpBodyId) const;
     hkHandle<unsigned int, 2147483647, hknpConstraintIdDiscriminant> getConstraintOfBone(int) const;
     const hkaSkeleton * getSkeleton() const { return m_skeleton; }
-    int getParentOfBone(int) const;
+    int getParentOfBone(int aiValue) const { return m_skeleton->m_parentIndices[aiValue]; }
     const hkArray<hknpBodyId, hkContainerHeapAllocator> & getBodyArray() const;
     const hkArray<hkHandle<unsigned int, 2147483647, hknpConstraintIdDiscriminant>, hkContainerHeapAllocator> & getConstraintArray() const {
         return m_constraintIds;

@@ -19,7 +19,9 @@ public:
     hknpCollisionFlags getKeyframeCacheCreationMask() const;
     void setKeyframeCacheCreationMask(hknpCollisionFlags);
     void registerCacheCreator(hknpCollisionDispatchType::Enum, hknpCollisionDispatchType::Enum, void (*)(const hknpWorld &, const hknpBody &, const hknpBody &, hknpCollisionCacheWriter *));
-    void createCollisionCache(hknpCollisionDispatchType::Enum, hknpCollisionDispatchType::Enum, const hknpWorld &, const hknpBody &, const hknpBody &, hknpCollisionCacheWriter *) const;
+    void createCollisionCache(hknpCollisionDispatchType::Enum aeEnum, hknpCollisionDispatchType::Enum aeEnum2, const hknpWorld &arHknpWorld, const hknpBody &arHknpBody, const hknpBody &arHknpBody2, hknpCollisionCacheWriter *apHknpCollisionCacheWriter) const {
+        m_dispatchTable[aeEnum][aeEnum2](arHknpWorld, arHknpBody, arHknpBody2, apHknpCollisionCacheWriter);
+    }
     void dispatchBodyPairs(const hknpWorld *, const hkBlockStreamBase::Range &, hknpCollisionCacheWriter *, hkArray<hknpCollisionCacheRange, hkContainerHeapAllocator> *) const;
 protected:
     hknpCollisionFlags m_keyframeCacheCreationMask;

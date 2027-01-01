@@ -1,6 +1,7 @@
 #pragma once
 #include "bscore/bsstring.h"
 #include "bssystem/bsfixedstring.h"
+#include "bsscript/bsscripttypetraits.h"
 
 namespace BSScript {
 

@@ -1,6 +1,7 @@
 #pragma once
 #include "bsscript/bsscriptstruct.h"
 #include "bsscript/bsscriptstructtypeinfo.h"
+#include "bsscript/bsscripttypetraits.h"
 
 namespace BSScript {
 

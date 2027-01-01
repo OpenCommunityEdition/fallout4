@@ -4,6 +4,9 @@
 #include "sdk/directx/include/audiodefs.h"
 #include "sdk/sdkenums.h"
 
+// As in the SDK: no padding in the structures of XAudio2
+#pragma pack(push, 1)
+
 struct IXAudio2EngineCallback;
 struct IXAudio2MasteringVoice;
 struct IXAudio2SourceVoice;
@@ -312,3 +315,5 @@ inline HRESULT XAudio2Create(IXAudio2 **ppXAudio2, unsigned int Flags = 0, XAUDI
     }
     return hr;
 }
+
+#pragma pack(pop)

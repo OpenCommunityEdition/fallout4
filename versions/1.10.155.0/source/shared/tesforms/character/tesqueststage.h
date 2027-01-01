@@ -65,7 +65,7 @@ public:
     template <class Functor>
     void ForEachStageItem(const Functor &arFunctor) const { ListStageItemsA.ForEach(arFunctor); }
 public:
-    static const unsigned short usInvalidStageIndexC = 0xFFFF;
+    static const unsigned short usInvalidStageIndexC;
 private:
     BSTArray<TESQuestStageItem *, BSTArrayHeapAllocator> ListStageItemsA;
     QUEST_STAGE_DATA m_Data;

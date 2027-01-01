@@ -39,7 +39,7 @@ public:
             return hTri->QData()->QMorphData();
         return 0;
     }
-    const FffTriFileDataS &QTriData() const { return hTri->QData()->QData(); }
+    const FffTriFileDataS &QTriData() const { return GetTri()->QData(); }
 private:
     BSFaceGenModelMeshData(const BSFaceGenModelMeshData &);
 public:

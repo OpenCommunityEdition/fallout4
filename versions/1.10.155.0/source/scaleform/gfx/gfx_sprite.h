@@ -2,6 +2,7 @@
 #include "scaleform/gfx/gfx_characterdef.h"
 #include "scaleform/gfx/gfx_displayobjcontainer.h"
 #include "scaleform/gfx/gfx_displayobject.h"
+#include "scaleform/gfx/gfx_spritedef.h"
 #include "scaleform/gfx/gfx_types.h"
 #include "scaleform/kernel/sf_refcount.h"
 
@@ -30,6 +31,17 @@ public:
 };
 
 class Sprite : public Scaleform::GFx::DisplayObjContainer {
+    enum {
+        Flags_UpdateFrame = 1,
+        Flags_HasLoopedPriv,
+        Flags_Unloaded = 4,
+        Flags_OnEventLoadCalled = 8,
+        Flags_LoadedSeparately = 0x10,
+        Flags_LockRoot = 0x20,
+        Flags_SpriteDef = 0x40,
+        Flags_OnLoadReqd = 0x80
+    };
+
 public:
     enum MouseState {
         UP,
@@ -43,13 +55,43 @@ public:
     virtual void OnEventLoadProgress();
     virtual void OnIntervalTimer(void *);
 protected:
-    void SetLoadedSeparatelyFlag(bool);
+    void SetLoadedSeparatelyFlag(bool v) {
+        if (v)
+            Flags |= Flags_LoadedSeparately;
+        else
+            Flags &= ~Flags_LoadedSeparately;
+    }
+
     bool MustBeInPlaylist() const;
 public:
-    void SetUpdateFrame(bool);
-    void SetHasLoopedPriv(bool);
-    void SetOnEventLoadCalled(bool);
-    void SetLockRoot(bool);
+    void SetUpdateFrame(bool v) {
+        if (v)
+            Flags |= Flags_UpdateFrame;
+        else
+            Flags &= ~Flags_UpdateFrame;
+    }
+
+    void SetHasLoopedPriv(bool v) {
+        if (v)
+            Flags |= Flags_HasLoopedPriv;
+        else
+            Flags &= ~Flags_HasLoopedPriv;
+    }
+
+    void SetOnEventLoadCalled(bool v) {
+        if (v)
+            Flags |= Flags_OnEventLoadCalled;
+        else
+            Flags &= ~Flags_OnEventLoadCalled;
+    }
+
+    void SetLockRoot(bool v) {
+        if (v)
+            Flags |= Flags_LockRoot;
+        else
+            Flags &= ~Flags_LockRoot;
+    }
+
     void SetLoadedSeparately(bool);
     void SetOnLoadReqd(bool);
     bool IsUpdateFrame() const;
@@ -65,9 +107,9 @@ public:
     Sprite(Scaleform::GFx::TimelineDef *, Scaleform::GFx::MovieDefImpl *, Scaleform::GFx::ASMovieRootBase *, Scaleform::GFx::InteractiveObject *, Scaleform::GFx::ResourceId, bool);
     virtual ~Sprite();
     virtual void AdvanceFrame(bool, float);
-    virtual Scaleform::GFx::CharacterDef * GetCharacterDef() const;
+    virtual Scaleform::GFx::CharacterDef * GetCharacterDef() const { return pDef; }
     virtual Scaleform::Render::Rect<float> GetBounds(const Scaleform::Render::Matrix2x4<float> &) const;
-    bool HasDrawingContext() const;
+    bool HasDrawingContext() const { return pDrawingAPI.GetPtr() != NULL; }
     virtual Scaleform::GFx::DrawingContext * GetDrawingContext();
     virtual Scaleform::Render::Rect<float> GetRectBounds(const Scaleform::Render::Matrix2x4<float> &) const;
     virtual Scaleform::GFx::DisplayObjectBase::TopMostResult GetTopMostMouseEntity(const Scaleform::Render::Point<float> &, Scaleform::GFx::DisplayObjectBase::TopMostDescr *);
@@ -92,10 +134,14 @@ public:
     virtual int CheckAdvanceStatus(bool);
     void DefaultOnEventLoad();
     void ExecuteFrameTags(unsigned int);
-    void ExecuteInitActionFrameTags(unsigned int);
+    void ExecuteInitActionFrameTags(unsigned int frame) {
+        if (HasAvmObject())
+            GetAvmSprite()->ExecuteInitActionFrameTags(frame);
+    }
+
     virtual void ExecuteImportedInitActions(Scaleform::GFx::MovieDef *);
     virtual unsigned int GetCurrentFrame() const { return CurrentFrame; }
-    unsigned int GetFrameCount() const;
+    unsigned int GetFrameCount() const { return pDef->GetFrameCount(); }
     unsigned long GetBytesLoaded() const;
     virtual Scaleform::GFx::Sprite * GetHitArea() const;
     virtual Scaleform::GFx::Sprite * GetHitAreaHolder() const { return pHitAreaHolder; }
@@ -103,10 +149,13 @@ public:
     int GetHitAreaIndex();
     virtual unsigned int GetLoadingFrame() const;
     void GetTextSnapshot(Scaleform::GFx::StaticTextSnapshotData *) const;
-    virtual bool GetLabeledFrame(const char *, unsigned int *, bool);
-    virtual Scaleform::GFx::PlayState GetPlayState() const;
-    Scaleform::GFx::SpriteDef * GetSpriteDef();
-    Scaleform::GFx::TimelineDef * GetDef() const;
+    virtual bool GetLabeledFrame(const char * label, unsigned int * frameNumber, bool translateNumbers) {
+        return pDef->GetLabeledFrame(label, frameNumber, translateNumbers);
+    }
+
+    virtual Scaleform::GFx::PlayState GetPlayState() const { return IsMovieClip() ? PlayStatePriv : State_Stopped; }
+    Scaleform::GFx::SpriteDef * GetSpriteDef() { return (Flags & Flags_SpriteDef) ? static_cast<SpriteDef *>(pDef.GetPtr()) : NULL; }
+    Scaleform::GFx::TimelineDef * GetDef() const { return pDef; }
     Scaleform::GFx::DisplayObject * GetDisplayObjectByName(const Scaleform::GFx::ASString &, bool);
     virtual void GotoFrame(unsigned int);
     bool GotoLabeledFrame(const char *, int);
@@ -128,8 +177,8 @@ public:
     int Transition(int, int) const;
     Scaleform::MemoryHeap * GetMovieHeap() const;
 private:
-    const Scaleform::GFx::AvmSpriteBase * GetAvmSprite() const;
-    Scaleform::GFx::AvmSpriteBase * GetAvmSprite();
+    const Scaleform::GFx::AvmSpriteBase * GetAvmSprite() const { return GetAvmObjImpl()->ToAvmSpriteBase(); }
+    Scaleform::GFx::AvmSpriteBase * GetAvmSprite() { return GetAvmObjImpl()->ToAvmSpriteBase(); }
     Scaleform::Ptr<Scaleform::GFx::TimelineDef> pDef;  // 0x110
     Scaleform::GFx::PlayState PlayStatePriv;  // 0x118
     unsigned int CurrentFrame;  // 0x11c

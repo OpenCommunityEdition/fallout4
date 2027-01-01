@@ -215,7 +215,7 @@ public:
         const Scaleform::Render::GlyphCache * pCache;  // 0x0
     };
     struct VertexCountType {
-        VertexCountType();
+        VertexCountType() : VStart(0), IStart(0) {}
         unsigned int VStart;  // 0x0
         unsigned int IStart;  // 0x4
     };
@@ -244,13 +244,13 @@ public:
     void ClearInList() { Flags &= ~0x6; }
     bool IsInUseList() const;
     bool IsInPinList() const;
-    bool IsInList() const;
+    bool IsInList() const { return (Flags & 6) != 0; }
     bool HasVectorGlyphs() const { return (Flags >> 6) & 1; }
     bool HasDistanceField() const { return (Flags >> 9) & 1; }
     void PinSlots();
     void UnpinSlots();
     void OnEvictSlots();
-    bool IsInUse() const;
+    bool IsInUse() const { return GetMeshUseStatus() >= Scaleform::Render::MUS_InUse; }
     void AddToInUseList();
     Scaleform::Render::Fence * GetLatestFence() const;
     bool NeedsUpdate(const Scaleform::Render::MatrixPoolImpl::HMatrix &, const Scaleform::Render::Matrix4x4<float> &, const Scaleform::Render::Viewport &, const Scaleform::Render::TextFieldParam &) const;
@@ -261,7 +261,16 @@ public:
     virtual bool GetData(Scaleform::Render::MeshBase *, Scaleform::Render::VertexOutput *, unsigned int);
     virtual unsigned int GetFillCount(unsigned int, unsigned int) const { return 1; }
     virtual void GetFillData(Scaleform::Render::FillData *, unsigned int, unsigned int, unsigned int);
-    virtual void GetFillMatrix(Scaleform::Render::MeshBase *, Scaleform::Render::Matrix2x4<float> *, unsigned int, unsigned int, unsigned int);
+    virtual void GetFillMatrix(Scaleform::Render::MeshBase *apMeshBase, Scaleform::Render::Matrix2x4<float> *apMatrix2x4, unsigned int auiValue, unsigned int auiValue2, unsigned int auiValue3) {
+        apMatrix2x4->M[0][0] = 1.0f;
+        apMatrix2x4->M[0][1] = 0.0f;
+        apMatrix2x4->M[1][1] = 1.0f;
+        apMatrix2x4->M[1][2] = 0.0f;
+        apMatrix2x4->M[0][2] = 0.0f;
+        apMatrix2x4->M[0][3] = 0.0f;
+        apMatrix2x4->M[1][0] = 0.0f;
+        apMatrix2x4->M[1][3] = 0.0f;
+    }
     void Pin() { ++PinCount; }
     void Unpin() { --PinCount; }
     Scaleform::Render::TextPrimitiveBundle * GetBundle() const { return pBundle; }

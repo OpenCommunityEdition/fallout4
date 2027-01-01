@@ -59,15 +59,15 @@ public:
     void globalGet(bool &);
     bool ignoreCaseGet() { return OptionFlags & 1; }
     void ignoreCaseGet(bool &);
-    bool multilineGet();
+    bool multilineGet() { return ((static_cast<unsigned int>(OptionFlags) >> 1) & 1) != 0; }
     void multilineGet(bool &);
     long lastIndexGet();
     void lastIndexGet(long &);
     void lastIndexSet(long);
     void lastIndexSet(const Scaleform::GFx::AS3::Value &, long);
-    bool dotallGet();
+    bool dotallGet() { return ((static_cast<unsigned int>(OptionFlags) >> 2) & 1) != 0; }
     void dotallGet(bool &);
-    bool extendedGet();
+    bool extendedGet() { return ((static_cast<unsigned int>(OptionFlags) >> 3) & 1) != 0; }
     void extendedGet(bool &);
     Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl::Object> AS3exec(const Scaleform::GFx::ASString &);
     void AS3exec(Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl::Object> &, const Scaleform::GFx::ASString &);

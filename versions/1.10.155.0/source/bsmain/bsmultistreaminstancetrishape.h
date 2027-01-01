@@ -90,14 +90,14 @@ public:
     unsigned short *QInstanceDataBuffer() const;
     virtual void OnVisible(NiCullingProcess &arCuller);
     bool CullGroups(const DirectX::XMFLOAT4 *apPlanes, const NiCamera *apCamera) const;
-    unsigned int QGroupTriangleCount(unsigned int auiIndex) const;
+    unsigned int QGroupTriangleCount(unsigned int auiIndex) const { return GroupsA[auiIndex]->uiNumTriangles; }
     unsigned int GetVisibleGroupsTriangleCount() const;
     unsigned int QMaxInstancesPerGroup() const;
     static void ProcessGroupAttachQueue();
     static void RemoveFromGroupAttachQueue(BSTArray<unsigned int, BSTArrayHeapAllocator> *apTriShape);
     static void RemoveFromGroupAttachQueue(BSMultiStreamInstanceTriShape *apTriShape);
     void SetMaxFar(float afFar) { fMaxFar = afFar; }
-    const BSMultiStreamInstanceTriShape::InstanceGroup *QGroup(unsigned int auiIndex) const;
+    const BSMultiStreamInstanceTriShape::InstanceGroup *QGroup(unsigned int auiIndex) const { return GroupsA[auiIndex]; }
     void ShowGroup(unsigned int auiIndex, bool abShow) const {
         if (GroupsA[auiIndex])
             GroupsA[auiIndex]->bHidden = !abShow;

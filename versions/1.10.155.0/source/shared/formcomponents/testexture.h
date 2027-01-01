@@ -4,6 +4,9 @@
 #include "shared/formcomponents/baseformcomponent.h"
 #include "shared/formcomponents/tesformdef.h"
 
+#undef BS_FILE
+#define BS_FILE "g:\\_f4\\code\\gamesln\\shared\\formcomponents\\TESTexture.h"
+
 class TESFile;
 class TESForm;
 class TESObjectREFR;
@@ -29,7 +32,7 @@ public:
     const char *GetTextureName() const { return TextureName.QString(); }
     const BSFixedString &GetTextureNameFS() const { return TextureName; }
     void SetTextureName(const char *apTextureName) {
-        AutoMemContext kcontext(MC_GAME_FORMS, true, __FILE__, 52);
+        AutoMemContext kcontext(MC_GAME_FORMS, true, BS_FILE, 52);
         TextureName << apTextureName;
     }
     static void GetAsNormalFile(const char *aOutFilename, char *apTextureName);

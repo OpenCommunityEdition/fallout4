@@ -57,9 +57,13 @@ public:
         BSASSERT(84, IsFloatData(aeID), "BGSShaderParticleGeometryData : Unexpected data type - float");
         Data[aeID].f = auiVal;
     }
-    void GetGravityVelocity(NiPoint3 &aVelocityVectorOut) const;
+    void GetGravityVelocity(NiPoint3 &aVelocityVectorOut) const {
+        aVelocityVectorOut.x = 0.0f;
+        aVelocityVectorOut.y = 0.0f;
+        aVelocityVectorOut.z = -Data[0].f;
+    }
     void GetParticleSize(NiPoint2 &) const;
-    bool QIsRain() const { return Data[9].i == 0; }
+    bool QIsRain() const { return QDataU(DATA_PARTICLE_TYPE) == 0; }
     bool QIsSnow() const;
     const BSFixedString &GetMaterialName() const;
     virtual bool Load(TESFile *apFile);

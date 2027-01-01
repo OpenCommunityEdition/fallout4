@@ -70,8 +70,8 @@ AsyncOperationProxy Rate(const User &user, const char *contentId, int rating, co
 AsyncOperationProxy Flag(const User &user, const char *contentId, const char *message, UgcType::AbuseType abuseType,
                          const VoidCallback &callback);
 
-AsyncOperationProxy UploadContentByChunks(const User &user, const char *contentId, const char *fileName, unsigned __int64 fileSize,
-                                          const unsigned char *chunk, unsigned __int64 chunkSize, unsigned __int64 chunkCount,
+AsyncOperationProxy UploadContentByChunks(const User &user, const char *contentId, const char *fileName, unsigned __int64 chunkCount,
+                                          const unsigned char *chunk, unsigned __int64 chunkSize, unsigned __int64 fileSize,
                                           const UploadChunkCallback &callback);
 AsyncOperationProxy DownloadContent(const User &user, const char *contentId, int projectId, int branchId, unsigned __int64 fileSize,
                                     unsigned char *buffer, unsigned __int64 bufferSize, const DownloadCallback &callback);

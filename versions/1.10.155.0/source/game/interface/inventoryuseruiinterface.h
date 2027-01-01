@@ -19,7 +19,13 @@
 #include "shared/tesforms/world/tesobjectrefr.h"
 
 #undef BS_FILE
+#ifdef BS_ALT_INVENTORYUSERUIINTERFACE   // some objects found this header by another path
 #define BS_FILE "g:\\_f4\\code\\gamesln\\game\\ai\\../Interface/InventoryUserUIInterface.h"
+#elif defined(BS_ALT2_INVENTORYUSERUIINTERFACE)
+#define BS_FILE "g:\\_f4\\code\\gamesln\\game\\interface\\InventoryUserUIInterface.h"
+#else
+#define BS_FILE "g:\\_f4\\code\\gamesln\\game\\interface\\menus\\../InventoryUserUIInterface.h"
+#endif
 
 class ActorValueInfo;
 class BGSDefaultObject;

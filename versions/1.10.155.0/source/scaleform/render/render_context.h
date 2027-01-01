@@ -1,7 +1,11 @@
 #pragma once
+#include <new>
 #include "scaleform/kernel/sf_atomic.h"
 #include "scaleform/kernel/sf_list.h"
 #include "scaleform/kernel/sf_refcount.h"
+#include "scaleform/kernel/sf_threads.h"
+#include "scaleform/render/render_constants.h"
+#include "scaleform/render/render_containers.h"
 #include "scaleform/render/render_threadcommandqueue.h"
 
 namespace Scaleform { class Event; class Lock; class MemoryHeap; template <class T, class U> class List2; }
@@ -14,9 +18,14 @@ namespace Render {
 
 namespace ContextImpl {
 
+// Counts of the copies, for statistics.
+extern unsigned ConstructCopyCalls;
+extern unsigned CopyCalls;
+extern unsigned DestroyCalls;
+
 class ContextLock : public Scaleform::RefCountBase<Scaleform::Render::ContextImpl::ContextLock, 69> {
 public:
-    ContextLock(Scaleform::Render::ContextImpl::Context *);
+    ContextLock(Context *pcontext) : pContext(pcontext) { }
     Scaleform::Lock LockObject;  // 0x10
     Scaleform::Render::ContextImpl::Context * pContext;  // 0x38
 };
@@ -39,9 +48,9 @@ public:
     RTHandle(Scaleform::Render::ContextImpl::Entry * other);
     RTHandle() { pData = 0; }
     ~RTHandle();
-    void operator=(const Scaleform::Render::ContextImpl::RTHandle &);
-    bool operator==(const Scaleform::Render::ContextImpl::RTHandle &) const;
-    void Clear();
+    void operator=(const RTHandle &other) { pData = other.pData; }
+    bool operator==(const RTHandle &other) const { return pData == other.pData; }
+    void Clear() { pData.Clear(); }
     Scaleform::Render::ContextImpl::Context * GetContext_Unsafe() const;
     bool NextCapture(Scaleform::Render::ContextImpl::RenderNotify *);
     Scaleform::Render::ContextImpl::Entry * GetRenderEntry() const;
@@ -51,13 +60,15 @@ private:
 
 template <class T>
 class DisplayHandle : public Scaleform::Render::ContextImpl::RTHandle {
-    // TODO DisplayHandle: DEPENDENT DisplayHandle(const Scaleform::Render::ContextImpl::RTHandle &)
-    // TODO DisplayHandle: DEPENDENT DisplayHandle(T *)
-    // TODO DisplayHandle: DEPENDENT DisplayHandle()
-    // TODO operator=: DEPENDENT operator=(const Scaleform::Render::ContextImpl::DisplayHandle<T> &)
-    // TODO operator==: DEPENDENT operator==(const Scaleform::Render::ContextImpl::DisplayHandle<T> &)
-public:
-    T * GetRenderEntry() const;
+    public:
+        DisplayHandle() { }
+    DisplayHandle(T *pentry) : RTHandle(pentry) { }
+    DisplayHandle(const RTHandle &src) : RTHandle(src) { }
+
+    void operator=(const DisplayHandle<T> &src) { RTHandle::operator=(src); }
+    bool operator==(const DisplayHandle<T> &src) const { return RTHandle::operator==(src); }
+
+    T *GetRenderEntry() const { return (T *)RTHandle::GetRenderEntry(); }
 };
 
 class Entry {
@@ -75,30 +86,43 @@ public:
 protected:
     void destroyHelper();
     void addToPropagateImpl();
-    Scaleform::Render::ContextImpl::EntryPage * getEntryPage() const;
+    EntryPage *getEntryPage() const { return (EntryPage *)((UPInt)this & ~(UPInt)(4096 - 1)); }
     Scaleform::Render::ContextImpl::Snapshot * getSnapshot() const;
     Scaleform::Render::ContextImpl::Context * getContext() const;
-    void setHasRTHandle();
-    void clearHasRTHandle();
-    bool hasRTHandle() const;
-    static Scaleform::Render::TreeCacheNode * badRenderData();
+    void setHasRTHandle() { pNative = (EntryData *)((UPInt)pNative | 1); }
+    void clearHasRTHandle() { pNative = (EntryData *)((UPInt)pNative & ~(UPInt)1); }
+    bool hasRTHandle() const { return ((UPInt)pNative & 1) != 0; }
+    static TreeCacheNode *badRenderData() { return (TreeCacheNode *)0xBAD; }
     Scaleform::Render::ContextImpl::EntryData * getWritableData(unsigned int);
 public:
-    const Scaleform::Render::ContextImpl::EntryData * GetReadOnlyDataBase() const;
-    const Scaleform::Render::ContextImpl::EntryData * GetDisplayDataBase() const;
-    void Init(Scaleform::Render::ContextImpl::EntryData *, Scaleform::Render::ContextImpl::EntryChange *);
-    Scaleform::Render::ContextImpl::EntryChange * GetChange() const {
-        return reinterpret_cast<Scaleform::Render::ContextImpl::EntryChange *>(pPrev);
+    const EntryData *GetReadOnlyDataBase() const;
+    const EntryData *GetDisplayDataBase() const;
+    void Init(EntryData *pdata, EntryChange *pchange) {
+        RefCount = 1;
+        pNative = pdata;
+        pRenderer = 0;
+        pParent = 0;
+        pChange = pchange;
+        PNode.Clear();
     }
-    void SetChange(Scaleform::Render::ContextImpl::EntryChange *);
-    Scaleform::Render::ContextImpl::EntryData * GetNative() const;
+    EntryChange *GetChange() const { return pChange; }
+    void SetChange(EntryChange *pchange) { pChange = pchange; }
+    EntryData *GetNative() const { return (EntryData *)((UPInt)pNative & ~(UPInt)1); }
     void ClearNative() { pNative = 0; }
     Scaleform::Render::TreeCacheNode * GetRenderData() const { return pRenderer; }
     void SetRenderData(Scaleform::Render::TreeCacheNode *apTreeCacheNode) { pRenderer = apTreeCacheNode; }
-    Scaleform::Render::TreeCacheNode * GetRenderDataClean() const;
-    void SetRenderDataAsBAD();
-    unsigned int CalcDepth() const;
-    void AddToPropagate();
+    TreeCacheNode *GetRenderDataClean() const { return pRenderer == badRenderData() ? 0 : pRenderer; }
+    void SetRenderDataAsBAD() { pRenderer = badRenderData(); }
+    unsigned CalcDepth() const {
+        unsigned depth = 0;
+        for (Entry *p = pParent; p; p = p->pParent)
+            depth++;
+        return depth;
+    }
+    void AddToPropagate() {
+        if (!PNode.IsAdded())
+            addToPropagateImpl();
+    }
     Scaleform::Render::ContextImpl::Entry * GetParent() const { return pParent; }
     void SetParent(Scaleform::Render::ContextImpl::Entry *apEntry) { pParent = apEntry; }
     void AddRef() { ++RefCount; }
@@ -131,11 +155,13 @@ struct EntryListAccessor {
     static Entry *GetNext(Entry *self) { return self->pNext; }
 };
 
+// Stands for a node of another context while it is cloned.
 template <class T>
 struct NonlocalCloneArg {
-    NonlocalCloneArg(const Scaleform::Render::ContextImpl::NonlocalCloneArg<T> &);
-    NonlocalCloneArg(const T &);
-    const T * operator->() const;
+    NonlocalCloneArg(const T &src) : pC(&src) { }
+    NonlocalCloneArg(const NonlocalCloneArg<T> &src) : pC(src.pC) { }
+    const T *operator->() const { return pC; }
+
     const T * pC;
 };
 
@@ -149,21 +175,19 @@ public:
         ET_Mesh,
         ET_Text,
     };
-    virtual ~EntryData();
+    virtual ~EntryData() { }
     virtual Scaleform::Render::ContextImpl::EntryData * ConstructCopy(Scaleform::Render::LinearHeap &) const = 0;
     virtual void CopyTo(void *) const = 0;
     virtual void ReleaseNodes() const {}
     virtual void Destroy() = 0;
     virtual bool PropagateUp(Scaleform::Render::ContextImpl::Entry *) const { return false; }
-    EntryData(Scaleform::Render::ContextImpl::NonlocalCloneArg<Scaleform::Render::ContextImpl::EntryData>);
+    EntryData(NonlocalCloneArg<EntryData> src) : Type(src->Type), Flags(src->Flags & ~(NF_HasMask | NF_MaskNode)) { }
     EntryData(const Scaleform::Render::ContextImpl::EntryData &arEntryData) : Type(arEntryData.Type), Flags(arEntryData.Flags) {}
     EntryData(Scaleform::Render::ContextImpl::EntryData::EntryType aeEntryType, unsigned short ausValue) :
         Type(static_cast<unsigned short>(aeEntryType)),
         Flags(ausValue) {
     }
-    Scaleform::Render::ContextImpl::EntryData::EntryType GetType() const {
-        return static_cast<Scaleform::Render::ContextImpl::EntryData::EntryType>(Type);
-    }
+    EntryType GetType() const { return (EntryType)Type; }
 protected:
     unsigned short Type;  // 0x8
 public:
@@ -183,13 +207,13 @@ public:
 class RenderNotify {
 public:
     struct ContextNode : public Scaleform::ListNode<Scaleform::Render::ContextImpl::RenderNotify::ContextNode> {
-        ContextNode(Scaleform::Render::ContextImpl::Context *);
+        ContextNode(Context *pcontext) : pContext(pcontext) { }
         Scaleform::Render::ContextImpl::Context * pContext;  // 0x10
     };
     class ServiceCommand : public Scaleform::Render::ThreadCommand {
     public:
-        ServiceCommand(Scaleform::Render::ContextImpl::RenderNotify *);
-        virtual void Execute();
+        ServiceCommand(RenderNotify *pnotify) : pNotify(pnotify) { }
+        virtual void Execute() { pNotify->ServiceQueues(); }
     private:
         Scaleform::Render::ContextImpl::RenderNotify * pNotify;  // 0x10
     };
@@ -201,7 +225,7 @@ public:
     }
     virtual void EntryDestroy(Scaleform::Render::ContextImpl::Entry *) {}
     virtual void EntryFlush(Scaleform::Render::ContextImpl::Entry *) {}
-    RenderNotify(Scaleform::Render::ThreadCommandQueue *);
+    RenderNotify(ThreadCommandQueue *prtCommandQueue) : pRTCommandQueue(prtCommandQueue), ServiceCommandInstance(getThis()) { }
     Scaleform::Render::ContextImpl::RenderNotify * getThis() { return this; }
     void ReleaseAllContextData();
     void EndFrameContextNotify();
@@ -225,19 +249,20 @@ private:
     Scaleform::Render::ContextImpl::Context * pOwnedContext;  // 0x18
 };
 
+// The place of an entry: its page, and the index there.
 class EntryRef {
 public:
-    EntryRef(const Scaleform::Render::ContextImpl::Entry *);
+    EntryRef(const Entry *pentry);
     Scaleform::Render::ContextImpl::EntryPage * GetEntryPage() const { return pPage; }
     unsigned int GetIndex() const { return Index; }
-    Scaleform::Render::ContextImpl::Snapshot * GetSnapshot() const;
-    Scaleform::Render::ContextImpl::SnapshotPage * GetSnapshotPage() const;
-    Scaleform::Render::ContextImpl::SnapshotPage * GetDisplaySnapshotPage() const;
-    Scaleform::Render::ContextImpl::EntryData * GetData() const;
-    Scaleform::Render::ContextImpl::EntryData * GetCleanData() const;
-    void SetData_KeepDestroyedBit(Scaleform::Render::ContextImpl::EntryData *);
-    Scaleform::Render::ContextImpl::EntryData * GetDisplayData() const;
-    Scaleform::Render::ContextImpl::EntryData *& GetDataRef() const;
+    Snapshot *GetSnapshot() const;
+    SnapshotPage *GetSnapshotPage() const;
+    SnapshotPage *GetDisplaySnapshotPage() const;
+    EntryData *GetData() const;
+    EntryData *GetCleanData() const;
+    void SetData_KeepDestroyedBit(EntryData *pdata);
+    EntryData *GetDisplayData() const;
+    EntryData *&GetDataRef() const;
     bool IsDestroyed() const;
 private:
     Scaleform::Render::ContextImpl::EntryPage * pPage;  // 0x0
@@ -259,10 +284,14 @@ struct EntryPage : public Scaleform::Render::ContextImpl::EntryPageBase {
 };
 
 struct SnapshotPage : public Scaleform::ListNode<Scaleform::Render::ContextImpl::SnapshotPage> {
-    void MarkAsDestroyed(unsigned int);
-    bool IsDestroyed(unsigned int) const;
-    void SetData_KeepDestroyedBit(unsigned int, Scaleform::Render::ContextImpl::EntryData *);
-    Scaleform::Render::ContextImpl::EntryData * GetCleanData(unsigned int);
+    // Bit 0 of a pointer in pData is set when the entry was destroyed.
+    void MarkAsDestroyed(unsigned index) { *(UPInt *)&pData[index] |= 1; }
+    bool IsDestroyed(unsigned index) const { return ((UPInt)pData[index] & 1) != 0; }
+    void SetData_KeepDestroyedBit(unsigned index, EntryData *pdata) {
+        *(UPInt *)&pData[index] &= 1;
+        *(UPInt *)&pData[index] |= (UPInt)pdata;
+    }
+    EntryData *GetCleanData(unsigned index) { return (EntryData *)((UPInt)pData[index] & ~(UPInt)1); }
     static Scaleform::Render::ContextImpl::SnapshotPage * Alloc(Scaleform::MemoryHeap *, Scaleform::Render::ContextImpl::EntryPage *);
     static Scaleform::Render::ContextImpl::SnapshotPage * Clone(Scaleform::MemoryHeap *, Scaleform::Render::ContextImpl::SnapshotPage *);
     void Free();
@@ -273,11 +302,41 @@ struct SnapshotPage : public Scaleform::ListNode<Scaleform::Render::ContextImpl:
     Scaleform::Render::ContextImpl::EntryData * pData[72];  // 0x28
 };
 
+inline EntryRef::EntryRef(const Entry *pentry) {
+    pPage = (EntryPage *)((UPInt)pentry & ~(UPInt)(4096 - 1));
+    Index = (unsigned)(pentry - pPage->Entries);
+}
+inline Snapshot *EntryRef::GetSnapshot() const { return pPage->pSnapshot; }
+inline SnapshotPage *EntryRef::GetSnapshotPage() const { return pPage->pSnapshotPage; }
+inline SnapshotPage *EntryRef::GetDisplaySnapshotPage() const { return pPage->pDisplaySnapshotPage; }
+inline EntryData *EntryRef::GetData() const { return pPage->pSnapshotPage->pData[Index]; }
+inline EntryData *EntryRef::GetCleanData() const { return pPage->pSnapshotPage->GetCleanData(Index); }
+inline void EntryRef::SetData_KeepDestroyedBit(EntryData *pdata) { pPage->pSnapshotPage->SetData_KeepDestroyedBit(Index, pdata); }
+inline EntryData *EntryRef::GetDisplayData() const { return pPage->pDisplaySnapshotPage->GetCleanData(Index); }
+inline EntryData *&EntryRef::GetDataRef() const { return pPage->pSnapshotPage->pData[Index]; }
+
+inline Snapshot *Entry::getSnapshot() const { return getEntryPage()->pSnapshot; }
+
+inline const EntryData *Entry::GetReadOnlyDataBase() const {
+    EntryRef ref(this);
+    return ref.GetData();
+}
+inline const EntryData *Entry::GetDisplayDataBase() const {
+    EntryRef ref(this);
+    return ref.GetDisplayData();
+}
+
+// The access of a class derived from Entry to its NodeData.
+#define SF_RENDER_CONTEXT_ENTRY_INLINES(C) \
+    C *GetWritableData(unsigned changeBits) { return (C *)getWritableData(changeBits); } \
+    const C *GetReadOnlyData() const { return (const C *)GetReadOnlyDataBase(); } \
+    const C *GetDisplayData() const { return (const C *)GetDisplayDataBase(); }
+
 class EntryTable {
     bool AllocEntryPage();
     void FreeEntryPage(Scaleform::Render::ContextImpl::EntryPage *);
 public:
-    EntryTable(Scaleform::Render::ContextImpl::Context *, Scaleform::MemoryHeap *);
+    EntryTable(Context *pcontext, MemoryHeap *pheap) : pContext(pcontext), pHeap(pheap), pActiveSnapshot(0) { }
     void SetActiveSnapshot(Scaleform::Render::ContextImpl::Snapshot *apSnapshot) { pActiveSnapshot = apSnapshot; }
     Scaleform::Render::ContextImpl::Entry * AllocEntry(Scaleform::Render::ContextImpl::EntryData *);
     void FreeEntry(Scaleform::Render::ContextImpl::Entry *);
@@ -324,6 +383,16 @@ public:
     Scaleform::MemoryHeap * GetHeap() const { return pHeap; }
     bool NextCapture(Scaleform::Render::ContextImpl::RenderNotify *, Scaleform::Render::ContextImpl::Context::CaptureMode);
     void ShutdownRendering(Scaleform::Render::ContextImpl::RenderNotify *);
+
+        template <class C>
+        C *CreateEntry() {
+            return (C *)createEntryHelper(new (pHeap->Alloc(sizeof(typename C::NodeData))) typename C::NodeData());
+        }
+        template <class C, class D>
+        C *CreateEntry(const D &src) {
+            return (C *)createEntryHelper(new (pHeap->Alloc(sizeof(typename C::NodeData))) typename C::NodeData(src));
+        }
+
 private:
     Scaleform::Render::ContextImpl::Context * getThis() { return this; }
     Scaleform::Lock * getLock() const { return &pCaptureLock->LockObject; }
@@ -357,14 +426,25 @@ private:
     unsigned __int64 FinalizedFrameId;  // 0x108
 };
 
+// Implements the copying of EntryData for the class T, which is derived from U.
 template <class T, class U>
 class ContextData_ImplMixin : public U {
 public:
-    ContextData_ImplMixin(Scaleform::Render::ContextImpl::NonlocalCloneArg<Scaleform::Render::ContextImpl::ContextData_ImplMixin<T, U> >);
-    ContextData_ImplMixin(Scaleform::Render::ContextImpl::EntryData::EntryType);
-    virtual Scaleform::Render::ContextImpl::EntryData * ConstructCopy(Scaleform::Render::LinearHeap &) const;
-    virtual void CopyTo(void *) const;
-    virtual void Destroy();
+    ContextData_ImplMixin(EntryData::EntryType type) : U(type) { }
+    ContextData_ImplMixin(NonlocalCloneArg<ContextData_ImplMixin<T, U> > src) : U(NonlocalCloneArg<U>(*src.pC)) { }
+
+    virtual EntryData *ConstructCopy(LinearHeap &heap) const {
+        ConstructCopyCalls++;
+        return new (heap.Alloc(sizeof(T))) T(*(const T *)this);
+    }
+    virtual void CopyTo(void *pdest) const {
+        *(T *)pdest = *(const T *)this;
+        CopyCalls++;
+    }
+    virtual void Destroy() {
+        DestroyCalls++;
+        ((T *)this)->~T();
+    }
 };
 
 }  // namespace ContextImpl

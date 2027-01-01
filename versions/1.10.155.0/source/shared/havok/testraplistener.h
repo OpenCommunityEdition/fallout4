@@ -27,10 +27,32 @@ public:
 
 class TrapData {
 public:
-    TrapData(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahTrap, float afDamage, float afPushBack, const hkVector4f &akPushbackVector, const hkVector4f &akHitLocation, unsigned int aeMaterial, float afStagger);
+    TrapData(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahTrap, float afDamage, float afPushBack, const hkVector4f &akPushbackVector, const hkVector4f &akHitLocation, unsigned int aeMaterial, float afStagger) :
+        hTrap(ahTrap),
+        fDamage(afDamage),
+        fLeveledDamage(0.0f),
+        fMinVelocity(0.0f),
+        fPushBack(afPushBack),
+        fDeathPushback(0.0f),
+        fStagger(afStagger),
+        bContinuous(false),
+        kPushbackVector(akPushbackVector),
+        kHitLocation(akHitLocation),
+        eMaterial(aeMaterial) {
+    }
     TrapData(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >, float, float, const hkVector4f &, const hkVector4f &, unsigned int);
-    TrapData(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahTrap, bool abContinuous, float afDamage, float afLeveledDamage, float afMinVelocity, float afPushBack, float afDeathPushback, float afStagger);
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > QTrap();
+    TrapData(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahTrap, bool abContinuous, float afDamage, float afLeveledDamage, float afMinVelocity, float afPushBack, float afDeathPushback, float afStagger) :
+        hTrap(ahTrap),
+        fDamage(afDamage),
+        fLeveledDamage(afLeveledDamage),
+        fMinVelocity(afMinVelocity),
+        fPushBack(afPushBack),
+        fDeathPushback(afDeathPushback),
+        fStagger(afStagger),
+        bContinuous(abContinuous),
+        eMaterial(0) {
+    }
+    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > QTrap() { return hTrap; }
     bool QContinuous() const;
     float QDamage() const { return fDamage; }
     float QLeveledDamage() const { return fLeveledDamage; }

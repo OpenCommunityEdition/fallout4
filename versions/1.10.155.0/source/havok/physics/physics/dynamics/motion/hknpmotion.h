@@ -24,48 +24,48 @@ public:
     static const hkClass &staticClass();
     char operator==(const hkTrait::TraitBool<1> &) const;
     hknpMotion();
-    void operator=(const hknpMotion &);
+    void operator=(const hknpMotion &other);
     void reset();
     bool isValid() const { return m_spaceSplitterWeight != 0; }
     bool isStatic() const;
     unsigned int isDynamic() const;
     bool isActive() const;
     bool hasInfiniteMass() const;
-    void setInverseMass(const hkSimdFloat32 &);
-    void setInverseInertia(const hkVector4f &);
+    void setInverseMass(const hkSimdFloat32 &invMass);
+    void setInverseInertia(const hkVector4f &invInertia);
     void setInverseInertiaAndMass(const hkVector4f &);
     void setInfiniteInertiaAndMass();
     void setFromMassProperties(const hkMassProperties &, const hkTransformf &);
-    void setCenterOfMassInWorld(const hkVector4f &);
+    void setCenterOfMassInWorld(const hkVector4f &centerOfMass);
     const hkVector4f &getCenterOfMassInWorld() const { return m_centerOfMassAndMassFactor; }
     void getWorldTransform(hkQTransform &transform) const;
     hkSimdFloat32 getInverseMass() const;
     hkSimdFloat32 getMass() const;
     void getInverseInertiaLocal(hkVector4f &invInertiaOut) const;
-    void getInertiaLocal(hkVector4f &) const;
+    void getInertiaLocal(hkVector4f &inertiaOut) const;
     void getInverseInertiaWorld(hkMatrix3f &) const;
     void getInertiaWorld(hkMatrix3f &) const;
-    void setMassFactor(const hkSimdFloat32 &);
+    void setMassFactor(const hkSimdFloat32 &factor);
     hkSimdFloat32 getMassFactor() const;
     const hkVector4f &getLinearVelocity() const { return m_linearVelocity; }
     const hkVector4f &getAngularVelocityLocal() const { return m_angularVelocity; }
     void getAngularVelocity(hkVector4f &) const;
-    void _getAngularVelocity(hkVector4f &) const;
+    void _getAngularVelocity(hkVector4f &angularVelocity) const;
     hkSimdFloat32 getProjectedPointVelocity(const hkVector4f &, const hkVector4f &) const;
     void getPointVelocity(const hkVector4f &, hkVector4f &) const;
-    void _getPointVelocity(const hkVector4f &, hkVector4f &) const;
+    void _getPointVelocity(const hkVector4f &position, hkVector4f &velocity) const;
     void _getPointVelocityUsingVelocity(const hkVector4f &, const hkVector4f &, const hkVector4f &, hkVector4f &) const;
     hkSimdFloat32 _calcProjectedInverseMass(const hkVector4f &, const hkVector4f &) const;
     void applyPointImpulse(const hkVector4f &, const hkVector4f &);
-    void _applyPointImpulse(const hkVector4f &, const hkVector4f &);
+    void _applyPointImpulse(const hkVector4f &impulse, const hkVector4f &position);
     void applyAngularImpulse(const hkVector4f &);
-    void _applyAngularImpulse(const hkVector4f &);
+    void _applyAngularImpulse(const hkVector4f &impulse);
     void applyLinearImpulse(const hkVector4f &);
-    void _applyLinearImpulse(const hkVector4f &);
-    void setLinearVelocity(const hkVector4f &);
+    void _applyLinearImpulse(const hkVector4f &impulse);
+    void setLinearVelocity(const hkVector4f &velocity);
     void setPointVelocity(const hkVector4f &, const hkVector4f &);
     void setAngularVelocity(const hkVector4f &);
-    void _setAngularVelocity(const hkVector4f &);
+    void _setAngularVelocity(const hkVector4f &velocity);
     void setVelocities(const hkVector4f &, const hkVector4f &, const hkVector4f &);
     void setPreviousStepVelocities(const hkVector4f &, const hkVector4f &, const hkVector4f &);
     void reintegrate(const hkSimdFloat32 &, const hkSimdFloat32 &);
@@ -94,3 +94,5 @@ public:
     hkVector4f m_previousStepLinearVelocity;
     hkVector4f m_previousStepAngularVelocity;
 };
+
+#include "havok/physics/physics/dynamics/motion/hknpmotion.inl"

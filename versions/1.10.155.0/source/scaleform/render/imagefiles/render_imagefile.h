@@ -70,7 +70,7 @@ public:
 
 class ImageFileHandlerRegistry {
 public:
-    virtual ~ImageFileHandlerRegistry();
+    virtual ~ImageFileHandlerRegistry() {}
     virtual Scaleform::Render::Image * ReadImage(Scaleform::File *, const Scaleform::Render::ImageCreateArgs &) const;
     ImageFileHandlerRegistry(unsigned int, ...);
     void AddHandler(Scaleform::Render::ImageFileHandler *);

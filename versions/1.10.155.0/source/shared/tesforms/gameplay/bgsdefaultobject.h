@@ -18,7 +18,7 @@ public:
     static void ClearAllDefaultObjects() {
         if (pAllObjectsA) {
             for (unsigned int i = 0; i < pAllObjectsA->QSize(); ++i)
-                (*pAllObjectsA)[i]->pForm = 0;
+                pAllObjectsA->GetAt(i)->pForm = 0;
         }
     }
     static void KillSDM() {

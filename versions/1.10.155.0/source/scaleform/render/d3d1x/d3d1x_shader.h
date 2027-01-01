@@ -19,7 +19,7 @@ namespace Render {
 namespace D3D1x {
 
 struct VertexShader {
-    VertexShader();
+    VertexShader() : pDesc(0) { pProg = 0; }
     ~VertexShader();
     bool Init(ID3D11Device *, const Scaleform::Render::D3D1x::VertexShaderDesc *);
     void Shutdown();
@@ -29,7 +29,10 @@ struct VertexShader {
 };
 
 struct FragShader {
-    FragShader();
+    FragShader() {
+        pProg = 0;
+        Offset = 0;
+    }
     ~FragShader();
     bool Init(ID3D11Device *, const Scaleform::Render::D3D1x::FragShaderDesc *);
     void Shutdown();
@@ -40,8 +43,8 @@ struct FragShader {
 };
 
 struct ShaderPair {
-    ShaderPair();
-    const Scaleform::Render::D3D1x::ShaderPair * operator->() const;
+    ShaderPair() : pVS(0), pVDesc(0), pFS(0), pFDesc(0), pVFormat(0) {}
+    const Scaleform::Render::D3D1x::ShaderPair * operator->() const { return this; }
     operator bool() const;
     const Scaleform::Render::D3D1x::VertexShader * pVS;  // 0x0
     const Scaleform::Render::D3D1x::VertexShaderDesc * pVDesc;  // 0x8
@@ -67,7 +70,7 @@ private:
 public:
     ShaderInterface(Scaleform::Render::HAL *);
     void BeginScene();
-    const Scaleform::Render::D3D1x::ShaderPair & GetCurrentShaders() const;
+    const Scaleform::Render::D3D1x::ShaderPair & GetCurrentShaders() const { return CurShaders; }
     bool SetStaticShader(Scaleform::Render::D3D1x::ShaderDesc::ShaderType, const Scaleform::Render::VertexFormat *);
     void SetTexture(const Scaleform::Render::D3D1x::ShaderPair, unsigned int, Scaleform::Render::Texture *, Scaleform::Render::ImageFillMode, unsigned int);
     void Finish(unsigned int);
@@ -90,8 +93,8 @@ public:
     void Reset();
     void BeginScene();
     void EndScene();
-    virtual Scaleform::Render::D3D1x::ShaderDesc::ShaderVersion GetShaderVersion() const;
-    static unsigned int GetDrawableImageFlags();
+    virtual Scaleform::Render::D3D1x::ShaderDesc::ShaderVersion GetShaderVersion() const { return ShaderModel; }
+    static unsigned int GetDrawableImageFlags() { return 0; }
 private:
     Scaleform::Render::D3D1x::FragShader StaticFShaders[1287];  // 0x38
     Scaleform::Render::D3D1x::VertexShader StaticVShaders[507];  // 0x283b8

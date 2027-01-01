@@ -13,7 +13,7 @@ namespace GFx {
 
 struct Scale9Grid : public Scaleform::NewOverrideBase<258> {
     Scale9Grid(const Scaleform::Render::Rect<float> &);
-    Scale9Grid();
+    Scale9Grid() {}
     Scaleform::GFx::Scale9Grid & operator=(const Scaleform::Render::Rect<float> &);
     Scaleform::Render::Rect<float> Rect;  // 0x0
 };
@@ -40,10 +40,10 @@ public:
     virtual Scaleform::Render::Rect<float> GetBoundsLocal(float) const;
     virtual Scaleform::Render::Rect<float> GetRectBoundsLocal(float) const;
     virtual unsigned int GetVersion() const { return 0; }
-    CharacterDef();
+    CharacterDef() {}
     virtual ~CharacterDef() {}
     Scaleform::GFx::ResourceId GetId() const;
-    void SetId(Scaleform::GFx::ResourceId);
+    void SetId(Scaleform::GFx::ResourceId aResourceId) { Id = aResourceId; }
 private:
     Scaleform::GFx::ResourceId Id;  // 0x18
 };

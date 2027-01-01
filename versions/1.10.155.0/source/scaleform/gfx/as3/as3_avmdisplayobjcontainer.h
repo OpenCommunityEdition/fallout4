@@ -23,37 +23,51 @@ public:
     virtual void ExecuteInitActionFrameTags(unsigned int) { }
     virtual void ExecuteFrame0Events() { }
     virtual void ExecuteFrameTags(unsigned int) { }
-    AvmDisplayObjContainer(Scaleform::GFx::DisplayObjContainer *);
+    AvmDisplayObjContainer(Scaleform::GFx::DisplayObjContainer * pdispObj) : AvmInteractiveObj(pdispObj) { }
     virtual ~AvmDisplayObjContainer();
-    virtual Scaleform::GFx::AvmInteractiveObjBase * ToAvmInteractiveObjBase();
+    virtual Scaleform::GFx::AvmInteractiveObjBase * ToAvmInteractiveObjBase() { return static_cast<AvmInteractiveObj *>(this); }
     virtual Scaleform::GFx::AvmSpriteBase * ToAvmSpriteBase() { return 0; }
     virtual Scaleform::GFx::AvmButtonBase * ToAvmButttonBase() { return 0; }
     virtual Scaleform::GFx::AvmTextFieldBase * ToAvmTextFieldBase() { return 0; }
-    virtual Scaleform::GFx::AvmDisplayObjContainerBase * ToAvmDispContainerBase();
-    virtual void OnEventLoad();
-    virtual void OnEventUnload();
-    virtual bool OnUnloading(bool);
+    virtual Scaleform::GFx::AvmDisplayObjContainerBase * ToAvmDispContainerBase() { return this; }
+    virtual void OnEventLoad() { AvmInteractiveObj::OnEventLoad(); }
+    virtual void OnEventUnload() { AvmDisplayObj::OnEventUnload(); }
+    virtual bool OnUnloading(bool mayRemove) { return AvmDisplayObj::OnUnloading(mayRemove); }
     virtual bool ActsAsButton() const { return false; }
-    virtual void ForceShutdown();
+    virtual void ForceShutdown() { AvmInteractiveObj::ForceShutdown(); }
     virtual unsigned int GetCursorType() const { return 0; }
     virtual void CloneInternalData(const Scaleform::GFx::InteractiveObject *) { }
     virtual bool HasEventHandler(const Scaleform::GFx::EventId &) const { return false; }
-    virtual bool OnEvent(const Scaleform::GFx::EventId &);
+    virtual bool OnEvent(const Scaleform::GFx::EventId & id) { return AvmInteractiveObj::OnEvent(id); }
     virtual void FillTabableArray(Scaleform::GFx::InteractiveObject::FillTabableParams *);
     virtual bool IsFocusEnabled(Scaleform::GFx::FocusMovedType) const { return false; }
     virtual void CopyPhysicalProperties(const Scaleform::GFx::InteractiveObject *) { }
-    virtual const char * GetAbsolutePath(Scaleform::String *) const;
-    virtual bool IsTabable() const;
-    virtual void OnFocus(Scaleform::GFx::InteractiveObject::FocusEventType, Scaleform::GFx::InteractiveObject *, unsigned int, Scaleform::GFx::FocusMovedType);
+    virtual const char * GetAbsolutePath(Scaleform::String * ppath) const { return AvmDisplayObj::GetAbsolutePath(ppath); }
+    virtual bool IsTabable() const {
+        const InteractiveObject *pobj = static_cast<const InteractiveObject *>(pDispObj);
+        if (!pobj->GetVisible())
+            return false;
+        if (pobj->IsTabEnabledFlagDefined())
+            return pobj->IsTabEnabledFlagTrue();
+        return pobj->GetTabIndex() > 0;
+    }
+
+    virtual void OnFocus(Scaleform::GFx::InteractiveObject::FocusEventType event, Scaleform::GFx::InteractiveObject * oldOrNewFocusCh, unsigned int controllerIdx, Scaleform::GFx::FocusMovedType fmt) {
+        AvmInteractiveObj::OnFocus(event, oldOrNewFocusCh, controllerIdx, fmt);
+    }
+
     virtual void OnGettingKeyboardFocus(unsigned int, Scaleform::GFx::FocusMovedType) { }
     virtual bool OnKeyEvent(const Scaleform::GFx::EventId &, int *) { return false; }
     virtual bool OnLosingKeyboardFocus(Scaleform::GFx::InteractiveObject *, unsigned int, Scaleform::GFx::FocusMovedType) { return true; }
-    virtual const char * GetDefaultASClassName() const;
-    const Scaleform::GFx::DisplayObjContainer * GetDisplayObjContainer() const;
-    Scaleform::GFx::DisplayObjContainer * GetDisplayObjContainer();
-    const Scaleform::GFx::DisplayList & GetDisplayList() const;
-    Scaleform::GFx::DisplayList & GetDisplayList();
-    unsigned int GetNumChildren() const;
+    virtual const char * GetDefaultASClassName() const { return "flash.display.DisplayObjectContainer"; }
+    const Scaleform::GFx::DisplayObjContainer * GetDisplayObjContainer() const {
+        return static_cast<const DisplayObjContainer *>(pDispObj);
+    }
+
+    Scaleform::GFx::DisplayObjContainer * GetDisplayObjContainer() { return static_cast<DisplayObjContainer *>(pDispObj); }
+    const Scaleform::GFx::DisplayList & GetDisplayList() const { return GetDisplayObjContainer()->GetDisplayList(); }
+    Scaleform::GFx::DisplayList & GetDisplayList() { return GetDisplayObjContainer()->GetDisplayList(); }
+    unsigned int GetNumChildren() const { return GetDisplayObjContainer()->GetNumChildren(); }
     void AddChild(Scaleform::GFx::DisplayObjectBase *);
     void AddChildAt(Scaleform::GFx::DisplayObjectBase *, unsigned int);
     virtual Scaleform::GFx::InteractiveObject * FindInsertToPlayList(Scaleform::GFx::InteractiveObject *);

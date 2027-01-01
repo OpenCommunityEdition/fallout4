@@ -66,7 +66,9 @@ public:
         bool QResultIsImage() const { return (ucFlags >> 4) & 1; }
         bool QResultIsHolotape() const { return (ucFlags >> 5) & 1; }
         BGSTerminal *GetSubMenu() const { return (ucFlags & 0x4) ? unSelectionResult.pSubMenu : 0; }
-        const char *GetDisplayText() const;
+        const char *GetDisplayText() const {
+            return (ucFlags & 0x8) != 0 && unSelectionResult.pDisplayText ? unSelectionResult.pDisplayText->QString() : 0;
+        }
         BGSLocalizedString *GetDisplayText_BGSLS() const;
         TESTexture *GetDisplayImage() const {
             if ((ucFlags & 0x10) != 0)

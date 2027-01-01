@@ -114,18 +114,18 @@ public:
     const T &front() const { return *begin(); }
 
     T &back() {
-        return IsUsingDynamicBuffer() ? GetRefDynamicBuffer()[m_size - 1] : *StaticBuffer(m_size - 1);
+        return IsUsingDynamicBuffer() ? GetRefDynamicBuffer().data()[m_size - 1] : *StaticBuffer(m_size - 1);
     }
 
     const T &back() const {
-        return IsUsingDynamicBuffer() ? GetRefDynamicBuffer()[m_size - 1] : *StaticBuffer(m_size - 1);
+        return IsUsingDynamicBuffer() ? GetRefDynamicBuffer().data()[m_size - 1] : *StaticBuffer(m_size - 1);
     }
 
     T *begin() { return data(); }
-    const T *begin() const { return data(); }
+    const T *begin() const { return cbegin(); }
     const T *cbegin() const { return data(); }
     T *end() { return IsUsingDynamicBuffer() ? GetRefDynamicBuffer().data() + m_size : StaticBuffer(m_size); }
-    const T *end() const { return IsUsingDynamicBuffer() ? GetRefDynamicBuffer().data() + m_size : StaticBuffer(m_size); }
+    const T *end() const { return cend(); }
     const T *cend() const { return IsUsingDynamicBuffer() ? GetRefDynamicBuffer().data() + m_size : StaticBuffer(m_size); }
 
     unsigned __int64 capacity() const {
@@ -170,7 +170,7 @@ public:
             return;
         }
         const unsigned __int64 newSize = m_size + 1;
-        if (newSize > CAPACITY) {
+        if (newSize > capacity() && IsOverflowEnabled()) {
             CopyStaticToDynamic(newSize);
             GetRefDynamicBuffer().push_back(std::move(val));
             m_size = GetRefDynamicBuffer().size();
@@ -187,7 +187,7 @@ public:
             return;
         }
         const unsigned __int64 newSize = m_size + 1;
-        if (newSize > CAPACITY) {
+        if (newSize > capacity() && IsOverflowEnabled()) {
             CopyStaticToDynamic(newSize);
             GetRefDynamicBuffer().push_back(val);
             m_size = GetRefDynamicBuffer().size();

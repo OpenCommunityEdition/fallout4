@@ -101,8 +101,18 @@ public:
     BGSRefAlias();
     virtual ~BGSRefAlias();
     static void KillSDM();
-    static const BGSRefAlias *IsRefAlias(const BGSBaseAlias *apBase);
-    static BGSRefAlias *IsRefAlias(BGSBaseAlias *apBase);
+    static const BGSRefAlias *IsRefAlias(const BGSBaseAlias *apBase) {
+        const BGSRefAlias *palias = 0;
+        if (apBase && (apBase->QType() == Type || apBase->QType() == CollType))
+            palias = static_cast<const BGSRefAlias *>(apBase);
+        return palias;
+    }
+    static BGSRefAlias *IsRefAlias(BGSBaseAlias *apBase) {
+        BGSRefAlias *palias = 0;
+        if (apBase && (apBase->QType() == Type || apBase->QType() == CollType))
+            palias = static_cast<BGSRefAlias *>(apBase);
+        return palias;
+    }
     void ApplyToRef(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahRef, bool abRecalc) const;
     void RemoveFromRef(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahRef) const;
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > GetLinkedRef(BGSKeyword *apKeyword) const;

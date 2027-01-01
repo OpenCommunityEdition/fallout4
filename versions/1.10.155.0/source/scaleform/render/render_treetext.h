@@ -66,7 +66,7 @@ public:
     };
     struct Filter {
         Filter(Scaleform::Render::TreeText::FilterType);
-        Filter();
+        Filter() : Type(0) { InitByDefaultValues(); }
         void SetFilterType(Scaleform::Render::TreeText::FilterType);
         void InitByDefaultValues();
         void SetKnockOut();
@@ -98,7 +98,9 @@ public:
             } DropShadow;
         };
     };
-    Scaleform::Render::TreeText::NodeData * GetWritableData(unsigned int);
+    Scaleform::Render::TreeText::NodeData *GetWritableData(unsigned int auiValue) {
+        return static_cast<Scaleform::Render::TreeText::NodeData *>(getWritableData(auiValue));
+    }
     const Scaleform::Render::TreeText::NodeData * GetReadOnlyData() const;
     const Scaleform::Render::TreeText::NodeData * GetDisplayData() const;
     void SetLayout(const Scaleform::Render::TextLayout::Builder &);

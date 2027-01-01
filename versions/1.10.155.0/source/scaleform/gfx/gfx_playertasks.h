@@ -39,7 +39,15 @@ public:
         LM_Post,
     };
     virtual ~LoadQueueEntry() {}
-    void PConstruct(Scaleform::GFx::LoadQueueEntry::LoadType, const Scaleform::String &, Scaleform::GFx::LoadQueueEntry::LoadMethod, bool);
+    void PConstruct(Scaleform::GFx::LoadQueueEntry::LoadType aeLoadType, const Scaleform::String &arString, Scaleform::GFx::LoadQueueEntry::LoadMethod aeLoadMethod, bool abValue) {
+        Type = aeLoadType;
+        Method = aeLoadMethod;
+        pNext = 0;
+        URL = arString;
+        EntryTime = 0xFFFFFFFF;
+        QuietOpen = abValue;
+        Canceled = false;
+    }
     LoadQueueEntry(const Scaleform::String &, Scaleform::GFx::LoadQueueEntry::LoadMethod, bool, bool);
     Scaleform::GFx::LoadQueueEntry * GetNext() const { return pNext; }
 private:

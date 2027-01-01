@@ -13,8 +13,12 @@ namespace {
 
 class TopicInfoEventArguments {
 public:
-    TopicInfoEventArguments(const TopicInfoEventArguments &);
-    TopicInfoEventArguments(const NiPointer<TESObjectREFR> &, bool, BSScript::IVirtualMachine &);
+    TopicInfoEventArguments(const NiPointer<TESObjectREFR> &aspSpeaker, bool aHasBeenSaid, BSScript::IVirtualMachine &arVM)
+        : spSpeaker(aspSpeaker), HasBeenSaid(aHasBeenSaid), rVM(arVM) {}
+
+    TopicInfoEventArguments(const TopicInfoEventArguments &aOther)
+        : spSpeaker(aOther.spSpeaker), HasBeenSaid(aOther.HasBeenSaid), rVM(aOther.rVM) {}
+
     bool operator()(BSScrapArray<BSScript::Variable> &) const;
 private:
     TopicInfoEventArguments &operator=(const TopicInfoEventArguments &);

@@ -52,7 +52,7 @@ public:
     Texture(Scaleform::Render::TextureManagerLocks *, ID3D11Texture2D *, Scaleform::Render::Size<unsigned long>, Scaleform::Render::ImageBase *);
     Texture(Scaleform::Render::TextureManagerLocks *, const Scaleform::Render::D3D1x::TextureFormat *, unsigned int, const Scaleform::Render::Size<unsigned long> &, unsigned int, Scaleform::Render::ImageBase *);
     virtual ~Texture();
-    virtual Scaleform::Render::Size<unsigned long> GetTextureSize(unsigned int) const;
+    virtual Scaleform::Render::Size<unsigned long> GetTextureSize(unsigned int auiValue) const { return pTextures[auiValue].Size; }
     Scaleform::Render::D3D1x::TextureManager * GetManager() const;
     virtual bool IsValid() const { return pTextures != 0; }
     bool Initialize(ID3D11Texture2D *);

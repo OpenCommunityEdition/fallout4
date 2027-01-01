@@ -111,7 +111,11 @@ public:
     virtual void Build();
 #endif
     virtual void SetColor(const NiColorA & aColor);
+#ifdef BETAVERSION
+    virtual void SetRadii(const NiPoint3 &aRadii) { SetRadius(aRadii.x); }
+#else
     virtual void SetRadii(const NiPoint3 &aRadii) { Radii.x = Radii.y = Radii.z = fabs(aRadii.x); }
+#endif
     void SetRadius(float fRadius);
     float GetRadius() const;
     virtual bool IsInside(const NiPoint3 & aPoint) const;

@@ -49,7 +49,10 @@ public:
     bool computeActiveIntervalFromOther(const hkbGeneratorSyncInfo &, bool);
     void computeLocalTimeFromOther(const hkbGeneratorSyncInfo &);
     float computeLocalTimeFromActiveInterval() const;
-    void setLocalTime(float);
+    void setLocalTime(float afValue) {
+        m_localTime = afValue;
+        m_activeInterval.m_fraction = -1.0f;
+    }
 protected:
     float computeActiveIntervalFraction(float, float, float) const;
     void findNextSyncPoint(float, const int *, int, hkbGeneratorSyncInfo::SyncPoint &) const;

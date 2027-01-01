@@ -53,7 +53,7 @@ struct hknpExternMeshShapeData : public hkReferencedObject {
 struct hknpExternMeshShapeInternals : public hknpExternMeshShape {
     struct BaseQuery {
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(BaseQuery);
-        void initialize(const hknpExternMeshShape &targetShape);
+        void initialize(const hknpExternMeshShape &targetShape) { m_targetShape = &targetShape; }
         const hknpExternMeshShape *m_targetShape;
     };
     template <class T>

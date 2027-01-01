@@ -43,7 +43,18 @@ public:
             apMeshBuffer->pNextLock = pFirst;
             pFirst = apMeshBuffer;
         }
-        void UnlockAll(ID3D11DeviceContext *);
+        void UnlockAll(ID3D11DeviceContext *apID3D11DeviceContext) {
+            if (pFirst) {
+                Scaleform::Render::D3D1x::MeshBuffer *pFirst2 = pFirst;
+                do {
+                    pFirst2->Unlock(apID3D11DeviceContext);
+                    pFirst2 = pFirst2->pNextLock;
+                } while (pFirst2);
+                pFirst = pFirst2;
+            } else {
+                pFirst = 0;
+            }
+        }
         Scaleform::Render::D3D1x::MeshBuffer * pFirst;  // 0x0
     };
     virtual bool allocBuffer(ID3D11Device *) = 0;
@@ -61,9 +72,13 @@ protected:
 
 class MeshBufferSet {
 public:
-    virtual ~MeshBufferSet();
+    virtual ~MeshBufferSet() {}
     virtual Scaleform::Render::D3D1x::MeshBuffer * CreateBuffer(unsigned __int64, Scaleform::Render::MeshBuffer::AllocType, unsigned int, Scaleform::MemoryHeap *, ID3D11Device *) = 0;
-    MeshBufferSet(Scaleform::MemoryHeap *, unsigned __int64);
+    MeshBufferSet(Scaleform::MemoryHeap *apMemoryHeap, unsigned __int64 aiValue) :
+        Allocator(apMemoryHeap),
+        Granularity(aiValue),
+        TotalSize(0) {
+    }
     void SetGranularity(unsigned __int64 aiValue) { Granularity = aiValue; }
     Scaleform::AllocAddr & GetAllocator() { return Allocator; }
     unsigned __int64 GetGranularity() const { return Granularity; }
@@ -72,7 +87,9 @@ public:
     static unsigned __int64 SizeToAllocatorUnit(unsigned __int64 aiValue) { return aiValue + 15 >> 4; }
     void DestroyBuffer(Scaleform::Render::D3D1x::MeshBuffer *, bool);
     bool Alloc(unsigned __int64, Scaleform::Render::D3D1x::MeshBuffer **, unsigned __int64 *);
-    unsigned __int64 Free(unsigned __int64, Scaleform::Render::D3D1x::MeshBuffer *, unsigned __int64);
+    unsigned __int64 Free(unsigned __int64 aiValue, Scaleform::Render::D3D1x::MeshBuffer *apMeshBuffer, unsigned __int64 aiValue2) {
+        return Allocator.Free(apMeshBuffer->GetIndex() << 24 | aiValue2 >> 4, aiValue + 15 >> 4) << 4;
+    }
     Scaleform::ArrayLH<Scaleform::Render::D3D1x::MeshBuffer *, 2, Scaleform::ArrayDefaultPolicy> Buffers;  // 0x8
     Scaleform::AllocAddr Allocator;  // 0x20
     unsigned __int64 Granularity;  // 0x38

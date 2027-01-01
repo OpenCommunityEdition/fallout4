@@ -23,7 +23,7 @@ public:
     static const NiColorA &GetRed();
     static const NiColorA &GetGreen();
     static const NiColorA &GetBlue();
-    static const NiColorA &GetColor(unsigned int aiIndex);
+    static const NiColorA &GetColor(unsigned int aiIndex) { return pColorA[aiIndex % 10]; }
     static const char *GetColorName(unsigned int aiIndex);
     static const NiColorA pColorA[10];
     static const char *pColorNames[10];

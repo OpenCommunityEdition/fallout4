@@ -153,11 +153,13 @@ public:
     void SendEventToObjectAndRelated(unsigned __int64 ahObject, const BSFixedString &asEventName,
                                      const BSTThreadScrapFunction<bool __cdecl(BSScrapArray<BSScript::Variable> &)> &aArgs,
                                      const BSTThreadScrapFunction<bool __cdecl(BSTSmartPointer<BSScript::Object> const &)> &aFilter,
-                                     const BSTSmartPointer<BSScript::IStackCallbackFunctor> &apCallback) const;
+                                     const BSTSmartPointer<BSScript::IStackCallbackFunctor> &apCallback =
+                                         BSTSmartPointer<BSScript::IStackCallbackFunctor>()) const;
     void SendEventToRelated(unsigned __int64 ahObject, const BSFixedString &asEventName,
                             const BSTThreadScrapFunction<bool __cdecl(BSScrapArray<BSScript::Variable> &)> &aArgs,
                             const BSTThreadScrapFunction<bool __cdecl(BSTSmartPointer<BSScript::Object> const &)> &aFilter,
-                            const BSTSmartPointer<BSScript::IStackCallbackFunctor> &apCallback) const;
+                            const BSTSmartPointer<BSScript::IStackCallbackFunctor> &apCallback =
+                                BSTSmartPointer<BSScript::IStackCallbackFunctor>()) const;
     void DispatchFragment(unsigned int aFormID, const BSFixedString &aFragmentObjectName, const BSFixedString &aFragmentFunctionName,
                           const BSTThreadScrapFunction<bool __cdecl(BSScrapArray<BSScript::Variable> &)> &aFragmentArgs,
                           const BSFixedString &aEventName,

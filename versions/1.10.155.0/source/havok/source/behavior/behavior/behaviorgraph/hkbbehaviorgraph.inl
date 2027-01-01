@@ -11,13 +11,7 @@ inline void hkbBehaviorGraph::setVariableValueWord(int externalVariableId, T val
 
     if (enforceBounds && m_data->m_variableBounds.getSize()) {
         const hkbVariableBounds & bounds = m_data->m_variableBounds[variableId];
-        T minValue = bounds.m_min.get<T>();
-        T maxValue = bounds.m_max.get<T>();
-
-        if (value < minValue)
-            value = minValue;
-        else if (value > maxValue)
-            value = maxValue;
+        value = hkMath::clamp(value, bounds.m_min.get<T>(), bounds.m_max.get<T>());
     }
 
     if (variableId != -1)

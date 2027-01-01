@@ -686,8 +686,8 @@ public:
     bool IsFlightAvoidanceArea() const;
     bool IsDragonLandMarker() const;
     bool IsDragonCrashMarker() const;
-    ExtraDataList &QExtra() { return *spExtraList; }
-    const ExtraDataList &QExtra() const { return *spExtraList; }
+    ExtraDataList &QExtra() { return *spExtraList.GetPtr(); }
+    const ExtraDataList &QExtra() const { return *spExtraList.GetPtr(); }
     BSExtraData *GetExtraData(unsigned char aType) const { return QExtra().GetExtraData(aType); }
     bool QHasExtra(unsigned char aType) const { return QExtra().HasExtra(aType); }
     void SetExtra(BSTSmartPointer<ExtraDataList, BSTSmartPointerIntrusiveRefCount> aspExtraList) { spExtraList = aspExtraList; }
@@ -946,7 +946,7 @@ public:
                 pcontainer->ForEachContainerObject([&](ContainerObject *apContObj) -> BSContainer::ForEachResult {
                     BSContainer::ForEachResult eresult = BSContainer::Continue;
                     if (apContObj) {
-                        ritem.SetBaseObject(apContObj->pObj, apContObj->i_count);
+                        ritem.SetBaseObject(apContObj->pObj, BSMAX(1u, static_cast<unsigned int>(apContObj->i_count)));
                         eresult = arFunctor(ritem);
                     }
                     return eresult;
@@ -967,7 +967,7 @@ public:
                 pcontainer->ForEachContainerObject([&](ContainerObject *apContObj) -> BSContainer::ForEachResult {
                     BSContainer::ForEachResult eresult = BSContainer::Continue;
                     if (apContObj) {
-                        ritem.SetBaseObject(apContObj->pObj, apContObj->i_count);
+                        ritem.SetBaseObject(apContObj->pObj, BSMAX(1u, static_cast<unsigned int>(apContObj->i_count)));
                         eresult = arFunctor(ritem);
                     }
                     return eresult;

@@ -12,29 +12,34 @@ public:
     void SetAsFree();
     void SetAsAllocated();
     void SetAsAllocatedWithSize(unsigned __int64 auiSize) { uiMemSize = auiSize; }
-    bool IsMarkedFree() const;
-    unsigned __int64 GetSize() const;
-    unsigned __int64 GetTotalSize() const;
+    bool IsMarkedFree() const { return (uiMemSize & FREE_MARKER) ? true : false; }
+    unsigned __int64 GetSize() const { return uiMemSize & SIZE_MASK; }
+    unsigned __int64 GetTotalSize() const { return TotalSize(GetSize()); }
     char *GetMem(unsigned __int64 aiOffset);
-    void SetSize(unsigned __int64 aSize);
+    void SetSize(unsigned __int64 aSize) { uiMemSize = (uiMemSize & ~SIZE_MASK) | aSize; }
     HeapBlock *Prev() { return pPrevious; }
-    HeapBlock *Next();
+    HeapBlock *Next() { return reinterpret_cast<HeapBlock *>(reinterpret_cast<char *>(this) + (GetSize() + sizeof(HeapBlock))); }
     void SetPrev(HeapBlock *apBlock) { pPrevious = apBlock; }
-    HeapBlock *PrevFree();
+    HeapBlock *PrevFree() { return FreeOrUsed.Free.pPrevFree; }
     HeapBlock *NextFree() { return pNextFree; }
     void SetNextFree(HeapBlock *apBlock) { pNextFree = apBlock; }
-    void SetPrevFree(HeapBlock *apBlock);
+    void SetPrevFree(HeapBlock *apBlock) { FreeOrUsed.Free.pPrevFree = apBlock; }
     bool ListInsertBefore(HeapBlock *apBefore);
     bool ListInsertAfter(HeapBlock *apAfter);
     void ListRemove();
     void SetMemory(bool);
-    void MarkDecommitted(bool abTF);
-    void SetAsDecommitted();
-    void SetAsNotDecommitted();
-    void InheritDecommitted(unsigned __int64 apBlock);
-    void InheritDecommitted(const HeapBlock *apBlock);
-    bool IsDecommitted() const;
-    unsigned __int64 QDecomittedMarker() const;
+    void MarkDecommitted(bool abTF) {
+        if (abTF)
+            SetAsDecommitted();
+        else
+            SetAsNotDecommitted();
+    }
+    void SetAsDecommitted() { uiMemSize |= DECOMMIT_MARKER; }
+    void SetAsNotDecommitted() { uiMemSize &= ~DECOMMIT_MARKER; }
+    void InheritDecommitted(unsigned __int64 apBlock) { uiMemSize |= apBlock & DECOMMIT_MARKER; }
+    void InheritDecommitted(const HeapBlock *apBlock) { uiMemSize |= apBlock->QDecomittedMarker(); }
+    bool IsDecommitted() const { return (uiMemSize & DECOMMIT_MARKER) ? true : false; }
+    unsigned __int64 QDecomittedMarker() const { return uiMemSize & DECOMMIT_MARKER; }
     void SetMemContext(MEM_CONTEXT memContext);
     MEM_CONTEXT GetMemContext() const;
     void SetStackTrace(unsigned int auiStackTrace);
@@ -42,7 +47,9 @@ public:
     void SetCheckPoint(unsigned int auiCheckPoint);
     unsigned int GetCheckPoint() const;
     static HeapBlock *MemToBlock(const void *apPtr);
-    static unsigned __int64 TotalSize(unsigned __int64 aSize);
+    static unsigned __int64 TotalSize(unsigned __int64 aSize) {
+        return ((aSize + 15) & ~static_cast<unsigned __int64>(15)) + sizeof(HeapBlock);
+    }
     void InitGuard();
     bool GuardInTact() { return true; }
     const HeapBlockFreeHead *GetFreeHead() const;
@@ -51,7 +58,7 @@ public:
     bool IsFreeHead() const;
     static unsigned int VerifyMemoryCommitted(const HeapBlock *apBlock, unsigned __int64 auiExpectedSize, unsigned int auiPageSize);
     static const unsigned __int64 uiMarkerShift;
-    static const unsigned __int64 DECOMMIT_MARKER;
+    static const unsigned __int64 DECOMMIT_MARKER = 0x2000000000000000;
     static const unsigned __int64 FREE_MARKER = 0x4000000000000000;
     static const unsigned __int64 FREE_HEAD_MARKER = 0x8000000000000000;
     static const unsigned __int64 SIZE_MASK = 0x1FFFFFFFFFFFFFFF;

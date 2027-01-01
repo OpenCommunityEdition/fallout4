@@ -12,11 +12,18 @@ namespace Render {
 namespace Text {
 
 struct TextFilter : public Scaleform::RefCountBaseNTS<Scaleform::Render::Text::TextFilter, 74> {
-    TextFilter();
+    TextFilter() { SetDefaultShadow(); }
     void SetDefaultShadow();
-    void UpdateShadowOffset();
+    void UpdateShadowOffset() {
+        ShadowParams.Offset.x = cosf(ShadowAngle) * ShadowDistance;
+        ShadowParams.Offset.y = sinf(ShadowAngle) * ShadowDistance;
+    }
     void LoadFilterDesc(const Scaleform::Render::Filter *);
-    bool operator==(const Scaleform::Render::Text::TextFilter &);
+    bool operator==(const TextFilter &other) {
+        return BlurX == other.BlurX && BlurY == other.BlurY && BlurStrength == other.BlurStrength && ShadowParams.EqualsAll(other.ShadowParams) &&
+               ShadowFlags == other.ShadowFlags && ShadowAlpha == other.ShadowAlpha && ShadowAngle == other.ShadowAngle &&
+               ShadowDistance == other.ShadowDistance;
+    }
     float BlurX;  // 0x10
     float BlurY;  // 0x14
     float BlurStrength;  // 0x18

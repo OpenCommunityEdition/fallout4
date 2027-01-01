@@ -73,7 +73,8 @@ struct BGSHotloadCompletedEvent {
 
 struct NEW_REFR_DATA {
     virtual void HandlePre3D(TESObjectREFR &) {}
-    NEW_REFR_DATA(TESBoundObject *apObject, const NiPoint3 &aLocation, const NiPoint3 &aDirection, TESObjectCELL *apInterior, TESWorldSpace *apWorld, TESObjectREFR *apReference, BGSPrimitive *apAddPrimitive, void *apAdditionalData, bool abForcePersist, bool abClearStillLoadingFlag, ExtraDataList *apExtra, INSTANCE_FILTER *apInstanceFilter, bool abInitiallyDisabled);
+    NEW_REFR_DATA(TESBoundObject *apObject, const NiPoint3 &aLocation, const NiPoint3 &aDirection, TESObjectCELL *apInterior, TESWorldSpace *apWorld, TESObjectREFR *apReference, BGSPrimitive *apAddPrimitive, void *apAdditionalData, bool abForcePersist, bool abClearStillLoadingFlag, ExtraDataList *apExtra, INSTANCE_FILTER *apInstanceFilter, bool abInitiallyDisabled)
+        : kLocation(aLocation), kDirection(aDirection), pObject(apObject), pInterior(apInterior), pWorld(apWorld), pReference(apReference), pAddPrimitive(apAddPrimitive), pAdditionalData(apAdditionalData), spExtra(apExtra), pInstanceFilter(apInstanceFilter), pModExtra(0), uiMaxLevel(0), bForcePersist(abForcePersist), bClearStillLoadingFlag(abClearStillLoadingFlag), bInitializeScripts(true), bInitiallyDisabled(abInitiallyDisabled) {}
     NEW_REFR_DATA();
     const NEW_REFR_DATA &operator=(const NEW_REFR_DATA &);
     NiPoint3 kLocation;

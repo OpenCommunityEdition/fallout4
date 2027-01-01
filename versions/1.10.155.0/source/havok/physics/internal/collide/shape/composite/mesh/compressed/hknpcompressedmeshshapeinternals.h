@@ -45,8 +45,8 @@ struct hknpCompressedMeshShapeTreeDataRunData {
     char operator==(const hkTrait::TraitBool<1> &) const;
     static const hkClass &staticClass();
     hknpCompressedMeshShapeTreeDataRunData(int data);
-    hknpCompressedMeshShapeTreeDataRunData(unsigned short data);
-    hknpCompressedMeshShapeTreeDataRunData();
+    hknpCompressedMeshShapeTreeDataRunData(unsigned short data) : m_data(data) {}
+    hknpCompressedMeshShapeTreeDataRunData() {}
     operator unsigned short() const;
     static const hkInternalClassMember Members[];
     unsigned short m_data;
@@ -135,7 +135,9 @@ struct hknpCompressedMeshShapeInternals : public hknpCompressedMeshShape {
     struct BaseUnaryQuery : public hkcdStaticMeshTree<hkcdStaticMeshTreeCommonConfig<unsigned int, unsigned __int64, 11, 21>, hknpCompressedMeshShapeTreeDataRun>::BaseUnaryQuery {
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(BaseUnaryQuery);
         void initialize(const hknpCompressedMeshShapeTree *mesh, const hknpShapeKeyMask *mask);
-        bool filterPrimitiveKey(const hknpShapeKeyMask *mask, unsigned int key) const;
+        bool filterPrimitiveKey(const hknpShapeKeyMask *mask, unsigned int key) const {
+            return !mask || mask->isShapeKeyEnabled(key << m_bitsShift);
+        }
         unsigned int enterSubTree(const hknpCompressedMeshShapeTree &from, const hkcdStaticMeshTreeBase::Section *&to, const hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage5>::NodeContext &ctx);
         int prepareSimdTreeLeaf(unsigned int key, hkAabb *leafAabb);
         int m_bitsShift;
@@ -220,8 +222,12 @@ struct hknpCompressedMeshShapeInternals : public hknpCompressedMeshShape {
     struct BaseBinaryQuery : public hkcdStaticMeshTree<hkcdStaticMeshTreeCommonConfig<unsigned int, unsigned __int64, 11, 21>, hknpCompressedMeshShapeTreeDataRun>::BaseBinaryQuery {
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(BaseBinaryQuery);
         void initialize(const hknpCompressedMeshShapeTree *meshA, const hknpCompressedMeshShapeTree *meshB);
-        bool filterPrimitiveKeyInA(const hknpShapeKeyMask *mask, unsigned int key) const;
-        bool filterPrimitiveKeyInB(const hknpShapeKeyMask *mask, unsigned int key) const;
+        bool filterPrimitiveKeyInA(const hknpShapeKeyMask *mask, unsigned int key) const {
+            return !mask || mask->isShapeKeyEnabled(key << m_bitsShiftA);
+        }
+        bool filterPrimitiveKeyInB(const hknpShapeKeyMask *mask, unsigned int key) const {
+            return !mask || mask->isShapeKeyEnabled(key << m_bitsShiftB);
+        }
         int m_bitsShiftA;
         int m_bitsShiftB;
     };

@@ -21,14 +21,29 @@ public:
     template <>
     bool get<bool>() const { return m_value != 0; }
 
+    template <>
+    float get<float>() const {
+        IntReal value;
+        value.m_int = m_value;
+        return value.m_real;
+    }
+
     template <class T>
     void set(T value) { m_value = value; }
 
     template <>
-    void set<float>(float value) { *reinterpret_cast<float *>(&m_value) = value; }
+    void set<float>(float value) {
+        IntReal realValue;
+        realValue.m_real = value;
+        m_value = realValue.m_int;
+    }
 
     static const hkInternalClassMember Members[0];
 private:
+    union IntReal {
+        int m_int;
+        float m_real;
+    };
     int m_value;  // 0x0
 };
 

@@ -66,7 +66,7 @@ public:
     void Push(unsigned char *);
     void Pull(unsigned char *);
     void Merge(unsigned char *, unsigned __int64, bool, bool);
-    unsigned __int64 GetTotalFreeSpace(unsigned __int64) const;
+    unsigned __int64 GetTotalFreeSpace(unsigned __int64 aiValue) const { return FreeBlocks << aiValue; }
     void VisitMem(Scaleform::Heap::MemVisitor *, unsigned __int64, Scaleform::Heap::MemVisitor::Category) const;
     void VisitUnused(Scaleform::Heap::SegVisitor *, unsigned __int64, unsigned int) const;
     void CheckIntegrity(unsigned __int64) const;

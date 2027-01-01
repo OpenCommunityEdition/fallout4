@@ -416,12 +416,14 @@ public:
 
     virtual unsigned int GetViewerStrings(BSTArray<BSStringT<char, -1, DynamicMemoryManagementPol>, BSTArrayHeapAllocator> &arStringA) {
         AutoMemContext memContext(MC_GAME_SETTINGS, true, BS_FILE, 885);
-        unsigned int uiCount = 0;
-        for (BSSimpleList<SettingType *> *pList = Head(); pList; pList = Next(pList)) {
-            pList->GetItem()->GetViewerStrings(arStringA);
-            ++uiCount;
+        BSSimpleList<SettingType *> *pcur = Head();
+        unsigned int I = 0;
+        while (pcur) {
+            pcur->GetItem()->GetViewerStrings(arStringA);
+            pcur = Next(pcur);
+            ++I;
         }
-        return uiCount;
+        return I;
     }
 #endif
 

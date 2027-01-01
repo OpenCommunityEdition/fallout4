@@ -89,7 +89,16 @@ struct VertexFormat {
             pe2++;
         }
     }
-    const Scaleform::Render::VertexElement * GetElement(unsigned int, unsigned int) const;
+    const Scaleform::Render::VertexElement *GetElement(unsigned int auiValue, unsigned int auiValue2) const {
+        unsigned int uiAttribute = pElements->Attribute;
+        for (Scaleform::Render::VertexElement *pElements2 = pElements; uiAttribute != 0; ++pElements2) {
+            if ((uiAttribute & auiValue2) == auiValue)
+                return pElements2;
+            unsigned int uiAttribute2 = pElements2[1].Attribute;
+            uiAttribute = uiAttribute2;
+        }
+        return 0;
+    }
     bool HasUsage(Scaleform::Render::VertexElementType) const;
     unsigned int Size;  // 0x0
     Scaleform::Render::VertexElement * pElements;  // 0x8

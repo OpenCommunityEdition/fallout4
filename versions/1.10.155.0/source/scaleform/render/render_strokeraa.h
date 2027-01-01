@@ -18,7 +18,12 @@ public:
         MarkerTotalR,
     };
     struct VertexType {
-        VertexType(float, float, unsigned int, unsigned int);
+        VertexType(float afValue, float afValue2, unsigned int auiValue, unsigned int auiValue2) :
+            x(afValue),
+            y(afValue2),
+            style(static_cast<unsigned short>(auiValue)),
+            alpha(static_cast<unsigned short>(auiValue2)) {
+        }
         VertexType();
         float x;  // 0x0
         float y;  // 0x4
@@ -31,7 +36,27 @@ public:
         unsigned int v3;  // 0x8
     };
     struct WidthsType {
-        WidthsType();
+        WidthsType() :
+            solidWidthL(0.0f),
+            solidWidthR(0.0f),
+            solidWidth(0.0f),
+            totalWidthL(0.0f),
+            totalWidthR(0.0f),
+            totalWidth(0.0f),
+            widthCoeff(0.0f),
+            solidCoeffL(0.0f),
+            solidCoeffR(0.0f),
+            solidLimitL(0.0f),
+            solidLimitR(0.0f),
+            totalLimitL(0.0f),
+            totalLimitR(0.0f),
+            solidFlagL(false),
+            solidFlagR(false),
+            aaFlagL(false),
+            aaFlagR(false),
+            solidFlag(false),
+            rightSideCalc(false) {
+        }
         float solidWidthL;  // 0x0
         float solidWidthR;  // 0x4
         float solidWidth;  // 0x8
@@ -209,7 +234,13 @@ public:
     virtual void Clear();
     virtual float GetLastX() const;
     virtual float GetLastY() const;
-    virtual void AddVertex(float, float);
+    virtual void AddVertex(float afValue, float afValue2) {
+        Scaleform::Render::StrokeVertex kStrokeVertex;
+        kStrokeVertex.x = afValue;
+        kStrokeVertex.y = afValue2;
+        kStrokeVertex.dist = 0.0f;
+        Path.AddVertex(kStrokeVertex);
+    }
     virtual void ClosePath();
     virtual void FinalizePath(unsigned int, unsigned int, bool, bool);
     virtual void Transform(const Scaleform::Render::Matrix2x4<float> &);

@@ -15,7 +15,10 @@ namespace Scaleform {
 namespace Render {
 
 struct TextLayerPrimitive : public Scaleform::Render::Primitive {
-    TextLayerPrimitive(Scaleform::Render::HAL *, Scaleform::Render::TextLayerType, Scaleform::Render::PrimitiveFill *);
+    TextLayerPrimitive(Scaleform::Render::HAL *apHAL, Scaleform::Render::TextLayerType aeTextLayerType, Scaleform::Render::PrimitiveFill *apPrimitiveFill) :
+        Scaleform::Render::Primitive(apHAL, apPrimitiveFill),
+        Type(aeTextLayerType) {
+    }
     bool AddEntry(Scaleform::Render::BundleEntry *, Scaleform::Render::Mesh *, const Scaleform::Render::MatrixPoolImpl::HMatrix &);
     bool RemoveEntry(Scaleform::Render::BundleEntry *);
     void PinEntryBatches();

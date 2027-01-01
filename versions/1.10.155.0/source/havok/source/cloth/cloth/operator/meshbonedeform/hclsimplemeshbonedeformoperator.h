@@ -33,7 +33,7 @@ public:
         : hclOperator(flag), m_triangleBonePairs(flag), m_localBoneTransforms(flag) {}
 
     hclSimpleMeshBoneDeformOperator();
-    virtual ~hclSimpleMeshBoneDeformOperator();
+    virtual ~hclSimpleMeshBoneDeformOperator() {}
     virtual unsigned int spuElfsSupported() const;
     virtual hkBool spuSupported(const hclClothInstance *) const;
     virtual void getBufferUsage(hclBufferUsageTracker &) const;

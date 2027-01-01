@@ -76,9 +76,11 @@ public:
     virtual void AS3Constructor(unsigned int, const Scaleform::GFx::AS3::Value *);
     Scaleform::GFx::AS3::AbsoluteIndex GetNextArrayIndex(Scaleform::GFx::AS3::AbsoluteIndex) const;
     void GetNextValue(Scaleform::GFx::AS3::Value &, Scaleform::GFx::AS3::GlobalSlotIndex) const;
-    Scaleform::GFx::AS3::CheckResult Set(unsigned long, const Scaleform::GFx::AS3::Value &, const Scaleform::GFx::AS3::ClassTraits::Traits &);
-    void Get(unsigned long, Scaleform::GFx::AS3::Value &) const;
-    Scaleform::GFx::AS3::CheckResult RemoveAt(unsigned long);
+    Scaleform::GFx::AS3::CheckResult Set(unsigned long aiValue, const Scaleform::GFx::AS3::Value &arValue, const Scaleform::GFx::AS3::ClassTraits::Traits &arTraits) {
+        return V.Set(aiValue, arValue, arTraits);
+    }
+    void Get(unsigned long aiValue, Scaleform::GFx::AS3::Value &arValue) const { V.Get(aiValue, arValue); }
+    Scaleform::GFx::AS3::CheckResult RemoveAt(unsigned long aiValue) { return V.RemoveAt(aiValue); }
     virtual void GetNextPropertyName(Scaleform::GFx::AS3::Value &, Scaleform::GFx::AS3::GlobalSlotIndex) const;
     virtual Scaleform::GFx::AS3::GlobalSlotIndex GetNextDynPropIndex(Scaleform::GFx::AS3::GlobalSlotIndex) const;
     virtual Scaleform::GFx::AS3::CheckResult SetProperty(const Scaleform::GFx::AS3::Multiname &, const Scaleform::GFx::AS3::Value &);
@@ -92,7 +94,7 @@ public:
         return ulValue;
     }
     void lengthGet(unsigned long &);
-    void lengthSet(unsigned long);
+    void lengthSet(unsigned long aiValue) { lengthSet(Scaleform::GFx::AS3::Value::GetUndefined(), aiValue); }
     void lengthSet(const Scaleform::GFx::AS3::Value &, unsigned long);
     void fixedSet(bool);
     void fixedSet(const Scaleform::GFx::AS3::Value &, bool);

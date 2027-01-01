@@ -43,7 +43,7 @@ public:
     static const hkClass &staticClass();
     char operator==(const hkTrait::TraitBool<1> &) const;
     hknpBody();
-    void operator=(const hknpBody &);
+    void operator=(const hknpBody &other);
     unsigned int isValid() const;
     unsigned int isAddedToWorld() const;
     unsigned int isStatic() const;
@@ -54,16 +54,16 @@ public:
     unsigned int isInactive() const;
     const hkTransformf &getTransform() const { return m_transform; }
     const float &getCollisionLookAheadDistance() const;
-    void getCenterOfMassLocal(hkVector4f &) const;
+    void getCenterOfMassLocal(hkVector4f &centerOfMass) const;
     void initialize(hknpBodyId, const hknpBodyCinfo &);
     void destroy();
-    void setShape(const hknpShape *);
-    void setTransform(const hkTransformf &);
-    void setTransformComAndLookAhead(const hkTransformf &);
-    void setCollisionLookAheadDistance(float);
+    void setShape(const hknpShape *shape);
+    void setTransform(const hkTransformf &transform);
+    void setTransformComAndLookAhead(const hkTransformf &transform);
+    void setCollisionLookAheadDistance(float distance);
     void setBodyToMotionTranslation(const hkVector4f &);
     void getBodyToMotionTransform(hkQTransform &) const;
-    void getMotionToBodyTransformEstimate(hkQTransform *) const;
+    void getMotionToBodyTransformEstimate(hkQTransform *transform) const;
     void updateMotionToBodyTransform(const hknpMotion &, const hkQuaternionf *);
     void updateComCenteredBoundingRadius(const hknpMotion &);
     void syncStaticMotionToBodyTransform();
@@ -115,3 +115,5 @@ struct hknpBodyCinfo {
     hkFlags<hknpBody::SpuFlagsEnum, unsigned char> m_spuFlags;
     hkRefPtr<hkLocalFrame> m_localFrame;
 };
+
+#include "havok/physics/physics/dynamics/body/hknpbody.inl"

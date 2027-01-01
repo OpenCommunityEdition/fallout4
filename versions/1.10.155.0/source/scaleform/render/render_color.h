@@ -1,4 +1,5 @@
 #pragma once
+#include "scaleform/kernel/sf_types.h"
 
 namespace Scaleform { namespace Render { class Color; }}
 
@@ -62,11 +63,11 @@ public:
         unsigned char Red;  // 0x2
         unsigned char Alpha;  // 0x3
     };
-    Color(unsigned char aucValue, unsigned char aucValue2, unsigned char aucValue3, unsigned char aucValue4) {
-        Channels.Red = aucValue;
-        Channels.Green = aucValue2;
-        Channels.Alpha = aucValue4;
-        Channels.Blue = aucValue3;
+    Color(UByte red, UByte green, UByte blue, UByte alpha) {
+        Channels.Red = red;
+        Channels.Green = green;
+        Channels.Blue = blue;
+        Channels.Alpha = alpha;
     }
     Color(unsigned long, unsigned char);
     Color(unsigned long raw32) : Raw(raw32) {}
@@ -74,7 +75,12 @@ public:
     Color(const Scaleform::Render::Color &, unsigned char);
     Color(const Scaleform::Render::Color & raw32) : Raw(raw32.Raw) {}
     Color() {}
-    void SetColor(unsigned char, unsigned char, unsigned char, unsigned char);
+    void SetColor(UByte red, UByte green, UByte blue, UByte alpha) {
+        Channels.Red = red;
+        Channels.Green = green;
+        Channels.Blue = blue;
+        Channels.Alpha = alpha;
+    }
     void SetColor(unsigned long aiValue, unsigned char aucValue) {
         Raw = aiValue;
         Channels.Alpha = aucValue;
@@ -104,11 +110,11 @@ public:
         *apValue2 = Channels.Green;
         *apValue3 = Channels.Blue;
     }
-    void SetRGBA(unsigned char aucValue, unsigned char aucValue2, unsigned char aucValue3, unsigned char aucValue4) {
-        Channels.Red = aucValue;
-        Channels.Green = aucValue2;
-        Channels.Alpha = aucValue4;
-        Channels.Blue = aucValue3;
+    void SetRGBA(UByte red, UByte green, UByte blue, UByte alpha) {
+        Channels.Red = red;
+        Channels.Green = green;
+        Channels.Blue = blue;
+        Channels.Alpha = alpha;
     }
     void GetRGBA(unsigned char *apValue, unsigned char *apValue2, unsigned char *apValue3, unsigned char *apValue4) const {
         *apValue = Channels.Red;
@@ -122,7 +128,11 @@ public:
         Channels.Blue = static_cast<__int64>(b * 255.0f);
     }
     void GetRGBFloat(float *) const;
-    void GetRGBFloat(float *, float *, float *) const;
+    void GetRGBFloat(float *apValue, float *apValue2, float *apValue3) const {
+        *apValue = Channels.Red == 0 ? 0 : static_cast<float>(Channels.Red) / 255.0f;
+        *apValue2 = Channels.Green == 0 ? 0 : static_cast<float>(Channels.Green) / 255.0f;
+        *apValue3 = Channels.Blue == 0 ? 0.0f : static_cast<float>(Channels.Blue) / 255.0f;
+    }
     void SetRGBAFloat(float r, float g, float b, float a) {
         Channels.Red = static_cast<__int64>(r * 255.0f);
         Channels.Green = static_cast<__int64>(g * 255.0f);
@@ -130,9 +140,14 @@ public:
         Channels.Alpha = static_cast<__int64>(a * 255.0f);
     }
     void GetRGBAFloat(float *) const;
-    void GetRGBAFloat(float *, float *, float *, float *) const;
+    void GetRGBAFloat(float *apValue, float *apValue2, float *apValue3, float *apValue4) const {
+        *apValue = Channels.Red == 0 ? 0 : static_cast<float>(Channels.Red) / 255.0f;
+        *apValue2 = Channels.Green == 0 ? 0 : static_cast<float>(Channels.Green) / 255.0f;
+        *apValue3 = Channels.Blue == 0 ? 0 : static_cast<float>(Channels.Blue) / 255.0f;
+        *apValue4 = Channels.Alpha == 0 ? 0.0f : static_cast<float>(Channels.Alpha) / 255.0f;
+    }
     void SetAlphaFloat(float a) { Channels.Alpha = static_cast<__int64>(a * 255.0f); }
-    void GetAlphaFloat(float *) const;
+    void GetAlphaFloat(float *apValue) const { *apValue = Channels.Alpha == 0 ? 0.0f : static_cast<float>(Channels.Alpha) / 255.0f; }
     unsigned char GetAlpha() const { return Channels.Alpha; }
     unsigned char GetRed() const { return Channels.Red; }
     unsigned char GetGreen() const { return Channels.Green; }

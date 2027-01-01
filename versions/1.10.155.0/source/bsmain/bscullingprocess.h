@@ -41,9 +41,14 @@ public:
         bool bEndGroupingAlphas;
         bool bNoSortGroupedAlphas;
     };
-    BSCuller();
+    BSCuller() :
+        pCompoundFrustum(0), uiSize(0), bBeginGroupingAlphas(false), bEndGroupingAlphas(false), bNoSortGroupedAlphas(false),
+        bIgnorePrecull(false) {}
     ~BSCuller();
-    void SetClipPlanes(const DirectX::XMFLOAT4A *apPlanes);
+    void SetClipPlanes(const DirectX::XMFLOAT4A *apPlanes) {
+        for (unsigned int i = 0; i < 6; ++i)
+            kPlanes[i] = apPlanes[i];
+    }
     void SetClipPlanes(const NiFrustumPlanes &apPlanes);
     const DirectX::XMFLOAT4A *QPlanes() const;
     void SetCompoundFrustum(BSCompoundFrustum *apCompoundFrustum) { pCompoundFrustum = apCompoundFrustum; }
@@ -121,7 +126,9 @@ public:
     static void *operator new(unsigned __int64 apPtr);
     static void operator delete(void *, void *);
     static void operator delete(void *ptr);
-    BSCullingGroup();
+    BSCullingGroup() :
+        pCurN(0), pCurP1(0), pCurP2(0), pCompoundFrustum(0), pCamera(0), bUseExistingVis(false), bCallFadeNodeOnVisible(false),
+        bIgnorePrecull(false) {}
     ~BSCullingGroup();
     void SetCamera(const NiCamera *apCamera);
     void SetClipPlanes(const NiFrustumPlanes &apPlanes);
@@ -182,9 +189,9 @@ public:
     BSCullingProcess(NiVisibleArray *apVisibleSet);
     virtual ~BSCullingProcess();
     void SetAccumulator(NiAccumulator *apAccumulator);
-    const NiPointer<NiAccumulator> &GetAccumulator() const;
+    const NiPointer<NiAccumulator> &GetAccumulator() const { return spAccumulator; }
     void SetCullMode(BSCullingProcess::BSCPCullingType abTF);
-    BSCullingProcess::BSCPCullingType QCullMode() const;
+    BSCullingProcess::BSCPCullingType QCullMode() const { return kCullMode; }
     virtual void Process(const NiCamera *apCamera, NiAVObject *apScene, NiVisibleArray *apVisibleSet);
     virtual void Process(NiAVObject *apObject);
     void ProcessNonRecurse(const NiCamera *apCamera, NiAVObject *apScene);
@@ -194,8 +201,8 @@ public:
     void PopCullMode();
     BSCompoundFrustum *QCompoundFrustum() const;
     void SetCompoundFrustum(BSCompoundFrustum *apCompoundFrustum);
-    BSPortalGraphEntry *QPortalGraphEntry() const;
-    void SetPortalGraphEntry(BSPortalGraphEntry *apPortalGraphEntry);
+    BSPortalGraphEntry *QPortalGraphEntry() const { return pPortalGraphEntry; }
+    void SetPortalGraphEntry(BSPortalGraphEntry *apPortalGraphEntry) { pPortalGraphEntry = apPortalGraphEntry; }
     bool AddShared(NiAVObject *apObject);
     void ClearSharedMap();
     bool TestBaseVisibility(BSMultiBoundShape &aBound);

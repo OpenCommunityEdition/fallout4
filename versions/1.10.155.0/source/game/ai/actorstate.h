@@ -177,7 +177,7 @@ public:
 
     bool GetInWrongProcessLevel() const { return bInWrongProcessLevel != 0; }
     bool SetInIronSights(bool abSighted) { return SetInIronSightsImpl(abSighted); }
-    bool GetInIronSights() const { return (nGunState - 6 & ~0x2) == 0; }
+    bool GetInIronSights() const { return QGunSighted(); }
     void SetStance(ACTOR_STANCE aeStance) { nStance = aeStance; }
     ACTOR_STANCE GetStance() const { return static_cast<ACTOR_STANCE>(nStance); }
     ACTOR_STANCE_MODIFIER GetStanceModifier() const;
@@ -199,7 +199,7 @@ public:
     bool QGunAlert() const;
     bool QGunReady() const;
     bool QGunDown() const { return nGunState == 2; }
-    bool QGunSighted() const { return (nGunState - 6 & ~0x2) == 0; }
+    bool QGunSighted() const { return QGunState() == GUN_STATE_SIGHTED || QGunState() == GUN_STATE_FIRING_SIGHTED; }
     bool QGunFiring() const { return nGunState - 7 <= 1; }
     bool QGunLowered() const { return nGunState - 1 <= 2; }
     bool QGunAimed() const;

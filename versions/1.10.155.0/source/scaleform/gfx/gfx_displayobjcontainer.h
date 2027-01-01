@@ -28,14 +28,24 @@ public:
     virtual void CreateAndReplaceDisplayObject(const Scaleform::GFx::CharPosInfo &, const Scaleform::GFx::ASString &, Scaleform::GFx::DisplayObjectBase **);
     DisplayObjContainer(Scaleform::GFx::MovieDefImpl *, Scaleform::GFx::ASMovieRootBase *, Scaleform::GFx::InteractiveObject *, Scaleform::GFx::ResourceId);
     virtual ~DisplayObjContainer();
-    virtual Scaleform::Render::Rect<float> GetBounds(const Scaleform::Render::Matrix2x4<float> &) const;
+    virtual Scaleform::Render::Rect<float> GetBounds(const Scaleform::Render::Matrix2x4<float> & transform) const {
+        return mDisplayList.GetBounds(transform);
+    }
+
     virtual Scaleform::GFx::CharacterDef * GetCharacterDef() const { return 0; }
     virtual void PropagateScale9GridExists();
     virtual void SetScale9Grid(const Scaleform::Render::Rect<float> &);
-    virtual Scaleform::Render::Rect<float> GetRectBounds(const Scaleform::Render::Matrix2x4<float> &) const;
+    virtual Scaleform::Render::Rect<float> GetRectBounds(const Scaleform::Render::Matrix2x4<float> & transform) const {
+        return mDisplayList.GetRectBounds(transform);
+    }
+
     virtual Scaleform::GFx::FontManager * GetFontManager() const;
     virtual void SetStateChangeFlags(unsigned char);
-    void ClearDisplayList();
+    void ClearDisplayList() {
+        mDisplayList.Clear(this);
+        SetDirtyFlag();
+    }
+
     bool Contains(Scaleform::GFx::DisplayObjectBase *) const;
     virtual void ForceShutdown();
     Scaleform::GFx::DisplayObjectBase * GetCharacterAtDepth(int index, bool * pbool) {
@@ -51,7 +61,7 @@ public:
     }
     Scaleform::GFx::ResourceId GetIdAtDepth(int);
     int GetLargestDepthInUse() const;
-    unsigned int GetNumChildren() const;
+    unsigned int GetNumChildren() const { return static_cast<unsigned>(mDisplayList.GetCount()); }
     virtual Scaleform::GFx::DisplayObjectBase::TopMostResult GetTopMostMouseEntity(const Scaleform::Render::Point<float> &, Scaleform::GFx::DisplayObjectBase::TopMostDescr *);
     void MoveDisplayObject(const Scaleform::GFx::CharPosInfo &);
     virtual bool PointTestLocal(const Scaleform::Render::Point<float> &, unsigned char) const;
@@ -76,7 +86,7 @@ protected:
     void AssignRootNode(bool);
 private:
     Scaleform::MemoryHeap * GetMovieHeap() const;
-    Scaleform::GFx::AvmDisplayObjContainerBase * GetAvmDispContainer();
+    Scaleform::GFx::AvmDisplayObjContainerBase * GetAvmDispContainer() { return GetAvmObjImpl()->ToAvmDispContainerBase(); }
 protected:
     Scaleform::GFx::DisplayList mDisplayList;  // 0xd8
     Scaleform::GFx::MovieDefRootNode * pRootNode;  // 0x108

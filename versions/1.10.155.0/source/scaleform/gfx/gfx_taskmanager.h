@@ -31,7 +31,7 @@ public:
     };
     virtual void Execute() = 0;
     virtual void OnAbandon(bool) {}
-    Task(Scaleform::GFx::Task::TaskId);
+    Task(Scaleform::GFx::Task::TaskId aeTaskId) : ThisTaskId(aeTaskId), CurrentState(State_Idle) {}
     virtual ~Task() {}
     Scaleform::GFx::Task::TaskId GetTaskId() const;
     Scaleform::GFx::Task::TaskType GetTaskType() const;

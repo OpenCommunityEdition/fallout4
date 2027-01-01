@@ -114,7 +114,9 @@ public:
     virtual bool ValidateExecState(const IProcedureTreeExecState & arState) const;
     virtual IProcedureTreeExecState * CreateExecState() const;
     virtual void InitExecState(BGSProcessContext &) const {}
-    virtual void InitActorLocation(BGSProcessContext &, BGSVisitProceduresInitActorLocation &) const;
+    virtual void InitActorLocation(BGSProcessContext &arProcessContext, BGSVisitProceduresInitActorLocation &arVisitProceduresInitActorLocation) const {
+        InitExecState(arProcessContext);
+    }
     virtual void InitActorAnimPose(BGSProcessContext &) const {}
     virtual BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > GetFollowTarget(BGSProcessContext &) const {
         return BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >(BSUntypedPointerHandle<21, 5>::hNull);

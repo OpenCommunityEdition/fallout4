@@ -123,12 +123,18 @@ class BGSProcedureTreeOneChildExecState : public IProcedureTreeExecState {
 public:
     virtual unsigned int QNodeIndex() const = 0;
     BGSProcedureTreeOneChildExecState() : pChildState(0) {}
-    virtual ~BGSProcedureTreeOneChildExecState();
+    virtual ~BGSProcedureTreeOneChildExecState() {
+        BGSProcedureTreeExecStateFactory::DestroySafe(pChildState);
+        pChildState = 0;
+    }
     virtual void CleanUp(BGSProcedureCleanUpContext &arContext) {
         if (pChildState)
             pChildState->CleanUp(arContext);
     }
-    virtual void RecycleChildren();
+    virtual void RecycleChildren() {
+        BGSProcedureTreeExecStateFactory::DestroySafe(pChildState);
+        pChildState = 0;
+    }
     const IProcedureTreeExecState *QChildState() const { return pChildState; }
     IProcedureTreeExecState *QChildState() { return pChildState; }
     void SetChildState(IProcedureTreeExecState * apChildState, BGSProcessContext & arContext);

@@ -100,7 +100,8 @@ struct TransformMinMax {
 
 class FacialBoneRegion {
 public:
-    FacialBoneRegion(unsigned int auiID);
+    FacialBoneRegion(unsigned int auiID)
+        : AssociatedTintSlot(static_cast<BGSCharacterTint::EntrySlot>(26)), eAssociatedHeadPartType(static_cast<BGSHeadPart::HeadPartType>(10)), uiID(auiID) {}
     const char *QName() const { return Name.QString(); }
     void SetName(const char *apName) { Name.SetString(apName); }
     BGSLocalizedString &QNameAsLocalizedString() { return Name; }

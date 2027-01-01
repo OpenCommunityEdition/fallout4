@@ -317,7 +317,7 @@ public:
         return static_cast<unsigned short>(_InterlockedIncrement(reinterpret_cast<volatile long *>(&iStaticCounter)));
     }
     unsigned int GetNextOffset() { return _InterlockedIncrement(reinterpret_cast<volatile long *>(&iStaticOffset)); }
-    void AddToPostProcessQueue();
+    void AddToPostProcessQueue() { pIOManager->AddPostProcessTask(this); }
     static unsigned char GetFileIndexFromKey(unsigned __int64 aiKey) { return aiKey >> IO_TASK_FILE_INDEX_SHIFT; }
     static unsigned int GetOffsetFromKey(unsigned __int64 aiKey) { return aiKey >> IO_TASK_FILE_OFFSET_SHIFT; }
     static unsigned char GetPriorityFromKey(unsigned __int64 aiKey) { return aiKey >> IO_TASK_FILE_PRIORITY_SHIFT; }

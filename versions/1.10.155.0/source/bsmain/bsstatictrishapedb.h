@@ -170,7 +170,7 @@ public:
     struct BTEntry {
         BTEntry(const BSStaticTriShapeDB::Builder::BTEntry &aRhs);
         BTEntry(const BSSHA1::Value &, const BSStaticTriShapeDB::Builder::DataList &);
-        BTEntry();
+        BTEntry() {}
         const BSStaticTriShapeDB::Builder::BTEntry & operator=(const BSStaticTriShapeDB::Builder::BTEntry & aRhs);
         void Set(const BSSHA1::Value &aKey, const BSStaticTriShapeDB::Builder::DataList &aValue);
         void SetKey(const BSSHA1::Value &);

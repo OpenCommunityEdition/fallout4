@@ -8,7 +8,7 @@ namespace BSResource { struct ID; }
 namespace BSExternalAudioIO {
 
 struct ExternalLoad : public BSIntrusiveRefCounted {
-    ExternalLoad();
+    ExternalLoad() : uiBufferSize(0), uiSourceSize(0), uiStreamOffset(0), pBuffer(0) {}
     unsigned int uiBufferSize;  // 0x4
     unsigned int uiSourceSize;  // 0x8
     unsigned int uiStreamOffset;  // 0xc

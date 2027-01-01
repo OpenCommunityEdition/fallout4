@@ -19,7 +19,7 @@ namespace BSGraphics { class Texture; struct CameraStateData; struct FogStateTyp
 namespace BSGraphics {
 
 struct FogStateType {
-    FogStateType();
+    FogStateType() : Power(0.0f), Clamp(0.0f), HighDensityScale(0.0f), fpadding(0.0f) {}
     NiPoint4 RangeData;  // 0x0
     NiColor NearLowColor;  // 0x10
     float Power;  // 0x1c
@@ -33,7 +33,7 @@ struct FogStateType {
 };
 
 struct CameraStateData {
-    CameraStateData();
+    CameraStateData() : pReferenceCamera(0), UseJitter(true) {}
     BSGraphics::ViewData CamViewData;  // 0x0
     NiPoint3 PosAdjust;  // 0x210
     NiPoint3 CurrentPosAdjust;  // 0x21c
@@ -49,19 +49,19 @@ public:
     void SetCameraData(const NiCamera * apCamera, bool aAddJitter, const float aDepthNear, const float aDepthFar);
     void CacheCameraData(const NiCamera * apCamera, bool aAddJitter);
     void UpdateAllPreviousFrameCameraData();
-    void SetFogState(const BSGraphics::FogStateType & aFogState);
+    void SetFogState(const BSGraphics::FogStateType & aFogState) { FogState = aFogState; }
     void CalculateCameraViewProj(DirectX::XMMATRIX & aViewMat, DirectX::XMMATRIX & aProjMat, DirectX::XMMATRIX & aViewProjMat, const NiPoint3 & kWorldDir, const NiPoint3 & kWorldUp, const NiPoint3 & kWorldRight, const NiFrustum & kFrustum) const;
     void SetScreenSpaceCameraData(const NiRect<float> * apPort);
     void SetCameraViewPort(const NiRect<float> & kPort, float afNearDepth, float afFarDepth);
-    float GetBackBufferAspectRatio() const;
+    float GetBackBufferAspectRatio() const { return static_cast<float>(uiBackBufferWidth) / static_cast<float>(uiBackBufferHeight); }
     bool GetWideScreen() const;
     void CreateDefaultTextures();
     void DestroyDefaultTextures();
     bool GetIsDefaultTexture(NiTexture * apTexture) const;
-    void SetCommitTexturesOnCreation(bool aCommit);
-    bool QCommitTexturesOnCreation() const;
-    void SetImmediateTextureLoads(bool abVal);
-    bool QImmediateTextureLoads() const;
+    void SetCommitTexturesOnCreation(bool aCommit) { CommitTexturesOnCreation = aCommit; }
+    bool QCommitTexturesOnCreation() const { return CommitTexturesOnCreation; }
+    void SetImmediateTextureLoads(bool abVal) { ImmediateTextureLoads = abVal; }
+    bool QImmediateTextureLoads() const { return ImmediateTextureLoads; }
     void UpdateTemporalData();
     static float Halton(float base, float index);
 private:

@@ -19,7 +19,7 @@ public:
     void AddLines(const unsigned int auiVertexCount, const NiPoint3 *apVertexArray, const NiColorA *apColorArray, const unsigned char *apBoolArray);
     void Flush();
     NiNode *QParentNode();
-    void SetParentNode(NiNode *apParent);
+    void SetParentNode(NiNode *apParent) { spParentNode = apParent; }
 protected:
     unsigned int uiVertexCount;
     NiPoint3 *pVertexArray;

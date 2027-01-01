@@ -13,7 +13,7 @@ template <class T> class BSScrapArray;
 class BSISoundDescriptor {
 public:
     struct BSIPlaybackCharacteristics {
-        virtual ~BSIPlaybackCharacteristics();
+        virtual ~BSIPlaybackCharacteristics() {}
         virtual char GetFrequencyShift() const = 0;
         virtual unsigned char GetFrequencyVariance() const = 0;
         virtual unsigned char GetPriority() const = 0;

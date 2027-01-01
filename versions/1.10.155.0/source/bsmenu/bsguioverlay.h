@@ -17,7 +17,7 @@ template <class T> class BSTPointDefaultOps;
 class BSGUIOverlay : public BSIntrusiveRefCounted {
 public:
     struct Info {
-        Info(const BSTPoint2<unsigned int, BSTPointDefaultOps<unsigned int> > & arPosition, const BSTPoint2<unsigned int, BSTPointDefaultOps<unsigned int> > & arDimensions);
+        Info(const BSTPoint2<unsigned int> &arPosition, const BSTPoint2<unsigned int> &arDimensions) : Position(arPosition), Dimensions(arDimensions) {}
         BSTPoint2<unsigned int, BSTPointDefaultOps<unsigned int> > Position;  // 0x0
         BSTPoint2<unsigned int, BSTPointDefaultOps<unsigned int> > Dimensions;  // 0x8
     };

@@ -543,8 +543,8 @@ public:
     virtual void BeginFrame();
     virtual void EndFrame();
     virtual void BeginScene() { }
-    virtual void EndScene();
-    virtual Scaleform::Render::ImageFormat GetDrawableImageFormat() const;
+    virtual void EndScene() {}
+    virtual Scaleform::Render::ImageFormat GetDrawableImageFormat() const { return Scaleform::Render::Image_R8G8B8A8; }
     virtual bool IsDrawableImageFormat(ImageFormat format) const { return format == Image_R8G8B8A8; }
     virtual Scaleform::Render::ImageSwizzler & GetImageSwizzler() const;
 protected:
@@ -553,7 +553,7 @@ protected:
     virtual const Scaleform::Render::TextureFormat * getTextureFormat(Scaleform::Render::ImageFormat) const;
     virtual bool isScanlineCompatible(const Scaleform::Render::TextureFormat *) { return true; }
     virtual Scaleform::Render::MappedTextureBase * mapTexture(Scaleform::Render::Texture *, unsigned int, unsigned int);
-    virtual Scaleform::Render::MappedTextureBase * mapTexture(Scaleform::Render::Texture * p);
+    virtual Scaleform::Render::MappedTextureBase * mapTexture(Scaleform::Render::Texture * p) { return mapTexture(p, 0, p->MipLevels); }
     virtual void unmapTexture(Scaleform::Render::Texture *, bool);
     virtual Scaleform::Render::MappedTextureBase & getDefaultMappedTexture() = 0;
     virtual Scaleform::Render::MappedTextureBase * createMappedTexture() = 0;

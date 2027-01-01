@@ -10,6 +10,7 @@
 #include "scaleform/kernel/sf_hash.h"
 #include "scaleform/kernel/sf_refcount.h"
 #include "scaleform/render/render_font.h"
+#include "scaleform/render/render_glyphparam.h"
 
 namespace Scaleform { class Log; class String; struct ArrayDefaultPolicy; template <class T, class U> class HashsetCachedNodeEntry; template <class T> class FixedSizeHash; template <class T> class IdentityHash; }
 namespace Scaleform { namespace GFx { class FontProvider; class FontResource; class ImageResource; class LoadProcess; class ResourceBinding; class ResourceHandle; class ResourceId; class ResourceWeakLib; class ShapeDataBase; class Stream; class TextureGlyphData; struct TagInfo; template <class T> class ResourcePtr; }}
@@ -22,7 +23,7 @@ namespace GFx {
 class TextureGlyphData : public Scaleform::RefCountBaseNTS<Scaleform::GFx::TextureGlyphData, 261> {
 public:
     struct TextureGlyphVisitor {
-        virtual ~TextureGlyphVisitor();
+        virtual ~TextureGlyphVisitor() { }
         virtual void Visit(unsigned int, Scaleform::Render::TextureGlyph *) = 0;
     };
     struct TexturesVisitor {
@@ -31,7 +32,10 @@ public:
     };
     typedef Scaleform::HashLH<Scaleform::GFx::ResourceId, Scaleform::GFx::ResourcePtr<Scaleform::GFx::ImageResource>, Scaleform::FixedSizeHash<Scaleform::GFx::ResourceId>, 261, Scaleform::HashNode<Scaleform::GFx::ResourceId, Scaleform::GFx::ResourcePtr<Scaleform::GFx::ImageResource>, Scaleform::FixedSizeHash<Scaleform::GFx::ResourceId> >, Scaleform::HashsetCachedNodeEntry<Scaleform::HashNode<Scaleform::GFx::ResourceId, Scaleform::GFx::ResourcePtr<Scaleform::GFx::ImageResource>, Scaleform::FixedSizeHash<Scaleform::GFx::ResourceId> >, Scaleform::HashNode<Scaleform::GFx::ResourceId, Scaleform::GFx::ResourcePtr<Scaleform::GFx::ImageResource>, Scaleform::FixedSizeHash<Scaleform::GFx::ResourceId> >::NodeHashF> > ImageResourceHash;
     TextureGlyphData(const Scaleform::GFx::TextureGlyphData &);
-    TextureGlyphData(unsigned int, bool);
+    TextureGlyphData(unsigned int textureGlyphCount, bool fileCreation) : FileCreation(fileCreation) {
+        TextureGlyphs.Resize(textureGlyphCount);
+    }
+
     void GetTextureConfig(Scaleform::GFx::FontPackParams::TextureConfig *) const;
     void SetTextureConfig(const Scaleform::GFx::FontPackParams::TextureConfig & textureConfig) {
         PackTextureConfig.NominalSize = textureConfig.NominalSize;
@@ -41,7 +45,7 @@ public:
     }
     float GetTextureGlyphScale() const;
     bool IsLoadedFromFile() const;
-    unsigned int GetTextureGlyphCount() const;
+    unsigned int GetTextureGlyphCount() const { return static_cast<unsigned>(TextureGlyphs.GetSize()); }
     const Scaleform::Render::TextureGlyph & GetTextureGlyph(unsigned int) const;
     void WipeTextureGlyphs();
     void AddTextureGlyph(unsigned int, const Scaleform::Render::TextureGlyph &);
@@ -69,7 +73,7 @@ public:
         unsigned short Height;  // 0xa
     };
     struct KerningPair {
-        bool operator==(const Scaleform::GFx::FontData::KerningPair &) const;
+        bool operator==(const Scaleform::GFx::FontData::KerningPair & other) const { return Char0 == other.Char0 && Char1 == other.Char1; }
         unsigned short Char0;  // 0x0
         unsigned short Char1;  // 0x2
     };
@@ -83,18 +87,18 @@ public:
     virtual float GetAdvance(unsigned int) const;
     virtual float GetKerningAdjustment(unsigned int, unsigned int) const;
     virtual int GetCharValue(unsigned int) const;
-    virtual unsigned int GetGlyphShapeCount() const;
+    virtual unsigned int GetGlyphShapeCount() const { return static_cast<unsigned>(Glyphs.GetSize()); }
     virtual float GetGlyphWidth(unsigned int) const;
     virtual float GetGlyphHeight(unsigned int) const;
     virtual Scaleform::Render::Rect<float> & GetGlyphBounds(unsigned int, Scaleform::Render::Rect<float> *) const;
-    virtual const char * GetName() const;
+    virtual const char * GetName() const { return Name; }
     virtual Scaleform::String GetCharRanges() const;
     virtual const Scaleform::Render::TextureGlyph * GetTextureGlyph(unsigned int) const;
     virtual float GetTextureGlyphHeight() const;
-    virtual void * GetTextureGlyphData() const;
-    virtual void SetTextureGlyphData(void *);
+    virtual void * GetTextureGlyphData() const { return pTGData; }
+    virtual void SetTextureGlyphData(void * pdata) { pTGData = static_cast<TextureGlyphData *>(pdata); }
     virtual const Scaleform::Render::ShapeDataInterface * GetPermanentGlyphShape(unsigned int) const;
-    virtual bool HasVectorOrRasterGlyphs() const;
+    virtual bool HasVectorOrRasterGlyphs() const { return CodeTable.GetSize() != 0; }
 private:
     void ReadCodeTable(Scaleform::GFx::Stream *);
     char * Name;  // 0x38
@@ -167,27 +171,48 @@ private:
 class FontDataBound : public Scaleform::Render::Font {
 public:
     FontDataBound(Scaleform::Render::Font *, Scaleform::GFx::ResourceBinding *);
-    virtual const char * GetName() const;
-    virtual int GetGlyphIndex(unsigned short);
-    virtual float GetAdvance(unsigned int) const;
-    virtual float GetKerningAdjustment(unsigned int, unsigned int) const;
-    virtual float GetGlyphWidth(unsigned int) const;
-    virtual float GetGlyphHeight(unsigned int) const;
-    virtual Scaleform::Render::Rect<float> & GetGlyphBounds(unsigned int, Scaleform::Render::Rect<float> *) const;
-    virtual bool IsHintedVectorGlyph(unsigned int, unsigned int) const;
-    virtual bool IsHintedRasterGlyph(unsigned int, unsigned int) const;
+    virtual const char * GetName() const { return pFont->GetName(); }
+    virtual int GetGlyphIndex(unsigned short code) { return pFont->GetGlyphIndex(code); }
+    virtual float GetAdvance(unsigned int glyphIndex) const { return pFont->GetAdvance(glyphIndex); }
+    virtual float GetKerningAdjustment(unsigned int lastCode, unsigned int thisCode) const {
+        return pFont->GetKerningAdjustment(lastCode, thisCode);
+    }
+
+    virtual float GetGlyphWidth(unsigned int glyphIndex) const { return pFont->GetGlyphWidth(glyphIndex); }
+    virtual float GetGlyphHeight(unsigned int glyphIndex) const { return pFont->GetGlyphHeight(glyphIndex); }
+    virtual Scaleform::Render::Rect<float> & GetGlyphBounds(unsigned int glyphIndex, Scaleform::Render::Rect<float> * prect) const {
+        return pFont->GetGlyphBounds(glyphIndex, prect);
+    }
+
+    virtual bool IsHintedVectorGlyph(unsigned int glyphIndex, unsigned int glyphSize) const {
+        return pFont->IsHintedVectorGlyph(glyphIndex, glyphSize);
+    }
+
+    virtual bool IsHintedRasterGlyph(unsigned int glyphIndex, unsigned int glyphSize) const {
+        return pFont->IsHintedRasterGlyph(glyphIndex, glyphSize);
+    }
+
     virtual const Scaleform::Render::TextureGlyph * GetTextureGlyph(unsigned int) const;
-    virtual void * GetTextureGlyphData() const;
-    virtual float GetTextureGlyphHeight() const;
-    virtual const Scaleform::Render::ShapeDataInterface * GetPermanentGlyphShape(unsigned int) const;
-    virtual bool GetTemporaryGlyphShape(unsigned int, unsigned int, Scaleform::Render::GlyphShape *);
-    virtual bool GetGlyphRaster(unsigned int, unsigned int, Scaleform::Render::GlyphRaster *);
-    virtual int GetCharValue(unsigned int) const;
-    virtual unsigned int GetGlyphShapeCount() const;
-    virtual bool HasVectorOrRasterGlyphs() const;
-    virtual Scaleform::String GetCharRanges() const;
-    virtual float GetNominalGlyphWidth() const;
-    virtual float GetNominalGlyphHeight() const;
+    virtual void * GetTextureGlyphData() const { return pTGData; }
+    virtual float GetTextureGlyphHeight() const { return pFont->GetTextureGlyphHeight(); }
+    virtual const Scaleform::Render::ShapeDataInterface * GetPermanentGlyphShape(unsigned int glyphIndex) const {
+        return pFont->GetPermanentGlyphShape(glyphIndex);
+    }
+
+    virtual bool GetTemporaryGlyphShape(unsigned int glyphIndex, unsigned int glyphSize, Scaleform::Render::GlyphShape * pshape) {
+        return pFont->GetTemporaryGlyphShape(glyphIndex, glyphSize, pshape);
+    }
+
+    virtual bool GetGlyphRaster(unsigned int glyphIndex, unsigned int glyphSize, Scaleform::Render::GlyphRaster * praster) {
+        return pFont->GetGlyphRaster(glyphIndex, glyphSize, praster);
+    }
+
+    virtual int GetCharValue(unsigned int glyphIndex) const { return pFont->GetCharValue(glyphIndex); }
+    virtual unsigned int GetGlyphShapeCount() const { return pFont->GetGlyphShapeCount(); }
+    virtual bool HasVectorOrRasterGlyphs() const { return pFont->HasVectorOrRasterGlyphs(); }
+    virtual Scaleform::String GetCharRanges() const { return pFont->GetCharRanges(); }
+    virtual float GetNominalGlyphWidth() const { return pFont->GetNominalGlyphWidth(); }
+    virtual float GetNominalGlyphHeight() const { return pFont->GetNominalGlyphHeight(); }
 protected:
     Scaleform::Ptr<Scaleform::Render::Font> pFont;  // 0x38
     Scaleform::Ptr<Scaleform::GFx::TextureGlyphData> pTGData;  // 0x40
@@ -198,12 +223,12 @@ public:
     FontResource(Scaleform::Render::Font *, const Scaleform::GFx::ResourceKey &);
     FontResource(Scaleform::Render::Font *, Scaleform::GFx::ResourceBinding *);
     virtual ~FontResource();
-    Scaleform::Render::Font * GetFont() const;
+    Scaleform::Render::Font * GetFont() const { return pFont; }
     Scaleform::GFx::ResourceBinding * GetBinding() const { return pBinding; }
     bool MatchFont(const char *, unsigned int) const;
     bool MatchFontFlags(unsigned int) const;
     const char * GetName() const { return pFont->GetName(); }
-    unsigned int GetGlyphShapeCount() const;
+    unsigned int GetGlyphShapeCount() const { return pFont->GetGlyphShapeCount(); }
     int GetGlyphIndex(unsigned short) const;
     bool IsHintedVectorGlyph(unsigned int, unsigned int) const;
     bool IsHintedRasterGlyph(unsigned int, unsigned int) const;
@@ -231,7 +256,7 @@ public:
     unsigned short GetLowerCaseTop(Scaleform::Log *);
     unsigned short GetUpperCaseTop(Scaleform::Log *);
     virtual unsigned int GetResourceTypeCode() const { return 512; }
-    virtual Scaleform::GFx::ResourceKey GetKey();
+    virtual Scaleform::GFx::ResourceKey GetKey() { return FontKey; }
     static Scaleform::GFx::FontResource * CreateFontResource(const char *, unsigned int, Scaleform::GFx::FontProvider *, Scaleform::GFx::ResourceWeakLib *);
     static Scaleform::GFx::ResourceKey CreateFontResourceKey(const char *, unsigned int, Scaleform::GFx::FontProvider *);
     void ResolveTextureGlyphs();

@@ -18,7 +18,7 @@ public:
     void AddTriangles(unsigned int auiVertexCount, const NiPoint3 *apVertexArray, const NiColorA &arColor);
     void Flush();
     NiNode *QParentNode();
-    void SetParentNode(NiNode *apParent);
+    void SetParentNode(NiNode *apParent) { spParentNode = apParent; }
 protected:
     NiPointer<NiNode> spParentNode;
     NiPoint3 *pVertexArray;

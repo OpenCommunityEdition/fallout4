@@ -31,7 +31,8 @@ public:
     const_pointer address(const_reference arValue) const { return &arValue; }
 
     pointer allocate(size_type auiCount, const void *apHint = nullptr) {
-        return static_cast<pointer>(MemoryManager::Instance().GetThreadScrapHeap()->Allocate(auiCount * sizeof(T), __alignof(T)));
+        const size_type uiSize = auiCount * sizeof(T);
+        return static_cast<pointer>(MemoryManager::Instance().GetThreadScrapHeap()->Allocate(uiSize, __alignof(T)));
     }
 
     void deallocate(pointer apMem, size_type auiCount) { MemoryManager::Instance().GetThreadScrapHeap()->Deallocate(apMem); }

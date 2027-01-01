@@ -49,13 +49,21 @@ enum ProfilerUniform {
 class ProfileModifier : public Scaleform::NewOverrideBase<65> {
 public:
     virtual ~ProfileModifier() {}
-    virtual Scaleform::Render::Color GetClearColor(Scaleform::Render::DrawModeType, Scaleform::Render::Color) const;
-    virtual Scaleform::Render::BlendMode GetBlendMode(Scaleform::Render::DrawModeType, Scaleform::Render::BlendMode) const;
-    virtual Scaleform::Render::PrimitiveFillType GetFillType(Scaleform::Render::DrawModeType, Scaleform::Render::PrimitiveFillType) const;
-    virtual Scaleform::Render::Color GetColor(Scaleform::Render::DrawModeType, Scaleform::Render::Color) const;
+    virtual Scaleform::Render::Color GetClearColor(Scaleform::Render::DrawModeType aeDrawModeType, Scaleform::Render::Color aColor) const {
+        return aColor;
+    }
+    virtual Scaleform::Render::BlendMode GetBlendMode(Scaleform::Render::DrawModeType aeDrawModeType, Scaleform::Render::BlendMode aeBlendMode) const {
+        return aeBlendMode;
+    }
+    virtual Scaleform::Render::PrimitiveFillType GetFillType(Scaleform::Render::DrawModeType aeDrawModeType, Scaleform::Render::PrimitiveFillType aePrimitiveFillType) const {
+        return aePrimitiveFillType;
+    }
+    virtual Scaleform::Render::Color GetColor(Scaleform::Render::DrawModeType aeDrawModeType, Scaleform::Render::Color aColor) const {
+        return aColor;
+    }
     virtual bool IsCxformChanged(Scaleform::Render::DrawModeType) const { return true; }
     virtual Scaleform::Render::Cxform GetCxform(Scaleform::Render::DrawModeType, const Scaleform::Render::Cxform &) const;
-    virtual void SetFillFlags(Scaleform::Render::DrawModeType, unsigned int);
+    virtual void SetFillFlags(Scaleform::Render::DrawModeType aeDrawModeType, unsigned int auiValue) { FillFlags = auiValue; }
     virtual void SetBatch(Scaleform::Render::DrawModeType, Scaleform::Render::HAL *, Scaleform::Render::Primitive *, unsigned int) {}
     virtual void SetBatch(Scaleform::Render::DrawModeType, Scaleform::Render::HAL *, Scaleform::Render::ComplexMesh *, unsigned int) {}
     virtual bool ShouldDrawMaskVisible() const { return false; }
@@ -139,10 +147,12 @@ public:
     virtual bool IsBlendCachingEnabled() const { return true; }
     virtual const Scaleform::Render::ProfileModifier & GetCurrentProfileModifier() const { return PMDefault; }
     virtual Scaleform::Render::ProfileModifier & GetCurrentProfileModifier() { return PMDefault; }
-    virtual Scaleform::Render::Color GetClearColor(Scaleform::Render::Color) const;
-    virtual Scaleform::Render::BlendMode GetBlendMode(Scaleform::Render::BlendMode) const;
-    virtual Scaleform::Render::PrimitiveFillType GetFillType(Scaleform::Render::PrimitiveFillType) const;
-    virtual Scaleform::Render::Color GetColor(Scaleform::Render::Color) const;
+    virtual Scaleform::Render::Color GetClearColor(Scaleform::Render::Color aColor) const { return aColor; }
+    virtual Scaleform::Render::BlendMode GetBlendMode(Scaleform::Render::BlendMode aeBlendMode) const { return aeBlendMode; }
+    virtual Scaleform::Render::PrimitiveFillType GetFillType(Scaleform::Render::PrimitiveFillType aePrimitiveFillType) const {
+        return aePrimitiveFillType;
+    }
+    virtual Scaleform::Render::Color GetColor(Scaleform::Render::Color aColor) const { return aColor; }
     virtual bool IsCxformChanged() const { return false; }
     virtual Scaleform::Render::Cxform GetCxform(const Scaleform::Render::Cxform &) const;
     virtual void SetFillFlags(unsigned int) {}

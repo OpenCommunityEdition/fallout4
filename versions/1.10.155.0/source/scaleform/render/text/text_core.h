@@ -6,6 +6,7 @@
 #include "scaleform/render/render_color.h"
 #include "scaleform/render/render_image.h"
 #include "scaleform/render/render_matrix2x4.h"
+#include "scaleform/render/text/text_fontmanager.h"
 
 namespace Scaleform { class MemoryHeap; class String; template <class T, class U> class HashsetCachedEntry; }
 namespace Scaleform { namespace Render { class Color; class Image; }}
@@ -146,8 +147,7 @@ public:
         PresentMask &= ~PresentMask_Color;
     }
     void SetAlpha(UByte alpha) {
-        ColorV &= 0xFFFFFF;
-        ColorV |= (unsigned long)alpha << 24;
+        ColorV = (ColorV & 0xFFFFFF) | ((unsigned long)alpha << 24);
         PresentMask |= PresentMask_Alpha;
     }
     UByte GetAlpha() const { return (UByte)(ColorV >> 24); }
@@ -175,11 +175,13 @@ public:
     }
     unsigned GetFontSizeInFixp() const { return FontSize; }
     void SetFontSize(float fontSize) {
-        if (fontSize < 65536.0f / 20)
+        if (fontSize < 65536.0f / 20) {
             FontSize = (UInt16)(unsigned)PixelsToFixp(fontSize);
-        else
+            PresentMask |= PresentMask_FontSize;
+        } else {
             FontSize = 65535;
-        PresentMask |= PresentMask_FontSize;
+            PresentMask |= PresentMask_FontSize;
+        }
     }
     float GetFontSize() const { return FixpToPixels((float)FontSize); }
     float GetFontSize(float) const;
@@ -195,9 +197,15 @@ public:
     void SetFontList(const Scaleform::String &);
     const String &GetFontList() const { return FontList; }
     void ClearFontList() { PresentMask &= ~(PresentMask_FontList | PresentMask_SingleFontName); }
-    void SetFontHandle(Scaleform::Render::Text::FontHandle *);
-    Scaleform::Render::Text::FontHandle * GetFontHandle() const;
-    void ClearFontHandle();
+    void SetFontHandle(FontHandle *phandle) {
+        pFontHandle = phandle;
+        PresentMask |= PresentMask_FontHandle;
+    }
+    FontHandle *GetFontHandle() const { return IsFontHandleSet() ? pFontHandle : 0; }
+    void ClearFontHandle() {
+        pFontHandle = 0;
+        PresentMask &= ~PresentMask_FontHandle;
+    }
     void SetImageDesc(HTMLImageTagDesc *pimage) {
         pImageDesc = pimage;
         PresentMask |= PresentMask_ImageDesc;

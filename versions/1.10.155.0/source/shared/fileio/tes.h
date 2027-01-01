@@ -236,8 +236,11 @@ public:
     };
     class ParticleObjectCache {
     public:
-        ParticleObjectCache() : pspClones(0), pNext(0) {}
-        ~ParticleObjectCache();
+        ParticleObjectCache() : spModel(0), pspClones(0), pNext(0) {}
+        ~ParticleObjectCache() {
+            spModel = 0;
+            delete[] pspClones;
+        }
         TES::ParticleObjectCache *QNext() { return pNext; }
         void SetNext(TES::ParticleObjectCache *apNext) { pNext = apNext; }
         NiPointer<NiAVObject> spModel;
@@ -478,17 +481,20 @@ protected:
     bool IsBuffered(TESObjectCELL *apCell);
     bool IsInteriorBuffered(TESObjectCELL *apCell);
 
+public:
     // Calls arFunc(cell) for the interior, or for the attached cells of the grid and the sky cell.
     template <class Functor>
     BSContainer::ForEachResult ForEachLoadedCell(const Functor &arFunc, TESObjectCELL *apStartCell = 0) const {
-        if (tes->GetInterior())
-            return arFunc(*tes->GetInterior());
-
-        BSContainer::ForEachResult result = pGridCellA->ForEachAttachedCell(arFunc);
-        if (result == BSContainer::Continue) {
-            TESObjectCELL *pskyCell = GetSkyCell();
-            if (pskyCell && pskyCell->GetAttached())
-                result = arFunc(*pskyCell);
+        BSContainer::ForEachResult result = BSContainer::Continue;
+        if (tes->GetInterior()) {
+            result = arFunc(*tes->GetInterior());
+        } else {
+            result = pGridCellA->ForEachAttachedCell(arFunc, apStartCell);
+            if (result == BSContainer::Continue) {
+                TESObjectCELL *pskyCell = GetSkyCell();
+                if (pskyCell && pskyCell->GetAttached())
+                    result = arFunc(*pskyCell);
+            }
         }
         return result;
     }
@@ -563,7 +569,8 @@ protected:
 
     template <class Functor>
     BSContainer::ForEachResult ForEachLoadedReference(const Functor &arFunc, TESObjectCELL *apStartCell = 0) const {
-        return ForEachLoadedCell(ForEachReferenceFunc<Functor>(arFunc), apStartCell);
+        ForEachReferenceFunc<Functor> func(arFunc);
+        return ForEachLoadedCell(func, apStartCell);
     }
 
     template <class Functor>
@@ -579,6 +586,8 @@ protected:
         ForEachReferenceFunc<FilterRefsByRadius<Functor> > func(filterRef);
         return ForEachLoadedCellOverlappingAABB(func, arCenter, afRadius);
     }
+
+protected:
     void AddToBuffer(TESObjectCELL *apCell);
     void AddToInteriorBuffer(TESObjectCELL *apCell);
     unsigned int FreeInteriorBuffer(bool abBufferedonly);

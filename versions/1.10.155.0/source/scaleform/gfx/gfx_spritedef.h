@@ -1,6 +1,7 @@
 #pragma once
 #include "scaleform/gfx/gfx_characterdef.h"
 #include "scaleform/gfx/gfx_moviedef.h"
+#include "scaleform/kernel/sf_alg.h"
 #include "scaleform/kernel/sf_array.h"
 #include "scaleform/kernel/sf_list.h"
 #include "scaleform/kernel/sf_listalloc.h"
@@ -19,13 +20,13 @@ class SpriteDef : public Scaleform::GFx::TimelineIODef {
 public:
     virtual float GetWidth() const { return 1.0f; }
     virtual float GetHeight() const { return 1.0f; }
-    virtual float GetFrameRate() const;
-    virtual Scaleform::Render::Rect<float> GetFrameRect() const;
+    virtual float GetFrameRate() const { return pMovieDef->GetFrameRate(); }
+    virtual Scaleform::Render::Rect<float> GetFrameRect() const { return Render::Rect<float>(0, 0, 1, 1); }
     virtual unsigned int GetLoadingFrame() const { return LoadingFrame; }
     virtual unsigned int GetSWFFlags() const { return pMovieDef->GetSWFFlags(); }
     virtual unsigned int GetTagCount() const { return 0; }
-    virtual unsigned long GetFileBytes() const;
-    virtual const char * GetFileURL() const;
+    virtual unsigned long GetFileBytes() const { return pMovieDef->GetFileBytes(); }
+    virtual const char * GetFileURL() const { return pMovieDef->GetFileURL(); }
     SpriteDef(Scaleform::GFx::MovieDataDef *);
     virtual ~SpriteDef();
     virtual Scaleform::GFx::CharacterDef::CharacterDefType GetType() const { return Scaleform::GFx::CharacterDef::Sprite; }
@@ -43,11 +44,16 @@ public:
     virtual Scaleform::Array<Scaleform::String, 2, Scaleform::ArrayDefaultPolicy> * GetFrameLabels(unsigned int, Scaleform::Array<Scaleform::String, 2, Scaleform::ArrayDefaultPolicy> *) const;
     virtual void AddFrameName(const Scaleform::String &, Scaleform::GFx::LogState *);
     virtual void SetLoadingPlaylistFrame(const Scaleform::GFx::TimelineDef::Frame &, Scaleform::GFx::LogState *);
-    virtual const Scaleform::GFx::TimelineDef::Frame GetPlaylist(int) const;
+    virtual const Scaleform::GFx::TimelineDef::Frame GetPlaylist(int frame) const { return Playlist[frame]; }
     virtual bool GetInitActions(Scaleform::GFx::TimelineDef::Frame *, int) const { return false; }
     virtual unsigned int GetResourceTypeCode() const { return 0x8400; }
-    void SetScale9Grid(const Scaleform::Render::Rect<float> &);
-    Scaleform::Render::Rect<float> GetScale9Grid() const;
+    void SetScale9Grid(const Scaleform::Render::Rect<float> & r) {
+        if (!pScale9Grid)
+            pScale9Grid = SF_HEAP_AUTO_NEW(this) Scale9Grid;
+        pScale9Grid->Rect = r;
+    }
+
+    Scaleform::Render::Rect<float> GetScale9Grid() const { return pScale9Grid ? pScale9Grid->Rect : Render::Rect<float>(0); }
     bool HasScale9Grid() const;
     bool HasSpecialFrames() const { return (Flags & 0x7) != 0; }
     bool HasFrame_up() const { return Flags & 1; }
@@ -82,7 +88,9 @@ public:
         Direction_Backward,
     };
     struct SourceTags {
-        SourceTags();
+        SourceTags() : pMainTag(NULL), pMatrixTag(NULL), pCxFormTag(NULL), pFiltersTag(NULL), pBlendModeTag(NULL), pDepthTag(NULL), pClipDepthTag(NULL), pRatioTag(NULL), pCharIdTag(NULL), pClassNameTag(NULL) {
+        }
+
         bool HasMainTag() { return pMainTag != 0; }
         void Assign(Scaleform::GFx::GFxPlaceObjectBase * pclassNameTag) {
             pClassNameTag = pclassNameTag;
@@ -96,7 +104,28 @@ public:
             pMatrixTag = pclassNameTag;
             pMainTag = pclassNameTag;
         }
-        void Union(Scaleform::GFx::GFxPlaceObjectBase *);
+        void Union(Scaleform::GFx::GFxPlaceObjectBase * ptag) {
+            const CharPosInfoFlags flags = ptag->GetFlags();
+            if (flags.HasMatrix())
+                pMatrixTag = ptag;
+            if (flags.HasCxform())
+                pCxFormTag = ptag;
+            if (flags.HasFilters())
+                pFiltersTag = ptag;
+            if (flags.HasBlendMode())
+                pBlendModeTag = ptag;
+            if (flags.HasDepth())
+                pDepthTag = ptag;
+            if (flags.HasClipDepth())
+                pClipDepthTag = ptag;
+            if (flags.HasRatio())
+                pRatioTag = ptag;
+            if (flags.HasCharacterId())
+                pCharIdTag = ptag;
+            if (flags.HasClassName())
+                pClassNameTag = ptag;
+        }
+
         void Unpack(Scaleform::GFx::GFxPlaceObjectBase::UnpackedData &) const;
         Scaleform::GFx::GFxPlaceObjectBase * pMainTag;  // 0x0
         Scaleform::GFx::GFxPlaceObjectBase * pMatrixTag;  // 0x8
@@ -111,8 +140,8 @@ public:
     };
     struct SnapshotElement : public Scaleform::ListNode<Scaleform::GFx::TimelineSnapshot::SnapshotElement> {
         SnapshotElement(int);
-        SnapshotElement();
-        ~SnapshotElement();
+        SnapshotElement() : CreateFrame(~0u), PlaceType(Place_Unknown), Flags(0) { }
+        ~SnapshotElement() { }
         unsigned int CreateFrame;  // 0x10
         int Depth;  // 0x14
         Scaleform::GFx::TimelineSnapshot::SourceTags Tags;  // 0x18
@@ -122,17 +151,43 @@ public:
     struct SnapshotElementComparator {
         int Compare(const Scaleform::GFx::TimelineSnapshot::SnapshotElement &, int) const;
     };
-    Scaleform::GFx::TimelineSnapshot::SnapshotElement * FindDepth(int, unsigned __int64 *);
+    Scaleform::GFx::TimelineSnapshot::SnapshotElement * FindDepth(int depth, unsigned __int64 * pindex) {
+        UPInt i = Alg::UpperBound(SnapshotSortedArray, depth, DepthLess);
+        if (i > 0 && SnapshotSortedArray[--i]->Depth == depth) {
+            if (pindex)
+                *pindex = i;
+            return SnapshotSortedArray[i];
+        }
+        return NULL;
+    }
+
 private:
     static int DepthLess(int value, const Scaleform::GFx::TimelineSnapshot::SnapshotElement * psnapshotElement) {
         return value < psnapshotElement->Depth;
     }
 public:
-    TimelineSnapshot(Scaleform::GFx::TimelineSnapshot::DirectionType, Scaleform::MemoryHeap *, Scaleform::GFx::InteractiveObject *);
-    ~TimelineSnapshot();
+    TimelineSnapshot(Scaleform::GFx::TimelineSnapshot::DirectionType dir, Scaleform::MemoryHeap * pheap, Scaleform::GFx::InteractiveObject * powner) : SnapshotHeap(pheap), SnapshotSortedArray(pheap), pOwnerSprite(powner), Direction(dir) {
+    }
+
+    ~TimelineSnapshot() {
+        SnapshotElement *pelement = SnapshotList.GetFirst();
+        while (!SnapshotList.IsNull(pelement)) {
+            SnapshotElement *pnext = SnapshotList.GetNext(pelement);
+            SnapshotHeap.Free(pelement);
+            pelement = pnext;
+        }
+        SnapshotList.Clear();
+    }
+
     Scaleform::GFx::TimelineSnapshot::SnapshotElement * Add(int);
     void Remove(int);
-    void RemoveAtIndex(unsigned __int64);
+    void RemoveAtIndex(unsigned __int64 idx) {
+        SnapshotElement *pelement = SnapshotSortedArray[idx];
+        SnapshotList.Remove(pelement);
+        SnapshotSortedArray.RemoveAt(idx);
+        SnapshotHeap.Free(pelement);
+    }
+
     void MakeSnapshot(Scaleform::GFx::TimelineDef *, unsigned int, unsigned int);
     void ExecuteSnapshot(Scaleform::GFx::DisplayObjContainer *);
     Scaleform::ListAllocDH<Scaleform::GFx::TimelineSnapshot::SnapshotElement, 50, 2> SnapshotHeap;  // 0x0

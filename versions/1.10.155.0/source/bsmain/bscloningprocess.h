@@ -3,5 +3,5 @@
 
 class BSCloningProcess : public NiCloningProcess {
 public:
-    BSCloningProcess(float afScale);
+    BSCloningProcess(float afScale) { SetScale(afScale); }
 };

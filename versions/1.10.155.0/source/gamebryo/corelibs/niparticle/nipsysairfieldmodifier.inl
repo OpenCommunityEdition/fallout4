@@ -10,30 +10,30 @@ inline void NiPSysAirFieldModifier::SetDirection(const NiPoint3 &kDirection) {
 
 inline void NiPSysAirFieldModifier::SetAirFriction(float fAirFriction) {
     if (fAirFriction < 0.0f) {
-        m_fAirFriction = 0.0f;
+        fAirFriction = 0.0f;
     } else if (fAirFriction > 1.0f) {
-        m_fAirFriction = 1.0f;
-    } else {
-        m_fAirFriction = fAirFriction;
+        fAirFriction = 1.0f;
     }
+
+    m_fAirFriction = fAirFriction;
 }
 
 inline void NiPSysAirFieldModifier::SetInheritVelocity(float fInherit) {
     if (fInherit < 0.0f) {
-        m_fInheritVelocity = 0.0f;
+        fInherit = 0.0f;
     } else if (fInherit > 1.0f) {
-        m_fInheritVelocity = 1.0f;
-    } else {
-        m_fInheritVelocity = fInherit;
+        fInherit = 1.0f;
     }
+
+    m_fInheritVelocity = fInherit;
 }
 
 inline void NiPSysAirFieldModifier::SetSpread(float fSpread) {
     if (fSpread < 0.0f) {
-        m_fSpread = 0.0f;
+        fSpread = 0.0f;
     } else if (fSpread > 1.0f) {
-        m_fSpread = 1.0f;
-    } else {
-        m_fSpread = fSpread;
+        fSpread = 1.0f;
     }
+
+    m_fSpread = fSpread;
 }

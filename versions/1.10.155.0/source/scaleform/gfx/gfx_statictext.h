@@ -1,11 +1,13 @@
 #pragma once
 #include "scaleform/gfx/gfx_characterdef.h"
 #include "scaleform/gfx/gfx_displayobject.h"
+#include "scaleform/gfx/gfx_textfielddef.h"
 #include "scaleform/kernel/sf_array.h"
 #include "scaleform/kernel/sf_memory.h"
 #include "scaleform/kernel/sf_refcount.h"
 #include "scaleform/kernel/sf_string.h"
 #include "scaleform/render/render_color.h"
+#include "scaleform/render/render_font.h"
 #include "scaleform/render/render_matrix2x4.h"
 #include "scaleform/render/render_types2d.h"
 #include "scaleform/render/text/text_filterdesc.h"
@@ -22,35 +24,63 @@ namespace Scaleform {
 namespace GFx {
 
 class StaticTextCharacter : public Scaleform::GFx::DisplayObject {
+    enum {
+        Flags_FontsResolved = 1,
+        Flags_NextFrame
+    };
+
 public:
     class HighlightDesc : public Scaleform::NewOverrideBase<325> {
     public:
         Scaleform::Render::Text::Highlighter & GetManager() { return HighlightManager; }
         bool IsEmpty() const;
         void Invalidate();
-        void Validate();
-        bool IsValid() const;
+        void Validate() { HighlightManager.Validate(); }
+        bool IsValid() const { return HighlightManager.IsValid(); }
         void SetSelectColor(const Scaleform::Render::Color & color) { HighlightManager.SetSelectColor(color); }
     private:
         Scaleform::Render::Text::Highlighter HighlightManager;  // 0x0
     };
-    virtual void SetTextFilters(const Scaleform::Render::Text::TextFilter &);
+    virtual void SetTextFilters(const Scaleform::Render::Text::TextFilter & filter) {
+        Filter = filter;
+        RecreateVisibleTextLayout();
+    }
+
     StaticTextCharacter(Scaleform::GFx::StaticTextDef *, Scaleform::GFx::MovieDefImpl *, Scaleform::GFx::ASMovieRootBase *, Scaleform::GFx::InteractiveObject *, Scaleform::GFx::ResourceId);
     virtual ~StaticTextCharacter();
-    virtual void AdvanceFrame(bool, float);
+    virtual void AdvanceFrame(bool nextFrame, float framePos) {
+        if (nextFrame)
+            Flags |= Flags_NextFrame;
+        else
+            Flags &= ~Flags_NextFrame;
+    }
+
     virtual Scaleform::GFx::CharacterDef::CharacterDefType GetType() const { return Scaleform::GFx::CharacterDef::StaticText; }
     virtual const Scaleform::Render::Matrix2x4<float> & GetMatrix() const;
     virtual void SetMatrix(const Scaleform::Render::Matrix2x4<float> &);
     virtual void SetFilters(const Scaleform::Render::FilterSet *);
     bool HasHighlights();
     Scaleform::GFx::StaticTextCharacter::HighlightDesc * CreateTextHighlighter();
-    Scaleform::GFx::StaticTextCharacter::HighlightDesc * GetTextHighlighter();
+    Scaleform::GFx::StaticTextCharacter::HighlightDesc * GetTextHighlighter() { return pHighlight; }
     Scaleform::GFx::StaticTextDef * GetStaticTextDef() const;
-    virtual Scaleform::GFx::CharacterDef * GetCharacterDef() const;
-    virtual Scaleform::Render::Rect<float> GetBounds(const Scaleform::Render::Matrix2x4<float> &) const;
-    virtual Scaleform::Render::Rect<float> GetRectBounds(const Scaleform::Render::Matrix2x4<float> &) const;
-    virtual bool PointTestLocal(const Scaleform::Render::Point<float> &, unsigned char) const;
-    virtual Scaleform::GFx::DisplayObjectBase::TopMostResult GetTopMostMouseEntity(const Scaleform::Render::Point<float> &, Scaleform::GFx::DisplayObjectBase::TopMostDescr *);
+    virtual Scaleform::GFx::CharacterDef * GetCharacterDef() const { return pDef; }
+    virtual Scaleform::Render::Rect<float> GetBounds(const Scaleform::Render::Matrix2x4<float> & transform) const {
+        return transform.EncloseTransform(pDef->GetBoundsLocal(0));
+    }
+
+    virtual Scaleform::Render::Rect<float> GetRectBounds(const Scaleform::Render::Matrix2x4<float> & transform) const {
+        return transform.EncloseTransform(pDef->GetRectBoundsLocal(0));
+    }
+
+    virtual bool PointTestLocal(const Scaleform::Render::Point<float> & pt, unsigned char hitTestMask) const {
+        return pDef->DefPointTestLocal(pt, (hitTestMask & HitTest_TestShape) != 0, this);
+    }
+
+    virtual Scaleform::GFx::DisplayObjectBase::TopMostResult GetTopMostMouseEntity(const Scaleform::Render::Point<float> & pt, Scaleform::GFx::DisplayObjectBase::TopMostDescr * pdescr) {
+        pdescr->pResult = GetTopMostMouseEntityDef(pDef, pt, pdescr->TestAll, pdescr->pIgnoreMC);
+        return pdescr->pResult ? TopMost_Found : TopMost_FoundNothing;
+    }
+
 protected:
     virtual Scaleform::Ptr<Scaleform::Render::TreeNode> CreateRenderNode(Scaleform::Render::ContextImpl::Context &) const;
     void RecreateVisibleTextLayout();
@@ -68,15 +98,15 @@ class StaticTextSnapshotData : public Scaleform::NewOverrideBase<325> {
 public:
     class GlyphVisitor {
     public:
-        virtual ~GlyphVisitor();
+        virtual ~GlyphVisitor() { }
         virtual void OnVisit() = 0;
-        const char * GetFontName();
-        unsigned __int64 GetRunIndex();
-        const Scaleform::Render::Color & GetColor();
-        float GetHeight();
-        const Scaleform::Render::Matrix2x4<float> & GetMatrix();
-        const Scaleform::Render::Rect<float> & GetCorners();
-        bool IsSelected();
+        const char * GetFontName() { return pFont->GetName(); }
+        unsigned __int64 GetRunIndex() { return RunIdx; }
+        const Scaleform::Render::Color & GetColor() { return ColorValue; }
+        float GetHeight() { return Height; }
+        const Scaleform::Render::Matrix2x4<float> & GetMatrix() { return Matrix; }
+        const Scaleform::Render::Rect<float> & GetCorners() { return Corners; }
+        bool IsSelected() { return bSelected; }
     private:
         Scaleform::Render::Matrix2x4<float> Matrix;  // 0x10
         Scaleform::Render::Rect<float> Corners;  // 0x30

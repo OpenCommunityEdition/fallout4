@@ -80,7 +80,7 @@ public:
                        const BoundScript &arCopyFrom);
     static void Create(BSTSmartPointer<BoundScript> &arOutResult, const BSFixedString &asType, DiffType aeDiffType);
     static void Create(BSTSmartPointer<BoundScript> &arOutResult, const BSFixedString &asType, DiffType aeDiffType,
-                       unsigned int auiPropCount, const PropertySetting *apValues);
+                       unsigned int auiPropCount, const PropertySetting *const apValues);
     static void Copy(BSTSmartPointer<BoundScript> &arOutResult, const BoundScript &arCopyFrom);
     static void MergeWithParent(BSTSmartPointer<BoundScript> &arOutMerged, const BoundScript &arChild, const BoundScript &arParent);
     static void MakeDiff(BSTSmartPointer<BoundScript> &arOutDiff, const BoundScript &arChild);
@@ -118,7 +118,7 @@ public:
 
     template <class Allocator>
     static void Create(BSTSmartPointer<BoundScript> &arOutResult, const BSFixedString &asType, DiffType aeDiffType,
-                       const BSTArray<PropertySetting, Allocator> &arValues);
+                       BSTArray<PropertySetting, Allocator> &arValues);
 
     // Calls a functor ForEachResult(name, value) for the properties until it returns Stop.
     template <class T>
@@ -126,7 +126,8 @@ public:
 
 private:
     BoundScript(const BoundScript &);
-    BoundScript(const BSFixedString &asType, DiffType aeDiffType, unsigned int auiPropertyCount, const PropertySetting *apProperties);
+    BoundScript(const BSFixedString &asType, DiffType aeDiffType, unsigned int auiPropertyCount,
+                const PropertySetting *const apProperties);
     BoundScript &operator=(const BoundScript &);
 
     static void *operator new(unsigned __int64 auiObjectSize, unsigned int auiPropCount) {
@@ -140,7 +141,7 @@ private:
 
 template <class Allocator>
 void BoundScript::Create(BSTSmartPointer<BoundScript> &arOutResult, const BSFixedString &asType, DiffType aeDiffType,
-                         const BSTArray<PropertySetting, Allocator> &arValues) {
+                         BSTArray<PropertySetting, Allocator> &arValues) {
     AutoMemContext tempMemContext(MC_VM_BINDING, true, BS_FILE, 290);
     unsigned int uiCount = arValues.QSize();
     arOutResult = new (uiCount) BoundScript(asType, aeDiffType, uiCount, uiCount > 0 ? &arValues[0] : 0);

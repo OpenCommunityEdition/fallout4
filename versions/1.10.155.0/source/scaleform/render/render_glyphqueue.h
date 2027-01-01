@@ -15,7 +15,12 @@ namespace Scaleform {
 namespace Render {
 
 struct GlyphRect {
-    GlyphRect(unsigned int, unsigned int, unsigned int, unsigned int);
+    GlyphRect(unsigned int auiValue, unsigned int auiValue2, unsigned int auiValue3, unsigned int auiValue4) :
+        x(static_cast<unsigned short>(auiValue)),
+        y(static_cast<unsigned short>(auiValue2)),
+        w(static_cast<unsigned short>(auiValue3)),
+        h(static_cast<unsigned short>(auiValue4)) {
+    }
     GlyphRect();
     unsigned short x;  // 0x0
     unsigned short y;  // 0x2
@@ -103,7 +108,12 @@ struct GlyphParamHash {
     GlyphParamHash(const Scaleform::Render::GlyphParam *apGlyphParam) : Param(apGlyphParam) {}
     GlyphParamHash() : Param(0) {}
     unsigned __int64 operator()(const Scaleform::Render::GlyphParamHash &) const;
-    bool operator==(const Scaleform::Render::GlyphParamHash &) const;
+    bool operator==(const Scaleform::Render::GlyphParamHash &arGlyphParamHash) const {
+        return Param->pFont == arGlyphParamHash.Param->pFont && Param->GlyphIndex == arGlyphParamHash.Param->GlyphIndex &&
+            Param->FontSize == arGlyphParamHash.Param->FontSize && Param->Flags == arGlyphParamHash.Param->Flags &&
+            Param->BlurX == arGlyphParamHash.Param->BlurX && Param->BlurY == arGlyphParamHash.Param->BlurY &&
+            Param->BlurStrength == arGlyphParamHash.Param->BlurStrength;
+    }
     const Scaleform::Render::GlyphParam * Param;  // 0x0
 };
 

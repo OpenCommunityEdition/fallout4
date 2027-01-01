@@ -34,7 +34,7 @@ struct MagicHeader {
 };
 
 struct NodeMH {
-    static unsigned __int64 GetNodeSize(unsigned __int64);
+    static unsigned __int64 GetNodeSize(unsigned __int64 aiValue) { return aiValue <= 16 ? 32 : 40; }
     Scaleform::MemoryHeapMH * GetHeap() const { return reinterpret_cast<Scaleform::MemoryHeapMH *>(pHeap & ~0x3); }
     unsigned __int64 GetAlign() const;
     void SetHeap(Scaleform::MemoryHeapMH *, unsigned __int64);

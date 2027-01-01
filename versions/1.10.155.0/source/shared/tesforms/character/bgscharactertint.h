@@ -21,7 +21,7 @@ namespace BGSCharacterTint {
 
 class Entries {
 public:
-    Entries(unsigned int auiInitialSize);
+    Entries(unsigned int auiInitialSize) { EntriesA.SetSize(auiInitialSize); }
     ~Entries() { Clear(); }
     void Add(BGSCharacterTint::Entry *apEntry, const BGSCharacterTint::Template::Groups *apSortTemplate);
     void Clear() { ClearArray(EntriesA, true); }

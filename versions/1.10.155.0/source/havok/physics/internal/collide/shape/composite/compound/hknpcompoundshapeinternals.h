@@ -93,12 +93,14 @@ struct hknpCompoundShapeInternalsKeyMask : public hknpCompoundShapeKeyMask {
     hknpCompoundShapeInternalsKeyMask(const hknpCompoundShape *f);
     virtual ~hknpCompoundShapeInternalsKeyMask() {}
     const hknpShapeKeyMask *getInstanceMask(int index) const { return m_instanceMasks[index]; }
-    hkHandle<short, 32767, hknpShapeInstanceIdDiscriminant> keyToInstanceId(unsigned int key) const;
+    hkHandle<short, 32767, hknpShapeInstanceIdDiscriminant> keyToInstanceId(unsigned int key) const {
+        return hkHandle<short, 32767, hknpShapeInstanceIdDiscriminant>(key >> 32 - m_shape->getNumShapeKeyBits());
+    }
     virtual void setShapeKeyEnabled(unsigned int key, bool isEnabled);
-    virtual bool commitChanges();
+    virtual bool commitChanges() { return false; }
     virtual bool isShapeKeyEnabled(unsigned int key) const;
     virtual unsigned int isInstanceEnabled(hkHandle<short, 32767, hknpShapeInstanceIdDiscriminant> id) const;
-    virtual int calcSize() const;
+    virtual int calcSize() const { return 48; }
     static const hkInternalClassMember Members[];
     const hknpCompoundShape *m_shape;
     hkArray<hknpShapeKeyMask *, hkContainerHeapAllocator> m_instanceMasks;

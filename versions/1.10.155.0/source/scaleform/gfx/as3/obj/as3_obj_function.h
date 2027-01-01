@@ -89,7 +89,10 @@ private:
 
 class ThunkFunction : public Scaleform::GFx::AS3::Instances::FunctionBase {
 protected:
-    ThunkFunction(Scaleform::GFx::AS3::InstanceTraits::Traits &, const Scaleform::GFx::AS3::ThunkInfo &);
+    ThunkFunction(Scaleform::GFx::AS3::InstanceTraits::Traits &arTraits, const Scaleform::GFx::AS3::ThunkInfo &arThunkInfo) :
+        Scaleform::GFx::AS3::Instances::FunctionBase(arTraits),
+        Thunk(arThunkInfo) {
+    }
 public:
     virtual void ExecuteUnsafe(const Scaleform::GFx::AS3::Value &, Scaleform::GFx::AS3::Value &, unsigned int, const Scaleform::GFx::AS3::Value *);
     virtual void Execute(const Scaleform::GFx::AS3::Value &, unsigned int, const Scaleform::GFx::AS3::Value *, bool);
@@ -203,8 +206,8 @@ public:
     Function(Scaleform::GFx::AS3::VM &, const Scaleform::GFx::AS3::ClassInfo &);
     static Scaleform::Pickable<Scaleform::GFx::AS3::ClassTraits::Traits> MakeClassTraits(Scaleform::GFx::AS3::VM &);
     virtual void ForEachChild_GC(Scaleform::GFx::AS3::RefCountCollector<328> *, void (*)(Scaleform::GFx::AS3::RefCountCollector<328> *, const Scaleform::GFx::AS3::RefCountBaseGC<328> **)) const;
-    Scaleform::GFx::AS3::InstanceTraits::Thunk & GetThunkTraits() const;
-    Scaleform::GFx::AS3::InstanceTraits::ThunkFunction & GetThunkFunctionTraits() const;
+    Scaleform::GFx::AS3::InstanceTraits::Thunk & GetThunkTraits() const { return *ThunkTraits; }
+    Scaleform::GFx::AS3::InstanceTraits::ThunkFunction & GetThunkFunctionTraits() const { return *ThunkFunctionTraits; }
     Scaleform::GFx::AS3::InstanceTraits::MethodInd & GetMethodIndTraits() const { return *MethodIndTraits; }
     Scaleform::GFx::AS3::InstanceTraits::VTableInd & GetVTableTraits() const;
     virtual bool Coerce(const Scaleform::GFx::AS3::Value &, Scaleform::GFx::AS3::Value &) const;
@@ -224,7 +227,7 @@ class Function : public Scaleform::GFx::AS3::Class {
 public:
     typedef Scaleform::GFx::AS3::Classes::Function SelfType;
 protected:
-    Function(Scaleform::GFx::AS3::ClassTraits::Traits &);
+    Function(Scaleform::GFx::AS3::ClassTraits::Traits &arTraits) : Scaleform::GFx::AS3::Class(arTraits) {}
 public:
     virtual Scaleform::Pickable<Scaleform::GFx::AS3::Object> MakePrototype() const;
     virtual void InitPrototype(Scaleform::GFx::AS3::Object &) const;

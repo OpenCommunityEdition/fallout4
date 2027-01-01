@@ -55,8 +55,19 @@ public:
         void LoadBinary(NiStream &, void *&);
         void HandleDeprecatedExtraData(NiStringPalette *pkPalette, NiStream &kStream);
         bool IsEqual(const IDTag &kDest);
-        bool IsTransformController();
-        bool IsTreadController();
+        bool IsTransformController() {
+            const char *pcCtlrType = m_kCtlrType;
+
+            if (pcCtlrType && pcCtlrType[2] == 'T' && pcCtlrType[7] == 'f') {
+                return true;
+            }
+
+            return false;
+        }
+        bool IsTreadController() {
+            static BSFixedString pc("BSTreadTransfController");
+            return pc == m_kCtlrType;
+        }
     protected:
         BSFixedString m_kAVObjectName;
         BSFixedString m_kPropertyType;

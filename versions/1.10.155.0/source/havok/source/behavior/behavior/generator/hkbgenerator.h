@@ -26,7 +26,7 @@ public:
     static const hkClass & staticClass();
     hkbGenerator(hkFinishLoadedObjectFlag flag) : hkbNode(flag), m_partitionInfo(flag) {}
 protected:
-    hkbGenerator(const hkbGenerator &);
+    hkbGenerator(const hkbGenerator &arHkbGenerator) : hkbNode(arHkbGenerator), m_syncInfo(0) {}
 public:
     hkbGenerator(hkbNodeType type) : hkbNode(type), m_syncInfo(0) {}
     virtual ~hkbGenerator();

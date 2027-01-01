@@ -1,5 +1,6 @@
 #pragma once
 #include "bscore/bsassert.h"
+#include "bscore/bscoremessage.h"
 #include "bscore/bstarray.h"
 #include "bssystem/bsfixedstring.h"
 #include "bssystem/bstsmartpointer.h"
@@ -10,6 +11,12 @@
 #ifdef BETAVERSION
 class Actor;
 class IDebugText;
+#endif
+
+#ifdef BETAVERSION
+namespace BSCoreMessage {
+void Warning(WARNING_TYPES aeType, const char *apFormat, ...);
+}
 #endif
 
 #undef BS_FILE
@@ -239,6 +246,8 @@ void BGSPackageDataSaveableTemplate<T, DataType, TypeName, pDefault>::InternalLo
         apFile->GetChunkData(&data, sizeof(data));
         apFile->NextChunk();
         Data = data.SavedData;
+    } else {
+        BSWARNING(WARN_MASTERFILE, "Error loading package data of type %s in %s", TypeName.QString(), apFile->GetFilename());
     }
 }
 

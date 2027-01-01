@@ -71,14 +71,16 @@ public:
     void Append(const Scaleform::GFx::AS3::Instances::fl_vec::Vector_double &arVector_double) { V.Append(arVector_double.V); }
     bool AppendCoerce(const Scaleform::GFx::AS3::Value &);
     void AppendCoerce(const Scaleform::GFx::AS3::Instances::fl::Array &);
-    void PushBack(double);
+    void PushBack(double adValue) { V.PushBack(adValue); }
     const Scaleform::GFx::AS3::ClassTraits::Traits & GetEnclosedClassTraits() const;
     const Scaleform::GFx::AS3::ArrayBase & GetArrayBase() const { return V; }
     Scaleform::GFx::AS3::AbsoluteIndex GetNextArrayIndex(Scaleform::GFx::AS3::AbsoluteIndex) const;
     void GetNextValue(Scaleform::GFx::AS3::Value &, Scaleform::GFx::AS3::GlobalSlotIndex) const;
-    Scaleform::GFx::AS3::CheckResult Set(unsigned long, const Scaleform::GFx::AS3::Value &, const Scaleform::GFx::AS3::ClassTraits::Traits &);
-    void Get(unsigned long, Scaleform::GFx::AS3::Value &) const;
-    Scaleform::GFx::AS3::CheckResult RemoveAt(unsigned long);
+    Scaleform::GFx::AS3::CheckResult Set(unsigned long aiValue, const Scaleform::GFx::AS3::Value &arValue, const Scaleform::GFx::AS3::ClassTraits::Traits &arTraits) {
+        return V.Set(aiValue, arValue, arTraits);
+    }
+    void Get(unsigned long aiValue, Scaleform::GFx::AS3::Value &arValue) const { V.Get(aiValue, arValue); }
+    Scaleform::GFx::AS3::CheckResult RemoveAt(unsigned long aiValue) { return V.RemoveAt(aiValue); }
     virtual void AS3Constructor(unsigned int, const Scaleform::GFx::AS3::Value *);
     virtual void GetNextPropertyName(Scaleform::GFx::AS3::Value &, Scaleform::GFx::AS3::GlobalSlotIndex) const;
     virtual Scaleform::GFx::AS3::GlobalSlotIndex GetNextDynPropIndex(Scaleform::GFx::AS3::GlobalSlotIndex) const;

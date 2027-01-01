@@ -26,7 +26,7 @@ struct hkgpIndexedMeshDefinitions {
     };
     struct Triangle : public hkgpAbstractMeshDefinitions::Triangle<Triangle, BaseTriangle, Vertex *> {
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(Triangle);
-        int getNumRefs() const;
+        __forceinline int getNumRefs() const { return vertex(0)->m_numRefs + vertex(1)->m_numRefs + vertex(2)->m_numRefs; }
         unsigned __int64 m_index;
         int m_set;
         int m_material;
@@ -55,14 +55,16 @@ public:
     };
     struct EdgeMatch {
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(EdgeMatch);
-        EdgeMatch(const hkgpIndexedMeshDefinitions::Edge &);
-        EdgeMatch();
-        unsigned __int64 getHash() const;
-        bool operator==(const EdgeMatch &) const;
+        __forceinline EdgeMatch() {}
+        __forceinline EdgeMatch(const hkgpIndexedMeshDefinitions::Edge &edge) : m_edge(edge) {}
+        __forceinline unsigned __int64 getHash() const { return hkGeometryProcessing::makeSymmetricHash(m_edge.start()->m_index, m_edge.end()->m_index); }
+        __forceinline bool operator==(const EdgeMatch &other) const { return m_edge.canBind(other.m_edge); }
         hkgpIndexedMeshDefinitions::Edge m_edge;
     };
     struct SortByAscendingReferences {
-        bool operator()(const hkgpIndexedMeshDefinitions::Triangle *, const hkgpIndexedMeshDefinitions::Triangle *) const;
+        __forceinline bool operator()(const hkgpIndexedMeshDefinitions::Triangle *a, const hkgpIndexedMeshDefinitions::Triangle *b) const {
+            return a->getNumRefs() < b->getNumRefs();
+        }
     };
     struct StripConfig {
         StripConfig();
@@ -75,25 +77,25 @@ public:
         hkArray<int, hkContainerHeapAllocator> m_links;
     };
     struct EdgeBarrier {
-        virtual ~EdgeBarrier();
+        virtual ~EdgeBarrier() {}
         virtual bool isBlocked(hkgpIndexedMeshDefinitions::Edge aEdge) const { return false; }
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(EdgeBarrier);
     };
     struct IVertexRemoval {
-        virtual ~IVertexRemoval();
+        virtual ~IVertexRemoval() {}
         virtual void removeVertex(hkgpIndexedMeshDefinitions::Vertex *) = 0;
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(IVertexRemoval);
     };
     struct ITriangleRemoval : public IVertexRemoval {
         virtual void removeTriangle(hkgpIndexedMeshDefinitions::Triangle *) = 0;
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(ITriangleRemoval);
-        virtual ~ITriangleRemoval();
+        virtual ~ITriangleRemoval() {}
     };
     struct IEdgeCollapse : public ITriangleRemoval {
         virtual bool validTriangleSet(const hkArrayBase<hkgpIndexedMeshDefinitions::Triangle *> &, const hkgpIndexedMeshDefinitions::Vertex *, const hkgpIndexedMeshDefinitions::Vertex *) = 0;
         virtual void bind(hkgpIndexedMeshDefinitions::Edge, hkgpIndexedMeshDefinitions::Edge) = 0;
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(IEdgeCollapse);
-        virtual ~IEdgeCollapse();
+        virtual ~IEdgeCollapse() {}
     };
     typedef hkgpAbstractMesh<hkgpIndexedMeshDefinitions::Edge, hkgpIndexedMeshDefinitions::Vertex, hkgpIndexedMeshDefinitions::Triangle, hkContainerHeapAllocator> Parent;
     HK_DECLARE_CLASS_ALLOCATOR(hkgpIndexedMesh);

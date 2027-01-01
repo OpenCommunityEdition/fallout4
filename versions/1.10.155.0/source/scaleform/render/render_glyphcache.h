@@ -86,7 +86,14 @@ public:
 class GlyphScanlineFilter {
 public:
     GlyphScanlineFilter(float, float, float);
-    void Filter(const unsigned char *, unsigned char *) const;
+    void Filter(const unsigned char *apValue, unsigned char *apValue2) const {
+        const unsigned char ucValue = apValue[2];
+        *apValue2 += Tertiary[ucValue];
+        apValue2[1] += Secondary[ucValue];
+        apValue2[2] += Primary[ucValue];
+        apValue2[3] += Secondary[ucValue];
+        apValue2[4] += Tertiary[ucValue];
+    }
 private:
     unsigned char Primary[256];  // 0x0
     unsigned char Secondary[256];  // 0x100
@@ -95,7 +102,13 @@ private:
 
 class TextureUpdatePacker {
 public:
-    TextureUpdatePacker(unsigned int, unsigned int);
+    TextureUpdatePacker(unsigned int auiValue, unsigned int auiValue2) :
+        Width(auiValue),
+        Height(auiValue2),
+        LastX(0),
+        LastY(0),
+        LastMaxHeight(0) {
+    }
     unsigned int GetWidth() const;
     unsigned int GetHeight() const;
     void Clear() {
@@ -103,7 +116,25 @@ public:
         LastY = 0;
         LastMaxHeight = 0;
     }
-    bool Allocate(unsigned int, unsigned int, unsigned int *, unsigned int *);
+    bool Allocate(unsigned int auiValue, unsigned int auiValue2, unsigned int *apValue, unsigned int *apValue2) {
+        if (LastX + auiValue <= Width && LastY + auiValue2 <= Height) {
+            *apValue = LastX;
+            *apValue2 = LastY;
+            LastX += auiValue;
+            if (auiValue2 > LastMaxHeight)
+                LastMaxHeight = auiValue2;
+            return true;
+        }
+        LastY += LastMaxHeight;
+        if (LastY + auiValue2 <= Height) {
+            *apValue = 0;
+            *apValue2 = LastY;
+            LastX = auiValue;
+            LastMaxHeight = auiValue2;
+            return true;
+        }
+        return false;
+    }
 private:
     unsigned int Width;  // 0x0
     unsigned int Height;  // 0x4
@@ -129,9 +160,9 @@ public:
     };
     class EvictNotifier : public Scaleform::Render::GlyphEvictNotifier {
     public:
-        virtual void Evict(Scaleform::Render::TextMeshProvider *);
-        virtual void ApplyInUseList();
-        virtual bool UpdatePinList();
+        virtual void Evict(Scaleform::Render::TextMeshProvider *apTextMeshProvider) { apTextMeshProvider->OnEvictSlots(); }
+        virtual void ApplyInUseList() { pCache->ApplyInUseList(); }
+        virtual bool UpdatePinList() { return pCache->UpdatePinList(); }
         Scaleform::Render::GlyphCache * pCache;  // 0x8
     };
     struct UpdateRect {
@@ -153,7 +184,7 @@ public:
     bool CanReset() const;
     virtual void ClearCache();
     virtual bool SetParams(const Scaleform::Render::GlyphCacheParams &);
-    virtual const Scaleform::Render::GlyphCacheParams & GetParams() const;
+    virtual const Scaleform::Render::GlyphCacheParams & GetParams() const { return Param; }
     Scaleform::MemoryHeap * GetHeap() { return pHeap; }
     Scaleform::Render::TextureManager * GetTextureManager() { return pTexMan; }
     Scaleform::Render::PrimitiveFillManager * GetPrimitiveFillManager() { return pFillMan; }
@@ -169,7 +200,7 @@ public:
     void ApplyInUseList();
     bool UpdatePinList();
     void AddToInUseList(Scaleform::Render::TextMeshProvider *);
-    void PinSlot(Scaleform::Render::GlyphSlot *);
+    void PinSlot(Scaleform::Render::GlyphSlot *apGlyphSlot) { Scaleform::Render::GlyphQueue::PinSlot(apGlyphSlot); }
     void UnpinSlot(Scaleform::Render::GlyphSlot *apGlyphSlot, Scaleform::Render::Fence *apFence) {
         Scaleform::Render::GlyphQueue::UnpinSlot(apGlyphSlot, apFence);
     }

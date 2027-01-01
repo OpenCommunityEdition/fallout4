@@ -1,10 +1,17 @@
 #pragma once
 #include "scaleform/gfx/as3/abc/as3_abc.h"
 #include "scaleform/gfx/as3/abc/as3_abc_type.h"
+#include "scaleform/gfx/as3/as3_abcdatabuffer.h"
+#include "scaleform/gfx/as3/as3_avmdisplayobjcontainer.h"
+#include "scaleform/gfx/as3/as3_avmstage.h"
 #include "scaleform/gfx/as3/as3_flashui.h"
 #include "scaleform/gfx/as3/as3_stringmanager.h"
 #include "scaleform/gfx/as3/as3_value.h"
 #include "scaleform/gfx/as3/as3_vm.h"
+#include "scaleform/gfx/as3/obj/display/as3_obj_display_displayobject.h"
+#include "scaleform/gfx/as3/obj/display/as3_obj_display_loader.h"
+#include "scaleform/gfx/as3/obj/net/as3_obj_net_urlloader.h"
+#include "scaleform/gfx/as3/obj/net/as3_obj_net_urlrequest.h"
 #include "scaleform/gfx/gfx_asmovierootbase.h"
 #include "scaleform/gfx/gfx_event.h"
 #include "scaleform/gfx/gfx_input.h"
@@ -19,6 +26,7 @@
 #include "scaleform/kernel/sf_memoryheap.h"
 #include "scaleform/kernel/sf_refcount.h"
 #include "scaleform/render/render_types2d.h"
+#include "scaleform/render/text/text_core.h"
 
 namespace Scaleform { class AmpMovieObjectDesc; class Log; class MemoryHeap; class String; struct ArrayDefaultPolicy; template <class T, int U, class V> class Array; template <class T, int U, class V> class ArrayLH; template <class T, int U, class V> class ArrayPOD; template <class T> class AutoPtr; template <class T> class IdentityHash; template <class T> class WeakPtr; }
 namespace Scaleform { namespace GFx { class ASString; class ASStringManager; class ASSupport; class DisplayObjContainer; class DisplayObject; class FunctionHandler; class InputEventsQueueEntry; class InteractiveObject; class LoadStates; class LogState; class MemoryContext; class MouseState; class MovieDefImpl; class MovieImpl; class MoviePreloadTask; class ResourceId; class Sprite; class TimelineDef; struct CharacterCreateInfo; struct ProcessFocusKeyInfo; template <class T> class ASStringHash; }}
@@ -52,8 +60,12 @@ public:
     LoadQueueEntry(Scaleform::GFx::AS3::Instances::fl_utils::ByteArray *, Scaleform::GFx::AS3::Instances::fl_display::Loader *, Scaleform::GFx::LoadQueueEntry::LoadMethod);
     LoadQueueEntry(Scaleform::GFx::AS3::Instances::fl_net::URLRequest *, Scaleform::GFx::AS3::Instances::fl_display::Loader *, Scaleform::GFx::LoadQueueEntry::LoadMethod, bool);
     virtual ~LoadQueueEntry();
-    void SetNotifyLoadInitCInterface(Scaleform::Ptr<Scaleform::GFx::AS3::NotifyLoadInitC>);
-    void Cancel(Scaleform::GFx::AS3::LoadQueueEntry *);
+    void SetNotifyLoadInitCInterface(Scaleform::Ptr<Scaleform::GFx::AS3::NotifyLoadInitC> pnotify) { NotifyLoadInitCInterface = pnotify; }
+    void Cancel(Scaleform::GFx::AS3::LoadQueueEntry * pentry) {
+        if ((mLoader && mLoader == pentry->mLoader) || (mURLLoader && mURLLoader == pentry->mURLLoader))
+            Canceled = true;
+    }
+
     Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_display::Loader> mLoader;  // 0x28
     Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_net::URLLoader> mURLLoader;  // 0x30
     Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_net::URLRequest> mURLRequest;  // 0x38
@@ -78,7 +90,7 @@ private:
 class MemoryContextImpl : public Scaleform::GFx::MemoryContext {
 public:
     struct HeapLimit : public Scaleform::MemoryHeap::LimitHandler {
-        HeapLimit();
+        HeapLimit() : MemContext(NULL), UserLevelLimit(0), LastCollectionFootprint(0), CurrentLimit(0), HeapLimitMultiplier(0.25f) { }
         void Collect(Scaleform::MemoryHeap *);
         void Reset(Scaleform::MemoryHeap *);
         virtual bool OnExceedLimit(Scaleform::MemoryHeap *, unsigned __int64);
@@ -89,8 +101,8 @@ public:
         unsigned __int64 CurrentLimit;  // 0x28
         float HeapLimitMultiplier;  // 0x30
     };
-    MemoryContextImpl();
-    virtual ~MemoryContextImpl();
+    MemoryContextImpl() : Heap(NULL) { LimHandler.MemContext = this; }
+    virtual ~MemoryContextImpl() { Heap->SetLimitHandler(NULL); }
     Scaleform::MemoryHeap * Heap;  // 0x10
     Scaleform::Ptr<Scaleform::GFx::ASStringManager> StringMgr;  // 0x18
     Scaleform::Ptr<Scaleform::GFx::AS3::ASRefCountCollector> ASGC;  // 0x20
@@ -102,8 +114,10 @@ class ASVM : public Scaleform::GFx::AS3::VM {
 public:
     class AbcFileWithMovieDef : public Scaleform::GFx::AS3::Abc::File {
     public:
-        AbcFileWithMovieDef(Scaleform::GFx::MovieDefImpl *, Scaleform::GFx::AS3::AbcDataBuffer *);
-        virtual ~AbcFileWithMovieDef();
+        AbcFileWithMovieDef(Scaleform::GFx::MovieDefImpl * pdefImpl, Scaleform::GFx::AS3::AbcDataBuffer * pabcData) : pDefImpl(pdefImpl), pAbcData(pabcData) {
+        }
+
+        virtual ~AbcFileWithMovieDef() { }
         Scaleform::Ptr<Scaleform::GFx::MovieDefImpl> pDefImpl;  // 0x170
         Scaleform::Ptr<Scaleform::GFx::AS3::AbcDataBuffer> pAbcData;  // 0x178
     };
@@ -116,7 +130,8 @@ public:
     Scaleform::MemoryHeap * GetHeap() const;
     Scaleform::Log * GetLog() const;
     Scaleform::GFx::LogState * GetLogState() const;
-    const Scaleform::GFx::ASString & GetBuiltin(Scaleform::GFx::AS3::BuiltinType) const;
+    const Scaleform::GFx::ASString & GetBuiltin(Scaleform::GFx::AS3::BuiltinType name) const;
+
     Scaleform::GFx::MovieDefImpl * GetResourceMovieDef(Scaleform::GFx::AS3::Instances::fl::Object *) const;
 protected:
     Scaleform::GFx::AS3::MovieRoot * pMovieRoot;  // 0x2d0
@@ -165,14 +180,14 @@ public:
     const Scaleform::ArrayLH<Scaleform::WeakPtr<Scaleform::GFx::DisplayObject>, 2, Scaleform::ArrayDefaultPolicy> * GetChain(Scaleform::GFx::EventId::IdCode) const;
     void Dispatch(Scaleform::GFx::EventId::IdCode);
     void QueueEvents(Scaleform::GFx::EventId::IdCode);
-    void Shutdown();
+    void Shutdown() { Chains.Clear(); }
 private:
     Scaleform::HashIdentityLH<int, Scaleform::AutoPtr<Scaleform::ArrayLH<Scaleform::WeakPtr<Scaleform::GFx::DisplayObject>, 2, Scaleform::ArrayDefaultPolicy> >, 2, Scaleform::IdentityHash<int> > Chains;  // 0x0
 };
 
 class MovieDefRootNode : public Scaleform::GFx::MovieDefRootNode {
 public:
-    MovieDefRootNode(Scaleform::GFx::MovieDefImpl *, bool);
+    MovieDefRootNode(Scaleform::GFx::MovieDefImpl * pdefImpl, bool importFlag) : GFx::MovieDefRootNode(pdefImpl, importFlag) { }
     virtual ~MovieDefRootNode();
     Scaleform::ArrayLH<Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::VMAbcFile>, 2, Scaleform::ArrayDefaultPolicy> AbcFiles;  // 0x40
 };
@@ -194,17 +209,21 @@ public:
     struct MemContextPtr : public Scaleform::Ptr<Scaleform::GFx::AS3::MemoryContextImpl> {
         MemContextPtr(Scaleform::Ptr<Scaleform::GFx::AS3::MemoryContextImpl> &);
         MemContextPtr(const Scaleform::GFx::AS3::MovieRoot::MemContextPtr &);
-        MemContextPtr(Scaleform::GFx::AS3::MemoryContextImpl *);
-        ~MemContextPtr();
+        MemContextPtr(Scaleform::GFx::AS3::MemoryContextImpl * p) : Ptr<MemoryContextImpl>(p) { }
+        ~MemContextPtr() { (*this)->ASGC->ForceCollect(NULL, 1); }
     };
     struct MouseState {
         struct DoubleClickInfo {
-            DoubleClickInfo();
+            DoubleClickInfo() : PrevClickTime(0) { }
             unsigned long PrevClickTime;  // 0x0
             Scaleform::Render::Point<float> PrevPosition;  // 0x4
         };
         Scaleform::GFx::AS3::MovieRoot::MouseState::DoubleClickInfo & GetDoubleClickInfo(unsigned int);
-        void Clear();
+        void Clear() {
+            RolloverStack.Resize(0);
+            LastMouseOverObj = NULL;
+        }
+
         Scaleform::ArrayLH<Scaleform::Ptr<Scaleform::GFx::InteractiveObject>, 323, Scaleform::ArrayDefaultPolicy> RolloverStack;  // 0x0
         Scaleform::Ptr<Scaleform::GFx::InteractiveObject> LastMouseOverObj;  // 0x18
         Scaleform::GFx::AS3::MovieRoot::MouseState::DoubleClickInfo DblClick[16];  // 0x20
@@ -219,12 +238,58 @@ public:
         typedef void (*CFunctionPtr)(const Scaleform::GFx::AS3::MovieRoot::ActionEntry &);
         ActionEntry(Scaleform::GFx::DisplayObject *, const Scaleform::GFx::EventId &);
         ActionEntry(const Scaleform::GFx::AS3::MovieRoot::ActionEntry &);
-        ActionEntry();
-        const Scaleform::GFx::AS3::MovieRoot::ActionEntry & operator=(const Scaleform::GFx::AS3::MovieRoot::ActionEntry &);
-        void SetAction(Scaleform::GFx::DisplayObject *, Scaleform::GFx::AS3::Instances::fl_display::DisplayObject *, void (*)(const Scaleform::GFx::AS3::MovieRoot::ActionEntry &));
-        void SetAction(Scaleform::GFx::DisplayObject *, const Scaleform::GFx::AS3::Value &);
-        void SetAction(Scaleform::GFx::DisplayObject *, const Scaleform::GFx::EventId &);
-        void ClearAction();
+        ActionEntry() {
+            pNextEntry = NULL;
+            ClearAction();
+        }
+
+        const Scaleform::GFx::AS3::MovieRoot::ActionEntry & operator=(const Scaleform::GFx::AS3::MovieRoot::ActionEntry & other) {
+            Type = other.Type;
+            pCharacter = other.pCharacter;
+            pAS3Obj = other.pAS3Obj;
+            mEventId = other.mEventId;
+            CFunction = other.CFunction;
+            pNLoadInitCL = other.pNLoadInitCL;
+            return *this;
+        }
+
+        void SetAction(Scaleform::GFx::DisplayObject * pcharacter, Scaleform::GFx::AS3::Instances::fl_display::DisplayObject * pobj, void (*function)(const Scaleform::GFx::AS3::MovieRoot::ActionEntry &)) {
+            Type = Entry_CFunction;
+            pCharacter = pcharacter;
+            pAS3Obj = pobj;
+            CFunction = function;
+            Function.SetUndefined();
+            pNLoadInitCL = NULL;
+        }
+
+        void SetAction(Scaleform::GFx::DisplayObject * pcharacter, const Scaleform::GFx::AS3::Value & function) {
+            Type = Entry_Function;
+            pCharacter = pcharacter;
+            Function = function;
+            CFunction = NULL;
+            pAS3Obj = NULL;
+            pNLoadInitCL = NULL;
+        }
+
+        void SetAction(Scaleform::GFx::DisplayObject * pcharacter, const Scaleform::GFx::EventId & id) {
+            Type = Entry_Event;
+            pCharacter = pcharacter;
+            mEventId = id;
+            CFunction = NULL;
+            pAS3Obj = NULL;
+            Function.SetUndefined();
+            pNLoadInitCL = NULL;
+        }
+
+        void ClearAction() {
+            Type = Entry_None;
+            pCharacter = NULL;
+            pAS3Obj = NULL;
+            CFunction = NULL;
+            Function.SetUndefined();
+            pNLoadInitCL = NULL;
+        }
+
         void Execute(Scaleform::GFx::AS3::MovieRoot *) const;
     private:
         bool operator==(const Scaleform::GFx::AS3::MovieRoot::ActionEntry &) const;
@@ -239,7 +304,7 @@ public:
         Scaleform::Ptr<Scaleform::GFx::AS3::NotifyLoadInitC> pNLoadInitCL;  // 0x60
     };
     struct ActionQueueEntry {
-        ActionQueueEntry();
+        ActionQueueEntry() { Reset(); }
         void Reset() {
             pInsertEntry = 0;
             pLastEntry = 0;
@@ -260,7 +325,7 @@ public:
         void Clear();
         Scaleform::GFx::AS3::MovieRoot::ActionEntry * GetInsertEntry(Scaleform::GFx::AS3::MovieRoot::ActionLevel) const;
         Scaleform::GFx::AS3::MovieRoot::ActionEntry * SetInsertEntry(Scaleform::GFx::AS3::MovieRoot::ActionLevel, Scaleform::GFx::AS3::MovieRoot::ActionEntry *);
-        bool HasEntries(Scaleform::GFx::AS3::MovieRoot::ActionLevel) const;
+        bool HasEntries(Scaleform::GFx::AS3::MovieRoot::ActionLevel lvl) const { return Entries[lvl].pActionRoot != NULL; }
         Scaleform::GFx::AS3::MovieRoot::ActionQueueEntry Entries[7];  // 0x0
         int ModId;  // 0xa8
         Scaleform::GFx::AS3::MovieRoot::ActionEntry * pFreeEntry;  // 0xb0
@@ -280,28 +345,45 @@ public:
     };
     struct StickyVarNode : public Scaleform::GFx::MovieImpl::StickyVarNode {
         StickyVarNode(const Scaleform::GFx::AS3::MovieRoot::StickyVarNode &);
-        StickyVarNode(const Scaleform::GFx::ASString &, const Scaleform::GFx::AS3::Value &, bool);
-        virtual void Assign(const Scaleform::GFx::MovieImpl::StickyVarNode &);
+        StickyVarNode(const Scaleform::GFx::ASString & name, const Scaleform::GFx::AS3::Value & value, bool permanent) : MovieImpl::StickyVarNode(name, permanent), mValue(value) {
+        }
+
+        virtual void Assign(const Scaleform::GFx::MovieImpl::StickyVarNode & node) {
+            MovieImpl::StickyVarNode::Assign(node);
+            mValue = static_cast<const StickyVarNode &>(node).mValue;
+        }
+
         Scaleform::GFx::AS3::Value mValue;  // 0x20
     };
     struct LoadedMovieDefInfo {
-        LoadedMovieDefInfo(Scaleform::GFx::MovieDefImpl *);
+        LoadedMovieDefInfo(Scaleform::GFx::MovieDefImpl * pdefImpl) : pMovieDef(pdefImpl), UseCnt(1) { }
         Scaleform::Ptr<Scaleform::GFx::MovieDefImpl> pMovieDef;  // 0x0
         unsigned int UseCnt;  // 0x8
     };
     virtual void BroadcastGeolocationStatusEvent(const Scaleform::GFx::EventId *);
     MovieRoot(Scaleform::GFx::AS3::MemoryContextImpl *, Scaleform::GFx::MovieImpl *, Scaleform::GFx::ASSupport *);
     virtual ~MovieRoot();
-    Scaleform::GFx::MovieDefImpl * GetMovieDefImpl() const;
+    Scaleform::GFx::MovieDefImpl * GetMovieDefImpl() const { return pMovieImpl->pMainMovieDef; }
     void SetMovieDefImpl(Scaleform::GFx::MovieDefImpl *) const;
     Scaleform::MemoryHeap * GetMovieHeap() const { return pMovieImpl->pHeap; }
-    virtual Scaleform::GFx::ASStringManager * GetStringManager() const;
+    virtual Scaleform::GFx::ASStringManager * GetStringManager() const { return MemContext->StringMgr; }
     Scaleform::GFx::AS3::StringManager * GetStringManager() { return &BuiltinsMgr; }
-    Scaleform::Log * GetLog() const;
-    Scaleform::GFx::LogState * GetLogState() const;
+    Scaleform::Log * GetLog() const { return pMovieImpl->GetLog(); }
+    Scaleform::GFx::LogState * GetLogState() const { return pMovieImpl->GetLogState(); }
     const Scaleform::GFx::AS3::StringManager & GetBuiltinsMgr() const { return BuiltinsMgr; }
-    const Scaleform::GFx::AS3::MovieRoot::MouseState * GetAS3MouseState(unsigned int) const;
-    void SetInsideGotoFrameFlag(bool);
+    const Scaleform::GFx::AS3::MovieRoot::MouseState * GetAS3MouseState(unsigned int mouseIndex) const {
+        if (mouseIndex >= 1)
+            return NULL;
+        return &mMouseState[mouseIndex];
+    }
+
+    void SetInsideGotoFrameFlag(bool v) {
+        if (v)
+            Flags |= 1;
+        else
+            Flags &= ~1;
+    }
+
     void ClearInsideGotoFrameFlag() { Flags &= ~0x1; }
     bool IsInsideGotoFrameFlagSet() const { return Flags & 1; }
     bool GetRootFilePath(Scaleform::String *) const;
@@ -311,7 +393,10 @@ public:
     void AddNewLoadQueueEntry(Scaleform::GFx::AS3::Instances::fl_utils::ByteArray *, Scaleform::GFx::AS3::Instances::fl_display::Loader *, Scaleform::GFx::LoadQueueEntry::LoadMethod);
     void AddNewLoadQueueEntry(Scaleform::GFx::AS3::Instances::fl_net::URLRequest *, Scaleform::GFx::AS3::Instances::fl_display::Loader *, Scaleform::GFx::LoadQueueEntry::LoadMethod);
     void CreateObjectInterface(Scaleform::GFx::MovieImpl *);
-    Scaleform::GFx::AS3::MovieRoot::ActionEntry * InsertEmptyAction(Scaleform::GFx::AS3::MovieRoot::ActionLevel);
+    Scaleform::GFx::AS3::MovieRoot::ActionEntry * InsertEmptyAction(Scaleform::GFx::AS3::MovieRoot::ActionLevel lvl) {
+        return ActionQueue.InsertEntry(lvl);
+    }
+
     Scaleform::GFx::AS3::MovieRoot::ActionEntry * PrependEmptyAction(Scaleform::GFx::AS3::MovieRoot::ActionLevel);
     void * GetActionQueueInsertionPoint(Scaleform::GFx::AS3::MovieRoot::ActionLevel) const;
     void ExecuteActionQueue(Scaleform::GFx::AS3::MovieRoot::ActionLevel, void *);
@@ -348,7 +433,7 @@ public:
     virtual void NotifyGeolocationEvent(const Scaleform::GFx::EventId *, int);
     virtual void OnMovieFocus(bool);
     virtual void OnNextFrame();
-    virtual Scaleform::GFx::MemoryContext * GetMemoryContext() const;
+    virtual Scaleform::GFx::MemoryContext * GetMemoryContext() const { return MemContext; }
     virtual Scaleform::Render::Text::Allocator * GetTextAllocator();
     virtual void PrintObjectsReport(unsigned long, Scaleform::Log *, const char *);
     virtual void GetObjectsTree(Scaleform::Array<Scaleform::Ptr<Scaleform::AmpMovieObjectDesc>, 2, Scaleform::ArrayDefaultPolicy> *, Scaleform::MemoryHeap *);
@@ -385,13 +470,14 @@ public:
     Scaleform::GFx::Sprite * CreateMovieClip(Scaleform::GFx::TimelineDef *, Scaleform::GFx::MovieDefImpl *, Scaleform::GFx::InteractiveObject *, Scaleform::GFx::ResourceId, bool);
     Scaleform::GFx::Sprite * CreateSprite(Scaleform::GFx::TimelineDef *, Scaleform::GFx::MovieDefImpl *, Scaleform::GFx::InteractiveObject *, Scaleform::GFx::ResourceId, bool);
     Scaleform::GFx::AS3::AvmStage * CreateStage(Scaleform::GFx::MovieDefImpl *);
-    Scaleform::GFx::DisplayObjContainer * GetMainContainer() const;
+    Scaleform::GFx::DisplayObjContainer * GetMainContainer() const { return static_cast<DisplayObjContainer *>(pMovieImpl->pMainMovie); }
     Scaleform::GFx::AS3::AvmDisplayObjContainer * GetAvmMainMovie() const;
+
     Scaleform::GFx::DisplayObjContainer * GetMainTimeline() const;
     bool ExecuteAbc(Scaleform::GFx::AS3::AbcDataBuffer *, Scaleform::GFx::DisplayObjContainer *);
-    Scaleform::GFx::AS3::ASVM * GetAVM() const;
+    Scaleform::GFx::AS3::ASVM * GetAVM() const { return pAVM.GetPtr(); }
     Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_events::Event> CreateEventObject(const Scaleform::GFx::ASString &, bool, bool);
-    Scaleform::GFx::AS3::Stage * GetStage() const;
+    Scaleform::GFx::AS3::Stage * GetStage() const { return pStage; }
     void IncASFramesCnt(unsigned int value) { ASFramesToExecute += value; }
     void AddToEventChain(Scaleform::GFx::EventId::IdCode idCode, Scaleform::GFx::DisplayObject * pdisplayObject) {
         mEventChains.AddToChain(idCode, pdisplayObject);
@@ -451,6 +537,31 @@ public:
     Scaleform::AutoPtr<Scaleform::ArrayLH<Scaleform::GFx::AS3::Instances::fl_sensors::Geolocation *, 2, Scaleform::ArrayDefaultPolicy> > GeolocationArray;  // 0x488
     Scaleform::AutoPtr<Scaleform::ArrayLH<Scaleform::GFx::AS3::Instances::fl_external::ExtensionContext *, 2, Scaleform::ArrayDefaultPolicy> > ExtensionContextArray;  // 0x498
 };
+
+inline Scaleform::GFx::MovieImpl * ASVM::GetMovieImpl() const {
+    return pMovieRoot->GetMovieImpl();
+}
+
+inline Scaleform::MemoryHeap * ASVM::GetHeap() const {
+    return GetMovieImpl()->pHeap;
+}
+
+inline Scaleform::Log * ASVM::GetLog() const {
+    return pMovieRoot->GetLog();
+}
+
+inline Scaleform::GFx::LogState * ASVM::GetLogState() const {
+    return pMovieRoot->GetLogState();
+}
+
+inline const Scaleform::GFx::ASString & ASVM::GetBuiltin(Scaleform::GFx::AS3::BuiltinType name) const {
+    return pMovieRoot->GetBuiltinsMgr().GetBuiltin(name);
+}
+
+inline Scaleform::GFx::AS3::AvmDisplayObjContainer * MovieRoot::GetAvmMainMovie() const {
+    DisplayObjContainer *pmain = GetMainContainer();
+    return pmain ? ToAvmDisplayObjContainer(pmain) : NULL;
+}
 
 }  // namespace AS3
 

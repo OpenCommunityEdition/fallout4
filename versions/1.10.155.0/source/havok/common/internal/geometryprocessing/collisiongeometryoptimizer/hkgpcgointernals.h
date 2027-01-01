@@ -18,10 +18,10 @@ template <class T> class hkArrayBase;
 struct hkgpCgoInternal : public hkgpCgo {
     struct HTriangle {
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(HTriangle);
-        HTriangle(hkgpIndexedMeshDefinitions::Triangle *);
+        HTriangle(hkgpIndexedMeshDefinitions::Triangle *triangle) : m_triangle(triangle) {}
         hkgpIndexedMeshDefinitions::Triangle *triangle() const { return m_triangle; }
-        bool operator<(const HTriangle &) const;
-        bool operator==(const HTriangle &) const;
+        bool operator<(const HTriangle &other) const { return m_triangle->m_index < other.m_triangle->m_index; }
+        bool operator==(const HTriangle &other) const { return m_triangle == other.m_triangle; }
         hkgpIndexedMeshDefinitions::Triangle *operator->() const { return m_triangle; }
     private:
         hkgpIndexedMeshDefinitions::Triangle *m_triangle;
@@ -37,19 +37,29 @@ struct hkgpCgoInternal : public hkgpCgo {
         int m_material;
     };
     struct Action {
-        Action(unsigned int, unsigned int);
-        hkBool isLocked() const;
+        Action(unsigned int flip = 0, unsigned int collapse = 0) : m_flip(flip), m_collapse(collapse) {}
+        hkBool isLocked() const { return (m_flip | m_collapse) == 0; }
         unsigned int m_flip : 1;
         unsigned int m_collapse : 1;
     };
     struct Set {
-        bool operator>(const Set &) const;
+        bool operator>(const Set &other) const { return m_error > other.m_error; }
         float m_error;
         int m_index;
     };
     struct EdgeInfo {
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(EdgeInfo);
-        static int compare(const EdgeInfo *, const EdgeInfo *);
+        
+        static int compare(const EdgeInfo *a, const EdgeInfo *b) {
+            if (a == b) return 0;
+            if (a->m_error < b->m_error) return -1;
+            if (a->m_error > b->m_error) return 1;
+            if (a->m_edge.index() < b->m_edge.index()) return -1;
+            if (a->m_edge.index() > b->m_edge.index()) return 1;
+            if (a->m_edge.triangle()->m_index < b->m_edge.triangle()->m_index) return -1;
+            return a->m_edge.triangle()->m_index > b->m_edge.triangle()->m_index ? 1 : 0;
+        }
+
         hkgpIndexedMeshDefinitions::Edge m_edge;
         hkVector4f m_vertex;
         float m_error;
@@ -76,7 +86,13 @@ struct hkgpCgoInternal : public hkgpCgo {
     };
     struct ProcessConfig {
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(ProcessConfig);
-        void reset();
+
+        void reset() {
+            m_ring.clear();
+            m_planes.clear();
+            m_action = Action(0, 0);
+        }
+
         hkArray<HTriangle, hkContainerHeapAllocator> m_ring;
         hkArray<hkVector4f, hkContainerHeapAllocator> m_planes;
         hkSimdFloat32 m_vtxError;
@@ -89,22 +105,35 @@ struct hkgpCgoInternal : public hkgpCgo {
     };
     struct UpdateJob {
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(UpdateJob);
-        UpdateJob(hkgpCgoInternal *, EdgeInfo **, int);
-        void run();
+        UpdateJob(hkgpCgoInternal *instance, EdgeInfo **edges, int count) : m_instance(instance), m_edges(edges), m_count(count) {}
+
+        void run() {
+            ProcessConfig config;
+            for (int i = 0; i < m_count; ++i) {
+                m_instance->updateEdge(config, m_edges[i]);
+            }
+        }
+
         hkgpCgoInternal *m_instance;
         EdgeInfo **m_edges;
         int m_count;
     };
     struct ErrorCollector {
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(ErrorCollector);
-        void operator()(int, const EdgeInfo *);
+        
+        void operator()(int, const EdgeInfo *edge) {
+            if (edge->m_error < 3.40282e+38f) {
+                m_values.pushBack(edge->m_error);
+            }
+        }
+
         hkArray<float, hkContainerHeapAllocator> m_values;
     };
     template <class T>
     struct ArrayCollector {
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(ArrayCollector);
-        ArrayCollector(hkArray<T, hkContainerHeapAllocator> &);
-        void operator()(const T &);
+        ArrayCollector(hkArray<T, hkContainerHeapAllocator> &items) : m_items(items) {}
+        void operator()(const T &item) { m_items.pushBack(item); }
         hkArray<T, hkContainerHeapAllocator> &m_items;
     };
     struct ProcessedVertex {
@@ -125,8 +154,8 @@ struct hkgpCgoInternal : public hkgpCgo {
     typedef hkgpIndexedMesh Mesh;
     typedef hkSortedTree<EdgeInfo *, EdgeInfo, int, 16> EdgeTree;
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkgpCgoInternal);
-    hkgpCgoInternal();
-    ~hkgpCgoInternal();
+    hkgpCgoInternal() : m_cstMetric(0), m_jobQueue(-1), m_lock(0) {}
+    ~hkgpCgoInternal() { reset(); }
     void reset();
     void bake();
     void load(hkGeometry *);

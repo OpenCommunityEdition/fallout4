@@ -4,6 +4,9 @@
 #include <objbase.h>
 #include "sdk/directx/include/xaudio2.h"
 
+// As in the SDK: no padding in the structures of XAudio2
+#pragma pack(push, 1)
+
 struct XAUDIO2FX_REVERB_PARAMETERS {
     float WetDryMix;  // 0x0
     unsigned int ReflectionsDelay;  // 0x4
@@ -106,3 +109,5 @@ inline void ReverbConvertI3DL2ToNative(const XAUDIO2FX_REVERB_I3DL2_PARAMETERS *
     pNative->RoomFilterFreq = pI3DL2->HFReference;
     pNative->WetDryMix = pI3DL2->WetDryMix;
 }
+
+#pragma pack(pop)

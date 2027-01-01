@@ -37,7 +37,10 @@ public:
     BSOcclusionPlane();
     const NiPoint2 & QHalfExtents() const { return kHalfExtents; }
     bool QTwoSided() const;
-    void SetHalfExtents(const NiPoint2 &arHalfExtents);
+    void SetHalfExtents(const NiPoint2 &arHalfExtents) {
+        kHalfExtents = arHalfExtents;
+        bDirtyVertices = true;
+    }
     void SetTwoSided(const bool);
     void UpdateVertices();
     void GetVertices(NiPoint3 *apPoints);

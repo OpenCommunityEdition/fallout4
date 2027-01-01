@@ -33,7 +33,17 @@ public:
     private:
         Data(const BGSMod::Template::Item::Data &);
     public:
-        Data();
+        Data() :
+            pNameKeywordA(0),
+            usLevelMin(0),
+            usLevelMax(0),
+            usParent(0xFFFF),
+            cTierStartLevel(0),
+            cAltLevelsPerTier(0),
+            cKeywords(0),
+            bDefault(false),
+            bFullNameEditorOnly(false) {
+        }
         ~Data() {}
         bool CompareName(const BGSMod::Template::Item::Data &) const;
         void ClearName();

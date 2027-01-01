@@ -16,6 +16,7 @@ typedef __int64 SInt64;
 typedef unsigned __int64 UPInt;
 typedef __int64 SPInt;
 
+#define SF_MAX_UPINT (~(Scaleform::UPInt)0)
 #define SF_UNUSED(a) (void)(a)
 
 template <class A, class B>

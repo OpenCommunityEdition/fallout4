@@ -18,7 +18,7 @@ template <int T, int U> class BSUntypedPointerHandle;
 class BGSObjectInstance {
 public:
     BGSObjectInstance(const BGSObjectInstance &arCopy);
-    BGSObjectInstance(TESForm *apObject, TBO_InstanceData *apInstanceData);
+    BGSObjectInstance(TESForm *apObject, TBO_InstanceData *apInstanceData = nullptr);
     TESForm *QObject() const { return pObject; }
     const TBO_InstanceData *QInstanceData() const { return spInstanceData.GetPtr(); }
     const BSTSmartPointer<TBO_InstanceData, BSTSmartPointerIntrusiveRefCount> &QInstanceDataPtr() const { return spInstanceData; }
@@ -55,7 +55,7 @@ class BGSObjectInstanceT : public BGSObjectInstance {
 public:
     BGSObjectInstanceT(const BGSObjectInstance &arObjectInstance)
         : BGSObjectInstance(arObjectInstance.QObject(), const_cast<TBO_InstanceData *>(arObjectInstance.QInstanceData())) {}
-    BGSObjectInstanceT(T *apObject = nullptr, TBO_InstanceData *apInstanceData = nullptr) : BGSObjectInstance(apObject, apInstanceData) {}
+    BGSObjectInstanceT(T *apObject, TBO_InstanceData *apInstanceData = nullptr) : BGSObjectInstance(apObject, apInstanceData) {}
     T *QObject() const { return static_cast<T *>(pObject); }
     const typename T::InstanceData *QInstanceData() const {
         return static_cast<const typename T::InstanceData *>(spInstanceData.GetPtr());

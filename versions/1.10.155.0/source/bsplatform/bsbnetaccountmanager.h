@@ -25,7 +25,7 @@ public:
     void Update();
     bool IsPlatformInitialized() const;
     bool IsLoggedIn(bool abValidateCDP) const;
-    const bnet::User & GetBNetUser() const { return *upUser.get(); }
+    const bnet::User & GetBNetUser() const { return *upUser; }
     BSPlatform::BNetResult Login(const char * apUsername, const char * apPassword);
     unsigned __int64 LoginAsync(const char * apUsername, const char * apPassword, std::function<void __cdecl(enum BSPlatform::BNetResult,unsigned __int64)> aCallback);
     BSPlatform::BNetResult LoginSteam(unsigned char * apAppTicket, unsigned __int64 auiTicketSize);

@@ -2,6 +2,9 @@
 #include <windows.h>
 #include <objidl.h>
 
+// As in the SDK: no padding in the structures of XAudio2
+#pragma pack(push, 1)
+
 struct XAPO_LOCKFORPROCESS_BUFFER_PARAMETERS;
 struct XAPO_PROCESS_BUFFER_PARAMETERS;
 struct XAPO_REGISTRATION_PROPERTIES;
@@ -53,3 +56,5 @@ struct __declspec(uuid("A90BC001-E897-E897-55E4-9E4700000001")) IXAPOParameters 
     virtual void SetParameters(const void *, unsigned int) = 0;
     virtual void GetParameters(void *, unsigned int) = 0;
 };
+
+#pragma pack(pop)

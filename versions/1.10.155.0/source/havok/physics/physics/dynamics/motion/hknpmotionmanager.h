@@ -14,6 +14,7 @@ struct hknpMotionCinfo;
 template <class TYPE> class hknpGrid;
 
 class hknpMotionManager {
+    friend class hknpWorld;
 public:
     class MotionIterator {
     public:
@@ -49,11 +50,11 @@ public:
     unsigned int getNumAllocatedMotions() const { return m_numAllocatedMotions; }
     hknpMotionId getPeakMotionId() const;
     MotionIterator getMotionIterator() const;
-    unsigned int isMotionValid(hknpMotionId) const;
+    unsigned int isMotionValid(hknpMotionId id) const;
     void rebuildFreeList();
     void getMotionCinfo(hknpMotionId, hknpMotionCinfo &) const;
     int getNumCells() const;
-    const hkArray<hknpMotionId, hkContainerHeapAllocator> &getSolverIdToMotionIdForCell(int) const;
+    const hkArray<hknpMotionId, hkContainerHeapAllocator> &getSolverIdToMotionIdForCell(int cellIndex) const;
     void updateCellIdx(hknpMotion &motion, hknpMotionId motionId, unsigned char newCellIndex);
     int calcNumActiveMotions() const;
     void buildSolverIdToMotionIdMap(hknpGrid<hknpIdxRange> &, hkArray<hknpMotionId, hkContainerHeapAllocator> &);
@@ -64,7 +65,7 @@ public:
     void unlockMotionTables();
     void checkConsistency() const;
 protected:
-    static void overrideCellIndexInternal(hknpMotion &, unsigned char);
+    static void overrideCellIndexInternal(hknpMotion &motion, unsigned char cellIndex);
     hknpBodyManager *m_bodyManager;
     hkArray<hknpMotion, hkContainerHeapAllocator> m_motions;
     hkBool m_motionBufferIsUserOwned;
@@ -76,3 +77,5 @@ protected:
     hkArray<CellData, hkContainerHeapAllocator> m_activeMotionGrid;
     hkBool m_isLocked;
 };
+
+#include "havok/physics/physics/dynamics/motion/hknpmotionmanager.inl"

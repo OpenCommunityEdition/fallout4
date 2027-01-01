@@ -19,9 +19,12 @@ struct hknpBodyCinfo;
 template <class T> struct hkMapOperations;
 
 class hknpBodyManager {
+    friend class hknpWorld;
+    friend class hknpMotionManager;
 public:
     class BodyIterator {
     public:
+        friend class hknpBodyManager;
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(BodyIterator);
         void next();
         bool isValid() const { return m_bodyIndex != -1; }
@@ -59,9 +62,9 @@ public:
     typedef unsigned int BodyIndexType;
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hknpBodyManager);
     template <class T>
-    T*getProperty(hknpBodyId, unsigned short) const;
+    T *getProperty(hknpBodyId bodyId, unsigned short key) const;
     template <class T>
-    void setProperty(hknpBodyId, unsigned short, hkLocalFrame *const &);
+    void setProperty(hknpBodyId bodyId, unsigned short key, const T &value);
     hknpBodyManager(hknpWorld *, hknpBody *, unsigned int);
     ~hknpBodyManager();
     unsigned int getCapacity() const;
@@ -73,7 +76,7 @@ public:
     hknpBodyId allocateBody();
     void initializeStaticBody(hknpBody *, hknpBodyId, const hknpBodyCinfo &);
     void initializeDynamicBody(hknpBody *, hknpBodyId, const hknpBodyCinfo &);
-    void destroyBody(hknpBodyId);
+    void destroyBody(hknpBodyId id);
     int freeDestroyedBodyIds();
     unsigned int getNumAllocatedBodies() const { return m_numAllocatedBodies; }
     hknpBodyId getPeakBodyId() const;
@@ -83,7 +86,7 @@ public:
     const hknpBody &getBody(hknpBodyId id) const;
     hknpBody &accessBody(hknpBodyId id);
     void setBodyName(hknpBodyId, const char *);
-    const char *getBodyName(hknpBodyId) const;
+    const char *getBodyName(hknpBodyId id) const;
     hknpBodyId findBodyByName(const char *);
     void clearProperty(hknpBodyId, unsigned short);
     void clearPropertyFromAllBodies(unsigned short);
@@ -106,11 +109,11 @@ protected:
     void addSingleBodyToActiveGroup(hknpBodyId);
     void removeSingleBodyFromActiveList(hknpBodyId);
     void updateBodyToCellIndexTable(hknpBodyId firstId, unsigned char cellIndex);
-    unsigned int removeSingleBodyFromPendingAddLists(hknpBodyId);
-    bool isBodyWaitingToBeAdded(hknpBodyId) const;
+    unsigned int removeSingleBodyFromPendingAddLists(hknpBodyId id);
+    bool isBodyWaitingToBeAdded(hknpBodyId id) const;
     void appendToPendingAddList(const hknpBodyId *, int, hkFlags<ScheduledBodyFlagsEnum, unsigned short>);
     void clearPendingAddLists();
-    void setScheduledBodyFlags(hknpBodyId, hkFlags<ScheduledBodyFlagsEnum, unsigned short>);
+    void setScheduledBodyFlags(hknpBodyId id, hkFlags<ScheduledBodyFlagsEnum, unsigned short> flags);
     void clearScheduledBodyFlags(hknpBodyId, hkFlags<ScheduledBodyFlagsEnum, unsigned short>);
     hkFlags<ScheduledBodyFlagsEnum, unsigned short> getScheduledBodyFlags(hknpBodyId) const;
     void clearAllScheduledBodyChanges();
@@ -132,3 +135,5 @@ protected:
     hkArray<hknpBodyId, hkContainerHeapAllocator> m_bodiesToAddAsActive;
     hkArray<hknpBodyId, hkContainerHeapAllocator> m_bodiesToAddAsInactive;
 };
+
+#include "havok/physics/physics/dynamics/body/hknpbodymanager.inl"

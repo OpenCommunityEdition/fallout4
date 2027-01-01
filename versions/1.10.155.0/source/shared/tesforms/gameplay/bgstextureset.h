@@ -49,7 +49,7 @@ public:
     virtual void Clone3D(TESObjectREFR *, NiPointer<NiAVObject> &, bool);
     virtual void UnClone3D(TESObjectREFR *apRequester);
     bool HasDecalData() { return pDecalData != 0; }
-    DecalData *GetDecalData();
+    DecalData *GetDecalData() { return pDecalData ? pDecalData : DecalData::GetDefaultDecalData(); }
     bool QHasMaterial() const { return cMaterialName.QLength() != 0; }
     TESTexture *GetTESTexture(BGSTextureSet::TexType aeType);
     const char *GetBGSTextureFilename(BGSTextureSet::TexType aeType);

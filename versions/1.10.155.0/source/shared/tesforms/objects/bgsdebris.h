@@ -23,7 +23,7 @@ struct BGSDebrisData {
     enum BGSDebrisDataFlags {
         COLLISION_DATA = 1,
     };
-    BGSDebrisData();
+    BGSDebrisData() : pFileName(0), uiNumTexturesSRGB(0), cPercentage(10), cFlags(0) {}
     void SetFileName(const char *apFileName);
     void Copy(BGSDebrisData *apCopy);
     void SetHasCollisionData(bool);

@@ -17,7 +17,8 @@ public:
 
     bool RegisterFactory(const T &arName, const U *apFactory) {
         BSASSERT(101, apFactory, "nullptr pointer passed in to RegisterFactory()");
-        BSASSERT(105, !GetFactory(arName),
+        const U *pdummy = nullptr;
+        BSASSERT(105, !Factories.GetAt(arName, pdummy) || !pdummy,
                  "Registering a factory multiple times is not supported; have you accidentally placed an AutoCreateFactory in a header?");
         Factories.SetAt(arName, apFactory);
         return true;

@@ -88,7 +88,7 @@ public:
     void SetImpactOrientation(BGSImpactData::ORIENTATION);
     unsigned int GetDecalColor() const { return DData.GetDecalColor(); }
     void SetDecalColor(unsigned int);
-    bool QDecalDoNotSubdivide() const;
+    bool QDecalDoNotSubdivide() const { return DData.GetDoNotSubdivide(); }
     void SetDecalDoNotSubdivide(bool);
     BGSTextureSet *GetDecalTextureSet() const { return pDecalTextureSet; }
     void SetDecalTextureSet(BGSTextureSet *apSet) { pDecalTextureSet = apSet; }

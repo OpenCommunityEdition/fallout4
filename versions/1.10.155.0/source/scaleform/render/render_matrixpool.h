@@ -93,7 +93,9 @@ public:
     const Scaleform::Render::MatrixPoolImpl::HMatrixConstants::ElementsInfo & GetElementInfo() const {
         return Scaleform::Render::MatrixPoolImpl::HMatrixConstants::MatrixElementSizeTable[Format & 0xF];
     }
-    bool FormatHasElement(Scaleform::Render::MatrixPoolImpl::HMatrixConstants::ElementIndex);
+    bool FormatHasElement(Scaleform::Render::MatrixPoolImpl::HMatrixConstants::ElementIndex aeElementIndex) {
+        return ((1 << aeElementIndex) & Format) != 0;
+    }
     unsigned int GetFormatBits() const { return Format; }
     Scaleform::Render::MatrixPoolImpl::DataPage * GetDataPage();
     Scaleform::Render::MatrixPoolImpl::DataHeader * GetNextHeader(unsigned int);
@@ -112,7 +114,12 @@ class HMatrix : public Scaleform::Render::MatrixPoolImpl::HMatrixConstants {
         return static_cast<Scaleform::Render::MatrixPoolImpl::HMatrixConstants::ElementIndex>(auiValue + 1);
     }
 public:
-    HMatrix(const Scaleform::Render::MatrixPoolImpl::HMatrix &);
+    HMatrix(const Scaleform::Render::MatrixPoolImpl::HMatrix &arHMatrix) {
+        Scaleform::Render::MatrixPoolImpl::EntryHandle *pHandle2 = arHMatrix.pHandle;
+        pHandle = pHandle2;
+        if (pHandle2 != &NullHandle)
+            ++pHandle2->pHeader->RefCount;
+    }
     HMatrix() : pHandle(&NullHandle) {}
 private:
     HMatrix(Scaleform::Render::MatrixPoolImpl::EntryHandle *apEntryHandle) : pHandle(apEntryHandle) {}
@@ -131,7 +138,7 @@ public:
     void SetTextureMatrix(const Scaleform::Render::Matrix2x4<float> &, unsigned int);
     void SetMatrix3D(const Scaleform::Render::Matrix3x4<float> &);
     void SetUserData(const void *, unsigned __int64);
-    void SetUserDataFloat(const float *, unsigned __int64);
+    void SetUserDataFloat(const float *apValue, unsigned __int64 aiValue) { SetUserData(apValue, aiValue * 4); }
     const Scaleform::Render::Matrix3x4<float> & GetMatrix3D() const;
     const Scaleform::Render::Matrix2x4<float> & GetMatrix2D() const;
     const Scaleform::Render::Cxform & GetCxform() const;

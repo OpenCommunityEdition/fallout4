@@ -31,14 +31,14 @@ public:
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hknpConstraint);
     static const hkClass &staticClass();
     hknpConstraint();
-    ~hknpConstraint() {}
+    ~hknpConstraint();
     void init(const hknpConstraintCinfo &, hkHandle<unsigned int, 2147483647, hknpConstraintIdDiscriminant>);
     void initImmediate(hknpBodyId, hknpBodyId, hkpConstraintData *);
     void initImmediateExportable(hknpBodyId, hknpBodyId, hkpConstraintData *, hkHandle<unsigned short, 65535, hknpImmediateConstraintIdDiscriminant>);
     bool isValid() const;
-    unsigned int isEnabled() const;
-    unsigned int isDisabled() const;
-    unsigned int isImmediate() const;
+    unsigned int isEnabled() const { return m_flags.noneIsSet(IS_DISABLED); }
+    unsigned int isDisabled() const { return m_flags.anyIsSet(IS_DISABLED); }
+    unsigned int isImmediate() const { return m_flags.anyIsSet(IS_IMMEDIATE); }
     unsigned int isPermanent() const;
     unsigned int isExportable() const;
     unsigned int hasRuntime() const;
@@ -64,3 +64,5 @@ public:
     hkpConstraintRuntime *m_runtime;
     unsigned __int64 m_userData;
 };
+
+#include "havok/physics/physics/dynamics/constraint/hknpconstraint.inl"

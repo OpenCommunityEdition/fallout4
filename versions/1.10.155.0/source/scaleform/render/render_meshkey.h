@@ -65,7 +65,7 @@ private:
 class MeshProvider_KeySupport : public Scaleform::Render::MeshProvider_RCImpl {
 public:
     MeshProvider_KeySupport();
-    virtual ~MeshProvider_KeySupport();
+    virtual ~MeshProvider_KeySupport() {}
     bool IsEmpty() const;
     bool HasKeySet() const;
 private:
@@ -80,17 +80,31 @@ public:
     void DestroyKey(Scaleform::Render::MeshKey *);
     void DestroyAllKeys();
     virtual void OnEvict(Scaleform::Render::MeshBase *);
-    virtual bool GetData(Scaleform::Render::MeshBase *, Scaleform::Render::VertexOutput *, unsigned int);
+    virtual bool GetData(Scaleform::Render::MeshBase *apMeshBase, Scaleform::Render::VertexOutput *apVertexOutput, unsigned int auiValue) {
+        return pDelegate->GetData(apMeshBase, apVertexOutput, auiValue);
+    }
     virtual Scaleform::Render::Rect<float> GetIdentityBounds() const { return pDelegate->GetIdentityBounds(); }
-    virtual Scaleform::Render::Rect<float> GetBounds(const Scaleform::Render::Matrix2x4<float> &) const;
-    virtual Scaleform::Render::Rect<float> GetCorrectBounds(const Scaleform::Render::Matrix2x4<float> &, float, Scaleform::Render::StrokeGenerator *, const Scaleform::Render::ToleranceParams *) const;
-    virtual bool HitTestShape(const Scaleform::Render::Matrix2x4<float> &, float, float, float, Scaleform::Render::StrokeGenerator *, const Scaleform::Render::ToleranceParams *) const;
+    virtual Scaleform::Render::Rect<float> GetBounds(const Scaleform::Render::Matrix2x4<float> &arMatrix2x4) const {
+        return pDelegate->GetBounds(arMatrix2x4);
+    }
+    virtual Scaleform::Render::Rect<float> GetCorrectBounds(const Scaleform::Render::Matrix2x4<float> &arMatrix2x4, float afValue, Scaleform::Render::StrokeGenerator *apStrokeGenerator, const Scaleform::Render::ToleranceParams *apToleranceParams) const {
+        return pDelegate->GetCorrectBounds(arMatrix2x4, afValue, apStrokeGenerator, apToleranceParams);
+    }
+    virtual bool HitTestShape(const Scaleform::Render::Matrix2x4<float> &arMatrix2x4, float afValue, float afValue2, float afValue3, Scaleform::Render::StrokeGenerator *apStrokeGenerator, const Scaleform::Render::ToleranceParams *apToleranceParams) const {
+        return pDelegate->HitTestShape(arMatrix2x4, afValue, afValue2, afValue3, apStrokeGenerator, apToleranceParams);
+    }
     virtual unsigned int GetLayerCount() const { return pDelegate->GetLayerCount(); }
-    virtual unsigned int GetFillCount(unsigned int, unsigned int) const;
-    virtual void GetFillData(Scaleform::Render::FillData *, unsigned int, unsigned int, unsigned int);
-    virtual void GetFillMatrix(Scaleform::Render::MeshBase *, Scaleform::Render::Matrix2x4<float> *, unsigned int, unsigned int, unsigned int);
+    virtual unsigned int GetFillCount(unsigned int auiValue, unsigned int auiValue2) const {
+        return pDelegate->GetFillCount(auiValue, auiValue2);
+    }
+    virtual void GetFillData(Scaleform::Render::FillData *apFillData, unsigned int auiValue, unsigned int auiValue2, unsigned int auiValue3) {
+        pDelegate->GetFillData(apFillData, auiValue, auiValue2, auiValue3);
+    }
+    virtual void GetFillMatrix(Scaleform::Render::MeshBase *apMeshBase, Scaleform::Render::Matrix2x4<float> *apMatrix2x4, unsigned int auiValue, unsigned int auiValue2, unsigned int auiValue3) {
+        pDelegate->GetFillMatrix(apMeshBase, apMatrix2x4, auiValue, auiValue2, auiValue3);
+    }
     virtual bool IsValid() const { return pDelegate != 0; }
-    bool IsEmpty() const;
+    bool IsEmpty() const { return Meshes.IsEmpty(); }
 private:
     Scaleform::Render::MeshKey * findMatchingKey(unsigned int, unsigned int, const float *, const Scaleform::Render::ToleranceParams &);
     void releaseDelegate_RenderThread();

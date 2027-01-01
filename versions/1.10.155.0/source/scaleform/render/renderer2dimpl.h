@@ -29,7 +29,7 @@ public:
     Scaleform::Render::GlyphCache * GetGlyphCache() const { return pGlyphCache; }
     Scaleform::Render::StrokeGenerator * GetStrokeGen();
     const Scaleform::Render::ToleranceParams & GetToleranceParams() const { return Tolerances; }
-    void SetToleranceParams(const Scaleform::Render::ToleranceParams &);
+    void SetToleranceParams(const Scaleform::Render::ToleranceParams &arToleranceParams) { Tolerances = arToleranceParams; }
     Scaleform::Render::MeshCacheConfig * GetMeshCacheConfig() const;
     void SetGlyphCacheParam(const Scaleform::Render::GlyphCacheParams &);
     bool BeginFrame();

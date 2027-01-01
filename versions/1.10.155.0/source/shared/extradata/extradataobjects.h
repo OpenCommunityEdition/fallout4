@@ -245,7 +245,7 @@ public:
     void RemoveLimb(BGSBodyPartDefs::LIMB_ENUM aeLimb, bool abRemoved);
     unsigned int GetDismemberedLimbCount() const { return DismemberedLimbs.QSize(); }
     DismemberedLimb *GetDismemberedLimb(BGSBodyPartDefs::LIMB_ENUM aiIndex) const;
-    DismemberedLimb *GetDismemberedLimb(unsigned int aiIndex) const;
+    DismemberedLimb *GetDismemberedLimb(unsigned int aiIndex) const { return DismemberedLimbs[aiIndex]; }
     void SetCauseofDeath(BGSBodyPartDefs::CAUSE_OF_DEATH aeDeath) { eCauseofDeath = aeDeath; }
     BGSBodyPartDefs::CAUSE_OF_DEATH GetCauseofDeath() const { return eCauseofDeath; }
     void SetDeathObject(TESForm *apObject) { pDeathObject = apObject; }
@@ -307,7 +307,9 @@ public:
         float fIntendedFollowDistance;
     };
     struct Compare {
-        bool operator()(const ExtraFollower::FollowerInfo &arThis, const BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > &arThat) const;
+        bool operator()(const ExtraFollower::FollowerInfo &arThis, const BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > &arThat) const {
+            return arThis.hActor == arThat;
+        }
     };
     ExtraFollower() : BSExtraData(EXTRA_FOLLOWER) {}
     void RemoveNonFollowers(Actor &arLeader);
@@ -427,7 +429,11 @@ public:
 class ExtraStartingPosition : public BSExtraData {
 public:
     ExtraStartingPosition(TESObjectREFR *apRef);
-    ExtraStartingPosition(BGSLocation *apRef);
+    ExtraStartingPosition(BGSLocation *apRef) {
+        startPosition.rot = NiPoint3::ZERO;
+        startPosition.pos = startPosition.rot;
+        pLocation = apRef;
+    }
 private:
     virtual bool CompareImpl(const BSExtraData &arCompare) const;
 public:
@@ -437,7 +443,7 @@ public:
 
 class ExtraOriginalReference : public BSExtraData {
 public:
-    ExtraOriginalReference(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahRef);
+    ExtraOriginalReference(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahRef) : BSExtraData(32), hReference(ahRef) {}
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > QReference() const { return hReference; }
 protected:
     void SetReference(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahRef) { hReference = ahRef; }
@@ -580,7 +586,7 @@ public:
 
 class ExtraScale : public BSExtraData {
 public:
-    ExtraScale(float afScale);
+    ExtraScale(float afScale) : BSExtraData(47), fScale(afScale) {}
     ExtraScale() : BSExtraData(EXTRA_SCALE), fScale(0.0f) {}
 private:
     virtual bool CompareImpl(const BSExtraData &arCompare) const;
@@ -590,7 +596,7 @@ public:
 
 class ExtraCachedScale : public BSExtraData {
 public:
-    ExtraCachedScale(float af3DScale, float afRefScale);
+    ExtraCachedScale(float af3DScale, float afRefScale) : BSExtraData(176), f3DScale(af3DScale), fRefScale(afRefScale) {}
     ExtraCachedScale() : BSExtraData(EXTRA_CACHED_SCALE), f3DScale(0.0f), fRefScale(0.0f) {}
     float f3DScale;
     float fRefScale;
@@ -598,7 +604,7 @@ public:
 
 class ExtraFavorite : public BSExtraData {
 public:
-    ExtraFavorite(char acQuickkeyIndex);
+    ExtraFavorite(char acQuickkeyIndex) : BSExtraData(73), cQuickkeyIndex(acQuickkeyIndex) {}
     ExtraFavorite() : BSExtraData(EXTRA_FAVORITE), cQuickkeyIndex(-1) {}
 private:
     virtual bool CompareImpl(const BSExtraData &arCompare) const;
@@ -887,8 +893,8 @@ class ExtraLinkedRef : public BSExtraData {
 public:
     struct LinkedRef {
         typedef BSUInt128 LargeInt;
-        LinkedRef(BGSKeyword *apKeyword, TESObjectREFR *apREFR);
-        LinkedRef();
+        LinkedRef(BGSKeyword *apKeyword, TESObjectREFR *apREFR) : pKeyword(apKeyword), pREFR(apREFR) {}
+        LinkedRef() : pKeyword(0), pREFR(0) {}
         bool operator>(const ExtraLinkedRef::LinkedRef &arRight) const;
         bool operator==(const ExtraLinkedRef::LinkedRef &arRight) const { return pKeyword == arRight.pKeyword && pREFR == arRight.pREFR; }
         bool IsTransient() const;
@@ -926,7 +932,10 @@ protected:
 class ExtraLinkedRefChildren : public BSExtraData {
 public:
     struct LinkedRefChild {
-        LinkedRefChild(BGSKeyword *apKeyword, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahREFR);
+        LinkedRefChild(BGSKeyword *apKeyword, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahREFR) :
+            pKeyword(apKeyword),
+            hREFR(ahREFR) {
+        }
         LinkedRefChild();
         bool operator==(const ExtraLinkedRefChildren::LinkedRefChild &arRight) const {
             return pKeyword == arRight.pKeyword && hREFR == arRight.hREFR;
@@ -943,8 +952,8 @@ class ExtraPowerLinks : public BSExtraData {
 public:
     struct Element {
         Element(const ExtraPowerLinks::Element &arElement) : FormID(arElement.FormID), LinkType(arElement.LinkType) {}
-        Element(unsigned int aFormID, unsigned int aLinkType);
-        Element();
+        Element(unsigned int aFormID, unsigned int aLinkType) : FormID(aFormID), LinkType(aLinkType) {}
+        Element() : FormID(0), LinkType(0) {}
         unsigned int FormID;
         unsigned int LinkType;
     };
@@ -1060,7 +1069,7 @@ public:
 
 class ExtraPoison : public BSExtraData {
 public:
-    ExtraPoison(AlchemyItem *apPoison, unsigned int auiCount);
+    ExtraPoison(AlchemyItem *apPoison, unsigned int auiCount) : BSExtraData(62), uiCount(auiCount), pPoison(0) { SetPoison(apPoison); }
     ExtraPoison() : BSExtraData(EXTRA_POISON), uiCount(1), pPoison(0) {}
     virtual ~ExtraPoison();
     AlchemyItem *QPoison();
@@ -1075,7 +1084,12 @@ protected:
 
 class ExtraEnchantment : public BSExtraData {
 public:
-    ExtraEnchantment(EnchantmentItem *apEnchantment, unsigned short ausCharge, bool abRemoveOnUnequip);
+    ExtraEnchantment(EnchantmentItem *apEnchantment, unsigned short ausCharge, bool abRemoveOnUnequip) :
+        BSExtraData(155),
+        usCharge(ausCharge),
+        bRemoveOnUnequip(abRemoveOnUnequip),
+        pEnchantment(apEnchantment) {
+    }
     ExtraEnchantment() : BSExtraData(EXTRA_ENCHANTMENT), usCharge(0), bRemoveOnUnequip(false), pEnchantment(0) {}
 private:
     virtual bool CompareImpl(const BSExtraData &arCompare) const;
@@ -1227,7 +1241,7 @@ public:
 
 class ExtraHeadingTarget : public BSExtraData {
 public:
-    ExtraHeadingTarget(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahTarget);
+    ExtraHeadingTarget(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahTarget) : BSExtraData(69), hTarget(ahTarget) {}
     ExtraHeadingTarget() : BSExtraData(EXTRA_HEAD_TRACK_TARGET) {}
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > QTarget() const { return hTarget; }
 protected:
@@ -1334,7 +1348,7 @@ protected:
 
 class ExtraObjectHealth : public BSExtraData {
 public:
-    ExtraObjectHealth(float afHealth);
+    ExtraObjectHealth(float afHealth) : BSExtraData(85), fHealth(afHealth) {}
     ExtraObjectHealth() : BSExtraData(EXTRA_OBJECT_HEALTH), fHealth(0.0f) {}
     float fHealth;
 };
@@ -1360,7 +1374,11 @@ public:
 
 class ExtraModelSwap : public BSExtraData {
 public:
-    ExtraModelSwap(TESModel *apModelSwap, TESForm *apModelSwapForm);
+    ExtraModelSwap(TESModel *apModelSwap, TESForm *apModelSwapForm) :
+        BSExtraData(88),
+        pModelSwap(apModelSwap),
+        pModelSwapForm(apModelSwapForm) {
+    }
     ExtraModelSwap() : BSExtraData(EXTRA_MODEL_SWAP), pModelSwap(0), pModelSwapForm(0) {}
     TESModel *pModelSwap;
     TESForm *pModelSwapForm;
@@ -1368,7 +1386,7 @@ public:
 
 class ExtraRadius : public BSExtraData {
 public:
-    ExtraRadius(float afRadius);
+    ExtraRadius(float afRadius) : BSExtraData(89), fRadius(afRadius) {}
     ExtraRadius() : BSExtraData(EXTRA_RADIUS), fRadius(0.0f) {}
 private:
     virtual bool CompareImpl(const BSExtraData &arCompare) const;
@@ -1413,7 +1431,7 @@ public:
 
 class ExtraAmmo : public BSExtraData {
 public:
-    ExtraAmmo(unsigned int auiCount);
+    ExtraAmmo(unsigned int auiCount) : BSExtraData(106), uiCount(auiCount) {}
     ExtraAmmo() : BSExtraData(EXTRA_AMMO), uiCount(0) {}
 private:
     virtual bool CompareImpl(const BSExtraData &arCompare) const;
@@ -1450,7 +1468,7 @@ public:
 
 class ExtraCombatStyle : public BSExtraData {
 public:
-    ExtraCombatStyle(TESCombatStyle *apCombatStyle);
+    ExtraCombatStyle(TESCombatStyle *apCombatStyle) : BSExtraData(101), pCombatStyle(apCombatStyle) {}
     ExtraCombatStyle() : BSExtraData(EXTRA_COMBAT_STYLE), pCombatStyle(0) {}
 private:
     virtual bool CompareImpl(const BSExtraData &arCompare) const;
@@ -1460,7 +1478,7 @@ public:
 
 class ExtraPrimitive : public BSExtraData {
 public:
-    ExtraPrimitive(BGSPrimitive *apPrimitive);
+    ExtraPrimitive(BGSPrimitive *apPrimitive) : BSExtraData(103), pPrimitive(apPrimitive) {}
     ExtraPrimitive() : BSExtraData(EXTRA_PRIMITIVE), pPrimitive(0) {}
     virtual ~ExtraPrimitive();
     void SaveGame(BGSSaveFormBuffer *apSaveGameBuffer) const;
@@ -1577,7 +1595,7 @@ public:
 
 class ExtraPackageData : public BSExtraData {
 public:
-    ExtraPackageData(ActorPackageData *apData);
+    ExtraPackageData(ActorPackageData *apData) : BSExtraData(108), pActorPackageData(apData) {}
     ExtraPackageData() : BSExtraData(EXTRA_PACKAGE_DATA), pActorPackageData(0) {}
     virtual ~ExtraPackageData();
     ActorPackageData *pActorPackageData;
@@ -1595,7 +1613,7 @@ protected:
 
 class ExtraCollisionData : public BSExtraData {
 public:
-    ExtraCollisionData(CollisionData *apData);
+    ExtraCollisionData(CollisionData *apData) : BSExtraData(110), pCollisionData(apData) {}
     ExtraCollisionData();
     virtual ~ExtraCollisionData() { delete pCollisionData; }
     void SetCollisionData(CollisionData *apCollisionData) { pCollisionData = apCollisionData; }
@@ -1846,7 +1864,7 @@ public:
 
 class ExtraSceneData : public BSExtraData {
 public:
-    ExtraSceneData(BGSScene *apScene);
+    ExtraSceneData(BGSScene *apScene) : BSExtraData(146), pScene(apScene) {}
     ExtraSceneData() : BSExtraData(EXTRA_SCENE), pScene(0) {}
 private:
     virtual bool CompareImpl(const BSExtraData &arCompare) const;
@@ -2031,7 +2049,7 @@ public:
 
 class ExtraHorse : public BSExtraData {
 public:
-    ExtraHorse(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > aHorse);
+    ExtraHorse(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > aHorse) : BSExtraData(123), hHorseRef(aHorse) {}
 private:
     virtual bool CompareImpl(const BSExtraData &arCompare) const;
 public:
@@ -2040,7 +2058,7 @@ public:
 
 class ExtraForcedTarget : public BSExtraData {
 public:
-    ExtraForcedTarget(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahTarget);
+    ExtraForcedTarget(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahTarget) : BSExtraData(157), hTarget(ahTarget) {}
     ExtraForcedTarget() : BSExtraData(EXTRA_FORCED_TARGET) {}
     virtual ~ExtraForcedTarget() {}
 private:
@@ -2051,7 +2069,10 @@ public:
 
 class ExtraForcedLandingMarker : public BSExtraData {
 public:
-    ExtraForcedLandingMarker(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahLandingMarker);
+    ExtraForcedLandingMarker(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahLandingMarker) :
+        BSExtraData(164),
+        hLandingMarker(ahLandingMarker) {
+    }
     ExtraForcedLandingMarker() : BSExtraData(EXTRA_FORCED_LANDING_MARKER) {}
     virtual ~ExtraForcedLandingMarker() {}
 private:
@@ -2358,8 +2379,11 @@ public:
 class ExtraProjectedDecalData : public BSExtraData {
 public:
     struct ProjectedDecalData {
-        ProjectedDecalData();
-        bool GetIsDefault() const;
+        ProjectedDecalData() {
+            fHeightScale = 1.0f;
+            fWidthScale = 1.0f;
+        }
+        bool GetIsDefault() const { return 1.0f == fWidthScale && 1.0f == fHeightScale; }
         float fWidthScale;
         float fHeightScale;
     };
@@ -2415,7 +2439,7 @@ public:
 class ExtraRadioReceiver : public BSExtraData {
     ExtraRadioReceiver(const ExtraRadioReceiver &arData);
 public:
-    ExtraRadioReceiver(const TESObjectACTIDefs::RadioReceiverData &arData);
+    ExtraRadioReceiver(const TESObjectACTIDefs::RadioReceiverData &arData) : BSExtraData(192), Data(arData) {}
     ExtraRadioReceiver() : BSExtraData(EXTRA_RADIO_RECEIVER) {
         Data.pOutputOverride = 0;
         Data.fFrequency = 0.0f;

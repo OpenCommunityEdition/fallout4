@@ -289,7 +289,11 @@ public:
     bool IsActorTrespassing(TESObjectREFR *apActor);
     bool IsActorBaseCellOwner(TESActorBase *apActorBase);
     static bool CheckOwnership(TESActorBase *apActorBase, TESForm *apOwner, int aiRank);
+#ifdef BETAVERSION
+    const char *GetCellName() const { return TESForm::GetFormEditorID(); }
+#else
     const char *GetCellName() const { return ""; }
+#endif
     virtual void GetFormDetailedString(char *apDest, unsigned int auiSize) const;
     static const char *GetDefaultCellName() { return sDefaultCellName.String(); }
     static void GetOverlappedCells(const NiPoint3 &arBoundsMin, const NiPoint3 &arBoundsMax, BSTObjectArena<TESObjectCELL *, BSTObjectArenaScrapAlloc, 32> &arOUTOverlappingCellsA);
@@ -369,7 +373,7 @@ public:
     const BGSDirectionalAmbientLightingColors *GetDataDirectionalAmbientColors() const;
     void GetDataDirectionalAmbientColors(NiColor (*aDAColors)[2], NiColor &arAmbSpecTint, float &arFresnel) const;
     float GetDataAmbientFresnel() const;
-    const char *GetWaterEnvMapName();
+    const char *GetWaterEnvMapName() { return QExtra().GetWaterEnvMapName(); }
     TESObjectLAND *GetLand();
     void SetLand(TESObjectLAND *apLand);
     void ReleaseLand();
@@ -411,7 +415,7 @@ public:
     void RegisterCombinedObjectVisibility();
     void UnregisterCombinedObjectVisibility();
     bhkWorld *GetbhkWorld() const;
-    CellHfCollision *GetCellHfCollision() const;
+    CellHfCollision *GetCellHfCollision() const { return QExtra().GetCellHfCollision(); }
     void SetupCellHfCollision();
     void FreeCellHfCollision();
     NiAVObject *Pick(bhkPickData &arResult);
@@ -743,15 +747,17 @@ public:
     void SetRootVisibilityCellID(const unsigned int);
     void QueueGrassData();
     bool LoadGrassData();
-    BSTArray<CellGrassData *, BSTArrayHeapAllocator> *GetGrassHandleArray(bool abCreate);
+    BSTArray<CellGrassData *, BSTArrayHeapAllocator> *GetGrassHandleArray(bool abCreate) {
+        return QExtra().GetGrassHandleArray(abCreate);
+    }
     CellGrassData *GetGrassData(BSInstanceTriShape *apTriShape);
     void ShowGrass(bool abShow);
     void SetAddGrassTask(AddCellGrassTask *apAddGrassTask);
-    void GetAddGrassTask(NiPointer<AddCellGrassTask> &arTask);
+    void GetAddGrassTask(NiPointer<AddCellGrassTask> &arTask) { QExtra().GetAddGrassTask(arTask); }
     NiPoint3 GetAutoWaterLinearVelocity();
     NiPoint3 GetAutoWaterRotationalVelocity();
-    const ExtraDataList &QExtra() const { return *spExtraList; }
-    ExtraDataList &QExtra() { return *spExtraList; }
+    const ExtraDataList &QExtra() const { return *spExtraList.GetPtr(); }
+    ExtraDataList &QExtra() { return *spExtraList.GetPtr(); }
     static unsigned int QMaxHeightXYGranularity() { return 128; }
     static void KillSDM();
     void DetachHavokForReferences();

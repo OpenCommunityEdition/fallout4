@@ -28,7 +28,11 @@ public:
     public:
         int NormalizeIndex(int aiIndex) {
             aiIndex %= usMaxPointCount;
-            return aiIndex < 0 ? aiIndex + usMaxPointCount : aiIndex;
+            if (aiIndex < 0) {
+                aiIndex += usMaxPointCount;
+            }
+
+            return aiIndex;
         }
         int NextIndex(int aiIndex) { return NormalizeIndex(aiIndex + 1); }
         int PrevIndex(int aiIndex) { return NormalizeIndex(aiIndex - 1); }

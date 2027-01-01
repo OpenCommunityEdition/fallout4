@@ -126,7 +126,7 @@ public:
     bool DumpGlobals(const char *, unsigned int, unsigned int);
     bool DumpObject(hkbInternal::LuaPlus::LuaStateOutFile &, hkbInternal::LuaPlus::LuaObject &, hkbInternal::LuaPlus::LuaObject &, unsigned int, int, unsigned int);
     operator hkbInternal::lua_State *();
-    hkbInternal::lua_State * GetCState() const;
+    hkbInternal::lua_State * GetCState() const { return reinterpret_cast<hkbInternal::lua_State *>(const_cast<LuaState *>(this)); }
     static hkbInternal::LuaPlus::LuaState *CastState(hkbInternal::lua_State *apLua_State) {
         return reinterpret_cast<hkbInternal::LuaPlus::LuaState *>(apLua_State);
     }
@@ -179,3 +179,5 @@ public:
 }  // namespace LuaPlus
 
 }  // namespace hkbInternal
+
+#include "havok/script/vm/luaplus/luastate.inl"

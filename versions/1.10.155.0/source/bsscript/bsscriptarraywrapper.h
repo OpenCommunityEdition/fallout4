@@ -77,3 +77,5 @@ private:
 };
 
 }  // namespace BSScript
+
+#include "bsscript/bsscripttypetraits.h"

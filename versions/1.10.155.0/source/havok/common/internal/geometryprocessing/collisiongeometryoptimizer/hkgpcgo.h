@@ -36,7 +36,13 @@ struct hkgpCgo {
             SA_HIGH = 64,
         };
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(Config);
-        Config();
+        Config()
+            : m_semantic(VS_NONE), m_combinator(VC_MIN), m_maxDistance(3.40282e+38f), m_maxShrink(0.0f), m_maxAngle(3.40282e+38f), m_minEdgeRatio(0.0f),
+              m_maxAngleDrift(3.14159265f), m_weldDistance(0.0f), m_updateThreshold(0.0f), m_degenerateTolerance(1e-7f), m_maxVertices(0),
+              m_inverseOrientation(false), m_proportionalShrinking(false), m_multiPass(false), m_multiThreaded(true), m_protectNakedBoundaries(false),
+              m_protectMaterialBoundaries(false), m_decimateComponents(false), m_tracker(0), m_solverAccuracy(SA_NORMAL), m_minDistance(-1e-4f),
+              m_minConvergence(1e-5f), m_project(true), m_buildClusters(true), m_useAccumulatedError(false), m_useLegacySolver(false) {}
+
         Config::VertexSemantic m_semantic;
         Config::VertexCombinator m_combinator;
         float m_maxDistance;

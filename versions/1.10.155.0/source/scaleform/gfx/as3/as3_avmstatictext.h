@@ -15,7 +15,10 @@ public:
     AvmStaticText(Scaleform::GFx::StaticTextCharacter *);
     virtual ~AvmStaticText();
     virtual const char * GetDefaultASClassName() const { return "flash.text.StaticText"; }
-    virtual Scaleform::String & GetASClassName(Scaleform::String *) const;
+    virtual Scaleform::String &GetASClassName(Scaleform::String *apString) const {
+        *apString = "flash.text.StaticText";
+        return *apString;
+    }
 };
 
 }  // namespace AS3

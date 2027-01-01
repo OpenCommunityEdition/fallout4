@@ -103,7 +103,7 @@ public:
     NiTPointerList<BSOcclusionShape *> &QOccluderList() { return lOccluderList; }
     NiTPointerList<BSPortal *> &QPortalList() { return lPortalList; }
     const BSTArray<NiPointer<BSMultiBoundRoom>, BSTArrayHeapAllocator> &QRooms() { return lMultiBoundRoomList; }
-    void SetPortalNodeRoot(NiNode *apNode);
+    void SetPortalNodeRoot(NiNode *apNode) { spPortalNodeRoot = apNode; }
     NiNode *QPortalNodeRoot() { return spPortalNodeRoot; }
     void AddUnboundNode(NiNode *apNode);
     void RemoveUnboundNode(NiNode *apNode);

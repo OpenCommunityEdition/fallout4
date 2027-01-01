@@ -135,7 +135,7 @@ private:
 
 class ASStringNodeHashFunc {
 public:
-    unsigned __int64 operator()(const Scaleform::GFx::ASStringNode *) const;
+    unsigned __int64 operator()(const Scaleform::GFx::ASStringNode *apASStringNode) const { return apASStringNode->HashFlags; }
 };
 
 class SlotContainerType {

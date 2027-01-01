@@ -124,9 +124,9 @@ public:
     typedef hkFlags<AdditionFlagsEnum, unsigned char> AdditionFlags;
     HK_DECLARE_CLASS_ALLOCATOR(hknpWorld);
     template <class T>
-    T*getBodyProperty(hknpBodyId, unsigned short) const;
+    T *getBodyProperty(hknpBodyId bodyId, unsigned short key) const;
     template <class T>
-    void setBodyProperty(hknpBodyId, unsigned short, const T &);
+    void setBodyProperty(hknpBodyId bodyId, unsigned short key, const T &value);
     hknpWorld(const hknpWorldCinfo &);
     virtual ~hknpWorld();
     void setGravity(const hkVector4f &);
@@ -142,7 +142,7 @@ public:
     void generateSolveTasks(hknpSolverData *&, hkTaskGraph *);
     void stepCollide(const hknpStepInput &, hkTaskQueue *, hknpSolverData *&);
     void stepSolve(hknpSolverData *&, hkTaskQueue *);
-    unsigned int getStepCount();
+    unsigned int getStepCount() const;
     const hknpMaterialLibrary *getMaterialLibrary() const;
     hknpMaterialLibrary *accessMaterialLibrary();
     const hknpMotionPropertiesLibrary *getMotionPropertiesLibrary() const;
@@ -164,11 +164,11 @@ public:
     unsigned int isBodyAdded(hknpBodyId bodyId) const;
     const hknpBody &getBody(hknpBodyId bodyId) const;
     const hknpBody &getBodyUnchecked(hknpBodyId bodyId) const;
-    const hknpBody &getSimulatedBody(hknpBodyId) const;
+    const hknpBody &getSimulatedBody(hknpBodyId bodyId) const;
     hknpBodyManager::BodyIterator getBodyIterator() const;
     hknpBody &accessBody(hknpBodyId bodyId);
     void getBodyAabb(hknpBodyId, hkAabb &) const;
-    void getBodyCinfo(hknpBodyId, hknpBodyCinfo &) const;
+    void getBodyCinfo(hknpBodyId bodyId, hknpBodyCinfo &cinfo) const;
     const hkTransformf &getBodyTransform(hknpBodyId bodyId) const;
     void predictBodyTransform(hknpBodyId, float, hkTransformf &) const;
     void setBodyPosition(hknpBodyId, const hkVector4f &, hknpActivationBehavior::Enum);
@@ -203,28 +203,28 @@ public:
     void disableBodyFlags(hknpBodyId, hknpCollisionFlags, RebuildCachesMode);
     void enableBodySpuFlags(hknpBodyId, hkFlags<hknpBody::SpuFlagsEnum, unsigned char>, RebuildCachesMode);
     void disableBodySpuFlags(hknpBodyId, hkFlags<hknpBody::SpuFlagsEnum, unsigned char>, RebuildCachesMode);
-    void clearBodyProperty(hknpBodyId, unsigned short);
+    void clearBodyProperty(hknpBodyId bodyId, unsigned short key);
     void clearPropertyFromAllBodies(unsigned short);
     void clearAllPropertiesFromBody(hknpBodyId bodyId);
     void clearAllPropertiesFromAllBodies();
     hknpMotionId createMotion(const hknpMotionCinfo &);
     void destroyMotions(hknpMotionId *, int);
     const hknpMotion &getMotion(hknpMotionId motionId) const;
-    void getMotionCinfo(hknpMotionId, hknpMotionCinfo &) const;
-    hknpMotion &accessMotion(hknpMotionId);
-    hknpMotion &accessMotionUnchecked(hknpMotionId);
+    void getMotionCinfo(hknpMotionId motionId, hknpMotionCinfo &cinfo) const;
+    hknpMotion &accessMotion(hknpMotionId motionId);
+    hknpMotion &accessMotionUnchecked(hknpMotionId motionId);
     void rebuildMotionMassProperties(hknpMotionId, RebuildMassPropertiesMode);
     void reintegrateBody(hknpBodyId, float);
     hkHandle<unsigned int, 2147483647, hknpConstraintIdDiscriminant> createConstraint(const hknpConstraintCinfo &);
     void destroyConstraints(const hkHandle<unsigned int, 2147483647, hknpConstraintIdDiscriminant> *, int);
     void disableConstraint(hkHandle<unsigned int, 2147483647, hknpConstraintIdDiscriminant>);
     void enableConstraint(hkHandle<unsigned int, 2147483647, hknpConstraintIdDiscriminant>, hknpActivationMode::Enum);
-    bool isConstraintValid(hkHandle<unsigned int, 2147483647, hknpConstraintIdDiscriminant>) const;
-    bool isConstraintEnabled(hkHandle<unsigned int, 2147483647, hknpConstraintIdDiscriminant>) const;
+    bool isConstraintValid(hkHandle<unsigned int, 2147483647, hknpConstraintIdDiscriminant> constraintId) const;
+    bool isConstraintEnabled(hkHandle<unsigned int, 2147483647, hknpConstraintIdDiscriminant> constraintId) const;
     unsigned int getNumConstraints() const;
     hknpConstraintManager::Iterator getConstraintIterator() const;
     const hknpConstraint &getConstraint(hkHandle<unsigned int, 2147483647, hknpConstraintIdDiscriminant> constraintId) const;
-    hknpConstraint &accessConstraint(hkHandle<unsigned int, 2147483647, hknpConstraintIdDiscriminant>);
+    hknpConstraint &accessConstraint(hkHandle<unsigned int, 2147483647, hknpConstraintIdDiscriminant> constraintId);
     void findBodyConstraints(hknpBodyId, hkArray<hkHandle<unsigned int, 2147483647, hknpConstraintIdDiscriminant>, hkContainerHeapAllocator> &) const;
     unsigned int isDeactivationEnabled() const;
     void setBodyDeactivationEnabled(hknpBodyId, bool);
@@ -256,7 +256,7 @@ public:
     void updateBroadPhase();
     void optimizeBroadPhase();
     void freeDestroyedObjects();
-    void checkNotInSimulation(int allowedStates) const;
+    void checkNotInSimulation(int allowedStates = SIMULATION_DONE) const;
     void setConsistencyChecksEnabled(bool);
     unsigned int areConsistencyChecksEnabled() const;
     void checkConsistency();
@@ -325,6 +325,8 @@ protected:
     hkBool m_mergeEventsBeforeDispatch;
     hkEnum<hknpWorldCinfo::LeavingBroadPhaseBehavior, unsigned char> m_leavingBroadPhaseBehavior;
 #if !HK_SOURCE_STATE
-    hknpThreadSafetyCheck m_threadSafetyCheck;
+    mutable hknpThreadSafetyCheck m_threadSafetyCheck;
 #endif
 };
+
+#include "havok/physics/physics/dynamics/world/hknpworld.inl"

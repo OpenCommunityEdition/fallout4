@@ -59,7 +59,7 @@ public:
     };
     struct REF_COL_DATA {
         REF_COL_DATA(int aiValue) : Location(NiPoint3::ZERO), Angle(NiPoint3::ZERO), fScale(-1.0f) {}
-        REF_COL_DATA();
+        REF_COL_DATA() : Location(NiPoint3::ZERO), Angle(NiPoint3::ZERO), fScale(-1.0f) {}
         bool operator==(const BGSStaticCollection::REF_COL_DATA &data) const { return memcmp(this, &data, 28) == 0; }
         bool operator!=(const BGSStaticCollection::REF_COL_DATA &data) const { return memcmp(this, &data, 28) != 0; }
         NiPoint3 Location;

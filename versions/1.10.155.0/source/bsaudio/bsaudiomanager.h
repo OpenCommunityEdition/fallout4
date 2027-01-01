@@ -170,7 +170,7 @@ public:
     static unsigned int OutstandingIOTasks();
     const BSAudioInit & QInitSettings() const { return InitSettings; }
     unsigned char QCurrentAsyncThreshold() const;
-    void SetAsyncThreshold(unsigned char aucThreshold);
+    void SetAsyncThreshold(unsigned char aucThreshold) { ucAsyncPriorityThreshold = BSMIN(aucThreshold, static_cast<unsigned char>(0xFF)); }
     void SignalSeekComplete(unsigned int auiSoundID);
 protected:
     BSAudioManager(const BSAudioManager &);

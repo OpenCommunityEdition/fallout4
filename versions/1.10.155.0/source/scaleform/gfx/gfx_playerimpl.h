@@ -1,7 +1,12 @@
 #pragma once
+#include "scaleform/gfx/gfx_asmovierootbase.h"
 #include "scaleform/gfx/gfx_asstring.h"
+#include "scaleform/gfx/gfx_displayobjcontainer.h"
 #include "scaleform/gfx/gfx_event.h"
+#include "scaleform/gfx/gfx_fontmanager.h"
 #include "scaleform/gfx/gfx_input.h"
+#include "scaleform/gfx/gfx_interactiveobject.h"
+#include "scaleform/gfx/gfx_moviedef.h"
 #include "scaleform/gfx/gfx_player.h"
 #include "scaleform/gfx/gfx_types.h"
 #include "scaleform/kernel/sf_array.h"
@@ -11,9 +16,13 @@
 #include "scaleform/render/render_color.h"
 #include "scaleform/render/render_constants.h"
 #include "scaleform/render/render_context.h"
+#include "scaleform/render/render_drawableimage.h"
 #include "scaleform/render/render_matrix2x4.h"
 #include "scaleform/render/render_screentoworld.h"
+#include "scaleform/render/render_treeshape.h"
+#include "scaleform/render/render_twips.h"
 #include "scaleform/render/render_types2d.h"
+#include <math.h>
 
 namespace Scaleform { class AmpMovieObjectDesc; class AmpStats; class File; class Log; class MemoryHeap; class StatBag; class String; struct ArrayDefaultPolicy; template <class T, class U, class V, class W, class X> class HashSet; template <class T, class U> class HashsetCachedEntry; template <class T, int U, class V> class ArrayPOD; template <class T, int U> struct AllocatorGH; template <class T> class FixedSizeHash; }
 namespace Scaleform { namespace GFx { class ASIntervalTimerIntf; class ASMovieRootBase; class ASStringManager; class CharacterHandle; class DisplayObjContainer; class DisplayObject; class DisplayObjectBase; class DrawingContext; class ExternalInterface; class ExternalLibPtr; class FSCommandHandler; class FontManager; class FontManagerStates; class FontResource; class IMECandidateListStyle; class ImageResource; class InteractiveObject; class LoadQueueEntry; class LoadQueueEntryMT; class LoadStates; class LoaderImpl; class MovieDef; class MovieDefImpl; class MovieDefRootNode; class MovieImpl; class MultitouchInterface; class Sprite; class StateBag; class StateBagImpl; class UserEventHandler; struct ASStringNode; struct FocusGroupDescr; struct ProcessFocusKeyInfo; struct ResourceBindData; }}
@@ -22,12 +31,20 @@ namespace Scaleform { namespace Render { namespace Text { class Allocator; }}}
 
 namespace Scaleform {
 
+namespace UTF8Util {
+
+UPInt DecodeString(wchar_t *pbuff, const char *putf8str, SPInt bytesLen);
+
+}  // namespace UTF8Util
+
 namespace GFx {
 
 class MovieDefRootNode : public Scaleform::ListNode<Scaleform::GFx::MovieDefRootNode>, public Scaleform::NewOverrideBase<327> {
 public:
-    virtual ~MovieDefRootNode();
-    MovieDefRootNode(Scaleform::GFx::MovieDefImpl *, bool);
+    virtual ~MovieDefRootNode() { }
+    MovieDefRootNode(Scaleform::GFx::MovieDefImpl * pdefImpl, bool importFlag) : SpriteRefCount(1), pDefImpl(pdefImpl), ImportFlag(importFlag) {
+    }
+
     unsigned int SpriteRefCount;  // 0x18
     Scaleform::GFx::MovieDefImpl * pDefImpl;  // 0x20
     unsigned int LoadingFrame;  // 0x28
@@ -38,12 +55,26 @@ public:
 
 class TabIndexSortFunctor {
 public:
-    bool operator()(const Scaleform::GFx::InteractiveObject *, const Scaleform::GFx::InteractiveObject *) const;
+    bool operator()(const Scaleform::GFx::InteractiveObject * a, const Scaleform::GFx::InteractiveObject * b) const {
+        return a->GetTabIndex() < b->GetTabIndex();
+    }
 };
 
 class AutoTabSortFunctor {
 public:
-    bool operator()(const Scaleform::GFx::InteractiveObject *, const Scaleform::GFx::InteractiveObject *) const;
+    bool operator()(const Scaleform::GFx::InteractiveObject * a, const Scaleform::GFx::InteractiveObject * b) const {
+        Render::Matrix2x4<float> ma, mb;
+        a->GetLevelMatrix(&ma);
+        b->GetLevelMatrix(&mb);
+        const Render::Rect<float> ra = ma.EncloseTransform(a->GetFocusRect());
+        const Render::Rect<float> rb = mb.EncloseTransform(b->GetFocusRect());
+        const Render::Point<float> ca((ra.x1 + ra.x2) * 0.5f, (ra.y1 + ra.y2) * 0.5f);
+        const Render::Point<float> cb((rb.x1 + rb.x2) * 0.5f, (rb.y1 + rb.y2) * 0.5f);
+        // On the same line: from left to right.;
+        if (fabsf(ra.y1 - rb.y1) <= 20 || fabsf(ra.y2 - rb.y2) <= 20 || fabsf(ca.y - cb.y) <= 20)
+            return ca.x < cb.x;
+        return ca.y < cb.y;
+    }
 };
 
 class ASIntervalTimerIntf : public Scaleform::RefCountBase<Scaleform::GFx::ASIntervalTimerIntf, 323> {
@@ -60,11 +91,23 @@ public:
 };
 
 struct FocusGroupDescr {
-    FocusGroupDescr(Scaleform::MemoryHeap *);
-    bool IsFocused(const Scaleform::GFx::InteractiveObject *) const;
-    void ResetFocus();
+    FocusGroupDescr(Scaleform::MemoryHeap * pheap) : TabableArray(pheap ? pheap : Memory::GetGlobalHeap()), LastFocusKeyCode(0), LastFocusedRect(0), FocusRectShown(false), TabableArrayStatus(0) {
+    }
+
+    bool IsFocused(const Scaleform::GFx::InteractiveObject * ch) const {
+        const Ptr<InteractiveObject> lastFocused = LastFocused;
+        return lastFocused == ch;
+    }
+
+    void ResetFocus() { LastFocused = NULL; }
     void ResetFocusDirection() { LastFocusKeyCode = 0; }
-    void ResetTabableArray();
+    void ResetTabableArray() {
+        if (TabableArrayStatus & 1) {
+            TabableArray.Resize(0);
+            TabableArrayStatus = 0;
+        }
+    }
+
     Scaleform::GFx::Sprite * GetModalClip(Scaleform::GFx::MovieImpl *);
 private:
     Scaleform::GFx::FocusGroupDescr * GetThis() { return this; }
@@ -80,7 +123,9 @@ public:
 };
 
 struct ProcessFocusKeyInfo : public Scaleform::NewOverrideBase<327> {
-    ProcessFocusKeyInfo();
+    ProcessFocusKeyInfo() : pFocusGroup(NULL), CurFocusIdx(-1), Prev_aRect(0), PrevKeyCode(0), KeyCode(0), KeyboardIndex(0), KeysState(0), ManualFocus(false), InclFocusEnabled(false), Initialized(false) {
+    }
+
     Scaleform::GFx::FocusGroupDescr * pFocusGroup;  // 0x0
     Scaleform::Ptr<Scaleform::GFx::InteractiveObject> CurFocused;  // 0x8
     int CurFocusIdx;  // 0x10
@@ -149,9 +194,15 @@ public:
     private:
         WideStringStorage(const Scaleform::GFx::MovieImpl::WideStringStorage &);
     public:
-        WideStringStorage(Scaleform::GFx::ASStringNode *);
-        virtual ~WideStringStorage();
-        const wchar_t * ToWStr();
+        WideStringStorage(Scaleform::GFx::ASStringNode * pnode) : pNode(pnode) {
+            
+                pNode->AddRef();
+                UTF8Util::DecodeString(reinterpret_cast<wchar_t *>(pData), pNode->pData, pNode->Size);
+            
+        }
+
+        virtual ~WideStringStorage() { pNode->Release(); }
+        const wchar_t * ToWStr() { return reinterpret_cast<const wchar_t *>(pData); }
     private:
         const Scaleform::GFx::MovieImpl::WideStringStorage & operator=(const Scaleform::GFx::MovieImpl::WideStringStorage &);
     public:
@@ -163,11 +214,28 @@ public:
         Scaleform::Ptr<Scaleform::GFx::InteractiveObject> pSprite;  // 0x8
     };
     struct ReturnValueHolder : public Scaleform::NewOverrideBase<323> {
-        ReturnValueHolder(Scaleform::GFx::ASStringManager *);
-        ~ReturnValueHolder();
-        char * PreAllocateBuffer(unsigned int);
+        ReturnValueHolder(Scaleform::GFx::ASStringManager * pmgr) : CharBuffer(NULL), CharBufferSize(0), StringArray(pmgr->CreateEmptyString()), StringArrayPos(0) {
+        }
+
+        ~ReturnValueHolder() {
+            if (CharBuffer)
+                Memory::Free(CharBuffer);
+        }
+
+        char * PreAllocateBuffer(unsigned int size) {
+            size = (size + 4095) & ~4095u;
+            if (CharBufferSize < size || (CharBufferSize > size && CharBufferSize - size > 4096)) {
+                if (CharBuffer)
+                    CharBuffer = static_cast<char *>(Memory::Realloc(CharBuffer, size));
+                else
+                    CharBuffer = static_cast<char *>(Memory::Alloc(size));
+                CharBufferSize = size;
+            }
+            return CharBuffer;
+        }
+
         void ResetPos() { StringArrayPos = 0; }
-        void ResizeStringArray(unsigned int);
+        void ResizeStringArray(unsigned int n) { StringArray.Resize(n < 1 ? 1 : n); }
         char * CharBuffer;  // 0x0
         unsigned int CharBufferSize;  // 0x8
         Scaleform::ArrayCC<Scaleform::GFx::ASString, 323, Scaleform::ArrayDefaultPolicy> StringArray;  // 0x10
@@ -175,7 +243,9 @@ public:
     };
     class DragState {
     public:
-        DragState();
+        DragState() : pCharacter(NULL), pTopmostEntity(NULL), LockCenter(false), Bound(false), BoundLT(0, 0), BoundRB(0, 0), CenterDelta(0, 0), MouseIndex(~0u) {
+        }
+
         void InitCenterDelta(bool, unsigned int);
         Scaleform::GFx::InteractiveObject * pCharacter;  // 0x0
         Scaleform::GFx::InteractiveObject * pTopmostEntity;  // 0x8
@@ -187,10 +257,14 @@ public:
         unsigned int MouseIndex;  // 0x2c
     };
     struct StickyVarNode : public Scaleform::NewOverrideBase<323> {
-        virtual ~StickyVarNode();
-        virtual void Assign(const Scaleform::GFx::MovieImpl::StickyVarNode &);
+        virtual ~StickyVarNode() { }
+        virtual void Assign(const Scaleform::GFx::MovieImpl::StickyVarNode & node) {
+            Name = node.Name;
+            Permanent = node.Permanent;
+        }
+
         StickyVarNode(const Scaleform::GFx::MovieImpl::StickyVarNode &);
-        StickyVarNode(const Scaleform::GFx::ASString &, bool);
+        StickyVarNode(const Scaleform::GFx::ASString & name, bool permanent) : Name(name), pNext(NULL), Permanent(permanent) { }
     private:
         const Scaleform::GFx::MovieImpl::StickyVarNode & operator=(const Scaleform::GFx::MovieImpl::StickyVarNode &);
     public:
@@ -199,8 +273,13 @@ public:
         bool Permanent;  // 0x18
     };
     struct IndirectTransPair {
-        IndirectTransPair();
-        void Clear();
+        IndirectTransPair() : OrigParentDepth(-1) { }
+        void Clear() {
+            TransformParent = NULL;
+            Obj = NULL;
+            OriginalParent = NULL;
+        }
+
         Scaleform::Ptr<Scaleform::Render::TreeNode> TransformParent;  // 0x0
         Scaleform::Ptr<Scaleform::GFx::DisplayObjectBase> Obj;  // 0x8
         Scaleform::Ptr<Scaleform::GFx::DisplayObjContainer> OriginalParent;  // 0x10
@@ -216,35 +295,64 @@ public:
     };
     typedef Scaleform::Render::Matrix2x4<float> Matrix;
     typedef Scaleform::GFx::Value::ObjectInterface ValueObjectInterface;
-    virtual void SetVerboseAction(bool);
-    virtual void SetActionErrorsSuppress(bool);
-    virtual bool AcceptAnimMovesWith3D() const;
-    Scaleform::Log * GetCachedLog() const;
-    Scaleform::GFx::KeyboardState * GetKeyboardState(unsigned int);
-    const Scaleform::GFx::KeyboardState * GetKeyboardState(unsigned int) const;
+    virtual void SetVerboseAction(bool v) {
+        if (v)
+            Flags |= Flag_VerboseAction;
+        else
+            Flags &= ~Flag_VerboseAction;
+    }
+
+    virtual void SetActionErrorsSuppress(bool v) {
+        if (v)
+            Flags |= Flag_SuppressActionErrors;
+        else
+            Flags &= ~Flag_SuppressActionErrors;
+    }
+
+    virtual bool AcceptAnimMovesWith3D() const { return (Flags2 & Flag2_AcceptAnimMovesWith3D) != 0; }
+    Scaleform::Log * GetCachedLog() const {
+        if (!(Flags & Flag_CachedLogFlag))
+            pCachedLog = GetLog();
+        return pCachedLog;
+    }
+
+    Scaleform::GFx::KeyboardState * GetKeyboardState(unsigned int keyboardIndex) {
+        return keyboardIndex < 1 ? &KeyboardStates[keyboardIndex] : NULL;
+    }
+
+    const Scaleform::GFx::KeyboardState * GetKeyboardState(unsigned int keyboardIndex) const {
+        return keyboardIndex < 1 ? &KeyboardStates[keyboardIndex] : NULL;
+    }
+
     void SetKeyboardListener(Scaleform::GFx::KeyboardState::IListener *);
     MovieImpl(Scaleform::MemoryHeap *);
     virtual ~MovieImpl();
     void SetASMovieRoot(Scaleform::GFx::ASMovieRootBase *);
-    bool Init(Scaleform::GFx::MovieDefImpl *);
-    Scaleform::GFx::ASStringManager * GetStringManager();
+    bool Init(Scaleform::GFx::MovieDefImpl * pdefImpl) { return pASMovieRoot->Init(pdefImpl); }
+    Scaleform::GFx::ASStringManager * GetStringManager() { return pASMovieRoot->GetStringManager(); }
     Scaleform::GFx::InteractiveObject * GetMainContainer() const { return pMainMovie; }
     void SetMainContainer(Scaleform::GFx::InteractiveObject * pmainMovie) { pMainMovie = pmainMovie; }
-    Scaleform::GFx::DisplayObjContainer * GetRootMovie(Scaleform::GFx::DisplayObject *) const;
+    Scaleform::GFx::DisplayObjContainer * GetRootMovie(Scaleform::GFx::DisplayObject * pch) const {
+        return pASMovieRoot->GetRootMovie(pch);
+    }
+
     void RegisterAuxASClasses();
     bool SetLevelMovie(int, Scaleform::GFx::DisplayObjContainer *);
     bool ReleaseLevelMovie(int);
-    void ClearDisplayList();
+    void ClearDisplayList() { pASMovieRoot->ClearDisplayList(); }
     void ClearPlayList();
     Scaleform::MemoryHeap * GetMovieHeap() const { return pHeap; }
-    Scaleform::GFx::InteractiveObject * FindTarget(const Scaleform::GFx::ASString &) const;
+    Scaleform::GFx::InteractiveObject * FindTarget(const Scaleform::GFx::ASString & path) const { return pASMovieRoot->FindTarget(path); }
     void SetDragState(const Scaleform::GFx::MovieImpl::DragState &);
     void GetDragState(unsigned int, Scaleform::GFx::MovieImpl::DragState *);
     void StopAllDrags();
     void StopDrag(unsigned int);
     bool IsDragging(unsigned int) const;
-    Scaleform::GFx::InteractiveObject * GetDraggingCharacter(unsigned int);
-    const Scaleform::GFx::InteractiveObject * GetDraggingCharacter(unsigned int) const;
+    Scaleform::GFx::InteractiveObject * GetDraggingCharacter(unsigned int mouseIndex) { return CurrentDragStates[mouseIndex].pCharacter; }
+    const Scaleform::GFx::InteractiveObject * GetDraggingCharacter(unsigned int mouseIndex) const {
+        return CurrentDragStates[mouseIndex].pCharacter;
+    }
+
     void StopDragCharacter(const Scaleform::GFx::InteractiveObject *);
     bool IsDraggingMouseIndex(unsigned int) const;
     void SetDragStateTopmostEntity(unsigned int, Scaleform::GFx::InteractiveObject *);
@@ -254,15 +362,18 @@ public:
             return 0;
         return &mMouseState[auiValue];
     }
-    const Scaleform::GFx::MouseState * GetMouseState(unsigned int) const;
+    const Scaleform::GFx::MouseState * GetMouseState(unsigned int mouseIndex) const {
+        return mouseIndex < 1 ? &mMouseState[mouseIndex] : NULL;
+    }
+
     virtual void GetMouseState(unsigned int, float *, float *, unsigned int *);
-    virtual void SetMouseCursorCount(unsigned int);
+    virtual void SetMouseCursorCount(unsigned int n) { MouseCursorCount = n <= 1 ? n : 1; }
     virtual unsigned int GetMouseCursorCount() const { return MouseCursorCount; }
-    virtual void SetControllerCount(unsigned int);
+    virtual void SetControllerCount(unsigned int n) { ControllerCount = n <= 1 ? n : 1; }
     virtual unsigned int GetControllerCount() const { return ControllerCount; }
     bool IsMouseSupportEnabled() const { return MouseCursorCount > 0; }
     float GetPixelScale() const;
-    double GetTimeElapsed() const;
+    double GetTimeElapsed() const { return double(TimeElapsed) / 1000000.0; }
     double GetTimeElapsedMs() const;
     unsigned __int64 GetTimeElapsedMks() const { return TimeElapsed; }
     float GetFrameTime() const;
@@ -282,30 +393,37 @@ public:
     virtual Scaleform::GFx::Movie::ScaleModeType GetViewScaleMode() const { return ViewScaleMode; }
     virtual void SetViewAlignment(Scaleform::GFx::Movie::AlignType);
     virtual Scaleform::GFx::Movie::AlignType GetViewAlignment() const { return ViewAlignment; }
-    virtual Scaleform::Render::Rect<float> GetVisibleFrameRect() const;
+    virtual Scaleform::Render::Rect<float> GetVisibleFrameRect() const { return Render::TwipsToPixels(VisibleFrameRect); }
     const Scaleform::Render::Rect<float> & GetVisibleFrameRectInTwips() const { return VisibleFrameRect; }
-    virtual Scaleform::Render::Rect<float> GetSafeRect() const;
-    virtual void SetSafeRect(const Scaleform::Render::Rect<float> &);
-    virtual void SetEdgeAAMode(Scaleform::Render::EdgeAAMode);
-    virtual Scaleform::Render::EdgeAAMode GetEdgeAAMode() const;
+    virtual Scaleform::Render::Rect<float> GetSafeRect() const { return SafeRect; }
+    virtual void SetSafeRect(const Scaleform::Render::Rect<float> & rect) { SafeRect = rect; }
+    virtual void SetEdgeAAMode(Scaleform::Render::EdgeAAMode edgeAA) { pRenderRoot->SetEdgeAAMode(edgeAA); }
+    virtual Scaleform::Render::EdgeAAMode GetEdgeAAMode() const { return pRenderRoot->GetEdgeAAMode(); }
     void UpdateViewport();
     virtual void SetBackgroundColor(const Scaleform::Render::Color);
     virtual void SetBackgroundAlpha(float);
-    virtual float GetBackgroundAlpha() const;
-    bool IsBackgroundSetByTag() const;
-    void SetBackgroundColorByTag(const Scaleform::Render::Color);
+    virtual float GetBackgroundAlpha() const { return BackgroundColor.GetAlpha() / 255.0f; }
+    bool IsBackgroundSetByTag() const { return (Flags & Flag_BackgroundSetByTag) != 0; }
+    void SetBackgroundColorByTag(const Scaleform::Render::Color color) {
+        SetBackgroundColor(color);
+        Flags |= Flag_BackgroundSetByTag;
+    }
+
     virtual float Advance(float, unsigned int, bool);
     virtual void Capture(bool);
     virtual const Scaleform::Render::ContextImpl::DisplayHandle<Scaleform::Render::TreeRoot> & GetDisplayHandle() const {
         return hDisplayRoot;
     }
-    virtual void SetCaptureThread(void *);
-    virtual void ShutdownRendering(bool);
-    virtual bool IsShutdownRenderingComplete() const;
+    virtual void SetCaptureThread(void * captureThreadId) { RenderContext.SetCaptureThreadId(captureThreadId); }
+    virtual void ShutdownRendering(bool wait) { RenderContext.Shutdown(wait); }
+    virtual bool IsShutdownRenderingComplete() const {
+        return RenderContext.IsShutdownComplete() && (!DIContext || DIContext->IsShutdownComplete());
+    }
+
     void AdvanceFrame(bool, float);
-    void InvalidateOptAdvanceList();
-    bool IsOptAdvanceListInvalid() const;
-    bool GetOptAdvListMarker() const;
+    void InvalidateOptAdvanceList() { Flags |= Flag_OptimizedAdvanceListInvalid; }
+    bool IsOptAdvanceListInvalid() const { return (Flags & Flag_OptimizedAdvanceListInvalid) != 0; }
+    bool GetOptAdvListMarker() const { return (Flags2 & Flag2_OptAdvListMarker) != 0; }
     void CheckOptPlaylistConsistency(Scaleform::GFx::InteractiveObject *, Scaleform::GFx::InteractiveObject *, bool) { }
     void CheckPlaylistConsistency(bool) { }
     void ProcessUnloadQueue();
@@ -319,18 +437,18 @@ public:
     void ClearIntervalTimer(int);
     void ShutdownTimers();
     void ShutdownTimersForMovieDef(Scaleform::GFx::MovieDefImpl *);
-    bool IsShutdowning() const;
+    bool IsShutdowning() const { return !pRenderRoot || (Flags2 & Flag2_Restarting) != 0; }
     virtual Scaleform::GFx::MovieDef * GetMovieDef() const;
-    Scaleform::GFx::LoaderImpl * GetLoaderImpl() const;
+    Scaleform::GFx::LoaderImpl * GetLoaderImpl() const { return pMainMovieDef->pLoaderImpl; }
     Scaleform::GFx::MovieDefImpl * GetMovieDefImpl() const { return pMainMovieDef; }
-    void SetMovieDefImpl(Scaleform::GFx::MovieDefImpl *);
+    void SetMovieDefImpl(Scaleform::GFx::MovieDefImpl * pdefImpl) { pMainMovieDef = pdefImpl; }
     virtual unsigned int GetCurrentFrame() const;
     virtual bool HasLooped() const;
     virtual void Restart(bool);
     virtual void GotoFrame(unsigned int);
     virtual bool GotoLabeledFrame(const char *, int);
     virtual void SetPause(bool);
-    virtual bool IsPaused() const;
+    virtual bool IsPaused() const { return (Flags & Flag_Paused) != 0; }
     virtual void SetPlayState(Scaleform::GFx::PlayState);
     virtual Scaleform::GFx::PlayState GetPlayState() const;
     virtual void SetVisible(bool);
@@ -344,45 +462,95 @@ public:
     virtual void SuspendGC(bool);
     virtual void ScheduleGC(unsigned int);
     virtual void PrintObjectsReport(unsigned long, Scaleform::Log *, const char *, Scaleform::Ptr<Scaleform::AmpMovieObjectDesc> *, Scaleform::MemoryHeap *);
-    virtual Scaleform::GFx::StateBag * GetStateBagImpl() const;
+    virtual Scaleform::GFx::StateBag * GetStateBagImpl() const { return pStateBag.GetPtr(); }
     void OnMovieFocus(bool);
-    virtual bool IsMovieFocused() const;
+    virtual bool IsMovieFocused() const { return (Flags & Flag_MovieIsFocused) != 0; }
     virtual bool GetDirtyFlag(bool);
     virtual void ForceUpdateImages();
     virtual void MakeAreaVisible(const Scaleform::Render::Rect<float> &, const Scaleform::Render::Rect<float> &, unsigned long);
     virtual void RestoreViewport();
     void ResetViewportMatrix();
-    void SetNoInvisibleAdvanceFlag(bool);
+    void SetNoInvisibleAdvanceFlag(bool v) {
+        if (v)
+            Flags |= Flag_NoInvisibleAdvanceFlag;
+        else
+            Flags &= ~Flag_NoInvisibleAdvanceFlag;
+    }
+
     void ClearNoInvisibleAdvanceFlag();
-    bool IsNoInvisibleAdvanceFlagSet() const;
-    void SetContinueAnimationFlag(bool);
+    bool IsNoInvisibleAdvanceFlagSet() const { return (Flags & Flag_NoInvisibleAdvanceFlag) != 0; }
+    void SetContinueAnimationFlag(bool v) {
+        if (v)
+            Flags |= Flag_ContinueAnimation;
+        else
+            Flags &= ~Flag_ContinueAnimation;
+    }
+
     void ClearContinueAnimationFlag();
-    bool IsContinueAnimationFlagSet() const;
-    void SetBidirectionalTextEnabledFlag(bool);
+    bool IsContinueAnimationFlagSet() const { return (Flags & Flag_ContinueAnimation) != 0; }
+    void SetBidirectionalTextEnabledFlag(bool v) {
+        if (v)
+            Flags2 |= Flag2_BidirectionalTextEnabled;
+        else
+            Flags2 &= ~Flag2_BidirectionalTextEnabled;
+    }
+
     void ClearBidirectionalTextEnabledFlag();
-    bool IsBidirectionalTextEnabled() const;
-    bool IsVerboseAction() const;
-    bool IsSuppressActionErrors() const;
-    bool IsLogRootFilenames() const;
-    bool IsLogChildFilenames() const;
-    bool IsLogLongFilenames() const;
-    bool IsAlwaysEnableKeyboardPress() const;
-    bool IsAlwaysEnableKeyboardPressSet() const;
-    void SetAlwaysEnableKeyboardPress(bool);
-    bool IsDisableFocusRolloverEvent() const;
-    bool IsDisableFocusRolloverEventSet() const;
-    void SetDisableFocusRolloverEvent(bool);
-    bool IsDisableFocusAutoRelease() const;
-    bool IsDisableFocusAutoReleaseSet() const;
-    void SetDisableFocusAutoRelease(bool);
-    bool IsDisableFocusAutoReleaseByMouseClick() const;
-    void SetDisableFocusAutoReleaseByMouseClick(bool);
-    bool IsAlwaysEnableFocusArrowKeys() const;
-    bool IsAlwaysEnableFocusArrowKeysSet() const;
-    void SetAlwaysEnableFocusArrowKeys(bool);
-    bool IsDisableFocusKeys() const;
-    bool IsDisableFocusKeysSet() const;
-    void SetDisableFocusKeys(bool);
+    bool IsBidirectionalTextEnabled() const { return (Flags2 & Flag2_BidirectionalTextEnabled) != 0; }
+    bool IsVerboseAction() const { return (Flags & Flag_VerboseAction) != 0; }
+    bool IsSuppressActionErrors() const { return (Flags & Flag_SuppressActionErrors) != 0; }
+    bool IsLogRootFilenames() const { return (Flags & Flag_LogRootFilenames) != 0; }
+    bool IsLogChildFilenames() const { return (Flags & Flag_LogChildFilenames) != 0; }
+    bool IsLogLongFilenames() const { return (Flags & Flag_LogLongFilenames) != 0; }
+    // Two bits at the shift: 0 is not set, 1 is true and -1 is false.
+    int GetTriState(unsigned shift) const {
+        const unsigned v = (Flags >> shift) & 3;
+        return v == 3 ? -1 : static_cast<int>(v);
+    }
+
+    bool IsAlwaysEnableKeyboardPress() const { return GetTriState(Shift_AlwaysEnableKeyboardPress) == 1; }
+    bool IsAlwaysEnableKeyboardPressSet() const { return GetTriState(Shift_AlwaysEnableKeyboardPress) != 0; }
+    void SetAlwaysEnableKeyboardPress(bool v) {
+        Flags &= ~(3UL << Shift_AlwaysEnableKeyboardPress);
+        Flags |= (static_cast<unsigned long>(v) & 3) << Shift_AlwaysEnableKeyboardPress;
+    }
+
+    bool IsDisableFocusRolloverEvent() const { return GetTriState(Shift_DisableFocusRolloverEvent) == 1; }
+    bool IsDisableFocusRolloverEventSet() const { return GetTriState(Shift_DisableFocusRolloverEvent) != 0; }
+    void SetDisableFocusRolloverEvent(bool v) {
+        Flags &= ~(3UL << Shift_DisableFocusRolloverEvent);
+        Flags |= (static_cast<unsigned long>(v) & 3) << Shift_DisableFocusRolloverEvent;
+    }
+
+    bool IsDisableFocusAutoRelease() const { return GetTriState(Shift_DisableFocusAutoRelease) == 1; }
+    bool IsDisableFocusAutoReleaseSet() const { return GetTriState(Shift_DisableFocusAutoRelease) != 0; }
+    void SetDisableFocusAutoRelease(bool v) {
+        Flags &= ~(3UL << Shift_DisableFocusAutoRelease);
+        Flags |= (static_cast<unsigned long>(v) & 3) << Shift_DisableFocusAutoRelease;
+    }
+
+    bool IsDisableFocusAutoReleaseByMouseClick() const { return (Flags & Flag_DisableFocusAutoRelByClick) != 0; }
+    void SetDisableFocusAutoReleaseByMouseClick(bool v) {
+        if (v)
+            Flags |= Flag_DisableFocusAutoRelByClick;
+        else
+            Flags &= ~Flag_DisableFocusAutoRelByClick;
+    }
+
+    bool IsAlwaysEnableFocusArrowKeys() const { return GetTriState(Shift_AlwaysEnableFocusArrowKeys) == 1; }
+    bool IsAlwaysEnableFocusArrowKeysSet() const { return GetTriState(Shift_AlwaysEnableFocusArrowKeys) != 0; }
+    void SetAlwaysEnableFocusArrowKeys(bool v) {
+        Flags &= ~(3UL << Shift_AlwaysEnableFocusArrowKeys);
+        Flags |= (static_cast<unsigned long>(v) & 3) << Shift_AlwaysEnableFocusArrowKeys;
+    }
+
+    bool IsDisableFocusKeys() const { return GetTriState(Shift_DisableFocusKeys) == 1; }
+    bool IsDisableFocusKeysSet() const { return GetTriState(Shift_DisableFocusKeys) != 0; }
+    void SetDisableFocusKeys(bool v) {
+        Flags &= ~(3UL << Shift_DisableFocusKeys);
+        Flags |= (static_cast<unsigned long>(v) & 3) << Shift_DisableFocusKeys;
+    }
+
     void InitFocusKeyInfo(Scaleform::GFx::ProcessFocusKeyInfo *, const Scaleform::GFx::InputEventsQueueEntry::KeyEntry &, bool, Scaleform::GFx::FocusGroupDescr *);
     void ProcessFocusKey(Scaleform::GFx::Event::EventType, const Scaleform::GFx::InputEventsQueueEntry::KeyEntry &, Scaleform::GFx::ProcessFocusKeyInfo *);
     void FinalizeProcessFocusKey(Scaleform::GFx::ProcessFocusKeyInfo *);
@@ -395,19 +563,31 @@ public:
     void ProcessGeolocation(const Scaleform::GFx::InputEventsQueueEntry *);
 protected:
     void FillTabableArray(const Scaleform::GFx::ProcessFocusKeyInfo *);
-    const Scaleform::GFx::FocusGroupDescr & GetFocusGroup(unsigned int) const;
-    Scaleform::GFx::FocusGroupDescr & GetFocusGroup(unsigned int);
+    const Scaleform::GFx::FocusGroupDescr & GetFocusGroup(unsigned int controllerIdx) const {
+        return FocusGroups[FocusGroupIndexes[controllerIdx]];
+    }
+
+    Scaleform::GFx::FocusGroupDescr & GetFocusGroup(unsigned int controllerIdx) { return FocusGroups[FocusGroupIndexes[controllerIdx]]; }
     void ResetMouseState();
     void ResetKeyboardState();
     void UpdateFocusRectRenderNodes();
 public:
-    unsigned int GetFocusGroupIndex(unsigned int) const;
+    unsigned int GetFocusGroupIndex(unsigned int controllerIdx) const { return FocusGroupIndexes[controllerIdx]; }
     unsigned long GetControllerMaskByFocusGroup(unsigned int);
     void HideFocusRect(unsigned int);
-    Scaleform::Ptr<Scaleform::GFx::InteractiveObject> GetFocusedCharacter(unsigned int);
+    Scaleform::Ptr<Scaleform::GFx::InteractiveObject> GetFocusedCharacter(unsigned int controllerIdx) {
+        return GetFocusGroup(controllerIdx).LastFocused;
+    }
+
     bool IsFocused(const Scaleform::GFx::InteractiveObject *) const;
-    bool IsFocused(const Scaleform::GFx::InteractiveObject *, unsigned int) const;
-    bool IsKeyboardFocused(const Scaleform::GFx::InteractiveObject *, unsigned int) const;
+    bool IsFocused(const Scaleform::GFx::InteractiveObject * ch, unsigned int controllerIdx) const {
+        return GetFocusGroup(controllerIdx).IsFocused(ch);
+    }
+
+    bool IsKeyboardFocused(const Scaleform::GFx::InteractiveObject * ch, unsigned int controllerIdx) const {
+        return GetFocusGroup(controllerIdx).IsFocused(ch) && IsFocusRectShown(controllerIdx);
+    }
+
     bool SetFocusTo(Scaleform::GFx::InteractiveObject *, unsigned int, Scaleform::GFx::FocusMovedType);
     virtual void ResetInputFocus(unsigned int);
     void ResetFocus(unsigned int);
@@ -415,7 +595,7 @@ public:
     bool QueueSetFocusTo(Scaleform::GFx::InteractiveObject *, Scaleform::GFx::InteractiveObject *, unsigned int, Scaleform::GFx::FocusMovedType, Scaleform::GFx::ProcessFocusKeyInfo *);
     void TransferFocus(Scaleform::GFx::InteractiveObject *, unsigned int, Scaleform::GFx::FocusMovedType);
     void SetKeyboardFocusTo(Scaleform::GFx::InteractiveObject *, unsigned int, Scaleform::GFx::FocusMovedType);
-    bool IsFocusRectShown(unsigned int) const;
+    bool IsFocusRectShown(unsigned int controllerIdx) const { return GetFocusGroup(controllerIdx).FocusRectShown; }
     void ResetTabableArrays();
     void ResetFocusStates();
     void ActivateFocusCapture(unsigned int);
@@ -423,7 +603,7 @@ public:
     Scaleform::GFx::Sprite * GetModalClip(unsigned int);
     virtual bool SetControllerFocusGroup(unsigned int, unsigned int);
     virtual unsigned int GetControllerFocusGroup(unsigned int) const;
-    unsigned int GetFocusGroupCount() const;
+    unsigned int GetFocusGroupCount() const { return FocusGroupsCnt; }
     void AddTopmostLevelCharacter(Scaleform::GFx::InteractiveObject *);
     void RemoveTopmostLevelCharacter(Scaleform::GFx::DisplayObjectBase *);
     void SetIMECandidateListStyle(const Scaleform::GFx::IMECandidateListStyle &);
@@ -436,20 +616,32 @@ public:
     Scaleform::GFx::FontManager * FindFontManager(Scaleform::GFx::MovieDefImpl *);
     static bool ReadTextData(Scaleform::String *, Scaleform::File *, int *, bool);
     static bool ReadBinaryData(Scaleform::ArrayPOD<unsigned char, 2, Scaleform::ArrayDefaultPolicy> *, Scaleform::File *, int *);
-    virtual bool IsExitRequested() const;
-    void RequestExit();
-    void SetAcceptAnimMovesWith3D(bool);
+    virtual bool IsExitRequested() const { return (Flags & Flag_ExitRequested) != 0; }
+    void RequestExit() { Flags |= Flag_ExitRequested; }
+    void SetAcceptAnimMovesWith3D(bool v) {
+        if (v)
+            Flags2 |= Flag2_AcceptAnimMovesWith3D;
+        else
+            Flags2 &= ~Flag2_AcceptAnimMovesWith3D;
+    }
+
     bool FindExportedResource(Scaleform::GFx::MovieDefImpl *, Scaleform::GFx::ResourceBindData *, const Scaleform::String &);
-    Scaleform::Render::ContextImpl::Context & GetRenderContext();
+    Scaleform::Render::ContextImpl::Context & GetRenderContext() { return RenderContext; }
     Scaleform::Render::DrawableImageContext * GetDrawableImageContext();
-    void SetThreadCommandQueue(Scaleform::Render::ThreadCommandQueue *);
-    Scaleform::Render::TreeRoot * GetRenderRoot();
+    void SetThreadCommandQueue(Scaleform::Render::ThreadCommandQueue * pqueue) { pRTCommandQueue = pqueue; }
+    Scaleform::Render::TreeRoot * GetRenderRoot() { return pRenderRoot; }
     Scaleform::GFx::DrawingContext * CreateDrawingContext();
     void AddMovieDefToKillList(Scaleform::GFx::MovieDefImpl *);
     void ProcessMovieDefToKillList();
-    bool DoesStageAutoOrients() const;
-    virtual void SetStageAutoOrients(bool);
-    Scaleform::GFx::OrientationEvent::OrientationType GetDeviceOrientation() const;
+    bool DoesStageAutoOrients() const { return (Flags & Flag_StageAutoOrients) != 0; }
+    virtual void SetStageAutoOrients(bool v) {
+        if (v)
+            Flags |= Flag_StageAutoOrients;
+        else
+            Flags &= ~Flag_StageAutoOrients;
+    }
+
+    Scaleform::GFx::OrientationEvent::OrientationType GetDeviceOrientation() const { return DeviceOrientation; }
     void SetDeviceOrientation(Scaleform::GFx::OrientationEvent::OrientationType);
     Scaleform::GFx::MovieImpl::ReturnValueHolder * GetRetValHolder();
 private:
@@ -477,14 +669,25 @@ public:
     virtual void SetViewMatrix3D(const Scaleform::Render::Matrix3x4<float> &);
     virtual void GetProjectionMatrix3D(Scaleform::Render::Matrix4x4<float> *);
     virtual void SetProjectionMatrix3D(const Scaleform::Render::Matrix4x4<float> &);
-    void SetNormalizedScreenCoords(const Scaleform::Render::Point<float> &);
+    void SetNormalizedScreenCoords(const Scaleform::Render::Point<float> & screenPt) {
+        const float x = (screenPt.x - Render::PixelsToTwips(ViewOffsetX)) / VisibleFrameRect.Width() * 2 - 1;
+        const float y = -((screenPt.y - Render::PixelsToTwips(ViewOffsetY)) / VisibleFrameRect.Height() * 2 - 1);
+        ScreenToWorld.SetNormalizedScreenCoords(x, y);
+    }
+
     bool Is3D() const;
     void AddIndirectTransformPair(Scaleform::GFx::DisplayObjContainer *, Scaleform::Render::TreeNode *, Scaleform::GFx::DisplayObjectBase *);
     Scaleform::GFx::MovieImpl::IndirectTransPair RemoveIndirectTransformPair(Scaleform::GFx::DisplayObjectBase *);
     void ClearIndirectTransformPairs();
     void UpdateTransformParent(Scaleform::GFx::DisplayObjectBase *, Scaleform::GFx::DisplayObjectBase *);
-    bool AreRegisteredFontsChanged() const;
-    void SetRegisteredFontsChanged(bool);
+    bool AreRegisteredFontsChanged() const { return (Flags2 & Flag2_RegisteredFontsChanged) != 0; }
+    void SetRegisteredFontsChanged(bool v) {
+        if (v)
+            Flags2 |= Flag2_RegisteredFontsChanged;
+        else
+            Flags2 &= ~Flag2_RegisteredFontsChanged;
+    }
+
     bool RegisterFont(Scaleform::GFx::MovieDef *, Scaleform::GFx::FontResource *);
     Scaleform::GFx::FontResource * FindRegisteredFont(const char *, unsigned int, Scaleform::GFx::MovieDef **) const;
     void UnregisterFonts(Scaleform::GFx::MovieDefImpl *);
@@ -514,7 +717,7 @@ public:
     Scaleform::Render::Rect<float> SafeRect;  // 0x100
     Scaleform::Render::Matrix2x4<float> ViewportMatrix;  // 0x110
     Scaleform::Render::ScreenToWorld ScreenToWorld;  // 0x130
-    Scaleform::Ptr<Scaleform::Log> pCachedLog;  // 0x220
+    mutable Scaleform::Ptr<Scaleform::Log> pCachedLog;  // 0x220
     Scaleform::Ptr<Scaleform::GFx::UserEventHandler> pUserEventHandler;  // 0x228
     Scaleform::Ptr<Scaleform::GFx::FSCommandHandler> pFSCommandHandler;  // 0x230
     Scaleform::Ptr<Scaleform::GFx::ExternalInterface> pExtIntfHandler;  // 0x238

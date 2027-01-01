@@ -1,4 +1,5 @@
 #pragma once
+#include "bscore/bscoremessage.h"
 #include "bssystem/bsbasicstreamer.h"
 #include "bscore/memorymanager.h"
 #include "bssystem/bsfixedstring.h"
@@ -78,6 +79,12 @@ private:
 #endif
 };
 
+#ifdef BETAVERSION
+namespace BSCoreMessage {
+void Warning(WARNING_TYPES aeType, const char *apFormat, ...);
+}
+#endif
+
 template <int T>
 class BGSTypedKeywordValue {
 public:
@@ -88,8 +95,18 @@ public:
     void Load(unsigned int auiID, TESForm *apOwner) {
         BGSKeyword *pkeyword = reinterpret_cast<BGSKeyword *>(static_cast<size_t>(auiID));
         TESForm::InitItemT(pkeyword, auiID, apOwner);
+#ifdef BETAVERSION
+        bool bvalid = false;
+        if (pkeyword) {
+            KeywordIndex = BGSKeyword::GetIndexForTypedKeyword(pkeyword, static_cast<BGSKeyword::KeywordType>(T));
+            bvalid = KeywordIndex != BGSKeyword::InvalidTypedKeywordIndexC;
+        }
+        if (!bvalid && auiID)
+            BSWARNING(WARN_MASTERFILE, "Invalid Typed Keyword (%08X) on form '%s' (%08X)", auiID, apOwner->GetFormEditorID(), apOwner->GetFormID());
+#else
         if (pkeyword)
             KeywordIndex = BGSKeyword::GetIndexForTypedKeyword(pkeyword, static_cast<BGSKeyword::KeywordType>(T));
+#endif
     }
     void Load(BSStreamer::ScrapStreamer &arStream, TESForm *apOwner) {
         unsigned int uiid;

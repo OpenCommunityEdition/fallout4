@@ -3,6 +3,7 @@
 #include "scaleform/gfx/gfx_tags.h"
 #include "scaleform/kernel/sf_refcount.h"
 #include "scaleform/render/render_shapedatadefs.h"
+#include "scaleform/render/render_shapemeshprovider.h"
 #include "scaleform/render/render_types2d.h"
 
 namespace Scaleform { struct ArrayDefaultPolicy; template <class T, int U, class V> class Array; }
@@ -27,13 +28,23 @@ enum FillType {
 };
 
 class ShapeDataBase : public Scaleform::Render::ShapeDataInterface {
+    enum {
+        Flags_TexturedFill = 1,
+        Flags_Sfactor20,
+        Flags_NeedsResolving = 4,
+        Flags_NonZeroFill = 8,
+        Flags_ValidBounds = 0x10,
+        Flags_StylesSupport = 0x40,
+        Flags_S9GSupport = 0x80
+    };
+
 public:
     enum EmptyShape {
         Empty_Shape,
     };
-    virtual Scaleform::Render::Rect<float> GetBoundsLocal() const;
+    virtual Scaleform::Render::Rect<float> GetBoundsLocal() const { return Render::Rect<float>(0); }
     virtual void SetBoundsLocal(const Scaleform::Render::Rect<float> &) { }
-    virtual Scaleform::Render::Rect<float> GetRectBoundsLocal() const;
+    virtual Scaleform::Render::Rect<float> GetRectBoundsLocal() const { return Render::Rect<float>(0); }
     virtual void SetRectBoundsLocal(const Scaleform::Render::Rect<float> &) { }
     virtual bool Read(Scaleform::GFx::LoadProcess *, Scaleform::GFx::TagType, unsigned int, bool) = 0;
     virtual Scaleform::GFx::ShapeDataBase * Clone() const = 0;
@@ -68,8 +79,8 @@ private:
 
 class ConstShapeNoStyles : public Scaleform::GFx::ShapeDataBase {
 public:
-    ConstShapeNoStyles(Scaleform::GFx::ShapeDataBase::EmptyShape);
-    ConstShapeNoStyles();
+    ConstShapeNoStyles(Scaleform::GFx::ShapeDataBase::EmptyShape e) : ShapeDataBase(e) { }
+    ConstShapeNoStyles() { }
     virtual unsigned int GetFillStyleCount() const { return 0; }
     virtual unsigned int GetStrokeStyleCount() const { return 0; }
     virtual void GetFillStyle(unsigned int, Scaleform::Render::FillStyleType *) const { }
@@ -81,13 +92,15 @@ public:
 class ConstShapeWithStyles : public Scaleform::GFx::ShapeDataBase {
 public:
     ConstShapeWithStyles(const Scaleform::GFx::ConstShapeWithStyles &);
-    ConstShapeWithStyles(Scaleform::GFx::ShapeDataBase::EmptyShape);
-    ConstShapeWithStyles();
+    ConstShapeWithStyles(Scaleform::GFx::ShapeDataBase::EmptyShape e) : ShapeDataBase(e), Styles(NULL), FillStylesNum(0), StrokeStylesNum(0), Bound(0), RectBound(0) {
+    }
+
+    ConstShapeWithStyles() : Styles(NULL), FillStylesNum(0), StrokeStylesNum(0), Bound(0), RectBound(0) { }
     virtual ~ConstShapeWithStyles();
-    virtual Scaleform::Render::Rect<float> GetBoundsLocal() const;
-    virtual void SetBoundsLocal(const Scaleform::Render::Rect<float> &);
-    virtual Scaleform::Render::Rect<float> GetRectBoundsLocal() const;
-    virtual void SetRectBoundsLocal(const Scaleform::Render::Rect<float> &);
+    virtual Scaleform::Render::Rect<float> GetBoundsLocal() const { return Bound; }
+    virtual void SetBoundsLocal(const Scaleform::Render::Rect<float> & r) { Bound = r; }
+    virtual Scaleform::Render::Rect<float> GetRectBoundsLocal() const { return RectBound; }
+    virtual void SetRectBoundsLocal(const Scaleform::Render::Rect<float> & r) { RectBound = r; }
     virtual unsigned int GetFillStyleCount() const { return FillStylesNum; }
     virtual unsigned int GetStrokeStyleCount() const { return StrokeStylesNum; }
     virtual void GetFillStyle(unsigned int, Scaleform::Render::FillStyleType *) const;
@@ -106,19 +119,22 @@ private:
 
 class SwfShapeCharacterDef : public Scaleform::GFx::ShapeBaseCharacterDef {
 public:
-    virtual void SetRectBoundsLocal(const Scaleform::Render::Rect<float> &);
+    virtual void SetRectBoundsLocal(const Scaleform::Render::Rect<float> & r) { pShape->SetRectBoundsLocal(r); }
     SwfShapeCharacterDef(Scaleform::GFx::ShapeDataBase *);
 protected:
     SwfShapeCharacterDef();
 public:
     virtual Scaleform::Render::Rect<float> GetBoundsLocal(float) const;
     virtual Scaleform::Render::Rect<float> GetRectBoundsLocal(float) const;
-    virtual bool DefPointTestLocal(const Scaleform::Render::Point<float> &, bool, const Scaleform::GFx::DisplayObjectBase *) const;
+    virtual bool DefPointTestLocal(const Scaleform::Render::Point<float> & pt, bool testShape, const Scaleform::GFx::DisplayObjectBase * pinst) const {
+        return pShape->DefPointTestLocal(pShapeMeshProvider, pt, testShape, pinst);
+    }
+
     virtual unsigned long ComputeGeometryHash() const { return 0; }
     virtual bool IsEqualGeometry(const Scaleform::GFx::ShapeBaseCharacterDef &) const { return false; }
-    virtual Scaleform::Render::ShapeDataInterface * GetShape();
+    virtual Scaleform::Render::ShapeDataInterface * GetShape() { return pShape; }
     virtual Scaleform::Ptr<Scaleform::Render::ShapeMeshProvider> BindResourcesInStyles(const Scaleform::GFx::ResourceBinding &) const;
-    virtual bool NeedsResolving() const;
+    virtual bool NeedsResolving() const { return (pShape->GetFlags() & 4) != 0; }
 protected:
     Scaleform::Ptr<Scaleform::GFx::ShapeDataBase> pShape;  // 0x28
 };
@@ -126,12 +142,12 @@ protected:
 class ImageShapeCharacterDef : public Scaleform::GFx::ShapeBaseCharacterDef {
 public:
     ImageShapeCharacterDef(Scaleform::GFx::ImageResource *, Scaleform::GFx::ImageCreator *, bool);
-    virtual Scaleform::Render::Rect<float> GetBoundsLocal(float) const;
-    virtual Scaleform::Render::Rect<float> GetRectBoundsLocal(float) const;
+    virtual Scaleform::Render::Rect<float> GetBoundsLocal(float morphRatio) const { return pShapeMeshProvider->GetIdentityBounds(); }
+    virtual Scaleform::Render::Rect<float> GetRectBoundsLocal(float morphRatio) const { return GetBoundsLocal(0); }
     virtual bool DefPointTestLocal(const Scaleform::Render::Point<float> &, bool, const Scaleform::GFx::DisplayObjectBase *) const;
     virtual unsigned long ComputeGeometryHash() const { return 0; }
     virtual bool IsEqualGeometry(const Scaleform::GFx::ShapeBaseCharacterDef &) const { return false; }
-    virtual Scaleform::Render::ShapeDataInterface * GetShape();
+    virtual Scaleform::Render::ShapeDataInterface * GetShape() { return pShape; }
 protected:
     Scaleform::Ptr<Scaleform::Render::ShapeDataInterface> pShape;  // 0x28
 };

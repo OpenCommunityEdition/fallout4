@@ -57,11 +57,15 @@ struct GlyphParam {
         OutlineMask = 0xf000,
     };
     void Clear();
-    float GetFontSize() const;
+    float GetFontSize() const { return static_cast<float>(FontSize) * 0.0625f; }
     bool IsOptRead() const { return Flags & 1; }
     bool IsAutoFit() const { return (Flags >> 1) & 1; }
     bool IsBitmapFont() const { return (Flags >> 8) & 1; }
-    float GetStretch() const;
+    float GetStretch() const {
+        if ((Flags & Stretch) != 0)
+            return 2.5f;
+        return 1.0f;
+    }
     bool GetUseRaster() const;
     bool IsFauxBold() const { return (Flags >> 3) & 1; }
     bool IsFauxItalic() const { return (Flags >> 4) & 1; }
@@ -72,7 +76,9 @@ struct GlyphParam {
     float GetBlurY() const { return static_cast<float>(BlurY) * 0.0625f; }
     float GetBlurStrength() const { return static_cast<float>(BlurStrength) * 0.0625f; }
     unsigned int GetOutline() const { return Flags >> 12; }
-    void SetFontSize(float);
+    void SetFontSize(float afValue) {
+        FontSize = static_cast<unsigned short>(static_cast<__int64>(floor(static_cast<double>(afValue) * 16.0)));
+    }
     void SetOptRead(bool abValue) {
         if (abValue)
             Flags |= OptRead;
@@ -130,6 +136,10 @@ struct GlyphParam {
 };
 
 struct TextFieldParam {
+    enum {
+        ShadowDisabled = 1,
+    };
+
     void Clear();
     TextFieldParam();
     Scaleform::Render::GlyphParam TextParam;  // 0x0

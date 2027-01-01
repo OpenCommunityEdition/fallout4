@@ -1,4 +1,5 @@
 #pragma once
+#include "scaleform/gfx/gfx_displayobject.h"
 #include "scaleform/kernel/sf_array.h"
 #include "scaleform/kernel/sf_memory.h"
 
@@ -22,18 +23,34 @@ public:
         enum FrameFlags {
             Flag_MarkedForRemove = 1,
         };
-        DisplayEntry(const Scaleform::GFx::DisplayList::DisplayEntry &);
+        DisplayEntry(const Scaleform::GFx::DisplayList::DisplayEntry & src) : pCharacter(NULL) { operator=(src); }
         DisplayEntry() : pCharacter(0), TreeIndex(0xFFFFFFFF), MaskTreeIndex(0xFFFFFFFF) {}
-        ~DisplayEntry();
-        void operator=(const Scaleform::GFx::DisplayList::DisplayEntry &);
-        void SetDisplayObject(Scaleform::GFx::DisplayObjectBase *);
+        ~DisplayEntry() {
+            if (pCharacter)
+                pCharacter->Release();
+        }
+
+        void operator=(const Scaleform::GFx::DisplayList::DisplayEntry & src) {
+            SetDisplayObject(src.pCharacter);
+            TreeIndex = src.TreeIndex;
+            MaskTreeIndex = src.MaskTreeIndex;
+        }
+
+        void SetDisplayObject(Scaleform::GFx::DisplayObjectBase * pch) {
+            if (pCharacter)
+                pCharacter->Release();
+            pCharacter = pch;
+            if (pCharacter)
+                pCharacter->AddRef();
+        }
+
         Scaleform::GFx::DisplayObjectBase * GetDisplayObject() const { return pCharacter; }
-        int GetDepth() const;
-        int GetClipDepth() const;
-        bool IsMarkedForRemove() const;
+        int GetDepth() const { return pCharacter->GetDepth(); }
+        int GetClipDepth() const { return pCharacter->GetClipDepth(); }
+        bool IsMarkedForRemove() const { return pCharacter->IsMarkedForRemove(); }
         bool CanAdvanceChar() const;
-        void MarkForRemove(bool);
-        void ClearMarkForRemove();
+        void MarkForRemove(bool v) { pCharacter->MarkForRemove(v); }
+        void ClearMarkForRemove() { pCharacter->ClearMarkForRemove(); }
         bool IsInRenderTree() const { return TreeIndex != 0xFFFFFFFF; }
         bool IsMaskedTreeNode() const { return MaskTreeIndex != 0xFFFFFFFF; }
     private:
@@ -47,20 +64,27 @@ public:
         virtual void Visit(const Scaleform::GFx::ASString &, Scaleform::GFx::InteractiveObject *) = 0;
     };
     struct DepthToIndexMapElem {
-        DepthToIndexMapElem(int aiValue, unsigned int auiValue) : Depth(aiValue), Index(auiValue) {}
+        DepthToIndexMapElem(int depth = -1, unsigned int index = ~0u) : Depth(depth), Index(index) { }
         int Depth;  // 0x0
         unsigned int Index;  // 0x4
     };
     struct DepthToIndexContainer : public Scaleform::NewOverrideBase<322> {
-        void SetElement(unsigned __int64, int, unsigned int);
-        void SetSize(unsigned __int64);
+        void SetElement(unsigned __int64 i, int depth, unsigned int index) {
+            const DepthToIndexMapElem elem(depth, index);
+            if (i < Array.GetSize())
+                Array[i] = elem;
+            else
+                Array.PushBack(elem);
+        }
+
+        void SetSize(unsigned __int64 n) { Array.Resize(n); }
         const Scaleform::GFx::DisplayList::DepthToIndexMapElem &operator[](unsigned __int64 aiValue) const { return Array[aiValue]; }
         Scaleform::GFx::DisplayList::DepthToIndexMapElem &operator[](unsigned __int64 aiValue) { return Array[aiValue]; }
         unsigned __int64 GetSize() const { return Array.GetSize(); }
         Scaleform::ArrayLH<Scaleform::GFx::DisplayList::DepthToIndexMapElem, 2, Scaleform::ArrayDefaultPolicy> Array;  // 0x0
     };
 private:
-    static int DepthLess(const Scaleform::GFx::DisplayList::DisplayEntry &, int);
+    static int DepthLess(const Scaleform::GFx::DisplayList::DisplayEntry & entry, int depth) { return entry.GetDepth() < depth; }
     static int DepthLess1(const Scaleform::GFx::DisplayList::DepthToIndexMapElem & depthToIndexMapElem, int value) {
         return depthToIndexMapElem.Depth < value;
     }
@@ -74,7 +98,7 @@ private:
     bool SwapRenderTreeNodes(Scaleform::GFx::DisplayObjectBase *, unsigned __int64, unsigned __int64);
 public:
     DisplayList();
-    ~DisplayList();
+    ~DisplayList() { delete DepthToIndexMap; }
     void AddDisplayObject(Scaleform::GFx::DisplayObjectBase *, unsigned __int64, Scaleform::GFx::DisplayObjectBase *);
     void AddDisplayObject(Scaleform::GFx::DisplayObjectBase *, const Scaleform::GFx::CharPosInfo &, Scaleform::GFx::DisplayObjectBase *, unsigned long);
     void AddEntryAtIndex(Scaleform::GFx::DisplayObjectBase *, unsigned __int64, Scaleform::GFx::DisplayObjectBase *);
@@ -98,7 +122,7 @@ public:
     bool SwapEntriesAtIndexes(Scaleform::GFx::DisplayObjectBase *, unsigned __int64, unsigned __int64);
     int GetLargestDepthInUse() const;
     unsigned __int64 GetCount() const { return DisplayObjectArray.GetSize(); }
-    Scaleform::GFx::DisplayObjectBase * GetDisplayObject(unsigned __int64) const;
+    Scaleform::GFx::DisplayObjectBase * GetDisplayObject(unsigned __int64 index) const { return DisplayObjectArray[index].GetDisplayObject(); }
     Scaleform::GFx::DisplayObjectBase * GetCharacterAtDepth(int, Scaleform::GFx::ResourceId, unsigned __int64 *) const;
     Scaleform::GFx::DisplayList::DisplayEntry &GetDisplayEntry(unsigned __int64 aiValue) { return DisplayObjectArray[aiValue]; }
     const Scaleform::GFx::DisplayList::DisplayEntry &GetDisplayEntry(unsigned __int64 aiValue) const { return DisplayObjectArray[aiValue]; }

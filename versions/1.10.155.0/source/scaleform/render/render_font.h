@@ -15,7 +15,7 @@ namespace Render {
 
 class GlyphRaster : public Scaleform::RefCountBaseNTS<Scaleform::Render::GlyphRaster, 75> {
 public:
-    GlyphRaster();
+    GlyphRaster() : Width(0), Height(0), OriginX(0), OriginY(0), HintedSize(0) {}
     Scaleform::ArrayLH_POD<unsigned char, 75, Scaleform::ArrayDefaultPolicy> Raster;  // 0x10
     unsigned int Width;  // 0x28
     unsigned int Height;  // 0x2c
@@ -118,10 +118,10 @@ public:
     unsigned int GetFontStyleFlags() const { return Flags & 3; }
     unsigned int GetCreateFontFlags() const { return Flags & 0x303; }
     bool IsItalic() const { return Flags & 1; }
-    bool IsBold() const;
-    bool IsDeviceFont() const;
-    bool HasNativeHinting() const;
-    bool IsRasterOnly() const;
+    bool IsBold() const { return ((Flags >> 1) & 1) != 0; }
+    bool IsDeviceFont() const { return ((Flags >> 4) & 1) != 0; }
+    bool HasNativeHinting() const { return ((Flags >> 5) & 1) != 0; }
+    bool IsRasterOnly() const { return ((Flags >> 7) & 1) != 0; }
     Scaleform::Render::Font::FontFlags GetCodePage() const {
         return static_cast<Scaleform::Render::Font::FontFlags>(Flags & FF_CodePage_Mask);
     }
@@ -139,7 +139,10 @@ public:
     bool MatchFontFlags(unsigned int auiValue) const {
         return ((((auiValue & 0x300) != 0 ? 768 : 0) | (auiValue & 0x10) | 3) & Flags) == (auiValue & 0x313);
     }
-    bool MatchFont(const char *, unsigned int) const;
+    bool MatchFont(const char *apString, unsigned int auiValue) const {
+        return ((((auiValue & 0x300) != 0 ? 768 : 0) | (auiValue & 0x10) | 3) & Flags) == (auiValue & 0x313) &&
+            Scaleform::String::CompareNoCase(GetName(), apString) == 0;
+    }
     unsigned short GetLowerCaseTop(Scaleform::Render::GlyphCache *);
     unsigned short GetUpperCaseTop(Scaleform::Render::GlyphCache *);
 protected:

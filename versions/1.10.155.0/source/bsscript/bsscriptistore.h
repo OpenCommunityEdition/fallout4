@@ -15,7 +15,7 @@ public:
     virtual bool GetIsEOS() const = 0;
     IStore() {}
     virtual ~IStore() {  }
-    virtual BSStorageDefs::ErrorCode Write(unsigned __int64, const unsigned char *) { return BSStorageDefs::NOTSUPPORTED; }
+    virtual BSStorageDefs::ErrorCode Write(unsigned __int64, const unsigned char *const) { return BSStorageDefs::NOTSUPPORTED; }
 };
 
 }  // namespace BSScript
