@@ -11,6 +11,7 @@
 #include "game/ai/combat/combatobject.h"
 #include "game/ai/combat/combatpath.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
+#include "shared/misc/handletypes.h"
 
 class AITimeStamp;
 class Actor;

@@ -194,7 +194,8 @@ class RemoveOutfitItemsFunctor : public TESObjectREFR::HandleOutfitItemsFunctor 
 public:
     RemoveOutfitItemsFunctor(unsigned int auiOutfitID, TESObjectREFR &arInventoryOwner);
     virtual BSContainer::ForEachResult operator()(const BGSInventoryItem &arTuple);
-    virtual BSContainer::ForEachResult operator()(const BSTTuple<TESBoundObject *, TESObjectREFR::HandleOutfitItemsFunctor::SecondData> &arTuple);
+    virtual BSContainer::ForEachResult operator()(const BSTTuple<TESBoundObject *,
+            TESObjectREFR::HandleOutfitItemsFunctor::SecondData> &arTuple);
 };
 
 class AddCalcedObjectToInventoryFunctor {

@@ -25,7 +25,7 @@ public:
     InventoryFilter();
     void AddFilter(const TESForm *apFilterForm);
     void RemoveFilter(const TESForm *apFilterForm);
-    bool QHasFilters() const;
+    bool QHasFilters() const { return Filters.QSize() != 0; }
     bool PassesFilter(const TESForm *apBaseObject, const TESObjectREFR *apRefr) const;
     bool Save(BSStorage &arStorage) const;
     static bool SaveEmpty(BSStorage &arStorage);

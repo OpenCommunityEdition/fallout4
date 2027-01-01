@@ -34,7 +34,7 @@ public:
     struct ElementDecl {
         static const hkClass &staticClass();
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(ElementDecl);
-        ElementDecl(hkFinishLoadedObjectFlag);
+        ElementDecl(hkFinishLoadedObjectFlag f) : m_channelID(f) {}
         ElementDecl(DataUsage, DataType, unsigned char, const char *);
         ElementDecl();
         static const hkInternalClassMember Members[];

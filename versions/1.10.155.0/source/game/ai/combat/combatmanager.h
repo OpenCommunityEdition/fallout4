@@ -4,6 +4,7 @@
 #include "game/ai/aitimer.h"
 #include "game/ai/combat/combatdefs.h"
 #include "gamebryo/corelibs/nimain/nitarray.h"
+#include "shared/misc/handletypes.h"
 
 class Actor;
 class BGSExplosion;

@@ -37,19 +37,19 @@ public:
     };
     struct StartElement : public Node {
         HK_DECLARE_CLASS_ALLOCATOR(StartElement);
-        StartElement(const char *);
+        StartElement(const char *elementName) : Node(START_ELEMENT), name(elementName) {}
         const char *getAttribute(const char *, const char *) const;
         hkStringPtr name;
         hkArray<Attribute, hkContainerHeapAllocator> attributes;
     };
     struct EndElement : public Node {
         HK_DECLARE_CLASS_ALLOCATOR(EndElement);
-        EndElement(const char *);
+        EndElement(const char *elementName) : Node(END_ELEMENT), name(elementName) {}
         hkStringPtr name;
     };
     struct Characters : public Node {
         HK_DECLARE_CLASS_ALLOCATOR(Characters);
-        Characters(const char *, int);
+        Characters(const char *characters, int length) : Node(CHARACTERS), text(characters, length) {}
         Characters(const char *);
         hkResult canonicalize(const char *);
         hkStringPtr text;

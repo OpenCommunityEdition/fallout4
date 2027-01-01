@@ -213,7 +213,7 @@ public:
     virtual ~StaticShaderManager() { }
 
     virtual typename ShaderDesc::ShaderVersion GetShaderVersion() const { return (typename ShaderDesc::ShaderVersion)0; }
-    unsigned GetNumberOfUniforms() const { return 256; }
+    virtual unsigned GetNumberOfUniforms() const { return 256; }
 
     typename ShaderDesc::ShaderType StaticShaderForFill(PrimitiveFill *pfill, unsigned &fillflags, unsigned batchType);
     typename ShaderDesc::ShaderType StaticShaderForFill(PrimitiveFillType fill, unsigned &fillflags, unsigned batchType);

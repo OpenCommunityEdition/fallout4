@@ -33,7 +33,7 @@ public:
     unsigned int QAccessorCount() const;
     bool operator==(const CompactingStore::Accessor & aRhs) const;
     bool operator!=(const CompactingStore::Accessor & aRhs) const;
-    operator void *() const;
+    operator void *() const { return pAddress; }
 private:
     static void * BeginStoreBlockAccess(volatile CompactingStore::StoreBlock * apStoreBlock);
     static void EndStoreBlockAccess(volatile CompactingStore::StoreBlock * apStoreBlock);

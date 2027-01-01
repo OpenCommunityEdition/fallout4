@@ -1,10 +1,10 @@
 #pragma once
+#include "bspathfinding/bspathingrequest.h"
+#include "bspathfinding/bspathingsolution.h"
 #include "bspathfinding/movementmessage.h"
 #include "bssystem/bstsmartpointer.h"
 
 class BSPathingNumericIDVisitor;
-class BSPathingRequest;
-class BSPathingSolution;
 class BSPathingStreamRead;
 class BSPathingStreamWrite;
 template <class T, template <class> class U> class BSTSmartPointer;
@@ -19,14 +19,14 @@ public:
     const BSTSmartPointer<BSPathingRequest, BSTSmartPointerIntrusiveRefCount> & QRequest() const { return spRequest; }
 protected:
     MovementMessagePathEvent(const BSTSmartPointer<BSPathingRequest, BSTSmartPointerIntrusiveRefCount> & aspRequest);
-    MovementMessagePathEvent();
+    MovementMessagePathEvent() {}
     BSTSmartPointer<BSPathingRequest, BSTSmartPointerIntrusiveRefCount> spRequest;  // 0x10
 };
 
 class MovementMessageNewPath : public MovementMessagePathEvent {
 public:
     MovementMessageNewPath(const BSTSmartPointer<BSPathingRequest, BSTSmartPointerIntrusiveRefCount> & aspRequest, const BSTSmartPointer<BSPathingSolution, BSTSmartPointerIntrusiveRefCount> & arspPath);
-    MovementMessageNewPath();
+    MovementMessageNewPath() {}
     virtual ~MovementMessageNewPath();
     virtual void Write(BSPathingStreamWrite & arStream) const;
     virtual void Read(BSPathingStreamRead & arStream);

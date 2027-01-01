@@ -12,6 +12,8 @@ class hkMultipleVertexBuffer;
 struct hkContainerHeapAllocator;
 struct hkInternalClassMember;
 
+extern const hkClass hkMultipleVertexBufferClass;
+
 class hkMultipleVertexBuffer : public hkMeshVertexBuffer {
 public:
     struct VertexBufferInfo {
@@ -64,7 +66,7 @@ public:
     unsigned int getUpdateCount() const;
     hkMeshVertexBuffer *getVertexBuffer(int) const;
     int getNumVertexBuffers() const;
-    virtual const hkClass *getClassType() const;
+    virtual const hkClass *getClassType() const { return &hkMultipleVertexBufferClass; }
 protected:
     static bool _less(const LockedElement &, const LockedElement &);
     void _unlockVertexBuffers();

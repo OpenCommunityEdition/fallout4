@@ -87,6 +87,8 @@ public:
         bool IsEquipped() const { return (usFlags & INV_SLOT_MASK) != 0; }
         BGSInventoryEquipSlots GetEquipSlots() const { return BGSInventoryEquipSlots(usFlags & INV_SLOT_MASK); }
         bool IsEquipStateLocked() const { return (usFlags >> INV_EQUIP_STATE_LOCKED) & 1; }
+        bool ShouldEquip() const { return (usFlags >> INV_SHOULD_EQUIP) & 1; }
+        bool IsTemporary() const { return (usFlags >> INV_TEMPORARY) & 1; }
         bool HasKeyword(const BGSKeyword * apKeyword, const BGSKeywordForm * apBaseKeywords) const;
         void SaveGame(BGSSaveFormBuffer * apSaveGameBuffer) const;
         void LoadGame(BGSLoadFormBuffer * apLoadGameBuffer);

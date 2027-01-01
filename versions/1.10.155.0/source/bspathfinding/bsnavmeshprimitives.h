@@ -11,7 +11,10 @@ struct Segment {
         End.z = arEnd.z;
     }
     Segment() {}
-    void Offset(const NiPoint3 & arOffset);
+    void Offset(const NiPoint3 & arOffset) {
+        Start += arOffset;
+        End += arOffset;
+    }
     NiPoint3 Delta() const { return NiPoint3(End.x - Start.x, End.y - Start.y, End.z - Start.z); }
     NiPoint3 Start;  // 0x0
     NiPoint3 End;  // 0xc

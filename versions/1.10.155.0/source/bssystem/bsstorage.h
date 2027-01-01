@@ -85,10 +85,10 @@ public:
 
     template <class T>
     BSStorageDefs::ErrorCode Read(T &arValue) const {
-        T value;
-        BSStorageDefs::ErrorCode eResult = Read(sizeof(T), reinterpret_cast<unsigned char *>(&value));
+        __declspec(align(8)) unsigned char ucBytes[sizeof(T)];
+        BSStorageDefs::ErrorCode eResult = Read(sizeof(T), ucBytes);
         if (eResult == BSStorageDefs::NONE)
-            arValue = value;
+            arValue = *reinterpret_cast<T *>(ucBytes);
         return eResult;
     }
 

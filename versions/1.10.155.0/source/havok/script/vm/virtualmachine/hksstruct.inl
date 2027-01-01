@@ -1,4 +1,5 @@
 #pragma once
+#include "havok/script/vm/virtualmachine/hksinternal.h"
 #include "havok/script/vm/virtualmachine/hksstruct.h"
 #include "havok/script/vm/virtualmachine/kstable/table.h"
 #include "havok/script/vm/virtualmachine/memory/garbagecollector.h"
@@ -12,7 +13,6 @@ int hksi_luaL_error(lua_State *, const char *, ...);
 namespace hks {
 
 extern HksObject NilValue;
-extern const char * s_compilerTypeName[];
 
 inline int StructSlot::checkAssignmentType(const HksObject * object) const {
     const int type = object->t & 0xf;
@@ -41,9 +41,8 @@ inline HksObject StructInst::getByString(const HksObject key) const {
     const StructSlot * slot = getProto()->findSlot(static_cast<InternString *>(RegPointer(key)));
     if (slot)
         return getAsRegister(slot);
-    const HashTable * table = getBackTable();
-    if (table)
-        return table->getByString(key);
+    if (getBackTable())
+        return getBackTable()->getByString(key);
     return NilValue;
 }
 
@@ -74,7 +73,7 @@ inline void StructInst::insertNumber(lua_State * state, const float key, const H
     ensureBackTableForNumberInsert(state, 0, 0, key)->insertNumber(state, key, value);
 }
 
-__forceinline void StructInst::insertString(lua_State * state, InternString * key, const HksObject * value) {
+inline void StructInst::insertString(lua_State * state, InternString * key, const HksObject * value) {
     const StructSlot * slot = getProto()->findSlot(key);
     if (slot) {
         if (!slot->checkAssignmentType(value))
@@ -128,7 +127,7 @@ inline HashTable * StructInst::ensureBackTableForInsert(lua_State * state, unsig
     HashTable * table = getBackTable();
     if (!table) {
         if (!getProto()->hasBacking())
-            hksi_luaL_error(state, "Cannot set key of type %s on instances of structure '%s' as it does not allow a backing table.", s_compilerTypeName[key->t & 0xf], getProto()->getName()->getData());
+            hksi_luaL_error(state, "Cannot set key of type %s on instances of structure '%s' as it does not allow a backing table.", getCompilerTypeName(key->t & 0xf), getProto()->getName()->getData());
         table = HashTable::Create(state, arraySize, hashSize);
         setBackTable(table);
         HksObject object;

@@ -18,8 +18,8 @@ public:
     void AddBoundingVolume(NiBoundingVolume *pkABV);
     void RemoveBoundingVolume(NiBoundingVolume *pkABV);
     void RemoveAllBoundingVolumes();
-    unsigned int GetSize() const;
-    const NiBoundingVolume *GetBoundingVolume(unsigned int i) const;
+    unsigned int GetSize() const { return m_kBoundingVolume.GetSize(); }
+    const NiBoundingVolume *GetBoundingVolume(unsigned int i) const { return i < m_kBoundingVolume.GetSize() ? m_kBoundingVolume.GetAt(i) : nullptr; }
     virtual unsigned int WhichObjectIntersect() const { return m_uiWhichObjectIntersect; }
     virtual int Type() const { return 4; }
     virtual void UpdateWorldData(const NiBoundingVolume &kModelABV, const NiTransform &kWorld);

@@ -45,14 +45,14 @@ public:
     void shutdownThreadContext(hkThreadLocalBlockStreamAllocator *, hkThreadLocalBlockStreamAllocator *);
     void resetCommandStreamAndWriter(hkThreadLocalBlockStreamAllocator *, hkThreadLocalBlockStreamAllocator *);
     void finalizeCommandWriters();
-    void beginCommands(int) const;
+    void beginCommands(int currentCellIndex) const;
     void beginCommandsManual() const;
     void execCommand(const hkCommand &command) const;
     void appendCommand(const hkCommand &) const;
     hkCommand *beginCommand(int size) const;
     void endCommand(const hkCommand *command) const {}
-    void endCommands(int) const;
-    void endCommandsManual(hkBlockStreamBase::LinkedRange *) const;
+    void endCommands(int currentCellIndex) const;
+    void endCommandsManual(hkBlockStreamBase::LinkedRange *range) const;
     hknpContactConstraintSolver *getContactSolver() const;
     int getContactSolverType() const { return m_contactSolverType; }
     hkPadSpu<hknpWorld *> m_world;
@@ -80,6 +80,8 @@ public:
     hkBlockStream<hkCommand> m_commandBlockStream;
     hkPadSpu<hkBlockStreamCommandWriter *> m_commandWriter;
     hkPadSpu<hknpCommandGrid *> m_commandGrid;
-    hkBlockStreamBase::LinkedRange m_currentGridEntryRange;
+    mutable hkBlockStreamBase::LinkedRange m_currentGridEntryRange;
     int m_currentGridEntryDebug;
 };
+
+#include "havok/physics/physics/dynamics/simulation/hknpsimulationthreadcontext.inl"

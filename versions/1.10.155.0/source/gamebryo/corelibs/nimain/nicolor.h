@@ -72,7 +72,9 @@ public:
     }
 
     void ExtractFlashRGB(unsigned int);
-    unsigned int GetFlashRGB() const;
+    unsigned int GetFlashRGB() const {
+        return ((((unsigned char)(r * 255.0f) << 8) | (unsigned char)(g * 255.0f)) << 8) | (unsigned char)(b * 255.0f);
+    }
 
     NiColor &operator+=(const NiColor &c) {
         r += c.r;

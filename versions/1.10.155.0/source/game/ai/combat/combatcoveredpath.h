@@ -124,7 +124,7 @@ public:
     void SetupRequest(CombatPath *);
     void SaveGame(BGSSaveGameBuffer * apSaveGameBuffer) const;
     void LoadGame(BGSLoadGameBuffer * apLoadGameBuffer);
-    static const char * GetRequestType();
+    static const char *GetRequestType() { return "CoveredPath"; }
 
     static unsigned int GetClassType() {
         static unsigned int uiclassType = CombatObjectBase::GenerateClassType("CoveredPath");

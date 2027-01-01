@@ -38,7 +38,7 @@ public:
     void SetSegmentBoneName(const unsigned int aSegmentID, const BSFixedString &arBoneName);
     const char *GetSegmentBoneName(const unsigned int aSegmentID) const;
     bool GetAllSegmentsAreEnabled() const;
-    bool GetDataIsDefault() const;
+    bool GetDataIsDefault() const { return BaseBoneName == SegmentBoneDefaultC && SegmentDeltas.QSize() == 0; }
     void DisableSegment(const unsigned int aSegmentID) { SetSegmentBoneName(aSegmentID, SegmentBoneDisabledC); }
     bool GetEnabled(const unsigned int aSegmentID) const { return SegmentBoneDisabledC != GetSegmentBoneName(aSegmentID); }
     bool GetAllSegmentsAreDisabled() const;

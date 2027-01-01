@@ -22,8 +22,8 @@ public:
         TYPE_GRID,
     };
     struct Link {
-        Link(unsigned char, unsigned char);
-        Link();
+        Link(unsigned char cellA, unsigned char cellB) : m_cellA(cellA), m_cellB(cellB) {}
+        Link() {}
         unsigned char m_cellA;
         unsigned char m_cellB;
     };
@@ -35,11 +35,11 @@ public:
     int getNumCells() const { return m_numGridCells.val(); }
     static int getLinkIdx(int cellIdx0, int cellIdx1);
     static int isLinkFlipped(int cellIdx0, int cellIdx1) { return static_cast<unsigned int>(cellIdx1 - cellIdx0) >> 31; }
-    static int getLinkIdxUnchecked(int, int);
+    static int getLinkIdxUnchecked(int cellIdx0, int cellIdx1);
     int getNumLinks() const { return m_numLinks.val(); }
-    void islandActivated(int, const hkAabb &);
+    void islandActivated(int numBodies, const hkAabb &aabb);
     void setNumCells(int);
-    void applyThreadData(const hknpSpaceSplitterData *, int, const hkIntSpaceUtil *);
+    void applyThreadData(const hknpSpaceSplitterData *threadData, int numThreadData, const hkIntSpaceUtil *intSpaceUtil);
     void calcInitialCellPositions(hknpWorld *);
     void initSortedLinks(int);
     static void scheduleLinks(int, int, Link *, Link *);
@@ -63,9 +63,9 @@ struct hknpSpaceSplitterData {
             m_values[3] = 0;
         }
         void add(const hkIntVector &);
-        void add(const Int64Vector4 &);
+        void add(const Int64Vector4 &v);
         void addMul(const hkIntVector &a, int b);
-        void convertToF32(hkVector4f &) const;
+        void convertToF32(hkVector4f &vOut) const;
         __int64 m_values[4];
     };
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hknpSpaceSplitterData);
@@ -122,3 +122,5 @@ public:
     int m_populationCount[16];
     hkVector4f m_clusterCenters[16];
 };
+
+#include "havok/physics/physics/dynamics/simulation/spacesplitter/hknpspacesplitter.inl"

@@ -5,9 +5,9 @@ template <class T> class FR2Vect3TC;
 template <class T>
 class FR2Vect3TC {
 public:
-    FR2Vect3TC(T, T, T) : x(0), y(0), z(0) {}
+    FR2Vect3TC(T aX, T aY, T aZ) : x(aX), y(aY), z(aZ) {}
     FR2Vect3TC(T);
-    FR2Vect3TC();
+    FR2Vect3TC() : x(0), y(0), z(0) {}
     const T & operator[](unsigned int) const;
     T & operator[](unsigned int);
     void set(T);

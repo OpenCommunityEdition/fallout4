@@ -13,6 +13,7 @@
 #include "bssystem/bsarchive.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "shared/fileio/tesmodeldb.h"
+#include "shared/misc/handletypes.h"
 
 class AttachDistant3DTask;
 class BackgroundProcessThread;
@@ -161,7 +162,10 @@ public:
         const ENUM_LOD_MULT eLODFadeMult;
         bool bUseFirstPersonModelIfAvailable;
     };
-    typedef BSTScatterTableBase<BSTScatterTableTraits<BSPointerHandle<TESObjectREFR>, NiPointer<QueuedReference>, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSPointerHandle<TESObjectREFR> >, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSPointerHandle<TESObjectREFR>, NiPointer<QueuedReference>, BSTScatterTableDefaultKVStorage> >, 8> >::Iterator QueuedReferencesMapIterator;
+    typedef BSTScatterTableBase<BSTScatterTableTraits<BSPointerHandle<TESObjectREFR>, NiPointer<QueuedReference>,
+            BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSPointerHandle<TESObjectREFR> >,
+            BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSPointerHandle<TESObjectREFR>, NiPointer<QueuedReference>,
+            BSTScatterTableDefaultKVStorage> >, 8> >::Iterator QueuedReferencesMapIterator;
     ModelLoader();
     ~ModelLoader();
     void OutputModelMapContents(NiBinaryStream *apFile, unsigned int auiMinReferences);

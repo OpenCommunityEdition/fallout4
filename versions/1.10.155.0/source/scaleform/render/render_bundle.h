@@ -128,8 +128,16 @@ public:
     bool operator==(const SortKey &other) const { return pImpl == other.pImpl && Data == other.Data; }
     bool operator!=(const SortKey &other) const { return !(*this == other); }
     void SetData(void *);
-    bool MatchNoOverlap(const Scaleform::Render::SortKey &);
-    bool MatchSingleItemOverlap(const Scaleform::Render::SortKey &);
+    bool MatchNoOverlap(const SortKey &key) {
+        if (GetFlags() & SKF_MatchNever)
+            return false;
+        return Data == key.Data && pImpl == key.pImpl && (pImpl->Flags & SKF_MatchNoOverlap);
+    }
+    bool MatchSingleItemOverlap(const SortKey &key) {
+        if (GetFlags() & SKF_MatchNever)
+            return false;
+        return Data == key.Data && pImpl == key.pImpl && (pImpl->Flags & SKF_MatchSingleOverlap);
+    }
     bool IsRangeStartKey() const { return (pImpl->Flags >> 12) & 1; }
     Scaleform::Render::SortKeyTransition GetRangeTransition(const Scaleform::Render::SortKey &arSortKey) const {
         return pImpl->GetRangeTransition(Data, arSortKey);
@@ -155,7 +163,7 @@ public:
     bool HasNextPattern() const { return pNextPattern != 0; }
     Scaleform::Render::BundleEntry * GetNextPattern() const { return pNextPattern; }
     bool UpdateBundleEntry(Scaleform::Render::TreeCacheRoot *, Scaleform::Render::Renderer2DImpl *, const Scaleform::Render::BundleIterator &);
-    void DrawBundleEntry(Scaleform::Render::Renderer2DImpl *);
+    void DrawBundleEntry(Renderer2DImpl *prenderer) { Key.DrawBundleEntry(this, prenderer); }
 private:
     void clearBundlePtr();
     Scaleform::Render::BundleEntry * pNextPattern;  // 0x0
@@ -205,12 +213,11 @@ enum BundleRangeType {
 
 class BundleEntryRange {
 public:
-    BundleEntryRange(Scaleform::Render::BundleRangeType aeBundleRangeType) : pFirst(0), pLast(0), Length(aeBundleRangeType) {}
+    BundleEntryRange(BundleRangeType type = Range_Empty) : pFirst(0), pLast(0), Length(type) { }
     Scaleform::Render::BundleIterator GetIterator() const { return Scaleform::Render::BundleIterator(pFirst, pLast); }
-    void Clear(Scaleform::Render::BundleRangeType aeBundleRangeType) {
-        Length = aeBundleRangeType;
-        pLast = 0;
-        pFirst = 0;
+    void Clear(BundleRangeType type = Range_Empty) {
+        pFirst = pLast = 0;
+        Length = type;
     }
     void Init(Scaleform::Render::BundleEntry *apBundleEntry, Scaleform::Render::BundleEntry *apBundleEntry2, unsigned long aiValue) {
         pFirst = apBundleEntry;
@@ -219,7 +226,7 @@ public:
     }
     bool IsEmpty() const { return pFirst == 0; }
     bool IsValid() const { return Length != 0x80000000; }
-    unsigned int GetLength() const;
+    unsigned GetLength() const { return Length & 0x7FFFFFFF; }
     Scaleform::Render::BundleEntry * GetFirst() const { return pFirst; }
     Scaleform::Render::BundleEntry * GetLast() const { return pLast; }
     Scaleform::Render::SortKey & GetFirstKey() const { return pFirst->Key; }
@@ -231,7 +238,16 @@ public:
     void VerifyValidChildDepth();
     void StripChainsByDepth(unsigned int);
     void StripChains();
-    void Append(Scaleform::Render::BundleEntryRange &);
+    void Append(BundleEntryRange &chain) {
+        if (!chain.IsEmpty()) {
+            if (!IsEmpty())
+                pLast->SetNextPattern(chain.pFirst);
+            else
+                pFirst = chain.pFirst;
+            pLast = chain.pLast;
+            Length += chain.Length;
+        }
+    }
 private:
     Scaleform::Render::BundleEntry * pFirst;  // 0x0
     Scaleform::Render::BundleEntry * pLast;  // 0x8
@@ -242,9 +258,9 @@ class BundleEntryRangeMatcher : public Scaleform::Render::BundleEntryRange {
     Scaleform::Render::BundleEntry * getLastEntry(unsigned __int64) const;
     void setLastEntry(unsigned __int64, Scaleform::Render::BundleEntry *) const;
 public:
-    BundleEntryRangeMatcher(Scaleform::Render::BundleRangeType);
+    BundleEntryRangeMatcher(BundleRangeType type = Range_Empty) : BundleEntryRange(type), LastEntryCount(0) { }
     bool Match(Scaleform::Render::BundleEntryRange &, unsigned int *) const;
-    void MergeMatchingChains(Scaleform::Render::BundleEntryRange &, unsigned int);
+    void MergeMatchingChains(BundleEntryRange &chain, unsigned matchSize) { Match(chain, &matchSize); }
 private:
     Scaleform::Render::BundleEntry * pLastEntries[8];  // 0x18
     unsigned __int64 LastEntryCount;  // 0x58
@@ -275,6 +291,40 @@ protected:
 public:
     unsigned int FrameId;  // 0x34
 };
+
+inline BundleEntry::BundleEntry(TreeCacheNode *pnode, const SortKey &key) :
+    pNextPattern(0), pChain(0), ChainHeight(0), IndexHint(0), Key(key), pSourceNode(pnode) {
+    Removed = false;
+}
+
+inline BundleEntry::~BundleEntry() {
+    if (pBundle) {
+        Ptr<Bundle> pbundle = pBundle;
+        pbundle->RemoveEntry(this);
+    }
+}
+
+inline void BundleEntry::SetBundle(Bundle *pbundle, UPInt indexHint) {
+    if (pBundle && pBundle != pbundle) {
+        Ptr<Bundle> poldBundle = pBundle;
+        poldBundle->RemoveEntry(this);
+    }
+    pBundle = pbundle;
+    IndexHint = (UInt16)indexHint;
+}
+
+inline void BundleEntry::ClearBundle() {
+    if (pBundle) {
+        Ptr<Bundle> pbundle = pBundle;
+        pbundle->RemoveEntry(this);
+    }
+    clearBundlePtr();
+}
+
+inline void BundleEntry::clearBundlePtr() {
+    pBundle = 0;
+    IndexHint = 0;
+}
 
 }  // namespace Render
 

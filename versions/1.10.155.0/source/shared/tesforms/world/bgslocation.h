@@ -10,6 +10,7 @@
 #include "shared/formcomponents/bgskeywordform.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/formcomponents/tesfullname.h"
+#include "shared/misc/handletypes.h"
 
 class BGSEncounterZone;
 class BGSKeyword;

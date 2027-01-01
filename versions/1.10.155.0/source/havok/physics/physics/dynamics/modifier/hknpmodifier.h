@@ -3,6 +3,7 @@
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/common/base/types/hkhandle.h"
 #include "havok/physics/physics/dynamics/body/hknpbodyquality.h"
+#include "havok/physics/physics/dynamics/motion/hknpmotionid.h"
 #include "havok/physics/physics/hknptypes.h"
 
 class hkVector4f;
@@ -18,7 +19,6 @@ struct hknpContactJacobian;
 struct hknpImmediateConstraintIdDiscriminant;
 struct hknpManifold;
 struct hknpManifoldCollisionCache;
-struct hknpMotionId;
 struct hknpShapeQueryInfo;
 struct hknpSolverInfo;
 struct hknpStreamContactJacobian;
@@ -61,18 +61,18 @@ public:
     };
     virtual ~hknpModifier() {}
     virtual int getEnabledFunctions() = 0;
-    virtual void manifoldCreatedCallback(const hknpSimulationThreadContext &tl, const hknpModifierSharedData &sharedData, const hknpCdBody &cdBodyA, const hknpCdBody &cdBodyB, ManifoldCreatedCallbackInput *input);
-    virtual void manifoldProcessCallback(const hknpSimulationThreadContext &tl, const hknpModifierSharedData &sharedData, const hknpCdBody &cdBodyA, const hknpCdBody &cdBodyB, hknpManifold *manifold);
-    virtual void manifoldDestroyedCallback(const hknpSimulationThreadContext &tl, const hknpModifierSharedData &sharedData, const hknpCdBodyBase &cdBodyA, const hknpCdBodyBase &cdBodyB, hknpManifoldCollisionCache *cache, hknpCollisionCacheDestructReason::Enum reason);
+    virtual void manifoldCreatedCallback(const hknpSimulationThreadContext &tl, const hknpModifierSharedData &sharedData, const hknpCdBody &cdBodyA, const hknpCdBody &cdBodyB, ManifoldCreatedCallbackInput *input) {}
+    virtual void manifoldProcessCallback(const hknpSimulationThreadContext &tl, const hknpModifierSharedData &sharedData, const hknpCdBody &cdBodyA, const hknpCdBody &cdBodyB, hknpManifold *manifold) {}
+    virtual void manifoldDestroyedCallback(const hknpSimulationThreadContext &tl, const hknpModifierSharedData &sharedData, const hknpCdBodyBase &cdBodyA, const hknpCdBodyBase &cdBodyB, hknpManifoldCollisionCache *cache, hknpCollisionCacheDestructReason::Enum reason) {}
     virtual void postContactJacobianSetup(const hknpSimulationThreadContext &tl, const hknpSolverInfo &solverInfo, const hknpCdBodyBase &cdBodyA, const hknpCdBodyBase &cdBodyB, const hknpManifoldCollisionCache *cache, const hknpManifold *manifold, hknpContactJacobian *jacobian, int mxJacIdx) {
     }
     virtual void postContactJacobianReused(const hknpSimulationThreadContext &tl, const hknpSolverInfo &solverInfo, const hknpCdBodyBase &cdBodyA, const hknpCdBodyBase &cdBodyB, hknpManifoldCollisionCache *cache, hknpStreamContactJacobian *jac) {
     }
-    virtual void postContactSolve(const hknpSimulationThreadContext &tl, const ContactSolverCallbackInput &input, const hkVector4f &contactImpulses, float frictionFactor);
-    virtual void postContactImpulseClipped(const hknpSimulationThreadContext &tl, const ContactSolverCallbackInput &input, const float &sumContactImpulseUnclipped, const float &sumContactImpulseClipped);
-    virtual void postConstraintExport(const hknpSimulationThreadContext &tl, const ConstraintSolverCallbackInput &input, hkpSolverResults *solverResults);
-    virtual int postCompositeQueryAabb(const hknpSimulationThreadContext &tl, const hknpModifierSharedData &sharedData, const hknpAabbQuery &aabbQuery, const hknpShapeQueryInfo &queryShapeInfo, const hknpShapeQueryInfo &targetShapeInfo, unsigned int *keys, int numKeys, int maxNumKeys);
-    virtual void modifyMotionGravity(const hknpSimulationThreadContext &tl, const hknpMotionId motionId, hkVector4f &gravity);
+    virtual void postContactSolve(const hknpSimulationThreadContext &tl, const ContactSolverCallbackInput &input, const hkVector4f &contactImpulses, float frictionFactor) {}
+    virtual void postContactImpulseClipped(const hknpSimulationThreadContext &tl, const ContactSolverCallbackInput &input, const float &sumContactImpulseUnclipped, const float &sumContactImpulseClipped) {}
+    virtual void postConstraintExport(const hknpSimulationThreadContext &tl, const ConstraintSolverCallbackInput &input, hkpSolverResults *solverResults) {}
+    virtual int postCompositeQueryAabb(const hknpSimulationThreadContext &tl, const hknpModifierSharedData &sharedData, const hknpAabbQuery &aabbQuery, const hknpShapeQueryInfo &queryShapeInfo, const hknpShapeQueryInfo &targetShapeInfo, unsigned int *keys, int numKeys, int maxNumKeys) { return numKeys; }
+    virtual void modifyMotionGravity(const hknpSimulationThreadContext &tl, const hknpMotionId motionId, hkVector4f &gravity) {}
     virtual void cacheDeactivatedCallback(const hknpSimulationThreadContext &tl, const hknpModifierSharedData &sharedData, const hknpCdBodyBase &cdBodyA, const hknpCdBodyBase &cdBodyB, const hknpCollisionCache *cdCache) {
     }
     virtual void cacheReactivatedCallback(const hknpSimulationThreadContext &tl, const hknpModifierSharedData &sharedData, const hknpCdBodyBase &cdBodyA, const hknpCdBodyBase &cdBodyB, const hknpCollisionCache *cdCache) {

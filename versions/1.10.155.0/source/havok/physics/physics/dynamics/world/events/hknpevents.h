@@ -25,9 +25,12 @@ struct hknpUnaryBodyDebugEvent;
 struct hknpUnaryBodyEvent;
 
 struct hknpEvent : public hkCommand {
-    hknpEvent(hknpEventType::Enum subType, int sizeInBytes);
+    hknpEvent(hknpEventType::Enum subType, int sizeInBytes)
+        : hkCommand(TYPE_PHYSICS_EVENTS, static_cast<unsigned short>(subType), sizeInBytes) {}
     hknpEventType::Enum getEventType() const;
-    bool isUnaryEvent() const;
+    bool isUnaryEvent() const {
+        return m_secondaryType > hknpEventType::END_OF_BINARY_BODY_EVENT && m_secondaryType < hknpEventType::END_OF_UNARY_BODY_EVENTS;
+    }
     bool isBinaryEvent() const { return m_secondaryType < 10; }
     const hknpUnaryBodyEvent &asUnaryEvent() const;
     const hknpBinaryBodyEvent &asBinaryEvent() const;
@@ -52,31 +55,35 @@ struct hknpEmptyEvent : public hknpEvent {
 };
 
 struct hknpUnaryBodyEvent : public hknpEvent {
-    hknpUnaryBodyEvent(hknpEventType::Enum subType, int sizeInBytes, hknpBodyId id);
+    hknpUnaryBodyEvent(hknpEventType::Enum subType, int sizeInBytes, hknpBodyId id) : hknpEvent(subType, sizeInBytes), m_bodyId(id) {}
     hknpBodyId m_bodyId;
 };
 
 struct hknpBinaryBodyEvent : public hknpEvent {
-    hknpBinaryBodyEvent(hknpEventType::Enum subType, int sizeInBytes, hknpBodyId idA, hknpBodyId idB);
+    hknpBinaryBodyEvent(hknpEventType::Enum subType, int sizeInBytes, hknpBodyId idA, hknpBodyId idB) : hknpEvent(subType, sizeInBytes) {
+        m_bodyIds[0] = idA;
+        m_bodyIds[1] = idB;
+    }
     hknpBodyId m_bodyIds[2];
 };
 
 struct hknpBodyActivationEvent : public hknpUnaryBodyEvent {
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hknpBodyActivationEvent);
-    hknpBodyActivationEvent(hknpBodyId id, bool isActive);
+    hknpBodyActivationEvent(hknpBodyId id, bool isActive)
+        : hknpUnaryBodyEvent(hknpEventType::BODY_ACTIVATION, sizeof(hknpBodyActivationEvent), id), m_activated(isActive) {}
     void printCommand(hknpWorld *, hkOstream &) const;
     hkBool m_activated;
 };
 
 struct hknpBodyExitedBroadPhaseEvent : public hknpUnaryBodyEvent {
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hknpBodyExitedBroadPhaseEvent);
-    hknpBodyExitedBroadPhaseEvent(hknpBodyId id);
+    hknpBodyExitedBroadPhaseEvent(hknpBodyId id) : hknpUnaryBodyEvent(hknpEventType::BODY_EXITED_BROAD_PHASE, sizeof(hknpBodyExitedBroadPhaseEvent), id) {}
     void printCommand(hknpWorld *, hkOstream &) const;
 };
 
 struct hknpBodyBreachedExpandedAabbEvent : public hknpUnaryBodyEvent {
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hknpBodyBreachedExpandedAabbEvent);
-    hknpBodyBreachedExpandedAabbEvent(hknpBodyId id);
+    hknpBodyBreachedExpandedAabbEvent(hknpBodyId id) : hknpUnaryBodyEvent(hknpEventType::BODY_BREACHED_EXPANDED_AABB, sizeof(hknpBodyBreachedExpandedAabbEvent), id) {}
     void printCommand(hknpWorld *, hkOstream &) const;
 };
 
@@ -118,3 +125,59 @@ struct hknpBinaryBodyDebugEvent : public hknpBinaryBodyEvent {
     void printCommand(hknpWorld *, hkOstream &) const;
     char m_debugText[128];
 };
+
+inline const hknpUnaryBodyEvent &hknpEvent::asUnaryEvent() const {
+    return *reinterpret_cast<const hknpUnaryBodyEvent *>(this);
+}
+
+inline const hknpBinaryBodyEvent &hknpEvent::asBinaryEvent() const {
+    return *reinterpret_cast<const hknpBinaryBodyEvent *>(this);
+}
+
+inline const hknpBodyExitedBroadPhaseEvent &hknpEvent::asBodyExitedBroadPhaseEvent() const {
+    return *reinterpret_cast<const hknpBodyExitedBroadPhaseEvent *>(this);
+}
+
+inline const hknpBodyBreachedExpandedAabbEvent &hknpEvent::asBodyBreachedExpandedAabbEvent() const {
+    return *reinterpret_cast<const hknpBodyBreachedExpandedAabbEvent *>(this);
+}
+
+inline const hknpTriggerEvent &hknpEvent::asTriggerEvent() const {
+    return *reinterpret_cast<const hknpTriggerEvent *>(this);
+}
+
+inline const hknpManifoldStatusEvent &hknpEvent::asManifoldStatusEvent() const {
+    return *reinterpret_cast<const hknpManifoldStatusEvent *>(this);
+}
+
+inline const hknpManifoldProcessedEvent &hknpEvent::asManifoldProcessedEvent() const {
+    return *reinterpret_cast<const hknpManifoldProcessedEvent *>(this);
+}
+
+inline const hknpContactImpulseEvent &hknpEvent::asContactImpulseEvent() const {
+    return *reinterpret_cast<const hknpContactImpulseEvent *>(this);
+}
+
+inline const hknpContactImpulseClippedEvent &hknpEvent::asContactImpulseClippedEvent() const {
+    return *reinterpret_cast<const hknpContactImpulseClippedEvent *>(this);
+}
+
+inline const hknpConstraintForceEvent &hknpEvent::asConstraintForceEvent() const {
+    return *reinterpret_cast<const hknpConstraintForceEvent *>(this);
+}
+
+inline const hknpConstraintForceExceededEvent &hknpEvent::asConstraintForceExceededEvent() const {
+    return *reinterpret_cast<const hknpConstraintForceExceededEvent *>(this);
+}
+
+inline const hknpBodyActivationEvent &hknpEvent::asBodyActivationEvent() const {
+    return *reinterpret_cast<const hknpBodyActivationEvent *>(this);
+}
+
+inline const hknpUnaryBodyDebugEvent &hknpEvent::asUnaryBodyDebugEvent() const {
+    return *reinterpret_cast<const hknpUnaryBodyDebugEvent *>(this);
+}
+
+inline const hknpBinaryBodyDebugEvent &hknpEvent::asBinaryBodyDebugEvent() const {
+    return *reinterpret_cast<const hknpBinaryBodyDebugEvent *>(this);
+}

@@ -140,3 +140,5 @@ struct hknpAabbQueryUtil {
     static void addHit(const hknpBody *queryBody, const hknpBody *targetBody, unsigned int targetShapeKey, hkArray<unsigned int, hkContainerHeapAllocator> *results);
     static void addHit(const hknpBody *queryBody, const hknpQueryFilterData &queryShapeFilterData, const hknpBody *targetBody, unsigned int targetShapeKey, const hknpQueryFilterData &targetShapeFilterData, hkArray<unsigned int, hkContainerHeapAllocator> *results);
 };
+
+#include "havok/physics/physics/collide/query/hknpcollisionresult.inl"

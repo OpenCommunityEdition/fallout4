@@ -63,7 +63,7 @@ public:
     const hkRelArray<hkcdVertex> &getVertices() const { return m_vertices; }
     hkRelArray<hkcdVertex> &accessVertices() { return m_vertices; }
     void calcAabbNoRadius(const hkTransformf &transform, hkAabb &aabbOut) const;
-    void calcAabbNoRadius(hkAabb &) const;
+    void calcAabbNoRadius(hkAabb &aabbOut) const;
     void getSupportingVertexRef(const hkVector4f &, hkcdVertex &) const;
     virtual hknpShapeType::Enum getType() const { return hknpShapeType::CONVEX; }
     virtual void calcAabb(const hkTransformf &, hkAabb &) const;
@@ -85,8 +85,10 @@ public:
     virtual hkResult buildSurfaceGeometry(const hknpShape::BuildSurfaceGeometryConfig &, hkGeometry *) const;
 protected:
     void init(int numVertices, float radius, int sizeOfBaseClass);
-    static int calcConvexShapeSize(int, int);
-    static void *allocateConvexShape(int, int, int &);
+public:
+    static int calcConvexShapeSize(int numVertices, int sizeOfBaseClass);
+protected:
+    static void *allocateConvexShape(int numVertices, int sizeOfBaseClass, int &shapeSizeOut);
 private:
     void operator=(const hknpConvexShape &);
 public:
@@ -94,3 +96,5 @@ public:
 protected:
     hkRelArray<hkcdVertex> m_vertices;
 };
+
+#include "havok/physics/physics/collide/shape/convex/hknpconvexshape.inl"

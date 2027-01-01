@@ -11,18 +11,17 @@ namespace hks {
 
 // Returns 0 if the object is a number or a string that holds one.
 inline int tonumber(const HksObject * object, float * number) {
-    switch (objectType(object)) {
-    case TNUMBER:
+    int type = objectType(object);
+    if (type == TNUMBER) {
         *number = object->v.number;
         return 0;
-    case TSTRING: {
+    }
+    if (type == TSTRING) {
         float value;
         if (stringToNumber(object->v.str->getData(), object->v.str->getLength(), value)) {
             *number = value;
             return 0;
         }
-        break;
-    }
     }
     return 1;
 }

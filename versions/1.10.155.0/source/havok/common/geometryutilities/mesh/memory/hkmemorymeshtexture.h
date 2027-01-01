@@ -25,7 +25,7 @@ public:
     };
     static const hkClass &staticClass();
     HK_DECLARE_CLASS_ALLOCATOR(hkMemoryMeshTexture);
-    hkMemoryMeshTexture(hkFinishLoadedObjectFlag);
+    hkMemoryMeshTexture(hkFinishLoadedObjectFlag f) : hkMeshTexture(f), m_filename(f), m_data(f) {}
     hkMemoryMeshTexture();
     virtual void getData(unsigned char *&, int &, hkMeshTexture::Format &);
     virtual void setData(unsigned char *, int, hkMeshTexture::Format);

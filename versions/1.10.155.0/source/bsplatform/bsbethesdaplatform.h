@@ -28,6 +28,7 @@ class BSBethesdaPlatform : public BSTSingletonSDM<BSPlatform::BSBethesdaPlatform
     friend class BSCoreServicesManager;
     friend class BSCreationClubManager;
     friend class BSModsManager;
+    friend class BSTerminatedCallback;
 
 public:
     virtual ~BSBethesdaPlatform();
@@ -199,7 +200,7 @@ private:
     BSPlatform::BSCoreServicesManager * pCoreServicesManager;  // 0xb8
     BSPlatform::BSBizIntEventManager BizIntEventManager;  // 0xc0
     std::map<unsigned __int64, BSPlatform::BSAsyncRequestBase *, std::less<unsigned __int64>, std::allocator<std::pair<const unsigned __int64, BSPlatform::BSAsyncRequestBase *> > > AsyncRequests;  // 0x148
-    BSCriticalSection AsyncRequestsCS;  // 0x158
+    mutable BSCriticalSection AsyncRequestsCS;  // 0x158
     BSPlatform::BSTerminatedCallback * pTerminatedCallback;  // 0x180
 };
 

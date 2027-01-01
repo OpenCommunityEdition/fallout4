@@ -43,12 +43,16 @@ class BSTSmartPointerPathingFactoryManager : public BSTPathingFactoryManager<T, 
 
 template <class T, class FactoryManager>
 struct AutoRegisterPathing : public AutoRegisterCreator<T, FactoryManager> {
-    AutoRegisterPathing(unsigned int aiIdentifier) : AutoRegisterCreator<T, FactoryManager>(aiIdentifier) {}
+    AutoRegisterPathing(unsigned int aiIdentifier) : AutoRegisterCreator<T, FactoryManager>(aiIdentifier) {
+        BSASSERT(117, aiIdentifier, "PathingFactory - 0 is not a valid type identifier, Objects will not be created properly");
+    }
 };
 
 template <class T, class BaseClass, int iSize>
 struct AutoRegisterSmartPtrDerivedPathingType
     : public AutoRegisterCreator<T, BSTSmartPointerPathingFactoryManager<BaseClass, iSize> > {
     AutoRegisterSmartPtrDerivedPathingType(unsigned int aiIdentifier)
-        : AutoRegisterCreator<T, BSTSmartPointerPathingFactoryManager<BaseClass, iSize> >(aiIdentifier) {}
+        : AutoRegisterCreator<T, BSTSmartPointerPathingFactoryManager<BaseClass, iSize> >(aiIdentifier) {
+        BSASSERT(128, aiIdentifier, "PathingFactory - 0 is not a valid type identifier, Objects will not be created properly");
+    }
 };

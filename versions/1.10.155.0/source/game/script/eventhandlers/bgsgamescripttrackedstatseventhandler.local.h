@@ -29,7 +29,7 @@ public:
 private:
     StatsEventList(const StatsEventList &);
 public:
-    StatsEventList();
+    StatsEventList() {}
     void Register(const BSTSmartPointer<BSScript::Object> &aspObject, int aThreshold);
     void Unregister(const BSTSmartPointer<BSScript::Object> &aspObject);
     void DispatchEvents(const BSFixedString &aStat, int aValue, BSScript::IVirtualMachine &arVM);

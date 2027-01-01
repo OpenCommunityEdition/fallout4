@@ -265,9 +265,9 @@ public:
     virtual ~SettingCollectionMap() {}
 
     SettingType *GetPtr(const char *apID) {
-        SettingType *pSetting = 0;
-        Settings.GetAt(apID, pSetting);
-        return pSetting;
+        SettingType *ps = 0;
+        Get(apID, ps);
+        return ps;
     }
     SettingType *GetPtr(const BSFixedString &apID) {
         SettingType *pSetting = 0;

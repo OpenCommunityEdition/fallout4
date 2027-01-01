@@ -26,7 +26,7 @@ public:
     };
     HK_DECLARE_CLASS_ALLOCATOR(hkxVertexAnimation);
     static const hkClass &staticClass();
-    hkxVertexAnimation(hkFinishLoadedObjectFlag);
+    hkxVertexAnimation(hkFinishLoadedObjectFlag f) : hkReferencedObject(f), m_vertData(f), m_vertexIndexMap(f), m_componentMap(f) {}
     hkxVertexAnimation();
     static const hkInternalClassMember Members[];
     float m_time;

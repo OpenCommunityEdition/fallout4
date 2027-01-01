@@ -4,6 +4,7 @@
 #include "bssystem/bstsmartpointer.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "shared/misc/enums.h"
+#include "shared/misc/powerarmor_shared.h"
 #include "shared/misc/xgamesetting.h"
 #include "shared/tesforms/character/bgsbodypartdefs.h"
 #include "shared/tesforms/objects/bgsmod_object.h"

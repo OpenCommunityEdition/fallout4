@@ -121,7 +121,7 @@ public:
     const bool QExitApp() const { return bExitApp; }
     void SetMainThreadID(unsigned int aMainThreadID) { MainThreadID = aMainThreadID; }
     void RequireMinimumProcessorResources(bool aRequire);
-    void SetNoUserWarningCallback(std::function<void __cdecl(void)> val);
+    void SetNoUserWarningCallback(std::function<void __cdecl(void)> val) { NoUserWarningDialog = val; }
 protected:
     BSSystemUtility();
     void SetUserEngaged(bool aEngaged) { UserEngaged = aEngaged; }

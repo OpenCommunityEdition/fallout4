@@ -35,9 +35,9 @@ public:
     void disableDestructors() { m_destructorsEnabled = 0; }
     virtual void *getContentsPointer(const char *, const hkTypeInfoRegistry *) const;
     virtual const char *getContentsTypeName() const;
-    void addAllocation(void *);
+    void addAllocation(void *p) { m_memory.pushBack(p); }
     bool isDirty() const;
-    void addChunk(void *, int, HK_MEMORY_CLASS);
+    void addChunk(void *p, int numBytes, HK_MEMORY_CLASS memClass) { m_chunks.pushBack(Chunk(p, numBytes, memClass)); }
     void trackObject(void *object, const char *typeName) { m_trackedObjects.insert(object, typeName); }
     void addExport(const char *, void *);
     void removeExport(void *);

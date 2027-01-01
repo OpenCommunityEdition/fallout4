@@ -112,6 +112,14 @@ struct VertexXY16i {
     short y;  // 0x2
 };
 
+struct VertexXY16iAlpha {
+    static VertexElement VertexElements[3];
+    static VertexFormat Format;
+    short x;
+    short y;
+    UByte Alpha[4];
+};
+
 struct VertexXY16fAlpha {
     static Scaleform::Render::VertexElement VertexElements[3];
     static Scaleform::Render::VertexFormat Format;

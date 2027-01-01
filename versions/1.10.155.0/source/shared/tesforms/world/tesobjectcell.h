@@ -2,6 +2,7 @@
 #include "bscore/bstobjectarena.h"
 #include "bscore/bsstring.h"
 #include "shared/extradata/extradatalist.h"
+#include "shared/misc/handletypes.h"
 #include "shared/misc/xgamesetting.h"
 #include "gamebryo/corelibs/nimain/ninode.h"
 #include "bscore/bsautolock.h"
@@ -858,8 +859,7 @@ public:
         const BSTSet<TESObjectREFR *> *pcombinedRefSet = GetCombinedRefSet();
         if (pcombinedRefSet) {
             pcombinedRefSet->ForEach([&](TESObjectREFR *apRef) -> BSContainer::ForEachResult {
-                arFunctor(apRef);
-                return BSContainer::Continue;
+                return arFunctor(*apRef);
             });
         }
     }
@@ -919,7 +919,10 @@ private:
     };
     LOADED_CELL_DATA *pLoadedData;
     BGSLightingTemplate *pLightingTemplate;
-    BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVisibilityData>, BSResource::EntryDBTraits<BSPrecomputedVisibility::BSVisDB::DBTraits, BSResource::EntryDB<BSPrecomputedVisibility::BSVisDB::DBTraits> >::CArgs>, BSResource::EntryDB<BSPrecomputedVisibility::BSVisDB::DBTraits> > hVisibilityData;
+    BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVisibilityData>,
+            BSResource::EntryDBTraits<BSPrecomputedVisibility::BSVisDB::DBTraits,
+            BSResource::EntryDB<BSPrecomputedVisibility::BSVisDB::DBTraits> >::CArgs>,
+            BSResource::EntryDB<BSPrecomputedVisibility::BSVisDB::DBTraits> > hVisibilityData;
     unsigned int RootVisibilityCellID;
     unsigned short usVisCalcDate;
     unsigned short usPreCombineDate;

@@ -20,7 +20,7 @@ public:
     };
     HK_DECLARE_CLASS_ALLOCATOR(hkxIndexBuffer);
     static const hkClass &staticClass();
-    hkxIndexBuffer(hkFinishLoadedObjectFlag);
+    hkxIndexBuffer(hkFinishLoadedObjectFlag f) : hkReferencedObject(f), m_indices16(f), m_indices32(f) {}
     hkxIndexBuffer();
     int getNumTriangles() const;
     bool getTriangleIndices(unsigned int, unsigned int &, unsigned int &, unsigned int &);

@@ -315,14 +315,17 @@ public:
     }
     float GetBoltChargeSeconds(const TESObjectWEAP::InstanceData *apData) const {
         return apData &&
-               apData->pRangedData ? apData->pRangedData->fBoltChargeSeconds : (WeaponData.pRangedData ? WeaponData.pRangedData->fBoltChargeSeconds : 0.0f);
+               apData->pRangedData ? apData->pRangedData->fBoltChargeSeconds
+                       : (WeaponData.pRangedData ? WeaponData.pRangedData->fBoltChargeSeconds : 0.0f);
     }
     void SetBoltChargeSeconds(float afSeconds);
     float GetBoltChargeTime(const TESObjectWEAP::InstanceData *apData) const {
         return GetBoltChargeSeconds(apData) / GetSpeed(apData);
     }
     float GetSightedTransitionSeconds(const TESObjectWEAP::InstanceData *apData) const {
-        return apData ? !apData->pRangedData ? WeaponData.pRangedData ? WeaponData.pRangedData->fSightedTransitionSeconds : fDefaultSightedTransitionSeconds : apData->pRangedData->fSightedTransitionSeconds : (WeaponData.pRangedData ? WeaponData.pRangedData->fSightedTransitionSeconds : fDefaultSightedTransitionSeconds);
+        return apData ? !apData->pRangedData ? WeaponData.pRangedData ? WeaponData.pRangedData->fSightedTransitionSeconds
+                : fDefaultSightedTransitionSeconds : apData->pRangedData->fSightedTransitionSeconds
+                : (WeaponData.pRangedData ? WeaponData.pRangedData->fSightedTransitionSeconds : fDefaultSightedTransitionSeconds);
     }
     void SetSightedTransitionSeconds(float afSeconds);
     unsigned char GetNumProjectiles(const TESObjectWEAP::InstanceData *apData) const {

@@ -67,7 +67,7 @@ private:
     GameVM &rGameVM;
     HandlePolicy &rHandlePolicy;
     BSTSmartPointer<BSScript::IVirtualMachine> pVM;
-    BSSpinLock InventoryFilterLock;
+    mutable BSSpinLock InventoryFilterLock;
     BSTHashMap<BSTSmartPointer<BSScript::Object>, BSTSmartPointer<Internal::InventoryFilter>, BSTDefaultScatterTable> InventoryFilters;
 };
 

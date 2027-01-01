@@ -35,9 +35,9 @@ public:
     NiMultiTargetTransformController() : m_pkBlendInterps(0), m_ppkTargets(0), m_usNumInterps(0) {}
     virtual ~NiMultiTargetTransformController();
     virtual void Update(NiUpdateData &UpdateData);
-    unsigned short GetArrayCount();
+    unsigned short GetArrayCount() { return m_usNumInterps; }
     NiBlendTransformInterpolator *GetBlendInterpolator(unsigned short usIndex);
-    NiAVObject *GetInterpolatorTarget(unsigned short usIndex);
+    NiAVObject *GetInterpolatorTarget(unsigned short usIndex) { return m_ppkTargets[usIndex]; }
     void SetInterpolatorTarget(unsigned short usIndex, NiAVObject *pkTarget);
     unsigned short GetInterpolatorTargetIndex(const NiAVObject *pkObj) const;
     unsigned short AddInterpolatorTarget(NiAVObject *pkTarget);

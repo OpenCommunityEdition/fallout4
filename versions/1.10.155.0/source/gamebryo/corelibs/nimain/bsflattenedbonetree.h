@@ -248,6 +248,16 @@ inline const BSFixedString &BSFlattenedBoneRef::GetName() const {
     return rEmpty;
 }
 
+inline unsigned int BSFlattenedBoneRef::GetChildCount() const {
+    BSASSERT(468, spBaseObj != 0, "Accessing a BSFlattenedBoneRef that doesn't point to anything.");
+    if (spBaseObj) {
+        if (iBone >= 0)
+            return NiAssertCast(BSFlattenedBoneTree, QBaseObject())->GetBoneChildCount(iBone);
+        return spBaseObj->IsNode() ? static_cast<NiNode *>(QBaseObject())->GetArrayCount() : 0;
+    }
+    return 0;
+}
+
 inline bool BSFlattenedBoneRef::GetParent(BSFlattenedBoneRef &arOutParent) const {
     BSASSERT(491, spBaseObj != 0, "Accessing a BSFlattenedBoneRef that doesn't point to anything.");
     if (spBaseObj) {

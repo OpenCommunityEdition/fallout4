@@ -32,11 +32,10 @@ enum ClearValueCondition {
 
 template <class T>
 bool ConditionalClearValue(T &arTarget, ClearValueCondition aeCondition) {
-    if (aeCondition == CLEAR_VALUE || arTarget.QHasValue()) {
+    const bool bClear = aeCondition == CLEAR_VALUE || arTarget.QHasValue();
+    if (bClear)
         arTarget.ClearValue();
-        return true;
-    }
-    return false;
+    return bClear;
 }
 
 // A value that may not be there. Its type needs no default constructor.

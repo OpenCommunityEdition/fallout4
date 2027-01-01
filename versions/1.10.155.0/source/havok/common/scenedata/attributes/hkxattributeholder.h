@@ -1,4 +1,5 @@
 #pragma once
+#include "havok/common/scenedata/attributes/hkxattributegroup.h"
 #include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/common/base/object/hkreferencedobject.h"
@@ -15,7 +16,7 @@ class hkxAttributeHolder : public hkReferencedObject {
 public:
     HK_DECLARE_CLASS_ALLOCATOR(hkxAttributeHolder);
     static const hkClass &staticClass();
-    hkxAttributeHolder(hkFinishLoadedObjectFlag);
+    hkxAttributeHolder(hkFinishLoadedObjectFlag f) : hkReferencedObject(f), m_attributeGroups(f) {}
     hkxAttributeHolder(const hkxAttributeHolder &);
     hkxAttributeHolder();
     virtual ~hkxAttributeHolder();

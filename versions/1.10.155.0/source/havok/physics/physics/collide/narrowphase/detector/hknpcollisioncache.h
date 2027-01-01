@@ -1,4 +1,5 @@
 #pragma once
+#include "havok/physics/physics/collide/query/hknpqueryaabbnmputil.h"
 #include "havok/common/base/container/blockstream/hkblockstream.h"
 #include "havok/common/base/container/blockstream/hkblockstreambaseiterators.h"
 #include "havok/common/base/types/geometry/aabb/hkaabb.h"
@@ -36,24 +37,25 @@ class hknpCollisionCacheWriter : public hkBlockStream<hknpCollisionCache>::Write
 };
 
 struct hknpJacobianConsumer : public hkBlockStreamBase::RandomAccessConsumer {
-    hknpJacobianConsumer(hkThreadLocalBlockStreamAllocator *, hkBlockStreamBase::Stream *);
+    hknpJacobianConsumer(hkThreadLocalBlockStreamAllocator *allocator, hkBlockStreamBase::Stream *stream);
 };
 
 struct hknpCollisionCache {
     typedef hkFlags<hknpBodyQuality::FlagsEnum, unsigned short> Flags;
     int getSizeInBytes() const { return m_sizeDiv16 << 4; }
-    void destruct(const hknpSimulationThreadContext &, const hknpModifierSharedData &, hknpCollisionCacheStream *, hknpCollisionCacheStream *, hknpCdBodyBase *, hknpCdBodyBase *, hknpCollisionCacheDestructReason::Enum);
+    void destruct(const hknpSimulationThreadContext &tl, const hknpModifierSharedData &sharedData, hknpCollisionCacheStream *childCdCacheStreamPpu, hknpCollisionCacheStream *childCdCacheStreamSpu, hknpCdBodyBase *cdBodyA, hknpCdBodyBase *cdBodyB, hknpCollisionCacheDestructReason::Enum reason);
     void destructAndKillJacobian(const hknpSimulationThreadContext &, hknpCollisionCacheStream *, hknpCollisionCacheStream *, hknpBodyId, hknpBodyId, hknpCollisionCacheDestructReason::Enum);
-    void moveChildCachesWithoutConsuming(const hknpSimulationThreadContext &, hknpCollisionCacheWriter *);
-    void setShapeKey(unsigned int);
-    unsigned int getShapeKey() const;
-    const hknpBodyIdPair &getBodyIdPair() const;
+    void moveChildCachesWithoutConsuming(const hknpSimulationThreadContext &tl, hknpCollisionCacheWriter *childCdCacheWriter);
+    void setShapeKey(unsigned int key) { *shapeKeyPtr() = key; }
+    unsigned int getShapeKey() const { return *shapeKeyPtr(); }
+    const hknpBodyIdPair &getBodyIdPair() const { return *bodyIdPairPtr(); }
     void checkDeterminism() const;
 protected:
-    void init(hknpCollisionCacheType::Enum, int);
-    const unsigned int *shapeKeyPtr() const;
-    unsigned int *shapeKeyPtr();
-    const hknpBodyIdPair *bodyIdPairPtr() const;
+    void init(hknpCollisionCacheType::Enum type, int sizeInBytes);
+    // A cache below another one has the key of its shape in place of the bodies.
+    const unsigned int *shapeKeyPtr() const { return reinterpret_cast<const unsigned int *>(&m_bodyA); }
+    unsigned int *shapeKeyPtr() { return reinterpret_cast<unsigned int *>(&m_bodyA); }
+    const hknpBodyIdPair *bodyIdPairPtr() const { return reinterpret_cast<const hknpBodyIdPair *>(&m_bodyA); }
 public:
     hknpBodyId m_bodyA;
     hknpBodyId m_bodyB;
@@ -79,8 +81,12 @@ struct hknpCompositeCollisionCache : public hknpCollisionCache {
     };
     void destructCollisionCacheImpl(const hknpSimulationThreadContext &, const hknpModifierSharedData &, hknpCollisionCacheStream *, hknpCollisionCacheStream *, hknpCdBodyBase *, hknpCdBodyBase *, hknpCollisionCacheDestructReason::Enum);
     void resetCollisionCacheImpl();
-    hkAabb *getQueryAabbNmp();
-    void resetNmpState();
+    hkAabb *getQueryAabbNmp() { return reinterpret_cast<hkAabb *>(&m_nmpBuffer); }
+    void resetNmpState() {
+        hknpQueryAabbNmpUtil::clearNmp(getQueryAabbNmp());
+        m_nmpTimeToLive = 0;
+        m_numHits = 0;
+    }
     unsigned int m_numHits;
     unsigned char m_nmpTimeToLive;
     unsigned char m_contactCacheAngularTim;
@@ -95,9 +101,9 @@ struct hknpSetShapeKeyACollisionCache : public hknpCollisionCache {
     struct NmpBuffer {
         float m_buffer[8];
     };
-    void init(unsigned int);
+    void init(unsigned int shapeKey);
     void hknpCacheRange();
-    void getLeafShapeKeysImpl(unsigned int *, unsigned int *) const;
+    void getLeafShapeKeysImpl(unsigned int *shapeKeyA, unsigned int *shapeKeyB) const { *shapeKeyA = getShapeKey(); }
     unsigned int m_numHitsShapeKeyA;
     unsigned char m_nmpTimeToLive;
     unsigned char m_padding7[1];
@@ -113,13 +119,15 @@ struct hknpSetShapeKeyACollisionCache : public hknpCollisionCache {
 
 struct hknpCollisionShapeKeyArrayCache : public hknpCollisionCache {
     static hknpCollisionShapeKeyArrayCache *construct(const unsigned int *, int, hknpCollisionCacheWriter *);
-    static int calcCacheSizeInBytes(int);
+    static int calcCacheSizeInBytes(int numKeys);
 protected:
     static int maxPossibleCapacity() { return 502; }
-    void init(int);
+    void init(int sizeInBytes);
     hknpCollisionShapeKeyArrayCache();
 public:
     int m_capacity;
     int m_numKeys;
     unsigned int m_firstKey;
 };
+
+#include "havok/physics/physics/collide/narrowphase/detector/hknpcollisioncache.inl"

@@ -118,7 +118,10 @@ public:
     virtual bool Load(TESFile *apFile);
     virtual void InitItem(TESForm *apOwner);
     BSPointerHandle<TESObjectREFR> QForcedRef() const {
-        return BSPointerHandle<TESObjectREFR>(eFillType == FORCED ? static_cast<const BSUntypedPointerHandle<21, 5> &>(reinterpret_cast<const ForcedFillData *>(&FillData)->hForcedRef) : BSUntypedPointerHandle<21, 5>::hNull);
+        return BSPointerHandle<TESObjectREFR>(
+            eFillType == FORCED
+                ? static_cast<const BSUntypedPointerHandle<21, 5> &>(reinterpret_cast<const ForcedFillData *>(&FillData)->hForcedRef)
+                : BSUntypedPointerHandle<21, 5>::hNull);
     }
     unsigned int QForcedFromAlias() const {
         return eFillType == FROMALIAS ? reinterpret_cast<const FromAliasFillData *>(&FillData)->uiForcedFromAlias : uiInvalidAliasIDC;

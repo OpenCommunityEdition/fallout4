@@ -118,7 +118,10 @@ public:
     class PsgBatchIter : public BSStaticTriShapeDB::IBatchRequestIter {
         PsgBatchIter(const BGSCombinedCellGeometryDB::CDX::PsgBatchIter &);
     public:
-        PsgBatchIter(const BGSCombinedCellGeometryDB::CDXInfoKey &aCellKey, BSBTreeFile::BPTree<BGSCombinedCellGeometryDB::CDX::Pager, BSBTreeFile::PGFSEDL<BGSCombinedCellGeometryDB::CDXInfoKey, BGSCombinedCellGeometryDB::CDXInfoKey, 4096>, 3> *apTr, BSBTreeFile::BPTree<BGSCombinedCellGeometryDB::CDX::Pager, BSBTreeFile::PGFSEDL<BGSCombinedCellGeometryDB::CDXInfoKey, BGSCombinedCellGeometryDB::CDXInfoKey, 4096>, 3>::Cursor *apCursor);
+        PsgBatchIter(const BGSCombinedCellGeometryDB::CDXInfoKey &aCellKey, BSBTreeFile::BPTree<BGSCombinedCellGeometryDB::CDX::Pager,
+                BSBTreeFile::PGFSEDL<BGSCombinedCellGeometryDB::CDXInfoKey, BGSCombinedCellGeometryDB::CDXInfoKey, 4096>, 3> *apTr,
+                BSBTreeFile::BPTree<BGSCombinedCellGeometryDB::CDX::Pager, BSBTreeFile::PGFSEDL<BGSCombinedCellGeometryDB::CDXInfoKey,
+                BGSCombinedCellGeometryDB::CDXInfoKey, 4096>, 3>::Cursor *apCursor);
         ~PsgBatchIter();
         bool QAvail() const;
         virtual bool Next(BSResource::ID &aOutID);
@@ -126,17 +129,30 @@ public:
         BGSCombinedCellGeometryDB::CDX::PsgBatchIter &operator=(const BGSCombinedCellGeometryDB::CDX::PsgBatchIter &);
         const BGSCombinedCellGeometryDB::CDXInfoKey StartKey;
         BGSCombinedCellGeometryDB::CDXInfoKey WorkingKey;
-        BSBTreeFile::BPTree<BGSCombinedCellGeometryDB::CDX::Pager, BSBTreeFile::PGFSEDL<BGSCombinedCellGeometryDB::CDXInfoKey, BGSCombinedCellGeometryDB::CDXInfoKey, 4096>, 3> *pTr;
-        BSBTreeFile::BPTree<BGSCombinedCellGeometryDB::CDX::Pager, BSBTreeFile::PGFSEDL<BGSCombinedCellGeometryDB::CDXInfoKey, BGSCombinedCellGeometryDB::CDXInfoKey, 4096>, 3>::Cursor *pCursor;
+        BSBTreeFile::BPTree<BGSCombinedCellGeometryDB::CDX::Pager, BSBTreeFile::PGFSEDL<BGSCombinedCellGeometryDB::CDXInfoKey,
+                BGSCombinedCellGeometryDB::CDXInfoKey, 4096>, 3> *pTr;
+        BSBTreeFile::BPTree<BGSCombinedCellGeometryDB::CDX::Pager, BSBTreeFile::PGFSEDL<BGSCombinedCellGeometryDB::CDXInfoKey,
+                BGSCombinedCellGeometryDB::CDXInfoKey, 4096>, 3>::Cursor *pCursor;
         bool bRestore;
     };
-    typedef BSBTreeFile::BPTree<BGSCombinedCellGeometryDB::CDX::Pager, BSBTreeFile::PGFSEDL<BGSCombinedCellGeometryDB::CDXInfoKey, BGSCombinedCellGeometryDB::CDXInfoKey, 4096>, 3> TreeType;
-    typedef BSBTreeFile::BPTree<BGSCombinedCellGeometryDB::CDX::Pager, BSBTreeFile::PGFSEDL<BGSCombinedCellGeometryDB::CDXInfoKey, BGSCombinedCellGeometryDB::CDXInfoKey, 4096>, 3>::Cursor CursorType;
+    typedef BSBTreeFile::BPTree<BGSCombinedCellGeometryDB::CDX::Pager, BSBTreeFile::PGFSEDL<BGSCombinedCellGeometryDB::CDXInfoKey,
+            BGSCombinedCellGeometryDB::CDXInfoKey, 4096>, 3> TreeType;
+    typedef BSBTreeFile::BPTree<BGSCombinedCellGeometryDB::CDX::Pager, BSBTreeFile::PGFSEDL<BGSCombinedCellGeometryDB::CDXInfoKey,
+            BGSCombinedCellGeometryDB::CDXInfoKey, 4096>, 3>::Cursor CursorType;
 private:
-    void QueueMaterials(BSBTreeFile::BPTree<BGSCombinedCellGeometryDB::CDX::Pager, BSBTreeFile::PGFSEDL<BGSCombinedCellGeometryDB::CDXInfoKey, BGSCombinedCellGeometryDB::CDXInfoKey, 4096>, 3>::Cursor &aCursor, const BGSCombinedCellGeometryDB::CDXInfoKey &aCellKey, IO_TASK_PRIORITY aePriority, QueuedFile *apParent);
-    void QueueTextures(BSBTreeFile::BPTree<BGSCombinedCellGeometryDB::CDX::Pager, BSBTreeFile::PGFSEDL<BGSCombinedCellGeometryDB::CDXInfoKey, BGSCombinedCellGeometryDB::CDXInfoKey, 4096>, 3>::Cursor &aCursor, const BGSCombinedCellGeometryDB::CDXInfoKey &aCellKey, unsigned int aLoadLevel, IO_TASK_PRIORITY aePriority, QueuedFile *apParent);
-    void GetRefrKeys(BSBTreeFile::BPTree<BGSCombinedCellGeometryDB::CDX::Pager, BSBTreeFile::PGFSEDL<BGSCombinedCellGeometryDB::CDXInfoKey, BGSCombinedCellGeometryDB::CDXInfoKey, 4096>, 3>::Cursor &aCursor, const BGSCombinedCellGeometryDB::CDXInfoKey &aCellKey, BGSCombinedCellGeometryDB::LoadTask *apTask);
-    void QueueVisibility(BSBTreeFile::BPTree<BGSCombinedCellGeometryDB::CDX::Pager, BSBTreeFile::PGFSEDL<BGSCombinedCellGeometryDB::CDXInfoKey, BGSCombinedCellGeometryDB::CDXInfoKey, 4096>, 3>::Cursor &aCursor, const BGSCombinedCellGeometryDB::CDXInfoKey &aCellKey, BGSCombinedCellGeometryDB::LoadTask *apLoadTask);
+    void QueueMaterials(BSBTreeFile::BPTree<BGSCombinedCellGeometryDB::CDX::Pager,
+            BSBTreeFile::PGFSEDL<BGSCombinedCellGeometryDB::CDXInfoKey, BGSCombinedCellGeometryDB::CDXInfoKey, 4096>, 3>::Cursor &aCursor,
+            const BGSCombinedCellGeometryDB::CDXInfoKey &aCellKey, IO_TASK_PRIORITY aePriority, QueuedFile *apParent);
+    void QueueTextures(BSBTreeFile::BPTree<BGSCombinedCellGeometryDB::CDX::Pager,
+            BSBTreeFile::PGFSEDL<BGSCombinedCellGeometryDB::CDXInfoKey, BGSCombinedCellGeometryDB::CDXInfoKey, 4096>, 3>::Cursor &aCursor,
+            const BGSCombinedCellGeometryDB::CDXInfoKey &aCellKey, unsigned int aLoadLevel, IO_TASK_PRIORITY aePriority,
+            QueuedFile *apParent);
+    void GetRefrKeys(BSBTreeFile::BPTree<BGSCombinedCellGeometryDB::CDX::Pager, BSBTreeFile::PGFSEDL<BGSCombinedCellGeometryDB::CDXInfoKey,
+            BGSCombinedCellGeometryDB::CDXInfoKey, 4096>, 3>::Cursor &aCursor, const BGSCombinedCellGeometryDB::CDXInfoKey &aCellKey,
+            BGSCombinedCellGeometryDB::LoadTask *apTask);
+    void QueueVisibility(BSBTreeFile::BPTree<BGSCombinedCellGeometryDB::CDX::Pager,
+            BSBTreeFile::PGFSEDL<BGSCombinedCellGeometryDB::CDXInfoKey, BGSCombinedCellGeometryDB::CDXInfoKey, 4096>, 3>::Cursor &aCursor,
+            const BGSCombinedCellGeometryDB::CDXInfoKey &aCellKey, BGSCombinedCellGeometryDB::LoadTask *apLoadTask);
 public:
     CDX();
     virtual ~CDX();
@@ -145,7 +161,9 @@ public:
     bool BatchRequest(const BGSCombinedCellGeometryDB::CDXInfoKey &aCellKey, IO_TASK_PRIORITY aePriority,
                       BGSCombinedCellGeometryDB::LoadTask *apLoadTask);
     bool GetHasDataForCell(const BGSCombinedCellGeometryDB::CDXInfoKey &aCellKey);
-    bool GetHasDataForCell(const BGSCombinedCellGeometryDB::CDXInfoKey &aCellKey, BSBTreeFile::BPTree<BGSCombinedCellGeometryDB::CDX::Pager, BSBTreeFile::PGFSEDL<BGSCombinedCellGeometryDB::CDXInfoKey, BGSCombinedCellGeometryDB::CDXInfoKey, 4096>, 3>::Cursor &aCursor);
+    bool GetHasDataForCell(const BGSCombinedCellGeometryDB::CDXInfoKey &aCellKey,
+            BSBTreeFile::BPTree<BGSCombinedCellGeometryDB::CDX::Pager, BSBTreeFile::PGFSEDL<BGSCombinedCellGeometryDB::CDXInfoKey,
+            BGSCombinedCellGeometryDB::CDXInfoKey, 4096>, 3>::Cursor &aCursor);
     void PreloadGrid(unsigned int aFormID, int aStartCellX, int aStartCellY, TESWorldSpace *apWorldSpace, IO_TASK_PRIORITY aePriority);
     virtual BSEventNotifyControl ProcessEvent(const BSResource::Archive2::ClearRegistryEvent &,
                                               BSTEventSource<BSResource::Archive2::ClearRegistryEvent> *);
@@ -154,14 +172,22 @@ private:
     static const unsigned short PageSizeC = 4096;
     BSReadWriteLock RWLock;
     BGSCombinedCellGeometryDB::CDX::Pager Pg;
-    BSBTreeFile::BPTree<BGSCombinedCellGeometryDB::CDX::Pager, BSBTreeFile::PGFSEDL<BGSCombinedCellGeometryDB::CDXInfoKey, BGSCombinedCellGeometryDB::CDXInfoKey, 4096>, 3> Tr;
+    BSBTreeFile::BPTree<BGSCombinedCellGeometryDB::CDX::Pager, BSBTreeFile::PGFSEDL<BGSCombinedCellGeometryDB::CDXInfoKey,
+            BGSCombinedCellGeometryDB::CDXInfoKey, 4096>, 3> Tr;
 };
 
 class LoadTask : public BGSCombinedCellGeometryDB::ModelDB::QueuedHandles {
     bool GetDataReady() const;
 public:
-    LoadTask(BSResource::RHandleType<BSResource::Entry<BGSCombinedCellGeometryDB::Data *, BSResource::EntryDBTraits<BGSCombinedCellGeometryDB::DBTraits, BSResource::EntryDB<BGSCombinedCellGeometryDB::DBTraits> >::CArgs>, BSResource::EntryDB<BGSCombinedCellGeometryDB::DBTraits> > &&amHandle, unsigned int aCellID, IO_TASK_PRIORITY aePriority);
-    LoadTask(BSResource::RHandleType<BSResource::Entry<BGSCombinedCellGeometryDB::Data *, BSResource::EntryDBTraits<BGSCombinedCellGeometryDB::DBTraits, BSResource::EntryDB<BGSCombinedCellGeometryDB::DBTraits> >::CArgs>, BSResource::EntryDB<BGSCombinedCellGeometryDB::DBTraits> > &&amHandle, unsigned int aCellID, const ExtraCombinedRefs *apExtra, IO_TASK_PRIORITY aePriority);
+    LoadTask(BSResource::RHandleType<BSResource::Entry<BGSCombinedCellGeometryDB::Data *,
+            BSResource::EntryDBTraits<BGSCombinedCellGeometryDB::DBTraits,
+            BSResource::EntryDB<BGSCombinedCellGeometryDB::DBTraits> >::CArgs>,
+            BSResource::EntryDB<BGSCombinedCellGeometryDB::DBTraits> > &&amHandle, unsigned int aCellID, IO_TASK_PRIORITY aePriority);
+    LoadTask(BSResource::RHandleType<BSResource::Entry<BGSCombinedCellGeometryDB::Data *,
+            BSResource::EntryDBTraits<BGSCombinedCellGeometryDB::DBTraits,
+            BSResource::EntryDB<BGSCombinedCellGeometryDB::DBTraits> >::CArgs>,
+            BSResource::EntryDB<BGSCombinedCellGeometryDB::DBTraits> > &&amHandle, unsigned int aCellID, const ExtraCombinedRefs *apExtra,
+            IO_TASK_PRIORITY aePriority);
     virtual ~LoadTask();
     virtual void PostProcess();
     BSVisit::BSVisitControl UnpackVisit(BSGeometry *apGeom);
@@ -184,8 +210,14 @@ private:
     virtual bool GetDescription(char *apDescription, unsigned int aiSize) const;
     BSTHashMap<BSGeometry *, NiPointer<BSFadeNode> > CloneMap;
     BSTArray<unsigned int> KeyA;
-    BSResource::RHandleType<BSResource::Entry<BGSCombinedCellGeometryDB::Data *, BSResource::EntryDBTraits<BGSCombinedCellGeometryDB::DBTraits, BSResource::EntryDB<BGSCombinedCellGeometryDB::DBTraits> >::CArgs>, BSResource::EntryDB<BGSCombinedCellGeometryDB::DBTraits> > hData;
-    BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVisibilityData>, BSResource::EntryDBTraits<BSPrecomputedVisibility::BSVisDB::DBTraits, BSResource::EntryDB<BSPrecomputedVisibility::BSVisDB::DBTraits> >::CArgs>, BSResource::EntryDB<BSPrecomputedVisibility::BSVisDB::DBTraits> > hVis;
+    BSResource::RHandleType<BSResource::Entry<BGSCombinedCellGeometryDB::Data *,
+            BSResource::EntryDBTraits<BGSCombinedCellGeometryDB::DBTraits,
+            BSResource::EntryDB<BGSCombinedCellGeometryDB::DBTraits> >::CArgs>,
+            BSResource::EntryDB<BGSCombinedCellGeometryDB::DBTraits> > hData;
+    BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVisibilityData>,
+            BSResource::EntryDBTraits<BSPrecomputedVisibility::BSVisDB::DBTraits,
+            BSResource::EntryDB<BSPrecomputedVisibility::BSVisDB::DBTraits> >::CArgs>,
+            BSResource::EntryDB<BSPrecomputedVisibility::BSVisDB::DBTraits> > hVis;
     BSNonReentrantSpinLock CloneMapLock;
     BSTAtomicValue<unsigned int> QueuedTasks;
     BSTAtomicValue<unsigned int> CompletedTasks;

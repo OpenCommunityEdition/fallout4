@@ -78,7 +78,8 @@ public:
     void FinishLoadingAllQueuedCells();
     static void LoadCellData(CELL_LOAD_DATA &arCellData);
     void AttachLoadedCell(TESObjectCELL *apCell, bool abPreload);
-    const BSTHashMap<unsigned int, NiPointer<CellLoaderTask> > &QQueuedCells(BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> &arLockAcqire) const;
+    const BSTHashMap<unsigned int, NiPointer<CellLoaderTask> > &QQueuedCells(BSAutoLock<BSReadWriteLock,
+            BSAutoLockReadLockPolicy> &arLockAcqire) const;
 protected:
     void ClearData();
     BSReadWriteLock MapLock;

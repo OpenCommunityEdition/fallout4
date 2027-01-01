@@ -79,6 +79,7 @@ public:
     virtual void Pop();
     virtual bool GetStackable() const;
     virtual bool GetStackableMatch(BSTempEffect *apMatch) const;
+    unsigned int QPushedCount() const { return uiPushCount; }
 protected:
     virtual void DetachImpl();
 private:
@@ -88,7 +89,6 @@ private:
     bool CheckTextures();
     void StartParticleShaders();
     bool QIsPushed() const { return uiPushCount != 0; }
-    unsigned int QPushedCount() const { return uiPushCount; }
     static void ClearEffectShaderData(BSPointerHandle<TESObjectREFR> ahTarget, BSEffectShaderData *apData,
                                       TESEffectShader *apShader, NiAVObject *apAttachRoot);
 public:

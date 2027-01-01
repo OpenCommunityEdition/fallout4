@@ -79,7 +79,7 @@ public:
     float GetWorldScale() const;
     const NiBound &GetWorldBound() const;
     float GetWorldBoundRadius() { return m_kWorldBound.m_fRadius; }
-    void SetWorldBoundRadius(float afRadius) { m_kWorldBound.m_fRadius = afRadius; }
+    void SetWorldBoundRadius(float afRadius) { m_kWorldBound.SetRadius(afRadius); }
     bool GetAppCulled() const;
     void SetSaveExternalGeomData(bool abVal) { SetBit(abVal, SAVE_EXTERNAL_GEOMDATA); }
     bool GetSelectiveUpdate() const;
@@ -232,7 +232,7 @@ protected:
     static const unsigned __int64 NO_DISMEMBER = 0x100000;
     static const unsigned __int64 NO_DISMEMBER_VALIDITY = 0x200000;
 #ifdef BETAVERSION
-    static const unsigned __int64 RENDER_USE;
+    static const unsigned __int64 RENDER_USE = 0x400000;
 #endif
     static const unsigned __int64 MATERIALS_APPLIED = 0x800000;
     static const unsigned __int64 OLD_MESH_LOD;
@@ -267,6 +267,8 @@ protected:
     static const unsigned __int64 FORCE_NO_LIGHTING_UPDATE = 0x10000000000000;
 #ifdef BETAVERSION
     static unsigned int RendererUsing;
+    static void SetRendererUsing(bool abUsing) { RendererUsing = abUsing ? 1 : 0; }
+    void SetRenderUse(bool abUse) { m_uFlags.SetBit(abUse, RENDER_USE); }
 #endif
 private:
     static NiBound NullBoundS;

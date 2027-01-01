@@ -91,7 +91,7 @@ public:
     void calcMemberNames(const hkTrackerTypeTreeNode *, hkArray<char, hkContainerHeapAllocator> &, hkArray<int, hkContainerHeapAllocator> &);
     void flattenTypes();
     hkResult calcTypeInfo(const hkTrackerTypeTreeNode *, hkTrackerLayoutTypeInfo &);
-    hkTrackerTypeTreeCache *getTypeCache() const;
+    hkTrackerTypeTreeCache *getTypeCache() const { return m_typeCache; }
     hkBool isDerived(const hkSubString &, const hkSubString &) const;
     hkTrackerLayoutCalculator(hkTrackerTypeTreeCache *);
     virtual ~hkTrackerLayoutCalculator();
@@ -99,7 +99,7 @@ public:
     static unsigned __int64 calcBasicSize(hkTrackerTypeTreeNode::Type);
 protected:
     hkTrackerTypeLayout *_createClassLayout(const hkTrackerTypeTreeNode *);
-    const hkTrackerTypeLayout *_getLayout(const hkTrackerTypeTreeNode *) const;
+    const hkTrackerTypeLayout *_getLayout(const hkTrackerTypeTreeNode *type) const { return m_layoutMap.getWithDefault(type, 0); }
     unsigned __int64 _calcTypeSizeFromMember(const hkTrackerTypeTreeNode *);
     void _calcMemberNames(const hkTrackerTypeTreeNode *, hkStringBuf &, hkArray<char, hkContainerHeapAllocator> &, hkArray<int, hkContainerHeapAllocator> &);
     hkPointerMap<const hkTrackerTypeTreeNode *, const hkTrackerTypeLayout *, hkContainerHeapAllocator> m_layoutMap;

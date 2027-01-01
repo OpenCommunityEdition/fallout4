@@ -225,8 +225,10 @@ public:
         BGSDialogueBranch *pBranch;
         DIALOGUE_SUBTYPE eSubtype;
     };
-    typedef BSTSmallIndexScatterTable<BSTSmallIndexScatterTableTraits<BSTArray<TESQuestStage *>, TESQuest::ListStagesAccess> > StageTableType;
-    typedef BSTSmallIndexScatterTable<BSTSmallIndexScatterTableTraits<BSTArray<BGSQuestObjective *>, TESQuest::ListObjectivesAccess> > ObjectiveTableType;
+    typedef BSTSmallIndexScatterTable<BSTSmallIndexScatterTableTraits<BSTArray<TESQuestStage *>,
+            TESQuest::ListStagesAccess> > StageTableType;
+    typedef BSTSmallIndexScatterTable<BSTSmallIndexScatterTableTraits<BSTArray<BGSQuestObjective *>,
+            TESQuest::ListObjectivesAccess> > ObjectiveTableType;
     typedef BSTSmallIndexScatterTable<BSTSmallIndexScatterTableTraits<BSTArray<BGSBaseAlias *>, TESQuest::AliasesAccess> > AliasesTableType;
     TESQuest();
     virtual ~TESQuest();
@@ -608,7 +610,8 @@ private:
     BSTArray<TESQuestStage *> m_listStages;
     BSTArray<BGSQuestObjective *> m_listObjectives;
     BSTSmallIndexScatterTable<BSTSmallIndexScatterTableTraits<BSTArray<TESQuestStage *>, TESQuest::ListStagesAccess> > StageTable;
-    BSTSmallIndexScatterTable<BSTSmallIndexScatterTableTraits<BSTArray<BGSQuestObjective *>, TESQuest::ListObjectivesAccess> > ObjectiveTable;
+    BSTSmallIndexScatterTable<BSTSmallIndexScatterTableTraits<BSTArray<BGSQuestObjective *>,
+            TESQuest::ListObjectivesAccess> > ObjectiveTable;
     BSTSmallIndexScatterTable<BSTSmallIndexScatterTableTraits<BSTArray<BGSBaseAlias *>, TESQuest::AliasesAccess> > AliasesTable;
     TESCondition objConditions;
     TESCondition StoryManagerConditions;

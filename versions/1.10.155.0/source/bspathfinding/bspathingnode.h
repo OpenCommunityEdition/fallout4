@@ -59,7 +59,7 @@ public:
     }
     bool IsWaypointNode() const;
     const BSTSmartPointer<MovementMessage, BSTSmartPointerIntrusiveRefCount> & GetActionAtNode() const { return spActionAtNode; }
-    bool GetActionAtNode(BSTSmartPointer<MovementMessage, BSTSmartPointerIntrusiveRefCount> & aspRetAction) const { return spActionAtNode; }
+    bool GetActionAtNode(BSTSmartPointer<MovementMessage, BSTSmartPointerIntrusiveRefCount> & aspRetAction) const;
     void PrintDebugText(IDebugText * apDebugText);
 private:
     BSPathingLocation Location;  // 0x0

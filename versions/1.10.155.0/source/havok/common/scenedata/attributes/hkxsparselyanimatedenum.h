@@ -18,7 +18,7 @@ public:
     struct Item {
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(Item);
         static const hkClass &staticClass();
-        Item(hkFinishLoadedObjectFlag);
+        Item(hkFinishLoadedObjectFlag f) : m_name(f) {}
         Item(int, const char *);
         Item();
         static const hkInternalClassMember Members[];
@@ -27,7 +27,7 @@ public:
     };
     HK_DECLARE_CLASS_ALLOCATOR(hkxEnum);
     static const hkClass &staticClass();
-    hkxEnum(hkFinishLoadedObjectFlag);
+    hkxEnum(hkFinishLoadedObjectFlag f) : hkReferencedObject(f), m_items(f) {}
     hkxEnum();
     hkResult getNameOfValue(int, const char **) const;
     hkResult getValueOfName(const char *, int *) const;
@@ -39,7 +39,7 @@ class hkxSparselyAnimatedEnum : public hkxSparselyAnimatedInt {
 public:
     HK_DECLARE_CLASS_ALLOCATOR(hkxSparselyAnimatedEnum);
     static const hkClass &staticClass();
-    hkxSparselyAnimatedEnum(hkFinishLoadedObjectFlag);
+    hkxSparselyAnimatedEnum(hkFinishLoadedObjectFlag f) : hkxSparselyAnimatedInt(f), m_enum(f) {}
     hkxSparselyAnimatedEnum();
     static const hkInternalClassMember Members[];
     hkRefPtr<hkxEnum> m_enum;

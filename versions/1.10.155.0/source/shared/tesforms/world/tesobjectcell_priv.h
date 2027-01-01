@@ -1,5 +1,6 @@
 #pragma once
 #include "bscore/bstscattertable.h"
+#include "shared/misc/handletypes.h"
 #include "shared/tesforms/world/bgscombinedcellgeometrydb.h"
 #include "bscore/bscoremath.h"
 #include "bscore/bsreadwritelock.h"

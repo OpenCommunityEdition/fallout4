@@ -12,6 +12,7 @@
 #include "shared/formcomponents/tesform.h"
 #include "shared/formcomponents/tesfullname.h"
 #include "shared/formcomponents/testexture.h"
+#include "shared/misc/handletypes.h"
 #include "shared/tesforms/world/tesobjectcell.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
 #include "shared/fileio/tesdatahandler.h"

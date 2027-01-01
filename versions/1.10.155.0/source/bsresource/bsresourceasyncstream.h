@@ -12,8 +12,9 @@ class AsyncStream : public BSResource::StreamBase {
 public:
     struct PacketAlignedBuffer {
         PacketAlignedBuffer(void *apPacketBuffer, unsigned int auiBufferSize) :
-            uiResultOffset(0), uiBufferSize(0), pPacketBuffer(0), uiDataRequestSize(0), uiDataSize(0), pDataStart(0) {}
-        PacketAlignedBuffer();
+            uiResultOffset(0), uiBufferSize(auiBufferSize), pPacketBuffer(apPacketBuffer), uiDataRequestSize(0), uiDataSize(0),
+            pDataStart(apPacketBuffer) {}
+        PacketAlignedBuffer() : uiResultOffset(0), uiBufferSize(0), pPacketBuffer(0), uiDataRequestSize(0), uiDataSize(0), pDataStart(0) {}
         unsigned __int64 uiResultOffset;
         unsigned int uiBufferSize;
         void *pPacketBuffer;
@@ -40,7 +41,7 @@ public:
     AsyncStream(BSResource::Location *arRhs);
     virtual ~AsyncStream() {}
     void Clone(BSTSmartPointer<BSResource::AsyncStream, BSTSmartPointerIntrusiveRefCount> &aspResult) const { DoClone(aspResult); }
-    BSResource::ErrorCode Open();
+    BSResource::ErrorCode Open() { return StreamBase::Open(false, false); }
     BSResource::ErrorCode StartRead(void *apBuffer, unsigned __int64 auiBytes, unsigned __int64 auiOffset) const {
         if ((QFlags() & 1) != 0)
             return BSResource::EC_UNSUPPORTED;

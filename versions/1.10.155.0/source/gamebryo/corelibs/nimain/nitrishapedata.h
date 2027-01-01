@@ -29,7 +29,7 @@ public:
     NiTriShapeData(unsigned short usVertices, NiGeometryData::TPtrAllocation<NiPoint3> pkVertex, NiGeometryData::TPtrAllocation<NiColorA> pkColor, NiGeometryData::TPtrAllocation<NiPoint2> pkTexture, unsigned int auiTriangles, unsigned short *pusTriList);
     NiTriShapeData(unsigned short usVertices, NiGeometryData::TPtrAllocation<NiPoint3> pkVertex, NiGeometryData::TPtrAllocation<NiPoint3> pkNormal, NiGeometryData::TPtrAllocation<NiColorA> pkColor, NiGeometryData::TPtrAllocation<NiPoint2> pkTexture, NiGeometryData::DataFlags eNBTMethod, unsigned int auiTriangles, unsigned short *pusTriList);
     virtual ~NiTriShapeData();
-    unsigned int GetTriListLength() const;
+    unsigned int GetTriListLength() const { return m_uiTriListLength; }
     const unsigned short *GetTriList() const;
     unsigned short *GetTriList();
     virtual void GetTriangleIndices(unsigned short i, unsigned short &i0, unsigned short &i1, unsigned short &i2) const;

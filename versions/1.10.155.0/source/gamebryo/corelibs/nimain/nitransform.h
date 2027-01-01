@@ -36,7 +36,10 @@ public:
 
     void LoadBinary(NiStream &stream);
     void SaveBinary(NiStream &stream);
-    bool CloseEnough(const NiTransform &arSrc, float afEpsilon) const;
+    bool CloseEnough(const NiTransform &arSrc, float afEpsilon) const {
+        return m_Rotate.CloseEnough(arSrc.m_Rotate, afEpsilon) && m_Translate.CloseEnough(arSrc.m_Translate, afEpsilon) &&
+               fabsf(m_fScale - arSrc.m_fScale) < afEpsilon;
+    }
     static NiPoint3A PlayerAdjust;
     static const NiTransform ZERO;
     static const NiTransform IDENTITY;

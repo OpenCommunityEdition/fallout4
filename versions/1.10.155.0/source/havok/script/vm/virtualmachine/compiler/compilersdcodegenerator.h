@@ -16,6 +16,7 @@ namespace hkbInternal {
 namespace hks {
 
 class CodeGenerator : public hkbInternal::hks::CompilerParseAcceptor, public hkbInternal::hks::BinOperatorEnum, public hkbInternal::hks::UnOperatorEnum {
+    friend class GarbageCollector;
 public:
     enum ExpressionKind {
         VVOID,

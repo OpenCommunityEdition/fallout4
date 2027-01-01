@@ -2,6 +2,7 @@
 #include "bsgraphics/bsgraphicstypes.h"
 #include "bsshader/bsshaderproperty.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
+#include "gamebryo/corelibs/nimain/nitexture.h"
 
 class BSBloodSplatterShaderProperty;
 class BSGeometry;
@@ -10,7 +11,6 @@ class NiAVObject;
 class NiCloningProcess;
 class NiObject;
 class NiRTTI;
-class NiTexture;
 
 class BSBloodSplatterShaderProperty : public BSShaderProperty {
 public:
@@ -30,7 +30,7 @@ public:
     BSGraphics::TextureAddressMode QClampMode() const;
     void SetClampNI(BSGraphics::TextureAddressMode);
     NiTexture * QTexture(unsigned int auiIndex) const { return spTexture[auiIndex]; }
-    void SetTexture(unsigned int auiIndex, NiTexture * apTex);
+    void SetTexture(unsigned int auiIndex, NiTexture * apTex) { spTexture[auiIndex] = apTex; }
     float GetAlpha() const { return *pfFadeAlpha * fAlpha; }
     void SetAlphaSource(float * pfAlphaSource) { pfFadeAlpha = pfAlphaSource; }
     static void SetFadeSourceRecurse(NiAVObject * apObject, float * apfAlphaSource);

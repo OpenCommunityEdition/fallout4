@@ -39,7 +39,7 @@ public:
     virtual BSTriShape *IsTriShape() { return this; }
 #ifdef BETAVERSION
     virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *pkStrings);
-    virtual unsigned int GetRenderableTris(unsigned int);
+    virtual unsigned int GetRenderableTris(unsigned int) { return TriangleCount; }
 #endif
     static const NiRTTI ms_RTTI;
 protected:

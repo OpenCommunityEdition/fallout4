@@ -40,7 +40,7 @@ public:
     struct Part {
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(Part);
         static const hkClass &staticClass();
-        static bool less(const Part &a, const Part &b) { return a.m_meshSectionIndex < b.m_meshSectionIndex; }
+        static bool less(const Part &a, const Part &b) { return a.m_boneSetId < b.m_boneSetId; }
         static const hkInternalClassMember Members[];
         int m_startVertex;
         int m_numVertices;
@@ -60,10 +60,10 @@ public:
     virtual void dbgOut() const;
     virtual const char *getName() const { return 0; }
     virtual void setName(const char *) {}
-    virtual void addBoneSection(hkMeshShape *, hkHandle<unsigned short, 65535, BoneSetIdDiscriminant>, short);
+    virtual void addBoneSection(hkMeshShape *meshBuffer, hkHandle<unsigned short, 65535, BoneSetIdDiscriminant> startBoneSetId, short numBoneSets) {}
     virtual void addPart(const Part &p) {}
     virtual void sortParts() {}
-    virtual hkHandle<unsigned short, 65535, BoneSetIdDiscriminant> addBoneSet(const short *, int);
+    virtual hkHandle<unsigned short, 65535, BoneSetIdDiscriminant> addBoneSet(const short *__restrict bones, int numBones) { return hkHandle<unsigned short, 65535, BoneSetIdDiscriminant>::invalid(); }
     HK_DECLARE_CLASS_ALLOCATOR(hkSkinnedMeshShape);
     static const hkClass &staticClass();
     hkSkinnedMeshShape(hkFinishLoadedObjectFlag);

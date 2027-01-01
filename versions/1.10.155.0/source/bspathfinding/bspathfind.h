@@ -1,4 +1,5 @@
 #pragma once
+#include "bscore/bscoremessage.h"
 #include "bscore/bscoretypes.h"
 #include "bscore/bsreadwritelock.h"
 #include "bscore/bsscraparray.h"
@@ -294,6 +295,7 @@ public:
             bRet = U::BuildPath(spReq, aspRetSolution);
         } else {
             bRet = false;
+            BSWARNING(WARN_PATHFINDING, "Wrong request passed in to path builder");
         }
         return bRet;
     }

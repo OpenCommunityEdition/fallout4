@@ -9,7 +9,11 @@ template <class KEY, class VAL, class Allocator> class hkPointerMap;
 class hkStructureLayout {
 public:
     struct LayoutRules {
-        hkBool operator==(const LayoutRules &) const;
+        hkBool operator==(const LayoutRules &other) const {
+            return m_bytesInPointer == other.m_bytesInPointer && m_littleEndian == other.m_littleEndian &&
+                   m_reusePaddingOptimization == other.m_reusePaddingOptimization && m_emptyBaseClassOptimization == other.m_emptyBaseClassOptimization;
+        }
+
     private:
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(LayoutRules);
     public:

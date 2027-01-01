@@ -11,6 +11,7 @@
 #include "bsanimation/bssubgraphdatatypes.h"
 #include "shared/animation/bgsanimationsubgraphdatasingleton.h"
 #include "bscore/bsttuple.h"
+#include "shared/misc/handletypes.h"
 #include "shared/misc/lipsynchanimdb.h"
 #include "bsaudio/bssoundhandle.h"
 #include "bscore/bsreadwritelock.h"

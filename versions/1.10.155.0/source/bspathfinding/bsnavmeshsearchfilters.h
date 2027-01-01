@@ -2,17 +2,17 @@
 #include "bspathfinding/bsfastnavmeshhandles.h"
 #include "bspathfinding/bsnavmeshflagfilters.h"
 #include "bspathfinding/bsnavmeshinfo.h"
+#include "bspathfinding/bsnavmeshtriangle.h"
+#include "bspathfinding/bspathingavoidnode.h"
+#include "bspathfinding/bspathinglockdata.h"
 #include "bssystem/bstsmartpointer.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 
 class BSNavmeshInfo;
-class BSPathingAvoidNodeArray;
-class BSPathingLockData;
 class BSPathingRequest;
 class NiPoint3;
 struct BSFastNavmeshEdgeHandle;
-struct BSNavmeshTriangle;
 struct INavmeshSearchFilterSet;
 struct NavmeshSearchAvoidNodeFilter;
 struct NavmeshSearchBadNodeFilter;
@@ -53,8 +53,10 @@ struct NavmeshSearchDistFromCenterFilter {
 private:
     NavmeshSearchDistFromCenterFilter(const NavmeshSearchDistFromCenterFilter &);
 public:
-    NavmeshSearchDistFromCenterFilter(const NiPoint3 & arCenter, float afRadius) : rCenter(arCenter), fSqrRadius(afRadius * afRadius) {}
-    bool CanCrossEdge(const NavmeshSearchTraversalData &, float &);
+    NavmeshSearchDistFromCenterFilter(const NiPoint3 &arCenter, float afRadius) : rCenter(arCenter), fSqrRadius(afRadius * afRadius) {}
+    bool CanCrossEdge(const NavmeshSearchTraversalData &arTraversalData, float &) {
+        return fSqrRadius > 0.0f ? (arTraversalData.ToNodeCenter - rCenter).SqrLength() <= fSqrRadius : true;
+    }
 private:
     const NavmeshSearchDistFromCenterFilter & operator=(const NavmeshSearchDistFromCenterFilter &);
     const NiPoint3 & rCenter;  // 0x0
@@ -62,7 +64,8 @@ private:
 };
 
 struct NavmeshSearchDoorFilter {
-    NavmeshSearchDoorFilter(bool abCanOpenDoors, const BSTSmartPointer<BSPathingLockData, BSTSmartPointerIntrusiveRefCount> & aspLockData, bool aIgnoreLocks);
+    NavmeshSearchDoorFilter(bool abCanOpenDoors, const BSTSmartPointer<BSPathingLockData, BSTSmartPointerIntrusiveRefCount> & aspLockData, bool aIgnoreLocks) :
+        spActorLockData(aspLockData), bCanOpenDoors(abCanOpenDoors), IgnoreLocks(aIgnoreLocks) {}
     bool CanCrossEdge(const NavmeshSearchTraversalData & arTraversalData, float & arfInOutCost) const;
 private:
     BSTSmartPointer<BSPathingLockData, BSTSmartPointerIntrusiveRefCount> spActorLockData;  // 0x0
@@ -90,7 +93,9 @@ private:
     NavmeshSearchTriangleFlagFilter(const NavmeshSearchTriangleFlagFilter &);
 public:
     NavmeshSearchTriangleFlagFilter(float afPreferredCostMultiplier, float afPreferredCostCrossingMultiplier, bool abCanWalk, bool abCanSwim, bool abCanFloat, bool abCanFly, float afWaterCostMultiplier, float afWaterCrossingCostMultiplier, bool abLargeActor);
-    bool CanCrossEdge(const NavmeshSearchTraversalData & arTraversalData, float & arfInOutCost);
+    bool CanCrossEdge(const NavmeshSearchTraversalData & arTraversalData, float & arfInOutCost) {
+        return FlagFilters.CanTraverse(arTraversalData.pFromTriangle->GetTraversalFlags(), arTraversalData.pToTriangle->GetTraversalFlags(), arfInOutCost);
+    }
 private:
     const NavmeshSearchTriangleFlagFilter & operator=(const NavmeshSearchTriangleFlagFilter &);
     BSNavmeshFlagFilters FlagFilters;  // 0x0
@@ -100,7 +105,7 @@ struct NavmeshSearchAvoidNodeFilter {
 private:
     NavmeshSearchAvoidNodeFilter(const NavmeshSearchAvoidNodeFilter & aspAvoidNodes);
 public:
-    NavmeshSearchAvoidNodeFilter(const NiPointer<BSPathingAvoidNodeArray> & aspAvoidNodes);
+    NavmeshSearchAvoidNodeFilter(const NiPointer<BSPathingAvoidNodeArray> & aspAvoidNodes) : spAvoidNodes(aspAvoidNodes) {}
     bool CanCrossEdge(const NavmeshSearchTraversalData & arTraversalData, float & arfInOutCost);
 private:
     const NavmeshSearchAvoidNodeFilter & operator=(const NavmeshSearchAvoidNodeFilter &);

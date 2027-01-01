@@ -18,6 +18,8 @@ struct hkDefaultMemoryTrackerAllocator {
     static hkMemoryAllocator *s_allocator;
 };
 
+extern const hkClass hkDefaultMemoryTrackerClass;
+
 class hkDefaultMemoryTracker : public hkMemoryTracker {
 public:
     struct ClassAlloc {
@@ -48,7 +50,7 @@ public:
     const ClassAlloc *findClassAlloc(void *) const;
     void setAssertRemoveAlloc(const ClassAlloc *);
     const hkPointerMap<void *, ClassAlloc *, hkDefaultMemoryTrackerAllocator> &getClassAllocations() const;
-    virtual const hkClass *getClassType() const;
+    virtual const hkClass *getClassType() const { return &hkDefaultMemoryTrackerClass; }
     hkBool isTrackingEnabled() const;
     void setTrackingEnabled(hkBool);
     void clearTrackingHistory();

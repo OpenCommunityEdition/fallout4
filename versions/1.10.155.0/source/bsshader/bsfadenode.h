@@ -5,6 +5,7 @@
 #include "bsshader/bsshaderpropertylightdata.h"
 #include "gamebryo/corelibs/nimain/bsgeometry.h"
 #include "gamebryo/corelibs/nimain/nibound.h"
+#include "gamebryo/corelibs/nimain/nicamera.h"
 #include "gamebryo/corelibs/nimain/ninode.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
@@ -17,7 +18,6 @@ class BSTreeNode;
 class INISettingCollection;
 class NiAVObject;
 class NiAlphaProperty;
-class NiCamera;
 class NiCloningProcess;
 class NiCullingProcess;
 class NiObject;
@@ -62,7 +62,7 @@ public:
         unsigned int uiFlags;  // 0x18
     };
     struct FadeUpdateData {
-        FadeUpdateData(const NiCamera & arCamera);
+        FadeUpdateData(const NiCamera & arCamera) : Pos(arCamera.GetWorldTranslate()), fFadeAdjust(arCamera.GetLODAdjust()) {}
         FadeUpdateData();
         void operator=(const NiCamera &);
         NiPoint3 Pos;  // 0x0

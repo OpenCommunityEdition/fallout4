@@ -1,6 +1,7 @@
 #pragma once
 #include <directxmath.h>
 #include <xmmintrin.h>
+#include "bsmain/bstexturestreamertypes.h"
 #include "gamebryo/corelibs/nimain/nipoint2.h"
 #include "gamebryo/corelibs/nimain/nirect.h"
 
@@ -533,7 +534,7 @@ struct CommandBufferHeader {
 struct TextureStreamData {
     BSTextureStreamer::ChunkDesc * QChunkA();
     const BSTextureStreamer::ChunkDesc * QChunkA() const;
-    unsigned int * QUncompressedSizesA();
+    unsigned int * QUncompressedSizesA() { return reinterpret_cast<unsigned int *>(QChunkA() + ucChunkCount); }
     const unsigned int * QUncompressedSizesA() const;
     unsigned int uiRefCount;  // 0x0
     unsigned char ucDataFileIndex;  // 0x4

@@ -90,13 +90,13 @@ public:
             QUALITY_HIGH,
         };
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(MassConfig);
-        static MassConfig fromDensity(float, float, MassConfig::Quality);
-        static MassConfig fromMass(float, float, MassConfig::Quality);
+        static MassConfig fromDensity(float density, float inertiaFactor = 1.5f, MassConfig::Quality quality = QUALITY_HIGH);
+        static MassConfig fromMass(float mass, float inertiaFactor = 1.5f, MassConfig::Quality quality = QUALITY_HIGH);
     protected:
-        MassConfig(float, float, MassConfig::Quality);
+        MassConfig(float massOrNegativeDensity, float inertiaFactor, MassConfig::Quality quality);
     public:
         MassConfig();
-        float calcMassFromVolume(float) const;
+        float calcMassFromVolume(float volume) const;
         float getMassOrNegativeDensity() const { return m_massOrNegativeDensity; }
         MassConfig::Quality m_quality;
         float m_inertiaFactor;
@@ -159,11 +159,11 @@ public:
     hknpShape(hknpCollisionDispatchType::Enum dispatchType);
     virtual ~hknpShape();
     void setProperty(unsigned short propertyKey, hkReferencedObject *propertyObject);
-    hkReferencedObject *getProperty(unsigned short) const;
-    void setMassProperties(const hkDiagonalizedMassProperties &);
-    void setMassProperties(const MassConfig &);
-    hkResult getMassProperties(hkMassProperties &) const;
-    hkResult getMassProperties(hkDiagonalizedMassProperties &) const;
+    hkReferencedObject *getProperty(unsigned short propertyKey) const;
+    void setMassProperties(const hkDiagonalizedMassProperties &massProperties);
+    void setMassProperties(const MassConfig &massConfig);
+    hkResult getMassProperties(hkMassProperties &massPropertiesOut) const;
+    hkResult getMassProperties(hkDiagonalizedMassProperties &massPropertiesOut) const;
     bool isMutable() const;
     hkFlags<FlagsEnum, unsigned short> getFlags() const { return m_flags; }
     void setFlags(hkFlags<FlagsEnum, unsigned short> flags);
@@ -199,8 +199,10 @@ struct hknpShapeMassProperties : public hkReferencedObject {
     HK_DECLARE_CLASS_ALLOCATOR(hknpShapeMassProperties);
     static const hkClass &staticClass();
     hknpShapeMassProperties(hkFinishLoadedObjectFlag);
-    hknpShapeMassProperties();
+    hknpShapeMassProperties() {}
     virtual ~hknpShapeMassProperties() {}
     static const hkInternalClassMember Members[];
     hkCompressedMassProperties m_compressedMassProperties;
 };
+
+#include "havok/physics/physics/collide/shape/hknpshape.inl"

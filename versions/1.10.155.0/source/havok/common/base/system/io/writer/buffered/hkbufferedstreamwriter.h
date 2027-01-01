@@ -6,6 +6,8 @@
 class hkClass;
 struct hkResult;
 
+extern const hkClass hkBufferedStreamWriterClass;
+
 class hkBufferedStreamWriter : public hkStreamWriter {
 public:
     HK_DECLARE_CLASS_ALLOCATOR(hkBufferedStreamWriter);
@@ -19,7 +21,7 @@ public:
     virtual hkResult seek(int, hkStreamWriter::SeekWhence);
     virtual int tell() const;
     virtual hkBool isBuffered() const;
-    virtual const hkClass *getClassType() const;
+    virtual const hkClass *getClassType() const { return &hkBufferedStreamWriterClass; }
 protected:
     int flushBuffer();
     hkStreamWriter *m_stream;

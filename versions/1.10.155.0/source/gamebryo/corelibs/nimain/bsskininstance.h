@@ -49,7 +49,7 @@ public:
     BoneData() {}
     unsigned int QSize() const { return DataA.QSize(); }
 protected:
-    BoundTransform &operator[](unsigned int auiIndex);
+    BoundTransform &operator[](unsigned int auiIndex) { return DataA[auiIndex]; }
 public:
     const BoundTransform &operator[](unsigned int auiIndex) const { return DataA[auiIndex]; }
     void Set(unsigned int auiIndex, const NiBound &arBound, const NiTransform &arTrans) {

@@ -13,7 +13,10 @@
 #include "game/ai/combat/combatobject.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #ifdef BETAVERSION
+class CombatNavmeshSearchNode;
 class CombatPathingDebugData;
+struct BSFastNavmeshEdgeHandle;
+template <class T, class U> class AStarNode;
 #endif
 
 class Actor;
@@ -135,6 +138,9 @@ public:
     bool QFlag(int aFlags) const { return Flags.Check(aFlags); }
     bool QFlags(int aFlags) const { return Flags.CheckAll(aFlags); }
     void SetFlag(int aFlags, bool abValue) { Flags.Set(aFlags, abValue); }
+#ifdef BETAVERSION
+    const NiPointer<CombatPathingDebugData> &QDebugData() const { return spDebugData; }
+#endif
     CombatPathingRequest();
     virtual ~CombatPathingRequest();
     virtual bool UpdateRequest();
@@ -299,6 +305,28 @@ public:
         static unsigned int uiclassType = CombatObjectBase::GenerateClassType("CombatPathingDebugData");
         return uiclassType;
     }
+
+#ifdef BETAVERSION
+    void AddPathData();
+    void AddNode(const AStarNode<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle> &arNode, unsigned int auiResult);
+    void SetTrianglePath(const BSTArray<CombatNavmeshSearchNode> &arNodeArray);
+    void SetInvalidEdgeArray(const BSTArray<BSFastNavmeshEdgeHandle> &arEdgeArray);
+    void SetPath(const BSTSmartPointer<BSPathingSolution> &arspPath, const BSPathingRequest *apRequest);
+    void SetRequest(CombatPathingRequest &arRequest);
+    void Clear();
+
+    unsigned int QPathDataCount() const { return PathDataArray.QSize(); }
+    const BSTArray<TriangleData> &QTriangleArray(unsigned int auiIndex) const { return PathDataArray[auiIndex]->TriangleArray; }
+    const BSTArray<GoalData> &QGoalArray(unsigned int auiIndex) const { return PathDataArray[auiIndex]->GoalArray; }
+    const BSTArray<BSNavmeshTriLocation> &QTrianglePathArray(unsigned int auiIndex) const { return PathDataArray[auiIndex]->TrianglePathArray; }
+    const BSTArray<BSNavmeshEdgeHandle> &QInvalidEdgeArray(unsigned int auiIndex) const { return PathDataArray[auiIndex]->InvalidEdgeArray; }
+    const BSTSmartPointer<BSPathingSolution> &QPath(unsigned int auiIndex) const { return PathDataArray[auiIndex]->spPath; }
+    const BSTSmartPointer<CombatPathingRequest> &QRequest() const { return spRequest; }
+    const BSFixedString &QName() const { return Name; }
+    bool QFlag(int aFlags) const { return Flags.Check(aFlags); }
+    void SetFlag(int aFlags, bool abValue) { Flags.Set(aFlags, abValue); }
+#endif
+
 protected:
     BSTArray<CombatPathingDebugData::PathData *> PathDataArray;
     BSTSmartPointer<CombatPathingRequest> spRequest;

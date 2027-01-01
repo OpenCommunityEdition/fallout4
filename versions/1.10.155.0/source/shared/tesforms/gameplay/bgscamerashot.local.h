@@ -35,7 +35,8 @@ public:
     BSPointerHandle<TESObjectREFR> hTargetRef;
     NiPointer<NiNode> spCameraNode;
     NiPointer<NiAVObject> spImagespaceTarget;
-    BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>, BSResource::EntryDBTraits<BSModelDB::DBTraits, BSResource::EntryDB<BSModelDB::DBTraits> >::CArgs>, BSResource::EntryDB<BSModelDB::DBTraits> > hCameraHandle;
+    BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>, BSResource::EntryDBTraits<BSModelDB::DBTraits,
+            BSResource::EntryDB<BSModelDB::DBTraits> >::CArgs>, BSResource::EntryDB<BSModelDB::DBTraits> > hCameraHandle;
     BSFixedString PrevCameraModel;
     BGSCameraShot::CAM_USER eCamUser;
     float fTargetOffscreenBorder;

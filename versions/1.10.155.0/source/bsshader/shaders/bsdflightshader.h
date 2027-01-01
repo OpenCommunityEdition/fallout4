@@ -29,7 +29,7 @@ public:
     virtual void CreatePixelShader(unsigned int);
 #endif
     static unsigned int GetTechniqueCount();
-    BSGeometry * QScreenShape() const;
+    BSGeometry * QScreenShape() const { return spScreenShape; }
     BSGeometry * QSphereShape() const;
     BSGeometry * QHemisphereShape() const;
     BSGeometry * QBoxShape() const;

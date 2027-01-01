@@ -45,13 +45,16 @@ class RenderEvent {
 public:
     virtual ~RenderEvent() {}
     virtual bool GetListenerStatus() const { return false; }
-    virtual void Begin(Scaleform::String);
+    virtual void Begin(String) { }
     virtual void End() {}
 };
 
 class ScopedRenderEvent {
 public:
-    ScopedRenderEvent(Scaleform::Render::RenderEvent &, Scaleform::String, bool);
+    ScopedRenderEvent(RenderEvent &eventObj, String eventName, bool begin = true) : EventObj(eventObj) {
+        if (begin)
+            EventObj.Begin(eventName);
+    }
     ~ScopedRenderEvent() { EventObj.End(); }
     Scaleform::Render::ScopedRenderEvent & operator=(const Scaleform::Render::ScopedRenderEvent &);
 private:

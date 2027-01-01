@@ -19,7 +19,7 @@ public:
     unsigned int LoadTechniquesFromStream(BSIStream * apStream);
     virtual void ReloadShaders(BSIStream * apStream);
     void FreeComputeShaders();
-    unsigned int QTechniqueCount();
+    unsigned int QTechniqueCount() { return ComputeShaderMap.QSize(); }
 protected:
     const char * pFXPFilename;  // 0x18
 private:

@@ -107,7 +107,8 @@ public:
             bvalid = KeywordIndex != BGSKeyword::InvalidTypedKeywordIndexC;
         }
         if (!bvalid && auiID)
-            BSWARNING(WARN_MASTERFILE, "Invalid Typed Keyword (%08X) on form '%s' (%08X)", auiID, apOwner->GetFormEditorID(), apOwner->GetFormID());
+            BSWARNING(WARN_MASTERFILE, "Invalid Typed Keyword (%08X) on form '%s' (%08X)", auiID, apOwner->GetFormEditorID(),
+                    apOwner->GetFormID());
 #else
         if (pkeyword)
             KeywordIndex = BGSKeyword::GetIndexForTypedKeyword(pkeyword, static_cast<BGSKeyword::KeywordType>(T));

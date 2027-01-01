@@ -3,6 +3,7 @@
 #include "bscore/bstsingleton.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "shared/formcomponents/tesform.h"
+#include "shared/misc/handletypes.h"
 
 class BGSObjectVisibilityManager;
 class TESFile;

@@ -45,8 +45,13 @@ public:
         AxisAlignedBoundingBox(const BSNavmeshMath::OrientedBoundingBox & arOBB);
         AxisAlignedBoundingBox(const NiPoint3 & arMin, const NiPoint3 & arMax) : Min(arMin), Max(arMax) {}
         AxisAlignedBoundingBox() {}
-        bool IsOverlapping(const BSNavmeshMath::AxisAlignedBoundingBox & arOtherAABB) const;
-        bool IsOverlapping2D(const BSNavmeshMath::AxisAlignedBoundingBox & arOtherAABB) const;
+        bool IsOverlapping(const BSNavmeshMath::AxisAlignedBoundingBox & arOtherAABB) const {
+            return Max.x >= arOtherAABB.Min.x && Min.x <= arOtherAABB.Max.x && Max.y >= arOtherAABB.Min.y && Min.y <= arOtherAABB.Max.y && Max.z >= arOtherAABB.Min.z &&
+                   Min.z <= arOtherAABB.Max.z;
+        }
+        bool IsOverlapping2D(const BSNavmeshMath::AxisAlignedBoundingBox & arOtherAABB) const {
+            return Max.x >= arOtherAABB.Min.x && Min.x <= arOtherAABB.Max.x && Max.y >= arOtherAABB.Min.y && Min.y <= arOtherAABB.Max.y;
+        }
         bool Contains(const NiPoint3 & arPoint) const {
             bool bResult = false;
             if (arPoint.x <= Max.x && arPoint.x >= Min.x && arPoint.y <= Max.y && arPoint.y >= Min.y && arPoint.z <= Max.z &&

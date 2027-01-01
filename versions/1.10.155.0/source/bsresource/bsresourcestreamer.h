@@ -89,7 +89,9 @@ public:
         static void SetBlack(StreamRequest *apReq, bool abBlack) {
             apReq->ParentAndBlack = abBlack ? (apReq->ParentAndBlack | BlackBitMaskC) : (apReq->ParentAndBlack & ~BlackBitMaskC);
         }
-        static void SetRed(StreamRequest *apReq, bool abRed) { SetBlack(apReq, !abRed); }
+        static void SetRed(StreamRequest *apReq, bool abRed) {
+            apReq->ParentAndBlack = abRed ? (apReq->ParentAndBlack & ~BlackBitMaskC) : (apReq->ParentAndBlack | BlackBitMaskC);
+        }
 
         static StreamRequest *QParent(const StreamRequest *apReq) {
             return reinterpret_cast<StreamRequest *>(apReq->ParentAndBlack & ~BlackBitMaskC);
@@ -309,7 +311,7 @@ void Streamer<Handle, QUEUE_SIZE>::ScheduleRequestList(StreamRequest *&apHead) {
 
 template <class Handle, int QUEUE_SIZE>
 void Streamer<Handle, QUEUE_SIZE>::ScheduleRequest(StreamRequest *apReq) {
-    StreamRequest *pcurr;
+    StreamRequest *pcurr = apReq;
     if (RBTNodeAccess::QKey(apReq) < RBTNodeAccess::QKey(pLowest))
         pLowest = apReq;
     SchedTree::Insert(pRoot, apReq, pcurr);

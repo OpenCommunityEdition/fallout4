@@ -57,7 +57,9 @@ public:
     int QShadowMapIndex(unsigned int auiMapIndex) const { return lShadowMapData[auiMapIndex].iShadowMapIndex; }
     virtual void GetProjection(unsigned int auiMapIndex, DirectX::XMFLOAT4X4A & aProjection) const;
     void QClipPlanes(unsigned int auiMapIndex, NiFrustumPlanes & akPlanes) const;
-    const float * QClipPlanesForD3D(unsigned int auiMapIndex) const;
+    const float * QClipPlanesForD3D(unsigned int auiMapIndex) const {
+        return reinterpret_cast<const float *>(&lShadowMapData[auiMapIndex].kClipPlanes);
+    }
     NiCamera * QCamera(unsigned int auiMapIndex) { return lShadowMapData[auiMapIndex].spCamera; }
     BSShaderAccumulator * QAccumulator(unsigned int auiMapIndex) { return lShadowMapData[auiMapIndex].spAccumulator; }
     BSCullingProcess * QCullingProcess(unsigned int auiMapIndex) const { return lShadowMapData[auiMapIndex].pCullingProcess; }

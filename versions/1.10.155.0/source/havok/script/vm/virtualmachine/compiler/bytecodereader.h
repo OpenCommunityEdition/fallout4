@@ -9,6 +9,7 @@ namespace hkbInternal {
 namespace hks {
 
 class BytecodeReader {
+    friend class GarbageCollector;
 public:
     class Reader {
     public:

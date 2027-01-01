@@ -264,7 +264,8 @@ public:
     void setWeights(const hkbInternal::hks::HksGcWeights &);
     const hkbInternal::hks::HksGcWeights & getWeights() { return m_costs; }
 private:
-    void yield(hkbInternal::hks::VisitData_Header *);
+    // Breaks the work off: it goes on from the resume stack at the next step.
+    __declspec(noreturn) void yield(hkbInternal::hks::VisitData_Header *);
     int m_target;  // 0x0
     int m_stepsLeft;  // 0x4
     int m_stepLimit;  // 0x8

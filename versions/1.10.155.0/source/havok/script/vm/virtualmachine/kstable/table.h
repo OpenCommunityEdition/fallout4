@@ -12,6 +12,7 @@ namespace hks {
 
 struct HashTable : public hkbInternal::hks::ChunkHeader {
     class Node {
+        friend struct HashTable;
     public:
         bool isValidNode() const { return getValType() != hkbInternal::TNIL; }
         hkbInternal::HksObjectType getKeyTypeOfValidNode() const { return getKeyType(); }

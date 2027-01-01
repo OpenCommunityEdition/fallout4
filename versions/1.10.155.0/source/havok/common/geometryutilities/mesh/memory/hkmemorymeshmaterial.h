@@ -16,6 +16,8 @@ struct hkResult;
 struct hkVertexFormat;
 template <class T> class hkRefPtr;
 
+extern const hkClass hkMemoryMeshMaterialClass;
+
 class hkMemoryMeshMaterial : public hkMeshMaterial {
 public:
     static const hkClass &staticClass();
@@ -24,7 +26,7 @@ public:
     hkMemoryMeshMaterial(const char *);
     virtual ~hkMemoryMeshMaterial();
     hkMemoryMeshMaterial &operator=(const hkMemoryMeshMaterial &);
-    virtual const hkClass *getClassType() const;
+    virtual const hkClass *getClassType() const { return &hkMemoryMeshMaterialClass; }
     virtual hkResult createCompatibleVertexFormat(const hkVertexFormat &, hkVertexFormat &);
     virtual hkMeshVertexBuffer *createCompatibleVertexBuffer(hkMeshVertexBuffer *);
     virtual bool isCompatible(const hkMeshVertexBuffer *);

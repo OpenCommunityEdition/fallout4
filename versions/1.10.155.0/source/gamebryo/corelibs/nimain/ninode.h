@@ -27,7 +27,7 @@ public:
     virtual void SetAt(unsigned int i, NiAVObject *pkChild, NiPointer<NiAVObject> &aspAVObject);
     virtual void UpdateUpwardPass(NiUpdateData &arData);
 #ifdef BETAVERSION
-    virtual bool IsCombined();
+    virtual bool IsCombined() { return false; }
 #endif
     virtual const NiRTTI *GetRTTI() const { return &ms_RTTI; }
     virtual NiObject *CreateClone(NiCloningProcess &kCloning);

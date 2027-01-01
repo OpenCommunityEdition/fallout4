@@ -49,8 +49,8 @@ struct hknpSolverStep {
     };
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hknpSolverStep);
     void init(const hknpSolverInfo &, int, int);
-    unsigned int isFirstIteration() const;
-    unsigned int isLastIteration() const;
+    unsigned int isFirstIteration() const { return m_flags.val() & FIRST_ITERATION; }
+    unsigned int isLastIteration() const { return m_flags.val() & LAST_ITERATION; }
     hkPadSpu<int> m_currentStep;
     hkSimdFloat32 m_intregratePositionFactor;
     hkPadSpu<int> m_flags;
@@ -76,7 +76,9 @@ public:
 
 class hknpCsAbstractJacGrid {
 public:
-    hknpCsAbstractJacGrid();
+    hknpCsAbstractJacGrid() : m_size(0) {}
+    template <class GRID>
+    void init(GRID &grid);
     hknpCsJacRange *at(int);
     int getSize() const { return m_size; }
     int m_stride;
@@ -118,10 +120,10 @@ class hknpCsAtomJacGrid : public hknpGrid<hknpCsAtomJacRange> {
 
 class hknpConstraintSolver : public hkReferencedObject {
 public:
-    template <class T, class U>
-    static const T *iterateSolveJacobians(const void (*)(hknpSimulationThreadContext &, hknpSolverStepInfo const &, hknpSolverStep const &, T const *, hknpSolverVelocity *__restrict, hknpSolverVelocity *__restrict, hknpIdxRange const &, hknpIdxRange const &), const hknpSimulationThreadContext &, const hknpSolverStepInfo &, const hknpSolverStep &, const T *, hknpSolverVelocity *__restrict, hknpSolverVelocity *__restrict, const hknpIdxRange &, const hknpIdxRange &);
-    template <class T, class U>
-    static hknpCsJacRange *iterateAllocateTemps(void (*)(T *, hknpCsUint8Writer *), hknpCsJacRange *, hknpCsUint8Writer *);
+    template <class JAC_RANGE, class FUNCTION>
+    static const hknpCsJacRange *iterateSolveJacobians(FUNCTION impl, const hknpSimulationThreadContext &tl, const hknpSolverStepInfo &stepInfo, const hknpSolverStep &solverStep, const hknpCsJacRange *jacRange_, hknpSolverVelocity *__restrict solverVelA, hknpSolverVelocity *__restrict solverVelB, const hknpIdxRange &motionEntryA, const hknpIdxRange &motionEntryB);
+    template <class JAC_RANGE, class FUNCTION>
+    static hknpCsJacRange *iterateAllocateTemps(FUNCTION impl, hknpCsJacRange *jacRange_, hknpCsUint8Writer *writer);
     virtual hknpCsJacRange *allocateTemps(hknpCsJacRange *, hknpCsUint8Writer **);
     virtual const hknpCsJacRange *solveJacobians(const hknpSimulationThreadContext &, const hknpSolverStepInfo &, const hknpSolverStep &, const hknpCsJacRange *, hknpSolverVelocity *, hknpSolverVelocity *, const hknpIdxRange &, const hknpIdxRange &);
     HK_DECLARE_CLASS_ALLOCATOR(hknpConstraintSolver);
@@ -150,9 +152,15 @@ public:
 class hknpCsContactJacWriter : public hkBlockStream<unsigned char>::Writer {
 public:
     struct SolveStateInfo {
-        SolveStateInfo();
-        void reset();
-        void add(int sizeBytes, int numPoints);
+        SolveStateInfo() { reset(); }
+        void reset() {
+            totalBytes = 0;
+            maxNumPoints = 0;
+        }
+        void add(int sizeBytes, int numPoints) {
+            totalBytes += sizeBytes;
+            maxNumPoints = hkMath::max2(maxNumPoints, numPoints);
+        }
         int totalBytes;
         int maxNumPoints;
     };
@@ -161,15 +169,21 @@ public:
 
 class hknpCsContactJacRange : public hknpCsJacAndTempsRange {
 public:
-    hknpCsContactJacRange();
+    hknpCsContactJacRange() : hknpCsJacAndTempsRange(hknpConstraintSolverType::CONTACT_CONSTRAINT_SOLVER) {}
 protected:
     void setStartPoint(const hkBlockStreamBase::Writer *it);
 public:
-    void setStartPoint(hknpCsContactJacWriter *it);
+    void setStartPoint(hknpCsContactJacWriter *it) {
+        hknpCsJacAndTempsRange::setStartPoint(it);
+        it->m_solveStateInfo.reset();
+    }
 protected:
     void setEndPoint(const hkBlockStreamBase::Writer *it);
 public:
-    void setEndPoint(const hknpCsContactJacWriter *it);
+    void setEndPoint(const hknpCsContactJacWriter *it) {
+        hknpCsJacAndTempsRange::setEndPoint(it);
+        m_solveStateInfo = it->m_solveStateInfo;
+    }
 protected:
     void setEntireStream(hkBlockStreamBase::Stream *);
 public:
@@ -178,3 +192,5 @@ public:
 
 class hknpCsContactJacGrid : public hknpGrid<hknpCsContactJacRange> {
 };
+
+#include "havok/physics/physics/dynamics/solver/hknpconstraintsolver.inl"

@@ -28,7 +28,7 @@ inline const T *hkAddByteOffsetConst(const T *base, __int64 offset) {
 
 template <class T, class U>
 inline T hkClearBits(T x, U bits) {
-    return x & ~static_cast<T>(bits);
+    return (T)((unsigned __int64)x & ~static_cast<unsigned __int64>(static_cast<unsigned int>(bits)));
 }
 
 inline unsigned int hkNextPowerOf2(unsigned int x) {

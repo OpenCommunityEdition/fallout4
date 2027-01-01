@@ -17,7 +17,7 @@ public:
     virtual void SetupMaterial(const BSShaderMaterial *);
     virtual void RestoreMaterial(const BSShaderMaterial *);
     virtual void SetupGeometry(BSRenderPass * apCurrentPass);
-    void ClearDecalTechnique();
+    void ClearDecalTechnique() { uiCurrentTechniqueID = 0; }
     void SetupDecalGeometry(BSDeferredDecal::BSDFDecal * apDecal, unsigned int uiInstanceStartIdx, bool abDecalTSNormal);
     virtual void RestoreGeometry(BSRenderPass * apCurrentPass);
     unsigned int GetShaderDeclFromID(unsigned int auiID);

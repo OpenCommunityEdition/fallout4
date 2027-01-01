@@ -21,7 +21,8 @@ struct hknpStreamContactJacobian;
 template <int SIZE> struct hknpMxContactJacobianBase;
 
 struct hknpContactSolverEvent : public hknpBinaryBodyEvent {
-    hknpContactSolverEvent(hknpEventType::Enum subType, int sizeInBytes, hknpBodyId idA, hknpBodyId idB);
+    hknpContactSolverEvent(hknpEventType::Enum subType, int sizeInBytes, hknpBodyId idA, hknpBodyId idB)
+        : hknpBinaryBodyEvent(subType, sizeInBytes, idA, idB), m_contactJacobian(0), m_manifoldIndex(0), m_contactSolverType(hknpContactSolverType::NUM_TYPES) {}
     void initialize(const hknpModifier::ContactSolverCallbackInput &input);
     unsigned int getShapeKeyA() const;
     unsigned int getShapeKeyB() const;
@@ -46,7 +47,8 @@ struct hknpContactImpulseEvent : public hknpContactSolverEvent {
         STATUS_IMMEDIATE,
     };
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hknpContactImpulseEvent);
-    hknpContactImpulseEvent(hknpBodyId, hknpBodyId);
+    hknpContactImpulseEvent(hknpBodyId idA, hknpBodyId idB)
+        : hknpContactSolverEvent(hknpEventType::CONTACT_IMPULSE, sizeof(hknpContactImpulseEvent), idA, idB) {}
     void setContinuedEventsEnabled(bool) const;
     void setFinishedEventsEnabled(bool) const;
     void printCommand(hknpWorld *, hkOstream &) const;
@@ -57,28 +59,34 @@ struct hknpContactImpulseEvent : public hknpContactSolverEvent {
 
 struct hknpContactImpulseClippedEvent : public hknpContactSolverEvent {
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hknpContactImpulseClippedEvent);
-    hknpContactImpulseClippedEvent(hknpBodyId, hknpBodyId);
+    hknpContactImpulseClippedEvent(hknpBodyId idA, hknpBodyId idB)
+        : hknpContactSolverEvent(hknpEventType::CONTACT_IMPULSE_CLIPPED, sizeof(hknpContactImpulseClippedEvent), idA, idB) {}
     void printCommand(hknpWorld *, hkOstream &) const;
     float m_sumContactImpulseUnclipped;
 };
 
 struct hknpConstraintForceEvent : public hknpEvent {
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hknpConstraintForceEvent);
-    hknpConstraintForceEvent(hkHandle<unsigned int, 2147483647, hknpConstraintIdDiscriminant>);
+    hknpConstraintForceEvent(hkHandle<unsigned int, 2147483647, hknpConstraintIdDiscriminant> constraintId)
+        : hknpEvent(hknpEventType::CONSTRAINT_FORCE, sizeof(hknpConstraintForceEvent)), m_constraintId(constraintId) {}
     void printCommand(hknpWorld *, hkOstream &) const;
     hkHandle<unsigned int, 2147483647, hknpConstraintIdDiscriminant> m_constraintId;
 };
 
 struct hknpConstraintForceExceededEvent : public hknpEvent {
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hknpConstraintForceExceededEvent);
-    hknpConstraintForceExceededEvent(hkHandle<unsigned int, 2147483647, hknpConstraintIdDiscriminant>);
+    hknpConstraintForceExceededEvent(hkHandle<unsigned int, 2147483647, hknpConstraintIdDiscriminant> constraintId)
+        : hknpEvent(hknpEventType::CONSTRAINT_FORCE_EXCEEDED, sizeof(hknpConstraintForceExceededEvent)), m_constraintId(constraintId) {}
     void printCommand(hknpWorld *, hkOstream &) const;
     hkHandle<unsigned int, 2147483647, hknpConstraintIdDiscriminant> m_constraintId;
 };
 
 struct hknpLinearIntegrationClippedEvent : public hknpUnaryBodyEvent {
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hknpLinearIntegrationClippedEvent);
-    hknpLinearIntegrationClippedEvent(hknpBodyId id, const hkVector4f &stolenVelocity);
+    hknpLinearIntegrationClippedEvent(hknpBodyId id, const hkVector4f &stolenVelocity)
+        : hknpUnaryBodyEvent(hknpEventType::LINEAR_INTEGRATION_CLIPPED, sizeof(hknpLinearIntegrationClippedEvent), id), m_stolenVelocity(stolenVelocity) {}
     void printCommand(hknpWorld *, hkOstream &) const;
     hkVector4f m_stolenVelocity;
 };
+
+#include "havok/physics/physics/dynamics/solver/event/hknpsolverevents.inl"

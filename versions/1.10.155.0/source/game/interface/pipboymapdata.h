@@ -10,6 +10,7 @@
 #include "game/interface/pipboydatagroup.h"
 #include "game/interface/pipboyprimitivethrottledvalue.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
+#include "shared/misc/handletypes.h"
 
 #undef BS_FILE
 #define BS_FILE "g:\\_f4\\code\\gamesln\\game\\interface\\PipboyMapData.h"

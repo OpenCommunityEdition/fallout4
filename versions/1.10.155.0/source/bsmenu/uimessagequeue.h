@@ -1,4 +1,5 @@
 #pragma once
+#include "bscore/bscoremessage.h"
 #include "bsmenu/uimessage.h"
 #include <memory>
 #include "bscore/bsautolock.h"
@@ -24,7 +25,7 @@ public:
     template <class T>
     void AddMessage(const BSFixedString &arMenu, UI_MESSAGE_TYPE aeType, std::unique_ptr<T, std::default_delete<T> > &aspMessage) {
         BSAutoLock<BSSpinLock, BSAutoLockDefaultPolicy> UIMessagesLockGuard(UIMessagesLock);
-        aspMessage->SetMenuAndType(arMenu, aeType);
+        mustDeref(aspMessage).SetMenuAndType(arMenu, aeType);
         MessagesA.Add(std::unique_ptr<UIMessage>(aspMessage.release()));
     }
 

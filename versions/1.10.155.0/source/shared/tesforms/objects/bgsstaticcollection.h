@@ -38,7 +38,7 @@ public:
             ~HandleArray();
             void AddHandle(BSResource::EntryDB<BSModelDB::DBTraits>::HandleType &&aHandle);
         private:
-            BSTArray<BSResource::EntryDB<BSModelDB::DBTraits>::HandleType > HandleA;
+            BSTArray<BSResource::EntryDB<BSModelDB::DBTraits>::HandleType> HandleA;
         };
         typedef BSTSmartPointer<BGSStaticCollection::RootFacade::HandleArray> HandleArraySmartPtr;
         virtual const NiRTTI *GetRTTI() const;

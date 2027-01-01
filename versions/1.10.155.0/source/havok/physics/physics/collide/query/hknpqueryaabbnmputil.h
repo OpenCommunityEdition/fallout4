@@ -15,6 +15,7 @@ public:
     static bool checkNmpStillValid(const hkAabb &aabb, const hkAabb &nmp, unsigned char *nmpTimeToLive);
     static unsigned int checkOverlapWithNmp(const hkAabb &queryAabb, const hkAabb &targetAabb, hkAabb *nmpInOut);
 protected:
+    friend struct hknpCompositeCollisionCache;
     static void clearNmp(hkAabb *nmp);
     static hkSimdFloat32 calcTIMWithNmp(const hkAabb &innerAabb, const hkAabb &nmpOuterAabb);
 };

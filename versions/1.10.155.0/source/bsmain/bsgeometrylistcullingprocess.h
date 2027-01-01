@@ -25,7 +25,7 @@ public:
     unsigned int QObjectCount() const;
     unsigned int QObjectArraySize() const;
     void StartGroupingAlphas(const NiBound &aBound, bool abZPrePass);
-    void StopGroupingAlphas();
+    void StopGroupingAlphas() { bGroupingAlphas = false; }
 protected:
     const BSGeometryListCullingProcess & operator=(const BSGeometryListCullingProcess &);
 public:

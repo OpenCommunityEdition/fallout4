@@ -43,77 +43,91 @@ enum TransformFlags {
 };
 
 struct TransformArgs {
-    TransformArgs(const Scaleform::Render::Rect<float> &, const Scaleform::Render::Matrix2x4<float> &, const Scaleform::Render::Matrix3x4<float> &, const Scaleform::Render::Cxform &);
-    TransformArgs(const Scaleform::Render::TransformArgs &, const Scaleform::Render::Matrix3x4<float> &);
-    TransformArgs(const Scaleform::Render::TransformArgs &, const Scaleform::Render::Matrix2x4<float> &);
-    TransformArgs(const Scaleform::Render::TransformArgs &);
-    void SetMatrix3D(const Scaleform::Render::Matrix3x4<float> &arMatrix3x4, const Scaleform::Render::Matrix3x4<float> &arMatrix3x42) {
-        Mat3D.MultiplyMatrix(arMatrix3x4, arMatrix3x42);
+    // For a node that is drawn with the matrices of its parent.
+    TransformArgs(const TransformArgs &args) :
+        CullRect(args.CullRect), Mat3D(Matrix3x4<float>::NoInit), ViewProj(Matrix4x4<float>::NoInit), Mat(Matrix2x4<float>::NoInit),
+        Cx(Cxform::NoInit) {
+        CopyViewProj(args);
     }
-    void SetMatrix3D(const Scaleform::Render::Matrix3x4<float> &arMatrix3x4) {
-        Mat3D.M[0][0] = arMatrix3x4.M[0][0];
-        Mat3D.M[0][1] = arMatrix3x4.M[0][1];
-        Mat3D.M[0][2] = arMatrix3x4.M[0][2];
-        Mat3D.M[0][3] = arMatrix3x4.M[0][3];
-        Mat3D.M[1][0] = arMatrix3x4.M[1][0];
-        Mat3D.M[1][1] = arMatrix3x4.M[1][1];
-        Mat3D.M[1][2] = arMatrix3x4.M[1][2];
-        Mat3D.M[1][3] = arMatrix3x4.M[1][3];
-        Mat3D.M[2][0] = arMatrix3x4.M[2][0];
-        Mat3D.M[2][1] = arMatrix3x4.M[2][1];
-        Mat3D.M[2][2] = arMatrix3x4.M[2][2];
-        Mat3D.M[2][3] = arMatrix3x4.M[2][3];
+    TransformArgs(const TransformArgs &args, const Matrix2x4<float> &mat) :
+        CullRect(args.CullRect), Mat3D(Matrix3x4<float>::NoInit), ViewProj(Matrix4x4<float>::NoInit), Mat(mat), Cx(args.Cx) {
+        CopyViewProj(args);
     }
-    void AppendMatrix3D(const Scaleform::Render::Matrix3x4<float> &arMatrix3x4) { Mat3D.Append(arMatrix3x4); }
-    void PrependMatrix3D(const Scaleform::Render::Matrix3x4<float> &arMatrix3x4) { Mat3D.Prepend(arMatrix3x4); }
-    void GetMatrix3D(Scaleform::Render::TransformFlags, Scaleform::Render::Matrix3x4<float> *) const;
-    const Scaleform::Render::Matrix3x4<float> & GetMat3DDirect() const { return Mat3D; }
-    const Scaleform::Render::Matrix4x4<float> & GetViewProj() const;
-    void SetViewProj(const Scaleform::Render::TreeNode::NodeData *, const Scaleform::Render::TransformArgs *);
-    void SetViewProj(const Scaleform::Render::ViewMatrix3DState *apViewMatrix3DState, const Scaleform::Render::ProjectionMatrix3DState *apProjectionMatrix3DState) {
-        if (apViewMatrix3DState) {
-            viewState = apViewMatrix3DState;
+    TransformArgs(const TransformArgs &args, const Matrix3x4<float> &mat3D) :
+        CullRect(args.CullRect), Mat3D(mat3D), ViewProj(Matrix4x4<float>::NoInit), Mat(Matrix2x4<float>::Identity), Cx(args.Cx) {
+        CopyViewProj(args);
+    }
+    TransformArgs(const Rect<float> &cullRect, const Matrix2x4<float> &mat, const Matrix3x4<float> &mat3D, const Cxform &cx) :
+        CullRect(cullRect), Mat3D(mat3D), viewState(0), projState(0), ViewProj(Matrix4x4<float>::NoInit), bRecomputeViewProj(false),
+        Mat(mat), Cx(cx) { }
+
+    void SetMatrix3D(const Matrix3x4<float> &m0, const Matrix3x4<float> &m1) { Mat3D.MultiplyMatrix(m0, m1); }
+    void SetMatrix3D(const Matrix3x4<float> &mat3D) { Mat3D = mat3D; }
+    void AppendMatrix3D(const Matrix3x4<float> &m) { Mat3D.Append(m); }
+    void PrependMatrix3D(const Matrix3x4<float> &m) { Mat3D.Prepend(m); }
+    void GetMatrix3D(TransformFlags flags, Matrix3x4<float> *pmat) const {
+        if (flags & TF_Has3D) {
+            if (flags & TF_Has2D)
+                pmat->MultiplyMatrix(Mat3D, Mat);
+            else
+                *pmat = Mat3D;
+        } else
+            *pmat = Matrix3x4<float>(Mat);
+    }
+    const Matrix3x4<float> &GetMat3DDirect() const { return Mat3D; }
+
+    const Matrix4x4<float> &GetViewProj() const {
+        if (bRecomputeViewProj) {
+            if (viewState && projState) {
+                Matrix3x4<float> view(*viewState->GetViewMatrix3D());
+                Matrix4x4<float> proj(*projState->GetProjectionMatrix3D());
+                ViewProj = Matrix4x4<float>(proj, view);
+            } else
+                ViewProj.SetIdentity();
+            bRecomputeViewProj = false;
+        }
+        return ViewProj;
+    }
+
+    void SetViewProj(const TreeNode::NodeData *pdata, const TransformArgs *pargs) {
+        if (pargs)
+            CopyViewProj(*pargs);
+        if (pdata) {
+            const ViewMatrix3DState *pview = pdata->HasViewMatrix3D() ? pdata->GetState<ViewMatrix3DState>() : 0;
+            const ProjectionMatrix3DState *pproj = pdata->HasProjectionMatrix3D() ? pdata->GetState<ProjectionMatrix3DState>() : 0;
+            SetViewProj(pview, pproj);
+        }
+    }
+    void SetViewProj(const ViewMatrix3DState *pview, const ProjectionMatrix3DState *pproj) {
+            if (pview) {
+                    viewState = pview;
             bRecomputeViewProj = true;
         }
-        if (apProjectionMatrix3DState) {
-            projState = apProjectionMatrix3DState;
+            if (pproj) {
+                    projState = pproj;
             bRecomputeViewProj = true;
         }
     }
 private:
-    Scaleform::Render::TransformArgs & operator=(const Scaleform::Render::TransformArgs &);
-    void CopyViewProj(const Scaleform::Render::TransformArgs &arTransformArgs) {
-        viewState = arTransformArgs.viewState;
-        projState = arTransformArgs.projState;
-        bRecomputeViewProj = arTransformArgs.bRecomputeViewProj;
-        ViewProj.M[0][0] = arTransformArgs.ViewProj.M[0][0];
-        ViewProj.M[0][1] = arTransformArgs.ViewProj.M[0][1];
-        ViewProj.M[0][2] = arTransformArgs.ViewProj.M[0][2];
-        ViewProj.M[0][3] = arTransformArgs.ViewProj.M[0][3];
-        ViewProj.M[1][0] = arTransformArgs.ViewProj.M[1][0];
-        ViewProj.M[1][1] = arTransformArgs.ViewProj.M[1][1];
-        ViewProj.M[1][2] = arTransformArgs.ViewProj.M[1][2];
-        ViewProj.M[1][3] = arTransformArgs.ViewProj.M[1][3];
-        ViewProj.M[2][0] = arTransformArgs.ViewProj.M[2][0];
-        ViewProj.M[2][1] = arTransformArgs.ViewProj.M[2][1];
-        ViewProj.M[2][2] = arTransformArgs.ViewProj.M[2][2];
-        ViewProj.M[2][3] = arTransformArgs.ViewProj.M[2][3];
-        ViewProj.M[3][0] = arTransformArgs.ViewProj.M[3][0];
-        ViewProj.M[3][1] = arTransformArgs.ViewProj.M[3][1];
-        ViewProj.M[3][2] = arTransformArgs.ViewProj.M[3][2];
-        ViewProj.M[3][3] = arTransformArgs.ViewProj.M[3][3];
+    TransformArgs &operator=(const TransformArgs &);
+
+    void CopyViewProj(const TransformArgs &args) {
+            viewState = args.viewState;
+            projState = args.projState;
+            bRecomputeViewProj = args.bRecomputeViewProj;
+            ViewProj = args.ViewProj;
     }
 public:
-    Scaleform::Render::Rect<float> CullRect;  // 0x0
+    Rect<float> CullRect;
 private:
-    Scaleform::Render::Matrix3x4<float> Mat3D;  // 0x10
-    const Scaleform::Render::ViewMatrix3DState * viewState;  // 0x40
-    const Scaleform::Render::ProjectionMatrix3DState * projState;  // 0x48
-    Scaleform::Render::Matrix4x4<float> ViewProj;  // 0x50
-    bool bRecomputeViewProj;  // 0x90
+    Matrix3x4<float> Mat3D;
+    const ViewMatrix3DState *viewState;
+    const ProjectionMatrix3DState *projState;
+    mutable Matrix4x4<float> ViewProj;
+    mutable bool bRecomputeViewProj;
 public:
-    Scaleform::Render::Matrix2x4<float> Mat;  // 0xa0
-    Scaleform::Render::Cxform Cx;  // 0xc0
+    Matrix2x4<float> Mat;
+    Cxform Cx;
 };
 
 class TreeCacheNode : public Scaleform::ListNode<Scaleform::Render::TreeCacheNode>, public Scaleform::NewOverrideBase<71> {
@@ -133,7 +147,10 @@ public:
     virtual void propagateEdgeAA(Scaleform::Render::EdgeAAMode);
     virtual void propagate3DFlag(unsigned int);
     virtual void UpdateBundlePattern(unsigned int);
-    virtual bool GetPatternChain(Scaleform::Render::BundleEntryRange *, unsigned int);
+    virtual bool GetPatternChain(BundleEntryRange *pchain, unsigned) {
+        pchain->Clear(Range_Empty);
+        return false;
+    }
     virtual bool IsPatternChainValid() const { return true; }
     virtual void forceUpdateImages() {}
     TreeCacheNode(Scaleform::Render::TreeNode *, Scaleform::Render::Renderer2DImpl *, unsigned int);
@@ -154,10 +171,17 @@ public:
         pMask = 0;
         Flags &= ~0x10;
     }
-    static Scaleform::Render::EdgeAAMode CalcEdgeAAMode(const Scaleform::Render::TreeNode::NodeData *, Scaleform::Render::EdgeAAMode);
-    static Scaleform::Render::EdgeAAMode CalcEdgeAAMode(const Scaleform::Render::TreeNode::NodeData *, Scaleform::Render::TreeCacheNode *);
+    static EdgeAAMode CalcEdgeAAMode(const TreeNode::NodeData *pdata, EdgeAAMode parentMode) {
+        if (parentMode == EdgeAA_Disable)
+            return parentMode;
+        EdgeAAMode mode = pdata->GetEdgeAAMode();
+        return mode == EdgeAA_Inherit ? parentMode : mode;
+    }
+    static EdgeAAMode CalcEdgeAAMode(const TreeNode::NodeData *pdata, TreeCacheNode *pparent) {
+        return CalcEdgeAAMode(pdata, pparent ? (EdgeAAMode)(pparent->GetFlags() & NF_EdgeAA_Mask) : EdgeAA_On);
+    }
     Scaleform::Render::TreeNode * GetNode() const { return pNode; }
-    const Scaleform::Render::TreeNode::NodeData * GetNodeData() const;
+    const TreeNode::NodeData *GetNodeData() const { return pNode->GetDisplayData(); }
     void SetParent(Scaleform::Render::TreeCacheNode *apTreeCacheNode) { pParent = apTreeCacheNode; }
     Scaleform::Render::TreeCacheNode * GetParent() const { return pParent; }
     Scaleform::Render::HAL * GetHAL() const;
@@ -200,10 +224,11 @@ public:
 
 class TreeCacheContainer : public Scaleform::Render::TreeCacheNode {
 public:
-    TreeCacheContainer(Scaleform::Render::TreeNode *, Scaleform::Render::Renderer2DImpl *, unsigned int);
+    TreeCacheContainer(TreeNode *pnode, Renderer2DImpl *prenderer, unsigned flags) :
+        TreeCacheNode(pnode, prenderer, flags), CachedChildPattern(Range_Invalid) { }
     virtual ~TreeCacheContainer();
     Scaleform::Render::TreeContainer * GetNode() const { return static_cast<Scaleform::Render::TreeContainer *>(pNode); }
-    const Scaleform::Render::TreeContainer::NodeData * GetNodeData() const;
+    const TreeContainer::NodeData *GetNodeData() const { return GetNode()->GetDisplayData(); }
     virtual void HandleChanges(unsigned int);
     virtual void HandleRemoveNode();
     virtual void UpdateChildSubtree(const Scaleform::Render::TreeNode::NodeData *, unsigned short);
@@ -223,13 +248,26 @@ public:
 
 class TreeCacheRoot : public Scaleform::Render::TreeCacheContainer {
 public:
-    TreeCacheRoot(Scaleform::Render::Renderer2DImpl *, Scaleform::Render::HAL *, unsigned int, Scaleform::Render::TreeRoot *);
-    virtual ~TreeCacheRoot();
+    TreeCacheRoot(Renderer2DImpl *prenderer, HAL *phal, unsigned flags, TreeRoot *pnode) :
+        TreeCacheContainer((TreeNode *)pnode, prenderer, flags), pHAL(phal), ViewCullRect(0), pUpdateList(0),
+        DepthUpdatesChained(false), DepthUpdates(Memory::GetHeapByAddress(GetThis())) {
+        pRoot = this;
+        CachedChildPattern.Clear(Range_Empty);
+    }
+    virtual ~TreeCacheRoot() {
+        if (pPrev) {
+            RemoveNode();
+            pPrev = pNext = 0;
+        }
+    }
     Scaleform::Render::TreeRoot * GetNode() const { return static_cast<Scaleform::Render::TreeRoot *>(pNode); }
-    const Scaleform::Render::TreeRoot::NodeData * GetNodeData() const;
+    const TreeRoot::NodeData *GetNodeData() const { return GetNode()->GetDisplayData(); }
     Scaleform::Render::TreeCacheRoot * GetThis() { return this; }
     void ChainUpdatesByDepth();
-    void ClearDepthUpdates();
+    void ClearDepthUpdates() {
+        DepthUpdates.Clear();
+        DepthUpdatesChained = false;
+    }
     void AddToUpdate(Scaleform::Render::TreeCacheNode *, unsigned int);
     void AddToDepthUpdate(Scaleform::Render::TreeCacheNode *, unsigned int);
     virtual void HandleChanges(unsigned int);
@@ -252,7 +290,11 @@ public:
     Scaleform::Render::TreeCacheMeshBase * GetThis() { return this; }
     TreeCacheMeshBase(Scaleform::Render::TreeNode *, const Scaleform::Render::SortKey &, Scaleform::Render::Renderer2DImpl *, unsigned int);
     virtual ~TreeCacheMeshBase();
-    const Scaleform::Render::Matrix2x4<float> & GetMatrixSafe();
+    const Matrix2x4<float> &GetMatrixSafe() {
+        if (!pNode)
+            return Matrix2x4<float>::Identity;
+        return GetNodeData()->M2D();
+    }
     virtual void HandleRemoveNode() {
         Scaleform::Render::TreeCacheNode::HandleRemoveNode();
         SorterShapeNode.Removed = true;
@@ -264,28 +306,64 @@ public:
     Scaleform::Render::MatrixPoolImpl::HMatrix M;  // 0xb0
 };
 
+inline void TreeCacheNode::addParentToDepthPatternUpdate() {
+    if (pRoot && pParent)
+        pRoot->AddToDepthUpdate(pParent, Update_Pattern);
+}
+
+// An array of which the first elements are in the object itself, aligned for SSE.
 template <class T>
 class FixedSizeArray {
+    enum {
+        DefaultReserve = 32,
+        ItemAlignment = 16,
+    };
+
 protected:
-    bool grow(unsigned __int64);
+    UByte DataReserve[DefaultReserve * sizeof(T) + ItemAlignment];
+    UPInt Size;
+    UPInt Reserve;
+    T *pData;
+
+    T *getReserve() { return (T *)(((UPInt)DataReserve + ItemAlignment - 1) & ~(UPInt)(ItemAlignment - 1)); }
+
+    bool grow(UPInt newSize) {
+        UPInt allocSize = (newSize + DefaultReserve - 1) & ~(UPInt)(DefaultReserve - 1);
+        T *pnew = (T *)Memory::Alloc(allocSize * sizeof(T), ItemAlignment);
+        if (!pnew)
+            return false;
+        memcpy(pnew, pData, Size * sizeof(T));
+        if (pData != getReserve())
+            Memory::Free(pData);
+        pData = pnew;
+        Reserve = allocSize;
+        return true;
+    }
+
 public:
-    FixedSizeArray();
-    ~FixedSizeArray();
-    unsigned __int64 GetSize() const;
-    const T & operator[](unsigned __int64) const;
-    T & operator[](unsigned __int64);
-    void PushBack(const T &);
-    void Clear();
-    // TODO DataReserve: its type differs between instantiations, such as unsigned char[1040]
-protected:
-    unsigned __int64 Size;
-    unsigned __int64 Reserve;
-    T * pData;
+    FixedSizeArray() : Size(0), Reserve(DefaultReserve) { pData = getReserve(); }
+    ~FixedSizeArray() {
+        Size = 0;
+        if (pData != getReserve())
+            Memory::Free(pData);
+    }
+
+    UPInt GetSize() const { return Size; }
+    const T &operator[](UPInt index) const { return pData[index]; }
+    T &operator[](UPInt index) { return pData[index]; }
+
+    void PushBack(const T &value) {
+        if (Size == Reserve)
+            grow(Size * 2);
+        pData[Size++] = value;
+    }
+
+    void Clear() { Size = 0; }
 };
 
-class FixedSizeArrayRectF : public Scaleform::Render::FixedSizeArray<Scaleform::Render::Rect<float> > {
+class FixedSizeArrayRectF : public FixedSizeArray<Rect<float> > {
 public:
-    bool Intersects(const Scaleform::Render::Rect<float> &);
+    bool Intersects(const Rect<float> &);
 };
 
 struct Rect2F {
@@ -295,7 +373,7 @@ struct Rect2F {
 
 class FixedSizeArrayRect2F : private Scaleform::Render::FixedSizeArray<Scaleform::Render::Rect2F> {
 public:
-    FixedSizeArrayRect2F();
+    FixedSizeArrayRect2F() : HalfRect(false) { }
     void PushBack(const Scaleform::Render::Rect<float> &);
     bool Intersects(const Scaleform::Render::Rect<float> &);
     void Clear();

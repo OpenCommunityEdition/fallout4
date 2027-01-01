@@ -468,17 +468,22 @@ private:
     unsigned int uiSortIndex;  // 0x188
 };
 
+// The condition values in the order in which they were registered, all others from the data handler (TYPE_COUNT: of all types).
+// A source that calls this includes shared/fileio/tesdatahandler.h.
 template <class Functor>
 void ActorValue::ForEachActorValue(const Functor &arFunctor, AVType aeType) {
     if (aeType == CONDITION) {
         for (ActorValueInfo *pinfo : QInstance().ConditionActorValuesA) {
-            if (pinfo && arFunctor(pinfo) == BSContainer::Stop)
+            BSContainer::ForEachResult result = pinfo ? arFunctor(*pinfo) : BSContainer::Continue;
+            if (result == BSContainer::Stop)
                 break;
         }
     } else {
         TESDataHandler::QInstance().ForEachFormOfType(AVIF_ID, [&](TESForm *apForm) -> BSContainer::ForEachResult {
             ActorValueInfo *pinfo = static_cast<ActorValueInfo *>(apForm);
-            return pinfo->QType() == aeType ? arFunctor(pinfo) : BSContainer::Continue;
+            if ((aeType == TYPE_COUNT || pinfo->QType() == aeType) && !pinfo->IsFlagSet(DEPRECATED))
+                return arFunctor(*pinfo);
+            return BSContainer::Continue;
         });
     }
 }

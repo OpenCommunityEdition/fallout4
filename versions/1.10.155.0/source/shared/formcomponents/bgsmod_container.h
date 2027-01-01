@@ -116,22 +116,20 @@ public:
     BSContainer::ForEachResult ForEachAttachment(const Functor &arFunctor) {
         unsigned int uicount;
         BGSMod::Attachment::Instance *pdata = Attachments(uicount);
-        for (unsigned int i = 0; i < uicount; ++i) {
-            if (arFunctor(pdata[i]) == BSContainer::Stop)
-                return BSContainer::Stop;
-        }
-        return BSContainer::Continue;
+        BSContainer::ForEachResult eres = BSContainer::Continue;
+        for (unsigned int i = 0; eres == BSContainer::Continue && i < uicount; ++i)
+            eres = arFunctor(pdata[i]);
+        return eres;
     }
 
     template <class Functor>
     BSContainer::ForEachResult ForEachAttachment(const Functor &arFunctor) const {
         unsigned int uicount;
         BGSMod::Attachment::Instance *pdata = Attachments(uicount);
-        for (unsigned int i = 0; i < uicount; ++i) {
-            if (arFunctor(pdata[i]) == BSContainer::Stop)
-                return BSContainer::Stop;
-        }
-        return BSContainer::Continue;
+        BSContainer::ForEachResult eres = BSContainer::Continue;
+        for (unsigned int i = 0; eres == BSContainer::Continue && i < uicount; ++i)
+            eres = arFunctor(pdata[i]);
+        return eres;
     }
 
     template <class Functor>
@@ -139,7 +137,7 @@ public:
         unsigned int uicount;
         BGSMod::Attachment::Instance *pdata = Attachments(uicount);
         BSContainer::ForEachResult eres = BSContainer::Continue;
-        for (unsigned int i = 0; i < uicount && eres == BSContainer::Continue; ++i) {
+        for (unsigned int i = 0; eres == BSContainer::Continue && i < uicount; ++i) {
             if (pdata[i].pMod)
                 eres = arFunctor(pdata[i].pMod);
         }
@@ -150,22 +148,20 @@ public:
     BSContainer::ForEachResult ForEachPropertyMod(const Functor &arFunctor) {
         unsigned int uicount;
         BGSMod::Property::Mod *pdata = PropertyMods(uicount);
-        for (unsigned int i = 0; i < uicount; ++i) {
-            if (arFunctor(pdata[i]) == BSContainer::Stop)
-                return BSContainer::Stop;
-        }
-        return BSContainer::Continue;
+        BSContainer::ForEachResult eres = BSContainer::Continue;
+        for (unsigned int i = 0; eres == BSContainer::Continue && i < uicount; ++i)
+            eres = arFunctor(pdata[i]);
+        return eres;
     }
 
     template <class Functor>
     BSContainer::ForEachResult ForEachPropertyMod(const Functor &arFunctor) const {
         unsigned int uicount;
         BGSMod::Property::Mod *pdata = PropertyMods(uicount);
-        for (unsigned int i = 0; i < uicount; ++i) {
-            if (arFunctor(pdata[i]) == BSContainer::Stop)
-                return BSContainer::Stop;
-        }
-        return BSContainer::Continue;
+        BSContainer::ForEachResult eres = BSContainer::Continue;
+        for (unsigned int i = 0; eres == BSContainer::Continue && i < uicount; ++i)
+            eres = arFunctor(pdata[i]);
+        return eres;
     }
 
     // Also those of the mods that are attached here, and of the mods attached to these.

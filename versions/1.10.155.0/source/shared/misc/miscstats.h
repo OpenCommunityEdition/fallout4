@@ -31,5 +31,6 @@ private:
     BSFixedString strResult;  // 0x8
     unsigned int uiTargetCRC;  // 0x10
 };
+bool GetValue(const BSFixedString &astrID, int &arVal);
 
 }  // namespace MiscStatManager

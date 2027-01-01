@@ -67,7 +67,8 @@ template <class T> class BSAutoQueuedResourceCollection;
 template <class T> class BSScrapArray;
 template <class T> class SettingT;
 namespace AnimationSystemUtils { class TESModelAndAnimationHandles; }
-namespace BGSCharacterMorph { class FacialBoneRegion; struct BONE_MODIFIER_MIN_MAX; struct BoneBaseScales; struct Group; struct Preset; struct Slider; struct Transform; }
+namespace BGSCharacterMorph { class FacialBoneRegion; struct BONE_MODIFIER_MIN_MAX; struct BoneBaseScales; struct Group; struct Preset;
+        struct Slider; struct Transform; }
 namespace BGSCharacterTint { namespace Template { class Entry; class Group; class Groups; }}
 namespace BSStreamer { class ScrapStreamer; }
 namespace InteractionUtils { struct InteractionCombatData; }

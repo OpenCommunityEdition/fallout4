@@ -166,7 +166,7 @@ public:
     void ClearRevisionID();
     unsigned short GetDirtyFlags();
     unsigned short GetDataFlags();
-    unsigned int GetMaterialCRC();
+    unsigned int GetMaterialCRC() { return m_uiMaterialCRC; }
     unsigned short GetUniqueID() const;
     void SetData(unsigned short usVertices, TPtrAllocation<NiPoint3> pkVertex, TPtrAllocation<NiPoint3> pkNormal, TPtrAllocation<NiColorA> pkColor, TPtrAllocation<NiPoint2> pkTexture, unsigned short usNumTextureSets, DataFlags eNBTMethod);
     void ReplaceData(unsigned short usVertices, TPtrAllocation<NiPoint3> pkVertex, TPtrAllocation<NiPoint3> pkNormal, TPtrAllocation<NiColorA> pkColor, TPtrAllocation<NiPoint2> pkTexture, unsigned short usNumTextureSets, DataFlags eNBTMethod);

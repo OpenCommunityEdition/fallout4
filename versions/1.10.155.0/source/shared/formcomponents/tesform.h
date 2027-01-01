@@ -154,7 +154,7 @@ public:
         ~AllFormsByEditorID() { Clear(true); }
         bool GetAt(const char *apStr, TESForm *&apValue) { return AllFormsByEditorIDBase::GetAt(BSFixedString(apStr), apValue); }
         bool SetAt(const char *apStr, TESForm *apValue) { return AllFormsByEditorIDBase::SetAt(BSFixedString(apStr), apValue); }
-        bool RemoveAt(const char *apStr, TESForm *&apValue) { return AllFormsByEditorIDBase::RemoveAt(apStr, apValue); }
+        bool RemoveAt(const char *apStr, TESForm *&apValue) { return AllFormsByEditorIDBase::RemoveAt(BSFixedString(apStr), apValue); }
     };
     template <class T>
     struct DefaultFormIDResolver {

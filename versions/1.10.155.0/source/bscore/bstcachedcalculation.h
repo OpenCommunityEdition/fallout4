@@ -3,6 +3,10 @@
 #include <functional>
 #include <type_traits>
 
+// Calls a functor by reference. The name is not the original's: its debug information does not have this function.
+template <class T>
+inline typename std::result_of<T()>::type CallFunctor(const T &arFunctor) { return arFunctor(); }
+
 // The result of a function, calculated when it is asked for the first time.
 //
 //     auto maxHealth = ConstructCachedCalculation([&]() { return pActor->GetMaxHealth(); });
@@ -18,12 +22,12 @@ public:
 
     ValueType &operator()() {
         if (!BaseType::QHasValue())
-            BaseType::SetValue(Functor());
+            BaseType::SetValue(CallFunctor(Functor));
         return BaseType::QValue();
     }
 
     ValueType &Recalculate() {
-        BaseType::SetValue(Functor());
+        BaseType::SetValue(CallFunctor(Functor));
         return BaseType::QValue();
     }
 

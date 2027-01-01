@@ -12,7 +12,7 @@ class hkxAnimatedQuaternion : public hkReferencedObject {
 public:
     HK_DECLARE_CLASS_ALLOCATOR(hkxAnimatedQuaternion);
     static const hkClass &staticClass();
-    hkxAnimatedQuaternion(hkFinishLoadedObjectFlag);
+    hkxAnimatedQuaternion(hkFinishLoadedObjectFlag f) : hkReferencedObject(f), m_quaternions(f) {}
     hkxAnimatedQuaternion();
     static const hkInternalClassMember Members[];
     hkArray<float, hkContainerHeapAllocator> m_quaternions;

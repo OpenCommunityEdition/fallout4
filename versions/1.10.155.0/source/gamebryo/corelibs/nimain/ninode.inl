@@ -23,11 +23,11 @@ inline NiAVObject *NiNode::GetAtChecked(unsigned int i) const {
 
 template <class Functor>
 BSContainer::ForEachResult NiNode::ForEachChild(const Functor &aFunctor) const {
-    BSContainer::ForEachResult eResult = BSContainer::Continue;
-    for (unsigned int i = 0; i < GetArrayCount() && eResult != BSContainer::Stop; ++i) {
-        NiAVObject *pChild = GetAt(i);
-        if (pChild)
-            eResult = aFunctor(pChild);
+    BSContainer::ForEachResult econtinue = BSContainer::Continue;
+    for (unsigned int uicurChild = 0; econtinue == BSContainer::Continue && uicurChild < GetArrayCount(); ++uicurChild) {
+        NiAVObject *pchild = GetAt(uicurChild);
+        if (pchild)
+            econtinue = aFunctor(pchild);
     }
-    return eResult;
+    return econtinue;
 }

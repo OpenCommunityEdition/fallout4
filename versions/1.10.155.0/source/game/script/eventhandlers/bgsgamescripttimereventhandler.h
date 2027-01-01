@@ -81,11 +81,11 @@ private:
                    bool &arDataValid);
     GameVM &rGameVM;
     BSTSmartPointer<BSScript::IVirtualMachine> pVM;
-    BSSpinLock WaitTimerLock;
+    mutable BSSpinLock WaitTimerLock;
     BSTPriorityQueue<WaitingTimer, GreaterThanOperator<WaitingTimer>, BSTDefaultBinaryHeap> WaitingTimers;
     BSTPriorityQueue<WaitingTimer, GreaterThanOperator<WaitingTimer>, BSTDefaultBinaryHeap> MenuModeWaitingTimers;
     BSTPriorityQueue<WaitingTimer, GreaterThanOperator<WaitingTimer>, BSTDefaultBinaryHeap> GameTimeWaitingTimers;
-    BSSpinLock TimerLock;
+    mutable BSSpinLock TimerLock;
     BSTPriorityQueue<BSTSmartPointer<Internal::ScriptTimer>, ScriptTimerCompare, BSTDefaultBinaryHeap> TimerQueue;
     BSTPriorityQueue<BSTSmartPointer<Internal::ScriptTimer>, ScriptTimerCompare, BSTDefaultBinaryHeap> TimerGameTimeQueue;
 };

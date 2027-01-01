@@ -11,7 +11,7 @@ namespace hkbInternal {
 namespace hks {
 
 // Objects without a metatable of their own share one for all of their type, which the registry has under the name of the type.
-inline Metatable * getmetatable_register(lua_State * state, HksObject object) {
+__forceinline Metatable * getmetatable_register(lua_State * state, HksObject object) {
     int type = RegType(object);
     switch (type) {
     case TTABLE:
@@ -21,65 +21,76 @@ inline Metatable * getmetatable_register(lua_State * state, HksObject object) {
     case TSTRUCT:
         return RegStruct(object)->getMetatable();
     default: {
-        HksObject metatable = state->m_global->m_registry.v.table->getByString(state->m_global->m_staticStringCache.getRegister(STATIC_STRING_START_TYPE + type));
-        if (RegType(metatable) == TNIL)
-            return 0;
+        HksObject metatable;
+        metatable = state->m_global->m_registry.v.table->getByString(state->m_global->m_staticStringCache.getRegister(STATIC_STRING_START_TYPE + type));
         return Metatable::make(&metatable);
     }
     }
 }
 
-inline Metatable * getmetatable(lua_State * state, const HksObject * object) { return getmetatable_register(state, *object); }
+__forceinline Metatable * getmetatable(lua_State * state, const HksObject * object) { return getmetatable_register(state, *object); }
 
-inline HksObject gettable_event(lua_State * state, HksObject object, const HksObject * key, const hksInstruction * pc, unsigned int level) {
+__forceinline HksObject gettable_event(lua_State * state, HksObject object, const HksObject * key, const hksInstruction * pc, unsigned int level) {
     if (RegType(object) == TTABLE) {
-        HksObject value = RegTable(object)->getValue(key);
-        if (RegType(value) != TNIL)
-            return value;
+        {
+            HksObject value = RegTable(object)->getValue(key);
+            if (RegType(value) != TNIL)
+                return value;
+        }
         return gettable_event_outofline_table(state, object, key, pc, level);
     }
     if (RegType(object) == TSTRUCT) {
-        HksObject value = RegStruct(object)->getValue(key);
-        if (RegType(value) != TNIL)
-            return value;
+        {
+            HksObject value = RegStruct(object)->getValue(key);
+            if (RegType(value) != TNIL)
+                return value;
+        }
         return gettable_event_outofline_struct(state, object, key, pc, level);
     }
     return gettable_event_outofline_other(state, object, key, pc, level);
 }
 
-inline HksObject gettable_event_string(lua_State * state, HksObject object, HksObject key, const hksInstruction * pc, unsigned int level) {
+__forceinline HksObject gettable_event_string(lua_State * state, HksObject object, HksObject key, const hksInstruction * pc, unsigned int level) {
     if (RegType(object) == TTABLE) {
-        HksObject value = RegTable(object)->getByString(key);
-        if (RegType(value) != TNIL)
-            return value;
+        {
+            HksObject value = RegTable(object)->getByString(key);
+            if (RegType(value) != TNIL)
+                return value;
+        }
         return gettable_event_string_outofline_table(state, object, key, pc, level);
     }
     if (RegType(object) == TSTRUCT) {
-        HksObject value = RegStruct(object)->getByString(key);
-        if (RegType(value) != TNIL)
-            return value;
+        {
+            HksObject value = RegStruct(object)->getByString(key);
+            if (RegType(value) != TNIL)
+                return value;
+        }
         return gettable_event_string_outofline_struct(state, object, key, pc, level);
     }
     return gettable_event_string_outofline_other(state, object, key, pc, level);
 }
 
-inline HksObject gettable_event_number(lua_State * state, HksObject object, float key, const hksInstruction * pc, unsigned int level) {
+__forceinline HksObject gettable_event_number(lua_State * state, HksObject object, float key, const hksInstruction * pc, unsigned int level) {
     if (RegType(object) == TTABLE) {
-        HksObject value = RegTable(object)->getByNumber(key);
-        if (RegType(value) != TNIL)
-            return value;
+        {
+            HksObject value = RegTable(object)->getByNumber(key);
+            if (RegType(value) != TNIL)
+                return value;
+        }
         return gettable_event_number_outofline_table(state, object, key, pc, level);
     }
     if (RegType(object) == TSTRUCT) {
-        HksObject value = RegStruct(object)->getByNumber(key);
-        if (RegType(value) != TNIL)
-            return value;
+        {
+            HksObject value = RegStruct(object)->getByNumber(key);
+            if (RegType(value) != TNIL)
+                return value;
+        }
         return gettable_event_number_outofline_struct(state, object, key, pc, level);
     }
     return gettable_event_number_outofline_other(state, object, key, pc, level);
 }
 
-inline void settable_event(lua_State * state, HksObject object, const HksObject * key, const HksObject * value, const hksInstruction * pc, unsigned int level) {
+__forceinline void settable_event(lua_State * state, HksObject object, const HksObject * key, const HksObject * value, const hksInstruction * pc, unsigned int level) {
     if (RegType(object) == TTABLE) {
         HashTable * table = RegTable(object);
         if (!table->m_meta) {
@@ -96,7 +107,7 @@ inline void settable_event(lua_State * state, HksObject object, const HksObject 
     settable_event_outofline(state, object, key, value, pc, level);
 }
 
-inline void settable_event_string(lua_State * state, HksObject object, InternString * key, const HksObject * value, const hksInstruction * pc, unsigned int level) {
+__forceinline void settable_event_string(lua_State * state, HksObject object, InternString * key, const HksObject * value, const hksInstruction * pc, unsigned int level) {
     if (RegType(object) == TTABLE) {
         HashTable * table = RegTable(object);
         if (!table->m_meta) {
@@ -113,7 +124,7 @@ inline void settable_event_string(lua_State * state, HksObject object, InternStr
     settable_event_outofline_string(state, object, key, value, pc, level);
 }
 
-inline void settable_event_number(lua_State * state, HksObject object, float key, const HksObject * value, const hksInstruction * pc, unsigned int level) {
+__forceinline void settable_event_number(lua_State * state, HksObject object, float key, const HksObject * value, const hksInstruction * pc, unsigned int level) {
     if (RegType(object) == TTABLE) {
         HashTable * table = RegTable(object);
         if (!table->m_meta) {
@@ -131,7 +142,7 @@ inline void settable_event_number(lua_State * state, HksObject object, float key
 }
 
 // Bit 0: the values are weak. Bit 1: the keys are.
-inline int getTableWeakness(lua_State * state, const HashTable * table) {
+__forceinline int getTableWeakness(lua_State * state, const HashTable * table) {
     int weakness = 0;
     Metatable * metatable = table->m_meta;
     if (metatable) {

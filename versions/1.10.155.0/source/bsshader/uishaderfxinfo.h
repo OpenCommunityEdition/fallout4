@@ -44,7 +44,14 @@ struct UIShaderFXInfo {
         ShaderFX(arShaderFX) {
     }
     UIShaderFXInfo();
-    NiRect<float> QScreenSpaceBackgroundRect() const;
+    NiRect<float> QScreenSpaceBackgroundRect() const {
+        const float fWidth = RenderQuad.m_right - RenderQuad.m_left;
+        const float fHeight = RenderQuad.m_bottom - RenderQuad.m_top;
+        return NiRect<float>(fWidth * ShaderFX.BackgroundQuad.m_left + RenderQuad.m_left,
+                             fWidth * ShaderFX.BackgroundQuad.m_right + RenderQuad.m_left,
+                             fHeight * ShaderFX.BackgroundQuad.m_top + RenderQuad.m_top,
+                             fHeight * ShaderFX.BackgroundQuad.m_bottom + RenderQuad.m_top);
+    }
     NiRect<float> RenderQuad;  // 0x0
     UIShaderColors ShaderFX;  // 0x10
 };

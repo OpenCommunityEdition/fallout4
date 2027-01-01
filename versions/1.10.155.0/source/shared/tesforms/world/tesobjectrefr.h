@@ -159,7 +159,8 @@ template <int T> class BSStaticStringT;
 namespace ActorValueEvents { struct ActorValueChangedEvent; }
 namespace BGSInventoryListEvent { struct Event; }
 namespace BSProceduralGeometry { namespace BendableSpline { struct GenerationParams; }}
-namespace BSResource { template <class T, class U> class Entry; template <class T, class U> class RHandleType; template <class T> class EntryDB; }
+namespace BSResource { template <class T, class U> class Entry; template <class T, class U> class RHandleType;
+        template <class T> class EntryDB; }
 namespace MagicUtilities { struct QuickReleaseParameters; }
 namespace TESModelDB { class TESQueuedHandles; }
 namespace TESObjectACTIDefs { struct RadioReceiverData; }
@@ -308,7 +309,8 @@ public:
         };
         typedef BSTTuple<TESBoundObject *, TESObjectREFR::HandleOutfitItemsFunctor::SecondData> OutfitObjectData;
         virtual BSContainer::ForEachResult operator()(const BGSInventoryItem &arItem);
-        virtual BSContainer::ForEachResult operator()(const BSTTuple<TESBoundObject *, TESObjectREFR::HandleOutfitItemsFunctor::SecondData> &arItem) = 0;
+        virtual BSContainer::ForEachResult operator()(const BSTTuple<TESBoundObject *,
+                TESObjectREFR::HandleOutfitItemsFunctor::SecondData> &arItem) = 0;
     protected:
         HandleOutfitItemsFunctor(const TESObjectREFR::HandleOutfitItemsFunctor &);
     public:
@@ -1288,7 +1290,8 @@ public:
     float GetDistanceSqFromReference(const TESObjectREFR *apRef, bool abDisabled, bool abSameSpace, bool abDiffZHeight) const;
     NiPoint3 GetDeltaForAngle(float afAngle);
     void FixAttachedBSObjectSizeAndTransform();
-    static void BeginDeferredTransChangeCallback(BSScrapArray<BSTTuple<NiPointer<bhkNPCollisionObjectBase>, unsigned int> > &arDeferredCallbacksA);
+    static void BeginDeferredTransChangeCallback(BSScrapArray<BSTTuple<NiPointer<bhkNPCollisionObjectBase>,
+            unsigned int> > &arDeferredCallbacksA);
     static void FinishDeferredTransChangeCallback();
     static void TransChangeCallback(bhkNPCollisionObjectBase *apCollision, unsigned int aiChanged);
     bool IsCrimeToActivate();

@@ -78,7 +78,7 @@ public:
     void SetUseBodyTexture(bool);
     const TESCondition &QChargenConditions() const { return ChargenConditions; }
     bool IsHeadPartInList(BGSHeadPart *apPart) const {
-        return Find(ExtraParts, apPart) != 0xFFFFFFFF;
+        return Find(ExtraParts, apPart, 0) != 0xFFFFFFFF;
     }
 #ifndef BETAVERSION
     virtual unsigned int GetFormEditorIDLength() const { return cFormEditorID.QLength(); }

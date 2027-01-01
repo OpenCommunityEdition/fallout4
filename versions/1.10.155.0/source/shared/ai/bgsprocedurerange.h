@@ -14,6 +14,7 @@
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "shared/ai/bgsprocedure.h"
 #include "shared/ai/bgstypeditem.h"
+#include "shared/misc/handletypes.h"
 
 class Actor;
 class BGSLoadFormBuffer;

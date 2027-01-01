@@ -22,7 +22,7 @@ public:
     virtual ~NiTriBasedGeom();
     virtual void SetModelData(NiGeometryData *pkModelData);
     virtual unsigned int GetRenderableTris(unsigned int auiLODMode);
-    unsigned short GetTriangleCount() const;
+    unsigned short GetTriangleCount() const { return static_cast<NiTriBasedGeomData *>(m_spModelData.getPtr())->GetTriangleCount(); }
     void SetActiveTriangleCount(unsigned short);
     unsigned short GetActiveTriangleCount() const;
     virtual NiTriBasedGeom *IsNiTriBasedGeom() { return this; }

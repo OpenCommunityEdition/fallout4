@@ -69,7 +69,7 @@ public:
     struct TextureStage {
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(TextureStage);
         static const hkClass &staticClass();
-        TextureStage(hkFinishLoadedObjectFlag);
+        TextureStage(hkFinishLoadedObjectFlag f) : m_texture(f) {}
         TextureStage();
         static const hkInternalClassMember Members[];
         hkRefVariant m_texture;
@@ -79,15 +79,16 @@ public:
     struct Property {
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(Property);
         static const hkClass &staticClass();
-        Property(hkFinishLoadedObjectFlag);
-        Property();
+        Property(hkFinishLoadedObjectFlag f) {}
+        Property() {}
         static const hkInternalClassMember Members[];
         unsigned int m_key;
         unsigned int m_value;
     };
     HK_DECLARE_CLASS_ALLOCATOR(hkxMaterial);
     static const hkClass &staticClass();
-    hkxMaterial(hkFinishLoadedObjectFlag);
+    hkxMaterial(hkFinishLoadedObjectFlag f)
+        : hkxAttributeHolder(f), m_name(f), m_stages(f), m_subMaterials(f), m_extraData(f), m_properties(f) {}
     hkxMaterial();
     virtual ~hkxMaterial();
     void sortTextureStageOrder();

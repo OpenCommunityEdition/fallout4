@@ -9,7 +9,13 @@ namespace BSResource { class AsyncStream; class Location; class LocationTraverse
 namespace BSResource {
 
 struct Info {
-    Info();
+    Info() :
+        uiFileSize(0) {
+        ModifyTime.dwLowDateTime = 0;
+        ModifyTime.dwHighDateTime = 0;
+        CreateTime.dwLowDateTime = 0;
+        CreateTime.dwHighDateTime = 0;
+    }
     _FILETIME ModifyTime;
     _FILETIME CreateTime;
     unsigned __int64 uiFileSize;
@@ -17,7 +23,7 @@ struct Info {
 
 class Location {
 public:
-    virtual ~Location();
+    virtual ~Location() { Unmount(); }
 private:
     virtual BSResource::ErrorCode DoMount() { return BSResource::EC_NONE; }
     virtual void DoUnmount() {}

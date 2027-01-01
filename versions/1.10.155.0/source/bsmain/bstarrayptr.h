@@ -15,6 +15,11 @@ public:
         m_uiRefCount = 0;
     }
 
+    template <class TargetType, class TargetAllocator>
+    void CopyTo(BSTArrayRefCounted<TargetType, TargetAllocator> &arTarget) const {
+        BSTArray<T, U>::CopyTo(static_cast<BSTArray<TargetType, TargetAllocator> &>(arTarget));
+    }
+
     void IncRefCount() { _InterlockedIncrement(reinterpret_cast<volatile long *>(&m_uiRefCount)); }
 
     void DecRefCount() {

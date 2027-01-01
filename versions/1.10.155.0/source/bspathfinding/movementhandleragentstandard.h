@@ -36,7 +36,9 @@ public:
         STATE_COUNT,
     };
     struct StateData {
-        StateData();
+        StateData() :
+            TweenedRotationDelta(NiPoint3::ZERO), TweenedDelta(NiPoint3::ZERO), LastFrameMomentumVectorRotationVelocity(NiPoint3::ZERO),
+            eState(static_cast<STATE>(0)), bLastFrameNonAnimatedNoSpeedRotateTowardsDesired(false) {}
         MovementLargeDelta::IdleSelectionData IdleEnums;  // 0x0
         NiPoint3A TweenedRotationDelta;  // 0x10
         NiPoint3A TweenedDelta;  // 0x20

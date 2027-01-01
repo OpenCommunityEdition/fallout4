@@ -158,9 +158,9 @@ public:
     void PrecacheDescriptor(const BSISoundDescriptor & arDescriptor, float afDistance, unsigned int auiUsageFlags, BSISoundDescriptor::ExtraResolutionData * apData);
     bool IsInCache(unsigned __int64 auiSoundHash) const;
     void SetNumericIDCallback(bool (*)(unsigned int, const BSISoundDescriptor *&));
-    bool (*GetNumericIDCallback() const)(unsigned int, const BSISoundDescriptor *&);
+    bool (*GetNumericIDCallback() const)(unsigned int, const BSISoundDescriptor *&) { return AudioCallbacks.pfnIDCallback; }
     void SetNameIDCallback(bool (*)(const char *, const BSISoundDescriptor *&));
-    bool (*GetNameIDCallback() const)(const char *, const BSISoundDescriptor *&);
+    bool (*GetNameIDCallback() const)(const char *, const BSISoundDescriptor *&) { return AudioCallbacks.pfnNameCallback; }
     void SetAudioCallbacks(BSAudioCallbacks aCallbacks) {
         AudioCallbacks.pfnIDCallback = aCallbacks.pfnIDCallback;
         AudioCallbacks.pfnNameCallback = aCallbacks.pfnNameCallback;

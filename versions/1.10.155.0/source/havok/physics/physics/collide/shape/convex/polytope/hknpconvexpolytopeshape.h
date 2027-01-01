@@ -33,16 +33,16 @@ protected:
     hknpConvexPolytopeShape(int numVertices, int numFaces, int numIndices, float radius, int sizeOfBaseClass);
 public:
     hknpConvexPolytopeShape(hkFinishLoadedObjectFlag);
-    const hkRelArray<Face> &getFaces() const;
-    hkRelArray<Face> &accessFaces();
-    const hkRelArray<unsigned char> &getFaceVertexIndices() const;
-    hkRelArray<unsigned char> &accessFaceVertexIndices();
-    const hkVector4f *getPlanes() const;
-    int getNumPlanes() const;
-    hkRelArray<hkVector4f> &accessPlanes();
+    const hkRelArray<Face> &getFaces() const { return m_faces; }
+    hkRelArray<Face> &accessFaces() { return m_faces; }
+    const hkRelArray<unsigned char> &getFaceVertexIndices() const { return m_indices; }
+    hkRelArray<unsigned char> &accessFaceVertexIndices() { return m_indices; }
+    const hkVector4f *getPlanes() const { return m_planes.begin(); }
+    int getNumPlanes() const { return m_faces.getSize(); }
+    hkRelArray<hkVector4f> &accessPlanes() { return m_planes; }
     virtual hknpShapeType::Enum getType() const { return hknpShapeType::CONVEX_POLYTOPE; }
     virtual int calcSize() const;
-    virtual int getNumberOfFaces() const;
+    virtual int getNumberOfFaces() const { return m_faces.getSize(); }
     virtual int getFaceVertices(int, hkVector4f &, hkcdVertex *) const;
     virtual void getFaceInfo(int faceId, hkVector4f &planeOut, int &minAngleOut) const;
     virtual int getSupportingFace(const hkVector4f &, const hkVector4f &, const hkcdGsk::Cache *, bool, unsigned int, hkVector4f &, int &) const;

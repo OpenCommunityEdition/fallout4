@@ -7,6 +7,7 @@
 #include "bsmain/bspointerhandle.h"
 #include "bssystem/bstsmartpointer.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
+#include "shared/misc/handletypes.h"
 
 class BGSSoundOutput;
 class BSActorPathingMessageQueue;

@@ -8,7 +8,10 @@ namespace hkBlockStreamBase { struct Block; }
 class hkThreadLocalBlockStreamAllocator {
 public:
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkThreadLocalBlockStreamAllocator);
-    hkThreadLocalBlockStreamAllocator(hkBlockStreamAllocator *, int);
+    hkThreadLocalBlockStreamAllocator(hkBlockStreamAllocator *blockStreamAllocator, int threadId) : m_threadId(threadId), m_blockStreamAllocator(blockStreamAllocator), m_numFreeBlocks(0) {
+
+    }
+
     ~hkThreadLocalBlockStreamAllocator() { clear(); }
     hkBlockStreamBase::Block *blockAlloc();
     void blockFree(hkBlockStreamBase::Block *);

@@ -19,7 +19,8 @@ template <class T, int U> class BSTSmallArray;
 template <class T, template <class> class U> class BSTSmartPointer;
 namespace BGSCombinedCellGeometryDB { class Data; class LoadTask; }
 namespace BGSCombinedCellGeometryDB { namespace ModelDB { class QueuedHandles; struct DBTraits; }}
-namespace BSResource { class Stream; struct ID; template <class T, class U> class Entry; template <class T, class U> class RHandleType; template <class T> class EntryDB; }
+namespace BSResource { class Stream; struct ID; template <class T, class U> class Entry; template <class T, class U> class RHandleType;
+        template <class T> class EntryDB; }
 
 namespace BGSCombinedCellGeometryDB { struct DBTraits; }
 
@@ -57,7 +58,8 @@ struct DBTraits {
         ArgsType(const NiPointer<BGSCombinedCellGeometryDB::LoadTask> &arspOwner);
         ArgsType();
         ~ArgsType();
-        const BGSCombinedCellGeometryDB::ModelDB::DBTraits::ArgsType &operator=(const BGSCombinedCellGeometryDB::ModelDB::DBTraits::ArgsType &arRhs);
+        const BGSCombinedCellGeometryDB::ModelDB::DBTraits::ArgsType
+                &operator=(const BGSCombinedCellGeometryDB::ModelDB::DBTraits::ArgsType &arRhs);
         NiPointer<BGSCombinedCellGeometryDB::LoadTask> spOwner;
     };
     struct StorageType {
@@ -65,8 +67,10 @@ struct DBTraits {
         StorageType(const BGSCombinedCellGeometryDB::ModelDB::DBTraits::StorageType &arRhs);
         StorageType();
         ~StorageType();
-        BGSCombinedCellGeometryDB::ModelDB::DBTraits::StorageType &operator=(BGSCombinedCellGeometryDB::ModelDB::DBTraits::StorageType &&arRhs);
-        const BGSCombinedCellGeometryDB::ModelDB::DBTraits::StorageType &operator=(BGSCombinedCellGeometryDB::ModelDB::DBTraits::StorageType &arRhs);
+        BGSCombinedCellGeometryDB::ModelDB::DBTraits::StorageType &operator=(BGSCombinedCellGeometryDB::ModelDB::DBTraits::StorageType
+                &&arRhs);
+        const BGSCombinedCellGeometryDB::ModelDB::DBTraits::StorageType
+                &operator=(BGSCombinedCellGeometryDB::ModelDB::DBTraits::StorageType &arRhs);
         NiPointer<NiNode> spNode;
         NiPointer<BGSCombinedCellGeometryDB::LoadTask> spOwner;
     };
@@ -82,7 +86,8 @@ public:
     struct ContainerAccess {
         static unsigned int QKeyHash(const BSTSmallArray<BSQueuedResourceCollection<BSResource::EntryDB<BGSCombinedCellGeometryDB::ModelDB::DBTraits>, 2>::HandleEntry, 2> &, unsigned int);
     };
-    typedef BSTSmallArray<BSQueuedResourceCollection<BSResource::EntryDB<BGSCombinedCellGeometryDB::ModelDB::DBTraits>, 2>::HandleEntry, 2> ContainerType;
+    typedef BSTSmallArray<BSQueuedResourceCollection<BSResource::EntryDB<BGSCombinedCellGeometryDB::ModelDB::DBTraits>, 2>::HandleEntry,
+            2> ContainerType;
     typedef BSQueuedResourceCollection<BSResource::EntryDB<BGSCombinedCellGeometryDB::ModelDB::DBTraits>, 2> BaseType;
     typedef BSResource::EntryDB<BGSCombinedCellGeometryDB::ModelDB::DBTraits>::HandleType HandleType;
 private:

@@ -157,7 +157,8 @@ public:
     void SetChildInfoSaid(const TESTopicInfo &arInfo);
     void ClearChildInfoSaidData();
     bool QHasCustomOutputModel() const {
-        return ((m_Data.usFlags & TIF_CUSTOMSOUNDOUTPUT) ? true : false) || (pDataInfo && ((pDataInfo->m_Data.usFlags & TIF_CUSTOMSOUNDOUTPUT) ? true : false));
+        return ((m_Data.usFlags & TIF_CUSTOMSOUNDOUTPUT) ? true : false) ||
+               (pDataInfo && ((pDataInfo->m_Data.usFlags & TIF_CUSTOMSOUNDOUTPUT) ? true : false));
     }
     bool QOwnsCustomOutputModel() const { return (m_Data.usFlags & TIF_CUSTOMSOUNDOUTPUT) != 0; }
     void SetOwnsCustomOutputModel(bool abVal) {

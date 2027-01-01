@@ -8,7 +8,7 @@
 #define BS_FILE "g:\\_f4\\code\\gamesln\\gamebryo\\corelibs\\nimain\\NiMatrix3.h"
 
 // A rotation. The entries are in columns, so that a vector instruction has one at a time.
-class NiMatrix3 {
+class __declspec(align(16)) NiMatrix3 {
 public:
     NiMatrix3(const NiMatrix3 &aRhs) {
         m_pEntry[0].SetXMVector(aRhs.m_pEntry[0].QXMVector());

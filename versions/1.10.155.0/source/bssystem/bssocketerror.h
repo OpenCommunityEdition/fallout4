@@ -4,7 +4,7 @@ class BSSocketError;
 
 class BSSocketError {
 public:
-    int QPlatformCode() const;
+    int QPlatformCode() const { return PlatformCode; }
     static BSSocketError FromPlatformCode(int aiPlatformCode);
     bool operator==(const BSSocketError &other) const { return other.PlatformCode == PlatformCode; }
     bool operator!=(const BSSocketError &other) const { return other.PlatformCode != PlatformCode; }

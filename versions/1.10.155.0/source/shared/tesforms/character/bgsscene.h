@@ -307,13 +307,15 @@ public:
         return pTemplateScene ? pTemplateScene->QPlayerDialogueScene() : ((uiFlags & (1 << PlayerDialogue)) ? true : false);
     }
     bool QNoPlayerDialogueExit() const {
-        return pTemplateScene ? ((pTemplateScene->uiFlags & (1 << NoPlayerExitDialogue)) ? true : false) : ((uiFlags & (1 << NoPlayerExitDialogue)) ? true : false);
+        return pTemplateScene ? ((pTemplateScene->uiFlags & (1 << NoPlayerExitDialogue)) ? true : false)
+               : ((uiFlags & (1 << NoPlayerExitDialogue)) ? true : false);
     }
     bool QRadioStationActive() const { return (uiFlags & (1 << PlayerRadioStation)) ? true : false; }
     bool QBroadCastScene() const { return (uiFlags & (1 << BroadCastScene)) ? true : false; }
     bool QPauseActorsCurrentSceneinDialogue() const;
     bool QAllowDialogueCamera() const {
-        return QPlayerDialogueScene() ? !((uiFlags & (1 << AllowDialogueCamera)) ? true : false) : ((uiFlags & (1 << AllowDialogueCamera)) ? true : false);
+        return QPlayerDialogueScene() ? !((uiFlags & (1 << AllowDialogueCamera)) ? true : false)
+               : ((uiFlags & (1 << AllowDialogueCamera)) ? true : false);
     }
     bool QNoFollowerIdleChatter() const { return (uiFlags & (1 << NoFollowerIdleChatter)) ? true : false; }
     bool QLookAhead() const { return (uiFlags & (1 << LookAhead)) ? true : false; }

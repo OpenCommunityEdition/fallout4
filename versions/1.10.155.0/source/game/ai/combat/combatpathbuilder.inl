@@ -3,7 +3,9 @@
 #include <type_traits>
 #include "bscore/bsassert.h"
 #include "bscore/bstarrayalg.h"
+#include "bsmain/xinisetting.h"
 #include "bspathfinding/bsnavmesh.h"
+#include "gamebryo/corelibs/nimain/nimath.h"
 #include "shared/misc/xgamesetting.h"
 
 #undef BS_FILE
@@ -15,6 +17,9 @@ template <class T, class U> class CombatNavmeshSearchTunnel;
 extern SettingT<GameSettingCollection> fCombatPathingAddNodeMaxCost;
 extern SettingT<GameSettingCollection> fCombatPathingLocationCenterOffsetMult;
 extern SettingT<GameSettingCollection> fCombatPathingPreferredAreaCostMult;
+#ifdef BETAVERSION
+extern SettingT<INISettingCollection> bDebugCombatPathingSystem;
+#endif
 
 namespace CombatPathBuilderUtilities {
 
@@ -129,8 +134,9 @@ CombatNavmeshSearch::Node *CombatNavmeshSearchT<T, U>::AddNode(const CombatNavme
     const CombatNavmeshSearchNode &parentNode = apParentNode->QNodeData();
     float fcost = U::CalculateCost(parentNode, arNode, arLink, (parentNode.Location - arNode.Location).Length());
     BSClamp(fcost, 0.0f, fCombatPathingAddNodeMaxCost.Float());
-    Node *pnode =
-        AStarSearch::AddNode(U::GetNodeKey(arNode), arNode, fcost * afCostMult + apParentNode->QCost(), T::GetHeuristic(arNode));
+    fcost = apParentNode->QCost() + fcost * afCostMult;
+    unsigned int uikey = U::GetNodeKey(arNode);
+    Node *pnode = AStarSearch::AddNode(uikey, arNode, fcost, T::GetHeuristic(arNode));
     if (pnode) {
         pnode->SetParentNode(apParentNode);
         pnode->SetParentLink(arLink);
@@ -140,28 +146,31 @@ CombatNavmeshSearch::Node *CombatNavmeshSearchT<T, U>::AddNode(const CombatNavme
 
 template <class T, class U>
 CombatNavmeshSearch::Node *CombatNavmeshSearchT<T, U>::AddGoalNode(Node &arNode, const NiPoint3 &arLocation, unsigned short ausUserData) {
-    const CombatNavmeshSearchNode &node = arNode.QNodeData();
     CombatNavmeshSearchNode goalNode =
-        CreateSearchNode(node, node.QDistance(), ausUserData, node.QGoalIndex(),
-                         node.QFlags() | (CombatNavmeshSearchNode::PROCESSED | CombatNavmeshSearchNode::GOAL));
+        CreateSearchNode(arNode.QNodeData(), arNode.QNodeData().QDistance(), ausUserData, arNode.QNodeData().QGoalIndex(),
+                         arNode.QNodeData().QFlags() | (CombatNavmeshSearchNode::PROCESSED | CombatNavmeshSearchNode::GOAL));
     goalNode.Location = arLocation;
 
     float fgoalHeuristic = T::GetGoalHeuristic(goalNode) *
-                           (node.QFlag(CombatNavmeshSearchNode::PREFERRED) ? fCombatPathingPreferredAreaCostMult.Float() : 1.0f);
-    if (fgoalHeuristic < FLT_MAX) {
+                           (arNode.QNodeData().QFlag(CombatNavmeshSearchNode::PREFERRED) ? fCombatPathingPreferredAreaCostMult.Float() : 1.0f);
+    Node *pgoalNode = 0;
+    if (fgoalHeuristic < NI_INFINITY) {
         Node &previousNode = arNode.QParentNode() ? *arNode.QParentNode() : arNode;
         float fdistance = (goalNode.Location - previousNode.QNodeData().Location).Length();
         float fgoalCost = U::CalculateCost(previousNode.QNodeData(), goalNode, BSFastNavmeshEdgeHandle(), fdistance);
-        if (fgoalCost < FLT_MAX) {
+        if (fgoalCost < NI_INFINITY) {
             goalNode.SetDistance(previousNode.QNodeData().QDistance() + fdistance);
             goalNode.IncrementGoalIndex();
-            Node *pgoalNode = AStarSearch::AddGoalNode(goalNode, previousNode.QCost() + fgoalCost, fgoalHeuristic);
+            pgoalNode = AStarSearch::AddGoalNode(goalNode, previousNode.QCost() + fgoalCost, fgoalHeuristic);
             pgoalNode->SetParentNode(&previousNode);
             pgoalNode->SetParentLink(arNode.QParentLink());
-            return pgoalNode;
+#ifdef BETAVERSION
+            if (bDebugCombatPathingSystem.Bool() && spRequest->QDebugData())
+                spRequest->QDebugData()->AddNode(*pgoalNode, CombatPathingGoalPolicy::POTENTIAL_GOAL);
+#endif
         }
     }
-    return 0;
+    return pgoalNode;
 }
 
 template <class T, class U>
@@ -182,7 +191,8 @@ CombatNavmeshSearch::STATE CombatNavmeshSearchT<T, U>::Search() {
 
             if (eresult == FINISHED && !NodeArray.QEmpty()) {
                 // There is no edge to cross when the path stays in one triangle.
-                if (NodeArray.QSize() == 2 && NodeArray[0] == BSFastNavmeshTriHandle(NodeArray[NodeArray.QSize() - 1]))
+                if (NodeArray.QSize() == 2 &&
+                    static_cast<BSFastNavmeshTriHandle>(NodeArray.GetFirst()) == static_cast<BSFastNavmeshTriHandle>(NodeArray.GetLast()))
                     LinkArray.Clear();
 
                 NiPoint3 goalLocation;
@@ -250,8 +260,7 @@ bool CombatNavmeshSearchT<T, U>::GetNodeConnections(const Node *apNode, BSTSmall
             NiPoint3 location = edgeVertexArray[0] + vec * fdot;
             location += (BSNavmesh::GetCenter(hmatchingTriangle) - location) * fCombatPathingLocationCenterOffsetMult.Float();
             if (spRequest->CheckLocation(location)) {
-                BSFastNavmeshTriLocation triangleLocation(hmatchingTriangle, location);
-                nodeArray.Add(CreateSearchNode(triangleLocation, 0.0f, 0, 0, 0), hedge);
+                nodeArray.Add(CreateSearchNode(BSFastNavmeshTriLocation(hmatchingTriangle, location), 0.0f, 0, 0, 0), hedge);
             }
         }
     }
@@ -273,7 +282,20 @@ bool CombatNavmeshSearchT<T, U>::IsGoalNode(const Node *apNode) {
         BuildPathStart();
     } else if (eresult == CombatPathingGoalPolicy::ALTERNATE_GOAL) {
         pAlternateGoalNode = apNode;
+    } else if (eresult == CombatPathingGoalPolicy::POTENTIAL_GOAL) {
+        // Only some policies have a heuristic for the goal itself: the node goes back to the queue with that.
+        Node &goalNode = QCurrentNode();
+        float fgoalHeuristic = T::GetGoalHeuristic(goalNode.QNodeData());
+        if (fgoalHeuristic < NI_INFINITY) {
+            goalNode.SetHeuristic(fgoalHeuristic);
+            goalNode.QNodeData().IncrementGoalIndex();
+            AStarSearch::AddNode(&goalNode);
+        }
     }
+#ifdef BETAVERSION
+    if (bDebugCombatPathingSystem.Bool() && spRequest->QDebugData())
+        spRequest->QDebugData()->AddNode(*apNode, eresult);
+#endif
     return eresult == CombatPathingGoalPolicy::GOAL;
 }
 
@@ -281,32 +303,30 @@ template <class T, class U>
 CombatNavmeshSearch::Node *CombatNavmeshSearchT<T, U>::CreateNode(const Node *apParentNode, const CombatNavmeshSearchNode &arNode,
         const BSFastNavmeshEdgeHandle &arLink) {
     Node *pnode = 0;
-    if (apParentNode) {
-        if (spRequest->QSearchRadius() < FLT_MAX &&
-            (arNode.Location - spRequest->GetOrigin().GetLocation()).SqrLength() > spRequest->QSearchRadius() * spRequest->QSearchRadius())
-            return 0;
-
+    if (apParentNode && (spRequest->QSearchRadius() >= NI_INFINITY || (arNode.Location - spRequest->GetOrigin().GetLocation()).SqrLength() <=
+                                                                      spRequest->QSearchRadius() * spRequest->QSearchRadius())) {
         float fdistance = (arNode.Location - apParentNode->QNodeData().Location).Length();
         float ftotalDistance = fdistance + apParentNode->QNodeData().QDistance();
-        if (ftotalDistance > spRequest->QSearchDistance())
-            return 0;
-
-        float fcost = U::CalculateCost(apParentNode->QNodeData(), arNode, arLink, fdistance);
-        if (fcost < FLT_MAX) {
-            switch (GetOrCreateAStarNode(U::GetNodeKey(arNode), fcost + apParentNode->QCost(), pnode)) {
-            case ASTAR_CREATED_NEW_NODE:
-                pnode->SetNodeData(arNode);
-                pnode->QNodeData().SetDistance(ftotalDistance);
-                pnode->SetHeuristic(T::GetHeuristic(arNode));
-                pnode->SetParentLink(arLink);
-                break;
-            case ASTAR_MUST_SET_LINKDATA:
-                pnode->SetParentLink(arLink);
-                pnode->QNodeData().Location = arNode.Location;
-                pnode->QNodeData().SetDistance(ftotalDistance);
-                break;
-            default:
-                return 0;
+        if (ftotalDistance <= spRequest->QSearchDistance()) {
+            float fcost = U::CalculateCost(apParentNode->QNodeData(), arNode, arLink, fdistance);
+            if (fcost < NI_INFINITY) {
+                fcost += apParentNode->QCost();
+                switch (GetOrCreateAStarNode(U::GetNodeKey(arNode), fcost, pnode)) {
+                case ASTAR_CREATED_NEW_NODE:
+                    pnode->SetNodeData(arNode);
+                    pnode->QNodeData().SetDistance(ftotalDistance);
+                    pnode->SetHeuristic(T::GetHeuristic(arNode));
+                    pnode->SetParentLink(arLink);
+                    break;
+                case ASTAR_MUST_SET_LINKDATA:
+                    pnode->SetParentLink(arLink);
+                    pnode->QNodeData().Location = arNode.Location;
+                    pnode->QNodeData().SetDistance(ftotalDistance);
+                    break;
+                default:
+                    pnode = 0;
+                    break;
+                }
             }
         }
     }

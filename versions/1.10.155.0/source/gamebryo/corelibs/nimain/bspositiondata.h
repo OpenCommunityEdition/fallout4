@@ -33,10 +33,10 @@ public:
     virtual ~BSPositionData();
     const unsigned short *QData() const { return pData; }
     unsigned short *QDataForWrite() { return pData; }
-    unsigned int QSize() const;
+    unsigned int QSize() const { return uiSize; }
     const void *QSkinningData() const { return pSkinningData; }
     void *QSkinningDataForWrite() { return pSkinningData; }
-    unsigned int QSkinningDataSize() const;
+    unsigned int QSkinningDataSize() const { return uiSkinningDataSize; }
     static BSPositionData *CreateFromEarlyVersion(BSGeometry &arGeom, NiStream &arStream);
     static const BSPositionData *Find(const NiObjectNET *apObject) { return apObject ? (BSPositionData *)apObject->GetExtraData(TagS) : 0; }
     void RemoveFrom(NiObjectNET &);

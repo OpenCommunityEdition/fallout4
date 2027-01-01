@@ -11,7 +11,7 @@ public:
     void SetPlatformSubDir(const char *pcSubDir) { strcpy_s(m_acSubDir, sizeof(m_acSubDir), pcSubDir); }
     const char *GetDir() const { return m_acDir; }
     const char *GetDrive() const;
-    const char *GetExt() const;
+    const char *GetExt() const { return m_acExt; }
     const char *GetFilename() const { return m_acFname; }
     const char *GetPlatformSubDir() const;
     bool GetFullPath(char *pcFullPath, unsigned int uiStrLen) const;

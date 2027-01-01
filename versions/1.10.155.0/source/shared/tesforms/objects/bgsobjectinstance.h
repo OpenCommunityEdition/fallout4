@@ -63,6 +63,7 @@ public:
     const T &operator*() const { return *static_cast<const T *>(pObject); }
     static const typename T::InstanceData *GetObjectInstanceData(const BGSObjectInstanceT<T> &arObject) {
         return arObject.QInstanceData() ? arObject.QInstanceData()
-                                        : static_cast<const typename T::InstanceData *>(arObject.QObject() ? arObject->GetBaseInstanceData() : 0);
+                                        : static_cast<const typename T::InstanceData *>(arObject.QObject() ?
+                                        arObject->GetBaseInstanceData() : 0);
     }
 };

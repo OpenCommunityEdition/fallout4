@@ -90,8 +90,11 @@ template <class T, class Compare, class Allocator>
 template <class Functor>
 unsigned int BSTBinaryHeap<T, Compare, Allocator>::ConditionalRemoveImpl(const Functor &arFunctor) {
     unsigned int uiRemoved = 0;
-    for (unsigned int i = 0; i < HeapArray.QSize(); ++i) {
-        if (arFunctor(HeapArray[i])) {
+    BSContainer::ForEachResult eResult = BSContainer::Continue;
+    for (unsigned int i = 0; i < HeapArray.QSize() && eResult == BSContainer::Continue; ++i) {
+        bool bRemove = false;
+        eResult = arFunctor(HeapArray[i], bRemove);
+        if (bRemove) {
             RemoveIndex(i);
             ++uiRemoved;
         }

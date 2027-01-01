@@ -61,7 +61,7 @@ public:
     void AddCoverEdge(unsigned int auiEdgeIndex, const BSNavmeshCoverEdge & arCoverEdge);
     const BSNavmeshCoverEdge & QCoverEdge(unsigned int auiIndex) const;
     unsigned int QFlags() const;
-    void SetFlags(unsigned int auiFlags);
+    void SetFlags(unsigned int auiFlags) { uiFlags = auiFlags; }
     bool QHasCoverData(unsigned int auiEdgeIndex) const { return (uiFlags & (1 << auiEdgeIndex)) > 0; }
 protected:
     BSTArray<BSNavmeshCoverEdge, BSTArrayHeapAllocator> CoverEdgeArray;  // 0x10

@@ -14,7 +14,10 @@ struct BSIOStreamTraits {
     bool QValid() const { return bValid; }
     unsigned int QTotalSize() const { return spStream ? spStream->QTotalSize() : 0; }
     const char *QFileName() const { return FileName.QString(); }
-    void CloseStream();
+    void CloseStream() {
+        if (spStream)
+            spStream->Close();
+    }
     unsigned int Read(void *apDest, unsigned int auiBytes);
     unsigned int Write(const void *apSource, unsigned int auiBytes);
     unsigned int Seek(int aiOffset, BSResource::SeekMode aeSeekMode);

@@ -128,7 +128,10 @@ public:
     BSFile &operator<<(const BSStringT<wchar_t, -1, DynamicMemoryManagementPol> &arVal);
     BSFile &operator<<(const std::basic_string<char, std::char_traits<char>, std::allocator<char> > &arVal);
     BSFile &operator<<(const unsigned char *arVal);
-    BSFile &operator<<(const char *arVal);
+    BSFile &operator<<(const char *arVal) {
+        uiResult = Write(arVal, static_cast<unsigned int>(strlen(arVal)));
+        return *this;
+    }
     BSFile &operator<<(const double &arVal);
     BSFile &operator<<(const float &arVal) {
         uiResult = Write(&arVal, sizeof(arVal));

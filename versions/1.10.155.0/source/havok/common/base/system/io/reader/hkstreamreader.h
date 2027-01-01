@@ -12,7 +12,7 @@ public:
     virtual int read(void *, int) = 0;
     virtual int skip(int);
     virtual int peek(void *, int);
-    virtual hkSeekableStreamReader *isSeekTellSupported();
+    virtual hkSeekableStreamReader *isSeekTellSupported() { return 0; }
     HK_DECLARE_CLASS_ALLOCATOR(hkStreamReader);
     hkStreamReader();
 };
@@ -27,5 +27,5 @@ public:
     virtual hkResult seek(int, SeekWhence) = 0;
     virtual int tell() const = 0;
     HK_DECLARE_CLASS_ALLOCATOR(hkSeekableStreamReader);
-    virtual hkSeekableStreamReader *isSeekTellSupported();
+    virtual hkSeekableStreamReader *isSeekTellSupported() { return this; }
 };

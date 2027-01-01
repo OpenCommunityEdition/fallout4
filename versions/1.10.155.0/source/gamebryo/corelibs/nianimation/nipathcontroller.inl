@@ -78,3 +78,25 @@ inline void NiPathController::SetConstVelocity(bool bConstVelocity) {
 inline bool NiPathController::TargetIsRequiredType() const {
     return NiIsKindOf(NiAVObject, m_pkTarget);
 }
+
+inline void NiPathController::GetPathData(NiPosKey *&pkPathData, unsigned int &uiNumKeys, NiAnimationKey::KeyType &eType, unsigned char &ucSize) const {
+    if (m_spPathData) {
+        pkPathData = m_spPathData->GetAnim(uiNumKeys, eType, ucSize);
+    } else {
+        uiNumKeys = 0;
+        eType = NiAnimationKey::NOINTERP;
+        pkPathData = nullptr;
+        ucSize = 0;
+    }
+}
+
+inline void NiPathController::GetPctData(NiFloatKey *&pkPctData, unsigned int &uiNumKeys, NiAnimationKey::KeyType &eType, unsigned char &ucSize) const {
+    if (m_spPctData) {
+        pkPctData = m_spPctData->GetAnim(uiNumKeys, eType, ucSize);
+    } else {
+        uiNumKeys = 0;
+        eType = NiAnimationKey::NOINTERP;
+        pkPctData = nullptr;
+        ucSize = 0;
+    }
+}

@@ -9,8 +9,8 @@ namespace hkbInternal {
 namespace hks {
 
 struct UserData : public hkbInternal::hks::ChunkHeader {
-    unsigned __int64 getAllocatedSize() const;
-    unsigned __int64 getPayloadSize() const;
+    unsigned __int64 getAllocatedSize() const { return getSize(); }
+    unsigned __int64 getPayloadSize() const { return getAllocatedSize() - (sizeof(UserData) - sizeof(m_data)); }
     void * getData() { return m_data; }
     static hkbInternal::hks::UserData * Create(hkbInternal::lua_State *, unsigned __int64);
     hkbInternal::hks::HashTable * m_env;  // 0x10

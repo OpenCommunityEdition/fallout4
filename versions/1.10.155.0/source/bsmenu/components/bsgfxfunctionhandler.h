@@ -1,9 +1,13 @@
 #pragma once
 #include <memory>
+#include "bscore/bsassert.h"
 #include "bscore/bstarray.h"
 #include "bssystem/bsfixedstring.h"
 #include "scaleform/gfx/gfx_player.h"
 #include "scaleform/kernel/sf_refcount.h"
+
+#undef BS_FILE
+#define BS_FILE "g:\\_f4\\code\\gamesln\\bsmenu\\components\\BSGFxFunctionHandler.h"
 
 class BSFixedStringCS;
 class BSGFxFunctionBase;
@@ -54,10 +58,15 @@ private:
 
 public:
     BSTFunction(T &arParentObject, MemberFunc apMemberFunc, const BSFixedStringCS &arFuncName, const Scaleform::GFx::Value &arFlashTarget)
-        : BSGFxFunctionBase(arParentObject, arFuncName, arFlashTarget), pMemberFunc(apMemberFunc), rTypedOwner(arParentObject) {}
+        : BSGFxFunctionBase(arParentObject, arFuncName, arFlashTarget), pMemberFunc(apMemberFunc), rTypedOwner(arParentObject) {
+        BSASSERT(89, pMemberFunc, "pMemberFunc");
+    }
     virtual ~BSTFunction() {}
 
-    virtual void CallFlashFunction(const Scaleform::GFx::FunctionHandler::Params &arParams) { (rTypedOwner.*pMemberFunc)(arParams); }
+    virtual void CallFlashFunction(const Scaleform::GFx::FunctionHandler::Params &arParams) {
+        BSASSERT(99, pMemberFunc, "pMemberFunc");
+        (rTypedOwner.*pMemberFunc)(arParams);
+    }
 
 private:
     BSTFunction<T> &operator=(const BSTFunction<T> &);

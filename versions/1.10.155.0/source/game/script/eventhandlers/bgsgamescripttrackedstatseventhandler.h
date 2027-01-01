@@ -52,7 +52,7 @@ public:
 private:
     TrackedStatsEventHandler &operator=(const TrackedStatsEventHandler &);
     BSTSmartPointer<BSScript::IVirtualMachine> spVM;
-    BSSpinLock TrackedStatsLock;
+    mutable BSSpinLock TrackedStatsLock;
     BSTHashMap<BSFixedString, BSTSmartPointer<Internal::StatsEventList>, BSTDefaultScatterTable> RegisteredObjects;
 };
 

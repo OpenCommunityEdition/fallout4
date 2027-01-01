@@ -14,7 +14,7 @@ class hkxAnimatedVector : public hkReferencedObject {
 public:
     HK_DECLARE_CLASS_ALLOCATOR(hkxAnimatedVector);
     static const hkClass &staticClass();
-    hkxAnimatedVector(hkFinishLoadedObjectFlag);
+    hkxAnimatedVector(hkFinishLoadedObjectFlag f) : hkReferencedObject(f), m_vectors(f) {}
     hkxAnimatedVector();
     static const hkInternalClassMember Members[];
     hkArray<float, hkContainerHeapAllocator> m_vectors;

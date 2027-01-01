@@ -13,6 +13,7 @@
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "gamebryo/corelibs/nimain/nirefobject.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
+#include "shared/misc/handletypes.h"
 
 class Actor;
 class BSGeometryConstructor;

@@ -98,6 +98,9 @@ struct hknpBodyPropertyKeys {
 };
 
 struct hknpShapePropertyKeys {
+    enum {
+        MASS_PROPERTIES = 0xF100,
+    };
 };
 
 struct hknpAngularTimType {

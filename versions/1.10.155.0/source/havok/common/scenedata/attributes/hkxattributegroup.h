@@ -1,4 +1,5 @@
 #pragma once
+#include "havok/common/scenedata/attributes/hkxattribute.h"
 #include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/string/hkstringptr.h"
 #include "havok/common/base/memory/router/hkmemoryrouter.h"
@@ -29,7 +30,7 @@ struct hkxAttributeGroup {
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkxAttributeGroup);
     static const hkClass &staticClass();
     hkxAttributeGroup(const hkxAttributeGroup &);
-    hkxAttributeGroup(hkFinishLoadedObjectFlag);
+    hkxAttributeGroup(hkFinishLoadedObjectFlag f) : m_name(f), m_attributes(f) {}
     hkxAttributeGroup();
     hkxAttributeGroup &operator=(const hkxAttributeGroup &);
     hkResult getBoolValue(const char *, bool, hkBool &) const;

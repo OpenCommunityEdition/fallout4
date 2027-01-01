@@ -1,11 +1,11 @@
 #pragma once
 #include "gamebryo/corelibs/nimain/nifloatsextradata.h"
+#include "gamebryo/corelibs/nimain/nipoint3.h"
 
 class BSEyeCenterExtraData;
 class BSFixedString;
 class NiCloningProcess;
 class NiObject;
-class NiPoint3;
 class NiRTTI;
 class NiStream;
 
@@ -22,7 +22,7 @@ public:
     static NiObject * CreateObject();
     BSEyeCenterExtraData(const NiPoint3 * apCenter0, const NiPoint3 * apCenter1);
     BSEyeCenterExtraData() {}
-    const NiPoint3 * QData(unsigned int auiIndex) const;
+    const NiPoint3 * QData(unsigned int auiIndex) const { return &reinterpret_cast<const NiPoint3 *>(m_pfValue)[auiIndex]; }
     virtual bool KeepForExport() const { return true; }
     static const NiRTTI ms_RTTI;
     static BSFixedString Key;

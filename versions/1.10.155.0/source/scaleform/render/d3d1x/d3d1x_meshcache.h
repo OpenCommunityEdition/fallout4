@@ -19,120 +19,237 @@ namespace Render {
 
 namespace D3D1x {
 
-class MeshCacheItem : public Scaleform::Render::MeshCacheItem {
+class MeshCacheItem : public Render::MeshCacheItem {
 public:
-    static Scaleform::Render::D3D1x::MeshCacheItem * Create(Scaleform::Render::MeshCacheItem::MeshType, Scaleform::Render::MeshCacheListSet *, Scaleform::Render::MeshCacheItem::MeshBaseContent &, Scaleform::Render::D3D1x::VertexBuffer *, Scaleform::Render::D3D1x::IndexBuffer *, unsigned __int64, unsigned __int64, unsigned int, unsigned __int64, unsigned __int64, unsigned int);
+    static MeshCacheItem *Create(MeshType type, MeshCacheListSet *pcacheList, MeshBaseContent &mc, VertexBuffer *pvb, IndexBuffer *pib,
+                                 UPInt vbAllocOffset, UPInt vbAllocSize, unsigned vertexCount, UPInt ibAllocOffset, UPInt ibAllocSize,
+                                 unsigned indexCount) {
+        MeshCacheItem *pitem = (MeshCacheItem *)Render::MeshCacheItem::Create(type, pcacheList, sizeof(MeshCacheItem), mc,
+                                                                              vbAllocSize + ibAllocSize, vertexCount, indexCount);
+        if (pitem) {
+            pitem->pVertexBuffer = pvb;
+            pitem->pIndexBuffer = pib;
+            pitem->VBAllocOffset = vbAllocOffset;
+            pitem->VBAllocSize = vbAllocSize;
+            pitem->IBAllocOffset = ibAllocOffset;
+            pitem->IBAllocSize = ibAllocSize;
+        }
+        return pitem;
+    }
+
 private:
-    Scaleform::Render::D3D1x::VertexBuffer * pVertexBuffer;  // 0x58
-    Scaleform::Render::D3D1x::IndexBuffer * pIndexBuffer;  // 0x60
-    unsigned __int64 VBAllocOffset;  // 0x68
-    unsigned __int64 VBAllocSize;  // 0x70
-    unsigned __int64 IBAllocOffset;  // 0x78
-    unsigned __int64 IBAllocSize;  // 0x80
+    friend class MeshCache;
+
+    VertexBuffer *pVertexBuffer;
+    IndexBuffer *pIndexBuffer;
+    UPInt VBAllocOffset;
+    UPInt VBAllocSize;
+    UPInt IBAllocOffset;
+    UPInt IBAllocSize;
 };
 
-class MeshBuffer : public Scaleform::Render::MeshBuffer {
+// A hardware buffer that holds the vertices or the indices of many meshes.
+class MeshBuffer : public Render::MeshBuffer {
 public:
     enum BufferType {
         Buffer_Vertex,
         Buffer_Index,
     };
+
+    // The buffers that are mapped at the moment.
     struct LockList {
-        LockList() : pFirst(0) {}
-        void Add(Scaleform::Render::D3D1x::MeshBuffer *apMeshBuffer) {
-            apMeshBuffer->pNextLock = pFirst;
-            pFirst = apMeshBuffer;
+        LockList() : pFirst(0) { }
+
+        void Add(MeshBuffer *pbuffer) {
+            pbuffer->pNextLock = pFirst;
+            pFirst = pbuffer;
         }
-        void UnlockAll(ID3D11DeviceContext *apID3D11DeviceContext) {
-            if (pFirst) {
-                Scaleform::Render::D3D1x::MeshBuffer *pFirst2 = pFirst;
-                do {
-                    pFirst2->Unlock(apID3D11DeviceContext);
-                    pFirst2 = pFirst2->pNextLock;
-                } while (pFirst2);
-                pFirst = pFirst2;
-            } else {
-                pFirst = 0;
+        void UnlockAll(ID3D11DeviceContext *pcontext) {
+            MeshBuffer *p = pFirst;
+            while (p) {
+                p->Unlock(pcontext);
+                p = p->pNextLock;
             }
+            pFirst = 0;
         }
-        Scaleform::Render::D3D1x::MeshBuffer * pFirst;  // 0x0
+
+        MeshBuffer *pFirst;
     };
-    virtual bool allocBuffer(ID3D11Device *) = 0;
-    virtual bool DoLock(ID3D11DeviceContext *) = 0;
-    virtual void Unlock(ID3D11DeviceContext *) = 0;
-    virtual Scaleform::Render::D3D1x::MeshBuffer::BufferType GetBufferType() const = 0;
-    MeshBuffer(unsigned __int64, Scaleform::Render::MeshBuffer::AllocType, unsigned int);
-    virtual ~MeshBuffer();
-    unsigned __int64 GetIndex() const { return Index; }
-    unsigned char * Lock(Scaleform::Render::D3D1x::MeshBuffer::LockList &, ID3D11DeviceContext *);
+
+    virtual bool allocBuffer(ID3D11Device *pdevice) = 0;
+    virtual bool DoLock(ID3D11DeviceContext *pcontext) = 0;
+    virtual void Unlock(ID3D11DeviceContext *pcontext) = 0;
+    virtual BufferType GetBufferType() const = 0;
+
+    MeshBuffer(UPInt size, AllocType type, unsigned arena) : Render::MeshBuffer(size, type, arena) { }
+    virtual ~MeshBuffer() { }
+
+    UPInt GetIndex() const { return Index; }
+
+    UByte *Lock(LockList &lockedBuffers, ID3D11DeviceContext *pcontext) {
+        if (!pData) {
+            if (!DoLock(pcontext))
+                return 0;
+            lockedBuffers.Add(this);
+        }
+        return (UByte *)pData;
+    }
+
 protected:
-    unsigned __int64 Index;  // 0x30
-    Scaleform::Render::D3D1x::MeshBuffer * pNextLock;  // 0x38
+    UPInt Index;
+    MeshBuffer *pNextLock;
 };
 
+// All vertex or all index buffers. An address of the allocator is the index of the buffer and the offset in it, in units of 16 bytes.
 class MeshBufferSet {
 public:
-    virtual ~MeshBufferSet() {}
-    virtual Scaleform::Render::D3D1x::MeshBuffer * CreateBuffer(unsigned __int64, Scaleform::Render::MeshBuffer::AllocType, unsigned int, Scaleform::MemoryHeap *, ID3D11Device *) = 0;
-    MeshBufferSet(Scaleform::MemoryHeap *apMemoryHeap, unsigned __int64 aiValue) :
-        Allocator(apMemoryHeap),
-        Granularity(aiValue),
-        TotalSize(0) {
+    virtual ~MeshBufferSet() { }
+    virtual MeshBuffer *CreateBuffer(UPInt size, Render::MeshBuffer::AllocType type, unsigned arena, MemoryHeap *pheap,
+                                     ID3D11Device *pdevice) = 0;
+
+    MeshBufferSet(MemoryHeap *pheap, UPInt granularity) : Allocator(pheap), Granularity(granularity), TotalSize(0) { }
+
+    void SetGranularity(UPInt granularity) { Granularity = granularity; }
+    AllocAddr &GetAllocator() { return Allocator; }
+    UPInt GetGranularity() const { return Granularity; }
+    UPInt GetTotalSize() const { return TotalSize; }
+
+    void DestroyBuffers(Render::MeshBuffer::AllocType type = Render::MeshBuffer::AT_None) {
+        for (UPInt i = 0; i < Buffers.GetSize(); i++) {
+            if (Buffers[i] && (type == Render::MeshBuffer::AT_None || Buffers[i]->GetType() == type)) {
+                MeshBuffer *pbuffer = Buffers[i];
+                Allocator.RemoveSegment(pbuffer->GetIndex() << 24, SizeToAllocatorUnit(pbuffer->GetSize()));
+                TotalSize -= pbuffer->GetSize();
+                Buffers[pbuffer->GetIndex()] = 0;
+                delete pbuffer;
+            }
+        }
     }
-    void SetGranularity(unsigned __int64 aiValue) { Granularity = aiValue; }
-    Scaleform::AllocAddr & GetAllocator() { return Allocator; }
-    unsigned __int64 GetGranularity() const { return Granularity; }
-    unsigned __int64 GetTotalSize() const { return TotalSize; }
-    void DestroyBuffers(Scaleform::Render::MeshBuffer::AllocType);
-    static unsigned __int64 SizeToAllocatorUnit(unsigned __int64 aiValue) { return aiValue + 15 >> 4; }
-    void DestroyBuffer(Scaleform::Render::D3D1x::MeshBuffer *, bool);
-    bool Alloc(unsigned __int64, Scaleform::Render::D3D1x::MeshBuffer **, unsigned __int64 *);
-    unsigned __int64 Free(unsigned __int64 aiValue, Scaleform::Render::D3D1x::MeshBuffer *apMeshBuffer, unsigned __int64 aiValue2) {
-        return Allocator.Free(apMeshBuffer->GetIndex() << 24 | aiValue2 >> 4, aiValue + 15 >> 4) << 4;
+
+    static UPInt SizeToAllocatorUnit(UPInt size) { return (size + 15) >> 4; }
+
+    void DestroyBuffer(MeshBuffer *pbuffer, bool deleteBuffer) {
+        Allocator.RemoveSegment(pbuffer->GetIndex() << 24, SizeToAllocatorUnit(pbuffer->GetSize()));
+        TotalSize -= pbuffer->GetSize();
+        Buffers[pbuffer->GetIndex()] = 0;
+        if (deleteBuffer)
+            delete pbuffer;
     }
-    Scaleform::ArrayLH<Scaleform::Render::D3D1x::MeshBuffer *, 2, Scaleform::ArrayDefaultPolicy> Buffers;  // 0x8
-    Scaleform::AllocAddr Allocator;  // 0x20
-    unsigned __int64 Granularity;  // 0x38
-    unsigned __int64 TotalSize;  // 0x40
+
+    bool Alloc(UPInt size, MeshBuffer **ppbuffer, UPInt *poffset) {
+        UPInt address = Allocator.Alloc(SizeToAllocatorUnit(size));
+        if (address == ~(UPInt)0)
+            return false;
+        *ppbuffer = Buffers[address >> 24];
+        *poffset = (address & 0xFFFFFF) << 4;
+        return true;
+    }
+    UPInt Free(UPInt size, MeshBuffer *pbuffer, UPInt offset) {
+        return Allocator.Free((pbuffer->GetIndex() << 24) | (offset >> 4), SizeToAllocatorUnit(size)) << 4;
+    }
+
+    ArrayLH<MeshBuffer *> Buffers;
+    AllocAddr Allocator;
+    UPInt Granularity;
+    UPInt TotalSize;
 };
 
-template <class T>
-class MeshBufferSetImpl : public Scaleform::Render::D3D1x::MeshBufferSet {
+template <class BufferClass>
+class MeshBufferSetImpl : public MeshBufferSet {
 public:
-    MeshBufferSetImpl(Scaleform::MemoryHeap *, unsigned __int64);
-    virtual Scaleform::Render::D3D1x::MeshBuffer * CreateBuffer(unsigned __int64, Scaleform::Render::MeshBuffer::AllocType, unsigned int, Scaleform::MemoryHeap *, ID3D11Device *);
+    MeshBufferSetImpl(MemoryHeap *pheap, UPInt granularity) : MeshBufferSet(pheap, granularity) { }
+    virtual MeshBuffer *CreateBuffer(UPInt size, Render::MeshBuffer::AllocType type, unsigned arena, MemoryHeap *pheap,
+                                     ID3D11Device *pdevice) {
+        return BufferClass::Create(size, type, arena, pheap, pdevice, *this);
+    }
 };
 
-template <class T, class U>
-class MeshBufferImpl : public Scaleform::Render::D3D1x::MeshBuffer {
+template <class HWBuffer, class Derived>
+class MeshBufferImpl : public MeshBuffer {
 public:
-    typedef Scaleform::Render::D3D1x::MeshBufferImpl<ID3D11Buffer, U> Base;
-    MeshBufferImpl(unsigned __int64, Scaleform::Render::MeshBuffer::AllocType, unsigned int);
-    ID3D11Buffer * GetHWBuffer() const;
-    virtual bool DoLock(ID3D11DeviceContext *);
-    virtual void Unlock(ID3D11DeviceContext *);
-    static U * Create(unsigned __int64, Scaleform::Render::MeshBuffer::AllocType, unsigned int, Scaleform::MemoryHeap *, ID3D11Device *, Scaleform::Render::D3D1x::MeshBufferSet &);
+    typedef MeshBufferImpl<HWBuffer, Derived> Base;
+
+    MeshBufferImpl(UPInt size, AllocType type, unsigned arena) : MeshBuffer(size, type, arena) { }
+
+    HWBuffer *GetHWBuffer() const { return pBuffer; }
+
+    virtual bool DoLock(ID3D11DeviceContext *pcontext) {
+        if (SUCCEEDED(pcontext->Map(pBuffer, 0, D3D11_MAP_WRITE_NO_OVERWRITE, 0, &MappedBuffer))) {
+            pData = MappedBuffer.pData;
+            return true;
+        }
+        return false;
+    }
+    virtual void Unlock(ID3D11DeviceContext *pcontext) {
+        pcontext->Unmap(pBuffer, 0);
+        pData = 0;
+    }
+
+    static Derived *Create(UPInt size, AllocType type, unsigned arena, MemoryHeap *pheap, ID3D11Device *pdevice, MeshBufferSet &bset) {
+        UPInt index = 0;
+        for (; index < bset.Buffers.GetSize(); index++) {
+            if (!bset.Buffers[index])
+                break;
+        }
+        if (index == 256)
+            return 0;
+
+        size = (size + 15) & ~(UPInt)15;
+        Derived *pbuffer = SF_HEAP_NEW(pheap) Derived(size, type, arena);
+        if (!pbuffer)
+            return 0;
+        if (!pbuffer->allocBuffer(pdevice)) {
+            delete pbuffer;
+            return 0;
+        }
+
+        pbuffer->Index = index;
+        bset.Allocator.AddSegment(index << 24, size >> 4);
+        bset.TotalSize += size;
+        if (index == bset.Buffers.GetSize())
+            bset.Buffers.PushBack(pbuffer);
+        else
+            bset.Buffers[index] = pbuffer;
+        return pbuffer;
+    }
+
 protected:
-    Scaleform::Ptr<ID3D11Buffer> pBuffer;
+    Ptr<HWBuffer> pBuffer;
     D3D11_MAPPED_SUBRESOURCE MappedBuffer;
 };
 
-class VertexBuffer : public Scaleform::Render::D3D1x::MeshBufferImpl<ID3D11Buffer, Scaleform::Render::D3D1x::VertexBuffer> {
+class VertexBuffer : public MeshBufferImpl<ID3D11Buffer, VertexBuffer> {
 public:
-    VertexBuffer(unsigned __int64, Scaleform::Render::MeshBuffer::AllocType, unsigned int);
-    virtual bool allocBuffer(ID3D11Device *);
-    virtual Scaleform::Render::D3D1x::MeshBuffer::BufferType GetBufferType() const {
-        return Scaleform::Render::D3D1x::MeshBuffer::Buffer_Vertex;
+    VertexBuffer(UPInt size, AllocType type, unsigned arena) : Base(size, type, arena) { }
+
+    virtual bool allocBuffer(ID3D11Device *pdevice) {
+        D3D11_BUFFER_DESC desc;
+        desc.ByteWidth = (UINT)Size;
+        desc.Usage = D3D11_USAGE_DYNAMIC;
+        desc.BindFlags = D3D11_BIND_VERTEX_BUFFER;
+        desc.CPUAccessFlags = D3D11_CPU_ACCESS_WRITE;
+        desc.MiscFlags = 0;
+        desc.StructureByteStride = 0;
+        return SUCCEEDED(pdevice->CreateBuffer(&desc, 0, &pBuffer.GetRawRef()));
     }
+    virtual BufferType GetBufferType() const { return Buffer_Vertex; }
 };
 
-class IndexBuffer : public Scaleform::Render::D3D1x::MeshBufferImpl<ID3D11Buffer, Scaleform::Render::D3D1x::IndexBuffer> {
+class IndexBuffer : public MeshBufferImpl<ID3D11Buffer, IndexBuffer> {
 public:
-    IndexBuffer(unsigned __int64, Scaleform::Render::MeshBuffer::AllocType, unsigned int);
-    virtual bool allocBuffer(ID3D11Device *);
-    virtual Scaleform::Render::D3D1x::MeshBuffer::BufferType GetBufferType() const {
-        return Scaleform::Render::D3D1x::MeshBuffer::Buffer_Index;
+    IndexBuffer(UPInt size, AllocType type, unsigned arena) : Base(size, type, arena) { }
+
+    virtual bool allocBuffer(ID3D11Device *pdevice) {
+        D3D11_BUFFER_DESC desc;
+        desc.ByteWidth = (UINT)Size;
+        desc.Usage = D3D11_USAGE_DYNAMIC;
+        desc.BindFlags = D3D11_BIND_INDEX_BUFFER;
+        desc.CPUAccessFlags = D3D11_CPU_ACCESS_WRITE;
+        desc.MiscFlags = 0;
+        desc.StructureByteStride = 0;
+        return SUCCEEDED(pdevice->CreateBuffer(&desc, 0, &pBuffer.GetRawRef()));
     }
+    virtual BufferType GetBufferType() const { return Buffer_Index; }
 };
 
 class MeshCache : public Scaleform::Render::MeshCache {

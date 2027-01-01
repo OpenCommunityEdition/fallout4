@@ -14,6 +14,7 @@
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "gamebryo/corelibs/nimain/nitransform.h"
+#include "shared/misc/handletypes.h"
 #include "shared/tesforms/character/bgsbodypartdefs.h"
 #include "shared/tesforms/objects/bgsobjectinstance.h"
 

@@ -41,7 +41,7 @@ public:
         ActiveArbiterSmartPtr(MovementArbiter * arspObj, bool abActive);
         ActiveArbiterSmartPtr();
         void SetActive(bool abActive);
-        bool QActive() const;
+        bool QActive() const { return QFlag(0); }
     };
     class ActiveAgentSmartPtr : public BSTPointerAndFlags<BSTSmartPointer<MovementAgent, BSTSmartPointerIntrusiveRefCount>, 1> {
     public:
@@ -51,7 +51,7 @@ public:
         ActiveAgentSmartPtr(MovementAgent * arspObj, bool abActive);
         ActiveAgentSmartPtr();
         void SetActive(bool abActive);
-        bool QActive() const;
+        bool QActive() const { return QFlag(0); }
     };
     struct KillAgentFunctor {
         struct DetachAgentFromArbiter {

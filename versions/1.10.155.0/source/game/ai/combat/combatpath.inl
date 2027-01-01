@@ -1,3 +1,5 @@
+#include "bscore/bsassert.h"
+#include "bscore/bscoremessage.h"
 #include "bspathfinding/bspathfind.h"
 #include "game/ai/actor.h"
 #include "game/ai/movement/pathingstreamsaveloadgame.h"
@@ -57,8 +59,11 @@ template <class T>
 bool CombatPathRequest<T>::Start(CombatPath *apPath) {
     bool bResult = true;
     CombatHandlePtr<Actor> spActor(apPath->QActor());
-    if (!spActor || !spActor->SetPathfindingGoal(spRequest))
+    if (!spActor || !spActor->SetPathfindingGoal(spRequest)) {
+        BSWARNING(WARN_COMBAT, "Path for actor %s (%08X) could not start at time %.2f", spActor ? spActor->GetFormEditorID() : "NULLPTR",
+                  spActor ? spActor->GetFormID() : 0, AITimer::QTimer());
         bResult = false;
+    }
     return bResult;
 }
 
@@ -70,34 +75,38 @@ bool CombatPathRequest<T>::Queue(CombatPath *apPath) {
 template <class T>
 bool CombatPathRequest<T>::Build(CombatPath *apPath) {
     BSTSmartPointer<BSPathingSolution> spPath = new BSPathingSolution;
-    return BSPathing::QInstance().BuildPath(spRequest, spPath) && CombatPathManager::QInstance().SetPath(apPath, spRequest, spPath);
+    bool bResult = BSPathing::QInstance().BuildPath(spRequest, spPath);
+    return bResult ? CombatPathManager::QInstance().SetPath(apPath, spRequest, spPath) : false;
 }
 
 template <class T>
 bool CombatPathRequestAdapter<T>::Start(CombatPath *apPath) {
-    TAdaptedRequestSmartPtr spAdaptedRequest = GetAdaptedRequest();
-    GetRequest()->BSPathingRequest::CopyTo(spAdaptedRequest.GetPtr());
     bool bResult = true;
     CombatHandlePtr<Actor> spActor(apPath->QActor());
-    if (!spActor || !spActor->SetPathfindingGoal(spAdaptedRequest))
+    TAdaptedRequestSmartPtr spAdaptedRequest = GetAdaptedRequest();
+    spRequest->BSPathingRequest::CopyTo(spAdaptedRequest.GetPtr());
+    if (!spActor || !spActor->SetPathfindingGoal(spAdaptedRequest)) {
+        BSWARNING(WARN_COMBAT, "Path for actor %s (%08X) could not start at time %.2f", spActor ? spActor->GetFormEditorID() : "NULLPTR",
+                  spActor ? spActor->GetFormID() : 0, AITimer::QTimer());
         bResult = false;
+    }
     return bResult;
 }
 
 template <class T>
 bool CombatPathRequestAdapter<T>::Queue(CombatPath *apPath) {
     TAdaptedRequestSmartPtr spAdaptedRequest = GetAdaptedRequest();
-    GetRequest()->BSPathingRequest::CopyTo(spAdaptedRequest.GetPtr());
+    spRequest->BSPathingRequest::CopyTo(spAdaptedRequest.GetPtr());
     return CombatPathManager::QInstance().QueuePath(apPath, spAdaptedRequest);
 }
 
 template <class T>
 bool CombatPathRequestAdapter<T>::Build(CombatPath *apPath) {
     TAdaptedRequestSmartPtr spAdaptedRequest = GetAdaptedRequest();
-    GetRequest()->BSPathingRequest::CopyTo(spAdaptedRequest.GetPtr());
+    spRequest->BSPathingRequest::CopyTo(spAdaptedRequest.GetPtr());
     BSTSmartPointer<BSPathingSolution> spPath = new BSPathingSolution;
-    return BSPathing::QInstance().BuildPath(spAdaptedRequest, spPath) && CombatPathManager::QInstance().SetPath(apPath, spAdaptedRequest,
-                                spPath);
+    bool bResult = BSPathing::QInstance().BuildPath(spAdaptedRequest, spPath);
+    return bResult ? CombatPathManager::QInstance().SetPath(apPath, spAdaptedRequest, spPath) : false;
 }
 
 template <class T>

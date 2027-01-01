@@ -1,4 +1,5 @@
 #pragma once
+#include "havok/physics/physics/dynamics/world/events/hknpevents.h"
 #include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/blockstream/hkblockstream.h"
 #include "havok/common/base/container/commandstream/hkcommandstream.h"
@@ -21,10 +22,10 @@ struct hknpEventSignal;
 
 struct hknpEventHandlerInput {
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hknpEventHandlerInput);
-    hknpBodyId getThisBody(const hknpBinaryBodyEvent &event) const;
-    hknpBodyId getOtherBody(const hknpBinaryBodyEvent &event) const;
-    hknpBodyId getBodyA(const hknpBinaryBodyEvent &event) const;
-    hknpBodyId getBodyB(const hknpBinaryBodyEvent &event) const;
+    hknpBodyId getThisBody(const hknpBinaryBodyEvent &event) const { return event.m_bodyIds[m_bodiesAreReversed]; }
+    hknpBodyId getOtherBody(const hknpBinaryBodyEvent &event) const { return event.m_bodyIds[1 - m_bodiesAreReversed]; }
+    hknpBodyId getBodyA(const hknpBinaryBodyEvent &event) const { return event.m_bodyIds[0]; }
+    hknpBodyId getBodyB(const hknpBinaryBodyEvent &event) const { return event.m_bodyIds[1]; }
     hknpWorld *m_world;
     hknpSolverData *m_solverData;
     hkBlockStream<hkCommand>::Writer *m_commandWriter;
@@ -35,14 +36,18 @@ struct hknpEventHandlerInput {
 struct hknpEventSignal : public hkSignal2<const hknpEventHandlerInput &, const hknpEvent &> {
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hknpEventSignal);
     hknpEventSignal(const hknpEventSignal &);
-    hknpEventSignal();
+    hknpEventSignal() : hkSignal2<const hknpEventHandlerInput &, const hknpEvent &>(0) {}
 };
 
 class hknpEventDispatcher : public hkSecondaryCommandDispatcher {
 public:
     struct Entry {
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(Entry);
-        void execEntry(const hknpEventHandlerInput &, const hknpEvent &);
+        void execEntry(const hknpEventHandlerInput &input, const hknpEvent &event) {
+            if (event.m_secondaryType == m_eventType.val()) {
+                m_signal.fire(input, event);
+            }
+        }
         unsigned short m_nextEntry;
         hkEnum<hknpEventType::Enum, unsigned short> m_eventType;
         hknpEventSignal m_signal;

@@ -174,6 +174,10 @@ protected:
     virtual ~UserPoolBase();
 
 public:
+#ifdef BETAVERSION
+    virtual void Lock() = 0;
+    virtual void Unlock() = 0;
+#endif
     void EnableBatchMode() { BSAtomicIncrement(BatchModeEnableCount); }
     void DisableBatchMode() { BSAtomicDecrement(BatchModeEnableCount); }
 
@@ -194,6 +198,9 @@ private:
     BSSmallBlockAllocator *pOwner;
     unsigned int InitialReserve;
     unsigned int BatchModeEnableCount;
+#ifdef BETAVERSION
+    UserPoolBase *pNext;   // the list of all pools
+#endif
 };
 
 template <int ElemSize, class PageAllocator, class LockType>
@@ -217,6 +224,11 @@ public:
     }
 
 private:
+#ifdef BETAVERSION
+    virtual void Lock() { MyLock.Lock(); }
+    virtual void Unlock() { MyLock.Unlock(); }
+
+#endif
     LockType MyLock;
 };
 

@@ -2,11 +2,12 @@
 #include "bscore/bsassert.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 #include <directxmath.h>
+#include <float.h>
 
 #undef BS_FILE
 #define BS_FILE "g:\\_f4\\code\\gamesln\\gamebryo\\corelibs\\nimain\\NiPoint4.h"
 
-class __declspec(align(16)) NiPoint4 {
+class NiPoint4 {
 public:
     struct NiPoint4Struct {
         float x;
@@ -38,7 +39,7 @@ public:
     float Z() const;
     float W() const;
 #ifdef BETAVERSION
-    bool IsGood() const;
+    __declspec(noinline) bool IsGood() const { return _finite(v.x) && _finite(v.y) && _finite(v.z) && _finite(v.w); }
 #endif
     __m128 QXMVector() const { return _mm_load_ps(m_pt); }
     void SetXMVector(const __m128 &arVector) { _mm_store_ps(m_pt, arVector); }

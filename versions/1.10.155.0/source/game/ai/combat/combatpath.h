@@ -24,7 +24,7 @@
 #include "shared/sharedenums.h"
 #include "shared/tesforms/world/bgsworldlocation.h"
 #ifdef BETAVERSION
-class CombatDebugText;
+#include "game/ai/combat/combatdebugtext.h"
 #endif
 
 #undef BS_FILE
@@ -269,8 +269,8 @@ protected:
     virtual void *GetPathRequest(unsigned int auiType);
     virtual void *GetPathDestination(unsigned int auiType);
 #ifdef BETAVERSION
-    virtual void DisplayRequestDebugText(const CombatDebugText &arDebugText) const;
-    virtual void DisplayDestinationDebugText(const CombatDebugText &arDebugText) const;
+    virtual void DisplayRequestDebugText(const CombatDebugText &arDebugText) const { arDebugText.Print(U::GetRequestType()); }
+    virtual void DisplayDestinationDebugText(const CombatDebugText &arDebugText) const { V::DisplayDebugText(arDebugText); }
 #endif
 };
 
@@ -325,7 +325,7 @@ public:
 
 class CombatPathRequestStandard : public CombatPathRequest<CombatPathingRequestStandard> {
 public:
-    static const char *GetRequestType();
+    static const char *GetRequestType() { return "Path"; }
     static unsigned int GetClassType() {
         static unsigned int uiclassType = CombatObjectBase::GenerateClassType("CombatPathRequestStandard");
         return uiclassType;
@@ -334,7 +334,7 @@ public:
 
 class CombatPathRequestMultiGoal : public CombatPathRequest<CombatPathingRequestMultiGoal> {
 public:
-    static const char *GetRequestType();
+    static const char *GetRequestType() { return "MultiGoalPath"; }
     static unsigned int GetClassType() {
         static unsigned int uiclassType = CombatObjectBase::GenerateClassType("CombatPathRequestMultiGoal");
         return uiclassType;
@@ -346,7 +346,7 @@ public:
     CombatPathRequestWeightedMultiGoal(const BSScrapArray<float> &arCostArray);
     CombatPathRequestWeightedMultiGoal();
     void SetupRequest(CombatPath *);
-    static const char *GetRequestType();
+    static const char *GetRequestType() { return "WeightedMultiGoalPath"; }
     static unsigned int GetClassType() {
         static unsigned int uiclassType = CombatObjectBase::GenerateClassType("CombatPathRequestWeightedMultiGoal");
         return uiclassType;
@@ -362,7 +362,7 @@ public:
     bool Start(CombatPath *apPath);
     bool Queue(CombatPath *apPath) { return Build(apPath); }
     bool Build(CombatPath *apPath);
-    static const char *GetRequestType();
+    static const char *GetRequestType() { return "StraightPath"; }
     static unsigned int GetClassType() {
         static unsigned int uiclassType = CombatObjectBase::GenerateClassType("CombatPathRequestStraightPath");
         return uiclassType;
@@ -371,7 +371,7 @@ public:
 
 class CombatPathRequestRotatePath : public CombatPathRequestStraightPath {
 public:
-    static const char *GetRequestType();
+    static const char *GetRequestType() { return "RotatePath"; }
     static unsigned int GetClassType() {
         static unsigned int uiclassType = CombatObjectBase::GenerateClassType("CombatPathRequestRotatePath");
         return uiclassType;
@@ -382,7 +382,7 @@ class CombatPathRequestFlight : public CombatPathRequestAdapter<PathingRequestFl
 public:
     CombatPathRequestFlight();
     void SetupRequest(CombatPath *apPath);
-    static const char *GetRequestType();
+    static const char *GetRequestType() { return "FlightPath"; }
     static unsigned int GetClassType() {
         static unsigned int uiclassType = CombatObjectBase::GenerateClassType("CombatPathRequestFlight");
         return uiclassType;
@@ -394,7 +394,7 @@ public:
     CombatPathRequestOrbit(float afOrbitRadius);
     CombatPathRequestOrbit();
     void SetupRequest(CombatPath *apPath);
-    static const char *GetRequestType();
+    static const char *GetRequestType() { return "OrbitPath"; }
     static unsigned int GetClassType() {
         static unsigned int uiclassType = CombatObjectBase::GenerateClassType("CombatPathRequestOrbit");
         return uiclassType;
@@ -410,7 +410,7 @@ public:
     CombatPathRequestLanding(TESObjectREFR *apLandingRef, float afHeading, LANDING_TYPE aeLandingType, float afSearchRadius);
     CombatPathRequestLanding();
     void SetupRequest(CombatPath *apPath);
-    static const char *GetRequestType();
+    static const char *GetRequestType() { return "LandingPath"; }
     static unsigned int GetClassType() {
         static unsigned int uiclassType = CombatObjectBase::GenerateClassType("CombatPathRequestLanding");
         return uiclassType;
@@ -429,7 +429,7 @@ public:
     CombatPathRequestHover(const BSScrapArray<BSPathingGoal> &arDestinationArray);
     CombatPathRequestHover();
     void SetupRequest(CombatPath *apPath);
-    static const char *GetRequestType();
+    static const char *GetRequestType() { return "HoverPath"; }
     static unsigned int GetClassType() {
         static unsigned int uiclassType = CombatObjectBase::GenerateClassType("CombatPathRequestHover");
         return uiclassType;
@@ -445,7 +445,7 @@ public:
     CombatPathRequestFlyingAttack(BSPointerHandle<TESObjectREFR> ahTarget);
     CombatPathRequestFlyingAttack();
     void SetupRequest(CombatPath *apPath);
-    static const char *GetRequestType();
+    static const char *GetRequestType() { return "FlyingAttack"; }
     static unsigned int GetClassType() {
         static unsigned int uiclassType = CombatObjectBase::GenerateClassType("CombatPathRequestFlyingAttack");
         return uiclassType;
@@ -481,7 +481,7 @@ public:
     T &QRequestGoalPolicy() { return this->GetRequest()->QGoalPolicy(); }
     U &QRequestSearchPolicy() { return this->GetRequest()->QSearchPolicy(); }
 
-    static const char *GetRequestType() { return "CombatPathRequestGeneric"; }
+    static const char *GetRequestType() { return "GenericPath"; }
     static unsigned int GetClassType() {
         static unsigned int uiclassType =
             CombatObjectBase::GenerateClassType("CombatPathRequestGeneric") ^ T::GetClassType() ^ U::GetClassType();
@@ -506,6 +506,9 @@ public:
     UPDATE_RESULT Update(CombatPath *apPath) {
         return apPath->QState() == CombatPath::FOLLOWING && apPath->QFlag(CombatPath::DESTINATION_UPDATED) ? UPDATED : NONE;
     }
+#ifdef BETAVERSION
+    void DisplayDebugText(const CombatDebugText &) const {}
+#endif
     void SaveGame(BGSSaveGameBuffer *) const {}
     void LoadGame(BGSLoadGameBuffer *) {}
 };
@@ -529,6 +532,9 @@ public:
         static unsigned int uiclassType = CombatObjectBase::GenerateClassType("CombatPathDestinationLocation");
         return uiclassType;
     }
+#ifdef BETAVERSION
+    void DisplayDebugText(const CombatDebugText &arDebugText) const;
+#endif
     void SaveGame(BGSSaveGameBuffer *apSaveGameBuffer) const;
     void LoadGame(BGSLoadGameBuffer *apLoadGameBuffer);
 protected:
@@ -565,6 +571,9 @@ public:
         static unsigned int uiclassType = CombatObjectBase::GenerateClassType("CombatPathDestinationRef");
         return uiclassType;
     }
+#ifdef BETAVERSION
+    void DisplayDebugText(const CombatDebugText &arDebugText) const;
+#endif
     void SaveGame(BGSSaveGameBuffer *apSaveGameBuffer) const;
     void LoadGame(BGSLoadGameBuffer *apLoadGameBuffer);
 protected:
@@ -598,6 +607,9 @@ public:
         static unsigned int uiclassType = CombatObjectBase::GenerateClassType("CombatPathDestinationActor");
         return uiclassType;
     }
+#ifdef BETAVERSION
+    void DisplayDebugText(const CombatDebugText &arDebugText) const;
+#endif
     void SaveGame(BGSSaveGameBuffer *apSaveGameBuffer) const;
     void LoadGame(BGSLoadGameBuffer *apLoadGameBuffer);
 protected:
@@ -614,6 +626,9 @@ public:
         static unsigned int uiclassType = CombatObjectBase::GenerateClassType("CombatPathDestinationFollowActor");
         return uiclassType;
     }
+#ifdef BETAVERSION
+    void DisplayDebugText(const CombatDebugText &arDebugText) const;
+#endif
     void SaveGame(BGSSaveGameBuffer *apSaveGameBuffer) const;
     void LoadGame(BGSLoadGameBuffer *apLoadGameBuffer);
 protected:
@@ -631,7 +646,7 @@ public:
     virtual void Fail(CombatPath *) {}
     virtual void Shutdown(CombatPath *) {}
 #ifdef BETAVERSION
-    virtual void DisplayDebugText(const CombatDebugText &) const;
+    virtual void DisplayDebugText(const CombatDebugText &) const {}
 #endif
     CombatPathController *QNextController() const { return spNextController; }
     void SetNextController(CombatPathController *apPathController) { spNextController = apPathController; }
@@ -700,9 +715,9 @@ protected:
     virtual CombatPathingRequest *CloneRequest() { return 0; }
     virtual void *GetPathRequest(unsigned int) { return 0; }
 #ifdef BETAVERSION
-    virtual void DisplayDebugText(const CombatDebugText &) const;
-    virtual void DisplayRequestDebugText(const CombatDebugText &) const;
-    virtual void DisplayDestinationDebugText(const CombatDebugText &) const;
+    virtual void DisplayDebugText(const CombatDebugText &) const {}
+    virtual void DisplayRequestDebugText(const CombatDebugText &) const {}
+    virtual void DisplayDestinationDebugText(const CombatDebugText &) const {}
 #endif
     NiPoint3 Destination;
 };

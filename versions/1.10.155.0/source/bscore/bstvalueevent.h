@@ -123,7 +123,7 @@ public:
 
     bool GetEventReceived(GetEventReceivedAction eActionFlag) {
         BSAutoLock<BSSpinLock> lock(DataLock);
-        bool bReceived = EventDataStruct.EventReceived;
+        const bool bReceived = EventDataStruct.QEventReceived();
         if (eActionFlag == GetEventReceivedAction::CLEAR_EVENT_RECEIVED_FLAG)
             EventDataStruct.EventReceived = false;
         return bReceived;

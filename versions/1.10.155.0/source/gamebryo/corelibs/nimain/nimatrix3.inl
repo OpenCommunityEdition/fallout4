@@ -49,6 +49,13 @@ inline void NiMatrixTimesPointPlusPoint(NiPoint3A &dest, const NiMatrix3 &mat, c
     dest = DirectX::XMVectorAdd(DirectX::XMVector3TransformNormal(p0, mat.XMLoad()), p1);
 }
 
+inline void NiMatrixTimesPointPlusPoint(NiPoint3 &dest, const NiMatrix3 &mat, const NiPoint3 &p0, const NiPoint3 &p1) {
+    __m128 xmPoint0 = DirectX::XMLoadFloat3(reinterpret_cast<const DirectX::XMFLOAT3 *>(&p0));
+    __m128 xmPoint1 = DirectX::XMLoadFloat3(reinterpret_cast<const DirectX::XMFLOAT3 *>(&p1));
+    DirectX::XMStoreFloat3(reinterpret_cast<DirectX::XMFLOAT3 *>(&dest),
+                           DirectX::XMVectorAdd(DirectX::XMVector3TransformNormal(xmPoint0, mat.XMLoad()), xmPoint1));
+}
+
 inline void NiMatrixStoreTranspose(const __m128 &aR0, const __m128 &aR1, const __m128 &aR2, NiMatrix3 &arDest) {
     __m128 v0 = aR0;
     __m128 v1 = aR1;
@@ -278,7 +285,7 @@ inline void NiMatrix3::MakeZRotation(float fAngle) {
 }
 
 inline void NiMatrix3::MakeRotation(float fAngle, float x, float y, float z) {
-    NiPoint4 va(x, y, z, 0.0f);
+    __declspec(align(16)) NiPoint4 va(x, y, z, 0.0f);
     XMStore(DirectX::XMMatrixRotationAxis(va.QXMVector(), -fAngle));
     Verify();
 }

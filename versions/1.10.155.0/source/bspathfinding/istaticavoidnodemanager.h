@@ -26,7 +26,7 @@ public:
 private:
     IStaticAvoidNodeManager(const IStaticAvoidNodeManager &);
 public:
-    IStaticAvoidNodeManager();
+    IStaticAvoidNodeManager() {}
 private:
     const IStaticAvoidNodeManager & operator=(const IStaticAvoidNodeManager &);
 };

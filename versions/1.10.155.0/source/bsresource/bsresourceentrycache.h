@@ -55,16 +55,17 @@ private:
     }
 
     void AcquireReadCtrl(BSSafeSleep &arSleeper) {
-        unsigned int uiExpect = Ctrl.Get() & COUNT_MASK;
-        unsigned int uiSeen;
-        while ((uiSeen = Ctrl.CAS(uiExpect, uiExpect + 1)) != uiExpect) {
+        unsigned int oldCount = Ctrl.Get() & COUNT_MASK;
+        for (;;) {
+            unsigned int uiSeen = Ctrl.CAS(oldCount, oldCount + 1);
+            if (uiSeen == oldCount)
+                break;
             if (uiSeen & WRITE_MARK) {
                 arSleeper.Sleep();
-                uiExpect = Ctrl.Get();
+                oldCount = Ctrl.Get() & COUNT_MASK;
             } else {
-                uiExpect = uiSeen;
+                oldCount = uiSeen & COUNT_MASK;
             }
-            uiExpect &= COUNT_MASK;
         }
     }
 

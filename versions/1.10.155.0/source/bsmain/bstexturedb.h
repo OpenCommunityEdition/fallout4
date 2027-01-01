@@ -1,5 +1,6 @@
 #pragma once
 #include "bscore/bstsingleton.h"
+#include "bscore/memorymanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
 #include "bsmain/iomanagerdef.h"
 #include "bsresource/bsresourceconstants.h"
@@ -59,6 +60,9 @@ struct DBTraits {
             bIsDDX(aRhs.bIsDDX),
             bIsSRGB(aRhs.bIsSRGB),
             AllowDegrade(aRhs.AllowDegrade) {
+#ifdef BETAVERSION
+            eContext = MemoryManager::Instance().GetContextTracker().GetMemContext();
+#endif
         }
         ArgsType(unsigned int auiLoadLevel, bool abIsCubeMap, bool abReplicateCubeMap, bool abIsDDX, bool abIsSRGB, bool aAllowDegrade) :
             uiLoadLevel(auiLoadLevel),
@@ -67,10 +71,20 @@ struct DBTraits {
             bIsDDX(abIsDDX),
             bIsSRGB(abIsSRGB),
             AllowDegrade(aAllowDegrade) {
+#ifdef BETAVERSION
+            eContext = MemoryManager::Instance().GetContextTracker().GetMemContext();
+#endif
         }
-        ArgsType() : uiLoadLevel(0), bIsCubeMap(false), bReplicateCubeMap(false), bIsDDX(false), bIsSRGB(false), AllowDegrade(true) {}
+        ArgsType() : uiLoadLevel(0), bIsCubeMap(false), bReplicateCubeMap(false), bIsDDX(false), bIsSRGB(false), AllowDegrade(true) {
+#ifdef BETAVERSION
+            eContext = MemoryManager::Instance().GetContextTracker().GetMemContext();
+#endif
+        }
         ~ArgsType() {}
         const BSTextureDB::DBTraits::ArgsType & operator=(const BSTextureDB::DBTraits::ArgsType & aRhs) {
+#ifdef BETAVERSION
+            eContext = MemoryManager::Instance().GetContextTracker().GetMemContext();
+#endif
             uiLoadLevel = aRhs.uiLoadLevel;
             bIsCubeMap = aRhs.bIsCubeMap;
             bReplicateCubeMap = aRhs.bReplicateCubeMap;

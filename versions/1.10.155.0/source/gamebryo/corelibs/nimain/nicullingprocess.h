@@ -65,9 +65,23 @@ protected:
     virtual void AppendVirtual(BSGeometry &) { DebugBreak(); }
 public:
     bool IsExactKindOf(const NiRTTI *pkRTTI) const { return GetRTTI() == pkRTTI; }
-    static bool IsExactKindOf(const NiRTTI *pkRTTI, const NiCullingProcess *pkObject);
-    bool IsKindOf(const NiRTTI *pkRTTI) const;
-    static bool IsKindOf(const NiRTTI *pkRTTI, const NiCullingProcess *pkObject);
+    static bool IsExactKindOf(const NiRTTI *pkRTTI, const NiCullingProcess *pkObject) {
+        if (!pkObject)
+            return false;
+        return pkObject->IsExactKindOf(pkRTTI);
+    }
+    bool IsKindOf(const NiRTTI *pkRTTI) const {
+        for (const NiRTTI *pkCurrent = GetRTTI(); pkCurrent; pkCurrent = pkCurrent->GetBaseRTTI()) {
+            if (pkCurrent == pkRTTI)
+                return true;
+        }
+        return false;
+    }
+    static bool IsKindOf(const NiRTTI *pkRTTI, const NiCullingProcess *pkObject) {
+        if (!pkObject)
+            return false;
+        return pkObject->IsKindOf(pkRTTI);
+    }
     bool IsFinalKindOf(const NiRTTI *) const;
     static bool IsFinalKindOf(const NiRTTI *, const NiCullingProcess *);
     NiCullingProcess *DynamicCast(const NiRTTI *) const;

@@ -47,7 +47,7 @@ protected:
 
 }  // namespace nsUIDebug
 
-// A variable for the cached result of a lambda.
+// A variable for the cached result of a lambda. The name of the macro is not the original's: debug information has no macros.
 //
 //     UI_DEBUG_CALCULATION(spPickRef, [&]() { return TESObjectREFRPtr(hPickRef()); });
 #define UI_DEBUG_CALCULATION(name, ...) auto name = ConstructCachedCalculation(__VA_ARGS__)

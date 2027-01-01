@@ -183,8 +183,8 @@ public:
     void SetGodRays(BGSGodRays *);
     bool GetShadow() const;
     bool GetNoFlicker() const {
-        return !((data.flags & LF_FLICKER) ? true : false) && !((data.flags & LF_FLICKER_SLOW) ? true : false) && !((data.flags & LF_PULSE) ? true : false) &&
-               !((data.flags & LF_PULSE_SLOW) ? true : false);
+        return !((data.flags & LF_FLICKER) ? true : false) && !((data.flags & LF_FLICKER_SLOW) ? true : false) &&
+               !((data.flags & LF_PULSE) ? true : false) && !((data.flags & LF_PULSE_SLOW) ? true : false);
     }
     void SetNoFlicker();
     const char *GetFlickerEffectText();

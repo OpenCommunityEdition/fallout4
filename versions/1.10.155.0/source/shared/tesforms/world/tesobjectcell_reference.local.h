@@ -11,6 +11,7 @@
 #include "bsmain/bspointerhandle.h"
 #include "gamebryo/corelibs/nimain/niextradata.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
+#include "shared/misc/handletypes.h"
 #include "shared/tesforms/world/tesobjectcell.h"
 
 class BShkbAnimationGraph;

@@ -13,11 +13,14 @@ template <class T, class Allocator> class hkArray;
 class hkVtableClassRegistry : public hkReferencedObject, public hkSingleton<hkVtableClassRegistry> {
 public:
     virtual void registerVtable(const void *, const hkClass *);
-    virtual const hkClass *getClassFromVtable(const void *);
-    virtual const hkClass *getClassFromVirtualInstance(const void *) const;
+    virtual const hkClass *getClassFromVtable(const void *vtable) { return m_map.getWithDefault(vtable, 0); }
+    virtual const hkClass *getClassFromVirtualInstance(const void *object) const {
+        return m_map.getWithDefault(*static_cast<const void *const *>(object), 0);
+    }
+
     virtual void getClasses(hkArray<const hkClass *, hkContainerHeapAllocator> &) const;
     HK_DECLARE_CLASS_ALLOCATOR(hkVtableClassRegistry);
-    hkVtableClassRegistry();
+    hkVtableClassRegistry() {}
     void registerList(const hkTypeInfo *const *, const hkClass *const *);
     void merge(const hkVtableClassRegistry &);
 protected:

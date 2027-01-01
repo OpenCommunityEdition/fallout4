@@ -24,7 +24,7 @@ public:
 #ifdef BETAVERSION
     virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *pkStrings);
 #endif
-    unsigned short GetTriangleCount() const;
+    unsigned short GetTriangleCount() const { return m_usTriangles; }
     void SetTriangleCount(unsigned short);
 protected:
     NiTriBasedGeomData();

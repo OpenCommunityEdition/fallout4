@@ -246,22 +246,18 @@ public:
     template <class Functor>
     void ForEachFormOfType(ENUM_FORM_ID aeType, Functor &arFunc) {
         for (TESForm *pform : pFormArrayA[aeType]) {
-            if (pform) {
-                BSContainer::ForEachResult result = arFunc(pform);
-                if (result == BSContainer::Stop)
-                    break;
-            }
+            BSContainer::ForEachResult result = pform ? arFunc(pform) : BSContainer::Continue;
+            if (result == BSContainer::Stop)
+                break;
         }
     }
 
     template <class Functor>
     void ForEachFormOfType(ENUM_FORM_ID aeType, const Functor &arFunc) {
         for (TESForm *pform : pFormArrayA[aeType]) {
-            if (pform) {
-                BSContainer::ForEachResult result = arFunc(pform);
-                if (result == BSContainer::Stop)
-                    break;
-            }
+            BSContainer::ForEachResult result = pform ? arFunc(pform) : BSContainer::Continue;
+            if (result == BSContainer::Stop)
+                break;
         }
     }
 

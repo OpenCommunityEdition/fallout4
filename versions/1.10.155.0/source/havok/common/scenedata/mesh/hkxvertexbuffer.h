@@ -15,7 +15,7 @@ public:
     struct VertexData {
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(VertexData);
         static const hkClass &staticClass();
-        VertexData(hkFinishLoadedObjectFlag);
+        VertexData(hkFinishLoadedObjectFlag f) : m_vectorData(f), m_floatData(f), m_uint32Data(f), m_uint16Data(f), m_uint8Data(f) {}
         VertexData();
         void clear();
         void setSize(int);
@@ -37,7 +37,7 @@ public:
     static const hkClass &staticClass();
     hkxVertexBuffer(hkFinishLoadedObjectFlag);
     hkxVertexBuffer();
-    int getNumVertices() const;
+    int getNumVertices() const { return m_data.m_numVerts; }
     int getVectorStride() const;
     int getFloatStride() const;
     int getUint32Stride() const;
@@ -47,7 +47,7 @@ public:
     void expandNumVertices(int);
     void *getVertexDataPtr(const hkxVertexDescription::ElementDecl &);
     const void *getVertexDataPtr(const hkxVertexDescription::ElementDecl &) const;
-    const hkxVertexDescription &getVertexDesc() const;
+    const hkxVertexDescription &getVertexDesc() const { return m_desc; }
     void copy(const hkxVertexBuffer &, bool);
     void copyVertex(const hkxVertexBuffer &, int, int);
     const VertexData &getVertexData() const;

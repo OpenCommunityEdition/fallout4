@@ -31,7 +31,7 @@ public:
         Scale.x = afScale;
     }
     void SetScale(NiPoint3 &afScale);
-    bool QFull();
+    bool QFull() { return Scale == NiPoint3::UNIT_ALL; }
     BSTHashMap<NiObject *, NiObject *, TableType> m_kCloneMap;
     BSTHashMap<NiObject *, bool, TableType> m_kProcessMap;
     NiObjectNET::CopyType m_eCopyType;

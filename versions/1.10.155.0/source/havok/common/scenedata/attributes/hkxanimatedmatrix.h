@@ -14,7 +14,7 @@ class hkxAnimatedMatrix : public hkReferencedObject {
 public:
     HK_DECLARE_CLASS_ALLOCATOR(hkxAnimatedMatrix);
     static const hkClass &staticClass();
-    hkxAnimatedMatrix(hkFinishLoadedObjectFlag);
+    hkxAnimatedMatrix(hkFinishLoadedObjectFlag f) : hkReferencedObject(f), m_matrices(f) {}
     hkxAnimatedMatrix();
     static const hkInternalClassMember Members[];
     hkArray<float, hkContainerHeapAllocator> m_matrices;

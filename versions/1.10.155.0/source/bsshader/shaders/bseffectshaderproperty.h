@@ -1,6 +1,8 @@
 #pragma once
 #include "bsgraphics/bsgraphicstypes.h"
 #include "bsshader/bsshaderproperty.h"
+#include "bsshader/shaders/bseffectshadermaterial.h"
+#include "gamebryo/corelibs/nimain/nitexture.h"
 
 class BSEffectShaderMaterial;
 class BSEffectShaderProperty;
@@ -18,7 +20,6 @@ class NiColorA;
 class NiObject;
 class NiRTTI;
 class NiStream;
-class NiTexture;
 
 class BSEffectShaderProperty : public BSShaderProperty {
 public:
@@ -47,13 +48,13 @@ public:
     void SetBaseTexture(NiTexture *);
     NiTexture * QEnvMap() const;
     NiTexture * QEnvMapMask() const;
-    void SetEnvMap(NiTexture * apTex);
+    void SetEnvMap(NiTexture * apTex) { QEffectShaderMaterial()->spEnvMap = apTex; }
     void SetEnvMapMask(NiTexture *);
     void SetEnvmapTextureFilename(const BSFixedString & arFilename);
     void SetEnvmapMaskTextureFilename(const BSFixedString & arFilename);
     void SetNormalTextureFilename(const BSFixedString & arFilename);
     NiTexture * QNormalMap();
-    void SetNormalMap(NiTexture * apTex);
+    void SetNormalMap(NiTexture * apTex) { QEffectShaderMaterial()->spNormalMap = apTex; }
     void SetBaseTextureFilename(const BSFixedString & arFilename);
     NiTexture * QGrayscaleTexture() const;
     void SetGrayscaleTexture(NiTexture *);
@@ -64,16 +65,21 @@ public:
     void SetFalloffData(const NiColorA & aFalloffData);
     const NiColorA & QBaseColor() const;
     float QBaseColorScale() const;
-    NiColorA GetBaseColor() const;
+    NiColorA GetBaseColor() const {
+        const BSEffectShaderMaterial *pEffectMaterial = QEffectShaderMaterial();
+        return NiColorA(pEffectMaterial->kBaseColor.r * pEffectMaterial->fBaseColorScale,
+                        pEffectMaterial->kBaseColor.g * pEffectMaterial->fBaseColorScale,
+                        pEffectMaterial->kBaseColor.b * pEffectMaterial->fBaseColorScale, pEffectMaterial->kBaseColor.a);
+    }
     float QEnvMapScale() const;
     void SetEnvMapScale(const float afScale);
     virtual float QMaterialAlpha() const;
     void SetBaseColor(const NiColor & aBaseColor);
     void SetBaseColor(const NiColorA & aBaseColor);
-    void SetBaseColorAlpha(const float afBaseColorAlpha);
+    void SetBaseColorAlpha(const float afBaseColorAlpha) { QEffectShaderMaterial()->kBaseColor.a = afBaseColorAlpha; }
     void SetBaseColorScale(float afScale);
     virtual void SetMaterialAlpha(float afAlpha);
-    void SetSharedMaterialAlpha(float afAlpha);
+    void SetSharedMaterialAlpha(float afAlpha) { QEffectShaderMaterial()->kBaseColor.a = afAlpha; }
     float QSoftFalloffDepth() const;
     void SetSoftFalloffDepth(float afDepth);
     void SetLightingInfluence(float afLightingInf);
@@ -97,8 +103,8 @@ public:
     static bool QShadowLightingEnabled();
     unsigned int DetermineTechniqueID(BSGeometry * apGeom, NiAlphaProperty * apAlpha) const;
 protected:
-    BSEffectShaderMaterial * QEffectShaderMaterial();
-    const BSEffectShaderMaterial * QEffectShaderMaterial() const;
+    BSEffectShaderMaterial * QEffectShaderMaterial() { return static_cast<BSEffectShaderMaterial *>(pMaterial); }
+    const BSEffectShaderMaterial * QEffectShaderMaterial() const { return static_cast<const BSEffectShaderMaterial *>(pMaterial); }
     virtual unsigned int GetMaterialType() const { return 1; }
 #ifdef BETAVERSION
 public:

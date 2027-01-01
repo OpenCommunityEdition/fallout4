@@ -7,6 +7,7 @@
 #include "bsmain/bsmultistreaminstancetrishape.h"
 #endif
 #include "bsshader/bslight.h"
+#include "bsshader/bsshadermanager.h"
 #include "gamebryo/corelibs/nimain/nimatrix3.h"
 #include "gamebryo/corelibs/nimain/ninode.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
@@ -216,11 +217,14 @@ public:
     BSLight * GetCloudSunLight() const;
     BSShadowDirectionalLight * GetShadowSunLight() const { return pSunShadowLight; }
     BSLight * GetLocalSunLight() const { return pLocalSunLight; }
-    void SetSceneGraphIndex(unsigned char acSceneGraphIndex);
+    void SetSceneGraphIndex(unsigned char acSceneGraphIndex) {
+        cSceneGraphIndex = acSceneGraphIndex;
+        BSShaderManager::SetShadowSceneNode(acSceneGraphIndex, this);
+    }
     unsigned char GetSceneGraphIndex();
     float GetLuminanceAtPoint(NiPoint3 apPoint, int & inumberlights, float & afAmbientLum, float & afDirectionalLum, NiLight * apIgnore, const BSBitField<BSBitFieldHeapAllocator> * apShadowLightMask);
     BSLight * GetFirstLight();
-    unsigned short GetLightCount() const;
+    unsigned short GetLightCount() const { return lLightList.QSize(); }
     unsigned short GetActiveLightCount();
     unsigned short GetShadowLightCount() const;
     unsigned int GetAmbientLightCount() const;

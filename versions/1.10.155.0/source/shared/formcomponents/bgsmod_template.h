@@ -65,9 +65,11 @@ public:
     };
     Item(const BGSMod::Template::Item &arItem, BGSMod::Template::Item::Data &arData);
     Item(const BGSMod::Template::Item &arData);
-    Item(BGSMod::Template::Item::Data &arData) : pParentTemplate(0), pNameKeywordA(0), cKeywords(0), bDefault(false), bFullNameEditorOnly(false) { Set(arData); }
+    Item(BGSMod::Template::Item::Data &arData) : pParentTemplate(0), pNameKeywordA(0), cKeywords(0), bDefault(false),
+            bFullNameEditorOnly(false) { Set(arData); }
     Item() :
-        pParentTemplate(0), pNameKeywordA(0), usParent(0xFFFF), cLevelMin(0), cLevelMax(0), cKeywords(0), cTierStartLevel(0), cAltLevelsPerTier(0), bDefault(false),
+        pParentTemplate(0), pNameKeywordA(0), usParent(0xFFFF), cLevelMin(0), cLevelMax(0), cKeywords(0), cTierStartLevel(0),
+                cAltLevelsPerTier(0), bDefault(false),
         bFullNameEditorOnly(false) {}
     virtual ~Item() {
         cKeywords = 0;

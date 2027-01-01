@@ -26,8 +26,9 @@ inline unsigned int posIndexToSlotIndex(unsigned int posIndex) {
 }
 
 inline unsigned __int64 posIndexToTypeOffset(unsigned int posIndex) {
-    unsigned __int64 pos = posIndex;
-    return (pos & ~7ull) * sizeof(hkbInternal::HksValue) + (pos & 7);
+    unsigned __int64 column = posIndex & 7;
+    unsigned __int64 row = posIndex & ~7ull;
+    return row * sizeof(hkbInternal::HksValue) + column;
 }
 
 inline unsigned int slotIndexToPosIndex(unsigned int slotIndex) {

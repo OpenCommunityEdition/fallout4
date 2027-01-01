@@ -51,8 +51,8 @@ public:
     hknpCollisionFlags getCombinedBodyFlags(const hknpCdBodyBase &cdBodyA, const hknpCdBodyBase &cdBodyB, const hknpMotionProperties *motionProperties) const;
     hknpCollisionFlags getCombinedBodyFlags(const hknpCdBodyBase &cdBodyA, const hknpCdBodyBase &cdBodyB) const;
     hknpCollisionFlags getCombinedBodyFlagsSafe(const hknpCdBodyBase &cdBodyA, const hknpCdBodyBase &cdBodyB) const;
-    hknpCollisionFlags getCombinedBodyRootFlags(const hknpMaterial *, const hknpCdBodyBase &, const hknpCdBodyBase &, const hknpMotionProperties *) const;
-    hknpCollisionFlags getCombinedBodyRootFlags(const hknpMaterial *, const hknpCdBodyBase &, const hknpCdBodyBase &) const;
+    hknpCollisionFlags getCombinedBodyRootFlags(const hknpMaterial *materials, const hknpCdBodyBase &cdBodyA, const hknpCdBodyBase &cdBodyB, const hknpMotionProperties *motionProperties) const;
+    hknpCollisionFlags getCombinedBodyRootFlags(const hknpMaterial *materials, const hknpCdBodyBase &cdBodyA, const hknpCdBodyBase &cdBodyB) const;
     void setSolver(hknpConstraintSolverType::Enum, hknpConstraintSolver *);
     void setCollisionDetector(hknpCollisionCacheType::Enum, hknpCollisionDetector *);
     void setCollisionFilter(hknpCollisionFilter *);
@@ -61,7 +61,7 @@ public:
     void decrementGlobalBodyFlags(hknpCollisionFlags);
     hknpCollisionFlags getGlobalBodyFlags() const;
     void checkConsistency();
-    void fireWeldingModifier(const hknpSimulationThreadContext &, const hknpModifierSharedData &, hkFlags<hknpBodyQuality::FlagsEnum, unsigned int>, const hknpCdBody &, hknpCdBody *, hknpManifold *, int);
+    void fireWeldingModifier(const hknpSimulationThreadContext &tl, const hknpModifierSharedData &sharedData, hkFlags<hknpBodyQuality::FlagsEnum, unsigned int> qualityFlags, const hknpCdBody &cdBodyA, hknpCdBody *cdBodyB, hknpManifold *manifolds, int numManifolds);
     ModifierEntries m_modifiersPerFunction[10];
     hknpWeldingModifier *m_neighborWeldingModifier;
     hknpWeldingModifier *m_motionWeldingModifier;
@@ -73,3 +73,5 @@ protected:
     hknpCollisionFlags m_globalBodyFlags;
     unsigned char m_globalBodyFlagCounts[32];
 };
+
+#include "havok/physics/physics/dynamics/world/modifiermanager/hknpmodifiermanager.inl"

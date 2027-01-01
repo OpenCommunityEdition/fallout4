@@ -14,7 +14,22 @@ enum class EventLogType : unsigned int {
 };
 
 struct BSErrorLogInfo {
-    BSErrorLogInfo(BSPlatform::ErrorLogType aeErrorType, __int64 aiErrorTypeParam, unsigned int auCallNameCrc32, __int64 aiOperationTimestamp, __int64 aParam0, __int64 aParam1, __int64 aParam2, __int64 aParam3, __int64 aParam4);
+    BSErrorLogInfo(BSPlatform::ErrorLogType aeErrorType, __int64 aiErrorTypeParam, unsigned int auCallNameCrc32, __int64 aiOperationTimestamp, __int64 aParam0, __int64 aParam1, __int64 aParam2, __int64 aParam3, __int64 aParam4) :
+        eErrorType(aeErrorType),
+        iErrorTypeParam(aiErrorTypeParam),
+        uCallNameCrc32(auCallNameCrc32),
+        iOperationTimestamp(aiOperationTimestamp),
+        iBdkHttpStatus(0),
+        iBdkHttpCode(0),
+        eBdkErrorCode(bnet::BNetError::Success),
+        eBdkResult(BNET_SUCCESS),
+        uBdkOperationId(0) {
+        clientParamArray[0] = aParam0;
+        clientParamArray[1] = aParam1;
+        clientParamArray[2] = aParam2;
+        clientParamArray[3] = aParam3;
+        clientParamArray[4] = aParam4;
+    }
     BSErrorLogInfo(BSPlatform::ErrorLogType aeErrorType, __int64 aiErrorTypeParam, unsigned int auCallNameCrc32, __int64 aiOperationTimestamp, int aParam0, int aParam1, bnet::BNetError aParam2, BSPlatform::BNetResult aParam3, unsigned __int64 aParam4) :
         eErrorType(aeErrorType),
         iErrorTypeParam(aiErrorTypeParam),

@@ -1,5 +1,6 @@
 #pragma once
 #include "bsaudio/bsaudio.h"
+#include "bsaudio/bsaudiodatasrc.h"
 #include "bsaudio/bssoundmessagecontainers.h"
 #include "bscore/bstsmallarray.h"
 #include "bsresource/bsresourceid.h"
@@ -11,7 +12,6 @@
 #include "bssystem/bsfixedstring.h"
 #endif
 
-class BSAudioDataSrcBase;
 class BSFixedString;
 class BSGameSound;
 class BSIAudioEffectChain;
@@ -264,7 +264,7 @@ public:
     unsigned int QSourceID() const { return uiSourceID; }
     void SetAlternateID(unsigned int auiAlternateID) { uiAlternateID = auiAlternateID; }
     unsigned int QAlternateID() const { return uiAlternateID; }
-    unsigned int GetDuration() const;
+    unsigned int GetDuration() const { return spSource && spSource->QIsReady() ? spSource->GetDurationMS() : 0; }
     unsigned int GetDecayMS() const;
     void SetStaticAttenuation(unsigned short aiNewAtt) {
         usStaticAttenuation = aiNewAtt;

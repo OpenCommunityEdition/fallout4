@@ -15,7 +15,7 @@ public:
     }
 
     static IMenu *CreateMenu(const UIMessage &arMessage) {
-        AutoMemContext memContext(MC_UI_SYSTEM, false, __FILE__, __LINE__);
+        AutoMemContext memContext(MC_UI_SYSTEM, true, "g:\\_f4\\code\\gamesln\\bsmenu\\TMenuFactory.h", 50);
         return new T(arMessage);
     }
 };

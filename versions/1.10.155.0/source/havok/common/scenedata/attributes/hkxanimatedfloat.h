@@ -14,7 +14,7 @@ class hkxAnimatedFloat : public hkReferencedObject {
 public:
     HK_DECLARE_CLASS_ALLOCATOR(hkxAnimatedFloat);
     static const hkClass &staticClass();
-    hkxAnimatedFloat(hkFinishLoadedObjectFlag);
+    hkxAnimatedFloat(hkFinishLoadedObjectFlag f) : hkReferencedObject(f), m_floats(f) {}
     hkxAnimatedFloat();
     virtual const hkClass *getClassType() const;
     static const hkInternalClassMember Members[];

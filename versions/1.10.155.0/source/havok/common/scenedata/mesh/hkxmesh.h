@@ -22,7 +22,7 @@ public:
         HK_DECLARE_CLASS_ALLOCATOR(UserChannelInfo);
         static const hkClass &staticClass();
         UserChannelInfo(const UserChannelInfo &);
-        UserChannelInfo(hkFinishLoadedObjectFlag);
+        UserChannelInfo(hkFinishLoadedObjectFlag f) : hkxAttributeHolder(f), m_name(f), m_className(f) {}
         UserChannelInfo();
         static const hkInternalClassMember Members[];
         hkStringPtr m_name;

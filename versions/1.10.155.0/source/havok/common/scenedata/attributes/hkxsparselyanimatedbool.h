@@ -13,7 +13,7 @@ class hkxSparselyAnimatedBool : public hkReferencedObject {
 public:
     HK_DECLARE_CLASS_ALLOCATOR(hkxSparselyAnimatedBool);
     static const hkClass &staticClass();
-    hkxSparselyAnimatedBool(hkFinishLoadedObjectFlag);
+    hkxSparselyAnimatedBool(hkFinishLoadedObjectFlag f) : hkReferencedObject(f), m_bools(f), m_times(f) {}
     hkxSparselyAnimatedBool();
     static const hkInternalClassMember Members[];
     hkArray<hkBool, hkContainerHeapAllocator> m_bools;

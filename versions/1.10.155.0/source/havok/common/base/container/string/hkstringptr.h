@@ -26,10 +26,12 @@ public:
     void set(const char *, int);
     void setPointerAligned(const char *);
     unsigned int operator==(const char *cptr) const;
-    unsigned int operator!=(const char *) const;
+    unsigned int operator!=(const char *cptr) const;
     unsigned int startsWith(const char *) const;
     unsigned int endsWith(const char *) const;
     int compareTo(const char *s) const;
 private:
     const char *m_stringAndFlag;
 };
+
+#include "havok/common/base/container/string/hkstringptr.inl"

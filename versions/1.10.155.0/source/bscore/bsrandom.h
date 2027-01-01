@@ -26,6 +26,7 @@ inline bool Bool(float afChance) { return Float0To1() <= afChance; }
 
 }  // namespace BSRandom
 
+inline unsigned int Random() { return BSRandom::UnsignedInt(0xFFFFFFFF); }
 inline unsigned int RandomUnsignedInt(unsigned int auiMin, unsigned int auiMax) { return BSRandom::UnsignedInt(auiMin, auiMax); }
 inline unsigned int RandomUnsignedInt(unsigned int auiMax) { return BSRandom::UnsignedInt(auiMax); }
 inline int RandomInt(int aiMin, int aiMax) { return BSRandom::Int(aiMin, aiMax); }
