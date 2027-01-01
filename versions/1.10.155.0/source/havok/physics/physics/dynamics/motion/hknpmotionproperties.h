@@ -31,8 +31,8 @@ public:
     };
     struct FreeListArrayOperations {
         static void setEmpty(hknpMotionProperties &, unsigned int);
-        static unsigned int getNext(const hknpMotionProperties &);
-        static unsigned int isEmpty(const hknpMotionProperties &);
+        static unsigned int getNext(const hknpMotionProperties &other) { return other.m_isExclusive; }
+        static unsigned int isEmpty(const hknpMotionProperties &other) { return other.m_numDeactivationFrequencyPasses == 255; }
     };
     typedef hkFlags<FlagsEnum, unsigned int> Flags;
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hknpMotionProperties);

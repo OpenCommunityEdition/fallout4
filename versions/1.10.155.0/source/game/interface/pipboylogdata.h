@@ -53,5 +53,5 @@ private:
     static const unsigned int VisibleStatTypesCount;
     static const MiscStatManager::MISC_STAT_TYPE VisibleStatTypes[5];
     PipboyArray &rStatTypeArray;
-    BSTHashMap<BSFixedString, PipboyObject *, BSTDefaultScatterTable> StatMap;
+    BSTHashMap<BSFixedString, PipboyObject *> StatMap;
 };

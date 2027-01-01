@@ -1,5 +1,6 @@
 #pragma once
 #include <memory>
+#include "bscore/bsstring.h"
 #include "bscore/bstarray.h"
 #include "bsmovie/movieplayer.h"
 #include "game/gameenums.h"
@@ -10,7 +11,6 @@ class BSFixedString;
 class BSGFxShaderFXTarget;
 class BSTArrayHeapAllocator;
 class UIMessage;
-template <class T, int U, template <class, int> class V> class BSStringT;
 template <class T, int U> class DynamicMemoryManagementPol;
 
 namespace nsStreamingInstallMenu {
@@ -44,20 +44,20 @@ public:
     static const BSFixedString MsgThreadHasFinishedPreLoadingVideo;
 private:
     static bool MovieIsPreLoading;
-    static BSStringT<char, -1, DynamicMemoryManagementPol> VideoToPlay;
-    static BSStringT<char, -1, DynamicMemoryManagementPol> VideoToPlaySuffixToTry;
+    static BSString VideoToPlay;
+    static BSString VideoToPlaySuffixToTry;
     static Movie::PlaybackSettings VideoToPlaySettings;
     bool isLoopingBinkShown;
-    std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > pProgressTextTextbox;
-    std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > pProgressNumberTextbox;
-    std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > pProgressPercentCharTextbox;
-    std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > pFilterHolder;
-    std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > pLoadingIcon;
-    std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > pBackgroundScreen;
+    std::unique_ptr<BSGFxShaderFXTarget> pProgressTextTextbox;
+    std::unique_ptr<BSGFxShaderFXTarget> pProgressNumberTextbox;
+    std::unique_ptr<BSGFxShaderFXTarget> pProgressPercentCharTextbox;
+    std::unique_ptr<BSGFxShaderFXTarget> pFilterHolder;
+    std::unique_ptr<BSGFxShaderFXTarget> pLoadingIcon;
+    std::unique_ptr<BSGFxShaderFXTarget> pBackgroundScreen;
     unsigned short MoviePlayIndex;
     float MovieDelayTimer;
     bool PostIntallationInitialized;
     bool ReadyToStartGame;
     float MovieDelayTimerConfig;
-    BSTArray<BSStringT<char, -1, DynamicMemoryManagementPol>, BSTArrayHeapAllocator> RandomMoviePlaylistA;
+    BSTArray<BSString > RandomMoviePlaylistA;
 };

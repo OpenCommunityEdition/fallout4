@@ -21,7 +21,8 @@ public:
             TS_FIRST_TRANSITION_DONE,
         };
         StateData()
-            : eTransitionState(static_cast<TRANSITION_STATE>(0)), vLastDelta(NiPoint3::ZERO), vLastRotationDelta(NiPoint3::ZERO), vThisDelta(NiPoint3::ZERO), vThisRotationDelta(NiPoint3::ZERO) {}
+            : eTransitionState(static_cast<TRANSITION_STATE>(0)), vLastDelta(NiPoint3::ZERO), vLastRotationDelta(NiPoint3::ZERO),
+              vThisDelta(NiPoint3::ZERO), vThisRotationDelta(NiPoint3::ZERO) {}
         MovementHandlerAgentAnimationDriven::StateData::TRANSITION_STATE eTransitionState;  // 0x0
         NiPoint3 vLastDelta;  // 0x4
         NiPoint3 vLastRotationDelta;  // 0x10

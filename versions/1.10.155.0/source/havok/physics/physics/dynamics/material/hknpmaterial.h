@@ -36,7 +36,7 @@ public:
     };
     struct FreeListArrayOperations {
         static void setEmpty(hknpMaterial &, unsigned int);
-        static unsigned int getNext(const hknpMaterial &);
+        static unsigned int getNext(const hknpMaterial &other) { return other.m_isExclusive; }
         static unsigned int isEmpty(const hknpMaterial &);
     };
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hknpMaterial);

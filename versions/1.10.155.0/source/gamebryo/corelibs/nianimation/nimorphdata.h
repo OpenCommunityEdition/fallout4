@@ -1,4 +1,5 @@
 #pragma once
+#include "gamebryo/corelibs/nianimation/niinterpolator.h"
 #include "bssystem/bsfixedstring.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"

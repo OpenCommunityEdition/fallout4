@@ -29,7 +29,7 @@ public:
     };
     class ShapeInterface {
     public:
-        virtual ~ShapeInterface();
+        virtual ~ShapeInterface() {}
         virtual void getSupportingVertices(const void *, const hkVector4f &, const void *, const hkTransformf &, hkcdVertex *, hkcdVertex *, hkVector4f *) const = 0;
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(ShapeInterface);
         static unsigned int isImplicit();

@@ -37,7 +37,7 @@ public:
     int getNumConvexShapes() const;
     void optimizeForSpeed(bool enable);
     bool isOptimizedForSpeed() const;
-    virtual hknpShapeType::Enum getType() const;
+    virtual hknpShapeType::Enum getType() const { return hknpShapeType::COMPRESSED_MESH; }
     virtual void calcAabb(const hkTransformf &, hkAabb &) const;
     virtual int calcSize() const;
     virtual hknpShapeKeyMask *createShapeKeyMask() const;

@@ -269,7 +269,7 @@ protected:
     void updateMotionAndAttachedBodiesAfterModifyingTransform(hknpBodyId, const hkQuaternionf *, PivotLocation, hknpActivationBehavior::Enum);
     void registerBodyAtActiveList(hknpBodyId, hknpMotionId);
     void unregisterBodyAtActiveList(hknpBody *);
-    void addTrace(const hknpApiCommand &);
+    void addTrace(const hknpApiCommand &) {}
 public:
     hknpBodyManager m_bodyManager;
     hknpMotionManager m_motionManager;

@@ -36,7 +36,7 @@ private:
     void RegisterHandlers();
     void UnregisterHandlers();
 protected:
-    BSTArray<BSInputEventUser *, BSTArrayHeapAllocator> HandlersA;
+    BSTArray<BSInputEventUser *> HandlersA;
 private:
     GFxConvertHandler *pConvertHandler;
     DisconnectHandler *pDisconnectHandler;

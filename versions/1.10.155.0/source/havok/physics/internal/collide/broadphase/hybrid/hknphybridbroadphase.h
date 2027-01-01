@@ -57,11 +57,17 @@ public:
     void updateDirtyBodies(hknpBody *bodies);
     void updateVolatileTree(hknpBody *bodies, int treeIndex);
     void updateNonVolatileTree(hknpBody *bodies, int treeIndex, bool updateAll);
-    static void setTreeLeafIdx(hknpBody &body, unsigned int idx);
-    static unsigned int getTreeLeafIdx(const hknpBody &body);
-    static void setTreeIdx(hknpBody &body, int idx);
-    static int getTreeIdx(const hknpBody &body);
-    static bool isInTree(const hknpBody &body);
+    static void setTreeLeafIdx(hknpBody &body, unsigned int idx) {
+        body.m_broadPhaseId &= ~0x1FFFFFFF;
+        body.m_broadPhaseId |= idx;
+    }
+    static unsigned int getTreeLeafIdx(const hknpBody &body) { return body.m_broadPhaseId & 0x1FFFFFFF; }
+    static void setTreeIdx(hknpBody &body, int idx) {
+        body.m_broadPhaseId &= ~0xE0000000;
+        body.m_broadPhaseId |= idx << 29;
+    }
+    static int getTreeIdx(const hknpBody &body) { return body.m_broadPhaseId >> 29; }
+    static bool isInTree(const hknpBody &body) { return body.m_broadPhaseId != 0xFFFFFFFF; }
     static const unsigned int s_treeLeafIdxMask;
     static const unsigned int s_treeIdxMask;
     static const int s_treeIdxShift;

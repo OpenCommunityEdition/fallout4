@@ -172,7 +172,8 @@ struct ActorValueChangedEvent {
 private:
     ActorValueChangedEvent(const ActorValueEvents::ActorValueChangedEvent &);
 public:
-    ActorValueChangedEvent(const ActorValueInfo &arActorValue, TESObjectREFR *apOwnerOfValue);
+    ActorValueChangedEvent(const ActorValueInfo &arActorValue, TESObjectREFR *apOwnerOfValue)
+        : rActorValue(arActorValue), pOwnerOfValue(apOwnerOfValue) {}
 private:
     ActorValueEvents::ActorValueChangedEvent &operator=(const ActorValueEvents::ActorValueChangedEvent &);
 public:
@@ -189,7 +190,7 @@ struct AttachMapManager {
 namespace Activation {
 
 struct Event {
-    Event(const Actor *apActivator, const TESObjectREFR *apObjectActivated);
+    Event(const Actor *apActivator, const TESObjectREFR *apObjectActivated) : pActivator(apActivator), pActivated(apObjectActivated) {}
     const Actor *pActivator;
     const TESObjectREFR *pActivated;
 };
@@ -230,7 +231,12 @@ enum LOADED_DATA_FLAGS {
 
 struct LOADED_REF_DATA {
     LOADED_REF_DATA();
-    void SetFlag(unsigned int aiFlag, bool abValue);
+    void SetFlag(unsigned int aiFlag, bool abValue) {
+        if (abValue)
+            iFlags |= aiFlag;
+        else
+            iFlags &= ~aiFlag;
+    }
     bool GetFlag(unsigned int aiFlag) { return (aiFlag & iFlags) != 0; }
     BSModelDB::HandleListHead HandleList;
     NiPointer<NiAVObject> m_spData3D;
@@ -245,7 +251,7 @@ class TESObjectREFR : public TESForm, public BSHandleRefObject, public BSTEventS
 public:
     struct RemoveItemData {
         typedef BSTSmallArray<unsigned int, 4> StackData;
-        RemoveItemData(TESBoundObject *apObject, int aiNumber, ITEM_REMOVE_REASON aeReason, unsigned int auiStackID, TESObjectREFR *apOtherCont, const NiPoint3 *apDropLoc, const NiPoint3 *apRotate);
+        RemoveItemData(TESBoundObject *apObject, int aiNumber, ITEM_REMOVE_REASON aeReason, unsigned int auiStackID, TESObjectREFR *apOtherCont, const NiPoint3 *apDropLoc, const NiPoint3 *apRotate) {}
         BSTSmallArray<unsigned int, 4> StackDataA;
         TESBoundObject *pObject;
         int iNumber;
@@ -257,7 +263,7 @@ public:
     class FindRefFunctor {
         FindRefFunctor(const TESObjectREFR::FindRefFunctor &arRef);
     public:
-        FindRefFunctor(TESObjectREFR &arRef);
+        FindRefFunctor(TESObjectREFR &arRef) : rRef(arRef), bFound(false), uiStackID(0) {}
         BSContainer::ForEachResult operator()(const BGSInventoryItem &arExtra);
         BSContainer::ForEachResult operator()(const ExtraDataList &arExtra);
         bool QFound() const { return bFound; }
@@ -270,7 +276,8 @@ public:
     };
     class AddOutfitFunctor {
     public:
-        AddOutfitFunctor(TESObjectREFR *apRef, unsigned short ausLevel, BGSOutfit *apOutfit);
+        AddOutfitFunctor(TESObjectREFR *apRef, unsigned short ausLevel, BGSOutfit *apOutfit)
+            : pRef(apRef), pOutfit(apOutfit), usLevel(ausLevel) {}
         void SetOutfit(BGSOutfit *apOutfit) { pOutfit = apOutfit; }
         BSContainer::ForEachResult operator()(TESForm *apForm);
     private:
@@ -292,7 +299,8 @@ public:
     protected:
         HandleOutfitItemsFunctor(const TESObjectREFR::HandleOutfitItemsFunctor &);
     public:
-        HandleOutfitItemsFunctor(unsigned int auiOutfitID, TESObjectREFR &arInventoryOwner);
+        HandleOutfitItemsFunctor(unsigned int auiOutfitID, TESObjectREFR &arInventoryOwner)
+            : uiStackIndex(auiOutfitID), rInventoryOwner(arInventoryOwner) {}
         BSContainer::ForEachResult operator()(const ExtraDataList &arItem);
         void HandleCollectedItems();
         static void SetSecondDataAsExtraData(ExtraDataList &, unsigned int, TESObjectREFR::HandleOutfitItemsFunctor::SecondData &);
@@ -310,7 +318,8 @@ public:
     };
     class IsObjectStackEquippedFunctor {
     public:
-        IsObjectStackEquippedFunctor(TESBoundObject *apObject, unsigned int auiStackID);
+        IsObjectStackEquippedFunctor(TESBoundObject *apObject, unsigned int auiStackID)
+            : pObject(apObject), uiStackID(auiStackID), bEquipped(false) {}
         BSContainer::ForEachResult operator()(const BGSInventoryItem &arStack);
         BSContainer::ForEachResult operator()(const BGSInventoryItem::Stack &arStack);
         bool QEquipped() const { return bEquipped; }
@@ -321,7 +330,8 @@ public:
     };
     class FindLeveledItemObjectFunctor {
     public:
-        FindLeveledItemObjectFunctor(unsigned int aiLevItemFormID);
+        FindLeveledItemObjectFunctor(unsigned int aiLevItemFormID)
+            : iLevItemFormID(aiLevItemFormID), pFoundObj(0), pCurrentItem(0), uiStackID(0xFFFFFFFF), uiCount(0) {}
         BSContainer::ForEachResult operator()(const BGSInventoryItem &arStack);
         BSContainer::ForEachResult operator()(const BGSInventoryItem::Stack &arStack);
         bool QFound() const { return pFoundObj != 0; }
@@ -485,7 +495,7 @@ public:
     static void *operator new(unsigned __int64 blocksize);
     static void operator delete(void *, void *);
     static void operator delete(void *ptr);
-    bool QIsPlayer() const;
+    bool QIsPlayer() const { return this == pPlayerRefr; }
     virtual void InitializeData();
     virtual void ClearData();
     virtual TESForm *CreateDuplicateForm(bool, BSTHashMap<TESForm *, TESForm *, BSTDefaultScatterTable> *);
@@ -777,9 +787,9 @@ public:
     void SetCurrentSceneActionComplete(SCENE_ACTION_TYPE aeType);
     void SetSceneDialogueActionsComplete();
     void SetSayToTopicInfo(DialogueItem *apItem, const BGSSoundOutput *apSoundoutput, const BGSSoundCategory *apCategory);
-    DialogueItem *GetSayToDialogueItem();
+    DialogueItem *GetSayToDialogueItem() { return spExtraList->GetExtraSayToTopicDialogueItem(); }
     void SetSayToTopic(TESTopic *apTopic);
-    TESTopic *GetSayToTopic();
+    TESTopic *GetSayToTopic() { return spExtraList->GetExtraSayToTopic(); }
     bool IsAnOwner(const Actor *apTestOwner, bool abUseFaction, bool abRequiresOwner) const;
     int GetValue() const;
     DoorTeleportData *AddTeleport();
@@ -804,7 +814,7 @@ public:
     void InitFromLeveledItemBase();
     void CalcLooseModRank();
     bool IsValidLeveledItemBase(const TESLevItem &arItem) const;
-    float GetRawScale() const;
+    float GetRawScale() const { return static_cast<float>(usRefScale) * 0.01f; }
     void SetRefScaleWithoutAffecting3D(float afScale) { usRefScale = ConvertScale(afScale); }
     float GetScale() const;
     void SetScale(float afNewscale);
@@ -1076,8 +1086,15 @@ public:
     }
     void RemoveModelHandle(BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>, BSResource::EntryDBTraits<BSModelDB::DBTraits, BSResource::EntryDB<BSModelDB::DBTraits> >::CArgs>, BSResource::EntryDB<BSModelDB::DBTraits> > &);
     bool Has3D() const { return pLoadedData != 0; }
-    void SetLoadedDataFlag(unsigned int aiFlag, bool abValue);
-    bool GetLoadedDataFlag(unsigned int aiFlag) const;
+    void SetLoadedDataFlag(unsigned int aiFlag, bool abValue) {
+        if (pLoadedData) {
+            if (abValue)
+                pLoadedData->iFlags |= aiFlag;
+            else
+                pLoadedData->iFlags &= ~aiFlag;
+        }
+    }
+    bool GetLoadedDataFlag(unsigned int aiFlag) const { return pLoadedData && aiFlag & pLoadedData->iFlags; }
     static void SetBackgroundLoadingRef(TESObjectREFR *apRef, NiAVObject *ap3D) {
         pBackgroundLoadingRef = apRef;
         pBackgroundLoading3D = ap3D;
@@ -1088,8 +1105,15 @@ public:
     }
     static TESObjectREFR *GetBackgroundLoadingRef() { return pBackgroundLoadingRef; }
     static NiAVObject *GetBackgroundLoading3D() { return pBackgroundLoading3D; }
-    bool GetRefSearchForLights() const;
-    void SetRefSearchForLights(bool abVal);
+    bool GetRefSearchForLights() const { return pLoadedData && (pLoadedData->iFlags >> 14) & 1; }
+    void SetRefSearchForLights(bool abVal) {
+        if (pLoadedData) {
+            if (abVal)
+                pLoadedData->iFlags |= 0x4000;
+            else
+                pLoadedData->iFlags &= ~0x4000;
+        }
+    }
     void InitHavokForPlaceableWater();
     void InitHavokForPrimitiveTrigger();
     void InitHavokForCollisionObject();
@@ -1240,17 +1264,34 @@ public:
     void AddWaterRefToWaterSystem();
     void RemoveWaterRefFromWaterSystem();
     float GetRelevantWaterHeight() const;
-    void ResetRelevantWaterData();
-    void SetRelevantWaterHeight(float afHeight, bool abForce);
-    TESWaterForm *GetRelevantWaterType() const;
-    void SetRelevantWaterType(TESWaterForm *apWaterType);
-    bool IsInWater() const;
+    void ResetRelevantWaterData() {
+        if (pLoadedData) {
+            pLoadedData->fRelevantWaterHeight = 0.0f;
+            pLoadedData->pCurrentWaterType = 0;
+        }
+    }
+    void SetRelevantWaterHeight(float afHeight, bool abForce) {
+        if (pLoadedData) {
+            if (!abForce) {
+                if (afHeight > pLoadedData->fRelevantWaterHeight)
+                    pLoadedData->fRelevantWaterHeight = afHeight;
+            } else {
+                pLoadedData->fRelevantWaterHeight = afHeight;
+            }
+        }
+    }
+    TESWaterForm *GetRelevantWaterType() const { return pLoadedData ? pLoadedData->pCurrentWaterType : 0; }
+    void SetRelevantWaterType(TESWaterForm *apWaterType) {
+        if (pLoadedData)
+            pLoadedData->pCurrentWaterType = apWaterType;
+    }
+    bool IsInWater() const { return GetRelevantWaterHeight() > data.Location.z; }
     bool QUnderwater();
     void SetUnderwater(bool abVal);
     void FindOverlappedCells(BSTArray<TESObjectCELL *, BSTArrayHeapAllocator> &arOutArray);
     bool UpdateMultiboundShapeTransformsRecursive(NiAVObject *apObject);
     LOADED_REF_DATA *GetLoadedData() const { return pLoadedData; }
-    TBO_InstanceData *GetInstanceData() const;
+    TBO_InstanceData *GetInstanceData() const { return spExtraList->GetInstanceData(); }
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > GetHandle();
     bool QPredestroyed() const;
     void AttachEnchantmentVisuals(NiAVObject *ap3D, TESForm *apItemOverride, ExtraDataList *apExtra);

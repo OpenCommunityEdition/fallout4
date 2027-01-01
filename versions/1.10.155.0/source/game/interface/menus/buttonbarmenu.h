@@ -94,7 +94,7 @@ public:
     void ClearSourceButtons();
     void onButtonHintDataDirtyEvent();
     Scaleform::GFx::Value SourceButtons;
-    BSTArray<std::unique_ptr<ButtonHintDataWithClone, std::default_delete<ButtonHintDataWithClone> >, BSTArrayHeapAllocator> LocalButtonA;
+    BSTArray<std::unique_ptr<ButtonHintDataWithClone> > LocalButtonA;
 };
 
 class ButtonBarMenu : public GameMenuBase, public BSTEventSink<ButtonBarMenuUpdateEvent> {
@@ -109,9 +109,9 @@ private:
     virtual void AdvanceMovie(float afTimeDelta, unsigned __int64 auiTime);
     virtual BSEventNotifyControl ProcessEvent(const ButtonBarMenuUpdateEvent &, BSTEventSource<ButtonBarMenuUpdateEvent> *);
     void SetColor();
-    std::unique_ptr<ButtonHintDataVector, std::default_delete<ButtonHintDataVector> > spButtonHintDataVector;
-    std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > spMessageHolder_mc;
-    std::unique_ptr<BSGFxDisplayObject, std::default_delete<BSGFxDisplayObject> > spMessage_tf;
+    std::unique_ptr<ButtonHintDataVector> spButtonHintDataVector;
+    std::unique_ptr<BSGFxShaderFXTarget> spMessageHolder_mc;
+    std::unique_ptr<BSGFxDisplayObject> spMessage_tf;
     BSTValueEventSink<SaveLoadMessageStringEvent> SaveLoadMessage;
     bool QueueCollectGarbage;
 };

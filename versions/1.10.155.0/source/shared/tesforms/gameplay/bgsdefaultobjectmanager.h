@@ -432,7 +432,7 @@ public:
     virtual bool Load(TESFile *apFile);
     void ClearAllData();
     virtual void InitItemImpl();
-    TESForm *QDefaultObject(DEFAULT_OBJECT aeObject);
+    TESForm *QDefaultObject(DEFAULT_OBJECT aeObject) { return pObjectArray[aeObject]; }
     static TESForm *GetDefaultObject(DEFAULT_OBJECT aeObject);
     static const DEFAULT_OBJECT_DATA &GetDefaultObjectData(unsigned int auiObject);
 protected:

@@ -1,4 +1,5 @@
 #pragma once
+#include "bsmain/bsmodeldb.h"
 #include "bsmain/bsqueuedresourcecollection.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "shared/formcomponents/bgskeywordform.h"

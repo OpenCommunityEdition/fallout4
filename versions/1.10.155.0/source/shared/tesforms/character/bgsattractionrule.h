@@ -7,13 +7,13 @@ class TESFile;
 class BGSAttractionRule : public TESForm {
 public:
     struct ATTRACTION_RULE_DATA_OLD {
-        ATTRACTION_RULE_DATA_OLD();
+        ATTRACTION_RULE_DATA_OLD() : fRadius(0.0f), fMinDelay(0.0f), fMaxDelay(0.0f) {}
         float fRadius;
         float fMinDelay;
         float fMaxDelay;
     };
     struct ATTRACTION_RULE_DATA {
-        ATTRACTION_RULE_DATA();
+        ATTRACTION_RULE_DATA() : fRadius(0.0f), fMinDelay(0.0f), fMaxDelay(0.0f), bRequiresLOS(false), bCombatTarget(false) {}
         float fRadius;
         float fMinDelay;
         float fMaxDelay;

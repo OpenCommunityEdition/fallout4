@@ -14,7 +14,11 @@ public:
     const BSFixedString &GetUnloadEventName() const { return UnloadEventName; }
     const char *GetUnloadEventNameString() const;
     virtual unsigned int GetFormEditorIDLength() const { return cFormEditorID.QLength(); }
-    virtual const char *GetFormEditorID() const;
+    virtual const char *GetFormEditorID() const {
+        if (cFormEditorID.QString())
+            return cFormEditorID.QString();
+        return "";
+    }
     virtual bool SetFormEditorID(const char *);
 private:
     BSFixedString cFormEditorID;

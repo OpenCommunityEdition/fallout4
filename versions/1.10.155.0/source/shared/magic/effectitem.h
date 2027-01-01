@@ -1,5 +1,6 @@
 #pragma once
 #include "shared/ai/tescondition.h"
+#include "shared/magic/effectsetting.h"
 #include "shared/magic/magicsystemdefs.h"
 
 class Actor;
@@ -47,7 +48,7 @@ public:
     MagicSystem::CastingType QCastingType() const { return pEffectSetting ? pEffectSetting->QCastingType() : MagicSystem::CASTING_COUNT; }
     MagicSystem::Delivery QDelivery() const { return pEffectSetting ? pEffectSetting->QDelivery() : MagicSystem::DELIVERY_COUNT; }
     int IsAssociatedItemUsed();
-    bool IsActorValueUsed();
+    bool IsActorValueUsed() { return pEffectSetting->IsAssociatedActorValueUsed(); }
     bool IsScriptEffect();
     bool CreatesProjectileOnLocation() const { return pEffectSetting->CreatesProjectileOnLocation(); }
     bool UsesAreaForExplosion() const { return !pEffectSetting->IsBarrierEffect(); }

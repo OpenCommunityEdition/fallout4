@@ -1,11 +1,11 @@
 #pragma once
 #include "bscore/bscoretypes.h"
+#include "bscore/bstarray.h"
 
 class BSTArrayHeapAllocator;
 class LoadingMenu;
 class TESForm;
 class TESLoadScreen;
-template <class T, class U> class BSTArray;
 template <class T> class BSScrapArray;
 
 namespace nsLoadingMenu {
@@ -28,7 +28,7 @@ private:
     CollectGoodLoadingScreensFunctor(const CollectGoodLoadingScreensFunctor &);
 public:
     CollectGoodLoadingScreensFunctor(LoadingMenu *, unsigned int &, BSScrapArray<TESLoadScreen *> &,
-                                     BSTArray<TESLoadScreen *, BSTArrayHeapAllocator> &);
+                                     BSTArray<TESLoadScreen *> &);
     BSContainer::ForEachResult operator()(TESForm *);
 private:
     CollectGoodLoadingScreensFunctor & operator=(const CollectGoodLoadingScreensFunctor &);
@@ -36,7 +36,7 @@ public:
     LoadingMenu *pLoad;
     unsigned int &rNumNonDefaultScreens;
     BSScrapArray<TESLoadScreen *> &rArtScreensA;
-    BSTArray<TESLoadScreen *, BSTArrayHeapAllocator> &rValidScreensA;
+    BSTArray<TESLoadScreen *> &rValidScreensA;
     unsigned int uiArtNonDefault;
 };
 

@@ -1,6 +1,8 @@
 #pragma once
+#include "bscore/bsstring.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstevent.h"
+#include "bssystem/bstsmartpointer.h"
 #include "game/gameenums.h"
 #include "game/interface/menus/gamemenubase.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
@@ -22,9 +24,7 @@ class TESObjectBOOK;
 class TESObjectREFR;
 class UIMessage;
 struct BSAnimationGraphEvent;
-template <class T, int U, template <class, int> class V> class BSStringT;
 template <class T, int U> class DynamicMemoryManagementPol;
-template <class T, template <class> class U> class BSTSmartPointer;
 template <class T> class BSTEventSource;
 template <class T> struct BSTSmartPointerIntrusiveRefCount;
 
@@ -38,7 +38,7 @@ public:
     virtual void MapCodeObjectFunctions();
     virtual void Call(const Scaleform::GFx::FunctionHandler::Params &arParams);
     void SetButtonVisibility(int aiPrev, int aiTake, int aiNext);
-    static void OpenBookMenu(const BSStringT<char, -1, DynamicMemoryManagementPol> &astrBookText, const ExtraDataList *apExtraDataList,
+    static void OpenBookMenu(const BSString &astrBookText, const ExtraDataList *apExtraDataList,
                              TESObjectREFR *apBookREFR, TESObjectBOOK *apBookObject, NiPoint3 aLocation, const NiMatrix3 &aRotation,
                              float afScale, bool abInWorld);
     static void SetBookVisibility(bool aVisible);
@@ -51,10 +51,10 @@ protected:
     void LoadBook();
 private:
     virtual BSEventNotifyControl ProcessEvent(const BSAnimationGraphEvent &, BSTEventSource<BSAnimationGraphEvent> *);
-    virtual bool SetupAnimEventSinks(const BSTSmartPointer<BShkbAnimationGraph, BSTSmartPointerIntrusiveRefCount> &aspNewGraph);
+    virtual bool SetupAnimEventSinks(const BSTSmartPointer<BShkbAnimationGraph> &aspNewGraph);
     virtual void ModifyInitialAnimationStateImpl(const bool);
     virtual void BackgroundTaskFinishedLoading();
-    static BSStringT<char, -1, DynamicMemoryManagementPol> strBookText;
+    static BSString strBookText;
     static const ExtraTextDisplayData *pTextExtra;
     static const ExtraDataList *pBookExtraDataList;
     static TESObjectBOOK *pBookObject;
@@ -64,7 +64,7 @@ private:
     static float fScale;
     static bool bFromInventory;
     static const unsigned int uiNumPagesC;
-    BSTArray<BSScaleformExternalTexture, BSTArrayHeapAllocator> BookTextures;
+    BSTArray<BSScaleformExternalTexture> BookTextures;
     NiPointer<NiNode> spBookModel;
     NiPointer<BSGeometry> spTextSpecifierGeom;
     unsigned short uiStartAnimating;

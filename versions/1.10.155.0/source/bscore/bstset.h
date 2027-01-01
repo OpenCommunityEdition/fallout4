@@ -41,7 +41,10 @@ public:
     BSTSetBase(const BSTSetBase &arSource) { arSource.CopyTo(*this); }
     ~BSTSetBase() {}
 
-    bool GetIsElement(const ElemType &arElem) const { return BaseType::QContainsKeyImpl(arElem); }
+    bool GetIsElement(const ElemType &arElem) const {
+        ElemType Elem;
+        return BaseType::GetAtImpl(arElem, Elem);
+    }
     bool AddElement(const ElemType &arElem) { return BaseType::SetAtImpl(arElem, arElem); }
     bool AddElementUnique(const ElemType &arElem) { return BaseType::SetAtIfNotPresentImpl(arElem, arElem); }
     bool RemoveElement(const ElemType &arElem) { return BaseType::RemoveImpl(arElem); }
@@ -61,7 +64,10 @@ public:
 
     template <class TargetTraits>
     void CopyTo(BSTSetBase<TargetTraits> &arTarget) const {
-        ForEach(CopyValues<TargetTraits>(arTarget));
+        if (static_cast<const void *>(this) != &arTarget) {
+            arTarget.Clear(false);
+            ForEach(CopyValues<TargetTraits>(arTarget));
+        }
     }
 
     void Swap(BSTSetBase &arOther) { BaseType::SwapImpl(*static_cast<BaseType *>(&arOther)); }

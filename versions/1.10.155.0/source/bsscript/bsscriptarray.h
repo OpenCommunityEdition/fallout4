@@ -8,10 +8,17 @@
 
 class BSFixedString;
 class BSStorage;
-class BSTArrayHeapAllocator;
 template <class T> class BSTScrapSet;
 template <class T> class BSTThreadScrapFunction;
-namespace BSScript { class Array; class ErrorLogger; class IVMSaveLoadInterface; class IVirtualMachine; class Object; class Variable; }
+
+namespace BSScript {
+class Array;
+class ErrorLogger;
+class IVMSaveLoadInterface;
+class IVirtualMachine;
+class Object;
+class Variable;
+}
 
 namespace BSScript {
 
@@ -36,21 +43,24 @@ public:
     void PreSave(IVMSaveLoadInterface &arSaveLoadInterface) const;
     bool SaveArray(BSStorage &arStorage, const IVMSaveLoadInterface &aSaveLoadInterface, const IVirtualMachine &aVM) const;
     static bool SaveEmptyArray(BSStorage &, const IVMSaveLoadInterface &);
-    static bool LoadArray(Array *apArrayToLoad, unsigned int auiElementCount, const BSStorage &arStorage, const IVMSaveLoadInterface &aSaveLoadInterface, IVirtualMachine &arVM, bool &arbDataValid);
+    static bool LoadArray(Array *apArrayToLoad, unsigned int auiElementCount, const BSStorage &arStorage,
+                          const IVMSaveLoadInterface &aSaveLoadInterface, IVirtualMachine &arVM, bool &arbDataValid);
 private:
     Array(const Array &);
     Array(const TypeInfo &aType, unsigned int auiElementCount);
     Array &operator=(const Array &);
     void ClearRefVariables();
     void ClearCircularRefsToSelf();
-    unsigned int CountRefsToRef(unsigned __int64 auiRef, BSTScrapSet<unsigned __int64> &arCountedObjects, unsigned int auiRecursionLeft) const;
-    void DumpToLogIfObjIs(ErrorLogger &arLogger, const BSTThreadScrapFunction<bool __cdecl(Object const &)> &aPredicate, const BSTThreadScrapFunction<void __cdecl(BSFixedString &)> &aNameGenerator) const;
+    unsigned int CountRefsToRef(unsigned __int64 auiRef, BSTScrapSet<unsigned __int64> &arCountedObjects,
+                                unsigned int auiRecursionLeft) const;
+    void DumpToLogIfObjIs(ErrorLogger &arLogger, const BSTThreadScrapFunction<bool __cdecl(Object const &)> &aPredicate,
+                          const BSTThreadScrapFunction<void __cdecl(BSFixedString &)> &aNameGenerator) const;
 public:
     static const unsigned int uiMaxArraySizeC;
 private:
     TypeInfo ElementType;
     mutable BSSpinLock ElementsLock;
-    BSTArray<Variable, BSTArrayHeapAllocator> ElementsA;
+    BSTArray<Variable> ElementsA;
 };
 
 }  // namespace BSScript

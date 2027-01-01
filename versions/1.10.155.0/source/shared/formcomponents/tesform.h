@@ -160,7 +160,7 @@ public:
     virtual void ClearData();
     virtual bool Load(TESFile *) { return true; }
     virtual bool LoadPartial(TESFile *) { return true; }
-    virtual bool LoadEdit(TESFile *apFile) { return LoadPartial(apFile); }
+    virtual bool LoadEdit(TESFile *apFile) { return Load(apFile); }
     virtual TESForm *CreateDuplicateForm(bool abCreateEditorID, BSTHashMap<TESForm *, TESForm *, BSTDefaultScatterTable> *apCopyMap);
     virtual bool AddChange(int aiChangeFlags);
     virtual void RemoveChange(int aiChangeFlags);
@@ -176,17 +176,17 @@ public:
     virtual TESFile *GetDescriptionOwnerFile() const { return GetFile(-1); }
     virtual ENUM_FORM_ID GetSavedFormType() const { return static_cast<ENUM_FORM_ID>(cFormType); }
     virtual void GetFormDetailedString(char *apDest, unsigned int auiSize) const;
-    virtual bool GetKnown() const { return (iFormFlags >> 6) & 1; }
-    virtual bool GetRandomAnim() const { return (iFormFlags >> 16) & 1; }
-    virtual bool GetPlayable(const TBO_InstanceData *) const { return !((iFormFlags >> 2) & 1); }
+    virtual bool GetKnown() const { return (iFormFlags & 0x40) ? true : false; }
+    virtual bool GetRandomAnim() const { return (iFormFlags & 0x10000) ? true : false; }
+    virtual bool GetPlayable(const TBO_InstanceData *) const { return (iFormFlags & 0x4) ? false : true; }
     virtual bool IsHeadingMarker() const { return false; }
     virtual bool IsHeadtrackMarker() const { return false; }
-    virtual bool GetDangerous() const { return (iFormFlags >> 17) & 1; }
-    virtual bool QHasCurrents() const { return (iFormFlags >> 19) & 1; }
-    virtual bool GetObstacle() const { return (iFormFlags >> 25) & 1; }
+    virtual bool GetDangerous() const { return (iFormFlags & 0x20000) ? true : false; }
+    virtual bool QHasCurrents() const { return (iFormFlags & 0x80000) ? true : false; }
+    virtual bool GetObstacle() const { return (iFormFlags & 0x2000000) ? true : false; }
     virtual bool QIsLODLandObject() const { return false; }
-    virtual bool GetOnLocalMap() const { return !((iFormFlags >> 9) & 1); }
-    virtual bool GetMustUpdate() const { return (iFormFlags >> 8) & 1; }
+    virtual bool GetOnLocalMap() const { return (iFormFlags & 0x200) ? false : true; }
+    virtual bool GetMustUpdate() const { return (iFormFlags & 0x100) ? true : false; }
     virtual void SetOnLocalMap(bool abVal);
     virtual bool GetIgnoredBySandbox() const { return false; }
     virtual void SetDelete(bool abDeleted);
@@ -293,53 +293,53 @@ public:
     static ENUM_FORM_ID GetFormTypeFromString(const char *apFormTypeString);
     static void ChunkIDToString(CHUNK_ID aeID, char *apBuffer, unsigned int uiBufSize);
     void RemoveFromDataStructures();
-    bool GetMaster() const { return iFormFlags & 1; }
-    bool GetDelete() const { return (iFormFlags >> 5) & 1; }
-    bool GetAltered() const { return (iFormFlags >> 1) & 1; }
-    bool GetInitialized() const { return (iFormFlags >> 3) & 1; }
-    bool GetUnlocked() const { return (iFormFlags >> 16) & 1; }
+    bool GetMaster() const { return (iFormFlags & 1) ? true : false; }
+    bool GetDelete() const { return (iFormFlags & 0x20) ? true : false; }
+    bool GetAltered() const { return (iFormFlags & 0x2) ? true : false; }
+    bool GetInitialized() const { return (iFormFlags & 0x8) ? true : false; }
+    bool GetUnlocked() const { return (iFormFlags & 0x10000) ? true : false; }
     bool GetTreatAsPower() const;
     void SetPlayable(bool);
     bool GetNeedtoChangeProcess() const;
     void SetNeedToChangeProcess(bool abChange);
-    bool GetHasSpokenFlag() const { return (iFormFlags >> 6) & 1; }
+    bool GetHasSpokenFlag() const { return (iFormFlags & 0x40) ? true : false; }
     void SetHasSpokenFlag(bool abSpoke);
     bool GetHavokDeath() const;
     void SetHavokDeath(bool abDeath);
     bool GetIgnoreInteraction() const;
-    bool GetBorderRegion() const { return (iFormFlags >> 6) & 1; }
+    bool GetBorderRegion() const { return (iFormFlags & 0x40) ? true : false; }
     bool QUsedAsMovingPlatform() const { return (iFormFlags & 0x800) > 0; }
-    bool GetIgnoreFriendlyHits() const { return (iFormFlags >> 20) & 1; }
-    bool GetFireOff() const { return (iFormFlags >> 7) & 1; }
-    bool GetTemporary() const { return (iFormFlags >> 14) & 1; }
+    bool GetIgnoreFriendlyHits() const { return (iFormFlags & 0x100000) ? true : false; }
+    bool GetFireOff() const { return (iFormFlags & 0x80) ? true : false; }
+    bool GetTemporary() const { return (iFormFlags & 0x4000) ? true : false; }
     bool GetIgnore() const;
-    bool GetNonOccluder() const { return (iFormFlags >> 4) & 1; }
+    bool GetNonOccluder() const { return (iFormFlags & 0x10) ? true : false; }
     bool GetHasResults() const;
-    bool GetNoAIAcquire() const { return (iFormFlags >> 25) & 1; }
-    bool GetReflectedByAutoWater() const { return (iFormFlags >> 28) & 1; }
+    bool GetNoAIAcquire() const { return (iFormFlags & 0x2000000) ? true : false; }
+    bool GetReflectedByAutoWater() const { return (iFormFlags & 0x10000000) ? true : false; }
     bool GetLockMultiBound() const;
-    bool GetGlobalConstant() const { return (iFormFlags >> 6) & 1; }
-    bool GetChildCanUse() const { return (iFormFlags >> 29) & 1; }
-    bool GetInPlaceableWater() { return (iFormFlags >> 6) & 1; }
-    bool GetPersistentFlag() const { return (iFormFlags >> 10) & 1; }
+    bool GetGlobalConstant() const { return (iFormFlags & 0x40) ? true : false; }
+    bool GetChildCanUse() const { return (iFormFlags & 0x20000000) ? true : false; }
+    bool GetInPlaceableWater() { return (iFormFlags & 0x40) ? true : false; }
+    bool GetPersistentFlag() const { return (iFormFlags & 0x400) ? true : false; }
     void SetInPlaceableWater(bool abVal);
-    bool QShowOnWorldMap() const { return (iFormFlags >> 28) & 1; }
+    bool QShowOnWorldMap() const { return (iFormFlags & 0x10000000) ? true : false; }
     void SetShowOnWorldMap(bool);
     bool QPackInUseOnly() const;
     void SetPackInUseOnly(bool);
     bool GetHiResFirstPerson() const;
     static bool CanBeOnLocalMap(ENUM_FORM_ID aeID);
-    bool GetMustBeVisibleDistant() const { return (iFormFlags >> 15) & 1; }
+    bool GetMustBeVisibleDistant() const { return (iFormFlags & 0x8000) ? true : false; }
     void SetMustBeVisibleDistant(bool);
-    bool IsLooseMod() const { return cFormType == MISC_ID && ((iFormFlags >> 7) & 1); }
-    bool GetEmpty() const { return (iFormFlags >> 13) & 1; }
-    bool GetResetDestruct() const { return (iFormFlags >> 13) & 1; }
-    bool GetDestroyed() const { return (iFormFlags >> 23) & 1; }
-    bool GetDestructible() const { return (iFormFlags >> 24) & 1; }
-    bool GetVATSTargetOverride() const { return (iFormFlags >> 26) & 1; }
-    bool GetDisableFade() const { return (iFormFlags >> 27) & 1; }
+    bool IsLooseMod() const { return cFormType == MISC_ID && ((iFormFlags & 0x80) ? true : false); }
+    bool GetEmpty() const { return (iFormFlags & 0x2000) ? true : false; }
+    bool GetResetDestruct() const { return (iFormFlags & 0x2000) ? true : false; }
+    bool GetDestroyed() const { return (iFormFlags & 0x800000) ? true : false; }
+    bool GetDestructible() const { return (iFormFlags & 0x1000000) ? true : false; }
+    bool GetVATSTargetOverride() const { return (iFormFlags & 0x4000000) ? true : false; }
+    bool GetDisableFade() const { return (iFormFlags & 0x8000000) ? true : false; }
     void SetDisableFade(bool abVal) { SetFormFlags(0x8000000, abVal); }
-    bool IsStillLoading() const { return (iFormFlags >> 21) & 1; }
+    bool IsStillLoading() const { return (iFormFlags & 0x200000) ? true : false; }
     void SetStillLoading(bool abVal) { SetFormFlags(0x200000, abVal); }
     bool QFormRetainsID() const { return (iFormFlags >> 22) & 1; }
     void SetFormRetainsID(bool aVal);
@@ -350,7 +350,7 @@ public:
     void SetAddonLOD(bool);
     void SetNonOccluder(bool abNonOccluder);
     void SetMaster(bool abMaster);
-    bool GetDeleted() const { return (iFormFlags >> 5) & 1; }
+    bool GetDeleted() const { return (iFormFlags & 0x20) ? true : false; }
     void SetInitialized(bool abInit);
     void SetIgnore(bool abIgnore);
     void SetKnownFlag(bool abKnown);
@@ -370,7 +370,7 @@ public:
     void SetChildCanUse(bool abChild);
     void SetPersistentFlag(bool abValue);
     bool GetInitiallyDisabled() const;
-    bool GetDisabled() const { return (iFormFlags >> 11) & 1; }
+    bool GetDisabled() const { return (iFormFlags & 0x800) ? true : false; }
     void SetDisabled(bool abDisabled);
     bool GetDisabledOrDeleted() const { return GetDisabled() || GetDelete(); }
     void SetEmpty(bool abEmpty);
@@ -393,14 +393,14 @@ public:
     void InitAllComponents();
     unsigned int GetFormFlags() const { return iFormFlags; }
     void SetFormFlagsExact(unsigned int aiFlags) { iFormFlags = aiFlags; }
-    bool CheckFormFlags(unsigned int auiFlags) const { return (iFormFlags & auiFlags) != 0; }
+    bool CheckFormFlags(unsigned int auiFlags) const { return (iFormFlags & auiFlags) ? true : false; }
     void SetFormFlags(unsigned int auiFlags, bool abBool) {
         if (abBool)
             iFormFlags |= auiFlags;
         else
             iFormFlags &= ~auiFlags;
     }
-    bool CheckInGameFormFlags(unsigned short ausFlags) const { return (sInGameFormFlags & ausFlags) != 0; }
+    bool CheckInGameFormFlags(unsigned short ausFlags) const { return (sInGameFormFlags & ausFlags) ? true : false; }
     void SetInGameFormFlags(unsigned short ausFlags, bool abBool);
     unsigned short GetInGameFormFlags() const;
     unsigned int GetFormID() const { return iFormID; }

@@ -45,13 +45,13 @@ private:
     static bool bNewGameSelected;
     static bool bLoadFromPauseMenu;
 protected:
-    std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > pHelpTopicList;
-    std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > pHelpPanelBrackets;
-    std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > pHelpListBrackets;
-    std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > pHelpText;
-    std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > pHelpTitleText;
-    std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > pHelpScrollUp;
-    std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > pHelpScrollDown;
+    std::unique_ptr<BSGFxShaderFXTarget> pHelpTopicList;
+    std::unique_ptr<BSGFxShaderFXTarget> pHelpPanelBrackets;
+    std::unique_ptr<BSGFxShaderFXTarget> pHelpListBrackets;
+    std::unique_ptr<BSGFxShaderFXTarget> pHelpText;
+    std::unique_ptr<BSGFxShaderFXTarget> pHelpTitleText;
+    std::unique_ptr<BSGFxShaderFXTarget> pHelpScrollUp;
+    std::unique_ptr<BSGFxShaderFXTarget> pHelpScrollDown;
 private:
     Rumble::AutoRumblePause RumbleLock;
     bool HideScreen3D;

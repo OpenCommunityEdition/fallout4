@@ -63,7 +63,7 @@ private:
     HUDModes ExperienceMeterModes;
     HUDModes TutorialTextModes;
     HUDModes MessagesModes;
-    BSTArray<nsHUDTypes::NotificationInfo, BSTArrayHeapAllocator> NotificationsA;
+    BSTArray<nsHUDTypes::NotificationInfo> NotificationsA;
     BSSpinLock NotificationsArrayLock;
     BSTValueEventSource<HUDTutorialTextEvent> TutorialText;
     BSTValueEventSource<HUDObjectiveDisplayEvent> CurrentObjective;

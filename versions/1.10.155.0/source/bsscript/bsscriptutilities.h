@@ -12,11 +12,27 @@
 
 class BSFixedString;
 class BSStorage;
-template <class T, template <class> class U> class BSTSmartPointer;
 template <class T> class BSScrapArray;
-template <class T> struct BSTSmartPointerIntrusiveRefCount;
-namespace BSScript { class ErrorLogger; class IVMSaveLoadInterface; class IVirtualMachine; class ObjectTypeInfo; class Stack; class StackFrame; class StructTypeInfo; }
-namespace BSScript { namespace Internal { class NativeFunctionStub; class ReadableStringTable; class ReadableTypeTable; class VirtualMachine; class WritableStringTable; class WritableTypeTable; }}
+
+namespace BSScript {
+class ErrorLogger;
+class IVMSaveLoadInterface;
+class IVirtualMachine;
+class ObjectTypeInfo;
+class Stack;
+class StackFrame;
+class StructTypeInfo;
+}
+
+namespace BSScript {
+namespace Internal {
+class NativeFunctionStub;
+class ReadableStringTable;
+class ReadableTypeTable;
+class VirtualMachine;
+class WritableStringTable;
+class WritableTypeTable;
+}}
 
 namespace BSScript {
 
@@ -108,8 +124,8 @@ public:
         BSFixedString asParentType;
         BSScrapArray<unsigned int> VariableIndicies;
     };
-    typedef BSTSmartPointer<SaveTypeInfo, BSTSmartPointerIntrusiveRefCount> SaveTypeInfoSmartPtr;
-    typedef BSTScrapHashMap<BSFixedString, BSTSmartPointer<SaveTypeInfo, BSTSmartPointerIntrusiveRefCount> > SaveTypeInfoMap;
+    typedef BSTSmartPointer<SaveTypeInfo> SaveTypeInfoSmartPtr;
+    typedef BSTScrapHashMap<BSFixedString, BSTSmartPointer<SaveTypeInfo> > SaveTypeInfoMap;
 private:
     ReadableTypeTable(const ReadableTypeTable &);
 public:
@@ -120,27 +136,28 @@ public:
     bool GetTypeIndexArray(const BSFixedString &asType, BSTObjectArena<unsigned int, BSTObjectArenaScrapAlloc, 32> &arIndexArray) const;
 private:
     ReadableTypeTable &operator=(const ReadableTypeTable &);
-    BSTScrapHashMap<BSFixedString, BSTSmartPointer<SaveTypeInfo, BSTSmartPointerIntrusiveRefCount> > &GetSaveTypeInfo();
+    BSTScrapHashMap<BSFixedString, BSTSmartPointer<SaveTypeInfo> > &GetSaveTypeInfo();
     bool ReadObjTable(const BSStorage &aInput, const ReadableStringTable &aStringTable, IVirtualMachine &arVM, unsigned int auiCount);
     bool ReadStructTable(const BSStorage &aInput, const ReadableStringTable &aStringTable, IVirtualMachine &arVM, unsigned int auiCount);
-    bool BuildTypeIndexArrayRecursive(const BSFixedString &asType, BSTObjectArena<unsigned int, BSTObjectArenaScrapAlloc, 32> &arIndexArray) const;
+    bool BuildTypeIndexArrayRecursive(const BSFixedString &asType,
+                                      BSTObjectArena<unsigned int, BSTObjectArenaScrapAlloc, 32> &arIndexArray) const;
 public:
     static const unsigned int uiInvalidVariableIndexC;
 private:
-    BSTScrapHashMap<BSFixedString, BSTSmartPointer<SaveTypeInfo, BSTSmartPointerIntrusiveRefCount> > *pSaveTypeInfo;
+    BSTScrapHashMap<BSFixedString, BSTSmartPointer<SaveTypeInfo> > *pSaveTypeInfo;
 };
 
 class WritableTypeTable {
 public:
-    typedef BSTScrapHashMap<BSFixedString, BSTSmartPointer<ObjectTypeInfo, BSTSmartPointerIntrusiveRefCount> > ObjTypeMap;
-    typedef BSTScrapHashMap<BSFixedString, BSTSmartPointer<StructTypeInfo, BSTSmartPointerIntrusiveRefCount> > StructTypeMap;
+    typedef BSTScrapHashMap<BSFixedString, BSTSmartPointer<ObjectTypeInfo> > ObjTypeMap;
+    typedef BSTScrapHashMap<BSFixedString, BSTSmartPointer<StructTypeInfo> > StructTypeMap;
 private:
     WritableTypeTable(const WritableTypeTable &);
 public:
     WritableTypeTable();
     ~WritableTypeTable();
-    void AddToTypeTable(const BSTSmartPointer<StructTypeInfo, BSTSmartPointerIntrusiveRefCount> &apType, IVMSaveLoadInterface &aSaveLoadInterface);
-    void AddToTypeTable(const BSTSmartPointer<ObjectTypeInfo, BSTSmartPointerIntrusiveRefCount> &apType, IVMSaveLoadInterface &aSaveLoadInterface);
+    void AddToTypeTable(const BSTSmartPointer<StructTypeInfo> &apType, IVMSaveLoadInterface &aSaveLoadInterface);
+    void AddToTypeTable(const BSTSmartPointer<ObjectTypeInfo> &apType, IVMSaveLoadInterface &aSaveLoadInterface);
     void ReserveObjTypes(unsigned int auiReserveSize) { GetObjMap().Reserve(auiReserveSize); }
     void ReserveStructTypes(unsigned int auiReserveSize) { GetStructMap().Reserve(auiReserveSize); }
     void Clear();
@@ -148,12 +165,12 @@ public:
     bool Write(BSStorage &arOutput, const IVMSaveLoadInterface &aSaveLoadInterface) const;
 private:
     WritableTypeTable &operator=(const WritableTypeTable &);
-    BSTScrapHashMap<BSFixedString, BSTSmartPointer<ObjectTypeInfo, BSTSmartPointerIntrusiveRefCount> > &GetObjMap();
-    BSTScrapHashMap<BSFixedString, BSTSmartPointer<StructTypeInfo, BSTSmartPointerIntrusiveRefCount> > &GetStructMap();
+    BSTScrapHashMap<BSFixedString, BSTSmartPointer<ObjectTypeInfo> > &GetObjMap();
+    BSTScrapHashMap<BSFixedString, BSTSmartPointer<StructTypeInfo> > &GetStructMap();
     bool WriteObjMap(BSStorage &arOutput, const IVMSaveLoadInterface &aSaveLoadInterface) const;
     bool WriteStructMap(BSStorage &arOutput, const IVMSaveLoadInterface &aSaveLoadInterface) const;
-    BSTScrapHashMap<BSFixedString, BSTSmartPointer<ObjectTypeInfo, BSTSmartPointerIntrusiveRefCount> > *pObjTypeMap;
-    BSTScrapHashMap<BSFixedString, BSTSmartPointer<StructTypeInfo, BSTSmartPointerIntrusiveRefCount> > *pStructTypeMap;
+    BSTScrapHashMap<BSFixedString, BSTSmartPointer<ObjectTypeInfo> > *pObjTypeMap;
+    BSTScrapHashMap<BSFixedString, BSTSmartPointer<StructTypeInfo> > *pStructTypeMap;
 };
 
 class NativeFunctionStub : public IFunction {
@@ -177,6 +194,7 @@ public:
           bCallableFromTasklets(false), uiUserFlags(akParams.uiUserFlags), sDocString(akParams.sDocString) {
         kDescTable.Adopt(akParams.kDescTable);
     }
+
     virtual const BSFixedString &GetName() const;
     virtual const BSFixedString &GetObjectTypeName() const;
     virtual const BSFixedString &GetStateName() const;
@@ -191,7 +209,8 @@ public:
     virtual unsigned int GetUserFlags() const;
     virtual const BSFixedString &GetDocString() const;
     virtual void InsertLocals(StackFrame &) const;
-    virtual IFunction::CallResult Call(const BSTSmartPointer<Stack, BSTSmartPointerIntrusiveRefCount> &apStack, ErrorLogger &arkErrorLogger, VirtualMachine &arkVM, bool abInScriptTasklet) const;
+    virtual IFunction::CallResult Call(const BSTSmartPointer<Stack> &apStack, ErrorLogger &arkErrorLogger, VirtualMachine &arkVM,
+                                       bool abInScriptTasklet) const;
     virtual const BSFixedString &GetSourceFilename() const;
     virtual bool TranslateIPToLineNumber(unsigned int, unsigned int &) const;
     virtual bool GetVarNameForStackIndex(unsigned int auiIndex, BSFixedString &arsVariableName) const;

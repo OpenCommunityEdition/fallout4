@@ -37,11 +37,11 @@ protected:
     void OnSpeechChallengeAnimComplete();
     virtual void AdvanceMovie(float afTimeDelta, unsigned __int64 auiTime);
     static const unsigned char NumButtonsSC;
-    std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > DialogueButtonObjs[4];
-    std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > SpeechChallengeAnimObj;
+    std::unique_ptr<BSGFxShaderFXTarget> DialogueButtonObjs[4];
+    std::unique_ptr<BSGFxShaderFXTarget> SpeechChallengeAnimObj;
     BSTValueEventSink<HUDPerkVaultBoySwfDisplayEvent> CurrentPerkVB;
     BSTValueEventSource<ShowingDialogueSpeechChallengeAnim> ShowingSpeechChallenge;
-    BSTSmartPointer<BSInputEnableLayer, BSTSmartPointerIntrusiveRefCount> spInputLayer;
+    BSTSmartPointer<BSInputEnableLayer> spInputLayer;
     UserEvents::INPUT_CONTEXT_ID CurrentContext;
     bool IsLookingAtPlayer;
     bool AreButtonsShown;

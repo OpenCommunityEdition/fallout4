@@ -2,6 +2,7 @@
 #include "bsaudio/bssoundhandle.h"
 #include "bscore/bscoretypes.h"
 #include "bscore/bssimplelist.h"
+#include "bscore/bsstring.h"
 #include "bsmain/bspointerhandle.h"
 #include "bssystem/bstsmartpointer.h"
 #include "game/magic/referenceeffectcontrollers.h"
@@ -22,7 +23,6 @@ class NiPoint3;
 class ReferenceEffect;
 class TESBoundObject;
 class TESObjectREFR;
-template <class T, int U, template <class, int> class V> class BSStringT;
 template <class T, int U> class DynamicMemoryManagementPol;
 template <class T> class BSSimpleList;
 template <int T, int U> class BSUntypedPointerHandle;
@@ -126,7 +126,7 @@ public:
     void Adjust(float afMultiplier, bool abOnlyHostile);
     void SetTarget(MagicTarget *apTarget) { pTarget = apTarget; }
     MagicTarget *QTarget() const { return pTarget; }
-    BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > QCaster() const;
+    BSPointerHandle<Actor> QCaster() const;
     void SetSourceNode(NiNode *apSourceNode) { spSourceNode = apSourceNode; }
     NiNode *QSourceNode() const { return spSourceNode; }
     MagicItem *QSpell() const { return pSpell; }
@@ -163,7 +163,7 @@ public:
     bool IsDone() const { return (uiFlags >> 18) & 1; }
     bool IsFinished() const { return (uiFlags >> 17) & 1; }
     bool IsStarted() const { return (uiFlags & STARTED) != 0; }
-    bool IsActive() const { return (uiFlags & INACTIVE) == 0; }
+    bool IsActive() const { return (uiFlags & INACTIVE) ? false : true; }
     bool FromWornEnchantment() const { return (uiFlags >> 8) & 1; }
     bool HasConditions() const { return (uiFlags >> 7) & 1; }
     bool IsExpired() const;
@@ -182,7 +182,7 @@ public:
     unsigned short QUniqueID() const { return usUniqueID; }
     void SetExplosionLocation(const NiPoint3 &arExplosionLocation);
     void ClearTarget();
-    void GetDescription(BSStringT<char, -1, DynamicMemoryManagementPol> &arBuffer, const char *apBeginTagFormat, const char *apEndTagFormat);
+    void GetDescription(BSString &arBuffer, const char *apBeginTagFormat, const char *apEndTagFormat);
 protected:
     void UpdateEffect(float afSecondsElapsed);
     void StartSound();
@@ -207,7 +207,7 @@ public:
 private:
     ActiveEffectReferenceEffectController HitEffectController;
     BSSoundHandle PersistentSound;
-    BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > hCaster;
+    BSPointerHandle<Actor> hCaster;
     NiPointer<NiNode> spSourceNode;
     MagicItem *pSpell;
     EffectItem *pEffect;

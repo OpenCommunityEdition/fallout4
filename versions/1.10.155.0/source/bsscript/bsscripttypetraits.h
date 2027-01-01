@@ -5,7 +5,9 @@
 #include "bsscript/bsscripttypeinfo.h"
 #include "bsscript/bsscriptvariable.h"
 
-namespace BSScript { class IVirtualMachine; }
+namespace BSScript {
+class IVirtualMachine;
+}
 
 namespace BSScript {
 

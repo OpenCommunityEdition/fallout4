@@ -51,7 +51,7 @@ public:
     virtual void InitializeData();
     virtual bool Load(TESFile *apFile);
     virtual void InitItemImpl();
-    bool GetUseTextureSetDecalData() const { return Data.cFlags & 1; }
+    bool GetUseTextureSetDecalData() const { return (Data.cFlags & 1) ? true : false; }
     void SetUseTextureSetDecalData(bool);
     void CopyDecalDataFromTextureSet();
     float GetDecalMinWidth() const { return DData.GetDecalMinWidth(); }

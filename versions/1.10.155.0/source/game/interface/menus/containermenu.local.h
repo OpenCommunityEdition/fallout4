@@ -1,6 +1,7 @@
 #pragma once
 #include "bscore/bscoretypes.h"
 #include "bscore/bstarray.h"
+#include "bsmain/bspointerhandle.h"
 #include "game/interface/menus/containermenubase.h"
 #include "game/interface/uimessagedata.h"
 #include "shared/misc/bgsinventoryitem.h"
@@ -12,7 +13,6 @@ class BSTArrayHeapAllocator;
 class ContainerMenuBase;
 class TESBoundObject;
 class TESObjectREFR;
-template <class T, class U> class BSPointerHandle;
 template <int T, int U> class BSUntypedPointerHandle;
 namespace nsContainerMenu { class ValidFunc; }
 
@@ -36,7 +36,7 @@ public:
     BatteryCollector();
     BSContainer::ForEachResult operator()(const BGSInventoryItem::Stack &arItem);
     BSContainer::ForEachResult operator()(const BGSInventoryItem &arItem);
-    BSTArray<nsContainerMenu::BatteryCollector::Data, BSTArrayHeapAllocator> ItemDataA;
+    BSTArray<nsContainerMenu::BatteryCollector::Data> ItemDataA;
 private:
     const BGSInventoryItem *pCurrItem;
     unsigned int uiStackID;
@@ -54,7 +54,7 @@ private:
 class ValidFunc : public ContainerMenuBase::IValidFunc {
     ValidFunc(const nsContainerMenu::ValidFunc &);
 public:
-    ValidFunc(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahInventoryRef, ContainerMenuBase &arMenu,
+    ValidFunc(BSPointerHandle<TESObjectREFR> ahInventoryRef, ContainerMenuBase &arMenu,
               ContainerMenuMode aeMode);
     virtual bool operator()(const BGSInventoryItem &arItem, unsigned int auiStackID) const;
 private:

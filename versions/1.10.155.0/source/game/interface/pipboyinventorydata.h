@@ -1,9 +1,11 @@
 #pragma once
+#include "bscore/bsstring.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstevent.h"
 #include "bscore/bsthashmap.h"
 #include "bscore/bstlist.h"
 #include "bscore/bstset.h"
+#include "bsmain/bspointerhandle.h"
 #include "game/interface/pipboydatagroup.h"
 #include "shared/formcomponents/tesformdef.h"
 #include "shared/misc/bgsinventoryinterface.h"
@@ -21,9 +23,7 @@ class PipboyThrottleManager;
 class TESBoundObject;
 class TESForm;
 class TESObjectREFR;
-template <class T, class U> class BSPointerHandle;
 template <class T, class U> struct BSTDefaultScatterTable;
-template <class T, int U, template <class, int> class V> class BSStringT;
 template <class T, int U> class DynamicMemoryManagementPol;
 template <class T> class BSScrapArray;
 template <class T> class BSTEventSource;
@@ -164,7 +164,7 @@ public:
     private:
         StackEntry(const PipboyInventoryData::StackEntry &);
     public:
-        StackEntry(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahItemOwner, TESBoundObject *apObject)
+        StackEntry(BSPointerHandle<TESObjectREFR> ahItemOwner, TESBoundObject *apObject)
             : pLinkedObject(nullptr), InventoryHandle(ahItemOwner, apObject) {}
 
     private:
@@ -207,7 +207,7 @@ public:
     const unsigned int QInventoryVersion() const;
     void RepopulateItemCards(bool aForceUpdate);
     static PipboyInventoryData::ITEM_ICON_ID GetItemIconID(TESForm *apForm, const BGSInventoryItem::Stack *apStack);
-    static void GetAbbrev(const EffectItem *apEffect, BSStringT<char, -1, DynamicMemoryManagementPol> &arOutAbbrev);
+    static void GetAbbrev(const EffectItem *apEffect, BSString &arOutAbbrev);
 protected:
     virtual BSEventNotifyControl ProcessEvent(const PlayerDifficultySettingChanged::Event &,
                                               BSTEventSource<PlayerDifficultySettingChanged::Event> *);
@@ -313,8 +313,8 @@ public:
     static const BSFixedString SortModeKeySC;
 private:
     PipboyObject &rInventoryObject;
-    BSTHashMap<int, PipboyInventoryData::ItemEntry *, BSTDefaultScatterTable> ItemEntries;
-    BSTHashMap<const BGSComponent *, PipboyObject *, BSTDefaultScatterTable> InvComponents;
-    BSTArray<PipboyObject *, BSTArrayHeapAllocator> SortedItems;
-    BSTSet<ENUM_FORM_ID, BSTScatterTableDefaultHashPolicy> QueuedRepopulateCategories;
+    BSTHashMap<int, PipboyInventoryData::ItemEntry *> ItemEntries;
+    BSTHashMap<const BGSComponent *, PipboyObject *> InvComponents;
+    BSTArray<PipboyObject *> SortedItems;
+    BSTSet<ENUM_FORM_ID> QueuedRepopulateCategories;
 };

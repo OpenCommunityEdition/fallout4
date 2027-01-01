@@ -15,5 +15,5 @@ public:
 protected:
     void RefreshInputContext();
     void UpdateCustomRenderer(IUIMessageData *apMessageData);
-    std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > pCursor_mc;
+    std::unique_ptr<BSGFxShaderFXTarget> pCursor_mc;
 };

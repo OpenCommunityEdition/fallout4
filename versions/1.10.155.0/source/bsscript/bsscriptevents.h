@@ -2,7 +2,11 @@
 #include "bsscript/bsscripterrorlogger.h"
 #include "bssystem/bsfixedstring.h"
 
-namespace BSScript { class ICachedErrorMessage; struct LogEvent; struct StatsEvent; }
+namespace BSScript {
+class ICachedErrorMessage;
+struct LogEvent;
+struct StatsEvent;
+}
 
 namespace BSScript {
 
@@ -24,7 +28,8 @@ struct StatsEvent {
 private:
     StatsEvent(StatsEvent &);
 public:
-    StatsEvent(unsigned int auiRunningStacksCount, unsigned int auiSuspendedStacksCount, unsigned int auiFunctionMsgCount, unsigned int auiDetachedObjectCount)
+    StatsEvent(unsigned int auiRunningStacksCount, unsigned int auiSuspendedStacksCount, unsigned int auiFunctionMsgCount,
+               unsigned int auiDetachedObjectCount)
         : uiRunningStacksCount(auiRunningStacksCount), uiSuspendedStacksCount(auiSuspendedStacksCount), uiFunctionMsgCount(auiFunctionMsgCount),
           uiDetachedObjectCount(auiDetachedObjectCount) {}
 private:

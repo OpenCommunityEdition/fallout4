@@ -79,9 +79,11 @@ public:
     const hknpPhysicsSystemData *getData() const;
     const hknpWorld *getWorld() const;
     hknpWorld *accessWorld();
-    const hkArray<hknpBodyId, hkContainerHeapAllocator> &getBodyIds() const;
+    const hkArray<hknpBodyId, hkContainerHeapAllocator> &getBodyIds() const { return m_bodyIds; }
     hkArray<hknpBodyId, hkContainerHeapAllocator> &accessBodyIds();
-    const hkArray<hkHandle<unsigned int, 2147483647, hknpConstraintIdDiscriminant>, hkContainerHeapAllocator> &getConstraints() const;
+    const hkArray<hkHandle<unsigned int, 2147483647, hknpConstraintIdDiscriminant>, hkContainerHeapAllocator> &getConstraints() const {
+        return m_constraintIds;
+    }
     hkArray<hkHandle<unsigned int, 2147483647, hknpConstraintIdDiscriminant>, hkContainerHeapAllocator> &accessConstraints();
     void addToWorld(hknpWorld::AdditionMode, hkFlags<hknpWorld::AdditionFlagsEnum, unsigned char>, hknpActivationMode::Enum);
     void removeFromWorld();

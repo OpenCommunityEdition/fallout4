@@ -12,10 +12,10 @@ public:
     void PrintLine(const char *apFormat, ...);
     void Print(const char *apFormat, char *aArgList);
     void AddString(const char *apString);
-    const char *QBuffer() const { return Buffer.QLength() > 0 ? Buffer.QString() : nullptr; }
+    const char *QBuffer() const { return Buffer.IsEmpty() ? nullptr : Buffer.QString(); }
     void ClearBuffer() { Buffer.Set("", 0); }
     void SetUseConsoleOverlay(bool abValue) { bUseConsoleOverlay = abValue; }
 protected:
-    BSStringT<char, -1, DynamicMemoryManagementPol> Buffer;
+    BSString Buffer;
     bool bUseConsoleOverlay;
 };

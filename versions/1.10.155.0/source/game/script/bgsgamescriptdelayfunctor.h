@@ -2,8 +2,15 @@
 #include "bssystem/bstsmartpointer.h"
 
 class BSStorage;
-namespace BSScript { class Variable; }
-namespace GameScript { class DelayFunctor; class DelayFunctorFactory; }
+
+namespace BSScript {
+class Variable;
+}
+
+namespace GameScript {
+class DelayFunctor;
+class DelayFunctorFactory;
+}
 
 namespace GameScript {
 
@@ -57,7 +64,8 @@ public:
     DelayFunctor(unsigned int auiStackID) : uiStackID(auiStackID) {}
     unsigned int QStackID() const { return uiStackID; }
     bool Save(BSStorage &arStorage) const;
-    static bool LoadAndCreate(const BSStorage &aStorage, unsigned int aScriptSaveVersion, BSTSmartPointer<DelayFunctor, BSTSmartPointerIntrusiveRefCount> &arspNewFunctor, bool &arDataValid);
+    static bool LoadAndCreate(const BSStorage &aStorage, unsigned int aScriptSaveVersion, BSTSmartPointer<DelayFunctor> &arspNewFunctor,
+                              bool &arDataValid);
 private:
     bool Load(const BSStorage &aStorage, unsigned int aScriptSaveVersion, bool &arDataValid);
     DelayFunctor &operator=(const DelayFunctor &);
@@ -67,7 +75,7 @@ private:
 class DelayFunctorFactory {
 public:
     virtual ~DelayFunctorFactory();
-    virtual void Create(BSTSmartPointer<DelayFunctor, BSTSmartPointerIntrusiveRefCount> &) const = 0;
+    virtual void Create(BSTSmartPointer<DelayFunctor> &) const = 0;
     virtual DelayFunctor::FunctorType GetFunctorType() const = 0;
     DelayFunctorFactory() {  }
     static DelayFunctorFactory *GetFactory(DelayFunctor::FunctorType aeType);

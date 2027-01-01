@@ -16,7 +16,7 @@ class BGSSceneActionPackage : public BGSSceneAction {
 public:
     class CalculateCurrentScenePackageFunctor {
     public:
-        CalculateCurrentScenePackageFunctor();
+        CalculateCurrentScenePackageFunctor() : iIndex(0), pActor(0) {}
         BSContainer::ForEachResult operator()(TESPackage *apPackage);
         unsigned int iIndex;
         Actor *pActor;
@@ -26,7 +26,7 @@ public:
     virtual void InitItem(BGSScene *apParentScene);
     virtual SCENE_ACTION_TYPE GetActionType() const;
     virtual void Copy(BGSSceneAction *apCopy);
-    bool QHoldPackageNextScene() const { return (iFlags >> 7) & 1; }
+    bool QHoldPackageNextScene() const { return (iFlags & 0x80) ? true : false; }
     void SetHoldPackageNextScene(bool);
     const BSTArray<TESPackage *, BSTArrayHeapAllocator> &QPackageArray() const;
     virtual void StartAction(BGSScene *apParentScene);
@@ -39,7 +39,7 @@ public:
     virtual bool IsPackageActive(BGSScene *apParentScene, TESPackage *apPackage, Actor *apActor) const;
     void CalculateCurrentScenePackage(BGSScene *apParentScene, Actor *apActor);
 protected:
-    TESPackage *QPackageAt(unsigned int aiIndex) const;
+    TESPackage *QPackageAt(unsigned int aiIndex) const { return PackagesA[aiIndex]; }
     unsigned int iCurrentPackIndex;
     BSTArray<TESPackage *, BSTArrayHeapAllocator> PackagesA;
 };

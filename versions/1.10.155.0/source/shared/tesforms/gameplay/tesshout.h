@@ -22,9 +22,9 @@ public:
         SHOUT_VARIATION_COUNT,
     };
     struct Variation {
-        Variation();
+        Variation() : pWord(0), pSpell(0), fRecoveryTime(0.0f) {}
         void LoadFrom(const BSStreamer::ScrapStreamer &arStreamer);
-        bool IsValid() const;
+        bool IsValid() const { return pWord && pSpell; }
         TESWordOfPower *pWord;
         SpellItem *pSpell;
         float fRecoveryTime;

@@ -1,6 +1,7 @@
 #pragma once
 #include "bshavok/bhkcollisionfilterdefs.h"
 #include "bsmain/bspointerhandle.h"
+#include "bssystem/bstsmartpointer.h"
 #include "havok/source/physics/physics/dynamics/motion/hknpmotionpropertiesid.h"
 #include "shared/magic/magicsystemdefs.h"
 #include "shared/misc/enums.h"
@@ -52,8 +53,6 @@ class bhkNPCollisionObject;
 class bhkWorld;
 struct BSPackedTask;
 struct DISMEMBER_DATA;
-template <class T, class U> class BSPointerHandle;
-template <class T, template <class> class U> class BSTSmartPointer;
 template <class T> class BGSObjectInstanceT;
 template <class T> class NiPointer;
 template <class T> struct BSTSmartPointerIntrusiveRefCount;
@@ -64,7 +63,7 @@ namespace MagicUtilities { struct QuickReleaseParameters; }
 struct DISMEMBER_DATA {
     int iLimb;
     int iCause;
-    BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > hKiller;
+    BSPointerHandle<Actor> hKiller;
 };
 
 class TaskQueueInterface {
@@ -220,7 +219,7 @@ public:
     void QueueNodeAttach(NiAVObject *apChildNode, NiNode *apNewParetNode, bool abFirstAvailable, bool abUpdateProperties);
     void QueueNodeDetach(NiAVObject *apObject);
     void QueueNodeRemoveAllChildren(NiNode *apNode);
-    void QueueBiped3DDetach(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahOwner, NiAVObject *apObject,
+    void QueueBiped3DDetach(BSPointerHandle<TESObjectREFR> ahOwner, NiAVObject *apObject,
                             bool abShouldRetarget3D);
     void QueueSSNRemoveObject(NiAVObject *apObject, int aiIndex);
     void QueueActorHitMe(Actor *apTarget, const HitData &arHitData);
@@ -239,7 +238,7 @@ public:
     void QueueActorGreetPlayer(Actor &arActor, TESTopicInfo *apInfo);
     void QueueActorStartCombat(Actor &arActor, Actor &arTarget, bool abPreferredTarget);
     void QueueActorStopCombat(Actor &arActor);
-    void QueueCombatEvent(BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ahActor, CombatQueuedEvent *apQueuedEvent);
+    void QueueCombatEvent(BSPointerHandle<Actor> ahActor, CombatQueuedEvent *apQueuedEvent);
     void QueueGetUpFromKnock(Actor &arActor);
     void QueueHavokInit(TESObjectREFR *apRef);
     void QueueHavokAdd(NiAVObject *ap3D, bhkWorld *apWorld, unsigned int auiGroup, BIPED_PART aIgnorePart);
@@ -283,9 +282,9 @@ public:
     void QueueActorMoveCharController(Actor *apActor, bool aClearNoSim);
     void QueueActorSetWorldCharController(Actor *apActor, bhkWorld *apWorld);
     void QueueDeleteActiveEffect(ActiveEffect *apEffect);
-    void QueueRemoveSpell(BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ahTargetActor, SpellItem *apSpell);
-    void QueueDispelSpell(BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ahTargetActor, MagicItem *apSpell);
-    void QueueSetDisplacementSpell(BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ahTargetActor, AlchemyItem *apPotion);
+    void QueueRemoveSpell(BSPointerHandle<Actor> ahTargetActor, SpellItem *apSpell);
+    void QueueDispelSpell(BSPointerHandle<Actor> ahTargetActor, MagicItem *apSpell);
+    void QueueSetDisplacementSpell(BSPointerHandle<Actor> ahTargetActor, AlchemyItem *apPotion);
     void QueueNonActorMagicCasterUpdate(TESObjectREFR &arCaster, float aDelta);
     void QueueQuickRelease(TESObjectREFR *apCaster, const MagicUtilities::QuickReleaseParameters &arParams);
     void QueueAttachDetachCastingAudioVisuals(Actor *apActor, MagicSystem::CastingSource aeSource, bool abAttach, bool abFresh);
@@ -313,15 +312,15 @@ public:
     void QueueRemovePerk(Actor *apActor, BGSPerk *apPerk, bool abTemporary);
     void QueueApplyPerk(Actor *apOwner, BGSPerk *apPerk, unsigned char acOldRank, unsigned char acNewRank);
     void QueueSendRaceSwitchComplete(Actor *apActor);
-    void QueueUpdateActorInWater(BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ahActor, bool abAdd);
-    void QueueActorDisarm(BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ahTarget,
-                          BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ahAttacker);
+    void QueueUpdateActorInWater(BSPointerHandle<Actor> ahActor, bool abAdd);
+    void QueueActorDisarm(BSPointerHandle<Actor> ahTarget,
+                          BSPointerHandle<Actor> ahAttacker);
     void QueueWeaponKillForce(const HitData &arHitData);
     void QueueSwapTextures(BSGeometry *apGeom, BGSTextureSet *apTextureSet);
     void QueueCullPlayerGeometry(bool abFirstPerson, bool abCull);
-    void QueueVATSEffectHighlight(const BSTSmartPointer<VatsEffectTarget, BSTSmartPointerIntrusiveRefCount> &arspTarget,
+    void QueueVATSEffectHighlight(const BSTSmartPointer<VatsEffectTarget> &arspTarget,
                                   const NiPointer<NiAVObject> &aspOccluder);
-    void QueueVATSOcclusionQuery(const BSTSmartPointer<VatsEffectTarget, BSTSmartPointerIntrusiveRefCount> &arspTarget);
+    void QueueVATSOcclusionQuery(const BSTSmartPointer<VatsEffectTarget> &arspTarget);
     void QueueVATSEffectDisable();
     void QueueTintScenegraph(NiAVObject *apRoot, const NiColorA &arColor);
     void QueuePlayerPassTime(int aiHours, bool abAllowAutoSave);
@@ -332,16 +331,16 @@ public:
     void QueueLooksMenuPick();
     void QueueSyncPowerArmorFurnitureVisuals(TESObjectREFR *apFurniture, bool abForceFurnitureUpdate, BGSInventoryItem *apTempItemToAdd,
                                              bool abHideCore, bool abRevealFurniture);
-    void QueueAddFollower(BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ahLeader,
-                          BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ahFollower, float afIntendedDistance);
+    void QueueAddFollower(BSPointerHandle<Actor> ahLeader,
+                          BSPointerHandle<Actor> ahFollower, float afIntendedDistance);
     void QueueActorHeadPostLoad(BSFaceGenPendingHeadData *apPendingHeadData);
     void QueueCallForHelp(Actor *apActor, Crime *apCrime);
-    void QueueAddActiveEffect(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahTarget, ActiveEffect &arEffect);
-    void QueueRemoveActiveEffect(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahTarget, ActiveEffect &arEffect);
-    void QueueTransferActiveEffect(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahFromTarget,
-                                   BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahToTarget, ActiveEffect &arEffect);
+    void QueueAddActiveEffect(BSPointerHandle<TESObjectREFR> ahTarget, ActiveEffect &arEffect);
+    void QueueRemoveActiveEffect(BSPointerHandle<TESObjectREFR> ahTarget, ActiveEffect &arEffect);
+    void QueueTransferActiveEffect(BSPointerHandle<TESObjectREFR> ahFromTarget,
+                                   BSPointerHandle<TESObjectREFR> ahToTarget, ActiveEffect &arEffect);
     void QueueBreakableParticleFX(unsigned int aMaterial, NiNode &arTarget);
-    void QueueReplaceHeadPart(BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ahActor, BGSHeadPart *apOldPart, BGSHeadPart *apNewPart);
+    void QueueReplaceHeadPart(BSPointerHandle<Actor> ahActor, BGSHeadPart *apOldPart, BGSHeadPart *apNewPart);
     void QueueRebuildBendableSpline(TESObjectREFR &arRef, bool aCreatePhysics, NiAVObject *apChildNode);
     void QueueRepairWorkshopObject(TESObjectREFR &arRef);
     void QueueProcessWorkshopSwitchEvent(TESObjectREFR &arWorkshop, TESObjectREFR &arRef, bool aOpen);
@@ -356,13 +355,13 @@ public:
     void QueueApplyMaterialSwap(NiAVObject *apRoot, BGSMaterialSwap *apSwapToApply, float aRemappingIndex, bool aUncullAfter,
                                 bool aForceUpgradeAfter);
     void QueueStartAnimatedCamera(const BSFixedString &arPayload, bool abApplyOffsets);
-    void QueueStopInteractingQuick(BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ahActor, bool abInstant, bool abMoveActor);
-    void QueueRemoveFromSkyCell(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahRef);
+    void QueueStopInteractingQuick(BSPointerHandle<Actor> ahActor, bool abInstant, bool abMoveActor);
+    void QueueRemoveFromSkyCell(BSPointerHandle<TESObjectREFR> ahRef);
     void QueueAlertActorsToDoorOpen(TESObjectREFR &arRef);
-    void QueueEquipItem(BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ahEquipper, TESBoundObject *apObj, bool abEquipLockState,
+    void QueueEquipItem(BSPointerHandle<Actor> ahEquipper, TESBoundObject *apObj, bool abEquipLockState,
                         bool abSilent);
     void QueueProjectile3DLoaded(Projectile *apProjectileRef);
-    void QueueInventoryItemStackUpdated(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > &ahOwner, TESBoundObject *apObject);
+    void QueueInventoryItemStackUpdated(BSPointerHandle<TESObjectREFR> &ahOwner, TESBoundObject *apObject);
     static void Instantiate(BSPackedTaskQueue &apQueue, BSPackedTaskQueue &apSecondayQueue);
     static void Shutdown();
     static TaskQueueInterface *GetInstance() { return pInstance; }

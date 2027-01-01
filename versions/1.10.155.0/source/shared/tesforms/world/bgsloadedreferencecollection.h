@@ -1,4 +1,7 @@
 #pragma once
+#include "shared/misc/handlemanager.h"
+#include "bscore/bsautolock.h"
+#include "bscore/bstscattertable.h"
 #include "bscore/bscoretypes.h"
 #include "bscore/bsreadwritelock.h"
 #include "bscore/bsscraparray.h"
@@ -60,7 +63,8 @@ enum FIND_OBJECT_FLAGS {
 class FindObjectIterator {
 public:
     struct ObjectData {
-        ObjectData(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahRef, const BGSObjectInstance &arObject, float afDistanceSquared);
+        ObjectData(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahRef, const BGSObjectInstance &arObject, float afDistanceSquared)
+            : hRef(ahRef), Object(arObject), fDistanceSquared(afDistanceSquared) {}
         BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hRef;
         BGSObjectInstance Object;
         float fDistanceSquared;

@@ -4,10 +4,20 @@
 #include "bssystem/bsfixedstring.h"
 #include "bssystem/bstsmartpointer.h"
 
-template <class T, template <class> class U> class BSTSmartPointer;
-template <class T> struct BSTSmartPointerIntrusiveRefCount;
-namespace BSScript { class ErrorLogger; class IFunction; class PropertyTypeInfo; class Stack; class StackFrame; }
-namespace BSScript { namespace Internal { class AutoPropGetFunction; class AutoPropSetFunction; class VirtualMachine; }}
+namespace BSScript {
+class ErrorLogger;
+class IFunction;
+class PropertyTypeInfo;
+class Stack;
+class StackFrame;
+}
+
+namespace BSScript {
+namespace Internal {
+class AutoPropGetFunction;
+class AutoPropSetFunction;
+class VirtualMachine;
+}}
 
 namespace BSScript {
 
@@ -19,7 +29,9 @@ public:
         WRITE_ONLY,
         READ_WRITE,
     };
-    PropertyTypeInfo(const BSFixedString &asParentObjName, const BSFixedString &asPropertyName, TypeInfo akType, Permissions aePermissions, const BSTSmartPointer<IFunction, BSTSmartPointerIntrusiveRefCount> &akGetFunc, const BSTSmartPointer<IFunction, BSTSmartPointerIntrusiveRefCount> &akSetFunc, unsigned int auiAutoVarIndex, unsigned int auiUserFlags, const BSFixedString &asDocString)
+    PropertyTypeInfo(const BSFixedString &asParentObjName, const BSFixedString &asPropertyName, TypeInfo akType, Permissions aePermissions,
+                     const BSTSmartPointer<IFunction> &akGetFunc, const BSTSmartPointer<IFunction> &akSetFunc, unsigned int auiAutoVarIndex,
+                     unsigned int auiUserFlags, const BSFixedString &asDocString)
         : sParentObjName(asParentObjName), sPropertyName(asPropertyName), kType(akType), ePermissions(aePermissions), uiAutoVarIndex(auiAutoVarIndex),
           uiUserFlags(auiUserFlags), sDocString(asDocString) {
         if ((ePermissions == READ_ONLY || ePermissions == READ_WRITE) && !QIsAutoProp())
@@ -27,11 +39,14 @@ public:
         if ((ePermissions == WRITE_ONLY || ePermissions == READ_WRITE) && !QIsAutoProp())
             kSetFunction = akSetFunc;
     }
+
     PropertyTypeInfo(const PropertyTypeInfo &arOther)
         : sParentObjName(arOther.sParentObjName), sPropertyName(arOther.sPropertyName), kType(arOther.kType), ePermissions(arOther.ePermissions),
           kGetFunction(arOther.kGetFunction), kSetFunction(arOther.kSetFunction), uiAutoVarIndex(arOther.uiAutoVarIndex), uiUserFlags(arOther.uiUserFlags),
           sDocString(arOther.sDocString) {}
+
     PropertyTypeInfo() : ePermissions(NONE), uiAutoVarIndex(uiInvalidAutoVarC), uiUserFlags(0), sDocString(BSFixedString::QEmptyString()) {}
+
     PropertyTypeInfo &operator=(const PropertyTypeInfo &arOther) {
         sParentObjName = arOther.sParentObjName;
         sPropertyName = arOther.sPropertyName;
@@ -44,10 +59,11 @@ public:
         sDocString = arOther.sDocString;
         return *this;
     }
+
     TypeInfo QType() const { return kType; }
     Permissions QPermissions() const { return ePermissions; }
-    void GetGetFunction(BSTSmartPointer<IFunction, BSTSmartPointerIntrusiveRefCount> &arkFunction) const;
-    void GetSetFunction(BSTSmartPointer<IFunction, BSTSmartPointerIntrusiveRefCount> &arkFunction) const;
+    void GetGetFunction(BSTSmartPointer<IFunction> &arkFunction) const;
+    void GetSetFunction(BSTSmartPointer<IFunction> &arkFunction) const;
     bool QIsAutoProp() const { return uiAutoVarIndex != uiInvalidAutoVarC; }
     unsigned int QAutoVarIndex() const { return uiAutoVarIndex; }
     unsigned int QUserFlags() const { return uiUserFlags; }
@@ -58,8 +74,8 @@ private:
     BSFixedString sPropertyName;
     TypeInfo kType;
     Permissions ePermissions;
-    BSTSmartPointer<IFunction, BSTSmartPointerIntrusiveRefCount> kGetFunction;
-    BSTSmartPointer<IFunction, BSTSmartPointerIntrusiveRefCount> kSetFunction;
+    BSTSmartPointer<IFunction> kGetFunction;
+    BSTSmartPointer<IFunction> kSetFunction;
     unsigned int uiAutoVarIndex;
     unsigned int uiUserFlags;
     BSFixedString sDocString;
@@ -73,6 +89,7 @@ protected:
 public:
     AutoPropGetFunction(const BSFixedString &asObjName, const BSFixedString &asPropName, const TypeInfo &akType, unsigned int auiVarIndex)
         : sObjName(asObjName), sPropName(asPropName), kRetType(akType), uiVarIndex(auiVarIndex) {}
+
     virtual const BSFixedString &GetName() const;
     virtual const BSFixedString &GetObjectTypeName() const;
     virtual const BSFixedString &GetStateName() const;
@@ -87,7 +104,8 @@ public:
     virtual unsigned int GetUserFlags() const;
     virtual const BSFixedString &GetDocString() const;
     virtual void InsertLocals(StackFrame &) const;
-    virtual IFunction::CallResult Call(const BSTSmartPointer<Stack, BSTSmartPointerIntrusiveRefCount> &apStack, ErrorLogger &arkErrorLogger, VirtualMachine &arkVM, bool abInScriptTasklet) const;
+    virtual IFunction::CallResult Call(const BSTSmartPointer<Stack> &apStack, ErrorLogger &arkErrorLogger, VirtualMachine &arkVM,
+                                       bool abInScriptTasklet) const;
     virtual const BSFixedString &GetSourceFilename() const;
     virtual bool TranslateIPToLineNumber(unsigned int, unsigned int &) const;
     virtual bool GetVarNameForStackIndex(unsigned int, BSFixedString &) const;
@@ -107,6 +125,7 @@ protected:
 public:
     AutoPropSetFunction(const BSFixedString &asObjName, const BSFixedString &asPropName, const TypeInfo &akType, unsigned int auiVarIndex)
         : sObjName(asObjName), sPropName(asPropName), kParamType(akType), uiVarIndex(auiVarIndex) {}
+
     virtual const BSFixedString &GetName() const;
     virtual const BSFixedString &GetObjectTypeName() const;
     virtual const BSFixedString &GetStateName() const;
@@ -121,7 +140,8 @@ public:
     virtual unsigned int GetUserFlags() const;
     virtual const BSFixedString &GetDocString() const;
     virtual void InsertLocals(StackFrame &) const;
-    virtual IFunction::CallResult Call(const BSTSmartPointer<Stack, BSTSmartPointerIntrusiveRefCount> &apStack, ErrorLogger &arkErrorLogger, VirtualMachine &arkVM, bool abInScriptTasklet) const;
+    virtual IFunction::CallResult Call(const BSTSmartPointer<Stack> &apStack, ErrorLogger &arkErrorLogger, VirtualMachine &arkVM,
+                                       bool abInScriptTasklet) const;
     virtual const BSFixedString &GetSourceFilename() const;
     virtual bool TranslateIPToLineNumber(unsigned int, unsigned int &) const;
     virtual bool GetVarNameForStackIndex(unsigned int auiIndex, BSFixedString &arsVariableName) const;

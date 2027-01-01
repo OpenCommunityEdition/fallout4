@@ -4,8 +4,10 @@
 #include "bssystem/bstsmartpointer.h"
 #include "game/script/bgsgamescriptprofiler.h"
 
-template <class T> struct BSTSmartPointerIntrusiveRefCount;
-namespace BSScript { namespace Internal { class IFuncCallQuery; }}
+namespace BSScript {
+namespace Internal {
+class IFuncCallQuery;
+}}
 
 namespace GameScript {
 
@@ -30,7 +32,7 @@ private:
 class ProfileCallQueryTranslator : public Internal::IProfileCallQuery {
     ProfileCallQueryTranslator(const ProfileCallQueryTranslator &);
 public:
-    ProfileCallQueryTranslator(const BSTSmartPointer<BSScript::Internal::IFuncCallQuery, BSTSmartPointerIntrusiveRefCount> &);
+    ProfileCallQueryTranslator(const BSTSmartPointer<BSScript::Internal::IFuncCallQuery> &);
     virtual void GetSelfVariable(BSScript::Variable &) const;
     virtual const BSFixedString &GetScriptName() const;
     virtual const BSFixedString &GetStateName() const;
@@ -38,7 +40,7 @@ public:
 private:
     ProfileCallQueryTranslator &operator=(const ProfileCallQueryTranslator &);
     void CallQuery() const;
-    BSTSmartPointer<BSScript::Internal::IFuncCallQuery, BSTSmartPointerIntrusiveRefCount> kQuery;
+    BSTSmartPointer<BSScript::Internal::IFuncCallQuery> kQuery;
     bool bQueryCalled;
     BSScript::Variable kSelfVar;
     BSFixedString sScriptName;

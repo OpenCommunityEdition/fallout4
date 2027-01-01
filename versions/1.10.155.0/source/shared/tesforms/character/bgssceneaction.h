@@ -11,7 +11,7 @@ class TESPackage;
 
 class BGSSceneAction {
 public:
-    virtual ~BGSSceneAction();
+    virtual ~BGSSceneAction() {}
     virtual bool Load(TESFile *apFile);
     virtual void InitItem(BGSScene *apParentScene);
     virtual void OnDelete() {}
@@ -20,7 +20,7 @@ public:
     virtual bool QIsLooping() const;
     virtual bool QFaceHeadTrackTarget(const BGSScene *) const;
     virtual SCENE_ACTION_TYPE GetActionType() const = 0;
-    virtual bool QActionCanEnd() const { return (iFlags >> 19) & 1; }
+    virtual bool QActionCanEnd() const { return (iFlags & 0x80000) ? true : false; }
     virtual bool IsPackageActive(BGSScene *, TESPackage *, Actor *) const;
     virtual void LoadGame(BGSScene *, BGSLoadFormBuffer *);
     virtual void SaveGame(BGSSaveFormBuffer *apSaveGameBuffer);
@@ -33,7 +33,11 @@ public:
     virtual void EndAction(BGSScene *);
     virtual void CleanUpActionActor(BGSScene *);
     virtual void UpdateAction(BGSScene *);
-    BGSSceneAction();
+    BGSSceneAction() : iActorID(0xFFFFFFFF), iStartPhase(0), iEndPhase(0), iFlags(0) {
+        bActive = 0;
+        bActionComplete = 0;
+        iUniqueID = 0;
+    }
     static BGSSceneAction *CreateAction(SCENE_ACTION_TYPE aeType);
     void SetStartPhase(unsigned int aiPhase) { iStartPhase = aiPhase; }
     void SetEndPhase(unsigned int aiPhase) { iEndPhase = aiPhase; }
@@ -43,14 +47,19 @@ public:
     unsigned int QEndPhase() const { return iEndPhase; }
     unsigned int QActor() const { return iActorID; }
     unsigned int QID() const;
-    bool QDontSetComplete() const { return (iFlags >> 13) & 1; }
-    void SetDontSetComplete(bool abComplete);
+    bool QDontSetComplete() const { return (iFlags & 0x2000) ? true : false; }
+    void SetDontSetComplete(bool abComplete) {
+        if (abComplete)
+            iFlags |= 0x2000;
+        else
+            iFlags &= ~0x2000;
+    }
     void SetActionCanEnd(bool);
     bool QComplete();
     void SetActionComplete(bool abDone);
     bool GetInPhaseRange(unsigned int aiNum);
     bool QActive() const;
-    void SetActive(bool abFlag);
+    void SetActive(bool abFlag) { bActive = abFlag; }
 protected:
     unsigned int iActorID;
     unsigned short iStartPhase;

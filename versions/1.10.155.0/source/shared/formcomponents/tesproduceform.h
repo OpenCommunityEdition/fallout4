@@ -12,7 +12,8 @@ class TESObjectREFR;
 namespace TESHarvestEvent {
 
 struct ItemHarvested {
-    ItemHarvested(const TESBoundObject *apItem, TESObjectREFR *apReferenceHarvested, const Actor *apBy);
+    ItemHarvested(const TESBoundObject *apItem, TESObjectREFR *apReferenceHarvested, const Actor *apBy)
+        : pItemHarvested(apItem), pReferenceHarvested(apReferenceHarvested), pHarvestedBy(apBy) {}
     const TESBoundObject *pItemHarvested;
     TESObjectREFR *pReferenceHarvested;
     const Actor *pHarvestedBy;

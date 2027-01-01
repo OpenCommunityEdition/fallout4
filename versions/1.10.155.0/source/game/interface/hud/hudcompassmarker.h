@@ -45,8 +45,8 @@ private:
     HUDMarkerData CompassMarkerData;
     BSFixedStringCS MajorFrameLabel;
     BSFixedStringCS MinorFrameLabel;
-    std::unique_ptr<BSGFxDisplayObject, std::default_delete<BSGFxDisplayObject> > spLocationIcon_mc;
-    std::unique_ptr<BSGFxDisplayObject, std::default_delete<BSGFxDisplayObject> > spMarkerShape_mc;
+    std::unique_ptr<BSGFxDisplayObject> spLocationIcon_mc;
+    std::unique_ptr<BSGFxDisplayObject> spMarkerShape_mc;
     float MarkerDistanceSqr;
     MARKER_TYPE eMapMarkerType;
 };

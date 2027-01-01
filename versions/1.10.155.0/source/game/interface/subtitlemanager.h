@@ -37,11 +37,11 @@ public:
 };
 
 struct SubtitleInfo {
-    SubtitleInfo(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahSpeaker, const BSFixedStringCS &arSubtitleText,
+    SubtitleInfo(BSPointerHandle<TESObjectREFR> ahSpeaker, const BSFixedStringCS &arSubtitleText,
                  TESTopicInfo *apTopicInfo, SUBTITLE_PRIORITY aePriority, float afDistFromPlayer)
         : hSpeaker(ahSpeaker), strSubtitleText(arSubtitleText), pTopicInfo(apTopicInfo), ePriority(aePriority), fDistFromPlayer(afDistFromPlayer) {}
 
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hSpeaker;
+    BSPointerHandle<TESObjectREFR> hSpeaker;
     BSFixedStringCS strSubtitleText;
     TESTopicInfo *pTopicInfo;
     SUBTITLE_PRIORITY ePriority;
@@ -64,7 +64,7 @@ public:
 protected:
     bool DisplayNextSubtitle();
     void ApplyDistanceCheck();
-    BSTArray<SubtitleInfo, BSTArrayHeapAllocator> SubtitlePriorityArray;
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hCurrentSpeaker;
+    BSTArray<SubtitleInfo> SubtitlePriorityArray;
+    BSPointerHandle<TESObjectREFR> hCurrentSpeaker;
     BSTValueEventSource<HUDSubtitleDisplayEvent> SubtitleDisplayData;
 };

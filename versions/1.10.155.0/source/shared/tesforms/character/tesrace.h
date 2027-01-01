@@ -1,4 +1,7 @@
 #pragma once
+#include "shared/tesforms/character/bgsequipindex.h"
+#include "bscore/bstarrayalg.h"
+#include "bscore/bstscattertable.h"
 #include "bscore/bstarray.h"
 #include "bscore/bsthashmap.h"
 #include "bsmain/iomanagerdef.h"
@@ -173,11 +176,11 @@ public:
     const char *GetModel(SEX aeSex, bool abChargen) const;
     const TESModel *GetTESModel(SEX aeSex, bool abChargen) const {
         const TESModel *pretmodel = abChargen ? &pSkeletonChargenModel[aeSex] : &pSkeletonModel[aeSex];
-        return pretmodel->GetModelNameLength() ? pretmodel : &pSkeletonModel[SEX_MALE];
+        return pretmodel->GetModelLength() ? pretmodel : &pSkeletonModel[SEX_MALE];
     }
     TESModel *GetTESModel(SEX aeSex, bool abChargen) {
         TESModel *pretmodel = abChargen ? &pSkeletonChargenModel[aeSex] : &pSkeletonModel[aeSex];
-        return pretmodel->GetModelNameLength() ? pretmodel : &pSkeletonModel[SEX_MALE];
+        return pretmodel->GetModelLength() ? pretmodel : &pSkeletonModel[SEX_MALE];
     }
     virtual void InitializeData();
     virtual void ClearData();
@@ -311,7 +314,7 @@ public:
     bool IsHeadPartInArray(BGSHeadPart *, SEX) const;
     TESModel *GetBodyTextureModel(SEX);
     void SetBodyTextureModel(SEX aeSex, const char *apFilename);
-    const char *QBehaviorGraph(SEX aeSex) const { return pBehaviorGraph[aeSex].GetModelName(); }
+    const char *QBehaviorGraph(SEX aeSex) const { return pBehaviorGraph[aeSex].GetModel(); }
     const BSFixedString &QBehaviorGraphProjectName(SEX) const;
     const BSFixedString &QRootBehaviorGraphName(SEX aeSex) const { return pRootBehaviorGraphName[aeSex]; }
     void InitializeRootBehaviorGraphNames();

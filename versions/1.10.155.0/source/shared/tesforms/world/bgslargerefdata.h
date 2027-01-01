@@ -1,4 +1,5 @@
 #pragma once
+#include "bscore/bstscattertable.h"
 #include "bscore/bsthashmap.h"
 
 class BSTArrayHeapAllocator;

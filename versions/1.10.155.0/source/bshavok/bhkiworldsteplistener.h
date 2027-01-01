@@ -9,7 +9,7 @@ template <class T> class NiPointer;
 
 class bhkIWorldStepListener {
 public:
-    virtual ~bhkIWorldStepListener();
+    virtual ~bhkIWorldStepListener() {}
 private:
     virtual void BeforeWholePhysicsUpdate_GenerateGraphImpl(int, hkTaskGraph *);
     virtual void BeforeWholePhysicsUpdate_FinishImpl();

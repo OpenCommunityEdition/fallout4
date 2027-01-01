@@ -118,7 +118,7 @@ public:
 protected:
     bool WriteBuffer(const char *, unsigned int, bool);
     bool ExpandFile(unsigned int);
-    BSTArray<PagedBuffer, BSTArrayHeapAllocator> BufferArray;
+    BSTArray<PagedBuffer> BufferArray;
     BSSystemFile PageFile;
     char *pWriteBuffer;
     unsigned int uiWriteBufferSize;

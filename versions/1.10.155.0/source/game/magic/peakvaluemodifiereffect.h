@@ -30,5 +30,5 @@ public:
     void FindListPosition();
     PeakValueModifierEffect *GetNext() const { return static_cast<PeakValueModifierEffect *>(spNext.GetPtr()); }
 private:
-    BSTSmartPointer<ActiveEffect, BSTSmartPointerIntrusiveRefCount> spNext;
+    BSTSmartPointer<ActiveEffect> spNext;
 };

@@ -41,9 +41,9 @@ public:
     virtual void InitItemImpl();
     char *GetFlags();
     void SetFlags(char);
-    bool GetRespawn() const { return (Data.cContFlags >> 1) & 1; }
+    bool GetRespawn() const { return (Data.cContFlags & 0x2) ? true : false; }
     void SetRespawn(bool);
-    bool QShowOwner() const { return (Data.cContFlags & 4) >> 2; }
+    bool QShowOwner() const { return (Data.cContFlags & 4u) >> 2; }
     void SetShowOwner(bool);
     BGSSoundDescriptorForm *GetOpenSound() const { return pOpenSound; }
     void SetOpenSound(BGSSoundDescriptorForm *apSound) { pOpenSound = apSound; }

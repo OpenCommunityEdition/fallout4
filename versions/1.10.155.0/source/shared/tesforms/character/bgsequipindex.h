@@ -6,7 +6,7 @@ class BGSSaveGameBuffer;
 
 class BGSEquipIndex {
 public:
-    BGSEquipIndex(unsigned int auiIndex);
+    BGSEquipIndex(unsigned int auiIndex) : uiIndex(auiIndex) {}
     unsigned int QIndex() const { return uiIndex; }
     bool QValid() const { return uiIndex != 0xFFFFFFFF; }
     bool operator==(BGSEquipIndex aEquipIndex) const { return uiIndex == aEquipIndex.uiIndex; }

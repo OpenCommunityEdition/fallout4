@@ -46,7 +46,7 @@ private:
 
 class ExtraInitActions : public BSExtraData {
 public:
-    ExtraInitActions() : BSExtraData(EXTRA_INIT_ACTIONS) {}
+    ExtraInitActions() : BSExtraData(EXTRA_INITACTIONS) {}
     virtual ~ExtraInitActions();
     InitActionI *Find(unsigned int aType) const;
     bool QEmpty() const { return !upHead; }

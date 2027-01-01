@@ -8,7 +8,7 @@ class hknpClosestHitCollector : public hknpCollisionQueryCollector {
 public:
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hknpClosestHitCollector);
     hknpClosestHitCollector();
-    virtual ~hknpClosestHitCollector();
+    virtual ~hknpClosestHitCollector() {}
     virtual void reset();
     virtual bool hasHit() const;
     virtual int getNumHits() const;

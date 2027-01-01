@@ -67,14 +67,14 @@ public:
     void ClearData();
     bool Load(TESFile *apFile);
     void InitItem(TESForm *apParentForm);
-    bool IsSeverablePart() const { return Data.cFlags & 1; }
-    bool IsExplodablePart() const { return (Data.cFlags >> 3) & 1; }
-    bool IsOnCripplePart() const { return (Data.cFlags >> 5) & 1; }
+    bool IsSeverablePart() const { return (Data.cFlags & 1) ? true : false; }
+    bool IsExplodablePart() const { return (Data.cFlags & 0x8) ? true : false; }
+    bool IsOnCripplePart() const { return (Data.cFlags & 0x20) ? true : false; }
     bool IsShowCrippleGeometryPart() const { return Data.cFlags >> 7; }
-    bool IsExplodeChanceAbsolute() const { return (Data.cFlags >> 6) & 1; }
-    bool IsHitReactionEnabled() const { return (Data.cFlags >> 1) & 1; }
-    bool IsHitReactionDefault() const { return (Data.cFlags >> 2) & 1; }
-    bool IsMeatCapSeverPart() const { return (Data.cFlags >> 4) & 1; }
+    bool IsExplodeChanceAbsolute() const { return (Data.cFlags & 0x40) ? true : false; }
+    bool IsHitReactionEnabled() const { return (Data.cFlags & 0x2) ? true : false; }
+    bool IsHitReactionDefault() const { return (Data.cFlags & 0x4) ? true : false; }
+    bool IsMeatCapSeverPart() const { return (Data.cFlags & 0x10) ? true : false; }
     bool IsDamageable() const;
     BGSBodyPartDefs::LIMB_ENUM GetPartType() const { return static_cast<BGSBodyPartDefs::LIMB_ENUM>(Data.cType); }
     float GetDamageMult() const { return Data.fDamageMult; }

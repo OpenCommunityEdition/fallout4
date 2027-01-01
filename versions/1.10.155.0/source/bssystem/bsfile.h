@@ -85,7 +85,7 @@ public:
     void EnableReadThroughStreamer(bool abEnable, unsigned int auiPriority);
     BSSystemFile *File();
     const BSSystemFile *File() const;
-    const char *FileName() const;
+    const char *FileName() const { return pFileName; }
     _SYSTEMTIME GetLastSaveTime();
     void Close();
     bool ChangeBufferSize(unsigned __int64 auiNewSize);
@@ -105,7 +105,7 @@ private:
 public:
     bool Prefetch(unsigned __int64 aiOffset, unsigned __int64 aiSize, unsigned int auiPriority);
     bool FileIsGood() { return m_bGood; }
-    unsigned __int64 Tell();
+    unsigned __int64 Tell() { return iAuxTrueFilePos != -1 ? iAuxTrueFilePos : uiTrueFilePos; }
     unsigned __int64 QTrueFilePos() { return uiTrueFilePos; }
     void SetTrueFilePos(unsigned __int64 aiVal) { uiTrueFilePos = aiVal; }
     char *QBuffer();
@@ -116,7 +116,7 @@ public:
     unsigned __int64 QResult();
     unsigned __int64 FileSize() { return uiFileSize; }
     void SetFileSize(unsigned __int64);
-    void CalculateFileSize();
+    void CalculateFileSize() { GetSize(); }
     BSFile &operator<<(unsigned int *arVal);
     BSFile &operator<<(int *arVal);
     BSFile &operator<<(unsigned short *arVal);
@@ -130,8 +130,14 @@ public:
     BSFile &operator<<(const unsigned char *arVal);
     BSFile &operator<<(const char *arVal);
     BSFile &operator<<(const double &arVal);
-    BSFile &operator<<(const float &arVal);
-    BSFile &operator<<(const unsigned int &arVal);
+    BSFile &operator<<(const float &arVal) {
+        uiResult = Write(&arVal, sizeof(arVal));
+        return *this;
+    }
+    BSFile &operator<<(const unsigned int &arVal) {
+        uiResult = Write(&arVal, sizeof(arVal));
+        return *this;
+    }
     BSFile &operator<<(const int &arVal);
     BSFile &operator<<(const unsigned short &arVal);
     BSFile &operator<<(const short &arVal);
@@ -148,7 +154,10 @@ public:
     BSFile &operator>>(BSStringT<wchar_t, -1, DynamicMemoryManagementPol> &arVal);
     BSFile &operator>>(double &arVal);
     BSFile &operator>>(float &arVal);
-    BSFile &operator>>(unsigned int &arVal);
+    BSFile &operator>>(unsigned int &arVal) {
+        uiResult = Read(&arVal, sizeof(arVal));
+        return *this;
+    }
     BSFile &operator>>(int &arVal);
     BSFile &operator>>(unsigned short &arVal);
     BSFile &operator>>(short &arVal);

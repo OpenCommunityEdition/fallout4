@@ -42,9 +42,9 @@ private:
     virtual void OnAddedToMenuStack();
     virtual void OnRemovedFromMenuStack();
 protected:
-    BSTArray<BSGFxShaderFXTarget *, BSTArrayHeapAllocator> ShaderFXObjectsA;
-    std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > pFilterHolder;
-    std::unique_ptr<ButtonHintBar, std::default_delete<ButtonHintBar> > pButtonHintBar_mc;
+    BSTArray<BSGFxShaderFXTarget *> ShaderFXObjectsA;
+    std::unique_ptr<BSGFxShaderFXTarget> pFilterHolder;
+    std::unique_ptr<ButtonHintBar> pButtonHintBar_mc;
 private:
     BSTArray<UIShaderFXInfo, BSTAlignedHeapArrayAllocator<16>::Allocator> CachedColorFXInfosA;
     BSTArray<UIShaderFXInfo, BSTAlignedHeapArrayAllocator<16>::Allocator> CachedBackgroundFXInfosA;

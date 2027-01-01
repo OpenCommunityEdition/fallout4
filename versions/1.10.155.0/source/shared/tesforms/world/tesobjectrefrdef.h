@@ -15,13 +15,13 @@ namespace TESObjectREFRDef {
 
 class IAliasFunctor {
 public:
-    virtual ~IAliasFunctor();
+    virtual ~IAliasFunctor() {}
     virtual BSContainer::ForEachResult operator()(const BGSRefAlias &) = 0;
 };
 
 class ILinkedReferenceFunctor {
 public:
-    virtual ~ILinkedReferenceFunctor();
+    virtual ~ILinkedReferenceFunctor() {}
     virtual BSContainer::ForEachResult operator()(BGSKeyword *, TESObjectREFR *) const = 0;
 };
 

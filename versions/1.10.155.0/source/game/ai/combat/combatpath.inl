@@ -108,7 +108,7 @@ void CombatPathRequest<T>::LoadGame(BGSLoadGameBuffer *apLoadGameBuffer) {
     PathingStreamLoadGame pathingStream(apLoadGameBuffer);
     BSTSmartPointer<BSPathingRequest> spPathingRequest;
     pathingStream.Read(spPathingRequest);
-    spRequest = static_cast<CombatPathingRequest *>(spPathingRequest.QPtr());
+    spRequest = static_cast<CombatPathingRequest *>(spPathingRequest.GetPtr());
 }
 
 template <class T, class U>

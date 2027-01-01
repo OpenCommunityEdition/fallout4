@@ -1,7 +1,10 @@
 #pragma once
 
 template <class T> class BSTThreadScrapFunction;
-namespace BSScript { class Variable; }
+
+namespace BSScript {
+class Variable;
+}
 
 namespace BSScript {
 
@@ -12,7 +15,8 @@ namespace {
 class ScopedVariableLock {
     ScopedVariableLock(const ScopedVariableLock &);
 public:
-    ScopedVariableLock(Variable *, const BSTThreadScrapFunction<void __cdecl(Variable &)> &, const BSTThreadScrapFunction<void __cdecl(Variable &)> &);
+    ScopedVariableLock(Variable *, const BSTThreadScrapFunction<void __cdecl(Variable &)> &,
+                       const BSTThreadScrapFunction<void __cdecl(Variable &)> &);
     ~ScopedVariableLock();
 private:
     ScopedVariableLock &operator=(const ScopedVariableLock &);

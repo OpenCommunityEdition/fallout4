@@ -3,7 +3,9 @@
 #include "bsaudio/bssoundhandle.h"
 #include "bscore/bscoretypes.h"
 #include "bscore/bsscraparray.h"
+#include "bscore/bstarray.h"
 #include "bscore/bstevent.h"
+#include "bscore/bsthashmap.h"
 #include "bscore/bstset.h"
 #include "bsdevices/xprefsettings.h"
 #include "bsmain/bspointerhandle.h"
@@ -27,9 +29,6 @@ class TESTopic;
 struct BGSActorCellEvent;
 struct BGSHotloadCompletedEvent;
 struct TESRegionSound;
-template <class T, class U, template <class, class> class V> class BSTHashMap;
-template <class T, class U> class BSPointerHandle;
-template <class T, class U> class BSTArray;
 template <class T, class U> struct BSTDefaultScatterTable;
 template <class T> class BSTEventSource;
 template <class T> struct BSTScatterTableDefaultHashPolicy;
@@ -63,13 +62,13 @@ private:
     NotInRegionFinder(const NotInRegionFinder &);
     NotInRegionFinder();
 public:
-    NotInRegionFinder(const BSTArray<TESRegionSound *, BSTArrayHeapAllocator> *);
+    NotInRegionFinder(const BSTArray<TESRegionSound *> *);
     BSContainer::ForEachResult operator()(unsigned int, BSSoundHandle *);
 private:
     NotInRegionFinder & operator=(const NotInRegionFinder &);
 public:
     BSScrapArray<unsigned int> SoundIDArray;
-    const BSTArray<TESRegionSound *, BSTArrayHeapAllocator> *pRegionSoundsA;
+    const BSTArray<TESRegionSound *> *pRegionSoundsA;
 };
 
 struct NonDialogSubCategory : public BSISoundCategory {
@@ -164,7 +163,7 @@ public:
 private:
     ChildMarkerSet & operator=(const ChildMarkerSet &);
 public:
-    BSTSet<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >, BSTScatterTableDefaultHashPolicy> Data;
+    BSTSet<BSPointerHandle<TESObjectREFR> > Data;
 };
 
 }  // namespace
@@ -199,7 +198,7 @@ public:
 private:
     static const unsigned __int64 SoundInitGracePeriodMS;
 public:
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > SpeakerRef;
+    BSPointerHandle<TESObjectREFR> SpeakerRef;
     BSSoundHandle VoiceSound;
     unsigned __int64 GraceEndTime;
     bool TreatAsDialogue;
@@ -244,7 +243,7 @@ public:
 protected:
     static const unsigned int SettingNameSizeC;
     static BSSpinLock IILookupLock;
-    static BSTHashMap<const Setting *, TESAudio::DuckingMgmt::InstancedIni *, BSTDefaultScatterTable> IILookupMap;
+    static BSTHashMap<const Setting *, TESAudio::DuckingMgmt::InstancedIni *> IILookupMap;
     SettingT<INISettingCollection> TheINI;
     unsigned short CachedVal;
     char SettingNameBuf[64];

@@ -21,7 +21,7 @@ public:
     void SetOrigin(const NiPoint3 &);
     int GetRefCount() { return iRefCount; }
     void DecRefCount();
-    void IncRefCount();
+    void IncRefCount() { BSAtomicIncrement(iRefCount); }
     void ModRefCount(short asVal);
     int GetActorCauseID() { return iActorCauseID; }
     static ActorCause * GetActorCauseByID(int aiActorCauseID);

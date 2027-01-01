@@ -49,7 +49,9 @@ public:
     hkFreeListArray<hknpShapeInstance, hkHandle<short, 32767, hknpShapeInstanceIdDiscriminant>, 8, hknpShapeInstance>::Iterator getShapeInstanceIterator() const;
     hkHandle<short, 32767, hknpShapeInstanceIdDiscriminant> getInstanceIdFromShapeKey(unsigned int) const;
     unsigned int getShapeKeyFromInstanceId(hkHandle<short, 32767, hknpShapeInstanceIdDiscriminant> id) const;
-    const hknpShapeInstance &getInstance(hkHandle<short, 32767, hknpShapeInstanceIdDiscriminant> instanceId) const;
+    const hknpShapeInstance &getInstance(hkHandle<short, 32767, hknpShapeInstanceIdDiscriminant> instanceId) const {
+        return m_instances[instanceId];
+    }
     void setInstanceEnabled(hkHandle<short, 32767, hknpShapeInstanceIdDiscriminant>, bool);
     void setInstanceShapeTag(hkHandle<short, 32767, hknpShapeInstanceIdDiscriminant>, unsigned short);
     unsigned int getChildShape(unsigned int, hknpShapeCollector *) const;

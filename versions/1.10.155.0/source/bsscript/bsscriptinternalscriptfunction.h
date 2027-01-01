@@ -1,4 +1,5 @@
 #pragma once
+#include "bssystem/bstsmartpointer.h"
 #include "bscore/bsscraparray.h"
 #include "bsscript/bsscriptbytecode.h"
 #include "bsscript/bsscriptifunction.h"
@@ -6,10 +7,17 @@
 #include "bsscript/bsscripttypeinfo.h"
 #include "bssystem/bsfixedstring.h"
 
-template <class T, template <class> class U> class BSTSmartPointer;
-template <class T> struct BSTSmartPointerIntrusiveRefCount;
-namespace BSScript { class ErrorLogger; class Stack; class StackFrame; }
-namespace BSScript { namespace Internal { class ScriptFunction; class VirtualMachine; }}
+namespace BSScript {
+class ErrorLogger;
+class Stack;
+class StackFrame;
+}
+
+namespace BSScript {
+namespace Internal {
+class ScriptFunction;
+class VirtualMachine;
+}}
 
 namespace BSScript {
 
@@ -41,9 +49,11 @@ public:
     ScriptFunction(CreationParameters &akParams);
     virtual ~ScriptFunction();
     unsigned int QLocalCount() const { return kDescTable.QLocalCount(); }
+
     void GetLocal(unsigned int auiLocal, BSFixedString &arsLocalName, TypeInfo &arkLocalType) const {
         kDescTable.GetLocal(auiLocal, arsLocalName, arkLocalType);
     }
+
     const VDescTable &QVDescTable() const { return kDescTable; }
     const ByteCode::PackedInstructionStream &QInstructions() const { return kInstructions; }
     virtual const BSFixedString &GetName() const;
@@ -60,7 +70,7 @@ public:
     virtual unsigned int GetUserFlags() const;
     virtual const BSFixedString &GetDocString() const;
     virtual void InsertLocals(StackFrame &arFrame) const;
-    virtual IFunction::CallResult Call(const BSTSmartPointer<Stack, BSTSmartPointerIntrusiveRefCount> &, ErrorLogger &, VirtualMachine &, bool) const;
+    virtual IFunction::CallResult Call(const BSTSmartPointer<Stack> &, ErrorLogger &, VirtualMachine &, bool) const;
     virtual const BSFixedString &GetSourceFilename() const;
     virtual bool TranslateIPToLineNumber(unsigned int auiIP, unsigned int &aruiLineNumber) const;
     virtual bool GetVarNameForStackIndex(unsigned int auiIndex, BSFixedString &arsVariableName) const;

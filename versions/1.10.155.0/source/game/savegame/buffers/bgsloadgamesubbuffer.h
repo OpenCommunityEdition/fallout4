@@ -36,7 +36,7 @@ protected:
 
 class BGSSaveLoadQueuedSubBufferMap {
 public:
-    typedef BSTHashMap<TESForm *, BGSLoadGameSubBuffer, BSTDefaultScatterTable> MapType;
+    typedef BSTHashMap<TESForm *, BGSLoadGameSubBuffer> MapType;
     BGSSaveLoadQueuedSubBufferMap();
     ~BGSSaveLoadQueuedSubBufferMap();
     void QueueSubBuffer(QUEUED_SUB_BUFFER_TYPE aeType, BGSLoadFormBuffer *apLoadFormBuffer, TESForm *apParentForm);
@@ -44,5 +44,5 @@ public:
     void ClearQueuedSubBuffer(TESForm *apForm);
 protected:
     void LoadQueuedSubBuffers(QUEUED_SUB_BUFFER_TYPE aeType);
-    BSTHashMap<TESForm *, BGSLoadGameSubBuffer, BSTDefaultScatterTable> QueuedSubBuffers[3];
+    BSTHashMap<TESForm *, BGSLoadGameSubBuffer> QueuedSubBuffers[3];
 };

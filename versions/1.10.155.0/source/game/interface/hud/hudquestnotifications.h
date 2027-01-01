@@ -28,7 +28,7 @@ private:
 
 class HUDObjectiveUpdates : public HUDComponentBase {
 public:
-    typedef BSTSmallArray<std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> >, 8> ObjectiveItemFXTargetsArray;
+    typedef BSTSmallArray<std::unique_ptr<BSGFxShaderFXTarget>, 8> ObjectiveItemFXTargetsArray;
     HUDObjectiveUpdates(const Scaleform::GFx::Value &arFlashObject, const char *apMemberName);
     virtual ~HUDObjectiveUpdates();
 private:
@@ -40,7 +40,7 @@ private:
     BSTValueEventSource<ObjectivesInWayOfXP> BlockingXPArea;
     BSTValueEventSink<HUDObjectiveDisplayEvent> CurrentObjective;
     BSTValueEventSink<ShowingExperienceEvent> ShowingExperience;
-    BSTSmallArray<std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> >, 8> ObjectiveItemFXTargetsA;
+    BSTSmallArray<std::unique_ptr<BSGFxShaderFXTarget>, 8> ObjectiveItemFXTargetsA;
     bool QueueClearObjectivesAfterFadeOut;
 };
 

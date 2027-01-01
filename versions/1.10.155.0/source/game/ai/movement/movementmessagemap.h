@@ -1,46 +1,97 @@
 #pragma once
 #include "bscore/bscoretypes.h"
 #include "bscore/bstfreelist.h"
+#include "bscore/bststatichashmap.h"
 
 class Actor;
 class MovementMessage;
-template <class T> struct BSTFreeListElem;
-template <int T> class ActorMovementMessageMap;
 
-template <int T>
+// Which member function of an actor handles a class of movement messages, for up to iMaxHandlers classes. Never allocates.
+template <int iMaxHandlers>
 class ActorMovementMessageMap {
 public:
     struct IMessageHandlerWrapper {
-        // TODO ~IMessageHandlerWrapper: DEPENDENT ~IMessageHandlerWrapper()
-        virtual BSContainer::ForEachResult operator()(Actor &, const MovementMessage &) = 0;
+        virtual ~IMessageHandlerWrapper() {}
+        virtual BSContainer::ForEachResult operator()(Actor &arActor, const MovementMessage &arMessage) = 0;
     };
-    template <class U>
-    struct MessageHandlerWrapper : public ActorMovementMessageMap<16>::IMessageHandlerWrapper {
-        typedef BSContainer::ForEachResult (Actor::*DerivedTypeHandlerPtr)(const U &);
+
+    template <class DerivedType>
+    struct MessageHandlerWrapper : public IMessageHandlerWrapper {
+        typedef BSContainer::ForEachResult (Actor::*DerivedTypeHandlerPtr)(const DerivedType &);
+
     private:
-        MessageHandlerWrapper(const ActorMovementMessageMap<16>::MessageHandlerWrapper<U> & apHandler);
+        MessageHandlerWrapper(const MessageHandlerWrapper<DerivedType> &apHandler);
+
     public:
-        MessageHandlerWrapper(BSContainer::ForEachResult (Actor::*apHandler)(const U &));
-        virtual BSContainer::ForEachResult operator()(Actor & arActor, const MovementMessage & arMessage);
+        MessageHandlerWrapper(DerivedTypeHandlerPtr apHandler) : pHandler(apHandler) {}
+        virtual BSContainer::ForEachResult operator()(Actor &arActor, const MovementMessage &arMessage) {
+            return (arActor.*pHandler)(static_cast<const DerivedType &>(arMessage));
+        }
+
     private:
-        const ActorMovementMessageMap<16>::MessageHandlerWrapper<U> & operator=(const ActorMovementMessageMap<16>::MessageHandlerWrapper<U> &);
-        BSContainer::ForEachResult (Actor::*pHandler)(const U &);
+        const MessageHandlerWrapper<DerivedType> &operator=(const MessageHandlerWrapper<DerivedType> &);
+
+        DerivedTypeHandlerPtr pHandler;
     };
+
+    // The place for a wrapper of any message class.
     struct RawMessageHandlerWrapperType {
-        // TODO RawMessageHandlerWrapperType: DEPENDENT RawMessageHandlerWrapperType()
-        // TODO Buffer: its type differs between instantiations, such as ?
+        RawMessageHandlerWrapperType() {}
+
+        typename std::aligned_storage<sizeof(MessageHandlerWrapper<MovementMessage>),
+                                      std::alignment_of<MessageHandlerWrapper<MovementMessage> >::value>::type Buffer;
     };
-    typedef BSTFreeListElem<ActorMovementMessageMap<16>::RawMessageHandlerWrapperType> FreeListElem;
-    typedef ActorMovementMessageMap<16>::MessageHandlerWrapper<MovementMessage> ?$MessageHandlerWrapper@VMovementMessage@@;
-    // TODO ActorMovementMessageMap: DEPENDENT ActorMovementMessageMap()
-    // TODO ActorMovementMessageMap: DEPENDENT ActorMovementMessageMap(const ActorMovementMessageMap<T> &)
+    typedef BSTFreeListElem<RawMessageHandlerWrapperType> FreeListElem;
+
+    ActorMovementMessageMap() {}
+
 private:
-    const ActorMovementMessageMap<T> & operator=(const ActorMovementMessageMap<T> &);
-    static ActorMovementMessageMap<16>::IMessageHandlerWrapper * GetHandlerWrapperFromFreeListElem(BSTFreeListElem<ActorMovementMessageMap<16>::RawMessageHandlerWrapperType> * apFreeListElem);
-    // TODO ~ActorMovementMessageMap: DEPENDENT ~ActorMovementMessageMap()
+    ActorMovementMessageMap(const ActorMovementMessageMap<iMaxHandlers> &);
+    const ActorMovementMessageMap<iMaxHandlers> &operator=(const ActorMovementMessageMap<iMaxHandlers> &);
+
+    static IMessageHandlerWrapper *GetHandlerWrapperFromFreeListElem(FreeListElem *apFreeListElem) {
+        return reinterpret_cast<IMessageHandlerWrapper *>(&apFreeListElem->Elem());
+    }
+
 public:
-    BSContainer::ForEachResult ProcessMessage(Actor & arActor, const MovementMessage & arMessage) const;
-    // TODO MessageTypeToMessageHandlerWrapperMap: its type differs between instantiations, such as ?
+    ~ActorMovementMessageMap() {}
+
+    // Replaces the handler that the class has. Returns false without a handler, or without a place for it.
+    template <class DerivedType>
+    bool RegisterMessageHandler(BSContainer::ForEachResult (Actor::*apHandler)(const DerivedType &)) {
+        bool bresult = false;
+        if (apHandler) {
+            UnregisterMessageHandler<DerivedType>();
+            FreeListElem *pfreeElem;
+            if (MessageTypeWrappers.Allocate(pfreeElem)) {
+                new (&pfreeElem->Elem()) MessageHandlerWrapper<DerivedType>(apHandler);
+                bresult = MessageTypeToMessageHandlerWrapperMap.SetAt(DerivedType::GetClassType(), pfreeElem);
+            }
+        }
+        return bresult;
+    }
+
+    template <class DerivedType>
+    bool UnregisterMessageHandler() {
+        bool bret = false;
+        FreeListElem *pprevElem;
+        if (MessageTypeToMessageHandlerWrapperMap.RemoveAt(DerivedType::GetClassType(), pprevElem)) {
+            MessageTypeWrappers.Deallocate(pprevElem);
+            bret = true;
+        }
+        return bret;
+    }
+
+    BSContainer::ForEachResult ProcessMessage(Actor &arActor, const MovementMessage &arMessage) const {
+        BSContainer::ForEachResult eret = BSContainer::Continue;
+        FreeListElem *pprevElem;
+        if (MessageTypeToMessageHandlerWrapperMap.GetAt(arMessage.GetType(), pprevElem) && pprevElem)
+            eret = (*GetHandlerWrapperFromFreeListElem(pprevElem))(arActor, arMessage);
+        return eret;
+    }
+
 private:
-    BSTStaticFreeList<ActorMovementMessageMap<16>::RawMessageHandlerWrapperType, T> MessageTypeWrappers;
+    BSTStaticFreeList<RawMessageHandlerWrapperType, iMaxHandlers> MessageTypeWrappers;
+    typename BSTStaticHashMapBase<unsigned int, FreeListElem *, iMaxHandlers, BSTScatterTableDefaultHashPolicy>::HashMapType
+        MessageTypeToMessageHandlerWrapperMap;
 };

@@ -77,10 +77,10 @@ protected:
     BSSpinLock ScenegraphLock;
     ShadowSceneNode *pShadowNode;
     NiNode *pSchemeParentNodesA[8];
-    BSTArray<MenuLight *, BSTArrayHeapAllocator> LightingSchemes;
+    BSTArray<MenuLight *> LightingSchemes;
     INTERFACE_LIGHT_SCHEME eLightScheme;
-    BSTArray<INTERFACE_LIGHT_SCHEME, BSTArrayHeapAllocator> LightSchemeStackA;
-    BSTArray<NiPointer<ImageSpaceModifierInstance>, BSTArrayHeapAllocator> ImageSpaceMods;
+    BSTArray<INTERFACE_LIGHT_SCHEME> LightSchemeStackA;
+    BSTArray<NiPointer<ImageSpaceModifierInstance> > ImageSpaceMods;
     NiPoint3 kLastCameraTranslate;
     NiMatrix3 kLastCameraRotate;
     NiFrustum kLastCameraFrustum;

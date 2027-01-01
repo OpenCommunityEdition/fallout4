@@ -34,7 +34,11 @@ public:
         RuleData();
         void *SavePropertyDataChunkStart();
         unsigned int SavePropertyDataChunkSize() const { return 6; }
-        void ClearPropertyData();
+        void ClearPropertyData() {
+            fCompareVal = 0.0f;
+            ucPropertyBridgeArrayIndex = 255;
+            ucOperator = 0;
+        }
         BGSInstanceNamingRules::RuleData::Operator QOp() const {
             return static_cast<BGSInstanceNamingRules::RuleData::Operator>(ucOperator);
         }

@@ -32,7 +32,7 @@ struct ActiveEffectIcon {
 };
 
 struct PlayerActiveEffectData {
-    PlayerActiveEffectData(const BSTSmartPointer<ActiveEffect, BSTSmartPointerIntrusiveRefCount> &arspEffect);
+    PlayerActiveEffectData(const BSTSmartPointer<ActiveEffect> &arspEffect);
     bool operator==(const PlayerActiveEffectData &arRHS) const;
     bool ShouldDisplayOnPipboy() const;
     bool ShouldDisplayOnHUD() const;
@@ -41,9 +41,9 @@ struct PlayerActiveEffectData {
     float GetFullDuration() const;
     PipboyInventoryData::ITEM_ICON_ID QItemIconID() const;
     EffectIconColor QColor() const { return eColor; }
-    const BSTSmartPointer<ActiveEffect, BSTSmartPointerIntrusiveRefCount> &QEffect() const;
+    const BSTSmartPointer<ActiveEffect> &QEffect() const;
 private:
-    BSTSmartPointer<ActiveEffect, BSTSmartPointerIntrusiveRefCount> spEffect;
+    BSTSmartPointer<ActiveEffect> spEffect;
     PipboyInventoryData::ITEM_ICON_ID eEffectID;
     EffectIconColor eColor;
 };

@@ -31,9 +31,12 @@ public:
     bool QCCBumper() const;
     void SetCCTriggerOnly(bool abTriggerOnlyCollision);
     bool GetCCTriggerOnly() const;
-    COL_LAYER GetLayer() const;
-    void SetLayer(COL_LAYER aeLayer);
-    BIPED_PART GetBipedPart() const;
+    COL_LAYER GetLayer() const { return static_cast<COL_LAYER>(uiFilter & 0x7F); }
+    void SetLayer(COL_LAYER aeLayer) {
+        uiFilter &= ~0x7F;
+        uiFilter |= aeLayer & 0x7F;
+    }
+    BIPED_PART GetBipedPart() const { return static_cast<BIPED_PART>((uiFilter >> 8) & 0x1F); }
     unsigned int GetPart() const { return (uiFilter >> 8) & 0x1F; }
     void SetPart(unsigned int);
     unsigned int GetGroup() const;

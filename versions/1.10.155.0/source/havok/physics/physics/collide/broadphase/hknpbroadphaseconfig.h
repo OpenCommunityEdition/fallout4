@@ -24,7 +24,7 @@ public:
     static const hkClass &staticClass();
     hknpBroadPhaseConfig(hkFinishLoadedObjectFlag);
     hknpBroadPhaseConfig();
-    virtual ~hknpBroadPhaseConfig();
+    virtual ~hknpBroadPhaseConfig() {}
     static const hkInternalClassMember Members[];
 };
 

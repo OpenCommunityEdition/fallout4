@@ -14,9 +14,16 @@ struct TESTopicInfoEvent;
 struct TerminalMenuItemRunEvent;
 template <class T> class BSTEventSource;
 template <class T> struct BSTSingletonSDMOpStaticBuffer;
-template <class T> struct BSTSmartPointerIntrusiveRefCount;
-namespace BSScript { class IVirtualMachine; }
-namespace GameScript { class FragmentEventHandler; class FragmentSystem; class HandlePolicy; }
+
+namespace BSScript {
+class IVirtualMachine;
+}
+
+namespace GameScript {
+class FragmentEventHandler;
+class FragmentSystem;
+class HandlePolicy;
+}
 
 namespace GameScript {
 
@@ -40,7 +47,7 @@ private:
     GameVM &rGameVM;
     FragmentSystem &rFragmentSystem;
     HandlePolicy &rHandlePolicy;
-    BSTSmartPointer<BSScript::IVirtualMachine, BSTSmartPointerIntrusiveRefCount> spVM;
+    BSTSmartPointer<BSScript::IVirtualMachine> spVM;
 };
 
 }  // namespace GameScript

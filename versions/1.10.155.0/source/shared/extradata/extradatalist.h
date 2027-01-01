@@ -1,4 +1,7 @@
 #pragma once
+#include "shared/misc/handlemanager.h"
+#include "bscore/bstscattertable.h"
+#include "bscore/bsthashmap.h"
 #include "bscore/bsautolock.h"
 #include "bscore/bsreadwritelock.h"
 #include "bsmain/iomanagerdef.h"

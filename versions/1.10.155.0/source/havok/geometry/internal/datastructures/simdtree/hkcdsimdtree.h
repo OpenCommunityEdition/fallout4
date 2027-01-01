@@ -61,30 +61,30 @@ struct hkcdSimdTree : public hkBaseObject {
         hkVector4f m_z;
     };
     struct LeafCollector {
-        virtual ~LeafCollector();
+        virtual ~LeafCollector() {}
         virtual void addLeaves(const unsigned int *, int) = 0;
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(LeafCollector);
     };
     struct PairCollector {
-        virtual ~PairCollector();
+        virtual ~PairCollector() {}
         virtual void addPairs(const unsigned int *, const unsigned int *, int) = 0;
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(PairCollector);
     };
     struct IParallelBuild {
         struct IRunnable {
-            virtual ~IRunnable();
+            virtual ~IRunnable() {}
             virtual void run() = 0;
             HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(IRunnable);
         };
-        virtual ~IParallelBuild();
+        virtual ~IParallelBuild() {}
         virtual void buildBranches(IParallelBuild::IRunnable *, int) = 0;
         virtual void branchCompleted(int, int, int, int) = 0;
         virtual void waitForCompletion() = 0;
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(IParallelBuild);
     };
     struct BuildContext {
-        virtual ~BuildContext();
-        virtual void onBuildHierarchy(bool multithreaded, int numBranches, int reservedNodes);
+        virtual ~BuildContext() {}
+        virtual void onBuildHierarchy(bool multithreaded, int numBranches, int reservedNodes) {}
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(BuildContext);
         BuildContext();
         IParallelBuild *m_parallel;
@@ -95,7 +95,7 @@ struct hkcdSimdTree : public hkBaseObject {
         hkArray<hkVector4f, hkContainerHeapAllocator> m_points;
     };
     struct ICustomRefit {
-        virtual ~ICustomRefit();
+        virtual ~ICustomRefit() {}
         virtual void getLeafAabb(unsigned int, hkAabb *) const = 0;
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(ICustomRefit);
     };
@@ -116,7 +116,7 @@ struct hkcdSimdTree : public hkBaseObject {
     static const hkClass &staticClass();
     hkcdSimdTree(hkFinishLoadedObjectFlag f);
     hkcdSimdTree();
-    virtual ~hkcdSimdTree();
+    virtual ~hkcdSimdTree() {}
     void clear();
     int getMemoryFootPrint() const;
     bool isEmpty() const;
@@ -152,7 +152,7 @@ struct hkcdDynamicSimdTree : public hkcdSimdTree {
         unsigned int m_child : 2;
     };
     struct AabbProvider {
-        virtual ~AabbProvider();
+        virtual ~AabbProvider() {}
         virtual void getAabbs(const hkIntVector &, int, hkAabb *) const = 0;
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(AabbProvider);
     };

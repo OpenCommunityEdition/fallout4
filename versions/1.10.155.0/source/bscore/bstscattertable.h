@@ -1,8 +1,8 @@
 #pragma once
 #include <new>
-#include <utility>
 #include "bscore/bsassert.h"
 #include "bscore/bscoretypes.h"
+#include "bscore/bscoreutils.h"
 #include "bscore/bscrc32.h"
 #include "bscore/memorymanager.h"
 
@@ -73,7 +73,7 @@ public:
     typedef typename Traits::EntryType EntryType;
     typedef typename Traits::HashType HashType;
 
-    struct NoOpPrevValueFunctor {
+    struct NoOpPreviousValueFunctor {
         void operator=(const VT &) {}
     };
 
@@ -194,7 +194,7 @@ public:
     template <class ValueStore>
     bool GetAt(const EntryType *apTable, unsigned int auiHashValue, const KT &aKey, ValueStore &aValue) const {
         const EntryType *pEntry = GetAt(apTable, auiHashValue, aKey);
-        bool bFound = pEntry != nullptr;
+        bool bFound = pEntry ? true : false;
         if (bFound)
             aValue = pEntry->QValue();
         return bFound;
@@ -391,10 +391,10 @@ public:
         : uiSize(auiSize ? RoundUp(auiSize) : 0), uiFree(uiSize), uiLastFree(uiSize), pTerminator(QTerminatorAddr()) SCATTER_TABLE_DEBUG(, uiStamp(0)) {}
 
     void Swap(BSTScatterTableKernel &arRhs) {
-        std::swap(arRhs.uiSize, uiSize);
-        std::swap(arRhs.uiFree, uiFree);
-        std::swap(arRhs.uiLastFree, uiLastFree);
-        std::swap(arRhs.pTerminator, pTerminator);
+        BSSwap(uiSize, arRhs.uiSize);
+        BSSwap(uiFree, arRhs.uiFree);
+        BSSwap(uiLastFree, arRhs.uiLastFree);
+        BSSwap(pTerminator, arRhs.pTerminator);
     }
 
 protected:
@@ -418,6 +418,7 @@ public:
     typedef typename Traits::EntryType EntryType;
     typedef typename Traits::HashType HashType;
     typedef typename Traits::AllocType AllocType;
+    typedef typename BaseType::NoOpPreviousValueFunctor NoOpPreviousValueFunctor;
 
     struct ConstIterator {
         friend class BSTScatterTableBase<Traits>;
@@ -553,7 +554,7 @@ protected:
     }
 
     bool SetAtImpl(const KT &aKey, const VT &aValue) {
-        NoOpPrevValueFunctor PreviousValue;
+        NoOpPreviousValueFunctor PreviousValue;
         return SetAtImpl(aKey, aValue, PreviousValue);
     }
 
@@ -567,7 +568,7 @@ protected:
     }
 
     bool SetAtIfNotPresentImpl(const KT &aKey, const VT &aValue) {
-        NoOpPrevValueFunctor PreviousValue;
+        NoOpPreviousValueFunctor PreviousValue;
         return SetAtIfNotPresentImpl(aKey, aValue, PreviousValue);
     }
 
@@ -765,7 +766,7 @@ protected:
 
     void SwapImpl(BSTScatterTableBase &arOther) {
         BaseType::Swap(arOther);
-        std::swap(arOther.pTable, pTable);
+        BSSwap(pTable, arOther.pTable);
     }
 
 private:

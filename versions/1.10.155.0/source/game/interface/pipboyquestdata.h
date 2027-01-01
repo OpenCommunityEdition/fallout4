@@ -1,4 +1,5 @@
 #pragma once
+#include "bscore/bstarray.h"
 #include "bscore/bstevent.h"
 #include "bscore/bsthashmap.h"
 #include "game/interface/pipboyarray.h"
@@ -13,7 +14,6 @@ class PipboyObject;
 class PipboyQuestData;
 class PipboyThrottleManager;
 class TESQuest;
-template <class T, class U> class BSTArray;
 template <class T, class U> struct BSTDefaultScatterTable;
 template <class T, class U> struct BSTTuple;
 template <class T> class BSTEventSource;
@@ -93,5 +93,5 @@ private:
     static const BSTTuple<TESQuest *, unsigned __int64> MiscQuestKeySC;
     unsigned int uiSortIndex;
     PipboyArray &rQuestArray;
-    BSTHashMap<BSTTuple<TESQuest *, unsigned __int64>, BSTArray<BGSInstancedQuestObjective, BSTArrayHeapAllocator> *, BSTDefaultScatterTable> ObjectivesByQuest;
+    BSTHashMap<BSTTuple<TESQuest *, unsigned __int64>, BSTArray<BGSInstancedQuestObjective> *> ObjectivesByQuest;
 };

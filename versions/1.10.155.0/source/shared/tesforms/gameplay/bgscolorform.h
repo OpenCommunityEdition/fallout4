@@ -12,7 +12,7 @@ public:
     virtual void ClearData();
     virtual void InitItemImpl();
     virtual bool Load(TESFile *apFile);
-    unsigned int QColor() const;
+    unsigned int QColor() const { return (uiFlags & 0x2) ? 0 : uiColor; }
     void SetColor(unsigned int);
     float QRemappingIndex() const;
     void SetRemappingIndex(float);

@@ -1,4 +1,5 @@
 #pragma once
+#include "gamebryo/corelibs/nimain/niavobject.h"
 #include "bsshader/imagespacedata.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"

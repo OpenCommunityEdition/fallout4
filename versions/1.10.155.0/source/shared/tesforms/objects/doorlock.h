@@ -15,7 +15,7 @@ class DoorLock {
 public:
     DoorLock(TESObjectREFR *apDoorRef);
     DoorLock();
-    ~DoorLock();
+    ~DoorLock() {}
     void SetFromDoorRef(TESObjectREFR *apDoorRef);
     bool CanActorIgnoreDoorLock(const ActorLockData &apActor, bool abmovement) const;
     bool CanActorIgnoreDoorLock(Actor *, bool, bool) const;

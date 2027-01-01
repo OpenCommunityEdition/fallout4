@@ -86,9 +86,9 @@ protected:
 private:
     virtual BSEventNotifyControl ProcessEvent(const ControlsRemappedEvent &, BSTEventSource<ControlsRemappedEvent> *);
 public:
-    static const int NO_GROUP;
+    static const int NO_GROUP = 0;
 private:
-    BSTArray<HelpMessageManager::Data, BSTArrayHeapAllocator> ActiveArray;
+    BSTArray<HelpMessageManager::Data> ActiveArray;
     unsigned int uiCurrentMessageIndex;
     int iCurrentMessageGroup;
     BSSpinLock HelpMessageArrayLock;

@@ -93,7 +93,7 @@ class hknpBSWorld : public hknpWorld {
 public:
     HK_DECLARE_CLASS_ALLOCATOR(hknpBSWorld);
     hknpBSWorld(const hknpWorldCinfo &arInfo);
-    virtual ~hknpBSWorld();
+    virtual ~hknpBSWorld() {}
     static void DeferPhysicsCommands(bool aDefer);
     static void RegisterDeferredCommandThread();
     static void ProcessDeferredCommands();
@@ -200,14 +200,14 @@ public:
     typedef void (*POBJECTRECFUNC)(bhkNPCollisionObject *, bhkWorldNS::ObjectRecData &);
     virtual bool Update(unsigned int auiUpdateFlags);
     virtual void Init(const hknpWorldCinfo &arhknpWInfo);
-    virtual const NiRTTI *GetRTTI() const;
+    virtual const NiRTTI *GetRTTI() const { return &ms_RTTI; }
     BHK_DECLARE_ALIGNED_ALLOCATOR();
     bhkWorld(const hknpWorldCinfo &arhknpWInfo);
     virtual ~bhkWorld();
     void KillCinfo(bool);
     void SetOrigin(const NiPoint3 &arOrigin);
     void GetOrigin(NiPoint3 &arOrigin) const;
-    const hkVector4f &GethkOrigin() const;
+    const hkVector4f &GethkOrigin() const { return Origin; }
     void SethkOrigin(const hkVector4f &arOrigin);
     const hkVector4f &GetGravity() const;
     void AddTrapListener(bhkTrapListener *apListener);
@@ -216,9 +216,9 @@ public:
     void BuildClothJobsForStep(BSJobs::JobList *apJobList, bool (*apFilter)(BSClothUtils::BSTransformSet *));
     void FinishClothStep();
     bool IsBodyAdded(hknpBodyId bodyId) const;
-    bool QEnabled() const;
-    void SetEnabled(bool abTF);
-    bhkTrapListener *QTrapListener() const;
+    bool QEnabled() const { return bEnabled; }
+    void SetEnabled(bool abTF) { bEnabled = abTF; }
+    bhkTrapListener *QTrapListener() const { return pTrapListener; }
     static void InitSystem();
     static void QuitSystem();
     static void GarbageCollectHavokThreadMemory();
@@ -259,23 +259,23 @@ public:
     static void DoEnableCollision(bhkNPCollisionObject *apCollision, bhkWorldNS::ObjectRecData &arData);
     bool SaveSnapshot(const char *apFileName);
     static void SetInitGroupDuringAdd(bool);
-    static bool QInitGroupDuringAdd();
-    static void SetAddBipedWhenKeyframed(bool ab);
-    static bool QAddBipedWhenKeyframed();
-    static void SetDebrisMaxVelocity(float af);
+    static bool QInitGroupDuringAdd() { return bInitGroupDuringAdd; }
+    static void SetAddBipedWhenKeyframed(bool ab) { bAddBipedWhenKeyframed = ab; }
+    static bool QAddBipedWhenKeyframed() { return bAddBipedWhenKeyframed; }
+    static void SetDebrisMaxVelocity(float af) { fDebrisMaxVelocity = af; }
     static float QDebrisMaxVelocity();
-    static void SetDebrisMinExtent(float af);
+    static void SetDebrisMinExtent(float af) { fDebrisMinExtent = af; }
     static float QDebrisMinExtent();
     static float QMaxPickTime();
-    static void SetMaxPickTimeNormal(float afTime);
+    static void SetMaxPickTimeNormal(float afTime) { fMaxPickTime = afTime; }
     static float QMaxPickTimeNormal();
-    static void SetMaxPickTimeVATS(float afTime);
+    static void SetMaxPickTimeVATS(float afTime) { fMaxPickTimeVATS = afTime; }
     static float QMaxPickTimeVATS();
-    static void SetVatsReplay(bool abValue);
+    static void SetVatsReplay(bool abValue) { bVatsReplay = abValue; }
     static bool QVatsReplay();
     static void ClearPickData();
     static void SetPickCountOverride(bool abVal);
-    static bool QPickCountOverride();
+    static bool QPickCountOverride() { return bPickCountOverride; }
     static bool QPickTimeOverMax();
     void AddPhysicsStepListener(bhkIWorldStepListener &arListener);
     bool RemovePhysicsStepListener(bhkIWorldStepListener &arListener);
@@ -289,13 +289,13 @@ public:
     hknpPhysicsSystem *CreatePhysicsSystemInstance(hknpPhysicsSystemData &arPhysicsSystem, const hkTransformf &arInitialTransf);
     hknpRagdoll *CreateRagdollInstance(hknpRagdollData &arPhysicsSystem, const hkTransformf &arInitialTransf);
     hkbnpPhysicsInterface *QPhysicsInterface() const;
-    static float QPrevUpdateTimeRemainder();
-    static float QUpdateTimeRemainder();
-    static float QUpdateTime();
-    static unsigned int QNumUpdateSteps();
-    static unsigned int QNumClothUpdateSteps();
-    static float QStepTime();
-    static float QDeltaTime();
+    static float QPrevUpdateTimeRemainder() { return fPrevFramePhysicsUpdateReminderS; }
+    static float QUpdateTimeRemainder() { return fPhysicsUpdateRemainderS; }
+    static float QUpdateTime() { return fPhysicsUpdateTimeS; }
+    static unsigned int QNumUpdateSteps() { return uiNumPhysicsStepsS; }
+    static unsigned int QNumClothUpdateSteps() { return uiNumClothStepsS; }
+    static float QStepTime() { return fStepTimeS; }
+    static float QDeltaTime() { return fDeltaTimeS; }
     static hclBSClothParameterizedWindAction *GetRandomWindActionFromPool();
     hclBSWorld *QClothWorld();
     void SetBodyAdditionMode(hknpWorld::AdditionMode aeAdditionMode);
@@ -386,31 +386,34 @@ public:
     void SetStartEnd(const NiPoint3 &arStart, const NiPoint3 &arEnd);
     void SetStartEnd(const hkVector4f &arStart, const hkVector4f &arEnd);
     void SetClosestCollector(hknpClosestHitCollector *apCollector);
-    void SetAllCollector(hknpAllHitsCollector *apCollector);
+    void SetAllCollector(hknpAllHitsCollector *apCollector) {
+        pnpCollector = apCollector;
+        eCollectorType = ALL_HIT;
+    }
     void SetFilter(CFilter aiFilter);
     CFilter GetFilter() const;
-    void SetCustomCollideLayers(unsigned __int64 aCustomCollideLayers);
-    bool UsesCustomCollideLayers() const;
-    unsigned __int64 QCustomCollideLayers() const;
+    void SetCustomCollideLayers(unsigned __int64 aCustomCollideLayers) { CustomCollideLayers = aCustomCollideLayers; }
+    bool UsesCustomCollideLayers() const { return CustomCollideLayers != 0; }
+    unsigned __int64 QCustomCollideLayers() const { return CustomCollideLayers; }
     void SetQueryFlags(unsigned int uiFlags);
     void Reset();
-    const hknpRayCastQuery &QQuery() const;
-    const hknpRayCastQueryResult &QResult() const;
+    const hknpRayCastQuery &QQuery() const { return npCastQuery; }
+    const hknpRayCastQueryResult &QResult() const { return npResult; }
     const hknpBody *GetBody() const;
     hknpBodyId QBodyId() const;
     NiAVObject *GetNiAVObject(const hknpRayCastQueryResult &arResult) const;
     NiAVObject *GetNiAVObject() const;
     const hknpBSWorld *QCastWorld() const;
-    hknpCollisionQueryCollector *QCollector() const;
-    bool HasAllCollector() const;
+    hknpCollisionQueryCollector *QCollector() const { return pnpCollector; }
+    bool HasAllCollector() const { return (eCollectorType & 0xFFFFFFFD) == 0; }
     int GetAllCollectorRayHitSize() const;
     bool GetAllCollectorRayHitAt(unsigned int auiIdx, hknpRayCastQueryResult &arOut) const;
     void SortAllCollectorHits();
     void AddAllCollectorRayHit(const hknpCollisionResult &hit);
     void SetHitFraction(float afFraction);
-    void SetIncrementPickTime(bool aValue);
-    void SetAllowFailedPicks(bool aValue);
-    bool GetPickFailed() const;
+    void SetIncrementPickTime(bool aValue) { IncrementPickTime = aValue; }
+    void SetAllowFailedPicks(bool aValue) { AllowFailedPicks = aValue; }
+    bool GetPickFailed() const { return bPickFailed; }
     bool HasHit() const;
     float GetHitFraction(const hknpRayCastQueryResult &arResult) const;
     float GetHitFraction() const;
@@ -431,14 +434,14 @@ protected:
 class bhkTrapListener {
 public:
     virtual void Update(float) = 0;
-    virtual bool contactPointAddedCallback(const hknpCollisionResult &);
-    virtual bool contactPointRemovedCallback(const hknpCollisionResult &);
+    virtual bool contactPointAddedCallback(const hknpCollisionResult &) { return false; }
+    virtual bool contactPointRemovedCallback(const hknpCollisionResult &) { return false; }
 private:
     virtual void onBodyRemovedSignalImpl(hknpBSWorld *, hknpBodyId) = 0;
     virtual void onBodyAddedSignalImpl(hknpBSWorld *, hknpBodyId) = 0;
 public:
     bhkTrapListener();
-    void SetWorld(bhkWorld *apWorld);
+    void SetWorld(bhkWorld *apWorld) { pWorld = apWorld; }
     void onBodyRemovedSignal(hknpWorld *apWorld, hknpBodyId aBodyID);
     void onBodyAddedSignal(hknpWorld *apWorld, hknpBodyId aBodyID);
 protected:

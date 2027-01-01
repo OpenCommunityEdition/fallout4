@@ -15,7 +15,6 @@ class InventoryUserUIInterfaceEntry;
 class TESBoundObject;
 class TESObjectREFR;
 class UIMessage;
-template <class T, class U> class BSPointerHandle;
 template <class T, class U> struct BSTDefaultScatterTable;
 template <int T, int U> class BSUntypedPointerHandle;
 namespace InventoryInterface { class Handle; }
@@ -25,14 +24,14 @@ class OpenBarterMenuMessage : public IUIMessageData {
 public:
     OpenBarterMenuMessage(Actor &arBarterRef);
     virtual ~OpenBarterMenuMessage();
-    static BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > GetBarterRef(UIMessage &arMessage);
+    static BSPointerHandle<Actor> GetBarterRef(UIMessage &arMessage);
 private:
-    BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > hBarterRef;
+    BSPointerHandle<Actor> hBarterRef;
 };
 
 class BarterMenuTentativeInventoryUIInterface : public InventoryUserUIInterface {
 public:
-    void AddEntry(const BGSInventoryItem &arItem, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahRealOwnerRef,
+    void AddEntry(const BGSInventoryItem &arItem, BSPointerHandle<TESObjectREFR> ahRealOwnerRef,
                   TESBoundObject *apObj, unsigned int aStackID, ContainerMenuBase::ItemSorter &arSorter);
     bool RemoveEntry(const BGSInventoryItem &arItem, unsigned int aStackID);
 };
@@ -53,10 +52,10 @@ public:
         }
 
         BarterMenu::ItemBarterData &operator=(const BarterMenu::ItemBarterData &);
-        BSTHashMap<unsigned int, int, BSTDefaultScatterTable> StackQuantityMap;
+        BSTHashMap<unsigned int, int> StackQuantityMap;
         unsigned int CapsOwedByPlayer;
     };
-    typedef BSTHashMap<unsigned int, int, BSTDefaultScatterTable> BarteredStackQuantityMap;
+    typedef BSTHashMap<unsigned int, int> BarteredStackQuantityMap;
     BarterMenu(const UIMessage &);
     virtual ~BarterMenu();
     static void OpenBarterMenu(Actor &arBarterRef);
@@ -72,21 +71,21 @@ private:
     virtual bool GetDisplayBarterValues() const;
     virtual const InventoryUserUIInterfaceEntry *GetInventoryItemByListIndex(bool aInContainer, unsigned int aIndex);
     virtual unsigned int GetItemValue(int auiItemIndex, bool abFromContainer);
-    virtual void PopulateMenuObj(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahInventoryRef,
+    virtual void PopulateMenuObj(BSPointerHandle<TESObjectREFR> ahInventoryRef,
                                  const InventoryUserUIInterfaceEntry &arEntry, Scaleform::GFx::Value &arMenuObj);
     virtual void SetMenuSuppressed(bool aSuppressed);
     virtual void UpdateEncumbranceAndCaps(bool abInContainer, int aCapsDifferential);
     virtual void UpdateList(bool abInContainer);
     int GetCapsOwedByPlayer() const;
     unsigned int GetInvestableCaps() const;
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > GetVendorContainer() const;
+    BSPointerHandle<TESObjectREFR> GetVendorContainer() const;
     void UpdateBarterPropertiesOnList(const InventoryInterface::Handle &arhItem, const BarterMenu::ItemBarterData *apBarterData);
     void PopulateMenuObjBarterProperties(Scaleform::GFx::Value &arMenuObj, bool abMarkTentative, int aiBarterCount);
-    BSTHashMap<const InventoryInterface::Handle, BarterMenu::ItemBarterData *, BSTDefaultScatterTable> BarteredItems;
-    std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > pCapsTransferInfo_mc;
-    std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > pCapsTransferBackground_mc;
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hVendorChestRef;
-    BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > hVendorActor;
+    BSTHashMap<const InventoryInterface::Handle, BarterMenu::ItemBarterData *> BarteredItems;
+    std::unique_ptr<BSGFxShaderFXTarget> pCapsTransferInfo_mc;
+    std::unique_ptr<BSGFxShaderFXTarget> pCapsTransferBackground_mc;
+    BSPointerHandle<TESObjectREFR> hVendorChestRef;
+    BSPointerHandle<Actor> hVendorActor;
     BarterMenuTentativeInventoryUIInterface PlayerTentativeInv;
     BarterMenuTentativeInventoryUIInterface ContainerTentativeInv;
     bool ConfirmingTrade;

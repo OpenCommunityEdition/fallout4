@@ -15,7 +15,7 @@ public:
         OBJECT_CLOSED,
         OBJECT_CLOSING,
     };
-    virtual ~BGSOpenCloseForm();
+    virtual ~BGSOpenCloseForm() {}
     virtual void HandleOpenStart(TESObjectREFR *, TESObjectREFR *, bool) {}
     virtual void HandleCloseStart(TESObjectREFR *, TESObjectREFR *, bool) {}
     virtual void HandleOpenFinish(TESObjectREFR *, TESObjectREFR *) {}

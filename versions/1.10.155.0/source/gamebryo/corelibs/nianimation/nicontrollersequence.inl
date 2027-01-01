@@ -82,11 +82,11 @@ inline void NiControllerSequence::IDTag::SetInterpolatorID(const BSFixedString &
 }
 
 inline void NiControllerSequence::IDTag::ClearValues() {
-    m_kAVObjectName = nullptr;
-    m_kPropertyType = nullptr;
-    m_kCtlrType = nullptr;
-    m_kCtlrID = nullptr;
-    m_kInterpolatorID = nullptr;
+    m_kAVObjectName = BSFixedString(nullptr);
+    m_kPropertyType = BSFixedString(nullptr);
+    m_kCtlrType = BSFixedString(nullptr);
+    m_kCtlrID = BSFixedString(nullptr);
+    m_kInterpolatorID = BSFixedString(nullptr);
 }
 
 inline bool NiControllerSequence::IDTag::AreValuesClear() {

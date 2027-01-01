@@ -32,7 +32,6 @@ struct HUDModeEvent;
 struct OpenContainerMenuEventData;
 struct QuickContainerStateData;
 struct TESContainerChangedEvent;
-template <class T, class U> class BSPointerHandle;
 template <class T, int U> class BSTSmallArray;
 template <class T> class BSTEventSource;
 template <int T, int U> class BSUntypedPointerHandle;
@@ -50,8 +49,8 @@ struct QuickContainerStateData {
     bool IsBasicContainer() const;
     bool ShouldHideItemList() const;
     BSTSmallArray<InventoryItemDisplayData, 5> ItemDataA;
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hContainerRef;
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hInventoryRef;
+    BSPointerHandle<TESObjectREFR> hContainerRef;
+    BSPointerHandle<TESObjectREFR> hInventoryRef;
     BSFixedStringCS AButtonText;
     BSFixedString ContainerName;
     BSFixedStringCS PerkButtonText;
@@ -73,9 +72,9 @@ public:
     QuickContainerStateEvent(BSTValueEventFlag) {}
 };
 
-class InventoryUpdateEvent : public BSTValueEvent<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > > {
+class InventoryUpdateEvent : public BSTValueEvent<BSPointerHandle<TESObjectREFR> > {
 public:
-    InventoryUpdateEvent(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > aValue) : BSTValueEvent(aValue) {}
+    InventoryUpdateEvent(BSPointerHandle<TESObjectREFR> aValue) : BSTValueEvent(aValue) {}
     InventoryUpdateEvent(BSTValueEventFlag) {}
 };
 
@@ -109,9 +108,9 @@ private:
     virtual BSEventNotifyControl ProcessEvent(const MenuOpenCloseEvent &, BSTEventSource<MenuOpenCloseEvent> *);
     void UpdateRolloverSuppressed();
     float GetHoldDownTime() const;
-    bool ShouldOpenQuickContainer(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahPickRef);
+    bool ShouldOpenQuickContainer(BSPointerHandle<TESObjectREFR> ahPickRef);
     QuickContainerMode CalculateMode(const TESObjectREFR &arContainer) const;
-    void UpdateInventoryInterface(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahContainerRef, bool aShouldHideList);
+    void UpdateInventoryInterface(BSPointerHandle<TESObjectREFR> ahContainerRef, bool aShouldHideList);
     void PopulateItemList(BSTSmallArray<InventoryItemDisplayData, 5> &arDataA);
     bool AddTempDroppedItems(TESObjectREFR &arContainer) const;
     void RemoveTempDroppedItems(TESObjectREFR &arContainer) const;
@@ -127,7 +126,7 @@ private:
     int BottomIndex() const;
     bool ShowElipses() const;
     bool GetRolloverSuppressed() const;
-    bool GetContainerMenuSuppressed(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahContainerRef) const;
+    bool GetContainerMenuSuppressed(BSPointerHandle<TESObjectREFR> ahContainerRef) const;
     bool GetPipboyActive() const;
     BSTValueEventSource<QuickContainerStateEvent> QuickContainerState;
     BSTValueEventSource<RolloverSuppressedEvent> RolloverSuppressed;
@@ -136,7 +135,7 @@ private:
     BSTValueEventSink<IsPipboyActiveEvent> IsPipboyActive;
     InventoryUserUIInterface InvInterface;
     HUDModes ValidHUDModes;
-    BSTArray<BSFixedString, BSTArrayHeapAllocator> OverridingMenusA;
+    BSTArray<BSFixedString> OverridingMenusA;
     BSTOptional<float> LastRepeatTime;
     int TopItemIndex;
     int SelectedItemIndex;

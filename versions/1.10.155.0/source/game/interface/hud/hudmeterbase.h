@@ -22,7 +22,7 @@ protected:
     BSGFxShaderFXTarget DisplayText;
     BSGFxShaderFXTarget BarMC;
     BSGFxShaderFXTarget BracketMC;
-    std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > OptionalBarMC;
+    std::unique_ptr<BSGFxShaderFXTarget> OptionalBarMC;
     BSTOptional<BSFixedStringCS> CurrentLabelText;
 };
 

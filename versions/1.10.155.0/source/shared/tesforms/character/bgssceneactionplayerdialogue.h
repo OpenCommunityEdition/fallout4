@@ -18,7 +18,7 @@ class BGSSceneActionPlayerDialogue : public BGSSceneActionConversationBase {
 public:
     class ResetSpeechChallengeTopicInfosFunctor {
     public:
-        ResetSpeechChallengeTopicInfosFunctor();
+        ResetSpeechChallengeTopicInfosFunctor() {}
         BSContainer::ForEachResult operator()(TESTopic *apTopic);
     };
     BGSSceneActionPlayerDialogue();
@@ -27,21 +27,40 @@ public:
     virtual void Copy(BGSSceneAction *apCopy);
     void SetDialogueTarget(unsigned int aiValue) { iDialogueTarget = aiValue; }
     unsigned int QDialogueTargetID() const { return iDialogueTarget; }
-    bool QPlayerStartedTalking() const { return (iFlags >> 25) & 1; }
-    void SetPlayerStartedTalking(bool abTalk);
-    bool QNPCStartedTalking() const { return (iFlags >> 14) & 1; }
-    void SetNPCStartedTalking(bool abTalk);
-    bool QResponseAnimStarted() const { return (iFlags >> 26) & 1; }
-    void SetResponseAnimStarted(bool abStart);
+    bool QPlayerStartedTalking() const { return (iFlags & 0x2000000) ? true : false; }
+    void SetPlayerStartedTalking(bool abTalk) {
+        if (abTalk)
+            iFlags |= 0x2000000;
+        else
+            iFlags &= ~0x2000000;
+    }
+    bool QNPCStartedTalking() const { return (iFlags & 0x4000) ? true : false; }
+    void SetNPCStartedTalking(bool abTalk) {
+        if (abTalk)
+            iFlags |= 0x4000;
+        else
+            iFlags &= ~0x4000;
+    }
+    bool QResponseAnimStarted() const { return (iFlags & 0x4000000) ? true : false; }
+    void SetResponseAnimStarted(bool abStart) {
+        if (abStart)
+            iFlags |= 0x4000000;
+        else
+            iFlags &= ~0x4000000;
+    }
     void SendHasSpeechChallenge(BGSScene *apParentScene);
     virtual SCENE_ACTION_TYPE GetActionType() const;
     virtual void SetInput();
-    TESTopic *QNPCResponseTopic(SCENE_ACTION_PLAYER_RESPONSE_TYPE aeType) const;
-    void SetNPCResponseTopic(SCENE_ACTION_PLAYER_RESPONSE_TYPE aeType, TESTopic *apTopic);
+    TESTopic *QNPCResponseTopic(SCENE_ACTION_PLAYER_RESPONSE_TYPE aeType) const { return pNPCResponseTopicsA[aeType]; }
+    void SetNPCResponseTopic(SCENE_ACTION_PLAYER_RESPONSE_TYPE aeType, TESTopic *apTopic) { pNPCResponseTopicsA[aeType] = apTopic; }
     bool QNPCResponseUsesSubtype(SCENE_ACTION_PLAYER_RESPONSE_TYPE aeType) const;
     void SetNPCResponseUsesSubType(SCENE_ACTION_PLAYER_RESPONSE_TYPE, bool);
-    void SetNPCResponseSubtypeKeyword(SCENE_ACTION_PLAYER_RESPONSE_TYPE aeType, BGSKeyword *apKeyword);
-    BGSKeyword *QNPCResponseSubtypeKeyword(SCENE_ACTION_PLAYER_RESPONSE_TYPE aeType) const;
+    void SetNPCResponseSubtypeKeyword(SCENE_ACTION_PLAYER_RESPONSE_TYPE aeType, BGSKeyword *apKeyword) {
+        pNPCResponseSubtypeKeywordsA[aeType] = apKeyword;
+    }
+    BGSKeyword *QNPCResponseSubtypeKeyword(SCENE_ACTION_PLAYER_RESPONSE_TYPE aeType) const {
+        return pNPCResponseSubtypeKeywordsA[aeType];
+    }
     bool QNPCResponseUsesSharedTopic(SCENE_ACTION_PLAYER_RESPONSE_TYPE);
     virtual void StartAction(BGSScene *apParentScene);
     virtual void EndAction(BGSScene *apParentScene);

@@ -8,17 +8,17 @@ namespace {
 
 class ASpaceRefData {
 public:
-    ASpaceRefData(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >);
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > QRef() const;
+    ASpaceRefData(BSPointerHandle<TESObjectREFR>);
+    BSPointerHandle<TESObjectREFR> QRef() const;
     bool QCountingDown() const;
     void StartCountdown();
     void CancelCountdown();
     bool AdvanceCountdown();
-    bool operator==(const BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >) const;
+    bool operator==(const BSPointerHandle<TESObjectREFR>) const;
 private:
     static const unsigned char NotCountingC;
     static const unsigned char iRemovalBufferFramesC;
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hRef;
+    BSPointerHandle<TESObjectREFR> hRef;
     unsigned char CountdownFrames;
 };
 

@@ -3,7 +3,11 @@
 
 class TESObjectREFR;
 template <class T> class BSScrapArray;
-namespace BSScript { class IVirtualMachine; class Variable; }
+
+namespace BSScript {
+class IVirtualMachine;
+class Variable;
+}
 
 namespace {
 

@@ -46,7 +46,8 @@ public:
         unsigned char ucPreferredSpeed;  // 0xc
     };
     BGSPackageFlagOverrides()
-        : iPackageFlagsOverrideToTrue(0), iPackageFlagsOverrideToFalse(0), iInterruptFlagsOverrideToTrue(0), iInterruptFlagsOverrideToFalse(0), ucPreferredSpeed(0) {}
+        : iPackageFlagsOverrideToTrue(0), iPackageFlagsOverrideToFalse(0), iInterruptFlagsOverrideToTrue(0),
+          iInterruptFlagsOverrideToFalse(0), ucPreferredSpeed(0) {}
     void Load(TESFile * apFile);
     void Load_DEPRECATED(TESFile * apFile);
     unsigned int iPackageFlagsOverrideToTrue;  // 0x0

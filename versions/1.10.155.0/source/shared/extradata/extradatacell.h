@@ -1,4 +1,5 @@
 #pragma once
+#include "bscore/bstscattertable.h"
 #include "bscore/bstarray.h"
 #include "bscore/bsthashmap.h"
 #include "bscore/bstset.h"
@@ -77,7 +78,7 @@ public:
 
 class ExtraTransitionCellCount : public BSExtraData {
 public:
-    ExtraTransitionCellCount();
+    ExtraTransitionCellCount() : BSExtraData(EXTRA_CELL_TRANSCOUNT), uiCount(0) {}
     unsigned int uiCount;
 };
 
@@ -147,7 +148,7 @@ public:
 
 class ExtraGIDBuffer : public BSExtraData {
 public:
-    ExtraGIDBuffer();
+    ExtraGIDBuffer() : BSExtraData(EXTRA_GID_BUFFER), pBuffer(0), uiBufferSize(0) {}
     virtual ~ExtraGIDBuffer();
     unsigned char *pBuffer;
     unsigned int uiBufferSize;

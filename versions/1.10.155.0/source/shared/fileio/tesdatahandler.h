@@ -1,4 +1,5 @@
 #pragma once
+#include "bscore/bstarrayalg.h"
 #include <functional>
 #include "bscore/bssimplelist.h"
 #include "bscore/bstarray.h"

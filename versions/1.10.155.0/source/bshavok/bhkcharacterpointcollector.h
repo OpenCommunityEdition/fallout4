@@ -44,7 +44,7 @@ public:
     virtual void reset();
     void setCharBody(hknpBodyId aCharBodyId);
     void handleCollisions();
-    void setWorld(bhkWorld *apWorld);
+    void setWorld(bhkWorld *apWorld) { pWorld = apWorld; }
     void GatherCollisionObjects(BSTArray<NiPointer<bhkNPCollisionObject>, BSTArrayHeapAllocator> &arColObjA) const;
     void ClearCollisionData();
     void filterOutEdgeHits();

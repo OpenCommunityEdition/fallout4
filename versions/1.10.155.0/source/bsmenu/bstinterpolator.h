@@ -1,22 +1,31 @@
 #pragma once
+#include "bscore/bscoremath.h"
+#include "bscore/bstimer.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "gamebryo/corelibs/nimain/niquaternion.h"
 
-template <class T, class U, template <class> class V>
+extern BSTimer appTimer;
+
+// Moves a value from a start to a finish in a time. InterpFunc bends the time, CurrFunc makes the value of it.
+template <class T, class InterpFunc, template <class> class CurrFunc>
 class BSTInterpolator {
-    // TODO BSTInterpolator: its parameters differ between instantiations
 public:
+    BSTInterpolator() : fDuration(0.0f), fStartTime(0.0f), bFinished(true) {}
+
     void StartInterpolation(T aStart, T aFinish, float afMilliseconds, float afStartPercent);
-    void StartInterpolation(U & aInterpFunc, V<T> & aCurrFunc, T aStart, T aFinish, float afMilliseconds, float afStartPercent);
-    void GetCurrent(T & aCurrent);
+    void StartInterpolation(InterpFunc &aInterpFunc, CurrFunc<T> &aCurrFunc, T aStart, T aFinish, float afMilliseconds, float afStartPercent);
+    void GetCurrent(T &aCurrent);
     float GetPercent();
-    bool QFinished() const;
-    T QFinishValue() const;
-    bool GetInitialized() const;
+
+    bool QFinished() const { return bFinished; }
+    T QFinishValue() const { return Finish; }
+    bool GetInitialized() const { return fDuration != 0.0f; }
+
 protected:
     float GetInterpolationValue();
-    U Interpolate;
-    V<T> GetCurr;
+
+    InterpFunc Interpolate;
+    CurrFunc<T> GetCurr;
     T Start;
     T Finish;
     float fDuration;
@@ -26,34 +35,56 @@ protected:
 
 class EaseInEaseOutInterpolator {
 public:
-    EaseInEaseOutInterpolator();
-    float operator()(float afPercent) const;
+    EaseInEaseOutInterpolator() {}
+
+    float operator()(float afPercent) const {
+        float fPercent = (1.0f - BSSin(afPercent * 3.1415927f + 1.5707964f)) * 0.5f;
+        return BSClamp(fPercent, 0.0f, 1.0f);
+    }
 };
 
 class EaseOutInterpolator {
 public:
-    EaseOutInterpolator();
-    float operator()(float afPercent) const;
+    EaseOutInterpolator() {}
+
+    float operator()(float afPercent) const {
+        float fPercent = BSCos((1.0f - afPercent) * 1.5707964f);
+        return BSClamp(fPercent, 0.0f, 1.0f);
+    }
 };
 
 class LinearInterpolator {
 public:
-    LinearInterpolator();
-    float operator()(float) const;
+    LinearInterpolator() {}
+    float operator()(float afPercent) const { return afPercent; }
 };
 
 template <class T>
 class GetCurrentPositionFunctor {
 public:
-    GetCurrentPositionFunctor();
+    GetCurrentPositionFunctor() {}
+
+    template <class U>
+    void operator()(U &aCurrent, U aStart, U aFinish, float afPercent) const {
+        aCurrent = aStart + (aFinish - aStart) * afPercent;
+    }
 };
 
 struct RotationPositionInfo {
-    NiPoint3 Position;  // 0x0
-    NiQuaternion Rotation;  // 0xc
+    NiPoint3 Position;
+    NiQuaternion Rotation;
 };
 
 template <class T>
 class GetCurrentRotationPositionFunctor {
-    // TODO GetCurrentRotationPositionFunctor: DEPENDENT GetCurrentRotationPositionFunctor()
+public:
+    GetCurrentRotationPositionFunctor() {}
+
+    template <class U>
+    void operator()(U &aCurrent, U aStart, U aFinish, float afPercent) const {
+        aCurrent.Rotation.Slerp(afPercent, aStart.Rotation, aFinish.Rotation);
+        aCurrent.Position = aStart.Position + (aFinish.Position - aStart.Position) * afPercent;
+    }
 };
+
+#include "bsmenu/bstinterpolator.inl"

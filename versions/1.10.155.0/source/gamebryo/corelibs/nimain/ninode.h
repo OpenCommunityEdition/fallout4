@@ -43,10 +43,10 @@ public:
     virtual void PerformOp(PerformOpFunc &arOperation);
     NiAVObject *GetAt(unsigned int i) const;
     NiAVObject *GetAtChecked(unsigned int i) const;
-    unsigned int GetMaxSize() const;
-    void SetGrowBy(unsigned int aSize);
-    unsigned int QGrowBy() const;
-    void SetChildArraySize(unsigned int aiSize);
+    unsigned int GetMaxSize() const { return m_kChildren.GetAllocatedSize(); }
+    void SetGrowBy(unsigned int aSize) { m_kChildren.SetGrowBy(aSize); }
+    unsigned int QGrowBy() const { return m_kChildren.GetGrowBy(); }
+    void SetChildArraySize(unsigned int aiSize) { m_kChildren.SetSize(aiSize); }
     virtual NiAVObject *GetObjectByName(const BSFixedString &kName);
     virtual void UpdateControllers(NiUpdateData &arData);
     virtual void UpdateDownwardPass(NiUpdateData &arData, unsigned int uFlags);
@@ -59,6 +59,11 @@ public:
     static bool SameTopology(NiAVObject *pkObj0, NiAVObject *pkObj1);
     void RemoveAllChildren();
     void CompactChildArray();
+
+    // Calls the functor for each child until it returns Stop.
+    template <class Functor>
+    BSContainer::ForEachResult ForEachChild(const Functor &aFunctor) const;
+
     virtual void SetSelectiveUpdateFlags(bool &bSelectiveUpdate, bool bSelectiveUpdateTransforms, bool &bRigid);
     virtual void ProcessClone(NiCloningProcess &kCloning);
     virtual void AttachProperty(NiAlphaProperty *apProp);
@@ -70,3 +75,5 @@ protected:
     BSTAtomicValue<unsigned int> DirtyState;
     float fMeshLODFadeAmount;
 };
+
+#include "gamebryo/corelibs/nimain/ninode.inl"

@@ -97,10 +97,10 @@ struct hkpSetupStabilizationAtom : public hkpConstraintAtom {
     hkpConstraintAtom *next() const { return const_cast<hkpConstraintAtom *>(reinterpret_cast<const hkpConstraintAtom *>(this + 1)); }
     int numSolverResults() const { return 0; }
     void setMaxAngle(const float);
-    const float &getMaxAngle() const;
-    void setMaximumLinearImpulse(float);
-    const float &getMaximumLinearImpulse() const;
-    void setMaximumAngularImpulse(float);
+    const float &getMaxAngle() const { return m_maxAngle; }
+    void setMaximumLinearImpulse(float maxLinImpulse) { m_maxLinImpulse = maxLinImpulse; }
+    const float &getMaximumLinearImpulse() const { return m_maxLinImpulse; }
+    void setMaximumAngularImpulse(float maxAngImpulse) { m_maxAngImpulse = maxAngImpulse; }
     const float &getMaximumAngularImpulse() const { return m_maxAngImpulse; }
     static const hkInternalClassMember Members[];
     hkBool m_enabled;
@@ -203,11 +203,11 @@ struct hkpBallSocketConstraintAtom : public hkpConstraintAtom {
     void addToConstraintInfo(hkpConstraintInfo &infoInOut) const { infoInOut.add(0x90, 3, 3); }
     hkUFloat8 getVelocityStabilizationFactor() const;
     void setVelocityStabilizationFactor(const hkUFloat8);
-    float getInertiaStabilizationFactor() const;
+    float getInertiaStabilizationFactor() const { return m_inertiaStabilizationFactor; }
     void setInertiaStabilizationFactor(const float inertiaStabilizationFactor) {
         m_inertiaStabilizationFactor = hkMath::clamp(inertiaStabilizationFactor, 0.0f, 1.0f);
     }
-    void setBreachImpulse(float);
+    void setBreachImpulse(float breachImpulse) { m_breachImpulse = breachImpulse; }
     const float &getBreachImpulse() const { return m_breachImpulse; }
     static const hkInternalClassMember Members[];
     hkEnum<hkpConstraintAtom::SolvingMethod, unsigned char> m_solvingMethod;
@@ -497,7 +497,10 @@ struct hkpWheelFrictionConstraintAtom : public hkpConstraintAtom {
             m_invInertia = invInertia;
             m_inertia = invInertia != 0.0f ? 1.0f / invInertia : 0.0f;
         }
-        void setImpulseScaling(float, float);
+        void setImpulseScaling(float impulseScaling, float impulseMax) {
+            m_impulseScaling = impulseScaling;
+            m_impulseMax = impulseMax;
+        }
         static const hkInternalClassMember Members[];
         float m_spinVelocity;
         float m_sumVelocity;
@@ -513,13 +516,17 @@ struct hkpWheelFrictionConstraintAtom : public hkpConstraintAtom {
     };
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkpWheelFrictionConstraintAtom);
     static const hkClass &staticClass();
-    hkpWheelFrictionConstraintAtom(hkFinishLoadedObjectFlag f) : hkpConstraintAtom(f) {}
+    hkpWheelFrictionConstraintAtom(hkFinishLoadedObjectFlag f) : hkpConstraintAtom(f) {
+        if (f.m_finishing) {
+            resetSolverData();
+        }
+    }
     hkpWheelFrictionConstraintAtom();
     hkpConstraintAtom *next() const { return const_cast<hkpConstraintAtom *>(reinterpret_cast<const hkpConstraintAtom *>(this + 1)); }
     int numSolverResults() const;
     void addToConstraintInfo(hkpConstraintInfo &infoInOut) const { infoInOut.add(0x70, 0, 2); }
-    float getSpinVelocity();
-    void setSpinVelocity(float);
+    float getSpinVelocity() { return m_axle->m_spinVelocity; }
+    void setSpinVelocity(float spinVelocity) { m_axle->m_spinVelocity = spinVelocity; }
     void resetSolverData() {
         m_frictionImpulse[0] = 0.0f;
         m_frictionImpulse[1] = 0.0f;

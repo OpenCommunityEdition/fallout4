@@ -18,8 +18,8 @@ public:
     enum TARGET_FLAGS {
         TGE_HIT = 1,
     };
-    virtual void Run(const bhkWorld &, ZoneEntry *, bool &);
-    virtual void DataSetupFinished(ZoneEntry *, bool);
+    virtual void Run(const bhkWorld &, ZoneEntry *, bool &) {}
+    virtual void DataSetupFinished(ZoneEntry *, bool) {}
     BHK_DECLARE_ALIGNED_ALLOCATOR();
     TargetEntry(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahRef, hknpBodyId aBodyId);
     const TargetEntry *QNextEntry() const;
@@ -29,13 +29,13 @@ public:
     const TargetEntry *GetTargetEntry(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahTarget) const;
     TargetEntry *GetTargetEntry(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahTarget);
     void SetHit(bool abTF);
-    bool QHit() const;
+    bool QHit() const { return uiFlags & 1; }
     void SetPositionAtHit(const hkVector4f &arPos);
     void SetVelocityAtHit(const hkVector4f &arVel);
     void SetMaterialAtHit(const unsigned int aeMat);
-    const hkVector4f &QPositionAtHit() const;
-    const hkVector4f &QVelocityAtHit() const;
-    unsigned int QMaterialAtHit() const;
+    const hkVector4f &QPositionAtHit() const { return PositionAtHit; }
+    const hkVector4f &QVelocityAtHit() const { return VelocityAtHit; }
+    unsigned int QMaterialAtHit() const { return eMaterialAtHit; }
 protected:
     hkVector4f PositionAtHit;
     hkVector4f VelocityAtHit;
@@ -45,7 +45,7 @@ protected:
 class ZoneEntry : public bhkTTNode<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > > {
 public:
     virtual TargetEntry *AddTarget(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahTarget, hknpBodyId aBodyId, unsigned int aiFlags, bool &arbAdded);
-    virtual void Run(const bhkWorld &, bool &);
+    virtual void Run(const bhkWorld &, bool &) {}
     ZoneEntry(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahRef, hknpBodyId aBodyId);
     virtual ~ZoneEntry();
     void RemoveTarget(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahTarget);
@@ -55,7 +55,7 @@ public:
     ZoneEntry *GetZoneEntry(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > aZoneBodyId);
     TargetEntry *GetTargetEntry(hknpBodyId ahTarget);
     TargetEntry *GetTargetEntry(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahTarget);
-    TargetEntry *QTargetEntryList();
+    TargetEntry *QTargetEntryList() { return pTargets; }
     void EmptyList();
     unsigned int GetObjectCount() const;
 protected:
@@ -69,7 +69,7 @@ public:
     virtual ZoneEntry *CreateZoneEntry(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahZone, hknpBodyId aBodyId);
     virtual TargetEntry *CreateTargetEntry(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahZone, hknpBodyId aBodyId);
     BGSZoneTargetListener();
-    ZoneEntry *QZoneEntryList();
+    ZoneEntry *QZoneEntryList() { return pZones; }
     TargetEntry *GetTargetList(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >);
     ZoneEntry *GetZoneEntry(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahZone);
     void RemoveZone(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahZone);

@@ -16,7 +16,6 @@ class TESObjectREFR;
 class TESQuest;
 class TESQuestTarget;
 struct ClosestQuestTarget;
-template <class T, class U> class BSPointerHandle;
 template <int T, int U> class BSUntypedPointerHandle;
 namespace ActiveEffectFactory { struct CheckTargetArgs; }
 
@@ -26,7 +25,7 @@ struct ClosestQuestTarget {
     bool operator==(const ClosestQuestTarget &) const;
     TESQuest *pQuest;
     TESQuestTarget *pTarget;
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hTrackingRef;
+    BSPointerHandle<TESObjectREFR> hTrackingRef;
 };
 
 namespace {
@@ -36,12 +35,12 @@ public:
     FindNearestObjectiveFunctor();
     TESQuestTarget *QClosestQuestTarget() const;
     TESQuest *QClosestQuest() const;
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > QClosestTrackingRef() const;
+    BSPointerHandle<TESObjectREFR> QClosestTrackingRef() const;
     BSContainer::ForEachResult operator()(TESQuest *const &, QuestTargetArray *);
 private:
     TESQuest *pClosestQuest;
     TESQuestTarget *pClosestQuestTarget;
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hClosestTrackingRef;
+    BSPointerHandle<TESObjectREFR> hClosestTrackingRef;
     float fClosestDistance;
 };
 
@@ -61,5 +60,5 @@ protected:
 private:
     bool CreateGuide(TESObjectREFR *apTarget);
     ClosestQuestTarget closestTarget;
-    BSTArray<BSPointerHandle<Hazard, BSUntypedPointerHandle<21, 5> >, BSTArrayHeapAllocator> hazardsA;
+    BSTArray<BSPointerHandle<Hazard> > hazardsA;
 };

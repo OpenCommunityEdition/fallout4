@@ -1,4 +1,5 @@
 #pragma once
+#include "bscore/bsstring.h"
 #include "bscore/bstsingleton.h"
 #include "game/gameenums.h"
 #include "shared/sharedenums.h"
@@ -7,7 +8,6 @@ class BSFixedString;
 class Calendar;
 class Date;
 class TESGlobal;
-template <class T, int U, template <class, int> class V> class BSStringT;
 template <class T, int U> class DynamicMemoryManagementPol;
 template <class T> struct BSTSingletonSDMOpStaticBuffer;
 
@@ -61,7 +61,7 @@ public:
     static float GetHourFromDaysPassed(float afDaysPassed);
     static float GetMinutesFromDaysPassed(float afDaysPassed);
     static void GetTimeDateStringForValue(const BSFixedString &arStringType, float afValue,
-                                          BSStringT<char, -1, DynamicMemoryManagementPol> &arOutText);
+                                          BSString &arOutText);
     int ComputeDaysbetween(int aiday, int aimonth, int aiyear) const;
     void SetRawDaysPassed();
 private:

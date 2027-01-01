@@ -68,8 +68,8 @@ public:
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hknpDeactivationManager);
     hknpDeactivationManager(int);
     ~hknpDeactivationManager();
-    void initDeactivationManager(hknpWorld *);
-    const hkPointerMap<unsigned __int64, int, hkContainerHeapAllocator> &getBodyLinks() const;
+    void initDeactivationManager(hknpWorld *world) { m_world = world; }
+    const hkPointerMap<unsigned __int64, int, hkContainerHeapAllocator> &getBodyLinks() const { return m_bodyLinks; }
     void addBodyLink(hknpBodyId, hknpBodyId);
     void removeBodyLink(hknpBodyId, hknpBodyId);
     void reserveNumMotions(int);
@@ -137,7 +137,7 @@ public:
     void addActiveBodyPairsEnd();
     void combineActivityBitFields(hkBitField &);
     hknpDeactivatedIsland *createDeactivatedIsland(const hknpWorld &, const hkBitField &, hknpGrid<hknpIdxRange> *, bool);
-    hkUnionFind *getUnionFind();
+    hkUnionFind *getUnionFind() { return m_unionFind; }
 private:
     hkUnionFind *m_unionFind;
     hkFixedArray<int> *m_buffer;

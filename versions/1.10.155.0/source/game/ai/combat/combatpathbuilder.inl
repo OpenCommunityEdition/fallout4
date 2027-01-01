@@ -1,26 +1,11 @@
 #pragma once
 #include <float.h>
+#include <type_traits>
 #include "bscore/bstarrayalg.h"
 #include "bspathfinding/bsnavmesh.h"
 #include "shared/misc/xgamesetting.h"
 
-class CombatPathingGoalPolicyAvoidThreat;
-class CombatPathingGoalPolicyCovered;
-class CombatPathingGoalPolicyDistract;
-class CombatPathingGoalPolicyFindAttackLocation;
-class CombatPathingGoalPolicyFindCover;
-class CombatPathingGoalPolicyFindFlankCover;
-class CombatPathingGoalPolicyFindValidLocation;
-class CombatPathingGoalPolicyFlankDistant;
-class CombatPathingGoalPolicyFlee;
-class CombatPathingGoalPolicyInvestigateLocation;
-class CombatPathingGoalPolicyMultiGoal;
-class CombatPathingGoalPolicyRetreat;
-class CombatPathingGoalPolicyReturnToCombatArea;
-class CombatPathingGoalPolicySearch;
-class CombatPathingGoalPolicySearchWander;
 class CombatPathingGoalPolicyStandard;
-class CombatPathingGoalPolicyWithdraw;
 template <class T, class U> class CombatNavmeshSearchTunnel;
 
 extern SettingT<GameSettingCollection> fCombatPathingAddNodeMaxCost;
@@ -29,85 +14,32 @@ extern SettingT<GameSettingCollection> fCombatPathingPreferredAreaCostMult;
 
 namespace CombatPathBuilderUtilities {
 
-// The builder for a goal policy, and the policies for later paths of the same request: a request whose first search has chosen
-// its goal goes on with the standard policy.
-template <class BuilderType, class RepathPolicy, class RebuildPolicy>
-struct GoalPolicyTraitsT {
-    typedef BuilderType Builder;
-    typedef RepathPolicy RepathGoalPolicy;
-    typedef RebuildPolicy RebuildGoalPolicy;
+// The goal of the standard policy is known from the start. The others have to search for it, which takes the open builder.
+template <class GoalPolicy>
+struct BuilderSelector {
+    typedef typename std::conditional<std::is_base_of<CombatPathingGoalPolicyStandard, GoalPolicy>::value, CombatPathBuilderStandard,
+                                      CombatPathBuilderOpen>::type Builder;
 };
 
+// The policy for another path of the same request: GoalPolicy::RepathPolicy, or the standard one, as the goal is known then.
 template <class GoalPolicy>
-struct GoalPolicyTraits : public GoalPolicyTraitsT<CombatPathBuilderStandard, GoalPolicy, GoalPolicy> {};
+struct RepathPolicySelector {
+    template <class T> static typename T::RepathPolicy *Select(typename T::RepathPolicy *);
+    template <class T> static CombatPathingGoalPolicyStandard *Select(...);
+    typedef typename std::remove_pointer<decltype(Select<GoalPolicy>(0))>::type Policy;
+};
 
-template <>
-struct GoalPolicyTraits<CombatPathingGoalPolicyWithdraw>
-    : public GoalPolicyTraitsT<CombatPathBuilderOpen, CombatPathingGoalPolicyWithdraw, CombatPathingGoalPolicyWithdraw> {};
-
-template <>
-struct GoalPolicyTraits<CombatPathingGoalPolicyCovered>
-    : public GoalPolicyTraitsT<CombatPathBuilderOpen, CombatPathingGoalPolicyStandard, CombatPathingGoalPolicyCovered> {};
-
-template <>
-struct GoalPolicyTraits<CombatPathingGoalPolicyFindCover>
-    : public GoalPolicyTraitsT<CombatPathBuilderOpen, CombatPathingGoalPolicyStandard, CombatPathingGoalPolicyFindCover> {};
-
-template <>
-struct GoalPolicyTraits<CombatPathingGoalPolicyAvoidThreat>
-    : public GoalPolicyTraitsT<CombatPathBuilderOpen, CombatPathingGoalPolicyStandard, CombatPathingGoalPolicyAvoidThreat> {};
-
-template <>
-struct GoalPolicyTraits<CombatPathingGoalPolicyRetreat>
-    : public GoalPolicyTraitsT<CombatPathBuilderOpen, CombatPathingGoalPolicyStandard, CombatPathingGoalPolicyRetreat> {};
-
-template <>
-struct GoalPolicyTraits<CombatPathingGoalPolicyFindAttackLocation>
-    : public GoalPolicyTraitsT<CombatPathBuilderOpen, CombatPathingGoalPolicyStandard, CombatPathingGoalPolicyFindAttackLocation> {};
-
-template <>
-struct GoalPolicyTraits<CombatPathingGoalPolicyDistract>
-    : public GoalPolicyTraitsT<CombatPathBuilderOpen, CombatPathingGoalPolicyDistract, CombatPathingGoalPolicyDistract> {};
-
-template <>
-struct GoalPolicyTraits<CombatPathingGoalPolicyFlankDistant>
-    : public GoalPolicyTraitsT<CombatPathBuilderOpen, CombatPathingGoalPolicyFlankDistant, CombatPathingGoalPolicyFlankDistant> {};
-
-template <>
-struct GoalPolicyTraits<CombatPathingGoalPolicyFlee>
-    : public GoalPolicyTraitsT<CombatPathBuilderOpen, CombatPathingGoalPolicyStandard, CombatPathingGoalPolicyFlee> {};
-
-template <>
-struct GoalPolicyTraits<CombatPathingGoalPolicyFindValidLocation>
-    : public GoalPolicyTraitsT<CombatPathBuilderOpen, CombatPathingGoalPolicyStandard, CombatPathingGoalPolicyFindValidLocation> {};
-
-template <>
-struct GoalPolicyTraits<CombatPathingGoalPolicyReturnToCombatArea>
-    : public GoalPolicyTraitsT<CombatPathBuilderOpen, CombatPathingGoalPolicyReturnToCombatArea, CombatPathingGoalPolicyReturnToCombatArea> {};
-
-template <>
-struct GoalPolicyTraits<CombatPathingGoalPolicyInvestigateLocation>
-    : public GoalPolicyTraitsT<CombatPathBuilderOpen, CombatPathingGoalPolicyStandard, CombatPathingGoalPolicyInvestigateLocation> {};
-
-template <>
-struct GoalPolicyTraits<CombatPathingGoalPolicySearch>
-    : public GoalPolicyTraitsT<CombatPathBuilderOpen, CombatPathingGoalPolicyStandard, CombatPathingGoalPolicySearch> {};
-
-template <>
-struct GoalPolicyTraits<CombatPathingGoalPolicySearchWander>
-    : public GoalPolicyTraitsT<CombatPathBuilderOpen, CombatPathingGoalPolicyStandard, CombatPathingGoalPolicySearchWander> {};
-
-template <>
-struct GoalPolicyTraits<CombatPathingGoalPolicyFindFlankCover>
-    : public GoalPolicyTraitsT<CombatPathBuilderOpen, CombatPathingGoalPolicyStandard, CombatPathingGoalPolicyFindFlankCover> {};
-
-template <>
-struct GoalPolicyTraits<CombatPathingGoalPolicyMultiGoal>
-    : public GoalPolicyTraitsT<CombatPathBuilderOpen, CombatPathingGoalPolicyStandard, CombatPathingGoalPolicyStandard> {};
+// The policy for building a path again: GoalPolicy::RebuildPolicy, or the same one.
+template <class GoalPolicy>
+struct RebuildPolicySelector {
+    template <class T> static typename T::RebuildPolicy *Select(typename T::RebuildPolicy *);
+    template <class T> static T *Select(...);
+    typedef typename std::remove_pointer<decltype(Select<GoalPolicy>(0))>::type Policy;
+};
 
 template <class Request, class GoalPolicy, class SearchPolicy>
 CombatPathBuilder *CreateBuilder(Request *apRequest, const BSTSmartPointer<BSPathingSolution> &arspSolution) {
-    typedef CombatPathBuilderT<typename GoalPolicyTraits<GoalPolicy>::Builder, GoalPolicy, SearchPolicy> Builder;
+    typedef CombatPathBuilderT<typename BuilderSelector<GoalPolicy>::Builder, GoalPolicy, SearchPolicy> Builder;
     return new Builder(BSTSmartPointer<Request>(apRequest), arspSolution);
 }
 
@@ -116,24 +48,24 @@ CombatPathBuilder *CreateBuilder(Request *apRequest, const BSTSmartPointer<BSPat
     typedef typename Request::GoalPolicy GoalPolicy;
     typedef typename Request::SearchPolicy SearchPolicy;
     if (apRequest->QRepathing())
-        return CreateBuilder<Request, typename GoalPolicyTraits<GoalPolicy>::RepathGoalPolicy, SearchPolicy>(apRequest, arspSolution);
+        return CreateBuilder<Request, typename RepathPolicySelector<GoalPolicy>::Policy, SearchPolicy>(apRequest, arspSolution);
     if (apRequest->QRebuilding())
-        return CreateBuilder<Request, typename GoalPolicyTraits<GoalPolicy>::RebuildGoalPolicy, SearchPolicy>(apRequest, arspSolution);
+        return CreateBuilder<Request, typename RebuildPolicySelector<GoalPolicy>::Policy, SearchPolicy>(apRequest, arspSolution);
     return CreateBuilder<Request, GoalPolicy, SearchPolicy>(apRequest, arspSolution);
 }
 
 template <class GoalPolicy>
 unsigned int GetBuilderType() {
-    return GoalPolicyTraits<GoalPolicy>::Builder::GetClassType();
+    return BuilderSelector<GoalPolicy>::Builder::GetClassType();
 }
 
 template <class Request>
 unsigned int GetBuilderType(Request *apRequest) {
     typedef typename Request::GoalPolicy GoalPolicy;
     if (apRequest->QRepathing())
-        return GetBuilderType<typename GoalPolicyTraits<GoalPolicy>::RepathGoalPolicy>();
+        return GetBuilderType<typename RepathPolicySelector<GoalPolicy>::Policy>();
     if (apRequest->QRebuilding())
-        return GetBuilderType<typename GoalPolicyTraits<GoalPolicy>::RebuildGoalPolicy>();
+        return GetBuilderType<typename RebuildPolicySelector<GoalPolicy>::Policy>();
     return GetBuilderType<GoalPolicy>();
 }
 
@@ -188,8 +120,8 @@ template <class T, class U>
 CombatNavmeshSearch::Node *CombatNavmeshSearchT<T, U>::AddNode(const CombatNavmeshSearchNode &arNode, const BSFastNavmeshEdgeHandle &arLink,
         Node *apParentNode, float afCostMult) {
     const CombatNavmeshSearchNode &parentNode = apParentNode->QNodeData();
-    float fcost = BSClamp(U::CalculateCost(parentNode, arNode, arLink, (parentNode.Location - arNode.Location).Length()), 0.0f,
-                          fCombatPathingAddNodeMaxCost.Float());
+    float fcost = U::CalculateCost(parentNode, arNode, arLink, (parentNode.Location - arNode.Location).Length());
+    BSClamp(fcost, 0.0f, fCombatPathingAddNodeMaxCost.Float());
     Node *pnode =
         AStarSearch::AddNode(U::GetNodeKey(arNode), arNode, fcost * afCostMult + apParentNode->QCost(), T::GetHeuristic(arNode));
     if (pnode) {
@@ -234,7 +166,7 @@ CombatNavmeshSearch::STATE CombatNavmeshSearchT<T, U>::Search() {
             if (AStarSearch::Search(NodeArray, LinkArray, spRequest->GetAllowIncompletePath()))
                 eresult = FINISHED;
             else
-                eresult = QSearchFinished() ? FAILED : NONE;
+                eresult = QSearchFinished() ? CombatNavmeshSearch::FAILED : CombatNavmeshSearch::NONE;
 
             if (eresult == FAILED && pAlternateGoalNode) {
                 GetPathToNode(pAlternateGoalNode, NodeArray, LinkArray);
@@ -260,7 +192,7 @@ CombatNavmeshSearch::STATE CombatNavmeshSearchT<T, U>::Search() {
         eState = eresult;
     }
 
-    if (eState != NONE)
+    if (eState != CombatNavmeshSearch::NONE)
         FinishSearch();
     return eState;
 }
@@ -384,5 +316,5 @@ CombatPathingSearchPolicy *CombatNavmeshSearchT<T, U>::GetSearchPolicy(unsigned 
     return U::GetClassType() == auiType ? &QSearchPolicy() : 0;
 }
 
+#include "game/ai/combat/combatpath.h"
 #include "game/ai/combat/combatpathingpolicy.h"
-#include "game/ai/combat/combattunnelpath.h"

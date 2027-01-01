@@ -35,7 +35,8 @@ struct TypeTraits<const BSFixedString *> {
         return akVar.AsStringPointer();
     }
 
-    static const BSFixedString *GetFromStackFrame(const StackFrame &akFrame, unsigned int auiIndex, unsigned int auiPageHint, IVirtualMachine &arVM) {
+    static const BSFixedString *GetFromStackFrame(const StackFrame &akFrame, unsigned int auiIndex, unsigned int auiPageHint,
+                                                  IVirtualMachine &arVM) {
         return auiIndex < akFrame.QElementCount() ? ExtractFromVariable(akFrame.GetVariable(auiIndex, auiPageHint), arVM) : 0;
     }
 
@@ -61,8 +62,10 @@ struct TypeTraits<const BSFixedString &> {
         return akVar.AsStringReference();
     }
 
-    static const BSFixedString &GetFromStackFrame(const StackFrame &akFrame, unsigned int auiIndex, unsigned int auiPageHint, IVirtualMachine &arVM) {
-        return auiIndex < akFrame.QElementCount() ? ExtractFromVariable(akFrame.GetVariable(auiIndex, auiPageHint), arVM) : BSFixedString::QEmptyString();
+    static const BSFixedString &GetFromStackFrame(const StackFrame &akFrame, unsigned int auiIndex, unsigned int auiPageHint,
+                                                  IVirtualMachine &arVM) {
+        return auiIndex < akFrame.QElementCount() ? ExtractFromVariable(akFrame.GetVariable(auiIndex, auiPageHint),
+                                                                    arVM) : BSFixedString::QEmptyString();
     }
 
     static Variable CreateVarFromValue(const BSFixedString &aValue, IVirtualMachine &arVM) {

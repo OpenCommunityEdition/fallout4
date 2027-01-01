@@ -133,7 +133,7 @@ public:
     virtual NiObject *CreateClone(NiCloningProcess &);
     void CopyMembers(BSConnectPoint::ChildOrigin *, NiCloningProcess &);
     ChildOrigin();
-    virtual ~ChildOrigin();
+    virtual ~ChildOrigin() {}
     void SetOrigin(NiNode *apOrigin, bool aWeak);
     void SetID(unsigned int auiID) { uiID = auiID; }
     void SetIndex(unsigned char acIndex) { cIndex = acIndex; }

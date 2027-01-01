@@ -53,10 +53,10 @@ namespace VATSMenuPrivate { class ASFunctionHandler; class PartInfo; class VatsM
 namespace VATSMenuPrivate {
 
 struct PotentialVATSTarget {
-    PotentialVATSTarget(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahTarget, float afDistance);
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hTarget;
+    PotentialVATSTarget(BSPointerHandle<TESObjectREFR> ahTarget, float afDistance);
+    BSPointerHandle<TESObjectREFR> hTarget;
     bhkCollisionQueryResultHandle hRaycast;
-    BSTSmartPointer<VatsEffectTarget, BSTSmartPointerIntrusiveRefCount> spOcclusionTarget;
+    BSTSmartPointer<VatsEffectTarget> spOcclusionTarget;
     float fDistance;
     bool bVisible;
 };
@@ -110,8 +110,8 @@ public:
     float QChanceToHitMod() const;
     bool QChanceUIDirty() const;
     void SetChanceUIDirty(bool abDirty);
-    void SetVATSEffect(const BSTSmartPointer<VatsEffectTarget, BSTSmartPointerIntrusiveRefCount> &aspEffect);
-    const BSTSmartPointer<VatsEffectTarget, BSTSmartPointerIntrusiveRefCount> &QVATSEffect() const;
+    void SetVATSEffect(const BSTSmartPointer<VatsEffectTarget> &aspEffect);
+    const BSTSmartPointer<VatsEffectTarget> &QVATSEffect() const;
     const unsigned int QOcclusionResult(VatsEffectTarget::QueryIndex aeIndex) const;
     bool QRaycastSuccess() const;
     void IssueRaycast();
@@ -122,7 +122,7 @@ private:
     VATSMenuPrivate::PartInfo & operator=(const VATSMenuPrivate::PartInfo &);
     const BGSBodyPart *pPart;
     NiPointer<NiAVObject> spPartObj;
-    BSTSmartPointer<VatsEffectTarget, BSTSmartPointerIntrusiveRefCount> spVatsEffectTarget;
+    BSTSmartPointer<VatsEffectTarget> spVatsEffectTarget;
     unsigned int OcclusionResults[2];
     bhkCollisionQueryResultHandle hPartRaycast;
     float fPercentVisible;
@@ -207,7 +207,7 @@ public:
         BSGFxShaderFXTarget TargetBracketsInstance;
         bool bSelected;
     };
-    typedef BSTSmallArray<std::unique_ptr<VATSMenuPrivate::VatsMenuObj::FXPartInfo, std::default_delete<VATSMenuPrivate::VatsMenuObj::FXPartInfo> >, 16> FXPartArray;
+    typedef BSTSmallArray<std::unique_ptr<VATSMenuPrivate::VatsMenuObj::FXPartInfo>, 16> FXPartArray;
     typedef BSTSmallArray<VATSMenuPrivate::PartInfo, 16> PartArray;
     typedef BSTSmallArray<bool, 26> PartEnabledArray;
     typedef BSTSmallArray<VATSMenuPrivate::ActionInfo, 3> ActionGroup;
@@ -266,10 +266,10 @@ private:
     VATSMenuPrivate::ASFunctionHandler ASHandler;
     VATSCamera::Camera Camera;
     VATSCamera::StateOutput SavedCameraState;
-    BSTArray<NiPointer<TESObjectREFR>, BSTArrayHeapAllocator> TargetsA;
-    BSTArray<VATSMenuPrivate::TargetHeading, BSTArrayHeapAllocator> TargetsByHeadingA;
+    BSTArray<NiPointer<TESObjectREFR> > TargetsA;
+    BSTArray<VATSMenuPrivate::TargetHeading> TargetsByHeadingA;
     BSTSmallArray<bool, 26> BodyPartTargetableA;
-    BSTSmallArray<std::unique_ptr<VATSMenuPrivate::VatsMenuObj::FXPartInfo, std::default_delete<VATSMenuPrivate::VatsMenuObj::FXPartInfo> >, 16> FXPartsA;
+    BSTSmallArray<std::unique_ptr<VATSMenuPrivate::VatsMenuObj::FXPartInfo>, 16> FXPartsA;
     BSTSmallArray<VATSMenuPrivate::PartInfo, 16> TargetBodyPartsA;
     BSTSmallArray<BSTSmallArray<VATSMenuPrivate::ActionInfo, 3>, 16> QueuedActions;
     unsigned int uiHeadingTargetIndex;
@@ -280,9 +280,9 @@ private:
     BSGFxShaderFXTarget ResistanceBracketsInstance;
     BSGFxShaderFXTarget ApplyCriticalInstance;
     BSGFxShaderFXTarget FourLeafInstance;
-    BSTSmartPointer<BSInputEnableLayer, BSTSmartPointerIntrusiveRefCount> spInputLayer;
-    BSTSmartPointer<VATSCommand, BSTSmartPointerIntrusiveRefCount> spPredictionCommand;
-    BSTSmartPointer<VATSCommand, BSTSmartPointerIntrusiveRefCount> spPrevPlaybackCommand;
+    BSTSmartPointer<BSInputEnableLayer> spInputLayer;
+    BSTSmartPointer<VATSCommand> spPredictionCommand;
+    BSTSmartPointer<VATSCommand> spPrevPlaybackCommand;
     VATSMenuPrivate::ThumbstickInputHandler PartSelectionInput;
     VATSMenuPrivate::ThumbstickInputHandler TargetSelectionInput;
     BSTValueEventSink<HUDPerkVaultBoySwfDisplayEvent> CurrentPerkVB;

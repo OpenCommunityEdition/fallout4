@@ -75,8 +75,8 @@ public:
     void setRegions(hkcdConvexCellsTree3D *);
     GeomSource *addGeometrySource(const GeomSource &);
     void appendGeometrySources(const hkArray<GeomSource, hkContainerHeapAllocator> &, bool);
-    const hkArray<GeomSource, hkContainerHeapAllocator> &getGeometrySources() const;
-    hkArray<GeomSource, hkContainerHeapAllocator> &accessGeometrySources();
+    const hkArray<GeomSource, hkContainerHeapAllocator> &getGeometrySources() const { return m_geomSources; }
+    hkArray<GeomSource, hkContainerHeapAllocator> &accessGeometrySources() { return m_geomSources; }
     void removeGeometrySources();
     static const hkInternalClassMember Members[];
 protected:

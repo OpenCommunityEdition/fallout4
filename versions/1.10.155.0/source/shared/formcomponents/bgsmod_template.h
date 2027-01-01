@@ -1,4 +1,5 @@
 #pragma once
+#include "bscore/bsassert.h"
 #include "bscore/bstarray.h"
 #include "shared/formcomponents/baseformcomponent.h"
 #include "shared/formcomponents/bgsmod_container.h"
@@ -30,7 +31,7 @@ public:
         Data(const BGSMod::Template::Item::Data &);
     public:
         Data();
-        ~Data();
+        ~Data() {}
         bool CompareName(const BGSMod::Template::Item::Data &) const;
         void ClearName();
         void CloneNameKeywords();
@@ -76,7 +77,7 @@ public:
     BGSMod::Template::Items *QParentTemplate() const { return pParentTemplate; }
     unsigned char QTierStartLevel() const { return cTierStartLevel; }
     unsigned char QAltLevelsPerTier() const { return cAltLevelsPerTier; }
-    void SetDefault(bool abTF);
+    void SetDefault(bool abTF) { bDefault = abTF; }
     bool QDefault() const;
     unsigned char QKeywordCount() const { return cKeywords; }
     void Set(BGSMod::Template::Item::Data &arData);
@@ -145,7 +146,7 @@ private:
 class Items : public BaseFormComponent {
 public:
     typedef BSTArray<BGSMod::Template::Item *, BSTArrayHeapAllocator> ItemArray;
-    Items();
+    Items() {}
     virtual ~Items();
     virtual unsigned int GetFormComponentType() const { return 'TJBO'; }
     virtual void InitializeDataComponent() {}
@@ -155,8 +156,8 @@ public:
     virtual void InitComponent(TESForm *apOwner);
     void Load(TESFile *apFile);
     BGSMod::Template::Item *Add(BGSMod::Template::Item::Data &arData);
-    unsigned int QCount() const;
-    BGSMod::Template::Item *GetItem(unsigned int auiIndex) const;
+    unsigned int QCount() const { return ItemA.QSize(); }
+    BGSMod::Template::Item *GetItem(unsigned int auiIndex) const { return ItemA[auiIndex]; }
     BGSMod::Template::Item *operator[](unsigned int) const;
     static bool CreateInstanceDataForReference(TESObjectREFR *apRef, const INSTANCE_FILTER *apInstanceFilter, bool abUseDefault);
     static bool CreateInstanceDataForObjectAndExtra(TESBoundObject &arObject, ExtraDataList &arExtra, const INSTANCE_FILTER *apInstanceFilter, bool abUseDefault);

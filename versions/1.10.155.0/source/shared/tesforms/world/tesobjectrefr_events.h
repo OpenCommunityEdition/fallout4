@@ -1,4 +1,6 @@
 #pragma once
+#include "shared/tesforms/world/tesobjectrefr.h"
+#include "shared/misc/handlemanager.h"
 #include "bsmain/bspointerhandlesmartpointer.h"
 #include "bssystem/bsfixedstring.h"
 #include "bssystem/bstsmartpointer.h"
@@ -130,7 +132,7 @@ public:
     virtual const char *GetCallbackType() const = 0;
     virtual REFREventCallbacks::IEventCallbackFactory *GetNext() const = 0;
     virtual void SetNext(REFREventCallbacks::IEventCallbackFactory *) = 0;
-    IEventCallbackFactory();
+    IEventCallbackFactory() {}
     static REFREventCallbacks::IEventCallbackFactory *GetFactory(const char *apType);
 protected:
     static void RegisterFactory(REFREventCallbacks::IEventCallbackFactory *apFactory);
@@ -665,7 +667,7 @@ struct TESLoadGameEvent {
 private:
     TESLoadGameEvent(const TESLoadGameEvent &);
 public:
-    TESLoadGameEvent();
+    TESLoadGameEvent() {}
 private:
     TESLoadGameEvent &operator=(const TESLoadGameEvent &);
 };
@@ -1248,7 +1250,7 @@ struct BGSOnPlayerSwimmingEvent {
 private:
     BGSOnPlayerSwimmingEvent(const BGSOnPlayerSwimmingEvent &);
 public:
-    BGSOnPlayerSwimmingEvent();
+    BGSOnPlayerSwimmingEvent() {}
 private:
     BGSOnPlayerSwimmingEvent &operator=(const BGSOnPlayerSwimmingEvent &);
 };

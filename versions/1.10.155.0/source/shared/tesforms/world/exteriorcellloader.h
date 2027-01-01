@@ -1,4 +1,6 @@
 #pragma once
+#include "bscore/bsautolock.h"
+#include "bscore/bstscattertable.h"
 #include "bscore/bsreadwritelock.h"
 #include "bscore/bsthashmap.h"
 #include "bsmain/iomanager.h"

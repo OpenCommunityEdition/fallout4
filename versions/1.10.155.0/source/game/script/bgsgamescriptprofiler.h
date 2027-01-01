@@ -1,4 +1,5 @@
 #pragma once
+#include "bssystem/bstsmartpointer.h"
 #include "bscore/bsspinlock.h"
 #include "bscore/bstarray.h"
 #include "bscore/bsthashmap.h"
@@ -7,14 +8,25 @@
 
 class BSFixedString;
 class BSLog;
-class BSTArrayHeapAllocator;
 template <class T, class U> struct BSTTuple;
-template <class T, template <class> class U> class BSTSmartPointer;
-template <class T> struct BSTSmartPointerIntrusiveRefCount;
-namespace BSScript { class Variable; }
-namespace BSScript { namespace Internal { class IFuncCallQuery; }}
-namespace GameScript { class Profiler; }
-namespace GameScript { namespace Internal { class IProfileCallQuery; }}
+
+namespace BSScript {
+class Variable;
+}
+
+namespace BSScript {
+namespace Internal {
+class IFuncCallQuery;
+}}
+
+namespace GameScript {
+class Profiler;
+}
+
+namespace GameScript {
+namespace Internal {
+class IProfileCallQuery;
+}}
 
 namespace GameScript {
 
@@ -52,21 +64,29 @@ public:
     void HandleObjectMove(unsigned __int64 holdHandle, unsigned __int64 hnewHandle);
     void VMPaused(bool aPaused);
 protected:
-    virtual void StackFramePushQueued(unsigned int aStackID, unsigned int aFrameNumber, const BSTSmartPointer<BSScript::Internal::IFuncCallQuery, BSTSmartPointerIntrusiveRefCount> &aFuncCallQuery);
-    virtual void StackFramePushed(unsigned int aStackID, unsigned int aFrameNumber, const BSScript::Variable &aSelf, const BSFixedString &aScriptName, const BSFixedString &aStateName, const BSFixedString &aFunctionName);
-    virtual void StackFramePopQueued(unsigned int auiStackID, unsigned int auiFrameNumber, const BSScript::Variable &akSelf, const BSFixedString &asScriptName, const BSFixedString &asStateName, const BSFixedString &asFunctionName);
-    virtual void StackFramePopped(unsigned int auiStackID, unsigned int auiFrameNumber, const BSScript::Variable &akSelf, const BSFixedString &asScriptName, const BSFixedString &asStateName, const BSFixedString &asFunctionName);
+    virtual void StackFramePushQueued(unsigned int aStackID, unsigned int aFrameNumber,
+                                      const BSTSmartPointer<BSScript::Internal::IFuncCallQuery> &aFuncCallQuery);
+    virtual void StackFramePushed(unsigned int aStackID, unsigned int aFrameNumber, const BSScript::Variable &aSelf,
+                                  const BSFixedString &aScriptName, const BSFixedString &aStateName, const BSFixedString &aFunctionName);
+    virtual void StackFramePopQueued(unsigned int auiStackID, unsigned int auiFrameNumber, const BSScript::Variable &akSelf,
+                                     const BSFixedString &asScriptName, const BSFixedString &asStateName,
+                                     const BSFixedString &asFunctionName);
+    virtual void StackFramePopped(unsigned int auiStackID, unsigned int auiFrameNumber, const BSScript::Variable &akSelf,
+                                  const BSFixedString &asScriptName, const BSFixedString &asStateName, const BSFixedString &asFunctionName);
 private:
     Profiler &operator=(const Profiler &);
     bool MatchesStackRoots(const Internal::IProfileCallQuery &aQuery) const;
-    void EvaluateStackMessage(const char *asPrefix, unsigned int auiStackID, unsigned int auiFrameNumber, Internal::IProfileCallQuery *apQuery);
-    void CreateLogEntry(const char *asPrefix, unsigned int auiStackID, unsigned int auiFrameNumber, const BSScript::Variable &akSelf, const BSFixedString &asScriptName, const BSFixedString &asStateName, const BSFixedString &asFunctionName, char *& arpLogEntry);
+    void EvaluateStackMessage(const char *asPrefix, unsigned int auiStackID, unsigned int auiFrameNumber,
+                              Internal::IProfileCallQuery *apQuery);
+    void CreateLogEntry(const char *asPrefix, unsigned int auiStackID, unsigned int auiFrameNumber, const BSScript::Variable &akSelf,
+                        const BSFixedString &asScriptName, const BSFixedString &asStateName, const BSFixedString &asFunctionName,
+                        char *& arpLogEntry);
     BSSpinLock kDataLock;
     BSLog *pGlobalProfilingLog;
     BSTHashMap<unsigned int, BSLog *, BSTDefaultScatterTable> kWatchedStacks;
     BSTHashMap<BSFixedString, BSLog *, BSTDefaultScatterTable> kWatchedScripts;
     BSTHashMap<unsigned __int64, BSLog *, BSTDefaultScatterTable> kWatchedObjects;
-    BSTArray<BSTTuple<BSFixedString, unsigned __int64>, BSTArrayHeapAllocator> WatchedStackRoots;
+    BSTArray<BSTTuple<BSFixedString, unsigned __int64>> WatchedStackRoots;
     BSTimer ktimer;
 };
 

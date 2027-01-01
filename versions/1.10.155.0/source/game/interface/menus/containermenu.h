@@ -12,13 +12,12 @@ class InventoryUserUIInterfaceEntry;
 class TESObjectREFR;
 class UIMessage;
 struct OpenContainerMenuEventData;
-template <class T, class U> class BSPointerHandle;
 template <int T, int U> class BSUntypedPointerHandle;
 namespace Scaleform { namespace GFx { class Value; }}
 
 struct OpenContainerMenuEventData {
     OpenContainerMenuEventData(TESObjectREFR &arContainer, ContainerMenuMode aeMode, bool aContainerAnimatingOpen);
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hContainerRef;
+    BSPointerHandle<TESObjectREFR> hContainerRef;
     ContainerMenuMode eMode;
     bool ContainerAnimatingOpen;
 };
@@ -57,7 +56,7 @@ public:
     ContainerMenu::TRANSFER_RESULT TransferItem(const InventoryUserUIInterfaceEntry &arEntry, unsigned int auiAmount, bool abFromContainer);
     static void OpenContainerMenu(TESObjectREFR &arContainer, ContainerMenuMode aeMode, bool aContainerAnimatingOpen);
 protected:
-    virtual void PopulateMenuObj(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahInventoryRef,
+    virtual void PopulateMenuObj(BSPointerHandle<TESObjectREFR> ahInventoryRef,
                                  const InventoryUserUIInterfaceEntry &arEntry, Scaleform::GFx::Value &arMenuObj);
     virtual void UpdateItemPickpocketInfo(int aSelectedIndex, bool aInContainer, int aQuantity);
     virtual void UpdateList(bool abInContainer);
@@ -79,7 +78,7 @@ protected:
     bool IsPlantedExplosiveWeapon(const BGSInventoryItem &arItem, unsigned int auiStackID) const;
     bool ShouldPlantExplosiveWeapon(const BGSInventoryItem &arItem) const;
     bool PlantExplosiveWeapon(const BGSInventoryItem &arItem);
-    std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > pPickpocketInfo_mc;
+    std::unique_ptr<BSGFxShaderFXTarget> pPickpocketInfo_mc;
     unsigned int uiValueStolenFromContainer;
     bool bContainerAccessed;
     bool bAddedTempItems;

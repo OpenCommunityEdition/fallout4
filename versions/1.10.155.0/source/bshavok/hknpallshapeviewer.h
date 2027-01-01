@@ -17,7 +17,7 @@ class hknpAllShapeViewer : public hknpShapeViewer {
 public:
     HK_DECLARE_CLASS_ALLOCATOR(hknpAllShapeViewer);
     hknpAllShapeViewer(const hkArray<hkProcessContext *, hkContainerHeapAllocator> &arContextA);
-    virtual ~hknpAllShapeViewer();
+    virtual ~hknpAllShapeViewer() {}
     static const char *getName() { return "NP Shapes (All)"; }
     static const char *getLowDetailName();
     static void registerViewer(hkProcessFactory &arFactory);

@@ -41,8 +41,8 @@ class bhkCharProxyControllerCinfo : public bhkCharacterControllerCinfo {
 public:
     bhkCharProxyControllerCinfo();
     virtual ~bhkCharProxyControllerCinfo();
-    const hknpCharacterProxyCinfo &QProxyInfo() const;
-    void SetShape(hknpShape *apShape);
+    const hknpCharacterProxyCinfo &QProxyInfo() const { return ProxyInfo; }
+    void SetShape(hknpShape *apShape) { ProxyInfo.m_shape = apShape; }
     void SetWorld(hknpBSWorld *);
 private:
     virtual float GetKeepDistanceImpl() const;
@@ -75,7 +75,9 @@ public:
     void AfterWholePhysicsUpdate();
     void ClearOverlappingTriggers();
     static void GetProxies(BSScrapArray<NiPointer<bhkCharProxyController> > &arProxyA);
-    void setDeferredCommandsBuffer(bhkCharProxyManager::ThreadLocalCharRBDeferredCmds *apDeferredCommands);
+    void setDeferredCommandsBuffer(bhkCharProxyManager::ThreadLocalCharRBDeferredCmds *apDeferredCommands) {
+        pDeferredCommands = apDeferredCommands;
+    }
     bhkCharProxyManager::ThreadLocalCharRBDeferredCmds *getDeferredCommandsBuffer();
 private:
     void Init(bhkCharProxyControllerCinfo &arInfo);

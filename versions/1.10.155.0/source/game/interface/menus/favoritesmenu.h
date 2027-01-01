@@ -1,5 +1,6 @@
 #pragma once
 #include <memory>
+#include "bscore/bstarray.h"
 #include "bscore/bstevent.h"
 #include "bscore/bsthashmap.h"
 #include "bscore/bstset.h"
@@ -27,7 +28,6 @@ class QueuedFile;
 class QuickContainerStateEvent;
 class TESBoundObject;
 class UIMessage;
-template <class T, class U> class BSTArray;
 template <class T, class U> struct BSTDefaultScatterTable;
 template <class T> struct BSTScatterTableDefaultHashPolicy;
 template <class T> struct BSTSingletonSDMOpStaticBuffer;
@@ -78,7 +78,7 @@ public:
     bool CanFavorite(const TESBoundObject *apObj);
     bool UseQuickkeyItem(int aQuickkeyIndex);
     void ClearCurrentAmmoCount();
-    void SetQuickkeyItem(const InventoryInterface::Handle &arHandleID, const BSTArray<unsigned int, BSTArrayHeapAllocator> &auiStackID,
+    void SetQuickkeyItem(const InventoryInterface::Handle &arHandleID, const BSTArray<unsigned int> &auiStackID,
                          int aQuickkeyIdx);
     void SetQuickkeyItem(const InventoryInterface::Handle &arHandleID, unsigned int auiStackID, int aQuickkeyIdx);
     void QueueBufferedGeometry(int aStoredSlot);
@@ -100,8 +100,8 @@ private:
     void SetStoredFavSlot(TESBoundObject *apBaseObj, FavoritesManager::FAVORITE_SLOT aStoredSlot);
     TESBoundObject *StoredFavTypes[12];
     NiPointer<QueuedFile> spBufferedFavGeometryA[12];
-    BSTSet<const BGSConstructibleObject *, BSTScatterTableDefaultHashPolicy> FavoriteModsA;
-    BSTHashMap<const TESBoundObject *, unsigned int, BSTDefaultScatterTable> FavoritedComponents;
+    BSTSet<const BGSConstructibleObject *> FavoriteModsA;
+    BSTHashMap<const TESBoundObject *, unsigned int> FavoritedComponents;
     BSTSmallArray<int, 12> WeaponLoadedAmmo;
     BSTValueEventSink<QuickContainerStateEvent> QuickContainerMode;
     bool AllowStimpakUse;
@@ -117,6 +117,6 @@ public:
     virtual bool CanHandleWhenDisabled(const ButtonEvent *apEvent);
 protected:
     void PopulateFavorites();
-    std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > FavEntryClipTargets[12];
+    std::unique_ptr<BSGFxShaderFXTarget> FavEntryClipTargets[12];
     bool PreviousMovementToDirectionalValue;
 };

@@ -8,7 +8,7 @@ struct hknpWorldCinfo;
 
 class bhkWorldM : public bhkWorld {
 public:
-    virtual const NiRTTI *GetRTTI() const;
+    virtual const NiRTTI *GetRTTI() const { return &ms_RTTI; }
     bhkWorldM(const hknpWorldCinfo &arInfo, const hkVector4f &arWorldSize, const hkVector4f &arBorderSize);
     virtual ~bhkWorldM();
     const hkVector4f &QWorldTotalSize() const;

@@ -62,7 +62,7 @@ public:
     static const BSFixedString OwnedKeySC;
 private:
     PipboyArray &rWorkshopArray;
-    BSTHashMap<unsigned int, PipboyObject *, BSTDefaultScatterTable> WorkshopMap;
-    BSTHashMap<BSFixedStringCS, int (*)(const TESObjectREFR &), BSTDefaultScatterTable> RatingUpdateFunctions;
-    BSTHashMap<BSFixedStringCS, unsigned int (*)(const TESObjectREFR &), BSTDefaultScatterTable> GetValueFunctions;
+    BSTHashMap<unsigned int, PipboyObject *> WorkshopMap;
+    BSTHashMap<BSFixedStringCS, int (*)(const TESObjectREFR &)> RatingUpdateFunctions;
+    BSTHashMap<BSFixedStringCS, unsigned int (*)(const TESObjectREFR &)> GetValueFunctions;
 };

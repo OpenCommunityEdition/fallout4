@@ -2,6 +2,7 @@
 #include "bscore/bscoretypes.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bsstring.h"
+#include "bssystem/bstsmartpointer.h"
 #include "game/magic/activeeffect.h"
 
 class ActiveEffect;
@@ -9,7 +10,6 @@ class MagicItem;
 class ReferenceEffect;
 class SpellItem;
 template <class T, int U> class DynamicMemoryManagementPol;
-template <class T, template <class> class U> class BSTSmartPointer;
 template <class T> struct BSTSmartPointerIntrusiveRefCount;
 
 namespace {
@@ -19,7 +19,7 @@ class CollectUsedUniqueIDsFunctor {
 public:
     CollectUsedUniqueIDsFunctor();
     unsigned short GetUnusedID();
-    BSContainer::ForEachResult operator()(const BSTSmartPointer<ActiveEffect, BSTSmartPointerIntrusiveRefCount> &);
+    BSContainer::ForEachResult operator()(const BSTSmartPointer<ActiveEffect> &);
 private:
     CollectUsedUniqueIDsFunctor & operator=(const CollectUsedUniqueIDsFunctor &);
     BSScrapArray<unsigned short> kUsedIDs;
@@ -27,7 +27,7 @@ private:
 
 struct FindAppropriateDisplaceEffect {
     FindAppropriateDisplaceEffect(const MagicItem *, const SpellItem *);
-    BSContainer::ForEachResult operator()(const BSTSmartPointer<ActiveEffect, BSTSmartPointerIntrusiveRefCount> &);
+    BSContainer::ForEachResult operator()(const BSTSmartPointer<ActiveEffect> &);
     const MagicItem *pDisplacementSpell;
     const SpellItem *pSpell;
     bool bFound;
@@ -45,7 +45,7 @@ public:
     ActiveEffectReplaceTagsFunc(ActiveEffect *apEffect, const char *apBeginTagFormat, const char *apEndTagFormat);
     const char *operator()(const char *, const char *, const char *);
 protected:
-    BSStringT<char, -1, DynamicMemoryManagementPol> cBuffer;
+    BSString cBuffer;
     ActiveEffect *pEffect;
     const char *pBeginTagFormat;
     const char *pEndTagFormat;

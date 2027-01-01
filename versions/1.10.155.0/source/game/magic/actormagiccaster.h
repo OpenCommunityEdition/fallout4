@@ -1,5 +1,6 @@
 #pragma once
 #include "bscore/bstevent.h"
+#include "bssystem/bstsmartpointer.h"
 #include "game/gameenums.h"
 #include "game/magic/magiccaster.h"
 #include "game/savegame/buffers/bgsloadgamesubbuffer.h"
@@ -29,7 +30,6 @@ class ShadowSceneNode;
 class TESObjectREFR;
 class WeaponEnchantmentController;
 struct BSAnimationGraphEvent;
-template <class T, template <class> class U> class BSTSmartPointer;
 template <class T> class BSScrapArray;
 template <class T> class BSTEventSource;
 template <class T> struct BSTSmartPointerIntrusiveRefCount;
@@ -104,11 +104,11 @@ protected:
 private:
     NiNode *GetThirdPersonMagicNode();
     virtual void PostChangeAnimationManager(
-                                            const BSTSmartPointer<BSAnimationGraphManager, BSTSmartPointerIntrusiveRefCount> &arspNewAnimGraphMgr,
-                                            const BSTSmartPointer<BSAnimationGraphManager, BSTSmartPointerIntrusiveRefCount> &arspOldAnimGraphMgr);
-    virtual bool InitializeAnimationGraphVariables(const BSTSmartPointer<BShkbAnimationGraph, BSTSmartPointerIntrusiveRefCount> &aspNewGraph) const;
-    virtual bool CreateAnimationChannels(BSScrapArray<BSTSmartPointer<BSAnimationGraphChannel, BSTSmartPointerIntrusiveRefCount> > &arChannelA);
-    virtual bool SetupAnimEventSinks(const BSTSmartPointer<BShkbAnimationGraph, BSTSmartPointerIntrusiveRefCount> &aspNewGraph);
+                                            const BSTSmartPointer<BSAnimationGraphManager> &arspNewAnimGraphMgr,
+                                            const BSTSmartPointer<BSAnimationGraphManager> &arspOldAnimGraphMgr);
+    virtual bool InitializeAnimationGraphVariables(const BSTSmartPointer<BShkbAnimationGraph> &aspNewGraph) const;
+    virtual bool CreateAnimationChannels(BSScrapArray<BSTSmartPointer<BSAnimationGraphChannel> > &arChannelA);
+    virtual bool SetupAnimEventSinks(const BSTSmartPointer<BShkbAnimationGraph> &aspNewGraph);
     virtual void ModifyInitialAnimationStateImpl(const bool);
     virtual BSEventNotifyControl ProcessEvent(const BSAnimationGraphEvent &, BSTEventSource<BSAnimationGraphEvent> *);
     bool GetCastingString(BSFixedString &arCastingString);

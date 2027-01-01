@@ -42,15 +42,15 @@ public:
     void CreateReplacementModel();
     void Copy(DestructibleObjectStage *apCopy);
     void CheckReplacementModel();
-    bool GetCapDamage() { return cFlags & 1; }
+    bool GetCapDamage() { return (cFlags & 1) ? true : false; }
     void SetCapDamage(bool);
-    bool GetDisableObject() { return (cFlags >> 1) & 1; }
+    bool GetDisableObject() { return (cFlags & 0x2) ? true : false; }
     void SetDisableObject(bool);
-    bool GetDestroyObject() { return (cFlags >> 2) & 1; }
+    bool GetDestroyObject() { return (cFlags & 0x4) ? true : false; }
     void SetDestroyObject(bool);
-    bool GetIgnoreExternalDamage() { return (cFlags >> 3) & 1; }
+    bool GetIgnoreExternalDamage() { return (cFlags & 0x8) ? true : false; }
     void SetIgnoreExternalDamage(bool);
-    bool GetBecomesDynamic() { return (cFlags >> 4) & 1; }
+    bool GetBecomesDynamic() { return (cFlags & 0x10) ? true : false; }
     void SetBecomesDynamic(bool);
     unsigned int GetSequenceNameLength() const;
     const char *QSequenceName() const;
@@ -91,7 +91,7 @@ public:
 };
 
 struct SAVE_DESTRUCTIBLE_OBJECT_DATA {
-    SAVE_DESTRUCTIBLE_OBJECT_DATA();
+    SAVE_DESTRUCTIBLE_OBJECT_DATA() : iHealth(0), cNumStages(0), cFlags(0) {}
     unsigned int iHealth;
     unsigned char cNumStages;
     unsigned char cFlags;
@@ -120,9 +120,11 @@ public:
     virtual void InitComponent(TESForm *apOwner);
     void InitHealthFromOwner(TESForm *apOwner);
     DestructibleObjectData *GetData() { return pData; }
-    DestructibleObjectStage *GetStageByIndex(unsigned int aiIndex);
+    DestructibleObjectStage *GetStageByIndex(unsigned int aiIndex) {
+        return pData ? aiIndex < pData->cNumStages ? pData->pStagesArray[aiIndex] : 0 : 0;
+    }
     const DestructibleObjectStage *GetStageByIndexC(unsigned int) const;
-    unsigned char GetStageCount() const;
+    unsigned char GetStageCount() const { return pData ? pData->cNumStages : 0; }
     DestructibleObjectStage **AllocateStages(unsigned char acStagesCount);
     void SortStages();
     void AddStage(DestructibleObjectStage *apNewStage);
@@ -133,12 +135,19 @@ public:
     static int GetModelSwapIndex(TESForm *apForm, TESModel *apModelSwap);
     static TESModel *GetModelSwap(TESForm *apForm, int aiModelSwapIndex);
     bool HasValidStages();
-    bool GetTargetableInVATS();
+    bool GetTargetableInVATS() { return pData && (pData->cFlags & 0x1) > 0; }
     void SetTargetableInVATS(bool);
-    bool GetLargeActorDestroys();
+    bool GetLargeActorDestroys() { return pData && (pData->cFlags & 0x2) > 0; }
     void SetLargeActorDestroys(bool);
-    bool GetHasExplosion();
-    void SetHasExplosion(bool abValue);
+    bool GetHasExplosion() { return pData && (pData->cFlags & 0x80) > 0; }
+    void SetHasExplosion(bool abValue) {
+        if (pData) {
+            if (abValue)
+                pData->cFlags |= 0x80;
+            else
+                pData->cFlags &= ~0x80;
+        }
+    }
     unsigned int GetMaxHealth(TESObjectREFR *apRef);
     void DamageObject(TESObjectREFR *apRef, const ActorValueInfo *arDamageType, float afDamage, bool abSelfDamage);
     void DamageObject(TESObjectREFR *apRef, const BGSDamageType &arDamageType, float afDamage, bool abSelfDamage);

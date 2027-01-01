@@ -1,4 +1,6 @@
 #pragma once
+#include "bscore/bstscattertable.h"
+#include "bscore/bsthashmap.h"
 #include "bssystem/bsfixedstring.h"
 #include "gamebryo/corelibs/nimain/nicolor.h"
 #include "shared/formcomponents/tesform.h"

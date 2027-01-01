@@ -21,8 +21,14 @@ public:
     };
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkQsTransformf);
     HK_DECLARE_POD_TYPE();
+    hkQsTransformf() {}
+    hkQsTransformf(const hkQsTransformf &other);
+    hkQsTransformf(IdentityInitializer);
+    hkQsTransformf(ZeroInitializer);
+    hkQsTransformf(const hkVector4f &translation, const hkQuaternionf &rotation, const hkVector4f &scale);
+    hkQsTransformf(const hkVector4f &translation, const hkQuaternionf &rotation);
     bool set(const hkMatrix4f &);
-    void set(const hkVector4f &, const hkQuaternionf &);
+    void set(const hkVector4f &translation, const hkQuaternionf &rotation);
     void set(const hkVector4f &translation, const hkQuaternionf &rotation, const hkVector4f &scale);
     void setIdentity();
     static const hkQsTransformf &getIdentity();
@@ -53,7 +59,7 @@ public:
     void setZero();
     void blendAddMul(const hkQsTransformf &);
     void blendAddMul(const hkQsTransformf &other, const hkSimdFloat32 &weight);
-    void blendWeight(const hkSimdFloat32 &);
+    void blendWeight(const hkSimdFloat32 &weight);
     void blendNormalize();
     void blendNormalize(const hkSimdFloat32 &);
     void fastRenormalize();
@@ -65,3 +71,5 @@ public:
     hkQuaternionf m_rotation;
     hkVector4f m_scale;
 };
+
+#include "havok/common/base/math/qstransform/hkqstransformf.inl"

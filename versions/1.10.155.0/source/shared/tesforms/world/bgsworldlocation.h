@@ -12,7 +12,7 @@ class TESWorldSpace;
 class BGSWorldLocation {
 public:
     BGSWorldLocation(const BSPathingLocation &arPathingLocation);
-    BGSWorldLocation(const NiPoint3 &arPoint, TESForm *apSpace);
+    BGSWorldLocation(const NiPoint3 &arPoint, TESForm *apSpace) : Point(arPoint), pSpace(apSpace) {}
     BGSWorldLocation();
     void Clear();
     void SetPoint(const NiPoint3 &arPoint) {
@@ -22,10 +22,8 @@ public:
     }
     void SetSpace(TESForm *);
     void SetLocation(const NiPoint3 &arPoint, TESForm *apSpace) {
+        Point = arPoint;
         pSpace = apSpace;
-        Point.x = arPoint.x;
-        Point.y = arPoint.y;
-        Point.z = arPoint.z;
     }
     const NiPoint3 &GetPoint() const { return Point; }
     TESForm *GetSpace() const { return pSpace; }

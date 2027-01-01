@@ -18,8 +18,14 @@ class BSStreamParser {
 public:
     BSStreamParser(BSStreamParserData *apParserData);
     ~BSStreamParser();
-    bool BeginParse();
-    void EndParse();
+    bool BeginParse() {
+        pReadPosition = pReadBufferA;
+        return pData->Begin();
+    }
+    void EndParse() {
+        pData->End();
+        pReadPosition = nullptr;
+    }
     bool GetToken(BSStringT<T, -1, DynamicMemoryManagementPol> &arToken, const T *apDelimiters);
     const T &Peek();
 private:

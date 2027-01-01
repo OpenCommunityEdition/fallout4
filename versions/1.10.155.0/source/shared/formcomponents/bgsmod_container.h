@@ -50,7 +50,7 @@ struct ObjectIndexData {
 class Container : public BSTDataBuffer<2, BSDataBufferHeapAllocator> {
 public:
     struct Data {
-        Data();
+        Data() : AttachmentA(0), PropertyModA(0), uiAttachmentCount(0), uiPropertyModCount(0) {}
         bool Compare(const BGSMod::Container::Data &arData) const;
         void Load(BSStreamer::ScrapStreamer &arStream);
         unsigned int GetSaveSize() const;

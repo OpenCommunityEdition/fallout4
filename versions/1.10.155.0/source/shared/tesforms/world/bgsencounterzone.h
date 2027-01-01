@@ -11,7 +11,7 @@ class TESObjectCELL;
 namespace BSStreamer { class ScrapStreamer; }
 
 struct ENCOUNTER_ZONE_DATA {
-    ENCOUNTER_ZONE_DATA();
+    ENCOUNTER_ZONE_DATA() : pZoneOwner(0), pLocation(0), iOwnerRank(0), cMinLevel(0), cFlags(0), cMaxLevel(0) {}
     void LoadFrom(const BSStreamer::ScrapStreamer &arStreamer);
     TESForm *pZoneOwner;
     BGSLocation *pLocation;
@@ -43,13 +43,18 @@ public:
     void SetMinLevel(unsigned char);
     unsigned char QMaxLevel() const { return Data.cMaxLevel; }
     BGSLocation *QLocation() const { return Data.pLocation; }
-    bool QWorkshopZone() const { return (Data.cFlags >> 3) & 1; }
+    bool QWorkshopZone() const { return (Data.cFlags & 0x8) ? true : false; }
     void SetWorkshopZone(bool);
-    bool QNeverReset() const { return Data.cFlags & 1; }
-    void SetNeverReset(bool abVal);
-    bool QMatchPCBelowMin() const { return (Data.cFlags >> 1) & 1; }
+    bool QNeverReset() const { return (Data.cFlags & 1) ? true : false; }
+    void SetNeverReset(bool abVal) {
+        if (abVal)
+            Data.cFlags |= 0x1;
+        else
+            Data.cFlags &= ~0x1;
+    }
+    bool QMatchPCBelowMin() const { return (Data.cFlags & 0x2) ? true : false; }
     void SetMatchPCBelowMin(bool);
-    bool QDisableCombatBoundary() const { return (Data.cFlags >> 2) & 1; }
+    bool QDisableCombatBoundary() const { return (Data.cFlags & 0x4) ? true : false; }
     void SetDisableCombatBoundary(bool);
     unsigned int QDetachTime() const { return GameData.iDetachTime; }
     void SetDetachTime(unsigned int aiVal);

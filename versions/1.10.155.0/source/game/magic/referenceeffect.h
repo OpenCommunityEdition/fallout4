@@ -66,9 +66,9 @@ public:
     virtual bool GetManagerHandlesSaveLoad() const { return pController ? pController->GetManagerHandlesSaveLoad() : true; }
     ReferenceEffectController *QController() const { return pController; }
     void SetController(ReferenceEffectController *apController) { pController = apController; }
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > QTarget() const;
+    BSPointerHandle<TESObjectREFR> QTarget() const;
     Actor *GetTargetActor();
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > QAimAtTarget() const;
+    BSPointerHandle<TESObjectREFR> QAimAtTarget() const;
     bool CheckAge() const;
     bool GetFinished() const;
     void SetFinished(bool abFinished) { bFinished = abFinished; }
@@ -88,8 +88,8 @@ public:
 protected:
     static bool bUpdating;
     ReferenceEffectController *pController;
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hTarget;
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hAimAtTarget;
+    BSPointerHandle<TESObjectREFR> hTarget;
+    BSPointerHandle<TESObjectREFR> hAimAtTarget;
     bool bFinished;
     bool bOwnController;
 };

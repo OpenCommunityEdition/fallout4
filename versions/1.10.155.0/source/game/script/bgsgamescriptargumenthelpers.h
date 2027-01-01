@@ -5,8 +5,17 @@
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 
 class TESObjectREFR;
-namespace BSScript { class IVirtualMachine; class Variable; }
-namespace GameScript { class SingleActorArgument; class SingleObjectRefrHandleArgument; template <class T> class SingleSimpleArgument; }
+
+namespace BSScript {
+class IVirtualMachine;
+class Variable;
+}
+
+namespace GameScript {
+class SingleActorArgument;
+class SingleObjectRefrHandleArgument;
+template <class T> class SingleSimpleArgument;
+}
 
 #undef BS_FILE
 #define BS_FILE "g:\\_f4\\code\\gamesln\\game\\script\\BGSGameScriptArgumentHelpers.h"

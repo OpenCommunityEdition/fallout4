@@ -16,12 +16,12 @@ template <class T, int U> class DynamicMemoryManagementPol;
 class BGSQuestInstanceText {
 public:
     struct StringData {
-        StringData();
+        StringData() : uiAliasID(0), uiFullNameFormID(0) {}
         unsigned int uiAliasID;
         unsigned int uiFullNameFormID;
     };
     struct GlobalValueData {
-        GlobalValueData();
+        GlobalValueData() : pGlobal(0), fValue(0.0f) {}
         const TESGlobal *pGlobal;
         float fValue;
     };

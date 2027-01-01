@@ -14,30 +14,29 @@ public:
 
     virtual bool Arbitrate(WeightedModifierVisitor<T> &arVisitor, T &arRetValue) {
         WeightedModifier<T> modifier;
-        if (!arVisitor.GetFirst(modifier))
-            return false;
+        if (arVisitor.GetFirst(modifier)) {
+            while (modifier.fWeight == 0.0f) {
+                if (!arVisitor.GetNext(modifier))
+                    return false;
+            }
 
-        while (modifier.fWeight == 0.0f) {
-            if (!arVisitor.GetNext(modifier))
-                return false;
-        }
+            float fTotalWeight = modifier.fWeight;
+            arRetValue = modifier.Value;
 
-        float fTotalWeight = modifier.fWeight;
-        arRetValue = modifier.Value;
+            while (arVisitor.GetNext(modifier)) {
+                if (modifier.fWeight != 0.0f) {
+                    arRetValue += modifier.Value;
+                    fTotalWeight += modifier.fWeight;
+                }
+            }
 
-        while (arVisitor.GetNext(modifier)) {
-            if (modifier.fWeight != 0.0f) {
-                arRetValue += modifier.Value;
-                fTotalWeight += modifier.fWeight;
+            BSASSERT(80, fTotalWeight >= 0.0f, "Negative weight");
+            if (fTotalWeight != 0.0f) {
+                arRetValue /= fTotalWeight;
+                return true;
             }
         }
-
-        BSASSERT(80, fTotalWeight >= 0.0f, "Negative weight");
-        if (fTotalWeight == 0.0f)
-            return false;
-
-        arRetValue /= fTotalWeight;
-        return true;
+        return false;
     }
 };
 

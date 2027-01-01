@@ -24,7 +24,7 @@ public:
     public:
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(BodyIterator);
         void next();
-        bool isValid() const;
+        bool isValid() const { return m_bodyIndex != -1; }
         hknpBodyId getBodyId() const;
         const hknpBody &getBody() const;
     private:
@@ -75,7 +75,7 @@ public:
     void initializeDynamicBody(hknpBody *, hknpBodyId, const hknpBodyCinfo &);
     void destroyBody(hknpBodyId);
     int freeDestroyedBodyIds();
-    unsigned int getNumAllocatedBodies() const;
+    unsigned int getNumAllocatedBodies() const { return m_numAllocatedBodies; }
     hknpBodyId getPeakBodyId() const;
     BodyIterator getBodyIterator() const;
     void rebuildFreeList();
@@ -93,8 +93,8 @@ public:
     const hkArray<hknpBodyId, hkContainerHeapAllocator> &getActiveBodies();
     void prefetchActiveBodies();
     void rebuildActiveBodyArray();
-    const hkArray<hkAabb16, hkContainerHeapAllocator> &getPreviousAabbs() const;
-    hkArray<hkAabb16, hkContainerHeapAllocator> &accessPreviousAabbs();
+    const hkArray<hkAabb16, hkContainerHeapAllocator> &getPreviousAabbs() const { return m_previousAabbs; }
+    hkArray<hkAabb16, hkContainerHeapAllocator> &accessPreviousAabbs() { return m_previousAabbs; }
     unsigned char getCellIndex(hknpBodyId) const;
     void rebuildBodyIdToCellIndexMap();
     void updatePreviousAabbsOfActiveBodies();

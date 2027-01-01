@@ -1,13 +1,13 @@
 #pragma once
 #include "bscore/bscoretypes.h"
 #include "bscore/bsscraparray.h"
+#include "bsmain/bspointerhandle.h"
 
 class Actor;
 class BGSFormChanges;
 class BGSLoadFormBuffer;
 class TESObjectCELL;
 struct ConstructFormData;
-template <class T, class U> class BSPointerHandle;
 template <class T, class U> struct BSTTuple;
 template <int T, int U> class BSUntypedPointerHandle;
 namespace BGSSaveLoadGameUtil { struct InitPackageLocationsFunctor; }
@@ -43,7 +43,7 @@ private:
     InitPackageLocationsFunctor(const BGSSaveLoadGameUtil::InitPackageLocationsFunctor &);
 public:
     InitPackageLocationsFunctor();
-    BSContainer::ForEachResult operator()(unsigned int, BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> >) const;
+    BSContainer::ForEachResult operator()(unsigned int, BSPointerHandle<Actor>) const;
 private:
     const BGSSaveLoadGameUtil::InitPackageLocationsFunctor & operator=(const BGSSaveLoadGameUtil::InitPackageLocationsFunctor &);
 };

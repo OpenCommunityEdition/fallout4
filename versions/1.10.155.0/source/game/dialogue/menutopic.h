@@ -70,8 +70,8 @@ public:
     void OnMenuButtonPress(SCENE_ACTION_PLAYER_RESPONSE_TYPE aType);
     void UpdateSpeaker();
     void SetSpeaker(TESObjectREFR *apRef);
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > QSpeaker() const;
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > QLastSpeaker() const;
+    BSPointerHandle<TESObjectREFR> QSpeaker() const;
+    BSPointerHandle<TESObjectREFR> QLastSpeaker() const;
     void SetLastSpeaker(Actor *apActor);
     bool GetSpeakerAsActor(Actor *&arpActor);
     void SpeakerShutMenu(TESObjectREFR *apRef, BGSScene *apCurrentScene, bool abShutMenu);
@@ -105,9 +105,9 @@ public:
 
     void SetForceCameraRotation(bool abFlag) { bForceCameraRotationonStart = abFlag; }
 protected:
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hSpeaker;
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hLastSpeaker;
-    BSTSmartPointer<BSInputEnableLayer, BSTSmartPointerIntrusiveRefCount> pInputLayer;
+    BSPointerHandle<TESObjectREFR> hSpeaker;
+    BSPointerHandle<TESObjectREFR> hLastSpeaker;
+    BSTSmartPointer<BSInputEnableLayer> pInputLayer;
     float fReLookTimer;
     float fNotInMenuTimer;
     float fRestartMenuOnFocus;

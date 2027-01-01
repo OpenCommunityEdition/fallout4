@@ -6,7 +6,10 @@
 #include "bscore/bsthashmap.h"
 #include "bssystem/bsfixedstring.h"
 
-namespace BSScript { class ICachedErrorMessage; struct LogEvent; }
+namespace BSScript {
+class ICachedErrorMessage;
+struct LogEvent;
+}
 
 namespace BSScript {
 

@@ -1,70 +1,75 @@
 #pragma once
 #include "bscore/bscoretypes.h"
 
-template <class T> class BSListBase;
-template <class T> class BSListItem;
-
 template <class T>
 class BSListItem {
 public:
-    BSListItem<T> * m_pkNext;
-    BSListItem<T> * m_pkPrev;
+    BSListItem<T> *m_pkNext;
+    BSListItem<T> *m_pkPrev;
     T m_element;
 };
 
+// A list in both directions, after NiTListBase. A position is a pointer to an item, which its user does not look into.
 template <class T>
 class BSListBase {
-    // TODO ~BSListBase: DEPENDENT ~BSListBase()
+public:
+    virtual ~BSListBase();
+
 protected:
-    virtual BSListItem<T> * NewItem() = 0;
-    // TODO DeleteItem: DEPENDENT DeleteItem(BSListItem<T> *)
-    // TODO BSListBase: DEPENDENT BSListBase(const BSListBase<T> &)
-    // TODO BSListBase: DEPENDENT BSListBase()
-    // TODO GetSize: DEPENDENT GetSize()
-    // TODO IsEmpty: DEPENDENT IsEmpty()
-    // TODO RemoveAll: DEPENDENT RemoveAll()
-    // TODO GetHeadPos: DEPENDENT * GetHeadPos()
-    // TODO GetTailPos: DEPENDENT * GetTailPos()
-    // TODO GetNextPos: DEPENDENT * GetNextPos(DEPENDENT *)
-    // TODO GetPrevPos: DEPENDENT * GetPrevPos(DEPENDENT *)
-    // TODO MoveToBefore: DEPENDENT MoveToBefore(DEPENDENT *, DEPENDENT *)
-    // TODO MoveToAfter: DEPENDENT MoveToAfter(DEPENDENT *, DEPENDENT *)
-    // TODO AddNodeHead: DEPENDENT AddNodeHead(BSListItem<T> *)
-    // TODO AddNodeTail: DEPENDENT AddNodeTail(BSListItem<T> *)
-    // TODO AddNodeAfter: DEPENDENT * AddNodeAfter(DEPENDENT *, BSListItem<T> *)
-    // TODO AddNodeBefore: DEPENDENT * AddNodeBefore(DEPENDENT *, BSListItem<T> *)
+    virtual BSListItem<T> *NewItem() = 0;
+    virtual void DeleteItem(BSListItem<T> *apkItem) = 0;
+
+    BSListBase();
+    BSListBase(const BSListBase<T> &);
+
+public:
+    unsigned int GetSize() const;
+    bool IsEmpty() const;
+    void RemoveAll();
+    void *GetHeadPos() const;
+    void *GetTailPos() const;
+    void *GetNextPos(void *apPos) const;
+    void *GetPrevPos(void *apPos) const;
+
+protected:
+    void AddNodeHead(BSListItem<T> *apkItem);
+    void AddNodeTail(BSListItem<T> *apkItem);
+
 private:
-    BSListBase<T> & operator=(const BSListBase<T> &);
-    // TODO m_uiCount: its type differs between instantiations, such as unsigned int
+    BSListBase<T> &operator=(const BSListBase<T> &);
+
 protected:
-    BSListItem<T> * m_pkHead;
-    BSListItem<T> * m_pkTail;
+    BSListItem<T> *m_pkHead;
+    BSListItem<T> *m_pkTail;
+    unsigned int m_uiCount;
 };
 
 template <class T>
 class BSPointerListBase : public BSListBase<T> {
-    // TODO ~BSPointerListBase: DEPENDENT ~BSPointerListBase()
-    // TODO AddHead: DEPENDENT AddHead(const T &)
-    // TODO AddTail: DEPENDENT AddTail(const T &)
-    // TODO InsertBefore: DEPENDENT * InsertBefore(DEPENDENT *, const T &)
-    // TODO InsertAfter: DEPENDENT * InsertAfter(DEPENDENT *, const T &)
 public:
-    const T & GetHead() const;
-    const T & GetTail() const;
-    // TODO Get: const T & Get(DEPENDENT *)
-    // TODO GetNext: const T & GetNext(DEPENDENT *&)
-    // TODO GetPrev: const T & GetPrev(DEPENDENT *&)
+    virtual ~BSPointerListBase();
+
+    void AddHead(const T &element);
+    void AddTail(const T &element);
+    const T &GetHead() const { return this->m_pkHead->m_element; }
+    const T &GetTail() const { return this->m_pkTail->m_element; }
+    const T &Get(void *apPos) const;
+
+    // These go on to the next position in that direction.
+    const T &GetNext(void *&arpPos) const;
+    const T &GetPrev(void *&arpPos) const;
+
     T RemoveHead();
     T RemoveTail();
-    T Remove(const T &);
-    // TODO RemovePos: T RemovePos(DEPENDENT *&)
-    // TODO FindPos: DEPENDENT * FindPos(const T &, DEPENDENT *)
-    // TODO Sort: DEPENDENT Sort(DEPENDENT (*)(DEPENDENT *, DEPENDENT *))
+    T RemovePos(void *&arpPos);
+
 protected:
-    virtual BSListItem<T> * NewItem();
-    // TODO DeleteItem: DEPENDENT DeleteItem(BSListItem<T> *)
+    virtual BSListItem<T> *NewItem();
+    virtual void DeleteItem(BSListItem<T> *apkItem);
 };
 
 template <class T>
 class BSList : public BSPointerListBase<T> {
 };
+
+#include "bscore/bslist.inl"

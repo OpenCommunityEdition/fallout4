@@ -32,15 +32,15 @@ public:
     TrapData(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahTrap, bool abContinuous, float afDamage, float afLeveledDamage, float afMinVelocity, float afPushBack, float afDeathPushback, float afStagger);
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > QTrap();
     bool QContinuous() const;
-    float QDamage() const;
-    float QLeveledDamage() const;
+    float QDamage() const { return fDamage; }
+    float QLeveledDamage() const { return fLeveledDamage; }
     float QMinVelocity() const;
-    float QPushBack() const;
+    float QPushBack() const { return fPushBack; }
     float QDeathPushBack() const;
-    float QStagger() const;
-    const hkVector4f &QPushbackVector() const;
-    const hkVector4f &QHitLocation() const;
-    unsigned int QMaterialType() const;
+    float QStagger() const { return fStagger; }
+    const hkVector4f &QPushbackVector() const { return kPushbackVector; }
+    const hkVector4f &QHitLocation() const { return kHitLocation; }
+    unsigned int QMaterialType() const { return eMaterial; }
 private:
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hTrap;
     float fDamage;
@@ -79,7 +79,7 @@ public:
     static TESTrapListener *GetListener(TESObjectREFR *ahTrap);
     static TESTrapListener *GetListener(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahTrap);
     static bool CheckTargetValid(TESObjectREFR *apTrigger, TESObjectREFR *apTarget);
-    void ForceUpdateAll();
+    void ForceUpdateAll() { bForceUpdateAll = true; }
     virtual void Update(float);
     virtual ZoneEntry *CreateZoneEntry(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahRef, hknpBodyId aBodyId);
     static void Revert();

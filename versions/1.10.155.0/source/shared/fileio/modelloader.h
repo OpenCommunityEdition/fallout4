@@ -69,7 +69,7 @@ public:
     virtual ~QueuedReference();
     virtual bool Process();
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > QReference() const;
-    NiAVObject *GetCloned3D();
+    NiAVObject *GetCloned3D() { return spCloned3D; }
     NiAVObject *GetRequestedHandle3D(unsigned int auiIndex) const;
     virtual bool GetDescription(char *apDescription, unsigned int auiBufferSize) const;
 protected:
@@ -101,7 +101,8 @@ struct QueueData {
 private:
     QueueData(const QueueData &);
 public:
-    QueueData(TESObjectREFR *apRef, QueuedReference *apQueue, BSModelDB::DBTraits::ArgsType *apArgs);
+    QueueData(TESObjectREFR *apRef, QueuedReference *apQueue, BSModelDB::DBTraits::ArgsType *apArgs)
+        : pRef(apRef), pQueue(apQueue), pArgs(apArgs), uiIndex(0) {}
 private:
     QueueData &operator=(const QueueData &);
 public:
@@ -151,7 +152,7 @@ public:
         BoundObjectInfo();
     public:
         BoundObjectInfo(TESBoundObject *apObject, TESObjectREFR *apQueuedForRef, bool aUse1stPersonModelIfAvailable);
-        ~BoundObjectInfo();
+        ~BoundObjectInfo() {}
     private:
         ModelLoader::BoundObjectInfo &operator=(const ModelLoader::BoundObjectInfo &);
     public:

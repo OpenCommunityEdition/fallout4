@@ -1,4 +1,5 @@
 #pragma once
+#include "shared/formcomponents/tesform.h"
 #include "bscore/bsttuple.h"
 #include "bscore/bsscraparray.h"
 #include "shared/extradata/containeritemextra.h"

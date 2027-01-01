@@ -37,7 +37,8 @@ public:
             KeyLow = (aStreamKey << 32) | aID;
         }
         void SetPriority(unsigned int aPriority) {
-            KeyHigh &= 0xffffffff;
+            unsigned int uistreamKeyMask = 0xffffffff;
+            KeyHigh &= uistreamKeyMask;
             KeyHigh |= static_cast<unsigned __int64>(aPriority) << 32;
         }
         unsigned int QPriority() const { return static_cast<unsigned int>(KeyHigh >> 32); }
@@ -509,9 +510,9 @@ typename Streamer<Handle, QUEUE_SIZE>::EntryType *Streamer<Handle, QUEUE_SIZE>::
 template <class Handle, int QUEUE_SIZE>
 typename Streamer<Handle, QUEUE_SIZE>::EntryType *Streamer<Handle, QUEUE_SIZE>::PopMatchingEntry(const EntryType *apEntry,
                                                                                                  ArgsType &arArgsResult) {
+    EntryType *pentry = 0;
     StreamRequest *pdead = 0;
     ConsumeToSchedule(&pdead);
-    EntryType *pentry = 0;
     {
         AutoLockType l(SchedProtect);
         StreamRequest *preq = TableFind(apEntry);

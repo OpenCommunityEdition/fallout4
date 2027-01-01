@@ -80,7 +80,7 @@ public:
     void ClearItemAnimOnClose() { pItemAnimOnClose = nullptr; }
     TESBoundObject *GetItemAnimOnClose() const { return pItemAnimOnClose; }
     void PlayItemAnimOnClose();
-    void SetFastTravelLoc(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > &arLoc) { FastTravelLocation = arLoc; }
+    void SetFastTravelLoc(BSPointerHandle<TESObjectREFR> &arLoc) { FastTravelLocation = arLoc; }
 
     void RequestItemInspection(InventoryInterface::Handle ahItem, unsigned int aStack) {
         hInspectRequestItem = ahItem;
@@ -137,7 +137,7 @@ protected:
     PipboyManager::LOWER_REASON eLoweringReason;
     PipboyRadioController RadioController;
     TESBoundObject *pItemAnimOnClose;
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > FastTravelLocation;
+    BSPointerHandle<TESObjectREFR> FastTravelLocation;
     InventoryInterface::Handle hInspectRequestItem;
     unsigned int InspectRequestStack;
     bool bPipboyExamineMode;

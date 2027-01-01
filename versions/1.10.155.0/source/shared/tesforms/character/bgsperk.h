@@ -32,7 +32,7 @@ namespace BSStreamer { class ScrapStreamer; }
 namespace PerkAdded {
 
 struct Event {
-    Event(const Actor *apAdder, const BGSPerk *apPerk, unsigned char auiRank);
+    Event(const Actor *apAdder, const BGSPerk *apPerk, unsigned char auiRank) : pAdder(apAdder), pPerk(apPerk), uiRank(auiRank) {}
     const Actor *pAdder;
     const BGSPerk *pPerk;
     unsigned char uiRank;
@@ -157,7 +157,7 @@ struct PerkData {
 };
 
 struct PerkRankData {
-    PerkRankData();
+    PerkRankData() : pPerk(0), cCurrentRank(1) {}
     void LoadFrom(const BSStreamer::ScrapStreamer &arStreamer);
     bool operator==(const PerkRankData &arCompare);
     BGSPerk *pPerk;
@@ -179,7 +179,7 @@ public:
     class FindPerkInRanksVisitor : public PerkRankVisitor {
         FindPerkInRanksVisitor();
     public:
-        FindPerkInRanksVisitor(const BGSPerk *apPerk);
+        FindPerkInRanksVisitor(const BGSPerk *apPerk) : pPerk(apPerk), pResult(0) {}
         virtual BSContainer::ForEachResult operator()(PerkRankData *apPerkRankData);
         PerkRankData *QResult() { return pResult; }
     private:
@@ -189,7 +189,8 @@ public:
     class AddPerkVisitor : public PerkRankVisitor {
         AddPerkVisitor();
     public:
-        AddPerkVisitor(Actor *apOwner, BGSPerk *apPerk, unsigned char acRank);
+        AddPerkVisitor(Actor *apOwner, BGSPerk *apPerk, unsigned char acRank)
+            : pOwner(apOwner), pPerk(apPerk), cRank(acRank), bApplied(false) {}
         virtual BSContainer::ForEachResult operator()(PerkRankData *apPerkRankData);
         bool QApplied() const { return bApplied; }
     private:
@@ -201,7 +202,7 @@ public:
     class ApplyPerksVisitor : public PerkRankVisitor {
         ApplyPerksVisitor();
     public:
-        ApplyPerksVisitor(Actor *apOwner);
+        ApplyPerksVisitor(Actor *apOwner) : pOwner(apOwner) {}
         virtual BSContainer::ForEachResult operator()(PerkRankData *apPerkRankData);
     private:
         Actor *pOwner;

@@ -54,7 +54,7 @@ public:
     static hkProcess *create(const hkArray<hkProcessContext *, hkContainerHeapAllocator> &);
     static hkProcess *createWithoutRadius(const hkArray<hkProcessContext *, hkContainerHeapAllocator> &);
     HK_DECLARE_CLASS_ALLOCATOR(hknpShapeViewer);
-    virtual ~hknpShapeViewer();
+    virtual ~hknpShapeViewer() {}
     void setConvexRadiusDisplayMode(hknpShape::ConvexRadiusDisplayMode);
     void addWorld(hknpWorld *);
     void removeWorld(hknpWorld *);

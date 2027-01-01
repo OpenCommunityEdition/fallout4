@@ -6,8 +6,11 @@
 
 class BSFixedString;
 class BSStorage;
-template <class T> struct BSTSmartPointerIntrusiveRefCount;
-namespace BSScript { class IVirtualMachine; class Variable; }
+
+namespace BSScript {
+class IVirtualMachine;
+class Variable;
+}
 
 namespace GameScript {
 
@@ -32,7 +35,7 @@ public:
 private:
     nsPlayBinkMenu::InitData MenuInitData;
     bool Started;
-    BSTSmartPointer<BSScript::IVirtualMachine, BSTSmartPointerIntrusiveRefCount> pVM;
+    BSTSmartPointer<BSScript::IVirtualMachine> pVM;
 };
 
 class FadeThenMainMenuCallback : public IFadeDoneCallback {

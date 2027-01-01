@@ -1,4 +1,5 @@
 #pragma once
+#include "shared/misc/handlemanager.h"
 #include "bscore/bscoretypes.h"
 #include "bsmain/bspointerhandle.h"
 #include "bsmain/bspointerhandlesmartpointer.h"

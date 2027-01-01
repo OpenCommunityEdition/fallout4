@@ -2,7 +2,10 @@
 #include "bsdevices/bsinputenablemanager.h"
 #include "bsscript/bsscripttypetraits.h"
 
-namespace GameScript { namespace Internal { struct BSInputEnableLayerWrapper; }}
+namespace GameScript {
+namespace Internal {
+struct BSInputEnableLayerWrapper;
+}}
 
 namespace GameScript {
 
@@ -40,7 +43,8 @@ struct TypeTraits<BSInputEnableLayer *> {
         return WrapperTraits::ExtractFromVariable(akVar, arVM);
     }
 
-    static BSInputEnableLayer *GetFromStackFrame(const StackFrame &akFrame, unsigned int auiIndex, unsigned int auiPageHint, IVirtualMachine &arVM) {
+    static BSInputEnableLayer *GetFromStackFrame(const StackFrame &akFrame, unsigned int auiIndex, unsigned int auiPageHint,
+                                                 IVirtualMachine &arVM) {
         return WrapperTraits::GetFromStackFrame(akFrame, auiIndex, auiPageHint, arVM);
     }
 
@@ -69,7 +73,8 @@ struct TypeTraits<const BSInputEnableLayer *> {
         return WrapperTraits::ExtractFromVariable(akVar, arVM);
     }
 
-    static const BSInputEnableLayer *GetFromStackFrame(const StackFrame &akFrame, unsigned int auiIndex, unsigned int auiPageHint, IVirtualMachine &arVM) {
+    static const BSInputEnableLayer *GetFromStackFrame(const StackFrame &akFrame, unsigned int auiIndex, unsigned int auiPageHint,
+                                                       IVirtualMachine &arVM) {
         return WrapperTraits::GetFromStackFrame(akFrame, auiIndex, auiPageHint, arVM);
     }
 
@@ -87,7 +92,8 @@ struct TypeTraits<BSInputEnableLayer &> {
     static TypeInfo QTypeInfo(IVirtualMachine &arVM);
     static bool TypeMatches(const Variable &akVar, IVirtualMachine &arVM);
     static BSInputEnableLayer &ExtractFromVariable(const Variable &akVar, IVirtualMachine &arVM);
-    static BSInputEnableLayer &GetFromStackFrame(const StackFrame &akFrame, unsigned int auiIndex, unsigned int auiPageHint, IVirtualMachine &arVM);
+    static BSInputEnableLayer &GetFromStackFrame(const StackFrame &akFrame, unsigned int auiIndex, unsigned int auiPageHint,
+                                                 IVirtualMachine &arVM);
     static Variable CreateVarFromValue(BSInputEnableLayer &akValue, IVirtualMachine &arVM);
     static void BindCObject(const BSTSmartPointer<Object> &apScriptObj, BSInputEnableLayer &akCObj, IVirtualMachine &arVM);
 };
@@ -97,7 +103,8 @@ struct TypeTraits<const BSInputEnableLayer &> {
     static TypeInfo QTypeInfo(IVirtualMachine &arVM);
     static bool TypeMatches(const Variable &akVar, IVirtualMachine &arVM);
     static const BSInputEnableLayer &ExtractFromVariable(const Variable &akVar, IVirtualMachine &arVM);
-    static const BSInputEnableLayer &GetFromStackFrame(const StackFrame &akFrame, unsigned int auiIndex, unsigned int auiPageHint, IVirtualMachine &arVM);
+    static const BSInputEnableLayer &GetFromStackFrame(const StackFrame &akFrame, unsigned int auiIndex, unsigned int auiPageHint,
+                                                       IVirtualMachine &arVM);
     static Variable CreateVarFromValue(const BSInputEnableLayer &akValue, IVirtualMachine &arVM);
     static void BindCObject(const BSTSmartPointer<Object> &apScriptObj, const BSInputEnableLayer &akCObj, IVirtualMachine &arVM);
 };

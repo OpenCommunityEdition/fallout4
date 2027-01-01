@@ -1,4 +1,5 @@
 #pragma once
+#include "bscore/bstarray.h"
 #include "game/interface/menus/pipboysubmenu.h"
 
 class BSFixedString;
@@ -6,7 +7,6 @@ class BSFixedStringCS;
 class BSTArrayHeapAllocator;
 class PipboyObject;
 class TESBoundObject;
-template <class T, class U> class BSTArray;
 namespace Scaleform { namespace GFx { class Value; }}
 
 class PipboyInventoryMenu : public PipboySubMenu {
@@ -35,7 +35,7 @@ public:
                                            const BSFixedString &aKeyToUse, const BSFixedStringCS &aScaleformKeyToUse,
                                            Scaleform::GFx::Value &rValueToModify);
     static void UseItem(const unsigned int handleID, const unsigned int uistackID, bool &bsuccess, bool &bupdate);
-    static void DropItem(const unsigned int handleID, BSTArray<unsigned int, BSTArrayHeapAllocator> &stackIDs, unsigned int auiCount);
+    static void DropItem(const unsigned int handleID, BSTArray<unsigned int> &stackIDs, unsigned int auiCount);
     static void SortItems(unsigned int aFilterIndex);
 private:
     void PopulateItemcard(const PipboyObject *pitemDataEntry, Scaleform::GFx::Value &arItemInfoObj);

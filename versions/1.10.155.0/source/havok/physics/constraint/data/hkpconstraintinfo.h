@@ -123,9 +123,13 @@ struct hkpConstraintInfo {
     template <class T>
     void addMultiple(int);
     void clear();
-    void addHeader();
+    void addHeader() { m_sizeOfSchemas += 0x20; }
     void add(const hkpConstraintInfo &);
-    void add(int, int, int);
+    void add(int schemaSize, int numSolverResults, int numSolverElemTemps) {
+        m_sizeOfSchemas += schemaSize;
+        m_numSolverResults += numSolverResults;
+        m_numSolverElemTemps += numSolverElemTemps;
+    }
     void sub(const hkpConstraintInfo &);
     void merge(const hkpConstraintInfo &);
     int m_maxSizeOfSchema;

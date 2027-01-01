@@ -18,8 +18,6 @@ class TESBoundObject;
 class TESObjectREFR;
 struct MovieResource;
 struct PositionPlayerEvent;
-template <class T, class U> class BSPointerHandle;
-template <class T, template <class> class U> class BSTSmartPointer;
 template <class T> class NiPointer;
 template <class T> struct BSTSingletonSDMOpStaticBuffer;
 template <class T> struct BSTSmartPointerIntrusiveRefCount;
@@ -57,7 +55,7 @@ private:
 };
 
 struct AnimationQueuePolicy {
-    typedef BSTSmartPointer<BSAnimationGraphManager, BSTSmartPointerIntrusiveRefCount> ItemType;
+    typedef BSTSmartPointer<BSAnimationGraphManager> ItemType;
     static const int iQueueSize = 64;
 
     static const char *QName();
@@ -71,7 +69,7 @@ struct BaseObjectQueuePolicy {
 };
 
 struct ReferenceQueuePolicy {
-    typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ItemType;
+    typedef BSPointerHandle<TESObjectREFR> ItemType;
     static const int iQueueSize = 2048;
 
     static const char *QName();
@@ -85,7 +83,7 @@ struct Actor3DQueuePolicy {
 };
 
 struct BipedAnimQueuePolicy {
-    typedef BSTSmartPointer<BipedAnim, BSTSmartPointerIntrusiveRefCount> ItemType;
+    typedef BSTSmartPointer<BipedAnim> ItemType;
     static const int iQueueSize = 64;
 
     static const char *QName();
@@ -199,11 +197,11 @@ public:
     void Add(const NiPointer<BSCloneReserver> &);
     void Add(const NiPointer<QueuedFile> &);
     void Add(const NiPointer<BSTempEffect> &);
-    void Add(const BSTSmartPointer<BipedAnim, BSTSmartPointerIntrusiveRefCount> &);
+    void Add(const BSTSmartPointer<BipedAnim> &);
     void Add(const NiPointer<NiAVObject> &);
-    void Add(const BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > &);
+    void Add(const BSPointerHandle<TESObjectREFR> &);
     void Add(TESBoundObject *);
-    void Add(const BSTSmartPointer<BSAnimationGraphManager, BSTSmartPointerIntrusiveRefCount> &);
+    void Add(const BSTSmartPointer<BSAnimationGraphManager> &);
     bool PumpAllQueues();
     void DeleteAll();
     void DeleteAllTempEffects();

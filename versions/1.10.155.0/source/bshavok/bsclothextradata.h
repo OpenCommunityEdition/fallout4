@@ -29,7 +29,7 @@ template <class T> struct BSTScatterTableDefaultHashPolicy;
 
 class BSClothExtraData : public NiExtraData {
 public:
-    virtual const NiRTTI *GetRTTI() const;
+    virtual const NiRTTI *GetRTTI() const { return &ms_RTTI; }
     virtual void LoadBinary(NiStream &arStream);
     virtual void LinkObject(NiStream &arStream);
     virtual bool RegisterStreamables(NiStream &arStream);
@@ -42,7 +42,7 @@ public:
     BSClothExtraData();
     virtual ~BSClothExtraData();
     virtual bool KeepForExport() const;
-    static const BSFixedString &QExtraDataStr();
+    static const BSFixedString &QExtraDataStr() { return ExtraDataStr; }
     bool CreateInstance(NiAVObject &arCloth3d, const NiTransform &arRootTransf, NiAVObject *apRoot3d);
     bool ReleaseInstances();
     void SetWorld(hclBSWorld *apWorld);

@@ -27,7 +27,7 @@ public:
     template <class T> PipboyPrimitiveValue<T> &CreateElement(T aValue);
     template <class T> PipboyPrimitiveValue<T> &CreateElementAt(unsigned int auiIndex, T aValue, bool abReplace);
     template <class T> unsigned int FindElement(const T &arElement) const;
-    template <class T> void CopyPrimitivesTo(BSTArray<T, BSTArrayHeapAllocator> &arDestination) const;
+    template <class T> void CopyPrimitivesTo(BSTArray<T> &arDestination) const;
 
     void RemoveElement(unsigned int aiIndex);
     void Clear();
@@ -41,9 +41,9 @@ private:
     void InsertElement(PipboyValue *apElement, int aiIndex);
     void SetElement(unsigned int aiIndex, PipboyValue *apElement);
     void RecordRemovedElement(unsigned int auiRemovedElementId);
-    BSTArray<PipboyValue *, BSTArrayHeapAllocator> Elements;
-    BSTSet<unsigned int, BSTScatterTableDefaultHashPolicy> AddedElementsIds;
-    BSTArray<unsigned int, BSTArrayHeapAllocator> RemovedElementIds;
+    BSTArray<PipboyValue *> Elements;
+    BSTSet<unsigned int> AddedElementsIds;
+    BSTArray<unsigned int> RemovedElementIds;
     bool bNewlyCreated;
 };
 
@@ -104,7 +104,7 @@ unsigned int PipboyArray::FindElement(const T &arElement) const {
 }
 
 template <class T>
-void PipboyArray::CopyPrimitivesTo(BSTArray<T, BSTArrayHeapAllocator> &arDestination) const {
+void PipboyArray::CopyPrimitivesTo(BSTArray<T> &arDestination) const {
     arDestination.Clear(true);
     arDestination.SetSize(GetSize());
 

@@ -36,9 +36,9 @@ public:
     TESObjectCELL *QTransitionCell() const { return pTransitionCell; }
     bool GetNoAlarm();
     void SetNoAlarm(bool abVal);
-    bool GetInstant() { return (cFlags >> 1) & 1; }
+    bool GetInstant() { return (cFlags & 0x2) ? true : false; }
     void SetInstant(bool);
-    bool GetRelativePosition() { return (cFlags >> 2) & 1; }
+    bool GetRelativePosition() { return (cFlags & 0x4) ? true : false; }
     void SetRelativePosition(bool);
     void SetTeleportPosition(const NiPoint3 &aTeleportPos);
     void SetTeleportRotation(const NiPoint3 &aTeleportRot);

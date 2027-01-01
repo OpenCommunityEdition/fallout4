@@ -16,13 +16,26 @@ class BGSRefAlias;
 class BSFixedString;
 class BSStorage;
 class TESObjectREFR;
-template <class T, template <class> class U> class BSTSmartPointer;
 template <class T> class BSTThreadScrapFunction;
-template <class T> struct BSTSmartPointerIntrusiveRefCount;
-namespace BSResource { struct ID; }
-namespace BSScript { class ErrorLogger; class IStackCallbackFunctor; class IVirtualMachine; class Variable; }
-namespace GameScript { class DelayFunctor; }
-namespace REFREventCallbacks { class IEventCallback; }
+
+namespace BSResource {
+struct ID;
+}
+
+namespace BSScript {
+class ErrorLogger;
+class IStackCallbackFunctor;
+class IVirtualMachine;
+class Variable;
+}
+
+namespace GameScript {
+class DelayFunctor;
+}
+
+namespace REFREventCallbacks {
+class IEventCallback;
+}
 
 namespace {
 
@@ -60,7 +73,7 @@ public:
     virtual void operator()(BSScript::Variable);
     virtual bool CanSave() const;
     bool Save(BSStorage &) const;
-    static bool LoadAndCreate(const BSStorage &, BSTSmartPointer<BSScript::IStackCallbackFunctor, BSTSmartPointerIntrusiveRefCount> &);
+    static bool LoadAndCreate(const BSStorage &, BSTSmartPointer<BSScript::IStackCallbackFunctor> &);
 private:
     BaseCallbackAdapter &operator=(const BaseCallbackAdapter &);
     void IncrementWaiting();
@@ -73,7 +86,7 @@ private:
 class EventCallbackAdapter : public BaseCallbackAdapter {
     EventCallbackAdapter(const EventCallbackAdapter &);
 public:
-    EventCallbackAdapter(const BSTSmartPointer<REFREventCallbacks::IEventCallback, BSTSmartPointerIntrusiveRefCount> &);
+    EventCallbackAdapter(const BSTSmartPointer<REFREventCallbacks::IEventCallback> &);
     EventCallbackAdapter();
 private:
     EventCallbackAdapter &operator=(const EventCallbackAdapter &);
@@ -82,7 +95,7 @@ private:
     virtual bool SaveImpl(BSStorage &) const;
     virtual bool LoadImpl(const BSStorage &);
     virtual void CallImpl(const BSScript::Variable &);
-    BSTSmartPointer<REFREventCallbacks::IEventCallback, BSTSmartPointerIntrusiveRefCount> spCallback;
+    BSTSmartPointer<REFREventCallbacks::IEventCallback> spCallback;
 };
 
 class LatentCallback : public BaseCallbackAdapter {
@@ -92,8 +105,8 @@ public:
 private:
     LatentCallback(const LatentCallback &);
 public:
-    LatentCallback(const BSTSmartPointer<BSScript::IVirtualMachine, BSTSmartPointerIntrusiveRefCount> &, unsigned int, NoReturnValueTag);
-    LatentCallback(const BSTSmartPointer<BSScript::IVirtualMachine, BSTSmartPointerIntrusiveRefCount> &, unsigned int);
+    LatentCallback(const BSTSmartPointer<BSScript::IVirtualMachine> &, unsigned int, NoReturnValueTag);
+    LatentCallback(const BSTSmartPointer<BSScript::IVirtualMachine> &, unsigned int);
     LatentCallback();
 private:
     LatentCallback &operator=(const LatentCallback &);
@@ -102,7 +115,7 @@ private:
     virtual bool SaveImpl(BSStorage &) const;
     virtual bool LoadImpl(const BSStorage &);
     virtual void CallImpl(const BSScript::Variable &);
-    BSTSmartPointer<BSScript::IVirtualMachine, BSTSmartPointerIntrusiveRefCount> spVM;
+    BSTSmartPointer<BSScript::IVirtualMachine> spVM;
     unsigned int StackID;
     bool ReturnAValue;
 };
@@ -146,7 +159,7 @@ class SaveDelayedFunctorsFunctor {
 public:
     SaveDelayedFunctorsFunctor(BSStorage &);
     bool QSuccess() const;
-    BSContainer::ForEachResult operator()(const BSTSmartPointer<GameScript::DelayFunctor, BSTSmartPointerIntrusiveRefCount> &);
+    BSContainer::ForEachResult operator()(const BSTSmartPointer<GameScript::DelayFunctor> &);
 private:
     SaveDelayedFunctorsFunctor &operator=(const SaveDelayedFunctorsFunctor &);
     bool bSuccess;
@@ -156,7 +169,10 @@ private:
 class EventRelayFunctor : public TESObjectREFRDef::IAliasFunctor {
     EventRelayFunctor(const EventRelayFunctor &);
 public:
-    EventRelayFunctor(const BSFixedString &, const BSTThreadScrapFunction<bool __cdecl(BSScrapArray<BSScript::Variable> &)> &, const TESObjectREFR *, BSScript::IVirtualMachine &, const BSTThreadScrapFunction<bool __cdecl(BSTSmartPointer<BSScript::Object,BSTSmartPointerIntrusiveRefCount> const &)> &, const BSTSmartPointer<BSScript::IStackCallbackFunctor, BSTSmartPointerIntrusiveRefCount> &);
+    EventRelayFunctor(const BSFixedString &, const BSTThreadScrapFunction<bool __cdecl(BSScrapArray<BSScript::Variable> &)> &,
+                      const TESObjectREFR *, BSScript::IVirtualMachine &,
+                      const BSTThreadScrapFunction<bool __cdecl(BSTSmartPointer<BSScript::Object> const &)> &,
+                      const BSTSmartPointer<BSScript::IStackCallbackFunctor> &);
     virtual BSContainer::ForEachResult operator()(const BGSRefAlias &);
 private:
     EventRelayFunctor &operator=(const EventRelayFunctor &);
@@ -164,22 +180,25 @@ private:
     const BSTThreadScrapFunction<bool __cdecl(BSScrapArray<BSScript::Variable> &)> &ArgsGenerator;
     const TESObjectREFR *pSender;
     BSScript::IVirtualMachine &rVM;
-    const BSTThreadScrapFunction<bool __cdecl(BSTSmartPointer<BSScript::Object,BSTSmartPointerIntrusiveRefCount> const &)> &EventFilter;
-    BSTSmartPointer<BSScript::IStackCallbackFunctor, BSTSmartPointerIntrusiveRefCount> pCallback;
+    const BSTThreadScrapFunction<bool __cdecl(BSTSmartPointer<BSScript::Object> const &)> &EventFilter;
+    BSTSmartPointer<BSScript::IStackCallbackFunctor> pCallback;
 };
 
 class EffectEventRelayFunctor {
     EffectEventRelayFunctor(const EffectEventRelayFunctor &);
 public:
-    EffectEventRelayFunctor(const BSFixedString &, const BSTThreadScrapFunction<bool __cdecl(BSScrapArray<BSScript::Variable> &)> &, BSScript::IVirtualMachine &, const BSTThreadScrapFunction<bool __cdecl(BSTSmartPointer<BSScript::Object,BSTSmartPointerIntrusiveRefCount> const &)> &, const BSTSmartPointer<BSScript::IStackCallbackFunctor, BSTSmartPointerIntrusiveRefCount> &);
-    BSContainer::ForEachResult operator()(const BSTSmartPointer<ActiveEffect, BSTSmartPointerIntrusiveRefCount> &);
+    EffectEventRelayFunctor(const BSFixedString &, const BSTThreadScrapFunction<bool __cdecl(BSScrapArray<BSScript::Variable> &)> &,
+                            BSScript::IVirtualMachine &,
+                            const BSTThreadScrapFunction<bool __cdecl(BSTSmartPointer<BSScript::Object> const &)> &,
+                            const BSTSmartPointer<BSScript::IStackCallbackFunctor> &);
+    BSContainer::ForEachResult operator()(const BSTSmartPointer<ActiveEffect> &);
 private:
     EffectEventRelayFunctor &operator=(const EffectEventRelayFunctor &);
     BSFixedString sEventName;
     const BSTThreadScrapFunction<bool __cdecl(BSScrapArray<BSScript::Variable> &)> &ArgsGenerator;
     BSScript::IVirtualMachine &rVM;
-    const BSTThreadScrapFunction<bool __cdecl(BSTSmartPointer<BSScript::Object,BSTSmartPointerIntrusiveRefCount> const &)> &EventFilter;
-    BSTSmartPointer<BSScript::IStackCallbackFunctor, BSTSmartPointerIntrusiveRefCount> pCallback;
+    const BSTThreadScrapFunction<bool __cdecl(BSTSmartPointer<BSScript::Object> const &)> &EventFilter;
+    BSTSmartPointer<BSScript::IStackCallbackFunctor> pCallback;
 };
 
 class ExitToMainMenuCallback : public IMessageBoxCallback {

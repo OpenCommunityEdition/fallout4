@@ -1,4 +1,7 @@
 #pragma once
+#include "bscore/bsassert.h"
+#include "bscore/bstarrayalg.h"
+#include "bscore/bstscattertable.h"
 #include <windows.h>
 #include "bscore/bssimplelist.h"
 #include "bscore/bsstring.h"
@@ -252,7 +255,10 @@ public:
         return bres;
     }
     bool GetChunkString(BSFixedString &arOutString);
-    void ClearCurrentChunk();
+    void ClearCurrentChunk() {
+        m_currentchunkID = NO_CHUNK;
+        m_actualChunkSize = 0;
+    }
     bool SetFilename(char *newfilename);
     TES_RETURN_CODE AddTESForm(TESForm *apForm);
     TES_RETURN_CODE StartForm(TESForm *apForm);
@@ -387,14 +393,14 @@ public:
             RemoveFirstEqual(SmallFileA, apFile);
     }
     void Clear() {
-        FileA.Clear();
-        SmallFileA.Clear();
+        FileA.Clear(true);
+        SmallFileA.Clear(true);
     }
     unsigned int AddNormalFile(TESFile *apFile) { return FileA.Add(apFile); }
-    TESFile *GetNormalFile(unsigned int auiIndex) const { return FileA[auiIndex]; }
+    TESFile *GetNormalFile(unsigned int auiIndex) const { return auiIndex < FileA.QSize() ? FileA[auiIndex] : 0; }
     unsigned int QNormalFileCount() const { return FileA.QSize(); }
     unsigned int AddSmallFile(TESFile *apFile) { return SmallFileA.Add(apFile); }
-    TESFile *GetSmallFile(unsigned int auiIndex) const { return SmallFileA[auiIndex]; }
+    TESFile *GetSmallFile(unsigned int auiIndex) const { return auiIndex < SmallFileA.QSize() ? SmallFileA[auiIndex] : 0; }
     unsigned int QSmallFileCount() const { return SmallFileA.QSize(); }
     TESFile *GetFileForID(unsigned int auiFormID) const;
 

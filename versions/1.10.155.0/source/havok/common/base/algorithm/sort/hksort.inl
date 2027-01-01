@@ -14,33 +14,36 @@ inline void hkAlgorithm::insertionSort(T *pArr, int iSize, L cmpLess) {
 
 template <class T, class L>
 void hkAlgorithm::quickSortRecursive(T *pArr, int d, int h, L cmpLess) {
-    for (;;) {
-        int i = d;
-        int j = h;
-        T t = pArr[(d + h) >> 1];
-        do {
-            while (cmpLess(pArr[i], t)) {
-                i++;
+begin:
+    int i = h;
+    int j = d;
+    __declspec(align(16)) T t;
+    t = pArr[(d + h) >> 1];
+    do {
+        while (cmpLess(pArr[j], t)) {
+            j++;
+        }
+        while (cmpLess(t, pArr[i])) {
+            i--;
+        }
+        if (i >= j) {
+            if (i != j) {
+                T &x = pArr[i];
+                T &y = pArr[j];
+                swap(x, y);
             }
-            while (cmpLess(t, pArr[j])) {
-                j--;
-            }
-            if (j >= i) {
-                if (j != i) {
-                    swap(pArr[i], pArr[j]);
-                }
-                j--;
-                i++;
-            }
-        } while (i <= j);
+            i--;
+            j++;
+        }
+    } while (j <= i);
 
-        if (d < j) {
-            quickSortRecursive(pArr, d, j, cmpLess);
-        }
-        if (i >= h) {
-            break;
-        }
-        d = i;
+    if (d < i) {
+        quickSortRecursive(pArr, d, i, cmpLess);
+    }
+    if (j < h) {
+        // The upper half does not need a recursion.
+        d = j;
+        goto begin;
     }
 }
 

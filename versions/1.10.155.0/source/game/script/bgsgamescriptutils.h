@@ -29,14 +29,14 @@ struct SuspendedScript {
     bool Save(BSStorage &arkStorage) const;
     bool Load(const BSStorage &akStorage);
     unsigned int uiStackID;
-    BSTSmartPointer<BSScript::IVirtualMachine, BSTSmartPointerIntrusiveRefCount> pVM;
+    BSTSmartPointer<BSScript::IVirtualMachine> pVM;
 };
 
 class SortBySaveIDFunctor {
     SortBySaveIDFunctor(const SortBySaveIDFunctor &aSaveLoadInterface);
 public:
     SortBySaveIDFunctor(const BSScript::IVMSaveLoadInterface &aSaveLoadInterface) : SaveLoadInterface(aSaveLoadInterface) {}
-    int operator()(const BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount> &apObj1, const BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount> &apObj2) const;
+    int operator()(const BSTSmartPointer<BSScript::Object> &apObj1, const BSTSmartPointer<BSScript::Object> &apObj2) const;
 private:
     SortBySaveIDFunctor &operator=(const SortBySaveIDFunctor &);
     const BSScript::IVMSaveLoadInterface &SaveLoadInterface;
@@ -50,7 +50,8 @@ bool SaveMap(const BSTHashMap<K, BSTSmartPointer<V>, BSTDefaultScatterTable> &aM
              const BSScript::IHandleReaderWriter &aHandleReaderWriter, BSStorage &arStorage) {
     bool bRetVal = arStorage.Write(aMapToSave.QSize()) == BSStorageDefs::NONE;
     if (bRetVal) {
-        aMapToSave.ForEach([&bRetVal, &aSaveKeyFunctor, &aSaveLoadInterface, &aHandleReaderWriter, &arStorage](const K &aKey, const BSTSmartPointer<V> &apValue) {
+        aMapToSave.ForEach([&bRetVal, &aSaveKeyFunctor, &aSaveLoadInterface, &aHandleReaderWriter,
+                           &arStorage](const K &aKey, const BSTSmartPointer<V> &apValue) {
             bRetVal = bRetVal && aSaveKeyFunctor(aKey);
             if (apValue != 0)
                 bRetVal = bRetVal && apValue->Save(aSaveLoadInterface, aHandleReaderWriter, arStorage);
@@ -86,7 +87,8 @@ bool LoadMap(BSTHashMap<K, BSTSmartPointer<V>, BSTDefaultScatterTable> &aMapToLo
 }
 
 template <class K, class CompareFunctor, class SaveKeyFunctor>
-bool SaveSet(const BSTSet<K, BSTScatterTableDefaultHashPolicy> &aSetToSave, const CompareFunctor &aCompareFunctor, const SaveKeyFunctor &aSaveKeyFunctor,
+bool SaveSet(const BSTSet<K, BSTScatterTableDefaultHashPolicy> &aSetToSave, const CompareFunctor &aCompareFunctor,
+             const SaveKeyFunctor &aSaveKeyFunctor,
              BSStorage &arStorage) {
     bool bRetVal = arStorage.Write(aSetToSave.QSize()) == BSStorageDefs::NONE;
     if (bRetVal)
@@ -95,7 +97,8 @@ bool SaveSet(const BSTSet<K, BSTScatterTableDefaultHashPolicy> &aSetToSave, cons
 }
 
 template <class K, class LoadKeyFunctor>
-bool LoadSet(BSTSet<K, BSTScatterTableDefaultHashPolicy> &aSetToLoad, const LoadKeyFunctor &aLoadKeyFunctor, const BSStorage &aStorage, bool &arDataValid) {
+bool LoadSet(BSTSet<K, BSTScatterTableDefaultHashPolicy> &aSetToLoad, const LoadKeyFunctor &aLoadKeyFunctor, const BSStorage &aStorage,
+             bool &arDataValid) {
     unsigned int uiKeyCount = 0;
     bool bRetVal = aStorage.Read(uiKeyCount) == BSStorageDefs::NONE;
 
@@ -141,7 +144,8 @@ template <class T>
 class DispatchAndClean : public TESObjectREFRDef::IAliasFunctor {
 public:
     template <class FunctorType>
-    DispatchAndClean(const BSScript::IObjectHandlePolicy &aHandlePolicy, BSTHashMap<unsigned __int64, BSTSmartPointer<T>, BSTDefaultScatterTable> &arMap,
+    DispatchAndClean(const BSScript::IObjectHandlePolicy &aHandlePolicy,
+                     BSTHashMap<unsigned __int64, BSTSmartPointer<T>, BSTDefaultScatterTable> &arMap,
                      const FunctorType &aFunctor)
         : HandlePolicy(aHandlePolicy), rMap(arMap), Functor(aFunctor) {}
 
@@ -193,7 +197,8 @@ void ForceReleaseObjectMap(unsigned __int64 aObject, BSTHashMap<K, V, BSTDefault
 
 // An object has another handle now.
 template <class V>
-void HandleChangedMap(unsigned __int64 aOldHandle, unsigned __int64 aNewHandle, BSTHashMap<unsigned __int64, V, BSTDefaultScatterTable> &aMapToAdjust) {
+void HandleChangedMap(unsigned __int64 aOldHandle, unsigned __int64 aNewHandle,
+                      BSTHashMap<unsigned __int64, V, BSTDefaultScatterTable> &aMapToAdjust) {
     aMapToAdjust.ForEach([aOldHandle, aNewHandle](unsigned __int64, const V &aspList) {
         if (aspList != 0)
             aspList->HandleChanged(aOldHandle, aNewHandle);

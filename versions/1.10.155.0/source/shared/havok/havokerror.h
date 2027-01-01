@@ -24,7 +24,7 @@ protected:
     virtual const char *hkGetFileBaseName(const char *apPath);
 public:
     HavokError();
-    virtual ~HavokError();
+    virtual ~HavokError() {}
     virtual void setEnabled(int id, hkBool enabled);
     virtual hkBool isEnabled(int id);
     virtual void enableAll();

@@ -12,7 +12,6 @@ class HUDCompassMarker;
 class HUDModeType;
 class ShowingLongSubtitleEvent;
 struct HUDModeInitParams;
-template <class T, class U> class BSTArray;
 namespace Scaleform { namespace GFx { class Value; }}
 
 class HUDCompassBase : public HUDComponentBase {
@@ -33,11 +32,11 @@ protected:
 private:
     BSGFxShaderFXTarget QuestMask_mc;
     BSGFxShaderFXTarget QuestMarkerHolder_mc;
-    BSTArray<std::unique_ptr<HUDCompassMarker, std::default_delete<HUDCompassMarker> >, BSTArrayHeapAllocator> QuestMarkersA;
+    BSTArray<std::unique_ptr<HUDCompassMarker> > QuestMarkersA;
     BSGFxShaderFXTarget OtherMask_mc;
     BSGFxShaderFXTarget OtherMarkerHolder_mc;
-    BSTArray<std::unique_ptr<HUDCompassMarker, std::default_delete<HUDCompassMarker> >, BSTArrayHeapAllocator> OtherMarkersA;
-    BSTArray<std::unique_ptr<HUDCompassDirectionMarker, std::default_delete<HUDCompassDirectionMarker> >, BSTArrayHeapAllocator> DirectionMarkersA;
+    BSTArray<std::unique_ptr<HUDCompassMarker> > OtherMarkersA;
+    BSTArray<std::unique_ptr<HUDCompassDirectionMarker> > DirectionMarkersA;
     float fCompassRadius;
     float fCompassDirection;
 };
@@ -48,7 +47,7 @@ public:
 private:
     virtual bool CanBeVisible() const;
     virtual void SetColor();
-    virtual void UpdateHUDMode(const BSTArray<HUDModeType, BSTArrayHeapAllocator> &arModesA);
+    virtual void UpdateHUDMode(const BSTArray<HUDModeType> &arModesA);
     BSTValueEventSink<ShowingLongSubtitleEvent> ShowingLongSubtitle;
     bool TestWhetherSitWaitIsVisible;
 };

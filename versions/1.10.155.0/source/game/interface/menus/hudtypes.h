@@ -61,7 +61,7 @@ public:
     BSFixedStringCS Title;
     BSFixedStringCS Prefix;
     BSFixedString strSoundName;
-    BSTArray<nsHUDTypes::ObjectiveData, BSTArrayHeapAllocator> ObjectivesA;
+    BSTArray<nsHUDTypes::ObjectiveData> ObjectivesA;
     BSFixedString MessageType;
     TESQuest *pQuest;
     CountdownTimer WaitTime;

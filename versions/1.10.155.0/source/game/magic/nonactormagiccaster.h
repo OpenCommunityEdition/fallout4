@@ -26,7 +26,7 @@ public:
         void Update(float aDelta, BSJobs::JobList *apJobList);
     protected:
         static NonActorMagicCaster::Manager *pInstance;
-        BSTArray<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >, BSTArrayHeapAllocator> listData;
+        BSTArray<BSPointerHandle<TESObjectREFR> > listData;
     };
     NonActorMagicCaster(TESObjectREFR *apCasterObject) : pCasterObject(apCasterObject) {}
     NonActorMagicCaster() : pCasterObject(nullptr) {}
@@ -43,5 +43,5 @@ protected:
     virtual void FinishCastImpl();
 private:
     TESObjectREFR *pCasterObject;
-    BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > hBlameActor;
+    BSPointerHandle<Actor> hBlameActor;
 };

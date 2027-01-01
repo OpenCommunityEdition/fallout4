@@ -30,7 +30,7 @@ protected:
     virtual void UpdateModSlotList();
 private:
     void FindValidRecipesAndCategories();
-    BSTArray<BGSConstructibleObject *, BSTArrayHeapAllocator> AvailableRecipes;
+    BSTArray<BGSConstructibleObject *> AvailableRecipes;
     bool bFilledModSlots;
     bool bSelectedValidRecipe;
 };

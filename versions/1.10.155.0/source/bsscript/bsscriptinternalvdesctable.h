@@ -7,7 +7,11 @@
 #undef BS_FILE
 #define BS_FILE "g:\\_f4\\code\\gamesln\\bsscript\\BSScriptInternalVDescTable.h"
 
-namespace BSScript { namespace Internal { class StackIndexMap; class VDescTable; }}
+namespace BSScript {
+namespace Internal {
+class StackIndexMap;
+class VDescTable;
+}}
 
 namespace BSScript {
 
@@ -36,7 +40,9 @@ public:
         return pEntries[auiIndex];
     }
 
-    const BSTTuple<BSFixedString, TypeInfo> &operator[](unsigned int auiIndex) const { return auiIndex < usTotalEntries ? pEntries[auiIndex] : QEmpty(); }
+    const BSTTuple<BSFixedString, TypeInfo> &operator[](unsigned int auiIndex) const {
+        return auiIndex < usTotalEntries ? pEntries[auiIndex] : QEmpty();
+    }
 
     void GetParam(unsigned int auiParam, BSFixedString &arsParamName, TypeInfo &arkParamType) const {
         const BSTTuple<BSFixedString, TypeInfo> &rkEntry = auiParam < usParamCount ? pEntries[auiParam] : QEmpty();

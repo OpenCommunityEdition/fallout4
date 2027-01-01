@@ -39,7 +39,8 @@ private:
 class BGSVisitProceduresInitActorLocation : public IVisitProcedures {
 public:
     BGSVisitProceduresInitActorLocation(bool abLookingForSafePos)
-        : pInitialLocation(0), pInitialTarget(0), bRandomizeLocationInInterior(false), bRandomizeLocationAtPerimeter(false), bPreferredTrisOnly(false), bLookingForSafePos(abLookingForSafePos), bAllowMovingToSafePos(true), bLocationFound(false) {}
+        : pInitialLocation(0), pInitialTarget(0), bRandomizeLocationInInterior(false), bRandomizeLocationAtPerimeter(false),
+          bPreferredTrisOnly(false), bLookingForSafePos(abLookingForSafePos), bAllowMovingToSafePos(true), bLocationFound(false) {}
     virtual ~BGSVisitProceduresInitActorLocation();
     virtual void Visit(IProcedure * apProcedure, BGSProcessContext & arContext) const;
     const IAIWorldLocation * QInitialLocation() const { return pInitialLocation; }
@@ -125,9 +126,11 @@ private:
 class BGSProcessContext {
 public:
     BGSProcessContext(BGSProcessContext &arParams, IProcedureTreeExecState &arExecState, bool abSuccessCompletesPackage)
-        : rParams(arParams.rParams), rExecState(arExecState), bNodeDone(false), bNodeSucceeded(false), bSuccessCompletesPackage(abSuccessCompletesPackage) {}
+        : rParams(arParams.rParams), rExecState(arExecState), bNodeDone(false), bNodeSucceeded(false),
+          bSuccessCompletesPackage(abSuccessCompletesPackage) {}
     BGSProcessContext(BGSProcessParams &arParams, IProcedureTreeExecState &arExecState, bool abSuccessCompletesPackage)
-        : rParams(arParams), rExecState(arExecState), bNodeDone(false), bNodeSucceeded(false), bSuccessCompletesPackage(abSuccessCompletesPackage) {}
+        : rParams(arParams), rExecState(arExecState), bNodeDone(false), bNodeSucceeded(false),
+          bSuccessCompletesPackage(abSuccessCompletesPackage) {}
     ~BGSProcessContext() {}
     bool QIsNodeDone() const { return bNodeDone; }
     bool QNodeSucceeded() const { return bNodeSucceeded; }

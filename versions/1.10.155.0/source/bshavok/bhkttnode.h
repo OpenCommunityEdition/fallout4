@@ -7,7 +7,7 @@ template <class T> class bhkTTNode;
 template <class T>
 class bhkTTNode {
 public:
-    virtual ~bhkTTNode();
+    virtual ~bhkTTNode() {}
     bhkTTNode(T ahRef, hknpBodyId aBodyId);
     const bhkTTNode<T> *QNext() const;
     bhkTTNode<T> *QNext();

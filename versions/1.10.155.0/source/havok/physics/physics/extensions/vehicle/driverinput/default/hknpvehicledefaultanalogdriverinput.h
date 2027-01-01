@@ -16,7 +16,7 @@ public:
     static const hkClass &staticClass();
     hknpVehicleDriverInputAnalogStatus(hkFinishLoadedObjectFlag);
     hknpVehicleDriverInputAnalogStatus();
-    virtual ~hknpVehicleDriverInputAnalogStatus();
+    virtual ~hknpVehicleDriverInputAnalogStatus() {}
     virtual hknpVehicleDriverInputStatus *clone() const;
     static const hkInternalClassMember Members[];
     float m_positionX;

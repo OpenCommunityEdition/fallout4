@@ -1,16 +1,33 @@
 #pragma once
+#include "bssystem/bstsmartpointer.h"
 #include "bsscript/bsscriptinternalifunccallquery.h"
 
 class BSBitReader;
 class BSFixedString;
 class BSStorage;
-template <class T, template <class> class U> class BSTSmartPointer;
 template <class T> class BSScrapArray;
 template <class T> class BSTThreadScrapFunction;
-template <class T> struct BSTSmartPointerIntrusiveRefCount;
-namespace BSScript { class Array; class ErrorLogger; class IVirtualMachine; class ObjectTypeInfo; class Stack; class StackFrame; class TypeInfo; class Variable; }
-namespace BSScript { namespace ByteCode { class Argument; }}
-namespace BSScript { namespace Internal { class VirtualMachine; }}
+
+namespace BSScript {
+class Array;
+class ErrorLogger;
+class IVirtualMachine;
+class ObjectTypeInfo;
+class Stack;
+class StackFrame;
+class TypeInfo;
+class Variable;
+}
+
+namespace BSScript {
+namespace ByteCode {
+class Argument;
+}}
+
+namespace BSScript {
+namespace Internal {
+class VirtualMachine;
+}}
 
 namespace BSScript {
 
@@ -32,7 +49,8 @@ public:
     void SetResumeReason(ResumeReason aeReason) { eResumeReason = aeReason; }
     bool SaveTasklet(BSStorage &arkStorage);
     bool LoadTasklet(const BSStorage &akStorage, IVirtualMachine &arkVM);
-    virtual bool GetFunctionCallInfo(IFuncCallQuery::CallType &areCallType, BSTSmartPointer<ObjectTypeInfo, BSTSmartPointerIntrusiveRefCount> &arkObjectType, BSFixedString &arsName, Variable &arkSelf, BSScrapArray<Variable> &arkArguments) const;
+    virtual bool GetFunctionCallInfo(IFuncCallQuery::CallType &areCallType, BSTSmartPointer<ObjectTypeInfo> &arkObjectType,
+                                     BSFixedString &arsName, Variable &arkSelf, BSScrapArray<Variable> &arkArguments) const;
     void Process();
 private:
     bool ReturnFromFunction(const Variable &arReturnValue, BSBitReader &arOutNextInstruction);
@@ -77,9 +95,16 @@ private:
     void HandleStructCreate(BSBitReader &arArgStream);
     void HandleStructGet(BSBitReader &arArgStream);
     void HandleStructSet(BSBitReader &arArgStream);
-    bool ValidateType(const ByteCode::Argument &aDestArgument, const TypeInfo &aDestType, const TypeInfo &aSourceType, bool abAssignNoneOnMismatch, bool &arbForceNone);
-    bool SetVariable(const ByteCode::Argument &aDestArgument, const ByteCode::Argument &aNewValue, bool aAssignNoneOnMismatch, const BSTThreadScrapFunction<Variable *__cdecl(Variable &)> &aGetDestVar, const BSTThreadScrapFunction<void __cdecl(Variable &)> &aLockFunc, const BSTThreadScrapFunction<void __cdecl(Variable &)> &aUnlockFunc);
-    bool SetVariable(const ByteCode::Argument &aDestArgument, const Variable &aNewValue, bool aAssignNoneOnMismatch, const BSTThreadScrapFunction<Variable *__cdecl(Variable &)> &aGetDestVar, const BSTThreadScrapFunction<void __cdecl(Variable &)> &aLockFunc, const BSTThreadScrapFunction<void __cdecl(Variable &)> &aUnlockFunc);
+    bool ValidateType(const ByteCode::Argument &aDestArgument, const TypeInfo &aDestType, const TypeInfo &aSourceType,
+                      bool abAssignNoneOnMismatch, bool &arbForceNone);
+    bool SetVariable(const ByteCode::Argument &aDestArgument, const ByteCode::Argument &aNewValue, bool aAssignNoneOnMismatch,
+                     const BSTThreadScrapFunction<Variable *__cdecl(Variable &)> &aGetDestVar,
+                     const BSTThreadScrapFunction<void __cdecl(Variable &)> &aLockFunc,
+                     const BSTThreadScrapFunction<void __cdecl(Variable &)> &aUnlockFunc);
+    bool SetVariable(const ByteCode::Argument &aDestArgument, const Variable &aNewValue, bool aAssignNoneOnMismatch,
+                     const BSTThreadScrapFunction<Variable *__cdecl(Variable &)> &aGetDestVar,
+                     const BSTThreadScrapFunction<void __cdecl(Variable &)> &aLockFunc,
+                     const BSTThreadScrapFunction<void __cdecl(Variable &)> &aUnlockFunc);
     bool CastAndSetVariable(const ByteCode::Argument &arDestArgument, const Variable &akNewValue);
     Variable CastVariable(const TypeInfo &aTargetType, const Variable &aSource, bool abSilent) const;
     bool VarIsType(const TypeInfo &aTargetType, const Variable &aSource) const;
@@ -89,7 +114,8 @@ private:
     bool GetStructVariable(Variable &arStructVar, const BSFixedString &asVarName, Variable *& arpVariable) const;
     bool IsTrue(const Variable &aVariable) const;
     int CompareVariables(const Variable &akVar1, const Variable &akVar2) const;
-    int FindArrayElementImpl(const BSTSmartPointer<Array, BSTSmartPointerIntrusiveRefCount> &aspArray, int aStartIndex, bool aReverseFind, const BSTThreadScrapFunction<bool __cdecl(Variable const &)> aIsTarget);
+    int FindArrayElementImpl(const BSTSmartPointer<Array> &aspArray, int aStartIndex, bool aReverseFind,
+                             const BSTThreadScrapFunction<bool __cdecl(Variable const &)> aIsTarget);
     void SetupFromStack(BSBitReader &arOutInstructionStream);
     Stack *pStack;
     VirtualMachine &rkVM;

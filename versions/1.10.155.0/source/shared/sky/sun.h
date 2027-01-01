@@ -21,18 +21,18 @@ protected:
 public:
     Sun();
     virtual ~Sun();
-    const NiPointer<NiBillboardNode> & GetSunBaseNode() const;
-    const NiPointer<NiBillboardNode> & GetSunGlareNode() const;
-    const NiPointer<NiDirectionalLight> & GetSunLight() const;
-    const NiPointer<NiDirectionalLight> & GetCloudSunLight() const;
+    const NiPointer<NiBillboardNode> &GetSunBaseNode() const { return spSunBaseNode; }
+    const NiPointer<NiBillboardNode> &GetSunGlareNode() const { return spSunGlareNode; }
+    const NiPointer<NiDirectionalLight> &GetSunLight() const { return spLight; }
+    const NiPointer<NiDirectionalLight> &GetCloudSunLight() const { return spCloudLight; }
     float GetSunGlare() const;
-    const NiPointer<BSTriShape> & GetSunBaseGeo() const;
-    const NiPointer<BSTriShape> & GetSunGlareGeo() const;
-    const NiPointer<BSTriShape> & GetSunQueryGeo() const;
+    const NiPointer<BSTriShape> &GetSunBaseGeo() const { return spSunBase; }
+    const NiPointer<BSTriShape> &GetSunGlareGeo() const { return spSunGlare; }
+    const NiPointer<BSTriShape> &GetSunQueryGeo() const { return spSunQuery; }
     float GetIntensity();
-    static float QSunAlphaTransTime();
-    static float QSunXExtreme();
-    static float QSunYExtreme();
+    static float QSunAlphaTransTime() { return 2.0f; }
+    static float QSunXExtreme() { return 4e+02f; }
+    static float QSunYExtreme() { return 25.0f; }
     static float QSunShadowMinAngle();
     static float QSunShadowScale();
     void Init(NiNode * apSkyRoot);

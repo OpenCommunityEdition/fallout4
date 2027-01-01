@@ -2,7 +2,6 @@
 #include "bsscript/bsscriptboundscript.h"
 #include "bssystem/bsfixedstring.h"
 
-
 namespace BSScript {
 
 namespace {

@@ -2,6 +2,7 @@
 #include "bscore/bstarray.h"
 #include "bscore/bstevent.h"
 #include "bscore/bstvalueevent.h"
+#include "bsmain/bspointerhandle.h"
 #include "game/interface/hud/hudevents.h"
 #include "game/interface/hud/hudmodes.h"
 
@@ -10,7 +11,6 @@ class BSTArrayHeapAllocator;
 class DirectionalHitIndicatorResultEvent;
 class TESHitEvent;
 struct HUDModeEvent;
-template <class T, class U> class BSPointerHandle;
 template <class T, class U> struct BSTTuple;
 template <class T> class BSTEventSource;
 template <int T, int U> class BSUntypedPointerHandle;
@@ -24,6 +24,6 @@ private:
     virtual BSEventNotifyControl ProcessEvent(const TESHitEvent &, BSTEventSource<TESHitEvent> *);
     virtual BSEventNotifyControl ProcessEvent(const HUDModeEvent &, BSTEventSource<HUDModeEvent> *);
     BSTValueEventSource<DirectionalHitIndicatorResultEvent> CurrentDirectionalHitIndicators;
-    BSTArray<BSTTuple<unsigned __int64, BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > >, BSTArrayHeapAllocator> QueuedHitSourcesA;
+    BSTArray<BSTTuple<unsigned __int64, BSPointerHandle<Actor> > > QueuedHitSourcesA;
     HUDModes ValidHUDModes;
 };

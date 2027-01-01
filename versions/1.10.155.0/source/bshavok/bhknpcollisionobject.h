@@ -50,8 +50,8 @@ public:
 private:
     virtual void LockMotionImpl() = 0;
 public:
-    virtual const NiRTTI *GetRTTI() const;
-    static bool QAlwaysReportTransform();
+    virtual const NiRTTI *GetRTTI() const { return &ms_RTTI; }
+    static bool QAlwaysReportTransform() { return bAlwaysReportTransform; }
     static void SetAlwaysReportTransform(bool);
     static void SetTransChangeCallback(void (*apFunc)(bhkNPCollisionObjectBase *, unsigned int));
     bool QNotify() const;
@@ -91,7 +91,7 @@ public:
     virtual void AddToWorld(bhkWorld &arWorld);
     virtual void RemoveFromWorld();
     virtual bool SetCollisionFilterInfo(CFilter auiFilterInfo);
-    virtual const NiRTTI *GetRTTI() const;
+    virtual const NiRTTI *GetRTTI() const { return &ms_RTTI; }
     virtual NiObject *CreateClone(NiCloningProcess &arCloneData);
     void CopyMembers(bhkNPCollisionObject *apDest, NiCloningProcess &arCloneData);
     virtual void LoadBinary(NiStream &arStream);
@@ -120,7 +120,7 @@ public:
     void hktoNiTransform();
     void NitohkTransform();
     void ClearVelocities();
-    unsigned int QSystemBodyIdx() const;
+    unsigned int QSystemBodyIdx() const { return uiSystemBodyIdx; }
     const hknpBody *GetBody() const;
     hknpBody *AccessBody();
     hknpBodyId GetBodyId() const;
@@ -182,7 +182,7 @@ public:
         virtual ~LinkExtraData();
         BSTSet<NiPointer<bhkNPCollisionObjectUnlinked>, BSTScatterTableDefaultHashPolicy> LinkedCollisionObjSet;
     };
-    virtual const NiRTTI *GetRTTI() const;
+    virtual const NiRTTI *GetRTTI() const { return &ms_RTTI; }
     bhkNPCollisionObjectUnlinked(unsigned int auiSystemBodyIdx, bhkPhysicsSystem &arSystem);
     bhkNPCollisionObjectUnlinked();
     virtual void SetSceneGraphObject(NiAVObject *pkSceneObject);
@@ -192,7 +192,7 @@ public:
 
 class bhkNPCollisionProxyObject : public bhkNPCollisionObjectBase {
 public:
-    virtual const NiRTTI *GetRTTI() const;
+    virtual const NiRTTI *GetRTTI() const { return &ms_RTTI; }
     bhkNPCollisionProxyObject(bhkNPCollisionObject &arColObject, const NiTransform &arOffset);
     bhkNPCollisionProxyObject();
     virtual void UpdateWorldData(NiUpdateData &);

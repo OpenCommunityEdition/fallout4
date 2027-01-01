@@ -16,7 +16,7 @@ protected:
     virtual bool DoGetIsLoop() const = 0;
     virtual bool DoHasChildForm(const TESForm *, unsigned int) const;
 public:
-    BGSSoundDescriptor();
+    BGSSoundDescriptor() : pCategory(0), uiAlternateID(0) {}
     virtual ~BGSSoundDescriptor();
     const unsigned int GetType() const;
     float GetMaxAudibleDistance() const;

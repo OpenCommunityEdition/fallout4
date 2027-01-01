@@ -47,7 +47,7 @@ class bhkMemoryAllocator : public hkMemoryAllocator {
     bhkMemoryAllocator(const bhkMemoryAllocator &);
 public:
     bhkMemoryAllocator();
-    virtual ~bhkMemoryAllocator();
+    virtual ~bhkMemoryAllocator() {}
     virtual void *blockAlloc(int ainBytes);
     virtual void *bufAlloc(int &aiReqNumInOut);
     virtual void blockAllocBatch(void **apPtrsOut, int aiNumPtrs, int aiBlockSize);
@@ -66,7 +66,7 @@ private:
     bool QIsRootBlock(const hkBlockStreamBase::Block *apBlock) const;
 public:
     bhkBlockStreamAllocator();
-    virtual ~bhkBlockStreamAllocator();
+    virtual ~bhkBlockStreamAllocator() {}
     virtual void blockAllocBatch(hkBlockStreamBase::Block **apBlocksOutA, int ainBlocks);
     virtual void blockFreeBatch(hkBlockStreamBase::Block **apBlocksA, int ainBlocks);
     virtual int getBytesUsed() const;

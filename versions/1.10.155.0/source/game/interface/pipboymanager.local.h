@@ -1,9 +1,9 @@
 #pragma once
 #include "bscore/bscoretypes.h"
+#include "bssystem/bstsmartpointer.h"
 
 class BShkbAnimationGraph;
 struct BSAnimationGraphEvent;
-template <class T, template <class> class U> class BSTSmartPointer;
 template <class T> class BSTEventSink;
 template <class T> struct BSTSmartPointerIntrusiveRefCount;
 
@@ -14,7 +14,7 @@ private:
     PipboyListeningFunctor(const PipboyListeningFunctor &);
 public:
     PipboyListeningFunctor(BSTEventSink<BSAnimationGraphEvent> &, bool);
-    BSContainer::ForEachResult operator()(const BSTSmartPointer<BShkbAnimationGraph, BSTSmartPointerIntrusiveRefCount> &);
+    BSContainer::ForEachResult operator()(const BSTSmartPointer<BShkbAnimationGraph> &);
 private:
     PipboyListeningFunctor & operator=(const PipboyListeningFunctor &);
     BSTEventSink<BSAnimationGraphEvent> &rPipboySink;

@@ -9,10 +9,19 @@ class BSStorage;
 struct BSPathEvent;
 template <class T> class BSTEventSource;
 template <class T> struct BSTSingletonSDMOpStaticBuffer;
-template <class T> struct BSTSmartPointerIntrusiveRefCount;
-namespace BSScript { class IVirtualMachine; }
-namespace GameScript { class PathingCallbackMgr; }
-namespace GameScript { namespace Internal { class LatentPathingCallback; }}
+
+namespace BSScript {
+class IVirtualMachine;
+}
+
+namespace GameScript {
+class PathingCallbackMgr;
+}
+
+namespace GameScript {
+namespace Internal {
+class LatentPathingCallback;
+}}
 
 namespace GameScript {
 
@@ -27,7 +36,7 @@ public:
     bool Load(const BSStorage &akStorage);
 private:
     unsigned int uiStackID;
-    BSTSmartPointer<BSScript::IVirtualMachine, BSTSmartPointerIntrusiveRefCount> spVM;
+    BSTSmartPointer<BSScript::IVirtualMachine> spVM;
 };
 
 }  // namespace Internal

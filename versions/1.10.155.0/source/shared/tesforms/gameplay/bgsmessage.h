@@ -14,7 +14,7 @@ class TESQuest;
 struct MESSAGEBOX_BUTTON;
 
 struct MESSAGEBOX_BUTTON {
-    MESSAGEBOX_BUTTON();
+    MESSAGEBOX_BUTTON() {}
     BGSLocalizedString Text;
     TESCondition Conditions;
 };

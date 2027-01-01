@@ -46,7 +46,7 @@ public:
     void LoadGame(BGSLoadGameBuffer *apLoadGameBuffer);
     void InitLoadGame(BGSLoadGameBuffer *);
 private:
-    BSTArray<DialogueResponse *, BSTArrayHeapAllocator> lResponses;
+    BSTArray<DialogueResponse *> lResponses;
     TESTopicInfo *pInfo;
     TESTopic *pTopic;
     TESQuest *pQuest;

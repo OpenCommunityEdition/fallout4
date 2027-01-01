@@ -15,7 +15,7 @@ struct hkContainerHeapAllocator;
 
 class hknpProcessContextListener {
 public:
-    virtual ~hknpProcessContextListener();
+    virtual ~hknpProcessContextListener() {}
     virtual void worldAddedCallback(hknpWorld *) = 0;
     virtual void worldRemovedCallback(hknpWorld *) = 0;
     virtual hkProcess *getProcess();
@@ -42,7 +42,7 @@ public:
     virtual const char *getType();
     virtual void setOwner(hkVisualDebugger *);
 protected:
-    virtual ~hknpProcessContext();
+    virtual ~hknpProcessContext() {}
     void addForInspection(hknpWorld *);
     void removeFromInspection(hknpWorld *);
 public:

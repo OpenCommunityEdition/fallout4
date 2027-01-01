@@ -1,6 +1,7 @@
 #pragma once
 #include "bscore/bstarray.h"
 #include "bscore/bsthashmap.h"
+#include "bsmain/bspointerhandle.h"
 #include "bssystem/bsfixedstring.h"
 #include "game/savegame/bgsreconstructformsinallfilesmap.h"
 #include "game/savegame/bgssaveloaddefines.h"
@@ -21,7 +22,6 @@ class IDebugText;
 class TESForm;
 class TESObjectCELL;
 class TESObjectREFR;
-template <class T, class U> class BSPointerHandle;
 template <class T, class U> struct BSTDefaultScatterTable;
 template <class T> class BSScrapArray;
 template <int T, int U> class BSUntypedPointerHandle;
@@ -214,15 +214,15 @@ protected:
     static __declspec(thread) unsigned int iThreadSpecificFlags;
     TESFileCollection SavedFiles;
     BGSSaveLoadFormIDMap WorldspaceFormIDMap;
-    BSTHashMap<unsigned int, BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> >, BSTDefaultScatterTable> QueuedInitPackageLocationsActorMap;
-    BSTArray<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >, BSTArrayHeapAllocator> QueuedMoveToEditorLocationArray;
+    BSTHashMap<unsigned int, BSPointerHandle<Actor> > QueuedInitPackageLocationsActorMap;
+    BSTArray<BSPointerHandle<TESObjectREFR> > QueuedMoveToEditorLocationArray;
     BGSSaveLoadReferencesMap ReferencesMap;
-    BSTHashMap<unsigned int, unsigned int, BSTDefaultScatterTable> ChangedFormIDMap;
+    BSTHashMap<unsigned int, unsigned int> ChangedFormIDMap;
     BGSReconstructFormsInAllFilesMap ReconstructForms;
     BGSSaveLoadQueuedSubBufferMap QueuedSubBuffersMap;
     BGSSaveLoadFormIDMap FormIDMap;
     BGSSaveLoadHistory History;
-    BSTArray<BGSLoadFormData *, BSTArrayHeapAllocator> FormDataArray;
+    BSTArray<BGSLoadFormData *> FormDataArray;
     BGSSaveLoadChangesMap *pChangesMap;
     BGSSaveLoadChangesMap *pOldChangesMap;
     unsigned int iGlobalFlags;

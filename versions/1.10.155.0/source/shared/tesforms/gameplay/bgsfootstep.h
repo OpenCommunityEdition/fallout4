@@ -8,7 +8,7 @@ class TESFile;
 class BGSFootstep : public TESForm {
 public:
     BGSFootstep();
-    void SetTag(const BSFixedString &arTag);
+    void SetTag(const BSFixedString &arTag) { TagString = arTag; }
     const BSFixedString &QTag() const { return TagString; }
     void SetImpactSet(BGSImpactDataSet *apImpactSet) { pImpactSet = apImpactSet; }
     BGSImpactDataSet *QImpactSet() const { return pImpactSet; }

@@ -11,13 +11,31 @@ public:
     bool operator==(const NiColor &c) const { return r == c.r && g == c.g && b == c.b; }
     bool operator!=(const NiColor &c) const { return !(*this == c); }
 
-    NiColor operator+(const NiColor &c) const { return NiColor(r + c.r, g + c.g, b + c.b); }
+    NiColor operator+(const NiColor &c) const {
+        NiColor kResult = *this;
+        return kResult += c;
+    }
     NiColor operator-() const { return NiColor(-r, -g, -b); }
-    NiColor operator-(const NiColor &c) const { return NiColor(r - c.r, g - c.g, b - c.b); }
-    NiColor operator*(const NiColor &fScalar) const { return NiColor(r * fScalar.r, g * fScalar.g, b * fScalar.b); }
-    NiColor operator*(float fScalar) const { return NiColor(r * fScalar, g * fScalar, b * fScalar); }
-    NiColor operator/(const NiColor &fScalar) const { return NiColor(r / fScalar.r, g / fScalar.g, b / fScalar.b); }
-    NiColor operator/(float fScalar) const { return *this * (1.0f / fScalar); }
+    NiColor operator-(const NiColor &c) const {
+        NiColor kResult = *this;
+        return kResult -= c;
+    }
+    NiColor operator*(const NiColor &fScalar) const {
+        NiColor kResult = *this;
+        return kResult *= fScalar;
+    }
+    NiColor operator*(float fScalar) const {
+        NiColor kResult = *this;
+        return kResult *= fScalar;
+    }
+    NiColor operator/(const NiColor &fScalar) const {
+        NiColor kResult = *this;
+        return kResult /= fScalar;
+    }
+    NiColor operator/(float fScalar) const {
+        NiColor kResult = *this;
+        return kResult /= fScalar;
+    }
 
     NiColor Linearize() const;
     NiColor ApplyGamma() const;
@@ -138,13 +156,31 @@ public:
     bool operator==(const NiColorA &c) const { return r == c.r && g == c.g && b == c.b && a == c.a; }
     bool operator!=(const NiColorA &c) const { return !(*this == c); }
 
-    NiColorA operator+(const NiColorA &c) const { return NiColorA(r + c.r, g + c.g, b + c.b, a + c.a); }
+    NiColorA operator+(const NiColorA &c) const {
+        NiColorA kResult = *this;
+        return kResult += c;
+    }
     NiColorA operator-() const { return NiColorA(-r, -g, -b, -a); }
-    NiColorA operator-(const NiColorA &c) const { return NiColorA(r - c.r, g - c.g, b - c.b, a - c.a); }
-    NiColorA operator*(const NiColorA &fScalar) const { return NiColorA(r * fScalar.r, g * fScalar.g, b * fScalar.b, a * fScalar.a); }
-    NiColorA operator*(float fScalar) const { return NiColorA(r * fScalar, g * fScalar, b * fScalar, a * fScalar); }
-    NiColorA operator/(const NiColorA &fScalar) const { return NiColorA(r / fScalar.r, g / fScalar.g, b / fScalar.b, a / fScalar.a); }
-    NiColorA operator/(float fScalar) const { return *this * (1.0f / fScalar); }
+    NiColorA operator-(const NiColorA &c) const {
+        NiColorA kResult = *this;
+        return kResult -= c;
+    }
+    NiColorA operator*(const NiColorA &fScalar) const {
+        NiColorA kResult = *this;
+        return kResult *= fScalar;
+    }
+    NiColorA operator*(float fScalar) const {
+        NiColorA kResult = *this;
+        return kResult *= fScalar;
+    }
+    NiColorA operator/(const NiColorA &fScalar) const {
+        NiColorA kResult = *this;
+        return kResult /= fScalar;
+    }
+    NiColorA operator/(float fScalar) const {
+        NiColorA kResult = *this;
+        return kResult /= fScalar;
+    }
 
     NiColorA Linearize() const;
     NiColorA ApplyGamma() const;

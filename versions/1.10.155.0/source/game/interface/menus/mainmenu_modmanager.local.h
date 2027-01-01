@@ -90,14 +90,14 @@ struct AsyncModRequest {
 struct DownloadModRequest : public ModManager::AsyncModRequest {
     DownloadModRequest(ModManager::ASYNC_REQUEST_TYPE aType, unsigned __int64 aID, const char *aAffectedContent);
     virtual ~DownloadModRequest();
-    BSStringT<char, -1, DynamicMemoryManagementPol> _DownloadedFilepath;
+    BSString _DownloadedFilepath;
 };
 
 struct CategorySearchRequest : public ModManager::AsyncModRequest {
     CategorySearchRequest(ModManager::ASYNC_REQUEST_TYPE aType, unsigned __int64 aID, const char *aAffectedContent);
     virtual ~CategorySearchRequest();
     unsigned int _QueriedCategory;
-    BSTArray<BSPlatform::BSUserContent, BSTArrayHeapAllocator> _ReturnedContentList;
+    BSTArray<BSPlatform::BSUserContent> _ReturnedContentList;
 };
 
 struct GetDetailsRequest : public ModManager::AsyncModRequest {
@@ -124,7 +124,7 @@ struct DownloadImageRequest : public ModManager::AsyncModRequest {
     };
     DownloadImageRequest(ModManager::ASYNC_REQUEST_TYPE aType, unsigned __int64 aID, const char *aAffectedContent);
     virtual ~DownloadImageRequest();
-    BSStringT<char, -1, DynamicMemoryManagementPol> _ImageURL;
+    BSString _ImageURL;
     unsigned char *_ImageBuffer;
     unsigned int _ImageSize;
     ModManager::DownloadImageRequest::TEXTURE_LOAD_STATE _LoadState;
@@ -146,8 +146,8 @@ struct GetIntRequest : public ModManager::AsyncModRequest {
 struct StringStringRequest : public ModManager::AsyncModRequest {
     StringStringRequest(ModManager::ASYNC_REQUEST_TYPE aType, unsigned __int64 aID, const char *aAffectedContent);
     virtual ~StringStringRequest();
-    BSStringT<char, -1, DynamicMemoryManagementPol> _Value1;
-    BSStringT<char, -1, DynamicMemoryManagementPol> _Value2;
+    BSString _Value1;
+    BSString _Value2;
 };
 
 struct ModsChanged_ConfirmResetCallback : public IMessageBoxCallback {

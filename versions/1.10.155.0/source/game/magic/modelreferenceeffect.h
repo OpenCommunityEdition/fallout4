@@ -1,5 +1,6 @@
 #pragma once
 #include "bscore/bstevent.h"
+#include "bssystem/bstsmartpointer.h"
 #include "game/magic/referenceeffect.h"
 #include "game/savegame/buffers/bgsloadgamesubbuffer.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
@@ -18,7 +19,6 @@ class NiAVObject;
 class NiRTTI;
 class ReferenceEffectController;
 struct BSAnimationGraphEvent;
-template <class T, template <class> class U> class BSTSmartPointer;
 template <class T> class BSScrapArray;
 template <class T> class BSTEventSource;
 template <class T> struct BSTSmartPointerIntrusiveRefCount;
@@ -66,10 +66,10 @@ protected:
     bool CheckArtReady();
 private:
     virtual void PostChangeAnimationManager(
-                                            const BSTSmartPointer<BSAnimationGraphManager, BSTSmartPointerIntrusiveRefCount> &arspNewAnimGraphMgr,
-                                            const BSTSmartPointer<BSAnimationGraphManager, BSTSmartPointerIntrusiveRefCount> &arspOldAnimGraphMgr);
-    virtual bool CreateAnimationChannels(BSScrapArray<BSTSmartPointer<BSAnimationGraphChannel, BSTSmartPointerIntrusiveRefCount> > &arChannelA);
-    virtual bool SetupAnimEventSinks(const BSTSmartPointer<BShkbAnimationGraph, BSTSmartPointerIntrusiveRefCount> &arspAnimGraph);
+                                            const BSTSmartPointer<BSAnimationGraphManager> &arspNewAnimGraphMgr,
+                                            const BSTSmartPointer<BSAnimationGraphManager> &arspOldAnimGraphMgr);
+    virtual bool CreateAnimationChannels(BSScrapArray<BSTSmartPointer<BSAnimationGraphChannel> > &arChannelA);
+    virtual bool SetupAnimEventSinks(const BSTSmartPointer<BShkbAnimationGraph> &arspAnimGraph);
     void RestoreLoadedAnimationData();
     void FinishArtReady();
 public:

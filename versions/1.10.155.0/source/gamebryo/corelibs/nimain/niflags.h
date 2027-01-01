@@ -14,7 +14,10 @@ public:
     }
     const T &QFlags() const { return Flags; }
 
-    void SetField(T aVal, T aMask, T aPos) { Flags = (Flags & ~aMask) | (aVal << aPos); }
+    void SetField(T aVal, T aMask, T aPos) {
+        Flags &= ~aMask;
+        Flags |= aVal << aPos;
+    }
     T GetField(T aMask, T aPos) const { return (Flags & aMask) >> aPos; }
 
     void SetBit(bool abTF, T aMask) {

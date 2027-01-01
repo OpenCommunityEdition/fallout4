@@ -1,4 +1,6 @@
 #pragma once
+#include "bscore/bstscattertable.h"
+#include "bscore/bsthashmap.h"
 #include "bspathfinding/movementdefines.h"
 #include "shared/formcomponents/tesform.h"
 

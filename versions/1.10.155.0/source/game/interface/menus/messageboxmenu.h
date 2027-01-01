@@ -1,6 +1,7 @@
 #pragma once
 #include "bscore/bscoremessage.h"
 #include "bscore/bsreadwritelock.h"
+#include "bscore/bsstring.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstevent.h"
 #include "bscore/bstsingleton.h"
@@ -15,7 +16,6 @@ class MenuModeChangeEvent;
 class MessageBoxData;
 class MessageMenuManager;
 class UIMessage;
-template <class T, int U, template <class, int> class V> class BSStringT;
 template <class T, int U> class DynamicMemoryManagementPol;
 template <class T> class BSScrapArray;
 template <class T> class BSTEventSource;
@@ -30,7 +30,7 @@ public:
                 const char *apBtn1, const char *apBtn2, const char *apBtn3, const char *apBtn4, bool aEnsureUnique);
     void Create_VariableButtons(const char *apHeaderText, const char *apBodyText, IMessageBoxCallback *apCallback,
                                 WARNING_TYPES aWarningContext,
-                                const BSScrapArray<BSStringT<char, -1, DynamicMemoryManagementPol> > &arButtonNamesA, bool abModal,
+                                const BSScrapArray<BSString > &arButtonNamesA, bool abModal,
                                 bool aEnsureUnique);
     void CreateOKMessage(const char *apHeaderText, const char *apBodyText, IMessageBoxCallback *apCallback, WARNING_TYPES aWarningContext,
                          bool aEnsureUnique);
@@ -49,7 +49,7 @@ public:
 protected:
     static const unsigned int uiMaxNumMessagesC;
     BSReadWriteLock MessageRWLock;
-    BSTArray<MessageBoxData *, BSTArrayHeapAllocator> MessagesA;
+    BSTArray<MessageBoxData *> MessagesA;
     WARNING_TYPES CurrentWarningContext;
     bool DisabledWarningsA[34];
 };

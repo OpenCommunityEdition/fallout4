@@ -4,8 +4,15 @@
 class BGSStoryEvent;
 class BSStorage;
 template <class T> class BSScrapArray;
-namespace BSScript { class IVirtualMachine; class Variable; }
-namespace GameScript { struct SuspendedScript; }
+
+namespace BSScript {
+class IVirtualMachine;
+class Variable;
+}
+
+namespace GameScript {
+struct SuspendedScript;
+}
 
 namespace GameScript {
 
@@ -84,7 +91,8 @@ class StoryEventArguments {
 public:
     StoryEventArguments(StoryEventArguments<T, U, V, W, X, Y> &&);
     StoryEventArguments(const StoryEventArguments<T, U, V, W, X, Y> &);
-    StoryEventArguments(const BGSStoryEvent &, BSScript::IVirtualMachine &, const char *, const char *, const char *, const char *, const char *, const char *);
+    StoryEventArguments(const BGSStoryEvent &, BSScript::IVirtualMachine &, const char *, const char *, const char *, const char *,
+                        const char *, const char *);
     bool operator()(BSScrapArray<BSScript::Variable> &) const;
 private:
     StoryEventArguments<T, U, V, W, X, Y> &operator=(StoryEventArguments<T, U, V, W, X, Y> &&);

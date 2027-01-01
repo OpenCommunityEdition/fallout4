@@ -1,14 +1,26 @@
 #pragma once
+#include "bssystem/bstsmartpointer.h"
 #include "bsscript/bsscriptifunction.h"
 #include "bsscript/bsscriptinternalvdesctable.h"
 #include "bsscript/bsscripttypeinfo.h"
 #include "bssystem/bsfixedstring.h"
 
-template <class T, template <class> class U> class BSTSmartPointer;
-template <class T> struct BSTSmartPointerIntrusiveRefCount;
-namespace BSScript { class ErrorLogger; class Stack; class StackFrame; class Variable; }
-namespace BSScript { namespace Internal { class VirtualMachine; }}
-namespace BSScript { namespace NF_util { class NativeFunctionBase; }}
+namespace BSScript {
+class ErrorLogger;
+class Stack;
+class StackFrame;
+class Variable;
+}
+
+namespace BSScript {
+namespace Internal {
+class VirtualMachine;
+}}
+
+namespace BSScript {
+namespace NF_util {
+class NativeFunctionBase;
+}}
 
 namespace BSScript {
 
@@ -40,7 +52,8 @@ public:
     virtual void SetCallableFromTasklets(bool abTaskletCallable);
     void SetUserFlags(unsigned int);
     void SetDocString(const BSFixedString &);
-    virtual IFunction::CallResult Call(const BSTSmartPointer<Stack, BSTSmartPointerIntrusiveRefCount> &apStack, ErrorLogger &arkErrorLogger, Internal::VirtualMachine &arkVM, bool abInScriptTasklet) const;
+    virtual IFunction::CallResult Call(const BSTSmartPointer<Stack> &apStack, ErrorLogger &arkErrorLogger, Internal::VirtualMachine &arkVM,
+                                       bool abInScriptTasklet) const;
 protected:
     NativeFunctionBase(const NativeFunctionBase &);
     NativeFunctionBase(const char *asName, const char *asObjName, bool abStatic, unsigned int auiParamCount);

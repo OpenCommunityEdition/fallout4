@@ -41,7 +41,7 @@ struct hknpCollisionQueryContext {
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hknpCollisionQueryContext);
     hknpCollisionQueryContext(hknpTriangleShape *queryTriangle, hknpTriangleShape *targetTriangle);
     hknpCollisionQueryContext();
-    ~hknpCollisionQueryContext();
+    ~hknpCollisionQueryContext() {}
     void initializeFromWorld(hknpWorld *);
     const hknpCollisionQueryDispatcherBase *m_dispatcher;
     const hknpShapeTagCodec *m_shapeTagCodec;

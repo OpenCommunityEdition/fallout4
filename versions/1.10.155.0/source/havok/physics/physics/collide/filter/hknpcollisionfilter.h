@@ -43,7 +43,7 @@ public:
     static const hkClass &staticClass();
     hknpCollisionFilter(hkFinishLoadedObjectFlag type);
     hknpCollisionFilter(Type type);
-    virtual ~hknpCollisionFilter();
+    virtual ~hknpCollisionFilter() {}
     static const hkInternalClassMember Members[];
     hkEnum<Type, unsigned char> m_type;
 };

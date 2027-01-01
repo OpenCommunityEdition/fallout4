@@ -22,9 +22,14 @@ public:
     virtual SCENE_ACTION_TYPE GetActionType() const;
     TESTopic *QTopic() const;
     BGSSoundDescriptorForm *QSound() const;
-    bool QStartedTalking() const { return (iFlags >> 14) & 1; }
-    void SetStartedTalking(bool abTalk);
-    bool QUseSubtype() const { return (iFlags >> 10) & 1; }
+    bool QStartedTalking() const { return (iFlags & 0x4000) ? true : false; }
+    void SetStartedTalking(bool abTalk) {
+        if (abTalk)
+            iFlags |= 0x4000;
+        else
+            iFlags &= ~0x4000;
+    }
+    bool QUseSubtype() const { return (iFlags & 0x400) ? true : false; }
     void SetUseSubType(bool);
     void SetSubtypeKeyword(BGSKeyword *);
     BGSKeyword *QSubtypeKeyword() const { return pSubtypeKeyword; }

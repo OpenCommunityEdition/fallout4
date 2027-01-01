@@ -102,13 +102,13 @@ struct hknpCompressedMeshShapeInternals : public hknpCompressedMeshShape {
         template <class T>
         void getTriangleData(int, T &) const;
         GeometryProvider(const hknpCompressedMeshShapeCinfo &cinfo);
-        ~GeometryProvider();
-        void overrideDomain(hkAabb &domain) const;
+        ~GeometryProvider() {}
+        void overrideDomain(hkAabb &domain) const {}
         int getNumVertices() const;
         int getNumTriangles() const;
         void getVertex(int vi, hkVector4f &vertexOut) const;
         void getIndices(int ti, int *indices) const;
-        unsigned char getTriangleLayerData(int ti) const;
+        unsigned char getTriangleLayerData(int ti) const { return 0; }
         int getNumCustomPrimitives() const;
         void getCustomPrimitiveInfos(int primitiveIndex, hkcdStaticMeshTreeBase::BuildCustomInfos &buildInfo) const;
         void getCustomPrimitiveVertex(int cpi, int vi, hkVector4f &vertexOut) const;
@@ -126,7 +126,7 @@ struct hknpCompressedMeshShapeInternals : public hknpCompressedMeshShape {
         virtual void setShapeKeyEnabled(unsigned int key, bool isEnabled);
         virtual bool isShapeKeyEnabled(unsigned int key) const;
         virtual bool commitChanges();
-        virtual int calcSize() const;
+        virtual int calcSize() const { return 32; }
         static const hkInternalClassMember Members[];
         const hknpCompressedMeshShape *m_shape;
         hkArray<unsigned int, hkContainerHeapAllocator> m_filter;
@@ -161,7 +161,7 @@ struct hknpCompressedMeshShapeInternals : public hknpCompressedMeshShape {
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(RayCastQueryBase);
         void initialize(hknpCollisionQueryContext *queryContext, const hknpRayCastQuery &query, const hknpCompressedMeshShape &targetShape, const hknpCompressedMeshShapeTree *mesh, const hknpShapeQueryInfo &targetShapeInfo, const hknpQueryFilterData &targetShapeFilterData, hknpCollisionQueryCollector *collector);
         unsigned int enterSubTree(const hknpCompressedMeshShapeTree &from, const hkcdStaticMeshTreeBase::Section *&to, const hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage5>::NodeContext &ctx, hkcdRay &ray);
-        void leaveSubTree(const hkcdStaticMeshTreeBase::Section &from, const hknpCompressedMeshShapeTree &to, const hkcdRay &ray) const;
+        void leaveSubTree(const hkcdStaticMeshTreeBase::Section &from, const hknpCompressedMeshShapeTree &to, const hkcdRay &ray) const {}
         hkSimdFloat32 getFraction() const;
         hknpCollisionQueryContext *m_queryContext;
         const hknpRayCastQuery *m_query;
@@ -182,7 +182,7 @@ struct hknpCompressedMeshShapeInternals : public hknpCompressedMeshShape {
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(ShapeCastQueryBase);
         void initialize(hknpCollisionQueryContext *queryContext, const hknpShapeCastQuery &query, const hknpShapeQueryInfo &queryShapeInfo, const hknpCompositeShape &targetShape, const hknpCompressedMeshShapeTree *mesh, const hknpQueryFilterData &targetShapeFilterData, const hknpShapeQueryInfo &targetShapeInfo, const hkTransformf &queryToMesh, bool queryAndTargetSwapped, hknpCollisionQueryCollector *collector, hknpCollisionQueryCollector *startCollector);
         unsigned int enterSubTree(const hknpCompressedMeshShapeTree &from, const hkcdStaticMeshTreeBase::Section *&to, const hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage5>::NodeContext &ctx);
-        void leaveSubTree(const hkcdStaticMeshTreeBase::Section &from, const hknpCompressedMeshShapeTree &to) const;
+        void leaveSubTree(const hkcdStaticMeshTreeBase::Section &from, const hknpCompressedMeshShapeTree &to) const {}
         hkSimdFloat32 getFraction() const;
         void processLeaf(const hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage4>::NodeContext &leaf);
         void processLeaf(int leaf);

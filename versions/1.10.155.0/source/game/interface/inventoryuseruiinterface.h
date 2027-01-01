@@ -32,7 +32,6 @@ class TESBoundObject;
 class TESForm;
 class TESObjectREFR;
 struct InvInterfaceStateChangeEvent;
-template <class T, class U> class BSPointerHandle;
 template <class T, class U> class BSPointerHandleManagerInterface;
 template <class T, class U> struct BSTTuple;
 template <class T> class BSPointerHandleSmartPointer;
@@ -62,7 +61,7 @@ public:
         arData.usStackIndexA.CopyTo(usStackIndexA);
     }
 
-    InventoryUserUIInterfaceEntry(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahRef, TESBoundObject *apObj,
+    InventoryUserUIInterfaceEntry(BSPointerHandle<TESObjectREFR> ahRef, TESBoundObject *apObj,
                                   unsigned int auiStackID)
         : hInvHandle(ahRef, apObj) { AddStackID(auiStackID); }
 
@@ -113,7 +112,7 @@ public:
 
     bool GetIsStolen(const BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > &aspContainerRef,
                      int aiItemValue) const;
-    EQUIP_TYPE GetEquipState(const BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > &ahInventoryRef,
+    EQUIP_TYPE GetEquipState(const BSPointerHandle<TESObjectREFR> &ahInventoryRef,
                              bool aCheckTempUnequippedItems) const;
     int GetFilterFlag() const;
     bool GetIsFavorite() const;
@@ -129,7 +128,7 @@ protected:
 
 class InventoryItemDisplayData {
 public:
-    InventoryItemDisplayData(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahInventoryRef,
+    InventoryItemDisplayData(BSPointerHandle<TESObjectREFR> ahInventoryRef,
                              const InventoryUserUIInterfaceEntry &arEntry);
     InventoryItemDisplayData(const char *arRHS);
     InventoryItemDisplayData(const InventoryItemDisplayData &arRHS);
@@ -150,7 +149,7 @@ private:
 namespace InventoryUserUIUtils {
 
 bool ShouldPerformPartialUpdate(const TESBoundObject *apObject,
-                                const BSTArray<const TESBoundObject *, BSTArrayHeapAllocator> &arUpdateItemsA,
+                                const BSTArray<const TESBoundObject *> &arUpdateItemsA,
                                 bool abShouldUpdateWeaponData, bool abShouldUpdateArmorData);
 
 }  // namespace InventoryUserUIUtils
@@ -158,8 +157,8 @@ bool ShouldPerformPartialUpdate(const TESBoundObject *apObject,
 class InventoryUserUIInterface : public BSTEventSource<InvInterfaceStateChangeEvent> {
 public:
     InventoryUserUIInterface() : bEntriesInvalid(true) {}
-    void SetInventoryRef(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > arInventoryRef);
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > QInventoryRef() const { return hInventoryRef; }
+    void SetInventoryRef(BSPointerHandle<TESObjectREFR> arInventoryRef);
+    BSPointerHandle<TESObjectREFR> QInventoryRef() const { return hInventoryRef; }
     void UpdateInventory_Full();
 
     template <class ValidationFunctor, class SortingFunctor>
@@ -193,11 +192,11 @@ public:
             });
     }
 
-    void UpdateInventory_Partial(const BSTArray<const TESBoundObject *, BSTArrayHeapAllocator> &arUpdateItemsA);
+    void UpdateInventory_Partial(const BSTArray<const TESBoundObject *> &arUpdateItemsA);
 
     // Weapons and armor are compared with what is equipped, so when one of them changes, all of its kind do.
     template <class ValidationFunctor, class SortingFunctor>
-    void UpdateInventory_Partial(const BSTArray<const TESBoundObject *, BSTArrayHeapAllocator> &arUpdateItemsA,
+    void UpdateInventory_Partial(const BSTArray<const TESBoundObject *> &arUpdateItemsA,
                                  const ValidationFunctor &arValidationFunc, const SortingFunctor &arSortingFunc) {
         bool bShouldUpdateWeaponData = false;
         bool bShouldUpdateArmorData = false;
@@ -286,8 +285,8 @@ protected:
     }
 
     static InventoryUserUIInterfaceEntry INVALID_ENTRY;
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hInventoryRef;
-    BSTArray<InventoryUserUIInterfaceEntry, BSTArrayHeapAllocator> StackedEntriesA;
+    BSPointerHandle<TESObjectREFR> hInventoryRef;
+    BSTArray<InventoryUserUIInterfaceEntry> StackedEntriesA;
     bool bEntriesInvalid;
 };
 
@@ -338,7 +337,7 @@ protected:
     static int iLeftHandValue;
     static int iRightHandValue;
     static int iAmmoValue;
-    BSTArray<BSTTuple<float, TESForm *>, BSTArrayHeapAllocator> ArmorRatingsA;
+    BSTArray<BSTTuple<float, TESForm *> > ArmorRatingsA;
     int ArmorValuesA[32];
 };
 

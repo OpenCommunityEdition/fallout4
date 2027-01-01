@@ -41,8 +41,8 @@ public:
         static const hkClass &staticClass();
         Node(hkFinishLoadedObjectFlag);
         Node();
-        bool isAllocated() const;
-        void clear();
+        bool isAllocated() const { return m_typeAndFlags != 15; }
+        void clear() { m_typeAndFlags = 15; }
         static void setEmpty(Node &, unsigned int);
         static unsigned int getNext(const Node &);
         void setChildId(int, hkHandle<unsigned int, 4294967295, NodeIdDiscriminant>);
@@ -61,7 +61,7 @@ public:
         NodeStorage(hkFinishLoadedObjectFlag);
         NodeStorage(const NodeStorage &);
         NodeStorage();
-        virtual ~NodeStorage();
+        virtual ~NodeStorage() {}
         const Node &getNode(hkHandle<unsigned int, 4294967295, NodeIdDiscriminant>) const;
         Node &accessNode(hkHandle<unsigned int, 4294967295, NodeIdDiscriminant>);
         hkHandle<unsigned int, 4294967295, NodeIdDiscriminant> allocate();

@@ -130,7 +130,7 @@ public:
     const BGSTypedKeywordValue<2> &QAttachPoint() const { return pAttachPoint; }
     bool QLegendaryMod() const;
     bool QOptional() const;
-    void SetOptional(bool abTF);
+    void SetOptional(bool abTF) { bOptional = abTF; }
     bool QChildrenExclusive() const;
     void SetChildrenExclusive(bool abTF);
     bool CanBeUsedOnForm(TESForm *apForm, const ExtraDataList &arExtra) const;

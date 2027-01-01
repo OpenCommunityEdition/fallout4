@@ -1,4 +1,5 @@
 #pragma once
+#include "gamebryo/corelibs/nisystem/nimemorydefines.h"
 #include "gamebryo/corelibs/nimain/niextradata.h"
 
 class NiCloningProcess;

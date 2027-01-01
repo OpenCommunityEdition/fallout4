@@ -1,4 +1,6 @@
 #pragma once
+#include "bscore/bstscattertable.h"
+#include "bscore/bsthashmap.h"
 #include "bscore/bstarray.h"
 #include "shared/formcomponents/bgsbipedobjectform.h"
 #include "shared/formcomponents/bgsmodelmaterialswap.h"
@@ -37,7 +39,16 @@ struct OBJ_ARMA_OLD {
 
 struct OBJ_ARMA {
     OBJ_ARMA(OBJ_ARMA_OLD aOAO);
-    OBJ_ARMA();
+    OBJ_ARMA() {
+        cPriorityA[0] = 0;
+        cPriorityA[1] = 0;
+        cModelRange[0] = 0;
+        cModelRange[1] = 0;
+        cUnused[0] = 0;
+        cUnused[1] = 0;
+        cSoundValue = 0;
+        fWeaponAdjust = 0.0f;
+    }
     unsigned char cPriorityA[2];
     unsigned char cModelRange[2];
     unsigned char cUnused[2];
@@ -72,7 +83,7 @@ public:
     unsigned char QModelCount(SEX) const;
     unsigned int GetTextureCount(SEX aeSex) const;
     void SetSkinTexture(SEX);
-    BGSTextureSet *QSkinTexture(SEX aeSex) const;
+    BGSTextureSet *QSkinTexture(SEX aeSex) const { return pSkinTexturesA[aeSex]; }
     void SetSkinTextureSwapList(SEX);
     BGSListForm *QSkinTextureSwapList(SEX);
     void SetFootstepSet(BGSFootstepSet *);
@@ -80,7 +91,7 @@ public:
     void SetArtObject(BGSArtObject *);
     BGSArtObject *QArtObject() const { return pArtObject; }
     unsigned char QSoundValue() const;
-    bool QNoUnderarmorScaling() const;
+    bool QNoUnderarmorScaling() const { return (GetFormFlags() >> 6) & 1; }
     void SetNoUnderarmorScaling(bool);
 protected:
     OBJ_ARMA data;

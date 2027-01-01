@@ -32,16 +32,35 @@ struct TESUniqueIDChangeEvent;
 template <class T> class BSScrapArray;
 template <class T> class BSTThreadScrapFunction;
 template <class T> struct BSTSingletonSDMOpStaticBuffer;
-template <class T> struct BSTSmartPointerIntrusiveRefCount;
-namespace BSResource { class ArchiveFoundStreamCB; }
-namespace BSScript { class IStackCallbackFunctor; class IStore; class IVMDebugInterface; class IVMSaveLoadInterface; class IVirtualMachine; class Object; class Variable; struct StatsEvent; }
-namespace GameScript { class DelayFunctor; struct StatsEvent; }
-namespace REFREventCallbacks { class IEventCallback; }
+
+namespace BSResource {
+class ArchiveFoundStreamCB;
+}
+
+namespace BSScript {
+class IStackCallbackFunctor;
+class IStore;
+class IVMDebugInterface;
+class IVMSaveLoadInterface;
+class IVirtualMachine;
+class Object;
+class Variable;
+struct StatsEvent;
+}
+
+namespace GameScript {
+class DelayFunctor;
+struct StatsEvent;
+}
+
+namespace REFREventCallbacks {
+class IEventCallback;
+}
 
 class GameVM : public BSTSingletonSDM<GameVM, BSTSingletonSDMOpStaticBuffer>, private BSScript::IClientVM, private BSScript::IStackCallbackSaveInterface, private BSTEventSink<BSScript::StatsEvent>, private BSTEventSink<InputEnableLayerDestroyedEvent>, public BSTEventSink<PositionPlayerEvent>, private BSTEventSink<TESFormDeleteEvent>, private BSTEventSink<TESFormIDRemapEvent>, private BSTEventSink<TESInitScriptEvent>, private BSTEventSink<TESResolveNPCTemplatesEvent>, private BSTEventSink<TESUniqueIDChangeEvent>, private BSTEventSource<GameScript::StatsEvent> {
 public:
-    typedef BSTStaticFreeList<BSTSmartPointer<GameScript::DelayFunctor, BSTSmartPointerIntrusiveRefCount>, 512> DelayFunctorPool;
-    typedef BSTCommonLLMessageQueue<BSTSmartPointer<GameScript::DelayFunctor, BSTSmartPointerIntrusiveRefCount> > DelayFunctorQueue;
+    typedef BSTStaticFreeList<BSTSmartPointer<GameScript::DelayFunctor>, 512> DelayFunctorPool;
+    typedef BSTCommonLLMessageQueue<BSTSmartPointer<GameScript::DelayFunctor> > DelayFunctorQueue;
 private:
     GameVM(const GameVM &);
 public:
@@ -51,8 +70,8 @@ public:
     static void PostThreadInit();
     virtual bool IsVMFrozen() const;
     virtual void PreSave();
-    virtual bool SaveStackCallback(BSStorage &arBuffer, const BSTSmartPointer<BSScript::IStackCallbackFunctor, BSTSmartPointerIntrusiveRefCount> &akCallback) const;
-    virtual bool LoadStackCallback(const BSStorage &, bool &, BSTSmartPointer<BSScript::IStackCallbackFunctor, BSTSmartPointerIntrusiveRefCount> &) const;
+    virtual bool SaveStackCallback(BSStorage &arBuffer, const BSTSmartPointer<BSScript::IStackCallbackFunctor> &akCallback) const;
+    virtual bool LoadStackCallback(const BSStorage &, bool &, BSTSmartPointer<BSScript::IStackCallbackFunctor> &) const;
     void FinalizeScriptLoad();
     void UpdateTime();
     void UpdateGameTime();
@@ -61,7 +80,7 @@ public:
     void DispatchRenderSafeCalls(float afDispatchBudgetMS);
     void DispatchPostRenderCalls(float afDispatchBudgetMS);
     void ForceFullUpdate(float aTimeInMS);
-    void QVM(BSTSmartPointer<BSScript::IVirtualMachine, BSTSmartPointerIntrusiveRefCount> &arVM) const;
+    void QVM(BSTSmartPointer<BSScript::IVirtualMachine> &arVM) const;
     GameScript::FragmentSystem &QFragmentSystem();
     GameScript::ObjectBindPolicy &QObjectBindPolicy();
     GameScript::HandlePolicy &QHandlePolicy();
@@ -69,10 +88,10 @@ public:
     bool OpenUserLog(const BSFixedString &asLogName);
     void CloseUserLog(const BSFixedString &asLogName);
     bool LogToUserLog(const BSFixedString &asLogName, const char *asMsg, BSScript::ErrorLogger::Severity aeSeverity);
-    void UnregisterForAllEvents(const BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount> &ahObject);
+    void UnregisterForAllEvents(const BSTSmartPointer<BSScript::Object> &ahObject);
     void UnregisterForAllEvents(unsigned __int64 ahObject);
-    bool QueueRenderSafeCall(const BSTSmartPointer<GameScript::DelayFunctor, BSTSmartPointerIntrusiveRefCount> &apFunctor);
-    bool QueuePostRenderCall(const BSTSmartPointer<GameScript::DelayFunctor, BSTSmartPointerIntrusiveRefCount> &apFunctor);
+    bool QueueRenderSafeCall(const BSTSmartPointer<GameScript::DelayFunctor> &apFunctor);
+    bool QueuePostRenderCall(const BSTSmartPointer<GameScript::DelayFunctor> &apFunctor);
     void Freeze(bool abFreeze);
     void FreezeAndWait();
     bool IsFrozen() const;
@@ -99,23 +118,46 @@ public:
     void DumpPersistenceInformationToLog(unsigned __int64 aObject);
     void DumpEventRegistrationsToLog(unsigned __int64 aObject, const BSFixedString &aScriptName);
     GameScript::Profiler *GetProfiler();
-    void ReloadScripts(const BSTSet<BSFixedString, BSTScatterTableDefaultHashPolicy> &akScriptFiles, bool abKeepData, unsigned int *apuiScriptsSucceeded, unsigned int *apuiScriptsFailed);
+    void ReloadScripts(const BSTSet<BSFixedString, BSTScatterTableDefaultHashPolicy> &akScriptFiles, bool abKeepData,
+                       unsigned int *apuiScriptsSucceeded, unsigned int *apuiScriptsFailed);
     static BSResource::ArchiveFoundStreamCB *GetArchiveFoundStreamCB();
     void ReloadAllFoundScripts();
     unsigned int GetCurrentVMTime() const;
     unsigned int GetCurrentVMMenuModeTime() const;
     unsigned int GetCurrentVMGameTime() const;
-    void SendEventToObjectAndRelated(unsigned __int64 ahObject, const BSFixedString &asEventName, const BSTThreadScrapFunction<bool __cdecl(BSScrapArray<BSScript::Variable> &)> &aArgs, const BSTThreadScrapFunction<bool __cdecl(BSTSmartPointer<BSScript::Object,BSTSmartPointerIntrusiveRefCount> const &)> &aFilter, const BSTSmartPointer<BSScript::IStackCallbackFunctor, BSTSmartPointerIntrusiveRefCount> &apCallback) const;
-    void SendEventToRelated(unsigned __int64 ahObject, const BSFixedString &asEventName, const BSTThreadScrapFunction<bool __cdecl(BSScrapArray<BSScript::Variable> &)> &aArgs, const BSTThreadScrapFunction<bool __cdecl(BSTSmartPointer<BSScript::Object,BSTSmartPointerIntrusiveRefCount> const &)> &aFilter, const BSTSmartPointer<BSScript::IStackCallbackFunctor, BSTSmartPointerIntrusiveRefCount> &apCallback) const;
-    void DispatchFragment(unsigned int aFormID, const BSFixedString &aFragmentObjectName, const BSFixedString &aFragmentFunctionName, const BSTThreadScrapFunction<bool __cdecl(BSScrapArray<BSScript::Variable> &)> &aFragmentArgs, const BSFixedString &aEventName, const BSTThreadScrapFunction<bool __cdecl(BSScrapArray<BSScript::Variable> &)> &aEventArgs, const TESQuest *apQuest, unsigned short aStageToSet, const BSTSmartPointer<REFREventCallbacks::IEventCallback, BSTSmartPointerIntrusiveRefCount> &aspCallback, const BSTThreadScrapFunction<void __cdecl(BSFixedString &)> &aQuestSetterName);
-    void SetQuestStage(const TESQuest *apQuest, unsigned short aStageToSet, const BSTSmartPointer<REFREventCallbacks::IEventCallback, BSTSmartPointerIntrusiveRefCount> &aspCallback, const BSTThreadScrapFunction<void __cdecl(BSFixedString &)> &aQuestSetterName);
-    void CallGlobalFunctionLatent(const BSFixedString &aScriptName, const BSFixedString &aFuncName, const BSTThreadScrapFunction<bool __cdecl(BSScrapArray<BSScript::Variable> &)> &aArgs, unsigned int auiStackID);
-    void CallMemberFunctionLatent(const BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount> &aspObject, const BSFixedString &aFuncName, const BSTThreadScrapFunction<bool __cdecl(BSScrapArray<BSScript::Variable> &)> &aArgs, unsigned int auiStackID);
-    void SetPropertyValueLatent(const BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount> &aspObject, const BSFixedString &aPropName, const BSScript::Variable &aValue, unsigned int auiStackID);
-    void GetPropertyValueLatent(const BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount> &aspObject, const BSFixedString &aPropName, unsigned int auiStackID);
+    void SendEventToObjectAndRelated(unsigned __int64 ahObject, const BSFixedString &asEventName,
+                                     const BSTThreadScrapFunction<bool __cdecl(BSScrapArray<BSScript::Variable> &)> &aArgs,
+                                     const BSTThreadScrapFunction<bool __cdecl(BSTSmartPointer<BSScript::Object> const &)> &aFilter,
+                                     const BSTSmartPointer<BSScript::IStackCallbackFunctor> &apCallback) const;
+    void SendEventToRelated(unsigned __int64 ahObject, const BSFixedString &asEventName,
+                            const BSTThreadScrapFunction<bool __cdecl(BSScrapArray<BSScript::Variable> &)> &aArgs,
+                            const BSTThreadScrapFunction<bool __cdecl(BSTSmartPointer<BSScript::Object> const &)> &aFilter,
+                            const BSTSmartPointer<BSScript::IStackCallbackFunctor> &apCallback) const;
+    void DispatchFragment(unsigned int aFormID, const BSFixedString &aFragmentObjectName, const BSFixedString &aFragmentFunctionName,
+                          const BSTThreadScrapFunction<bool __cdecl(BSScrapArray<BSScript::Variable> &)> &aFragmentArgs,
+                          const BSFixedString &aEventName,
+                          const BSTThreadScrapFunction<bool __cdecl(BSScrapArray<BSScript::Variable> &)> &aEventArgs,
+                          const TESQuest *apQuest, unsigned short aStageToSet,
+                          const BSTSmartPointer<REFREventCallbacks::IEventCallback> &aspCallback,
+                          const BSTThreadScrapFunction<void __cdecl(BSFixedString &)> &aQuestSetterName);
+    void SetQuestStage(const TESQuest *apQuest, unsigned short aStageToSet,
+                       const BSTSmartPointer<REFREventCallbacks::IEventCallback> &aspCallback,
+                       const BSTThreadScrapFunction<void __cdecl(BSFixedString &)> &aQuestSetterName);
+    void CallGlobalFunctionLatent(const BSFixedString &aScriptName, const BSFixedString &aFuncName,
+                                  const BSTThreadScrapFunction<bool __cdecl(BSScrapArray<BSScript::Variable> &)> &aArgs,
+                                  unsigned int auiStackID);
+    void CallMemberFunctionLatent(const BSTSmartPointer<BSScript::Object> &aspObject, const BSFixedString &aFuncName,
+                                  const BSTThreadScrapFunction<bool __cdecl(BSScrapArray<BSScript::Variable> &)> &aArgs,
+                                  unsigned int auiStackID);
+    void SetPropertyValueLatent(const BSTSmartPointer<BSScript::Object> &aspObject, const BSFixedString &aPropName,
+                                const BSScript::Variable &aValue, unsigned int auiStackID);
+    void GetPropertyValueLatent(const BSTSmartPointer<BSScript::Object> &aspObject, const BSFixedString &aPropName,
+                                unsigned int auiStackID);
 private:
     GameVM &operator=(const GameVM &);
-    void SetQuestStageImpl(const TESQuest *apQuest, unsigned short aStageToSet, BSTSmartPointer<BSScript::IStackCallbackFunctor, BSTSmartPointerIntrusiveRefCount> &aspCallback, const BSTThreadScrapFunction<void __cdecl(BSFixedString &)> &aQuestSetterName);
+    void SetQuestStageImpl(const TESQuest *apQuest, unsigned short aStageToSet,
+                           BSTSmartPointer<BSScript::IStackCallbackFunctor> &aspCallback,
+                           const BSTThreadScrapFunction<void __cdecl(BSFixedString &)> &aQuestSetterName);
     void RegisterForAllGameEvents();
     void UnregisterForAllGameEvents();
     void DropAllRunningData();
@@ -124,16 +166,22 @@ private:
     bool SaveDelayedFunctors(BSStorage &arkStorage);
     bool LoadGameImpl(const BSStorage &aStorage, bool &arbFatalLoad);
     bool LoadUserLogs(const BSStorage &akStorage, bool &arbDataValid);
-    bool LoadDelayedFunctors(const BSStorage &aStorage, unsigned short aLoadedVersion, BSScrapArray<unsigned int> &arFailedLatents, bool &arDataValid);
+    bool LoadDelayedFunctors(const BSStorage &aStorage, unsigned short aLoadedVersion, BSScrapArray<unsigned int> &arFailedLatents,
+                             bool &arDataValid);
     void HandleIDRemap(unsigned int aOldID, unsigned int aNewID);
     void HandleChanged(unsigned __int64 aOldHandle, unsigned __int64 aNewHandle);
     void HandleOverflows();
     void UpdateGameTimeImpl();
-    bool SaveDelayFunctorQueue(BSStorage &arkStorage, const BSTCommonLLMessageQueue<BSTSmartPointer<GameScript::DelayFunctor, BSTSmartPointerIntrusiveRefCount> > *apQueue) const;
-    bool LoadDelayFunctorQueue(const BSStorage &aStorage, unsigned short aLoadedVersion, BSTCommonLLMessageQueue<BSTSmartPointer<GameScript::DelayFunctor, BSTSmartPointerIntrusiveRefCount> > *apQueue, BSScrapArray<unsigned int> &arFailedLatents, bool &arDataValid);
-    void DispatchFunctors(BSTCommonLLMessageQueue<BSTSmartPointer<GameScript::DelayFunctor, BSTSmartPointerIntrusiveRefCount> > *& arkReadQueue, BSTCommonLLMessageQueue<BSTSmartPointer<GameScript::DelayFunctor, BSTSmartPointerIntrusiveRefCount> > *& arkWriteQueue, BSSpinLock &arkLock, float afTimeBudget);
+    bool SaveDelayFunctorQueue(BSStorage &arkStorage,
+                               const BSTCommonLLMessageQueue<BSTSmartPointer<GameScript::DelayFunctor> > *apQueue) const;
+    bool LoadDelayFunctorQueue(const BSStorage &aStorage, unsigned short aLoadedVersion,
+                               BSTCommonLLMessageQueue<BSTSmartPointer<GameScript::DelayFunctor> > *apQueue,
+                               BSScrapArray<unsigned int> &arFailedLatents, bool &arDataValid);
+    void DispatchFunctors(BSTCommonLLMessageQueue<BSTSmartPointer<GameScript::DelayFunctor> > *& arkReadQueue,
+                          BSTCommonLLMessageQueue<BSTSmartPointer<GameScript::DelayFunctor> > *& arkWriteQueue, BSSpinLock &arkLock,
+                          float afTimeBudget);
     static const unsigned int uiGameFunctorMaxC;
-    BSTSmartPointer<BSScript::IVirtualMachine, BSTSmartPointerIntrusiveRefCount> pImpl;
+    BSTSmartPointer<BSScript::IVirtualMachine> pImpl;
     BSScript::IVMSaveLoadInterface *pSaveLoadInterface;
     BSScript::IVMDebugInterface *pDebugInterface;
     BSScript::SimpleAllocMemoryPagePolicy kMemoryPagePolicy;
@@ -141,7 +189,7 @@ private:
     GameScript::Logger kLogger;
     GameScript::HandlePolicy kHandlePolicy;
     GameScript::ObjectBindPolicy kObjectBindPolicy;
-    BSTSmartPointer<BSScript::IStore, BSTSmartPointerIntrusiveRefCount> pScriptStore;
+    BSTSmartPointer<BSScript::IStore> pScriptStore;
     GameScript::FragmentSystem kFragmentSystem;
     GameScript::Profiler kProfiler;
     GameScript::SavePatcher kSavePatcher;
@@ -153,20 +201,20 @@ private:
     unsigned int uiCurrentGameTime;
     bool bUpdateHasBeenRun;
     bool bSaveLoad;
-    BSTStaticFreeList<BSTSmartPointer<GameScript::DelayFunctor, BSTSmartPointerIntrusiveRefCount>, 512> kRenderSafeFunctorPool1;
-    BSTCommonLLMessageQueue<BSTSmartPointer<GameScript::DelayFunctor, BSTSmartPointerIntrusiveRefCount> > kRenderSafeFunctorQueue1;
-    BSTStaticFreeList<BSTSmartPointer<GameScript::DelayFunctor, BSTSmartPointerIntrusiveRefCount>, 512> kRenderSafeFunctorPool2;
-    BSTCommonLLMessageQueue<BSTSmartPointer<GameScript::DelayFunctor, BSTSmartPointerIntrusiveRefCount> > kRenderSafeFunctorQueue2;
-    BSTStaticFreeList<BSTSmartPointer<GameScript::DelayFunctor, BSTSmartPointerIntrusiveRefCount>, 512> kPostRenderFunctorPool1;
-    BSTCommonLLMessageQueue<BSTSmartPointer<GameScript::DelayFunctor, BSTSmartPointerIntrusiveRefCount> > kPostRenderFunctorQueue1;
-    BSTStaticFreeList<BSTSmartPointer<GameScript::DelayFunctor, BSTSmartPointerIntrusiveRefCount>, 512> kPostRenderFunctorPool2;
-    BSTCommonLLMessageQueue<BSTSmartPointer<GameScript::DelayFunctor, BSTSmartPointerIntrusiveRefCount> > kPostRenderFunctorQueue2;
+    BSTStaticFreeList<BSTSmartPointer<GameScript::DelayFunctor>, 512> kRenderSafeFunctorPool1;
+    BSTCommonLLMessageQueue<BSTSmartPointer<GameScript::DelayFunctor> > kRenderSafeFunctorQueue1;
+    BSTStaticFreeList<BSTSmartPointer<GameScript::DelayFunctor>, 512> kRenderSafeFunctorPool2;
+    BSTCommonLLMessageQueue<BSTSmartPointer<GameScript::DelayFunctor> > kRenderSafeFunctorQueue2;
+    BSTStaticFreeList<BSTSmartPointer<GameScript::DelayFunctor>, 512> kPostRenderFunctorPool1;
+    BSTCommonLLMessageQueue<BSTSmartPointer<GameScript::DelayFunctor> > kPostRenderFunctorQueue1;
+    BSTStaticFreeList<BSTSmartPointer<GameScript::DelayFunctor>, 512> kPostRenderFunctorPool2;
+    BSTCommonLLMessageQueue<BSTSmartPointer<GameScript::DelayFunctor> > kPostRenderFunctorQueue2;
     BSSpinLock kRenderSafeQueueLock;
-    BSTCommonLLMessageQueue<BSTSmartPointer<GameScript::DelayFunctor, BSTSmartPointerIntrusiveRefCount> > *pRenderSafeQueueToReadFrom;
-    BSTCommonLLMessageQueue<BSTSmartPointer<GameScript::DelayFunctor, BSTSmartPointerIntrusiveRefCount> > *pRenderSafeQueueToWriteTo;
+    BSTCommonLLMessageQueue<BSTSmartPointer<GameScript::DelayFunctor> > *pRenderSafeQueueToReadFrom;
+    BSTCommonLLMessageQueue<BSTSmartPointer<GameScript::DelayFunctor> > *pRenderSafeQueueToWriteTo;
     BSSpinLock kPostRenderQueueLock;
-    BSTCommonLLMessageQueue<BSTSmartPointer<GameScript::DelayFunctor, BSTSmartPointerIntrusiveRefCount> > *pPostRenderQueueToReadFrom;
-    BSTCommonLLMessageQueue<BSTSmartPointer<GameScript::DelayFunctor, BSTSmartPointerIntrusiveRefCount> > *pPostRenderQueueToWriteTo;
+    BSTCommonLLMessageQueue<BSTSmartPointer<GameScript::DelayFunctor> > *pPostRenderQueueToReadFrom;
+    BSTCommonLLMessageQueue<BSTSmartPointer<GameScript::DelayFunctor> > *pPostRenderQueueToWriteTo;
     BSSpinLock kUserLogLock;
     BSTHashMap<BSFixedString, BSScript::ErrorLogger *, BSTDefaultScatterTable> kUserLogs;
     BSSpinLock kStatsWarningLock;

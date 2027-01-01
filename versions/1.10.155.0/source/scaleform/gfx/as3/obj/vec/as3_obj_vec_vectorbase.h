@@ -57,14 +57,14 @@ private:
 
 class ArrayBase {
 public:
-    virtual ~ArrayBase() { }
+    virtual ~ArrayBase();
     virtual unsigned long GetArraySize() const = 0;
     virtual void GetValue(unsigned long, Value &) const = 0;
     virtual void GetValueUnsafe(unsigned long, Value &) const = 0;
 protected:
     virtual void PushBackValueUnsafe(const Value &) = 0;
 public:
-    ArrayBase(VM &vm) : Fixed(false), VMRef(vm) { }
+    ArrayBase(VM &vm);
     VM &GetVM() const { return VMRef; }
     StringManager &GetStringManager() const { return VMRef.GetStringManager(); }
     bool GetFixed() const { return Fixed; }

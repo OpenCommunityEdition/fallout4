@@ -67,7 +67,14 @@ public:
     };
     struct EffectSettingData {
         EffectSettingData()
-            : iFlags(0), fBaseCost(0.0f), pAssociatedForm(0), pAssociatedSkill(0), pResistVariable(0), iNumCounterEffects(0), pLight(0), fTaperWeight(0.0f), pEffectShader(0), pEnchantEffect(0), iMinimumSkill(0), iSpellmakingArea(0), fSpellmakingChargeTime(0.0f), fTaperCurve(0.0f), fTaperDuration(0.0f), fSecondaryAVWeight(0.0f), eArchetype(EffectArchetypes::VALUE_MODIFIER), pPrimaryAV(0), pProjectileBase(0), pExplosion(0), eCastingType(MagicSystem::CASTING_COUNT), eDelivery(MagicSystem::DELIVERY_COUNT), pSecondaryAV(0), pCastingArt(0), pHitEffectArt(0), pImpactDataSet(0), fSkillUsageMult(0.0f), pDualCastData(0), fDualCastScale(1.0f), pEnchantEffectArt(0), pHitVisuals(0), pEnchantVisuals(0), pEquipAbility(0), pImageSpaceMod(0), pPerk(0), eCastingSoundLevel(static_cast<SOUND_LEVEL>(1)), fAIScore(0.0f), fAIDelayTime(0.0f) {}
+            : iFlags(0), fBaseCost(0.0f), pAssociatedForm(0), pAssociatedSkill(0), pResistVariable(0), iNumCounterEffects(0), pLight(0),
+              fTaperWeight(0.0f), pEffectShader(0), pEnchantEffect(0), iMinimumSkill(0), iSpellmakingArea(0),
+              fSpellmakingChargeTime(0.0f), fTaperCurve(0.0f), fTaperDuration(0.0f), fSecondaryAVWeight(0.0f),
+              eArchetype(EffectArchetypes::VALUE_MODIFIER), pPrimaryAV(0), pProjectileBase(0), pExplosion(0),
+              eCastingType(MagicSystem::CASTING_COUNT), eDelivery(MagicSystem::DELIVERY_COUNT), pSecondaryAV(0), pCastingArt(0),
+              pHitEffectArt(0), pImpactDataSet(0), fSkillUsageMult(0.0f), pDualCastData(0), fDualCastScale(1.0f), pEnchantEffectArt(0),
+              pHitVisuals(0), pEnchantVisuals(0), pEquipAbility(0), pImageSpaceMod(0), pPerk(0),
+              eCastingSoundLevel(static_cast<SOUND_LEVEL>(1)), fAIScore(0.0f), fAIDelayTime(0.0f) {}
         unsigned int iFlags;  // 0x0
         float fBaseCost;  // 0x4
         TESForm * pAssociatedForm;  // 0x8

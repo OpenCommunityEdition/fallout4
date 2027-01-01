@@ -32,7 +32,7 @@ struct hknpGskCollisionCache : public hknpCollisionCache {
     void init();
     void _destructCollisionCacheImpl(const hknpSimulationThreadContext &, const hknpModifierSharedData &, hknpJacobianConsumer *, const hknpCdBodyBase &, const hknpCdBodyBase &, hknpCollisionCacheDestructReason::Enum) const;
     void resetCollisionCacheImpl();
-    bool hasManifoldData() const;
+    bool hasManifoldData() const { return m_sizeDiv16 > 2; }
     void getLeafShapeKeysImpl(unsigned int *, unsigned int *) const;
     unsigned char getEdgeWeldingInfo() const;
     void setEdgeWeldingInfo(unsigned char);
@@ -82,10 +82,10 @@ struct hknpManifoldCollisionCache : public hknpGskCollisionCache {
     };
     template <class T>
     T *accessProperty(PropertyKey) const;
-    bool isNew() const;
-    int getNumContactPoints() const;
+    bool isNew() const { return m_propertyOffsets == 0xAAA00; }
+    int getNumContactPoints() const { return m_numContactPoints; }
     void setNumContactPoints(int, bool);
-    void setNumContactPointsAssumingSameCacheSize(int);
+    void setNumContactPointsAssumingSameCacheSize(int numContactPoints) { m_numContactPoints = numContactPoints; }
     float *getImpulsesApplied() const;
     float *getDistanceOffsets() const;
     float *getPreviousFrameRhs() const;
@@ -159,7 +159,7 @@ struct hknpConvexConvexManifoldCollisionCacheWithFaceIndex : public hknpConvexCo
 struct hknpContactPointSolverProperties {
     static int getTotalSize(int);
     static int getSizeOfBuffer(int numContactPoints);
-    float *getImpulsesApplied();
+    float *getImpulsesApplied() { return m_impulsesAppliedBuffer; }
     float *getDistanceOffsets(int numContactPoints);
     float *getPrevFrameRhs(int numContactPoints);
     void clear(int);

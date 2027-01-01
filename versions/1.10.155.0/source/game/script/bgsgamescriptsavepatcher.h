@@ -1,7 +1,10 @@
 #pragma once
 #include "bsscript/bsscriptivirtualmachine.h"
 
-namespace BSScript { class IVirtualMachine; class StackFrame; }
+namespace BSScript {
+class IVirtualMachine;
+class StackFrame;
+}
 
 namespace GameScript {
 

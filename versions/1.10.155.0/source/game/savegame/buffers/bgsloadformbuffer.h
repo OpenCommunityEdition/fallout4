@@ -48,7 +48,7 @@ public:
             usFlags &= ~LOAD_FORM_SKIP_FORM;
     }
 
-    bool GetSkipForm() { return (usFlags & LOAD_FORM_SKIP_FORM) != 0; }
+    bool GetSkipForm() { return (usFlags & LOAD_FORM_SKIP_FORM) ? true : false; }
 
     void SetFormPending(bool abValue) {
         if (abValue)
@@ -57,7 +57,7 @@ public:
             usFlags &= ~LOAD_FORM_FORM_PENDING;
     }
 
-    bool GetFormPending() { return (usFlags & LOAD_FORM_FORM_PENDING) != 0; }
+    bool GetFormPending() { return (usFlags & LOAD_FORM_FORM_PENDING) ? true : false; }
 
     void SetRevertOnly(bool abValue) {
         if (abValue)
@@ -66,7 +66,7 @@ public:
             usFlags &= ~LOAD_FORM_REVERT_ONLY;
     }
 
-    bool GetRevertOnly() { return (usFlags & LOAD_FORM_REVERT_ONLY) != 0; }
+    bool GetRevertOnly() { return (usFlags & LOAD_FORM_REVERT_ONLY) ? true : false; }
 
     void SetReconstructedForm(bool abValue) {
         if (abValue)
@@ -75,7 +75,7 @@ public:
             usFlags &= ~LOAD_FORM_RECONSTRUCTED_FORM;
     }
 
-    bool GetReconstructedForm() { return (usFlags & LOAD_FORM_RECONSTRUCTED_FORM) != 0; }
+    bool GetReconstructedForm() { return (usFlags & LOAD_FORM_RECONSTRUCTED_FORM) ? true : false; }
 
     void SetCellChanged(bool abValue) {
         if (abValue)
@@ -84,7 +84,7 @@ public:
             usFlags &= ~LOAD_FORM_CELL_CHANGED;
     }
 
-    bool GetCellChanged() { return (usFlags & LOAD_FORM_CELL_CHANGED) != 0; }
+    bool GetCellChanged() { return (usFlags & LOAD_FORM_CELL_CHANGED) ? true : false; }
 
     void SetLoadingPackageFromExtraData(bool abValue) {
         if (abValue)
@@ -93,7 +93,7 @@ public:
             usFlags &= ~LOAD_FORM_PACKAGE_FROM_EXTRA;
     }
 
-    bool GetLoadingPackageFromExtraData() { return (usFlags & LOAD_FORM_PACKAGE_FROM_EXTRA) != 0; }
+    bool GetLoadingPackageFromExtraData() { return (usFlags & LOAD_FORM_PACKAGE_FROM_EXTRA) ? true : false; }
 protected:
     unsigned int iFormID;
     unsigned int uiDataSize;

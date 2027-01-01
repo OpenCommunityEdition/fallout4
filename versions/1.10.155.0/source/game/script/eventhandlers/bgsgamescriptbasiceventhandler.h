@@ -58,12 +58,36 @@ struct TESTriggerLeaveEvent;
 struct WorkshopNPCTransferEvent;
 template <class T> class BSTEventSource;
 template <class T> struct BSTSingletonSDMOpStaticBuffer;
-template <class T> struct BSTSmartPointerIntrusiveRefCount;
-namespace BSScript { class IVirtualMachine; }
-namespace GameScript { class BasicEventHandler; class FragmentSystem; class HandlePolicy; class ObjectBindPolicy; }
-namespace PlayerDifficultySettingChanged { struct Event; }
-namespace RadioManager { struct PipboyTransmitterDetectionEvent; }
-namespace Workshop { struct ItemDestroyedEvent; struct ItemGrabbedEvent; struct ItemMovedEvent; struct ItemPlacedEvent; struct ItemRepairedEvent; struct PowerOffEvent; struct PowerOnEvent; struct WorkshopModeEvent; }
+
+namespace BSScript {
+class IVirtualMachine;
+}
+
+namespace GameScript {
+class BasicEventHandler;
+class FragmentSystem;
+class HandlePolicy;
+class ObjectBindPolicy;
+}
+
+namespace PlayerDifficultySettingChanged {
+struct Event;
+}
+
+namespace RadioManager {
+struct PipboyTransmitterDetectionEvent;
+}
+
+namespace Workshop {
+struct ItemDestroyedEvent;
+struct ItemGrabbedEvent;
+struct ItemMovedEvent;
+struct ItemPlacedEvent;
+struct ItemRepairedEvent;
+struct PowerOffEvent;
+struct PowerOnEvent;
+struct WorkshopModeEvent;
+}
 
 namespace GameScript {
 
@@ -114,15 +138,18 @@ public:
     virtual BSEventNotifyControl ProcessEvent(const TESCommandModeGiveCommandEvent &, BSTEventSource<TESCommandModeGiveCommandEvent> *);
     virtual BSEventNotifyControl ProcessEvent(const TESCommandModeExitEvent &, BSTEventSource<TESCommandModeExitEvent> *);
     virtual BSEventNotifyControl ProcessEvent(const TESCommandModeEnterEvent &, BSTEventSource<TESCommandModeEnterEvent> *);
-    virtual BSEventNotifyControl ProcessEvent(const TESCommandModeCompleteCommandEvent &, BSTEventSource<TESCommandModeCompleteCommandEvent> *);
+    virtual BSEventNotifyControl ProcessEvent(const TESCommandModeCompleteCommandEvent &,
+                                              BSTEventSource<TESCommandModeCompleteCommandEvent> *);
     virtual BSEventNotifyControl ProcessEvent(const TESCombatEvent &, BSTEventSource<TESCombatEvent> *);
     virtual BSEventNotifyControl ProcessEvent(const TESCellFullyLoadedEvent &, BSTEventSource<TESCellFullyLoadedEvent> *);
     virtual BSEventNotifyControl ProcessEvent(const TESCellAttachDetachEvent &, BSTEventSource<TESCellAttachDetachEvent> *);
     virtual BSEventNotifyControl ProcessEvent(const TESBookReadEvent &, BSTEventSource<TESBookReadEvent> *);
     virtual BSEventNotifyControl ProcessEvent(const TESActorLocationChangeEvent &, BSTEventSource<TESActorLocationChangeEvent> *);
     virtual BSEventNotifyControl ProcessEvent(const TESActivateEvent &, BSTEventSource<TESActivateEvent> *);
-    virtual BSEventNotifyControl ProcessEvent(const RadioManager::PipboyTransmitterDetectionEvent &, BSTEventSource<RadioManager::PipboyTransmitterDetectionEvent> *);
-    virtual BSEventNotifyControl ProcessEvent(const PlayerDifficultySettingChanged::Event &, BSTEventSource<PlayerDifficultySettingChanged::Event> *);
+    virtual BSEventNotifyControl ProcessEvent(const RadioManager::PipboyTransmitterDetectionEvent &,
+                                              BSTEventSource<RadioManager::PipboyTransmitterDetectionEvent> *);
+    virtual BSEventNotifyControl ProcessEvent(const PlayerDifficultySettingChanged::Event &,
+                                              BSTEventSource<PlayerDifficultySettingChanged::Event> *);
     virtual BSEventNotifyControl ProcessEvent(const BGSOnSpeechChallengeAvailable &, BSTEventSource<BGSOnSpeechChallengeAvailable> *);
     virtual BSEventNotifyControl ProcessEvent(const BGSOnPlayerUseWorkBenchEvent &, BSTEventSource<BGSOnPlayerUseWorkBenchEvent> *);
     virtual BSEventNotifyControl ProcessEvent(const BGSOnPlayerSwimmingEvent &, BSTEventSource<BGSOnPlayerSwimmingEvent> *);
@@ -142,7 +169,7 @@ private:
     FragmentSystem &rFragmentSystem;
     HandlePolicy &rHandlePolicy;
     ObjectBindPolicy &rObjectBindPolicy;
-    BSTSmartPointer<BSScript::IVirtualMachine, BSTSmartPointerIntrusiveRefCount> pVM;
+    BSTSmartPointer<BSScript::IVirtualMachine> pVM;
 };
 
 }  // namespace GameScript

@@ -37,15 +37,15 @@ public:
     void SetDecalDepth(float);
     float GetDecalShininess() const { return Data.fShininess; }
     void SetDecalShininess(float);
-    bool HasParallaxShadows() const { return Data.cFlags & 1; }
+    bool HasParallaxShadows() const { return (Data.cFlags & 1) ? true : false; }
     void SetParallaxShadows(bool);
-    bool GetAlphaBlending() const { return (Data.cFlags >> 1) & 1; }
+    bool GetAlphaBlending() const { return (Data.cFlags & 0x2) ? true : false; }
     void SetAlphaBlending(bool);
-    bool GetAlphaTesting() const { return (Data.cFlags >> 2) & 1; }
+    bool GetAlphaTesting() const { return (Data.cFlags & 0x4) ? true : false; }
     void SetAlphaTesting(bool);
-    bool GetDoNotSubdivide() const { return (Data.cFlags >> 3) & 1; }
+    bool GetDoNotSubdivide() const { return (Data.cFlags & 0x8) ? true : false; }
     void SetDoNotSubdivide(bool);
-    bool QMultiplicativeBlending() const { return (Data.cFlags >> 4) & 1; }
+    bool QMultiplicativeBlending() const { return (Data.cFlags & 0x10) ? true : false; }
     void SetMultiplicativeBlending(bool);
     float GetDecalParallaxScale() const { return Data.fParallaxScale; }
     void SetDecalParallaxScale(float);

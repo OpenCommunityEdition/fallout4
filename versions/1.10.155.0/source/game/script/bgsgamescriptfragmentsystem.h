@@ -4,9 +4,13 @@
 #include "bssystem/bsfixedstring.h"
 #include "bssystem/bstsmartpointer.h"
 
-template <class T> struct BSTSmartPointerIntrusiveRefCount;
-namespace BSScript { class BoundScript; }
-namespace GameScript { class FragmentSystem; }
+namespace BSScript {
+class BoundScript;
+}
+
+namespace GameScript {
+class FragmentSystem;
+}
 
 namespace GameScript {
 
@@ -18,6 +22,7 @@ public:
         Fragment(const BSFixedString &asObjectName, const BSFixedString &asFunctionName) {
                         : sObjectName(asObjectName), sFunctionName(asFunctionName) {}
         }
+
         const BSFixedString &QObjectName() const { return sObjectName; }
         const BSFixedString &QFunctionName() const { return sFunctionName; }
     private:
@@ -27,107 +32,119 @@ public:
     };
     class QuestStageFragments : public BSIntrusiveRefCounted {
     public:
-        BSTHashMap<unsigned int, BSTSmartPointer<Fragment, BSTSmartPointerIntrusiveRefCount>, BSTDefaultScatterTable> kItemFragments;
+        BSTHashMap<unsigned int, BSTSmartPointer<Fragment>, BSTDefaultScatterTable> kItemFragments;
     };
     class QuestFragments : public BSIntrusiveRefCounted {
     public:
-        BSTHashMap<unsigned int, BSTSmartPointer<QuestStageFragments, BSTSmartPointerIntrusiveRefCount>, BSTDefaultScatterTable> kStageFragments;
+        BSTHashMap<unsigned int, BSTSmartPointer<QuestStageFragments>, BSTDefaultScatterTable> kStageFragments;
     };
     class BeginEndFragments : public BSIntrusiveRefCounted {
     public:
-        BSTSmartPointer<Fragment, BSTSmartPointerIntrusiveRefCount> pBeginFragment;
-        BSTSmartPointer<Fragment, BSTSmartPointerIntrusiveRefCount> pEndFragment;
+        BSTSmartPointer<Fragment> pBeginFragment;
+        BSTSmartPointer<Fragment> pEndFragment;
     };
     class SceneFragments : public BSIntrusiveRefCounted {
     public:
-        BSTSmartPointer<Fragment, BSTSmartPointerIntrusiveRefCount> pBeginFragment;
-        BSTSmartPointer<Fragment, BSTSmartPointerIntrusiveRefCount> pEndFragment;
-        BSTHashMap<unsigned int, BSTSmartPointer<Fragment, BSTSmartPointerIntrusiveRefCount>, BSTDefaultScatterTable> kActionFragments;
-        BSTHashMap<unsigned int, BSTSmartPointer<BeginEndFragments, BSTSmartPointerIntrusiveRefCount>, BSTDefaultScatterTable> kPhaseFragments;
+        BSTSmartPointer<Fragment> pBeginFragment;
+        BSTSmartPointer<Fragment> pEndFragment;
+        BSTHashMap<unsigned int, BSTSmartPointer<Fragment>, BSTDefaultScatterTable> kActionFragments;
+        BSTHashMap<unsigned int, BSTSmartPointer<BeginEndFragments>, BSTDefaultScatterTable> kPhaseFragments;
     };
     class PackageFragments : public BSIntrusiveRefCounted {
     public:
-        BSTSmartPointer<Fragment, BSTSmartPointerIntrusiveRefCount> pBeginFragment;
-        BSTSmartPointer<Fragment, BSTSmartPointerIntrusiveRefCount> pEndFragment;
-        BSTSmartPointer<Fragment, BSTSmartPointerIntrusiveRefCount> pChangeFragment;
+        BSTSmartPointer<Fragment> pBeginFragment;
+        BSTSmartPointer<Fragment> pEndFragment;
+        BSTSmartPointer<Fragment> pChangeFragment;
     };
     class PerkFragments : public BSIntrusiveRefCounted {
     public:
-        BSTHashMap<unsigned int, BSTSmartPointer<Fragment, BSTSmartPointerIntrusiveRefCount>, BSTDefaultScatterTable> kEntryFragments;
+        BSTHashMap<unsigned int, BSTSmartPointer<Fragment>, BSTDefaultScatterTable> kEntryFragments;
     };
     class TerminalFragments : public BSIntrusiveRefCounted {
     public:
-        BSTHashMap<unsigned int, BSTSmartPointer<Fragment, BSTSmartPointerIntrusiveRefCount>, BSTDefaultScatterTable> kMenuItemFragments;
+        BSTHashMap<unsigned int, BSTSmartPointer<Fragment>, BSTDefaultScatterTable> kMenuItemFragments;
     };
-    typedef BSTSmartPointer<Fragment, BSTSmartPointerIntrusiveRefCount> FragmentSmartPtr;
-    typedef BSTSmartPointer<QuestStageFragments, BSTSmartPointerIntrusiveRefCount> QuestStageFragmentsSmartPtr;
-    typedef BSTSmartPointer<QuestFragments, BSTSmartPointerIntrusiveRefCount> QuestFragmentsSmartPtr;
-    typedef BSTHashMap<unsigned int, BSTSmartPointer<QuestFragments, BSTSmartPointerIntrusiveRefCount>, BSTDefaultScatterTable> FormIDToQuestFragmentMap;
-    typedef BSTSmartPointer<BeginEndFragments, BSTSmartPointerIntrusiveRefCount> BeginEndFragmentsSmartPtr;
-    typedef BSTHashMap<unsigned int, BSTSmartPointer<BeginEndFragments, BSTSmartPointerIntrusiveRefCount>, BSTDefaultScatterTable> FormIDToTopicInfoFragmentMap;
-    typedef BSTSmartPointer<SceneFragments, BSTSmartPointerIntrusiveRefCount> SceneFragmentsSmartPtr;
-    typedef BSTHashMap<unsigned int, BSTSmartPointer<SceneFragments, BSTSmartPointerIntrusiveRefCount>, BSTDefaultScatterTable> FormIDToSceneFragmentMap;
-    typedef BSTSmartPointer<PackageFragments, BSTSmartPointerIntrusiveRefCount> PackageFragmentsSmartPtr;
-    typedef BSTHashMap<unsigned int, BSTSmartPointer<PackageFragments, BSTSmartPointerIntrusiveRefCount>, BSTDefaultScatterTable> FormIDToPackageFragmentMap;
-    typedef BSTSmartPointer<PerkFragments, BSTSmartPointerIntrusiveRefCount> PerkFragmentsSmartPtr;
-    typedef BSTHashMap<unsigned int, BSTSmartPointer<PerkFragments, BSTSmartPointerIntrusiveRefCount>, BSTDefaultScatterTable> FormIDToPerkFragmentMap;
-    typedef BSTSmartPointer<TerminalFragments, BSTSmartPointerIntrusiveRefCount> TerminalFragmentsSmartPtr;
-    typedef BSTHashMap<unsigned int, BSTSmartPointer<TerminalFragments, BSTSmartPointerIntrusiveRefCount>, BSTDefaultScatterTable> FormIDToTerminalFragmentMap;
-    typedef BSTHashMap<unsigned int, BSTSmartPointer<BSScript::BoundScript, BSTSmartPointerIntrusiveRefCount>, BSTDefaultScatterTable> FormIDToBoundScriptMap;
+    typedef BSTSmartPointer<Fragment> FragmentSmartPtr;
+    typedef BSTSmartPointer<QuestStageFragments> QuestStageFragmentsSmartPtr;
+    typedef BSTSmartPointer<QuestFragments> QuestFragmentsSmartPtr;
+    typedef BSTHashMap<unsigned int, BSTSmartPointer<QuestFragments>, BSTDefaultScatterTable> FormIDToQuestFragmentMap;
+    typedef BSTSmartPointer<BeginEndFragments> BeginEndFragmentsSmartPtr;
+    typedef BSTHashMap<unsigned int, BSTSmartPointer<BeginEndFragments>, BSTDefaultScatterTable> FormIDToTopicInfoFragmentMap;
+    typedef BSTSmartPointer<SceneFragments> SceneFragmentsSmartPtr;
+    typedef BSTHashMap<unsigned int, BSTSmartPointer<SceneFragments>, BSTDefaultScatterTable> FormIDToSceneFragmentMap;
+    typedef BSTSmartPointer<PackageFragments> PackageFragmentsSmartPtr;
+    typedef BSTHashMap<unsigned int, BSTSmartPointer<PackageFragments>, BSTDefaultScatterTable> FormIDToPackageFragmentMap;
+    typedef BSTSmartPointer<PerkFragments> PerkFragmentsSmartPtr;
+    typedef BSTHashMap<unsigned int, BSTSmartPointer<PerkFragments>, BSTDefaultScatterTable> FormIDToPerkFragmentMap;
+    typedef BSTSmartPointer<TerminalFragments> TerminalFragmentsSmartPtr;
+    typedef BSTHashMap<unsigned int, BSTSmartPointer<TerminalFragments>, BSTDefaultScatterTable> FormIDToTerminalFragmentMap;
+    typedef BSTHashMap<unsigned int, BSTSmartPointer<BSScript::BoundScript>, BSTDefaultScatterTable> FormIDToBoundScriptMap;
 private:
     FragmentSystem(const FragmentSystem &);
 public:
     FragmentSystem() {  }
-    void SetQuestFragment(unsigned int auiQuestFormID, unsigned int auiStageID, unsigned int auiItemID, const BSFixedString &asObjectName, const BSFixedString &asFunctionName);
-    bool GetQuestFragment(unsigned int auiQuestFormID, unsigned int auiStageID, unsigned int auiItemID, BSFixedString &arsObjectName, BSFixedString &arsFunctionName) const;
+    void SetQuestFragment(unsigned int auiQuestFormID, unsigned int auiStageID, unsigned int auiItemID, const BSFixedString &asObjectName,
+                          const BSFixedString &asFunctionName);
+    bool GetQuestFragment(unsigned int auiQuestFormID, unsigned int auiStageID, unsigned int auiItemID, BSFixedString &arsObjectName,
+                          BSFixedString &arsFunctionName) const;
     void SetTopicInfoBeginFragment(unsigned int auiTopicInfoFormID, const BSFixedString &asObjectName, const BSFixedString &asFunctionName);
     void SetTopicInfoEndFragment(unsigned int auiTopicInfoFormID, const BSFixedString &asObjectName, const BSFixedString &asFunctionName);
     bool GetTopicInfoBeginFragment(unsigned int auiTopicInfoFormID, BSFixedString &arsObjectName, BSFixedString &arsFunctionName) const;
     bool GetTopicInfoEndFragment(unsigned int auiTopicInfoFormID, BSFixedString &arsObjectName, BSFixedString &arsFunctionName) const;
     void SetSceneBeginFragment(unsigned int auiSceneFormID, const BSFixedString &asObjectName, const BSFixedString &asFunctionName);
     void SetSceneEndFragment(unsigned int auiSceneFormID, const BSFixedString &asObjectName, const BSFixedString &asFunctionName);
-    void SetSceneActionFragment(unsigned int auiSceneFormID, unsigned int auiActionID, const BSFixedString &asObjectName, const BSFixedString &asFunctionName);
-    void SetScenePhaseBeginFragment(unsigned int auiSceneFormID, unsigned int auiPhaseIndex, const BSFixedString &asObjectName, const BSFixedString &asFunctionName);
-    void SetScenePhaseEndFragment(unsigned int auiSceneFormID, unsigned int auiPhaseIndex, const BSFixedString &asObjectName, const BSFixedString &asFunctionName);
+    void SetSceneActionFragment(unsigned int auiSceneFormID, unsigned int auiActionID, const BSFixedString &asObjectName,
+                                const BSFixedString &asFunctionName);
+    void SetScenePhaseBeginFragment(unsigned int auiSceneFormID, unsigned int auiPhaseIndex, const BSFixedString &asObjectName,
+                                    const BSFixedString &asFunctionName);
+    void SetScenePhaseEndFragment(unsigned int auiSceneFormID, unsigned int auiPhaseIndex, const BSFixedString &asObjectName,
+                                  const BSFixedString &asFunctionName);
     bool GetSceneBeginFragment(unsigned int auiSceneFormID, BSFixedString &arsObjectName, BSFixedString &arsFunctionName) const;
     bool GetSceneEndFragment(unsigned int auiSceneFormID, BSFixedString &arsObjectName, BSFixedString &arsFunctionName) const;
-    bool GetSceneActionFragment(unsigned int auiSceneFormID, unsigned int auiActionID, BSFixedString &arsObjectName, BSFixedString &arsFunctionName) const;
-    bool GetScenePhaseBeginFragment(unsigned int auiSceneFormID, unsigned int auiPhaseIndex, BSFixedString &arsObjectName, BSFixedString &arsFunctionName) const;
-    bool GetScenePhaseEndFragment(unsigned int auiSceneFormID, unsigned int auiPhaseIndex, BSFixedString &arsObjectName, BSFixedString &arsFunctionName) const;
+    bool GetSceneActionFragment(unsigned int auiSceneFormID, unsigned int auiActionID, BSFixedString &arsObjectName,
+                                BSFixedString &arsFunctionName) const;
+    bool GetScenePhaseBeginFragment(unsigned int auiSceneFormID, unsigned int auiPhaseIndex, BSFixedString &arsObjectName,
+                                    BSFixedString &arsFunctionName) const;
+    bool GetScenePhaseEndFragment(unsigned int auiSceneFormID, unsigned int auiPhaseIndex, BSFixedString &arsObjectName,
+                                  BSFixedString &arsFunctionName) const;
     void SetPackageBeginFragment(unsigned int auiPackageFormID, const BSFixedString &asObjectName, const BSFixedString &asFunctionName);
     void SetPackageEndFragment(unsigned int auiPackageFormID, const BSFixedString &asObjectName, const BSFixedString &asFunctionName);
     void SetPackageChangeFragment(unsigned int auiPackageFormID, const BSFixedString &asObjectName, const BSFixedString &asFunctionName);
     bool GetPackageBeginFragment(unsigned int auiPackageFormID, BSFixedString &arsObjectName, BSFixedString &arsFunctionName) const;
     bool GetPackageEndFragment(unsigned int auiPackageFormID, BSFixedString &arsObjectName, BSFixedString &arsFunctionName) const;
     bool GetPackageChangeFragment(unsigned int auiPackageFormID, BSFixedString &arsObjectName, BSFixedString &arsFunctionName) const;
-    void SetPerkEntryFragment(unsigned int auiPerkFormID, unsigned int auiEntryID, const BSFixedString &asObjectName, const BSFixedString &asFunctionName);
-    bool GetPerkEntryFragment(unsigned int auiPerkFormID, unsigned int auiEntryID, BSFixedString &arsObjectName, BSFixedString &arsFunctionName) const;
-    void SetTerminalMenuItemFragment(unsigned int auiTerminalFormID, unsigned int auiMenuItemID, const BSFixedString &asObjectName, const BSFixedString &asFunctionName);
-    bool GetTerminalMenuItemFragment(unsigned int auiTerminalFormID, unsigned int auiMenuItemID, BSFixedString &arsObjectName, BSFixedString &arsFunctionName) const;
-    void SetFragmentBoundInfo(unsigned int auiFormID, BSTSmartPointer<BSScript::BoundScript, BSTSmartPointerIntrusiveRefCount> &akBoundScript);
-    bool GetFragmentBoundInfo(unsigned int auiFormID, BSTSmartPointer<BSScript::BoundScript, BSTSmartPointerIntrusiveRefCount> &arBoundScript) const;
+    void SetPerkEntryFragment(unsigned int auiPerkFormID, unsigned int auiEntryID, const BSFixedString &asObjectName,
+                              const BSFixedString &asFunctionName);
+    bool GetPerkEntryFragment(unsigned int auiPerkFormID, unsigned int auiEntryID, BSFixedString &arsObjectName,
+                              BSFixedString &arsFunctionName) const;
+    void SetTerminalMenuItemFragment(unsigned int auiTerminalFormID, unsigned int auiMenuItemID, const BSFixedString &asObjectName,
+                                     const BSFixedString &asFunctionName);
+    bool GetTerminalMenuItemFragment(unsigned int auiTerminalFormID, unsigned int auiMenuItemID, BSFixedString &arsObjectName,
+                                     BSFixedString &arsFunctionName) const;
+    void SetFragmentBoundInfo(unsigned int auiFormID, BSTSmartPointer<BSScript::BoundScript> &akBoundScript);
+    bool GetFragmentBoundInfo(unsigned int auiFormID, BSTSmartPointer<BSScript::BoundScript> &arBoundScript) const;
     void ClearFragments(unsigned int auiFormID);
 private:
     FragmentSystem &operator=(const FragmentSystem &);
-    void GetOrCreateQuestFragments(unsigned int auiQuestFormID, BSTSmartPointer<QuestFragments, BSTSmartPointerIntrusiveRefCount> &apFragments);
-    void GetOrCreateTopicInfoFragments(unsigned int auiTopicInfoFormID, BSTSmartPointer<BeginEndFragments, BSTSmartPointerIntrusiveRefCount> &apFragments);
-    void GetOrCreateSceneFragments(unsigned int auiSceneFormID, BSTSmartPointer<SceneFragments, BSTSmartPointerIntrusiveRefCount> &apFragments);
-    void GetOrCreatePackageFragments(unsigned int auiPackageFormID, BSTSmartPointer<PackageFragments, BSTSmartPointerIntrusiveRefCount> &apFragments);
-    void GetOrCreatePerkFragments(unsigned int auiPerkFormID, BSTSmartPointer<PerkFragments, BSTSmartPointerIntrusiveRefCount> &apFragments);
-    void GetOrCreateTerminalFragments(unsigned int auiTerminalFormID, BSTSmartPointer<TerminalFragments, BSTSmartPointerIntrusiveRefCount> &apFragments);
-    BSTHashMap<unsigned int, BSTSmartPointer<QuestFragments, BSTSmartPointerIntrusiveRefCount>, BSTDefaultScatterTable> kQuestFragments;
+    void GetOrCreateQuestFragments(unsigned int auiQuestFormID, BSTSmartPointer<QuestFragments> &apFragments);
+    void GetOrCreateTopicInfoFragments(unsigned int auiTopicInfoFormID, BSTSmartPointer<BeginEndFragments> &apFragments);
+    void GetOrCreateSceneFragments(unsigned int auiSceneFormID, BSTSmartPointer<SceneFragments> &apFragments);
+    void GetOrCreatePackageFragments(unsigned int auiPackageFormID, BSTSmartPointer<PackageFragments> &apFragments);
+    void GetOrCreatePerkFragments(unsigned int auiPerkFormID, BSTSmartPointer<PerkFragments> &apFragments);
+    void GetOrCreateTerminalFragments(unsigned int auiTerminalFormID, BSTSmartPointer<TerminalFragments> &apFragments);
+    BSTHashMap<unsigned int, BSTSmartPointer<QuestFragments>, BSTDefaultScatterTable> kQuestFragments;
     BSSpinLock kQuestFragmentSpinLock;
-    BSTHashMap<unsigned int, BSTSmartPointer<BeginEndFragments, BSTSmartPointerIntrusiveRefCount>, BSTDefaultScatterTable> kTopicInfoFragments;
+    BSTHashMap<unsigned int, BSTSmartPointer<BeginEndFragments>, BSTDefaultScatterTable> kTopicInfoFragments;
     BSSpinLock kTopicInfoFragmentSpinLock;
-    BSTHashMap<unsigned int, BSTSmartPointer<SceneFragments, BSTSmartPointerIntrusiveRefCount>, BSTDefaultScatterTable> kSceneFragments;
+    BSTHashMap<unsigned int, BSTSmartPointer<SceneFragments>, BSTDefaultScatterTable> kSceneFragments;
     BSSpinLock kSceneFragmentSpinLock;
-    BSTHashMap<unsigned int, BSTSmartPointer<PackageFragments, BSTSmartPointerIntrusiveRefCount>, BSTDefaultScatterTable> kPackageFragments;
+    BSTHashMap<unsigned int, BSTSmartPointer<PackageFragments>, BSTDefaultScatterTable> kPackageFragments;
     BSSpinLock kPackageFragmentSpinLock;
-    BSTHashMap<unsigned int, BSTSmartPointer<PerkFragments, BSTSmartPointerIntrusiveRefCount>, BSTDefaultScatterTable> kPerkFragments;
+    BSTHashMap<unsigned int, BSTSmartPointer<PerkFragments>, BSTDefaultScatterTable> kPerkFragments;
     BSSpinLock kPerkFragmentSpinLock;
-    BSTHashMap<unsigned int, BSTSmartPointer<TerminalFragments, BSTSmartPointerIntrusiveRefCount>, BSTDefaultScatterTable> kTerminalFragments;
+    BSTHashMap<unsigned int, BSTSmartPointer<TerminalFragments>, BSTDefaultScatterTable> kTerminalFragments;
     BSSpinLock kTerminalFragmentSpinLock;
-    BSTHashMap<unsigned int, BSTSmartPointer<BSScript::BoundScript, BSTSmartPointerIntrusiveRefCount>, BSTDefaultScatterTable> kBoundScripts;
+    BSTHashMap<unsigned int, BSTSmartPointer<BSScript::BoundScript>, BSTDefaultScatterTable> kBoundScripts;
     BSSpinLock kBindInfoSpinLock;
 };
 

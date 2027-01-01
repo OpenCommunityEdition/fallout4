@@ -59,18 +59,18 @@ struct OBJ_BOOK {
         if (abVal) {
             cFlags |= 1 << aeFlag;
             if (IsTeachingFlag(aeFlag))
-                TurnOffTeachingFlagsExcept(aeFlag) {
-                    for (int eflag = 0; eflag < BOOKFLAG_COUNT; ++eflag) {
-                        if (IsTeachingFlag(static_cast<Flag>(eflag)) && eflag != aeException)
-                            SetFlag(static_cast<Flag>(eflag), false);
-                    }
-                }
+                TurnOffTeachingFlagsExcept(aeFlag);
         } else {
             cFlags &= ~(1 << aeFlag);
         }
     }
     static bool IsTeachingFlag(OBJ_BOOK::Flag aeFlag);
-    void TurnOffTeachingFlagsExcept(OBJ_BOOK::Flag aeException);
+    void TurnOffTeachingFlagsExcept(OBJ_BOOK::Flag aeException) {
+        for (int eflag = 0; eflag < BOOKFLAG_COUNT; ++eflag) {
+            if (IsTeachingFlag(static_cast<Flag>(eflag)) && eflag != aeException)
+                SetFlag(static_cast<Flag>(eflag), false);
+        }
+    }
     void LoadFrom(const BSStreamer::ScrapStreamer &arStreamer);
     unsigned char cFlags;
     OBJ_BOOK::Teaches uTeaches;

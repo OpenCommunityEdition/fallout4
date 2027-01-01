@@ -19,7 +19,7 @@ public:
         CHECK_FORCE_BODIES_IN_SIMULATION = 4,
         CHECK_ALL = -1,
     };
-    virtual ~hknpSimulation();
+    virtual ~hknpSimulation() {}
     virtual void collide(hknpSimulationContext &, hknpSolverData *&) = 0;
     virtual void solve(hknpSimulationContext &, hknpSolverData *) = 0;
     virtual void checkConsistency(hknpWorld *, int) {}

@@ -10,8 +10,8 @@ namespace {
 
 struct DispelAppropriateEffectsVisitor {
     DispelAppropriateEffectsVisitor(ActiveEffect *, Actor *);
-    BSContainer::ForEachResult operator()(const BSTSmartPointer<ActiveEffect, BSTSmartPointerIntrusiveRefCount> &);
-    BSTSmartPointer<ActiveEffect, BSTSmartPointerIntrusiveRefCount> spDispeller;
+    BSContainer::ForEachResult operator()(const BSTSmartPointer<ActiveEffect> &);
+    BSTSmartPointer<ActiveEffect> spDispeller;
     Actor *pCost;
 };
 

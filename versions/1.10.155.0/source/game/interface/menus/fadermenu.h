@@ -25,11 +25,11 @@ public:
     class FadeCallbackAccessor {
     public:
         ~FadeCallbackAccessor();
-        void Set(const BSTSmartPointer<IFadeDoneCallback, BSTSmartPointerIntrusiveRefCount> &arCallback);
+        void Set(const BSTSmartPointer<IFadeDoneCallback> &arCallback);
         void Clear();
         void Process();
     private:
-        BSTSmartPointer<IFadeDoneCallback, BSTSmartPointerIntrusiveRefCount> spFadeDoneCallback;
+        BSTSmartPointer<IFadeDoneCallback> spFadeDoneCallback;
     };
     FaderMenu(const UIMessage &);
     virtual ~FaderMenu();
@@ -41,8 +41,8 @@ public:
     void SetFadeActive(bool abFadeActive);
 protected:
     void InitFade(const FaderData &arFaderData, bool abOnCreate);
-    std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > FadeRect_mc;
-    std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > LoadingIcon;
+    std::unique_ptr<BSGFxShaderFXTarget> FadeRect_mc;
+    std::unique_ptr<BSGFxShaderFXTarget> LoadingIcon;
     FaderMenu::FadeCallbackAccessor m_FadeCallback;
     BSTValueEventSource<FaderMenuDisplayState> FaderDisplayState;
     bool bFadeIsVisible;

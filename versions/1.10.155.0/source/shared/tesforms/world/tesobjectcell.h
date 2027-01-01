@@ -1,4 +1,8 @@
 #pragma once
+#include "gamebryo/corelibs/nimain/ninode.h"
+#include "bscore/bsautolock.h"
+#include "bscore/bstscattertable.h"
+#include "bscore/bsthashmap.h"
 #include "bsshader/visibility/bsvisdb.h"
 #include "bscore/bscoretypes.h"
 #include "bscore/bsspinlock.h"
@@ -97,7 +101,7 @@ namespace BSPrecomputedVisibility { namespace BSVisDB { struct DBTraits; }}
 namespace BSResource { template <class T, class U> class Entry; template <class T> class EntryDB; }
 
 struct RunAnimationsParams {
-    RunAnimationsParams();
+    RunAnimationsParams() : fDeltaTime(0.0f), fElapsedTime(0.0f), pAnimJobList(0), pPostRenderJobList(0) {}
     float fDeltaTime;
     float fElapsedTime;
     BSJobs::JobList *pAnimJobList;
@@ -118,7 +122,8 @@ struct AnimatedRefJobData {
 }  // namespace CELLJobs
 
 struct EXTERIOR_DATA {
-    EXTERIOR_DATA();
+    EXTERIOR_DATA()
+        : iCellX(0), iCellY(0), pMaxHeightData(0), pLODVisData(0), MaxHeight(0.0f), fWorldX(0.0f), fWorldY(0.0f), cLandHideFlags(0) {}
     ~EXTERIOR_DATA();
     int iCellX;
     int iCellY;
@@ -131,8 +136,9 @@ struct EXTERIOR_DATA {
 };
 
 struct EXTERIOR_DATA_PERSIST {
-    EXTERIOR_DATA_PERSIST(const EXTERIOR_DATA &arData);
-    EXTERIOR_DATA_PERSIST();
+    EXTERIOR_DATA_PERSIST(const EXTERIOR_DATA &arData)
+        : iCellX(arData.iCellX), iCellY(arData.iCellY), cLandHideFlags(arData.cLandHideFlags) {}
+    EXTERIOR_DATA_PERSIST() : iCellX(0), iCellY(0), cLandHideFlags(0) {}
     int iCellX;
     int iCellY;
     char cLandHideFlags;
@@ -427,31 +433,36 @@ public:
     void SetSkyCell(bool abVal) { SetFormFlags(0x2000, abVal); }
     void CheckSkyCellActorsProcessLevel();
     static float QSkyCellRefProcessDistanceMult() { return 1e+01f; }
-    bool GetInterior() const;
+    bool GetInterior() const { return (sCellFlags & 0x1) ? true : false; }
     void SetInterior(bool abVal);
-    bool GetShowSky() const;
+    bool GetShowSky() const { return (sCellFlags & 0x80) ? true : false; }
     void SetShowSky(bool);
-    bool GetUseSkyLighting() const;
+    bool GetUseSkyLighting() const { return (sCellFlags & 0x100) ? true : false; }
     void SetUseSkyLighting(bool);
     bool GetSkyLightShadows() const;
     void SetSkyLightShadows(bool);
     bool GetSkyLightDistantLODOnly() const;
     void SetSkyLightDistantLODOnly(bool);
-    bool GetPublic();
+    bool GetPublic() { return (sCellFlags & 0x20) ? true : false; }
     void SetPublic(bool abVal);
-    bool GetTempPublic();
+    bool GetTempPublic() { return (sCellFlags & 0x40) ? true : false; }
     void SetTempPublic(bool abVal);
     bool GetPublicState();
     bool GetWarnToLeave() const { return (sCellFlags >> 9) & 1; }
     void SetWarnToLeave(bool abVal);
-    bool GetFullySeen();
+    bool GetFullySeen() { return (sCellFlags & 0x1) ? true : false; }
     void SetFullySeen(bool abVal);
     bool GetHidden() const;
     void SetHidden(bool);
     bool GetOffLimits();
     void SetOffLimits(bool abVal);
-    bool HasWater();
-    void SetHasWater(bool abNewbool);
+    bool HasWater() { return (sCellFlags & 0x2) ? true : false; }
+    void SetHasWater(bool abNewbool) {
+        if (abNewbool)
+            sCellFlags |= 0x2;
+        else
+            sCellFlags &= ~0x2;
+    }
     bool GetAutoWaterLoaded() { return bAutoWaterLoaded; }
     void SetAutoWaterLoaded(bool abVal) { bAutoWaterLoaded = abVal; }
     bool GetCantWaitHere();
@@ -468,9 +479,9 @@ public:
     void UpdateFadeNodes();
     const BSTSet<TESObjectREFR *, BSTScatterTableDefaultHashPolicy> *GetCombinedRefSet() const;
     void ForEachDecalRef(TESObjectCELL::IDecalRefFunctor &arFunctor) const;
-    bool HasReferences() const;
+    bool HasReferences() const { return ReferencesA.QSize() != 0; }
     bool HasUndeletedReferences() const;
-    int GetReferenceCount() const;
+    int GetReferenceCount() const { return ReferencesA.QSize(); }
     bool ContainsReference(const NiPointer<TESObjectREFR> &aspRef) const;
     void CollectRefCounts(bool abCountDeleted, unsigned int &aiOutAll, unsigned int *apOutCounts);
     void ClearRefList();
@@ -566,7 +577,7 @@ public:
     void GetCOCPlacementInfo(NiPoint3 &aOutPos, NiPoint3 &aOutRot, bool abAllowCellLoad);
     void DetermineCOCPlacement(NiPoint3 &aOutPos, NiPoint3 &aOutRot);
     void AddDecal(DECAL_CREATION_DATA &arDecalData, bool abForceAdd);
-    TESWorldSpace *GetWorldSpace() const;
+    TESWorldSpace *GetWorldSpace() const { return (sCellFlags & 0x1) ? 0 : pWorldSpace; }
     void SetWorldSpace(TESWorldSpace *apWorld);
     void ChangeWorldSpace(TESWorldSpace *apWorld);
     unsigned int GetTempDataOffset(TESFile *apFile);
@@ -650,7 +661,12 @@ public:
     NiNode *SoundMarkerNode() const;
     NiNode *CombinedObjectNode() const;
     static bool IsNodeCulled(TESObjectCELL::CELL_CULL_NODE aiNode);
-    static void SetNodeCulled(TESObjectCELL::CELL_CULL_NODE aiNode, bool abVal);
+    static void SetNodeCulled(TESObjectCELL::CELL_CULL_NODE aiNode, bool abVal) {
+        if (abVal)
+            iNodeCullFlags |= 1 << aiNode;
+        else
+            iNodeCullFlags &= ~(1 << aiNode);
+    }
     void CullNonMarkerNodeMarkers(bool abCull);
     void CullNonCollectibleRefs(bool);
     void SetState(TESObjectCELL::CELL_STATE aeState) { cCellState = aeState; }
@@ -730,8 +746,8 @@ public:
     void GetAddGrassTask(NiPointer<AddCellGrassTask> &arTask);
     NiPoint3 GetAutoWaterLinearVelocity();
     NiPoint3 GetAutoWaterRotationalVelocity();
-    const ExtraDataList &QExtra() const;
-    ExtraDataList &QExtra();
+    const ExtraDataList &QExtra() const { return *spExtraList; }
+    ExtraDataList &QExtra() { return *spExtraList; }
     static unsigned int QMaxHeightXYGranularity() { return 128; }
     static void KillSDM();
     void DetachHavokForReferences();
@@ -878,7 +894,7 @@ struct CellAttachDetachEvent {
 private:
     CellAttachDetachEvent(const CellAttachDetachEvent &);
 public:
-    CellAttachDetachEvent(TESObjectCELL &arCell, CellAttachDetachEvent::EVENT_TYPE aeType);
+    CellAttachDetachEvent(TESObjectCELL &arCell, CellAttachDetachEvent::EVENT_TYPE aeType) : rCell(arCell), eType(aeType) {}
 private:
     const CellAttachDetachEvent &operator=(const CellAttachDetachEvent &);
 public:

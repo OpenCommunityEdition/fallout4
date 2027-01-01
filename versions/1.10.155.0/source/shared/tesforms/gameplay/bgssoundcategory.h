@@ -96,7 +96,7 @@ protected:
 namespace BGSSoundCategoryUtils {
 
 struct MenuCategoryVolumeChangedEvent {
-    MenuCategoryVolumeChangedEvent(BGSSoundCategory *apCategory, float aVolume);
+    MenuCategoryVolumeChangedEvent(BGSSoundCategory *apCategory, float aVolume) : pCategory(apCategory), Volume(aVolume) {}
     BGSSoundCategory *pCategory;
     float Volume;
 };

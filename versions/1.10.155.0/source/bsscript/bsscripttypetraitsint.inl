@@ -96,7 +96,8 @@ struct TypeTraits<unsigned int> {
         return iValue;
     }
 
-    static unsigned int GetFromStackFrame(const StackFrame &akFrame, unsigned int auiIndex, unsigned int auiPageHint, IVirtualMachine &arVM) {
+    static unsigned int GetFromStackFrame(const StackFrame &akFrame, unsigned int auiIndex, unsigned int auiPageHint,
+                                          IVirtualMachine &arVM) {
         return auiIndex < akFrame.QElementCount() ? ExtractFromVariable(akFrame.GetVariable(auiIndex, auiPageHint), arVM) : 0;
     }
 

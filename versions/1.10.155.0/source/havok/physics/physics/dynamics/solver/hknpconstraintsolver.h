@@ -97,7 +97,7 @@ public:
     bool isLinkGrid() const;
     void setIsCellArray();
     bool isCellArray() const;
-    void setPriority(unsigned char);
+    void setPriority(unsigned char priority) { m_priority = priority; }
     unsigned char getPriority() const { return m_priority; }
 protected:
     hkFlags<FlagBits, int> m_flags;
@@ -125,7 +125,7 @@ public:
     virtual hknpCsJacRange *allocateTemps(hknpCsJacRange *, hknpCsUint8Writer **);
     virtual const hknpCsJacRange *solveJacobians(const hknpSimulationThreadContext &, const hknpSolverStepInfo &, const hknpSolverStep &, const hknpCsJacRange *, hknpSolverVelocity *, hknpSolverVelocity *, const hknpIdxRange &, const hknpIdxRange &);
     HK_DECLARE_CLASS_ALLOCATOR(hknpConstraintSolver);
-    virtual ~hknpConstraintSolver();
+    virtual ~hknpConstraintSolver() {}
 };
 
 class hknpContactConstraintSolver : public hknpConstraintSolver {

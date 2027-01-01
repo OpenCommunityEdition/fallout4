@@ -31,7 +31,7 @@ public:
     static const hkClass &staticClass();
     hknpTyremarksWheel(hkFinishLoadedObjectFlag);
     hknpTyremarksWheel();
-    virtual ~hknpTyremarksWheel();
+    virtual ~hknpTyremarksWheel() {}
     void setNumPoints(int);
     void addTyremarkPoint(hknpTyremarkPoint &);
     const hknpTyremarkPoint &getTyremarkPoint(int) const;

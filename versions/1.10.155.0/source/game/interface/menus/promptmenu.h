@@ -54,8 +54,8 @@ private:
     virtual void HandleEvent(const ButtonEvent *apEvent);
     void UpdateVisibility();
     virtual BSEventNotifyControl ProcessEvent(const MenuOpenCloseEvent &, BSTEventSource<MenuOpenCloseEvent> *);
-    BSTArray<BSFixedString, BSTArrayHeapAllocator> OverridingMenusA;
-    BSTSmartPointer<IPromptMenuRequest, BSTSmartPointerIntrusiveRefCount> spRequestObj;
+    BSTArray<BSFixedString> OverridingMenusA;
+    BSTSmartPointer<IPromptMenuRequest> spRequestObj;
     ManualCountdownTimer DisplayTimer;
     BSTValueEventSink<SaveLoadMessageStringEvent> SaveLoadMessage;
 };

@@ -16,7 +16,7 @@ template <class T> class BSScrapArray;
 class BGSAutoWeaponSoundDef : public BGSSoundDescriptor {
 public:
     struct AutoWeaponResolutionData {
-        AutoWeaponResolutionData(unsigned int auiFireRate);
+        AutoWeaponResolutionData(unsigned int auiFireRate) : uiFireRate(auiFireRate) {}
         unsigned int uiFireRate;
     };
     struct RateOfFireData {

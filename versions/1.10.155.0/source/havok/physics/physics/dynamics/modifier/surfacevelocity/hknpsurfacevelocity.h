@@ -17,7 +17,7 @@ public:
     virtual void calcSurfaceVelocity(const hkVector4f &, const hkVector4f &, const hkTransformf &, hkVector4f *, hkVector4f *) const = 0;
     HK_DECLARE_CLASS_ALLOCATOR(hknpSurfaceVelocity);
     static const hkClass &staticClass();
-    virtual ~hknpSurfaceVelocity();
+    virtual ~hknpSurfaceVelocity() {}
 protected:
     hknpSurfaceVelocity(hkFinishLoadedObjectFlag);
     hknpSurfaceVelocity();

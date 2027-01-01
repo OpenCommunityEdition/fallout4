@@ -10,23 +10,49 @@ class NiAdditionalGeometryData : public NiObject {
 public:
     class NiAGDDataStream {
     protected:
-        void SetField(unsigned char, unsigned char, unsigned char);
-        unsigned char GetField(unsigned char, unsigned char) const;
-        void SetBit(bool bVal, unsigned char uMask);
-        bool GetBit(unsigned char uMask) const;
+        enum {
+            KEEP_MASK = 0x1,
+            CONSISTENCY_MASK = 0x6,
+            CONSISTENCY_MUTABLE = 0x2,
+            CONSISTENCY_STATIC = 0x3,
+        };
+
+        void SetField(unsigned char uVal, unsigned char uMask, unsigned char uPos) { m_uFlags.SetField(uVal, uMask, uPos); }
+        unsigned char GetField(unsigned char uMask, unsigned char uPos) const { return m_uFlags.GetField(uMask, uPos); }
+        void SetBit(bool bVal, unsigned char uMask) { m_uFlags.SetBit(bVal, uMask); }
+        bool GetBit(unsigned char uMask) const { return m_uFlags.GetBit(uMask); }
     public:
-        NiAGDDataStream();
-        void SetConsistency(NiGeometryData::Consistency eConsistency);
-        NiGeometryData::Consistency GetConsistency() const;
-        void SetKeep(bool bKeep);
-        bool GetKeep() const;
+        NiAGDDataStream() : m_uFlags(0), m_uiType(0), m_uiUnitSize(0), m_uiStride(0), m_uiTotalSize(0), m_uiBlockOffset(0) {
+            SetConsistency(NiGeometryData::MUTABLE);
+        }
+        void SetConsistency(NiGeometryData::Consistency eConsistency) {
+            SetBit(false, CONSISTENCY_MASK);
+            SetBit(true, ConvertFromConsistency(eConsistency));
+        }
+        NiGeometryData::Consistency GetConsistency() const { return ConvertToConsistency(m_uFlags.QFlags() & CONSISTENCY_MASK); }
+        void SetKeep(bool bKeep) { SetBit(bKeep, KEEP_MASK); }
+        bool GetKeep() const { return GetBit(KEEP_MASK); }
         void LoadBinary(NiStream &kStream);
         void SaveBinary(NiStream &kStream);
         bool IsEqual(const NiAGDDataStream *pkOther);
         void FillInByteSizeArray(unsigned int *pauiDataArray, unsigned int &uiIndex, unsigned int uiArraySize);
     protected:
-        NiGeometryData::Consistency ConvertToConsistency(unsigned char ucFlags) const;
-        unsigned char ConvertFromConsistency(NiGeometryData::Consistency eConsistency) const;
+        NiGeometryData::Consistency ConvertToConsistency(unsigned char ucFlags) const {
+            switch (ucFlags) {
+            case CONSISTENCY_MUTABLE:
+                return NiGeometryData::MUTABLE;
+            default:
+                return NiGeometryData::STATIC;
+            }
+        }
+        unsigned char ConvertFromConsistency(NiGeometryData::Consistency eConsistency) const {
+            switch (eConsistency) {
+            case NiGeometryData::MUTABLE:
+                return CONSISTENCY_MUTABLE;
+            default:
+                return CONSISTENCY_STATIC;
+            }
+        }
         NiTFlags<unsigned char, NiAGDDataStream> m_uFlags;
     public:
         unsigned char m_uiType;
@@ -37,7 +63,7 @@ public:
     };
     class NiAGDDataBlock {
     public:
-        NiAGDDataBlock();
+        NiAGDDataBlock() : m_uiDataBlockSize(0), m_pucDataBlock(nullptr), m_bOwnData(false), m_bBSHeap(false), m_bIsTempData(false) {}
         void LoadBinary(NiStream &kStream, NiAGDDataStream *pkDataStreams, unsigned int uiNumStreams, unsigned short usVertexCount);
         void SaveBinary(NiStream &kStream, NiAGDDataStream *pkDataStreams, unsigned int uiNumStreams, unsigned short usVertexCount);
         bool IsEqual(const NiAGDDataBlock *pkOther);
@@ -57,7 +83,13 @@ public:
     virtual bool IsEqual(NiObject *pkObject);
     static NiObject *CreateObject();
 protected:
-    NiAdditionalGeometryData();
+    NiAdditionalGeometryData() {
+        m_uiRevID = 0;
+        m_usVertexCount = 0;
+        m_uiDataStreamCount = 0;
+        bIsBSPackedAGD = false;
+        m_pkDataStreamEntries = nullptr;
+    }
 public:
     NiAdditionalGeometryData(unsigned short, unsigned int);
     NiAdditionalGeometryData(unsigned short);

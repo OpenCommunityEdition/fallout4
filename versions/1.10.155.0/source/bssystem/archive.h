@@ -167,7 +167,11 @@ public:
                QRetainDirectoryStringTable() || QRetainFilenameStringTable() || QRetainFilenameOffsetTable();
     }
     // The setting in the ini file is 0 for never, 1 for what the archive says, and anything else for always.
-    bool CheckRetain(bool abArchive, int aiINI) { return aiINI == 1 ? abArchive : aiINI != 0; }
+    bool CheckRetain(bool abArchive, int aiINI) {
+        if (aiINI == 1)
+            return abArchive;
+        return aiINI != 0;
+    }
     char *GetDirectoryString(unsigned __int64 auiDirectoryIndex);
     char *GetFileString(unsigned __int64 aiDirectoryIndex, unsigned __int64 aiFileIndex);
     char *GetFileNameForFileEntry(BSFileEntry *apFileEntry);

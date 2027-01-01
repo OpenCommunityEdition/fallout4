@@ -6,7 +6,6 @@
 #include "bssystem/bstsmartpointer.h"
 
 template <class T, class U> class BSTScrapHashMap;
-template <class T, template <class> class U> class BSTSmartPointer;
 template <class T> class BSScrapArray;
 template <class T> struct BSTSmartPointerIntrusiveRefCount;namespace BSScript { class BoundScript; class MergedBoundScript; }
 
@@ -28,10 +27,12 @@ public:
         SimpleValue(SimpleValue &&arOther);
         SimpleValue(const SimpleValue &arOther);
         SimpleValue(TypeInfo::RawType arOther);
+
         SimpleValue() : eType(TypeInfo::NONE), eDiffType(DIFF_EDIT) {
             data[uiLengthElementC] = 0;
             data[uiPointerElementC] = 0;
         }
+
         ~SimpleValue();
         SimpleValue &operator=(SimpleValue &&arOther);
         SimpleValue &operator=(const SimpleValue &arOther);
@@ -73,13 +74,16 @@ public:
         SimpleValue value;
     };
     typedef BSTScrapHashMap<BSFixedString, SimpleValue> PropertyValueMapType;
-    static void Create(BSTSmartPointer<BoundScript, BSTSmartPointerIntrusiveRefCount> &arOutResult, const BSFixedString &asType, DiffType aeDiffType, const BSTScrapHashMap<BSFixedString, SimpleValue> &arCopyFrom);
-    static void Create(BSTSmartPointer<BoundScript, BSTSmartPointerIntrusiveRefCount> &arOutResult, const BSFixedString &asType, DiffType aeDiffType, const BoundScript &arCopyFrom);
-    static void Create(BSTSmartPointer<BoundScript, BSTSmartPointerIntrusiveRefCount> &arOutResult, const BSFixedString &asType, DiffType aeDiffType);
-    static void Create(BSTSmartPointer<BoundScript, BSTSmartPointerIntrusiveRefCount> &arOutResult, const BSFixedString &asType, DiffType aeDiffType, unsigned int auiPropCount, const PropertySetting *apValues);
-    static void Copy(BSTSmartPointer<BoundScript, BSTSmartPointerIntrusiveRefCount> &arOutResult, const BoundScript &arCopyFrom);
-    static void MergeWithParent(BSTSmartPointer<BoundScript, BSTSmartPointerIntrusiveRefCount> &arOutMerged, const BoundScript &arChild, const BoundScript &arParent);
-    static void MakeDiff(BSTSmartPointer<BoundScript, BSTSmartPointerIntrusiveRefCount> &arOutDiff, const BoundScript &arChild);
+    static void Create(BSTSmartPointer<BoundScript> &arOutResult, const BSFixedString &asType, DiffType aeDiffType,
+                       const BSTScrapHashMap<BSFixedString, SimpleValue> &arCopyFrom);
+    static void Create(BSTSmartPointer<BoundScript> &arOutResult, const BSFixedString &asType, DiffType aeDiffType,
+                       const BoundScript &arCopyFrom);
+    static void Create(BSTSmartPointer<BoundScript> &arOutResult, const BSFixedString &asType, DiffType aeDiffType);
+    static void Create(BSTSmartPointer<BoundScript> &arOutResult, const BSFixedString &asType, DiffType aeDiffType,
+                       unsigned int auiPropCount, const PropertySetting *apValues);
+    static void Copy(BSTSmartPointer<BoundScript> &arOutResult, const BoundScript &arCopyFrom);
+    static void MergeWithParent(BSTSmartPointer<BoundScript> &arOutMerged, const BoundScript &arChild, const BoundScript &arParent);
+    static void MakeDiff(BSTSmartPointer<BoundScript> &arOutDiff, const BoundScript &arChild);
     ~BoundScript() { ClearProperties(); }
 private:
     static void operator delete(void *, unsigned int);
@@ -88,6 +92,7 @@ public:
         if (apMem)
             ourFree(apMem);
     }
+
     const BSFixedString &QType() const { return sType; }
     DiffType QDiffType() const { return eDiffType; }
     void SetDiffType(DiffType aeDiffType) { eDiffType = aeDiffType; }
@@ -103,7 +108,7 @@ public:
     void GetProperties(BSTScrapHashMap<BSFixedString, SimpleValue> &arOutput, bool abClearExisting) const;
 
     template <class Allocator>
-    static void Create(BSTSmartPointer<BoundScript, BSTSmartPointerIntrusiveRefCount> &arOutResult, const BSFixedString &asType, DiffType aeDiffType,
+    static void Create(BSTSmartPointer<BoundScript> &arOutResult, const BSFixedString &asType, DiffType aeDiffType,
                        const BSTArray<PropertySetting, Allocator> &arValues);
 
     // Calls a functor ForEachResult(name, value) for the properties until it returns Stop.
@@ -114,16 +119,18 @@ private:
     BoundScript(const BoundScript &);
     BoundScript(const BSFixedString &asType, DiffType aeDiffType, unsigned int auiPropertyCount, const PropertySetting *apProperties);
     BoundScript &operator=(const BoundScript &);
+
     static void *operator new(unsigned __int64 auiObjectSize, unsigned int auiPropCount) {
         return ourMalloc(auiObjectSize + auiPropCount * sizeof(PropertySetting));
     }
+
     BSFixedString sType;
     DiffType eDiffType : 3;
     unsigned int uiPropertyCount : 29;
 };
 
 template <class Allocator>
-void BoundScript::Create(BSTSmartPointer<BoundScript, BSTSmartPointerIntrusiveRefCount> &arOutResult, const BSFixedString &asType, DiffType aeDiffType,
+void BoundScript::Create(BSTSmartPointer<BoundScript> &arOutResult, const BSFixedString &asType, DiffType aeDiffType,
                          const BSTArray<PropertySetting, Allocator> &arValues) {
     AutoMemContext tempMemContext(MC_VM_BINDING, true, BS_FILE, 290);
     unsigned int uiCount = arValues.QSize();
@@ -143,14 +150,18 @@ BSContainer::ForEachResult BoundScript::ForEachProperty(T &arFunc) const {
 class MergedBoundScript {
 public:
     MergedBoundScript(const MergedBoundScript &arkOther) : pkChildScript(arkOther.pkChildScript), pkParentScript(arkOther.pkParentScript) {}
-    MergedBoundScript(const BSTSmartPointer<BoundScript, BSTSmartPointerIntrusiveRefCount> &apkChildScript, const BSTSmartPointer<BoundScript, BSTSmartPointerIntrusiveRefCount> &apkParentScript)
+
+    MergedBoundScript(const BSTSmartPointer<BoundScript> &apkChildScript, const BSTSmartPointer<BoundScript> &apkParentScript)
         : pkChildScript(apkChildScript), pkParentScript(apkParentScript) {}
+
     MergedBoundScript() {  }
+
     MergedBoundScript &operator=(const MergedBoundScript &arkOther) {
         pkChildScript = arkOther.pkChildScript;
         pkParentScript = arkOther.pkParentScript;
         return *this;
     }
+
     bool QHasData() const { return pkChildScript || pkParentScript; }
     const BSFixedString &GetType() const;
     BoundScript::DiffType GetDiffType() const;
@@ -158,8 +169,8 @@ public:
     unsigned int GetPropertyCount() const;
     unsigned int GetMaxPropertyCount() const;
 private:
-    BSTSmartPointer<BoundScript, BSTSmartPointerIntrusiveRefCount> pkChildScript;
-    BSTSmartPointer<BoundScript, BSTSmartPointerIntrusiveRefCount> pkParentScript;
+    BSTSmartPointer<BoundScript> pkChildScript;
+    BSTSmartPointer<BoundScript> pkParentScript;
 };
 
 }  // namespace BSScript

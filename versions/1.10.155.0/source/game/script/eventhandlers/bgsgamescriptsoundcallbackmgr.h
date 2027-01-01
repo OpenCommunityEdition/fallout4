@@ -1,16 +1,25 @@
 #pragma once
+#include "bssystem/bstsmartpointer.h"
 #include "bscore/bsspinlock.h"
 #include "bscore/bsthashmap.h"
 #include "bscore/bstsingleton.h"
 
 class BSSoundHandle;
 class BSStorage;
-template <class T, template <class> class U> class BSTSmartPointer;
 template <class T> struct BSTSingletonSDMOpStaticBuffer;
-template <class T> struct BSTSmartPointerIntrusiveRefCount;
-namespace BSScript { class IVirtualMachine; }
-namespace GameScript { class SoundCallbackMgr; }
-namespace GameScript { namespace SoundMgrInternal { class WaitingOnSoundScripts; }}
+
+namespace BSScript {
+class IVirtualMachine;
+}
+
+namespace GameScript {
+class SoundCallbackMgr;
+}
+
+namespace GameScript {
+namespace SoundMgrInternal {
+class WaitingOnSoundScripts;
+}}
 
 namespace GameScript {
 
@@ -26,7 +35,7 @@ private:
     void HandleSoundCompletion(unsigned int auiSoundHandleID, bool abSucceeded);
     static void SoundCompletionCallback(void *apContext, bool abSucceeded);
     BSSpinLock kWaitingOnSoundFinishedLock;
-    BSTHashMap<unsigned int, BSTSmartPointer<SoundMgrInternal::WaitingOnSoundScripts, BSTSmartPointerIntrusiveRefCount>, BSTDefaultScatterTable> kWaitingOnSoundFinished;
+    BSTHashMap<unsigned int, BSTSmartPointer<SoundMgrInternal::WaitingOnSoundScripts>, BSTDefaultScatterTable> kWaitingOnSoundFinished;
 };
 
 }  // namespace GameScript

@@ -458,8 +458,8 @@ public:
     virtual void SaveGame(BGSSaveFormBuffer * apSaveGameBuffer);
     virtual void LoadGame(BGSLoadFormBuffer * apLoadGameBuffer);
     virtual void Revert(BGSLoadFormBuffer * apLoadGameBuffer);
-    unsigned int IncRefCount();
-    unsigned int DecRefCount();
+    unsigned int IncRefCount() { return BSAtomicIncrement(uiRefCount); }
+    unsigned int DecRefCount() { return BSAtomicDecrement(uiRefCount); }
     virtual unsigned int GetRefCount() const { return uiRefCount; }
     PACKAGE_PROCEDURE_TYPE GetPackProcedure() { return ePROCEDURE_TYPE; }
     bool QualifyAsCurrentPackage(Actor * apActor);

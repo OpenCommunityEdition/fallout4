@@ -38,7 +38,7 @@ public:
     static const hkClass &staticClass();
     hknpExternMeshShapeGeometry(hkFinishLoadedObjectFlag);
     hknpExternMeshShapeGeometry();
-    virtual ~hknpExternMeshShapeGeometry();
+    virtual ~hknpExternMeshShapeGeometry() {}
     static const hkInternalClassMember Members[];
 };
 

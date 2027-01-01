@@ -22,7 +22,9 @@ public:
         SpeakerArrays();
         bool operator==(const BGSSoundOutput::SpeakerArrays &) const;
         bool operator!=(const BGSSoundOutput::SpeakerArrays &) const;
-        const BGSSoundOutput::SpeakerArrays::SOURCE QArrayIndexForChannel(unsigned int auiSrcChannels, unsigned int auiChannel) const;
+        const BGSSoundOutput::SpeakerArrays::SOURCE QArrayIndexForChannel(unsigned int auiSrcChannels, unsigned int auiChannel) const {
+            return auiSrcChannels == 2 ? static_cast<SOURCE>(auiChannel + 1) : MONO;
+        }
         const unsigned char (&QArrayForChannel(unsigned int auiSrcChannels, unsigned int auiChannel) const)[8];
         static const unsigned char defaultA[3][8];
     private:
@@ -46,7 +48,7 @@ public:
         virtual float GetMaxDistance() const;
         virtual void GetAttenCurve(BSTObjectArena<BSISoundOutputModel::BSAttenuationCurvePoint, BSTObjectArenaScrapAlloc, 32> &arAttenCurveA) const;
         virtual float GetVolumeFromDistance(float afDistance) const;
-        bool QUsesFadeInCurve() const;
+        bool QUsesFadeInCurve() const { return 0.0f != Data.fFadeInEnd; }
         bool operator!=(const BGSSoundOutput::DynamicAttenuationCharacteristics &) const;
         bool operator==(const BGSSoundOutput::DynamicAttenuationCharacteristics &) const;
         static const unsigned int uiFadePointsCS = 4;
@@ -70,10 +72,10 @@ public:
     bool QUseDoppler() const { return (uiFlags >> 2) & 1; }
     bool QUseSoSDelay() const { return (uiFlags >> 3) & 1; }
     bool QPlayerOPM() const { return (uiFlags >> 4) & 1; }
-    const bool QPlayThroughController() const { return (uiFlags >> 5) & 1; }
+    const bool QPlayThroughController() const { return (uiFlags & 0x20) ? true : false; }
     bool QVoiceCausesDucking() const { return (uiFlags >> 6) & 1; }
     bool QVoiceAvoidsDucking() const { return (uiFlags >> 7) & 1; }
-    unsigned char QReverbSendLevel() const;
+    unsigned char QReverbSendLevel() const { return (uiFlags >> 24); }
     unsigned short QStaticAttenuation() const;
     void SetMode(BGSSoundOutput::SPEAKER_OUTPUT_MODE aeNewMode) { eMode = aeNewMode; }
     void SetAttenuatesWithDistance(bool);

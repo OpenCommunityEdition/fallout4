@@ -82,7 +82,8 @@ private:
     BSTObjectArena<T, Allocator, ObjectsPerPage> &operator=(const BSTObjectArena<T, Allocator, ObjectsPerPage> &);
 
 public:
-    BSTObjectArena() : pHead(nullptr), ppTail(&pHead), pCurr(nullptr), pAvail(nullptr), pCurrAddPos(nullptr), pCurrHeadPos(nullptr), Size(0) {}
+    BSTObjectArena()
+        : pHead(nullptr), ppTail(&pHead), pCurr(nullptr), pAvail(nullptr), pCurrAddPos(nullptr), pCurrHeadPos(nullptr), Size(0) {}
     ~BSTObjectArena() { Clear(true); }
 
     unsigned int QSize() const { return Size; }
@@ -367,7 +368,8 @@ struct BSTObjectArenaScrapAlloc : private BSTObjectArenaScrapAllocBase {
 template <int Alignment>
 struct BSTObjectArenaScrapAlignAlloc : private BSTObjectArenaScrapAllocBase {
     BSTObjectArenaScrapAlignAlloc() {}
-    BSTObjectArenaScrapAlignAlloc(const BSTObjectArenaScrapAlignAlloc<Alignment> &arOther) : BSTObjectArenaScrapAllocBase(arOther.pScrapHeap) {}
+    BSTObjectArenaScrapAlignAlloc(const BSTObjectArenaScrapAlignAlloc<Alignment> &arOther)
+        : BSTObjectArenaScrapAllocBase(arOther.pScrapHeap) {}
     ~BSTObjectArenaScrapAlignAlloc() {}
     const BSTObjectArenaScrapAlignAlloc<Alignment> &operator=(const BSTObjectArenaScrapAlignAlloc<Alignment> &) { return *this; }
 

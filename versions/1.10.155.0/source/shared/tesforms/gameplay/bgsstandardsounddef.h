@@ -15,7 +15,11 @@ class BGSStandardSoundDef : public BGSSoundDescriptor {
 public:
     struct SoundPlaybackCharacteristics : public BSISoundDescriptor::BSIPlaybackCharacteristics {
         struct PlaybackPOD {
-            PlaybackPOD();
+            PlaybackPOD() : cFrequencyShift(0), cFrequencyVariance(0) {
+                ucPriority = 128;
+                ucdBStaticAttenuationVariance = 0;
+                usmBStaticAttenuation = 0;
+            }
             bool operator!=(const BGSStandardSoundDef::SoundPlaybackCharacteristics::PlaybackPOD &) const;
             bool operator==(const BGSStandardSoundDef::SoundPlaybackCharacteristics::PlaybackPOD &) const;
             char cFrequencyShift;
@@ -24,7 +28,7 @@ public:
             unsigned char ucdBStaticAttenuationVariance;
             unsigned short usmBStaticAttenuation;
         };
-        SoundPlaybackCharacteristics();
+        SoundPlaybackCharacteristics() {}
         virtual char GetFrequencyShift() const;
         void SetFrequencyShift(char);
         virtual unsigned char GetFrequencyVariance() const;
@@ -72,9 +76,9 @@ protected:
     virtual bool DoResolve(BSISoundDescriptor::Resolution &, float, BSISoundDescriptor::ExtraResolutionData *) const;
     virtual bool DoMultiResolve(BSScrapArray<BSISoundDescriptor::Resolution> &arResolutionA, BSISoundDescriptor::ExtraResolutionData *apData) const;
     virtual bool DoGetMultiResolves() const;
-    unsigned char QBigRumbleSend() const { return (uiFlags >> 28) & 0xF; }
+    unsigned char QBigRumbleSend() const { return (uiFlags & uiBigRumbleMaskC) >> 28; }
     unsigned char QSmallRumbleSend() const;
-    unsigned char QSidechainSend() const;
+    unsigned char QSidechainSend() const { return (uiFlags >> 16); }
     void SetBigRumbleSend(unsigned char);
     void SetSmallRumbleSend(unsigned char);
     void SetSidechainSend(unsigned char);

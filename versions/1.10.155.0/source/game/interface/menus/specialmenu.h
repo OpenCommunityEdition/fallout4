@@ -43,5 +43,5 @@ private:
     bool bVirtualKeyboardPendingEvt;
     Scaleform::GFx::Value DataArray;
     BSSoundHandle hPerkSound;
-    std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > pBackgroundBrackets_mc;
+    std::unique_ptr<BSGFxShaderFXTarget> pBackgroundBrackets_mc;
 };

@@ -41,7 +41,7 @@ public:
         hknpQueryFilterData m_filterData;
         const hknpBody *m_bodies;
     };
-    virtual ~hknpBroadPhase();
+    virtual ~hknpBroadPhase() {}
     virtual void addBodies(const hknpBodyId *, int, hknpBody *) = 0;
     virtual void removeBodies(const hknpBodyId *, int, hknpBody *) = 0;
     virtual void markBodiesDirty(hknpBodyId *, int) = 0;

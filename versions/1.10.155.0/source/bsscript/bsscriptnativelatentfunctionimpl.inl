@@ -68,7 +68,8 @@ public:
         this->bLatent = true;
     }
 
-    NF_LATENT_CLASS(const char *asName, const char *asObjName, const char *asStateName, stubType apStub, const BSTSmartPointer<IVirtualMachine> &apVM)
+    NF_LATENT_CLASS(const char *asName, const char *asObjName, const char *asStateName, stubType apStub,
+                    const BSTSmartPointer<IVirtualMachine> &apVM)
         : parentClass(asName, asObjName, asStateName, apStub, apVM) {
         this->kRetType = TypeTraits<R>::QTypeInfo(*apVM);
         this->bLatent = true;

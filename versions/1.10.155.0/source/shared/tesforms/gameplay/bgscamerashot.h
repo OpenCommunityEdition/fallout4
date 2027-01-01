@@ -77,15 +77,15 @@ public:
     void SetCameraAction(BGSCameraShot::CAM_ACTION aeVal);
     bool GetPosFollowsTarget() const;
     void SetPosFollowsTarget(bool);
-    bool GetRotFollowsTarget() const { return (Data.iFlags >> 1) & 1; }
+    bool GetRotFollowsTarget() const { return (Data.iFlags & 0x2) ? true : false; }
     void SetRotFollowsTarget(bool);
     bool GetFollowsBone() const;
     void SetFollowsBone(bool);
-    bool GetIsFirstPersonCamera() const { return (Data.iFlags >> 3) & 1; }
+    bool GetIsFirstPersonCamera() const { return (Data.iFlags & 0x8) ? true : false; }
     void SetIsFirstPersonCamera(bool);
-    bool GetNoTracer() const { return (Data.iFlags >> 4) & 1; }
+    bool GetNoTracer() const { return (Data.iFlags & 0x10) ? true : false; }
     void SetNoTracer(bool);
-    bool GetStartAtTimeZero() const { return (Data.iFlags >> 5) & 1; }
+    bool GetStartAtTimeZero() const { return (Data.iFlags & 0x20) ? true : false; }
     void SetStartAtTimeZero(bool);
     bool GetKeepLocationSpring() const { return (Data.iFlags >> 6) & 1; }
     void SetKeepLocationSpring(bool);

@@ -1,4 +1,5 @@
 #pragma once
+#include "bsmain/bspointerhandle.h"
 #include "game/gameenums.h"
 #include "game/interface/menus/examinemenu.h"
 #include "game/interface/menus/workbenchmenubase.h"
@@ -9,7 +10,6 @@ class InventoryUserUIInterfaceEntry;
 class NiAVObject;
 class TESObjectREFR;
 class UIMessage;
-template <class T, class U> class BSPointerHandle;
 template <int T, int U> class BSUntypedPointerHandle;
 namespace Scaleform { namespace GFx { class Value; }}
 
@@ -33,7 +33,7 @@ protected:
     virtual void HighlightWeaponPart();
     virtual void ResetHighlight();
     virtual void OnSwitchBaseItem();
-    virtual void PopulateInventoryItemObj(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahOwner,
+    virtual void PopulateInventoryItemObj(BSPointerHandle<TESObjectREFR> ahOwner,
                                           const InventoryUserUIInterfaceEntry &arEntry, Scaleform::GFx::Value &arItemObj);
     virtual void PreDisplay();
     virtual const WorkbenchMenuBase::ModChoiceData *QCurrentModChoiceData() const;

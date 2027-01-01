@@ -5,7 +5,7 @@ class hknpDeactivatedIsland;
 
 class hknpActivationListener {
 public:
-    virtual ~hknpActivationListener();
+    virtual ~hknpActivationListener() {}
     virtual void activateCallback(hknpDeactivatedIsland *, void *) = 0;
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hknpActivationListener);
 };

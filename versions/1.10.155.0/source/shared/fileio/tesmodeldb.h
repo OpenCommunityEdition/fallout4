@@ -13,7 +13,7 @@ class TESQueuedHandles : public BSModelDB::QueuedHandles {
     TESQueuedHandles();
 public:
     TESQueuedHandles(IO_TASK_PRIORITY aePriority, QueuedFile *apParent);
-    virtual ~TESQueuedHandles();
+    virtual ~TESQueuedHandles() {}
     void AddRequest(TESModel *apTESModel, const char *apAlternateName, const BSModelDB::DBTraits::ArgsType &arArgs);
     void AddRequest(TESModel *apTESModel, const BSModelDB::DBTraits::ArgsType &arArgs);
 };

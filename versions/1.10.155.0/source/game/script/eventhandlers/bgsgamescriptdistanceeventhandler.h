@@ -6,12 +6,24 @@
 
 class BSFixedString;
 class BSStorage;
-class BSTArrayHeapAllocator;
 template <class T> struct BSTSingletonSDMOpStaticBuffer;
-template <class T> struct BSTSmartPointerIntrusiveRefCount;
-namespace BSScript { class ErrorLogger; class IVMSaveLoadInterface; class IVirtualMachine; class Object; struct IHandleReaderWriter; }
-namespace GameScript { class DistanceEventHandler; }
-namespace GameScript { namespace Internal { class DistanceEventData; }}
+
+namespace BSScript {
+class ErrorLogger;
+class IVMSaveLoadInterface;
+class IVirtualMachine;
+class Object;
+struct IHandleReaderWriter;
+}
+
+namespace GameScript {
+class DistanceEventHandler;
+}
+
+namespace GameScript {
+namespace Internal {
+class DistanceEventData;
+}}
 
 namespace GameScript {
 
@@ -24,23 +36,29 @@ public:
     DistanceEventHandler();
     void Update(unsigned int &aruiEventCount);
     void DropAllRunningData();
-    bool SaveGame(const BSScript::IVMSaveLoadInterface &aSaveLoadInterface, const BSScript::IHandleReaderWriter &aHandleReaderWriter, BSStorage &arStorage) const;
-    bool LoadGame(const BSScript::IVMSaveLoadInterface &aSaveLoadInterface, const BSScript::IHandleReaderWriter &aHandleReaderWriter, const BSStorage &aStorage, bool &arDataValid);
-    void RegisterForDistanceLessThanEvent(const BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount> &apObject, unsigned __int64 ahObj1, unsigned __int64 ahObj2, float afDistance);
-    void RegisterForDistanceGreaterThanEvent(const BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount> &apObject, unsigned __int64 ahObj1, unsigned __int64 ahObj2, float afDistance);
-    void UnregisterForDistanceEvents(const BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount> &apObject, unsigned __int64 ahObj1, unsigned __int64 ahObj2);
-    void UnregisterForAllDistanceEvents(const BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount> &apObject);
+    bool SaveGame(const BSScript::IVMSaveLoadInterface &aSaveLoadInterface, const BSScript::IHandleReaderWriter &aHandleReaderWriter,
+                  BSStorage &arStorage) const;
+    bool LoadGame(const BSScript::IVMSaveLoadInterface &aSaveLoadInterface, const BSScript::IHandleReaderWriter &aHandleReaderWriter,
+                  const BSStorage &aStorage, bool &arDataValid);
+    void RegisterForDistanceLessThanEvent(const BSTSmartPointer<BSScript::Object> &apObject, unsigned __int64 ahObj1,
+                                          unsigned __int64 ahObj2, float afDistance);
+    void RegisterForDistanceGreaterThanEvent(const BSTSmartPointer<BSScript::Object> &apObject, unsigned __int64 ahObj1,
+                                             unsigned __int64 ahObj2, float afDistance);
+    void UnregisterForDistanceEvents(const BSTSmartPointer<BSScript::Object> &apObject, unsigned __int64 ahObj1, unsigned __int64 ahObj2);
+    void UnregisterForAllDistanceEvents(const BSTSmartPointer<BSScript::Object> &apObject);
     bool ValidDistanceObject(unsigned __int64 ahObj) const;
     void ForceReleaseObject(unsigned __int64 aObject);
     void HandleChanged(unsigned __int64 aOldHandle, unsigned __int64 aNewHandle);
     void DumpDistanceInfoToLog() const;
-    void DumpEventInformationToLog(const char *apLinePrefix, unsigned __int64 aObject, const BSFixedString &aScriptName, BSScript::ErrorLogger &arLogger) const;
+    void DumpEventInformationToLog(const char *apLinePrefix, unsigned __int64 aObject, const BSFixedString &aScriptName,
+                                   BSScript::ErrorLogger &arLogger) const;
 private:
     DistanceEventHandler &operator=(const DistanceEventHandler &);
-    void RegisterForDistanceEventImpl(const BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount> &apObject, unsigned __int64 ahObj1, unsigned __int64 ahObj2, unsigned char aeType, float afDistance);
-    BSTSmartPointer<BSScript::IVirtualMachine, BSTSmartPointerIntrusiveRefCount> pVM;
+    void RegisterForDistanceEventImpl(const BSTSmartPointer<BSScript::Object> &apObject, unsigned __int64 ahObj1, unsigned __int64 ahObj2,
+                                      unsigned char aeType, float afDistance);
+    BSTSmartPointer<BSScript::IVirtualMachine> pVM;
     BSSpinLock DistanceLock;
-    BSTArray<BSTSmartPointer<Internal::DistanceEventData, BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator> DistanceEventA;
+    BSTArray<BSTSmartPointer<Internal::DistanceEventData>> DistanceEventA;
 };
 
 }  // namespace GameScript

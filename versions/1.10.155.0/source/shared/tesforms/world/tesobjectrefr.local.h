@@ -1,4 +1,5 @@
 #pragma once
+#include "bscore/bstscattertable.h"
 #include "bscore/bsttuple.h"
 #include "bscore/bscoretypes.h"
 #include "bscore/bsscraparray.h"

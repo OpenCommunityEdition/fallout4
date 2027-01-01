@@ -17,7 +17,9 @@ inline unsigned int NiPick::GetSize() {
 inline NiPick::Record::Record(NiAVObject *pObject)
     : m_intersect(NiPoint3::ZERO), m_normal(NiPoint3::ZERO), m_fDistance(0.0f), m_texture(NiPoint2::ZERO), m_usTriangleIndex(0) {
     Initialize(pObject);
-    m_usVertexIndex[0] = m_usVertexIndex[1] = m_usVertexIndex[2] = 0;
+    m_usVertexIndex[0] = 0;
+    m_usVertexIndex[1] = 0;
+    m_usVertexIndex[2] = 0;
     m_color = NiColorA::BLACK;
 }
 

@@ -11,12 +11,20 @@
 #include "bssystem/bsfixedstring.h"
 #include "bssystem/bstsmartpointer.h"
 
-class BSTArrayHeapAllocator;
 template <class T, class U> class BSTScrapHashMap;
 template <class T> class BSScrapArray;
-template <class T> struct BSTSmartPointerIntrusiveRefCount;
-namespace BSScript { class ErrorLogger; class IFunction; class ObjectTypeInfo; class PropertyGroupInfo; }
-namespace BSScript { namespace Internal { struct LinkedType; }}
+
+namespace BSScript {
+class ErrorLogger;
+class IFunction;
+class ObjectTypeInfo;
+class PropertyGroupInfo;
+}
+
+namespace BSScript {
+namespace Internal {
+struct LinkedType;
+}}
 
 #undef BS_FILE
 #define BS_FILE "g:\\_f4\\code\\gamesln\\bsscript\\BSScriptObjectTypeInfo.h"
@@ -69,12 +77,12 @@ public:
         PropertyTypeInfo info;
     };
     struct NamedStateInfo {
-        const BSTSmartPointer<IFunction, BSTSmartPointerIntrusiveRefCount> *QMemberFunctions() const {
-            return reinterpret_cast<const BSTSmartPointer<IFunction, BSTSmartPointerIntrusiveRefCount> *>(reinterpret_cast<const char *>(this) + uiMemberFunctionOffset);
+        const BSTSmartPointer<IFunction> *QMemberFunctions() const {
+            return reinterpret_cast<const BSTSmartPointer<IFunction> *>(reinterpret_cast<const char *>(this) + uiMemberFunctionOffset);
         }
 
-        BSTSmartPointer<IFunction, BSTSmartPointerIntrusiveRefCount> *QMemberFunctions() {
-            return reinterpret_cast<BSTSmartPointer<IFunction, BSTSmartPointerIntrusiveRefCount> *>(reinterpret_cast<char *>(this) + uiMemberFunctionOffset);
+        BSTSmartPointer<IFunction> *QMemberFunctions() {
+            return reinterpret_cast<BSTSmartPointer<IFunction> *>(reinterpret_cast<char *>(this) + uiMemberFunctionOffset);
         }
 
         BSFixedString name;
@@ -89,7 +97,7 @@ public:
     struct UnlinkedNativeFunction {
         UnlinkedNativeFunction(UnlinkedNativeFunction *apNext, IFunction *apFunc) : pNext(apNext), spFunc(apFunc) {}
         UnlinkedNativeFunction *pNext;
-        BSTSmartPointer<IFunction, BSTSmartPointerIntrusiveRefCount> spFunc;
+        BSTSmartPointer<IFunction> spFunc;
     };
     enum LinkValidState {
         NOT_LINKED,
@@ -109,7 +117,7 @@ public:
     bool QValid() const { return eLinkedValid == LINKED_VALID; }
     bool QLinked() const { return eLinkedValid == LINKED_INVALID || eLinkedValid == LINKED_VALID; }
     const BSFixedString &QName() const { return sName; }
-    void QParent(BSTSmartPointer<ObjectTypeInfo, BSTSmartPointerIntrusiveRefCount> &apParent) const { apParent = pParentTypeInfo; }
+    void QParent(BSTSmartPointer<ObjectTypeInfo> &apParent) const { apParent = pParentTypeInfo; }
     bool HasUserFlag(const BSFixedString &asFlagName, bool abCheckValid) const;
     unsigned int GetUserFlagValue(const BSFixedString &asFlagName, bool abCheckValid) const;
     bool QConst() const { return bConst; }
@@ -133,12 +141,14 @@ public:
     PropertyTypeInfo GetProperty(const BSFixedString &asName, bool abCheckValid) const;
     bool PropertyHasUserFlag(const BSFixedString &asName, const BSFixedString &asFlagName, bool abCheckValid) const;
     bool HasStaticFunction(const BSFixedString &asName, bool abCheckValid) const;
-    bool GetStaticFunction(const BSFixedString &asName, BSTSmartPointer<IFunction, BSTSmartPointerIntrusiveRefCount> &apFunc, bool abCheckValid) const;
+    bool GetStaticFunction(const BSFixedString &asName, BSTSmartPointer<IFunction> &apFunc, bool abCheckValid) const;
     bool StaticFunctionHasUserFlag(const BSFixedString &asName, const BSFixedString &asFlagName, bool abCheckValid) const;
     bool HasState(const BSFixedString &asName, bool abCheckValid) const;
     bool HasStateFunction(const BSFixedString &asStateName, const BSFixedString &asFunctionName, bool abCheckValid) const;
-    bool GetStateFunction(const BSFixedString &asStateName, const BSFixedString &asFunctionName, BSTSmartPointer<IFunction, BSTSmartPointerIntrusiveRefCount> &apFunc, bool abCheckValid) const;
-    bool StateFunctionHasUserFlag(const BSFixedString &asStateName, const BSFixedString &asFunctionName, const BSFixedString &asFlagName, bool abCheckValid) const;
+    bool GetStateFunction(const BSFixedString &asStateName, const BSFixedString &asFunctionName, BSTSmartPointer<IFunction> &apFunc,
+                          bool abCheckValid) const;
+    bool StateFunctionHasUserFlag(const BSFixedString &asStateName, const BSFixedString &asFunctionName, const BSFixedString &asFlagName,
+                                  bool abCheckValid) const;
     unsigned int GetVariableCount() const;
     unsigned int GetLocalVariableCount() const { return uiVariableCount; }
     void GetVariableHash(BSTScrapHashMap<BSFixedString, unsigned int> &arOutMemberVariableHash, bool abIncludeParents) const;
@@ -146,9 +156,11 @@ public:
     bool GetNameForVariable(BSFixedString &arOutName, unsigned int auiMemberIndex) const;
     void ConstructObjectMemberVars(Variable *apVars) const;
     unsigned int GetVariableIndex(const BSFixedString &asName) const;
-    void MergePropertyGroups(BSTArray<BSTSmartPointer<PropertyGroupInfo, BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator> &arkMergedGroupInfos, ParentTraversalOrder aeTraverseParents) const;
+    void MergePropertyGroups(BSTArray<BSTSmartPointer<PropertyGroupInfo>> &arkMergedGroupInfos,
+                             ParentTraversalOrder aeTraverseParents) const;
     bool HasPropertyGroups() const;
     bool PropertyGroupHasUserFlag(const BSFixedString &asName, const BSFixedString &asFlagName, bool abCheckValid) const;
+
     // These call a functor for the members of the type, and those of its parents as aeTraverseParents says, until it returns Stop.
     template <class T>
     BSContainer::ForEachResult ForEachVariable(const T &aFunctor, ParentTraversalOrder aeTraverseParents) const {
@@ -175,12 +187,14 @@ public:
     BSContainer::ForEachResult ForEachState(T &arFunctor, ParentTraversalOrder aeTraverseParents) const;
 
     template <class T>
-    BSContainer::ForEachResult ForEachStateFunction(const BSFixedString &asStateName, const T &aFunctor, ParentTraversalOrder aeTraverseParents) const {
+    BSContainer::ForEachResult ForEachStateFunction(const BSFixedString &asStateName, const T &aFunctor,
+                                                    ParentTraversalOrder aeTraverseParents) const {
         return ForEachStateFunction(asStateName, const_cast<T &>(aFunctor), aeTraverseParents);
     }
 
     template <class T>
-    BSContainer::ForEachResult ForEachStateFunction(const BSFixedString &asStateName, T &arFunctor, ParentTraversalOrder aeTraverseParents) const;
+    BSContainer::ForEachResult ForEachStateFunction(const BSFixedString &asStateName, T &arFunctor,
+                                                    ParentTraversalOrder aeTraverseParents) const;
 
     template <class T>
     BSContainer::ForEachResult ForEachStateFunction(const T &aFunctor, ParentTraversalOrder aeTraverseParents) const {
@@ -205,12 +219,16 @@ private:
     void Clear(bool abForReload);
     bool CopyFromLinkedData(const Internal::LinkedType &arLinkedData, ErrorLogger &arErrorLogger);
     bool BindNativeFunction(IFunction *apFunction, ErrorLogger &arErrorLogger);
-    void MergePropertyGroupsImpl(BSTArray<BSTSmartPointer<PropertyGroupInfo, BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator> &arkMergedGroupInfos, ParentTraversalOrder aeTraverseParents) const;
-    static void FindOrCreatePropertyGroupForMerge(BSTArray<BSTSmartPointer<PropertyGroupInfo, BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator> &arkMergedGroupInfos, const BSFixedString &asGroupName, const BSFixedString &asDocString, BSTSmartPointer<PropertyGroupInfo, BSTSmartPointerIntrusiveRefCount> &arkOutput);
+    void MergePropertyGroupsImpl(BSTArray<BSTSmartPointer<PropertyGroupInfo>> &arkMergedGroupInfos,
+                                 ParentTraversalOrder aeTraverseParents) const;
+    static void FindOrCreatePropertyGroupForMerge(BSTArray<BSTSmartPointer<PropertyGroupInfo>> &arkMergedGroupInfos,
+                                                  const BSFixedString &asGroupName, const BSFixedString &asDocString,
+                                                  BSTSmartPointer<PropertyGroupInfo> &arkOutput);
     const UserFlagInfo *QUserFlags() const { return static_cast<const UserFlagInfo *>(pData); }
     UserFlagInfo *QUserFlags() { return static_cast<UserFlagInfo *>(pData); }
     const UserFlagInfo *FindLinkedUserFlag(const char *aspName) const { return LinearSearch(QUserFlags(), uiUserFlagCount, aspName); }
-    UserFlagInfo *FindLinkedUserFlag(const char *aspName) { return const_cast<UserFlagInfo *>(LinearSearch(QUserFlags(), uiUserFlagCount, aspName)); }
+    UserFlagInfo *FindLinkedUserFlag(const char *aspName) { return const_cast<UserFlagInfo *>(LinearSearch(QUserFlags(), uiUserFlagCount,
+                                                                aspName)); }
     const VariableInfo *QVariables() const { return reinterpret_cast<const VariableInfo *>(QUserFlags() + uiUserFlagCount); }
     VariableInfo *QVariables() { return reinterpret_cast<VariableInfo *>(QUserFlags() + uiUserFlagCount); }
     const VariableInfo *FindLinkedVariable(const char *aspName) const { return BinarySearch(QVariables(), uiVariableCount, aspName); }
@@ -221,24 +239,54 @@ private:
     const PropertyInfo *QProperties() const { return reinterpret_cast<const PropertyInfo *>(QInitialValues() + uiInitialValueCount); }
     PropertyInfo *QProperties() { return reinterpret_cast<PropertyInfo *>(QInitialValues() + uiInitialValueCount); }
     const PropertyInfo *FindLinkedProperty(const char *aspName) const { return BinarySearch(QProperties(), uiPropertyCount, aspName); }
-    PropertyInfo *FindLinkedProperty(const char *aspName) { return const_cast<PropertyInfo *>(BinarySearch(QProperties(), uiPropertyCount, aspName)); }
-    const BSTSmartPointer<IFunction, BSTSmartPointerIntrusiveRefCount> *QStaticFunctions() const { return reinterpret_cast<const BSTSmartPointer<IFunction, BSTSmartPointerIntrusiveRefCount> *>(QProperties() + uiPropertyCount); }
-    BSTSmartPointer<IFunction, BSTSmartPointerIntrusiveRefCount> *QStaticFunctions() { return reinterpret_cast<BSTSmartPointer<IFunction, BSTSmartPointerIntrusiveRefCount> *>(QProperties() + uiPropertyCount); }
-    const BSTSmartPointer<IFunction, BSTSmartPointerIntrusiveRefCount> *FindLinkedStaticFunction(const char *aspName) const { return BinarySearch(QStaticFunctions(), uiStaticFunctionCount, aspName); }
-    BSTSmartPointer<IFunction, BSTSmartPointerIntrusiveRefCount> *FindLinkedStaticFunction(const char *aspName) { return const_cast<BSTSmartPointer<IFunction, BSTSmartPointerIntrusiveRefCount> *>(BinarySearch(QStaticFunctions(), uiStaticFunctionCount, aspName)); }
-    const BSTSmartPointer<IFunction, BSTSmartPointerIntrusiveRefCount> *QEmptyStateMemberFunctions() const { return QStaticFunctions() + uiStaticFunctionCount; }
-    BSTSmartPointer<IFunction, BSTSmartPointerIntrusiveRefCount> *QEmptyStateMemberFunctions() { return QStaticFunctions() + uiStaticFunctionCount; }
-    const BSTSmartPointer<IFunction, BSTSmartPointerIntrusiveRefCount> *FindLinkedEmptyStateMemberFunction(const char *aspName) const { return BinarySearch(QEmptyStateMemberFunctions(), uiEmptyStateMemberFunctionCount, aspName); }
-    BSTSmartPointer<IFunction, BSTSmartPointerIntrusiveRefCount> *FindLinkedEmptyStateMemberFunction(const char *aspName) { return const_cast<BSTSmartPointer<IFunction, BSTSmartPointerIntrusiveRefCount> *>(BinarySearch(QEmptyStateMemberFunctions(), uiEmptyStateMemberFunctionCount, aspName)); }
-    const NamedStateInfo *QNamedStates() const { return reinterpret_cast<const NamedStateInfo *>(QEmptyStateMemberFunctions() + uiEmptyStateMemberFunctionCount); }
-    NamedStateInfo *QNamedStates() { return reinterpret_cast<NamedStateInfo *>(QEmptyStateMemberFunctions() + uiEmptyStateMemberFunctionCount); }
+    PropertyInfo *FindLinkedProperty(const char *aspName) { return const_cast<PropertyInfo *>(BinarySearch(QProperties(), uiPropertyCount,
+                                                                aspName)); }
+
+    const BSTSmartPointer<IFunction> *QStaticFunctions() const {
+        return reinterpret_cast<const BSTSmartPointer<IFunction> *>(QProperties() + uiPropertyCount);
+    }
+
+    BSTSmartPointer<IFunction> *QStaticFunctions() {
+        return reinterpret_cast<BSTSmartPointer<IFunction> *>(QProperties() + uiPropertyCount);
+    }
+
+    const BSTSmartPointer<IFunction> *FindLinkedStaticFunction(const char *aspName) const { return BinarySearch(QStaticFunctions(),
+                                                                uiStaticFunctionCount, aspName); }
+
+    BSTSmartPointer<IFunction> *FindLinkedStaticFunction(const char *aspName) {
+        return const_cast<BSTSmartPointer<IFunction> *>(BinarySearch(QStaticFunctions(), uiStaticFunctionCount, aspName));
+    }
+
+    const BSTSmartPointer<IFunction> *QEmptyStateMemberFunctions() const { return QStaticFunctions() + uiStaticFunctionCount; }
+    BSTSmartPointer<IFunction> *QEmptyStateMemberFunctions() { return QStaticFunctions() + uiStaticFunctionCount; }
+
+    const BSTSmartPointer<IFunction> *FindLinkedEmptyStateMemberFunction(const char *aspName) const {
+        return BinarySearch(QEmptyStateMemberFunctions(), uiEmptyStateMemberFunctionCount, aspName);
+    }
+
+    BSTSmartPointer<IFunction> *FindLinkedEmptyStateMemberFunction(const char *aspName) {
+        return const_cast<BSTSmartPointer<IFunction> *>(BinarySearch(QEmptyStateMemberFunctions(), uiEmptyStateMemberFunctionCount,
+                                                                    aspName));
+    }
+
+    const NamedStateInfo *QNamedStates() const {
+        return reinterpret_cast<const NamedStateInfo *>(QEmptyStateMemberFunctions() + uiEmptyStateMemberFunctionCount);
+    }
+
+    NamedStateInfo *QNamedStates() {
+        return reinterpret_cast<NamedStateInfo *>(QEmptyStateMemberFunctions() + uiEmptyStateMemberFunctionCount);
+    }
+
     const NamedStateInfo *FindLinkedState(const char *aspName) const { return BinarySearch(QNamedStates(), uiNamedStateCount, aspName); }
-    const BSTSmartPointer<IFunction, BSTSmartPointerIntrusiveRefCount> *FindLinkedStateFunction(const NamedStateInfo *apState, const char *aspName) const {
+
+    const BSTSmartPointer<IFunction> *FindLinkedStateFunction(const NamedStateInfo *apState, const char *aspName) const {
         return BinarySearch(apState->QMemberFunctions(), apState->uiMemberFunctionCount, aspName);
     }
-    BSTSmartPointer<IFunction, BSTSmartPointerIntrusiveRefCount> *FindLinkedStateFunction(const NamedStateInfo *apState, const char *aspName) {
-        return const_cast<BSTSmartPointer<IFunction, BSTSmartPointerIntrusiveRefCount> *>(BinarySearch(apState->QMemberFunctions(), apState->uiMemberFunctionCount, aspName));
+
+    BSTSmartPointer<IFunction> *FindLinkedStateFunction(const NamedStateInfo *apState, const char *aspName) {
+        return const_cast<BSTSmartPointer<IFunction> *>(BinarySearch(apState->QMemberFunctions(), apState->uiMemberFunctionCount, aspName));
     }
+
     const void *QVariableUserFlags() const { return QNamedStates() + uiNamedStateCount; }
     void *QVariableUserFlags() { return QNamedStates() + uiNamedStateCount; }
 
@@ -249,7 +297,7 @@ private:
     const T *LinearSearch(const T *apBase, unsigned int auiCount, const char *asName) const;
 
     IFunction *FindUnlinkedFunction(bool abStatic, const BSFixedString &asState, const BSFixedString &asName) const;
-    const char *GetItemName(const BSTSmartPointer<IFunction, BSTSmartPointerIntrusiveRefCount> &arItem) const { return arItem->GetName(); }
+    const char *GetItemName(const BSTSmartPointer<IFunction> &arItem) const { return arItem->GetName(); }
     const char *GetItemName(const UserFlagInfo &arItem) const { return arItem.QName(); }
     const char *GetItemName(const PropertyInfo &arItem) const { return arItem.name; }
     const char *GetItemName(const NamedStateInfo &arItem) const { return arItem.name; }
@@ -258,9 +306,9 @@ public:
     static const unsigned int uiInvalidMemberVarIndexC = 0xffffffff;
 private:
     BSFixedString sName;
-    BSTSmartPointer<ObjectTypeInfo, BSTSmartPointerIntrusiveRefCount> pParentTypeInfo;
+    BSTSmartPointer<ObjectTypeInfo> pParentTypeInfo;
     BSFixedString sDocString;
-    BSTArray<BSTSmartPointer<PropertyGroupInfo, BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator> kPropertyGroups;
+    BSTArray<BSTSmartPointer<PropertyGroupInfo>> kPropertyGroups;
     unsigned int eLinkedValid : 2;
     unsigned int bConst : 1;
     unsigned int uiUserFlagCount : 5;
@@ -290,12 +338,13 @@ public:
 private:
     PropertyGroupInfo(const BSFixedString &asGroupName, const BSFixedString &asDocString, unsigned int auiUserFlags)
         : sGroupName(asGroupName), sDocString(asDocString), uiUserFlags(auiUserFlags) {}
+
     PropertyGroupInfo(const PropertyGroupInfo &);
     PropertyGroupInfo &operator=(const PropertyGroupInfo &);
     BSFixedString sGroupName;
     BSFixedString sDocString;
     unsigned int uiUserFlags;
-    BSTArray<BSFixedString, BSTArrayHeapAllocator> kPropertyNames;
+    BSTArray<BSFixedString> kPropertyNames;
 };
 
 template <class T>
@@ -329,7 +378,8 @@ BSContainer::ForEachResult ObjectTypeInfo::ForEachVariable(T &arFunctor, ParentT
             eContinue = pParentTypeInfo->ForEachVariable(arFunctor, aeTraverseParents);
 
         BSBitReader flagReader(QVariableUserFlags());
-        for (const VariableInfo *pVar = QVariables(), *pEnd = pVar + uiVariableCount; pVar != pEnd && eContinue == BSContainer::Continue; ++pVar) {
+        for (const VariableInfo *pVar = QVariables(),
+             *pEnd = pVar + uiVariableCount; pVar != pEnd && eContinue == BSContainer::Continue; ++pVar) {
             unsigned int uiFlags = 0;
             if (uiVariableUserFlagCount > 0) {
                 if (uiVariableUserFlagCount < 32)
@@ -353,7 +403,8 @@ BSContainer::ForEachResult ObjectTypeInfo::ForEachProperty(T &arFunctor, ParentT
         if (aeTraverseParents == PARENTS_FIRST && pParentTypeInfo)
             eContinue = pParentTypeInfo->ForEachProperty(arFunctor, aeTraverseParents);
 
-        for (const PropertyInfo *pProp = QProperties(), *pEnd = pProp + uiPropertyCount; pProp != pEnd && eContinue == BSContainer::Continue; ++pProp)
+        for (const PropertyInfo *pProp = QProperties(),
+             *pEnd = pProp + uiPropertyCount; pProp != pEnd && eContinue == BSContainer::Continue; ++pProp)
             eContinue = arFunctor(pProp->name, pProp->info);
 
         if (aeTraverseParents == PARENTS_LAST && pParentTypeInfo && eContinue == BSContainer::Continue)
@@ -370,7 +421,8 @@ BSContainer::ForEachResult ObjectTypeInfo::ForEachState(T &arFunctor, ParentTrav
             eContinue = pParentTypeInfo->ForEachState(arFunctor, aeTraverseParents);
 
         eContinue = arFunctor(*this, Constants::sEmptyStateNameC);
-        for (const NamedStateInfo *pState = QNamedStates(), *pEnd = pState + uiNamedStateCount; pState != pEnd && eContinue == BSContainer::Continue;
+        for (const NamedStateInfo *pState = QNamedStates(),
+             *pEnd = pState + uiNamedStateCount; pState != pEnd && eContinue == BSContainer::Continue;
              ++pState)
             eContinue = arFunctor(*this, pState->name);
 
@@ -389,13 +441,15 @@ BSContainer::ForEachResult ObjectTypeInfo::ForEachStateFunction(const BSFixedStr
             eContinue = pParentTypeInfo->ForEachStateFunction(asStateName, arFunctor, aeTraverseParents);
 
         if (asStateName == Constants::sEmptyStateNameC) {
-            for (const BSTSmartPointer<IFunction, BSTSmartPointerIntrusiveRefCount> *ppFunc = QEmptyStateMemberFunctions(), *pEnd = ppFunc + uiEmptyStateMemberFunctionCount; ppFunc != pEnd && eContinue == BSContainer::Continue;
+            for (const BSTSmartPointer<IFunction> *ppFunc = QEmptyStateMemberFunctions(),
+                 *pEnd = ppFunc + uiEmptyStateMemberFunctionCount; ppFunc != pEnd && eContinue == BSContainer::Continue;
                  ++ppFunc)
                 eContinue = arFunctor(ppFunc->GetPtr());
         } else {
             const NamedStateInfo *pState = FindLinkedState(asStateName);
             if (pState) {
-                for (const BSTSmartPointer<IFunction, BSTSmartPointerIntrusiveRefCount> *ppFunc = pState->QMemberFunctions(), *pEnd = ppFunc + pState->uiMemberFunctionCount; ppFunc != pEnd && eContinue == BSContainer::Continue;
+                for (const BSTSmartPointer<IFunction> *ppFunc = pState->QMemberFunctions(),
+                     *pEnd = ppFunc + pState->uiMemberFunctionCount; ppFunc != pEnd && eContinue == BSContainer::Continue;
                      ++ppFunc)
                     eContinue = arFunctor(ppFunc->GetPtr());
             }

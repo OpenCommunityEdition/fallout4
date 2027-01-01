@@ -61,8 +61,8 @@ public:
     };
     struct InitParams {
         InitParams();
-        BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hWorkbenchFurniture;
-        BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hInventorySource;
+        BSPointerHandle<TESObjectREFR> hWorkbenchFurniture;
+        BSPointerHandle<TESObjectREFR> hInventorySource;
         InventoryInterface::Handle hItem;
         NiPointer<Actor> spActor;
         unsigned int Stack;
@@ -89,8 +89,8 @@ public:
             TESBoundObject *pObj;
         };
         const BGSConstructibleObject *pRecipe;
-        BSTArray<BSTTuple<TESForm *, BGSTypedFormValuePair::SharedVal>, BSTArrayHeapAllocator> *pRequiredItems;
-        BSTArray<BSTTuple<BGSPerk *, unsigned int>, BSTArrayHeapAllocator> RequiredPerksA;
+        BSTArray<BSTTuple<TESForm *, BGSTypedFormValuePair::SharedVal> > *pRequiredItems;
+        BSTArray<BSTTuple<BGSPerk *, unsigned int> > RequiredPerksA;
         unsigned char cRank;
         unsigned char Index;
     };
@@ -119,7 +119,7 @@ public:
     void PlayCraftingUseSound(TESForm *apComponent, bool abIsFinalSound);
     void QueueCraftingComponent(TESForm *apComponent);
     void StartCraftingSoundLoop(const BGSSoundDescriptorForm *apLoop);
-    bool GenerateBestRecipe(BSTArray<BSTTuple<TESForm *, BGSTypedFormValuePair::SharedVal>, BSTArrayHeapAllocator> *apRequiredItemA,
+    bool GenerateBestRecipe(BSTArray<BSTTuple<TESForm *, BGSTypedFormValuePair::SharedVal> > *apRequiredItemA,
                             const BGSInventoryList &arList, BSScrapArray<BSTTuple<TESBoundObject *, unsigned int> > &arOutItemA);
     void QueueHide() { bQueueHide = true; }
     void SetHiding();
@@ -135,10 +135,10 @@ protected:
     void RemoveItemFromWorkshopContainers(TESBoundObject *apObj, unsigned int auiCount);
     NiPointer<TESObjectREFR> spSharedContainerRef;
     NiPointer<TESObjectREFR> spWorkbenchContainerRef;
-    BSTArray<NiPointer<TESObjectREFR>, BSTArrayHeapAllocator> SharedContainersA;
+    BSTArray<NiPointer<TESObjectREFR> > SharedContainersA;
     Inventory3DManager _3DModelManager;
     BGSInventoryList OptimizedAutoBuildInv;
-    BSTArray<WorkbenchMenuBase::ModChoiceData, BSTArrayHeapAllocator> ModChoiceArray;
+    BSTArray<WorkbenchMenuBase::ModChoiceData> ModChoiceArray;
     unsigned int uiModChoiceIndex;
     unsigned int uiLastModChoiceIndex;
     bool bRepairing;
@@ -147,9 +147,9 @@ protected:
     bool VATSWasEnabled;
 private:
     NiPointer<TESObjectREFR> spWorkbenchRef;
-    BSTSmartPointer<ExtraDataList, BSTSmartPointerIntrusiveRefCount> spRecipeExtraDataList;
+    BSTSmartPointer<ExtraDataList> spRecipeExtraDataList;
     NiPointer<NiNode> spdbItem3DGeometry;
-    BSTArray<TESForm *, BSTArrayHeapAllocator> QueuedCraftingComponentsA;
+    BSTArray<TESForm *> QueuedCraftingComponentsA;
     unsigned __int64 uiSoundTimer;
     WorkbenchMenuBase::HighlightMode eHighlightMode;
     Rumble::AutoRumblePause AutoRumblePause;

@@ -35,7 +35,7 @@ class InterpValue {
 public:
     InterpValue(unsigned short);
     InterpValue(float);
-    InterpValue();
+    InterpValue() : usValue(0) {}
     float QFloat() const;
     void Set(unsigned short);
     void Set(float);
@@ -104,7 +104,7 @@ public:
     float QMaxF() const { return Data.mm.Max.f; }
     TESForm *QForm() const { return Data.pform; }
     float QStep() const { return sStep * 0.01f; }
-    void SetStep(float afVal);
+    void SetStep(float afVal) { sStep = static_cast<int>(afVal * 100.0f); }
     unsigned int QPairFormID() const { return Data.fv.iFormID; }
     float QPairValue() const { return Data.fv.fValue; }
     unsigned int GetSaveSize() const { return 24; }

@@ -1,4 +1,7 @@
 #pragma once
+#include "bscore/bstarrayalg.h"
+#include "bscore/bstscattertable.h"
+#include "bscore/bsthashmap.h"
 #include "bssystem/bsfixedstring.h"
 
 class BGSBaseAlias;

@@ -7,7 +7,7 @@ struct hknpBodyId;
 
 class hknpViewerColorScheme {
 public:
-    virtual ~hknpViewerColorScheme();
+    virtual ~hknpViewerColorScheme() {}
     virtual unsigned int getBodyColor(const hknpWorld *, hknpBodyId, hknpViewer *) const = 0;
     virtual bool isBodyVisible(const hknpWorld *, hknpBodyId, hknpViewer *) const = 0;
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hknpViewerColorScheme);

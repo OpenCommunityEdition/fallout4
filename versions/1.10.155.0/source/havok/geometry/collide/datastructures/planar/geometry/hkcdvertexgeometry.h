@@ -20,10 +20,10 @@ public:
     struct Vertex {
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(Vertex);
         void setPlanesAndId(hkHandle<unsigned int, 268435455, hkcdPlanarGeometryPrimitives::PlaneIdDiscriminant>, hkHandle<unsigned int, 268435455, hkcdPlanarGeometryPrimitives::PlaneIdDiscriminant>, hkHandle<unsigned int, 268435455, hkcdPlanarGeometryPrimitives::PlaneIdDiscriminant>, int);
-        hkIntVector &accessPlanes();
-        const hkIntVector &getPlanes() const;
-        hkIntVector &accessPosition();
-        const hkIntVector &getPosition() const;
+        hkIntVector &accessPlanes() { return m_planes; }
+        const hkIntVector &getPlanes() const { return m_planes; }
+        hkIntVector &accessPosition() { return m_pos; }
+        const hkIntVector &getPosition() const { return m_pos; }
     protected:
         hkIntVector m_planes;
         hkIntVector m_pos;
@@ -35,7 +35,7 @@ public:
         hkHandle<unsigned int, 268435455, hkcdPlanarGeometryPrimitives::PlaneIdDiscriminant> getPlaneId() const;
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(Line);
         void set(hkHandle<unsigned int, 268435455, hkcdPlanarGeometryPrimitives::PlaneIdDiscriminant>, hkHandle<unsigned int, 268435455, hkcdPlanarGeometryPrimitives::PlaneIdDiscriminant>, hkHandle<unsigned int, 4294967295, LineIdDiscriminant>);
-        const hkIntVector &getPlanes() const;
+        const hkIntVector &getPlanes() const { return m_data; }
         void setId(hkHandle<unsigned int, 4294967295, LineIdDiscriminant>);
     protected:
         hkIntVector m_data;
@@ -58,8 +58,8 @@ public:
         bool hasVertex(int) const;
         void setLineId(hkHandle<unsigned int, 4294967295, LineIdDiscriminant>);
         hkHandle<unsigned int, 4294967295, LineIdDiscriminant> getLineId() const;
-        const hkIntVector &getVertices() const;
-        hkIntVector &accessVertices();
+        const hkIntVector &getVertices() const { return m_data; }
+        hkIntVector &accessVertices() { return m_data; }
     protected:
         hkIntVector m_data;
     };
@@ -76,10 +76,16 @@ public:
     };
     struct VPolygon {
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(VPolygon);
-        unsigned int getMaterialId() const;
-        void setMaterialId(int);
-        unsigned int getUserData() const;
-        void setUserData(unsigned int);
+        unsigned int getMaterialId() const { return m_materialId & 0x1FFFFFFF; }
+        void setMaterialId(int value) {
+            m_materialId &= ~0x1FFFFFFF;
+            m_materialId |= value & 0x1FFFFFFF;
+        }
+        unsigned int getUserData() const { return m_userData & 0x1FFFFFFF; }
+        void setUserData(unsigned int value) {
+            m_userData &= ~0x1FFFFFFF;
+            m_userData |= value & 0x1FFFFFFF;
+        }
         hkHandle<unsigned int, 4294967295, EdgeIdDiscriminant> getBoundaryEdgeId(int) const;
         void setBoundaryEdgeId(int, hkHandle<unsigned int, 4294967295, EdgeIdDiscriminant>);
     protected:

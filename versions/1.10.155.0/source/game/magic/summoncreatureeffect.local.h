@@ -1,5 +1,6 @@
 #pragma once
 #include "bscore/bstevent.h"
+#include "bssystem/bstsmartpointer.h"
 #include "game/magic/referenceeffect.h"
 #include "game/savegame/buffers/bgsloadgamesubbuffer.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
@@ -16,7 +17,6 @@ class BShkbAnimationGraph;
 class NiAVObject;
 class NiRTTI;
 struct BSAnimationGraphEvent;
-template <class T, template <class> class U> class BSTSmartPointer;
 template <class T> class BSTEventSource;
 template <class T> struct BSTSmartPointerIntrusiveRefCount;
 
@@ -38,7 +38,7 @@ public:
 protected:
     bool CheckArtReady();
 private:
-    virtual bool SetupAnimEventSinks(const BSTSmartPointer<BShkbAnimationGraph, BSTSmartPointerIntrusiveRefCount> &arspAnimGraph);
+    virtual bool SetupAnimEventSinks(const BSTSmartPointer<BShkbAnimationGraph> &arspAnimGraph);
 public:
     static const NiRTTI ms_RTTI;
 private:

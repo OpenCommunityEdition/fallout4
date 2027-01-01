@@ -32,10 +32,10 @@ public:
     virtual bool IsEqual(NiObject *pkObject);
     static NiObject *CreateObject();
 protected:
-    void SetField(unsigned short uVal, unsigned short uMask, unsigned short uPos);
+    void SetField(unsigned short uVal, unsigned short uMask, unsigned short uPos) { m_uFlags.SetField(uVal, uMask, uPos); }
     unsigned short GetField(unsigned short uMask, unsigned short uPos) const { return m_uFlags.GetField(uMask, uPos); }
-    void SetBit(bool, unsigned short);
-    bool GetBit(unsigned short) const;
+    void SetBit(bool bVal, unsigned short uMask) { m_uFlags.SetBit(bVal, uMask); }
+    bool GetBit(unsigned short uMask) const { return m_uFlags.GetBit(uMask); }
 public:
     NiBillboardNode();
     void SetMode(FaceMode eMode);

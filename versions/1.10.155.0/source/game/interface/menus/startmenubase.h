@@ -1,5 +1,7 @@
 #pragma once
 #include <memory>
+#include "bscore/bsstring.h"
+#include "bscore/bstarray.h"
 #include "bscore/bstoptional.h"
 #include "bsmenu/components/bsgfxshaderfxtarget.h"
 #include "game/gameenums.h"
@@ -13,8 +15,6 @@ class InputEvent;
 class StartMenuBase;
 class ThumbstickEvent;
 class UIMessage;
-template <class T, class U> class BSTArray;
-template <class T, int U, template <class, int> class V> class BSStringT;
 template <class T, int U> class DynamicMemoryManagementPol;
 
 namespace nsStartMenuBase {
@@ -94,7 +94,7 @@ public:
     virtual void PreDisplay();
     static bool QQuittingToMainMenu();
     static void InitialGetBlacklistCallback(BSPlatform::BNetResult aeResult, unsigned __int64 aRequestID,
-                                            const BSTArray<BSStringT<char, -1, DynamicMemoryManagementPol>, BSTArrayHeapAllocator> &arBlacklist);
+                                            const BSTArray<BSString > &arBlacklist);
 protected:
     bool GetHasSavedGames() const;
     void OnSaveLoadPress(Scaleform::GFx::Value &arSaveList, unsigned char auiBatchSize, bool aSetContinueCharacter);
@@ -138,41 +138,41 @@ private:
     static bool QuittingToMainMenu;
     static unsigned int DLC_DataVersion;
 protected:
-    std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > pMainPanel;
-    std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > pVersionText;
-    std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > pMainPanelBackground;
-    std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > pLoadPanelBackground;
-    std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > pLoadPanelBrackets;
-    std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > pLoadPanelList;
-    std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > pLoadPanelPlayerInfo;
-    std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > pConfirmText;
-    std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > pLevelText;
-    std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > pPlaytimeText;
-    std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > pLocationText;
-    std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > pLevelMeter;
-    std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > pModsLoadedText;
-    std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > pSettingsCategoryList;
-    std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > pSettingsList;
-    std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > pDLCList;
-    std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > pLoadingIcon;
-    std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > pColorReference;
-    std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > pSplashScreenText;
-    std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > pControlsPanel;
-    std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > pHelpPanelBackground;
-    std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > pHelpListBackground;
-    std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > pGamerTagPanel;
-    std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > pGamerTagText;
-    std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > pGamerTagIcon;
-    std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > pBethesdaLogo;
-    std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > pCharacterSelectList;
-    std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > pRemapPrompt;
-    std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > pSettingGuideText;
-    std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > pBlackBackground;
-    std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > pModManager;
-    std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > pDLCImageSizer;
-    std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > pDLCPanelBrackets;
-    std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > pLoginObj;
-    std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > pMotD;
+    std::unique_ptr<BSGFxShaderFXTarget> pMainPanel;
+    std::unique_ptr<BSGFxShaderFXTarget> pVersionText;
+    std::unique_ptr<BSGFxShaderFXTarget> pMainPanelBackground;
+    std::unique_ptr<BSGFxShaderFXTarget> pLoadPanelBackground;
+    std::unique_ptr<BSGFxShaderFXTarget> pLoadPanelBrackets;
+    std::unique_ptr<BSGFxShaderFXTarget> pLoadPanelList;
+    std::unique_ptr<BSGFxShaderFXTarget> pLoadPanelPlayerInfo;
+    std::unique_ptr<BSGFxShaderFXTarget> pConfirmText;
+    std::unique_ptr<BSGFxShaderFXTarget> pLevelText;
+    std::unique_ptr<BSGFxShaderFXTarget> pPlaytimeText;
+    std::unique_ptr<BSGFxShaderFXTarget> pLocationText;
+    std::unique_ptr<BSGFxShaderFXTarget> pLevelMeter;
+    std::unique_ptr<BSGFxShaderFXTarget> pModsLoadedText;
+    std::unique_ptr<BSGFxShaderFXTarget> pSettingsCategoryList;
+    std::unique_ptr<BSGFxShaderFXTarget> pSettingsList;
+    std::unique_ptr<BSGFxShaderFXTarget> pDLCList;
+    std::unique_ptr<BSGFxShaderFXTarget> pLoadingIcon;
+    std::unique_ptr<BSGFxShaderFXTarget> pColorReference;
+    std::unique_ptr<BSGFxShaderFXTarget> pSplashScreenText;
+    std::unique_ptr<BSGFxShaderFXTarget> pControlsPanel;
+    std::unique_ptr<BSGFxShaderFXTarget> pHelpPanelBackground;
+    std::unique_ptr<BSGFxShaderFXTarget> pHelpListBackground;
+    std::unique_ptr<BSGFxShaderFXTarget> pGamerTagPanel;
+    std::unique_ptr<BSGFxShaderFXTarget> pGamerTagText;
+    std::unique_ptr<BSGFxShaderFXTarget> pGamerTagIcon;
+    std::unique_ptr<BSGFxShaderFXTarget> pBethesdaLogo;
+    std::unique_ptr<BSGFxShaderFXTarget> pCharacterSelectList;
+    std::unique_ptr<BSGFxShaderFXTarget> pRemapPrompt;
+    std::unique_ptr<BSGFxShaderFXTarget> pSettingGuideText;
+    std::unique_ptr<BSGFxShaderFXTarget> pBlackBackground;
+    std::unique_ptr<BSGFxShaderFXTarget> pModManager;
+    std::unique_ptr<BSGFxShaderFXTarget> pDLCImageSizer;
+    std::unique_ptr<BSGFxShaderFXTarget> pDLCPanelBrackets;
+    std::unique_ptr<BSGFxShaderFXTarget> pLoginObj;
+    std::unique_ptr<BSGFxShaderFXTarget> pMotD;
     BSTOptional<DifficultyLevel> CurrentDisplayDifficultyLevel;
 private:
     Scaleform::GFx::Value SaveLoadPanelObj;

@@ -11,6 +11,8 @@ class hkQuaternionf {
 public:
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkQuaternionf);
     HK_DECLARE_POD_TYPE();
+    hkQuaternionf() {}
+    hkQuaternionf(float ix, float iy, float iz, float r);
     void operator=(const hkQuaternionf &q);
     void set(const hkRotationf &);
     void set(const hkSimdFloat32 &x, const hkSimdFloat32 &y, const hkSimdFloat32 &z, const hkSimdFloat32 &w);
@@ -36,11 +38,11 @@ public:
     void decomposeRestAxis(const hkVector4f &, hkQuaternionf &, hkSimdFloat32 &) const;
     void setSlerp(const hkQuaternionf &, const hkQuaternionf &, const hkSimdFloat32 &);
     void setBarycentric(const hkQuaternionf *, const hkVector4f &);
-    void setReal(float);
-    float getReal() const { return m_vec.m_quad.m128_f32[3]; }
+    void setReal(float r);
+    float getReal() const;
     const hkSimdFloat32 getRealPart() const;
-    void setRealPart(const hkSimdFloat32 &);
-    void setImag(const hkVector4f &);
+    void setRealPart(const hkSimdFloat32 &r);
+    void setImag(const hkVector4f &i);
     const hkVector4f &getImag() const;
     float getAngle() const;
     hkSimdFloat32 getAngleSr() const;
@@ -54,3 +56,5 @@ public:
     void setAndNormalize(const hkRotationf &);
     hkVector4f m_vec;
 };
+
+#include "havok/common/base/math/quaternion/hkquaternionf.inl"

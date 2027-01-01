@@ -1,4 +1,5 @@
 #pragma once
+#include "gamebryo/corelibs/nimain/niavobject.h"
 #include "bscore/bsttuple.h"
 #include "bscore/bsassert.h"
 #include "shared/misc/gridcell.h"
@@ -87,7 +88,7 @@ struct Event {
 private:
     Event(const LoadingStatusChanged::Event &abisLoading);
 public:
-    Event(bool abisLoading);
+    Event(bool abisLoading) : bisLoading(abisLoading) {}
     bool QIsLoading() const { return bisLoading; }
 private:
     LoadingStatusChanged::Event &operator=(const LoadingStatusChanged::Event &);
@@ -219,7 +220,7 @@ public:
     };
     class ParticleObjectCache {
     public:
-        ParticleObjectCache();
+        ParticleObjectCache() : pspClones(0), pNext(0) {}
         ~ParticleObjectCache();
         TES::ParticleObjectCache *QNext() { return pNext; }
         void SetNext(TES::ParticleObjectCache *apNext) { pNext = apNext; }
@@ -295,7 +296,7 @@ public:
     void TestAllCells(short aiControl, unsigned short aMode, unsigned short aCurrentSet, unsigned short aTotalSets, const char *apCellListFile, const char *apSpecifiedWorld);
     void ReportCellResults(short aControl, bool aIsInitialCall, bool aDiagnostics);
     void TestSubmergedObjects();
-    bool CellTestRunning();
+    bool CellTestRunning() { return bRunningCellTests != false || bRunningCellTests2 != false; }
     bool CellTestRunning2();
     bool CellGraphicsTestRunning();
     bool CellListGraphicsTestRunning();
@@ -392,9 +393,9 @@ public:
     int QSaveGridX() const;
     int QSaveGridY() const;
     unsigned int GetExteriorBufferSize() const;
-    TESObjectCELL *GetExteriorBufferCellByIndex(unsigned int aiIndex);
+    TESObjectCELL *GetExteriorBufferCellByIndex(unsigned int aiIndex) { return pExteriorBuffer[aiIndex]; }
     unsigned int GetInteriorBufferSize() const;
-    TESObjectCELL *GetInteriorBufferCellByIndex(unsigned int aiIndex);
+    TESObjectCELL *GetInteriorBufferCellByIndex(unsigned int aiIndex) { return pInteriorBuffer[aiIndex]; }
     static const BSTArray<TESObjectCELL *, BSTArrayHeapAllocator> &QTransitionCellA();
     static const BSTArray<TESObjectCELL *, BSTArrayHeapAllocator> &QPreloadedExtCellA();
     void QueueReferencesForAttachedCells();

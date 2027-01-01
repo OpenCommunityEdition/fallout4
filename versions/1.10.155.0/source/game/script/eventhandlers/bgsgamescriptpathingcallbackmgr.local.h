@@ -2,7 +2,11 @@
 #include "bscore/bscoretypes.h"
 
 class BSStorage;
-namespace GameScript { namespace Internal { class LatentPathingCallback; }}
+
+namespace GameScript {
+namespace Internal {
+class LatentPathingCallback;
+}}
 
 namespace GameScript {
 

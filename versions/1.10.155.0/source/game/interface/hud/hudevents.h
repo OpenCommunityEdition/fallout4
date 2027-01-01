@@ -16,7 +16,6 @@ class Actor;
 class BGSSoundDescriptorForm;
 class BSTArrayHeapAllocator;
 class TESObjectREFR;
-template <class T, class U> class BSPointerHandle;
 template <int T, int U> class BSUntypedPointerHandle;
 namespace nsHUDTypes { class ObjectiveData; }
 namespace nsStatsMenuUtils { class ConditionBoyFunctor; }
@@ -226,10 +225,10 @@ struct HUDRolloverIsCrime : public BSTValueEvent<bool> {
 class ShowRolloverParameters {
 public:
     bool operator==(const ShowRolloverParameters &arRHS) const {
-        return RolloverNoun == arRHS.RolloverNoun && ActivateButtonText == arRHS.ActivateButtonText &&
-               ActivateButtonTextSecondary == arRHS.ActivateButtonTextSecondary && ActivateButtonEnabled == arRHS.ActivateButtonEnabled &&
-               SecondaryButtonEnabled == arRHS.SecondaryButtonEnabled && Holotape == arRHS.Holotape && Legendary == arRHS.Legendary &&
-               TaggedForSearch == arRHS.TaggedForSearch && InputContextOverride == arRHS.InputContextOverride;
+        return ActivateButtonEnabled == arRHS.ActivateButtonEnabled && SecondaryButtonEnabled == arRHS.SecondaryButtonEnabled &&
+               Holotape == arRHS.Holotape && Legendary == arRHS.Legendary && TaggedForSearch == arRHS.TaggedForSearch &&
+               RolloverNoun == arRHS.RolloverNoun && ActivateButtonText == arRHS.ActivateButtonText &&
+               ActivateButtonTextSecondary == arRHS.ActivateButtonTextSecondary;
     }
 
     BSFixedString RolloverNoun;
@@ -262,11 +261,11 @@ public:
 };
 
 struct AutoLoadDoorRolloverData {
-    AutoLoadDoorRolloverData(const BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > &ahAutoLoadDoor,
+    AutoLoadDoorRolloverData(const BSPointerHandle<TESObjectREFR> &ahAutoLoadDoor,
                              const BGSLocalizedString &arDoorRolloverText)
         : hAutoLoadDoor(ahAutoLoadDoor), DoorRolloverText(arDoorRolloverText) {}
 
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hAutoLoadDoor;
+    BSPointerHandle<TESObjectREFR> hAutoLoadDoor;
     BGSLocalizedString DoorRolloverText;
 };
 
@@ -296,15 +295,15 @@ public:
     ConditionBoyEvent(BSTValueEventFlag) {}
 };
 
-class VATSCommandTargetEvent : public BSTValueEvent<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > > {
+class VATSCommandTargetEvent : public BSTValueEvent<BSPointerHandle<TESObjectREFR> > {
 public:
-    VATSCommandTargetEvent(const BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > &arValue) : BSTValueEvent(arValue) {}
+    VATSCommandTargetEvent(const BSPointerHandle<TESObjectREFR> &arValue) : BSTValueEvent(arValue) {}
     VATSCommandTargetEvent(BSTValueEventFlag) {}
 };
 
-class PlayerActivatePickRefEvent : public BSTValueEvent<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > > {
+class PlayerActivatePickRefEvent : public BSTValueEvent<BSPointerHandle<TESObjectREFR> > {
 public:
-    PlayerActivatePickRefEvent(const BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > &arValue) : BSTValueEvent(arValue) {}
+    PlayerActivatePickRefEvent(const BSPointerHandle<TESObjectREFR> &arValue) : BSTValueEvent(arValue) {}
     PlayerActivatePickRefEvent(BSTValueEventFlag) {}
 };
 
@@ -371,9 +370,8 @@ struct HUDEnemyHealthDisplayData {
     typedef BSFixedString TargetNameString;
 
     bool operator==(const HUDEnemyHealthDisplayData &arRHS) const {
-        return TargetName == arRHS.TargetName && EnemyHealth == arRHS.EnemyHealth && BackgroundHealth == arRHS.BackgroundHealth &&
-               UseHUDWarningColor == arRHS.UseHUDWarningColor && ShowLegendaryIcon == arRHS.ShowLegendaryIcon &&
-               ShowSkullIcon == arRHS.ShowSkullIcon;
+        return UseHUDWarningColor == arRHS.UseHUDWarningColor && BackgroundHealth == arRHS.BackgroundHealth &&
+               EnemyHealth == arRHS.EnemyHealth && TargetName == arRHS.TargetName;
     }
 
     BSFixedString TargetName;
@@ -422,7 +420,7 @@ public:
         return CompareArrays(arArray.ActiveExplosivesA, ActiveExplosivesA);
     }
 
-    BSTArray<HUDExplosiveIndicatorData, BSTArrayHeapAllocator> ActiveExplosivesA;
+    BSTArray<HUDExplosiveIndicatorData> ActiveExplosivesA;
 };
 
 class ExplosiveIndicatorResultEvent : public BSTValueEvent<HUDExplosiveIndicatorDataArray> {
@@ -432,7 +430,7 @@ public:
 };
 
 struct HUDDirectionalHitIndicatorData {
-    HUDDirectionalHitIndicatorData(unsigned __int64 aTimeHitOccurred, BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ahWhoHitMe,
+    HUDDirectionalHitIndicatorData(unsigned __int64 aTimeHitOccurred, BSPointerHandle<Actor> ahWhoHitMe,
                                    bool aIsNew)
         : TimeHitOccurred(aTimeHitOccurred), AngleToPlayer(0.0f), hWhoHitMe(ahWhoHitMe), IsNew(aIsNew) {}
 
@@ -457,7 +455,7 @@ struct HUDDirectionalHitIndicatorData {
     unsigned __int64 TimeHitOccurred;
     float AngleToPlayer;
     float CalculatedAlpha;
-    BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > hWhoHitMe;
+    BSPointerHandle<Actor> hWhoHitMe;
     bool IsNew;
 };
 
@@ -469,7 +467,7 @@ public:
         return CompareArrays(arArray.ActiveDirectionalHitsA, ActiveDirectionalHitsA);
     }
 
-    BSTArray<HUDDirectionalHitIndicatorData, BSTArrayHeapAllocator> ActiveDirectionalHitsA;
+    BSTArray<HUDDirectionalHitIndicatorData> ActiveDirectionalHitsA;
 };
 
 class DirectionalHitIndicatorResultEvent : public BSTValueEvent<HUDDirectionalHitIndicatorDataArray> {

@@ -20,10 +20,15 @@ inline void *ourRealloc(void *apMem, size_t auiSize) { return MemoryManager::Ins
 inline void ourFree(void *apMem) { MemoryManager::Instance().Deallocate(apMem); }
 
 // For zlib, which passes a pointer of its user first.
-inline void *simpleMalloc(void *, unsigned int auiCount, unsigned int auiSize) { return MemoryManager::Instance().Allocate(auiCount * auiSize); }
+inline void *simpleMalloc(void *, unsigned int auiCount, unsigned int auiSize) {
+    return MemoryManager::Instance().Allocate(auiCount * auiSize);
+}
+
 inline void simpleFree(void *, void *apMem) { MemoryManager::Instance().Deallocate(apMem); }
 
-inline void *ourMemalign(unsigned int auiAlignment, size_t auiSize) { return MemoryManager::Instance().AllocateAligned(auiSize, auiAlignment); }
+inline void *ourMemalign(unsigned int auiAlignment, size_t auiSize) {
+    return MemoryManager::Instance().AllocateAligned(auiSize, auiAlignment);
+}
 
 inline void *ourMemalignRealloc(void *apMem, unsigned int auiAlignment, size_t auiSize) {
     if (apMem)

@@ -2,6 +2,7 @@
 #include "gamebryo/corelibs/nianimation/nianimationkey.h"
 #include "gamebryo/corelibs/nianimation/nikeybasedinterpolator.h"
 #include "gamebryo/corelibs/nianimation/niquattransform.h"
+#include "gamebryo/corelibs/nianimation/nitransformdata.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 
 class NiCloningProcess;
@@ -16,7 +17,6 @@ class NiQuaternion;
 class NiRTTI;
 class NiRotKey;
 class NiStream;
-class NiTransformData;
 class NiTransformInterpolator;
 
 class NiTransformInterpolator : public NiKeyBasedInterpolator {

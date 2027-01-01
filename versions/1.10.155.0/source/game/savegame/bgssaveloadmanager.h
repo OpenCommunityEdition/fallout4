@@ -119,7 +119,7 @@ public:
     void CalculateSaveGameNumbers(unsigned __int64 aPlayerID);
     bool HasSaveGames();
     void DeleteSaveGameList();
-    BSTArray<BGSSaveLoadFileEntry *, BSTArrayHeapAllocator> &GetSaveGameList();
+    BSTArray<BGSSaveLoadFileEntry *> &GetSaveGameList();
     bool QIsSaveGameListBuilt() const { return bIsSaveListBuilt; }
     unsigned __int64 QSaveGameListBuildID() const { return SaveGameListBuildID; }
     unsigned int GetSaveGameCount() const { return iSaveGameCount; }
@@ -207,7 +207,7 @@ protected:
     static void SysUtilSaveCompleteCallback(BSSaveDataSystemUtility::RESULT aeResult, BSSaveDataSystemUtilityFile *&apSaveDataFile);
     static void SysUtilLoadCompleteCallback(BSSaveDataSystemUtility::RESULT aeResult, BSSaveDataSystemUtilityFile *&apSaveDataFile);
     static void SysUtilDeleteCompleteCallback(BSSaveDataSystemUtility::RESULT);
-    BSTArray<BGSSaveLoadFileEntry *, BSTArrayHeapAllocator> SaveGameListA;
+    BSTArray<BGSSaveLoadFileEntry *> SaveGameListA;
     bool bIsSaveListBuilt;
     unsigned int iSaveGameCount;
     unsigned int iCurrentSaveGameNumber;
@@ -222,12 +222,12 @@ protected:
     bool bSavingAllowed;
     char *pMostRecentSaveGame;
     int iMostRecentSaveGameDeviceID;
-    BSTHashMap<unsigned __int64, BSFixedString, BSTDefaultScatterTable> PlayerIDNameMap;
-    BSTHashMap<BSFixedString, BSFixedString, BSTDefaultScatterTable> EditorIdLocationMap;
+    BSTHashMap<unsigned __int64, BSFixedString> PlayerIDNameMap;
+    BSTHashMap<BSFixedString, BSFixedString> EditorIdLocationMap;
     unsigned __int64 CurrentPlayerID;
     unsigned __int64 DisplayPlayerID;
     BSFixedString SavefileNameToDelete;
-    BSTHashMap<unsigned int, BSFixedString, BSTDefaultScatterTable> AutosaveFileNames;
+    BSTHashMap<unsigned int, BSFixedString> AutosaveFileNames;
     BSFixedString QuicksaveFileName;
     BSFixedString ExitsaveFileName;
     bool bHasSaveData;

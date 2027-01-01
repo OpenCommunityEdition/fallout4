@@ -14,6 +14,6 @@ class hknpBSShapeCodec : public hknpShapeTagCodec, public BSTSingletonSDM<hknpBS
 public:
     HK_DECLARE_CLASS_ALLOCATOR(hknpBSShapeCodec);
     hknpBSShapeCodec();
-    virtual ~hknpBSShapeCodec();
+    virtual ~hknpBSShapeCodec() {}
     virtual void decode(unsigned short, hknpCollisionQueryType::Enum, const hknpBody *, const hknpShape *, const hknpShape *, unsigned int, const hknpShape *, hknpQueryFilterData *) const;
 };

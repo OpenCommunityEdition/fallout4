@@ -25,7 +25,7 @@ namespace nsWS_Caravan {
 
 class MessageData : public IUIMessageData {
 public:
-    MessageData() : uiStackID(0) { Clear(); }
+    MessageData() { Clear(); }
 
     void Clear() {
         hScriptRef = BSUntypedPointerHandle<21, 5>::hNull;
@@ -58,14 +58,14 @@ public:
         DisableReservedByQuests = apOtherData->DisableReservedByQuests;
     }
 
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hScriptRef;
+    BSPointerHandle<TESObjectREFR> hScriptRef;
     const BGSKeyword *pResultKW;
     const BGSListForm *apIncludeList;
     const BGSListForm *apExcludeList;
     const BGSLocation *pHighlightLoc;
-    BSTSmartPointer<BSScript::IVirtualMachine, BSTSmartPointerIntrusiveRefCount> spVM;
+    BSTSmartPointer<BSScript::IVirtualMachine> spVM;
     unsigned int uiStackID;
-    BSStringT<char, -1, DynamicMemoryManagementPol> strConfirmMessage;
+    BSString strConfirmMessage;
     bool ExcludeZeroPopulation;
     bool OnlyOwnedWorkshops;
     bool TurnOffHeader;

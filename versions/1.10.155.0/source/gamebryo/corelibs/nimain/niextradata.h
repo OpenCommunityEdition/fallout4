@@ -1,5 +1,6 @@
 #pragma once
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
+#include "bscore/bsautolock.h"
 #include "bscore/bsreadwritelock.h"
 #include "bscore/bstarray.h"
 #include "bssystem/bsfixedstring.h"
@@ -38,17 +39,57 @@ protected:
     BSFixedString m_kName;
 };
 
+// The extra data of an object, sorted by name once there is a lot.
 class NiExtraDataContainer {
+    friend class NiObjectNET;
+    typedef BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> AutoReadLock;
+    typedef BSAutoLock<BSReadWriteLock, BSAutoLockWriteLockPolicy> AutoWriteLock;
+
 protected:
-    NiExtraDataContainer(unsigned int auiCount);
-    ~NiExtraDataContainer() {}
+    NiExtraDataContainer(unsigned int auiCount) : ExtraA(auiCount) {}
+    // Waits for those who still read.
+    ~NiExtraDataContainer() { AutoWriteLock lock(Lock); }
+
     NiExtraDataContainer *Clone(NiCloningProcess &arCloning);
     void ProcessClone(NiCloningProcess &arCloning);
     bool Remove(unsigned int auiIndex);
-    unsigned int GetSize() const;
-    void Add(NiExtraData *apExtra);
-    NiExtraData *GetAt(unsigned int auiIndex) const;
-    NiExtraData *FindExtra(const BSFixedString &arKey) const;
+    unsigned int GetSize() const {
+        AutoReadLock lock(Lock);
+        return ExtraA.QSize();
+    }
+    void Add(NiExtraData *apExtra) {
+        AutoWriteLock lock(Lock);
+        ExtraA.Add(apExtra);
+        CheckLargeSize();
+    }
+    NiExtraData *GetAt(unsigned int auiIndex) const {
+        AutoReadLock lock(Lock);
+        return ExtraA[auiIndex];
+    }
+    NiExtraData *FindExtra(const BSFixedString &arKey) const {
+        AutoReadLock lock(Lock);
+        int iIndex = FindIndex(arKey);
+        return iIndex >= 0 ? ExtraA[iIndex] : NiPointer<NiExtraData>();
+    }
+
+    // The extra data with this name. If there is none, the functor makes it.
+    template <class Functor>
+    NiExtraData *GetOrCreate(const BSFixedString &arKey, const Functor &aCreate) {
+        AutoWriteLock lock(Lock);
+        NiExtraData *pExtra;
+        int iIndex = FindIndex(arKey);
+        if (iIndex >= 0) {
+            pExtra = ExtraA[iIndex];
+        } else {
+            pExtra = aCreate();
+            if (pExtra) {
+                ExtraA.Add(pExtra);
+                CheckLargeSize();
+            }
+        }
+        return pExtra;
+    }
+
     int FindIndex(const BSFixedString &arKey) const;
     bool RemoveExtra(const BSFixedString &arKey);
     void MoveExtras(NiExtraDataContainer &arFrom);
@@ -62,5 +103,5 @@ protected:
 private:
     void CheckLargeSize() const;
     BSTArray<NiPointer<NiExtraData>, BSTArrayHeapAllocator> ExtraA;
-    BSReadWriteLock Lock;
+    mutable BSReadWriteLock Lock;
 };

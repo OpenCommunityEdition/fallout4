@@ -10,7 +10,7 @@ class TESFile;
 class BGSMusicSingleTrack : public BGSMusicTrack {
 public:
     struct LoopData {
-        LoopData();
+        LoopData() : fLoopBegin(0.0f), fLoopEnd(0.0f), uiLoopCount(0) {}
         bool operator==(BGSMusicSingleTrack::LoopData &) const;
         bool operator!=(BGSMusicSingleTrack::LoopData &) const;
         float fLoopBegin;

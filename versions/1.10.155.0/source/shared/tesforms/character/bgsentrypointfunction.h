@@ -87,7 +87,7 @@ public:
         TEXT,
         AV_AND_VALUE,
     };
-    virtual ~BGSEntryPointFunctionData();
+    virtual ~BGSEntryPointFunctionData() {}
     virtual BGSEntryPointFunctionData::ENTRY_POINT_FUNCTION_DATA GetType() const = 0;
     virtual void InitItem(TESForm *apOwner) {}
     virtual void ApplyOnAdd(TESForm *, BGSPerkEntry *);
@@ -101,7 +101,7 @@ public:
     BGSPerk *GetParentPerk() const;
     static BGSEntryPointFunctionData *CreateFunctionDataOfType(BGSEntryPointFunctionData::ENTRY_POINT_FUNCTION_DATA aeFunctionDataType, BGSPerk *apParent, unsigned short ausID);
 protected:
-    BGSEntryPointFunctionData(BGSPerk *apParent, unsigned short aID);
+    BGSEntryPointFunctionData(BGSPerk *apParent, unsigned short aID) : pParent(apParent), ID(aID) {}
     BGSEntryPointFunctionData();
     void SetID(unsigned short aID);
 private:
@@ -203,7 +203,7 @@ class BGSEntryPointFunctionDataActivateChoice : public BGSEntryPointFunctionData
     BGSEntryPointFunctionDataActivateChoice();
 public:
     BGSEntryPointFunctionDataActivateChoice(BGSPerk *apParent, unsigned short ausID);
-    virtual ~BGSEntryPointFunctionDataActivateChoice();
+    virtual ~BGSEntryPointFunctionDataActivateChoice() {}
     virtual BGSEntryPointFunctionData::ENTRY_POINT_FUNCTION_DATA GetType() const { return BGSEntryPointFunctionData::ACTIVATE_CHOICE; }
     virtual void InitItem(TESForm *apOwner);
     void InitializeData();

@@ -1,4 +1,6 @@
 #pragma once
+#include "bscore/bstscattertable.h"
+#include "bscore/bsthashmap.h"
 #include "bscore/bstarray.h"
 #include "bssystem/bstsmartpointer.h"
 #include "shared/sharedenums.h"
@@ -21,7 +23,7 @@ template <class T, class U> struct BSTDefaultScatterTable;
 template <class T> struct BSTSmartPointerIntrusiveRefCount;
 
 struct FOVDATA {
-    FOVDATA();
+    FOVDATA() : fFOV(0.0f), fChangeRate(0.0f) {}
     float fFOV;
     float fChangeRate;
 };
@@ -59,7 +61,12 @@ public:
     bool QFaceTargetComplete() const { return (iFlags >> 22) & 1; }
     void SetFaceTargetComplete(bool);
     bool QStartedTalking() const { return (iFlags >> 14) & 1; }
-    void SetStartedTalking(bool abFace);
+    void SetStartedTalking(bool abFace) {
+        if (abFace)
+            iFlags |= 0x4000;
+        else
+            iFlags &= ~0x4000;
+    }
     bool QUseSubtype() const { return (iFlags >> 10) & 1; }
     void SetUseSubType(bool);
     bool QLockPlayerControls() const { return (iFlags >> 20) & 1; }
@@ -68,7 +75,7 @@ public:
     BGSKeyword *QSubtypeKeyword() const { return pSubtypeKeyword; }
     void SetAnimFaceArchType(BGSKeyword *);
     BGSKeyword *QDialogueAnimFaceArchType() const { return pAnimFaceArchType; }
-    bool QCameraSpeakerTarget() const;
+    bool QCameraSpeakerTarget() const { return !((iFlags >> 21) & 1); }
     void SetCameraSpeakerTarget(bool);
     float GetMaxDialogueFOV();
     void SetMaxDialogueFOV(float afFOV);

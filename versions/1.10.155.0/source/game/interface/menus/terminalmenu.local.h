@@ -73,7 +73,7 @@ enum SWF_CODE_FUNCS {
 class HolotapeSelectionCallback : public IMessageBoxCallback {
 public:
     virtual void operator()(char acButtonPressed);
-    BSTArray<unsigned int, BSTArrayHeapAllocator> HolotapeObjectsA;
+    BSTArray<unsigned int> HolotapeObjectsA;
 };
 
 }  // namespace TerminalMenuUtils
@@ -99,7 +99,7 @@ public:
     void Shuffle();
 private:
     unsigned __int64 uiID;
-    BSTArray<BSFixedStringCS, BSTArrayHeapAllocator> DataA;
+    BSTArray<BSFixedStringCS> DataA;
 };
 
 }  // namespace HackingGame

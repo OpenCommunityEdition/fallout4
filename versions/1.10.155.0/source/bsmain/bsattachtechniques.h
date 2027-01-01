@@ -1,35 +1,33 @@
 #pragma once
+#include "gamebryo/corelibs/nimain/ninode.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
-
-class NiAVObject;
-class NiNode;
-namespace BSAttachTechniques { struct AttachTechniqueInput; }
 
 namespace BSAttachTechniques {
 
 struct AttachTechniqueInput {
     virtual ~AttachTechniqueInput();
     virtual void Clear();
-    AttachTechniqueInput();
-    void SetRoot(NiNode * apRoot);
-    const NiPointer<NiNode> & QRoot() const;
-    void SetAttaching(NiAVObject * apAttaching);
-    const NiPointer<NiAVObject> & QAttaching() const;
-    void SetAttachPoint(unsigned int auiAttachPoint);
-    unsigned int QAttachPoint() const;
+    AttachTechniqueInput() : uiAttachPoint(0) {}
+    void SetRoot(NiNode *apRoot) { spRoot = NiPointer<NiNode>(apRoot); }
+    const NiPointer<NiNode> &QRoot() const { return spRoot; }
+    void SetAttaching(NiAVObject *apAttaching) { spAttaching = NiPointer<NiAVObject>(apAttaching); }
+    const NiPointer<NiAVObject> &QAttaching() const { return spAttaching; }
+    void SetAttachPoint(unsigned int auiAttachPoint) { uiAttachPoint = auiAttachPoint; }
+    unsigned int QAttachPoint() const { return uiAttachPoint; }
+
 protected:
-    NiPointer<NiNode> spRoot;  // 0x8
-    NiPointer<NiAVObject> spAttaching;  // 0x10
-    unsigned int uiAttachPoint;  // 0x18
+    NiPointer<NiNode> spRoot;
+    NiPointer<NiAVObject> spAttaching;
+    unsigned int uiAttachPoint;
 };
 
 class BSAttachTechnique {
 public:
     virtual ~BSAttachTechnique();
-    virtual bool Attach(const BSAttachTechniques::AttachTechniqueInput &) = 0;
-    virtual bool Detach(const BSAttachTechniques::AttachTechniqueInput &);
+    virtual bool Attach(const AttachTechniqueInput &) = 0;
+    virtual bool Detach(const AttachTechniqueInput &);
     virtual void Init();
-    BSAttachTechnique();
+    BSAttachTechnique() {}
 };
 
 }  // namespace BSAttachTechniques

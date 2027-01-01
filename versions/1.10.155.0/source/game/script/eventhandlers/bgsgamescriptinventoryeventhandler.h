@@ -15,10 +15,23 @@ struct TESContainerChangedEvent;
 struct TESEquipEvent;
 template <class T> class BSTEventSource;
 template <class T> struct BSTSingletonSDMOpStaticBuffer;
-template <class T> struct BSTSmartPointerIntrusiveRefCount;
-namespace BSScript { class ErrorLogger; class IVMSaveLoadInterface; class IVirtualMachine; class Object; }
-namespace GameScript { class HandlePolicy; class InventoryEventHandler; }
-namespace GameScript { namespace Internal { class InventoryFilter; }}
+
+namespace BSScript {
+class ErrorLogger;
+class IVMSaveLoadInterface;
+class IVirtualMachine;
+class Object;
+}
+
+namespace GameScript {
+class HandlePolicy;
+class InventoryEventHandler;
+}
+
+namespace GameScript {
+namespace Internal {
+class InventoryFilter;
+}}
 
 namespace GameScript {
 
@@ -31,10 +44,11 @@ public:
     void UnregisterForAllGameEvents();
     void DropAllRunningData();
     bool SaveGame(const BSScript::IVMSaveLoadInterface &aSaveLoadInterface, BSStorage &arStorage) const;
-    bool LoadGame(const BSScript::IVMSaveLoadInterface &aSaveLoadInterface, const BSStorage &aStorage, unsigned short aLoadVersion, bool &arDataValid);
-    void AddInventoryEventFilter(const BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount> &apObject, const TESForm *apFilter);
-    void RemoveInventoryEventFilter(const BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount> &apObject, const TESForm *apFilter);
-    void RemoveAllInventoryEventFilters(const BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount> &apObject);
+    bool LoadGame(const BSScript::IVMSaveLoadInterface &aSaveLoadInterface, const BSStorage &aStorage, unsigned short aLoadVersion,
+                  bool &arDataValid);
+    void AddInventoryEventFilter(const BSTSmartPointer<BSScript::Object> &apObject, const TESForm *apFilter);
+    void RemoveInventoryEventFilter(const BSTSmartPointer<BSScript::Object> &apObject, const TESForm *apFilter);
+    void RemoveAllInventoryEventFilters(const BSTSmartPointer<BSScript::Object> &apObject);
     bool ValidInventoryFilter(const TESForm *apFilter);
     virtual BSEventNotifyControl ProcessEvent(const TESEquipEvent &, BSTEventSource<TESEquipEvent> *);
     virtual BSEventNotifyControl ProcessEvent(const TESContainerChangedEvent &, BSTEventSource<TESContainerChangedEvent> *);
@@ -42,14 +56,15 @@ public:
     virtual BSEventNotifyControl ProcessEvent(const HolotapeChatterEvent &, BSTEventSource<HolotapeChatterEvent> *);
     void ForceReleaseObject(unsigned __int64);
     void HandleChanged(unsigned __int64, unsigned __int64);
-    void DumpEventInformationToLog(const char *apLinePrefix, unsigned __int64 aObject, const BSFixedString &aScriptName, BSScript::ErrorLogger &arLogger) const;
+    void DumpEventInformationToLog(const char *apLinePrefix, unsigned __int64 aObject, const BSFixedString &aScriptName,
+                                   BSScript::ErrorLogger &arLogger) const;
 private:
     InventoryEventHandler &operator=(const InventoryEventHandler &);
     GameVM &rGameVM;
     HandlePolicy &rHandlePolicy;
-    BSTSmartPointer<BSScript::IVirtualMachine, BSTSmartPointerIntrusiveRefCount> pVM;
+    BSTSmartPointer<BSScript::IVirtualMachine> pVM;
     BSSpinLock InventoryFilterLock;
-    BSTHashMap<BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount>, BSTSmartPointer<Internal::InventoryFilter, BSTSmartPointerIntrusiveRefCount>, BSTDefaultScatterTable> InventoryFilters;
+    BSTHashMap<BSTSmartPointer<BSScript::Object>, BSTSmartPointer<Internal::InventoryFilter>, BSTDefaultScatterTable> InventoryFilters;
 };
 
 }  // namespace GameScript

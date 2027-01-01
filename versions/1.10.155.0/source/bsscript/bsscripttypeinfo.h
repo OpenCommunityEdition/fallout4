@@ -1,9 +1,12 @@
 #pragma once
 #include "bssystem/bstsmartpointer.h"
 
-template <class T, template <class> class U> class BSTSmartPointer;
-template <class T> struct BSTSmartPointerIntrusiveRefCount;
-namespace BSScript { class IComplexType; class ObjectTypeInfo; class StructTypeInfo; class TypeInfo; }
+namespace BSScript {
+class IComplexType;
+class ObjectTypeInfo;
+class StructTypeInfo;
+class TypeInfo;
+}
 
 namespace BSScript {
 
@@ -31,13 +34,15 @@ public:
         RAWTYPE_FORCE_UINT32_SIZE = 0xffffffff,
     };
     TypeInfo(StructTypeInfo *arOther, bool abIsArray);
-    TypeInfo(const BSTSmartPointer<StructTypeInfo, BSTSmartPointerIntrusiveRefCount> &arOther, bool abIsArray);
+    TypeInfo(const BSTSmartPointer<StructTypeInfo> &arOther, bool abIsArray);
     TypeInfo(ObjectTypeInfo *arOther, bool abIsArray);
-    TypeInfo(const BSTSmartPointer<ObjectTypeInfo, BSTSmartPointerIntrusiveRefCount> &arOther, bool abIsArray);
+    TypeInfo(const BSTSmartPointer<ObjectTypeInfo> &arOther, bool abIsArray);
+
     TypeInfo(RawType aeRawType) {
         MakeNone();
         uData.eRawType = aeRawType;
     }
+
     TypeInfo(const TypeInfo &arOther, bool abIsArray) : uData(arOther.uData) {
         bool bIsArray = QIsArrayType();
         if (bIsArray != abIsArray) {
@@ -54,6 +59,7 @@ public:
             }
         }
     }
+
     TypeInfo(const TypeInfo &arOther) : uData(arOther.uData) {}
     TypeInfo() { MakeNone(); }
 

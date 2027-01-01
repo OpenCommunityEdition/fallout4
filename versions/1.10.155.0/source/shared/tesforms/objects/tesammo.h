@@ -35,7 +35,7 @@ struct AMMO_DATA {
 
 struct AMMO_SAVE_DATA {
     AMMO_SAVE_DATA(const AMMO_DATA &arData);
-    AMMO_SAVE_DATA();
+    AMMO_SAVE_DATA() : uiProjectile(0), cFlags(0), fDamage(0.0f), uiHealth(0) {}
     unsigned int uiProjectile;
     unsigned char cFlags;
     float fDamage;
@@ -60,7 +60,7 @@ public:
     virtual bool GetPlayable(const TBO_InstanceData *) const;
     bool GetIsPlayable() const;
     void SetIsPlayable(bool);
-    bool HasCountBased3D() const { return (data.cFlags >> 2) & 1; }
+    bool HasCountBased3D() const { return (data.cFlags & 0x4) ? true : false; }
     void SetHasCountBased3D(bool);
     virtual bool QSupportsCountPerInstance() const { return true; }
     unsigned int QHealth() const { return data.uiHealth; }

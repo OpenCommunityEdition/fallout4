@@ -2,6 +2,7 @@
 #include "bscore/bscoretypes.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstobjectarena.h"
+#include "bsmain/bspointerhandle.h"
 #include "game/interface/hud/hudmarkerdata.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 
@@ -14,19 +15,18 @@ class TESObjectREFR;
 class TESQuest;
 struct BSTObjectArenaHeapAlloc;
 struct BSTObjectArenaScrapAlloc;
-template <class T, class U> class BSPointerHandle;
 template <class T> class BSScrapArray;
 template <int T, int U> class BSUntypedPointerHandle;
 
 class CompassLocationComparator {
     CompassLocationComparator(const CompassLocationComparator &);
 public:
-    CompassLocationComparator(const BSScrapArray<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > > &arMarkers,
+    CompassLocationComparator(const BSScrapArray<BSPointerHandle<TESObjectREFR> > &arMarkers,
                               const NiPoint3 &arPlayerLocation);
     int operator()(unsigned int auiIndex1, unsigned int auiIndex2) const;
 private:
     CompassLocationComparator & operator=(const CompassLocationComparator &);
-    const BSScrapArray<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > > &rMarkers;
+    const BSScrapArray<BSPointerHandle<TESObjectREFR> > &rMarkers;
     NiPoint3 PlayerLocation;
 };
 
@@ -38,7 +38,7 @@ private:
     CalculateCompassMarkersFunctor(const CalculateCompassMarkersFunctor &);
 public:
     CalculateCompassMarkersFunctor();
-    void CalculateCompassAngle(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahCompassRef, MarkerIconTypes auiMarkerFrame,
+    void CalculateCompassAngle(BSPointerHandle<TESObjectREFR> ahCompassRef, MarkerIconTypes auiMarkerFrame,
                                bool abShowFloatingQuestMarker, bool abHostile);
     BSContainer::ForEachResult operator()(TESQuest *const &arQuest, QuestTargetArray *apTargetList);
     void UpdateLocationMarkers();
@@ -54,6 +54,6 @@ private:
     CalculateCompassMarkersFunctor & operator=(const CalculateCompassMarkersFunctor &);
 protected:
     BSTObjectArena<HUDMarkerData, BSTObjectArenaHeapAlloc, 48> HUDMarkerDataA;
-    BSTArray<unsigned int, BSTArrayHeapAllocator> CompassLocationIndices;
+    BSTArray<unsigned int> CompassLocationIndices;
     unsigned int uiLocationUpdateIndex;
 };

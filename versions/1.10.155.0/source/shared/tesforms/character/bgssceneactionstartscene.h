@@ -37,9 +37,9 @@ public:
     unsigned int QSceneCount() const;
     virtual SCENE_ACTION_TYPE GetActionType() const;
     void SetRunEndEarly(bool);
-    bool QRunEndEarly() const { return (iFlags >> 12) & 1; }
+    bool QRunEndEarly() const { return (iFlags & 0x1000) ? true : false; }
     void SetRunEndofPhase(bool);
-    bool QRunEndofPhase() const { return (iFlags >> 14) & 1; }
+    bool QRunEndofPhase() const { return (iFlags & 0x4000) ? true : false; }
     bool QEndSceneSayGreeting() const { return bEndSceneSayGreeting; }
     BGSScene *QScene() const;
     unsigned short QSceneStartPhase();

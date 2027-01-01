@@ -1,4 +1,5 @@
 #pragma once
+#include "bscore/bsthashmap.h"
 #include "shared/formcomponents/bgskeywordform.h"
 #include "bscore/bsttuple.h"
 #include "bscore/bstscattertable.h"
@@ -107,31 +108,31 @@ public:
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > GetLinkedRef(BGSKeyword *apKeyword) const;
     virtual bool Load(TESFile *apFile);
     virtual void InitItem(TESForm *apOwner);
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > QForcedRef() const { return QForcedFillData() ? QForcedFillData()->hForcedRef : BSPointerHandle<TESObjectREFR>(); }
-    unsigned int QForcedFromAlias() const { return QFromAliasFillData() ? QFromAliasFillData()->uiForcedFromAlias : uiInvalidAliasIDC; }
-    BGSLocationRefType *QForcedRefType() const { return QFromAliasFillData() ? QFromAliasFillData()->pForcedRefType : 0; }
-    unsigned int QForcedFromEvent() const { return QFromEventFillData() ? static_cast<unsigned int>(QFromEventFillData()->uiForcedFromEvent) : uiInvalidAliasIDC; }
-    unsigned int QFromNearAlias() const { return QNearAliasFillData() ? static_cast<unsigned int>(QNearAliasFillData()->uiNearAlias) : uiInvalidAliasIDC; }
-    bool QFromNearAliasLinkedChildren() const { return QNearAliasFillData() && QNearAliasFillData()->uiNearFillType == NearAliasFillData::LINKEDCHILDREN; }
-    bool QFromNearAliasLinkedParents() const { return QNearAliasFillData() && QNearAliasFillData()->uiNearFillType == NearAliasFillData::LINKEDPARENTS; }
-    unsigned int QForcedEventData() const { return QFromEventFillData() ? static_cast<unsigned int>(QFromEventFillData()->uiForcedEventData) : uiInvalidAliasIDC; }
+    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > QForcedRef() const { return eFillType == FORCED ? reinterpret_cast<const ForcedFillData *>(&FillData)->hForcedRef : BSPointerHandle<TESObjectREFR>(); }
+    unsigned int QForcedFromAlias() const { return eFillType == FROMALIAS ? reinterpret_cast<const FromAliasFillData *>(&FillData)->uiForcedFromAlias : uiInvalidAliasIDC; }
+    BGSLocationRefType *QForcedRefType() const { return eFillType == FROMALIAS ? reinterpret_cast<const FromAliasFillData *>(&FillData)->pForcedRefType : 0; }
+    unsigned int QForcedFromEvent() const { return eFillType == FROMEVENT ? static_cast<unsigned int>(reinterpret_cast<const FromEventFillData *>(&FillData)->uiForcedFromEvent) : uiInvalidAliasIDC; }
+    unsigned int QFromNearAlias() const { return eFillType == NEARALIAS ? static_cast<unsigned int>(reinterpret_cast<const NearAliasFillData *>(&FillData)->uiNearAlias) : uiInvalidAliasIDC; }
+    bool QFromNearAliasLinkedChildren() const { return eFillType == NEARALIAS && reinterpret_cast<const NearAliasFillData *>(&FillData)->uiNearFillType == NearAliasFillData::LINKEDCHILDREN; }
+    bool QFromNearAliasLinkedParents() const { return eFillType == NEARALIAS && reinterpret_cast<const NearAliasFillData *>(&FillData)->uiNearFillType == NearAliasFillData::LINKEDPARENTS; }
+    unsigned int QForcedEventData() const { return eFillType == FROMEVENT ? static_cast<unsigned int>(reinterpret_cast<const FromEventFillData *>(&FillData)->uiForcedEventData) : uiInvalidAliasIDC; }
     bool QRunOnAllEventRefs() const { return QForcedEventData() == 0x7FFFFFFF; }
-    TESBoundObject *QCreateObject() const { return QCreatedFillData() ? QCreatedFillData()->pCreateObject : 0; }
-    unsigned int QCreateAtAliasRaw() const { return QCreatedFillData() ? static_cast<unsigned int>(QCreatedFillData()->uiCreateAtAlias) : uiInvalidAliasIDC; }
-    unsigned int QCreateAtAlias() const { return QCreatedFillData() ? static_cast<unsigned int>(QCreatedFillData()->uiCreateAtAlias) & ~CREATE_IN : uiInvalidAliasIDC; }
+    TESBoundObject *QCreateObject() const { return eFillType == CREATED ? reinterpret_cast<const CreatedFillData *>(&FillData)->pCreateObject : 0; }
+    unsigned int QCreateAtAliasRaw() const { return eFillType == CREATED ? static_cast<unsigned int>(reinterpret_cast<const CreatedFillData *>(&FillData)->uiCreateAtAlias) : uiInvalidAliasIDC; }
+    unsigned int QCreateAtAlias() const { return eFillType == CREATED ? static_cast<unsigned int>(reinterpret_cast<const CreatedFillData *>(&FillData)->uiCreateAtAlias) & ~CREATE_IN : uiInvalidAliasIDC; }
     bool QCreateInFlag() const {
         unsigned int uicreatealias = QCreateAtAliasRaw();
         return uicreatealias != uiInvalidAliasIDC && (uicreatealias & CREATE_IN) != 0;
     }
-    unsigned int QCreateLevelMod() const { return QCreatedFillData() ? static_cast<unsigned int>(QCreatedFillData()->uiCreateLevelMod) : 0; }
-    virtual TESQuest *QExternalQuest() const { return QFromExternalFillData() ? QFromExternalFillData()->pExternalQuest : 0; }
+    unsigned int QCreateLevelMod() const { return eFillType == CREATED ? static_cast<unsigned int>(reinterpret_cast<const CreatedFillData *>(&FillData)->uiCreateLevelMod) : 0; }
+    virtual TESQuest *QExternalQuest() const { return eFillType == FROMEXTERNAL ? reinterpret_cast<const FromExternalFillData *>(&FillData)->pExternalQuest : 0; }
     virtual void ClearExternalQuest() {
-        if (QFromExternalFillData())
-            QFromExternalFillData()->pExternalQuest = 0;
+        if (eFillType == FROMEXTERNAL)
+            reinterpret_cast<FromExternalFillData *>(&FillData)->pExternalQuest = 0;
     }
-    unsigned int QExternalAlias() const { return QFromExternalFillData() ? static_cast<unsigned int>(QFromExternalFillData()->uiExternalAlias) : uiInvalidAliasIDC; }
-    TESNPC *QUniqueActor() const { return QUniqueActorFillData() ? QUniqueActorFillData()->pUniqueActor : 0; }
-    unsigned int QClosestToAlias() const { return QConditionalFillData() ? static_cast<unsigned int>(QConditionalFillData()->uiClosestAliasID) : uiInvalidAliasIDC; }
+    unsigned int QExternalAlias() const { return eFillType == FROMEXTERNAL ? static_cast<unsigned int>(reinterpret_cast<const FromExternalFillData *>(&FillData)->uiExternalAlias) : uiInvalidAliasIDC; }
+    TESNPC *QUniqueActor() const { return eFillType == UNIQUEACTOR ? reinterpret_cast<const UniqueActorFillData *>(&FillData)->pUniqueActor : 0; }
+    unsigned int QClosestToAlias() const { return eFillType == CONDITIONS ? static_cast<unsigned int>(reinterpret_cast<const ConditionalFillData *>(&FillData)->uiClosestAliasID) : uiInvalidAliasIDC; }
     TESCondition *QAliasConditions() const { return pConditions; }
     virtual const BSFixedString &QType() const { return Type; }
     bool HasKeyword(const BGSKeyword *apKeyword) const {

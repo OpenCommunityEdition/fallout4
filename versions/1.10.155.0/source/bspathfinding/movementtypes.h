@@ -10,11 +10,15 @@ public:
         EULER_ANGLES,
         DIRECTION_VECTOR,
     };
-    MovementVector(const MovementVector & arVec);
+    MovementVector(const MovementVector & arVec) : EulerAngles(arVec.EulerAngles), fSpeed(arVec.fSpeed) {}
     MovementVector(MovementVector::TYPE aeType, const NiPoint3 & arVector, float afSpeed);
-    MovementVector();
-    ~MovementVector();
-    const MovementVector & operator=(const MovementVector & arVec);
+    MovementVector() : EulerAngles(NiPoint3::ZERO), fSpeed(0.0f) {}
+    ~MovementVector() {}
+    const MovementVector & operator=(const MovementVector & arVec) {
+        EulerAngles = arVec.EulerAngles;
+        fSpeed = arVec.fSpeed;
+        return *this;
+    }
     void GetDirection(NiPoint3 & arRetDirection) const;
     const NiPoint3A & QEulerAngles() const { return EulerAngles; }
     float QSpeed() const { return fSpeed; }

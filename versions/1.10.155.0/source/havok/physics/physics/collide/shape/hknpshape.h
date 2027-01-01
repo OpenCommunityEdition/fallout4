@@ -97,7 +97,7 @@ public:
     public:
         MassConfig();
         float calcMassFromVolume(float) const;
-        float getMassOrNegativeDensity() const;
+        float getMassOrNegativeDensity() const { return m_massOrNegativeDensity; }
         MassConfig::Quality m_quality;
         float m_inertiaFactor;
     protected:
@@ -116,7 +116,10 @@ public:
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(GetShapeKeysConfig);
         GetShapeKeysConfig(int);
         GetShapeKeysConfig();
-        void reset();
+        void reset() {
+            m_mask = 0;
+            m_levelOfDetail = 0;
+        }
         hknpShapeKeyPath m_parentShapeKeyPath;
         const hknpShapeKeyMask *m_mask;
         int m_levelOfDetail;
@@ -189,7 +192,7 @@ struct hknpShapeMassProperties : public hkReferencedObject {
     static const hkClass &staticClass();
     hknpShapeMassProperties(hkFinishLoadedObjectFlag);
     hknpShapeMassProperties();
-    virtual ~hknpShapeMassProperties();
+    virtual ~hknpShapeMassProperties() {}
     static const hkInternalClassMember Members[];
     hkCompressedMassProperties m_compressedMassProperties;
 };

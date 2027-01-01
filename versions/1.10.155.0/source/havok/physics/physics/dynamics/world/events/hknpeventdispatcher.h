@@ -54,7 +54,10 @@ public:
     hknpEventSignal &getSignal(hknpEventType::Enum, hknpBodyId);
     hknpEventSignal &getSignal(hknpEventType::Enum);
     void unsubscribeAllSignals(hknpBodyId);
-    void beginDispatch(hknpSolverData *, hknpSimulationThreadContext *);
+    void beginDispatch(hknpSolverData *solverData, hknpSimulationThreadContext *simulationThreadContext) {
+        m_solverData = solverData;
+        m_simulationThreadContext = simulationThreadContext;
+    }
     void endDispatch() {
         m_solverData = 0;
         m_simulationThreadContext = 0;

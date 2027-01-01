@@ -460,10 +460,10 @@ void REntryCache<Traits>::Clear() {
 // The place of the entry with this name, or else the place where it can go; 0 if the table is full.
 template <class Traits>
 typename REntryCache<Traits>::EntryType **REntryCache<Traits>::Search(const ID &arID, const EntryType *const apTombstone) const {
+    EntryType **ppresult = 0;
     unsigned int toexamine = TableSize;
     unsigned int mask = TableSize - 1;
     unsigned int index = arID.QFile() & mask;
-    EntryType **ppresult = 0;
     do {
         EntryType **ppentry = ppTable + index;
         if (!*ppentry) {

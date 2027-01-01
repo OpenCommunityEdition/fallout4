@@ -1,4 +1,5 @@
 #pragma once
+#include "bscore/bstscattertable.h"
 #include <memory>
 #include "bscore/bscoretypes.h"
 #include "bscore/bsnonreentrantspinlock.h"

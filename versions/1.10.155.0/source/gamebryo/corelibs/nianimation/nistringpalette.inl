@@ -1,1 +1,3 @@
-inline NiStringPalette::~NiStringPalette() {}
+inline NiStringPalette::~NiStringPalette() {
+    NiFree(m_pcBuffer);
+}

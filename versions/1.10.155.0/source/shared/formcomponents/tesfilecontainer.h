@@ -43,7 +43,7 @@ class TESFileContainer {
 public:
     TESFileContainer(const TESFileArray *);
     TESFileContainer() : pArray(0) {}
-    bool IsInArray(TESFile *apFile) const { return pArray && pArray->IsInArray(apFile); }
+    bool IsInArray(TESFile *apFile) const { return pArray ? pArray->IsInArray(apFile) : false; }
     unsigned int GetFileCount() const { return pArray ? pArray->QNumElements() : 0; }
     void Set(const TESFileContainer &);
     bool IsEmpty();

@@ -1,14 +1,23 @@
 #pragma once
+#include "bssystem/bstsmartpointer.h"
 #include "bscore/bscoreutils.h"
 #include "bsscript/bsscripttypeinfo.h"
 
 class BSFixedString;
 class BSStorage;
-template <class T, template <class> class U> class BSTSmartPointer;
 template <class T> class BSTScrapSet;
 template <class T> class BSTThreadScrapFunction;
-template <class T> struct BSTSmartPointerIntrusiveRefCount;
-namespace BSScript { class Array; class ErrorLogger; class IVMSaveLoadInterface; class IVirtualMachine; class Object; class ObjectTypeInfo; class Struct; class Variable; }
+
+namespace BSScript {
+class Array;
+class ErrorLogger;
+class IVMSaveLoadInterface;
+class IVirtualMachine;
+class Object;
+class ObjectTypeInfo;
+class Struct;
+class Variable;
+}
 
 namespace BSScript {
 
@@ -60,10 +69,7 @@ public:
     }
 
     bool AsBool() const {
-        bool bValue = false;
-        if (VarType.GetRawType() == TypeInfo::BOOL)
-            bValue = uiValue != 0;
-        return bValue;
+        return VarType.GetRawType() == TypeInfo::BOOL ? uiValue != 0 : false;
     }
 
     void FromBool(bool abValue) {
@@ -74,20 +80,21 @@ public:
     const BSFixedString *AsStringPointer() const;
     const BSFixedString &AsStringReference() const;
     void FromString(const BSFixedString &asValue);
-    const BSTSmartPointer<Object, BSTSmartPointerIntrusiveRefCount> &AsObjectReference() const;
-    void FromObject(const BSTSmartPointer<Object, BSTSmartPointerIntrusiveRefCount> &apValue, const BSTSmartPointer<ObjectTypeInfo, BSTSmartPointerIntrusiveRefCount> &apVarType);
-    void FromObject(const BSTSmartPointer<Object, BSTSmartPointerIntrusiveRefCount> &apValue);
-    const BSTSmartPointer<Struct, BSTSmartPointerIntrusiveRefCount> &AsStructReference() const;
-    void FromStruct(const BSTSmartPointer<Struct, BSTSmartPointerIntrusiveRefCount> &apValue);
+    const BSTSmartPointer<Object> &AsObjectReference() const;
+    void FromObject(const BSTSmartPointer<Object> &apValue, const BSTSmartPointer<ObjectTypeInfo> &apVarType);
+    void FromObject(const BSTSmartPointer<Object> &apValue);
+    const BSTSmartPointer<Struct> &AsStructReference() const;
+    void FromStruct(const BSTSmartPointer<Struct> &apValue);
     Variable AsVar() const;
     void FromVar(const Variable &apValue);
-    const BSTSmartPointer<Array, BSTSmartPointerIntrusiveRefCount> &AsArrayReference() const;
-    void FromArray(const BSTSmartPointer<Array, BSTSmartPointerIntrusiveRefCount> &apValue);
+    const BSTSmartPointer<Array> &AsArrayReference() const;
+    void FromArray(const BSTSmartPointer<Array> &apValue);
     void PreSave(IVMSaveLoadInterface &arSaveLoadInterface) const;
     bool WriteVariable(BSStorage &arStorage, const IVMSaveLoadInterface &aSaveLoadInterface) const;
     bool ReadVariable(const BSStorage &aStorage, const IVMSaveLoadInterface &aSaveLoadInterface, IVirtualMachine &arVM, bool &arbDataValid);
     void CastToString(char *asBuffer, unsigned int auiBufferSize, bool abQuoteStringType, bool abObjectHandleOnly) const;
-    void DumpToLogIfObjIs(ErrorLogger &arLogger, const BSTThreadScrapFunction<bool __cdecl(Object const &)> &aPredicate, const BSTThreadScrapFunction<void __cdecl(BSFixedString &)> &aNameGenerator) const;
+    void DumpToLogIfObjIs(ErrorLogger &arLogger, const BSTThreadScrapFunction<bool __cdecl(Object const &)> &aPredicate,
+                          const BSTThreadScrapFunction<void __cdecl(BSFixedString &)> &aNameGenerator) const;
 
     static const Variable &QNoneValue() {
         static const Variable noneVar;

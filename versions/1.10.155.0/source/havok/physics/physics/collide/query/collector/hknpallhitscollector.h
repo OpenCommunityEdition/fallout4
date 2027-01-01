@@ -11,7 +11,7 @@ class hknpAllHitsCollector : public hknpCollisionQueryCollector {
 public:
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hknpAllHitsCollector);
     hknpAllHitsCollector();
-    virtual ~hknpAllHitsCollector();
+    virtual ~hknpAllHitsCollector() {}
     void sortHits();
     virtual void reset();
     virtual bool hasHit() const;

@@ -32,7 +32,7 @@ public:
         Atoms(hkFinishLoadedObjectFlag);
         Atoms();
         const hkpConstraintAtom *getAtoms() const;
-        int getSizeOfAllAtoms() const;
+        int getSizeOfAllAtoms() const { return 208; }
         static const hkInternalClassMember Members[];
         hkpSetLocalRotationsConstraintAtom m_rotations;
         hkpTwistLimitConstraintAtom m_twistLimit;

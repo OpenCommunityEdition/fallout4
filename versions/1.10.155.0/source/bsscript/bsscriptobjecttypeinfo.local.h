@@ -4,7 +4,11 @@
 
 class BSFixedString;
 template <class T, class U> class BSTScrapHashMap;
-namespace BSScript { class TypeInfo; class Variable; }
+
+namespace BSScript {
+class TypeInfo;
+class Variable;
+}
 
 namespace BSScript {
 

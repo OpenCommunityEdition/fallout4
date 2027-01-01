@@ -21,7 +21,7 @@ public:
     BGSUnloadedFormBuffer UnloadedFormBuffer;
 };
 
-class BGSSaveLoadChangesMap : public BSTHashMap<unsigned int, BGSFormChanges, BSTDefaultScatterTable> {
+class BGSSaveLoadChangesMap : public BSTHashMap<unsigned int, BGSFormChanges> {
 public:
     typedef BSTHashMap<unsigned int, BGSFormChanges, ::BSTDefaultScatterTable> BaseType;
     BGSSaveLoadChangesMap();

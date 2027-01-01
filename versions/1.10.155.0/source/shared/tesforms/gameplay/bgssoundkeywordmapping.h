@@ -1,4 +1,5 @@
 #pragma once
+#include "bscore/bstscattertable.h"
 #include "bscore/bsthashmap.h"
 #include "bscore/bstset.h"
 #include "shared/formcomponents/tesform.h"
@@ -15,7 +16,7 @@ class BGSSoundKeywordMapping : public TESForm {
 public:
     struct ReverbMapTESFileHelper {
         ReverbMapTESFileHelper(unsigned int auiReverbClass, BGSSoundDescriptorForm *apDescriptor);
-        ReverbMapTESFileHelper();
+        ReverbMapTESFileHelper() : uiReverbClass(0), uiDescriptorFormID(0) {}
         void LoadFrom(const BSStreamer::ScrapStreamer &arStreamer);
         unsigned int uiReverbClass;
         unsigned int uiDescriptorFormID;

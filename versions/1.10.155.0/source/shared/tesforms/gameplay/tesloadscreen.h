@@ -24,20 +24,24 @@ public:
     virtual void ClearData();
     virtual bool Load(TESFile *apFile);
     virtual void InitItemImpl();
-    bool GetDisplaysOnMainMenu() const;
+    bool GetDisplaysOnMainMenu() const { return (GetFormFlags() >> 10) & 1; }
     void SetDisplaysOnMainMenu(bool abVal);
     TESModel *QCameraPath() const;
-    float QCameraMinRotationConstraint() const;
-    float QCameraMaxRotationConstraint() const;
-    float QMinZoom() const;
-    float QMaxZoom() const;
-    BGSTransform *QTransform() const;
+    float QCameraMinRotationConstraint() const {
+        return pLoadNIFData ? static_cast<float>(pLoadNIFData->pRotationConstraintsA[0]) : -180.0f;
+    }
+    float QCameraMaxRotationConstraint() const {
+        return pLoadNIFData ? static_cast<float>(pLoadNIFData->pRotationConstraintsA[1]) : 180.0f;
+    }
+    float QMinZoom() const { return pLoadNIFData ? pLoadNIFData->pZoomConstraintsA[0] : -1.0f; }
+    float QMaxZoom() const { return pLoadNIFData ? pLoadNIFData->pZoomConstraintsA[1] : 1.0f; }
+    BGSTransform *QTransform() const { return pLoadNIFData ? pLoadNIFData->pTransform : 0; }
     void SetTransform(BGSTransform *);
     bool QNoRotation() const;
     void SetNoRotation(bool);
     bool CanDisplay() const;
     bool IsDefaultLoadScreen() const;
-    bool HasLoadNIF() const;
+    bool HasLoadNIF() const { return pLoadNIFData && pLoadNIFData->pLoadNIF; }
     const TESModel *GetLoadNIF() const;
     const char *GetLoadingText() const;
 protected:

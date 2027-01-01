@@ -10,7 +10,7 @@ template <class T, class U> class hkArray;
 
 class hknpCompressedMeshShapeCinfo {
 public:
-    virtual ~hknpCompressedMeshShapeCinfo();
+    virtual ~hknpCompressedMeshShapeCinfo() {}
     virtual int getNumVertices() const = 0;
     virtual int getNumTriangles() const = 0;
     virtual void getVertex(int, hkVector4f &) const = 0;

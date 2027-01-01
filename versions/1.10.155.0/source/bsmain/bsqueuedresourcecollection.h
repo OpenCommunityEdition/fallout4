@@ -101,7 +101,7 @@ public:
         SetKey(BSResourceDBToIOFileIndex<DB>::Result, GetNextOffset(), GetPriority(), GetNextCounter());
     }
 
-private:
+protected:
     // Calls the functor with each resource that is still loading. Those that it returns true for do not count as busy any more.
     template <class FunctorType>
     unsigned int ProcessBusyHandles(const FunctorType &aFunctor) {
@@ -117,7 +117,6 @@ private:
         return uiBusyCount;
     }
 
-protected:
     virtual unsigned int DoOnRequeue(IO_TASK_PRIORITY aeOldPriority, IO_TASK_PRIORITY aeNewPriority) {
         return ProcessBusyHandles([aeNewPriority](const HandleType &aHandle) -> bool {
             DB::QInstance().Reschedule(aHandle, aeNewPriority);

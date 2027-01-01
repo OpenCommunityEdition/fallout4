@@ -79,7 +79,7 @@ private:
     BGSLocation *pLoadLocation;
     TESLoadScreen *pArtScreen;
     ProcessObjectsCheck Upgrader;
-    BSTArray<TESLoadScreen *, BSTArrayHeapAllocator> ValidScreensA;
+    BSTArray<TESLoadScreen *> ValidScreensA;
     BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>, BSResource::EntryDBTraits<BSModelDB::DBTraits, BSResource::EntryDB<BSModelDB::DBTraits> >::CArgs>, BSResource::EntryDB<BSModelDB::DBTraits> > hForegroundModel;
     NiAVObject *pZoomTarget;
     ImageSpaceLUTData LUT;

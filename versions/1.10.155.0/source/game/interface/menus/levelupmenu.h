@@ -48,9 +48,9 @@ protected:
     void GetPerkDescByRank(unsigned int aPerkID, unsigned int aRankToShow, Scaleform::GFx::Value *apReturnObj);
 private:
     Scaleform::GFx::Value GridObj;
-    std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > pInfoCard_mc;
-    std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > pSelectionRect_mc;
-    std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > pXPMeter_mc;
+    std::unique_ptr<BSGFxShaderFXTarget> pInfoCard_mc;
+    std::unique_ptr<BSGFxShaderFXTarget> pSelectionRect_mc;
+    std::unique_ptr<BSGFxShaderFXTarget> pXPMeter_mc;
     BSScaleformExternalTexture GridTopTexture;
     BSScaleformExternalTexture GridBottomTexture;
     BSScaleformExternalTexture OverlayTopTexture;
@@ -76,5 +76,5 @@ protected:
     void MarkPerkChainProcessed(const BGSPerk *apPerk);
     PerkAccumulatorFunc & operator=(const PerkAccumulatorFunc &);
     Scaleform::GFx::Value &rPerkObjArray;
-    BSTArray<const BGSPerk *, BSTArrayHeapAllocator> ProcessedPerksA;
+    BSTArray<const BGSPerk *> ProcessedPerksA;
 };

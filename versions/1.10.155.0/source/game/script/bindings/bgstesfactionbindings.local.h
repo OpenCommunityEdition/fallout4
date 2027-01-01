@@ -3,8 +3,11 @@
 #include "game/script/bgsgamescriptdelayfunctor.h"
 
 class BSStorage;
-template <class T> struct BSTSmartPointerIntrusiveRefCount;
-namespace BSScript { class IVirtualMachine; class Variable; }
+
+namespace BSScript {
+class IVirtualMachine;
+class Variable;
+}
 
 namespace GameScript {
 
@@ -30,7 +33,7 @@ private:
     static const unsigned char bRealJailFlag;
     unsigned int uiFactionFormID;
     unsigned char bFlags;
-    BSTSmartPointer<BSScript::IVirtualMachine, BSTSmartPointerIntrusiveRefCount> pVM;
+    BSTSmartPointer<BSScript::IVirtualMachine> pVM;
 };
 
 }  // namespace

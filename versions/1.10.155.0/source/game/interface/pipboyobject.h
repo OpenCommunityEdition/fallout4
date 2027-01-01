@@ -34,9 +34,9 @@ protected:
 private:
     void AddMember(const BSFixedString &arName, PipboyValue *apMember);
     void RecordRemovedMember(unsigned int auiRemovedMemberId);
-    BSTHashMap<BSFixedString, PipboyValue *, BSTDefaultScatterTable> MemberMap;
-    BSTSet<unsigned int, BSTScatterTableDefaultHashPolicy> AddedMemberIds;
-    BSTArray<unsigned int, BSTArrayHeapAllocator> RemovedMemberIds;
+    BSTHashMap<BSFixedString, PipboyValue *> MemberMap;
+    BSTSet<unsigned int> AddedMemberIds;
+    BSTArray<unsigned int> RemovedMemberIds;
     bool bNewlyCreated;
 };
 
@@ -56,12 +56,16 @@ const T *PipboyObject::GetMember(const BSFixedString &arName) const {
 
 template <class T>
 PipboyPrimitiveValue<T> *PipboyObject::GetPrimitiveMember(const BSFixedString &arName) {
-    return GetMember<PipboyPrimitiveValue<T> >(arName);
+    PipboyValue *pMember = nullptr;
+    MemberMap.GetAt(arName, pMember);
+    return BSBetaDyncast<PipboyPrimitiveValue<T> *>(pMember);
 }
 
 template <class T>
 const PipboyPrimitiveValue<T> *PipboyObject::GetPrimitiveMember(const BSFixedString &arName) const {
-    return GetMember<PipboyPrimitiveValue<T> >(arName);
+    PipboyValue *pMember = nullptr;
+    MemberMap.GetAt(arName, pMember);
+    return BSBetaDyncast<const PipboyPrimitiveValue<T> *>(pMember);
 }
 
 template <class T>

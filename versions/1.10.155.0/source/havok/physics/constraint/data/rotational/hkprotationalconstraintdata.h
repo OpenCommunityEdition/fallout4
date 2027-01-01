@@ -24,7 +24,7 @@ public:
         Atoms(hkFinishLoadedObjectFlag);
         Atoms();
         const hkpConstraintAtom *getAtoms() const;
-        int getSizeOfAllAtoms() const;
+        int getSizeOfAllAtoms() const { return 128; }
         static const hkInternalClassMember Members[];
         hkpSetLocalRotationsConstraintAtom m_rotations;
         hkpAngConstraintAtom m_ang;

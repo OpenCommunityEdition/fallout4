@@ -22,7 +22,7 @@ struct hknpShapeCollector {
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hknpShapeCollector);
     hknpShapeCollector(hknpTriangleShape *triangleShapePrototype);
     void reset(const hkTransformf &transform, int numTriangles);
-    void checkForReset();
+    void checkForReset() {}
     void prepareShape(int index);
     hkTransformf m_transformOut;
     hkVector4f m_scaleOut;
@@ -43,6 +43,6 @@ struct hknpShapeCollector {
 
 struct hknpShapeCollectorWithInplaceTriangle : public hknpShapeCollector {
     hknpShapeCollectorWithInplaceTriangle();
-    ~hknpShapeCollectorWithInplaceTriangle();
+    ~hknpShapeCollectorWithInplaceTriangle() {}
     hknpInplaceTriangleShape m_inplaceTriangleShape;
 };

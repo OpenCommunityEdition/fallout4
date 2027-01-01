@@ -31,6 +31,7 @@ class BSActorPathingMessageQueue;
 class BSPathingAvoidNode;
 class BSPathingGoal;
 class CombatPathController;
+template <class T, class U> class CombatPathingRequestGeneric;
 class NiPoint3;
 class TESObjectREFR;
 
@@ -257,7 +258,7 @@ template <class T>
 class CombatPathRequest {
 public:
     void SetRequest(CombatPathingRequest *apRequest) { spRequest = apRequest; }
-    T *GetRequest() const { return static_cast<T *>(spRequest.QPtr()); }
+    T *GetRequest() const { return static_cast<T *>(spRequest.GetPtr()); }
     T *CreateRequest() {
         SetRequest(new T);
         return GetRequest();
@@ -270,7 +271,7 @@ public:
         return GetRequest();
     }
 
-    BSPathingRequest *GetPathingRequest() const { return spRequest.QPtr(); }
+    BSPathingRequest *GetPathingRequest() const { return spRequest.GetPtr(); }
     bool Start(CombatPath *apPath);
     bool Queue(CombatPath *apPath);
     bool Build(CombatPath *apPath);
@@ -670,3 +671,4 @@ protected:
 };
 
 #include "game/ai/combat/combatpath.inl"
+#include "game/ai/combat/combattunnelpath.h"

@@ -53,3 +53,5 @@ protected:
     NiPosKey *m_pkPosKeys;
     NiFloatKey *m_pkScaleKeys;
 };
+
+#include "gamebryo/corelibs/nianimation/nitransformdata.inl"

@@ -46,7 +46,6 @@ struct HUDModeEvent;
 struct PowerArmorLightData;
 struct RequestHUDModesEvent;
 struct ThrottleMessageData;
-template <class T, class U> class BSTArray;
 template <class T> class BSTEventSource;
 template <class T> struct BSTSingletonSDMOpStaticBuffer;
 namespace BSModelDB { struct DBTraits; }
@@ -69,7 +68,7 @@ public:
         SMS_HIDDEN,
         SMS_RESHOW_ON_DESTRUCTOR,
     };
-    typedef BSTSmallArray<std::unique_ptr<HUDComponentBase, std::default_delete<HUDComponentBase> >, 32> HUDObjectsArray;
+    typedef BSTSmallArray<std::unique_ptr<HUDComponentBase>, 32> HUDObjectsArray;
     HUDMenu(const UIMessage &);
     virtual ~HUDMenu();
 private:
@@ -94,8 +93,8 @@ private:
     bool CheckHudMode(const HUDModeType &arMode);
     void OnHUDModeChanged();
     void SetHUDColor();
-    BSTSmallArray<std::unique_ptr<HUDComponentBase, std::default_delete<HUDComponentBase> >, 32> HUDObjectsA;
-    BSTArray<HUDModeType, BSTArrayHeapAllocator> HUDModesA;
+    BSTSmallArray<std::unique_ptr<HUDComponentBase>, 32> HUDObjectsA;
+    BSTArray<HUDModeType> HUDModesA;
     HUDMenu::ShowMenuState eHUDShowMenuState;
 };
 
@@ -103,11 +102,11 @@ class PowerArmorHUDMenu : public GameMenuBase, public BSTEventSink<HUDModeEvent>
 public:
     PowerArmorHUDMenu(const UIMessage &);
     virtual ~PowerArmorHUDMenu();
-    void UpdateHUDMode(const BSTArray<HUDModeType, BSTArrayHeapAllocator> &arHUDModesA);
+    void UpdateHUDMode(const BSTArray<HUDModeType> &arHUDModesA);
 private:
     virtual void AdvanceMovie(float afTimeDelta, unsigned __int64 auiTime);
     virtual BSEventNotifyControl ProcessEvent(const HUDModeEvent &, BSTEventSource<HUDModeEvent> *);
-    std::unique_ptr<HUDComponentBase, std::default_delete<HUDComponentBase> > spPowerArmorCompass;
+    std::unique_ptr<HUDComponentBase> spPowerArmorCompass;
 };
 
 namespace PreloadPowerArmor {
@@ -136,7 +135,7 @@ class PowerArmorGeometry : public SimpleAnimationGraphManagerHolder, public BSIn
 public:
     PowerArmorGeometry();
     virtual ~PowerArmorGeometry();
-    void UpdateHUDMode(const BSTArray<HUDModeType, BSTArrayHeapAllocator> &arModesA);
+    void UpdateHUDMode(const BSTArray<HUDModeType> &arModesA);
     void UpdatePowerArmorHUD();
     bool GetPowerArmorShouldBeVisible() const;
     void ShowPipboyPAGeometry();
@@ -175,7 +174,7 @@ private:
     NiAVObject *pPADash;
     NiAVObject *pPlane;
     NiAVObject *pCompass;
-    BSTArray<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>, BSResource::EntryDBTraits<BSModelDB::DBTraits, BSResource::EntryDB<BSModelDB::DBTraits> >::CArgs>, BSResource::EntryDB<BSModelDB::DBTraits> >, BSTArrayHeapAllocator> Queued3D;
+    BSTArray<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>, BSResource::EntryDBTraits<BSModelDB::DBTraits, BSResource::EntryDB<BSModelDB::DBTraits> >::CArgs>, BSResource::EntryDB<BSModelDB::DBTraits> > > Queued3D;
     HUDModes ValidHUDModes;
     float fRadiationSmoother;
     NiPointer<NiNode> spdbHUDRain;

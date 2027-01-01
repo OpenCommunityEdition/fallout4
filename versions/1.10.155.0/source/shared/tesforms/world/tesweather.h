@@ -197,8 +197,8 @@ public:
     bool IsSnow() const { return (ucWeatherData[11] >> 3) & 1; }
     bool QEnableRainOcclusion() const { return (ucWeatherData[11] >> 6) & 1; }
     bool QEnableHUDRain() const { return ucWeatherData[11] >> 7; }
-    bool QAurora() const { return Aurora.GetModelNameLength() != 0; }
-    const char *QAuroraModel() const { return Aurora.GetModelName(); }
+    bool QAurora() const { return Aurora.GetModelLength() != 0; }
+    const char *QAuroraModel() const { return Aurora.GetModel(); }
     BGSLensFlare *QLensFlare() const { return pSunGlareLensFlare; }
     float QVolatilityMult() const { return fVolatilityMult; }
     float QVisibilityMult() const { return fVisibilityMult; }

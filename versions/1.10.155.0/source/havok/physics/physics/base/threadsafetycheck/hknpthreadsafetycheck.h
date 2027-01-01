@@ -10,7 +10,7 @@ public:
     template <int T>
     struct Accessor {
         Accessor(hknpThreadSafetyCheck &owner);
-        ~Accessor();
+        ~Accessor() {}
     private:
         hknpThreadSafetyCheck &m_owner;
     };

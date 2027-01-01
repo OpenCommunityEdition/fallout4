@@ -39,9 +39,9 @@ private:
     unsigned int SaveGameNumber;
     unsigned __int64 PlayerID;
 public:
-    BSStringT<char, -1, DynamicMemoryManagementPol> PlayerName;
-    BSStringT<char, -1, DynamicMemoryManagementPol> PlayerLocID;
-    BSStringT<char, -1, DynamicMemoryManagementPol> PlayTime;
+    BSString PlayerName;
+    BSString PlayerLocID;
+    BSString PlayTime;
     bool IsValid;
     bool HasSaveNumber;
     bool NeedsSync;

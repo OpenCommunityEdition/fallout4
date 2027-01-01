@@ -124,7 +124,7 @@ public:
     void SetStaggerValue(STAGGER_MAGNITUDE);
     bool IsFlagSet(BGSExplosion::BGSExplosionFlags aeFlag) const { return (Data.uiFlags & aeFlag) != 0; }
     void SetFlag(BGSExplosion::BGSExplosionFlags aeFlag, bool abValue);
-    bool QSkipUnderwaterTest() const { return (Data.uiFlags >> 10) & 1; }
+    bool QSkipUnderwaterTest() const { return (Data.uiFlags & 0x400) ? true : false; }
     BGSTextureSet *GetDecalTextureSet(unsigned int aehkMatType);
     BGSImpactData *GetImpactData(unsigned int aehkMatType);
     TESBoundObject *QImpactPlacedObject() const { return Data.pImpactPlacedObject; }

@@ -28,8 +28,8 @@ public:
     bool QCommand() const;
     bool QDefault() const;
 protected:
-    BSStringT<char, -1, DynamicMemoryManagementPol> Macro;
-    BSStringT<char, -1, DynamicMemoryManagementPol> Text;
+    BSString Macro;
+    BSString Text;
     int iArgumentCount;
     int iLineCount;
     bool bCommand;
@@ -53,8 +53,8 @@ public:
     bool QValid() const;
     bool QDefault() const;
 protected:
-    BSStringT<char, -1, DynamicMemoryManagementPol> Hotkey;
-    BSStringT<char, -1, DynamicMemoryManagementPol> Command;
+    BSString Hotkey;
+    BSString Command;
     INPUT_DEVICE eDevice;
     unsigned int uiKey;
     unsigned int uiFlags;

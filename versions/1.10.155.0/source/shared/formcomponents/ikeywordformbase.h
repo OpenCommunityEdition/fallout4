@@ -13,7 +13,7 @@ public:
 protected:
     IKeywordFormBase(const IKeywordFormBase &);
 public:
-    IKeywordFormBase();
+    IKeywordFormBase() {}
 protected:
     IKeywordFormBase &operator=(const IKeywordFormBase &);
 };

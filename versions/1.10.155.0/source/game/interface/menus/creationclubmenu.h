@@ -26,9 +26,9 @@ private:
     void OnRightStickInput(float afXDelta, float afYDelta);
     HUDColorTypes GetColorType() const { return HUDColorTypes::PLAYER_SET_COLOR; }
     virtual BSEventNotifyControl ProcessEvent(const MenuOpenCloseEvent &, BSTEventSource<MenuOpenCloseEvent> *);
-    std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > pHeaderPanel;
-    std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > pWalletPanel;
-    std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > pCategoryListPanel;
-    std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > pDetailsPanel;
-    std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > pCCButtons;
+    std::unique_ptr<BSGFxShaderFXTarget> pHeaderPanel;
+    std::unique_ptr<BSGFxShaderFXTarget> pWalletPanel;
+    std::unique_ptr<BSGFxShaderFXTarget> pCategoryListPanel;
+    std::unique_ptr<BSGFxShaderFXTarget> pDetailsPanel;
+    std::unique_ptr<BSGFxShaderFXTarget> pCCButtons;
 };

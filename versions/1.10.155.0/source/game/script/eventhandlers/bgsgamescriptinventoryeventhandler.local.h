@@ -5,8 +5,15 @@
 class BSStorage;
 class TESForm;
 class TESObjectREFR;
-namespace BSScript { class ErrorLogger; }
-namespace GameScript { namespace Internal { class InventoryFilter; }}
+
+namespace BSScript {
+class ErrorLogger;
+}
+
+namespace GameScript {
+namespace Internal {
+class InventoryFilter;
+}}
 
 namespace GameScript {
 

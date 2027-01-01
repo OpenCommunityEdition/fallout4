@@ -41,9 +41,11 @@ namespace TRI {
 struct DBTraits {
     struct ArgsType {
         ArgsType(const BSFaceGenDB::TRI::DBTraits::ArgsType &aRhs)
-            : WrinkleMapPath(aRhs.WrinkleMapPath), uiBaseVertexCount(aRhs.uiBaseVertexCount), bHair(aRhs.bHair), bOverrideBaseVertexCount(aRhs.bOverrideBaseVertexCount), bHasWrinkleData(aRhs.bHasWrinkleData) {}
+            : WrinkleMapPath(aRhs.WrinkleMapPath), uiBaseVertexCount(aRhs.uiBaseVertexCount), bHair(aRhs.bHair),
+              bOverrideBaseVertexCount(aRhs.bOverrideBaseVertexCount), bHasWrinkleData(aRhs.bHasWrinkleData) {}
         ArgsType(bool abHair, unsigned int auiBaseVertexCount, bool abOverrideBaseVertexCount, bool abHasWrinkleData, const char *apWrinkleMapPath)
-            : WrinkleMapPath(apWrinkleMapPath), uiBaseVertexCount(auiBaseVertexCount), bHair(abHair), bOverrideBaseVertexCount(abOverrideBaseVertexCount), bHasWrinkleData(abHasWrinkleData) {}
+            : WrinkleMapPath(apWrinkleMapPath), uiBaseVertexCount(auiBaseVertexCount), bHair(abHair),
+              bOverrideBaseVertexCount(abOverrideBaseVertexCount), bHasWrinkleData(abHasWrinkleData) {}
         ArgsType() : uiBaseVertexCount(0), bHair(false), bOverrideBaseVertexCount(false), bHasWrinkleData(false) {}
         ~ArgsType() {}
         const BSFaceGenDB::TRI::DBTraits::ArgsType &operator=(const BSFaceGenDB::TRI::DBTraits::ArgsType &aRhs) {

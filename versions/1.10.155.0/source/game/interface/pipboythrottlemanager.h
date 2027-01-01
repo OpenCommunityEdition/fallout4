@@ -12,5 +12,5 @@ public:
     void Unregister(IPipboyThrottledValue *apValue, unsigned int aId);
     void Update();
 private:
-    BSTHashMap<unsigned int, IPipboyThrottledValue *, BSTDefaultScatterTable> ValueMap;
+    BSTHashMap<unsigned int, IPipboyThrottledValue *> ValueMap;
 };

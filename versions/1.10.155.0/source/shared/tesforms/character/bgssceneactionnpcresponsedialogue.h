@@ -11,13 +11,18 @@ class TESTopicInfo;
 
 class BGSSceneActionNPCResponseDialogue : public BGSSceneActionConversationBase {
 public:
-    BGSSceneActionNPCResponseDialogue();
+    BGSSceneActionNPCResponseDialogue() {}
     virtual bool Load(TESFile *apFile);
     virtual SCENE_ACTION_TYPE GetActionType() const;
     bool QInsidePlayerHead() const;
     void SetInsidePlayerHead(bool);
-    bool QStartedTalking() const { return (iFlags >> 14) & 1; }
-    void SetStartedTalking(bool abFace);
+    bool QStartedTalking() const { return (iFlags & 0x4000) ? true : false; }
+    void SetStartedTalking(bool abFace) {
+        if (abFace)
+            iFlags |= 0x4000;
+        else
+            iFlags &= ~0x4000;
+    }
     virtual void StartAction(BGSScene *apParentScene);
     virtual void EndAction(BGSScene *apParentScene);
     virtual void UpdateAction(BGSScene *apParentScene);

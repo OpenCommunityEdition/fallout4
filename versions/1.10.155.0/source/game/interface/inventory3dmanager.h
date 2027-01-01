@@ -80,7 +80,7 @@ struct LoadedInventoryModel : public BaseLoadedInventoryModel {
 
 class Inventory3DManager : public BSInputEventUser {
 public:
-    typedef BSTArray<LoadedInventoryModel, BSTArrayHeapAllocator> LoadedModelArray;
+    typedef BSTArray<LoadedInventoryModel> LoadedModelArray;
     Inventory3DManager();
     virtual ~Inventory3DManager();
     void Begin3D();
@@ -160,7 +160,7 @@ protected:
     bool bCenterOnBoundCenter : 1;
     NiPoint3 ModelPosition;
     float ModelScale;
-    BSTArray<LoadedInventoryModel, BSTArrayHeapAllocator> LoadedModelsA;
+    BSTArray<LoadedInventoryModel> LoadedModelsA;
     NiPoint3 InitialPosition;
     NiPoint3 StoredPostion;
     NiMatrix3 InitialRotation;
@@ -168,13 +168,13 @@ protected:
     NiPoint2 PreviousInput;
     NiPointer<nsInventory3DManager::NewInventoryMenuItemLoadTask> spLoadTask;
     TESObjectREFR *pTempRef;
-    BSTSmartPointer<ExtraDataList, BSTSmartPointerIntrusiveRefCount> spOriginalExtra;
+    BSTSmartPointer<ExtraDataList> spOriginalExtra;
     BSFixedString str3DRendererName;
     BGSInventoryItem QueuedDisplayItem;
     unsigned int uiItemExtraIndex;
     TESForm *pItemBase;
     unsigned char DisableInputUserCount;
-    BSTSet<BSFixedString, BSTScatterTableDefaultHashPolicy> DisableRendererUsers;
+    BSTSet<BSFixedString> DisableRendererUsers;
     float fStoredXRotation;
     float fZoomDirection;
     float fZoomProgress;
@@ -238,7 +238,7 @@ public:
 protected:
     virtual void DoRequestHandles();
 private:
-    BSTArray<BSTTuple<BSFixedString, bool>, BSTArrayHeapAllocator> TexturesToLoadA;
+    BSTArray<BSTTuple<BSFixedString, bool> > TexturesToLoadA;
     NiPointer<nsInventory3DManager::NewInventoryMenuItemMaterialSwapMaterialLoadTask> spMaterialTask;
 };
 
@@ -252,7 +252,7 @@ protected:
     virtual void DoRequestHandles();
     virtual void DoOnCollectionFinished();
 private:
-    BSTArray<BSFixedString, BSTArrayHeapAllocator> MaterialsToLoadA;
+    BSTArray<BSFixedString> MaterialsToLoadA;
 };
 
 }  // namespace nsInventory3DManager

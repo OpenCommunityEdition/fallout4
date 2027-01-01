@@ -33,7 +33,7 @@ struct TOPIC_INFO_DATA {
 };
 
 struct TOPIC_INFO_SCENEDATA {
-    TOPIC_INFO_SCENEDATA();
+    TOPIC_INFO_SCENEDATA() : pScene(0), uiPhase(0) {}
     BGSScene *pScene;
     unsigned int uiPhase;
 };
@@ -46,7 +46,7 @@ struct TOPIC_INFO_QUESTSTAGEDATA {
 
 class ResponseListWrapper {
 public:
-    ResponseListWrapper();
+    ResponseListWrapper() : pHead(0) {}
     ~ResponseListWrapper();
     TESResponse *QResponseList() const { return pHead; }
     void AddTail(TESResponse *apRes);
@@ -107,34 +107,49 @@ public:
     void GetInfoDisplayText(BSStringT<char, -1, DynamicMemoryManagementPol> &aString, bool abFirstOnly);
     TESTopic *GetOwnerTopic() const { return pParentTopic; }
     void SetOwnerTopic(TESTopic *apTopic) { pParentTopic = apTopic; }
-    bool IsPlayerAddress() const;
+    bool IsPlayerAddress() const { return m_Data.usFlags & 0x100; }
     void SetPlayerAddress(bool);
-    bool QGroupTracksData() const;
+    bool QGroupTracksData() const { return m_Data.usFlags & 0x100; }
     void SetGroupTracksData(bool abVal);
-    bool IsRandom() const;
-    void SetRandom(bool abVal);
-    bool IsRandomEnd() const;
-    void SetRandomEnd(bool abVal);
-    bool IsSayOnce() const;
+    bool IsRandom() const { return (m_Data.usFlags & 0x2) ? true : false; }
+    void SetRandom(bool abVal) {
+        if (abVal)
+            m_Data.usFlags |= 0x2;
+        else
+            m_Data.usFlags &= ~0x2;
+    }
+    bool IsRandomEnd() const { return (m_Data.usFlags & 0x20) ? true : false; }
+    void SetRandomEnd(bool abVal) {
+        if (abVal)
+            m_Data.usFlags |= 0x20;
+        else
+            m_Data.usFlags &= ~0x20;
+    }
+    bool IsSayOnce() const { return (m_Data.usFlags & 0x4) ? true : false; }
     void SetSayOnce(bool);
-    bool IsInfoRefusal() const;
+    bool IsInfoRefusal() const { return (m_Data.usFlags & 0x10) ? true : false; }
     void SetInfoRefusal(bool);
-    bool QGroupForceRandom() const { return (m_Data.usFlags >> 9) & 1; }
+    bool QGroupForceRandom() const { return (m_Data.usFlags & 0x200) ? true : false; }
     void SetGroupForceRandom(bool);
-    bool QCanMoveWhileGreeting() const { return (m_Data.usFlags >> 10) & 1; }
+    bool QCanMoveWhileGreeting() const { return (m_Data.usFlags & 0x400) ? true : false; }
     void SetCanMoveWhileGreeting(bool);
-    bool QHasLipFile() const;
+    bool QHasLipFile() const { return (m_Data.usFlags & 0x800) ? false : true; }
     void SetHasLipFile(bool);
-    bool QDoAllBeforeRepeating() const;
+    bool QDoAllBeforeRepeating() const { return (m_Data.usFlags & 0x800) ? false : true; }
     void SetDoAllBeforeRepeating(bool);
     bool CheckChildInfoSaid(const TESTopicInfo &arInfo);
     void SetChildInfoSaid(const TESTopicInfo &arInfo);
     void ClearChildInfoSaidData();
     bool QHasCustomOutputModel() const;
     bool QOwnsCustomOutputModel() const { return (m_Data.usFlags >> 13) & 1; }
-    void SetOwnsCustomOutputModel(bool abVal);
+    void SetOwnsCustomOutputModel(bool abVal) {
+        if (abVal)
+            m_Data.usFlags |= 0x2000;
+        else
+            m_Data.usFlags &= ~0x2000;
+    }
     float QTimeUntilReset() const;
-    bool QHasTimeUntilReset() const;
+    bool QHasTimeUntilReset() const { return m_Data.usTimeUntilReset != 0 || pResetGlobal; }
     void SetTimeUntilReset(float afVal);
     TESGlobal *QResetGlobal() const { return pResetGlobal; }
     void SetResetGlobal(TESGlobal *apGlobal) { pResetGlobal = apGlobal; }
@@ -144,12 +159,22 @@ public:
     void SetEndRunningScene(bool);
     bool QForceGreetforScene() const { return (m_Data.usFlags >> 7) & 1; }
     void SetForceGreetforScene(bool);
-    bool QHasSaidOnceBeforeRepeat() const { return (m_Data.usFlags >> 15) & 1; }
-    void SetHasSaidOnceBeforeRepeat(bool abVal);
-    bool QHasPlayerHeardAlready() const { return (m_Data.usFlags >> 14) & 1; }
+    bool QHasSaidOnceBeforeRepeat() const { return (m_Data.usFlags & 0x8000) ? true : false; }
+    void SetHasSaidOnceBeforeRepeat(bool abVal) {
+        if (abVal)
+            m_Data.usFlags |= 0x8000;
+        else
+            m_Data.usFlags &= ~0x8000;
+    }
+    bool QHasPlayerHeardAlready() const { return (m_Data.usFlags & 0x4000) ? true : false; }
     void SetHasPlayerHeardAlready(bool abVal);
-    bool QRequirePlayerActivation() const;
-    void SetRequirePlayerActivation(bool abVal);
+    bool QRequirePlayerActivation() const { return (m_Data.usFlags & 0x8) ? true : false; }
+    void SetRequirePlayerActivation(bool abVal) {
+        if (abVal)
+            m_Data.usFlags |= 0x8;
+        else
+            m_Data.usFlags &= ~0x8;
+    }
     SUBTITLE_PRIORITY QSubtitlePriority() const { return static_cast<SUBTITLE_PRIORITY>(ucSubtitlePriority); }
     void SetSubtitlePriority(SUBTITLE_PRIORITY aePriority) { ucSubtitlePriority = aePriority; }
     TESTopicInfo *GetParentInfoGroup() const;

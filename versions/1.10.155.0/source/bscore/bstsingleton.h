@@ -5,7 +5,7 @@
 #include <new>
 
 #undef BS_FILE
-#define BS_FILE "g:\\_F4\\Code\\GameSln\\BSCore\\BSTSingleton.h"
+#define BS_FILE "g:\\_F4\\Code\\GameSln\\BSCore/BSTSingleton.h"
 
 // Singletons whose lifetime is managed explicitly, with InitSDM and KillSDM. ("SDM": startup and shutdown manager.)
 //

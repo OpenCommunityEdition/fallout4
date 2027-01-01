@@ -6,13 +6,22 @@
 
 class BGSBaseAlias;
 class BSStorage;
-class BSTArrayHeapAllocator;
 class TESQuest;
-template <class T, template <class> class U> class BSTSmartPointer;
-template <class T> struct BSTSmartPointerIntrusiveRefCount;
-namespace BSScript { class IVirtualMachine; struct IObjectHandlePolicy; }
-namespace GameScript { struct SuspendedScript; }
-namespace GameScript { namespace QuestMgrInternal { class WaitingOnProcessEventScripts; class WaitingOnQuestStartScripts; }}
+
+namespace BSScript {
+class IVirtualMachine;
+struct IObjectHandlePolicy;
+}
+
+namespace GameScript {
+struct SuspendedScript;
+}
+
+namespace GameScript {
+namespace QuestMgrInternal {
+class WaitingOnProcessEventScripts;
+class WaitingOnQuestStartScripts;
+}}
 
 namespace GameScript {
 
@@ -28,7 +37,7 @@ struct ScriptWithStage {
     bool bSetStageOnStart;
     unsigned int uiStageToSet;
     unsigned int uiStackID;
-    BSTSmartPointer<BSScript::IVirtualMachine, BSTSmartPointerIntrusiveRefCount> pVM;
+    BSTSmartPointer<BSScript::IVirtualMachine> pVM;
 };
 
 class SaveItemsDoneFunctor {
@@ -54,7 +63,7 @@ public:
     bool Save(BSStorage &) const;
     bool Load(const BSStorage &);
 private:
-    BSTArray<SuspendedScript, BSTArrayHeapAllocator> kScripts;
+    BSTArray<SuspendedScript> kScripts;
     BSTHashMap<unsigned int, bool, BSTDefaultScatterTable> kItemsDone;
     unsigned int uiItemsLeft;
 };
@@ -109,7 +118,7 @@ public:
     bool Load(const BSStorage &akStorage);
 private:
     WaitingOnQuestStartScripts &operator=(const WaitingOnQuestStartScripts &);
-    BSTArray<ScriptWithStage, BSTArrayHeapAllocator> kScripts;
+    BSTArray<ScriptWithStage> kScripts;
 };
 
 class WaitingOnQuestStageScripts : public BSIntrusiveRefCounted {
@@ -123,7 +132,7 @@ public:
     bool Load(const BSStorage &akStorage);
 private:
     unsigned int uiQuestFormID;
-    BSTHashMap<unsigned int, BSTSmartPointer<WaitingOnQuestStageItemScripts, BSTSmartPointerIntrusiveRefCount>, BSTDefaultScatterTable> kStages;
+    BSTHashMap<unsigned int, BSTSmartPointer<WaitingOnQuestStageItemScripts>, BSTDefaultScatterTable> kStages;
 };
 
 class WaitingOnProcessEventScripts : public BSIntrusiveRefCounted {
@@ -136,7 +145,7 @@ public:
     bool Load(const BSStorage &akStorage);
 private:
     WaitingOnProcessEventScripts &operator=(const WaitingOnProcessEventScripts &);
-    BSTArray<ScriptWithStage, BSTArrayHeapAllocator> kScripts;
+    BSTArray<ScriptWithStage> kScripts;
 };
 
 }  // namespace QuestMgrInternal

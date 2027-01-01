@@ -49,7 +49,7 @@ public:
     virtual void UnClone3D(TESObjectREFR *apRequester);
     bool HasDecalData() { return pDecalData != 0; }
     DecalData *GetDecalData();
-    bool QHasMaterial() const;
+    bool QHasMaterial() const { return cMaterialName.QLength() != 0; }
     TESTexture *GetTESTexture(BGSTextureSet::TexType aeType);
     const char *GetBGSTextureFilename(BGSTextureSet::TexType aeType);
     void SetBGSTextureFilename(BGSTextureSet::TexType aeType, const char *apFilename);
@@ -62,9 +62,19 @@ public:
     void GetTexturesFromMaterial();
     void QueueTextureSet(IO_TASK_PRIORITY aePriority, QueuedFile *apParent, bool abNoSpecular) const;
     bool QHasSpecular();
-    void SetHasSpecular(bool abValue);
+    void SetHasSpecular(bool abValue) {
+        if (abValue)
+            iFlags &= ~0x1;
+        else
+            iFlags |= 0x1;
+    }
     bool QHasModelSpaceNormalMap();
-    void SetHasModelSpaceNormalMap(bool abValue);
+    void SetHasModelSpaceNormalMap(bool abValue) {
+        if (abValue)
+            iFlags |= 0x4;
+        else
+            iFlags &= ~0x4;
+    }
     bool QIsFacegenTextureSet();
     void SetIsFacegenTextureSet(bool);
     const char *QMaterialName() const;

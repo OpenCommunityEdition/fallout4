@@ -13,9 +13,13 @@ namespace TESSoundDefs { struct RepeaterData; }
 namespace TESSoundDefs {
 
 struct RepeaterData {
-    RepeaterData();
-    bool QRepeater() const;
-    void Reset();
+    RepeaterData() : MinDelay(0.0f), MaxDelay(0.0f), Stackable(false) {}
+    bool QRepeater() const { return 0.0f != MinDelay || 0.0f != MaxDelay; }
+    void Reset() {
+        MinDelay = 0.0f;
+        MaxDelay = 0.0f;
+        Stackable = false;
+    }
     bool operator==(const TESSoundDefs::RepeaterData &) const;
     bool operator!=(const TESSoundDefs::RepeaterData &) const;
     void LoadFrom(const BSStreamer::ScrapStreamer &arStreamer);
@@ -32,7 +36,7 @@ public:
     TESSound();
     virtual ~TESSound();
     BGSSoundDescriptorForm *QDescriptor() const { return pDescriptor; }
-    bool QIsRepeaterMarker() const;
+    bool QIsRepeaterMarker() const { return 0.0f != RepeatData.MinDelay || 0.0f != RepeatData.MaxDelay; }
     float QMinDelay() const { return RepeatData.MinDelay; }
     float QMaxDelay() const { return RepeatData.MaxDelay; }
     bool QStackable() const { return RepeatData.Stackable; }

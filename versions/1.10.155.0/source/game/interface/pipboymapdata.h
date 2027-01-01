@@ -4,6 +4,7 @@
 #include "bscore/bstarray.h"
 #include "bscore/bstevent.h"
 #include "bscore/bsthashmap.h"
+#include "bscore/bstset.h"
 #include "bsmain/bspointerhandle.h"
 #include "game/interface/mapmarker.h"
 #include "game/interface/pipboydatagroup.h"
@@ -28,8 +29,6 @@ class TESQuestTarget;
 struct BGSActorCellEvent;
 struct PlayerUpdateEvent;
 struct TESLocationClearedEvent;
-template <class T, class U> class BSPointerHandle;
-template <class T, template <class> class HashPolicy> class BSTSet;
 template <class T, class U> struct BSTDefaultScatterTable;
 template <class T> class BSScrapList;
 template <class T> class BSTEventSource;
@@ -60,14 +59,14 @@ public:
         AddTravelLocationFunctor(const PipboyMapData::AddTravelLocationFunctor &);
     public:
         AddTravelLocationFunctor(PipboyArray &arTravelMarkerArray,
-                                 BSTHashMap<const MapMarkerData *, PipboyObject *, BSTDefaultScatterTable> &arTravelLocationMap,
-                                 BSTHashMap<unsigned int, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >, BSTDefaultScatterTable> &arTravelLocationRefrHandles);
-        BSContainer::ForEachResult operator()(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > &arMarker) const;
+                                 BSTHashMap<const MapMarkerData *, PipboyObject *> &arTravelLocationMap,
+                                 BSTHashMap<unsigned int, BSPointerHandle<TESObjectREFR> > &arTravelLocationRefrHandles);
+        BSContainer::ForEachResult operator()(BSPointerHandle<TESObjectREFR> &arMarker) const;
     private:
         PipboyMapData::AddTravelLocationFunctor &operator=(const PipboyMapData::AddTravelLocationFunctor &);
         PipboyArray &rTravelMarkerArray;
-        BSTHashMap<const MapMarkerData *, PipboyObject *, BSTDefaultScatterTable> *pTravelLocationMap;
-        BSTHashMap<unsigned int, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >, BSTDefaultScatterTable> *pTravelLocationRefrHandles;
+        BSTHashMap<const MapMarkerData *, PipboyObject *> *pTravelLocationMap;
+        BSTHashMap<unsigned int, BSPointerHandle<TESObjectREFR> > *pTravelLocationRefrHandles;
     };
     class AddDoorFunctor {
         AddDoorFunctor(const PipboyMapData::AddDoorFunctor &arDoorList);
@@ -82,9 +81,9 @@ public:
         UpdateQuestTargetFunctor(const PipboyMapData::UpdateQuestTargetFunctor &);
     public:
         UpdateQuestTargetFunctor(
-                                 BSTHashMap<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >, PipboyObject *, BSTDefaultScatterTable> &arQuestMarkerMap,
+                                 BSTHashMap<BSPointerHandle<TESObjectREFR>, PipboyObject *> &arQuestMarkerMap,
                                  PipboyArray &arQuestMarkers, const BGSInstancedQuestObjective &arObjective,
-                                 BSTSet<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >, BSTScatterTableDefaultHashPolicy> &arActiveMarkerHandles,
+                                 BSTSet<BSPointerHandle<TESObjectREFR> > &arActiveMarkerHandles,
                                  const MapMarker::MARKER_SCOPE aeScope, float afHeightReference, PipboyThrottleManager &arThrottleManager);
         BSContainer::ForEachResult operator()(TESQuestTarget *apTarget);
     private:
@@ -92,9 +91,9 @@ public:
         static const float QUEST_WORLD_UPDATE_DISTANCE_THRESOLD;
         static const float QUEST_LOCAL_UPDATE_DISTANCE_THRESOLD;
         static const float QUEST_UPDATE_DELAY_MS;
-        BSTHashMap<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >, PipboyObject *, BSTDefaultScatterTable> &rQuestMarkerMap;
+        BSTHashMap<BSPointerHandle<TESObjectREFR>, PipboyObject *> &rQuestMarkerMap;
         PipboyArray &rQuestMarkers;
-        BSTSet<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >, BSTScatterTableDefaultHashPolicy> &rActiveMarkerHandles;
+        BSTSet<BSPointerHandle<TESObjectREFR> > &rActiveMarkerHandles;
         const BGSInstancedQuestObjective &rObjective;
         MapMarker::MARKER_SCOPE eScope;
         const float fHeightReference;
@@ -104,9 +103,9 @@ public:
         PipboyThrottleSettings<unsigned char> HeightThrottleSettings;
         PipboyThrottleSettings<bool> SharedFlagThrottleSettings;
     };
-    typedef BSTHashMap<const MapMarkerData *, PipboyObject *, BSTDefaultScatterTable> MapMarkerMap;
-    typedef BSTHashMap<unsigned int, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >, BSTDefaultScatterTable> TravelLocationRefrMap;
-    typedef BSTHashMap<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >, PipboyObject *, BSTDefaultScatterTable> QuestMarkerMap;
+    typedef BSTHashMap<const MapMarkerData *, PipboyObject *> MapMarkerMap;
+    typedef BSTHashMap<unsigned int, BSPointerHandle<TESObjectREFR> > TravelLocationRefrMap;
+    typedef BSTHashMap<BSPointerHandle<TESObjectREFR>, PipboyObject *> QuestMarkerMap;
 private:
     PipboyMapData(const PipboyMapData &);
 public:
@@ -114,7 +113,7 @@ public:
     const PipboyObject &GetPlayerMarker(MapMarker::MARKER_SCOPE aeScope) const;
     const PipboyObject &GetCustomMarker(MapMarker::MARKER_SCOPE aeScope) const;
     const PipboyObject &GetPowerArmorMarker(MapMarker::MARKER_SCOPE aeScope) const;
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > GetTravelLocationRefr(unsigned int auiMarkerId) const;
+    BSPointerHandle<TESObjectREFR> GetTravelLocationRefr(unsigned int auiMarkerId) const;
     const PipboyObject &GetWorldMapExtents() const { return *pWorldMapExtents; }
     const PipboyObject &GetLocalMapExtents() const { return *pLocalMapExtents; }
     const char *GetCurrWorldspaceName() const;
@@ -168,13 +167,13 @@ private:
     void UpdateCurrLocationNames();
     void PopulateTravelLocations(PipboyArray &arTravelLocationMarkers);
     void PopulateDoors(PipboyArray &arDoorMarkers);
-    void AddDoorMarker(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > aDoor, PipboyArray &arDoorMarkers);
-    void UpdateDoorVisibility(PipboyObject &arDoorMarker, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > aDoorRefrHandle);
+    void AddDoorMarker(BSPointerHandle<TESObjectREFR> aDoor, PipboyArray &arDoorMarkers);
+    void UpdateDoorVisibility(PipboyObject &arDoorMarker, BSPointerHandle<TESObjectREFR> aDoorRefrHandle);
     void UpdateQuestMarkers(PipboyArray &arQuestMarkers,
-                            BSTHashMap<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >, PipboyObject *, BSTDefaultScatterTable> &arQuestMarkerMap,
+                            BSTHashMap<BSPointerHandle<TESObjectREFR>, PipboyObject *> &arQuestMarkerMap,
                             MapMarker::MARKER_SCOPE aeScope, float afHeightReference);
     static void UpdateQuestTargetMarker(PipboyObject &arMarker, const BGSInstancedQuestObjective &arObjective,
-                                        BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > aObjectRefr, bool abSharedMarker,
+                                        BSPointerHandle<TESObjectREFR> aObjectRefr, bool abSharedMarker,
                                         MapMarker::MARKER_SCOPE aeScope, float afHeightReference);
     void UpdateQuestAndDoorMarkers();
     static PipboyObject &CreateCustomMarker(PipboyObject &arParent);
@@ -182,10 +181,10 @@ private:
     static PipboyObject &CreatePowerArmorMarker(PipboyObject &arParent);
     void UpdatePowerArmorMarker();
     static void UpdateMarkerPositionFromRef(PipboyObject &rMarker,
-                                            BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > aObjectRefr,
+                                            BSPointerHandle<TESObjectREFR> aObjectRefr,
                                             MapMarker::MARKER_SCOPE aeScope, float afHeightReference);
     static void UpdateMarkerPosition(PipboyObject &rMarker, const NiPoint3 &rPosition, float afHeightReference);
-    static NiPoint3 GetPositionFromRef(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > aObjectRefr,
+    static NiPoint3 GetPositionFromRef(BSPointerHandle<TESObjectREFR> aObjectRefr,
                                        MapMarker::MARKER_SCOPE aeScope);
     static PipboyObject &CreateMapExtents(PipboyObject &arParent);
     void UpdateWorldMapExtents();
@@ -235,12 +234,12 @@ private:
     static const BSFixedString CustomMarkerKeySC;
     static const BSFixedString PowerArmorMarkerKeySC;
     PipboyObject &rMapObject;
-    BSTHashMap<const MapMarkerData *, PipboyObject *, BSTDefaultScatterTable> TravelLocationsMarkers;
-    BSTHashMap<unsigned int, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >, BSTDefaultScatterTable> TravelLocationRefrHandles;
-    BSTArray<PipboyObject *, BSTArrayHeapAllocator> DoorMarkers;
-    BSTArray<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >, BSTArrayHeapAllocator> DoorRefrHandles;
-    BSTHashMap<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >, PipboyObject *, BSTDefaultScatterTable> LocalQuestMarkers;
-    BSTHashMap<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >, PipboyObject *, BSTDefaultScatterTable> WorldQuestMarkers;
+    BSTHashMap<const MapMarkerData *, PipboyObject *> TravelLocationsMarkers;
+    BSTHashMap<unsigned int, BSPointerHandle<TESObjectREFR> > TravelLocationRefrHandles;
+    BSTArray<PipboyObject *> DoorMarkers;
+    BSTArray<BSPointerHandle<TESObjectREFR> > DoorRefrHandles;
+    BSTHashMap<BSPointerHandle<TESObjectREFR>, PipboyObject *> LocalQuestMarkers;
+    BSTHashMap<BSPointerHandle<TESObjectREFR>, PipboyObject *> WorldQuestMarkers;
     NiPoint3 PlayerLastLocalPosition;
     NiPoint3 PlayerLastWorldPosition;
     PipboyObject *pLocalPlayerMarker;

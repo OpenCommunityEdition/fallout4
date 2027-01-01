@@ -2,19 +2,18 @@
 #include "havok/common/base/math/vector/hkvector4f.h"
 #include "havok/common/base/memory/router/hkmemoryrouter.h"
 
-class hkAabb;
 class hkClass;
-class hkSimdFloat32;
-struct hkAabbUint32;
 struct hkInternalClassMember;
 
 class hkAabb {
 public:
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkAabb);
+    hkAabb() {}
+    hkAabb(const hkVector4f &min, const hkVector4f &max);
     static const hkClass &staticClass();
     void setFromCenterRadius(const hkVector4f &center, const hkVector4f &radius);
     void setFromCenterRadius(const hkVector4f &center, const hkSimdFloat32 &radius);
-    void setFromPoint(const hkVector4f &);
+    void setFromPoint(const hkVector4f &x);
     void setFromLine(const hkVector4f &x, const hkVector4f &y);
     void setFromTriangle(const hkVector4f &x, const hkVector4f &y, const hkVector4f &z);
     void setFromTetrahedron(const hkVector4f &x, const hkVector4f &y, const hkVector4f &z, const hkVector4f &w);
@@ -33,7 +32,7 @@ public:
     void getCenter2(hkVector4f &c) const;
     void getHalfExtents(hkVector4f &he) const;
     void getExtents(hkVector4f &e) const;
-    void getVertex(int, hkVector4f &) const;
+    void getVertex(int index, hkVector4f &vertex) const;
     void expandBy(const hkSimdFloat32 &exp);
     void expandInDirection(const hkVector4f &);
     void scaleBy(const hkSimdFloat32 &scale);
@@ -63,3 +62,5 @@ struct hkAabbUint32 {
     unsigned char m_expansionMax[3];
     unsigned char m_shapeKeyByte;
 };
+
+#include "havok/common/base/types/geometry/aabb/hkaabb.inl"

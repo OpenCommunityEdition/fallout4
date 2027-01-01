@@ -64,7 +64,7 @@ public:
     bhkCollisionQueryRequest(const hknpShapeCastQuery &arQuery, const hkRotationf &arShapeRotation, unsigned char aucResultCount);
     bhkCollisionQueryRequest(const hknpRayCastQuery &arQuery, unsigned char aucResultCount);
     bhkCollisionQueryRequest();
-    ~bhkCollisionQueryRequest();
+    ~bhkCollisionQueryRequest() {}
     bhkCollisionQueryType GetQueryType() const;
     bool GetAllowMultipleHitPerCollidable() const;
     void SetAllowMultipleHitPerCollidable(bool);

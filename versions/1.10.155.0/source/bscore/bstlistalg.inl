@@ -2,5 +2,5 @@
 
 template <class T, class U>
 struct ListEqualFunctor {
-    // TODO operator(): DEPENDENT operator()(const T &, const T &)
+    bool operator()(const T &arOne, const U &arTwo) const { return arOne == arTwo; }
 };

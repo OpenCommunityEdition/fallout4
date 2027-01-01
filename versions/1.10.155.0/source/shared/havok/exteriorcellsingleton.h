@@ -10,7 +10,7 @@ class ExteriorCellSingleton : public BSTSingletonExplicit<ExteriorCellSingleton>
     ExteriorCellSingleton();
 public:
     ExteriorCellSingleton(bhkWorldM *apWorldToAdopt);
-    ~ExteriorCellSingleton();
+    ~ExteriorCellSingleton() {}
     bhkWorldM *QExteriorWorld() const;
 private:
     ExteriorCellSingleton &operator=(const ExteriorCellSingleton &);

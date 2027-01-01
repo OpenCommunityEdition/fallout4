@@ -8,8 +8,16 @@ class BSFixedString;
 class BSStorage;
 template <class T> class BSTScrapSet;
 template <class T> class BSTThreadScrapFunction;
-template <class T> struct BSTSmartPointerIntrusiveRefCount;
-namespace BSScript { class ErrorLogger; class IVMSaveLoadInterface; class IVirtualMachine; class Object; class Struct; class StructTypeInfo; class Variable; }
+
+namespace BSScript {
+class ErrorLogger;
+class IVMSaveLoadInterface;
+class IVirtualMachine;
+class Object;
+class Struct;
+class StructTypeInfo;
+class Variable;
+}
 
 namespace BSScript {
 
@@ -26,12 +34,13 @@ public:
 
     bool QConstructed() const { return bConstructed; }
     bool QValid() const { return bValid; }
-    void QStructType(BSTSmartPointer<StructTypeInfo, BSTSmartPointerIntrusiveRefCount> &arType) const { arType = pType; }
+    void QStructType(BSTSmartPointer<StructTypeInfo> &arType) const { arType = pType; }
     void CastToString(char *asBuffer, unsigned int auiBufferSize, bool abObjectHandleOnly) const;
     void PreSave(IVMSaveLoadInterface &arSaveLoadInterface) const;
     bool SaveStruct(BSStorage &arStorage, const IVMSaveLoadInterface &aSaveLoadInterface, const IVirtualMachine &aVM) const;
     static bool SaveEmptyStruct(BSStorage &arStorage, const IVMSaveLoadInterface &aSaveLoadInterface);
-    static bool LoadStruct(Struct *apStructToLoad, const BSStorage &aStorage, const IVMSaveLoadInterface &aSaveLoadInterface, IVirtualMachine &arVM, bool &arbDataValid);
+    static bool LoadStruct(Struct *apStructToLoad, const BSStorage &aStorage, const IVMSaveLoadInterface &aSaveLoadInterface,
+                           IVirtualMachine &arVM, bool &arbDataValid);
     bool GetInUse() const;
     void Lock() const { StructLock.Lock(); }
     void Unlock() const { StructLock.Unlock(); }
@@ -39,11 +48,13 @@ public:
     Variable &GetVariableViaIndex(unsigned int auiIndex) { return QVariables()[auiIndex]; }
 private:
     Struct(const Struct &apType);
-    Struct(const BSTSmartPointer<StructTypeInfo, BSTSmartPointerIntrusiveRefCount> &apType);
+    Struct(const BSTSmartPointer<StructTypeInfo> &apType);
     Struct &operator=(const Struct &);
+
     static void *operator new(unsigned __int64 auiStructSize, unsigned int auiVarCount) {
         return ourMalloc(auiStructSize + auiVarCount * sizeof(Variable));
     }
+
     void Construct();
     void Reset();
     void SetInvalid();
@@ -51,11 +62,12 @@ private:
     unsigned int CountRefsToRef(unsigned __int64 auiRef, BSTScrapSet<unsigned __int64> &arCountedRefs, unsigned int auiRecursionLeft) const;
     void ClearCircularRefsToSelf();
     void ClearRefVariables();
-    void DumpToLogIfObjIs(ErrorLogger &arLogger, const BSTThreadScrapFunction<bool __cdecl(Object const &)> &aPredicate, const BSTThreadScrapFunction<void __cdecl(BSFixedString &)> &aNameGenerator) const;
+    void DumpToLogIfObjIs(ErrorLogger &arLogger, const BSTThreadScrapFunction<bool __cdecl(Object const &)> &aPredicate,
+                          const BSTThreadScrapFunction<void __cdecl(BSFixedString &)> &aNameGenerator) const;
     const Variable *QVariables() const { return reinterpret_cast<const Variable *>(this + 1); }
     Variable *QVariables() { return reinterpret_cast<Variable *>(this + 1); }
     mutable BSSpinLock StructLock;
-    BSTSmartPointer<StructTypeInfo, BSTSmartPointerIntrusiveRefCount> pType;
+    BSTSmartPointer<StructTypeInfo> pType;
     bool bConstructed;
     bool bValid;
 };

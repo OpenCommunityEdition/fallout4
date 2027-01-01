@@ -35,7 +35,7 @@ public:
     bool CheckIsModelMasterParticleSystem();
     unsigned short GetMasterParticleCap() { return Data.usMasterParticleCap; }
     void SetMasterParticleCap(unsigned short);
-    bool IsMasterParticleSystem() { return Data.cFlags & 1; }
+    bool IsMasterParticleSystem() { return (Data.cFlags & 1) ? true : false; }
     void SetMasterParticleSystem(bool);
     bool QAlwaysLoaded() const { return (Data.cFlags >> 1) & 1; }
     void SetAlwaysLoaded(bool);

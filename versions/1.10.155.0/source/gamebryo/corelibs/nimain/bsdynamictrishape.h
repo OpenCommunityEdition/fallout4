@@ -1,11 +1,11 @@
 #pragma once
 #include "bscore/bsspinlock.h"
 #include "bsgraphics/win32/bsgraphicsrenderer_win32.h"
+#include "gamebryo/corelibs/nimain/bsgeometrysegmentdata.h"
 #include "gamebryo/corelibs/nimain/bstrishape.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 
 class BSDynamicTriShape;
-class BSGeometrySegmentData;
 class NiCloningProcess;
 class NiColorA;
 class NiObject;

@@ -14,7 +14,10 @@ public:
     virtual NiObject *CreateClone(NiCloningProcess &);
     void CopyMembers(NiExtraData *, NiCloningProcess &);
     BSDynPosData(char *apData);
-    virtual ~BSDynPosData() {}
+    virtual ~BSDynPosData() {
+        delete[] pBuffer;
+        pBuffer = nullptr;
+    }
     char *QData() const { return pBuffer; }
     static BSDynPosData *Find(const NiObjectNET *apObject);
     void RemoveFrom(NiObjectNET &arObject);

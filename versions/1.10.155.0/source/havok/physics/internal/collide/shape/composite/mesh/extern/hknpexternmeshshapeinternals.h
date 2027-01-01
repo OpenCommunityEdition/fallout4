@@ -41,7 +41,7 @@ struct hknpExternMeshShapeData : public hkReferencedObject {
     static const hkClass &staticClass();
     hknpExternMeshShapeData(hkFinishLoadedObjectFlag flag);
     hknpExternMeshShapeData();
-    virtual ~hknpExternMeshShapeData();
+    virtual ~hknpExternMeshShapeData() {}
     bool hasSimdTree() const;
     static const hkInternalClassMember Members[];
     hkcdStaticTree::DefaultTreeStorage6 m_aabbTree;
@@ -104,7 +104,9 @@ struct hknpExternMeshShapeInternals : public hknpExternMeshShape {
     struct GetClosestPointsToConvexQueryUnscaled : public GetClosestPointsToConvexQueryBase {
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(GetClosestPointsToConvexQueryUnscaled);
         unsigned int processLeaf(int leafData, hkSimdFloat32 &distanceSquaredOut);
-        unsigned int processSimdTreeLeaf(unsigned int leafData, const hkAabb &aabb, hkSimdFloat32 &distanceSquaredOut);
+        unsigned int processSimdTreeLeaf(unsigned int leafData, const hkAabb &aabb, hkSimdFloat32 &distanceSquaredOut) {
+            return processLeaf(leafData, distanceSquaredOut);
+        }
     };
     struct GetClosestPointsToConvexQueryScaled : public GetClosestPointsToConvexQueryBase {
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(GetClosestPointsToConvexQueryScaled);

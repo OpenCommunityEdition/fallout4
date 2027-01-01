@@ -25,7 +25,7 @@ class CombatPathingRequestGeneric : public CombatPathingRequest {
 public:
     typedef T GoalPolicy;
     typedef U SearchPolicy;
-    typedef typename CombatPathBuilderUtilities::GoalPolicyTraits<T>::Builder Builder;
+    typedef typename CombatPathBuilderUtilities::BuilderSelector<T>::Builder Builder;
     CombatPathingRequestGeneric() {}
     CombatPathingRequestGeneric(const T &arGoalPolicy, const U &arSearchPolicy) : GoalData(arGoalPolicy), SearchData(arSearchPolicy) {}
     virtual bool SetupSearch(CombatNavmeshSearch *apSearch);

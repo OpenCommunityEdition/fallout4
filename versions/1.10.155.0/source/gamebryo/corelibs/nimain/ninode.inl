@@ -1,0 +1,31 @@
+inline void NiNode::CompactChildArray() {
+    m_kChildren.Compact();
+    m_kChildren.UpdateSize();
+}
+
+inline unsigned int NiNode::GetArrayCount() const {
+    return m_kChildren.GetSize();
+}
+
+inline unsigned int NiNode::GetChildCount() const {
+    return m_kChildren.GetEffectiveSize();
+}
+
+inline NiAVObject *NiNode::GetAt(unsigned int i) const {
+    return m_kChildren.GetAt(i);
+}
+
+inline NiAVObject *NiNode::GetAtChecked(unsigned int i) const {
+    return i < GetArrayCount() ? GetAt(i) : nullptr;
+}
+
+template <class Functor>
+BSContainer::ForEachResult NiNode::ForEachChild(const Functor &aFunctor) const {
+    BSContainer::ForEachResult eResult = BSContainer::Continue;
+    for (unsigned int i = 0; i < GetArrayCount() && eResult != BSContainer::Stop; ++i) {
+        NiAVObject *pChild = GetAt(i);
+        if (pChild)
+            eResult = aFunctor(pChild);
+    }
+    return eResult;
+}

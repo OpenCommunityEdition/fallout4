@@ -1,8 +1,10 @@
 #pragma once
 #include "bscore/bscoretypes.h"
+#include "bscore/bsstring.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstevent.h"
 #include "bsmain/bspointerhandle.h"
+#include "bssystem/bstsmartpointer.h"
 #include "game/interface/uimessagedata.h"
 
 class ActiveEffect;
@@ -10,9 +12,7 @@ class Actor;
 class BSTArrayHeapAllocator;
 class TESObjectREFR;
 class UpdateHPGainFunctor;
-template <class T, int U, template <class, int> class V> class BSStringT;
 template <class T, int U> class DynamicMemoryManagementPol;
-template <class T, template <class> class U> class BSTSmartPointer;
 template <class T> class BSScrapArray;
 template <class T> class BSTEventSource;
 template <class T> class NiPointer;
@@ -25,9 +25,9 @@ namespace {
 class RobotSelectionCallback : public IMessageBoxCallback {
 public:
     virtual void operator()(char);
-    void BuildBotList(BSScrapArray<BSStringT<char, -1, DynamicMemoryManagementPol> > &);
-    BSTArray<NiPointer<Actor>, BSTArrayHeapAllocator> NearbyRobots;
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > FurnitureHandle;
+    void BuildBotList(BSScrapArray<BSString > &);
+    BSTArray<NiPointer<Actor> > NearbyRobots;
+    BSPointerHandle<TESObjectREFR> FurnitureHandle;
 };
 
 class MainStatusHandler : public BSTEventSink<MainStatus::StageEvent> {
@@ -40,7 +40,7 @@ class UpdateHPGainFunctor {
     UpdateHPGainFunctor(const UpdateHPGainFunctor &);
 public:
     UpdateHPGainFunctor();
-    BSContainer::ForEachResult operator()(const BSTSmartPointer<ActiveEffect, BSTSmartPointerIntrusiveRefCount> &arspEffect);
+    BSContainer::ForEachResult operator()(const BSTSmartPointer<ActiveEffect> &arspEffect);
     float QHPGain() const;
 private:
     UpdateHPGainFunctor & operator=(const UpdateHPGainFunctor &);

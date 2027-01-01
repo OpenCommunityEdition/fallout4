@@ -2,6 +2,8 @@
 #include "bsmain/bspointerhandle.h"
 #include "shared/ai/bgsnamedpackagedata.h"
 #include "shared/ai/iaitarget.h"
+#include "shared/ai/packagelocation.h"
+#include "shared/ai/packagetarget.h"
 #include "shared/sharedenums.h"
 
 class AITargetContext;

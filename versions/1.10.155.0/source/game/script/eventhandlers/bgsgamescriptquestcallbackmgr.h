@@ -1,4 +1,5 @@
 #pragma once
+#include "bssystem/bstsmartpointer.h"
 #include "bscore/bsspinlock.h"
 #include "bscore/bstevent.h"
 #include "bscore/bsthashmap.h"
@@ -8,13 +9,23 @@ class BSStorage;
 struct BGSEventProcessedEvent;
 struct TESQuestStageItemDoneEvent;
 struct TESQuestStartStopEvent;
-template <class T, template <class> class U> class BSTSmartPointer;
 template <class T> class BSTEventSource;
 template <class T> struct BSTSingletonSDMOpStaticBuffer;
-template <class T> struct BSTSmartPointerIntrusiveRefCount;
-namespace BSScript { class IVirtualMachine; }
-namespace GameScript { class QuestCallbackMgr; }
-namespace GameScript { namespace QuestMgrInternal { class WaitingOnProcessEventScripts; class WaitingOnQuestStageScripts; class WaitingOnQuestStartScripts; }}
+
+namespace BSScript {
+class IVirtualMachine;
+}
+
+namespace GameScript {
+class QuestCallbackMgr;
+}
+
+namespace GameScript {
+namespace QuestMgrInternal {
+class WaitingOnProcessEventScripts;
+class WaitingOnQuestStageScripts;
+class WaitingOnQuestStartScripts;
+}}
 
 namespace GameScript {
 
@@ -22,16 +33,22 @@ class QuestCallbackMgr : public BSTSingletonSDM<QuestCallbackMgr, BSTSingletonSD
 public:
     QuestCallbackMgr();
     virtual ~QuestCallbackMgr();
+
     void WaitForQuestStart(unsigned int auiQuestFormID, unsigned int auiStackID, BSScript::IVirtualMachine *apVM) {
         WaitForQuestStartImpl(auiQuestFormID, false, 0, auiStackID, apVM);
     }
-    void WaitForQuestStart(unsigned int auiQuestFormID, unsigned int auiStageToSet, unsigned int auiStackID, BSScript::IVirtualMachine *apVM) {
+
+    void WaitForQuestStart(unsigned int auiQuestFormID, unsigned int auiStageToSet, unsigned int auiStackID,
+                           BSScript::IVirtualMachine *apVM) {
         WaitForQuestStartImpl(auiQuestFormID, true, auiStageToSet, auiStackID, apVM);
     }
+
     void WaitForProcessEvent(unsigned int auiEventID, unsigned int auiStackID, BSScript::IVirtualMachine *apVM) {
         WaitForProcessEventImpl(auiEventID, auiStackID, apVM);
     }
-    bool WaitForQuestStage(unsigned int auiQuestFormID, unsigned int auiStageToWaitFor, unsigned int auiStackID, BSScript::IVirtualMachine *apVM);
+
+    bool WaitForQuestStage(unsigned int auiQuestFormID, unsigned int auiStageToWaitFor, unsigned int auiStackID,
+                           BSScript::IVirtualMachine *apVM);
     void ClearStageWait(unsigned int auiQuestFormID, unsigned int auiStageToWaitFor, unsigned int auiStackID);
     virtual BSEventNotifyControl ProcessEvent(const BGSEventProcessedEvent &, BSTEventSource<BGSEventProcessedEvent> *);
     virtual BSEventNotifyControl ProcessEvent(const TESQuestStartStopEvent &, BSTEventSource<TESQuestStartStopEvent> *);
@@ -40,14 +57,15 @@ public:
     bool LoadGame(const BSStorage &akStorage);
     void DropAllRunningData();
 private:
-    void WaitForQuestStartImpl(unsigned int auiQuestFormID, bool abSetStageOnStart, unsigned int auiStageToSet, unsigned int auiStackID, BSScript::IVirtualMachine *apVM);
+    void WaitForQuestStartImpl(unsigned int auiQuestFormID, bool abSetStageOnStart, unsigned int auiStageToSet, unsigned int auiStackID,
+                               BSScript::IVirtualMachine *apVM);
     void WaitForProcessEventImpl(unsigned int auiEventID, unsigned int auiStackID, BSScript::IVirtualMachine *apVM);
     BSSpinLock kWaitingOnQuestStartLock;
-    BSTHashMap<unsigned int, BSTSmartPointer<QuestMgrInternal::WaitingOnQuestStartScripts, BSTSmartPointerIntrusiveRefCount>, BSTDefaultScatterTable> kWaitingOnQuestStart;
+    BSTHashMap<unsigned int, BSTSmartPointer<QuestMgrInternal::WaitingOnQuestStartScripts>, BSTDefaultScatterTable> kWaitingOnQuestStart;
     BSSpinLock kWaitingOnQuestStageLock;
-    BSTHashMap<unsigned int, BSTSmartPointer<QuestMgrInternal::WaitingOnQuestStageScripts, BSTSmartPointerIntrusiveRefCount>, BSTDefaultScatterTable> kWaitingOnQuestStage;
+    BSTHashMap<unsigned int, BSTSmartPointer<QuestMgrInternal::WaitingOnQuestStageScripts>, BSTDefaultScatterTable> kWaitingOnQuestStage;
     BSSpinLock kWaitingOnProcessEventLock;
-    BSTHashMap<unsigned int, BSTSmartPointer<QuestMgrInternal::WaitingOnProcessEventScripts, BSTSmartPointerIntrusiveRefCount>, BSTDefaultScatterTable> kWaitingOnProcessEvent;
+    BSTHashMap<unsigned int, BSTSmartPointer<QuestMgrInternal::WaitingOnProcessEventScripts>, BSTDefaultScatterTable> kWaitingOnProcessEvent;
 };
 
 }  // namespace GameScript

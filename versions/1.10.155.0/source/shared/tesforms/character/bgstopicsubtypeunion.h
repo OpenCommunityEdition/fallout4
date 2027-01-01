@@ -26,7 +26,7 @@ public:
     ~BGSTopicSubtypeUnion();
     TESTopicInfo *GetTopicInfo(TESObjectREFR *apSpeaker, TESObjectREFR *apTalkTarget, bool &arbDispositionFailureOut) const;
     TESTopic *QTopicSpecific() const;
-    DIALOGUE_SUBTYPE QTopicSubtype() const;
+    DIALOGUE_SUBTYPE QTopicSubtype() const { return eMode == TOPIC_MODE_GENERAL ? eGeneralTopicSubtype : DST_COUNT; }
     void SetTopic(TESTopic *apTopic);
     void SetTopicSubtype(DIALOGUE_SUBTYPE aeSubtype);
     void GetDescription(BSStringT<char, -1, DynamicMemoryManagementPol> &arBuf) const;

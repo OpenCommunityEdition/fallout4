@@ -8,7 +8,7 @@ class TESFile;
 struct MOVABLE_STATIC_DATA;
 
 struct MOVABLE_STATIC_DATA {
-    MOVABLE_STATIC_DATA();
+    MOVABLE_STATIC_DATA() : cFlags(0) {}
     void Copy(MOVABLE_STATIC_DATA &);
     bool Compare(MOVABLE_STATIC_DATA &);
     void Endian();

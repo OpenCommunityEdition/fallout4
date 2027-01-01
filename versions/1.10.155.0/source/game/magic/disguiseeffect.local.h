@@ -22,12 +22,12 @@ public:
         void InvalidateStoredEffect();
     private:
         DisguiseEffect *pDisguiseEffect;
-        BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > hEffectTarget;
+        BSPointerHandle<Actor> hEffectTarget;
     };
     class InitiatePlayerDetectionFunctor {
     public:
         InitiatePlayerDetectionFunctor(DetectionListener *apListener);
-        bool operator()(BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ahActor);
+        bool operator()(BSPointerHandle<Actor> ahActor);
     private:
         DetectionListener *pListener;
     };

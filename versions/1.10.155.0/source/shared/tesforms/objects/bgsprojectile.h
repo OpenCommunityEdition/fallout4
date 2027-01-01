@@ -96,18 +96,18 @@ public:
     virtual void Clone3D(TESObjectREFR *apRequester, NiPointer<NiAVObject> &arsp3d, bool aDeepCopy);
     virtual void UnClone3D(TESObjectREFR *apRequester);
     bool GetHitScan() const;
-    bool GetHasExplosion() const { return (Data.iFlags >> 1) & 1; }
-    bool GetHasExplosionAltTrigger() const { return (Data.iFlags >> 2) & 1; }
-    bool GetHasMuzzleFlash() const { return (Data.iFlags >> 3) & 1; }
-    bool GetCanTurnOff() const { return (Data.iFlags >> 5) & 1; }
-    bool GetCanPickup() const { return (Data.iFlags >> 6) & 1; }
+    bool GetHasExplosion() const { return (Data.iFlags & 0x2) ? true : false; }
+    bool GetHasExplosionAltTrigger() const { return (Data.iFlags & 0x4) ? true : false; }
+    bool GetHasMuzzleFlash() const { return (Data.iFlags & 0x8) ? true : false; }
+    bool GetCanTurnOff() const { return (Data.iFlags & 0x20) ? true : false; }
+    bool GetCanPickup() const { return (Data.iFlags & 0x40) ? true : false; }
     bool GetSupersonic() const;
-    bool GetPinsLimbs() const { return (Data.iFlags >> 8) & 1; }
-    bool GetPassThroughSmTransp() const { return (Data.iFlags >> 9) & 1; }
-    bool GetDisableCombatAimCorrection() const { return (Data.iFlags >> 10) & 1; }
-    bool GetPenetratesGeometry() const { return (Data.iFlags >> 11) & 1; }
-    bool GetContinuousUpdate() const { return (Data.iFlags >> 12) & 1; }
-    bool GetSeeksTarget() const { return (Data.iFlags >> 13) & 1; }
+    bool GetPinsLimbs() const { return (Data.iFlags & 0x100) ? true : false; }
+    bool GetPassThroughSmTransp() const { return (Data.iFlags & 0x200) ? true : false; }
+    bool GetDisableCombatAimCorrection() const { return (Data.iFlags & 0x400) ? true : false; }
+    bool GetPenetratesGeometry() const { return (Data.iFlags & 0x800) ? true : false; }
+    bool GetContinuousUpdate() const { return (Data.iFlags & 0x1000) ? true : false; }
+    bool GetSeeksTarget() const { return (Data.iFlags & 0x2000) ? true : false; }
     float GetGravity() const;
     float GetSpeed() const { return Data.fSpeed; }
     float QRange() const { return Data.fRange; }

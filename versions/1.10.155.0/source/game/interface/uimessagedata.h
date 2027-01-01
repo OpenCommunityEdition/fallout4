@@ -21,7 +21,6 @@ class NiBinaryStream;
 class TESBoundObject;
 class TESForm;
 class TESObjectREFR;
-template <class T, int U, template <class, int> class V> class BSStringT;
 template <class T, int U> class DynamicMemoryManagementPol;
 template <class T> class BSScrapArray;
 template <class T> struct BSTSmartPointerIntrusiveRefCount;
@@ -53,7 +52,7 @@ public:
     virtual ~HUDData() {}
     BSFixedStringCS String;
     BSFixedString FixedStringData;
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hPickRefFar;
+    BSPointerHandle<TESObjectREFR> hPickRefFar;
     bool bFlag;
     unsigned int uiValue;
     unsigned int uiValue2;
@@ -80,7 +79,7 @@ public:
     PromptMenuData(IPromptMenuRequest *apRequestObj) : spRequestObj(apRequestObj) {}
     IPromptMenuRequest *QRequestObj() const { return spRequestObj.GetPtr(); }
 private:
-    BSTSmartPointer<IPromptMenuRequest, BSTSmartPointerIntrusiveRefCount> spRequestObj;
+    BSTSmartPointer<IPromptMenuRequest> spRequestObj;
 };
 
 class ConsoleData : public IUIMessageData {
@@ -97,8 +96,8 @@ public:
     ConsoleData() : Type(None), pString(nullptr), pFile(nullptr) {}
     virtual ~ConsoleData();
     ConsoleData::DataType Type;
-    BSStringT<char, -1, DynamicMemoryManagementPol> *pString;
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hPickRef;
+    BSString *pString;
+    BSPointerHandle<TESObjectREFR> hPickRef;
     NiBinaryStream *pFile;
 };
 
@@ -117,9 +116,9 @@ private:
 class MessageBoxData : public IUIMessageData {
     MessageBoxData(const MessageBoxData &);
 public:
-    MessageBoxData(BSStringT<char, -1, DynamicMemoryManagementPol> &arHeader, BSStringT<char, -1, DynamicMemoryManagementPol> &arBody,
-                   const BSScrapArray<BSStringT<char, -1, DynamicMemoryManagementPol> > &arButtonText,
-                   const BSTSmartPointer<IMessageBoxCallback, BSTSmartPointerIntrusiveRefCount> &arCallback, WARNING_TYPES aWarningContext,
+    MessageBoxData(BSString &arHeader, BSString &arBody,
+                   const BSScrapArray<BSString > &arButtonText,
+                   const BSTSmartPointer<IMessageBoxCallback> &arCallback, WARNING_TYPES aWarningContext,
                    UI_DEPTH_PRIORITY aeDepth, bool abModal, bool abEnsureUnique)
         : strHeaderText(arHeader), strBodyText(arBody), kButtonText(arButtonText), _WarningContext(aWarningContext), pCallback(arCallback),
           eMenuDepth(aeDepth), bModal(abModal), bEnsureUnique(abEnsureUnique) {}
@@ -128,11 +127,11 @@ public:
 private:
     MessageBoxData &operator=(const MessageBoxData &);
 public:
-    BSStringT<char, -1, DynamicMemoryManagementPol> strHeaderText;
-    BSStringT<char, -1, DynamicMemoryManagementPol> strBodyText;
-    BSTArray<BSStringT<char, -1, DynamicMemoryManagementPol>, BSTArrayHeapAllocator> kButtonText;
+    BSString strHeaderText;
+    BSString strBodyText;
+    BSTArray<BSString > kButtonText;
     WARNING_TYPES _WarningContext;
-    BSTSmartPointer<IMessageBoxCallback, BSTSmartPointerIntrusiveRefCount> pCallback;
+    BSTSmartPointer<IMessageBoxCallback> pCallback;
     UI_DEPTH_PRIORITY eMenuDepth;
     bool bModal;
     bool bEnsureUnique;
@@ -194,7 +193,7 @@ struct FaderData : public IUIMessageData {
             DataFlags &= ~aFlag;
     }
 
-    BSTSmartPointer<IFadeDoneCallback, BSTSmartPointerIntrusiveRefCount> spCallback;
+    BSTSmartPointer<IFadeDoneCallback> spCallback;
     unsigned int DataFlags;
     float fMinSeconds;
     float fFadeDurationSecs;
@@ -209,21 +208,21 @@ struct FaderData : public IUIMessageData {
 class InventoryUpdateData : public IUIMessageData {
 public:
     InventoryUpdateData() : hInventoryRef(BSUntypedPointerHandle<21, 5>::hNull), pUpdateObj(nullptr) {}
-    const BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > QInventoryRef() const;
+    const BSPointerHandle<TESObjectREFR> QInventoryRef() const;
     const TESBoundObject *QUpdateObj() const { return pUpdateObj; }
-    void SetInventoryRef(const BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > &ahRef) { hInventoryRef = ahRef; }
+    void SetInventoryRef(const BSPointerHandle<TESObjectREFR> &ahRef) { hInventoryRef = ahRef; }
     void SetUpdateObj(const TESBoundObject *apObj) { pUpdateObj = apObj; }
     static bool QSuppressInventoryUpdateMessages() { return bSuppressInventoryUpdateMessages; }
     static void SetSuppressInventoryUpdateMessages(bool abFlag) { bSuppressInventoryUpdateMessages = abFlag; }
 protected:
     static bool bSuppressInventoryUpdateMessages;
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hInventoryRef;
+    BSPointerHandle<TESObjectREFR> hInventoryRef;
     const TESBoundObject *pUpdateObj;
 };
 
 class RefHandleUIData : public IUIMessageData {
 public:
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hRef;
+    BSPointerHandle<TESObjectREFR> hRef;
 };
 
 class TESFormUIData : public IUIMessageData {
@@ -244,7 +243,7 @@ class DialogueMessageData : public IUIMessageData {
 public:
     DialogueMessageData() : byButtonID(0), byChallengeDifficulty(0), bFlag(false) {}
     unsigned char byButtonID;
-    BSStringT<char, -1, DynamicMemoryManagementPol> strInfoText;
+    BSString strInfoText;
     BSFixedString strAction;
     unsigned char byChallengeDifficulty;
     bool bFlag;

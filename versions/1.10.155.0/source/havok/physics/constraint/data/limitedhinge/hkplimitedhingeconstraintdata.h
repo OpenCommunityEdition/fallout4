@@ -34,7 +34,7 @@ public:
         Atoms(hkFinishLoadedObjectFlag);
         Atoms();
         const hkpConstraintAtom *getAtoms() const;
-        int getSizeOfAllAtoms() const;
+        int getSizeOfAllAtoms() const { return 264; }
         static const hkInternalClassMember Members[];
         hkpSetLocalTransformsConstraintAtom m_transforms;
         hkpSetupStabilizationAtom m_setupStabilization;
@@ -62,10 +62,10 @@ public:
     float getAngularLimitsTauFactor() const;
     void disableLimits();
     void setMotor(hkpConstraintMotor *);
-    hkpConstraintMotor *getMotor() const;
+    hkpConstraintMotor *getMotor() const { return m_atoms.m_angMotor.m_motor; }
     void setMotorEnabled(hkpConstraintRuntime *, hkBool);
     hkBool isMotorEnabled() const;
-    void setMotorTargetAngle(float);
+    void setMotorTargetAngle(float targetAngle) { m_atoms.m_angMotor.m_targetAngle = targetAngle; }
     float getMotorTargetAngle() const;
     virtual int getType() const;
     virtual hkBool isValid() const;

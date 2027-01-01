@@ -29,7 +29,7 @@ public:
     static const hkClass &staticClass();
     hknpAction(hkFinishLoadedObjectFlag);
     hknpAction();
-    virtual ~hknpAction();
+    virtual ~hknpAction() {}
     static const hkInternalClassMember Members[];
     unsigned __int64 m_userData;
 };

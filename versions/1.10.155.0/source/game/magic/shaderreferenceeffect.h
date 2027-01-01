@@ -1,6 +1,7 @@
 #pragma once
 #include "bsaudio/bssoundhandle.h"
 #include "bscore/bstarray.h"
+#include "bsmain/bspointerhandle.h"
 #include "bsmain/bstexturedb.h"
 #include "bsresource/bsresourceentrydb.h"
 #include "game/magic/referenceeffect.h"
@@ -23,7 +24,6 @@ class TESEffectShader;
 class TESObjectREFR;
 class TESTexture;
 struct BSPackedTask;
-template <class T, class U> class BSPointerHandle;
 template <class T, class U> struct BSTTuple;
 template <int T, int U> class BSUntypedPointerHandle;
 namespace BSModelDB { struct DBTraits; }
@@ -66,7 +66,7 @@ public:
     static void QueuedClear(const BSPackedTask &arTask);
     virtual bool IsInterfaceEffect() const { return IsFlagSet(INTERFACE_EFFECT); }
     virtual void SetInterfaceEffect(bool abInterfaceEffect) { SetFlag(INTERFACE_EFFECT, abInterfaceEffect); }
-    bool IsFlagSet(ShaderReferenceEffect::Flag aeVal) const { return (uiFlags &(1 << aeVal)) != 0; }
+    bool IsFlagSet(ShaderReferenceEffect::Flag aeVal) const { return (uiFlags & (1 << aeVal)) ? true : false; }
 
     void SetFlag(ShaderReferenceEffect::Flag aeVal, bool abVal) {
         if (abVal)
@@ -88,16 +88,16 @@ private:
     bool CheckTextures();
     void StartParticleShaders();
     bool QIsPushed() const { return uiPushCount != 0; }
-    static void ClearEffectShaderData(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahTarget, BSEffectShaderData *apData,
+    static void ClearEffectShaderData(BSPointerHandle<TESObjectREFR> ahTarget, BSEffectShaderData *apData,
                                       TESEffectShader *apShader, NiAVObject *apAttachRoot);
 public:
     static const NiRTTI ms_RTTI;
 private:
     BSMagicShaderParticles Particles;
-    BSTArray<BSTTuple<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>, BSResource::EntryDBTraits<BSTextureDB::DBTraits, BSResource::EntryDB<BSTextureDB::DBTraits> >::CArgs>, BSResource::EntryDB<BSTextureDB::DBTraits> >, NiPointer<NiTexture> *>, BSTArrayHeapAllocator> TextureRequestA;
-    BSTArray<NiPointer<NiAVObject>, BSTArrayHeapAllocator> AddOnObjects;
-    BSTArray<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>, BSResource::EntryDBTraits<BSModelDB::DBTraits, BSResource::EntryDB<BSModelDB::DBTraits> >::CArgs>, BSResource::EntryDB<BSModelDB::DBTraits> >, BSTArrayHeapAllocator> ModelHandlesA;
-    BSTArray<NiPointer<NiAVObject>, BSTArrayHeapAllocator> TargetArray;
+    BSTArray<BSTTuple<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>, BSResource::EntryDBTraits<BSTextureDB::DBTraits, BSResource::EntryDB<BSTextureDB::DBTraits> >::CArgs>, BSResource::EntryDB<BSTextureDB::DBTraits> >, NiPointer<NiTexture> *> > TextureRequestA;
+    BSTArray<NiPointer<NiAVObject> > AddOnObjects;
+    BSTArray<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>, BSResource::EntryDBTraits<BSModelDB::DBTraits, BSResource::EntryDB<BSModelDB::DBTraits> >::CArgs>, BSResource::EntryDB<BSModelDB::DBTraits> > > ModelHandlesA;
+    BSTArray<NiPointer<NiAVObject> > TargetArray;
     BSSoundHandle hSoundHandle;
     NiPointer<NiTexture> spTextureShaderTexture;
     NiPointer<NiTexture> spTextureBlockOutTexture;

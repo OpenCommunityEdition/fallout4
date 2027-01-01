@@ -129,7 +129,8 @@ public:
         NF_EACH(NF_INIT_PARAM_TYPE)
     }
 
-    NF_CLASS(const char *asName, const char *asObjName, const char *asStateName, stubType apStub, const BSTSmartPointer<IVirtualMachine> &apVM)
+    NF_CLASS(const char *asName, const char *asObjName, const char *asStateName, stubType apStub,
+             const BSTSmartPointer<IVirtualMachine> &apVM)
         : NF_util::NativeFunctionBase(asName, asObjName, asStateName, NF_util::StubSelf<T>::IsStatic != 0, NF_NUM_PARAMS), pStub(apStub) {
         AutoMemContext tempMemContext(MC_VM_SYSTEM, true, BS_FILE, 57);
 
@@ -143,13 +144,17 @@ public:
 
     template <class StubR NF_EACH(NF_STUB_TEMPLATE_PARAM), class Dummy>
     struct StubHandler<StubR NF_EACH(NF_STUB_TYPE), 0, Dummy> {
-        static bool CallStub(Variable &arSelf, stubType apStub NF_EACH(NF_PARAM), Internal::VirtualMachine *apVM, const unsigned int auiStackID,
+        static bool CallStub(Variable &arSelf, stubType apStub NF_EACH(NF_PARAM), Internal::VirtualMachine *apVM,
+                             const unsigned int auiStackID,
                              Variable &arRetValue) {
             typename SelfTraits<T>::Type self = TypeTraits<typename SelfTraits<T>::Type>::ExtractFromVariable(arSelf, *apVM);
-            if (!SelfTraits<T>::IsValid(self))
-                return false;
-            arRetValue = TypeTraits<R>::CreateVarFromValue((*apStub)(apVM, auiStackID, SelfTraits<T>::TypeToPointer(self) NF_EACH(NF_ARGUMENT)), *apVM);
-            return true;
+            bool bSuccess = true;
+            if (SelfTraits<T>::IsValid(self))
+                arRetValue = TypeTraits<R>::CreateVarFromValue((*apStub)(apVM, auiStackID, SelfTraits<T>::TypeToPointer(self) NF_EACH(NF_ARGUMENT)),
+                                                               *apVM);
+            else
+                bSuccess = false;
+            return bSuccess;
         }
     };
 
@@ -164,14 +169,17 @@ public:
 
     template <class Dummy NF_EACH(NF_STUB_TEMPLATE_PARAM)>
     struct StubHandler<void NF_EACH(NF_STUB_TYPE), 0, Dummy> {
-        static bool CallStub(Variable &arSelf, stubType apStub NF_EACH(NF_PARAM), Internal::VirtualMachine *apVM, const unsigned int auiStackID,
+        static bool CallStub(Variable &arSelf, stubType apStub NF_EACH(NF_PARAM), Internal::VirtualMachine *apVM,
+                             const unsigned int auiStackID,
                              Variable &arRetValue) {
+            bool bSuccess = true;
             typename SelfTraits<T>::Type self = TypeTraits<typename SelfTraits<T>::Type>::ExtractFromVariable(arSelf, *apVM);
-            if (!SelfTraits<T>::IsValid(self))
-                return false;
-            (*apStub)(apVM, auiStackID, SelfTraits<T>::TypeToPointer(self) NF_EACH(NF_ARGUMENT));
+            if (SelfTraits<T>::IsValid(self))
+                (*apStub)(apVM, auiStackID, SelfTraits<T>::TypeToPointer(self) NF_EACH(NF_ARGUMENT));
+            else
+                bSuccess = false;
             arRetValue = TypeTraits<void>::CreateVarFromValue(*apVM);
-            return true;
+            return bSuccess;
         }
     };
 
@@ -190,7 +198,8 @@ protected:
                                      const StackFrame &arStackFrame) const {
         unsigned int uiPageHint = arStackFrame.QParentStack().GetPageForFrame(&arStackFrame);
         NF_EACH(NF_GET_PARAM)
-        return StubHandler<R NF_EACH(NF_TYPE), NF_util::StubSelf<T>::IsStatic, DummyStruct>::CallStub(arSelf, pStub NF_EACH(NF_ARGUMENT), &arVM, auiStackID,
+        return StubHandler<R NF_EACH(NF_TYPE), NF_util::StubSelf<T>::IsStatic, DummyStruct>::CallStub(arSelf, pStub NF_EACH(NF_ARGUMENT),
+                                                                    &arVM, auiStackID,
                                                                                                      arRetVal);
     }
 

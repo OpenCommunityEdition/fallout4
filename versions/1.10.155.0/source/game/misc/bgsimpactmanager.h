@@ -44,7 +44,7 @@ public:
         SoundHandlePool(unsigned int auiPoolSize);
         bool PlayInstance(BGSSoundDescriptorForm *apSoundForm, const NiPoint3 &arLocation, NiAVObject *apObjectToFollow);
     private:
-        BSTArray<BGSImpactManager::SoundHandlePool::HandleEntry, BSTArrayHeapAllocator> Entries;
+        BSTArray<BGSImpactManager::SoundHandlePool::HandleEntry> Entries;
     };
     struct ImpactSoundData {
     private:
@@ -112,7 +112,7 @@ public:
                          const BGSImpactData *apImpactData, BGSImpactManager::ISDD_LOG_LEVEL aeItemLogLevel);
         void Harvest(BGSImpactManager::IBGSImpactHarvester &arHarvester);
     private:
-        BSTArray<BGSImpactManagerDebugDatum, BSTArrayHeapAllocator> DebugData;
+        BSTArray<BGSImpactManagerDebugDatum> DebugData;
         BSSpinLock DebugDataLock;
         unsigned int uiTrackerIndex;
         BGSImpactManager::ISDD_LOG_LEVEL eCurrentLogLevel;

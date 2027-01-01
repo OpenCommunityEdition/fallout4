@@ -25,8 +25,8 @@ public:
     virtual bool IsEqual(NiObject *pkObject);
     static NiObject *CreateObject();
 protected:
-    void SetField(unsigned short, unsigned short, unsigned short);
-    unsigned short GetField(unsigned short, unsigned short) const;
+    void SetField(unsigned short uVal, unsigned short uMask, unsigned short uPos) { m_uFlags.SetField(uVal, uMask, uPos); }
+    unsigned short GetField(unsigned short uMask, unsigned short uPos) const { return m_uFlags.GetField(uMask, uPos); }
     void SetBit(bool bVal, unsigned short uMask) { m_uFlags.SetBit(bVal, uMask); }
     bool GetBit(unsigned short uMask) const { return m_uFlags.GetBit(uMask); }
 public:

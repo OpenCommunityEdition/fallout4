@@ -1,10 +1,13 @@
 #pragma once
+#include "bssystem/bstsmartpointer.h"
 #include "bscore/bscoretypes.h"
 
 class BSStorage;
-template <class T, template <class> class U> class BSTSmartPointer;
-template <class T> struct BSTSmartPointerIntrusiveRefCount;
-namespace BSScript { class IVMSaveLoadInterface; class Object; }
+
+namespace BSScript {
+class IVMSaveLoadInterface;
+class Object;
+}
 
 namespace BSScript {
 
@@ -17,7 +20,7 @@ class SaveTargetFunctor {
 public:
     SaveTargetFunctor(BSStorage &, const IVMSaveLoadInterface &);
     bool QSuccess() const;
-    BSContainer::ForEachResult operator()(const BSTSmartPointer<Object, BSTSmartPointerIntrusiveRefCount> &);
+    BSContainer::ForEachResult operator()(const BSTSmartPointer<Object> &);
 private:
     SaveTargetFunctor &operator=(const SaveTargetFunctor &);
     BSStorage &rkStorage;

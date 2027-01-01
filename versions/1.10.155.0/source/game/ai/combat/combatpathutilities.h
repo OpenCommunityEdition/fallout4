@@ -1,9 +1,15 @@
 #pragma once
+#include <limits.h>
+#include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
+#include "bscore/bsttuple.h"
 #include "bsmain/bspointerhandle.h"
+#include "bspathfinding/bspathinglocation.h"
+#include "bspathfinding/bspathingsolution.h"
 #include "bspathfinding/movementmessage.h"
 #include "bssystem/bstsmartpointer.h"
 #include "game/ai/aitimer.h"
+#include "game/ai/combat/combatcontroller.h"
 #include "game/ai/combat/combatdefs.h"
 #include "game/ai/combat/combatobject.h"
 #include "game/ai/combat/combatpath.h"
@@ -23,7 +29,6 @@ class BSPathingSolution;
 class BSPathingStart;
 class BSPathingStreamRead;
 class BSPathingStreamWrite;
-class BSTArrayHeapAllocator;
 class CombatAimController;
 class CombatNavmeshSearch;
 class CombatNavmeshSearchNode;
@@ -31,81 +36,122 @@ class CombatPath;
 class CombatPathingGoalPolicyFollow;
 class CombatPathingRequest;
 class CombatPathingSolution;
-class NiPoint3;
 class NiPoint3A;
 class TESObjectREFR;
-template <class T, class U, class V> struct BSTTuple3;
-template <class T, class U> class BSPointerHandle;
-template <class T, class U> struct BSTTuple;
-template <class T> class BSScrapArray;
 template <class T> class CombatFlagsT;
-template <class T> struct BSTSmartPointerIntrusiveRefCount;
-template <int T, int U> class BSUntypedPointerHandle;
 
 class CombatPathUtilities {
 public:
-    static CombatPath * CreatePath(Actor * apActor, const BSScrapArray<BSTTuple<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >, float> > & arDestination, BSScrapArray<float> & afRadius, CombatFlagsT<__int64> aParameters);
-    static CombatPath * CreatePath(Actor * apActor, const BSScrapArray<BSTTuple<BGSWorldLocation, float> > & arDestination, BSScrapArray<float> & afRadius, CombatFlagsT<__int64> aParameters);
-    static CombatPath * CreatePath(Actor * apActor, const BSScrapArray<BSTTuple<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >, float> > & arLocationArray, CombatFlagsT<__int64> aParameters);
-    static CombatPath * CreatePath(Actor * apActor, const BSScrapArray<BSTTuple<BGSWorldLocation, float> > & arLocationArray, CombatFlagsT<__int64> aParameters);
-    static CombatPath * CreatePath(Actor * apActor, Actor * arDestination, float afRadius, CombatFlagsT<__int64> aParameters);
-    static CombatPath * CreatePath(Actor * apActor, TESObjectREFR * arDestination, float afRadius, CombatFlagsT<__int64> aParameters);
-    static CombatPath * CreatePath(Actor * apActor, const BSPathingLocation & arDestination, float afRadius, CombatFlagsT<__int64> aParameters);
-    static CombatPath * CreatePath(Actor * apActor, const BGSWorldLocation & arDestination, float afRadius, CombatFlagsT<__int64> aParameters);
-    static CombatPath * CreatePath(Actor * apActor, const NiPoint3 & arDestination, float afRadius, CombatFlagsT<__int64> aParameters);
-    static CombatPath * CreateFollowPath(Actor * apActor, Actor * apTarget, float afDistance, CombatFlagsT<__int64> aParameters);
-    static CombatPath * CreateStraightPath(Actor * apActor, const NiPoint3 & arDestination, float afRadius, CombatFlagsT<__int64> aParameters);
-    static CombatPath * CreateRotatePath(Actor * apActor, const NiPoint3 & arRotatePoint, CombatFlagsT<__int64> aParameters);
-    static CombatPath * CreateAnimatedPath(Actor * apActor, const NiPoint3 & arDestination, CombatFlagsT<__int64> aParameters);
-    static CombatPath * CreateOrbitPath(Actor * apActor, const BGSWorldLocation & arDestinationWorldLoc, float afOrbitRadius, CombatFlagsT<__int64> aParameters);
-    static CombatPath * CreateLandingPath(Actor * apActor, const BGSWorldLocation & arDestinationWorldLoc, float afHeading, float afSearchRadius, LANDING_TYPE aeLandingType, CombatFlagsT<__int64> aParameters);
-    static CombatPath * CreateLandingPath(Actor * apActor, TESObjectREFR * apLandingRef, LANDING_TYPE aeLandingType, CombatFlagsT<__int64> aParameters);
-    static CombatPath * CreateHoverPath(Actor * apActor, const BSScrapArray<BSPathingGoal> & arDestinationArray, CombatFlagsT<__int64> aParameters);
-    static CombatPath * CreateFlyingAttackPath(Actor * apActor, TESObjectREFR * apTarget, CombatFlagsT<__int64> aParameters);
-    static BSPathingSolution * BuildStraightPath(const BSPathingLocation & apActor, const BSPathingLocation & arDestination);
-    static BSPathingSolution * BuildStraightPath(Actor * apActor, const NiPoint3 & arDestination);
-    static bool CalculateAlternatePathStartLocations(Actor * apActor, BSScrapArray<BSPathingStart> & arPathStartArray);
-    static void StartFollowingPath(Actor * apActor, CombatPath * apPath);
-    static unsigned int GetStartIndex(const CombatPath * apPath);
-    static unsigned int GetGoalIndex(const CombatPath * apPath);
-    static CombatPath * GetChildPath(const CombatPath * apPath);
-    static CombatPath::SPEED GetCurrentSpeed(Actor * apActor);
-    static CombatPath::SPEED GetDesiredSpeed(Actor * apActor);
+    static CombatPath *CreatePath(Actor *apActor, const BSScrapArray<BSTTuple<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21,
+                                  5> >, float> > &arDestination, BSScrapArray<float> &afRadius, CombatFlagsT<__int64> aParameters);
+    static CombatPath *CreatePath(Actor *apActor, const BSScrapArray<BSTTuple<BGSWorldLocation, float> > &arDestination,
+                                  BSScrapArray<float> &afRadius, CombatFlagsT<__int64> aParameters);
+    static CombatPath *CreatePath(Actor *apActor, const BSScrapArray<BSTTuple<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21,
+                                  5> >, float> > &arLocationArray, CombatFlagsT<__int64> aParameters);
+    static CombatPath *CreatePath(Actor *apActor, const BSScrapArray<BSTTuple<BGSWorldLocation, float> > &arLocationArray,
+                                  CombatFlagsT<__int64> aParameters);
+    static CombatPath *CreatePath(Actor *apActor, Actor *arDestination, float afRadius, CombatFlagsT<__int64> aParameters);
+    static CombatPath *CreatePath(Actor *apActor, TESObjectREFR *arDestination, float afRadius, CombatFlagsT<__int64> aParameters);
+    static CombatPath *CreatePath(Actor *apActor, const BSPathingLocation &arDestination, float afRadius,
+                                  CombatFlagsT<__int64> aParameters);
+    static CombatPath *CreatePath(Actor *apActor, const BGSWorldLocation &arDestination, float afRadius, CombatFlagsT<__int64> aParameters);
+    static CombatPath *CreatePath(Actor *apActor, const NiPoint3 &arDestination, float afRadius, CombatFlagsT<__int64> aParameters);
+    static CombatPath *CreateFollowPath(Actor *apActor, Actor *apTarget, float afDistance, CombatFlagsT<__int64> aParameters);
+    static CombatPath *CreateStraightPath(Actor *apActor, const NiPoint3 &arDestination, float afRadius, CombatFlagsT<__int64> aParameters);
+    static CombatPath *CreateRotatePath(Actor *apActor, const NiPoint3 &arRotatePoint, CombatFlagsT<__int64> aParameters);
+    static CombatPath *CreateAnimatedPath(Actor *apActor, const NiPoint3 &arDestination, CombatFlagsT<__int64> aParameters);
+    static CombatPath *CreateOrbitPath(Actor *apActor, const BGSWorldLocation &arDestinationWorldLoc, float afOrbitRadius,
+                                       CombatFlagsT<__int64> aParameters);
+    static CombatPath *CreateLandingPath(Actor *apActor, const BGSWorldLocation &arDestinationWorldLoc, float afHeading,
+                                         float afSearchRadius, LANDING_TYPE aeLandingType, CombatFlagsT<__int64> aParameters);
+    static CombatPath *CreateLandingPath(Actor *apActor, TESObjectREFR *apLandingRef, LANDING_TYPE aeLandingType,
+                                         CombatFlagsT<__int64> aParameters);
+    static CombatPath *CreateHoverPath(Actor *apActor, const BSScrapArray<BSPathingGoal> &arDestinationArray,
+                                       CombatFlagsT<__int64> aParameters);
+    static CombatPath *CreateFlyingAttackPath(Actor *apActor, TESObjectREFR *apTarget, CombatFlagsT<__int64> aParameters);
+
+    // A path for a goal policy, which looks for its destination itself when there is none.
+    template <class GoalPolicy>
+    static CombatPath *CreateGenericPath(Actor *apActor, const GoalPolicy &arGoalPolicy, CombatFlagsT<__int64> aParameters) {
+        return CreateGenericPath(apActor, arGoalPolicy, CombatPathingSearchPolicyStandard(), aParameters);
+    }
+
+    template <class GoalPolicy, class SearchPolicy>
+    static CombatPath *CreateGenericPath(Actor *apActor, const GoalPolicy &arGoalPolicy, const SearchPolicy &arSearchPolicy,
+                                         CombatFlagsT<__int64> aParameters) {
+        return CreateCombatPath<CombatPathRequestGeneric<GoalPolicy, SearchPolicy>, CombatPathDestinationNone>(
+            apActor, CombatPathRequestGeneric<GoalPolicy, SearchPolicy>(arGoalPolicy, arSearchPolicy), aParameters);
+    }
+
+    template <class GoalPolicy, class SearchPolicy, class Destination>
+    static CombatPath *CreateGenericPath(Actor *apActor, const GoalPolicy &arGoalPolicy, const SearchPolicy &arSearchPolicy,
+                                         const Destination &arDestination, CombatFlagsT<__int64> aParameters);
+
+    static BSPathingSolution *BuildStraightPath(const BSPathingLocation &apActor, const BSPathingLocation &arDestination);
+    static BSPathingSolution *BuildStraightPath(Actor *apActor, const NiPoint3 &arDestination);
+    static bool CalculateAlternatePathStartLocations(Actor *apActor, BSScrapArray<BSPathingStart> &arPathStartArray);
+    static void StartFollowingPath(Actor *apActor, CombatPath *apPath);
+    static unsigned int GetStartIndex(const CombatPath *apPath);
+    static unsigned int GetGoalIndex(const CombatPath *apPath);
+    static CombatPath *GetChildPath(const CombatPath *apPath);
+    static CombatPath::SPEED GetCurrentSpeed(Actor *apActor);
+    static CombatPath::SPEED GetDesiredSpeed(Actor *apActor);
     static CombatPath::SPEED GetSpeed(float afNormalizedSpeed);
-    static BSPathingAvoidNode CreateActorAvoidNode(const Actor & arActor, float afAvoidNodeCost);
-    static float CalculateFollowDistance(const Actor & arActor, const Actor & arTarget, float afDistance);
-    static bool GetCurrentPath(Actor & arActor, CombatPathingSolution & arPath);
-    static bool CheckLocationNearPath(const CombatPathingSolution & arPath, BSPathingLocation & arLocation, float afDistance, NiPoint3 & arClosestLocation);
-    static bool CheckLocationNearPath(const CombatPathingSolution & arPath, BSPathingLocation & arLocation, float afDistance);
-    static bool CheckLocationNearPath(const CombatPathingSolution & arPath, const BSPathingLocation & arLocation, float afDistance, NiPoint3 & arClosestLocation);
-    static bool CheckLocationNearPath(const CombatPathingSolution & arPath, const BSPathingLocation & arLocation, float afDistance);
+    static BSPathingAvoidNode CreateActorAvoidNode(const Actor &arActor, float afAvoidNodeCost);
+    static float CalculateFollowDistance(const Actor &arActor, const Actor &arTarget, float afDistance);
+    static bool GetCurrentPath(Actor &arActor, CombatPathingSolution &arPath);
+    static bool CheckLocationNearPath(const CombatPathingSolution &arPath, BSPathingLocation &arLocation, float afDistance,
+                                      NiPoint3 &arClosestLocation);
+    static bool CheckLocationNearPath(const CombatPathingSolution &arPath, BSPathingLocation &arLocation, float afDistance);
+    static bool CheckLocationNearPath(const CombatPathingSolution &arPath, const BSPathingLocation &arLocation, float afDistance) {
+        NiPoint3 closestLocation;
+        BSPathingLocation location(arLocation);
+        return CheckLocationNearPath(arPath, location, afDistance, closestLocation);
+    }
+    static bool CheckLocationNearPath(const CombatPathingSolution &arPath, const BSPathingLocation &arLocation, float afDistance,
+                                      NiPoint3 &arClosestLocation) {
+        BSPathingLocation location(arLocation);
+        return CheckLocationNearPath(arPath, location, afDistance, arClosestLocation);
+    }
 protected:
-    static bool CheckUseCoveredPath(Actor * apActor, CombatFlagsT<__int64> aParameters);
-    static bool CheckUseSharedPath(Actor * apActor, CombatFlagsT<__int64> aParameters);
+    static bool CheckUseCoveredPath(Actor *apActor, CombatFlagsT<__int64> aParameters);
+    static bool CheckUseSharedPath(Actor *apActor, CombatFlagsT<__int64> aParameters);
+
+    template <class Request, class Destination>
+    static CombatPath *CreateCombatPath(Actor *apActor, const Request &arRequest, CombatFlagsT<__int64> aParameters);
+    template <class Request, class Destination>
+    static CombatPath *CreateCombatPath(Actor *apActor, const Destination &arDestination, CombatFlagsT<__int64> aParameters);
+    template <class Request, class Destination>
+    static CombatPath *CreateCombatPath(Actor *apActor, const Request &arRequest, const Destination &arDestination,
+                                        CombatFlagsT<__int64> aParameters);
 };
 
 class CombatPathingSolution {
 public:
     struct Segment {
-        Segment(const NiPoint3 & arStart, const NiPoint3 & arEnd, unsigned int auiIndex, float afPosition);
-        NiPoint3 Start;  // 0x0
-        NiPoint3 End;  // 0xc
-        unsigned int uiIndex;  // 0x18
-        float fPosition;  // 0x1c
+        Segment(const NiPoint3 &arStart, const NiPoint3 &arEnd, unsigned int auiIndex, float afPosition)
+            : Start(arStart), End(arEnd), uiIndex(auiIndex), fPosition(afPosition) {}
+        NiPoint3 Start;
+        NiPoint3 End;
+        unsigned int uiIndex;
+        float fPosition;
     };
-    CombatPathingSolution(const BSTSmartPointer<BSPathingSolution, BSTSmartPointerIntrusiveRefCount> & arspPath, float afPosition);
-    CombatPathingSolution();
-    const BSTSmartPointer<BSPathingSolution, BSTSmartPointerIntrusiveRefCount> & QPath() const { return spPath; }
+    CombatPathingSolution() : fPosition(0.0f) {}
+    CombatPathingSolution(const BSTSmartPointer<BSPathingSolution> &arspPath, float afPosition) : spPath(arspPath), fPosition(afPosition) {}
+    const BSTSmartPointer<BSPathingSolution> &QPath() const { return spPath; }
     float QPosition() const { return fPosition; }
-    bool QValid() const;
-    void Clear();
-    bool CalculateLocation(float afPosition, NiPoint3A & arLocation) const;
-    NiPoint3 FindClosestPoint(const CombatPathingSolution::Segment & arSegment, const NiPoint3 & arLocation) const;
-    void SaveGame(BGSSaveGameBuffer * apSaveGameBuffer) const;
-    void LoadGame(BGSLoadGameBuffer * apLoadGameBuffer);
+    bool QValid() const { return spPath && spPath->GetNodeCount() >= 2; }
+    void Clear() {
+        spPath = 0;
+        fPosition = 0.0f;
+    }
+    bool CalculateLocation(float afPosition, NiPoint3A &arLocation) const;
+    NiPoint3 FindClosestPoint(const CombatPathingSolution::Segment &arSegment, const NiPoint3 &arLocation) const;
+    void SaveGame(BGSSaveGameBuffer *apSaveGameBuffer) const;
+    void LoadGame(BGSLoadGameBuffer *apLoadGameBuffer);
 protected:
-    BSTSmartPointer<BSPathingSolution, BSTSmartPointerIntrusiveRefCount> spPath;  // 0x0
-    float fPosition;  // 0x8
+    BSTSmartPointer<BSPathingSolution> spPath;
+    float fPosition;
 };
 
 class CombatApproachTargetPathController : public CombatPathController {
@@ -114,27 +160,30 @@ public:
         SLOWDOWN = 1,
         CHECK_LOS,
     };
-    CombatApproachTargetPathController(BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ahTarget, float afInnerRadius, float afOuterRadius, CombatPath::SPEED aeSpeed, CombatFlagsT<int> aFlags);
-    CombatApproachTargetPathController();
-    virtual void Update(CombatPath * apPath);
-    bool QFlag(int aFlags) const;
-    bool QFlags(int) const;
-    void SetFlag(int aFlags, bool abValue);
-    virtual void SaveGame(BGSSaveGameBuffer * apSaveGameBuffer) const;
-    virtual void LoadGame(BGSLoadGameBuffer * apLoadGameBuffer);
+    CombatApproachTargetPathController() : Flags(0) {}
+    CombatApproachTargetPathController(BSPointerHandle<Actor> ahTarget, float afInnerRadius, float afOuterRadius, CombatPath::SPEED aeSpeed,
+                                       CombatFlagsT<int> aFlags)
+        : hTarget(ahTarget), fInnerRadius(afInnerRadius), fOuterRadius(afOuterRadius), fPathingDistance(FLT_MAX), eSpeed(aeSpeed),
+          Flags(aFlags) {}
+    virtual void Update(CombatPath *apPath);
+    bool QFlag(int aFlags) const { return Flags.Check(aFlags); }
+    bool QFlags(int aFlags) const { return Flags.CheckAll(aFlags); }
+    void SetFlag(int aFlags, bool abValue) { Flags.Set(aFlags, abValue); }
+    virtual void SaveGame(BGSSaveGameBuffer *apSaveGameBuffer) const;
+    virtual void LoadGame(BGSLoadGameBuffer *apLoadGameBuffer);
     virtual unsigned int GetObjectType() const;
     static unsigned int GetClassType() {
         static unsigned int uiclassType = CombatObjectBase::GenerateClassType("CombatApproachTargetPathController");
         return uiclassType;
     }
 protected:
-    BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > hTarget;  // 0x18
-    float fInnerRadius;  // 0x1c
-    float fOuterRadius;  // 0x20
-    float fPathingDistance;  // 0x24
-    CombatPath::SPEED eSpeed;  // 0x28
-    AITimer UpdateTimer;  // 0x2c
-    CombatFlagsT<int> Flags;  // 0x34
+    BSPointerHandle<Actor> hTarget;
+    float fInnerRadius;
+    float fOuterRadius;
+    float fPathingDistance;
+    CombatPath::SPEED eSpeed;
+    AITimer UpdateTimer;
+    CombatFlagsT<int> Flags;
 };
 
 class CombatFollowTargetPathController : public CombatPathController {
@@ -144,94 +193,98 @@ public:
         MATCHING_AIM,
         MATCHING_STANCE = 4,
     };
-    CombatFollowTargetPathController(BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ahTarget, float afDistance, CombatFlagsT<int> aFlags);
+    CombatFollowTargetPathController(BSPointerHandle<Actor> ahTarget, float afDistance, CombatFlagsT<int> aFlags);
     CombatFollowTargetPathController();
-    bool QFlag(int aFlags) const;
-    bool QFlags(int) const;
-    void SetFlag(int aFlags, bool abValue);
-    virtual void Start(CombatPath * apPath);
-    virtual void Update(CombatPath * apPath);
-    virtual void Shutdown(CombatPath * apPath);
-    virtual void SaveGame(BGSSaveGameBuffer * apSaveGameBuffer) const;
-    virtual void LoadGame(BGSLoadGameBuffer * apLoadGameBuffer);
+    bool QFlag(int aFlags) const { return Flags.Check(aFlags); }
+    bool QFlags(int aFlags) const { return Flags.CheckAll(aFlags); }
+    void SetFlag(int aFlags, bool abValue) { Flags.Set(aFlags, abValue); }
+    virtual void Start(CombatPath *apPath);
+    virtual void Update(CombatPath *apPath);
+    virtual void Shutdown(CombatPath *apPath);
+    virtual void SaveGame(BGSSaveGameBuffer *apSaveGameBuffer) const;
+    virtual void LoadGame(BGSLoadGameBuffer *apLoadGameBuffer);
     virtual unsigned int GetObjectType() const;
     static unsigned int GetClassType() {
         static unsigned int uiclassType = CombatObjectBase::GenerateClassType("CombatFollowTargetPathController");
         return uiclassType;
     }
 protected:
-    BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > hTarget;  // 0x18
-    float fDistance;  // 0x1c
-    AITimer UpdateTimer;  // 0x20
-    NiPointer<CombatAimController> spAimController;  // 0x28
-    CombatFlagsT<int> Flags;  // 0x30
+    BSPointerHandle<Actor> hTarget;
+    float fDistance;
+    AITimer UpdateTimer;
+    NiPointer<CombatAimController> spAimController;
+    CombatFlagsT<int> Flags;
 };
 
 class CombatPathingGoalPolicyRetreat : public CombatPathingGoalPolicy {
 public:
-    CombatPathingGoalPolicyRetreat(const NiPoint3 & arLocation, float afMinDistance);
-    CombatPathingGoalPolicyRetreat();
-    bool IsGoal(const CombatNavmeshSearchNode & arNode);
-    float GetHeuristic(const CombatNavmeshSearchNode & arNode);
+    CombatPathingGoalPolicyRetreat() : Location(NiPoint3::ZERO), fMinDistance(0.0f) {}
+    CombatPathingGoalPolicyRetreat(const NiPoint3 &arLocation, float afMinDistance) : Location(arLocation), fMinDistance(afMinDistance) {}
+    bool IsGoal(const CombatNavmeshSearchNode &arNode);
+    float GetHeuristic(const CombatNavmeshSearchNode &arNode);
     static unsigned int GetClassType() {
         static unsigned int uiclassType = GenerateClassType("CombatPathingGoalPolicyRetreat");
         return uiclassType;
     }
-    void SaveGame(BGSSaveGameBuffer * apSaveGameBuffer) const;
-    void LoadGame(BGSLoadGameBuffer * apLoadGameBuffer);
+    void SaveGame(BGSSaveGameBuffer *apSaveGameBuffer) const;
+    void LoadGame(BGSLoadGameBuffer *apLoadGameBuffer);
 protected:
-    NiPoint3 Location;  // 0x8
-    float fMinDistance;  // 0x14
+    NiPoint3 Location;
+    float fMinDistance;
 };
 
 class CombatPathingGoalPolicyFollow : public CombatPathingGoalPolicyStandard {
 public:
     typedef CombatPathingGoalPolicyFollow RepathPolicy;
     typedef BSTTuple3<unsigned int, float, NiPoint3> GoalLocation;
-    CombatPathingGoalPolicyFollow(Actor & arTarget, float afDistance);
-    CombatPathingGoalPolicyFollow();
-    void operator=(const CombatPathingGoalPolicyFollow & arPolicy);
+    CombatPathingGoalPolicyFollow(Actor &arTarget, float afDistance);
+    CombatPathingGoalPolicyFollow()
+        : fTargetAimHeading(0.0f), fTargetRadius(0.0f), fDistance(0.0f), uiDesiredGoalIndex(UINT_MAX), uiCurrentGoalIndex(UINT_MAX) {}
+    void operator=(const CombatPathingGoalPolicyFollow &arPolicy);
     void Update(CombatPathingRequest *);
-    void Setup(CombatNavmeshSearch * apSearch);
-    CombatPathingGoalPolicy::RESULT IsGoal(const CombatNavmeshSearchNode & arNode);
-    bool GetGoalLocation(NiPoint3 & arGoalLocation) const;
+    void Setup(CombatNavmeshSearch *apSearch);
+    CombatPathingGoalPolicy::RESULT IsGoal(const CombatNavmeshSearchNode &arNode);
+    bool GetGoalLocation(NiPoint3 &arGoalLocation) const {
+        arGoalLocation = GoalLocationArray[uiCurrentGoalIndex].Third;
+        return true;
+    }
     static unsigned int GetClassType() {
         static unsigned int uiclassType = GenerateClassType("CombatPathingGoalPolicyFollow");
         return uiclassType;
     }
-    void SaveGame(BGSSaveGameBuffer * apSaveGameBuffer) const;
-    void LoadGame(BGSLoadGameBuffer * apLoadGameBuffer);
+    void SaveGame(BGSSaveGameBuffer *apSaveGameBuffer) const;
+    void LoadGame(BGSLoadGameBuffer *apLoadGameBuffer);
 protected:
-    BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > hTarget;  // 0x28
-    float fTargetAimHeading;  // 0x2c
-    float fTargetRadius;  // 0x30
-    float fDistance;  // 0x34
-    BSTArray<BSTTuple3<unsigned int, float, NiPoint3>, BSTArrayHeapAllocator> GoalLocationArray;  // 0x38
-    unsigned int uiDesiredGoalIndex;  // 0x50
-    unsigned int uiCurrentGoalIndex;  // 0x54
-    CombatPathingSolution TargetPath;  // 0x58
+    BSPointerHandle<Actor> hTarget;
+    float fTargetAimHeading;
+    float fTargetRadius;
+    float fDistance;
+    BSTArray<BSTTuple3<unsigned int, float, NiPoint3>> GoalLocationArray;
+    unsigned int uiDesiredGoalIndex;
+    unsigned int uiCurrentGoalIndex;
+    CombatPathingSolution TargetPath;
 };
 
 class CombatPathingTweener : public CombatObject {
 public:
-    CombatPathingTweener(Actor * apActor, const NiPoint3 & arTargetLocation, float afTargetAngle, float afStartTime, float afEndTime);
-    CombatPathingTweener();
+    CombatPathingTweener(Actor *apActor, const NiPoint3 &arTargetLocation, float afTargetAngle, float afStartTime, float afEndTime);
+    CombatPathingTweener() {}
     void Update();
-    bool QFinished() const;
-    virtual void SaveGame(BGSSaveGameBuffer * apSaveGameBuffer) const;
-    virtual void LoadGame(BGSLoadGameBuffer * apLoadGameBuffer);
+    bool QFinished() const { return fCurrentTime >= fEndTime; }
+    virtual void SaveGame(BGSSaveGameBuffer *apSaveGameBuffer) const;
+    virtual void LoadGame(BGSLoadGameBuffer *apLoadGameBuffer);
     virtual unsigned int GetObjectType() const;
     static unsigned int GetClassType() {
         static unsigned int uiclassType = CombatObjectBase::GenerateClassType("CombatPathingTweener");
         return uiclassType;
     }
 protected:
-    BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > hActor;  // 0x10
-    NiPoint3 TargetLocation;  // 0x14
-    float fTargetAngle;  // 0x20
-    float fStartTime;  // 0x24
-    float fEndTime;  // 0x28
-    float fCurrentTime;  // 0x2c
+    BSPointerHandle<Actor> hActor;
+    NiPoint3 TargetLocation;
+    float fTargetAngle;
+    float fStartTime;
+    float fEndTime;
+    float fCurrentTime;
 };
 
 class CombatPathMovementMessage : public MovementMessage {
@@ -247,9 +300,20 @@ public:
     }
 };
 
+// Sends the event T(Actor *) to the combat controller when the movement comes to the message.
 template <class T>
 class CombatPathMovementMessageEvent : public CombatPathMovementMessage {
-    // TODO ProcessMessage: DEPENDENT ProcessMessage(Actor *)
-    // TODO GetType: DEPENDENT GetType()
-    // TODO GetClassType: DEPENDENT GetClassType()
+public:
+    virtual void ProcessMessage(Actor *apActor) const {
+        CombatController *pcombatController = apActor->QCombatController();
+        if (pcombatController)
+            pcombatController->Notify(T(apActor));
+    }
+    virtual unsigned int GetType() const { return GetClassType(); }
+    static unsigned int GetClassType() {
+        static unsigned int uiclassType = CombatObjectBase::GenerateClassType("CombatPathMovementMessageEvent") ^ T::GetClassType();
+        return uiclassType;
+    }
 };
+
+#include "game/ai/combat/combatpathutilities.inl"

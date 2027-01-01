@@ -10,9 +10,12 @@ class BSAnimationGraphManager;
 class BSFixedString;
 class BSStorage;
 class TESBoundObject;
-template <class T> struct BSTSmartPointerIntrusiveRefCount;
 template <int T, int U> class BSUntypedPointerHandle;
-namespace BSScript { class IVirtualMachine; class Variable; }
+
+namespace BSScript {
+class IVirtualMachine;
+class Variable;
+}
 
 namespace GameScript {
 
@@ -21,7 +24,8 @@ namespace {
 class AttachAshPileFunctor : public DelayFunctor {
     AttachAshPileFunctor(const AttachAshPileFunctor &);
 public:
-    AttachAshPileFunctor(const BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > &, TESBoundObject *, BSScript::IVirtualMachine *, unsigned int);
+    AttachAshPileFunctor(const BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > &, TESBoundObject *, BSScript::IVirtualMachine *,
+                         unsigned int);
     AttachAshPileFunctor();
     virtual BSScript::Variable operator()();
     virtual bool IsLatent() const;
@@ -36,7 +40,7 @@ public:
 private:
     BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > hTargetActor;
     TESBoundObject *pAshObject;
-    BSTSmartPointer<BSScript::IVirtualMachine, BSTSmartPointerIntrusiveRefCount> pVM;
+    BSTSmartPointer<BSScript::IVirtualMachine> pVM;
 };
 
 class ResurrectFunctor : public DelayFunctor {
@@ -56,7 +60,7 @@ public:
     static const DelayFunctor::FunctorType eFunctorTypeC;
 private:
     BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > hTargetActor;
-    BSTSmartPointer<BSScript::IVirtualMachine, BSTSmartPointerIntrusiveRefCount> pVM;
+    BSTSmartPointer<BSScript::IVirtualMachine> pVM;
 };
 
 class MoveToPackLocFunctor : public DelayFunctor {
@@ -76,7 +80,7 @@ public:
     static const DelayFunctor::FunctorType eFunctorTypeC;
 private:
     BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > hkActorToMove;
-    BSTSmartPointer<BSScript::IVirtualMachine, BSTSmartPointerIntrusiveRefCount> pVM;
+    BSTSmartPointer<BSScript::IVirtualMachine> pVM;
 };
 
 namespace {

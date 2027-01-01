@@ -9,7 +9,7 @@ namespace BSStreamer { class ScrapStreamer; }
 class BGSDamageType : public TESForm {
 public:
     struct Data {
-        Data();
+        Data() : pResistance(0), pSpell(0) {}
         void Initialize();
         void Endian();
         void LoadFrom(const BSStreamer::ScrapStreamer &arStreamer);

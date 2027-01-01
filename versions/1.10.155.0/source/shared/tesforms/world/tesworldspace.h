@@ -1,4 +1,6 @@
 #pragma once
+#include "bscore/bsautolock.h"
+#include "bscore/bstscattertable.h"
 #include "bscore/bsstring.h"
 #include "bscore/bstarray.h"
 #include "bscore/bsthashmap.h"
@@ -76,7 +78,7 @@ public:
         PU_COUNT,
     };
     struct CellDims {
-        CellDims();
+        CellDims() : sMinCellX(0), sMinCellY(0), sMaxCellX(0), sMaxCellY(0) {}
         bool IsDefault() const;
         short sMinCellX;
         short sMinCellY;
@@ -84,7 +86,7 @@ public:
         short sMaxCellY;
     };
     struct ShortPoint {
-        ShortPoint();
+        ShortPoint() : sX(0), sY(0) {}
         short sX;
         short sY;
     };

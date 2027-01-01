@@ -1,4 +1,6 @@
 #pragma once
+#include "bscore/bsautolock.h"
+#include "bscore/bscoremath.h"
 #include "bscore/bscriticalsection.h"
 #include "bscore/bsnonreentrantspinlock.h"
 #include "bscore/bssmallblockallocator.local.h"
@@ -7,23 +9,20 @@
 class BSSmallBlockAllocator;
 class MemoryPoolStats;
 struct MemoryStats;
-template <class T, template <class> class U> class BSAutoLock;
-template <class T> struct BSAutoLockDefaultPolicy;
-namespace BSSmallBlockAllocatorUtil { class UserPoolBase; struct BlockPage; struct FreeBlock; struct Pool; template <int T, class U> class ExternalPoolAllocatorBase; }
 
 namespace BSSmallBlockAllocatorUtil {
 
 struct FreeBlock {
-    BSSmallBlockAllocatorUtil::FreeBlock * pNext;  // 0x0
+    BSSmallBlockAllocatorUtil::FreeBlock *pNext;
 };
 
 struct BlockPage {
-    char * QBlockStartAddressExternal();
-    BSSmallBlockAllocatorUtil::BlockPage * pLeft;  // 0x0
-    BSSmallBlockAllocatorUtil::BlockPage * pRight;  // 0x8
-    BSSmallBlockAllocatorUtil::FreeBlock * pBlocks;  // 0x10
-    unsigned short TotalElem;  // 0x18
-    unsigned short FreeElem;  // 0x1a
+    char *QBlockStartAddressExternal();
+    BSSmallBlockAllocatorUtil::BlockPage *pLeft;
+    BSSmallBlockAllocatorUtil::BlockPage *pRight;
+    BSSmallBlockAllocatorUtil::FreeBlock *pBlocks;
+    unsigned short TotalElem;
+    unsigned short FreeElem;
 };
 
 struct Pool {
@@ -32,88 +31,187 @@ private:
 public:
     Pool();
     ~Pool();
-    void RemovePage(BSSmallBlockAllocatorUtil::BlockPage * apPage);
-    void AddPageExternal(BSSmallBlockAllocatorUtil::BlockPage * apPage);
-    void InsertEmptyPage(BSSmallBlockAllocatorUtil::BlockPage * apPage);
-    void InsertNonEmptyPage(BSSmallBlockAllocatorUtil::BlockPage * apPage);
-    void * AllocateFromPage(BSSmallBlockAllocatorUtil::BlockPage * apPage);
-    bool DeallocateToPage(BSSmallBlockAllocatorUtil::BlockPage * apPage, void * apPtr);
+    void RemovePage(BSSmallBlockAllocatorUtil::BlockPage *apPage);
+    void AddPageExternal(BSSmallBlockAllocatorUtil::BlockPage *apPage);
+    void InsertEmptyPage(BSSmallBlockAllocatorUtil::BlockPage *apPage);
+    void InsertNonEmptyPage(BSSmallBlockAllocatorUtil::BlockPage *apPage);
+    void *AllocateFromPage(BSSmallBlockAllocatorUtil::BlockPage *apPage);
+    bool DeallocateToPage(BSSmallBlockAllocatorUtil::BlockPage *apPage, void *apPtr);
 private:
-    void AddPage(BSSmallBlockAllocatorUtil::BlockPage * apPage, char * apBuffer);
-    void UpdateTotalsFromPage(BSSmallBlockAllocatorUtil::BlockPage * apPage);
-    const BSSmallBlockAllocatorUtil::Pool & operator=(const BSSmallBlockAllocatorUtil::Pool &);
+    void AddPage(BSSmallBlockAllocatorUtil::BlockPage *apPage, char *apBuffer);
+    void UpdateTotalsFromPage(BSSmallBlockAllocatorUtil::BlockPage *apPage);
+    const BSSmallBlockAllocatorUtil::Pool &operator=(const BSSmallBlockAllocatorUtil::Pool &);
 public:
-    BSSmallBlockAllocatorUtil::BlockPage * pPageList;  // 0x0
-    BSSmallBlockAllocatorUtil::BlockPage * pCurrAlloc;  // 0x8
-    unsigned int TotalFreeBlocks;  // 0x10
-    unsigned int TotalAllocatedBlocks;  // 0x14
-    unsigned int TotalBytes;  // 0x18
-    unsigned int ElementSize;  // 0x1c
+    BSSmallBlockAllocatorUtil::BlockPage *pPageList;
+    BSSmallBlockAllocatorUtil::BlockPage *pCurrAlloc;
+    unsigned int TotalFreeBlocks;
+    unsigned int TotalAllocatedBlocks;
+    unsigned int TotalBytes;
+    unsigned int ElementSize;
 };
 
-template <class T>
-class ExternalAllocHelper : public DEPENDENT {
+// Pools whose pages come from elsewhere. PageAllocator has the functions Allocate(size) and Deallocate(page).
+template <class PageAllocator>
+class ExternalAllocHelper : public PageAllocator {
+    static const unsigned int uiPageSizeC = 0x2000;
+
 public:
-    void * ExternalAlloc(BSSmallBlockAllocatorUtil::Pool & arPool);
-    bool ExternalDealloc(void * apPtr, BSSmallBlockAllocatorUtil::Pool & arPool);
+    void *ExternalAlloc(Pool &arPool) {
+        BlockPage *pPage;
+        if (arPool.TotalFreeBlocks) {
+            pPage = arPool.pCurrAlloc;
+            if (!pPage || !pPage->FreeElem)
+                pPage = arPool.pPageList;
+        } else {
+            char *pMem = static_cast<char *>(PageAllocator::Allocate(uiPageSizeC));
+            pPage = reinterpret_cast<BlockPage *>(pMem + uiPageSizeC - sizeof(BlockPage));
+            arPool.AddPageExternal(pPage);
+        }
+        if (pPage)
+            return arPool.AllocateFromPage(pPage);
+        return nullptr;
+    }
+
+    // Returns whether the block was from one of the pages.
+    bool ExternalDealloc(void *apPtr, Pool &arPool) {
+        BlockPage *pFirst = arPool.pPageList;
+        if (pFirst) {
+            BlockPage *pPage = pFirst;
+            do {
+                char *pStart = pPage->QBlockStartAddressExternal();
+                if (apPtr >= pStart &&apPtr < pStart + uiPageSizeC) {
+                    if (arPool.DeallocateToPage(pPage, apPtr)) {
+                        arPool.RemovePage(pPage);
+                        PageAllocator::Deallocate(pPage->QBlockStartAddressExternal());
+                    }
+                    return true;
+                }
+                pPage = pPage->pRight;
+            } while (pPage != pFirst);
+        }
+        return false;
+    }
 };
 
-template <int T, class U>
-class ExternalPoolAllocatorBase : private BSSmallBlockAllocatorUtil::ExternalAllocHelper<U>, protected BSSmallBlockAllocatorUtil::Pool {
-    // TODO ExternalPoolAllocatorBase: DEPENDENT ExternalPoolAllocatorBase(DEPENDENT)
-    // TODO ~ExternalPoolAllocatorBase: DEPENDENT ~ExternalPoolAllocatorBase()
-    // TODO QInInitialChunk: DEPENDENT QInInitialChunk(DEPENDENT *)
-    // TODO ClearPages: DEPENDENT ClearPages()
-    // TODO BaseAllocate: DEPENDENT * BaseAllocate()
-    // TODO BaseDeallocate: DEPENDENT BaseDeallocate(DEPENDENT *)
-    // TODO pInitialChunkStart: its type differs between instantiations, such as ?
-    // TODO pInitialChunkEnd: its type differs between instantiations, such as ?
-    // TODO pInitialChunkCurr: its type differs between instantiations, such as ?
-    BSSmallBlockAllocatorUtil::FreeBlock * pInitialChunkFreeBlock;
+// A pool that starts with one chunk of memory, and has pages for what does not fit in it.
+template <int ElemSize, class PageAllocator>
+class ExternalPoolAllocatorBase : private ExternalAllocHelper<PageAllocator>, protected Pool {
+protected:
+    ExternalPoolAllocatorBase(size_t auiInitialSize)
+        : pInitialChunkStart(nullptr), pInitialChunkEnd(nullptr), pInitialChunkCurr(nullptr), pInitialChunkFreeBlock(nullptr) {
+        ElementSize = ElemSize;
+        if (auiInitialSize > ElemSize) {
+            pInitialChunkStart = static_cast<char *>(PageAllocator::Allocate(auiInitialSize));
+            pInitialChunkCurr = pInitialChunkStart;
+            pInitialChunkEnd = pInitialChunkStart + auiInitialSize;
+        }
+    }
+
+    ~ExternalPoolAllocatorBase() { ClearPages(); }
+
+    bool QInInitialChunk(void *apPtr) const { return apPtr >= pInitialChunkStart &&apPtr < pInitialChunkEnd; }
+
+    void ClearPages() {
+        while (pPageList)
+            RemovePage(pPageList);
+        if (pInitialChunkStart)
+            PageAllocator::Deallocate(pInitialChunkStart);
+    }
+
+    void *BaseAllocate() {
+        if (pInitialChunkFreeBlock) {
+            FreeBlock *pBlock = pInitialChunkFreeBlock;
+            pInitialChunkFreeBlock = pBlock->pNext;
+            return pBlock;
+        }
+        if (pInitialChunkCurr + ElemSize <= pInitialChunkEnd) {
+            char *pBlock = pInitialChunkCurr;
+            pInitialChunkCurr += ElemSize;
+            return pBlock;
+        }
+        return this->ExternalAlloc(*this);
+    }
+
+    bool BaseDeallocate(void *apPtr) {
+        if (QInInitialChunk(apPtr)) {
+            FreeBlock *pBlock = static_cast<FreeBlock *>(apPtr);
+            pBlock->pNext = pInitialChunkFreeBlock;
+            pInitialChunkFreeBlock = pBlock;
+            return true;
+        }
+        return this->ExternalDealloc(apPtr, *this);
+    }
+
+private:
+    char *pInitialChunkStart;
+    char *pInitialChunkEnd;
+    char *pInitialChunkCurr;
+    FreeBlock *pInitialChunkFreeBlock;
 };
 
-template <int T, class U>
-class ExternalPoolAllocatorSingleThread : public BSSmallBlockAllocatorUtil::ExternalPoolAllocatorBase<T, U> {
+template <int ElemSize, class PageAllocator>
+class ExternalPoolAllocatorSingleThread : public ExternalPoolAllocatorBase<ElemSize, PageAllocator> {
 public:
-    typedef BSSmallBlockAllocatorUtil::ExternalPoolAllocatorBase<T, U> BaseType;
-    // TODO ExternalPoolAllocatorSingleThread: DEPENDENT ExternalPoolAllocatorSingleThread(DEPENDENT)
-    // TODO ~ExternalPoolAllocatorSingleThread: DEPENDENT ~ExternalPoolAllocatorSingleThread()
-    // TODO Allocate: DEPENDENT * Allocate()
-    // TODO Deallocate: DEPENDENT Deallocate(DEPENDENT *)
-    // TODO TryDeallocate: DEPENDENT TryDeallocate(DEPENDENT *)
+    typedef ExternalPoolAllocatorBase<ElemSize, PageAllocator> BaseType;
+
+    ExternalPoolAllocatorSingleThread(size_t auiInitialSize) : BaseType(auiInitialSize) {}
+    ~ExternalPoolAllocatorSingleThread() {}
+
+    void *Allocate() { return BaseType::BaseAllocate(); }
+    void Deallocate(void *apPtr) { BaseType::BaseDeallocate(apPtr); }
+    bool TryDeallocate(void *apPtr) { return BaseType::BaseDeallocate(apPtr); }
 };
 
+// A pool for one size of elements. Its pages are those of a BSSmallBlockAllocator, if it has one.
 class UserPoolBase {
 protected:
     virtual ~UserPoolBase();
+
 public:
-    void EnableBatchMode();
-    void DisableBatchMode();
+    void EnableBatchMode() { BSAtomicIncrement(BatchModeEnableCount); }
+    void DisableBatchMode() { BSAtomicDecrement(BatchModeEnableCount); }
+
 private:
-    UserPoolBase(const BSSmallBlockAllocatorUtil::UserPoolBase &);
+    UserPoolBase(const UserPoolBase &);
+
 protected:
-    UserPoolBase(BSSmallBlockAllocator * apOwner, unsigned __int64 aElemSize, unsigned int aInitialReserve);
-    void * BaseAllocate();
-    void BaseDeallocate(void * apPtr);
-    bool QHasOwner() const;
-    BSSmallBlockAllocatorUtil::Pool & QPool();
+    UserPoolBase(BSSmallBlockAllocator *apOwner, unsigned __int64 aElemSize, unsigned int aInitialReserve);
+    void *BaseAllocate();
+    void BaseDeallocate(void *apPtr);
+    bool QHasOwner() const { return pOwner != nullptr; }
+    Pool &QPool() { return MyPool; }
+
 private:
-    BSSmallBlockAllocatorUtil::UserPoolBase & operator=(const BSSmallBlockAllocatorUtil::UserPoolBase &);
-    BSSmallBlockAllocatorUtil::Pool MyPool;  // 0x8
-    BSSmallBlockAllocator * pOwner;  // 0x28
-    unsigned int InitialReserve;  // 0x30
-    unsigned int BatchModeEnableCount;  // 0x34
+    UserPoolBase &operator=(const UserPoolBase &);
+
+    Pool MyPool;
+    BSSmallBlockAllocator *pOwner;
+    unsigned int InitialReserve;
+    unsigned int BatchModeEnableCount;
 };
 
-template <int T, class U, class V>
-class TLockingUserPool : public BSSmallBlockAllocatorUtil::UserPoolBase, private BSSmallBlockAllocatorUtil::ExternalAllocHelper<U> {
+template <int ElemSize, class PageAllocator, class LockType>
+class TLockingUserPool : public UserPoolBase, private ExternalAllocHelper<PageAllocator> {
 public:
-    typedef BSAutoLock<BSNonReentrantSpinLock, BSAutoLockDefaultPolicy> AutoLockType;
-    TLockingUserPool(BSSmallBlockAllocator * apOwner, unsigned int aInitialReserve);
-    void * Allocate();
-    void Deallocate(void * apPtr);
+    typedef BSAutoLock<LockType, BSAutoLockDefaultPolicy> AutoLockType;
+
+    TLockingUserPool(BSSmallBlockAllocator *apOwner, unsigned int aInitialReserve) : UserPoolBase(apOwner, ElemSize, aInitialReserve) {}
+
+    void *Allocate() {
+        AutoLockType lock(MyLock);
+        return QHasOwner() ? BaseAllocate() : this->ExternalAlloc(QPool());
+    }
+
+    void Deallocate(void *apPtr) {
+        AutoLockType lock(MyLock);
+        if (QHasOwner())
+            BaseDeallocate(apPtr);
+        else
+            this->ExternalDealloc(apPtr, QPool());
+    }
+
 private:
-    BSNonReentrantSpinLock MyLock;
+    LockType MyLock;
 };
 
 }  // namespace BSSmallBlockAllocatorUtil
@@ -121,62 +219,62 @@ private:
 class BSSmallBlockAllocator : public IMemoryStore {
 public:
     struct MegaBlockPage {
-        char * BlockPageIndexToBufferAddr(unsigned __int64 aIndex);
-        char * BlockPageToBufferAddr(const BSSmallBlockAllocatorUtil::BlockPage * apPage);
-        BSSmallBlockAllocatorUtil::BlockPage * AddrToBlockPage(const void * apPtr);
-        const BSSmallBlockAllocatorUtil::BlockPage * AddrToBlockPage(const void * apPtr) const;
-        BSSmallBlockAllocator::MegaBlockPage * Next();
-        BSSmallBlockAllocator::MegaBlockPage * Prev();
-        char Mem[2088960];  // 0x0
-        BlockPageInternal BlockPageA[255];  // 0x1fe000
-        BSSmallBlockAllocator::MegaBlockPage * pLeft;  // 0x1fffe0
-        BSSmallBlockAllocator::MegaBlockPage * pRight;  // 0x1fffe8
-        BSSmallBlockAllocatorUtil::BlockPage * pFreeBlockPages;  // 0x1ffff0
-        unsigned short FreeBlockPages;  // 0x1ffff8
-        unsigned short NextBlockPageAlloc;  // 0x1ffffa
-        bool bDecommitted;  // 0x1ffffc
+        char *BlockPageIndexToBufferAddr(unsigned __int64 aIndex);
+        char *BlockPageToBufferAddr(const BSSmallBlockAllocatorUtil::BlockPage *apPage);
+        BSSmallBlockAllocatorUtil::BlockPage *AddrToBlockPage(const void *apPtr);
+        const BSSmallBlockAllocatorUtil::BlockPage *AddrToBlockPage(const void *apPtr) const;
+        BSSmallBlockAllocator::MegaBlockPage *Next();
+        BSSmallBlockAllocator::MegaBlockPage *Prev();
+        char Mem[2088960];
+        BlockPageInternal BlockPageA[255];
+        BSSmallBlockAllocator::MegaBlockPage *pLeft;
+        BSSmallBlockAllocator::MegaBlockPage *pRight;
+        BSSmallBlockAllocatorUtil::BlockPage *pFreeBlockPages;
+        unsigned short FreeBlockPages;
+        unsigned short NextBlockPageAlloc;
+        bool bDecommitted;
     };
     struct Pool : public BSSmallBlockAllocatorUtil::Pool {
         Pool();
-        BSCriticalSection Lock;  // 0x20
+        BSCriticalSection Lock;
     };
     typedef BSCriticalSection LockType;
     typedef BSAutoLock<BSCriticalSection, BSAutoLockDefaultPolicy> AutoLockType;
     BSSmallBlockAllocator(unsigned int auiReserve, unsigned int auiPrecommit);
     virtual ~BSSmallBlockAllocator();
-    virtual void GetMemoryStats(MemoryStats * apStats);
-    virtual unsigned __int64 Size(const void * apBlock) const;
-    bool GetPoolStats(MemoryPoolStats * apStats, unsigned int auiPoolIndex) const;
-    bool GetPoolContextInfo(unsigned int * apInfoDest, unsigned int auiPoolIndex) const;
+    virtual void GetMemoryStats(MemoryStats *apStats);
+    virtual unsigned __int64 Size(const void *apBlock) const;
+    bool GetPoolStats(MemoryPoolStats *apStats, unsigned int auiPoolIndex) const;
+    bool GetPoolContextInfo(unsigned int *apInfoDest, unsigned int auiPoolIndex) const;
     unsigned int QTotalPools() const;
-    void * QStartAddr() const;
-    bool QBlockInStore(const void * apBlock) const;
+    void *QStartAddr() const;
+    bool QBlockInStore(const void *apBlock) const;
     void RequestDecommit();
 private:
-    virtual void * AllocateAlignImpl(unsigned __int64 auiSize, unsigned int auiAlignment);
-    virtual void * TryAllocateImpl(unsigned __int64 auiSize, unsigned int auiAlignment);
-    virtual void DeallocateAlignImpl(void *& arpFreeBlock);
-    virtual bool ContainsBlockImpl(const void * apBlock) const;
-    void * BaseAllocate(unsigned __int64 auiSize, unsigned int auiAlignment, bool abAddPages);
-    void * AllocateFromPool(BSSmallBlockAllocatorUtil::Pool & arPool, bool abAddPages);
-    void RegisterUserPool(BSSmallBlockAllocatorUtil::UserPoolBase * apPool, unsigned int aInitialReserve);
-    void DeallocateToUserPool(BSSmallBlockAllocatorUtil::UserPoolBase & arPool, void * apBlock);
-    BSSmallBlockAllocator::MegaBlockPage * AddrToMegaBlockPage(const void * apPtr) const;
+    virtual void *AllocateAlignImpl(unsigned __int64 auiSize, unsigned int auiAlignment);
+    virtual void *TryAllocateImpl(unsigned __int64 auiSize, unsigned int auiAlignment);
+    virtual void DeallocateAlignImpl(void *&arpFreeBlock);
+    virtual bool ContainsBlockImpl(const void *apBlock) const;
+    void *BaseAllocate(unsigned __int64 auiSize, unsigned int auiAlignment, bool abAddPages);
+    void *AllocateFromPool(BSSmallBlockAllocatorUtil::Pool &arPool, bool abAddPages);
+    void RegisterUserPool(BSSmallBlockAllocatorUtil::UserPoolBase *apPool, unsigned int aInitialReserve);
+    void DeallocateToUserPool(BSSmallBlockAllocatorUtil::UserPoolBase &arPool, void *apBlock);
+    BSSmallBlockAllocator::MegaBlockPage *AddrToMegaBlockPage(const void *apPtr) const;
     void PopUnusedBlockPages();
-    BSSmallBlockAllocatorUtil::BlockPage * AllocBlockPage(char *& arpOutBuffer, bool abAddPages);
-    void FreeBlockPage(BSSmallBlockAllocatorUtil::BlockPage * apPage, bool abDecommit);
-    void FreeBlockPage(BSSmallBlockAllocatorUtil::BlockPage * apPage, BSSmallBlockAllocator::MegaBlockPage * apOwner, bool abDecommit);
+    BSSmallBlockAllocatorUtil::BlockPage *AllocBlockPage(char *&arpOutBuffer, bool abAddPages);
+    void FreeBlockPage(BSSmallBlockAllocatorUtil::BlockPage *apPage, bool abDecommit);
+    void FreeBlockPage(BSSmallBlockAllocatorUtil::BlockPage *apPage, BSSmallBlockAllocator::MegaBlockPage *apOwner, bool abDecommit);
 public:
     static const unsigned int ADDRESS_RANGE;
 private:
-    BSSmallBlockAllocator::Pool PoolA[64];  // 0x8
-    BSCriticalSection Lock;  // 0x1208
-    unsigned int AddressSpaceSize;  // 0x1230
-    char * pAllocBase;  // 0x1238
-    char * pBlockPageCommitMin;  // 0x1240
-    char * pBlockPageCommit;  // 0x1248
-    BSSmallBlockAllocator::MegaBlockPage * pMegaBlockPageList;  // 0x1250
-    BSSmallBlockAllocator::MegaBlockPage * pMegaBlockCurrAlloc;  // 0x1258
-    unsigned int TotalFreeBlockPages;  // 0x1260
-    bool bAllowDecommits;  // 0x1264
+    BSSmallBlockAllocator::Pool PoolA[64];
+    BSCriticalSection Lock;
+    unsigned int AddressSpaceSize;
+    char *pAllocBase;
+    char *pBlockPageCommitMin;
+    char *pBlockPageCommit;
+    BSSmallBlockAllocator::MegaBlockPage *pMegaBlockPageList;
+    BSSmallBlockAllocator::MegaBlockPage *pMegaBlockCurrAlloc;
+    unsigned int TotalFreeBlockPages;
+    bool bAllowDecommits;
 };

@@ -47,7 +47,7 @@ private:
     void RefreshCursor();
     void DisableInput();
     void EnableInput();
-    bool QInputDisabled() const { return DisableInputCounter != 0; }
+    bool QInputDisabled() const { return DisableInputCounter > 0; }
     bool ShouldProcessInput() const;
     void UpdatePipboyData();
     void OnLeavePage(unsigned int aPage);

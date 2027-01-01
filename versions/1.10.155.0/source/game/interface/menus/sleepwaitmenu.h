@@ -35,16 +35,16 @@ public:
     bool QResting() const;
     virtual void MapCodeObjectFunctions();
     virtual void Call(const Scaleform::GFx::FunctionHandler::Params &params);
-    static void ToggleOpenSleepWaitMenu(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahFurnitureRef, bool abSleeping);
+    static void ToggleOpenSleepWaitMenu(BSPointerHandle<TESObjectREFR> ahFurnitureRef, bool abSleeping);
     virtual BSEventNotifyControl ProcessEvent(const BGSAppPausedEvent &, BSTEventSource<BGSAppPausedEvent> *);
 protected:
     void UpdateCurrentTime();
     void OnButtonPress(unsigned int);
 private:
     void OnAccept();
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hFurnitureRef;
-    BSTSmartPointer<BSInputEnableLayer, BSTSmartPointerIntrusiveRefCount> spDisableGetUpLayer;
-    std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > pBGRect_mc;
+    BSPointerHandle<TESObjectREFR> hFurnitureRef;
+    BSTSmartPointer<BSInputEnableLayer> spDisableGetUpLayer;
+    std::unique_ptr<BSGFxShaderFXTarget> pBGRect_mc;
     float fElapsedRestingSecs;
     bool bSleeping;
     bool bResting;

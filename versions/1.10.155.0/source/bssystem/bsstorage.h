@@ -1,11 +1,12 @@
 #pragma once
 #include <memory>
 #include "bscore/memorymanager.h"
+#include "bscore/win32/bsmemoryutility_win32.inl"
+#include "bssystem/bsfixedstring.h"
 #include "bssystem/bssystemenums.h"
 #include "bssystem/bstsmartpointer.h"
+#include <string.h>
 
-class BSFixedString;
-class BSFixedStringCS;
 class BSStorage;
 namespace BSStorageDefs { class StreamBuffer; }
 
@@ -28,13 +29,32 @@ enum ErrorCode {
 
 class StreamBuffer {
 public:
-    StreamBuffer(unsigned __int64 aCapacity);
+    StreamBuffer(unsigned __int64 aCapacity) : Capacity(aCapacity), Buffer(aCapacity, 8), pHead(static_cast<unsigned char *>(Buffer.QPtr())) {}
     const unsigned char *QBuffer() const { return static_cast<const unsigned char *>(Buffer.QPtr()); }
-    unsigned __int64 QPosition() const;
-    unsigned __int64 QAvailableSize() const;
-    void Reset();
-    void Write(unsigned __int64 aSize, const unsigned char *apData);
-    void WriteString(const char *apValue, bool aUseShortLength);
+    unsigned __int64 QPosition() const { return pHead - QBuffer(); }
+    unsigned __int64 QAvailableSize() const { return Capacity - QPosition(); }
+    void Reset() { pHead = static_cast<unsigned char *>(Buffer.QPtr()); }
+
+    template <class T>
+    void Write(T aValue) {
+        *reinterpret_cast<T *>(pHead) = aValue;
+        pHead += sizeof(T);
+    }
+
+    void Write(unsigned __int64 aSize, const unsigned char *apData) {
+        BSmemcpy(pHead, QAvailableSize(), apData, aSize);
+        pHead += aSize;
+    }
+
+    void WriteString(const char *apValue, bool aUseShortLength) {
+        unsigned int uiLength = apValue ? static_cast<unsigned int>(strlen(apValue)) : 0;
+        if (aUseShortLength)
+            Write(static_cast<unsigned short>(uiLength));
+        else
+            Write(uiLength);
+        if (uiLength)
+            Write(uiLength, reinterpret_cast<const unsigned char *>(apValue));
+    }
 private:
     unsigned __int64 Capacity;
     MemoryManager::AutoScrapBuffer Buffer;
@@ -54,15 +74,104 @@ public:
 private:
     BSStorage(const BSStorage &);
 public:
-    BSStorage();
-    BSStorageDefs::ErrorCode ReadString(BSFixedString &arkValue, bool abUseShortStrLen) const;
-    BSStorageDefs::ErrorCode ReadString(BSFixedStringCS &arkValue, bool abUseShortStrLen) const;
-    BSStorageDefs::ErrorCode WriteString(const char *akValue, bool abUseShortStrLen);
+    BSStorage() : UseStreamBuffer(false) {}
+
+    template <class T>
+    BSStorageDefs::ErrorCode Read(T &arValue) const {
+        T value;
+        BSStorageDefs::ErrorCode eResult = Read(sizeof(T), reinterpret_cast<unsigned char *>(&value));
+        if (eResult == BSStorageDefs::NONE)
+            arValue = value;
+        return eResult;
+    }
+
+    template <class T>
+    BSStorageDefs::ErrorCode Write(T aValue) {
+        BSStorageDefs::ErrorCode eResult;
+        if (QUseStreamBuffer()) {
+            eResult = PrepareStreamBuffer(sizeof(T));
+            if (eResult == BSStorageDefs::NONE)
+                upStreamBuffer->Write(aValue);
+        } else {
+            eResult = Write(sizeof(T), reinterpret_cast<const unsigned char *>(&aValue));
+        }
+        return eResult;
+    }
+
+    BSStorageDefs::ErrorCode ReadString(BSFixedString &arkValue, bool abUseShortStrLen) const {
+        BSFixedStringCS value;
+        BSStorageDefs::ErrorCode eResult = ReadString(value, abUseShortStrLen);
+        arkValue = BSFixedString(value);
+        return eResult;
+    }
+
+    BSStorageDefs::ErrorCode ReadString(BSFixedStringCS &arkValue, bool abUseShortStrLen) const {
+        BSStorageDefs::ErrorCode eResult;
+        unsigned int uiLength = 0;
+        if (abUseShortStrLen) {
+            unsigned short usLength = 0;
+            eResult = Read(usLength);
+            uiLength = usLength;
+        } else {
+            eResult = Read(uiLength);
+        }
+        if (eResult == BSStorageDefs::NONE) {
+            if (uiLength) {
+                MemoryManager::AutoScrapBuffer buffer(uiLength + 1, 8);
+                char *pString = static_cast<char *>(buffer.QPtr());
+                eResult = Read(uiLength, reinterpret_cast<unsigned char *>(pString));
+                pString[uiLength] = '\0';
+                arkValue = pString;
+            } else {
+                arkValue = BSFixedStringCS::QEmptyString();
+            }
+        }
+        return eResult;
+    }
+
+    BSStorageDefs::ErrorCode WriteString(const char *akValue, bool abUseShortStrLen) {
+        BSStorageDefs::ErrorCode eResult;
+        unsigned int uiLength = akValue ? static_cast<unsigned int>(strlen(akValue)) : 0;
+        if (QUseStreamBuffer()) {
+            eResult = PrepareStreamBuffer(uiLength + (abUseShortStrLen ? sizeof(unsigned short) : sizeof(unsigned int)));
+            if (eResult == BSStorageDefs::NONE)
+                upStreamBuffer->WriteString(akValue, abUseShortStrLen);
+        } else {
+            if (abUseShortStrLen)
+                eResult = Write(static_cast<unsigned short>(uiLength));
+            else
+                eResult = Write(uiLength);
+            if (eResult == BSStorageDefs::NONE && uiLength)
+                eResult = Write(uiLength, reinterpret_cast<const unsigned char *>(akValue));
+        }
+        return eResult;
+    }
+
 protected:
-    bool QUseStreamBuffer() const;
+    bool QUseStreamBuffer() const { return UseStreamBuffer && upStreamBuffer; }
     void SetUseStreamBuffer(bool aUse) { UseStreamBuffer = aUse; }
-    BSStorageDefs::ErrorCode PrepareStreamBuffer(unsigned __int64 aSize);
-    BSStorageDefs::ErrorCode FlushStreamBuffer();
+    // Makes room in the buffer: what is in it is written when the new data does not fit.
+    BSStorageDefs::ErrorCode PrepareStreamBuffer(unsigned __int64 aSize) {
+        BSStorageDefs::ErrorCode eResult = BSStorageDefs::NONE;
+        if (upStreamBuffer->QAvailableSize() < aSize) {
+            eResult = FlushStreamBuffer();
+            if (eResult == BSStorageDefs::NONE && upStreamBuffer->QAvailableSize() < aSize)
+                eResult = BSStorageDefs::FAILED;
+        }
+        return eResult;
+    }
+
+    BSStorageDefs::ErrorCode FlushStreamBuffer() {
+        BSStorageDefs::ErrorCode eResult = BSStorageDefs::NONE;
+        if (upStreamBuffer->QPosition()) {
+            SetUseStreamBuffer(false);
+            eResult = Write(upStreamBuffer->QPosition(), upStreamBuffer->QBuffer());
+            SetUseStreamBuffer(true);
+            upStreamBuffer->Reset();
+        }
+        return eResult;
+    }
+
 private:
     BSStorage &operator=(const BSStorage &);
 protected:

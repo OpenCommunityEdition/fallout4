@@ -1,4 +1,5 @@
 #pragma once
+#include "bscore/bsassert.h"
 #include "bssystem/bsbasicstreamer.h"
 #include "shared/fileio/tesfile.h"
 

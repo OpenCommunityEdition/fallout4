@@ -23,7 +23,7 @@ public:
     virtual void Finish();
     virtual void Update(float);
     void DoSummon();
-    BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > QSummonedCreature() const;
+    BSPointerHandle<Actor> QSummonedCreature() const;
     bool GetBestSummonLocation(Actor *apOwnerActor, NiPoint3 &arReturnLocation);
     static float computeDesirability(Actor *summoner, const NiPoint3 &aLocation);
 
@@ -40,7 +40,7 @@ public:
 private:
     NiPoint3 AppearLocation;
     NiPoint3 AppearRotation;
-    BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > hSummonedCreature;
+    BSPointerHandle<Actor> hSummonedCreature;
     NiPointer<SummonPlacementEffect> spSummonVisual;
     bool bPlacement;
     bool bSummonStarted;

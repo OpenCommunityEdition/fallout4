@@ -59,7 +59,7 @@ public:
         hkHandle<unsigned int, 2147483647, hknpConstraintIdDiscriminant> m_constraintId;
         hkHandle<unsigned short, 65535, hknpImmediateConstraintIdDiscriminant> m_immediateId;
     };
-    virtual ~hknpModifier();
+    virtual ~hknpModifier() {}
     virtual int getEnabledFunctions() = 0;
     virtual void manifoldCreatedCallback(const hknpSimulationThreadContext &tl, const hknpModifierSharedData &sharedData, const hknpCdBody &cdBodyA, const hknpCdBody &cdBodyB, ManifoldCreatedCallbackInput *input);
     virtual void manifoldProcessCallback(const hknpSimulationThreadContext &tl, const hknpModifierSharedData &sharedData, const hknpCdBody &cdBodyA, const hknpCdBody &cdBodyB, hknpManifold *manifold);
@@ -85,7 +85,7 @@ public:
     struct WeldingInfo {
         hkFlags<hknpBodyQuality::FlagsEnum, unsigned int> m_qualityFlags;
     };
-    virtual ~hknpWeldingModifier();
+    virtual ~hknpWeldingModifier() {}
     virtual void postMeshCollideCallback(const hknpSimulationThreadContext &, const hknpModifierSharedData &, const WeldingInfo &, const hknpCdBody &, const hknpCdBodyBase &, hknpManifold *, int) = 0;
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hknpWeldingModifier);
 };

@@ -17,8 +17,10 @@ struct TypeTraits<ArrayWrapper<T> > {
         return ArrayWrapper<T>(akVar, arVM);
     }
 
-    static ArrayWrapper<T> GetFromStackFrame(const StackFrame &akFrame, unsigned int auiIndex, unsigned int auiPageHint, IVirtualMachine &arVM) {
-        return auiIndex < akFrame.QElementCount() ? ExtractFromVariable(akFrame.GetVariable(auiIndex, auiPageHint), arVM) : ArrayWrapper<T>(arVM);
+    static ArrayWrapper<T> GetFromStackFrame(const StackFrame &akFrame, unsigned int auiIndex, unsigned int auiPageHint,
+                                             IVirtualMachine &arVM) {
+        return auiIndex < akFrame.QElementCount() ? ExtractFromVariable(akFrame.GetVariable(auiIndex, auiPageHint),
+                                                                    arVM) : ArrayWrapper<T>(arVM);
     }
 
     static Variable CreateVarFromValue(ArrayWrapper<T> aValue, IVirtualMachine &) {

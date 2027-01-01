@@ -85,10 +85,10 @@ private:
     const AppResourceCaching::Manager & operator=(const AppResourceCaching::Manager &);
     BSTHashMap<unsigned int, unsigned int, NameSet::MPol> WildCardSet;
     BSTHashMap<BSResource::ID, unsigned int, NameSet::MPol> ArchiveSet;
-    BSTSet<BSResource::ID, BSTScatterTableDefaultHashPolicy> RegisteredArchives;
+    BSTSet<BSResource::ID> RegisteredArchives;
     BSTSmallArray<BSTTuple<BSFixedString, BSResource::LooseFileLocation *>, 4> PendingESM;
     BSResource::ID ESMId;
-    BSTSmartPointer<BSResource::CacheDrive::Task, BSTSmartPointerIntrusiveRefCount> spTask;
+    BSTSmartPointer<BSResource::CacheDrive::Task> spTask;
     BSNonReentrantSpinLock PendingESMLock;
     unsigned int uiLastDir;
     unsigned int uiLastDirPriority;

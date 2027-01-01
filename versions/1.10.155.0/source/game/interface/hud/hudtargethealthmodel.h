@@ -1,6 +1,7 @@
 #pragma once
 #include "bscore/bstoptional.h"
 #include "bscore/bstvalueevent.h"
+#include "bsmain/bspointerhandle.h"
 #include "bsmenu/uidebug.h"
 #include "game/ai/playercharacter.h"
 #include "game/interface/countdowntimer.h"
@@ -14,7 +15,6 @@ class PlayerAutoAimActorEvent;
 class TESObjectREFR;
 class VATSCommandTargetEvent;
 class VATSForcedEnemyHealthPercentEvent;
-template <class T, class U> class BSPointerHandle;
 template <class T> class NiPointer;
 template <int T, int U> class BSUntypedPointerHandle;
 
@@ -29,7 +29,7 @@ private:
     BSTValueEventSink<PlayerActivatePickRefEvent> PlayerActivatePickRef;
     BSTValueEventSink<VATSForcedEnemyHealthPercentEvent> ForcedEnemyHealthPercent;
     CountdownTimer HealthDisplayTimer;
-    BSTOptional<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > > hCurrentHealthTarget;
+    BSTOptional<BSPointerHandle<TESObjectREFR> > hCurrentHealthTarget;
     EnemyHealthTargetType eCurrentTargetType;
     BSTValueEventSource<HUDEnemyHealthDisplayEvent> CurrentEnemyHealthData;
 };

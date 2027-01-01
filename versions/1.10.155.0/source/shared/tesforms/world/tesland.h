@@ -204,7 +204,7 @@ public:
     void PreloadGrassData(QueuedFile *apParent);
     int GetGrassParameters(int aiBlock, int aiVertIndex, TESGrassAreaParam *apParam, unsigned int auiSize) const;
     static int GetGrassEvalSize() { return iGrassEvalSize; }
-    float GetBaseHeight() const;
+    float GetBaseHeight() const { return pLoadedData ? pLoadedData->fBaseHeight : 0.0f; }
     bool GetLandHeight(int iblock, int vertidx, float &height);
     bool GetLandHeight(const NiPoint3 &cdata, float &height);
     bool GetLandHeight(const COORD_DATA &cdata, float &height);

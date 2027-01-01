@@ -47,7 +47,7 @@ protected:
     hknpVehicleWheelCollide();
 public:
     hknpVehicleWheelCollide(hkFinishLoadedObjectFlag);
-    virtual ~hknpVehicleWheelCollide();
+    virtual ~hknpVehicleWheelCollide() {}
     WheelCollideType getType() const;
     static const hkInternalClassMember Members[];
     hkBool m_alreadyUsed;

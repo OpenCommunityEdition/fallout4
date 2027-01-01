@@ -94,12 +94,27 @@ public:
     BGSSoundDescriptorForm *GetActivateSound() { return pSoundActivate; }
     void SetActivateSound(BGSSoundDescriptorForm *apSound) { pSoundActivate = apSound; }
     bool CheckFlag(TESObjectACTI::ActiFlags aeFlag) const { return (aeFlag & uiFlags) != 0; }
-    void SetFlag(TESObjectACTI::ActiFlags aeFlag, bool abVal);
+    void SetFlag(TESObjectACTI::ActiFlags aeFlag, bool abVal) {
+        if (abVal)
+            uiFlags |= aeFlag;
+        else
+            uiFlags &= ~aeFlag;
+    }
     virtual bool IsWater() const;
     bool QIsProceduralWater() const { return (uiFlags >> 2) & 1; }
-    void SetIsProceduralWater(bool abSet);
+    void SetIsProceduralWater(bool abSet) {
+        if (abSet)
+            uiFlags |= 0x4;
+        else
+            uiFlags &= ~0x4;
+    }
     bool QIsLODWater() const { return (uiFlags >> 3) & 1; }
-    void SetIsLODWater(bool abSet);
+    void SetIsLODWater(bool abSet) {
+        if (abSet)
+            uiFlags |= 0x8;
+        else
+            uiFlags &= ~0x8;
+    }
     bool QNoDisplacement() const { return uiFlags & 1; }
     void SetNoDisplacement(bool);
     virtual bool GetIgnoredBySandbox() const { return (uiFlags >> 1) & 1; }

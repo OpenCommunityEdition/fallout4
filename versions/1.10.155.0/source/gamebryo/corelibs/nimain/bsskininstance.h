@@ -3,6 +3,7 @@
 #include "bscore/bsspinlock.h"
 #include "bscore/bstalignedheaparrayallocator.h"
 #include "bscore/bstarray.h"
+#include "gamebryo/corelibs/nimain/niavobject.h"
 #include "gamebryo/corelibs/nimain/nibound.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
@@ -36,17 +37,28 @@ public:
     virtual void SaveBinary(NiStream &arStream);
     virtual bool IsEqual(NiObject *apObject);
     static NiObject *CreateObject();
-    BoneData(unsigned int auiSize);
-    BoneData();
-    unsigned int QSize() const;
+    BoneData(unsigned int auiSize) : DataA(auiSize, auiSize) {}
+    BoneData() {}
+    unsigned int QSize() const { return DataA.QSize(); }
 protected:
     BoundTransform &operator[](unsigned int auiIndex);
 public:
-    const BoundTransform &operator[](unsigned int auiIndex) const;
-    void Set(unsigned int auiIndex, const NiBound &arBound, const NiTransform &arTrans);
+    const BoundTransform &operator[](unsigned int auiIndex) const { return DataA[auiIndex]; }
+    void Set(unsigned int auiIndex, const NiBound &arBound, const NiTransform &arTrans) {
+        DataA[auiIndex].Bound = arBound;
+        DataA[auiIndex].Transform = arTrans;
+    }
 protected:
     void SetSize(unsigned int auiSize) { DataA.SetSize(auiSize); }
-    BSTArrayIterator<BoundTransform> begin();
+    BSTArrayIterator<BoundTransform> begin() { return DataA.begin(); }
+    BSTArrayIterator<BoundTransform> end() { return DataA.end(); }
+
+    template <class Functor>
+    void ForEach(const Functor &aFunctor) {
+        for (BoundTransform &rBone : DataA)
+            aFunctor(rBone);
+    }
+
 public:
     static const NiRTTI ms_RTTI;
 protected:
@@ -72,16 +84,30 @@ public:
     Instance *MakeClone(NiCloningProcess &arProcess);
     void SetRootParent(const NiAVObject *apParent) { pRootParent = apParent; }
     const NiAVObject *QRootParent() const { return pRootParent; }
-    unsigned int QNumBones() const;
+    unsigned int QNumBones() const { return BoneTransA.QSize(); }
     const BSTArray<const NiAVObject *, BSTArrayHeapAllocator> &QBones() const { return BoneA; }
-    const BoneData &QBoneData() const;
+    const BoneData &QBoneData() const { return *spBoneData; }
     const BSTArray<const NiTransform *, BSTArrayHeapAllocator> &QBoneTransforms() const { return BoneTransA; }
-    void SetBoneWorldTransform(unsigned int auiIndex, const NiTransform *apTransform);
-    void SetBone(unsigned int auiIndex, const NiAVObject *apBone);
+    void SetBoneWorldTransform(unsigned int auiIndex, const NiTransform *apTransform) { BoneTransA[auiIndex] = apTransform; }
+    void SetBone(unsigned int auiIndex, const NiAVObject *apBone) {
+        BoneA[auiIndex] = apBone;
+        BoneTransA[auiIndex] = apBone ? &apBone->GetWorldTransform() : nullptr;
+    }
     bool GetFlattenedBoneReference(unsigned int auiBone, BSFlattenedBoneRef &arOutBoneRef) const;
     void MakeBonesReal();
     unsigned int GetFrameID() const { return uiFrameID; }
     void SetFrameID(unsigned int auiID) { uiFrameID = auiID; }
+
+    template <class Functor>
+    void ForEachBone(const Functor &aFunctor) const {
+        BoneA.ForEach(aFunctor);
+    }
+
+    template <class Functor>
+    void ForEachBoneTransform(Functor aFunctor) const {
+        BoneTransA.ForEach(aFunctor);
+    }
+
     const NiAVObject *ReplaceBone(unsigned int auiIndex, const NiAVObject *apBone);
     void SetBoneMatrixCache(void *apvMatrices, unsigned int auiAllocatedSize) {
         pvBoneMatrices = apvMatrices;
@@ -100,8 +126,8 @@ public:
     void GetWorldToSkinTransform(NiTransform &arWorldToSkin) const;
     void SetScales(const NiPoint3A *apScaleA, unsigned int auiSize);
     const NiPoint3A *QScales() const { return pScaleA; }
-    void SetPivotOriginOffset(const NiTransform &arTransform);
-    void GetPivotOriginOffset(NiTransform &arWorldToSkin) const;
+    void SetPivotOriginOffset(const NiTransform &arTransform) { kPivotOriginOffset = arTransform; }
+    void GetPivotOriginOffset(NiTransform &arWorldToSkin) const { arWorldToSkin = kPivotOriginOffset; }
     BSSpinLock &QProcessingBonesLock() { return ProcessingBonesLock; }
 protected:
     void SetNumBones(unsigned int auiBones);

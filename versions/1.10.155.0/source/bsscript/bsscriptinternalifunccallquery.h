@@ -8,12 +8,19 @@
 
 class BSFixedString;
 class BSStorage;
-class BSTArrayHeapAllocator;
-template <class T, template <class> class U> class BSTSmartPointer;
 template <class T> class BSScrapArray;
-template <class T> struct BSTSmartPointerIntrusiveRefCount;
-namespace BSScript { class IVMSaveLoadInterface; class IVirtualMachine; class ObjectTypeInfo; class Variable; }
-namespace BSScript { namespace Internal { class IFuncCallQuery; }}
+
+namespace BSScript {
+class IVMSaveLoadInterface;
+class IVirtualMachine;
+class ObjectTypeInfo;
+class Variable;
+}
+
+namespace BSScript {
+namespace Internal {
+class IFuncCallQuery;
+}}
 
 namespace BSScript {
 
@@ -29,17 +36,21 @@ public:
         TYPE_MAX,
     };
     virtual ~IFuncCallQuery() {  }
-    virtual bool GetFunctionCallInfo(CallType &, BSTSmartPointer<ObjectTypeInfo, BSTSmartPointerIntrusiveRefCount> &, BSFixedString &, Variable &, BSScrapArray<Variable> &) const = 0;
+    virtual bool GetFunctionCallInfo(CallType &, BSTSmartPointer<ObjectTypeInfo> &, BSFixedString &, Variable &,
+                                     BSScrapArray<Variable> &) const = 0;
     void PreSave(IVMSaveLoadInterface &arkSaveLoadInterface) const;
     bool WriteQuery(BSStorage &arkStorage, const IVMSaveLoadInterface &akSaveLoadInterface) const;
-    static bool ReadQuery(const BSStorage &akStorage, const IVMSaveLoadInterface &akSaveLoadInterface, IVirtualMachine &arkVM, bool &arbDataValid, BSTSmartPointer<IFuncCallQuery, BSTSmartPointerIntrusiveRefCount> &arkNewQuery);
+    static bool ReadQuery(const BSStorage &akStorage, const IVMSaveLoadInterface &akSaveLoadInterface, IVirtualMachine &arkVM,
+                          bool &arbDataValid, BSTSmartPointer<IFuncCallQuery> &arkNewQuery);
 };
 
 class RawFuncCallQuery : public IFuncCallQuery {
 public:
-    RawFuncCallQuery(IFuncCallQuery::CallType aeCallType, const BSTSmartPointer<ObjectTypeInfo, BSTSmartPointerIntrusiveRefCount> &akObjType, const BSFixedString &asName, const Variable &akSelf, const BSScrapArray<Variable> &akArgs)
+    RawFuncCallQuery(IFuncCallQuery::CallType aeCallType, const BSTSmartPointer<ObjectTypeInfo> &akObjType, const BSFixedString &asName,
+                     const Variable &akSelf, const BSScrapArray<Variable> &akArgs)
         : eCallType(aeCallType), pObjType(akObjType), sName(asName), kSelf(akSelf), kArgs(akArgs) {}
-    virtual bool GetFunctionCallInfo(IFuncCallQuery::CallType &areCallType, BSTSmartPointer<ObjectTypeInfo, BSTSmartPointerIntrusiveRefCount> &arkObjectType, BSFixedString &arsName, Variable &arkSelf, BSScrapArray<Variable> &arkArguments) const {
+    virtual bool GetFunctionCallInfo(IFuncCallQuery::CallType &areCallType, BSTSmartPointer<ObjectTypeInfo> &arkObjectType,
+                                     BSFixedString &arsName, Variable &arkSelf, BSScrapArray<Variable> &arkArguments) const {
         areCallType = eCallType;
         arkObjectType = pObjType;
         arsName = sName;
@@ -49,10 +60,10 @@ public:
     }
 private:
     IFuncCallQuery::CallType eCallType;
-    BSTSmartPointer<ObjectTypeInfo, BSTSmartPointerIntrusiveRefCount> pObjType;
+    BSTSmartPointer<ObjectTypeInfo> pObjType;
     BSFixedString sName;
     Variable kSelf;
-    BSTArray<Variable, BSTArrayHeapAllocator> kArgs;
+    BSTArray<Variable> kArgs;
 };
 
 }  // namespace Internal

@@ -21,5 +21,5 @@ public:
     virtual void Finish();
 private:
     NiPointer<ActorCause> spActorCause;
-    BSPointerHandle<Hazard, BSUntypedPointerHandle<21, 5> > hHazard;
+    BSPointerHandle<Hazard> hHazard;
 };

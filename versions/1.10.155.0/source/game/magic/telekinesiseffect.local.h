@@ -49,7 +49,7 @@ protected:
 private:
     float fMoveVelocity;
     float fThrowVelocity;
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hTargetRef;
+    BSPointerHandle<TESObjectREFR> hTargetRef;
     TelekinesisEffect::State eState;
     bool bThrow;
     bool bFirstUpdate;

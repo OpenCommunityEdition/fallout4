@@ -12,7 +12,7 @@ struct RefAttachTechniqueInput;
 template <class T> struct BSTSingletonSDMOpStaticBuffer;
 
 struct RefAttachTechniqueInput : public BSAttachTechniques::AttachTechniqueInput {
-    RefAttachTechniqueInput();
+    RefAttachTechniqueInput() : pObject(0), pRace(0), pHavokWorld(0), uiCollisionGroup(0) {}
     virtual void Clear();
     void SetObject(TESObjectREFR *);
     TESObjectREFR * QObject() const;

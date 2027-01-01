@@ -1,4 +1,6 @@
 #pragma once
+#include "bscore/bstscattertable.h"
+#include "bscore/bsthashmap.h"
 #include "bscore/bssimplelist.h"
 #include "game/ai/aitimer.h"
 #include "shared/ai/packagedefs.h"
@@ -29,7 +31,7 @@ template <class T, class U> struct BSTDefaultScatterTable;
 namespace BSStreamer { class ScrapStreamer; }
 
 struct FACTION_RANK {
-    FACTION_RANK(TESFaction *apFaction, char acRank);
+    FACTION_RANK(TESFaction *apFaction, char acRank) : pFaction(apFaction), cRank(acRank) {}
     void LoadFrom(const BSStreamer::ScrapStreamer &arStreamer);
     TESFaction *pFaction;
     char cRank;
@@ -108,33 +110,33 @@ public:
     void SetRankInsignia(int aiRank, const char *apImageFile);
     bool GetHidden() const;
     void SetHidden(bool);
-    bool QIgnoreMurder() const { return (data.iFlags >> 7) & 1; }
+    bool QIgnoreMurder() const { return (data.iFlags & 0x80) ? true : false; }
     void SetIgnoreMurder(bool);
-    bool QIgnoreAssault() const { return (data.iFlags >> 8) & 1; }
+    bool QIgnoreAssault() const { return (data.iFlags & 0x100) ? true : false; }
     void SetIgnoreAssault(bool);
-    bool QIgnoreStealing() const { return (data.iFlags >> 9) & 1; }
+    bool QIgnoreStealing() const { return (data.iFlags & 0x200) ? true : false; }
     void SetIgnoreStealing(bool);
-    bool QIgnoreTrespass() const { return (data.iFlags >> 10) & 1; }
+    bool QIgnoreTrespass() const { return (data.iFlags & 0x400) ? true : false; }
     void SetIgnoreTrespass(bool);
-    bool QIgnorePickpocket() const { return (data.iFlags >> 13) & 1; }
+    bool QIgnorePickpocket() const { return (data.iFlags & 0x2000) ? true : false; }
     void SetIgnorePickpocket(bool);
-    bool QReportCrimesAgainstMembers() const;
+    bool QReportCrimesAgainstMembers() const { return !((data.iFlags >> 11) & 1); }
     void SetReportCrimesAgainstMembers(bool);
     bool QCrimeGoldUseDefaults() const { return (data.iFlags >> 12) & 1; }
     void SetCrimeGoldUseDefaults(bool);
     bool GetSpecialCombat() const { return (data.iFlags >> 1) & 1; }
     void SetSpecialCombat(bool);
-    bool GetPCExpelled() const { return (data.iFlags >> 2) & 1; }
+    bool GetPCExpelled() const { return (data.iFlags & 0x4) ? true : false; }
     void SetPCExpelled(bool abVal) { SetFlag(4, abVal); }
     bool GetPCAnEnemy();
     void SetPCAnEnemy(bool abVal, bool abClearCrime);
-    bool GetPCMurder() const { return (data.iFlags >> 5) & 1; }
+    bool GetPCMurder() const { return (data.iFlags & 0x20) ? true : false; }
     void SetPCMurder(bool abVal) { SetFlag(32, abVal); }
-    bool GetPCAttack() const { return (data.iFlags >> 4) & 1; }
+    bool GetPCAttack() const { return (data.iFlags & 0x10) ? true : false; }
     void SetPCAttack(bool abVal) { SetFlag(16, abVal); }
-    bool GetTrackCrime() const { return (data.iFlags >> 6) & 1; }
+    bool GetTrackCrime() const { return (data.iFlags & 0x40) ? true : false; }
     void SetTrackCrime(bool);
-    bool GetVendorFaction() const { return (data.iFlags >> 14) & 1; }
+    bool GetVendorFaction() const { return (data.iFlags & 0x4000) ? true : false; }
     void SetVendorFaction(bool);
     bool QOwnershipFaction() const { return (data.iFlags >> 15) & 1; }
     void SetOwnershipFaction(bool);
@@ -150,7 +152,7 @@ public:
     void SetVendorEndHour(unsigned short);
     bool QVendorNotBuySell() const { return VendorData.VendorValues.bNotBuySell; }
     void SetVendorNotBuySell(bool);
-    bool QHasItemsForSale() const;
+    bool QHasItemsForSale() const { return VendorData.pVendorSellBuyList || VendorData.VendorValues.bNotBuySell != false; }
     TESObjectREFR *QJailMarker() const { return CrimeData.pFactionJailMarker; }
     void SetJailMarker(TESObjectREFR *apJailMarker);
     TESObjectREFR *QWaitMarker() const;

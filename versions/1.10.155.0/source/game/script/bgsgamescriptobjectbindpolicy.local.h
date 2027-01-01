@@ -8,8 +8,16 @@ class BGSBaseAlias;
 class BSFixedString;
 class TESBoundObject;
 template <class T, class U> class BSTScrapHashMap;
-template <class T> struct BSTSmartPointerIntrusiveRefCount;
-namespace BSScript { class IVirtualMachine; class ObjectBindPolicy; class ObjectTypeInfo; class TypeInfo; class Variable; struct IObjectHandlePolicy; struct IVMObjectBindInterface; }
+
+namespace BSScript {
+class IVirtualMachine;
+class ObjectBindPolicy;
+class ObjectTypeInfo;
+class TypeInfo;
+class Variable;
+struct IObjectHandlePolicy;
+struct IVMObjectBindInterface;
+}
 
 namespace GameScript {
 
@@ -35,14 +43,16 @@ enum eSceneFragmentType {
 class ConvertPropertyFunctor {
     ConvertPropertyFunctor(const ConvertPropertyFunctor &);
 public:
-    ConvertPropertyFunctor(unsigned __int64, const BSTSmartPointer<BSScript::ObjectTypeInfo, BSTSmartPointerIntrusiveRefCount> &, BSScript::IVirtualMachine &, BSScript::IVMObjectBindInterface *, bool, BSTScrapHashMap<BSFixedString, BSScript::Variable> &);
+    ConvertPropertyFunctor(unsigned __int64, const BSTSmartPointer<BSScript::ObjectTypeInfo> &, BSScript::IVirtualMachine &,
+                           BSScript::IVMObjectBindInterface *, bool, BSTScrapHashMap<BSFixedString, BSScript::Variable> &);
     unsigned int QNonConvertedProperties() const;
     BSContainer::ForEachResult operator()(const BSFixedString &, const BSScript::BoundScript::SimpleValue &);
 private:
     ConvertPropertyFunctor &operator=(const ConvertPropertyFunctor &);
-    bool ConvertSimpleValueToVar(const BSScript::BoundScript::SimpleValue &, const BSScript::TypeInfo &, const BSFixedString &, const char *, BSScript::Variable &);
+    bool ConvertSimpleValueToVar(const BSScript::BoundScript::SimpleValue &, const BSScript::TypeInfo &, const BSFixedString &,
+                                 const char *, BSScript::Variable &);
     unsigned __int64 hCObjHandle;
-    BSTSmartPointer<BSScript::ObjectTypeInfo, BSTSmartPointerIntrusiveRefCount> pObjType;
+    BSTSmartPointer<BSScript::ObjectTypeInfo> pObjType;
     BSScript::IVirtualMachine &rVM;
     BSScript::IVMObjectBindInterface *pBindInterface;
     BSTScrapHashMap<BSFixedString, BSScript::Variable> &rTargetMap;

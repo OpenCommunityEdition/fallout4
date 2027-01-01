@@ -56,8 +56,8 @@ namespace BSTextureDB { struct DBTraits; }
 
 class WadingWaterData {
 public:
-    WadingWaterData();
-    ~WadingWaterData();
+    WadingWaterData() : fDisplaceOffset(NiPoint2::ZERO), fLastDisplaceOffset(NiPoint2::ZERO), fLastPosition(NiPoint3::ZERO) {}
+    ~WadingWaterData() {}
     NiPoint2 fDisplaceOffset;  // 0x0
     NiPoint2 fLastDisplaceOffset;  // 0x8
     NiPoint3 fLastPosition;  // 0x10
@@ -74,8 +74,13 @@ public:
     TESWaterObject(NiAVObject * apObj);
     virtual ~TESWaterObject();
     void SetPosition(const NiPoint3 & arPos);
-    bool GetFlag(TESWaterObject::eWaterObjectFlag aeFlag) const;
-    void SetFlag(TESWaterObject::eWaterObjectFlag aeFlag, bool abSetting);
+    bool GetFlag(TESWaterObject::eWaterObjectFlag aeFlag) const { return (ucFlags & aeFlag) != 0; }
+    void SetFlag(TESWaterObject::eWaterObjectFlag aeFlag, bool abSetting) {
+        if (abSetting)
+            ucFlags |= aeFlag;
+        else
+            ucFlags &= ~aeFlag;
+    }
     unsigned int QFlags() const;
     NiPlane kWaterPlane;  // 0x10
     NiPointer<NiAVObject> spWaterObject;  // 0x20
@@ -99,8 +104,8 @@ struct ReflectedObject {
 
 struct CubeMapSide {
     CubeMapSide(unsigned int);
-    CubeMapSide();
-    ~CubeMapSide();
+    CubeMapSide() {}
+    ~CubeMapSide() {}
     unsigned int uiSide;  // 0x0
     float fRenderTime;  // 0x4
 };
@@ -127,10 +132,15 @@ public:
     bool Update();
     void SetStaticReflections(NiTexture * apTexture);
     NiTexture * QStaticReflections();
-    bool GetFlag(TESWaterReflections::eReflectionFlag aeFlag);
-    void SetFlag(TESWaterReflections::eReflectionFlag aeFlag, bool abSetting);
+    bool GetFlag(TESWaterReflections::eReflectionFlag aeFlag) { return (aeFlag & usFlags) != 0; }
+    void SetFlag(TESWaterReflections::eReflectionFlag aeFlag, bool abSetting) {
+        if (abSetting)
+            usFlags |= aeFlag;
+        else
+            usFlags &= ~aeFlag;
+    }
     void SetPosition(const NiPoint3 & arPos);
-    const NiPlane & GetReflectPlane() const;
+    const NiPlane &GetReflectPlane() const { return ReflectWaterPlane; }
     bool QActiveThisFrame();
     CubeMapSide * QCubeMapSide(unsigned int auiWhichSide);
     static BSTArray<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >, BSTArrayHeapAllocator> ExplosionsList;
@@ -155,15 +165,20 @@ public:
     };
     TESWaterDisplacement(float afHeight, TESWaterForm * apWaterType, BSWaterShaderMaterial * apMaterial);
     virtual ~TESWaterDisplacement();
-    bool GetFlag(TESWaterDisplacement::eDisplacementFlag aeFlag) const;
-    void SetFlag(TESWaterDisplacement::eDisplacementFlag aeFlag, bool abSetting);
+    bool GetFlag(TESWaterDisplacement::eDisplacementFlag aeFlag) const { return (ucFlags & aeFlag) != 0; }
+    void SetFlag(TESWaterDisplacement::eDisplacementFlag aeFlag, bool abSetting) {
+        if (abSetting)
+            ucFlags |= aeFlag;
+        else
+            ucFlags &= ~aeFlag;
+    }
     void SetPosition(const NiPoint3 & arPos);
-    float GetHeight() const;
-    TESWaterForm * GetWaterType() const;
+    float GetHeight() const { return fHeight; }
+    TESWaterForm *GetWaterType() const { return pWaterType; }
     unsigned int GetStencilBit() const;
     unsigned int SetStencilBit();
-    void ResetStencilBit();
-    NiAVObject * GetDisplacementGeometry();
+    void ResetStencilBit() { uiStencilBit = 0; }
+    NiAVObject *GetDisplacementGeometry() { return spDisplacementGeometry; }
     static unsigned int uiCurrentStencilBit;
     static NiPoint3 vLastValidPosition;
 private:
@@ -184,10 +199,15 @@ public:
     virtual ~TESWaterNormals();
     void Update();
     bool GetFlag(TESWaterNormals::eNormalsFlag aeFlag);
-    void SetFlag(TESWaterNormals::eNormalsFlag aeFlag, bool abSetting);
+    void SetFlag(TESWaterNormals::eNormalsFlag aeFlag, bool abSetting) {
+        if (abSetting)
+            ucFlags |= aeFlag;
+        else
+            ucFlags &= ~aeFlag;
+    }
     void SetNoiseScale(float);
     float GetNoiseScale();
-    TESWaterForm * GetWaterType();
+    TESWaterForm *GetWaterType() { return pWaterType; }
     void SetWaterMaterial(BSWaterShaderMaterial *);
     BSWaterShaderMaterial * QWaterMaterial();
 private:
@@ -221,7 +241,7 @@ public:
     TESWaterForm * GetCurrentWaterType();
     void SetCurrentWaterType(TESWaterForm * apType);
     NiAVObject * GetWaterGeometry(TESObjectREFR * apWaterRef);
-    bool IsWaterVisible();
+    bool IsWaterVisible() { return bWaterVisible; }
     bool IsWaterObjectVisible(NiAVObject * apWaterObj);
     bool ComputeWaterVisibility(TESWaterObject * apWaterObject, const NiPoint3 & arViewPoint, BSCullingProcess * apCullingProcess);
     void SetClipPlane(NiColorA, int);
@@ -234,34 +254,34 @@ public:
     TESWaterDisplacement * FindWaterDisplacement(const float afHeight, const TESWaterForm * apWaterType);
     void AddLODWater(NiAVObject * apLODWater, TESWorldSpace * apWorldSpace, NiNode * apWaterLODRoot, BSMultiBoundNode * apBound, bool abLODWaterHeight);
     void RemoveLODWater(NiAVObject * apLODWater, NiNode * apWaterLODRoot, BSMultiBoundNode * apBound);
-    void SetCustomWorldSpace(TESWorldSpace * apWorldSpace);
+    void SetCustomWorldSpace(TESWorldSpace *apWorldSpace) { pCustomWorldSpace = apWorldSpace; }
     TESWorldSpace * GetActiveWorldSpace();
 private:
     void CreateHeightMapTexture(NiCamera *);
 public:
     bool EnableWaterSystem();
     bool DisableWaterSystem(bool abFreeMemory, bool abFinal);
-    bool GetPlayerUnderwater() const;
-    void SetPlayerUnderwater(bool abVal);
+    bool GetPlayerUnderwater() const { return bUnderWater; }
+    void SetPlayerUnderwater(bool abVal) { bUnderWater = abVal; }
     float GetCameraWaterHeight() const;
     void SetCameraWaterHeight(float);
     void SetUnderwaterVariables(bool abUnderwater, float afCameraZ);
-    void ForceNextWaterUpdate();
+    void ForceNextWaterUpdate() { bForceWaterUpdate = true; }
     static void UpdateWaterSystemCallback(BSGeometryListCullingProcess * apGeometryListCullingProcess);
     void SetUseWaterDisplacements(bool abFlag);
     bool GetUseWaterDisplacements() const;
-    bool GetWaterEnabled() const;
+    bool GetWaterEnabled() const { return bWaterEnabled; }
     bool GetUseWaterLOD() const;
     int GetLODWaterCount() const;
     void SkipNextUpdate();
-    TESObjectCELL * GetLastWaterCell();
-    void SetLastWaterCell(TESObjectCELL * apCell);
+    TESObjectCELL *GetLastWaterCell() { return pLastWaterCell; }
+    void SetLastWaterCell(TESObjectCELL *apCell) { pLastWaterCell = apCell; }
     void AddRipple(const NiPoint3 & arPosition, float afSize);
     float GetTimeSinceLastRipplePlaced() const;
     void UpdateActorInWater(BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ahActor, bool abAdd);
     void HideAllDisplacementWater();
     void ResetAllStencilBits();
-    bool QWaterRipples();
+    bool QWaterRipples() { return bWaterRipplesEnabled; }
     void ToggleWaterRipples(bool abEnable, float afFadeAmount);
     NiAVObject * CreateDisplacementGeometry(const NiPoint3 & arInitialPosition);
     static SettingT<INISettingCollection> bUseWater;

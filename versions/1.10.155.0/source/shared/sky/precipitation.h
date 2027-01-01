@@ -34,14 +34,14 @@ public:
     static void RenderOcclusionMap();
     static void ToggleRainOcclusion();
     static void ToggleRainSplashes();
-    static bool QRainOcclusion();
-    static NiPoint3 & QRainDirection();
+    static bool QRainOcclusion() { return bRainOcclusion; }
+    static NiPoint3 &QRainDirection() { return kRainDirection; }
     static float QRainDistance();
     void SetWetnessEnvMap(const BSFixedString & arName);
     void UpdateWetnessEnvMap();
     bool QActiveGeom();
-    float QPrevWetness();
-    void SetPrevWetness(float aPrevWetness);
+    float QPrevWetness() { return PrevWetness; }
+    void SetPrevWetness(float aPrevWetness) { PrevWetness = aPrevWetness; }
 private:
     Precipitation();
     void Update(float afSecondsPassed);

@@ -28,5 +28,5 @@ protected:
     virtual void AdvanceMovie(float afTimeDelta, unsigned __int64 auiTime);
     virtual void PreDisplay();
     static void OpenMenu();
-    std::unique_ptr<VATSMenuPrivate::VatsMenuObj, std::default_delete<VATSMenuPrivate::VatsMenuObj> > pVatsMenuObj;
+    std::unique_ptr<VATSMenuPrivate::VatsMenuObj> pVatsMenuObj;
 };

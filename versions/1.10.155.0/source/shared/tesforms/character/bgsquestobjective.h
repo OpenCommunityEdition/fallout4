@@ -43,8 +43,8 @@ public:
     void AddTarget(TESQuestTarget *apTarget);
     void RemoveTarget(TESQuestTarget *apTarget);
     void ClearTargetList();
-    bool GetCompleted() const { return cState - 2 <= 1; }
-    bool GetFailed() const { return cState - 4 <= 1; }
+    bool GetCompleted() const { return cState == QOS_COMPLETED || cState == QOS_COMPLETED_DISPLAYED; }
+    bool GetFailed() const { return cState == QOS_FAILED || cState == QOS_FAILED_DISPLAYED; }
     bool GetDisplayed() const;
     bool CheckState(QUEST_OBJECTIVE_STATE) const;
     void SetState(QUEST_OBJECTIVE_STATE aeNewState);
@@ -85,7 +85,8 @@ protected:
 namespace ObjectiveState {
 
 struct Event {
-    Event(const BGSQuestObjective *apObj, QUEST_OBJECTIVE_STATE aePrevState, QUEST_OBJECTIVE_STATE aeNewState);
+    Event(const BGSQuestObjective *apObj, QUEST_OBJECTIVE_STATE aePrevState, QUEST_OBJECTIVE_STATE aeNewState)
+        : ePrevState(aePrevState), eNewState(aeNewState), pObj(apObj) {}
     QUEST_OBJECTIVE_STATE ePrevState;
     QUEST_OBJECTIVE_STATE eNewState;
     const BGSQuestObjective *pObj;

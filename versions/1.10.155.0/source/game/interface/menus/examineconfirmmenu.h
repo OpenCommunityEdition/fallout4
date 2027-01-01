@@ -45,21 +45,21 @@ public:
     };
     struct InitDataBuild : public ExamineConfirmMenu::InitData {
         InitDataBuild(const char *apConfirmQuestion, const char *apButtonLabel,
-                      const BSTArray<BSTTuple<TESForm *, BGSTypedFormValuePair::SharedVal>, BSTArrayHeapAllocator> &arRequiredItemsA,
+                      const BSTArray<BSTTuple<TESForm *, BGSTypedFormValuePair::SharedVal> > &arRequiredItemsA,
                       const BSScrapArray<BSTTuple<TESBoundObject *, unsigned int> > &arConsumedItemsA);
-        const BSTArray<BSTTuple<TESForm *, BGSTypedFormValuePair::SharedVal>, BSTArrayHeapAllocator> &rRequiredItemsA;
-        BSTArray<BSTTuple<TESBoundObject *, unsigned int>, BSTArrayHeapAllocator> ConsumedItemsA;
+        const BSTArray<BSTTuple<TESForm *, BGSTypedFormValuePair::SharedVal> > &rRequiredItemsA;
+        BSTArray<BSTTuple<TESBoundObject *, unsigned int> > ConsumedItemsA;
     };
     struct InitDataScrap : public ExamineConfirmMenu::InitData {
         InitDataScrap(const char *apConfirmQuestion, const char *apButtonLabel, const char *apScrapSourceName,
-                      const BSTArray<BSTTuple<TESBoundObject *, unsigned int>, BSTArrayHeapAllocator> &arScrapResultsA);
+                      const BSTArray<BSTTuple<TESBoundObject *, unsigned int> > &arScrapResultsA);
         BSFixedStringCS ScrapSourceName;
-        BSTArray<BSTTuple<TESBoundObject *, unsigned int>, BSTArrayHeapAllocator> ScrapResultsA;
+        BSTArray<BSTTuple<TESBoundObject *, unsigned int> > ScrapResultsA;
     };
     struct InitDataRepairFailure : public ExamineConfirmMenu::InitData {
-        InitDataRepairFailure(const BSTArray<BSTTuple<TESForm *, BGSTypedFormValuePair::SharedVal>, BSTArrayHeapAllocator> &arRequiredItemsA);
-        const BSTArray<BSTTuple<TESForm *, BGSTypedFormValuePair::SharedVal>, BSTArrayHeapAllocator> &rRequiredItemsA;
-        BSTHashMap<TESBoundObject *, unsigned int, BSTDefaultScatterTable> AvailableComponents;
+        InitDataRepairFailure(const BSTArray<BSTTuple<TESForm *, BGSTypedFormValuePair::SharedVal> > &arRequiredItemsA);
+        const BSTArray<BSTTuple<TESForm *, BGSTypedFormValuePair::SharedVal> > &rRequiredItemsA;
+        BSTHashMap<TESBoundObject *, unsigned int> AvailableComponents;
     };
     ExamineConfirmMenu(const UIMessage &);
     virtual ~ExamineConfirmMenu();

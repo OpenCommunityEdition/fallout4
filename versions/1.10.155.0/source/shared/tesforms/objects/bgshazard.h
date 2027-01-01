@@ -21,7 +21,8 @@ namespace AnimationSystemUtils { class TESModelAndAnimationHandles; }
 namespace BSStreamer { class ScrapStreamer; }
 
 struct BGSHazardData {
-    BGSHazardData();
+    BGSHazardData()
+        : uiLimit(0), fRadius(0.0f), fLifetime(0.0f), fImageSpaceRadius(0.0f), fTargetInterval(0.0f), uiFlags(0), pSpell(0), pLight(0), pImpactDataSet(0), pSound(0), fFullEffectRadius(0.0f), fTaperWeight(0.0f), fTaperCurve(0.0f) {}
     void Initialize();
     void LoadFrom(const BSStreamer::ScrapStreamer &arStreamer);
     unsigned int uiLimit;

@@ -35,7 +35,7 @@ public:
     bool isActionAdded(hknpAction *) const;
     void applyActions(float);
     hkArray<hkRefPtr<hknpAction>, hkContainerHeapAllocator> &getActions();
-    hknpWorld *getWorld();
+    hknpWorld *getWorld() { return m_world; }
     Signals &getSignals();
 protected:
     hknpWorld *m_world;

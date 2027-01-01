@@ -1,4 +1,5 @@
 #pragma once
+#include "bscore/bstarrayalg.h"
 #include "bscore/bstarray.h"
 #include "bssystem/bsfixedstring.h"
 #include "shared/ai/tescondition.h"
@@ -24,9 +25,9 @@ public:
     ~Entries() { Clear(); }
     void Add(BGSCharacterTint::Entry *apEntry, const BGSCharacterTint::Template::Groups *apSortTemplate);
     void Clear() { ClearArray(EntriesA, true); }
-    BGSCharacterTint::Entry *GetAt(unsigned int auiIndex) const;
-    bool QEmpty() const;
-    unsigned int QSize() const;
+    BGSCharacterTint::Entry *GetAt(unsigned int auiIndex) const { return EntriesA[auiIndex]; }
+    bool QEmpty() const { return EntriesA.QSize() == 0; }
+    unsigned int QSize() const { return EntriesA.QSize(); }
     void RemoveAt(unsigned int auiIndex) { EntriesA.Remove(auiIndex); }
     void CopyFrom(const BGSCharacterTint::Entries &arEntries);
     BGSCharacterTint::Entry *GetEntryByID(unsigned short ausID) const;
@@ -46,7 +47,7 @@ protected:
 
 class Entry {
 public:
-    virtual ~Entry();
+    virtual ~Entry() {}
     virtual bool GetIsIdentical(const BGSCharacterTint::Entry &arCompare) const;
     virtual void CopyData(const BGSCharacterTint::Entry &arCopy);
     virtual void SetFromTemplateDefault(const BGSCharacterTint::Template::Entry &arTemplate);
@@ -58,13 +59,13 @@ public:
 protected:
     Entry(const BGSCharacterTint::Entry &ausIDLink);
 public:
-    Entry(unsigned short ausIDLink);
+    Entry(unsigned short ausIDLink) : pTemplate(0), usIDLink(ausIDLink), cTintingValue(0) {}
     unsigned short QIDLink() const { return usIDLink; }
     BGSCharacterTint::Template::Entry *QTemplate() const { return pTemplate; }
     void SetTemplate(BGSCharacterTint::Template::Entry *apTemplate) { pTemplate = apTemplate; }
     void SetValue(float afValue);
     void SetValue(unsigned char afValue);
-    float GetValue() const;
+    float GetValue() const { return static_cast<float>(cTintingValue) * 0.01f; }
     static BGSCharacterTint::Entry *CreateFromHeader(unsigned int auiHeader);
     void LoadFrom(const BSStreamer::ScrapStreamer &arStreamer);
 protected:
@@ -133,7 +134,7 @@ public:
         return GroupsA.ForEach([&](Group *apGroup) -> BSContainer::ForEachResult { return apGroup->ForEachEntry(t); });
     }
     void Clear();
-    unsigned int QSize() const;
+    unsigned int QSize() const { return GroupsA.QSize(); }
 private:
     BSTArray<BGSCharacterTint::Template::Group *, BSTArrayHeapAllocator> GroupsA;
 };
@@ -145,7 +146,7 @@ public:
         Flag_IsChargenDetail,
         Flag_TakesSkinTone = 4,
     };
-    virtual ~Entry();
+    virtual ~Entry() {}
     virtual float GetDefaultValue() const;
     virtual void InitItem(TESForm *apOwner);
     virtual void CopyData(const BGSCharacterTint::Template::Entry &arCopy);
@@ -200,7 +201,7 @@ private:
 class Palette : public BGSCharacterTint::Template::Entry {
 public:
     struct ColorValue {
-        ColorValue();
+        ColorValue() : pColor(0), fValue(0.0f), eBlendOp(BGSCharacterTint::Op_Default), usSwatchID(0) {}
         void LoadFrom(const BSStreamer::ScrapStreamer &arStreamer);
         static unsigned int GetSaveSize() { return 14; }
         BGSColorForm *pColor;
@@ -272,7 +273,7 @@ public:
     unsigned int QChargenIndex() const { return ChargenIndex; }
     const BGSLocalizedString &QNameAsLocalizedString() const;
     const BSTArray<BGSCharacterTint::Template::Entry *, BSTArrayHeapAllocator> &QEntriesA() const { return EntriesA; }
-    const unsigned int QEntryCount() const;
+    const unsigned int QEntryCount() const { return EntriesA.QSize(); }
     template <class Functor>
     BSContainer::ForEachResult ForEachEntry(const Functor &arFunctor) { return EntriesA.ForEach(arFunctor); }
     BGSCharacterTint::Template::Entry *AddEntry(BGSCharacterTint::EntrySlot aeSlot, unsigned short ausID, TESForm *apOwner, const char *apName);

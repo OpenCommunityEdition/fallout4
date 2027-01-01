@@ -4,6 +4,7 @@
 #include "bscore/bstevent.h"
 #include "bscore/bsthread.h"
 #include "bscore/bstsingleton.h"
+#include "bsmain/bspointerhandle.h"
 #include "bssystem/bsfixedstring.h"
 #include "game/ai/processlists.h"
 #include "game/interface/uimessagedata.h"
@@ -21,7 +22,6 @@ struct TESSleepStartEvent;
 struct TESSleepStopEvent;
 struct TESWaitStartEvent;
 struct TESWaitStopEvent;
-template <class T, class U> class BSPointerHandle;
 template <class T> class BSTEventSource;
 template <class T> struct BSTSingletonSDMOpStaticBuffer;
 template <int T, int U> class BSUntypedPointerHandle;
@@ -91,7 +91,7 @@ class PlayerSleepWaitMovementControllerAdapter : public BSTEventSink<TESSleepSta
         public BSTEventSink<TESWaitStartEvent>, public BSTEventSink<TESWaitStopEvent>, public BSTEventSink<PositionPlayerEvent> {
 public:
     struct SwitchToLoadedSetControllerFunctor {
-        virtual bool operator()(BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ahActor);
+        virtual bool operator()(BSPointerHandle<Actor> ahActor);
     };
     struct SwitchToUnloadedSetControllerFunctor : public IMovementControllerNPCFunctor {
         virtual ~SwitchToUnloadedSetControllerFunctor();

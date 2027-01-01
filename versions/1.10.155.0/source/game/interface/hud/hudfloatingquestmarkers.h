@@ -29,6 +29,6 @@ private:
     virtual void UpdateDisplayObject();
     virtual void SetColor();
     void UpdateFloatingQuestMarkers();
-    BSTArray<std::unique_ptr<HUDFloatingQuestMarkers::QuestMarker, std::default_delete<HUDFloatingQuestMarkers::QuestMarker> >, BSTArrayHeapAllocator> FloatingQuestMarkersA;
+    BSTArray<std::unique_ptr<HUDFloatingQuestMarkers::QuestMarker> > FloatingQuestMarkersA;
     bool ShowFQMSettingEnabled;
 };

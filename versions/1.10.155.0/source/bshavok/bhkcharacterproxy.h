@@ -34,20 +34,20 @@ public:
     hknpBSCharacterProxy(const hknpCharacterProxyCinfo &arInfo);
     virtual ~hknpBSCharacterProxy();
     void *getUserData() const;
-    void setUserData(void *apData);
+    void setUserData(void *apData) { m_userData = apData; }
     void resetLastDisplacement();
     void getCinfo(hknpCharacterProxyCinfo &);
     void setTransform(const hkTransformf &transform);
     void syncBodyTransform();
-    float getKeepDistance();
+    float getKeepDistance() { return m_keepDistance; }
     void clearManifold();
     void validateManifold();
     void clearOverlappingTriggers();
-    void setMaxCastIterations(int aiMaxCastIterations);
-    float getMaxCharacterSpeedForSolver() const;
+    void setMaxCastIterations(int aiMaxCastIterations) { m_maxCastIterations = aiMaxCastIterations; }
+    float getMaxCharacterSpeedForSolver() const { return m_maxCharacterSpeedForSolver; }
     void createConstraintsFromManifold(float timeTravelled, hkArray<hkSurfaceConstraintInfo, hkContainerHeapAllocator> &constraints);
     void setWorld(hknpBSWorld *apWorld);
-    bool getSubscribedToWorld() const;
+    bool getSubscribedToWorld() const { return m_subscribedToWorld; }
     void removeWorldSubscriptions();
     void addWorldSubscriptions();
     void syncBody();
@@ -62,7 +62,7 @@ protected:
 
 class bhkCharacterProxy : public NiObject {
 public:
-    virtual const NiRTTI *GetRTTI() const;
+    virtual const NiRTTI *GetRTTI() const { return &ms_RTTI; }
     bhkCharacterProxy();
     virtual ~bhkCharacterProxy();
     hknpBSCharacterProxy *Gethk() const;

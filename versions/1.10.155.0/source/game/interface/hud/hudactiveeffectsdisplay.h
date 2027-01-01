@@ -20,7 +20,7 @@ private:
     void SetIconColor(BSGFxShaderFXTarget &arClip, EffectIconColor eColor);
     BSTValueEventSink<PlayerActiveEffectIconsEvent> CurrentActiveEffectIcons;
     BSGFxShaderFXTarget ClipHolderInternal_mc;
-    BSTArray<std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> >, BSTArrayHeapAllocator> ActiveEffectClipsA;
+    BSTArray<std::unique_ptr<BSGFxShaderFXTarget> > ActiveEffectClipsA;
     const BSFixedStringCS ClipFlashClass;
     const unsigned int MaxNumClips;
     const float ClipHeight;

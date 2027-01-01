@@ -1,4 +1,5 @@
 #pragma once
+#include "bscore/bsstring.h"
 #include "bscore/bstsingleton.h"
 #include "bsmenu/bsscaleformexternaltexture.h"
 #include "game/savegame/bgssaveloaddefines.h"
@@ -6,7 +7,6 @@
 
 class BGSSaveLoadFileEntry;
 class UISaveLoadManager;
-template <class T, int U, template <class, int> class V> class BSStringT;
 template <class T, int U> class DynamicMemoryManagementPol;
 template <class T> struct BSTSingletonSDMOpStaticBuffer;
 namespace Scaleform { namespace GFx { class Movie; }}
@@ -46,7 +46,7 @@ public:
     bool PrepSaveGameScreenshot(int aiSaveIndex, Scaleform::GFx::Value &arSaveEntry, UI_SCREENSHOT_TYPE aShotType);
     void SetPlayWithoutSaving(bool val) { bPlayWithoutSaving = val; }
 protected:
-    bool ParseDateString(BGSSaveLoadFileEntry *apSaveEntry, BSStringT<char, -1, DynamicMemoryManagementPol> &arOutString) const;
+    bool ParseDateString(BGSSaveLoadFileEntry *apSaveEntry, BSString &arOutString) const;
     void QueueLoadGame(BGSSaveLoadFileEntry *apSaveEntry);
     BSScaleformExternalTexture ScreenshotTexture[1];
     Scaleform::GFx::Value SaveLoadEntryList;

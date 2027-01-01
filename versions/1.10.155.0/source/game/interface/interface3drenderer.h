@@ -149,7 +149,7 @@ private:
     bool QRequiresDeferredOffscreen();
     void ClearFXInfoArrays();
     static void CloseOffScreenDebugMode();
-    void UpdateLights(BSTArray<Interface3D::Renderer::LightParams, BSTArrayHeapAllocator> &LightList, ShadowSceneNode *apSSN,
+    void UpdateLights(BSTArray<Interface3D::Renderer::LightParams> &LightList, ShadowSceneNode *apSSN,
                       bool &arNeedsSetup);
     BSTArray<UIShaderFXInfo, BSTAlignedHeapArrayAllocator<16>::Allocator> ColorFXInfosA;
     BSTArray<UIShaderFXInfo, BSTAlignedHeapArrayAllocator<16>::Allocator> BackgroundFXInfosA;
@@ -181,7 +181,7 @@ private:
     NiPointer<NiAVObject> spWorldAttachedElementRoot;
     NiPointer<NiAVObject> spScreenAttachedElementRoot;
     NiPointer<NiAVObject> spOffscreenElement;
-    BSTArray<NiPointer<BSGeometry>, BSTArrayHeapAllocator> spDisplayGeometryA;
+    BSTArray<NiPointer<BSGeometry> > spDisplayGeometryA;
     NiAVObject *pElementRequiringFullVieport;
     NiAVObject *pHighlightedElement;
     bool bHighlightOffscreen;
@@ -193,8 +193,8 @@ private:
     NiPointer<NiCamera> spCamera_NativeAspect_LongRange;
     int iCustomRenderTarget;
     int iCustomSwapTarget;
-    BSTArray<Interface3D::Renderer::LightParams, BSTArrayHeapAllocator> MainLightsA;
-    BSTArray<Interface3D::Renderer::LightParams, BSTArrayHeapAllocator> OffscreenLightsA;
+    BSTArray<Interface3D::Renderer::LightParams> MainLightsA;
+    BSTArray<Interface3D::Renderer::LightParams> OffscreenLightsA;
     float fMenuDiffuseIntensity;
     float fMenuEmitIntensity;
     float fMenuDiffuseIntensityWA;

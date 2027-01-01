@@ -7,8 +7,17 @@
 class BSFixedString;
 class BSStorage;
 template <class T> class BSTScrapSet;
-template <class T> struct BSTSmartPointerIntrusiveRefCount;
-namespace BSScript { class ErrorLogger; class IVMSaveLoadInterface; class IVirtualMachine; class Object; class ObjectTypeInfo; class Stack; class Variable; struct IObjectHandlePolicy; }
+
+namespace BSScript {
+class ErrorLogger;
+class IVMSaveLoadInterface;
+class IVirtualMachine;
+class Object;
+class ObjectTypeInfo;
+class Stack;
+class Variable;
+struct IObjectHandlePolicy;
+}
 
 namespace BSScript {
 
@@ -30,7 +39,7 @@ public:
     bool QInitialized() const { return bInitialized; }
     bool QValid() const { return bValid; }
     const BSFixedString &QState() const { return sCurrentState; }
-    void QObjectType(BSTSmartPointer<ObjectTypeInfo, BSTSmartPointerIntrusiveRefCount> &arType) const { arType = pType; }
+    void QObjectType(BSTSmartPointer<ObjectTypeInfo> &arType) const { arType = pType; }
     bool GetBoundToCObject() const;
     bool GetBoundToSameCObject(const Object &akOther) const;
     void BoundCObjectToString(BSFixedString &arsString) const;
@@ -39,39 +48,47 @@ public:
     void PreSave(IVMSaveLoadInterface &akSaveLoadInterface) const;
     bool SaveObject(BSStorage &arkStorage, const IVMSaveLoadInterface &akSaveLoadInterface, const IVirtualMachine &akVM) const;
     static bool SaveEmptyObject(BSStorage &arkStorage, const IVMSaveLoadInterface &akSaveLoadInterface);
-    static bool LoadObject(Object *apObjectToLoad, const BSStorage &arkStorage, const IVMSaveLoadInterface &akSaveLoadInterface, IVirtualMachine &arkVM, bool &arbDataValid, unsigned int &aruiLockedToStackID);
+    static bool LoadObject(Object *apObjectToLoad, const BSStorage &arkStorage, const IVMSaveLoadInterface &akSaveLoadInterface,
+                           IVirtualMachine &arkVM, bool &arbDataValid, unsigned int &aruiLockedToStackID);
     void IncRef();
     unsigned int DecRef();
     bool GetInUse(unsigned int aExtraRefs) const;
 private:
     Object(const Object &);
-    Object(const BSTSmartPointer<ObjectTypeInfo, BSTSmartPointerIntrusiveRefCount> &apType, IObjectHandlePolicy &arHandlePolicy, unsigned int auiRemainingPropsToInit);
+    Object(const BSTSmartPointer<ObjectTypeInfo> &apType, IObjectHandlePolicy &arHandlePolicy, unsigned int auiRemainingPropsToInit);
     Object &operator=(const Object &);
+
     static void *operator new(unsigned __int64 auiObjectSize, unsigned int auiVarCount) {
         return ourMalloc(auiObjectSize + auiVarCount * sizeof(Variable));
     }
+
     bool TryLockForRunning(Stack *apStack);
     void UnlockForRunning(Stack *apStack);
     void LockForReset();
     void UnlockForReset();
     bool QLockedForRunning() const { return QOwningStack() != 0; }
     bool QLockedForReset() const { return (reinterpret_cast<unsigned __int64>(pLockStructure) & uiLockFlagC) != 0; }
+
     Stack *QOwningStack() {
         return reinterpret_cast<Stack *>(reinterpret_cast<unsigned __int64>(pLockStructure) & ~static_cast<unsigned __int64>(uiLockFlagC));
     }
+
     const Stack *QOwningStack() const {
         return reinterpret_cast<const Stack *>(reinterpret_cast<unsigned __int64>(pLockStructure) & ~static_cast<unsigned __int64>(uiLockFlagC));
     }
+
     void Construct();
     void Reset(unsigned int auiRemainingPropsToInit);
     void FlagAsInitialized() { bInitialized = true; }
     void SetInvalid();
     bool QHasPropInitsRemaining() const { return uiRemainingPropsToInit > 0; }
+
     unsigned int DecrementPropInitCounter() {
         if (uiRemainingPropsToInit > 0)
             uiRemainingPropsToInit--;
         return uiRemainingPropsToInit;
     }
+
     void DestructVariables();
     unsigned int CountRefsToRef(unsigned __int64 auiRef, BSTScrapSet<unsigned __int64> &arCountedRefs, unsigned int auiRecursionLeft) const;
     void ClearCircularRefsToSelf();
@@ -88,7 +105,7 @@ private:
     unsigned int bInitialized : 1;
     unsigned int bValid : 1;
     unsigned int uiRemainingPropsToInit : 29;
-    BSTSmartPointer<ObjectTypeInfo, BSTSmartPointerIntrusiveRefCount> pType;
+    BSTSmartPointer<ObjectTypeInfo> pType;
     BSFixedString sCurrentState;
     void *pLockStructure;
     unsigned __int64 hHandle;

@@ -29,7 +29,7 @@ struct hknpShapeInstance {
     void setShape(const hknpShape *);
     void setTransform(const hkTransformf &);
     void setScale(const hkVector4f &, hknpShape::ScaleMode);
-    void setShapeTag(unsigned short);
+    void setShapeTag(unsigned short shapeTag) { m_shapeTag = shapeTag; }
     void setEnabled(bool isEnabledParam);
     void setShapeMemorySize(int);
     void setLeafIndex(int index);

@@ -4,7 +4,7 @@
 
 class BSMemStorage : public BSStorage {
 public:
-    BSMemStorage(unsigned __int64 auiBufferSize, unsigned char *apBuffer);
+    BSMemStorage(unsigned __int64 auiBufferSize, unsigned char *apBuffer) : uiBufferSize(auiBufferSize), uiCurrentPos(0), pBuffer(apBuffer) {}
     virtual ~BSMemStorage();
     unsigned char *QBuffer() { return pBuffer; }
     const unsigned char *QBuffer() const;
@@ -22,25 +22,27 @@ protected:
 template <class T>
 class BSMemStorageAllocated : public BSMemStorage {
 public:
-    BSMemStorageAllocated(unsigned __int64 auiBufferSize);
-    virtual ~BSMemStorageAllocated();
+    BSMemStorageAllocated(unsigned __int64 auiBufferSize) : BSMemStorage(auiBufferSize, nullptr) { pBuffer = T::Allocate(auiBufferSize); }
+    virtual ~BSMemStorageAllocated() { T::Destroy(pBuffer); }
 };
 
 class BSMemStorageHeapAllocator {
 public:
-    static unsigned char *Allocate(unsigned __int64 auiBufferSize);
-    static void Destroy(unsigned char *apBuffer);
+    static unsigned char *Allocate(unsigned __int64 auiBufferSize) { return new unsigned char[auiBufferSize]; }
+    static void Destroy(unsigned char *const apBuffer) { delete[] apBuffer; }
 };
 
 class BSMemStorageScrapAllocator {
 public:
-    static unsigned char *Allocate(unsigned __int64 auiBufferSize);
-    static void Destroy(unsigned char *apBuffer);
+    static unsigned char *Allocate(unsigned __int64 auiBufferSize) {
+        return static_cast<unsigned char *>(MemoryManager::Instance().GetThreadScrapHeap()->Allocate(auiBufferSize, 8));
+    }
+    static void Destroy(unsigned char *const apBuffer) { MemoryManager::Instance().GetThreadScrapHeap()->Deallocate(apBuffer); }
 };
 
 class BSCounterStorage : public BSStorage {
 public:
-    BSCounterStorage();
+    BSCounterStorage() : uiBufferSize(0), uiCurrentPos(0) {}
     void ResetCounts();
     virtual unsigned __int64 GetSize() const;
     virtual unsigned __int64 GetPosition() const;

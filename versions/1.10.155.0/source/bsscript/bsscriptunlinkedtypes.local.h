@@ -7,9 +7,22 @@
 class BSStorage;
 class ScrapHeap;
 template <class T, class U> class BSTScrapHashMap;
-namespace BSScript { namespace ByteCode { class Argument; }}
-namespace BSScript { namespace Internal { class WritableStringTable; }}
-namespace BSScript { namespace UnlinkedTypes { class InstructionBuilder; class InstructionStream; }}
+
+namespace BSScript {
+namespace ByteCode {
+class Argument;
+}}
+
+namespace BSScript {
+namespace Internal {
+class WritableStringTable;
+}}
+
+namespace BSScript {
+namespace UnlinkedTypes {
+class InstructionBuilder;
+class InstructionStream;
+}}
 
 namespace BSScript {
 

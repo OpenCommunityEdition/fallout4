@@ -31,7 +31,7 @@ public:
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hknpConstraint);
     static const hkClass &staticClass();
     hknpConstraint();
-    ~hknpConstraint();
+    ~hknpConstraint() {}
     void init(const hknpConstraintCinfo &, hkHandle<unsigned int, 2147483647, hknpConstraintIdDiscriminant>);
     void initImmediate(hknpBodyId, hknpBodyId, hkpConstraintData *);
     void initImmediateExportable(hknpBodyId, hknpBodyId, hkpConstraintData *, hkHandle<unsigned short, 65535, hknpImmediateConstraintIdDiscriminant>);

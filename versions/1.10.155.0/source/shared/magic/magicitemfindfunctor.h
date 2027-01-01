@@ -7,7 +7,7 @@ class EffectItem;
 class MagicItemFindFunctor : public MagicItemTraversalFunctor {
 public:
     virtual bool MatchCondition(EffectItem *) = 0;
-    MagicItemFindFunctor();
+    MagicItemFindFunctor() : uiIndexCount(0) { SetResult(-1); }
     unsigned int QFoundIndex() const { return QUIntResult(); }
     bool QFound() const { return QUIntResult() < 0xffffffff; }
     virtual BSContainer::ForEachResult operator()(EffectItem *apItem) {

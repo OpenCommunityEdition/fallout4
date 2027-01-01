@@ -23,23 +23,25 @@ public:
     void CopyHeadTrackArray(BSTArray<unsigned int, BSTArrayHeapAllocator> &aiCopyTo);
     void SetHeadTrack(unsigned int);
     unsigned int GetHeadTrackID(unsigned int) const;
-    bool QHeadtrackPlayer() const { return (iFlags >> 17) & 1; }
+    bool QHeadtrackPlayer() const { return (iFlags & 0x20000) ? true : false; }
     void SetHeadTrackPlayer(bool);
     virtual bool QFaceHeadTrackTarget(const BGSScene *apParentScene) const;
     void SetFaceHeadTrackTarget(bool);
-    bool QClearHeadtrackTarget() const { return (iFlags >> 12) & 1; }
+    bool QClearHeadtrackTarget() const { return (iFlags & 0x1000) ? true : false; }
     void SetClearHeadtrackTarget(bool);
     bool QCameraSpeakerTarget() const;
     void SetCameraSpeakerTarget(bool);
-    bool QFaceTargetComplete() const { return (iFlags >> 22) & 1; }
+    bool QFaceTargetComplete() const { return (iFlags & 0x400000) ? true : false; }
     void SetFaceTargetComplete(bool);
     void ComputeCurrentHeadtrackTarget(BGSScene *apParentScene, Actor *apActor);
-    TESTopic *QResponseTopic(SCENE_ACTION_PLAYER_RESPONSE_TYPE aeType) const;
-    void SetResponseTopic(SCENE_ACTION_PLAYER_RESPONSE_TYPE aeType, TESTopic *apTopic);
+    TESTopic *QResponseTopic(SCENE_ACTION_PLAYER_RESPONSE_TYPE aeType) const { return pResponseTopicsA[aeType]; }
+    void SetResponseTopic(SCENE_ACTION_PLAYER_RESPONSE_TYPE aeType, TESTopic *apTopic) { pResponseTopicsA[aeType] = apTopic; }
     bool QResponseUsesSubtype(SCENE_ACTION_PLAYER_RESPONSE_TYPE aeType) const;
     void SetResponseUsesSubType(SCENE_ACTION_PLAYER_RESPONSE_TYPE, bool);
-    void SetResponseSubtypeKeyword(SCENE_ACTION_PLAYER_RESPONSE_TYPE aeType, BGSKeyword *apKeyword);
-    BGSKeyword *QResponseSubtypeKeyword(SCENE_ACTION_PLAYER_RESPONSE_TYPE aeType) const;
+    void SetResponseSubtypeKeyword(SCENE_ACTION_PLAYER_RESPONSE_TYPE aeType, BGSKeyword *apKeyword) {
+        pResponseSubtypeKeywordsA[aeType] = apKeyword;
+    }
+    BGSKeyword *QResponseSubtypeKeyword(SCENE_ACTION_PLAYER_RESPONSE_TYPE aeType) const { return pResponseSubtypeKeywordsA[aeType]; }
     bool QResponseUsesSharedTopic(SCENE_ACTION_PLAYER_RESPONSE_TYPE);
     TESTopic *QCurrentTopic() const { return pCurrentTopic; }
 

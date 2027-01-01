@@ -12,8 +12,8 @@ template <class T, int U> class DynamicMemoryManagementPol;
 class BGSInstancedQuestObjective {
 public:
     BGSInstancedQuestObjective(BGSQuestObjective *apObj, unsigned int auiInstanceID);
-    BGSInstancedQuestObjective();
-    ~BGSInstancedQuestObjective();
+    BGSInstancedQuestObjective() : pObjective(0), uiInstanceID(0), eInstanceState(QOS_DORMANT) {}
+    ~BGSInstancedQuestObjective() {}
     bool operator==(const BGSInstancedQuestObjective &arOtherObj) const;
     bool operator!=(const BGSInstancedQuestObjective &arOtherObj) const;
     void RefreshState();
@@ -25,8 +25,8 @@ public:
     unsigned short QIndex() const;
     void GetDisplayText(BSStringT<char, -1, DynamicMemoryManagementPol> &arReturnText) const;
     bool CheckState(QUEST_OBJECTIVE_STATE aeState) const { return eInstanceState == aeState; }
-    bool QCompleted() const { return eInstanceState - 2 <= 1; }
-    bool QFailed() const { return eInstanceState - 4 <= 1; }
+    bool QCompleted() const { return eInstanceState == QOS_COMPLETED || eInstanceState == QOS_COMPLETED_DISPLAYED; }
+    bool QFailed() const { return eInstanceState == QOS_FAILED || eInstanceState == QOS_FAILED_DISPLAYED; }
     bool QDisplayed() const;
     void SaveGame(BGSSaveFormBuffer *apSaveGameBuffer) const;
     void LoadGame(BGSLoadFormBuffer *apLoadGameBuffer);

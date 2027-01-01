@@ -14,7 +14,6 @@ class TESObjectREFR;
 struct BGSActorCellEvent;
 struct RADIO_DATA;
 struct TESLoadGameEvent;
-template <class T, class U> class BSPointerHandle;
 template <class T, class U> struct BSTDefaultScatterTable;
 template <class T> class BSTEventSource;
 template <class T> struct BSTScatterTableDefaultHashPolicy;
@@ -56,8 +55,8 @@ struct SceneChannel {
     ~SceneChannel();
     void UpdateMusicState(BSSoundHandle &);
     void GetBestHandles(SceneChannel::Handles &);
-    BSTHashMap<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >, SceneChannel::Handles, BSTDefaultScatterTable> ReceiverMap;
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > PrimaryReceiver;
+    BSTHashMap<BSPointerHandle<TESObjectREFR>, SceneChannel::Handles> ReceiverMap;
+    BSPointerHandle<TESObjectREFR> PrimaryReceiver;
     unsigned int uiSoundID;
     float fDesiredDuration;
     bool bSoundQueued;
@@ -66,9 +65,9 @@ struct SceneChannel {
 struct TransmitterData {
     TransmitterData();
     ~TransmitterData();
-    BSTHashMap<unsigned int, SceneChannel *, BSTDefaultScatterTable> SceneMap;
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hRef;
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hRepeaterSource;
+    BSTHashMap<unsigned int, SceneChannel *> SceneMap;
+    BSPointerHandle<TESObjectREFR> hRef;
+    BSPointerHandle<TESObjectREFR> hRepeaterSource;
     float fFreq;
     unsigned short usRegCount;
     bool bPlayerDetected;
@@ -80,7 +79,7 @@ struct RangeInfo {
     void ForceRangeUpdateNextCycle();
     NiPoint3 LastTransLoc;
     NiPoint3 LastRcvrLoc;
-    BSTSmartPointer<BSActorPathingMessageQueue, BSTSmartPointerIntrusiveRefCount> spPathMessageQueue;
+    BSTSmartPointer<BSActorPathingMessageQueue> spPathMessageQueue;
     unsigned int LastTransParent;
     unsigned int LastRcvrParent;
     float LastRange;
@@ -106,16 +105,16 @@ public:
     float RecalcTunedFreq();
     bool ActivelyReceives(TransmitterData &);
     void StopStatic();
-    const RangeInfo &UpdateRangeInfo(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >, const RADIO_DATA &,
-                                      BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >, RangeInfo *);
+    const RangeInfo &UpdateRangeInfo(BSPointerHandle<TESObjectREFR>, const RADIO_DATA &,
+                                      BSPointerHandle<TESObjectREFR>, RangeInfo *);
     void UpdateStaticHandle(float);
 private:
     void ClearRangeMap();
     ReceiverData & operator=(const ReceiverData &);
 public:
-    BSTHashMap<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >, RangeInfo *, BSTDefaultScatterTable> RangeMap;
+    BSTHashMap<BSPointerHandle<TESObjectREFR>, RangeInfo *> RangeMap;
     BSSoundHandle hStatic;
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hRcvrRef;
+    BSPointerHandle<TESObjectREFR> hRcvrRef;
     const BGSSoundOutput *pOutputModel;
     float fTunedFreq;
     float fCurrFreq;
@@ -134,7 +133,7 @@ public:
 private:
     RepeaterData & operator=(const RepeaterData &);
 public:
-    BSTSet<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >, BSTScatterTableDefaultHashPolicy> RepeaterRefs;
+    BSTSet<BSPointerHandle<TESObjectREFR> > RepeaterRefs;
 };
 
 class PlayerCellListener : public BSTEventSink<BGSActorCellEvent> {

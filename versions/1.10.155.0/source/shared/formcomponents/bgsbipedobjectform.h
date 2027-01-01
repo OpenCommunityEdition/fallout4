@@ -6,7 +6,7 @@ class BGSBipedObjectForm;
 class TESForm;
 
 struct BIPED_MODEL {
-    BIPED_MODEL();
+    BIPED_MODEL() : iBipedObjectSlots(0) {}
     unsigned int iBipedObjectSlots;
 };
 

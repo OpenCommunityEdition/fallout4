@@ -37,10 +37,10 @@ public:
     static bool AddNodesFor3DConnectPoints(BuildABot::ModTreeNode &arRoot, NiAVObject *ap3d);
     ~ModTreeNode() { ClearArray(ChildrenA, true); }
     unsigned char QIndex() const { return ucIndex; }
-    const BSTArray<const BGSMod::Attachment::Mod *, BSTArrayHeapAllocator> &QAvailableModA() const { return AvailableModA; }
+    const BSTArray<const BGSMod::Attachment::Mod *> &QAvailableModA() const { return AvailableModA; }
     unsigned int GetModsAvailable() const { return AvailableModA.QSize() > 0; }
     const BuildABot::ModTreeNode *QParent() const;
-    const BSTArray<BuildABot::ModTreeNode *, BSTArrayHeapAllocator> &QChildrenA() const { return ChildrenA; }
+    const BSTArray<BuildABot::ModTreeNode *> &QChildrenA() const { return ChildrenA; }
 
     const BGSMod::Attachment::Mod *QSelectedMod() const {
         return SelectedModIdx < AvailableModA.QSize() ? AvailableModA[SelectedModIdx] : nullptr;
@@ -58,8 +58,8 @@ private:
     BuildABot::ModTreeNode *AddChild(const BGSKeyword &arKeyword, unsigned char aIndex, bool aAddEmptyAvailableEntry);
     void RebuildChildArray();
     BSFixedString Name;
-    BSTArray<BuildABot::ModTreeNode *, BSTArrayHeapAllocator> ChildrenA;
-    BSTArray<const BGSMod::Attachment::Mod *, BSTArrayHeapAllocator> AvailableModA;
+    BSTArray<BuildABot::ModTreeNode *> ChildrenA;
+    BSTArray<const BGSMod::Attachment::Mod *> AvailableModA;
     BuildABot::ModTreeNode *pParent;
     const BGSKeyword *pKeyword;
     unsigned int SelectedModIdx;

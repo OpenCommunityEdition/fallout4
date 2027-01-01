@@ -34,8 +34,8 @@ class bhkCharRigidBodyControllerCinfo : public bhkCharacterControllerCinfo {
 public:
     bhkCharRigidBodyControllerCinfo();
     virtual ~bhkCharRigidBodyControllerCinfo();
-    bhkCharacterRigidBodyCinfo &QRigidBodyInfo();
-    const bhkCharacterRigidBodyCinfo &QRigidBodyInfo() const;
+    bhkCharacterRigidBodyCinfo &QRigidBodyInfo() { return RBInfo; }
+    const bhkCharacterRigidBodyCinfo &QRigidBodyInfo() const { return RBInfo; }
 private:
     virtual float GetKeepDistanceImpl() const;
     virtual float GetContactAngleSensitivityImpl() const;
@@ -52,7 +52,7 @@ public:
     bhkCharRigidBodyController(bhkCharRigidBodyControllerCinfo &arInfo);
     virtual ~bhkCharRigidBodyController();
     const bhkCharacterRigidBody &QCharacterRB() const;
-    bhkCharacterRigidBody &QCharacterRB();
+    bhkCharacterRigidBody &QCharacterRB() { return CharRigidBody; }
     virtual void onPostSolve(hknpCharacterRigidBody *apCharacterRB);
     virtual unsigned int filterContactPoint(hknpCharacterRigidBody *apCharacterRB, hknpCharacterRigidBody::ContactPointInfo &arContactInOut);
     void OnContactImpulseEvent(const hknpEventHandlerInput &arInput, const hknpEvent &arEvent);

@@ -122,7 +122,12 @@ public:
     float GetFOV() { return data.fFOV; }
     void SetFOV(float);
     bool GetDynamic() const { return data.flags & 1; }
-    void SetDynamic(bool abVal);
+    void SetDynamic(bool abVal) {
+        if (abVal)
+            data.flags |= 0x1;
+        else
+            data.flags &= ~0x1;
+    }
     bool GetCanCarry() const { return (data.flags >> 1) & 1; }
     void SetCanCarry(bool);
     bool GetNegative() const;
@@ -130,7 +135,12 @@ public:
     bool GetDeepCopy() const;
     void SetDeepCopy(bool);
     bool GetOffByDefault() const { return (data.flags >> 5) & 1; }
-    void SetOffByDefault(bool abVal);
+    void SetOffByDefault(bool abVal) {
+        if (abVal)
+            data.flags |= 0x20;
+        else
+            data.flags &= ~0x20;
+    }
     bool GetShowRadius() const;
     void SetShowRadius(bool);
     bool GetFlicker() const { return (data.flags >> 3) & 1; }
@@ -153,7 +163,7 @@ public:
     void SetSpotNonShadow(bool);
     bool GetBoxNonShadow() const;
     void SetBoxNonShadow(bool);
-    bool GetSpecular() const;
+    bool GetSpecular() const { return !((data.flags >> 15) & 1); }
     void SetSpecular(bool);
     bool GetAttenuationOnly() const;
     void SetAttenuationOnly(bool);

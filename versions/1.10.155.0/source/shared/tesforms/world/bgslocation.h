@@ -1,4 +1,6 @@
 #pragma once
+#include "bscore/bstscattertable.h"
+#include "bscore/bsthashmap.h"
 #include "bscore/bsttuple.h"
 #include "bscore/bsreadwritelock.h"
 #include "bscore/bsspinlock.h"

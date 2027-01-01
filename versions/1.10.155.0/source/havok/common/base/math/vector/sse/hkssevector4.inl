@@ -136,31 +136,34 @@ struct unrollf_setReciprocal<A, HK_DIV_IGNORE> {
 template <hkMathAccuracyMode A>
 struct unrollf_setReciprocal<A, HK_DIV_SET_ZERO> {
     static __forceinline void apply(__m128 &self, const hkVector4f &a) {
+        __m128 e;
+        unrollf_setReciprocal<A, HK_DIV_IGNORE>::apply(e, a);
         const __m128 equalsZero = _mm_cmpeq_ps(a.m_quad, _mm_setzero_ps());
-        unrollf_setReciprocal<A, HK_DIV_IGNORE>::apply(self, a);
-        self = _mm_andnot_ps(equalsZero, self);
+        self = _mm_andnot_ps(equalsZero, e);
     }
 };
 
 template <hkMathAccuracyMode A>
 struct unrollf_setReciprocal<A, HK_DIV_SET_HIGH> {
     static __forceinline void apply(__m128 &self, const hkVector4f &a) {
+        __m128 e;
+        unrollf_setReciprocal<A, HK_DIV_IGNORE>::apply(e, a);
         const __m128 equalsZero = _mm_cmpeq_ps(a.m_quad, _mm_setzero_ps());
         const __m128 sign = _mm_castsi128_ps(_mm_slli_epi32(_mm_srli_epi32(_mm_castps_si128(a.m_quad), 31), 31));
         const __m128 huge = _mm_xor_ps(_mm_set_ps1(1.8446725e+19f), sign);
-        unrollf_setReciprocal<A, HK_DIV_IGNORE>::apply(self, a);
-        self = _mm_or_ps(_mm_and_ps(huge, equalsZero), _mm_andnot_ps(equalsZero, self));
+        self = _mm_or_ps(_mm_and_ps(huge, equalsZero), _mm_andnot_ps(equalsZero, e));
     }
 };
 
 template <hkMathAccuracyMode A>
 struct unrollf_setReciprocal<A, HK_DIV_SET_MAX> {
     static __forceinline void apply(__m128 &self, const hkVector4f &a) {
+        __m128 e;
+        unrollf_setReciprocal<A, HK_DIV_IGNORE>::apply(e, a);
         const __m128 equalsZero = _mm_cmpeq_ps(a.m_quad, _mm_setzero_ps());
         const __m128 sign = _mm_castsi128_ps(_mm_slli_epi32(_mm_srli_epi32(_mm_castps_si128(a.m_quad), 31), 31));
         const __m128 huge = _mm_xor_ps(_mm_set_ps1(3.40282e+38f), sign);
-        unrollf_setReciprocal<A, HK_DIV_IGNORE>::apply(self, a);
-        self = _mm_or_ps(_mm_and_ps(huge, equalsZero), _mm_andnot_ps(equalsZero, self));
+        self = _mm_or_ps(_mm_and_ps(huge, equalsZero), _mm_andnot_ps(equalsZero, e));
     }
 };
 
@@ -198,31 +201,34 @@ struct unrollf_setDiv<A, HK_DIV_IGNORE> {
 template <hkMathAccuracyMode A>
 struct unrollf_setDiv<A, HK_DIV_SET_ZERO> {
     static __forceinline void apply(__m128 &self, const hkVector4f &a, const hkVector4f &b) {
+        __m128 e;
+        unrollf_setDiv<A, HK_DIV_IGNORE>::apply(e, a, b);
         const __m128 equalsZero = _mm_cmpeq_ps(b.m_quad, _mm_setzero_ps());
-        unrollf_setDiv<A, HK_DIV_IGNORE>::apply(self, a, b);
-        self = _mm_andnot_ps(equalsZero, self);
+        self = _mm_andnot_ps(equalsZero, e);
     }
 };
 
 template <hkMathAccuracyMode A>
 struct unrollf_setDiv<A, HK_DIV_SET_HIGH> {
     static __forceinline void apply(__m128 &self, const hkVector4f &a, const hkVector4f &b) {
+        __m128 e;
+        unrollf_setDiv<A, HK_DIV_IGNORE>::apply(e, a, b);
         const __m128 equalsZero = _mm_cmpeq_ps(b.m_quad, _mm_setzero_ps());
         const __m128 sign = _mm_castsi128_ps(_mm_slli_epi32(_mm_srli_epi32(_mm_castps_si128(a.m_quad), 31), 31));
         const __m128 huge = _mm_xor_ps(_mm_set_ps1(1.8446725e+19f), sign);
-        unrollf_setDiv<A, HK_DIV_IGNORE>::apply(self, a, b);
-        self = _mm_or_ps(_mm_and_ps(huge, equalsZero), _mm_andnot_ps(equalsZero, self));
+        self = _mm_or_ps(_mm_and_ps(huge, equalsZero), _mm_andnot_ps(equalsZero, e));
     }
 };
 
 template <hkMathAccuracyMode A>
 struct unrollf_setDiv<A, HK_DIV_SET_MAX> {
     static __forceinline void apply(__m128 &self, const hkVector4f &a, const hkVector4f &b) {
+        __m128 e;
+        unrollf_setDiv<A, HK_DIV_IGNORE>::apply(e, a, b);
         const __m128 equalsZero = _mm_cmpeq_ps(b.m_quad, _mm_setzero_ps());
         const __m128 sign = _mm_castsi128_ps(_mm_slli_epi32(_mm_srli_epi32(_mm_castps_si128(a.m_quad), 31), 31));
         const __m128 huge = _mm_xor_ps(_mm_set_ps1(3.40282e+38f), sign);
-        unrollf_setDiv<A, HK_DIV_IGNORE>::apply(self, a, b);
-        self = _mm_or_ps(_mm_and_ps(huge, equalsZero), _mm_andnot_ps(equalsZero, self));
+        self = _mm_or_ps(_mm_and_ps(huge, equalsZero), _mm_andnot_ps(equalsZero, e));
     }
 };
 
@@ -249,9 +255,10 @@ struct unrollf_setSqrt<A, HK_SQRT_IGNORE> {
 template <hkMathAccuracyMode A>
 struct unrollf_setSqrt<A, HK_SQRT_SET_ZERO> {
     static __forceinline void apply(__m128 &self, const hkVector4f &a) {
+        __m128 e;
+        unrollf_setSqrt<A, HK_SQRT_IGNORE>::apply(e, a);
         const __m128 equalsZero = _mm_cmple_ps(a.m_quad, _mm_setzero_ps());
-        unrollf_setSqrt<A, HK_SQRT_IGNORE>::apply(self, a);
-        self = _mm_andnot_ps(equalsZero, self);
+        self = _mm_andnot_ps(equalsZero, e);
     }
 };
 
@@ -278,9 +285,10 @@ struct unrollf_setSqrtInverse<A, HK_SQRT_IGNORE> {
 template <hkMathAccuracyMode A>
 struct unrollf_setSqrtInverse<A, HK_SQRT_SET_ZERO> {
     static __forceinline void apply(__m128 &self, const hkVector4f &a) {
+        __m128 e;
+        unrollf_setSqrtInverse<A, HK_SQRT_IGNORE>::apply(e, a);
         const __m128 equalsZero = _mm_cmple_ps(a.m_quad, _mm_setzero_ps());
-        unrollf_setSqrtInverse<A, HK_SQRT_IGNORE>::apply(self, a);
-        self = _mm_andnot_ps(equalsZero, self);
+        self = _mm_andnot_ps(equalsZero, e);
     }
 };
 

@@ -1,8 +1,8 @@
 #pragma once
+#include "bsmain/bspointerhandle.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 
 class Actor;
-template <class T, class U> class BSPointerHandle;
 template <int T, int U> class BSUntypedPointerHandle;
 
 namespace {
@@ -10,7 +10,7 @@ namespace {
 class FinishFrenzyFunctor {
 public:
     FinishFrenzyFunctor(Actor *);
-    bool operator()(const BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > &);
+    bool operator()(const BSPointerHandle<Actor> &);
 private:
     NiPointer<Actor> spTargetActor;
 };

@@ -11,8 +11,10 @@ class BSLog;
 class TESQuest;
 struct BGSActorCellEvent;
 template <class T> class BSTEventSource;
-template <class T> struct BSTSmartPointerIntrusiveRefCount;
-namespace BSScript { class IVirtualMachine; }
+
+namespace BSScript {
+class IVirtualMachine;
+}
 
 namespace GameScript {
 
@@ -31,7 +33,7 @@ public:
 private:
     void MovePlayer(const BSFixedString &, MOVE_TYPE, unsigned int, BSScript::IVirtualMachine *);
     BSPrecisionTimer Timer;
-    BSTSmartPointer<BSScript::IVirtualMachine, BSTSmartPointerIntrusiveRefCount> pVM;
+    BSTSmartPointer<BSScript::IVirtualMachine> pVM;
     unsigned int uiStackID;
     bool bMoving;
 };

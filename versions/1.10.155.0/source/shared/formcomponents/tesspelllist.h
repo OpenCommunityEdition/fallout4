@@ -11,7 +11,7 @@ class TESShout;
 class TESSpellList : public BaseFormComponent {
 public:
     struct SpellData {
-        SpellData();
+        SpellData() : pSpellsA(0), pLevSpellsA(0), pShoutsA(0), uiNumSpells(0), uiNumLevSpells(0), uiNumShouts(0) {}
         ~SpellData();
         SpellItem **pSpellsA;
         TESLevSpell **pLevSpellsA;
@@ -37,13 +37,17 @@ public:
     void RemoveSpell(TESLevSpell *apSpell, bool abMaintainOrder);
     void RemoveSpell(SpellItem *apSpell, bool abMaintainOrder);
     bool HasSpell(SpellItem *apSpell) const;
-    unsigned int QSpellCount() const;
+    unsigned int QSpellCount() const { return pSpellData ? pSpellData->uiNumSpells : 0; }
     bool HasLeveledSpell(TESLevSpell *apSpell) const;
     unsigned int QLeveledSpellCount() const;
     bool HasShout(TESShout *apShout) const;
     unsigned int QShoutCount() const;
-    SpellItem *GetSpellItem(unsigned int auiIndex) const;
-    TESLevSpell *GetLeveledSpell(unsigned int auiIndex) const;
+    SpellItem *GetSpellItem(unsigned int auiIndex) const {
+        return pSpellData ? auiIndex < pSpellData->uiNumSpells ? pSpellData->pSpellsA[auiIndex] : 0 : 0;
+    }
+    TESLevSpell *GetLeveledSpell(unsigned int auiIndex) const {
+        return pSpellData ? auiIndex < pSpellData->uiNumLevSpells ? pSpellData->pLevSpellsA[auiIndex] : 0 : 0;
+    }
     TESShout *GetShout(unsigned int auiIndex) const;
     void SaveGame(BGSSaveFormBuffer *apSaveGameBuffer);
     void LoadGame(BGSLoadFormBuffer *apLoadGameBuffer);

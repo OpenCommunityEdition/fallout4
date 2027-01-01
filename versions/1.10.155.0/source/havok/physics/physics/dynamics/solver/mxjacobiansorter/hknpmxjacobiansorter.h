@@ -10,7 +10,7 @@ class hknpMxJacobianSorter {
 public:
     struct MxJacobianElement {
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(MxJacobianElement);
-        void flush(hknpCsContactJacWriter *jacWriter);
+        void flush(hknpCsContactJacWriter *jacWriter) { m_numJacUsed = 0; }
         int initAndReserveEntry(unsigned int bodyIdsHashCode, int time, hknpCsContactJacWriter *jacWriter, hknpMxContactJacobianBase<1> **jacOut, hknpMxContactJacobianBase<1> **jacOnPpuOut);
         int checkAndReserveEntry(unsigned int bodyIdsHashCode, hknpMxContactJacobianBase<1> **jacOut, hknpMxContactJacobianBase<1> **jacOnPpuOut);
         int m_numJacUsed;
@@ -21,7 +21,7 @@ public:
     hknpMxJacobianSorter(hknpCsContactJacWriter *);
     hknpMxJacobianSorter();
     void init(hknpCsContactJacWriter *jacWriter);
-    ~hknpMxJacobianSorter();
+    ~hknpMxJacobianSorter() {}
     static unsigned int calcBodyIdsHashCode(const hknpBody &bodyA, const hknpBody &bodyB) { return 0; }
     static unsigned int calcMotionIdsHashCode(hknpMotionId, hknpMotionId);
     int _getJacobianLocation(unsigned int bodyIdsHashCode, hknpMxContactJacobianBase<1> **jacOut, hknpMxContactJacobianBase<1> **jacOnPpuOut);

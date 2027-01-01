@@ -7,10 +7,12 @@
 #include "bssystem/bsfixedstring.h"
 #include "bssystem/bstsmartpointer.h"
 
-class BSTArrayHeapAllocator;
 template <class T, class U> class BSTScrapHashMap;
-template <class T> struct BSTSmartPointerIntrusiveRefCount;
-namespace BSScript { class ObjectTypeInfo; class StructTypeInfo; }
+
+namespace BSScript {
+class ObjectTypeInfo;
+class StructTypeInfo;
+}
 
 namespace BSScript {
 
@@ -19,6 +21,7 @@ public:
     struct StructVar {
         StructVar(TypeInfo aType, unsigned int auiUserFlags, bool abIsConst, Variable aInitialValue, const BSFixedString &asDocString)
         : InitialValue(aInitialValue), VarType(aType), sDocString(asDocString), uiUserFlags(auiUserFlags), bIsConst(abIsConst) {}
+
         Variable InitialValue;
         TypeInfo VarType;
         BSFixedString sDocString;
@@ -35,15 +38,19 @@ public:
     virtual TypeInfo::RawType GetRawType() const;
     static TypeInfo::RawType GetRawTypeS() { return TypeInfo::STRUCT; }
     static const StructTypeInfo *AsThisType(const IComplexType *apComplexType);
+
     static StructTypeInfo *AsThisType(IComplexType *apComplexType) {
         return apComplexType && apComplexType->GetRawType() == TypeInfo::STRUCT ? static_cast<StructTypeInfo *>(apComplexType) : 0;
     }
+
     bool QValid() const { return eLinkedValid == LINKED_VALID; }
     bool QLinked() const { return eLinkedValid == LINKED_INVALID || eLinkedValid == LINKED_VALID; }
     const BSFixedString &QName() const { return sName; }
-    void QContainingObj(BSTSmartPointer<ObjectTypeInfo, BSTSmartPointerIntrusiveRefCount> &apContainingObj) const {
+
+    void QContainingObj(BSTSmartPointer<ObjectTypeInfo> &apContainingObj) const {
         apContainingObj = pContainingObjTypeInfo;
     }
+
     unsigned int GetUserFlagValue(const BSFixedString &asFlagName, bool abCheckValid) const;
     unsigned int QVariableCount() const { return VariablesA.QSize(); }
     bool HasVariable(const BSFixedString &asName, bool abCheckValid) const;
@@ -57,18 +64,21 @@ public:
     bool GetNameForVariable(BSFixedString &arOutName, unsigned int auiMemberIndex) const;
     void GetVariableHash(BSTScrapHashMap<BSFixedString, unsigned int> &arOutMemberVariableHash) const;
     void ConstructInstanceVars(Variable *apVars) const;
+
     unsigned int GetVariableIndex(const BSFixedString &asName) const {
         unsigned int uiIndex;
         return VarNameIndexMap.GetAt(asName, uiIndex) ? uiIndex : uiInvalidMemberVarIndexC;
     }
 private:
-    StructTypeInfo(const BSFixedString &asName, const BSTSmartPointer<ObjectTypeInfo, BSTSmartPointerIntrusiveRefCount> &apContainingObjType)
+    StructTypeInfo(const BSFixedString &asName, const BSTSmartPointer<ObjectTypeInfo> &apContainingObjType)
         : sName(asName), pContainingObjTypeInfo(apContainingObjType), eLinkedValid(NOT_LINKED) {}
+
     StructTypeInfo(const StructTypeInfo &);
     StructTypeInfo &operator=(const StructTypeInfo &);
     void Clear();
     void ReserveVarSize(unsigned int aSize);
-    void SetVar(const BSFixedString &asName, TypeInfo aType, unsigned int uiUserFlags, bool abIsConst, Variable aInitialValue, const BSFixedString &asDocString);
+    void SetVar(const BSFixedString &asName, TypeInfo aType, unsigned int uiUserFlags, bool abIsConst, Variable aInitialValue,
+                const BSFixedString &asDocString);
 
 public:
     template <class T>
@@ -82,8 +92,8 @@ public:
     static const unsigned int uiInvalidMemberVarIndexC = 0xffffffff;
 private:
     BSFixedString sName;
-    BSTSmartPointer<ObjectTypeInfo, BSTSmartPointerIntrusiveRefCount> pContainingObjTypeInfo;
-    BSTArray<StructVar, BSTArrayHeapAllocator> VariablesA;
+    BSTSmartPointer<ObjectTypeInfo> pContainingObjTypeInfo;
+    BSTArray<StructVar> VariablesA;
     BSTHashMap<BSFixedString, unsigned int, BSTDefaultScatterTable> VarNameIndexMap;
     LinkValidState eLinkedValid;
 };

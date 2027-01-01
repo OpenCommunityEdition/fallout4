@@ -39,8 +39,8 @@ public:
     virtual void SaveBinary(NiStream &kStream);
     virtual bool IsEqual(NiObject *pkObject);
 protected:
-    void SetField(unsigned char, unsigned char, unsigned char);
-    unsigned char GetField(unsigned char, unsigned char) const;
+    void SetField(unsigned char uVal, unsigned char uMask, unsigned char uPos) { m_uFlags.SetField(uVal, uMask, uPos); }
+    unsigned char GetField(unsigned char uMask, unsigned char uPos) const { return m_uFlags.GetField(uMask, uPos); }
     void SetBit(bool bVal, unsigned char uMask) { m_uFlags.SetBit(bVal, uMask); }
     bool GetBit(unsigned char uMask) const { return m_uFlags.GetBit(uMask); }
 public:

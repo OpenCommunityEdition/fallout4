@@ -196,8 +196,8 @@ protected:
     NiAVObject();
     void SetSortObject(bool);
     bool GetSortObject() const { return !GetBit(DISABLE_SORTING); }
-    void SetField(unsigned __int64, unsigned __int64, unsigned __int64);
-    unsigned __int64 GetField(unsigned __int64, unsigned __int64) const;
+    void SetField(unsigned __int64 uVal, unsigned __int64 uMask, unsigned __int64 uPos) { m_uFlags.SetField(uVal, uMask, uPos); }
+    unsigned __int64 GetField(unsigned __int64 uMask, unsigned __int64 uPos) const { return m_uFlags.GetField(uMask, uPos); }
     void SetBit(bool bVal, unsigned __int64 uMask) { m_uFlags.SetBit(bVal, uMask); }
     bool GetBit(unsigned __int64 uMask) const { return m_uFlags.GetBit(uMask); }
     bool HasTransformController() const;

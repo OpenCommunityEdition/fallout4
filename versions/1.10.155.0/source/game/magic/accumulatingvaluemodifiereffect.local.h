@@ -10,9 +10,9 @@ class FindMaxMagnitudeVisitor {
 public:
     FindMaxMagnitudeVisitor(AccumulatingValueModifierEffect *apIgnoreEffect);
     float QMaxMagnitude() const;
-    BSContainer::ForEachResult operator()(const BSTSmartPointer<ActiveEffect, BSTSmartPointerIntrusiveRefCount> &arspEffect);
+    BSContainer::ForEachResult operator()(const BSTSmartPointer<ActiveEffect> &arspEffect);
 private:
-    BSTSmartPointer<ActiveEffect, BSTSmartPointerIntrusiveRefCount> spIgnoreEffect;
+    BSTSmartPointer<ActiveEffect> spIgnoreEffect;
     float fMaxMagnitude;
 };
 
@@ -20,8 +20,8 @@ class FinishActiveEffectVisitor {
 public:
     FinishActiveEffectVisitor(AccumulatingValueModifierEffect *apEndingEffect);
     bool QFound() const;
-    BSContainer::ForEachResult operator()(const BSTSmartPointer<ActiveEffect, BSTSmartPointerIntrusiveRefCount> &arspEffect);
+    BSContainer::ForEachResult operator()(const BSTSmartPointer<ActiveEffect> &arspEffect);
 private:
-    BSTSmartPointer<ActiveEffect, BSTSmartPointerIntrusiveRefCount> spEndingEffect;
+    BSTSmartPointer<ActiveEffect> spEndingEffect;
     bool bFound;
 };

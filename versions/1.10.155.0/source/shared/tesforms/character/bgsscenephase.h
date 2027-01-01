@@ -22,7 +22,12 @@ public:
     bool QDontRunEndScriptPhase() const;
     void SetDontRunEndScriptPhase(bool);
     bool QInheritPhase() const;
-    void SetInheritPhase(bool abInherit);
+    void SetInheritPhase(bool abInherit) {
+        if (abInherit)
+            iPhaseFlags |= 0x4;
+        else
+            iPhaseFlags &= ~0x4;
+    }
     void RunEndScript(BGSScene *apParent, unsigned int auiPhaseIndex);
     void GetQuestStages(unsigned short &arusBeginStage, unsigned short &arusEndStage) const;
     void SetQuestStages(unsigned short ausBeginStage, unsigned short ausEndStage);

@@ -11,7 +11,6 @@ class TESForm;
 class TESObjectREFR;
 template <class T, class U, template <class, class> class V> class BSTHashMap;
 template <class T, class U> struct BSTDefaultScatterTable;
-template <class T> struct BSTSmartPointerIntrusiveRefCount;
 
 namespace GameScript {
 
@@ -104,11 +103,11 @@ class FindActiveEffectFunctor {
 public:
     FindActiveEffectFunctor(unsigned short);
     ActiveEffect *QEffect() const;
-    BSContainer::ForEachResult operator()(const BSTSmartPointer<ActiveEffect, BSTSmartPointerIntrusiveRefCount> &);
+    BSContainer::ForEachResult operator()(const BSTSmartPointer<ActiveEffect> &);
 private:
     FindActiveEffectFunctor &operator=(const FindActiveEffectFunctor &);
     unsigned short usEffectID;
-    BSTSmartPointer<ActiveEffect, BSTSmartPointerIntrusiveRefCount> spEffect;
+    BSTSmartPointer<ActiveEffect> spEffect;
 };
 
 }  // namespace

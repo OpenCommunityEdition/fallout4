@@ -2,6 +2,7 @@
 #include "bscore/bscoretypes.h"
 #include "bscore/bstevent.h"
 #include "bscore/bsthashmap.h"
+#include "bssystem/bstsmartpointer.h"
 #include "game/interface/pipboydatagroup.h"
 
 class ActiveEffect;
@@ -14,7 +15,6 @@ class PipboyObject;
 class PipboyStatsData;
 class PipboyThrottleManager;
 template <class T, class U> struct BSTDefaultScatterTable;
-template <class T, template <class> class U> class BSTSmartPointer;
 template <class T> class BSTEventSource;
 template <class T> struct BSTSmartPointerIntrusiveRefCount;
 template <class T> struct PipboyThrottleSettings;
@@ -33,7 +33,7 @@ public:
         PopulateActiveEffectsFunctor(const PipboyStatsData::PopulateActiveEffectsFunctor &arStatsData);
     public:
         PopulateActiveEffectsFunctor(PipboyStatsData &arStatsData);
-        BSContainer::ForEachResult operator()(const BSTSmartPointer<ActiveEffect, BSTSmartPointerIntrusiveRefCount> &arspEffect);
+        BSContainer::ForEachResult operator()(const BSTSmartPointer<ActiveEffect> &arspEffect);
     private:
         PipboyStatsData::PopulateActiveEffectsFunctor &operator=(const PipboyStatsData::PopulateActiveEffectsFunctor &);
         PipboyStatsData &rStatsData;
@@ -60,9 +60,9 @@ private:
     void UpdateEntry(const ActorValueInfo &arActorValue);
     const BSFixedString &GetKeyByActorValue(const ActorValueInfo &arActorValue);
     void PopulateActiveEffects();
-    void AddEffect(const BSTSmartPointer<ActiveEffect, BSTSmartPointerIntrusiveRefCount> &arspEffect);
-    void RemoveEffect(const BSTSmartPointer<ActiveEffect, BSTSmartPointerIntrusiveRefCount> &arspEffect);
-    void UpdateEffect(const BSTSmartPointer<ActiveEffect, BSTSmartPointerIntrusiveRefCount> &arspEffect);
+    void AddEffect(const BSTSmartPointer<ActiveEffect> &arspEffect);
+    void RemoveEffect(const BSTSmartPointer<ActiveEffect> &arspEffect);
+    void UpdateEffect(const BSTSmartPointer<ActiveEffect> &arspEffect);
     void operator=(const PipboyStatsData &);
 public:
     static const BSFixedString HeadConditionKeySC;
@@ -90,6 +90,6 @@ private:
     static const float UPDATE_THROTTLE_DELAY_MS;
     PipboyObject &rPlayerStatsObject;
     PipboyArray *pActiveEffectsArray;
-    BSTHashMap<MagicItem *, PipboyObject *, BSTDefaultScatterTable> ActiveEffectsMap;
-    BSTHashMap<BSTSmartPointer<ActiveEffect, BSTSmartPointerIntrusiveRefCount>, PipboyObject *, BSTDefaultScatterTable> ActiveEffectEntriesMap;
+    BSTHashMap<MagicItem *, PipboyObject *> ActiveEffectsMap;
+    BSTHashMap<BSTSmartPointer<ActiveEffect>, PipboyObject *> ActiveEffectEntriesMap;
 };

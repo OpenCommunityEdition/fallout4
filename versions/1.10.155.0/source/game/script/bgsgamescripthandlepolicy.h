@@ -9,8 +9,16 @@ class BSStorage;
 class TESFile;
 class TESForm;
 class TESObjectREFR;
-namespace BSScript { struct IObjectHandlePolicy; }
-namespace GameScript { class BaseHandleReaderWriter; class DataFileHandleReaderWriter; class SaveFileHandleReaderWriter; }
+
+namespace BSScript {
+struct IObjectHandlePolicy;
+}
+
+namespace GameScript {
+class BaseHandleReaderWriter;
+class DataFileHandleReaderWriter;
+class SaveFileHandleReaderWriter;
+}
 
 namespace GameScript {
 
@@ -37,13 +45,17 @@ public:
     static unsigned __int64 GetHandleForInventoryID(unsigned short ausUniqueID, unsigned int auiContainerFormID);
     static unsigned __int64 GetHandleForActiveEffectID(unsigned short ausEffectID, unsigned int auiTargetFormID);
     static unsigned __int64 GetHandleForInputEnableLayerID(unsigned int auiLayerID);
-    void GetInventoryObjOrFormFromHandle(unsigned __int64 ahCObj, TESObjectREFR *& arpContainer, unsigned short &arusUniqueID, TESForm *& arpForm);
-    void GetInventoryObjFromHandle(unsigned __int64 ahCObj, TESObjectREFR *& arpContainer, unsigned short &arusUniqueID, TESObjectREFR *& arpInWorldREFR);
+    void GetInventoryObjOrFormFromHandle(unsigned __int64 ahCObj, TESObjectREFR *& arpContainer, unsigned short &arusUniqueID,
+                                         TESForm *& arpForm);
+    void GetInventoryObjFromHandle(unsigned __int64 ahCObj, TESObjectREFR *& arpContainer, unsigned short &arusUniqueID,
+                                   TESObjectREFR *& arpInWorldREFR);
     void TemporaryPersistHandle(unsigned __int64 auiHandle);
+
     unsigned int GetPersistCount() const {
         BSAutoLock<BSSpinLock> kLock(kPersistLock);
         return kPersistRefCount.QSize();
     }
+
     void UpdatePersistence();
     void DropAllPersistenceData();
     void HandleSaveLoadRemap(unsigned int aOldFormID, unsigned int aNewFormID);

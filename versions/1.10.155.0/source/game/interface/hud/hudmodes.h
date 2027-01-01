@@ -6,7 +6,6 @@
 class BSTArrayHeapAllocator;
 class HUDModeType;
 struct HUDModeInitParams;
-template <class T, class U> class BSTArray;
 
 class HUDModeType {
 public:
@@ -28,8 +27,8 @@ private:
 };
 
 struct HUDModeEvent {
-    HUDModeEvent(const BSTArray<HUDModeType, BSTArrayHeapAllocator> &arHUDModesA) : pCurrentHUDModes(&arHUDModesA) {}
-    const BSTArray<HUDModeType, BSTArrayHeapAllocator> *pCurrentHUDModes;
+    HUDModeEvent(const BSTArray<HUDModeType> &arHUDModesA) : pCurrentHUDModes(&arHUDModesA) {}
+    const BSTArray<HUDModeType> *pCurrentHUDModes;
 };
 
 struct HUDModeInitParams {
@@ -47,12 +46,12 @@ public:
     HUDModes(const HUDModeInitParams &arInitParams);
     HUDModes();
     void Init(const HUDModeInitParams &arInitParams);
-    static bool PowerArmorCanBeVisible(const BSTArray<HUDModeType, BSTArrayHeapAllocator> &arModesA);
-    bool HiddenByDialogueCamera(const BSTArray<HUDModeType, BSTArrayHeapAllocator> &arModesA) const;
-    void OnHUDModesChanged(const BSTArray<HUDModeType, BSTArrayHeapAllocator> &arModesA);
+    static bool PowerArmorCanBeVisible(const BSTArray<HUDModeType> &arModesA);
+    bool HiddenByDialogueCamera(const BSTArray<HUDModeType> &arModesA) const;
+    void OnHUDModesChanged(const BSTArray<HUDModeType> &arModesA);
     bool QCanBeVisible() const { return bCanBeVisible; }
 private:
-    BSTArray<HUDModeType, BSTArrayHeapAllocator> ValidHUDModesA;
+    BSTArray<HUDModeType> ValidHUDModesA;
     POWER_ARMOR_HUD_VISIBILITY_RULE ePowerArmorHUDVisibilityRule;
     bool bCanBeVisible;
 };

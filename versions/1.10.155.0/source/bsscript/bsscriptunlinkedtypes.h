@@ -1,4 +1,5 @@
 #pragma once
+#include "bssystem/bstsmartpointer.h"
 #include "bscore/bsassert.h"
 #include "bscore/bscoretypes.h"
 #include "bscore/bsscraparray.h"
@@ -13,15 +14,40 @@
 #include "bssystem/bsfixedstring.h"
 
 class BSStorage;
-class BSTArrayHeapAllocator;
 class ScrapHeap;
-template <class T, template <class> class U> class BSTSmartPointer;
 template <class T> class BSTThreadScrapFunction;
-template <class T> struct BSTSmartPointerIntrusiveRefCount;
-namespace BSScript { class ErrorLogger; }
-namespace BSScript { namespace ByteCode { class Argument; }}
-namespace BSScript { namespace Internal { class ReadableStringTable; class StackIndexMap; class VDescTable; class WritableStringTable; }}
-namespace BSScript { namespace UnlinkedTypes { class Function; class InstructionBuilder; class InstructionStream; struct DebugInfo; struct FunctionDebugInfo; struct ObjStruct; struct ObjVariable; struct Object; struct Property; struct PropertyGroupInfo; struct StructOrderInfo; }}
+
+namespace BSScript {
+class ErrorLogger;
+}
+
+namespace BSScript {
+namespace ByteCode {
+class Argument;
+}}
+
+namespace BSScript {
+namespace Internal {
+class ReadableStringTable;
+class StackIndexMap;
+class VDescTable;
+class WritableStringTable;
+}}
+
+namespace BSScript {
+namespace UnlinkedTypes {
+class Function;
+class InstructionBuilder;
+class InstructionStream;
+struct DebugInfo;
+struct FunctionDebugInfo;
+struct ObjStruct;
+struct ObjVariable;
+struct Object;
+struct Property;
+struct PropertyGroupInfo;
+struct StructOrderInfo;
+}}
 
 #undef BS_FILE
 #define BS_FILE "g:\\_f4\\code\\gamesln\\bsscript\\BSScriptUnlinkedTypes.h"
@@ -53,20 +79,25 @@ public:
 private:
     InstructionStream(const InstructionStream &auiNumInstructions);
 public:
-    InstructionStream(const BSTArray<ByteCode::PackedInstructionStream::InstructionInfo, BSTArrayHeapAllocator> &akInstructions, const BSTArray<ByteCode::Argument, BSTArrayHeapAllocator> &akArguments);
+    InstructionStream(const BSTArray<ByteCode::PackedInstructionStream::InstructionInfo> &akInstructions,
+                      const BSTArray<ByteCode::Argument> &akArguments);
     InstructionStream(unsigned int auiNumInstructions);
     ~InstructionStream();
     unsigned int QInstructionCount() const { return uiNumInstructions; }
     void Swap(InstructionStream &arOther);
     void Clear();
-    void LookupVariables(const Internal::VDescTable &arLocalDesc, const Internal::StackIndexMap &arLocalMap, const BSTScrapHashMap<BSFixedString, unsigned int> *apMemberVariableLookup, ErrorLogger &arErrorLogger, const BSFixedString &asTypeName, const BSFixedString &asFunctionName);
-    void UnpackVariableIndices(const Internal::VDescTable &arLocalDesc, const BSScrapArray<BSFixedString> *apReverseMemberVariableLookup, ErrorLogger &arErrorLogger, const BSFixedString &asTypeName, const BSFixedString &asFunctionName);
+    void LookupVariables(const Internal::VDescTable &arLocalDesc, const Internal::StackIndexMap &arLocalMap,
+                         const BSTScrapHashMap<BSFixedString, unsigned int> *apMemberVariableLookup, ErrorLogger &arErrorLogger,
+                         const BSFixedString &asTypeName, const BSFixedString &asFunctionName);
+    void UnpackVariableIndices(const Internal::VDescTable &arLocalDesc, const BSScrapArray<BSFixedString> *apReverseMemberVariableLookup,
+                               ErrorLogger &arErrorLogger, const BSFixedString &asTypeName, const BSFixedString &asFunctionName);
     void BuildLinkedStreamAndClearSelf(ByteCode::PackedInstructionStream &arDestStream);
     void UnpackStream(const ByteCode::PackedInstructionStream &arSource);
     void ForEachInstruction(InstructionFunctor &apFunctor) const;
     void AddToStringTable(Internal::WritableStringTable &arStringTable) const;
     bool WriteToStorage(const Internal::WritableStringTable &aStringTable, BSStorage &arOutput) const;
-    bool ReadFromStorage(const Internal::ReadableStringTable &aStringTable, const BSStorage &aInput, unsigned char ucByteCodeMajorVersion, unsigned char ucByteCodeMinorVersion, const char *asFilename, ErrorLogger &arErrorLogger);
+    bool ReadFromStorage(const Internal::ReadableStringTable &aStringTable, const BSStorage &aInput, unsigned char ucByteCodeMajorVersion,
+                         unsigned char ucByteCodeMinorVersion, const char *asFilename, ErrorLogger &arErrorLogger);
 private:
     InstructionStream &operator=(const InstructionStream &);
     void AddArgument(const ByteCode::Argument &arArgument);
@@ -99,7 +130,7 @@ private:
     unsigned int uiNumArguments;
     ByteCode::PackedInstructionStream::InstructionInfo *pInstruction;
     bool bAllArgsValid;
-    BSTArray<ByteCode::Argument, BSTArrayHeapAllocator> AllArgumentsA;
+    BSTArray<ByteCode::Argument> AllArgumentsA;
 };
 
 class Function {
@@ -189,11 +220,16 @@ public:
     const InstructionStream &QInstructions() const { return FunctionCode; }
     InstructionStream &QInstructions() { return FunctionCode; }
     bool SignatureMatches(const Function &arOther) const;
-    bool ConvertFunction(const BSFixedString &aSourceFilename, const BSFixedString &aObjectName, const BSFixedString &aStateName, const BSFixedString &aFunctionName, const BSTScrapHashMap<BSFixedString, unsigned int> *apMemberVariableLookup, const BSTThreadScrapFunction<bool __cdecl(BSFixedString const &,TypeInfo &)> &aConvertTypeFunctor, BSScrapArray<unsigned int> *apLineNumbers, ErrorLogger &arErrorLogger, BSTSmartPointer<IFunction, BSTSmartPointerIntrusiveRefCount> &aspFuncOut);
-    void SetFromFunction(const BSTSmartPointer<IFunction, BSTSmartPointerIntrusiveRefCount> &apFunction, const BSScrapArray<BSFixedString> *apReverseMemberVariableLookupA, ErrorLogger &aErrorLogger);
+    bool ConvertFunction(const BSFixedString &aSourceFilename, const BSFixedString &aObjectName, const BSFixedString &aStateName,
+                         const BSFixedString &aFunctionName, const BSTScrapHashMap<BSFixedString, unsigned int> *apMemberVariableLookup,
+                         const BSTThreadScrapFunction<bool __cdecl(BSFixedString const &,TypeInfo &)> &aConvertTypeFunctor,
+                         BSScrapArray<unsigned int> *apLineNumbers, ErrorLogger &arErrorLogger, BSTSmartPointer<IFunction> &aspFuncOut);
+    void SetFromFunction(const BSTSmartPointer<IFunction> &apFunction, const BSScrapArray<BSFixedString> *apReverseMemberVariableLookupA,
+                         ErrorLogger &aErrorLogger);
     void AddToStringTable(Internal::WritableStringTable &arStringTable) const;
     bool WriteToStorage(const Internal::WritableStringTable &aStringTable, BSStorage &arOutput) const;
-    bool ReadFromStorage(const Internal::ReadableStringTable &aStringTable, const BSStorage &aInput, unsigned char aucByteCodeMajorVersion, unsigned char aucByteCodeMinorVersion, bool abReadDocString, const char *asFilename, ErrorLogger &arErrorLogger);
+    bool ReadFromStorage(const Internal::ReadableStringTable &aStringTable, const BSStorage &aInput, unsigned char aucByteCodeMajorVersion,
+                         unsigned char aucByteCodeMinorVersion, bool abReadDocString, const char *asFilename, ErrorLogger &arErrorLogger);
 private:
     Function &operator=(const Function &);
     BSFixedString sReturnType;

@@ -15,7 +15,7 @@ public:
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(Iterator);
         Iterator(const hknpConstraintManager &);
         void next();
-        bool isValid() const;
+        bool isValid() const { return m_index != 0x7FFFFFFF; }
         hkHandle<unsigned int, 2147483647, hknpConstraintIdDiscriminant> getConstraintId() const;
         const hknpConstraint &getConstraint() const;
     private:

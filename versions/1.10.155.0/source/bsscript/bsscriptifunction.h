@@ -2,10 +2,18 @@
 #include "bssystem/bstsmartpointer.h"
 
 class BSFixedString;
-template <class T, template <class> class U> class BSTSmartPointer;
-template <class T> struct BSTSmartPointerIntrusiveRefCount;
-namespace BSScript { class ErrorLogger; class Stack; class StackFrame; class TypeInfo; }
-namespace BSScript { namespace Internal { class VirtualMachine; }}
+
+namespace BSScript {
+class ErrorLogger;
+class Stack;
+class StackFrame;
+class TypeInfo;
+}
+
+namespace BSScript {
+namespace Internal {
+class VirtualMachine;
+}}
 
 namespace BSScript {
 
@@ -39,7 +47,7 @@ public:
     virtual unsigned int GetUserFlags() const = 0;
     virtual const BSFixedString &GetDocString() const = 0;
     virtual void InsertLocals(StackFrame &) const = 0;
-    virtual CallResult Call(const BSTSmartPointer<Stack, BSTSmartPointerIntrusiveRefCount> &, ErrorLogger &, Internal::VirtualMachine &, bool) const = 0;
+    virtual CallResult Call(const BSTSmartPointer<Stack> &, ErrorLogger &, Internal::VirtualMachine &, bool) const = 0;
     virtual const BSFixedString &GetSourceFilename() const = 0;
     virtual bool TranslateIPToLineNumber(unsigned int, unsigned int &) const = 0;
     virtual bool GetVarNameForStackIndex(unsigned int, BSFixedString &) const = 0;

@@ -5,7 +5,12 @@
 
 template <class T, template <class> class U> class BSTSmartPointer;
 template <class T> struct BSTSmartPointerAutoPtr;
-namespace BSScript { class MemoryPage; class SimpleAllocMemoryPagePolicy; struct IMemoryPagePolicy; }
+
+namespace BSScript {
+class MemoryPage;
+class SimpleAllocMemoryPagePolicy;
+struct IMemoryPagePolicy;
+}
 
 #undef BS_FILE
 #define BS_FILE "g:\\_f4\\code\\gamesln\\bsscript\\BSScriptMemoryPagePolicy.h"
@@ -20,14 +25,18 @@ public:
     MemoryPage(unsigned int auiSizeInBytes) : uiPageSize(auiSizeInBytes) {
         memset(QPageMemory(), 0, uiPageSize);
     }
+
     ~MemoryPage() {  }
+
     static void *operator new(unsigned __int64 auiObjectSize, unsigned int auiPageSizeInBytes) {
         return ourMalloc(auiObjectSize + auiPageSizeInBytes);
     }
+
     static void operator delete(void *apObject) {
         if (apObject)
             ourFree(apObject);
     }
+
     static void operator delete(void *, unsigned int);
     unsigned int QSize() const { return uiPageSize; }
     unsigned char *QPageMemory() { return reinterpret_cast<unsigned char *>(this + 1); }
@@ -60,11 +69,13 @@ public:
     IMemoryPagePolicy() {  }
 protected:
     IMemoryPagePolicy &operator=(const IMemoryPagePolicy &);
+
     static bool CreatePage(unsigned int uiSizeInBytes, BSTSmartPointer<MemoryPage, BSTSmartPointerAutoPtr> &apNewPage) {
         AutoMemContext tempMemContext(MC_VM_SYSTEM, true, BS_FILE, 135);
         apNewPage = new (uiSizeInBytes) MemoryPage(uiSizeInBytes);
         return apNewPage != 0;
     }
+
     static void PreparePageForDestruction(const BSTSmartPointer<MemoryPage, BSTSmartPointerAutoPtr> &apPage) {
         if (apPage)
             apPage->uiPageSize = 0;
@@ -74,7 +85,8 @@ protected:
 class SimpleAllocMemoryPagePolicy : public IMemoryPagePolicy {
     SimpleAllocMemoryPagePolicy(const SimpleAllocMemoryPagePolicy &);
 public:
-    SimpleAllocMemoryPagePolicy(unsigned int aMinPageSize, unsigned int aMaxPageSize, unsigned int aMaxAllocatedMemory, unsigned int aMaxStackDepth);
+    SimpleAllocMemoryPagePolicy(unsigned int aMinPageSize, unsigned int aMaxPageSize, unsigned int aMaxAllocatedMemory,
+                                unsigned int aMaxStackDepth);
     virtual ~SimpleAllocMemoryPagePolicy();
     unsigned int GetCurrentMemorySize() const { return uiCurrentMemorySize; }
     bool OutOfMemory() const { return bOutOfMemory; }
@@ -86,7 +98,8 @@ public:
     unsigned int QMaxStackDepth() const { return MaxStackDepthC; }
     virtual unsigned int MaximumPageSize() const;
     virtual unsigned int MaximumStackDepth() const;
-    virtual IMemoryPagePolicy::AllocationStatus AllocatePage(unsigned int auiSizeInBytes, IMemoryPagePolicy::NewPageStrategy aeStrategy, BSTSmartPointer<MemoryPage, BSTSmartPointerAutoPtr> &apNewPage);
+    virtual IMemoryPagePolicy::AllocationStatus AllocatePage(unsigned int auiSizeInBytes, IMemoryPagePolicy::NewPageStrategy aeStrategy,
+                                                             BSTSmartPointer<MemoryPage, BSTSmartPointerAutoPtr> &apNewPage);
     virtual IMemoryPagePolicy::AllocationStatus GetLargestAvailablePage(BSTSmartPointer<MemoryPage, BSTSmartPointerAutoPtr> &apNewPage);
     virtual void DisposePage(BSTSmartPointer<MemoryPage, BSTSmartPointerAutoPtr> &apOldPage);
 private:

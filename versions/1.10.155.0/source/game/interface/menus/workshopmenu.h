@@ -57,45 +57,45 @@ public:
     class FXWorkshopMenu : public BSGFxShaderFXTarget {
     public:
         FXWorkshopMenu(const Scaleform::GFx::Value &arFlashObject);
-        std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > HappyBackground1;
-        std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > HappyBackground2;
-        std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > HappyBackground3;
-        std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > HappyBackground4;
-        std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > HappyBackground5;
-        std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > HappyBackground6;
-        std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > HappyBackground7;
-        std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > HappyBackground8;
-        std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > ButtonBackground;
-        std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > IconCardBackground;
-        std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > RequirementsListBackground;
-        std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > HappinessPeopleBase;
-        std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > HappinessFoodBase;
-        std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > HappinessWaterBase;
-        std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > HappinessPowerBase;
-        std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > HappinessSafetyBase;
-        std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > HappinessBedsBase;
-        std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > HappinessHappyValue;
-        std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > HappinessHappyLabel;
-        std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > HappinessHappyIcon;
-        std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > HappinessHappyArrow;
-        std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > HappinessSizeBase;
-        std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > HappinessBarBrackets;
-        std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > RequirementsBase;
-        std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > ItemName;
-        std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > SelectionBracket;
-        std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > ItemCounts;
-        std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > NewRecipeIcon;
-        std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > IconCardBracketsAndText;
-        std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > ProducesIcons;
-        std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > RequiresIcon1;
-        std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > RequiresIcon2;
-        std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > AssignmentIcon;
-        std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > RowBrackets;
-        std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > DisplayPath;
-        std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > PerkPanel1;
-        std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > PerkPanel2;
-        std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > DescriptionBase;
-        std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > IconBackground;
+        std::unique_ptr<BSGFxShaderFXTarget> HappyBackground1;
+        std::unique_ptr<BSGFxShaderFXTarget> HappyBackground2;
+        std::unique_ptr<BSGFxShaderFXTarget> HappyBackground3;
+        std::unique_ptr<BSGFxShaderFXTarget> HappyBackground4;
+        std::unique_ptr<BSGFxShaderFXTarget> HappyBackground5;
+        std::unique_ptr<BSGFxShaderFXTarget> HappyBackground6;
+        std::unique_ptr<BSGFxShaderFXTarget> HappyBackground7;
+        std::unique_ptr<BSGFxShaderFXTarget> HappyBackground8;
+        std::unique_ptr<BSGFxShaderFXTarget> ButtonBackground;
+        std::unique_ptr<BSGFxShaderFXTarget> IconCardBackground;
+        std::unique_ptr<BSGFxShaderFXTarget> RequirementsListBackground;
+        std::unique_ptr<BSGFxShaderFXTarget> HappinessPeopleBase;
+        std::unique_ptr<BSGFxShaderFXTarget> HappinessFoodBase;
+        std::unique_ptr<BSGFxShaderFXTarget> HappinessWaterBase;
+        std::unique_ptr<BSGFxShaderFXTarget> HappinessPowerBase;
+        std::unique_ptr<BSGFxShaderFXTarget> HappinessSafetyBase;
+        std::unique_ptr<BSGFxShaderFXTarget> HappinessBedsBase;
+        std::unique_ptr<BSGFxShaderFXTarget> HappinessHappyValue;
+        std::unique_ptr<BSGFxShaderFXTarget> HappinessHappyLabel;
+        std::unique_ptr<BSGFxShaderFXTarget> HappinessHappyIcon;
+        std::unique_ptr<BSGFxShaderFXTarget> HappinessHappyArrow;
+        std::unique_ptr<BSGFxShaderFXTarget> HappinessSizeBase;
+        std::unique_ptr<BSGFxShaderFXTarget> HappinessBarBrackets;
+        std::unique_ptr<BSGFxShaderFXTarget> RequirementsBase;
+        std::unique_ptr<BSGFxShaderFXTarget> ItemName;
+        std::unique_ptr<BSGFxShaderFXTarget> SelectionBracket;
+        std::unique_ptr<BSGFxShaderFXTarget> ItemCounts;
+        std::unique_ptr<BSGFxShaderFXTarget> NewRecipeIcon;
+        std::unique_ptr<BSGFxShaderFXTarget> IconCardBracketsAndText;
+        std::unique_ptr<BSGFxShaderFXTarget> ProducesIcons;
+        std::unique_ptr<BSGFxShaderFXTarget> RequiresIcon1;
+        std::unique_ptr<BSGFxShaderFXTarget> RequiresIcon2;
+        std::unique_ptr<BSGFxShaderFXTarget> AssignmentIcon;
+        std::unique_ptr<BSGFxShaderFXTarget> RowBrackets;
+        std::unique_ptr<BSGFxShaderFXTarget> DisplayPath;
+        std::unique_ptr<BSGFxShaderFXTarget> PerkPanel1;
+        std::unique_ptr<BSGFxShaderFXTarget> PerkPanel2;
+        std::unique_ptr<BSGFxShaderFXTarget> DescriptionBase;
+        std::unique_ptr<BSGFxShaderFXTarget> IconBackground;
     };
     WorkshopMenu(const UIMessage &);
     virtual ~WorkshopMenu();
@@ -126,7 +126,7 @@ protected:
     virtual void OnMenuStackChanged(const BSFixedString &arTopMenuName, bool abPassesTopMenuTest);
     void InitialLoadDisplay3D();
     void AddLoadTask(
-                     BSTArray<BSTTuple<NiPointer<nsInventory3DManager::NewInventoryMenuItemLoadTask>, NiPoint3>, BSTArrayHeapAllocator> &arLoadTaskA,
+                     BSTArray<BSTTuple<NiPointer<nsInventory3DManager::NewInventoryMenuItemLoadTask>, NiPoint3> > &arLoadTaskA,
                      TESForm *apForm, unsigned short auiRow, unsigned int auiPos, unsigned int auiAvailableCount,
                      unsigned int auiUnadjustedColumn, unsigned int auiUniqueIndex);
     void LoadDisplay3D(bool, bool);
@@ -148,16 +148,16 @@ protected:
     void UpdateHappinessBar();
     static const unsigned int uiMaxRowCount_C;
     static const unsigned int uiMaxDisplayModels_C;
-    BSTArray<NiPoint3, BSTArrayHeapAllocator> Item3DPositions[4];
-    BSTArray<BSTTuple<DisplayItemModel, TESObjectREFR *>, BSTArrayHeapAllocator> DisplayItemModelsA;
+    BSTArray<NiPoint3> Item3DPositions[4];
+    BSTArray<BSTTuple<DisplayItemModel, TESObjectREFR *> > DisplayItemModelsA;
     BSTArray<UIShaderFXInfo, BSTAlignedHeapArrayAllocator<16>::Allocator> IconBG_CachedColorFXInfosA;
     BSTArray<UIShaderFXInfo, BSTAlignedHeapArrayAllocator<16>::Allocator> IconBG_CachedBackgroundFXInfosA;
     BSReadWriteLock IconBG_CachedQuadsLock;
     Inventory3DManager _3DModelManager;
-    BSTArray<BSTTuple<NiPointer<nsInventory3DManager::NewInventoryMenuItemLoadTask>, NiPoint3>, BSTArrayHeapAllocator> spLoadTaskA;
+    BSTArray<BSTTuple<NiPointer<nsInventory3DManager::NewInventoryMenuItemLoadTask>, NiPoint3> > spLoadTaskA;
     BSTInterpolator<float, EaseOutInterpolator, GetCurrentPositionFunctor> UpDownGlassAnimationInterpolator;
     BSTInterpolator<float, EaseOutInterpolator, GetCurrentPositionFunctor> LeftRightGlassAnimationInterpolator[4];
-    BSTSmartPointer<WorkshopMenuGeometry, BSTSmartPointerIntrusiveRefCount> spDisplayGeometry;
+    BSTSmartPointer<WorkshopMenuGeometry> spDisplayGeometry;
     BSFixedString DPadInput;
     BGSListForm IncludeList;
     BGSListForm ExcludeList;
@@ -173,7 +173,7 @@ protected:
     bool bMotionBlurActive;
     bool bExitDebounce;
 private:
-    std::unique_ptr<WorkshopMenu::FXWorkshopMenu, std::default_delete<WorkshopMenu::FXWorkshopMenu> > pWorkshopMenuBase;
+    std::unique_ptr<WorkshopMenu::FXWorkshopMenu> pWorkshopMenuBase;
 };
 
 class WorkshopMenuGeometry : public SimpleAnimationGraphManagerHolder, public BSIntrusiveRefCounted {

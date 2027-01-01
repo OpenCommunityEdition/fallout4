@@ -1,4 +1,7 @@
 #pragma once
+#include "bsmain/bsmodeldb.h"
+#include "bscore/bstscattertable.h"
+#include "bscore/bsthashmap.h"
 #include <functional>
 #include "bscore/bstarray.h"
 #include "bsmain/iomanagerdef.h"

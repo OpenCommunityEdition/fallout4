@@ -38,18 +38,20 @@ public:
     hknpBSCharacterRigidBody(const hknpCharacterRigidBodyCinfo &arInfo);
     virtual ~hknpBSCharacterRigidBody();
     void *getUserData() const;
-    void setUserData(void *apData);
+    void setUserData(void *apData) { m_userData = apData; }
     void setWorld(hknpBSWorld *apWorld);
     void setBodyId(hknpBodyId aBodyId);
     virtual hknpCharacterSurfaceInfo::SupportedState findSupportingContacts(const hkStepInfo &stepInfo, hkArray<int, hkContainerHeapAllocator> &contactIndicesOut) const;
     virtual void getGround(const hkArray<int, hkContainerHeapAllocator> &contactIndices, hknpCharacterSurfaceInfo &ground) const;
     void addWorldSubscriptions();
     void removeWorldSubscriptions();
-    bool getSubscribedToWorld() const;
+    bool getSubscribedToWorld() const { return m_subscribedToWorld; }
     void BetweenPhysicsCollideAndSolve(hknpWorld *, hknpSolverData *, hkArray<hknpCharacterRigidBody::ContactPointInfo, hkContainerHeapAllocator> &);
     static void BetweenPhysicsCollideAndSolve_Finish(const BSTArray<bhkCharRigidBodyManager::ThreadLocalCharRBDeferredCmds, BSTAlignedHeapArrayAllocator<16>::Allocator> *apDeferredCommandsA);
-    void setDeferredCommandsBuffer(bhkCharRigidBodyManager::ThreadLocalCharRBDeferredCmds *apDeferredCommands);
-    bhkCharRigidBodyManager::ThreadLocalCharRBDeferredCmds *getDeferredCommandsBuffer();
+    void setDeferredCommandsBuffer(bhkCharRigidBodyManager::ThreadLocalCharRBDeferredCmds *apDeferredCommands) {
+        pDeferredCommands = apDeferredCommands;
+    }
+    bhkCharRigidBodyManager::ThreadLocalCharRBDeferredCmds *getDeferredCommandsBuffer() { return pDeferredCommands; }
     hkArray<hknpCharacterRigidBody::ContactPointInfo, hkContainerHeapAllocator> StairContactA;
     hkArray<hknpCharacterRigidBody::ContactPointInfo, hkContainerHeapAllocator> DynamicBodyContactA;
 protected:
@@ -60,7 +62,7 @@ protected:
 
 class bhkCharacterRigidBody : public NiObject {
 public:
-    virtual const NiRTTI *GetRTTI() const;
+    virtual const NiRTTI *GetRTTI() const { return &ms_RTTI; }
     bhkCharacterRigidBody(const bhkCharacterRigidBodyCinfo &);
     bhkCharacterRigidBody();
     virtual ~bhkCharacterRigidBody();

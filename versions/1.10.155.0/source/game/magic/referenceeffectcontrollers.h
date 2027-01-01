@@ -68,15 +68,15 @@ protected:
 class OwnedController : public ReferenceEffectController {
 public:
     OwnedController(TESObjectREFR *apTarget, BGSArtObject *apShader, TESObjectREFR *apFacingTarget, NiAVObject *apAttachRootOverride)
-        : pShader(nullptr), pArt(apShader), spAttachRootOverride(apAttachRootOverride),
-          hFacingTarget(BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetHandle(apFacingTarget)) {
+        : pShader(nullptr), pArt(apShader), spAttachRootOverride(apAttachRootOverride) {
+        hFacingTarget = BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetHandle(apFacingTarget);
         SetTargetReference(apTarget);
         UpdateAttachRootOverride();
     }
 
     OwnedController(TESObjectREFR *apTarget, TESEffectShader *apShader, TESObjectREFR *apFacingTarget, NiAVObject *apAttachRootOverride)
-        : pShader(apShader), pArt(nullptr), spAttachRootOverride(apAttachRootOverride),
-          hFacingTarget(BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetHandle(apFacingTarget)) {
+        : pShader(apShader), pArt(nullptr), spAttachRootOverride(apAttachRootOverride) {
+        hFacingTarget = BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetHandle(apFacingTarget);
         SetTargetReference(apTarget);
         UpdateAttachRootOverride();
     }
@@ -99,8 +99,8 @@ private:
     TESEffectShader *pShader;
     BGSArtObject *pArt;
     NiPointer<NiAVObject> spAttachRootOverride;
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hTarget;
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hFacingTarget;
+    BSPointerHandle<TESObjectREFR> hTarget;
+    BSPointerHandle<TESObjectREFR> hFacingTarget;
 };
 
 class OwnedCameraEffectController : public OwnedController {
@@ -152,7 +152,7 @@ protected:
 private:
     ActiveEffect *pEffect;
     NiPoint3 WindPoint;
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hTarget;
+    BSPointerHandle<TESObjectREFR> hTarget;
 };
 
 class WeaponEnchantmentController : public ReferenceEffectController {

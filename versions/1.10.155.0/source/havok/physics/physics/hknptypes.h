@@ -51,8 +51,11 @@ struct hknpShapeKeyPath {
         const unsigned int maskedOldKey = m_key & hknpShapeKeyPath_usedBitsMaskTable[m_size];
         return shiftedSubkey | maskedOldKey;
     }
-    unsigned int getKey() const;
-    void setFromKey(unsigned int, int);
+    unsigned int getKey() const { return m_key; }
+    void setFromKey(unsigned int key, int size) {
+        m_key = key;
+        m_size = size;
+    }
     void setUnusedBits();
     int getKeySize() const;
 protected:
@@ -107,8 +110,8 @@ struct hknpAngularTimType {
     void setFromFloatCeil(float);
     float toFloat() const;
     void setFromInt(int);
-    int toInt() const;
-    void setFrom8Bit(unsigned char);
+    int toInt() const { return m_value; }
+    void setFrom8Bit(unsigned char value) { m_value = value; }
     unsigned char to8Bit() const;
     unsigned char m_value;
 };

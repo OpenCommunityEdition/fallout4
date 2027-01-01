@@ -25,7 +25,7 @@ class hkcdPlanarGeometry : public hkcdPlanarEntity {
 public:
     struct VertexStorage : public hkReferencedObject, public hkArray<hkVector4d, hkContainerHeapAllocator> {
         HK_DECLARE_CLASS_ALLOCATOR(VertexStorage);
-        virtual ~VertexStorage();
+        virtual ~VertexStorage() {}
     };
     typedef hkHandle<unsigned int, 536870911, hkcdPlanarGeometryPolygonCollection::VertexIdDiscriminant> VertexId;
     HK_DECLARE_CLASS_ALLOCATOR(hkcdPlanarGeometry);

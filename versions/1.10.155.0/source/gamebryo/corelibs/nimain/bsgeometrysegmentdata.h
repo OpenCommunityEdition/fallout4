@@ -190,7 +190,7 @@ public:
         if (spSharedData)
             spSharedData->bProcessedCutOffsets = abProcessed;
     }
-    bool QProcessedCutOffsets() const { return spSharedData && spSharedData->bProcessedCutOffsets; }
+    bool QProcessedCutOffsets() const { return spSharedData ? spSharedData->bProcessedCutOffsets : false; }
     void SetValidCutOffset(const unsigned int auiSegmentIndex, const unsigned int auiSubSegmentIndex, const unsigned int auiEntry, const float afCutOffset) const;
     float GetValidCutOffset(const unsigned int auiSegmentIndex, const unsigned int auiSubSegmentIndex, const unsigned int auiEntry) const;
     float FindClosestValidCutOffset(const unsigned int auiSegmentIndex, const BSFixedString &arBoneName, const float afCutOffset) const;
@@ -210,8 +210,9 @@ public:
             arStartIndex = 0;
             arNumPrimitives = uiTotalNumPrimitives;
         } else {
-            arStartIndex = pSegmentDrawData[auiDrawCallIndex].uiStartIndex;
-            arNumPrimitives = pSegmentDrawData[auiDrawCallIndex].uiNumPrimitives;
+            const DrawData &rDraw = pSegmentDrawData[auiDrawCallIndex];
+            arStartIndex = rDraw.uiStartIndex;
+            arNumPrimitives = rDraw.uiNumPrimitives;
         }
     }
     void GetDebugColor(NiColorA &arOutDebugColor) const;
@@ -235,7 +236,7 @@ private:
                 unsigned int uiStart = spSharedData->pSegmentStarts[uiSegment];
                 if (auiSubSegmentIndex == 255)
                     uiResult = uiStart;
-                else if (auiSubSegmentIndex < pSegments[uiStart].uiChildCount)
+                else if (pSegments[uiStart].uiChildCount > auiSubSegmentIndex)
                     uiResult = uiStart + auiSubSegmentIndex + 1;
             } else if (auiSubSegmentIndex == 255) {
                 uiResult = uiSegment;

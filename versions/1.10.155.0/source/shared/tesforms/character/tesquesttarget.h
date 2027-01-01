@@ -49,7 +49,7 @@ public:
     void SetHostile(bool);
     bool QStraightLinePath() const { return (cFlags & 0x4) > 0; }
     void SetStraightLinePath(bool);
-    bool IsEmpty() const;
+    bool IsEmpty() const { return TargetA.QSize() == 0; }
     const TESQuestTarget::REF_DATA *GetRefData(unsigned int auiIndex) const;
     void UpdateTargetArray(const TESQuest &arQuest, ConditionCheckParams *apCheckParams, bool abForceRepath);
     void UpdateTargetRef(TESObjectREFR *apUpdateRef);

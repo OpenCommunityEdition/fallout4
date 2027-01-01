@@ -39,8 +39,8 @@ public:
     virtual bool SetMinSlopeDegrees(const unsigned char acMinSlopeDegrees);
     virtual unsigned char GetMaxSlopeDegrees() const { return Data.cMaxSlopeDegrees; }
     virtual bool SetMaxSlopeDegrees(const unsigned char acMaxSlopeDegrees);
-    virtual float GetMinSlope() const;
-    virtual float GetMaxSlope() const;
+    virtual float GetMinSlope() const { return static_cast<float>(Data.cMinSlopeDegrees) * 0.017453292f; }
+    virtual float GetMaxSlope() const { return static_cast<float>(Data.cMaxSlopeDegrees) * 0.017453292f; }
     virtual unsigned short GetDistanceFromWaterLevel() const { return Data.sDistanceFromWaterLevel; }
     virtual void SetDistanceFromWaterLevel(const unsigned short asDistanceFromWaterLevel);
     virtual TESGrass::GRASS_WATER_STATE GetUnderwaterState() const { return Data.eUnderwater; }
@@ -53,12 +53,27 @@ public:
     virtual bool SetColorRange(const float afRange);
     virtual float GetWavePeriod() const { return Data.fWavePeriod; }
     virtual bool SetWavePeriod(const float afPeriod);
-    virtual bool GetVertexLighting() const { return Data.cFlags & 1; }
-    virtual void SetVertexLighting(bool abFlag);
-    virtual bool GetUniformScaling() const { return (Data.cFlags >> 1) & 1; }
-    virtual void SetUniformScaling(bool abFlag);
-    virtual bool GetFitToSlope() const { return (Data.cFlags >> 2) & 1; }
-    virtual void SetFitToSlope(bool abFlag);
+    virtual bool GetVertexLighting() const { return (Data.cFlags & 1) ? true : false; }
+    virtual void SetVertexLighting(bool abFlag) {
+        if (abFlag)
+            Data.cFlags |= 0x1;
+        else
+            Data.cFlags &= ~0x1;
+    }
+    virtual bool GetUniformScaling() const { return (Data.cFlags & 0x2) ? true : false; }
+    virtual void SetUniformScaling(bool abFlag) {
+        if (abFlag)
+            Data.cFlags |= 0x2;
+        else
+            Data.cFlags &= ~0x2;
+    }
+    virtual bool GetFitToSlope() const { return (Data.cFlags & 0x4) ? true : false; }
+    virtual void SetFitToSlope(bool abFlag) {
+        if (abFlag)
+            Data.cFlags |= 0x4;
+        else
+            Data.cFlags &= ~0x4;
+    }
 protected:
     TESGrass::GRASS_DATA *GetData();
 public:

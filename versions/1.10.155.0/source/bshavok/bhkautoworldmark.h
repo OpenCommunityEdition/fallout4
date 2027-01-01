@@ -16,7 +16,7 @@ public:
     bhkAutoWorldMark(const bhkWorld *apWorld, MarkType aeMark);
     bhkAutoWorldMark();
     const bhkAutoWorldMark &operator=(const bhkAutoWorldMark &aRhs);
-    ~bhkAutoWorldMark();
+    ~bhkAutoWorldMark() {}
     static void SetHavokStepMTSection(bool aUseEmptyMarks);
 private:
     void MarkWorld() const;

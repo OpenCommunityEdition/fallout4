@@ -1,4 +1,5 @@
 #pragma once
+#include "bscore/bsassert.h"
 #include "bscore/bscoremath.h"
 #include "bscore/bscoretypes.h"
 #include "bscore/bscoreutils.h"
@@ -10,6 +11,9 @@
 #include <string.h>
 #include <utility>
 #include <wchar.h>
+
+#undef BS_FILE
+#define BS_FILE "g:\\_F4\\Code\\GameSln\\BSCore/BSString.h"
 
 // The string functions of the C library under the names of the game.
 inline int BSstrcmp(const char *apLeft, const char *apRight) { return strcmp(apLeft, apRight); }
@@ -183,14 +187,24 @@ public:
         T *pOldString = pString;
         if (auiMaxLen > QMaxLength()) {
             SetMaxLength(MemoryManagementType::Allocate(auiMaxLen, pString));
+#ifdef F4_BETA
+            if (auiMaxLen > QMaxLength())
+                BSCoreMessage::Warning("BSString::Set(): Could not allocate full amount of memory asked for with aiMaxLen.");
+#endif
             auiMaxLen = BSMIN(QMaxLength(), auiMaxLen);
         }
         if (auiMaxLen <= uiLength)
             uiLength = auiMaxLen - 1;
+        BSASSERT(739, auiMaxLen ? auiMaxLen > uiLength : uiLength == 0,
+                 "The length of the string copy should be less than the size of the buffer (or both 0)");
+        BSASSERT(740, auiMaxLen <= QMaxLength(),
+                 "The local max length (calculated or passed in) is greater than the string buffer's max length.");
 
         if (pString) {
             if (apString) {
                 if (QMaxLength() >= 1) {
+                    BSASSERT(745, QMaxLength() > uiLength,
+                             "The length of the local buffer should always be at least one more than the length of the string copied.");
                     CopyFrom(0, apString, uiLength);
                     pString[uiLength] = 0;
                     SetLength(uiLength);
@@ -220,9 +234,12 @@ public:
 
     int VSPrintF(const T *apFormat, va_list aList) {
         T acBuffer[4096];
-        if (BSstrlen(apFormat) > sizeof(acBuffer))
+        if (BSstrlen(apFormat) > sizeof(acBuffer)) {
+            BSASSERT(785, false, "String passed to VSPrintF has overflowed its max size");
             const_cast<T *>(apFormat)[sizeof(acBuffer) - 1] = 0;
+        }
         int iResult = vsprintf_s(acBuffer, sizeof(acBuffer), apFormat, aList);
+        BSASSERT(795, iResult >= 0, "String processing error.");
         Set(acBuffer);
         return iResult;
     }
@@ -258,6 +275,7 @@ public:
     }
 
     void SetChar(size_t auiIndex, const T &arChar) {
+        BSASSERT(852, auiIndex < QLength(), "Tried to set a character outside the range of the string.");
         if (pString && auiIndex < QLength()) {
             pString[auiIndex] = arChar;
             if (arChar == 0)
@@ -299,6 +317,9 @@ public:
                 uiNewLength = BSMIN(uiNewLength, QMaxLength() - 1);
                 uiAdded = uiNewLength - QLength();
             }
+
+            BSASSERT(885, uiNewLength < QMaxLength(), "The total calculated length of the string exceeds the local buffer length.");
+            BSASSERT(886, uiAdded < QMaxLength() - QLength(), "Attempting to copy more elements than spaces in the local buffer.");
 
             if (pString) {
                 CopyFrom(QLength(), apString, uiAdded);

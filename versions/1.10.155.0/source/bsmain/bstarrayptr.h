@@ -1,19 +1,29 @@
 #pragma once
 #include "bscore/bstarray.h"
 
-class BSTArrayHeapAllocator;
-template <class T, class U> class BSTArrayRefCounted;
-
+// An array that several owners share: the last DecRefCount deletes it.
 template <class T, class U>
-class BSTArrayRefCounted : public BSTArray<T, BSTArrayHeapAllocator> {
-protected:
-    BSTArrayRefCounted(const BSTArrayRefCounted<T, BSTArrayHeapAllocator> &);
+class BSTArrayRefCounted : public BSTArray<T, U> {
 public:
-    BSTArrayRefCounted(unsigned int, unsigned int);
-    BSTArrayRefCounted();
-    ~BSTArrayRefCounted();
-    void IncRefCount();
-    void DecRefCount();
+    BSTArrayRefCounted() : m_uiRefCount(0) {}
+    BSTArrayRefCounted(unsigned int auiReserveSize, unsigned int auiInitialSize)
+        : BSTArray<T, U>(auiReserveSize, auiInitialSize), m_uiRefCount(0) {}
+
+    ~BSTArrayRefCounted() {
+        this->Clear(true);
+        m_uiRefCount = 0;
+    }
+
+    void IncRefCount() { InterlockedIncrement(&m_uiRefCount); }
+
+    void DecRefCount() {
+        if (InterlockedDecrement(&m_uiRefCount) == 0)
+            delete this;
+    }
+
+protected:
+    BSTArrayRefCounted(const BSTArrayRefCounted<T, U> &);
+
 private:
-    unsigned int m_uiRefCount;
+    volatile unsigned int m_uiRefCount;
 };

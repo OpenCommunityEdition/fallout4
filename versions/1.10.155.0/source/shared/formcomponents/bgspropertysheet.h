@@ -13,7 +13,7 @@ namespace BGSTypedFormValuePair { union SharedVal; }
 
 class BGSPropertySheet : public BaseFormComponent {
 public:
-    BGSPropertySheet();
+    BGSPropertySheet() : pProperties(0) {}
     virtual ~BGSPropertySheet();
     static unsigned int GetComponentType();
     virtual unsigned int GetFormComponentType() const { return 'SRPC'; }

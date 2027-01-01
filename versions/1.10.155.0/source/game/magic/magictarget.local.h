@@ -12,24 +12,23 @@ class BSTArrayHeapAllocator;
 class EffectItem;
 class KeywordDispelFunctor;
 class MagicItem;
-template <class T, template <class> class U> class BSTSmartPointer;
 template <class T> struct BSTSmartPointerIntrusiveRefCount;
 
 class KeywordDispelFunctor {
 public:
     KeywordDispelFunctor(ActiveEffect &arThisEffect);
     BSContainer::ForEachResult operator()(BGSKeyword *arspActiveEffect);
-    BSContainer::ForEachResult operator()(const BSTSmartPointer<ActiveEffect, BSTSmartPointerIntrusiveRefCount> &arspActiveEffect);
+    BSContainer::ForEachResult operator()(const BSTSmartPointer<ActiveEffect> &arspActiveEffect);
 private:
     KeywordDispelFunctor & operator=(const KeywordDispelFunctor &);
-    BSTSmartPointer<ActiveEffect, BSTSmartPointerIntrusiveRefCount> spThisEffect;
+    BSTSmartPointer<ActiveEffect> spThisEffect;
     BGSKeyword *pCurrentKeyword;
 };
 
 class IsSpellTargetFunctor {
 public:
     IsSpellTargetFunctor(MagicItem *apSpell);
-    BSContainer::ForEachResult operator()(const BSTSmartPointer<ActiveEffect, BSTSmartPointerIntrusiveRefCount> &arspEffect);
+    BSContainer::ForEachResult operator()(const BSTSmartPointer<ActiveEffect> &arspEffect);
     bool QFound() const;
 private:
     MagicItem *pCheckSpell;
@@ -39,7 +38,7 @@ private:
 class IsSpellTypeTargetFunctor {
 public:
     IsSpellTypeTargetFunctor(MagicSystem::SpellType aeSpellType);
-    BSContainer::ForEachResult operator()(const BSTSmartPointer<ActiveEffect, BSTSmartPointerIntrusiveRefCount> &arspEffect);
+    BSContainer::ForEachResult operator()(const BSTSmartPointer<ActiveEffect> &arspEffect);
     bool QFound() const;
 private:
     MagicSystem::SpellType eSpellType;
@@ -49,7 +48,7 @@ private:
 class FindEffectKeywordOnTargetFunctor : public MagicItemFindKeywordFunctor {
 public:
     FindEffectKeywordOnTargetFunctor(const BGSKeyword *apKeyword);
-    BSContainer::ForEachResult operator()(const BSTSmartPointer<ActiveEffect, BSTSmartPointerIntrusiveRefCount> &arspEffect);
+    BSContainer::ForEachResult operator()(const BSTSmartPointer<ActiveEffect> &arspEffect);
     MagicItem *QSpell() const;
 private:
     MagicItem *pSpell;
@@ -59,9 +58,9 @@ namespace {
 
 struct HasSameUsageEffect {
     HasSameUsageEffect(const EffectItem *);
-    BSContainer::ForEachResult operator()(const BSTSmartPointer<ActiveEffect, BSTSmartPointerIntrusiveRefCount> &);
+    BSContainer::ForEachResult operator()(const BSTSmartPointer<ActiveEffect> &);
     const EffectItem *pUsage;
-    BSTSmartPointer<ActiveEffect, BSTSmartPointerIntrusiveRefCount> spFoundEffect;
+    BSTSmartPointer<ActiveEffect> spFoundEffect;
 };
 
 struct ResetElapsedTimeMatchingEffects {
@@ -69,7 +68,7 @@ private:
     ResetElapsedTimeMatchingEffects(const ResetElapsedTimeMatchingEffects &);
 public:
     ResetElapsedTimeMatchingEffects(const MagicTarget::AddTargetData &, float);
-    BSContainer::ForEachResult operator()(const BSTSmartPointer<ActiveEffect, BSTSmartPointerIntrusiveRefCount> &);
+    BSContainer::ForEachResult operator()(const BSTSmartPointer<ActiveEffect> &);
 private:
     ResetElapsedTimeMatchingEffects & operator=(const ResetElapsedTimeMatchingEffects &);
 public:
@@ -85,13 +84,13 @@ namespace StartSpellHelpers {
 class EffectGatherFunctor {
 public:
     EffectGatherFunctor();
-    BSTArray<BSTSmartPointer<ActiveEffect, BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator> ResultsA;
+    BSTArray<BSTSmartPointer<ActiveEffect> > ResultsA;
 };
 
 class SpellEffectGatherFunctor : public StartSpellHelpers::EffectGatherFunctor {
 public:
     SpellEffectGatherFunctor(MagicItem *apSpell);
-    BSContainer::ForEachResult operator()(const BSTSmartPointer<ActiveEffect, BSTSmartPointerIntrusiveRefCount> &arspEffect);
+    BSContainer::ForEachResult operator()(const BSTSmartPointer<ActiveEffect> &arspEffect);
 private:
     MagicItem *pSpell;
 };
@@ -99,7 +98,7 @@ private:
 class DoneEffectGatherFunctor : public StartSpellHelpers::EffectGatherFunctor {
 public:
     DoneEffectGatherFunctor();
-    BSContainer::ForEachResult operator()(const BSTSmartPointer<ActiveEffect, BSTSmartPointerIntrusiveRefCount> &arspEffect);
+    BSContainer::ForEachResult operator()(const BSTSmartPointer<ActiveEffect> &arspEffect);
 };
 
 }  // namespace StartSpellHelpers
@@ -109,7 +108,7 @@ namespace {
 class DispelEffectFunctor {
 public:
     DispelEffectFunctor(bool);
-    BSContainer::ForEachResult operator()(const BSTSmartPointer<ActiveEffect, BSTSmartPointerIntrusiveRefCount> &);
+    BSContainer::ForEachResult operator()(const BSTSmartPointer<ActiveEffect> &);
 private:
     bool bDispelImmediately;
 };
@@ -119,15 +118,15 @@ private:
 class FindActiveEffectByIDFunctor {
 public:
     FindActiveEffectByIDFunctor(unsigned short ausID);
-    BSContainer::ForEachResult operator()(const BSTSmartPointer<ActiveEffect, BSTSmartPointerIntrusiveRefCount> &arspEffect);
+    BSContainer::ForEachResult operator()(const BSTSmartPointer<ActiveEffect> &arspEffect);
     ActiveEffect *QFoundEffect() const;
 private:
     unsigned short usID;
-    BSTSmartPointer<ActiveEffect, BSTSmartPointerIntrusiveRefCount> spFoundEffect;
+    BSTSmartPointer<ActiveEffect> spFoundEffect;
 };
 
 struct EffectsCausingDamageFunctor {
     EffectsCausingDamageFunctor();
-    BSContainer::ForEachResult operator()(const BSTSmartPointer<ActiveEffect, BSTSmartPointerIntrusiveRefCount> &);
+    BSContainer::ForEachResult operator()(const BSTSmartPointer<ActiveEffect> &);
     bool bFound;
 };

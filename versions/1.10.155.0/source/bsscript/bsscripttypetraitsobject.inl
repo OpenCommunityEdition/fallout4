@@ -13,7 +13,8 @@ namespace BSScript {
 namespace Internal {
 
 template <class T>
-static void BindCObject(const BSTSmartPointer<Object> &apScriptObj, const T *akCObj, const IObjectHandlePolicy &akHandlePolicy, IVirtualMachine &arVM) {
+static void BindCObject(const BSTSmartPointer<Object> &apScriptObj, const T *akCObj, const IObjectHandlePolicy &akHandlePolicy,
+                        IVirtualMachine &arVM) {
     unsigned int uiTargetTypeID = 0;
     BSTSmartPointer<ObjectTypeInfo> pObjType;
     apScriptObj->QObjectType(pObjType);
@@ -127,21 +128,24 @@ struct TypeTraits<T *> {
         bool bIsObj = akVar.QType().GetRawType() == TypeInfo::OBJECT;
         if (bIsObj) {
             const BSTSmartPointer<Object> &pObj = akVar.AsObjectReference();
-            bIsObj = bIsObj && pObj != 0 && Object::pHandlePolicy->HandleIsType(T::uiTypeID, pObj->GetHandle());
+            bIsObj = pObj != 0 && Object::pHandlePolicy->HandleIsType(T::uiTypeID, pObj->GetHandle());
         }
-        return bIsObj;
+        if (bIsObj)
+            return true;
+        return false;
     }
 
     static T *ExtractFromVariable(const Variable &akVar, IVirtualMachine &arVM) {
+        T *pRetVal = 0;
         if (TypeMatches(akVar, arVM)) {
             const BSTSmartPointer<Object> &pObj = akVar.AsObjectReference();
             if (pObj) {
                 unsigned __int64 hHandle = pObj->GetHandle();
                 if (Object::pHandlePolicy->IsHandleLoaded(hHandle))
-                    return static_cast<T *>(Object::pHandlePolicy->GetObjectForHandle(T::uiTypeID, hHandle));
+                    pRetVal = static_cast<T *>(Object::pHandlePolicy->GetObjectForHandle(T::uiTypeID, hHandle));
             }
         }
-        return 0;
+        return pRetVal;
     }
 
     static T *GetFromStackFrame(const StackFrame &akFrame, unsigned int auiIndex, unsigned int auiPageHint, IVirtualMachine &arVM) {
@@ -168,21 +172,24 @@ struct TypeTraits<const T *> {
         bool bIsObj = akVar.QType().GetRawType() == TypeInfo::OBJECT;
         if (bIsObj) {
             const BSTSmartPointer<Object> &pObj = akVar.AsObjectReference();
-            bIsObj = bIsObj && pObj != 0 && Object::pHandlePolicy->HandleIsType(T::uiTypeID, pObj->GetHandle());
+            bIsObj = pObj != 0 && Object::pHandlePolicy->HandleIsType(T::uiTypeID, pObj->GetHandle());
         }
-        return bIsObj;
+        if (bIsObj)
+            return true;
+        return false;
     }
 
     static const T *ExtractFromVariable(const Variable &akVar, IVirtualMachine &arVM) {
+        const T *pRetVal = 0;
         if (TypeMatches(akVar, arVM)) {
             const BSTSmartPointer<Object> &pObj = akVar.AsObjectReference();
             if (pObj) {
                 unsigned __int64 hHandle = pObj->GetHandle();
                 if (Object::pHandlePolicy->IsHandleLoaded(hHandle))
-                    return static_cast<const T *>(Object::pHandlePolicy->GetObjectForHandle(T::uiTypeID, hHandle));
+                    pRetVal = static_cast<const T *>(Object::pHandlePolicy->GetObjectForHandle(T::uiTypeID, hHandle));
             }
         }
-        return 0;
+        return pRetVal;
     }
 
     static const T *GetFromStackFrame(const StackFrame &akFrame, unsigned int auiIndex, unsigned int auiPageHint, IVirtualMachine &arVM) {
@@ -209,23 +216,26 @@ struct TypeTraits<T &> {
         bool bIsObj = akVar.QType().GetRawType() == TypeInfo::OBJECT;
         if (bIsObj) {
             const BSTSmartPointer<Object> &pObj = akVar.AsObjectReference();
-            bIsObj = bIsObj && pObj != 0 && Object::pHandlePolicy->HandleIsType(T::uiTypeID, pObj->GetHandle());
+            bIsObj = pObj != 0 && Object::pHandlePolicy->HandleIsType(T::uiTypeID, pObj->GetHandle());
         }
-        return bIsObj;
+        if (bIsObj)
+            return true;
+        return false;
     }
 
     static T &ExtractFromVariable(const Variable &akVar, IVirtualMachine &arVM) {
         static T kInvalidValue;
 
+        T *pRetVal = &kInvalidValue;
         if (TypeMatches(akVar, arVM)) {
             const BSTSmartPointer<Object> &pObj = akVar.AsObjectReference();
             if (pObj) {
                 unsigned __int64 hHandle = pObj->GetHandle();
                 if (Object::pHandlePolicy->IsHandleLoaded(hHandle))
-                    return *static_cast<T *>(Object::pHandlePolicy->GetObjectForHandle(T::uiTypeID, hHandle));
+                    pRetVal = static_cast<T *>(Object::pHandlePolicy->GetObjectForHandle(T::uiTypeID, hHandle));
             }
         }
-        return kInvalidValue;
+        return *pRetVal;
     }
 
     static T &GetFromStackFrame(const StackFrame &akFrame, unsigned int auiIndex, unsigned int auiPageHint, IVirtualMachine &arVM) {
@@ -254,23 +264,26 @@ struct TypeTraits<const T &> {
         bool bIsObj = akVar.QType().GetRawType() == TypeInfo::OBJECT;
         if (bIsObj) {
             const BSTSmartPointer<Object> &pObj = akVar.AsObjectReference();
-            bIsObj = bIsObj && pObj != 0 && Object::pHandlePolicy->HandleIsType(T::uiTypeID, pObj->GetHandle());
+            bIsObj = pObj != 0 && Object::pHandlePolicy->HandleIsType(T::uiTypeID, pObj->GetHandle());
         }
-        return bIsObj;
+        if (bIsObj)
+            return true;
+        return false;
     }
 
     static const T &ExtractFromVariable(const Variable &akVar, IVirtualMachine &arVM) {
         static T kInvalidValue;
 
+        const T *pRetVal = &kInvalidValue;
         if (TypeMatches(akVar, arVM)) {
             const BSTSmartPointer<Object> &pObj = akVar.AsObjectReference();
             if (pObj) {
                 unsigned __int64 hHandle = pObj->GetHandle();
                 if (Object::pHandlePolicy->IsHandleLoaded(hHandle))
-                    return *static_cast<const T *>(Object::pHandlePolicy->GetObjectForHandle(T::uiTypeID, hHandle));
+                    pRetVal = static_cast<const T *>(Object::pHandlePolicy->GetObjectForHandle(T::uiTypeID, hHandle));
             }
         }
-        return kInvalidValue;
+        return *pRetVal;
     }
 
     static const T &GetFromStackFrame(const StackFrame &akFrame, unsigned int auiIndex, unsigned int auiPageHint, IVirtualMachine &arVM) {

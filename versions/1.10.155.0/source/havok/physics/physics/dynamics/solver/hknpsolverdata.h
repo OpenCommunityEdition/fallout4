@@ -41,7 +41,7 @@ public:
     virtual void addImmediateConstraint(hknpBodyId, hknpBodyId, hkpConstraintData *, hkHandle<unsigned short, 65535, hknpImmediateConstraintIdDiscriminant>, unsigned char);
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hknpSolverData);
     hknpSolverData(const hknpSimulationThreadContext &, hkThreadLocalBlockStreamAllocator *, hkThreadLocalBlockStreamAllocator *, int, int, int);
-    virtual ~hknpSolverData();
+    virtual ~hknpSolverData() {}
     void addImmediateConstraint(hknpBodyId, hknpBodyId, hkpConstraintData *);
     hknpCsContactJacGrid m_jacMovingGrid;
     hknpCsContactJacGrid m_jacFixedGrid;

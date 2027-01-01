@@ -43,8 +43,8 @@ public:
         ButtonInfo();
         bool operator==(const MultiActivateManager::ButtonInfo &aOther) const;
         bool IsPopulated() const;
-        BSStringT<char, -1, DynamicMemoryManagementPol> TextStr;
-        BSTSmartPointer<IMultiActivateUser, BSTSmartPointerIntrusiveRefCount> spCallbackObj;
+        BSString TextStr;
+        BSTSmartPointer<IMultiActivateUser> spCallbackObj;
         MultiActivateManager::BUTTON_INDEX eButtonIndex;
         bool IsEnabled;
     };
@@ -62,7 +62,7 @@ private:
     void ClearButtons();
     bool SetButtonArrayIfDifferent(const BSTSmallArray<MultiActivateManager::ButtonInfo, 4> &arButtonsA);
     BSReadWriteLock RWLock;
-    BSTArray<BSTSmartPointer<IMultiActivateUser, BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator> UsersList;
+    BSTArray<BSTSmartPointer<IMultiActivateUser> > UsersList;
     BSTSmallArray<MultiActivateManager::ButtonInfo, 4> ButtonsDataA;
     BSTValueEventSource<MultiActivateUseRolloverEvent> UseRollover;
     bool ButtonsActive;

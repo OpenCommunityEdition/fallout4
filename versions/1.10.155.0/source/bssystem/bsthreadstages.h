@@ -22,8 +22,28 @@ public:
     static void SetLocalStageIndex(unsigned int auiIndex);
     static unsigned int QLocalStageIndex();
 protected:
+    template <class Functor>
+    void DoTo(unsigned int auiThread, const Functor &aFunctor) {
+        TestRange(auiThread);
+        aFunctor(pElements[auiThread]);
+    }
+
+    template <class Functor>
+    void DoTo(unsigned int auiThread, const Functor &aFunctor) const {
+        TestRange(auiThread);
+        const BSThreadStages *pStages = pElements[auiThread];
+        if (pStages)
+            aFunctor(*pStages);
+    }
+
+    template <class Functor>
+    void ForEach(const Functor &aFunctor) {
+        for (unsigned int i = 0; i < uiNumElements; ++i)
+            aFunctor(pElements[i]);
+    }
+
     void Kill();
     void Signal(unsigned int auiThread, unsigned int auiStage);
 private:
-    void TestRange(unsigned int auiThread) const;
+    void TestRange(unsigned int auiThread) const {}
 };

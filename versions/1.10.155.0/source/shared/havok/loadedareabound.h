@@ -41,9 +41,9 @@ public:
     void Clear();
     static void InitSDM();
     static void KillSDM();
-    static const NiPoint3 &QMaxExtent();
-    static const NiPoint3 &QMinExtent();
-    void RecomputeBounds();
+    static const NiPoint3 &QMaxExtent() { return MaxExtent; }
+    static const NiPoint3 &QMinExtent() { return MinExtent; }
+    void RecomputeBounds() { bRecomputeBounds = true; }
 protected:
     void Create(TESObjectCELL &arCell, const hkAabb &arboundAABB);
     void CheckForDynamicBodiesOutsideBound();

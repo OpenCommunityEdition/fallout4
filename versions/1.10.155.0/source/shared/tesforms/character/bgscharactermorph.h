@@ -1,4 +1,5 @@
 #pragma once
+#include "bscore/bstscattertable.h"
 #include "bscore/bstarray.h"
 #include "bscore/bsthashmap.h"
 #include "bssystem/bsfixedstring.h"

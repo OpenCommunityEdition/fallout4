@@ -35,7 +35,12 @@ public:
     TESTopic *QStartingTopic() const { return pStartingTopic; }
     void SetStartingTopic(TESTopic *apStartingTopic);
     bool QFlagIsSet(BGSDialogueBranch::Flag aeFlag) const;
-    void SetFlag(BGSDialogueBranch::Flag aeFlag, bool abValue);
+    void SetFlag(BGSDialogueBranch::Flag aeFlag, bool abValue) {
+        if (abValue)
+            uiFlags |= 1 << aeFlag;
+        else
+            uiFlags &= ~(1 << aeFlag);
+    }
 protected:
     unsigned int uiFlags;
     TESQuest *pQuest;

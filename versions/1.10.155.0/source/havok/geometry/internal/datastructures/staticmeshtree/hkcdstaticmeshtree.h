@@ -77,10 +77,16 @@ struct hkcdStaticMeshTreeBase : public hkcdStaticTree::Tree<hkcdStaticTree::Dyna
         struct SharedVertices {
             char operator==(const hkTrait::TraitBool<1> &) const;
             static const hkClass &staticClass();
-            unsigned int getFirstShared() const;
-            void setFirstShared(unsigned int value);
+            unsigned int getFirstShared() const { return m_data >> 8; }
+            void setFirstShared(unsigned int value) {
+                m_data &= ~0xFFFFFF00;
+                m_data |= value << 8;
+            }
             unsigned int getFirstLocal() const;
-            void setFirstLocal(unsigned int value);
+            void setFirstLocal(unsigned int value) {
+                m_data &= ~0xFF;
+                m_data |= value;
+            }
             static const hkInternalClassMember Members[];
         private:
             unsigned int m_data;
@@ -88,10 +94,16 @@ struct hkcdStaticMeshTreeBase : public hkcdStaticTree::Tree<hkcdStaticTree::Dyna
         struct Primitives {
             char operator==(const hkTrait::TraitBool<1> &) const;
             static const hkClass &staticClass();
-            unsigned int getFirst() const;
-            void setFirst(unsigned int value);
+            unsigned int getFirst() const { return m_data >> 8; }
+            void setFirst(unsigned int value) {
+                m_data &= ~0xFFFFFF00;
+                m_data |= value << 8;
+            }
             unsigned int getCount() const;
-            void setCount(unsigned int value);
+            void setCount(unsigned int value) {
+                m_data &= ~0xFF;
+                m_data |= value;
+            }
             static const hkInternalClassMember Members[];
         private:
             unsigned int m_data;
@@ -99,10 +111,16 @@ struct hkcdStaticMeshTreeBase : public hkcdStaticTree::Tree<hkcdStaticTree::Dyna
         struct DataRuns {
             char operator==(const hkTrait::TraitBool<1> &) const;
             static const hkClass &staticClass();
-            unsigned int getFirst() const;
-            void setFirst(unsigned int value);
+            unsigned int getFirst() const { return m_data >> 8; }
+            void setFirst(unsigned int value) {
+                m_data &= ~0xFFFFFF00;
+                m_data |= value << 8;
+            }
             unsigned int getCount() const;
-            void setCount(unsigned int value);
+            void setCount(unsigned int value) {
+                m_data &= ~0xFF;
+                m_data |= value;
+            }
             static const hkInternalClassMember Members[];
         private:
             unsigned int m_data;
@@ -183,7 +201,11 @@ struct hkcdStaticMeshTreeBase : public hkcdStaticTree::Tree<hkcdStaticTree::Dyna
     struct ExpandedPrimitiveKey {
         ExpandedPrimitiveKey(unsigned int primitiveKey);
         ExpandedPrimitiveKey();
-        void setPrimitiveKey(unsigned int primitiveKey);
+        void setPrimitiveKey(unsigned int primitiveKey) {
+            m_section = primitiveKey >> 8;
+            m_triangle = primitiveKey & 1;
+            m_primitive = (primitiveKey >> 1) & 0x7F;
+        }
         unsigned int getPrimitiveKey() const;
         bool isValid() const;
         int m_section;
@@ -476,7 +498,7 @@ struct hkcdStaticMeshTree : public hkcdStaticMeshTreeBase {
         hkBool m_valid;
     };
     struct CustomGeometryConverter {
-        virtual ~CustomGeometryConverter();
+        virtual ~CustomGeometryConverter() {}
         virtual bool isKeyConvertionAllowed(unsigned int key) const;
         virtual void appendCustomPrimitiveToGeometry(const Decoder &decoder, int primitiveIndex, hkGeometry &geometry) const;
         static void appendVerticesAsConvexHull(const hkVector4f *vertices, int numVertices, int material, hkGeometry &geometry);

@@ -52,6 +52,6 @@ public:
 private:
     static const bool bShowMagPerksInPerkListSC;
     PipboyArray &rPerkChains;
-    BSTArray<const BGSPerk *, BSTArrayHeapAllocator> PerkChainRoots;
-    BSTArray<PipboyObject *, BSTArrayHeapAllocator> PerksArray;
+    BSTArray<const BGSPerk *> PerkChainRoots;
+    BSTArray<PipboyObject *> PerksArray;
 };

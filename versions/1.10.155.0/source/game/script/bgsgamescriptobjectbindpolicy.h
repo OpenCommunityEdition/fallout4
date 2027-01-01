@@ -10,29 +10,38 @@
 
 class BSFixedString;
 class BSStorage;
-class BSTArrayHeapAllocator;
 template <class T, class U> class BSTScrapHashMap;
 template <class T> class BSScrapArray;
 template <class T> class BSTSmallSharedArray;
-template <class T> struct BSTSmartPointerIntrusiveRefCount;
-namespace BSScript { class BoundScript; class Object; class Variable; struct IHandleReaderWriter; }
-namespace GameScript { class ObjectBindPolicy; }
+
+namespace BSScript {
+class BoundScript;
+class Object;
+class Variable;
+struct IHandleReaderWriter;
+}
+
+namespace GameScript {
+class ObjectBindPolicy;
+}
 
 namespace GameScript {
 
 class ObjectBindPolicy : public BSScript::ObjectBindPolicy {
 public:
     struct QueuedObject {
-        QueuedObject(const BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount> &akCreatedObject, const BSScript::MergedBoundScript &akBoundInfo) {
+        QueuedObject(const BSTSmartPointer<BSScript::Object> &akCreatedObject, const BSScript::MergedBoundScript &akBoundInfo) {
                         : kCreatedObject(akCreatedObject), kBoundInfo(akBoundInfo) {}
         }
-        BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount> kCreatedObject;
+
+        BSTSmartPointer<BSScript::Object> kCreatedObject;
         BSScript::MergedBoundScript kBoundInfo;
     };
     class ResolveQueuedObjectFunctor {
         ResolveQueuedObjectFunctor(const ResolveQueuedObjectFunctor &);
     public:
-        ResolveQueuedObjectFunctor(unsigned __int64 akHandle, ObjectBindPolicy &arObjBindPolicy) : kHandle(akHandle), rObjBindPolicy(arObjBindPolicy) {}
+        ResolveQueuedObjectFunctor(unsigned __int64 akHandle,
+                                   ObjectBindPolicy &arObjBindPolicy) : kHandle(akHandle), rObjBindPolicy(arObjBindPolicy) {}
         BSContainer::ForEachResult operator()(const QueuedObject &arQueuedObj);
     private:
         ResolveQueuedObjectFunctor &operator=(const ResolveQueuedObjectFunctor &);
@@ -86,29 +95,50 @@ protected:
     virtual void PostBindObject(unsigned __int64 aCObjHandle) const;
     virtual unsigned int GetExtraInfoSize(unsigned __int64) const { return 0; }
     virtual void WriteExtraInfo(unsigned __int64, const BSScript::IHandleReaderWriter &, BSStorage &) const {  }
-    virtual void ReadExtraInfo(unsigned __int64 auiCObjHandle, unsigned short ausHandleVersion, const BSScript::IHandleReaderWriter &akHandleReaderWriter, const BSStorage &akStorage);
+    virtual void ReadExtraInfo(unsigned __int64 auiCObjHandle, unsigned short ausHandleVersion,
+                               const BSScript::IHandleReaderWriter &akHandleReaderWriter, const BSStorage &akStorage);
     virtual bool IsIgnoringClear() const;
-    virtual void ResolveProperties(unsigned __int64 auiCObjTarget, const BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount> &akObject, const BSScript::MergedBoundScript &akBoundScript, bool abPostSaveConstOnly);
-    virtual void ResolveProperties(unsigned __int64 auiCObjTarget, const BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount> &akObject, const BSTSmartPointer<BSScript::BoundScript, BSTSmartPointerIntrusiveRefCount> &akBoundScript, bool abPostSaveConstOnly);
-    virtual void ConvertProperties(unsigned __int64 auiCObjTarget, const BSScript::MergedBoundScript &akBoundScript, bool abConstOnly, BSTScrapHashMap<BSFixedString, BSScript::Variable> &arkProperties, unsigned int &aruiNonConvertedProperties) const;
-    virtual void ConvertProperties(unsigned __int64 auiCObjTarget, const BSTSmartPointer<BSScript::BoundScript, BSTSmartPointerIntrusiveRefCount> &akBoundScript, bool abConstOnly, BSTScrapHashMap<BSFixedString, BSScript::Variable> &arkProperties, unsigned int &aruiNonConvertedProperties) const;
+    virtual void ResolveProperties(unsigned __int64 auiCObjTarget, const BSTSmartPointer<BSScript::Object> &akObject,
+                                   const BSScript::MergedBoundScript &akBoundScript, bool abPostSaveConstOnly);
+    virtual void ResolveProperties(unsigned __int64 auiCObjTarget, const BSTSmartPointer<BSScript::Object> &akObject,
+                                   const BSTSmartPointer<BSScript::BoundScript> &akBoundScript, bool abPostSaveConstOnly);
+    virtual void ConvertProperties(unsigned __int64 auiCObjTarget, const BSScript::MergedBoundScript &akBoundScript, bool abConstOnly,
+                                   BSTScrapHashMap<BSFixedString, BSScript::Variable> &arkProperties,
+                                   unsigned int &aruiNonConvertedProperties) const;
+    virtual void ConvertProperties(unsigned __int64 auiCObjTarget, const BSTSmartPointer<BSScript::BoundScript> &akBoundScript,
+                                   bool abConstOnly, BSTScrapHashMap<BSFixedString, BSScript::Variable> &arkProperties,
+                                   unsigned int &aruiNonConvertedProperties) const;
 private:
     ObjectBindPolicy &operator=(const ObjectBindPolicy &);
-    void InitScriptsImpl(unsigned __int64 auiObject, const BSScrapArray<BSScript::MergedBoundScript> &aBoundInfoA, bool abCreateIfNecessary);
-    void ReadQuestFragmentExtraInfo(unsigned int auiFormID, unsigned char ucVersion, const BSScript::IHandleReaderWriter &akHandleReaderWriter, unsigned short ausHandleVersion, const BSStorage &akStorage);
-    void ReadAliases(const BSScript::IHandleReaderWriter &arkHandleReaderWriter, unsigned short ausHandleVersion, const BSStorage &arkStorage);
-    void ReadTopicInfoFragmentExtraInfo(unsigned int auiFormID, unsigned char ucVersion, const BSScript::IHandleReaderWriter &akHandleReaderWriter, unsigned short ausHandleVersion, const BSStorage &akStorage);
-    void ReadSceneFragmentExtraInfo(unsigned int auiFormID, unsigned char ucVersion, const BSScript::IHandleReaderWriter &akHandleReaderWriter, unsigned short ausHandleVersion, const BSStorage &akStorage);
-    void ReadPackageFragmentExtraInfo(unsigned int auiFormID, unsigned char ucVersion, const BSScript::IHandleReaderWriter &akHandleReaderWriter, unsigned short ausHandleVersion, const BSStorage &akStorage);
-    void ReadPerkFragmentExtraInfo(unsigned int auiFormID, unsigned char ucVersion, const BSScript::IHandleReaderWriter &akHandleReaderWriter, unsigned short ausHandleVersion, const BSStorage &akStorage);
-    void ReadTerminalFragmentExtraInfo(unsigned int auiFormID, unsigned char ucVersion, const BSScript::IHandleReaderWriter &akHandleReaderWriter, unsigned short ausHandleVersion, const BSStorage &akStorage);
+    void InitScriptsImpl(unsigned __int64 auiObject, const BSScrapArray<BSScript::MergedBoundScript> &aBoundInfoA,
+                         bool abCreateIfNecessary);
+    void ReadQuestFragmentExtraInfo(unsigned int auiFormID, unsigned char ucVersion,
+                                    const BSScript::IHandleReaderWriter &akHandleReaderWriter, unsigned short ausHandleVersion,
+                                    const BSStorage &akStorage);
+    void ReadAliases(const BSScript::IHandleReaderWriter &arkHandleReaderWriter, unsigned short ausHandleVersion,
+                     const BSStorage &arkStorage);
+    void ReadTopicInfoFragmentExtraInfo(unsigned int auiFormID, unsigned char ucVersion,
+                                        const BSScript::IHandleReaderWriter &akHandleReaderWriter, unsigned short ausHandleVersion,
+                                        const BSStorage &akStorage);
+    void ReadSceneFragmentExtraInfo(unsigned int auiFormID, unsigned char ucVersion,
+                                    const BSScript::IHandleReaderWriter &akHandleReaderWriter, unsigned short ausHandleVersion,
+                                    const BSStorage &akStorage);
+    void ReadPackageFragmentExtraInfo(unsigned int auiFormID, unsigned char ucVersion,
+                                      const BSScript::IHandleReaderWriter &akHandleReaderWriter, unsigned short ausHandleVersion,
+                                      const BSStorage &akStorage);
+    void ReadPerkFragmentExtraInfo(unsigned int auiFormID, unsigned char ucVersion,
+                                   const BSScript::IHandleReaderWriter &akHandleReaderWriter, unsigned short ausHandleVersion,
+                                   const BSStorage &akStorage);
+    void ReadTerminalFragmentExtraInfo(unsigned int auiFormID, unsigned char ucVersion,
+                                       const BSScript::IHandleReaderWriter &akHandleReaderWriter, unsigned short ausHandleVersion,
+                                       const BSStorage &akStorage);
     static void ReadFragment(const BSStorage &akStorage, BSFixedString &arsObjName, BSFixedString &arsFuncName);
     BSSpinLock kQueueLock;
     bool bResolveCalled;
     bool bIgnoringClear;
     bool bInitialLoadDone;
     BSTHashMap<unsigned __int64, BSTSmallSharedArray<QueuedObject>, BSTDefaultScatterTable> kQueuedObjects;
-    BSTArray<unsigned __int64, BSTArrayHeapAllocator> kQueuedAliases;
+    BSTArray<unsigned __int64> kQueuedAliases;
     BSTSet<unsigned __int64, BSTScatterTableDefaultHashPolicy> kInitiallyLoadedObjects;
 };
 

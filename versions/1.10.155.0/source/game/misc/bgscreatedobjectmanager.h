@@ -4,6 +4,7 @@
 #include "bscore/bsthashmap.h"
 #include "bscore/bstset.h"
 #include "bscore/bstsingleton.h"
+#include "bssystem/bstsmartpointer.h"
 
 class AlchemyItem;
 class BGSCreatedObjectManager;
@@ -14,7 +15,6 @@ class EffectItem;
 class EnchantmentItem;
 class MagicItem;
 template <class T, class U> struct BSTDefaultScatterTable;
-template <class T, template <class> class U> class BSTSmartPointer;
 template <class T> struct BSTScatterTableDefaultHashPolicy;
 template <class T> struct BSTSingletonSDMOpStaticBuffer;
 
@@ -35,32 +35,32 @@ public:
         unsigned int uiCount;
     };
     typedef BSTSmartPointer<AlchemyItem, BGSCreatedObjectManager::BSTCreatedObjectSmartPointerPolicy> BGSCreatedAlchemySmartPtr;
-    typedef BSTArray<EffectItem, BSTArrayHeapAllocator> CreatedEffectItemArray;
+    typedef BSTArray<EffectItem> CreatedEffectItemArray;
     BGSCreatedObjectManager();
     ~BGSCreatedObjectManager();
     void ClearAllData();
     void SaveGame(BGSSaveGameBuffer *apSaveGameBuffer) const;
     void LoadGame(BGSLoadGameBuffer *apLoadGameBuffer);
     void PerformQueuedDeletes();
-    EnchantmentItem *AddWeaponEnchantment(const BSTArray<EffectItem, BSTArrayHeapAllocator> &arEffectDataA);
-    EnchantmentItem *AddArmorEnchantment(const BSTArray<EffectItem, BSTArrayHeapAllocator> &arEffectDataA);
+    EnchantmentItem *AddWeaponEnchantment(const BSTArray<EffectItem> &arEffectDataA);
+    EnchantmentItem *AddArmorEnchantment(const BSTArray<EffectItem> &arEffectDataA);
     void AddPotion(BSTSmartPointer<AlchemyItem, BGSCreatedObjectManager::BSTCreatedObjectSmartPointerPolicy> &aspCreatedItem,
-                   const BSTArray<EffectItem, BSTArrayHeapAllocator> &arEffectDataA);
+                   const BSTArray<EffectItem> &arEffectDataA);
     void AddPoison(BSTSmartPointer<AlchemyItem, BGSCreatedObjectManager::BSTCreatedObjectSmartPointerPolicy> &aspCreatedItem,
-                   const BSTArray<EffectItem, BSTArrayHeapAllocator> &arEffectDataA);
+                   const BSTArray<EffectItem> &arEffectDataA);
     void DestroyEnchantment(EnchantmentItem *apEnchantment, bool abWeapon);
     void IncrementRef(AlchemyItem *apAlchItem);
     void DecrementRef(AlchemyItem *apAlchItem);
-    static void InitEnchantment(EnchantmentItem &arEnchantment, const BSTArray<EffectItem, BSTArrayHeapAllocator> &arEffectDataA,
+    static void InitEnchantment(EnchantmentItem &arEnchantment, const BSTArray<EffectItem> &arEffectDataA,
                                 bool abWeapon);
-    static void SetEffectItemData(const BSTArray<EffectItem, BSTArrayHeapAllocator> &arEffectDataA, MagicItem &arCreatedItem);
+    static void SetEffectItemData(const BSTArray<EffectItem> &arEffectDataA, MagicItem &arCreatedItem);
 protected:
     void LoadEnchantment(BGSLoadGameBuffer *apLoadGameBuffer, bool abWeapon);
     void LoadPotion(BGSLoadGameBuffer *apLoadGameBuffer, bool abPoison);
-    BSTArray<BGSCreatedObjectManager::CreatedMagicItemData, BSTArrayHeapAllocator> WeaponEnchantmentsA;
-    BSTArray<BGSCreatedObjectManager::CreatedMagicItemData, BSTArrayHeapAllocator> ArmorEnchantmentsA;
-    BSTHashMap<unsigned int, BGSCreatedObjectManager::CreatedMagicItemData, BSTDefaultScatterTable> Potions;
-    BSTHashMap<unsigned int, BGSCreatedObjectManager::CreatedMagicItemData, BSTDefaultScatterTable> Poisons;
-    BSTSet<MagicItem *, BSTScatterTableDefaultHashPolicy> QueuedDeleteMagicItems;
+    BSTArray<BGSCreatedObjectManager::CreatedMagicItemData> WeaponEnchantmentsA;
+    BSTArray<BGSCreatedObjectManager::CreatedMagicItemData> ArmorEnchantmentsA;
+    BSTHashMap<unsigned int, BGSCreatedObjectManager::CreatedMagicItemData> Potions;
+    BSTHashMap<unsigned int, BGSCreatedObjectManager::CreatedMagicItemData> Poisons;
+    BSTSet<MagicItem *> QueuedDeleteMagicItems;
     BSSpinLock DataLock;
 };

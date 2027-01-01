@@ -27,7 +27,7 @@ struct hknpBSMaterialProperties : public hkReferencedObject {
     hknpBSMaterialProperties(hkFinishLoadedObjectFlag);
     hknpBSMaterialProperties();
     static void postFinish(void *);
-    virtual ~hknpBSMaterialProperties();
+    virtual ~hknpBSMaterialProperties() {}
     static const hkInternalClassMember Members[];
     hkArray<hknpBSMaterial, hkContainerHeapAllocator> m_MaterialA;
 };

@@ -1,7 +1,11 @@
 #pragma once
 
 class BSFixedString;
-namespace BSScript { class IObjectProcessor; struct ILoader; }
+
+namespace BSScript {
+class IObjectProcessor;
+struct ILoader;
+}
 
 namespace BSScript {
 

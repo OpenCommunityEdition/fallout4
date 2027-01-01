@@ -11,7 +11,7 @@ class TESFile;
 class BGSMaterialObject : public TESForm, public TESModel, public BSMaterialObject {
 public:
     struct FILE_DATA {
-        FILE_DATA();
+        FILE_DATA() : pBuffer(0), uiBufferSize(0) {}
         ~FILE_DATA();
         char *pBuffer;
         unsigned int uiBufferSize;

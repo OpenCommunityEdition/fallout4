@@ -81,7 +81,7 @@ public:
     static const hkClass &staticClass();
     hkpConstraintData(hkFinishLoadedObjectFlag);
     hkpConstraintData();
-    virtual ~hkpConstraintData();
+    virtual ~hkpConstraintData() {}
     static void getConstraintInfoUtil(const hkpConstraintAtom *, int, ConstraintInfo &);
     static const hkInternalClassMember Members[];
     unsigned __int64 m_userData;

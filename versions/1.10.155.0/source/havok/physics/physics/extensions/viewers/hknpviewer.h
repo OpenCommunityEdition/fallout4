@@ -22,7 +22,7 @@ public:
     static void displayArrow(hkDebugDisplayHandler *, const hkVector4f &, const hkVector4f &, const hkVector4f &, unsigned int, const hkSimdFloat32 &, int, int);
     HK_DECLARE_CLASS_ALLOCATOR(hknpViewer);
     hknpViewer(const hkArray<hkProcessContext *, hkContainerHeapAllocator> &);
-    virtual ~hknpViewer();
+    virtual ~hknpViewer() {}
     void setViewerSpecificBody(const hknpWorld *, hknpBodyId);
     virtual void init();
     virtual void step(float);

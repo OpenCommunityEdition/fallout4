@@ -42,7 +42,7 @@ struct CameraZoomHandler : public BSInputEventUser {
     virtual void HandleEvent(const ButtonEvent *apEvent);
 protected:
     float fDisablePipboyOnZoomTimer;
-    BSTSmartPointer<BSInputEnableLayer, BSTSmartPointerIntrusiveRefCount> spInputLayer;
+    BSTSmartPointer<BSInputEnableLayer> spInputLayer;
 };
 
 struct PipboyHandler : public BSInputEventUser {

@@ -6,7 +6,8 @@ namespace hkAlgorithm {
 
 template <class T>
 inline void swap(T &x, T &y) {
-    T t = x;
+    __declspec(align(16)) T t;
+    t = x;
     x = y;
     y = t;
 }

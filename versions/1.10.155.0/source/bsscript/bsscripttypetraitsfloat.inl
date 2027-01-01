@@ -41,7 +41,8 @@ struct TypeTraits<const float *> {
         return akVar.AsFloatPointer();
     }
 
-    static const float *GetFromStackFrame(const StackFrame &akFrame, unsigned int auiIndex, unsigned int auiPageHint, IVirtualMachine &arVM) {
+    static const float *GetFromStackFrame(const StackFrame &akFrame, unsigned int auiIndex, unsigned int auiPageHint,
+                                          IVirtualMachine &arVM) {
         return auiIndex < akFrame.QElementCount() ? ExtractFromVariable(akFrame.GetVariable(auiIndex, auiPageHint), arVM) : 0;
     }
 
@@ -67,7 +68,8 @@ struct TypeTraits<const float &> {
         return akVar.AsFloatReference();
     }
 
-    static const float &GetFromStackFrame(const StackFrame &akFrame, unsigned int auiIndex, unsigned int auiPageHint, IVirtualMachine &arVM) {
+    static const float &GetFromStackFrame(const StackFrame &akFrame, unsigned int auiIndex, unsigned int auiPageHint,
+                                          IVirtualMachine &arVM) {
         static const float invalidValue = 0.0f;
         return auiIndex < akFrame.QElementCount() ? ExtractFromVariable(akFrame.GetVariable(auiIndex, auiPageHint), arVM) : invalidValue;
     }

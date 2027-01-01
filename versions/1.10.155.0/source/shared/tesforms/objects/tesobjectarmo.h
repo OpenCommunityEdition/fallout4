@@ -98,7 +98,7 @@ public:
         TESObjectARMA *pArmorAddon;
     };
     struct ARMOComponentLoad {
-        ARMOComponentLoad();
+        ARMOComponentLoad() : uiValue(0), fWeight(0.0f), uiHealth(0) {}
         unsigned int uiValue;
         float fWeight;
         unsigned int uiHealth;
@@ -125,12 +125,18 @@ public:
     virtual BGSKeyword *GetDefaultKeyword() const;
     float GetArmorRating(const TESObjectARMO::InstanceData *apinst) const;
     bool Protects(const ActorValueInfo &arCondition, bool abOnly) const;
-    unsigned short GetCalculatedArmorRating(const TESObjectARMO::InstanceData *apinst) const;
+    unsigned short GetCalculatedArmorRating(const TESObjectARMO::InstanceData *apinst) const {
+        return apinst ? apinst->usRating : data.usRating;
+    }
     void SetArmorRating(unsigned short);
     void SetStaggerRating(STAGGER_MAGNITUDE);
-    const unsigned short GetArmorAddonIndex(const TESObjectARMO::InstanceData *apInst) const;
+    const unsigned short GetArmorAddonIndex(const TESObjectARMO::InstanceData *apInst) const {
+        return apInst ? apInst->usIndex : data.usIndex;
+    }
     void SetArmorAddonIndex(unsigned short);
-    STAGGER_MAGNITUDE GetStaggerRating(const TESObjectARMO::InstanceData *apinst) const;
+    STAGGER_MAGNITUDE GetStaggerRating(const TESObjectARMO::InstanceData *apinst) const {
+        return apinst ? apinst->eStaggerRating : data.eStaggerRating;
+    }
     float GetFormWeight() const { return data.fWeight; }
     void SetFormWeight(float);
     unsigned int GetFormValue() const { return data.uiValue; }

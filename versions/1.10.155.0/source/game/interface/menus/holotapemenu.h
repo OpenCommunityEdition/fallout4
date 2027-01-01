@@ -39,7 +39,7 @@ public:
     void LoadGame(BGSLoadGameBuffer *apLoadGameBuffer);
     void Revert();
 private:
-    BSTArray<HolotapeSaveData, BSTArrayHeapAllocator> HolotapesDataA;
+    BSTArray<HolotapeSaveData> HolotapesDataA;
 };
 
 class HolotapeMenu : public GameMenuBase, public BSTEventSink<MenuOpenCloseEvent> {
@@ -65,7 +65,7 @@ protected:
     void GetTextReplaceValue(const char *apStringKey, Scaleform::GFx::Value *apReturnVal);
     static BSFixedString strHolotapePath;
     static const BSFixedStringCS QuitMinigameMenuTitleKeySC;
-    BSTArray<BSSoundHandle, BSTArrayHeapAllocator> RegisteredSoundsA;
+    BSTArray<BSSoundHandle> RegisteredSoundsA;
     bool bUseOwnCursor;
     bool bIsMinigame;
 };

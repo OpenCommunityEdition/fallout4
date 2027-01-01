@@ -46,5 +46,5 @@ public:
     virtual void triggerVolumeInteractionCallback(const hknpCharacterProxy *proxy, hknpBodyId triggerBodyId, unsigned int triggerShapeKey, hknpTriggerEvent::Status status) {
     }
     HK_DECLARE_CLASS_ALLOCATOR(hknpCharacterProxyListener);
-    virtual ~hknpCharacterProxyListener();
+    virtual ~hknpCharacterProxyListener() {}
 };

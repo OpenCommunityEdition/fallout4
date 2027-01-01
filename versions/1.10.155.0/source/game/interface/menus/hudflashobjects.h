@@ -70,7 +70,7 @@ public:
 protected:
     void ProcessActiveExplosives(const HUDExplosiveIndicatorDataArray &arActiveExplosives);
 private:
-    BSTArray<std::unique_ptr<FlashExplosiveIndicators::SingleExplosiveIndicator, std::default_delete<FlashExplosiveIndicators::SingleExplosiveIndicator> >, BSTArrayHeapAllocator> ExplosiveIndicatorsA;
+    BSTArray<std::unique_ptr<FlashExplosiveIndicators::SingleExplosiveIndicator> > ExplosiveIndicatorsA;
 };
 
 class FlashDirectionalHitIndicators : public HUDComponentBase {
@@ -87,5 +87,5 @@ public:
 protected:
     void ProcessActiveDirectionalHits(const HUDDirectionalHitIndicatorDataArray &arActiveDirectionalHits);
 private:
-    BSTArray<std::unique_ptr<FlashDirectionalHitIndicators::SingleDirectionalHitIndicator, std::default_delete<FlashDirectionalHitIndicators::SingleDirectionalHitIndicator> >, BSTArrayHeapAllocator> DirectionalHitIndicatorsA;
+    BSTArray<std::unique_ptr<FlashDirectionalHitIndicators::SingleDirectionalHitIndicator> > DirectionalHitIndicatorsA;
 };

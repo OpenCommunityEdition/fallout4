@@ -2,8 +2,9 @@
 #include "bssystem/bstsmartpointer.h"
 #include "game/interface/uimessagedata.h"
 
-template <class T> struct BSTSmartPointerIntrusiveRefCount;
-namespace BSScript { class IVirtualMachine; }
+namespace BSScript {
+class IVirtualMachine;
+}
 
 namespace GameScript {
 
@@ -15,7 +16,7 @@ public:
     virtual void operator()(char);
 private:
     unsigned int uiStackID;
-    BSTSmartPointer<BSScript::IVirtualMachine, BSTSmartPointerIntrusiveRefCount> pVM;
+    BSTSmartPointer<BSScript::IVirtualMachine> pVM;
 };
 
 }  // namespace

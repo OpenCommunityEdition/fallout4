@@ -1,6 +1,7 @@
 #pragma once
 #include "bscore/bsautolock.h"
 #include "bscore/bsspinlock.h"
+#include "bscore/bstarray.h"
 #include "bscore/bsthashmap.h"
 
 class BGSCellNumericIDArrayMap;
@@ -8,10 +9,9 @@ class BGSReconstructFormsInAllFilesMap;
 class BSTArrayHeapAllocator;
 class NiPoint3;
 class TESObjectCELL;
-template <class T, class U> class BSTArray;
 template <class T, class U> struct BSTDefaultScatterTable;
 
-class BGSCellNumericIDArrayMap : public BSTHashMap<unsigned int, BSTArray<unsigned int, BSTArrayHeapAllocator> *, BSTDefaultScatterTable> {
+class BGSCellNumericIDArrayMap : public BSTHashMap<unsigned int, BSTArray<unsigned int> *> {
 public:
     BGSCellNumericIDArrayMap();
     ~BGSCellNumericIDArrayMap();
@@ -58,8 +58,8 @@ public:
     void LoadReferencesForCell(TESObjectCELL *apCell, BGSReconstructFormsInAllFilesMap *apReconstructForms);
     void LoadChangedReference(unsigned int aiRefID, BGSReconstructFormsInAllFilesMap *apReconstructForms);
 protected:
-    BSTHashMap<unsigned int, unsigned int, BSTDefaultScatterTable> MovedReferencesMap;
+    BSTHashMap<unsigned int, unsigned int> MovedReferencesMap;
     BGSCellNumericIDArrayMap InteriorReferencesMap;
-    BSTHashMap<unsigned int, BGSCellNumericIDArrayMap *, BSTDefaultScatterTable> WorldspaceReferencesMap;
+    BSTHashMap<unsigned int, BGSCellNumericIDArrayMap *> WorldspaceReferencesMap;
     mutable BSSpinLock Lock;
 };

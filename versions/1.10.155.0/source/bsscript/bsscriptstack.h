@@ -10,12 +10,33 @@ class BSFixedString;
 class BSStorage;
 struct BSTObjectArenaScrapAlloc;
 template <class T, class U, int V> class BSTObjectArena;
-template <class T, template <class> class U> class BSTSmartPointer;
 template <class T> class BSScrapArray;
 template <class T> struct BSTSmartPointerAutoPtr;
-template <class T> struct BSTSmartPointerIntrusiveRefCount;
-namespace BSScript { class AutoMultiDispatchCallback; class ErrorLogger; class IFunction; class IProfilePolicy; class IStackCallbackFunctor; class IStackCallbackSaveInterface; class IVMSaveLoadInterface; class IVirtualMachine; class MemoryPage; class Object; class ObjectTypeInfo; class Stack; class StackFrame; class Variable; struct IMemoryPagePolicy; struct IVMObjectBindInterface; }
-namespace BSScript { namespace Internal { class CodeTasklet; class IFuncCallQuery; }}
+
+namespace BSScript {
+class AutoMultiDispatchCallback;
+class ErrorLogger;
+class IFunction;
+class IProfilePolicy;
+class IStackCallbackFunctor;
+class IStackCallbackSaveInterface;
+class IVMSaveLoadInterface;
+class IVirtualMachine;
+class MemoryPage;
+class Object;
+class ObjectTypeInfo;
+class Stack;
+class StackFrame;
+class Variable;
+struct IMemoryPagePolicy;
+struct IVMObjectBindInterface;
+}
+
+namespace BSScript {
+namespace Internal {
+class CodeTasklet;
+class IFuncCallQuery;
+}}
 
 namespace BSScript {
 
@@ -33,26 +54,31 @@ public:
 class AutoMultiDispatchCallback {
     AutoMultiDispatchCallback(const AutoMultiDispatchCallback &aspCallback);
 public:
-    AutoMultiDispatchCallback(const BSTSmartPointer<IStackCallbackFunctor, BSTSmartPointerIntrusiveRefCount> &aspCallback) : spCallback(aspCallback) {
-            if (spCallback)
-                spCallback->StartMultiDispatch();
+    AutoMultiDispatchCallback(const BSTSmartPointer<IStackCallbackFunctor> &aspCallback) : spCallback(aspCallback) {
+        if (spCallback)
+            spCallback->StartMultiDispatch();
     }
+
     ~AutoMultiDispatchCallback() {
         if (spCallback)
             spCallback->EndMultiDispatch();
     }
 private:
     AutoMultiDispatchCallback &operator=(const AutoMultiDispatchCallback &);
-    BSTSmartPointer<IStackCallbackFunctor, BSTSmartPointerIntrusiveRefCount> spCallback;
+    BSTSmartPointer<IStackCallbackFunctor> spCallback;
 };
 
 class IProfilePolicy {
 public:
     virtual ~IProfilePolicy() {}
-    virtual void StackFramePushQueued(unsigned int, unsigned int, const BSTSmartPointer<Internal::IFuncCallQuery, BSTSmartPointerIntrusiveRefCount> &) = 0;
-    virtual void StackFramePushed(unsigned int, unsigned int, const Variable &, const BSFixedString &, const BSFixedString &, const BSFixedString &) = 0;
-    virtual void StackFramePopQueued(unsigned int, unsigned int, const Variable &, const BSFixedString &, const BSFixedString &, const BSFixedString &) = 0;
-    virtual void StackFramePopped(unsigned int, unsigned int, const Variable &, const BSFixedString &, const BSFixedString &, const BSFixedString &) = 0;
+    virtual void StackFramePushQueued(unsigned int, unsigned int,
+                                      const BSTSmartPointer<Internal::IFuncCallQuery> &) = 0;
+    virtual void StackFramePushed(unsigned int, unsigned int, const Variable &, const BSFixedString &, const BSFixedString &,
+                                  const BSFixedString &) = 0;
+    virtual void StackFramePopQueued(unsigned int, unsigned int, const Variable &, const BSFixedString &, const BSFixedString &,
+                                     const BSFixedString &) = 0;
+    virtual void StackFramePopped(unsigned int, unsigned int, const Variable &, const BSFixedString &, const BSFixedString &,
+                                  const BSFixedString &) = 0;
 };
 
 class StackFrame {
@@ -61,10 +87,12 @@ public:
     const Stack &QParentStack() const { return rkParent; }
     StackFrame *QPreviousFrame() { return pPreviousFrame; }
     const StackFrame *QPreviousFrame() const { return pPreviousFrame; }
-    void QOwningFunction(BSTSmartPointer<IFunction, BSTSmartPointerIntrusiveRefCount> &apFunc) const { apFunc = pOwningFunction; }
-    void QOwningObjectType(BSTSmartPointer<ObjectTypeInfo, BSTSmartPointerIntrusiveRefCount> &apObjType) const {
+    void QOwningFunction(BSTSmartPointer<IFunction> &apFunc) const { apFunc = pOwningFunction; }
+
+    void QOwningObjectType(BSTSmartPointer<ObjectTypeInfo> &apObjType) const {
         apObjType = pOwningObjectType;
     }
+
     unsigned int QInstructionPointer() const { return uiIP; }
     void SetInstructionPointer(unsigned int auiNewIP) { uiIP = auiNewIP; }
     Variable &QSelf() { return kSelf; }
@@ -79,14 +107,17 @@ private:
     StackFrame &operator=(const StackFrame &);
     void Clear();
     unsigned int QSizeInBytes() const { return static_cast<unsigned int>(sizeof(StackFrame) + uiSize * sizeof(Variable)); }
-    bool InitFrame(const BSTSmartPointer<IFunction, BSTSmartPointerIntrusiveRefCount> &apFunc, const BSTSmartPointer<ObjectTypeInfo, BSTSmartPointerIntrusiveRefCount> &apObjType, const Variable &akSelf, const BSScrapArray<Variable> &akArguments);
+    bool InitFrame(const BSTSmartPointer<IFunction> &apFunc,
+                   const BSTSmartPointer<ObjectTypeInfo> &apObjType, const Variable &akSelf, const BSScrapArray<Variable> &akArguments);
     void PreSave(IVMSaveLoadInterface &akSaveLoadInterface, const IVirtualMachine &akVM) const;
-    bool SaveFrame(BSStorage &arkStorage, const IVMSaveLoadInterface &akSaveLoadInterface, const IVirtualMachine &akVM, unsigned int auiStackID, unsigned int auiFrameIndex) const;
-    bool LoadFrame(const BSStorage &akStorage, IVMSaveLoadInterface &akSaveLoadInterface, IVirtualMachine &arkVM, const BSTSmartPointer<Stack, BSTSmartPointerIntrusiveRefCount> &akParentStack, unsigned int auiFrameIndex, bool &arbDataValid);
+    bool SaveFrame(BSStorage &arkStorage, const IVMSaveLoadInterface &akSaveLoadInterface, const IVirtualMachine &akVM,
+                   unsigned int auiStackID, unsigned int auiFrameIndex) const;
+    bool LoadFrame(const BSStorage &akStorage, IVMSaveLoadInterface &akSaveLoadInterface, IVirtualMachine &arkVM,
+                   const BSTSmartPointer<Stack> &akParentStack, unsigned int auiFrameIndex, bool &arbDataValid);
     Stack &rkParent;
     StackFrame *pPreviousFrame;
-    BSTSmartPointer<IFunction, BSTSmartPointerIntrusiveRefCount> pOwningFunction;
-    BSTSmartPointer<ObjectTypeInfo, BSTSmartPointerIntrusiveRefCount> pOwningObjectType;
+    BSTSmartPointer<IFunction> pOwningFunction;
+    BSTSmartPointer<ObjectTypeInfo> pOwningObjectType;
     unsigned int uiIP;
     Variable kSelf;
     unsigned int uiSize;
@@ -141,11 +172,13 @@ public:
 private:
     Stack(const Stack &);
 public:
-    Stack(IMemoryPagePolicy &arkPagePolicy, IProfilePolicy *apProfilePolicy, unsigned int auiStackID, StackType aeStackType, const BSTSmartPointer<IStackCallbackFunctor, BSTSmartPointerIntrusiveRefCount> &akCallback, const BSTSmartPointer<Object, BSTSmartPointerIntrusiveRefCount> &akObjToUnbind);
+    Stack(IMemoryPagePolicy &arkPagePolicy, IProfilePolicy *apProfilePolicy, unsigned int auiStackID, StackType aeStackType,
+          const BSTSmartPointer<IStackCallbackFunctor> &akCallback, const BSTSmartPointer<Object> &akObjToUnbind);
     ~Stack();
     unsigned int QSize() const { return uiFrames; }
     bool PopFrame();
-    PushResult PushFrame(const BSTSmartPointer<IFunction, BSTSmartPointerIntrusiveRefCount> &apFunc, const BSTSmartPointer<ObjectTypeInfo, BSTSmartPointerIntrusiveRefCount> &apObjType, const Variable &akSelf, const BSScrapArray<Variable> &akArguments);
+    PushResult PushFrame(const BSTSmartPointer<IFunction> &apFunc,
+                         const BSTSmartPointer<ObjectTypeInfo> &apObjType, const Variable &akSelf, const BSScrapArray<Variable> &akArguments);
     const StackFrame *QTopFrame() const { return pTop; }
     StackFrame *QTopFrame() { return pTop; }
     State QState() const { return eState; }
@@ -164,21 +197,26 @@ public:
     Variable &GetStackFrameVariable(const StackFrame *apFrame, unsigned int auiIndex, unsigned int auiPageHint);
     void ConvertToStackTrace(BSTObjectArena<BSFixedString, BSTObjectArenaScrapAlloc, 32> &arkStackTrace) const;
     void GetStackTraceFrame(unsigned int auiFrame, bool abWantFilename, BSFixedString &arsStackFrame) const;
-    void GetNext(BSTSmartPointer<Stack, BSTSmartPointerIntrusiveRefCount> &arkNext) const { arkNext = kNextStack; }
-    void SetNext(const BSTSmartPointer<Stack, BSTSmartPointerIntrusiveRefCount> &akNextStack) { kNextStack = akNextStack; }
+    void GetNext(BSTSmartPointer<Stack> &arkNext) const { arkNext = kNextStack; }
+    void SetNext(const BSTSmartPointer<Stack> &akNextStack) { kNextStack = akNextStack; }
     void ClearNext() { kNextStack = 0; }
     void PreSave(IVMSaveLoadInterface &akSaveLoadInterface, const IVirtualMachine &akVM) const;
-    bool SaveStack(BSStorage &arkStorage, const IVMSaveLoadInterface &akSaveLoadInterface, const IVirtualMachine &akVM, const IStackCallbackSaveInterface &akStackCallbackSaveInterface) const;
-    static bool SaveEmptyStack(BSStorage &arkStorage, const IVMSaveLoadInterface &akSaveLoadInterface, const IStackCallbackSaveInterface &akStackCallbackSaveInterface);
-    bool LoadStack(const BSStorage &arkStorage, IVMSaveLoadInterface &akSaveLoadInterface, IVirtualMachine &arkVM, const IStackCallbackSaveInterface &akStackCallbackSaveInterface, bool &arbDataValid);
+    bool SaveStack(BSStorage &arkStorage, const IVMSaveLoadInterface &akSaveLoadInterface, const IVirtualMachine &akVM,
+                   const IStackCallbackSaveInterface &akStackCallbackSaveInterface) const;
+    static bool SaveEmptyStack(BSStorage &arkStorage, const IVMSaveLoadInterface &akSaveLoadInterface,
+                               const IStackCallbackSaveInterface &akStackCallbackSaveInterface);
+    bool LoadStack(const BSStorage &arkStorage, IVMSaveLoadInterface &akSaveLoadInterface, IVirtualMachine &arkVM,
+                   const IStackCallbackSaveInterface &akStackCallbackSaveInterface, bool &arbDataValid);
     void DumpDebugInfo(unsigned int auiFrameOffset, ErrorLogger &arkErrorLogger, bool abVerbose) const;
-    void DumpDebugInfo(const BSTSmartPointer<Internal::IFuncCallQuery, BSTSmartPointerIntrusiveRefCount> &akCallQuery, ErrorLogger &arkErrorLogger) const;
+    void DumpDebugInfo(const BSTSmartPointer<Internal::IFuncCallQuery> &akCallQuery,
+                       ErrorLogger &arkErrorLogger) const;
     void DumpDebugInfo(ErrorLogger &arkErrorLogger) const;
     void DumpVarsPointingAtObjToLog(const char *apLinePrefix, unsigned __int64 aObject, ErrorLogger &arLogger) const;
 private:
     Stack &operator=(const Stack &);
     unsigned int CalculateStackFrameSizeInBytes(unsigned int auiFrameSize) const;
-    void CalculateVariablePosition(const StackFrame *apFrame, unsigned int auiIndex, unsigned int &aruiPageIndex, unsigned int &aruiByteOffset) const;
+    void CalculateVariablePosition(const StackFrame *apFrame, unsigned int auiIndex, unsigned int &aruiPageIndex,
+                                   unsigned int &aruiByteOffset) const;
     PushResult PushBlankFrame(unsigned int auiFrameSize, bool abForceAlloc);
     void DumpBaseDebugInfo(ErrorLogger &arkErrorLogger) const;
     void DumpFrameDebugInfo(const StackFrame &akFrame, const char *asPrefix, ErrorLogger &arkErrorLogger, bool abVerbose) const;
@@ -193,10 +231,10 @@ private:
     Variable kReturnValue;
     unsigned int uiStackID;
     StackType eStackType;
-    BSTSmartPointer<Internal::CodeTasklet, BSTSmartPointerIntrusiveRefCount> pOwningTasklet;
-    BSTSmartPointer<IStackCallbackFunctor, BSTSmartPointerIntrusiveRefCount> kCallback;
-    BSTSmartPointer<Object, BSTSmartPointerIntrusiveRefCount> kObjToUnbind;
-    BSTSmartPointer<Stack, BSTSmartPointerIntrusiveRefCount> kNextStack;
+    BSTSmartPointer<Internal::CodeTasklet> pOwningTasklet;
+    BSTSmartPointer<IStackCallbackFunctor> kCallback;
+    BSTSmartPointer<Object> kObjToUnbind;
+    BSTSmartPointer<Stack> kNextStack;
 };
 
 inline const Variable &StackFrame::GetVariable(unsigned int auiVarIndex, unsigned int auiPageHint) const {

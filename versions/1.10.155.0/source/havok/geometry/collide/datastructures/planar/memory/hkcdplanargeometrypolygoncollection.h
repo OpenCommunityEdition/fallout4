@@ -17,18 +17,27 @@ public:
     };
     struct Polygon {
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(Polygon);
-        unsigned int getMaterialId() const;
-        void setMaterialId(int);
+        unsigned int getMaterialId() const { return m_materialId & 0x1FFFFFFF; }
+        void setMaterialId(int value) {
+            m_materialId &= ~0x1FFFFFFF;
+            m_materialId |= value & 0x1FFFFFFF;
+        }
         hkHandle<unsigned int, 268435455, hkcdPlanarGeometryPrimitives::PlaneIdDiscriminant> getSupportPlaneId() const;
         void setSupportPlaneId(hkHandle<unsigned int, 268435455, hkcdPlanarGeometryPrimitives::PlaneIdDiscriminant>);
         hkHandle<unsigned int, 268435455, hkcdPlanarGeometryPrimitives::PlaneIdDiscriminant> getBoundaryPlaneId(int) const;
         void setBoundaryPlaneId(int, hkHandle<unsigned int, 268435455, hkcdPlanarGeometryPrimitives::PlaneIdDiscriminant>);
         hkHandle<unsigned int, 536870911, VertexIdDiscriminant> getVertexId(int) const;
         void setVertexId(int, hkHandle<unsigned int, 536870911, VertexIdDiscriminant>);
-        unsigned int getNegCellId() const;
-        void setNegCellId(unsigned int);
-        unsigned int getPosCellId() const;
-        void setPosCellId(unsigned int);
+        unsigned int getNegCellId() const { return m_negCellId & 0x1FFFFFFF; }
+        void setNegCellId(unsigned int value) {
+            m_negCellId &= ~0x1FFFFFFF;
+            m_negCellId |= value & 0x1FFFFFFF;
+        }
+        unsigned int getPosCellId() const { return m_posCellId & 0x1FFFFFFF; }
+        void setPosCellId(unsigned int value) {
+            m_posCellId &= ~0x1FFFFFFF;
+            m_posCellId |= value & 0x1FFFFFFF;
+        }
     protected:
         unsigned int m_materialId;
         unsigned int m_posCellId;

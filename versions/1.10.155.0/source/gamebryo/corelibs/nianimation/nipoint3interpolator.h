@@ -1,4 +1,5 @@
 #pragma once
+#include "gamebryo/corelibs/nianimation/niposdata.h"
 #include "gamebryo/corelibs/nianimation/nianimationkey.h"
 #include "gamebryo/corelibs/nianimation/nikeybasedinterpolator.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"

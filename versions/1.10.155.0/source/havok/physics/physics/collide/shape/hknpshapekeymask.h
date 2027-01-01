@@ -15,6 +15,6 @@ struct hknpShapeKeyMask : public hkBaseObject {
     static const hkClass &staticClass();
     hknpShapeKeyMask(hkFinishLoadedObjectFlag f);
     hknpShapeKeyMask();
-    virtual ~hknpShapeKeyMask();
+    virtual ~hknpShapeKeyMask() {}
     static const hkInternalClassMember Members[];
 };

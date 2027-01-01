@@ -75,11 +75,13 @@ struct TypeTraits<GameScript::FormOrInventoryObj> {
 
     static GameScript::FormOrInventoryObj GetFromStackFrame(const StackFrame &akFrame, unsigned int auiIndex, unsigned int auiPageHint,
                                                             IVirtualMachine &arVM) {
-        return auiIndex < akFrame.QElementCount() ? ExtractFromVariable(akFrame.GetVariable(auiIndex, auiPageHint), arVM) : GameScript::FormOrInventoryObj();
+        return auiIndex < akFrame.QElementCount() ? ExtractFromVariable(akFrame.GetVariable(auiIndex, auiPageHint),
+                                                                    arVM) : GameScript::FormOrInventoryObj();
     }
 
     static Variable CreateVarFromValue(const GameScript::FormOrInventoryObj &akValue, IVirtualMachine &arVM);
-    static void BindCObject(const BSTSmartPointer<Object> &apScriptObj, const GameScript::FormOrInventoryObj &akCObj, IVirtualMachine &arVM);
+    static void BindCObject(const BSTSmartPointer<Object> &apScriptObj, const GameScript::FormOrInventoryObj &akCObj,
+                            IVirtualMachine &arVM);
 };
 
 template <>
@@ -117,11 +119,13 @@ struct TypeTraits<GameScript::RefrOrInventoryObj> {
 
     static GameScript::RefrOrInventoryObj GetFromStackFrame(const StackFrame &akFrame, unsigned int auiIndex, unsigned int auiPageHint,
                                                             IVirtualMachine &arVM) {
-        return auiIndex < akFrame.QElementCount() ? ExtractFromVariable(akFrame.GetVariable(auiIndex, auiPageHint), arVM) : GameScript::RefrOrInventoryObj();
+        return auiIndex < akFrame.QElementCount() ? ExtractFromVariable(akFrame.GetVariable(auiIndex, auiPageHint),
+                                                                    arVM) : GameScript::RefrOrInventoryObj();
     }
 
     static Variable CreateVarFromValue(const GameScript::RefrOrInventoryObj &akValue, IVirtualMachine &arVM);
-    static void BindCObject(const BSTSmartPointer<Object> &apScriptObj, const GameScript::RefrOrInventoryObj &akCObj, IVirtualMachine &arVM);
+    static void BindCObject(const BSTSmartPointer<Object> &apScriptObj, const GameScript::RefrOrInventoryObj &akCObj,
+                            IVirtualMachine &arVM);
 };
 
 }  // namespace BSScript

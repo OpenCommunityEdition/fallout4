@@ -16,21 +16,30 @@ public:
         CELL_SOLID,
     };
     struct Cell {
-        bool isLeaf() const;
+        bool isLeaf() const { return (m_flags >> 2) & 1; }
         hkHandle<unsigned int, 0, hkcdPlanarGeometryPolygonCollection::PolygonIdDiscriminant> getBoundaryPolygonId(int) const;
         void setBoundaryPolygonId(int, hkHandle<unsigned int, 0, hkcdPlanarGeometryPolygonCollection::PolygonIdDiscriminant>);
         Labels getLabel() const;
         void setLabel(Labels);
-        int isEmpty() const;
-        int isSolid() const;
+        int isEmpty() const { return m_flags & 1; }
+        int isSolid() const { return m_flags & 2; }
         int isUnknown() const;
-        int isVisited() const;
-        void setEmpty();
-        void setSolid();
+        int isVisited() const { return m_flags & 8; }
+        void setEmpty() {
+            m_flags &= ~0x2;
+            m_flags |= 1;
+        }
+        void setSolid() {
+            m_flags &= ~0x1;
+            m_flags |= 2;
+        }
         void setVisited(bool);
         void setLeaf(bool);
-        unsigned int getUserData() const;
-        void setUserData(unsigned int);
+        unsigned int getUserData() const { return m_userData & 0x1FFFFFFF; }
+        void setUserData(unsigned int value) {
+            m_userData &= ~0x1FFFFFFF;
+            m_userData |= value & 0x1FFFFFFF;
+        }
     protected:
         unsigned int m_userData;
         unsigned int m_flags;

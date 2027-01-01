@@ -1,4 +1,5 @@
 #pragma once
+#include "bscore/bstscattertable.h"
 #include "shared/tesforms/world/bgscombinedcellgeometrydb.h"
 #include "bscore/bscoremath.h"
 #include "bscore/bsreadwritelock.h"
@@ -25,7 +26,7 @@ namespace BSResource { template <class T, class U> class Entry; template <class 
 
 struct LOADED_CELL_DATA {
     struct AnimatedRefObject {
-        AnimatedRefObject(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > arHandle);
+        AnimatedRefObject(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > arHandle) : rHandle(arHandle) {}
         bool operator==(const LOADED_CELL_DATA::AnimatedRefObject &arAnimatedRef) const;
         bool operator!=(const LOADED_CELL_DATA::AnimatedRefObject &) const;
         BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > rHandle;

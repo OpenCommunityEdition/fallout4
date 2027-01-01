@@ -24,7 +24,7 @@ class LevelUpPromptRequest : public IPromptMenuRequest {
 public:
     LevelUpPromptRequest();
     virtual void onPromptPressed();
-    BSTSmartPointer<BSInputEnableLayer, BSTSmartPointerIntrusiveRefCount> spInputLayer;
+    BSTSmartPointer<BSInputEnableLayer> spInputLayer;
 };
 
 }  // namespace nsLevelUpMenu

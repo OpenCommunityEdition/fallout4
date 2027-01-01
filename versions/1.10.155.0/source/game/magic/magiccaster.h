@@ -165,7 +165,7 @@ public:
     void SetCurrentSpell(MagicItem *apSpell);
     void ResetCurrentSpellCost() { fCurrentSpellCost = 1.0f; }
     float GetCurrentSpellCost();
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > QDesiredTarget();
+    BSPointerHandle<TESObjectREFR> QDesiredTarget();
     void SetDesiredTarget(TESObjectREFR *apDesiredTarget);
     void SelectSpell();
     void DeselectSpell();
@@ -212,8 +212,8 @@ private:
     void FindExplosionTargets(BSScrapArray<NiPointer<TESObjectREFR> > &arActorList, const NiPoint3 &arExplosionLocation, float afRadius,
                               bool abConvertToWorldUnits, bool abIgnoreLOS);
     void SetMagicCasterState(MagicCaster::State aeState) { eState = aeState; }
-    BSTArray<BSSoundHandle, BSTArrayHeapAllocator> hSounds;
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hDesiredTarget;
+    BSTArray<BSSoundHandle> hSounds;
+    BSPointerHandle<TESObjectREFR> hDesiredTarget;
     MagicItem *pCurrentSpell;
     MagicCaster::State eState;
     float fCastingTimer;

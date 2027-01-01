@@ -16,5 +16,5 @@ private:
     unsigned int uiItemHandleId;
     unsigned int uiInventoryVersion;
     unsigned int uiCount;
-    BSTArray<unsigned int, BSTArrayHeapAllocator> StackIds;
+    BSTArray<unsigned int> StackIds;
 };

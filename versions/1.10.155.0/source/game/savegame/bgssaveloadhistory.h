@@ -23,5 +23,5 @@ public:
 private:
     const BGSSaveLoadHistory &operator=(const BGSSaveLoadHistory &);
 protected:
-    BSTArray<char *, BSTArrayHeapAllocator> Notes;
+    BSTArray<char *> Notes;
 };

@@ -1,6 +1,7 @@
 #pragma once
 #include "bscore/bscoretypes.h"
 #include "bscore/bsscraparray.h"
+#include "bscore/bstarray.h"
 #include "bsdevices/bsinputevent.h"
 #include "game/interface/menus/examineconfirmmenu.h"
 #include "scaleform/gfx/gfx_player.h"
@@ -17,7 +18,6 @@ class ExamineMenu;
 class InputEvent;
 class TESBoundObject;
 class TESForm;
-template <class T, class U> class BSTArray;
 template <class T, class U> struct BSTTuple;
 namespace BGSMod { namespace Attachment { class Mod; }}
 namespace BGSTypedFormValuePair { union SharedVal; }
@@ -92,7 +92,7 @@ class MiscItemFinder {
     MiscItemFinder(const MiscItemFinder &);
 public:
     MiscItemFinder(ExamineMenu &, TESBoundObject *, Scaleform::GFx::Value *, Scaleform::GFx::Movie &, unsigned int,
-                   BSTArray<BSTTuple<TESForm *, BGSTypedFormValuePair::SharedVal>, BSTArrayHeapAllocator> *, const BGSInventoryList &);
+                   BSTArray<BSTTuple<TESForm *, BGSTypedFormValuePair::SharedVal> > *, const BGSInventoryList &);
     BSContainer::ForEachResult operator()(const BGSInventoryItem &);
     unsigned int QAccountedFor();
 private:

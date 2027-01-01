@@ -30,7 +30,7 @@ public:
     virtual void onShiftWorld(const hkVector4f &) = 0;
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hknpSpaceSplitter);
     hknpSpaceSplitter(SpaceSplitterType);
-    virtual ~hknpSpaceSplitter();
+    virtual ~hknpSpaceSplitter() {}
     int getCellIdx(const hkVector4f &pos) const;
     int getNumCells() const;
     static int getLinkIdx(int cellIdx0, int cellIdx1);
@@ -56,7 +56,12 @@ struct hknpSpaceSplitterData {
     public:
         template <int N>
         __int64 getComponent() const;
-        void setZero();
+        void setZero() {
+            m_values[0] = 0;
+            m_values[1] = 0;
+            m_values[2] = 0;
+            m_values[3] = 0;
+        }
         void add(const hkIntVector &);
         void add(const Int64Vector4 &);
         void addMul(const hkIntVector &a, int b);

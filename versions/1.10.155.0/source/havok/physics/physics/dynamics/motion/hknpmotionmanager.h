@@ -20,7 +20,7 @@ public:
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(MotionIterator);
         MotionIterator(const hknpMotionManager &);
         void next();
-        bool isValid() const;
+        bool isValid() const { return m_index != 0x7FFFFFFF; }
         hknpMotionId getMotionId() const;
         const hknpMotion &getMotion() const;
     private:

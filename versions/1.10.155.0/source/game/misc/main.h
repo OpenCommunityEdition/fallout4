@@ -4,6 +4,7 @@
 #include "bscore/bstarray.h"
 #include "bscore/bstevent.h"
 #include "bscore/scrapheap.h"
+#include "bsmain/bspointerhandle.h"
 #include "bssystem/bspackedtaskqueue.h"
 #include "bssystemutilities/bssavedatasystemutilityimage.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
@@ -29,7 +30,6 @@ class Sky;
 class TESObjectREFR;
 class TESPageCache;
 struct PositionPlayerEvent;
-template <class T, class U> class BSPointerHandle;
 template <class T, class U> struct BSTTuple;
 template <class T> class BSTEventSource;
 template <class T> class NiPointer;
@@ -87,7 +87,7 @@ public:
     void OnIdle_PollControls();
     void OnIdle_UpdateAudio();
     void OnIdle_UpdateProcessLists();
-    bool CheckProcessUpdate() const { return !(bInMenuMode || bFreezeTime || GetSceneIsComplex()); }
+    bool CheckProcessUpdate() const { return (bFreezeTime || bInMenuMode || GetSceneIsComplex()) == false; }
     void OnIdle_UpdatePlayer();
     void OnIdle_UpdateCurrentGridCell();
     void OnIdle_UpdateAnimationsAndEffects();
@@ -231,7 +231,7 @@ protected:
 public:
     static int iNumberLOSPicks;
     static int iNumberActorsDetection;
-    static BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hDebugTextReference;
+    static BSPointerHandle<TESObjectREFR> hDebugTextReference;
 protected:
     static unsigned int iFrameCounter;
     static NiPointer<SceneGraph> spWorldRoot;
@@ -253,7 +253,7 @@ protected:
     static bool bSaveDataMenuPauseActive;
     static unsigned int uiFrameCaptureCount;
     static unsigned int uiFrameCaptureDelay;
-    BSTArray<BSTTuple<float, BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > >, BSTArrayHeapAllocator> sortedVisibleHighActorsA;
+    BSTArray<BSTTuple<float, BSPointerHandle<Actor> > > sortedVisibleHighActorsA;
     unsigned int uiLocalMapRenderDelay;
     bool bQuitGame;
     bool bResetGame;

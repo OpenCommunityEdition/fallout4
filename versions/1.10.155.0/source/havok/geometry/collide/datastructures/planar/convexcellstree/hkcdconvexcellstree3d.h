@@ -50,7 +50,7 @@ public:
     void reassignSolidGeomLabels(const hkcdPlanarGeometry &, hkcdPlanarSolid *, const hkArray<hkHandle<unsigned int, 0, hkcdPlanarGeometryPolygonCollection::PolygonIdDiscriminant>, hkContainerHeapAllocator> &, hkcdPlanarEntityDebugger *);
     void collectUsedPlaneIds(hkBitField &, bool) const;
     void enableConnectivityCollection(bool);
-    bool hasManifoldCells() const;
+    bool hasManifoldCells() const { return m_buildCellConnectivity; }
     const hkcdConvexCellsCollection::Cell &getCell(hkHandle<unsigned int, 0, hkcdConvexCellsCollection::CellIdDiscriminant>) const;
     hkcdConvexCellsCollection::Cell &accessCell(hkHandle<unsigned int, 0, hkcdConvexCellsCollection::CellIdDiscriminant>);
     int getNumBoundaryPlanes(hkHandle<unsigned int, 0, hkcdConvexCellsCollection::CellIdDiscriminant>) const;

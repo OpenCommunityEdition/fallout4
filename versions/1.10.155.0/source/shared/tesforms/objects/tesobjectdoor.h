@@ -32,7 +32,7 @@ template <int T, int U> class BSUntypedPointerHandle;
 namespace DoorLockpick {
 
 struct Event {
-    Event(const Actor *apLockpicker, const TESObjectDOOR *apDoor);
+    Event(const Actor *apLockpicker, const TESObjectDOOR *apDoor) : pLockpicker(apLockpicker), pDoor(apDoor) {}
     const Actor *pLockpicker;
     const TESObjectDOOR *pDoor;
 };
@@ -58,7 +58,12 @@ public:
     bool QHidden() const;
     void SetHidden(bool);
     bool QMinimalUse() const { return (cFlags >> 3) & 1; }
-    void SetMinimalUse(bool abVal);
+    void SetMinimalUse(bool abVal) {
+        if (abVal)
+            cFlags |= 0x8;
+        else
+            cFlags &= ~0x8;
+    }
     bool QSlidingDoor() const { return (cFlags >> 4) & 1; }
     void SetSlidingDoor(bool);
     bool QDoNotOpenInCombatSearch() const { return (cFlags >> 5) & 1; }

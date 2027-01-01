@@ -102,7 +102,7 @@ private:
     static bool bShowIntroBink;
     static bool AddonsMenuOpen;
     MainMenu::MAIN_MENU_EXIT_CONDITION eMainMenuExitCondition;
-    BSTSet<unsigned int, BSTScatterTableDefaultHashPolicy> OwnedDLC;
+    BSTSet<unsigned int> OwnedDLC;
     unsigned __int64 CreationTime;
     int iQueuedLoadIndex;
     bool bChoseContinue;

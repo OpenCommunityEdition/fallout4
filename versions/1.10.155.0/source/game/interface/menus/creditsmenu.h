@@ -16,6 +16,6 @@ public:
     virtual void Call(const Scaleform::GFx::FunctionHandler::Params &params);
     void SendCreditsText(const char *strCreditsFile);
     void SendTextColor();
-    std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > pCreditsContainer;
-    std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > pBackground;
+    std::unique_ptr<BSGFxShaderFXTarget> pCreditsContainer;
+    std::unique_ptr<BSGFxShaderFXTarget> pBackground;
 };

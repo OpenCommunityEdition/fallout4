@@ -5,8 +5,9 @@
 #include "bssystem/bssystemenums.h"
 #include "bssystem/bstsmartpointer.h"
 
-template <class T> struct BSTSmartPointerIntrusiveRefCount;
-namespace BSResource { class Stream; }
+namespace BSResource {
+class Stream;
+}
 
 namespace GameScript {
 
@@ -26,7 +27,7 @@ public:
     virtual BSStorageDefs::ErrorCode Read(unsigned __int64 auiNumBytes, unsigned char *aucBytes) const;
 private:
     unsigned __int64 ulCurPos;
-    BSTSmartPointer<BSResource::Stream, BSTSmartPointerIntrusiveRefCount> spStream;
+    BSTSmartPointer<BSResource::Stream> spStream;
     BSFixedString sResourceName;
     bool bOpen;
     bool bGood;

@@ -29,8 +29,8 @@ public:
     void OnExitingFade();
     static void PlayIronSightsSound(const TESObjectWEAP &arWeapon, ScopeMenu::ScopeReason aeReason);
 protected:
-    BSTSmartPointer<ScopeMenuUtil::FadeCallback, BSTSmartPointerIntrusiveRefCount> spFadeCallback;
-    BSTSmartPointer<BSInputEnableLayer, BSTSmartPointerIntrusiveRefCount> spInputLayer;
+    BSTSmartPointer<ScopeMenuUtil::FadeCallback> spFadeCallback;
+    BSTSmartPointer<BSInputEnableLayer> spInputLayer;
     NiPointer<ImageSpaceModifierInstance> spImageSpaceMod;
     bool bWasIn3rdPerson;
 };

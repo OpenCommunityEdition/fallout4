@@ -1,4 +1,5 @@
 #pragma once
+#include "bscore/bsthashmap.h"
 #include "bscore/bstscattertable.h"
 #include "bssystem/bsfixedstring.h"
 #include "shared/formcomponents/tesform.h"
@@ -90,15 +91,15 @@ public:
     bool QDoAllBeforeRepeating() const { return m_Data.cFlags & 1; }
     void SetDoAllBeforeRepeating(bool);
     bool QDefaultHighlight() const;
-    bool QNeverHighlight() const { return m_Data.cFlags & 6 == 2; }
-    bool QTreatAsDialogue() const { return m_Data.cFlags & 6 == 4; }
-    bool QTreatAsInteresting() const { return m_Data.cFlags & 6 == 6; }
+    bool QNeverHighlight() const { return (m_Data.cFlags & AUDIO_HIGHLIGHT_MASK) == AUDIO_HIGHLIGHT_NEVER; }
+    bool QTreatAsDialogue() const { return (m_Data.cFlags & AUDIO_HIGHLIGHT_MASK) == AUDIO_HIGHLIGHT_DIALOGUE; }
+    bool QTreatAsInteresting() const { return (m_Data.cFlags & AUDIO_HIGHLIGHT_MASK) == AUDIO_HIGHLIGHT_INTERESTING; }
     void SetDefaultHighlight();
     void SetNeverHighlight();
     void SetTreatAsDialogue();
     void SetTreatAsInteresting();
-    float GetTopicPriority() const;
-    unsigned int GetTPriority() const;
+    float GetTopicPriority() const { return static_cast<float>((m_uiPriorityAndJournalIndex >> 24)); }
+    unsigned int GetTPriority() const { return (m_uiPriorityAndJournalIndex >> 24); }
     void SetTopicPriority(float afPriority);
     bool IsPersuasion();
     bool IsNonMenuTopic();

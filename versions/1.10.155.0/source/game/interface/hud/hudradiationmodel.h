@@ -20,13 +20,13 @@ template <class T> struct BSTSmartPointerIntrusiveRefCount;
 namespace PlayerActiveEffectChanged { struct Event; }
 
 struct PlayerRadiationDamageData {
-    PlayerRadiationDamageData(const BSTSmartPointer<ActiveEffect, BSTSmartPointerIntrusiveRefCount> &arspEffect);
+    PlayerRadiationDamageData(const BSTSmartPointer<ActiveEffect> &arspEffect);
     bool operator==(const PlayerRadiationDamageData & arRHS) const;
     bool IsActive() const;
     bool IsRadsEffect() const;
     bool IsIngestionDamage() const;
     float GetDamageAmount() const;
-    BSTSmartPointer<ActiveEffect, BSTSmartPointerIntrusiveRefCount> spEffect;
+    BSTSmartPointer<ActiveEffect> spEffect;
 };
 
 struct CurrentRadsPercentOfLethal : public BSTValueEvent<float> {

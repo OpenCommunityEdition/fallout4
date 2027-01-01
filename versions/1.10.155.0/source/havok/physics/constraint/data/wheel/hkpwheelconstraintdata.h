@@ -31,7 +31,7 @@ public:
         Atoms(hkFinishLoadedObjectFlag);
         Atoms();
         const hkpConstraintAtom *getAtoms() const;
-        int getSizeOfAllAtoms() const;
+        int getSizeOfAllAtoms() const { return 336; }
         static const hkInternalClassMember Members[];
         hkpSetLocalTransformsConstraintAtom m_suspensionBase;
         hkpLinLimitConstraintAtom m_lin0Limit;

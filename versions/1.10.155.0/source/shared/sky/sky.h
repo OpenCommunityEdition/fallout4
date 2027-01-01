@@ -139,7 +139,7 @@ public:
         pInstance = 0;
     }
     void SetWetnessEnvMap(const BSFixedString & arName) const;
-    NiNode * GetRoot() const;
+    NiNode *GetRoot() const { return spRoot; }
     NiNode *GetMoonsRoot() const { return spMoonsRoot; }
     Atmosphere *GetAtmosphere() const { return pAtmosphere; }
     Stars *GetStars() const { return pStars; }

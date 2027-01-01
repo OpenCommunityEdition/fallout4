@@ -49,7 +49,12 @@ public:
     char QFlags();
     void SetFlags(char acFlags) { cFlags = acFlags; }
     bool QHasFacebonesData() { return cFlags & 1; }
-    void SetHasFacebonesData(bool abValue);
+    void SetHasFacebonesData(bool abValue) {
+        if (abValue)
+            cFlags |= 0x1;
+        else
+            cFlags &= ~0x1;
+    }
     unsigned char GetSkinFlags() { return cFlags & 0xE; }
     void SetSkinFlags(unsigned char);
     void ClearTextureArray();

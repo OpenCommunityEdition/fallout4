@@ -16,7 +16,7 @@ public:
     static const hkClass &staticClass();
     hknpVehicleDriverInputStatus(hkFinishLoadedObjectFlag);
     hknpVehicleDriverInputStatus();
-    virtual ~hknpVehicleDriverInputStatus();
+    virtual ~hknpVehicleDriverInputStatus() {}
     static const hkInternalClassMember Members[];
 };
 

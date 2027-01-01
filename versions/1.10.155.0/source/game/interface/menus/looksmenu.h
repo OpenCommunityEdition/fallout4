@@ -121,14 +121,14 @@ private:
     static unsigned int uiSelectedCharacter;
     static unsigned int uiPickedRegionMask;
     static NiPoint2 CursorLocation;
-    BSTSmartPointer<BSInputEnableLayer, BSTSmartPointerIntrusiveRefCount> spInputLayer;
+    BSTSmartPointer<BSInputEnableLayer> spInputLayer;
     LooksInputRepeatHandler InputRepeatHandler;
-    std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > pBracketExtents;
+    std::unique_ptr<BSGFxShaderFXTarget> pBracketExtents;
     BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>, BSResource::EntryDBTraits<BSTextureDB::DBTraits, BSResource::EntryDB<BSTextureDB::DBTraits> >::CArgs>, BSResource::EntryDB<BSTextureDB::DBTraits> > hFacePickMask[2];
     unsigned int uiCurrentRegionID;
     unsigned int uiLastRegionID;
     LooksMenu::QueuedPresetIntensityChangeData QueuedPresetIntensityChange[2];
-    BSTHashMap<BGSHeadPart::HeadPartType, unsigned int, BSTDefaultScatterTable> QueuedHeadPartChange[2];
+    BSTHashMap<BGSHeadPart::HeadPartType, unsigned int> QueuedHeadPartChange[2];
     unsigned int QueuedEyeColorChange[2];
     unsigned int QueuedHairColorChange[2];
     unsigned int QueuedSkinColorChange[2];

@@ -1,4 +1,5 @@
 #pragma once
+#include "bscore/bstarray.h"
 #include "bsmenu/components/bsgfxshaderfxtarget.h"
 #include "game/interface/countdowntimer.h"
 #include "game/interface/hud/hudmodes.h"
@@ -7,7 +8,6 @@ class BSTArrayHeapAllocator;
 class HUDDataBase;
 class HUDModeType;
 struct HUDModeInitParams;
-template <class T, class U> class BSTArray;
 namespace Scaleform { namespace GFx { class Value; }}
 
 class HUDComponentBase : public BSGFxShaderFXTarget {
@@ -21,7 +21,7 @@ public:
     virtual bool ProcessHUDMessage(const HUDDataBase &) { return false; }
     virtual void Reinitialize() {}
     virtual void UpdateDisplayObject();
-    virtual void UpdateHUDMode(const BSTArray<HUDModeType, BSTArrayHeapAllocator> &arModesA);
+    virtual void UpdateHUDMode(const BSTArray<HUDModeType> &arModesA);
     virtual void SetColor();
 protected:
     virtual bool CanBeVisible() const;

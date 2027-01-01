@@ -1,11 +1,11 @@
 #pragma once
+#include "bscore/memorycontexttracker.h"
 #include "bssystem/bsfixedstring.h"
+#include "gamebryo/corelibs/nimain/niextradata.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 
 class NiCloningProcess;
-class NiExtraData;
-class NiExtraDataContainer;
 class NiObjectNET;
 class NiRTTI;
 class NiStream;
@@ -34,6 +34,33 @@ public:
     bool AddExtraData(const BSFixedString &kKey, NiExtraData *pkExtra);
     NiExtraData *GetExtraData(const BSFixedString &kKey) const;
     NiExtraData *GetExtraDataAt(unsigned short usExtraDataIndex) const;
+
+    // Calls the functor for each extra data until it returns Stop.
+    template <class Functor>
+    BSContainer::ForEachResult ForEachExtraData(const Functor &aFunctor) const;
+
+    // The extra data with this name. If there is none, the functor makes it.
+    template <class Functor>
+    NiExtraData *GetOrCreateExtraData(const BSFixedString &arKey, const Functor &aCreate) {
+        AutoMemContext context(MC_GB_EXTRADATA, false, __FILE__, __LINE__);
+        if (!pExtra) {
+            NiExtraDataContainer *pNew = new NiExtraDataContainer(1);
+            if (InterlockedCompareExchangePointer((void *volatile *)&pExtra, pNew, nullptr) != nullptr)
+                delete pNew;
+        }
+        return pExtra->GetOrCreate(arKey, aCreate);
+    }
+
+    template <class T>
+    T *GetOrCreateExtraDataType() {
+        return static_cast<T *>(GetOrCreateExtraData(T::Tag(), []() { return new T; }));
+    }
+
+    template <class T>
+    T *GetOrCreateExtraDataType(const BSFixedString &arKey) {
+        return static_cast<T *>(GetOrCreateExtraData(arKey, []() { return new T; }));
+    }
+
     bool RemoveExtraData(const BSFixedString &kKey);
     bool RemoveExtraDataAt(unsigned short usExtraDataIndex);
     void RemoveAllExtraData();

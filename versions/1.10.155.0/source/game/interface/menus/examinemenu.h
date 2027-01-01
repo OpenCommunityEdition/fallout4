@@ -125,14 +125,14 @@ public:
             Components.Clear(true);
         }
 
-        mutable BSTArray<BSTTuple<BGSComponent *, unsigned char>, BSTArrayHeapAllocator> Components;
+        mutable BSTArray<BSTTuple<BGSComponent *, unsigned char> > Components;
         TESObjectMISC *pObject;
         mutable unsigned int uiIndex;
     };
     struct PropertyModInfo {
         PropertyModInfo() : Label(""), Value(""), iValue(INT_MAX), fValue(FLT_MAX), fMultBy(FLT_MAX), bMult(false) {}
-        BSStringT<char, -1, DynamicMemoryManagementPol> Label;
-        BSStringT<char, -1, DynamicMemoryManagementPol> Value;
+        BSString Label;
+        BSString Value;
         int iValue;
         float fValue;
         float fMultBy;
@@ -195,7 +195,7 @@ protected:
     virtual bool GetIsValidInventoryItem(const BGSInventoryItem &arItem, unsigned int auiStackID) const;
     virtual const char *GetMenuName() const;
     virtual void OnSwitchBaseItem();
-    virtual void PopulateInventoryItemObj(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahOwner,
+    virtual void PopulateInventoryItemObj(BSPointerHandle<TESObjectREFR> ahOwner,
                                           const InventoryUserUIInterfaceEntry &arEntry, Scaleform::GFx::Value &arItemObj);
     virtual void RegisterMenuComponents(const Scaleform::GFx::FunctionHandler::Params &arParams);
     virtual void RepairSelectedItem();
@@ -223,7 +223,7 @@ public:
     void SetItemName(const char *apName);
     static void VirtualKeyboardDone(void *apData, const char *apEnteredText);
     static void VirtualKeyboardUserCancelled(void *apData, const char *apEnteredText);
-    static void ShowInspectMenu(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahOwner,
+    static void ShowInspectMenu(BSPointerHandle<TESObjectREFR> ahOwner,
                                 const InventoryInterface::Handle &ahItem, unsigned int aStackID, bool aSingleItemOnly,
                                 bool aForFeaturedItem, bool aShowFeaturedItemMessage);
     static bool ModdedItemHasKeyword(BGSKeyword *apKeyword);
@@ -242,15 +242,15 @@ protected:
     void FindMiscItemComponents(TESBoundObject *apObj);
     void SortModChoiceArray();
     void CreatePropertyModList(BGSObjectInstanceExtra *pmodextra, const BGSMod::Property::BridgeI *pbridge,
-                               BSScrapArray<BSTTuple<BSStringT<char, -1, DynamicMemoryManagementPol>, ExamineMenu::PropertyModInfo> > &tmpArray,
+                               BSScrapArray<BSTTuple<BSString, ExamineMenu::PropertyModInfo> > &tmpArray,
                                TESBoundObject *apObject, bool abModOnly);
     BGSInventoryItem *GetModdedInventoryItem();
     void RecursiveWeaponTree(NiNode *apNode);
     void RecursiveWeaponTreeReparentedOnly(NiNode *apNode, NiNode *apDesiredParent, bool aFoundOrigin);
     void StartModifyMode();
     void SetInspectModeState(ExamineMenu::INSPECT_MODE_STATE aeState);
-    void GetInitialInstanceData(BSTSmartPointer<TBO_InstanceData, BSTSmartPointerIntrusiveRefCount> &aspInitialExtra);
-    void GetCurrentInstanceData(BSTSmartPointer<TBO_InstanceData, BSTSmartPointerIntrusiveRefCount> &aspCurrentExtra);
+    void GetInitialInstanceData(BSTSmartPointer<TBO_InstanceData> &aspInitialExtra);
+    void GetCurrentInstanceData(BSTSmartPointer<TBO_InstanceData> &aspCurrentExtra);
     void UpdateItemSelectList();
     void ItemSelect(const Scaleform::GFx::FunctionHandler::Params &arParams);
     virtual bool TryCreate();
@@ -271,14 +271,14 @@ private:
 protected:
     ExamineMenu::ComponentBuilderFunctor ComponentFunctor;
     ExamineMenu::INSPECT_MODE_STATE eInspectModeState;
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > InventorySource;
+    BSPointerHandle<TESObjectREFR> InventorySource;
     InventoryUserUIInterface InvInterface;
     InventoryInterface::Handle hModItem;
     unsigned int ModStack;
-    BSTHashMap<unsigned int, unsigned int, BSTDefaultScatterTable> ScrappableItemsMap;
-    BSTArray<BSTTuple<TESBoundObject *, unsigned int>, BSTArrayHeapAllocator> ScrappingArrayA;
-    BSTArray<BSTTuple<NiAVObject *, const BGSKeyword *>, BSTArrayHeapAllocator> SlotObjects;
-    BSTSmartPointer<ExtraDataList, BSTSmartPointerIntrusiveRefCount> spExtraDataList;
+    BSTHashMap<unsigned int, unsigned int> ScrappableItemsMap;
+    BSTArray<BSTTuple<TESBoundObject *, unsigned int> > ScrappingArrayA;
+    BSTArray<BSTTuple<NiAVObject *, const BGSKeyword *> > SlotObjects;
+    BSTSmartPointer<ExtraDataList> spExtraDataList;
     unsigned int uiSlotObjectIndex;
     Scaleform::GFx::Value ButtonAnimBase;
     Scaleform::GFx::Value ItemList;
@@ -296,7 +296,7 @@ protected:
     float MenuCursorTopPct;
     float MenuCursorBottomPct;
 private:
-    BSTArray<BGSComponent *, BSTArrayHeapAllocator> QueuedSoundArray;
+    BSTArray<BGSComponent *> QueuedSoundArray;
     BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>, BSResource::EntryDBTraits<BSModelDB::DBTraits, BSResource::EntryDB<BSModelDB::DBTraits> >::CArgs>, BSResource::EntryDB<BSModelDB::DBTraits> > hattachPointSource3D;
     const BGSMod::Attachment::Mod *pNullMod;
     Scaleform::GFx::Value RequirementsList;
@@ -313,5 +313,5 @@ private:
     bool ShowFeaturedItemMessage;
     char renameItemTo[260];
     char renameItemCancelState[260];
-    BSTSmartPointer<BSInputEnableLayer, BSTSmartPointerIntrusiveRefCount> spInputLayer;
+    BSTSmartPointer<BSInputEnableLayer> spInputLayer;
 };

@@ -82,6 +82,14 @@ struct HasLinkedChildRefr {
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hFind;  // 0x4
 };
 
+enum SnappedReferencePointStatusEnum {
+    SRPS_NO_REFERENCE,
+    SRPS_NO_SNAP_POINT,
+    SRPS_SNAP_POINT_FOUND,
+    SRPS_NON_REFERENCE_HIT,
+    SRPS_COUNT,
+};
+
 struct SnappedReferencePointStatus {
     SnappedReferencePointStatus();
     bool operator==(const SnappedReferencePointStatusEnum &) const;

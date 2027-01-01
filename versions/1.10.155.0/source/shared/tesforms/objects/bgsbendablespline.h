@@ -24,7 +24,7 @@ public:
     virtual ~BGSBendableSpline();
     virtual bool Load(TESFile *apFile);
     virtual void InitItemImpl();
-    float GetNumTiles(float afSplineLength) const;
+    float GetNumTiles(float afSplineLength) const { return (Data.usFlags & 0x1) ? afSplineLength * Data.fNumTiles : Data.fNumTiles; }
     bool QNumTilesRelativeToLength() const;
     unsigned short QNumSlices() const { return Data.usNumSlices; }
     const NiColor &QColor() const { return Data.Color; }

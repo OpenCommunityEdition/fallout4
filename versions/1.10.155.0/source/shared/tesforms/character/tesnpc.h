@@ -1,4 +1,6 @@
 #pragma once
+#include "bscore/bstscattertable.h"
+#include "bscore/bsthashmap.h"
 #include "bscore/bscoretypes.h"
 #include "bscore/bstevent.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
@@ -279,8 +281,8 @@ public:
         BGSHeadPart **pworkingHeadPartsA = pHeadPartsA;
         unsigned int uiworkingNumHeadParts = uiNumHeadParts;
         if (QUsingAlternateHeadPartList()) {
-            pworkingHeadPartsA = GetAlternateHeadPartList();
-            uiworkingNumHeadParts = GetAlternateHeadPartListSize();
+            pworkingHeadPartsA = GetAlternateHeadPartList(this);
+            uiworkingNumHeadParts = GetAlternateHeadPartListSize(this);
         }
         bool bresult = false;
         for (unsigned int i = 0; i < uiworkingNumHeadParts && !bresult; ++i)
@@ -374,8 +376,8 @@ public:
         BGSHeadPart **pworkingHeadPartsA = pHeadPartsA;
         unsigned int uiworkingNumHeadParts = uiNumHeadParts;
         if (QUsingAlternateHeadPartList()) {
-            pworkingHeadPartsA = GetAlternateHeadPartList();
-            uiworkingNumHeadParts = GetAlternateHeadPartListSize();
+            pworkingHeadPartsA = GetAlternateHeadPartList(this);
+            uiworkingNumHeadParts = GetAlternateHeadPartListSize(this);
         }
         for (unsigned int i = 0; i < uiworkingNumHeadParts; ++i)
             t(pworkingHeadPartsA[i]);

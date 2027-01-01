@@ -1,4 +1,6 @@
 #pragma once
+#include "bscore/bstarray.h"
+#include "bsmain/bspointerhandle.h"
 #include "game/gameenums.h"
 #include "game/interface/menus/gamemenubase.h"
 #include "gamebryo/corelibs/nimain/niavobject.h"
@@ -13,8 +15,6 @@ class TESObjectREFR;
 class TESQuest;
 class UIMessage;
 struct ConsoleCommand;
-template <class T, class U> class BSPointerHandle;
-template <class T, class U> class BSTArray;
 template <class T> class NiPointer;
 template <int T, int U> class BSUntypedPointerHandle;
 namespace Rumble { struct AutoRumblePause; }
@@ -40,11 +40,11 @@ public:
     static void ResetTargetREFRDisplay();
     static NiAVObject *GetTargetNonRef3D();
     static void SetTargetNonRef3D(NiAVObject *ap3D) { spNonRefPick3D = ap3D; }
-    static BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > GetTargetREFR();
-    static void SetTargetREFR(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahRef);
+    static BSPointerHandle<TESObjectREFR> GetTargetREFR();
+    static void SetTargetREFR(BSPointerHandle<TESObjectREFR> ahRef);
     static void SetScopeQuest(TESQuest *apQuest);
     static TESQuest *QScopeQuest() { return pScopeQuest; }
-    static BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > PickNextRef(bool abActorsOnly);
+    static BSPointerHandle<TESObjectREFR> PickNextRef(bool abActorsOnly);
     static void SetPrompt(const char *apPrompt);
     static const char *QPrompt() { return pPrompt; }
     static void ToggleOpenConsole();
@@ -57,17 +57,17 @@ public:
     static void SetVMBridge(Console::VMBridge *apBridge);
     static void CalculateConsolePickRefs();
     void DisplayRef(NiPointer<TESObjectREFR> &aspREFR);
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > GetCurrentPickREFR();
-    void SetCurrentPickREFR(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahREFR);
+    BSPointerHandle<TESObjectREFR> GetCurrentPickREFR();
+    void SetCurrentPickREFR(BSPointerHandle<TESObjectREFR> ahREFR);
     void ProcessConsoleLog();
     static const char MenuName[0];
     static ScriptCompiler *pCompiler;
-    static BSTArray<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >, BSTArrayHeapAllocator> ConsolePickRefs;
+    static BSTArray<BSPointerHandle<TESObjectREFR> > ConsolePickRefs;
     static NiPointer<NiAVObject> spNonRefPick3D;
     static int iCurrentPickIndex;
-    static BSTArray<ConsoleCommand, BSTArrayHeapAllocator> QueuedCommandArray;
+    static BSTArray<ConsoleCommand> QueuedCommandArray;
     static TESQuest *pScopeQuest;
-    static BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hPickRef;
+    static BSPointerHandle<TESObjectREFR> hPickRef;
     static const char *pPrompt;
     static Console::VMBridge *pVMBridge;
     static bool bCreated;

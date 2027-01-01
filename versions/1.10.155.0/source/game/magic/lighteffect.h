@@ -1,5 +1,6 @@
 #pragma once
 #include "bscore/bscoretypes.h"
+#include "bssystem/bstsmartpointer.h"
 #include "game/magic/activeeffect.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 
@@ -11,14 +12,13 @@ class MagicItem;
 class MagicTarget;
 class NiLight;
 class NiNode;
-template <class T, template <class> class U> class BSTSmartPointer;
 template <class T> struct BSTSmartPointerIntrusiveRefCount;
 
 class LightEffect : public ActiveEffect {
 public:
     struct AttachBestLightVisitor {
         AttachBestLightVisitor(MagicTarget *apTarget) : pTarget(apTarget), pBestThusFar(nullptr) {}
-        BSContainer::ForEachResult operator()(const BSTSmartPointer<ActiveEffect, BSTSmartPointerIntrusiveRefCount> &arspEffect);
+        BSContainer::ForEachResult operator()(const BSTSmartPointer<ActiveEffect> &arspEffect);
         MagicTarget *pTarget;
         LightEffect *pBestThusFar;
     };

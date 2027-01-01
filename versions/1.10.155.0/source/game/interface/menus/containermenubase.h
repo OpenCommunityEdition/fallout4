@@ -21,7 +21,6 @@ class TESBoundObject;
 class TESObjectREFR;
 class ThumbstickEvent;
 struct InvInterfaceStateChangeEvent;
-template <class T, class U> class BSPointerHandle;
 template <class T> class BSTEventSource;
 template <int T, int U> class BSUntypedPointerHandle;
 namespace Scaleform { namespace GFx { class Value; }}
@@ -41,11 +40,11 @@ enum class ContainerMenuMode {
 class DisableHeavyItemsFunc {
 public:
     DisableHeavyItemsFunc();
-    void SetContainerRef(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > arContainerRef);
+    void SetContainerRef(BSPointerHandle<TESObjectREFR> arContainerRef);
     bool IsItemTooHeavy(const BGSInventoryItem &arItem, unsigned int auiStackID, unsigned int auiAmount, unsigned int &auiValidAmount,
                         bool abIsDestPlayer) const;
 private:
-    void FindEncumbrance(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > arContainerRef);
+    void FindEncumbrance(BSPointerHandle<TESObjectREFR> arContainerRef);
     float fPlayerCurrEncumbrance;
     float fPlayerMaxEncumbrance;
     float fContainerCurrEncumbrance;
@@ -60,12 +59,12 @@ public:
     protected:
         IValidFunc(const ContainerMenuBase::IValidFunc &);
     public:
-        IValidFunc(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahInventoryRef, ContainerMenuBase &arMenu)
+        IValidFunc(BSPointerHandle<TESObjectREFR> ahInventoryRef, ContainerMenuBase &arMenu)
             : hInventoryRef(ahInventoryRef), rMenu(arMenu) {}
 
     protected:
         ContainerMenuBase::IValidFunc &operator=(const ContainerMenuBase::IValidFunc &);
-        BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hInventoryRef;
+        BSPointerHandle<TESObjectREFR> hInventoryRef;
         ContainerMenuBase &rMenu;
     };
     class ItemSorter {
@@ -114,7 +113,7 @@ protected:
     virtual void ToggleItemEquipped(int, bool);
     virtual unsigned int GetItemValue(int aItemIndex, bool aInContainer);
     virtual const InventoryUserUIInterfaceEntry *GetInventoryItemByListIndex(bool abInContainer, unsigned int auiIndex);
-    virtual void PopulateMenuObj(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahInventoryRef,
+    virtual void PopulateMenuObj(BSPointerHandle<TESObjectREFR> ahInventoryRef,
                                  const InventoryUserUIInterfaceEntry &arEntry, Scaleform::GFx::Value &arMenuObj) = 0;
     virtual void SetMenuSuppressed(bool aSuppressed);
     virtual void UpdateEncumbranceAndCaps(bool abInContainer, int aCapsDifferential);
@@ -136,9 +135,9 @@ public:
                                               BSTEventSource<InvInterfaceStateChangeEvent> *apSource);
     void SetMessageBoxMode(bool aMessageBoxMode);
 protected:
-    void SetContainerRef(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahContainerRef);
+    void SetContainerRef(BSPointerHandle<TESObjectREFR> ahContainerRef);
     void SetContainerMenuMode(ContainerMenuMode aeMode);
-    const BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > &QContainerRef() const;
+    const BSPointerHandle<TESObjectREFR> &QContainerRef() const;
     ContainerMenuMode QContainerMenuMode() const { return eMode; }
     bool QMenuOpening() const { return bMenuOpening; }
     void InspectItem();
@@ -147,30 +146,30 @@ protected:
     bool ClampItemAmountByWeight(const BGSInventoryItem &arItem, unsigned int auiStackID, unsigned int auiAmount,
                                  unsigned int &auiValidAmount, bool abIsDestPlayer) const;
     void UpdateList_Helper(InventoryUserUIInterface &arInvInterface,
-                           BSTArray<const TESBoundObject *, BSTArrayHeapAllocator> &arPartialUpdateArray,
+                           BSTArray<const TESBoundObject *> &arPartialUpdateArray,
                            Scaleform::GFx::Value &arListArray, ContainerMenuBase::IValidFunc &arValidFunc, bool aContainer);
     void ShowCurrent3D(int aiSelectedIndex, bool abInContainer);
 public:
     ContainerMenuBase::ItemSorter ContainerItemSorter;
     ContainerMenuBase::ItemSorter PlayerItemSorter;
 protected:
-    std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > pPlayerBracketBackground_mc;
-    std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > pContainerBracketBackground_mc;
-    std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > pContainerList_mc;
-    std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > pPlayerInventory_mc;
-    std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > pContainerInventory_mc;
-    std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > pItemCard_mc;
-    std::unique_ptr<ContainerMenuBase::FXQuantityMenu, std::default_delete<ContainerMenuBase::FXQuantityMenu> > pQuantityMenu_mc;
+    std::unique_ptr<BSGFxShaderFXTarget> pPlayerBracketBackground_mc;
+    std::unique_ptr<BSGFxShaderFXTarget> pContainerBracketBackground_mc;
+    std::unique_ptr<BSGFxShaderFXTarget> pContainerList_mc;
+    std::unique_ptr<BSGFxShaderFXTarget> pPlayerInventory_mc;
+    std::unique_ptr<BSGFxShaderFXTarget> pContainerInventory_mc;
+    std::unique_ptr<BSGFxShaderFXTarget> pItemCard_mc;
+    std::unique_ptr<ContainerMenuBase::FXQuantityMenu> pQuantityMenu_mc;
     InventoryUserUIInterface PlayerInv;
     InventoryUserUIInterface ContainerInv;
     Inventory3DManager _3DModelManager;
-    BSTArray<const TESBoundObject *, BSTArrayHeapAllocator> PartialPlayerUpdateList;
-    BSTArray<const TESBoundObject *, BSTArrayHeapAllocator> PartialContainerUpdateList;
+    BSTArray<const TESBoundObject *> PartialPlayerUpdateList;
+    BSTArray<const TESBoundObject *> PartialContainerUpdateList;
     ContainerMenuMode eMode;
     Rumble::AutoRumblePause AutoRumblePause;
 private:
     DisableHeavyItemsFunc DisableHeavyFunc;
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hContainerRef;
+    BSPointerHandle<TESObjectREFR> hContainerRef;
     bool Suppressed;
     bool bMenuOpening;
 };

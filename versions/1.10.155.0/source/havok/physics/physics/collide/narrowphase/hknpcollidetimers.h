@@ -93,7 +93,7 @@ public:
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hknpCollideTimers);
     hknpCollideTimers(bool);
     hknpCollideTimers();
-    ~hknpCollideTimers();
+    ~hknpCollideTimers() {}
     void clear(bool);
     void exportTimers(hkMonitorStream *);
     hknpCvxCvxDetectorTimers m_cvxCvxTimers;

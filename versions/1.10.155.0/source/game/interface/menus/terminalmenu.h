@@ -94,11 +94,11 @@ public:
     static const char MenuName[0];
 private:
     Scaleform::GFx::Value gfxMenuElements[6];
-    BSTArray<TerminalMenu::ListItem, BSTArrayHeapAllocator> MenuItemList;
-    BSTArray<NiPointer<NiAVObject>, BSTArrayHeapAllocator> CulledObjectsA;
-    BSTArray<BGSTerminal *, BSTArrayHeapAllocator> HistoryA;
-    BSTHashMap<void *, unsigned int, BSTDefaultScatterTable> LastSelectionMap;
-    BSTSmartPointer<REFREventCallbacks::IEventCallback, BSTSmartPointerIntrusiveRefCount> spTerminalRunResultsCallback;
+    BSTArray<TerminalMenu::ListItem> MenuItemList;
+    BSTArray<NiPointer<NiAVObject> > CulledObjectsA;
+    BSTArray<BGSTerminal *> HistoryA;
+    BSTHashMap<void *, unsigned int> LastSelectionMap;
+    BSTSmartPointer<REFREventCallbacks::IEventCallback> spTerminalRunResultsCallback;
     BSScaleformExternalTexture DisplayImage;
     BSSoundHandle hCharScrollLoop;
     TerminalMenu::Mode eMode;

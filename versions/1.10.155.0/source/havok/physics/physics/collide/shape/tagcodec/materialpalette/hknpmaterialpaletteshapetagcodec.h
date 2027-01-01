@@ -31,7 +31,7 @@ public:
     static unsigned short encode(hkHandle<unsigned short, 65535, hknpMaterialPaletteEntryIdDiscriminant>);
     HK_DECLARE_CLASS_ALLOCATOR(hknpMaterialPaletteShapeTagCodec);
     hknpMaterialPaletteShapeTagCodec(hknpMaterialLibrary *);
-    virtual ~hknpMaterialPaletteShapeTagCodec();
+    virtual ~hknpMaterialPaletteShapeTagCodec() {}
     void registerShape(hknpCompositeShape *, const hknpMaterialPalette *);
     void unregisterShape(hknpCompositeShape *);
     virtual void decode(unsigned short, hknpCollisionQueryType::Enum, const hknpBody *, const hknpShape *, const hknpShape *, unsigned int, const hknpShape *, hknpQueryFilterData *) const;

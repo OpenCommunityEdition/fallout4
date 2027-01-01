@@ -80,7 +80,7 @@ struct AsyncModRequest {
 struct CreationListRequest : public CreationClub::AsyncModRequest {
     CreationListRequest(CreationClub::ASYNC_REQUEST_TYPE aType, unsigned __int64 aID, const char *aAffectedContent);
     virtual ~CreationListRequest();
-    BSTArray<BSPlatform::BSCreation, BSTArrayHeapAllocator> _ReturnedContentList;
+    BSTArray<BSPlatform::BSCreation> _ReturnedContentList;
 };
 
 struct BundleChildrenRequest : public CreationClub::CreationListRequest {
@@ -98,7 +98,7 @@ struct CategorySearchRequest : public CreationClub::CreationListRequest {
 struct GetCreationRequest : public CreationClub::AsyncModRequest {
     GetCreationRequest(CreationClub::ASYNC_REQUEST_TYPE aType, unsigned __int64 aID, const char *aAffectedContent);
     virtual ~GetCreationRequest();
-    BSStringT<char, -1, DynamicMemoryManagementPol> _CreationID;
+    BSString _CreationID;
     BSPlatform::BSCreation _Creation;
     int _CurrentVersion;
 };
@@ -119,7 +119,7 @@ struct DownloadImageRequest : public CreationClub::AsyncModRequest {
     };
     DownloadImageRequest(CreationClub::ASYNC_REQUEST_TYPE aType, unsigned __int64 aID, const char *aAffectedContent);
     virtual ~DownloadImageRequest();
-    BSStringT<char, -1, DynamicMemoryManagementPol> _ImageURL;
+    BSString _ImageURL;
     unsigned char *_ImageBuffer;
     unsigned int _ImageSize;
     CreationClub::DownloadImageRequest::TEXTURE_LOAD_STATE _LoadState;
@@ -128,8 +128,8 @@ struct DownloadImageRequest : public CreationClub::AsyncModRequest {
 struct StringStringRequest : public CreationClub::AsyncModRequest {
     StringStringRequest(CreationClub::ASYNC_REQUEST_TYPE aType, unsigned __int64 aID, const char *aAffectedContent);
     virtual ~StringStringRequest();
-    BSStringT<char, -1, DynamicMemoryManagementPol> _Value1;
-    BSStringT<char, -1, DynamicMemoryManagementPol> _Value2;
+    BSString _Value1;
+    BSString _Value2;
 };
 
 struct SavedGFxValueRequest : public CreationClub::AsyncModRequest {
@@ -142,7 +142,7 @@ struct SavedGFxValueRequest : public CreationClub::AsyncModRequest {
 struct DownloadCreationRequest : public CreationClub::AsyncModRequest {
     DownloadCreationRequest(CreationClub::ASYNC_REQUEST_TYPE aType, unsigned __int64 aID, const char *aAffectedContent);
     virtual ~DownloadCreationRequest();
-    BSStringT<char, -1, DynamicMemoryManagementPol> _DownloadedFilepath;
+    BSString _DownloadedFilepath;
 };
 
 struct CreationChanged_ConfirmResetCallback : public IMessageBoxCallback {

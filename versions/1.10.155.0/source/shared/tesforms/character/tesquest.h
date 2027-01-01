@@ -1,4 +1,7 @@
 #pragma once
+#include "shared/tesforms/character/bgsbasealias.h"
+#include "shared/tesforms/character/bgsquestobjective.h"
+#include "shared/tesforms/character/tesqueststage.h"
 #include "bscore/bsttuple.h"
 #include "bscore/bstscattertable.h"
 #include "bscore/bscoretypes.h"
@@ -97,7 +100,7 @@ enum QUEST_TYPE {
 };
 
 struct QUEST_DATA {
-    QUEST_DATA();
+    QUEST_DATA() : fQuestDelayTime(0.0f), usFlags(0), ucPriority(0), ucQuestType(0) {}
     float fQuestDelayTime;
     unsigned short usFlags;
     unsigned char ucPriority;
@@ -116,49 +119,50 @@ class TESQuest : public BGSStoryManagerTreeForm, public TESFullName {
 public:
     class HasHellosFunctor {
     public:
-        HasHellosFunctor();
+        HasHellosFunctor() : bHello(false) {}
         BSContainer::ForEachResult operator()(TESTopic *apTopic);
         bool bHello;
     };
     class HasGreetingsFunctor {
     public:
-        HasGreetingsFunctor();
+        HasGreetingsFunctor() : bGreeting(false) {}
         BSContainer::ForEachResult operator()(TESTopic *apTopic);
         bool bGreeting;
     };
     class ResetAllSpeechChallengesFunctor {
     public:
-        ResetAllSpeechChallengesFunctor();
+        ResetAllSpeechChallengesFunctor() {}
         BSContainer::ForEachResult operator()(BGSScene *apScene);
     };
     class OnStartUpShutDownFunctor {
     public:
-        OnStartUpShutDownFunctor();
+        OnStartUpShutDownFunctor() : bActive(false) {}
         BSContainer::ForEachResult operator()(BGSScene *apScene);
         bool bActive;
     };
     class RunActiveSceneFunctor {
     public:
-        RunActiveSceneFunctor();
+        RunActiveSceneFunctor() : pQuest(0) {}
         BSContainer::ForEachResult operator()(BGSScene *apScene);
         TESQuest *pQuest;
     };
     class CompleteREFSceneActionFunctor {
     public:
-        CompleteREFSceneActionFunctor();
+        CompleteREFSceneActionFunctor() : pQuest(0) {}
         BSContainer::ForEachResult operator()(BGSScene *apScene);
         TESQuest *pQuest;
         TESObjectREFR *pRef;
     };
     class RestartSceneActionsOnForcedAliasRefFunctor {
     public:
-        RestartSceneActionsOnForcedAliasRefFunctor();
+        RestartSceneActionsOnForcedAliasRefFunctor() : iAliasID(0) {}
         BSContainer::ForEachResult operator()(BGSScene *apScene);
         unsigned int iAliasID;
     };
     class GetAllMatchingInfosFunctor {
     public:
-        GetAllMatchingInfosFunctor();
+        GetAllMatchingInfosFunctor()
+            : pDialogueTopicInfoArray(0), hActor(BSUntypedPointerHandle<21, 5>::hNull), hTarget(BSUntypedPointerHandle<21, 5>::hNull), bIsConversation(false), pPrevTopic(0), pInfo(0), bDipFailure(false), eType(DIALOGUE_TYPE_COUNT), eSubtype(DST_COUNT), pBranch(0), pKeyword(0), bDone(false) {}
         BSContainer::ForEachResult operator()(TESTopic *apTopic);
         BSTArray<TESTopicInfo *, BSTArrayHeapAllocator> *pDialogueTopicInfoArray;
         BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hActor;
@@ -194,7 +198,7 @@ public:
     };
     struct ListObjectivesAccess {
         static unsigned int QKeyHash(const BSTArray<BGSQuestObjective *, BSTArrayHeapAllocator> &arListObjectives, unsigned int auiIndex) {
-            return arListObjectives[auiIndex]->GetIndex();
+            return arListObjectives[auiIndex]->QIndex();
         }
     };
     struct AliasesAccess {
@@ -208,12 +212,13 @@ public:
     };
     class ClearArraysFunctor {
     public:
-        ClearArraysFunctor();
+        ClearArraysFunctor() {}
         BSContainer::ForEachResult operator()(BGSDialogueBranch *apBranch, BSTArray<TESTopic *, BSTArrayHeapAllocator> *apArray) const;
     };
     class ContainsDialogueOfSubtypeFunctor {
     public:
-        ContainsDialogueOfSubtypeFunctor(BGSDialogueBranch *apBranch, DIALOGUE_SUBTYPE aeSubtype);
+        ContainsDialogueOfSubtypeFunctor(BGSDialogueBranch *apBranch, DIALOGUE_SUBTYPE aeSubtype)
+            : pResult(0), pBranch(apBranch), eSubtype(aeSubtype) {}
         ContainsDialogueOfSubtypeFunctor();
         BSContainer::ForEachResult operator()(TESTopic *apTopic);
         TESTopic *pResult;
@@ -254,7 +259,12 @@ public:
     unsigned int GetPriority() const { return data.ucPriority; }
     void SetPriority(unsigned char);
     bool QWaitingOnStage() const { return (data.usFlags >> 7) & 1; }
-    void SetWaitingOnStage(bool abVal);
+    void SetWaitingOnStage(bool abVal) {
+        if (abVal)
+            data.usFlags |= 0x80;
+        else
+            data.usFlags &= ~0x80;
+    }
     bool QWaitingOnPromote() const;
     bool QIsStarting() const { return QEnabled() && (QWaitingOnPromote() || pStartEventData); }
     bool QIsStopping() const { return !QEnabled() && QWaitingOnPromote(); }
@@ -266,7 +276,12 @@ public:
     void SetAddIdleToHello(bool);
     bool QWantDormant() const { return (data.usFlags >> 14) & 1; }
     bool QHasDialogueData() const { return data.usFlags >> 15; }
-    void SetHasDialogueData(bool abVal);
+    void SetHasDialogueData(bool abVal) {
+        if (abVal)
+            data.usFlags |= 0x8000;
+        else
+            data.usFlags &= ~0x8000;
+    }
     void SetWantDormant(bool abVal);
     bool GetFailed() const { return (data.usFlags >> 6) & 1; }
     void SetFailed(bool abFailed);
@@ -280,18 +295,38 @@ public:
     bool GetAllowRepeatStages() const { return (data.usFlags >> 3) & 1; }
     void SetAllowRepeatStages(bool);
     bool GetStartsEnabled() const { return (data.usFlags >> 4) & 1; }
-    void SetStartsEnabled(bool abVal);
+    void SetStartsEnabled(bool abVal) {
+        if (abVal)
+            data.usFlags |= 0x10;
+        else
+            data.usFlags &= ~0x10;
+    }
     bool GetDisplayedQuestStarted() const { return (data.usFlags >> 5) & 1; }
 private:
-    void SetDisplayedQuestStarted(bool abVal);
+    void SetDisplayedQuestStarted(bool abVal) {
+        if (abVal)
+            data.usFlags |= 0x20;
+        else
+            data.usFlags &= ~0x20;
+    }
 public:
     bool QRepeatsConditions() const { return (data.usFlags >> 12) & 1; }
-    void SetRepeatsConditions(bool abVal);
+    void SetRepeatsConditions(bool abVal) {
+        if (abVal)
+            data.usFlags |= 0x1000;
+        else
+            data.usFlags &= ~0x1000;
+    }
     void CheckForRepeatConditions();
     QUEST_TYPE QQuestType() const { return static_cast<QUEST_TYPE>(data.ucQuestType); }
     void SetQuestType(QUEST_TYPE);
     bool QRunOnce() const { return (data.usFlags >> 8) & 1; }
-    void SetRunOnce(bool abVal);
+    void SetRunOnce(bool abVal) {
+        if (abVal)
+            data.usFlags |= 0x100;
+        else
+            data.usFlags &= ~0x100;
+    }
     bool QExcludedFromExport() const;
     void SetExcludedFromExport(bool);
     bool QWarnOnAliasFillFailure() const { return (data.usFlags >> 10) & 1; }
@@ -384,7 +419,7 @@ public:
     void ReserveAliasedForms(bool abReserve) const;
     BGSLocation *FindLocForAlias(BGSLocAlias *apAlias, const BGSStoryEvent *apTriggerEvent) const;
     void OutputAliases();
-    bool QPartiallyFilled() const;
+    bool QPartiallyFilled() const { return this == pCurrPartialQuest; }
     bool QAlreadyRun() const { return bAlreadyRun; }
     void SetAlreadyRun(bool abRun) { bAlreadyRun = abRun; }
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > GetAliasCollectionRef(unsigned int auiAliasID, int aiIndex) const;
@@ -582,7 +617,7 @@ private:
 
 struct QUEST_DATA_PERSIST {
     QUEST_DATA_PERSIST(const QUEST_DATA &);
-    QUEST_DATA_PERSIST();
+    QUEST_DATA_PERSIST() {}
     unsigned short usFlags;
     unsigned char ucPriority;
     float fQuestDelayTime;

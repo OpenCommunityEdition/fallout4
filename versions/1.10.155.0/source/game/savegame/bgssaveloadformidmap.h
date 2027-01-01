@@ -21,7 +21,7 @@ public:
 private:
     const BGSSaveLoadFormIDMap & operator=(const BGSSaveLoadFormIDMap &);
 protected:
-    BSTHashMap<unsigned int, unsigned int, BSTDefaultScatterTable> FormIDToIndexMap;
-    BSTHashMap<unsigned int, unsigned int, BSTDefaultScatterTable> IndexToFormIDMap;
+    BSTHashMap<unsigned int, unsigned int> FormIDToIndexMap;
+    BSTHashMap<unsigned int, unsigned int> IndexToFormIDMap;
     unsigned int iCurrentIndex;
 };

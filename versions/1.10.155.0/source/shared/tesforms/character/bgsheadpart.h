@@ -70,16 +70,20 @@ public:
     void SetCanBeMale(bool);
     void SetCanBeFemale(bool);
     bool GetIsValidForSex(SEX aeSex);
-    bool QIsExtraPart() const { return (cFlags & 8) >> 3; }
+    bool QIsExtraPart() const { return (cFlags & 8u) >> 3; }
     void SetIsExtraPart(bool);
-    bool QUseSolidTint() const { return (cFlags & 0x10) >> 4; }
+    bool QUseSolidTint() const { return (cFlags & 0x10u) >> 4; }
     void SetUseSolidTint(bool);
-    bool QUseBodyTexture() const { return (cFlags & 0x20) >> 5; }
+    bool QUseBodyTexture() const { return (cFlags & 0x20u) >> 5; }
     void SetUseBodyTexture(bool);
     const TESCondition &QChargenConditions() const { return ChargenConditions; }
     bool IsHeadPartInList(BGSHeadPart *apPart) const;
     virtual unsigned int GetFormEditorIDLength() const { return cFormEditorID.QLength(); }
-    virtual const char *GetFormEditorID() const;
+    virtual const char *GetFormEditorID() const {
+        if (cFormEditorID.QString())
+            return cFormEditorID.QString();
+        return "";
+    }
     virtual bool SetFormEditorID(const char *);
     const BSFixedString &QFormEditorIDFixedString() const { return cFormEditorID; }
 protected:

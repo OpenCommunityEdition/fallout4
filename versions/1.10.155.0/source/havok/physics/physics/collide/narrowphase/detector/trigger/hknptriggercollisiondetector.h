@@ -16,7 +16,7 @@ class hknpTriggerCollisionDetector : public hknpCollisionDetector {
 public:
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hknpTriggerCollisionDetector);
     hknpTriggerCollisionDetector();
-    virtual ~hknpTriggerCollisionDetector();
+    virtual ~hknpTriggerCollisionDetector() {}
     virtual void collide(const hknpSimulationThreadContext &, const hknpModifierSharedData &, hknpCdBody *, const hknpShape *, hknpCdBody *, const hknpShape *, hknpCollisionCache *, hknpCsContactJacInjector *);
     virtual void destructCollisionCache(const hknpSimulationThreadContext &, const hknpModifierSharedData &, hknpCollisionCache *, hknpCollisionCacheStream *, hknpCollisionCacheStream *, hknpCdBodyBase *, hknpCdBodyBase *, hknpCollisionCacheDestructReason::Enum);
     virtual void destructAndKillJacobian(const hknpSimulationThreadContext &, const hknpModifierSharedData &, hknpCollisionCache *, hknpCollisionCacheStream *, hknpCollisionCacheStream *, hknpCdBodyBase *, hknpCdBodyBase *, hknpCollisionCacheDestructReason::Enum);

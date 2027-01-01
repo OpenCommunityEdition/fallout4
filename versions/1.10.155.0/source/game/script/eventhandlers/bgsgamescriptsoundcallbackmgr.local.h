@@ -4,12 +4,21 @@
 #include "bssystem/bstsmartpointer.h"
 
 class BSStorage;
-class BSTArrayHeapAllocator;
-template <class T, template <class> class U> class BSTSmartPointer;
-template <class T> struct BSTSmartPointerIntrusiveRefCount;
-namespace BSScript { class IVirtualMachine; class Variable; }
-namespace GameScript { struct SuspendedScript; }
-namespace GameScript { namespace SoundMgrInternal { class SaveSoundCallbacksFunctor; class WaitingOnSoundScripts; }}
+
+namespace BSScript {
+class IVirtualMachine;
+class Variable;
+}
+
+namespace GameScript {
+struct SuspendedScript;
+}
+
+namespace GameScript {
+namespace SoundMgrInternal {
+class SaveSoundCallbacksFunctor;
+class WaitingOnSoundScripts;
+}}
 
 namespace GameScript {
 
@@ -25,7 +34,7 @@ public:
     bool Load(const BSStorage &akStorage);
 private:
     WaitingOnSoundScripts &operator=(const WaitingOnSoundScripts &);
-    BSTArray<SuspendedScript, BSTArrayHeapAllocator> kScripts;
+    BSTArray<SuspendedScript> kScripts;
 };
 
 class SaveSoundCallbacksFunctor {
@@ -33,7 +42,7 @@ class SaveSoundCallbacksFunctor {
 public:
     SaveSoundCallbacksFunctor(BSStorage &arkStorage);
     bool QSuccess() const;
-    BSContainer::ForEachResult operator()(unsigned int auiSoundID, const BSTSmartPointer<WaitingOnSoundScripts, BSTSmartPointerIntrusiveRefCount> &akWaiting);
+    BSContainer::ForEachResult operator()(unsigned int auiSoundID, const BSTSmartPointer<WaitingOnSoundScripts> &akWaiting);
 private:
     SaveSoundCallbacksFunctor &operator=(const SaveSoundCallbacksFunctor &);
     bool bSuccess;

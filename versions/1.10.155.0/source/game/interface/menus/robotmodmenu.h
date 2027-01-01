@@ -71,8 +71,8 @@ protected:
     void CacheResistInfo();
     void ShowBaseBotConfirm(bool ModBuildConfirm);
     bool GetNodeSelectedModHasNoDetachKeyword(BuildABot::ModTreeNode *apNode);
-    BSTHashMap<NiAVObject *, BuildABot::ModTreeNode *, BSTDefaultScatterTable> SlotIndexMap;
-    BSTArray<BSTTuple<unsigned int, float>, BSTArrayHeapAllocator> CachedResistInfo;
+    BSTHashMap<NiAVObject *, BuildABot::ModTreeNode *> SlotIndexMap;
+    BSTArray<BSTTuple<unsigned int, float> > CachedResistInfo;
     NiPointer<TESObjectREFR> spWorkbenchRef;
     bool bHeadTracking;
     bool bBotInitialized;

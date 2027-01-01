@@ -388,7 +388,7 @@ struct hkcdTreeQueries<STACK, STACK_SIZE, STACKLESS_FLAGS>::AabbOverlapsNoEarlyE
 
     template <class TREE, class NODE>
     unsigned int processNode(const NODE &node) const {
-        return this->filterNode(node) && m_aabb.overlaps(node.m_aabb);
+        return this->filterNode(node) ? m_aabb.overlaps(node.m_aabb) : 0;
     }
 
     template <class NODE>
@@ -408,7 +408,7 @@ struct hkcdTreeQueries<STACK, STACK_SIZE, STACKLESS_FLAGS>::AabbOverlapsNearMiss
 
     template <class TREE, class NODE>
     unsigned int processNode(const NODE &node) {
-        return this->filterNode(node) && m_aabb.overlapsUpdateSmallestNonExtraHitAabb(node.m_aabb, m_nearMissAabb);
+        return this->filterNode(node) ? m_aabb.overlapsUpdateSmallestNonExtraHitAabb(node.m_aabb, m_nearMissAabb) : 0;
     }
 
     template <class NODE>
@@ -464,7 +464,7 @@ struct hkcdTreeQueries<STACK, STACK_SIZE, STACKLESS_FLAGS>::RayCastWrapperExtern
     template <class TREE, class NODE>
     unsigned int processNode(const NODE &node) const {
         hkSimdFloat32 fraction = this->m_query.getFraction();
-        return this->filterNode(node) && hkcdIntersectRayAabb(m_ray, node.m_aabb, &fraction);
+        return this->filterNode(node) ? hkcdIntersectRayAabb(m_ray, node.m_aabb, &fraction) : 0;
     }
 
     template <class TREE, class NODE>
@@ -516,7 +516,7 @@ struct hkcdTreeQueries<STACK, STACK_SIZE, STACKLESS_FLAGS>::AabbCastWrapperExter
         hkAabb extAabb;
         extAabb.m_min.setSub(node.m_aabb.m_min, m_halfExtent);
         extAabb.m_max.setAdd(node.m_aabb.m_max, m_halfExtent);
-        return this->filterNode(node) && hkcdIntersectRayAabb(m_ray, extAabb, &fraction);
+        return this->filterNode(node) ? hkcdIntersectRayAabb(m_ray, extAabb, &fraction) : 0;
     }
 
     template <class NODE>
@@ -579,7 +579,7 @@ struct hkcdTreeQueries<STACK, STACK_SIZE, STACKLESS_FLAGS>::ClosestFromPointWrap
 
     template <class TREE, class NODE>
     unsigned int processNode(const NODE &node) const {
-        return this->filterNode(node) && pointAabbDistanceSquared(m_point, node.m_aabb).isLessEqual(m_distanceSquared);
+        return this->filterNode(node) ? pointAabbDistanceSquared(m_point, node.m_aabb).isLessEqual(m_distanceSquared) : 0;
     }
 
     template <class NODE>
@@ -628,7 +628,7 @@ struct hkcdTreeQueries<STACK, STACK_SIZE, STACKLESS_FLAGS>::ClosestFromAabbWrapp
 
     template <class TREE, class NODE>
     unsigned int processNode(const NODE &node) const {
-        return this->filterNode(node) && AabbAabbDistanceSquared(node.m_aabb).isLessEqual(m_distanceSquared);
+        return this->filterNode(node) ? AabbAabbDistanceSquared(node.m_aabb).isLessEqual(m_distanceSquared) : 0;
     }
 
     template <class NODE>
@@ -656,7 +656,7 @@ struct hkcdTreeQueries<STACK, STACK_SIZE, STACKLESS_FLAGS>::AllPairsWrapper : pu
 
     template <class NODE_A, class NODE_B>
     unsigned int processNodes(const NODE_A &nodeA, const NODE_B &nodeB) const {
-        return this->filterNodes(nodeA, nodeB) && nodeA.m_aabb.overlaps(nodeB.m_aabb);
+        return this->filterNodes(nodeA, nodeB) ? nodeA.m_aabb.overlaps(nodeB.m_aabb) : 0;
     }
 
     template <class NODE_A, class NODE_B>

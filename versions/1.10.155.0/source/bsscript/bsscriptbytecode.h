@@ -6,8 +6,18 @@
 class BSBitReader;
 class BSBitWriter;
 class BSStorage;
-namespace BSScript { namespace ByteCode { class Argument; class PackedInstructionStream; }}
-namespace BSScript { namespace Internal { class ReadableStringTable; class WritableStringTable; }}
+
+namespace BSScript {
+namespace ByteCode {
+class Argument;
+class PackedInstructionStream;
+}}
+
+namespace BSScript {
+namespace Internal {
+class ReadableStringTable;
+class WritableStringTable;
+}}
 
 namespace BSScript {
 
@@ -122,6 +132,7 @@ public:
         memset(cValBuffer, 0, sizeof(cValBuffer));
         Swap(arOther);
     }
+
     Argument(const Argument &arOther) : kType(arOther.kType) {
         memset(cValBuffer, 0, sizeof(cValBuffer));
         switch (kType) {
@@ -139,10 +150,12 @@ public:
             break;
         }
     }
+
     Argument() : kType(None) {
         memset(cValBuffer, 0, sizeof(cValBuffer));
         QLitNum().iVal = 0;
     }
+
     ~Argument() {
         switch (kType) {
         case Var:
@@ -152,10 +165,12 @@ public:
             break;
         }
     }
+
     Argument &operator=(Argument &&arOther) {
         Swap(arOther);
         return *this;
     }
+
     Argument &operator=(const Argument &arOther);
     void Swap(Argument &arOther);
     Type QType() const { return kType; }
@@ -176,7 +191,8 @@ public:
     static Argument CreateLocalVariable(unsigned int auiIndex);
     static Argument CreateMemberVariable(unsigned int auiIndex);
     static bool ReadBitStream(Argument &arOutArgument, BSBitReader &arSource, unsigned int auiLocalVarBits, unsigned int auiMemberVarBits);
-    static void WriteBitStream(BSBitWriter &arDest, const Argument &arArgument, unsigned int auiLocalVarBits, unsigned int auiMemberVarBits);
+    static void WriteBitStream(BSBitWriter &arDest, const Argument &arArgument, unsigned int auiLocalVarBits,
+                               unsigned int auiMemberVarBits);
     static void ReleaseBitStream(BSBitReader &arStream, unsigned int auiLocalVarBits, unsigned int auiMemberVarBits);
     static void SkipBitStream(BSBitReader &arStream, unsigned int auiLocalVarBits, unsigned int auiMemberVarBits);
     unsigned int GetBitStreamSize(unsigned int auiLocalVarBits, unsigned int auiMemberVarBits) const;
@@ -197,12 +213,14 @@ public:
         InstructionInfo(const InstructionInfo &);
         InstructionInfo();
         ~InstructionInfo();
+
         const InstructionInfo &operator=(const InstructionInfo &aRhs) {
             eOpcode = aRhs.eOpcode;
             uiNumArguments = aRhs.uiNumArguments;
             uiBitStart = aRhs.uiBitStart;
             return *this;
         }
+
         void MakeNoop();
         Opcode eOpcode;
         unsigned short uiNumArguments;
@@ -223,7 +241,8 @@ public:
     typedef void (*ArgumentScanFunc)(BSBitReader &, unsigned int, unsigned int);
 private:
     PackedInstructionStream(const PackedInstructionStream &);
-    PackedInstructionStream(void *apInstructionData, unsigned int auiNumInstructionBits, unsigned int auiJumpTargetBitCount, unsigned int auiLocalVariableBitCount, unsigned int auiMemberVariableBitCount);
+    PackedInstructionStream(void *apInstructionData, unsigned int auiNumInstructionBits, unsigned int auiJumpTargetBitCount,
+                            unsigned int auiLocalVariableBitCount, unsigned int auiMemberVariableBitCount);
 public:
     PackedInstructionStream();
     ~PackedInstructionStream();

@@ -1,5 +1,6 @@
 #pragma once
 #include "bssystem/bstmessagequeue.h"
+#include <string.h>
 
 class BSPackedTaskQueue;
 class ScrapHeap;
@@ -17,8 +18,9 @@ struct BSPackedTask {
             unsigned int uiData;
         };
     };
-    BSPackedTask();
-    void NullDataArray();
+    BSPackedTask() { NullDataArray(); }
+    void NullDataArray() { memset(pTaskDataA, 0, sizeof(pTaskDataA)); }
+
     PackedTaskVariantData pTaskDataA[16];
 };
 
@@ -28,14 +30,30 @@ public:
 private:
     BSPackedTaskQueue(const BSPackedTaskQueue &);
 public:
-    BSPackedTaskQueue(ScrapHeap *apScrapHeap, void (*apUnpackFunc)(const BSPackedTask &));
-    ~BSPackedTaskQueue() {}
-    bool Enqueue(const BSPackedTask &arTask);
-    bool Process();
-    void Kill();
-    bool QEmpty() const;
+    BSPackedTaskQueue(ScrapHeap *apScrapHeap, UNPACKFUNC apUnpackFunc) : Queue(apScrapHeap), pUnpackFunc(apUnpackFunc) {}
+    ~BSPackedTaskQueue() { Kill(); }
+
+    bool Enqueue(const BSPackedTask &arTask) { return Queue.Push(arTask); }
+
+    // Runs all tasks. The unpack function knows what their data means.
+    bool Process() {
+        BSPackedTask task;
+        while (Queue.TryPop(task))
+            pUnpackFunc(task);
+        return false;
+    }
+
+    // Throws all tasks away.
+    void Kill() {
+        BSPackedTask task;
+        while (Queue.TryPop(task))
+            ;
+    }
+
+    bool QEmpty() const { return Queue.QEmpty(); }
+
 private:
     const BSPackedTaskQueue &operator=(const BSPackedTaskQueue &);
     BSTCommonScrapHeapMessageQueue<BSPackedTask> Queue;
-    void (*pUnpackFunc)(const BSPackedTask &);
+    UNPACKFUNC pUnpackFunc;
 };

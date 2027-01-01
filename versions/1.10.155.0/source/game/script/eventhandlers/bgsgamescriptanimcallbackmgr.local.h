@@ -9,9 +9,19 @@ class BSStorage;
 class TESObjectREFR;
 struct BSTObjectArenaScrapAlloc;
 template <class T> class BSScrapArray;
-template <class T> struct BSTSmartPointerIntrusiveRefCount;
-namespace BSScript { class IVMSaveLoadInterface; class IVirtualMachine; class Object; class Variable; }
-namespace GameScript { namespace Internal { class AnimationCallbacks; class CallbackList; }}
+
+namespace BSScript {
+class IVMSaveLoadInterface;
+class IVirtualMachine;
+class Object;
+class Variable;
+}
+
+namespace GameScript {
+namespace Internal {
+class AnimationCallbacks;
+class CallbackList;
+}}
 
 namespace GameScript {
 
@@ -59,22 +69,22 @@ private:
 class CleanupListFunctor {
     CleanupListFunctor(const CleanupListFunctor &);
 public:
-    CleanupListFunctor(const BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount> &);
-    BSContainer::ForEachResult operator()(const BSFixedString &, const BSTSmartPointer<Internal::CallbackList, BSTSmartPointerIntrusiveRefCount> &, bool &) const;
+    CleanupListFunctor(const BSTSmartPointer<BSScript::Object> &);
+    BSContainer::ForEachResult operator()(const BSFixedString &, const BSTSmartPointer<Internal::CallbackList> &, bool &) const;
 private:
     CleanupListFunctor &operator=(const CleanupListFunctor &);
-    BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount> spTargetObj;
+    BSTSmartPointer<BSScript::Object> spTargetObj;
 };
 
 class CleanupCallbacksFunctor {
     CleanupCallbacksFunctor(const CleanupCallbacksFunctor &);
 public:
-    CleanupCallbacksFunctor(const BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount> &);
-    BSContainer::ForEachResult operator()(unsigned int, const BSTSmartPointer<Internal::AnimationCallbacks, BSTSmartPointerIntrusiveRefCount> &, bool &);
+    CleanupCallbacksFunctor(const BSTSmartPointer<BSScript::Object> &);
+    BSContainer::ForEachResult operator()(unsigned int, const BSTSmartPointer<Internal::AnimationCallbacks> &, bool &);
 private:
     CleanupCallbacksFunctor &operator=(const CleanupCallbacksFunctor &);
-    BSTObjectArena<BSTSmartPointer<Internal::AnimationCallbacks, BSTSmartPointerIntrusiveRefCount>, BSTObjectArenaScrapAlloc, 32> RemovedCallbacks;
-    BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount> spTargetObj;
+    BSTObjectArena<BSTSmartPointer<Internal::AnimationCallbacks>, BSTObjectArenaScrapAlloc, 32> RemovedCallbacks;
+    BSTSmartPointer<BSScript::Object> spTargetObj;
 };
 
 }  // namespace

@@ -16,9 +16,12 @@ class TESBoundObject;
 class TESObjectREFR;
 template <class T, class U> class BSPointerHandle;
 template <class T> class BSScrapArray;
-template <class T> struct BSTSmartPointerIntrusiveRefCount;
 template <int T, int U> class BSUntypedPointerHandle;
-namespace BSScript { class IVirtualMachine; class Variable; }
+
+namespace BSScript {
+class IVirtualMachine;
+class Variable;
+}
 
 namespace GameScript {
 
@@ -46,7 +49,8 @@ private:
 class AddItemFunctor : public DelayFunctor {
     AddItemFunctor(const AddItemFunctor &);
 public:
-    AddItemFunctor(const BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > &, const unsigned int, const unsigned short, const unsigned int, const bool, BSScript::IVirtualMachine *, const unsigned int);
+    AddItemFunctor(const BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > &, const unsigned int, const unsigned short,
+                   const unsigned int, const bool, BSScript::IVirtualMachine *, const unsigned int);
     AddItemFunctor();
     virtual BSScript::Variable operator()();
     virtual bool IsLatent() const;
@@ -64,13 +68,15 @@ private:
     unsigned int uiCount;
     unsigned short usSourceUniqueID;
     bool bSilent;
-    BSTSmartPointer<BSScript::IVirtualMachine, BSTSmartPointerIntrusiveRefCount> pVM;
+    BSTSmartPointer<BSScript::IVirtualMachine> pVM;
 };
 
 class RemoveItemFunctor : public DelayFunctor {
     RemoveItemFunctor(const RemoveItemFunctor &);
 public:
-    RemoveItemFunctor(const BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > &, const unsigned int, const unsigned short, const unsigned int, const bool, const BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > &, const bool, BSScript::IVirtualMachine *, const unsigned int);
+    RemoveItemFunctor(const BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > &, const unsigned int, const unsigned short,
+                      const unsigned int, const bool, const BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > &, const bool,
+                      BSScript::IVirtualMachine *, const unsigned int);
     RemoveItemFunctor();
     virtual BSScript::Variable operator()();
     virtual bool IsLatent() const;
@@ -83,7 +89,7 @@ private:
 public:
     static const DelayFunctor::FunctorType eFunctorTypeC;
 private:
-    BSTSmartPointer<BSScript::IVirtualMachine, BSTSmartPointerIntrusiveRefCount> pVM;
+    BSTSmartPointer<BSScript::IVirtualMachine> pVM;
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hContainer;
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hDestContainer;
     unsigned int uiItemFormID;
@@ -96,7 +102,8 @@ private:
 class RemoveComponentFunctor : public DelayFunctor {
     RemoveComponentFunctor(const RemoveComponentFunctor &);
 public:
-    RemoveComponentFunctor(const BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > &, const unsigned int, const unsigned int, const bool, BSScript::IVirtualMachine *, const unsigned int);
+    RemoveComponentFunctor(const BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > &, const unsigned int, const unsigned int,
+                           const bool, BSScript::IVirtualMachine *, const unsigned int);
     RemoveComponentFunctor();
     virtual BSScript::Variable operator()();
     virtual bool IsLatent() const;
@@ -109,7 +116,7 @@ private:
 public:
     static const DelayFunctor::FunctorType eFunctorTypeC;
 private:
-    BSTSmartPointer<BSScript::IVirtualMachine, BSTSmartPointerIntrusiveRefCount> pVM;
+    BSTSmartPointer<BSScript::IVirtualMachine> pVM;
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hContainer;
     unsigned int ComponentFormID;
     unsigned int Count;
@@ -132,7 +139,7 @@ private:
 public:
     static const DelayFunctor::FunctorType eFunctorTypeC;
 private:
-    BSTSmartPointer<BSScript::IVirtualMachine, BSTSmartPointerIntrusiveRefCount> spVM;
+    BSTSmartPointer<BSScript::IVirtualMachine> spVM;
     unsigned int RefOrContainerFormID;
     unsigned short UniqueID;
     bool Silent;
@@ -157,7 +164,7 @@ protected:
     BSScript::IVirtualMachine *QVM() const;
 private:
     MoveToBaseFunctor &operator=(const MoveToBaseFunctor &);
-    BSTSmartPointer<BSScript::IVirtualMachine, BSTSmartPointerIntrusiveRefCount> spVM;
+    BSTSmartPointer<BSScript::IVirtualMachine> spVM;
     unsigned int RefOrContainer;
     unsigned short UniqueID;
     bool DoneRunning;
@@ -166,7 +173,8 @@ private:
 class MoveToFunctor : public MoveToBaseFunctor {
     MoveToFunctor(const MoveToFunctor &);
 public:
-    MoveToFunctor(const unsigned int, const unsigned short, const BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > &, const NiPoint3 &, const NiPoint3 &, const bool, const bool, BSScript::IVirtualMachine *, const unsigned int);
+    MoveToFunctor(const unsigned int, const unsigned short, const BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > &,
+                  const NiPoint3 &, const NiPoint3 &, const bool, const bool, BSScript::IVirtualMachine *, const unsigned int);
     MoveToFunctor();
 protected:
     virtual BSScript::Variable MoveObject(TESObjectREFR &);
@@ -178,7 +186,7 @@ private:
 public:
     static const DelayFunctor::FunctorType eFunctorTypeC;
 private:
-    BSTSmartPointer<BSScript::IVirtualMachine, BSTSmartPointerIntrusiveRefCount> pVM;
+    BSTSmartPointer<BSScript::IVirtualMachine> pVM;
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > Destination;
     NiPoint3 Offset;
     NiPoint3 RotationOffset;
@@ -221,7 +229,8 @@ public:
 class DamageObjectFunctor : public DelayFunctor {
     DamageObjectFunctor(const DamageObjectFunctor &);
 public:
-    DamageObjectFunctor(const BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > &, float, BSScript::IVirtualMachine *, unsigned int);
+    DamageObjectFunctor(const BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > &, float, BSScript::IVirtualMachine *,
+                        unsigned int);
     DamageObjectFunctor();
     virtual BSScript::Variable operator()();
     virtual bool IsLatent() const;
@@ -236,7 +245,7 @@ public:
 private:
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hkObjectToDamage;
     float fDamage;
-    BSTSmartPointer<BSScript::IVirtualMachine, BSTSmartPointerIntrusiveRefCount> pVM;
+    BSTSmartPointer<BSScript::IVirtualMachine> pVM;
 };
 
 struct FadeStatus {
@@ -278,7 +287,7 @@ private:
 public:
     static const DelayFunctor::FunctorType eFunctorTypeC;
 private:
-    BSTSmartPointer<BSScript::IVirtualMachine, BSTSmartPointerIntrusiveRefCount> pVM;
+    BSTSmartPointer<BSScript::IVirtualMachine> pVM;
     unsigned __int64 uiStartTime;
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > RefToEnable;
     unsigned char ucFlags;
@@ -315,7 +324,7 @@ private:
     unsigned __int64 uiStartTime;
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > RefToDisable;
     unsigned char ucFlags;
-    BSTSmartPointer<BSScript::IVirtualMachine, BSTSmartPointerIntrusiveRefCount> pVM;
+    BSTSmartPointer<BSScript::IVirtualMachine> pVM;
 };
 
 class DeleteFunctor : public DelayFunctor {
@@ -335,13 +344,14 @@ public:
     static const DelayFunctor::FunctorType eFunctorTypeC;
 private:
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hkObjectToDelete;
-    BSTSmartPointer<BSScript::IVirtualMachine, BSTSmartPointerIntrusiveRefCount> pVM;
+    BSTSmartPointer<BSScript::IVirtualMachine> pVM;
 };
 
 class NonLatentDeleteFunctor : public DeleteFunctor {
     NonLatentDeleteFunctor(const NonLatentDeleteFunctor &);
 public:
-    NonLatentDeleteFunctor(const BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > &, BSScript::IVirtualMachine *, unsigned int);
+    NonLatentDeleteFunctor(const BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > &, BSScript::IVirtualMachine *,
+                           unsigned int);
     NonLatentDeleteFunctor();
     virtual bool IsLatent() const;
 protected:
@@ -391,7 +401,8 @@ private:
 class DropObjectFunctor : public DelayFunctor {
     DropObjectFunctor(const DropObjectFunctor &);
 public:
-    DropObjectFunctor(const BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > &, unsigned int, unsigned int, bool, BSScript::IVirtualMachine *, unsigned int);
+    DropObjectFunctor(const BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > &, unsigned int, unsigned int, bool,
+                      BSScript::IVirtualMachine *, unsigned int);
     DropObjectFunctor();
     virtual BSScript::Variable operator()();
     virtual bool IsLatent() const;
@@ -408,13 +419,14 @@ private:
     unsigned int uiItemToDropFormID;
     unsigned int uiCountToDrop;
     bool bIninitiallyDisabled;
-    BSTSmartPointer<BSScript::IVirtualMachine, BSTSmartPointerIntrusiveRefCount> pVM;
+    BSTSmartPointer<BSScript::IVirtualMachine> pVM;
 };
 
 class ForceAddRemoveRagdollFunctor : public DelayFunctor {
     ForceAddRemoveRagdollFunctor(const ForceAddRemoveRagdollFunctor &);
 public:
-    ForceAddRemoveRagdollFunctor(const BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > &, bool, BSScript::IVirtualMachine *, unsigned int);
+    ForceAddRemoveRagdollFunctor(const BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > &, bool, BSScript::IVirtualMachine *,
+                                 unsigned int);
     ForceAddRemoveRagdollFunctor();
     virtual BSScript::Variable operator()();
     virtual bool IsLatent() const;
@@ -428,14 +440,15 @@ public:
     static const DelayFunctor::FunctorType eFunctorTypeC;
 private:
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hkRef;
-    BSTSmartPointer<BSScript::IVirtualMachine, BSTSmartPointerIntrusiveRefCount> pVM;
+    BSTSmartPointer<BSScript::IVirtualMachine> pVM;
     bool bAdd;
 };
 
 class ApplyHavokImpulseFunctor : public DelayFunctor {
     ApplyHavokImpulseFunctor(const ApplyHavokImpulseFunctor &);
 public:
-    ApplyHavokImpulseFunctor(const BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > &, NiPoint3, float, BSScript::IVirtualMachine *, unsigned int);
+    ApplyHavokImpulseFunctor(const BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > &, NiPoint3, float,
+                             BSScript::IVirtualMachine *, unsigned int);
     ApplyHavokImpulseFunctor();
     virtual BSScript::Variable operator()();
     virtual bool IsLatent() const;
@@ -451,13 +464,14 @@ private:
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hkRef;
     NiPoint3 kImpulseAxis;
     float fForce;
-    BSTSmartPointer<BSScript::IVirtualMachine, BSTSmartPointerIntrusiveRefCount> pVM;
+    BSTSmartPointer<BSScript::IVirtualMachine> pVM;
 };
 
 class ResetFunctor : public DelayFunctor {
     ResetFunctor(const ResetFunctor &);
 public:
-    ResetFunctor(const BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > &, const BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > &, BSScript::IVirtualMachine *, unsigned int);
+    ResetFunctor(const BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > &,
+                 const BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > &, BSScript::IVirtualMachine *, unsigned int);
     ResetFunctor();
     virtual BSScript::Variable operator()();
     virtual bool IsLatent() const;
@@ -472,7 +486,7 @@ public:
 private:
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hkObjectToReset;
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hkTargetObject;
-    BSTSmartPointer<BSScript::IVirtualMachine, BSTSmartPointerIntrusiveRefCount> pVM;
+    BSTSmartPointer<BSScript::IVirtualMachine> pVM;
 };
 
 class WaitFor3DFunctor : public DelayFunctor {
@@ -493,7 +507,7 @@ public:
     static const DelayFunctor::FunctorType eFunctorTypeC;
 private:
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > RefToCheck;
-    BSTSmartPointer<BSScript::IVirtualMachine, BSTSmartPointerIntrusiveRefCount> pVM;
+    BSTSmartPointer<BSScript::IVirtualMachine> pVM;
     bool bDone;
 };
 
@@ -515,14 +529,15 @@ public:
     static const DelayFunctor::FunctorType eFunctorTypeC;
 private:
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > RefToCheck;
-    BSTSmartPointer<BSScript::IVirtualMachine, BSTSmartPointerIntrusiveRefCount> spVM;
+    BSTSmartPointer<BSScript::IVirtualMachine> spVM;
     bool Done;
 };
 
 class ClearDestructionFunctor : public DelayFunctor {
     ClearDestructionFunctor(const ClearDestructionFunctor &);
 public:
-    ClearDestructionFunctor(const BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > &, BSScript::IVirtualMachine *, unsigned int);
+    ClearDestructionFunctor(const BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > &, BSScript::IVirtualMachine *,
+                            unsigned int);
     ClearDestructionFunctor();
     virtual BSScript::Variable operator()();
     virtual bool IsLatent() const;
@@ -536,7 +551,7 @@ public:
     static const DelayFunctor::FunctorType eFunctorTypeC;
 private:
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectToClear;
-    BSTSmartPointer<BSScript::IVirtualMachine, BSTSmartPointerIntrusiveRefCount> spVM;
+    BSTSmartPointer<BSScript::IVirtualMachine> spVM;
 };
 
 class GetWorkshopOwnedObjectsLinkedRefChildVisitor {
@@ -585,7 +600,8 @@ private:
 class SetScaleFunctor : public DelayFunctor {
     SetScaleFunctor(const SetScaleFunctor &);
 public:
-    SetScaleFunctor(const BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > &, float, BSScript::IVirtualMachine *, unsigned int);
+    SetScaleFunctor(const BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > &, float, BSScript::IVirtualMachine *,
+                    unsigned int);
     SetScaleFunctor();
     virtual BSScript::Variable operator()();
     virtual bool IsLatent() const;
@@ -600,13 +616,14 @@ public:
 private:
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hkObjectToChange;
     float fScale;
-    BSTSmartPointer<BSScript::IVirtualMachine, BSTSmartPointerIntrusiveRefCount> spVM;
+    BSTSmartPointer<BSScript::IVirtualMachine> spVM;
 };
 
 class SetMotionTypeFunctor : public DelayFunctor {
     SetMotionTypeFunctor(const SetMotionTypeFunctor &);
 public:
-    SetMotionTypeFunctor(const BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > &, hknpMotionPropertiesId::Preset, bool, BSScript::IVirtualMachine *, unsigned int);
+    SetMotionTypeFunctor(const BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > &, hknpMotionPropertiesId::Preset, bool,
+                         BSScript::IVirtualMachine *, unsigned int);
     SetMotionTypeFunctor();
     virtual BSScript::Variable operator()();
     virtual bool IsLatent() const;
@@ -621,7 +638,7 @@ public:
 private:
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hkObjectToChange;
     hknpMotionPropertiesId::Preset eType;
-    BSTSmartPointer<BSScript::IVirtualMachine, BSTSmartPointerIntrusiveRefCount> pVM;
+    BSTSmartPointer<BSScript::IVirtualMachine> pVM;
     bool bAllowActivate;
 };
 

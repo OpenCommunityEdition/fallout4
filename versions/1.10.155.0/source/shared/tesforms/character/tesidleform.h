@@ -53,9 +53,19 @@ public:
     NiFormArray *GetChildArray() { return pChildIdles; }
     NiFormArray *CreateChildArray();
     bool GetFlag(unsigned int aiFlag) { return (data.cFlags & aiFlag) != 0; }
-    void SetFlag(unsigned int aiFlag, bool abVal);
+    void SetFlag(unsigned int aiFlag, bool abVal) {
+        if (abVal)
+            data.cFlags |= aiFlag;
+        else
+            data.cFlags &= ~aiFlag;
+    }
     bool GetLooseIdle() { return data.cFlags & 1; }
-    void SetLooseIdle(bool abVal);
+    void SetLooseIdle(bool abVal) {
+        if (abVal)
+            data.cFlags |= 0x1;
+        else
+            data.cFlags &= ~0x1;
+    }
     bool GetNoAttacking();
     void SetNoAttacking(bool);
     bool GetSequence() { return (data.cFlags >> 1) & 1; }

@@ -12,7 +12,7 @@ struct CREATURE_SOUND;
 
 struct CREATURE_SOUND {
     CREATURE_SOUND(BGSSoundDescriptorForm *, BGSKeyword *);
-    CREATURE_SOUND();
+    CREATURE_SOUND() : pSound(0), pFilterKeyword(0) {}
     bool operator==(const CREATURE_SOUND &) const;
     bool operator!=(const CREATURE_SOUND &) const;
     BGSSoundDescriptorForm *pSound;

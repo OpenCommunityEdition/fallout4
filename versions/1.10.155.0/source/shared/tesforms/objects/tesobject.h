@@ -55,7 +55,7 @@ public:
     virtual bool IsObject() const { return true; }
     void ClearRequesterHandle(TESObjectREFR *apRequester);
     bool QIsMarker() const;
-    void SetIsMarker(bool abVal);
+    void SetIsMarker(bool abVal) { SetFormFlags(0x800000, abVal); }
     static NiAVObject *FindGeometryByName(NiAVObject *pObject, const char *cpName);
     const char *GetModelFileName(TESObjectREFR *apRef);
     void GetScaledModelFileName(TESObjectREFR *apRef, char *apScaledFileName);

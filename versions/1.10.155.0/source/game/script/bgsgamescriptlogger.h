@@ -3,8 +3,14 @@
 #include "bssystem/bsfixedstring.h"
 
 class BSLog;
-namespace BSScript { class ICachedErrorMessage; }
-namespace GameScript { class Logger; }
+
+namespace BSScript {
+class ICachedErrorMessage;
+}
+
+namespace GameScript {
+class Logger;
+}
 
 namespace GameScript {
 

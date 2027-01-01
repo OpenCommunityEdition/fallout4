@@ -58,7 +58,7 @@ public:
     bool IgnoreHeightDifference() const { return eMarkerIconType == MIT_MARKER_PLAYERSET; }
     static float fMarkerRevealDistSqr;
     static float fMarkerFullAlphaDistanceSqr;
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hMarkerTarget;
+    BSPointerHandle<TESObjectREFR> hMarkerTarget;
     NiPoint3 tMarkerLocation;
     NiPoint2 MovieCoords;
     float fHeading;

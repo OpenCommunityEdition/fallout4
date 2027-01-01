@@ -70,7 +70,6 @@ class UsesBSGFXFunctionHandler {
 public:
     void ReleaseFunctions();
 
-protected:
     // The target of the function is the object itself.
     template <class T>
     void AddFunction(T &arOwner, void (T::*pMemberFunc)(const Scaleform::GFx::FunctionHandler::Params &), const BSFixedStringCS &arFuncName) {

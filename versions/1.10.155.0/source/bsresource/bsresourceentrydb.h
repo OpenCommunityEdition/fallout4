@@ -487,7 +487,7 @@ protected:
 template <class Traits>
 ErrorCode EntryDBBase<Traits>::QueueToStreamer(const char *apNameText, EntryType *apEntry, unsigned int aPriority,
                                                const UserArgsType &arUserArgs) {
-    CArgsType cargs(apNameText, arUserArgs);
+    CArgsType cargs(BSFixedString(apNameText), arUserArgs);
     unsigned int popPriority = aPriority ? aPriority - 1 : 0;
     ErrorCode eresult = EC_BUSY;
     bool bdone = EStreamer.Request(apEntry, aPriority, cargs);
@@ -550,8 +550,8 @@ ErrorCode EntryDBBase<Traits>::RequestEntry(const char *apNameText, EntryType *a
 template <class Traits>
 ErrorCode EntryDBBase<Traits>::DemandEntry(const char *apNameText, EntryType *apEntry, HandleType &arResult,
                                            const UserArgsType &arUserArgs, bool abSearchIfNoStream) {
-    RequestAction eaction = RA_NONE;
     BSTSmartPointer<Stream> pcurr;
+    RequestAction eaction = RA_NONE;
     ErrorCode eresult = DemandEntryAction(apNameText, apEntry, pcurr, eaction, abSearchIfNoStream);
     arResult = apEntry;
     if (eaction == RA_LOAD) {
@@ -647,9 +647,9 @@ bool EntryDBBase<Traits>::PopIfSameOrBetter(unsigned int aPriority, bool abSkipI
     EntryType *pentry = EStreamer.PopRequestIfSameOrBetter(aPriority, cargs);
     bool bresult = pentry != 0;
     if (bresult && !LoadEntryFromQueue(pentry, cargs, abSkipIfBusy)) {
-        do {
+        pentry = EStreamer.PopRequestIfSameOrBetter(aPriority, cargs);
+        while (pentry && !LoadEntryFromQueue(pentry, cargs, abSkipIfBusy))
             pentry = EStreamer.PopRequestIfSameOrBetter(aPriority, cargs);
-        } while (pentry && !LoadEntryFromQueue(pentry, cargs, abSkipIfBusy));
     }
     return bresult;
 }
