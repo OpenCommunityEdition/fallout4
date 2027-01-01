@@ -23,7 +23,7 @@ public:
     };
     HK_DECLARE_CLASS_ALLOCATOR(hknpVehicleDefaultBrake);
     static const hkClass &staticClass();
-    hknpVehicleDefaultBrake(hkFinishLoadedObjectFlag);
+    hknpVehicleDefaultBrake(hkFinishLoadedObjectFlag flag) : hknpVehicleBrake(flag), m_wheelBrakingProperties(flag) {}
     hknpVehicleDefaultBrake();
     virtual void calcBreakingInfo(const float, const hknpVehicleInstance *, const hknpVehicleDriverInput::FilteredDriverInputOutput &, hknpVehicleBrake::WheelBreakingOutput &);
     static const hkInternalClassMember Members[];

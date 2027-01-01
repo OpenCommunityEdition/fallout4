@@ -36,7 +36,7 @@ public:
     virtual bool isMutable() const { return false; }
     HK_DECLARE_CLASS_ALLOCATOR(hknpExternMeshShapeGeometry);
     static const hkClass &staticClass();
-    hknpExternMeshShapeGeometry(hkFinishLoadedObjectFlag);
+    hknpExternMeshShapeGeometry(hkFinishLoadedObjectFlag flag) : hkReferencedObject(flag) {}
     hknpExternMeshShapeGeometry();
     virtual ~hknpExternMeshShapeGeometry() {}
     static const hkInternalClassMember Members[];

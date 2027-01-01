@@ -3,6 +3,9 @@
 class hkClass;
 struct hkInternalClassMember;
 
+// The offset of a member, also of a class with base classes and virtual functions.
+#define HK_OFFSET_OF(CLASS, MEMBER) static_cast<int>(reinterpret_cast<unsigned __int64>(&reinterpret_cast<CLASS *>(16)->MEMBER) - 16)
+
 inline __int64 hkGetByteOffset(const void *base, const void *pntr) {
     return static_cast<const char *>(pntr) - static_cast<const char *>(base);
 }

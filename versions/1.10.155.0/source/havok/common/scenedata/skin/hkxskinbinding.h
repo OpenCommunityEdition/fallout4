@@ -16,7 +16,7 @@ class hkxSkinBinding : public hkReferencedObject {
 public:
     HK_DECLARE_CLASS_ALLOCATOR(hkxSkinBinding);
     static const hkClass &staticClass();
-    hkxSkinBinding(hkFinishLoadedObjectFlag);
+    hkxSkinBinding(hkFinishLoadedObjectFlag flag) : hkReferencedObject(flag), m_mesh(flag), m_nodeNames(flag), m_bindPose(flag) {}
     hkxSkinBinding();
     static const hkInternalClassMember Members[];
     hkRefPtr<hkxMesh> m_mesh;

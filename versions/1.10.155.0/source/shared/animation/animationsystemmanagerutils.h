@@ -35,10 +35,13 @@ public:
 template <class T>
 bool GetEventSourcePointersFromGraph(const BSTSmartPointer<BSAnimationGraphManager, BSTSmartPointerIntrusiveRefCount> &aspGraphManager,
                                      BSScrapArray<BSTEventSource<T> *> &arEventSourceA) {
-    GetEventSourcePointersFunctor<T> getSourcePointersFunctor(arEventSourceA);
-    if (aspGraphManager)
+    bool breturnVal = false;
+    if (aspGraphManager) {
+        GetEventSourcePointersFunctor<T> getSourcePointersFunctor(arEventSourceA);
         aspGraphManager->ForEachAnimationGraph(getSourcePointersFunctor);
-    return getSourcePointersFunctor.bSuccessful;
+        breturnVal = getSourcePointersFunctor.bSuccessful;
+    }
+    return breturnVal;
 }
 
 template <class T>
@@ -52,6 +55,13 @@ bool GetEventSourcePointerFromGraph(const BSTSmartPointer<BSAnimationGraphManage
         breturnVal = true;
     }
     return breturnVal;
+}
+
+template <class T>
+bool GetEventSourcePointersFromGraph(const TESObjectREFR &arRefrWithGraph, BSScrapArray<BSTEventSource<T> *> &arpEventSourceA) {
+    BSTSmartPointer<BSAnimationGraphManager, BSTSmartPointerIntrusiveRefCount> spgraphManager;
+    arRefrWithGraph.GetAnimationGraphManager(spgraphManager);
+    return GetEventSourcePointersFromGraph(spgraphManager, arpEventSourceA);
 }
 
 // The same for the graph of a reference: its active one if no graph is given.

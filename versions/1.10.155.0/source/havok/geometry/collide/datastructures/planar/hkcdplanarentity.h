@@ -32,7 +32,7 @@ public:
     virtual void extractGeometry(hkGeometry &) const {}
     HK_DECLARE_CLASS_ALLOCATOR(hkcdPlanarEntity);
     static const hkClass &staticClass();
-    hkcdPlanarEntity(hkFinishLoadedObjectFlag);
+    hkcdPlanarEntity(hkFinishLoadedObjectFlag flag) : hkReferencedObject(flag), m_debugger(flag) {}
     hkcdPlanarEntity(const hkcdPlanarEntity &);
     hkcdPlanarEntity(hkcdPlanarEntityDebugger *);
     const hkcdPlanarEntityDebugger *getDebugger() const;

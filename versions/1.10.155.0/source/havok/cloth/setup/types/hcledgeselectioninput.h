@@ -21,7 +21,7 @@ struct hclEdgeSelectionInput {
     };
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hclEdgeSelectionInput);
     static const hkClass &staticClass();
-    hclEdgeSelectionInput(hkFinishLoadedObjectFlag);
+    hclEdgeSelectionInput(hkFinishLoadedObjectFlag flag) : m_channelName(flag) {}
     hclEdgeSelectionInput();
     hkResult getEdgeSelectionArray(const hclSetupMeshSection *, hkArray<unsigned int, hkContainerHeapAllocator> &) const;
     hkResult getEdgeBoolArray(const hclSetupMeshSection *, hkArray<hkBool, hkContainerHeapAllocator> &) const;

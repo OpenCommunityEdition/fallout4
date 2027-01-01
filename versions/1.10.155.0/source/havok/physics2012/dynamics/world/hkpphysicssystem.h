@@ -27,7 +27,14 @@ public:
     virtual hkBool hasContacts();
     HK_DECLARE_CLASS_ALLOCATOR(hkpPhysicsSystem);
     static const hkClass &staticClass();
-    hkpPhysicsSystem(hkFinishLoadedObjectFlag);
+    hkpPhysicsSystem(hkFinishLoadedObjectFlag flag) :
+        hkReferencedObject(flag),
+        m_rigidBodies(flag),
+        m_constraints(flag),
+        m_actions(flag),
+        m_phantoms(flag),
+        m_name(flag) {
+    }
     hkpPhysicsSystem();
     virtual ~hkpPhysicsSystem();
     void removeAll();

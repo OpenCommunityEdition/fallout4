@@ -21,7 +21,15 @@ class hclBlendSetupObject : public hclOperatorSetupObject {
 public:
     HK_DECLARE_CLASS_ALLOCATOR(hclBlendSetupObject);
     static const hkClass &staticClass();
-    hclBlendSetupObject(hkFinishLoadedObjectFlag);
+    hclBlendSetupObject(hkFinishLoadedObjectFlag flag) :
+        hclOperatorSetupObject(flag),
+        m_name(flag),
+        m_A(flag),
+        m_B(flag),
+        m_C(flag),
+        m_vertexSelection(flag),
+        m_blendWeights(flag) {
+    }
     hclBlendSetupObject();
     virtual ~hclBlendSetupObject();
     virtual const hkClass *getClassType() const;

@@ -41,7 +41,7 @@ namespace hkcdStaticTree { class DynamicStorage6; }
 struct hknpStaticCompoundShapeTree : public hkcdStaticTree::DefaultTreeStorage6 {
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hknpStaticCompoundShapeTree);
     static const hkClass &staticClass();
-    hknpStaticCompoundShapeTree(hkFinishLoadedObjectFlag flag);
+    hknpStaticCompoundShapeTree(hkFinishLoadedObjectFlag flag) : hkcdStaticTree::DefaultTreeStorage6(flag) {}
     hknpStaticCompoundShapeTree();
     static const hkInternalClassMember Members[];
 };
@@ -49,7 +49,7 @@ struct hknpStaticCompoundShapeTree : public hkcdStaticTree::DefaultTreeStorage6 
 struct hknpDynamicCompoundShapeTree : public hkcdDynamicTree::DefaultTree32Storage {
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hknpDynamicCompoundShapeTree);
     static const hkClass &staticClass();
-    hknpDynamicCompoundShapeTree(hkFinishLoadedObjectFlag flag);
+    hknpDynamicCompoundShapeTree(hkFinishLoadedObjectFlag flag) : hkcdDynamicTree::DefaultTree32Storage(flag) {}
     hknpDynamicCompoundShapeTree();
     static const hkInternalClassMember Members[];
 };
@@ -57,7 +57,7 @@ struct hknpDynamicCompoundShapeTree : public hkcdDynamicTree::DefaultTree32Stora
 struct hknpStaticCompoundShapeData : public hkReferencedObject {
     HK_DECLARE_CLASS_ALLOCATOR(hknpStaticCompoundShapeData);
     static const hkClass &staticClass();
-    hknpStaticCompoundShapeData(hkFinishLoadedObjectFlag flag);
+    hknpStaticCompoundShapeData(hkFinishLoadedObjectFlag flag) : hkReferencedObject(flag), m_aabbTree(flag) {}
     hknpStaticCompoundShapeData();
     static const hkInternalClassMember Members[];
     hknpStaticCompoundShapeTree m_aabbTree;
@@ -66,7 +66,7 @@ struct hknpStaticCompoundShapeData : public hkReferencedObject {
 struct hknpDynamicCompoundShapeData : public hkReferencedObject {
     HK_DECLARE_CLASS_ALLOCATOR(hknpDynamicCompoundShapeData);
     static const hkClass &staticClass();
-    hknpDynamicCompoundShapeData(hkFinishLoadedObjectFlag flag);
+    hknpDynamicCompoundShapeData(hkFinishLoadedObjectFlag flag) : hkReferencedObject(flag), m_aabbTree(flag) {}
     hknpDynamicCompoundShapeData();
     static const hkInternalClassMember Members[];
     hknpDynamicCompoundShapeTree m_aabbTree;
@@ -89,7 +89,11 @@ struct hknpCompoundShapeInternalsKeyMask : public hknpCompoundShapeKeyMask {
     template <class NODE>
     unsigned int getNode(const NODE &node) const { return hkcdStaticTree::Filtering<1>::get(m_filter.begin(), node.m_index); }
     static const hkClass &staticClass();
-    hknpCompoundShapeInternalsKeyMask(hkFinishLoadedObjectFlag f);
+    hknpCompoundShapeInternalsKeyMask(hkFinishLoadedObjectFlag flag) :
+        hknpCompoundShapeKeyMask(flag),
+        m_instanceMasks(flag),
+        m_filter(flag) {
+    }
     hknpCompoundShapeInternalsKeyMask(const hknpCompoundShape *f);
     virtual ~hknpCompoundShapeInternalsKeyMask() {}
     const hknpShapeKeyMask *getInstanceMask(int index) const { return m_instanceMasks[index]; }

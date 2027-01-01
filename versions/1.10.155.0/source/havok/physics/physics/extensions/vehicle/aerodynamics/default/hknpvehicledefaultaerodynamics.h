@@ -14,7 +14,7 @@ public:
     virtual float calcAerodynamicLift(float) const;
     HK_DECLARE_CLASS_ALLOCATOR(hknpVehicleDefaultAerodynamics);
     static const hkClass &staticClass();
-    hknpVehicleDefaultAerodynamics(hkFinishLoadedObjectFlag);
+    hknpVehicleDefaultAerodynamics(hkFinishLoadedObjectFlag flag) : hknpVehicleAerodynamics(flag) {}
     hknpVehicleDefaultAerodynamics();
     virtual void calcAerodynamics(const float, const hknpVehicleInstance *, hknpVehicleAerodynamics::AerodynamicsDragOutput &);
     static const hkInternalClassMember Members[];

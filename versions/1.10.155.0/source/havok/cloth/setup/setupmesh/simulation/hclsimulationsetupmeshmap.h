@@ -13,7 +13,7 @@ struct hkInternalClassMember;
 struct hclSimulationSetupMeshMapOptions {
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hclSimulationSetupMeshMapOptions);
     static const hkClass &staticClass();
-    hclSimulationSetupMeshMapOptions(hkFinishLoadedObjectFlag);
+    hclSimulationSetupMeshMapOptions(hkFinishLoadedObjectFlag flag) : m_vertexSelection(flag) {}
     hclSimulationSetupMeshMapOptions();
     static const hkInternalClassMember Members[];
     hkBool m_collapseVertices;

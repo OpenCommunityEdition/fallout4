@@ -21,7 +21,7 @@ struct hclVertexSelectionInput {
     };
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hclVertexSelectionInput);
     static const hkClass &staticClass();
-    hclVertexSelectionInput(hkFinishLoadedObjectFlag);
+    hclVertexSelectionInput(hkFinishLoadedObjectFlag flag) : m_channelName(flag) {}
     hclVertexSelectionInput();
     hkResult getVertexSelectionArray(const hclSetupMeshSection *, hkArray<unsigned short, hkContainerHeapAllocator> &) const;
     hkResult getVertexSelectionArray(const hclSetupMeshSection *, hkArray<unsigned int, hkContainerHeapAllocator> &) const;

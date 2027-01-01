@@ -20,7 +20,7 @@ public:
     virtual hkResult _createConstraintSets(hclSimClothData *, hclClothSetupExecution &, hkArray<hclConstraintSet *, hkContainerHeapAllocator> &) const = 0;
     HK_DECLARE_CLASS_ALLOCATOR(hclConstraintSetSetupObject);
     static const hkClass &staticClass();
-    hclConstraintSetSetupObject(hkFinishLoadedObjectFlag);
+    hclConstraintSetSetupObject(hkFinishLoadedObjectFlag flag) : hkReferencedObject(flag) {}
     hclConstraintSetSetupObject();
     static const hkInternalClassMember Members[];
 };

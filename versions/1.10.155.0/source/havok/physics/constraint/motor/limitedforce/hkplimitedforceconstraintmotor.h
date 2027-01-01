@@ -10,7 +10,7 @@ class hkpLimitedForceConstraintMotor : public hkpConstraintMotor {
 public:
     HK_DECLARE_CLASS_ALLOCATOR(hkpLimitedForceConstraintMotor);
     static const hkClass &staticClass();
-    hkpLimitedForceConstraintMotor(hkFinishLoadedObjectFlag);
+    hkpLimitedForceConstraintMotor(hkFinishLoadedObjectFlag flag) : hkpConstraintMotor(flag) {}
     hkpLimitedForceConstraintMotor();
     void setMaxForce(float);
     void setMinMaxForces(float, float);

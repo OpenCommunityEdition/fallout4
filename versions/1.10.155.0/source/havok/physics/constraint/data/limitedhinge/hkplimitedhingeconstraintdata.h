@@ -46,7 +46,7 @@ public:
     };
     HK_DECLARE_CLASS_ALLOCATOR(hkpLimitedHingeConstraintData);
     static const hkClass &staticClass();
-    hkpLimitedHingeConstraintData(hkFinishLoadedObjectFlag);
+    hkpLimitedHingeConstraintData(hkFinishLoadedObjectFlag flag) : hkpConstraintData(flag), m_atoms(flag) {}
     hkpLimitedHingeConstraintData();
     virtual ~hkpLimitedHingeConstraintData();
     void setInBodySpace(const hkVector4f &, const hkVector4f &, const hkVector4f &, const hkVector4f &, const hkVector4f &, const hkVector4f &);

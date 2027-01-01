@@ -22,7 +22,7 @@ public:
     typedef hkArray<const hclSetupMeshSection *, hkContainerHeapAllocator> SetupMeshSectionArray;
     HK_DECLARE_CLASS_ALLOCATOR(hclSimulationSetupMesh);
     static const hkClass &staticClass();
-    hclSimulationSetupMesh(hkFinishLoadedObjectFlag);
+    hclSimulationSetupMesh(hkFinishLoadedObjectFlag flag) : hclSetupMesh(flag), hclSetupMeshSection(flag), m_mergeOptions(flag) {}
     hclSimulationSetupMesh(const hclSetupMesh *, const hclSimulationSetupMeshMapOptions &);
     hclSimulationSetupMesh(const hclSetupMesh *, const hclSimulationSetupMeshMap &);
     virtual ~hclSimulationSetupMesh();

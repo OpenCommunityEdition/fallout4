@@ -11,7 +11,7 @@ class hkpNamedMeshMaterial : public hkpMeshMaterial {
 public:
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkpNamedMeshMaterial);
     static const hkClass &staticClass();
-    hkpNamedMeshMaterial(hkFinishLoadedObjectFlag);
+    hkpNamedMeshMaterial(hkFinishLoadedObjectFlag flag) : m_name(flag) {}
     hkpNamedMeshMaterial(const hkStringPtr &);
     hkpNamedMeshMaterial();
     unsigned int operator==(const hkpNamedMeshMaterial &) const;

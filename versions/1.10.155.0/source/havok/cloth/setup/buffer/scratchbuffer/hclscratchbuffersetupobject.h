@@ -19,7 +19,7 @@ class hclScratchBufferSetupObject : public hclBufferSetupObject {
 public:
     HK_DECLARE_CLASS_ALLOCATOR(hclScratchBufferSetupObject);
     static const hkClass &staticClass();
-    hclScratchBufferSetupObject(hkFinishLoadedObjectFlag);
+    hclScratchBufferSetupObject(hkFinishLoadedObjectFlag flag) : hclBufferSetupObject(flag), m_name(flag), m_setupMesh(flag) {}
     hclScratchBufferSetupObject(const hclSetupMesh *);
     virtual ~hclScratchBufferSetupObject();
     virtual const hkClass *getClassType() const;

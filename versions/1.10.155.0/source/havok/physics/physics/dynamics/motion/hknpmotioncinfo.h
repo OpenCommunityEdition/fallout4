@@ -15,7 +15,7 @@ struct hknpBodyCinfo;
 struct hknpMotionCinfo {
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hknpMotionCinfo);
     static const hkClass &staticClass();
-    hknpMotionCinfo(hkFinishLoadedObjectFlag);
+    hknpMotionCinfo(hkFinishLoadedObjectFlag) {}
     hknpMotionCinfo();
     void initialize(const hknpBodyCinfo *, int);
     void initializeWithMass(const hknpBodyCinfo *, int, float);

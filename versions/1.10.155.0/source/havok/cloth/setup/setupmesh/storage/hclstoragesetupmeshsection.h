@@ -21,7 +21,7 @@ public:
     public:
         HK_DECLARE_CLASS_ALLOCATOR(SectionVertexChannel);
         static const hkClass &staticClass();
-        SectionVertexChannel(hkFinishLoadedObjectFlag);
+        SectionVertexChannel(hkFinishLoadedObjectFlag flag) : hkReferencedObject(flag) {}
         SectionVertexChannel(const SectionVertexChannel &);
         SectionVertexChannel();
         virtual ~SectionVertexChannel();
@@ -32,7 +32,7 @@ public:
     public:
         HK_DECLARE_CLASS_ALLOCATOR(SectionVertexSelectionChannel);
         static const hkClass &staticClass();
-        SectionVertexSelectionChannel(hkFinishLoadedObjectFlag);
+        SectionVertexSelectionChannel(hkFinishLoadedObjectFlag flag) : SectionVertexChannel(flag), m_vertexIndices(flag) {}
         SectionVertexSelectionChannel(const SectionVertexSelectionChannel &);
         SectionVertexSelectionChannel();
         virtual ~SectionVertexSelectionChannel();
@@ -44,7 +44,7 @@ public:
     public:
         HK_DECLARE_CLASS_ALLOCATOR(SectionVertexFloatChannel);
         static const hkClass &staticClass();
-        SectionVertexFloatChannel(hkFinishLoadedObjectFlag);
+        SectionVertexFloatChannel(hkFinishLoadedObjectFlag flag) : SectionVertexChannel(flag), m_vertexFloats(flag) {}
         SectionVertexFloatChannel(const SectionVertexFloatChannel &);
         SectionVertexFloatChannel();
         virtual ~SectionVertexFloatChannel();
@@ -55,7 +55,7 @@ public:
     struct SectionEdgeSelectionChannel : public hkReferencedObject {
         HK_DECLARE_CLASS_ALLOCATOR(SectionEdgeSelectionChannel);
         static const hkClass &staticClass();
-        SectionEdgeSelectionChannel(hkFinishLoadedObjectFlag);
+        SectionEdgeSelectionChannel(hkFinishLoadedObjectFlag flag) : hkReferencedObject(flag), m_edgeIndices(flag) {}
         SectionEdgeSelectionChannel(const SectionEdgeSelectionChannel &);
         SectionEdgeSelectionChannel();
         virtual ~SectionEdgeSelectionChannel();
@@ -66,7 +66,7 @@ public:
     struct SectionTriangleSelectionChannel : public hkReferencedObject {
         HK_DECLARE_CLASS_ALLOCATOR(SectionTriangleSelectionChannel);
         static const hkClass &staticClass();
-        SectionTriangleSelectionChannel(hkFinishLoadedObjectFlag);
+        SectionTriangleSelectionChannel(hkFinishLoadedObjectFlag flag) : hkReferencedObject(flag), m_triangleIndices(flag) {}
         SectionTriangleSelectionChannel(const SectionTriangleSelectionChannel &);
         SectionTriangleSelectionChannel();
         virtual ~SectionTriangleSelectionChannel();
@@ -77,7 +77,7 @@ public:
     struct BoneInfluences : public hkReferencedObject {
         HK_DECLARE_CLASS_ALLOCATOR(BoneInfluences);
         static const hkClass &staticClass();
-        BoneInfluences(hkFinishLoadedObjectFlag);
+        BoneInfluences(hkFinishLoadedObjectFlag flag) : hkReferencedObject(flag), m_boneIndices(flag), m_weights(flag) {}
         BoneInfluences(const BoneInfluences &);
         BoneInfluences();
         BoneInfluences &operator=(const BoneInfluences &);
@@ -87,7 +87,20 @@ public:
     };
     HK_DECLARE_CLASS_ALLOCATOR(hclStorageSetupMeshSection);
     static const hkClass &staticClass();
-    hclStorageSetupMeshSection(hkFinishLoadedObjectFlag);
+    hclStorageSetupMeshSection(hkFinishLoadedObjectFlag flag) :
+        hkReferencedObject(flag),
+        hclSetupMeshSection(flag),
+        m_vertices(flag),
+        m_normals(flag),
+        m_tangents(flag),
+        m_bitangents(flag),
+        m_triangles(flag),
+        m_sectionVertexChannels(flag),
+        m_sectionEdgeChannels(flag),
+        m_sectionTriangleChannels(flag),
+        m_boneInfluences(flag),
+        m_normalIDs(flag) {
+    }
     hclStorageSetupMeshSection();
     hclStorageSetupMeshSection(const hclSetupMeshSection *, const hclSetupMesh *, unsigned int);
     virtual ~hclStorageSetupMeshSection();

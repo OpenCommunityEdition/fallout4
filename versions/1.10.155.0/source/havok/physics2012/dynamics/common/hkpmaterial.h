@@ -17,7 +17,7 @@ public:
     };
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkpMaterial);
     static const hkClass &staticClass();
-    hkpMaterial(hkFinishLoadedObjectFlag);
+    hkpMaterial(hkFinishLoadedObjectFlag) {}
     hkpMaterial();
     float getFriction() const;
     float getRestitution() const;

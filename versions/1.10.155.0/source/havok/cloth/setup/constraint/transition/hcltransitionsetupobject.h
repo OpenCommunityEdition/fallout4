@@ -23,7 +23,15 @@ class hclTransitionSetupObject : public hclConstraintSetSetupObject {
 public:
     HK_DECLARE_CLASS_ALLOCATOR(hclTransitionSetupObject);
     static const hkClass &staticClass();
-    hclTransitionSetupObject(hkFinishLoadedObjectFlag);
+    hclTransitionSetupObject(hkFinishLoadedObjectFlag flag) :
+        hclConstraintSetSetupObject(flag),
+        m_name(flag),
+        m_simulationMesh(flag),
+        m_vertexSelection(flag),
+        m_toAnimDelay(flag),
+        m_toSimDelay(flag),
+        m_toSimMaxDistance(flag) {
+    }
     hclTransitionSetupObject(const hclSimulationSetupMesh *);
     virtual ~hclTransitionSetupObject();
     virtual const char *getName() const;

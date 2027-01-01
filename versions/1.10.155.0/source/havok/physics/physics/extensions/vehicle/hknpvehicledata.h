@@ -35,7 +35,12 @@ public:
     virtual void init(const hkArray<hknpVehicleSuspension::SuspensionWheelParameters, hkContainerHeapAllocator> &, const hkTransformf &, const hknpMotion &);
     HK_DECLARE_CLASS_ALLOCATOR(hknpVehicleData);
     static const hkClass &staticClass();
-    hknpVehicleData(hkFinishLoadedObjectFlag);
+    hknpVehicleData(hkFinishLoadedObjectFlag flag) :
+        hkReferencedObject(flag),
+        m_wheelParams(flag),
+        m_numWheelsPerAxle(flag),
+        m_frictionDescription(flag) {
+    }
     hknpVehicleData();
     static const hkInternalClassMember Members[];
     hkVector4f m_gravity;

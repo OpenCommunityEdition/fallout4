@@ -12,7 +12,7 @@ class hkpVelocityConstraintMotor : public hkpLimitedForceConstraintMotor {
 public:
     HK_DECLARE_CLASS_ALLOCATOR(hkpVelocityConstraintMotor);
     static const hkClass &staticClass();
-    hkpVelocityConstraintMotor(hkFinishLoadedObjectFlag);
+    hkpVelocityConstraintMotor(hkFinishLoadedObjectFlag flag) : hkpLimitedForceConstraintMotor(flag) {}
     hkpVelocityConstraintMotor(float, float);
     hkpVelocityConstraintMotor();
     virtual hkpConstraintMotor *clone() const;

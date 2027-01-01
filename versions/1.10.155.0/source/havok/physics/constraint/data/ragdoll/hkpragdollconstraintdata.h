@@ -54,7 +54,7 @@ public:
     };
     HK_DECLARE_CLASS_ALLOCATOR(hkpRagdollConstraintData);
     static const hkClass &staticClass();
-    hkpRagdollConstraintData(hkFinishLoadedObjectFlag);
+    hkpRagdollConstraintData(hkFinishLoadedObjectFlag flag) : hkpConstraintData(flag), m_atoms(flag) {}
     hkpRagdollConstraintData();
     virtual ~hkpRagdollConstraintData();
     void setInWorldSpace(const hkTransformf &, const hkTransformf &, const hkVector4f &, const hkVector4f &, const hkVector4f &);

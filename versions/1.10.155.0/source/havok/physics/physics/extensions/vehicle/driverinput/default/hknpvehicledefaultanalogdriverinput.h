@@ -14,7 +14,7 @@ class hknpVehicleDriverInputAnalogStatus : public hknpVehicleDriverInputStatus {
 public:
     HK_DECLARE_CLASS_ALLOCATOR(hknpVehicleDriverInputAnalogStatus);
     static const hkClass &staticClass();
-    hknpVehicleDriverInputAnalogStatus(hkFinishLoadedObjectFlag);
+    hknpVehicleDriverInputAnalogStatus(hkFinishLoadedObjectFlag flag) : hknpVehicleDriverInputStatus(flag) {}
     hknpVehicleDriverInputAnalogStatus() {}
     virtual ~hknpVehicleDriverInputAnalogStatus() {}
     virtual hknpVehicleDriverInputStatus *clone() const;
@@ -33,7 +33,7 @@ public:
     virtual float calcSteeringInput(const float, const hknpVehicleInstance *, const hknpVehicleDriverInputAnalogStatus *, hknpVehicleDriverInput::FilteredDriverInputOutput &) const;
     HK_DECLARE_CLASS_ALLOCATOR(hknpVehicleDefaultAnalogDriverInput);
     static const hkClass &staticClass();
-    hknpVehicleDefaultAnalogDriverInput(hkFinishLoadedObjectFlag);
+    hknpVehicleDefaultAnalogDriverInput(hkFinishLoadedObjectFlag flag) : hknpVehicleDriverInput(flag) {}
     hknpVehicleDefaultAnalogDriverInput();
     virtual void calcDriverInput(const float, const hknpVehicleInstance *, const hknpVehicleDriverInputStatus *, hknpVehicleDriverInput::FilteredDriverInputOutput &);
     static const hkInternalClassMember Members[];

@@ -18,7 +18,7 @@ public:
     HK_DECLARE_CLASS_ALLOCATOR(hclOperatorSetupObject);
     static const hkClass &staticClass();
     virtual const hkClass *getClassType() const;
-    hclOperatorSetupObject(hkFinishLoadedObjectFlag);
+    hclOperatorSetupObject(hkFinishLoadedObjectFlag flag) : hkReferencedObject(flag) {}
     hclOperatorSetupObject();
     static const hkInternalClassMember Members[];
 };

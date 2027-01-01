@@ -19,7 +19,7 @@ public:
     virtual void getCollisionOutputWithoutHit(const hknpVehicleInstance *, unsigned char, hknpVehicleWheelCollide::CollisionDetectionWheelOutput &) const;
     HK_DECLARE_CLASS_ALLOCATOR(hknpVehicleRayCastWheelCollide);
     static const hkClass &staticClass();
-    hknpVehicleRayCastWheelCollide(hkFinishLoadedObjectFlag);
+    hknpVehicleRayCastWheelCollide(hkFinishLoadedObjectFlag flag) : hknpVehicleWheelCollide(flag) {}
     hknpVehicleRayCastWheelCollide();
     virtual ~hknpVehicleRayCastWheelCollide();
     virtual void init(const hknpVehicleInstance *);

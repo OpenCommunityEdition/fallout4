@@ -78,6 +78,6 @@ public:
     int m_numActiveIslandsAtBeginningOfStep;
     int m_numInactiveIslandsAtBeginningOfStep;
     hkJobQueue *m_jobQueueHandleForToiSolve;
-    hkCriticalSection m_toiQueueCriticalSection;
-    hkCriticalSection m_phantomCriticalSection;
+    __declspec(align(64)) hkCriticalSection m_toiQueueCriticalSection;
+    __declspec(align(64)) hkCriticalSection m_phantomCriticalSection;
 };

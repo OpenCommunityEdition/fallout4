@@ -37,7 +37,7 @@ public:
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(CoarseMinMaxLevel);
         static const hkClass &staticClass();
         CoarseMinMaxLevel(const CoarseMinMaxLevel &);
-        CoarseMinMaxLevel(hkFinishLoadedObjectFlag);
+        CoarseMinMaxLevel(hkFinishLoadedObjectFlag flag) : m_minMaxData(flag) {}
         CoarseMinMaxLevel();
         static const hkInternalClassMember Members[];
         hkArray<hkVector4f, hkContainerHeapAllocator> m_minMaxData;

@@ -97,7 +97,7 @@ public:
 struct hknpBodyCinfo {
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hknpBodyCinfo);
     static const hkClass &staticClass();
-    hknpBodyCinfo(hkFinishLoadedObjectFlag);
+    hknpBodyCinfo(hkFinishLoadedObjectFlag flag) : m_reservedBodyId(flag), m_name(flag), m_localFrame(flag) {}
     hknpBodyCinfo();
     static const hkInternalClassMember Members[];
     const hknpShape *m_shape;

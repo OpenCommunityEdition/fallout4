@@ -50,7 +50,7 @@ public:
 protected:
     hkpConvexTransformShapeBase(hkcdShapeType::ShapeTypeEnum, float, const hkpConvexShape *, hkpShapeContainer::ReferencePolicy);
 public:
-    hkpConvexTransformShapeBase(hkFinishLoadedObjectFlag);
+    hkpConvexTransformShapeBase(hkFinishLoadedObjectFlag flag) : hkpConvexShape(flag), m_childShape(flag) {}
     hkpConvexTransformShapeBase();
 protected:
     void getChildShapeFromPpu(int) const;

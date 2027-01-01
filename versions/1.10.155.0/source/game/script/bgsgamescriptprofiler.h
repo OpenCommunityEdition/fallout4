@@ -82,7 +82,7 @@ private:
     void CreateLogEntry(const char *asPrefix, unsigned int auiStackID, unsigned int auiFrameNumber, const BSScript::Variable &akSelf,
                         const BSFixedString &asScriptName, const BSFixedString &asStateName, const BSFixedString &asFunctionName,
                         char *& arpLogEntry);
-    BSSpinLock kDataLock;
+    mutable BSSpinLock kDataLock;
     BSLog *pGlobalProfilingLog;
     BSTHashMap<unsigned int, BSLog *, BSTDefaultScatterTable> kWatchedStacks;
     BSTHashMap<BSFixedString, BSLog *, BSTDefaultScatterTable> kWatchedScripts;

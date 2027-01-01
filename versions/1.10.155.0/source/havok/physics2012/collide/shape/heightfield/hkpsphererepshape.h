@@ -11,7 +11,7 @@ class hkpSphereRepShape : public hkpShape {
 public:
     HK_DECLARE_CLASS_ALLOCATOR(hkpSphereRepShape);
     static const hkClass &staticClass();
-    hkpSphereRepShape(hkFinishLoadedObjectFlag);
+    hkpSphereRepShape(hkFinishLoadedObjectFlag flag) : hkpShape(flag) {}
     hkpSphereRepShape(hkcdShapeType::ShapeTypeEnum);
     hkpSphereRepShape();
     static const hkInternalClassMember Members[];

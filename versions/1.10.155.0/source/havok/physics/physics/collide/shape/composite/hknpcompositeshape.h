@@ -15,7 +15,7 @@ public:
     };
     HK_DECLARE_CLASS_ALLOCATOR(hknpCompositeShape);
     static const hkClass &staticClass();
-    hknpCompositeShape(hkFinishLoadedObjectFlag);
+    hknpCompositeShape(hkFinishLoadedObjectFlag flag) : hknpShape(flag), m_edgeWeldingMap(flag) {}
     hknpCompositeShape();
     virtual const hkClass *getClassType() const;
     void buildEdgeWeldingMap(const EdgeWeld *, int);

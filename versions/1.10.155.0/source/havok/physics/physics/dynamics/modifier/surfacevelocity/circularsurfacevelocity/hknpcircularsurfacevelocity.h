@@ -13,7 +13,7 @@ class hknpCircularSurfaceVelocity : public hknpSurfaceVelocity {
 public:
     HK_DECLARE_CLASS_ALLOCATOR(hknpCircularSurfaceVelocity);
     static const hkClass &staticClass();
-    hknpCircularSurfaceVelocity(hkFinishLoadedObjectFlag);
+    hknpCircularSurfaceVelocity(hkFinishLoadedObjectFlag flag) : hknpSurfaceVelocity(flag) {}
     hknpCircularSurfaceVelocity(const hkVector4f &, const hkVector4f &);
     virtual void calcSurfaceVelocity(const hkVector4f &, const hkVector4f &, const hkTransformf &, hkVector4f *, hkVector4f *) const;
     static const hkInternalClassMember Members[];

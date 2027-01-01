@@ -20,7 +20,14 @@ class hclMeshBoneDeformSetupObject : public hclOperatorSetupObject {
 public:
     HK_DECLARE_CLASS_ALLOCATOR(hclMeshBoneDeformSetupObject);
     static const hkClass &staticClass();
-    hclMeshBoneDeformSetupObject(hkFinishLoadedObjectFlag);
+    hclMeshBoneDeformSetupObject(hkFinishLoadedObjectFlag flag) :
+        hclOperatorSetupObject(flag),
+        m_name(flag),
+        m_inputBufferSetupObject(flag),
+        m_inputTriangleSelection(flag),
+        m_outputTransformSetSetupObject(flag),
+        m_deformedBones(flag) {
+    }
     hclMeshBoneDeformSetupObject();
     virtual ~hclMeshBoneDeformSetupObject();
     void setDeformedBonesToAll();

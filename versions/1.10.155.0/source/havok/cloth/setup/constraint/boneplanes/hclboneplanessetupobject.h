@@ -64,7 +64,15 @@ public:
     };
     HK_DECLARE_CLASS_ALLOCATOR(hclBonePlanesSetupObject);
     static const hkClass &staticClass();
-    hclBonePlanesSetupObject(hkFinishLoadedObjectFlag);
+    hclBonePlanesSetupObject(hkFinishLoadedObjectFlag flag) :
+        hclConstraintSetSetupObject(flag),
+        m_name(flag),
+        m_simulationMesh(flag),
+        m_transformSetSetup(flag),
+        m_perParticlePlanes(flag),
+        m_globalPlanes(flag),
+        m_perParticleAngle(flag) {
+    }
     hclBonePlanesSetupObject(const hclSimulationSetupMesh *);
     virtual ~hclBonePlanesSetupObject();
     void addPerParticleDistancePlane(const PerParticlePlane &);

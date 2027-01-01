@@ -19,7 +19,7 @@ class hclDisplayBufferSetupObject : public hclBufferSetupObject {
 public:
     HK_DECLARE_CLASS_ALLOCATOR(hclDisplayBufferSetupObject);
     static const hkClass &staticClass();
-    hclDisplayBufferSetupObject(hkFinishLoadedObjectFlag);
+    hclDisplayBufferSetupObject(hkFinishLoadedObjectFlag flag) : hclBufferSetupObject(flag), m_setupMesh(flag), m_name(flag) {}
     hclDisplayBufferSetupObject(const hclSetupMesh *);
     virtual ~hclDisplayBufferSetupObject();
     virtual const hkClass *getClassType() const;

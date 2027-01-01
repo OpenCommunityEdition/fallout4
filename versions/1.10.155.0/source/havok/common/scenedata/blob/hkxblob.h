@@ -12,7 +12,7 @@ class hkxBlob : public hkReferencedObject {
 public:
     HK_DECLARE_CLASS_ALLOCATOR(hkxBlob);
     static const hkClass &staticClass();
-    hkxBlob(hkFinishLoadedObjectFlag);
+    hkxBlob(hkFinishLoadedObjectFlag flag) : hkReferencedObject(flag), m_data(flag) {}
     hkxBlob();
     static const hkInternalClassMember Members[];
     hkArray<unsigned char, hkContainerHeapAllocator> m_data;

@@ -61,7 +61,9 @@ struct hknpCompressedMeshShapeTreeDataRun : public hkcdStaticMeshTreeBase::Primi
 struct hknpCompressedMeshShapeTree : public hkcdStaticMeshTree<hkcdStaticMeshTreeCommonConfig<unsigned int, unsigned __int64, 11, 21>, hknpCompressedMeshShapeTreeDataRun> {
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hknpCompressedMeshShapeTree);
     static const hkClass &staticClass();
-    hknpCompressedMeshShapeTree(hkFinishLoadedObjectFlag flag);
+    hknpCompressedMeshShapeTree(hkFinishLoadedObjectFlag flag) :
+        hkcdStaticMeshTree<hkcdStaticMeshTreeCommonConfig<unsigned int, unsigned __int64, 11, 21>, hknpCompressedMeshShapeTreeDataRun>(flag) {
+    }
     hknpCompressedMeshShapeTree();
     static const hkInternalClassMember Members[];
 };
@@ -69,7 +71,7 @@ struct hknpCompressedMeshShapeTree : public hkcdStaticMeshTree<hkcdStaticMeshTre
 struct hknpCompressedMeshShapeData : public hkReferencedObject {
     HK_DECLARE_CLASS_ALLOCATOR(hknpCompressedMeshShapeData);
     static const hkClass &staticClass();
-    hknpCompressedMeshShapeData(hkFinishLoadedObjectFlag flag);
+    hknpCompressedMeshShapeData(hkFinishLoadedObjectFlag flag) : hkReferencedObject(flag), m_meshTree(flag), m_simdTree(flag) {}
     hknpCompressedMeshShapeData();
     bool hasSimdTree() const;
     static const hkInternalClassMember Members[];
@@ -120,7 +122,7 @@ struct hknpCompressedMeshShapeInternals : public hknpCompressedMeshShape {
     struct KeyMask : public hknpShapeKeyMask {
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(KeyMask);
         static const hkClass &staticClass();
-        KeyMask(hkFinishLoadedObjectFlag shape);
+        KeyMask(hkFinishLoadedObjectFlag flag) : hknpShapeKeyMask(flag), m_filter(flag) {}
         KeyMask(const hknpCompressedMeshShape *shape);
         unsigned int get(const hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage5>::NodeContext &node) const;
         int keyToIndex(unsigned int key) const;

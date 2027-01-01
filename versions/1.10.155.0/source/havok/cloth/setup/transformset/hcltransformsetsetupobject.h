@@ -27,7 +27,7 @@ public:
     static const hkClass &staticClass();
     int findTransformByName(const char *) const;
     hkBool isValid() const;
-    hclTransformSetSetupObject(hkFinishLoadedObjectFlag);
+    hclTransformSetSetupObject(hkFinishLoadedObjectFlag flag) : hkReferencedObject(flag) {}
     hclTransformSetSetupObject();
     static const hkInternalClassMember Members[];
 };

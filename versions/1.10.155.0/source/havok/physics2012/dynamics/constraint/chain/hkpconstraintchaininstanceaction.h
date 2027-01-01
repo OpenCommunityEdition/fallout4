@@ -16,7 +16,7 @@ class hkpConstraintChainInstanceAction : public hkpAction {
 public:
     HK_DECLARE_CLASS_ALLOCATOR(hkpConstraintChainInstanceAction);
     static const hkClass &staticClass();
-    hkpConstraintChainInstanceAction(hkFinishLoadedObjectFlag);
+    hkpConstraintChainInstanceAction(hkFinishLoadedObjectFlag flag) : hkpAction(flag) {}
 protected:
     hkpConstraintChainInstanceAction(hkpConstraintChainInstance *);
 public:

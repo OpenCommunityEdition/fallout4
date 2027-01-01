@@ -52,6 +52,7 @@ class TESTopic;
 class TESTopicInfo;
 struct BSTObjectArenaScrapAlloc;
 struct QUEST_DATA;
+struct QUEST_DATA_PERSIST;
 struct SpecialRefData;
 template <class T, class U, int V> class BSTObjectArena;
 template <class T, class U> struct BSTSmallIndexScatterTableTraits;
@@ -99,6 +100,7 @@ enum QUEST_TYPE {
 
 struct QUEST_DATA {
     QUEST_DATA() : fQuestDelayTime(0.0f), usFlags(0), ucPriority(0), ucQuestType(0) {}
+    const QUEST_DATA &operator=(const QUEST_DATA_PERSIST &arThat);
     float fQuestDelayTime;
     unsigned short usFlags;
     unsigned char ucPriority;

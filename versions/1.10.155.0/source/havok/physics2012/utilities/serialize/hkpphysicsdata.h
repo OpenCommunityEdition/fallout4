@@ -25,7 +25,7 @@ public:
     };
     HK_DECLARE_CLASS_ALLOCATOR(hkpPhysicsData);
     static const hkClass &staticClass();
-    hkpPhysicsData(hkFinishLoadedObjectFlag);
+    hkpPhysicsData(hkFinishLoadedObjectFlag flag) : hkReferencedObject(flag), m_systems(flag) {}
     hkpPhysicsData();
     virtual ~hkpPhysicsData();
     hkpWorldCinfo *getWorldCinfo();

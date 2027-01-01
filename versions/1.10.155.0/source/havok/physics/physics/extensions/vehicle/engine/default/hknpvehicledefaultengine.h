@@ -13,7 +13,7 @@ class hknpVehicleDefaultEngine : public hknpVehicleEngine {
 public:
     HK_DECLARE_CLASS_ALLOCATOR(hknpVehicleDefaultEngine);
     static const hkClass &staticClass();
-    hknpVehicleDefaultEngine(hkFinishLoadedObjectFlag);
+    hknpVehicleDefaultEngine(hkFinishLoadedObjectFlag flag) : hknpVehicleEngine(flag) {}
     hknpVehicleDefaultEngine();
     virtual void calcEngineInfo(const float, const hknpVehicleInstance *, const hknpVehicleDriverInput::FilteredDriverInputOutput &, const hknpVehicleTransmission::TransmissionOutput &, hknpVehicleEngine::EngineOutput &);
     static const hkInternalClassMember Members[];

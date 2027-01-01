@@ -73,7 +73,7 @@ private:
 protected:
     hkpConstraintInstance(ConstraintPriority);
 public:
-    hkpConstraintInstance(hkFinishLoadedObjectFlag);
+    hkpConstraintInstance(hkFinishLoadedObjectFlag flag) : hkReferencedObject(flag), m_listeners(flag), m_name(flag) {}
     hkpConstraintInstance(hkpEntity *, hkpEntity *, hkpConstraintData *, ConstraintPriority);
     virtual ~hkpConstraintInstance();
     hkpConstraintInstance *clone(hkpEntity *, hkpEntity *, CloningMode) const;

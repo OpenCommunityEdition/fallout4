@@ -12,7 +12,7 @@ class hkxVertexIntDataChannel : public hkReferencedObject {
 public:
     HK_DECLARE_CLASS_ALLOCATOR(hkxVertexIntDataChannel);
     static const hkClass &staticClass();
-    hkxVertexIntDataChannel(hkFinishLoadedObjectFlag);
+    hkxVertexIntDataChannel(hkFinishLoadedObjectFlag flag) : hkReferencedObject(flag), m_perVertexInts(flag) {}
     hkxVertexIntDataChannel();
     static const hkInternalClassMember Members[];
     hkArray<int, hkContainerHeapAllocator> m_perVertexInts;

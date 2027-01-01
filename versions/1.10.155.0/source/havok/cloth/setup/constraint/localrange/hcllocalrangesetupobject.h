@@ -25,7 +25,15 @@ class hclLocalRangeSetupObject : public hclConstraintSetSetupObject {
 public:
     HK_DECLARE_CLASS_ALLOCATOR(hclLocalRangeSetupObject);
     static const hkClass &staticClass();
-    hclLocalRangeSetupObject(hkFinishLoadedObjectFlag);
+    hclLocalRangeSetupObject(hkFinishLoadedObjectFlag flag) :
+        hclConstraintSetSetupObject(flag),
+        m_name(flag),
+        m_simulationMesh(flag),
+        m_vertexSelection(flag),
+        m_maximumDistance(flag),
+        m_minNormalDistance(flag),
+        m_maxNormalDistance(flag) {
+    }
     hclLocalRangeSetupObject(const hclSimulationSetupMesh *);
     virtual ~hclLocalRangeSetupObject();
     virtual const char *getName() const;

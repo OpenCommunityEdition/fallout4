@@ -25,7 +25,7 @@ public:
     struct Atoms {
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(Atoms);
         static const hkClass &staticClass();
-        Atoms(hkFinishLoadedObjectFlag);
+        Atoms(hkFinishLoadedObjectFlag flag) : m_transforms(flag), m_cogWheels(flag) {}
         Atoms();
         const hkpConstraintAtom *getAtoms() const { return &m_transforms; }
         int getSizeOfAllAtoms() const { return 160; }
@@ -35,7 +35,7 @@ public:
     };
     HK_DECLARE_CLASS_ALLOCATOR(hkpCogWheelConstraintData);
     static const hkClass &staticClass();
-    hkpCogWheelConstraintData(hkFinishLoadedObjectFlag);
+    hkpCogWheelConstraintData(hkFinishLoadedObjectFlag flag) : hkpConstraintData(flag), m_atoms(flag) {}
     hkpCogWheelConstraintData();
     void setInWorldSpace(const hkTransformf &, const hkTransformf &, const hkVector4f &, const hkVector4f &, float, const hkVector4f &, const hkVector4f &, float);
     void setInBodySpace(const hkVector4f &, const hkVector4f &, float, const hkVector4f &, const hkVector4f &, float);

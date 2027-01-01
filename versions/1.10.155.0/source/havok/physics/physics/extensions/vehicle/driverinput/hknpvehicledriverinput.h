@@ -14,7 +14,7 @@ public:
     virtual hknpVehicleDriverInputStatus *clone() const = 0;
     HK_DECLARE_CLASS_ALLOCATOR(hknpVehicleDriverInputStatus);
     static const hkClass &staticClass();
-    hknpVehicleDriverInputStatus(hkFinishLoadedObjectFlag);
+    hknpVehicleDriverInputStatus(hkFinishLoadedObjectFlag flag) : hkReferencedObject(flag) {}
     hknpVehicleDriverInputStatus() {}
     virtual ~hknpVehicleDriverInputStatus() {}
     static const hkInternalClassMember Members[];
@@ -33,7 +33,7 @@ public:
     virtual void calcDriverInput(const float, const hknpVehicleInstance *, const hknpVehicleDriverInputStatus *, FilteredDriverInputOutput &) = 0;
     HK_DECLARE_CLASS_ALLOCATOR(hknpVehicleDriverInput);
     static const hkClass &staticClass();
-    hknpVehicleDriverInput(hkFinishLoadedObjectFlag);
+    hknpVehicleDriverInput(hkFinishLoadedObjectFlag flag) : hkReferencedObject(flag) {}
     hknpVehicleDriverInput() {}
     static const hkInternalClassMember Members[];
 };

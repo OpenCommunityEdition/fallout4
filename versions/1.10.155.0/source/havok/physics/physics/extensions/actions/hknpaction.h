@@ -27,7 +27,7 @@ public:
     virtual void onWorldShifted(const hkVector4f &offset) {}
     HK_DECLARE_CLASS_ALLOCATOR(hknpAction);
     static const hkClass &staticClass();
-    hknpAction(hkFinishLoadedObjectFlag);
+    hknpAction(hkFinishLoadedObjectFlag flag) : hkReferencedObject(flag) {}
     hknpAction();
     virtual ~hknpAction() {}
     static const hkInternalClassMember Members[];
@@ -38,7 +38,7 @@ class hknpUnaryAction : public hknpAction {
 public:
     HK_DECLARE_CLASS_ALLOCATOR(hknpUnaryAction);
     static const hkClass &staticClass();
-    hknpUnaryAction(hkFinishLoadedObjectFlag bodyId);
+    hknpUnaryAction(hkFinishLoadedObjectFlag flag) : hknpAction(flag), m_bodyId(flag) {}
     hknpUnaryAction(hknpBodyId bodyId);
     virtual void getBodies(const hknpBodyId *&bodiesOut, int &numBodiesOut) const {
         bodiesOut = &m_bodyId;

@@ -10,7 +10,7 @@ class hkpTypedBroadPhaseHandle : public hkpBroadPhaseHandle {
 public:
     static const hkClass &staticClass();
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkpTypedBroadPhaseHandle);
-    hkpTypedBroadPhaseHandle(hkFinishLoadedObjectFlag);
+    hkpTypedBroadPhaseHandle(hkFinishLoadedObjectFlag flag) : hkpBroadPhaseHandle(flag) {}
     hkpTypedBroadPhaseHandle(void *, int);
     hkpTypedBroadPhaseHandle(int);
     int getType() const;

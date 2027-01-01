@@ -11,7 +11,7 @@ class hknpVehicleDefaultVelocityDamper : public hknpVehicleVelocityDamper {
 public:
     HK_DECLARE_CLASS_ALLOCATOR(hknpVehicleDefaultVelocityDamper);
     static const hkClass &staticClass();
-    hknpVehicleDefaultVelocityDamper(hkFinishLoadedObjectFlag);
+    hknpVehicleDefaultVelocityDamper(hkFinishLoadedObjectFlag flag) : hknpVehicleVelocityDamper(flag) {}
     hknpVehicleDefaultVelocityDamper();
     virtual void applyVelocityDamping(const float, hknpVehicleInstance &);
     static const hkInternalClassMember Members[];

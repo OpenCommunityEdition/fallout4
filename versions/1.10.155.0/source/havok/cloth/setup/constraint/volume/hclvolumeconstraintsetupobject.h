@@ -22,7 +22,15 @@ class hclVolumeConstraintSetupObject : public hclConstraintSetSetupObject {
 public:
     HK_DECLARE_CLASS_ALLOCATOR(hclVolumeConstraintSetupObject);
     static const hkClass &staticClass();
-    hclVolumeConstraintSetupObject(hkFinishLoadedObjectFlag);
+    hclVolumeConstraintSetupObject(hkFinishLoadedObjectFlag flag) :
+        hclConstraintSetSetupObject(flag),
+        m_name(flag),
+        m_simulationMesh(flag),
+        m_applyToParticles(flag),
+        m_stiffness(flag),
+        m_influenceParticles(flag),
+        m_particleWeights(flag) {
+    }
     hclVolumeConstraintSetupObject(const hclSimulationSetupMesh *);
     virtual ~hclVolumeConstraintSetupObject();
     virtual const char *getName() const;

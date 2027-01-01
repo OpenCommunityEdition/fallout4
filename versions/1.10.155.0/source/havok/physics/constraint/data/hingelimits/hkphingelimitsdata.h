@@ -28,7 +28,7 @@ public:
         };
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(Atoms);
         static const hkClass &staticClass();
-        Atoms(hkFinishLoadedObjectFlag);
+        Atoms(hkFinishLoadedObjectFlag flag) : m_rotations(flag), m_angLimit(flag), m_2dAng(flag) {}
         Atoms();
         const hkpConstraintAtom *getAtoms() const;
         int getSizeOfAllAtoms() const { return 144; }
@@ -39,7 +39,7 @@ public:
     };
     HK_DECLARE_CLASS_ALLOCATOR(hkpHingeLimitsData);
     static const hkClass &staticClass();
-    hkpHingeLimitsData(hkFinishLoadedObjectFlag);
+    hkpHingeLimitsData(hkFinishLoadedObjectFlag flag) : hkpConstraintData(flag), m_atoms(flag) {}
     hkpHingeLimitsData();
     void setInBodySpace(const hkVector4f &, const hkVector4f &, const hkVector4f &, const hkVector4f &);
     void setInWorldSpace(const hkTransformf &, const hkTransformf &, const hkVector4f &);

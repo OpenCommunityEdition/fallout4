@@ -22,7 +22,7 @@ class hknpRefWorldCinfo : public hkReferencedObject {
 public:
     HK_DECLARE_CLASS_ALLOCATOR(hknpRefWorldCinfo);
     static const hkClass &staticClass();
-    hknpRefWorldCinfo(hkFinishLoadedObjectFlag);
+    hknpRefWorldCinfo(hkFinishLoadedObjectFlag flag) : hkReferencedObject(flag), m_info(flag) {}
     hknpRefWorldCinfo() {}
     static const hkInternalClassMember Members[];
     hknpWorldCinfo m_info;

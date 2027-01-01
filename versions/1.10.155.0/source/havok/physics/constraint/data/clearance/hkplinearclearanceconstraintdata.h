@@ -51,7 +51,7 @@ public:
     };
     HK_DECLARE_CLASS_ALLOCATOR(hkpLinearClearanceConstraintData);
     static const hkClass &staticClass();
-    hkpLinearClearanceConstraintData(hkFinishLoadedObjectFlag);
+    hkpLinearClearanceConstraintData(hkFinishLoadedObjectFlag flag) : hkpConstraintData(flag), m_atoms(flag) {}
     hkpLinearClearanceConstraintData();
     virtual ~hkpLinearClearanceConstraintData();
     void setInWorldSpace(Type, const hkTransformf &, const hkTransformf &, const hkVector4f &, const hkVector4f &, const hkVector4f &);

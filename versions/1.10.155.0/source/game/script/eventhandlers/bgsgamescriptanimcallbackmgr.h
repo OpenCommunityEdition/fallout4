@@ -92,7 +92,8 @@ public:
 
     void AddEvent(const BSTSmartPointer<BSScript::Object> &apTargetObj) {
         BSTSmartPointer<AnimationEventCallback> pTemp;
-        kEventCallbacks.GetAt(apTargetObj.GetPtr(), pTemp);
+        if (!kEventCallbacks.GetAt(apTargetObj.GetPtr(), pTemp))
+            pTemp = 0;
         AutoMemContext tempMemContext(MC_VM_SYSTEM, true, BS_FILE, 106);
         kEventCallbacks.SetAt(apTargetObj.GetPtr(),
                               BSTSmartPointer<AnimationEventCallback>(new AnimationEventCallback(apTargetObj, uiSenderFormID, sEventName)));
@@ -147,6 +148,8 @@ private:
 }  // namespace Internal
 
 class AnimCallbackMgr : public BSTSingletonSDM<AnimCallbackMgr, BSTSingletonSDMOpStaticBuffer> {
+    friend class Internal::AnimationCallbacks;
+
 public:
     struct AnimEvent {
         AnimEvent(const AnimEvent &arOther) : uiFormID(arOther.uiFormID), sEventName(arOther.sEventName) {}
@@ -169,7 +172,7 @@ public:
 private:
     void ProcessAnimationEvent(const BSTSmartPointer<Internal::AnimationCallbacks> &aspSender, const BSFixedString &aEvent);
     bool GetOrCreateCallback(unsigned int auiFormID, BSTSmartPointer<Internal::AnimationCallbacks> &arpCallbackObj);
-    BSSpinLock kWaitingObjectsLock;
+    mutable BSSpinLock kWaitingObjectsLock;
     BSTHashMap<unsigned int, BSTSmartPointer<Internal::AnimationCallbacks>, BSTDefaultScatterTable> kWaitingObjects;
 };
 

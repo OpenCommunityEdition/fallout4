@@ -13,7 +13,7 @@ class __declspec(align(16)) hknpDefaultExternMeshShapeGeometry : public hknpExte
 public:
     HK_DECLARE_CLASS_ALLOCATOR(hknpDefaultExternMeshShapeGeometry);
     static const hkClass &staticClass();
-    hknpDefaultExternMeshShapeGeometry(hkFinishLoadedObjectFlag);
+    hknpDefaultExternMeshShapeGeometry(hkFinishLoadedObjectFlag flag) : hknpExternMeshShapeGeometry(flag), m_geometry(flag) {}
     hknpDefaultExternMeshShapeGeometry(const hknpExternMeshShapeGeometry *);
     hknpDefaultExternMeshShapeGeometry(hkGeometry *);
     virtual int getNumTriangles() const;

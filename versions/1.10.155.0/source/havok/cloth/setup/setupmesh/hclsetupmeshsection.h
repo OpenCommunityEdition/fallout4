@@ -21,7 +21,7 @@ public:
     struct Triangle {
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(Triangle);
         static const hkClass &staticClass();
-        Triangle(hkFinishLoadedObjectFlag);
+        Triangle(hkFinishLoadedObjectFlag) {}
         Triangle();
         ~Triangle();
         static const hkInternalClassMember Members[];

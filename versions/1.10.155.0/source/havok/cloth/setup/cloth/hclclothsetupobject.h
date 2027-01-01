@@ -20,7 +20,15 @@ class hclClothSetupObject : public hkReferencedObject {
 public:
     HK_DECLARE_CLASS_ALLOCATOR(hclClothSetupObject);
     static const hkClass &staticClass();
-    hclClothSetupObject(hkFinishLoadedObjectFlag);
+    hclClothSetupObject(hkFinishLoadedObjectFlag flag) :
+        hkReferencedObject(flag),
+        m_name(flag),
+        m_bufferSetupObjects(flag),
+        m_transformSetSetupObjects(flag),
+        m_simClothSetupObjects(flag),
+        m_operatorSetupObjects(flag),
+        m_clothStateSetupObjects(flag) {
+    }
     hclClothSetupObject(const char *);
     virtual ~hclClothSetupObject();
     const char *getName() const;

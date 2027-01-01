@@ -14,7 +14,7 @@ class hknpConstraintCinfo {
 public:
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hknpConstraintCinfo);
     static const hkClass &staticClass();
-    hknpConstraintCinfo(hkFinishLoadedObjectFlag);
+    hknpConstraintCinfo(hkFinishLoadedObjectFlag flag) : m_constraintData(flag), m_bodyA(flag), m_bodyB(flag) {}
     hknpConstraintCinfo();
     static const hkInternalClassMember Members[];
     hkRefPtr<hkpConstraintData> m_constraintData;

@@ -663,7 +663,7 @@ inline int hksi_lua_status(lua_State * state) {
     return 0;
 }
 
-inline void hksi_lua_xmove(lua_State * from, lua_State * to, int count) {
+__forceinline void hksi_lua_xmove(lua_State * from, lua_State * to, int count) {
     if (from == to)
         return;
     const HksObject * source = from->m_apistack.top - count;

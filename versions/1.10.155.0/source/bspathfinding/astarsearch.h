@@ -10,7 +10,13 @@
 #include "bssystem/bstsmartpointer.h"
 
 #undef BS_FILE
+#if defined(BS_ALT_ASTARSEARCH)   // some objects found this header by another path
+#define BS_FILE "g:\\_F4\\Code\\GameSln\\BSPathfinding/AStarSearch.h"
+#elif defined(BS_ALT2_ASTARSEARCH)
+#define BS_FILE "g:\\_f4\\code\\gamesln\\bspathfinding\\AStarSearch.h"
+#else
 #define BS_FILE "g:\\_F4\\Code\\GameSln\\BSPathFinding/AStarSearch.h"
+#endif
 
 namespace BSPathManagerUtils {
 bool QIsTaskletThread();

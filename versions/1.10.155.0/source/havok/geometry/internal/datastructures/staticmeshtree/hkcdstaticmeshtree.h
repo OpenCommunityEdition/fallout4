@@ -130,7 +130,7 @@ struct hkcdStaticMeshTreeBase : public hkcdStaticTree::Tree<hkcdStaticTree::Dyna
         };
         static const hkClass &staticClass();
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(Section);
-        Section(hkFinishLoadedObjectFlag f);
+        Section(hkFinishLoadedObjectFlag flag) : hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage4>(flag) {}
         Section();
         static const hkInternalClassMember Members[];
         float m_codecParms[6];

@@ -5,7 +5,11 @@
 #include "bssystem/bstsmartpointer.h"
 
 #undef BS_FILE
-#define BS_FILE "g:\\_F4\\Code\\GameSln\\BSPathfinding\\BSTPathingFactory.h"
+#ifdef BS_ALT_BSTPATHINGFACTORY   // some objects found this header by another path
+#define BS_FILE "g:\\_F4\\Code\\GameSln\\BSPathfinding/BSTPathingFactory.h"
+#else
+#define BS_FILE "g:\\_f4\\code\\gamesln\\bspathfinding\\BSTPathingFactory.h"
+#endif
 
 // Sends objects of classes derived from T through a pathing stream, each after the number of its type. Zero stands for no object.
 template <class T, template <class> class RefCountPolicy, int iSize>

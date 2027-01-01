@@ -19,7 +19,13 @@ class hclSceneDataSetupMesh : public hclSetupMesh {
 public:
     HK_DECLARE_CLASS_ALLOCATOR(hclSceneDataSetupMesh);
     static const hkClass &staticClass();
-    hclSceneDataSetupMesh(hkFinishLoadedObjectFlag);
+    hclSceneDataSetupMesh(hkFinishLoadedObjectFlag flag) :
+        hclSetupMesh(flag),
+        m_vertexChannels(flag),
+        m_triangleChannels(flag),
+        m_edgeChannels(flag),
+        m_meshBufferInterfaces(flag) {
+    }
     hclSceneDataSetupMesh(const hkxNode *, const hkMatrix4f &);
     virtual ~hclSceneDataSetupMesh();
     virtual const char *getMeshName() const;

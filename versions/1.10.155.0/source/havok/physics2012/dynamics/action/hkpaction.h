@@ -23,7 +23,7 @@ public:
     virtual hkpAction *clone(const hkArray<hkpEntity *, hkContainerHeapAllocator> &, const hkArray<hkpPhantom *, hkContainerHeapAllocator> &) const = 0;
     static const hkClass &staticClass();
     HK_DECLARE_CLASS_ALLOCATOR(hkpAction);
-    hkpAction(hkFinishLoadedObjectFlag);
+    hkpAction(hkFinishLoadedObjectFlag flag) : hkReferencedObject(flag), m_name(flag) {}
     hkpAction(unsigned __int64);
     virtual ~hkpAction();
     hkpWorld *getWorld();

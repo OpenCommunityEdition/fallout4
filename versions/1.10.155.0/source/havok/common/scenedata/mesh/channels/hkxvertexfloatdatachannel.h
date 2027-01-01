@@ -18,7 +18,7 @@ public:
     };
     HK_DECLARE_CLASS_ALLOCATOR(hkxVertexFloatDataChannel);
     static const hkClass &staticClass();
-    hkxVertexFloatDataChannel(hkFinishLoadedObjectFlag);
+    hkxVertexFloatDataChannel(hkFinishLoadedObjectFlag flag) : hkReferencedObject(flag), m_perVertexFloats(flag) {}
     hkxVertexFloatDataChannel();
     static const hkInternalClassMember Members[];
     hkArray<float, hkContainerHeapAllocator> m_perVertexFloats;

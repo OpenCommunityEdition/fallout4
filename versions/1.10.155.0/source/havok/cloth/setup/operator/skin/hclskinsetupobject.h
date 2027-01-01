@@ -21,7 +21,14 @@ class hclSkinSetupObject : public hclOperatorSetupObject {
 public:
     HK_DECLARE_CLASS_ALLOCATOR(hclSkinSetupObject);
     static const hkClass &staticClass();
-    hclSkinSetupObject(hkFinishLoadedObjectFlag);
+    hclSkinSetupObject(hkFinishLoadedObjectFlag flag) :
+        hclOperatorSetupObject(flag),
+        m_name(flag),
+        m_transformSetSetup(flag),
+        m_referenceBufferSetup(flag),
+        m_outputBufferSetup(flag),
+        m_vertexSelection(flag) {
+    }
     hclSkinSetupObject();
     virtual ~hclSkinSetupObject();
     virtual const hkClass *getClassType() const;

@@ -14,7 +14,7 @@ public:
         const char *sCommand0;
         const char *sCommand1;
     };
-    static ConsoleToggleDef ConsoleToggleList[0];
+    static ConsoleToggleDef ConsoleToggleList[];
     static void ButtonPressCallback(const IBSButtonBar::PressResult &arPressResult);
     ConsoleTogglesOverlay();
     virtual ~ConsoleTogglesOverlay();

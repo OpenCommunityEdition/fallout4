@@ -19,7 +19,7 @@ public:
     static const hkClass &staticClass();
     virtual ~hknpSurfaceVelocity() {}
 protected:
-    hknpSurfaceVelocity(hkFinishLoadedObjectFlag);
+    hknpSurfaceVelocity(hkFinishLoadedObjectFlag flag) : hkReferencedObject(flag) {}
     hknpSurfaceVelocity();
 public:
     static const hkInternalClassMember Members[];

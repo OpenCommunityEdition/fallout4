@@ -24,7 +24,7 @@ public:
 struct hknpStaticCompoundShapeKeyMask : public hknpCompoundShapeInternalsKeyMask {
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hknpStaticCompoundShapeKeyMask);
     static const hkClass &staticClass();
-    hknpStaticCompoundShapeKeyMask(hkFinishLoadedObjectFlag shape);
+    hknpStaticCompoundShapeKeyMask(hkFinishLoadedObjectFlag flag) : hknpCompoundShapeInternalsKeyMask(flag) {}
     hknpStaticCompoundShapeKeyMask(const hknpStaticCompoundShape *shape);
     virtual bool commitChanges();
     static const hkInternalClassMember Members[];

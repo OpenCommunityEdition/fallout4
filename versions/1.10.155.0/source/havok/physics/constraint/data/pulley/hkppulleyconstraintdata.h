@@ -22,7 +22,7 @@ public:
     struct Atoms {
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(Atoms);
         static const hkClass &staticClass();
-        Atoms(hkFinishLoadedObjectFlag);
+        Atoms(hkFinishLoadedObjectFlag flag) : m_translations(flag), m_pulley(flag) {}
         Atoms();
         const hkpConstraintAtom *getAtoms() const { return &m_translations; }
         int getSizeOfAllAtoms() const { return 112; }
@@ -32,7 +32,7 @@ public:
     };
     HK_DECLARE_CLASS_ALLOCATOR(hkpPulleyConstraintData);
     static const hkClass &staticClass();
-    hkpPulleyConstraintData(hkFinishLoadedObjectFlag);
+    hkpPulleyConstraintData(hkFinishLoadedObjectFlag flag) : hkpConstraintData(flag), m_atoms(flag) {}
     hkpPulleyConstraintData();
     void setInWorldSpace(const hkTransformf &, const hkTransformf &, const hkVector4f &, const hkVector4f &, const hkVector4f &, const hkVector4f &, float);
     void setInBodySpace(const hkTransformf &, const hkTransformf &, const hkVector4f &, const hkVector4f &, const hkVector4f &, const hkVector4f &, float);

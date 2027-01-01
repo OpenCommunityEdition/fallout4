@@ -55,7 +55,12 @@ public:
     };
     HK_DECLARE_CLASS_ALLOCATOR(hclUpdateVertexFramesSetupObject);
     static const hkClass &staticClass();
-    hclUpdateVertexFramesSetupObject(hkFinishLoadedObjectFlag);
+    hclUpdateVertexFramesSetupObject(hkFinishLoadedObjectFlag flag) :
+        hclOperatorSetupObject(flag),
+        m_name(flag),
+        m_buffer(flag),
+        m_vertexSelection(flag) {
+    }
     hclUpdateVertexFramesSetupObject(const hclBufferSetupObject *);
     virtual ~hclUpdateVertexFramesSetupObject();
     virtual const hkClass *getClassType() const;

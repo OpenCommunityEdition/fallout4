@@ -19,7 +19,12 @@ class hclVertexCopySetupObject : public hclOperatorSetupObject {
 public:
     HK_DECLARE_CLASS_ALLOCATOR(hclVertexCopySetupObject);
     static const hkClass &staticClass();
-    hclVertexCopySetupObject(hkFinishLoadedObjectFlag);
+    hclVertexCopySetupObject(hkFinishLoadedObjectFlag flag) :
+        hclOperatorSetupObject(flag),
+        m_name(flag),
+        m_inputBufferSetupObject(flag),
+        m_outputBufferSetupObject(flag) {
+    }
     hclVertexCopySetupObject();
     virtual ~hclVertexCopySetupObject();
     virtual const hkClass *getClassType() const;

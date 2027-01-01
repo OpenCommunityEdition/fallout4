@@ -26,7 +26,7 @@ public:
     };
     HK_DECLARE_CLASS_ALLOCATOR(hclSimClothBufferSetupObject);
     static const hkClass &staticClass();
-    hclSimClothBufferSetupObject(hkFinishLoadedObjectFlag);
+    hclSimClothBufferSetupObject(hkFinishLoadedObjectFlag flag) : hclBufferSetupObject(flag), m_name(flag), m_simClothSetupObject(flag) {}
     hclSimClothBufferSetupObject(const hclSimClothSetupObject *);
     virtual ~hclSimClothBufferSetupObject();
     virtual const hkClass *getClassType() const;

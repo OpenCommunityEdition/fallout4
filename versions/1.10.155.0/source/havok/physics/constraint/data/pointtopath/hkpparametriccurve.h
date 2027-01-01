@@ -30,6 +30,6 @@ public:
 protected:
     hkpParametricCurve();
 public:
-    hkpParametricCurve(hkFinishLoadedObjectFlag);
+    hkpParametricCurve(hkFinishLoadedObjectFlag flag) : hkReferencedObject(flag) {}
     static const hkInternalClassMember Members[];
 };

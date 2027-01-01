@@ -12,7 +12,7 @@ class hkpThinBoxMotion : public hkpBoxMotion {
 public:
     HK_DECLARE_CLASS_ALLOCATOR(hkpThinBoxMotion);
     static const hkClass &staticClass();
-    hkpThinBoxMotion(hkFinishLoadedObjectFlag);
+    hkpThinBoxMotion(hkFinishLoadedObjectFlag flag) : hkpBoxMotion(flag) {}
     hkpThinBoxMotion(const hkVector4f &, const hkQuaternionf &);
     static const hkInternalClassMember Members[];
 };

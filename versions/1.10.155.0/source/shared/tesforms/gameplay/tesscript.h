@@ -4593,7 +4593,7 @@ private:
     static BSSimpleList<TESObjectREFR *> ReferencesToDisable;
     static BSSimpleList<TESObjectREFR *> ReferencesToDelete;
     static BSSimpleList<TESObjectREFR *> ReferencesToFadeDisable;
-    static bool m_bSystemOutput;
+    static __declspec(thread) bool m_bSystemOutput;
     static char m_cButtonValue;
     static unsigned int m_iButtonOwner;
     static Script *pLastRefSearchScript;

@@ -9,7 +9,7 @@ struct hkInternalClassMember;
 struct hclToolNamedObjectReference {
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hclToolNamedObjectReference);
     static const hkClass &staticClass();
-    hclToolNamedObjectReference(hkFinishLoadedObjectFlag);
+    hclToolNamedObjectReference(hkFinishLoadedObjectFlag flag) : m_pluginName(flag), m_objectName(flag) {}
     hclToolNamedObjectReference(const char *, const char *);
     hclToolNamedObjectReference();
     void reHash();

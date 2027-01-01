@@ -16,7 +16,7 @@ public:
     struct Variable {
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(Variable);
         static const hkClass &staticClass();
-        Variable(hkFinishLoadedObjectFlag);
+        Variable(hkFinishLoadedObjectFlag flag) : m_name(flag), m_value(flag) {}
         Variable();
         static const hkInternalClassMember Members[];
         hkStringPtr m_name;

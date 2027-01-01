@@ -248,4 +248,15 @@ protected:
 #ifdef BETAVERSION
     BSAudioDebugData * pDebugData;  // 0x270
 #endif
+#ifdef BETAVERSION   // only for the debug pages
+public:
+    void EnableDebugOutput();
+    void CollectDebugData(BSAudioDebug::DATA_COLLECT_TYPE aeDataType);
+    void DisableDebugOutput();
+    bool QDebugDataReady();
+    BSAudioDebugData &QDebugData();
+    void ResetDebugData();
+protected:
+    void UpdateDebugData(BSAudioDebug::DATA_COLLECT_TYPE);
+#endif
 };

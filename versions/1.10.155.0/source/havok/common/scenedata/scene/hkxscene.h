@@ -27,7 +27,21 @@ class hkxScene : public hkReferencedObject {
 public:
     HK_DECLARE_CLASS_ALLOCATOR(hkxScene);
     static const hkClass &staticClass();
-    hkxScene(hkFinishLoadedObjectFlag);
+    hkxScene(hkFinishLoadedObjectFlag flag) :
+        hkReferencedObject(flag),
+        m_modeller(flag),
+        m_asset(flag),
+        m_rootNode(flag),
+        m_selectionSets(flag),
+        m_cameras(flag),
+        m_lights(flag),
+        m_meshes(flag),
+        m_materials(flag),
+        m_inplaceTextures(flag),
+        m_externalTextures(flag),
+        m_skinBindings(flag),
+        m_splines(flag) {
+    }
     hkxScene();
     virtual ~hkxScene();
     hkxNode *findNodeByName(const char *) const;

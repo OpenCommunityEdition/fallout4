@@ -16,7 +16,7 @@ public:
     virtual void calcMainSteeringAngle(const float, const hknpVehicleInstance *, const hknpVehicleDriverInput::FilteredDriverInputOutput &, hknpVehicleSteering::SteeringAnglesOutput &);
     HK_DECLARE_CLASS_ALLOCATOR(hknpVehicleDefaultSteering);
     static const hkClass &staticClass();
-    hknpVehicleDefaultSteering(hkFinishLoadedObjectFlag);
+    hknpVehicleDefaultSteering(hkFinishLoadedObjectFlag flag) : hknpVehicleSteering(flag), m_doesWheelSteer(flag) {}
     hknpVehicleDefaultSteering();
     virtual void calcSteering(const float, const hknpVehicleInstance *, const hknpVehicleDriverInput::FilteredDriverInputOutput &, hknpVehicleSteering::SteeringAnglesOutput &);
     static const hkInternalClassMember Members[];

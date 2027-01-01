@@ -22,7 +22,7 @@ public:
     };
     HK_DECLARE_CLASS_ALLOCATOR(hknpVehicleDefaultSuspension);
     static const hkClass &staticClass();
-    hknpVehicleDefaultSuspension(hkFinishLoadedObjectFlag);
+    hknpVehicleDefaultSuspension(hkFinishLoadedObjectFlag flag) : hknpVehicleSuspension(flag), m_wheelSpringParams(flag) {}
     hknpVehicleDefaultSuspension();
     virtual void calcSuspension(const float, const hknpVehicleInstance *, const hknpVehicleWheelCollide::CollisionDetectionWheelOutput *, float *);
     static const hkInternalClassMember Members[];

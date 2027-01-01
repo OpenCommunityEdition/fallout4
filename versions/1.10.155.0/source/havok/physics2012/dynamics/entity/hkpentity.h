@@ -50,7 +50,7 @@ public:
     struct SpuCollisionCallback {
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(SpuCollisionCallback);
         static const hkClass &staticClass();
-        SpuCollisionCallback(hkFinishLoadedObjectFlag);
+        SpuCollisionCallback(hkFinishLoadedObjectFlag) {}
         SpuCollisionCallback();
         static const hkInternalClassMember Members[];
         hkSpuCollisionCallbackUtil *m_util;

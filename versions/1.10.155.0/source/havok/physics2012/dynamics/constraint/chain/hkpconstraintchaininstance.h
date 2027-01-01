@@ -15,7 +15,7 @@ class hkpConstraintChainInstance : public hkpConstraintInstance {
 public:
     static const hkClass &staticClass();
     HK_DECLARE_CLASS_ALLOCATOR(hkpConstraintChainInstance);
-    hkpConstraintChainInstance(hkFinishLoadedObjectFlag);
+    hkpConstraintChainInstance(hkFinishLoadedObjectFlag flag) : hkpConstraintInstance(flag), m_chainedEntities(flag) {}
     hkpConstraintChainInstance(hkpConstraintChainData *);
     virtual ~hkpConstraintChainInstance();
     hkpConstraintChainData *getData() const;

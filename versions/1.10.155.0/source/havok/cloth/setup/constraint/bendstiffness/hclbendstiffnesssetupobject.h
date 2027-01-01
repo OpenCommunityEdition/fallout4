@@ -23,7 +23,13 @@ class hclBendStiffnessSetupObject : public hclConstraintSetSetupObject {
 public:
     HK_DECLARE_CLASS_ALLOCATOR(hclBendStiffnessSetupObject);
     static const hkClass &staticClass();
-    hclBendStiffnessSetupObject(hkFinishLoadedObjectFlag);
+    hclBendStiffnessSetupObject(hkFinishLoadedObjectFlag flag) :
+        hclConstraintSetSetupObject(flag),
+        m_name(flag),
+        m_simulationMesh(flag),
+        m_vertexSelection(flag),
+        m_bendStiffness(flag) {
+    }
     hclBendStiffnessSetupObject(const hclSimulationSetupMesh *);
     virtual ~hclBendStiffnessSetupObject();
     virtual const char *getName() const;

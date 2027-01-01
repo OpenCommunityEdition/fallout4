@@ -11,5 +11,5 @@ struct hclJob : public hkJob {
     };
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hclJob);
     hclJob(hclJob::JobSubType, unsigned short, const hclOperatorExecutionData &, hkJobSpuType);
-    hclOperatorExecutionData m_executionData;  // 0x10
+    __declspec(align(16)) hclOperatorExecutionData m_executionData;  // 0x10
 };

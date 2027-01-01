@@ -24,7 +24,7 @@ public:
     virtual void calcSuspension(const float, const hknpVehicleInstance *, const hknpVehicleWheelCollide::CollisionDetectionWheelOutput *, float *) = 0;
     HK_DECLARE_CLASS_ALLOCATOR(hknpVehicleSuspension);
     static const hkClass &staticClass();
-    hknpVehicleSuspension(hkFinishLoadedObjectFlag);
+    hknpVehicleSuspension(hkFinishLoadedObjectFlag flag) : hkReferencedObject(flag), m_wheelParams(flag) {}
     hknpVehicleSuspension();
     static const hkInternalClassMember Members[];
     hkArray<SuspensionWheelParameters, hkContainerHeapAllocator> m_wheelParams;

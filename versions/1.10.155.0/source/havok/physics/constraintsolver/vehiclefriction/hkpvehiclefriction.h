@@ -46,7 +46,7 @@ public:
     };
     static const hkClass &staticClass();
     HK_DECLARE_CLASS_ALLOCATOR(hkpVehicleFrictionDescription);
-    hkpVehicleFrictionDescription(hkFinishLoadedObjectFlag);
+    hkpVehicleFrictionDescription(hkFinishLoadedObjectFlag flag) : hkReferencedObject(flag) {}
     hkpVehicleFrictionDescription() {}
     static const hkInternalClassMember Members[];
     float m_wheelDistance;
@@ -58,7 +58,7 @@ struct hkpVehicleFrictionStatus {
     struct AxisStatus {
         static const hkClass &staticClass();
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(AxisStatus);
-        AxisStatus(hkFinishLoadedObjectFlag);
+        AxisStatus(hkFinishLoadedObjectFlag) {}
         AxisStatus() {}
         void init() {
             m_forward_slip_velocity = 0.0f;

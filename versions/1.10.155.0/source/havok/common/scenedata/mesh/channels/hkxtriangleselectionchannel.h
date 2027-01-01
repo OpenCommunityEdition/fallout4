@@ -12,7 +12,7 @@ class hkxTriangleSelectionChannel : public hkReferencedObject {
 public:
     HK_DECLARE_CLASS_ALLOCATOR(hkxTriangleSelectionChannel);
     static const hkClass &staticClass();
-    hkxTriangleSelectionChannel(hkFinishLoadedObjectFlag);
+    hkxTriangleSelectionChannel(hkFinishLoadedObjectFlag flag) : hkReferencedObject(flag), m_selectedTriangles(flag) {}
     hkxTriangleSelectionChannel();
     static const hkInternalClassMember Members[];
     hkArray<int, hkContainerHeapAllocator> m_selectedTriangles;

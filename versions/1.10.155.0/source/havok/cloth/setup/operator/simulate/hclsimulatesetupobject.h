@@ -21,7 +21,12 @@ class hclSimulateSetupObject : public hclOperatorSetupObject {
 public:
     HK_DECLARE_CLASS_ALLOCATOR(hclSimulateSetupObject);
     static const hkClass &staticClass();
-    hclSimulateSetupObject(hkFinishLoadedObjectFlag);
+    hclSimulateSetupObject(hkFinishLoadedObjectFlag flag) :
+        hclOperatorSetupObject(flag),
+        m_name(flag),
+        m_simClothSetupObject(flag),
+        m_constraintSetExecutionOrder(flag) {
+    }
     hclSimulateSetupObject(const hclSimClothSetupObject *);
     virtual ~hclSimulateSetupObject();
     void setConstraintSetSolveOrder(const hkArray<const hclConstraintSetSetupObject *, hkContainerHeapAllocator> &, unsigned int);

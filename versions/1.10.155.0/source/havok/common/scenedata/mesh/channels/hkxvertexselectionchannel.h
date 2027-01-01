@@ -12,7 +12,7 @@ class hkxVertexSelectionChannel : public hkReferencedObject {
 public:
     HK_DECLARE_CLASS_ALLOCATOR(hkxVertexSelectionChannel);
     static const hkClass &staticClass();
-    hkxVertexSelectionChannel(hkFinishLoadedObjectFlag);
+    hkxVertexSelectionChannel(hkFinishLoadedObjectFlag flag) : hkReferencedObject(flag), m_selectedVertices(flag) {}
     hkxVertexSelectionChannel();
     static const hkInternalClassMember Members[];
     hkArray<int, hkContainerHeapAllocator> m_selectedVertices;

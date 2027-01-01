@@ -19,7 +19,12 @@ class hclMoveFixedParticlesSetupObject : public hclOperatorSetupObject {
 public:
     HK_DECLARE_CLASS_ALLOCATOR(hclMoveFixedParticlesSetupObject);
     static const hkClass &staticClass();
-    hclMoveFixedParticlesSetupObject(hkFinishLoadedObjectFlag);
+    hclMoveFixedParticlesSetupObject(hkFinishLoadedObjectFlag flag) :
+        hclOperatorSetupObject(flag),
+        m_name(flag),
+        m_simClothSetupObject(flag),
+        m_displayBufferSetup(flag) {
+    }
     hclMoveFixedParticlesSetupObject();
     virtual ~hclMoveFixedParticlesSetupObject();
     virtual const hkClass *getClassType() const;

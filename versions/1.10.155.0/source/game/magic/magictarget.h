@@ -43,6 +43,13 @@ public:
         --ucIterating;
     }
 
+    template <class Functor>
+    void ForEach(const Functor &arFunctor) {
+        ++ucIterating;
+        DataA.ForEach(arFunctor);
+        --ucIterating;
+    }
+
     bool QEmpty() const;
     bool QIterating() const { return ucIterating > 0; }
     unsigned int QSize() const;
@@ -159,6 +166,13 @@ public:
 
     template <class Functor>
     void ForEachActiveEffect(Functor &arFunctor) {
+        ActiveEffectList *pEffects = GetActiveEffectList();
+        if (pEffects)
+            pEffects->ForEach(arFunctor);
+    }
+
+    template <class Functor>
+    void ForEachActiveEffect(const Functor &arFunctor) {
         ActiveEffectList *pEffects = GetActiveEffectList();
         if (pEffects)
             pEffects->ForEach(arFunctor);

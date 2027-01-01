@@ -34,7 +34,7 @@ public:
     virtual void getDescendants(hkArrayBase<const hkLocalFrame *> &, hkMemoryAllocator &) const;
     static const hkClass &staticClass();
     HK_DECLARE_CLASS_ALLOCATOR(hkLocalFrame);
-    hkLocalFrame(hkFinishLoadedObjectFlag);
+    hkLocalFrame(hkFinishLoadedObjectFlag flag) : hkReferencedObject(flag) {}
     hkLocalFrame();
     void getTransformToRoot(hkTransformf &) const;
     void getPositionInRoot(hkVector4f &) const;
@@ -52,7 +52,7 @@ class hkLocalFrameGroup : public hkReferencedObject {
 public:
     static const hkClass &staticClass();
     HK_DECLARE_CLASS_ALLOCATOR(hkLocalFrameGroup);
-    hkLocalFrameGroup(hkFinishLoadedObjectFlag);
+    hkLocalFrameGroup(hkFinishLoadedObjectFlag flag) : hkReferencedObject(flag), m_name(flag) {}
     hkLocalFrameGroup(const char *);
     const char *getName() const;
     static const hkInternalClassMember Members[];
@@ -64,7 +64,7 @@ class hkSimpleLocalFrame : public hkLocalFrame {
 public:
     static const hkClass &staticClass();
     HK_DECLARE_CLASS_ALLOCATOR(hkSimpleLocalFrame);
-    hkSimpleLocalFrame(hkFinishLoadedObjectFlag);
+    hkSimpleLocalFrame(hkFinishLoadedObjectFlag flag) : hkLocalFrame(flag), m_children(flag), m_name(flag) {}
     hkSimpleLocalFrame();
     virtual ~hkSimpleLocalFrame();
     virtual void getLocalTransform(hkTransformf &) const;

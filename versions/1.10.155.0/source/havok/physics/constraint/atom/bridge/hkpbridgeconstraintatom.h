@@ -13,7 +13,7 @@ struct hkpConstraintAtom;
 struct hkpBridgeConstraintAtom : public hkpConstraintAtom {
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkpBridgeConstraintAtom);
     static const hkClass &staticClass();
-    hkpBridgeConstraintAtom(hkFinishLoadedObjectFlag);
+    hkpBridgeConstraintAtom(hkFinishLoadedObjectFlag flag) : hkpConstraintAtom(flag) {}
     hkpBridgeConstraintAtom();
     void init(hkpConstraintData *);
     hkpConstraintAtom *next();
@@ -27,7 +27,7 @@ struct hkpBridgeConstraintAtom : public hkpConstraintAtom {
 struct __declspec(align(16)) hkpBridgeAtoms {
     static const hkClass &staticClass();
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkpBridgeAtoms);
-    hkpBridgeAtoms(hkFinishLoadedObjectFlag);
+    hkpBridgeAtoms(hkFinishLoadedObjectFlag flag) : m_bridgeAtom(flag) {}
     hkpBridgeAtoms();
     const hkpConstraintAtom *getAtoms() const;
     int getSizeOfAllAtoms() const { return 32; }

@@ -23,7 +23,7 @@ public:
     };
     HK_DECLARE_CLASS_ALLOCATOR(hkxMaterialEffect);
     static const hkClass &staticClass();
-    hkxMaterialEffect(hkFinishLoadedObjectFlag);
+    hkxMaterialEffect(hkFinishLoadedObjectFlag flag) : hkReferencedObject(flag), m_name(flag), m_data(flag) {}
     hkxMaterialEffect();
     static const hkInternalClassMember Members[];
     hkStringPtr m_name;

@@ -29,7 +29,7 @@ public:
     };
     HK_DECLARE_CLASS_ALLOCATOR(hkxSpline);
     static const hkClass &staticClass();
-    hkxSpline(hkFinishLoadedObjectFlag);
+    hkxSpline(hkFinishLoadedObjectFlag flag) : hkReferencedObject(flag), m_controlPoints(flag) {}
     hkxSpline();
     void evaluateHermite(int, float, hkVector4f &);
     void evaluateByType(int, float, hkVector4f &);

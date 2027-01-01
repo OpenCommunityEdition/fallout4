@@ -20,7 +20,7 @@ public:
     };
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkpLinkedCollidable);
     static const hkClass &staticClass();
-    hkpLinkedCollidable(hkFinishLoadedObjectFlag);
+    hkpLinkedCollidable(hkFinishLoadedObjectFlag flag) : hkpCollidable(flag), m_collisionEntries(flag) {}
     hkpLinkedCollidable(const hkpShape *, const hkMotionState *, int);
     ~hkpLinkedCollidable();
     void getCollisionEntriesSorted(hkArray<CollisionEntry, hkContainerHeapAllocator> &) const;

@@ -105,7 +105,7 @@ struct hknpCompoundShapeKeyMask : public hknpShapeKeyMask {
     virtual unsigned int isInstanceEnabled(hkHandle<short, 32767, hknpShapeInstanceIdDiscriminant>) const = 0;
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hknpCompoundShapeKeyMask);
     static const hkClass &staticClass();
-    hknpCompoundShapeKeyMask(hkFinishLoadedObjectFlag f);
+    hknpCompoundShapeKeyMask(hkFinishLoadedObjectFlag flag) : hknpShapeKeyMask(flag) {}
     hknpCompoundShapeKeyMask();
     static const hkInternalClassMember Members[];
 };

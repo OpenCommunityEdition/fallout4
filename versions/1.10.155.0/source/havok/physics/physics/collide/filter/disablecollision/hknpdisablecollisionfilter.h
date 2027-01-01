@@ -17,7 +17,7 @@ class hknpDisableCollisionFilter : public hknpCollisionFilter {
 public:
     static const hkClass &staticClass();
     HK_DECLARE_CLASS_ALLOCATOR(hknpDisableCollisionFilter);
-    hknpDisableCollisionFilter(hkFinishLoadedObjectFlag);
+    hknpDisableCollisionFilter(hkFinishLoadedObjectFlag flag) : hknpCollisionFilter(flag) {}
     hknpDisableCollisionFilter();
     virtual int filterBodyPairs(const hknpWorld &, hknpBodyIdPair *, int) const;
     virtual bool isCollisionEnabled(hknpCollisionQueryType::Enum, bool, const hknpCollisionFilter::FilterInput &, const hknpCollisionFilter::FilterInput &) const;

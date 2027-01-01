@@ -29,7 +29,7 @@ class hknpTyremarksWheel : public hkReferencedObject {
 public:
     HK_DECLARE_CLASS_ALLOCATOR(hknpTyremarksWheel);
     static const hkClass &staticClass();
-    hknpTyremarksWheel(hkFinishLoadedObjectFlag);
+    hknpTyremarksWheel(hkFinishLoadedObjectFlag flag) : hkReferencedObject(flag), m_tyremarkPoints(flag) {}
     hknpTyremarksWheel();
     virtual ~hknpTyremarksWheel() {}
     void setNumPoints(int);
@@ -47,7 +47,7 @@ public:
     virtual void getWheelTyremarksStrips(const hknpVehicleInstance *, int, hkVector4f *) const;
     HK_DECLARE_CLASS_ALLOCATOR(hknpTyremarksInfo);
     static const hkClass &staticClass();
-    hknpTyremarksInfo(hkFinishLoadedObjectFlag);
+    hknpTyremarksInfo(hkFinishLoadedObjectFlag flag) : hkReferencedObject(flag), m_tyremarksWheel(flag) {}
     hknpTyremarksInfo(const hknpVehicleData &, int);
     virtual ~hknpTyremarksInfo();
     static const hkInternalClassMember Members[];

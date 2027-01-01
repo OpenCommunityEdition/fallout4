@@ -32,7 +32,7 @@ struct hkpConstraintSchemaInfo {
     float m_allowedPenetrationDepth;
 };
 
-struct hkpBuildJacobianTask {
+struct __declspec(align(128)) hkpBuildJacobianTask {
     struct AtomInfo {
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(AtomInfo);
         hkpConstraintAtom *m_atoms;

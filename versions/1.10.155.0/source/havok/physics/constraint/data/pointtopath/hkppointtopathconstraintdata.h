@@ -33,7 +33,7 @@ public:
     };
     HK_DECLARE_CLASS_ALLOCATOR(hkpPointToPathConstraintData);
     static const hkClass &staticClass();
-    hkpPointToPathConstraintData(hkFinishLoadedObjectFlag);
+    hkpPointToPathConstraintData(hkFinishLoadedObjectFlag flag) : hkpConstraintData(flag), m_atoms(flag) {}
     hkpPointToPathConstraintData();
     virtual ~hkpPointToPathConstraintData();
     void setInWorldSpace(const hkTransformf &, const hkTransformf &, const hkVector4f &, hkpParametricCurve *, const hkTransformf &);

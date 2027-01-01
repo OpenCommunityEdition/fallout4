@@ -6,8 +6,6 @@
 #include "shared/tesforms/world/tesobjectrefr.h"
 
 class Actor;
-class DEBUGTEXT_JUSTIFY;
-class DEBUGTEXT_LOCATION;
 class IDebugText;
 class TESForm;
 

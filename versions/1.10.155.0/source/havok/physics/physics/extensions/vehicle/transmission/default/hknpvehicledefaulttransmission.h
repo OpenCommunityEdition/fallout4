@@ -19,7 +19,11 @@ public:
     virtual float getCurrentRatio(const hknpVehicleInstance *, hknpVehicleTransmission::TransmissionOutput &) const;
     HK_DECLARE_CLASS_ALLOCATOR(hknpVehicleDefaultTransmission);
     static const hkClass &staticClass();
-    hknpVehicleDefaultTransmission(hkFinishLoadedObjectFlag);
+    hknpVehicleDefaultTransmission(hkFinishLoadedObjectFlag flag) :
+        hknpVehicleTransmission(flag),
+        m_gearsRatio(flag),
+        m_wheelsTorqueRatio(flag) {
+    }
     hknpVehicleDefaultTransmission();
     virtual void calcTransmission(const float, const hknpVehicleInstance *, hknpVehicleTransmission::TransmissionOutput &);
     static float calculatePrimaryTransmissionRatio(const float, const float, const float, const float);

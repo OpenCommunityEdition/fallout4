@@ -17,7 +17,7 @@ struct hkpModifierConstraintAtom : public hkpConstraintAtom {
 protected:
     hkpModifierConstraintAtom(hkpConstraintAtom::AtomType, int);
 public:
-    hkpModifierConstraintAtom(hkFinishLoadedObjectFlag);
+    hkpModifierConstraintAtom(hkFinishLoadedObjectFlag flag) : hkpConstraintAtom(flag) {}
     int addModifierDataToConstraintInfo(hkpConstraintInfo &, unsigned char &) const;
     static int addAllModifierDataToConstraintInfo(hkpModifierConstraintAtom *, hkpConstraintInfo &, unsigned char &);
     static const hkInternalClassMember Members[];
@@ -30,7 +30,7 @@ public:
 struct hkpMassChangerModifierConstraintAtom : public hkpModifierConstraintAtom {
     static const hkClass &staticClass();
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkpMassChangerModifierConstraintAtom);
-    hkpMassChangerModifierConstraintAtom(hkFinishLoadedObjectFlag);
+    hkpMassChangerModifierConstraintAtom(hkFinishLoadedObjectFlag flag) : hkpModifierConstraintAtom(flag) {}
     hkpMassChangerModifierConstraintAtom();
     int numSolverResults() const;
     void collisionResponseBeginCallback(const hkContactPoint &, hkpSimpleConstraintInfoInitInput &, hkpBodyVelocity &, hkpSimpleConstraintInfoInitInput &, hkpBodyVelocity &);
@@ -45,7 +45,7 @@ struct hkpMassChangerModifierConstraintAtom : public hkpModifierConstraintAtom {
 struct hkpCenterOfMassChangerModifierConstraintAtom : public hkpModifierConstraintAtom {
     static const hkClass &staticClass();
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkpCenterOfMassChangerModifierConstraintAtom);
-    hkpCenterOfMassChangerModifierConstraintAtom(hkFinishLoadedObjectFlag);
+    hkpCenterOfMassChangerModifierConstraintAtom(hkFinishLoadedObjectFlag flag) : hkpModifierConstraintAtom(flag) {}
     hkpCenterOfMassChangerModifierConstraintAtom();
     int numSolverResults() const;
     void collisionResponseBeginCallback(const hkContactPoint &, hkpSimpleConstraintInfoInitInput &, hkpBodyVelocity &, hkpSimpleConstraintInfoInitInput &, hkpBodyVelocity &);
@@ -60,7 +60,7 @@ struct hkpCenterOfMassChangerModifierConstraintAtom : public hkpModifierConstrai
 struct hkpSoftContactModifierConstraintAtom : public hkpModifierConstraintAtom {
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkpSoftContactModifierConstraintAtom);
     static const hkClass &staticClass();
-    hkpSoftContactModifierConstraintAtom(hkFinishLoadedObjectFlag);
+    hkpSoftContactModifierConstraintAtom(hkFinishLoadedObjectFlag flag) : hkpModifierConstraintAtom(flag) {}
     hkpSoftContactModifierConstraintAtom();
     void collisionResponseBeginCallback(const hkContactPoint &, hkpSimpleConstraintInfoInitInput &, hkpBodyVelocity &, hkpSimpleConstraintInfoInitInput &, hkpBodyVelocity &);
     void collisionResponseEndCallback(const hkContactPoint &, float, hkpSimpleConstraintInfoInitInput &, hkpBodyVelocity &, hkpSimpleConstraintInfoInitInput &, hkpBodyVelocity &);
@@ -75,7 +75,7 @@ struct hkpSoftContactModifierConstraintAtom : public hkpModifierConstraintAtom {
 struct hkpViscousSurfaceModifierConstraintAtom : public hkpModifierConstraintAtom {
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkpViscousSurfaceModifierConstraintAtom);
     static const hkClass &staticClass();
-    hkpViscousSurfaceModifierConstraintAtom(hkFinishLoadedObjectFlag);
+    hkpViscousSurfaceModifierConstraintAtom(hkFinishLoadedObjectFlag flag) : hkpModifierConstraintAtom(flag) {}
     hkpViscousSurfaceModifierConstraintAtom();
     int getConstraintInfo(hkpConstraintInfo &) const;
     int numSolverResults() const;
@@ -86,7 +86,7 @@ struct hkpViscousSurfaceModifierConstraintAtom : public hkpModifierConstraintAto
 struct hkpMovingSurfaceModifierConstraintAtom : public hkpModifierConstraintAtom {
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkpMovingSurfaceModifierConstraintAtom);
     static const hkClass &staticClass();
-    hkpMovingSurfaceModifierConstraintAtom(hkFinishLoadedObjectFlag);
+    hkpMovingSurfaceModifierConstraintAtom(hkFinishLoadedObjectFlag flag) : hkpModifierConstraintAtom(flag) {}
     hkpMovingSurfaceModifierConstraintAtom();
     int numSolverResults() const;
     int getConstraintInfo(hkpConstraintInfo &) const;
@@ -102,7 +102,7 @@ struct hkpMovingSurfaceModifierConstraintAtom : public hkpModifierConstraintAtom
 struct hkpIgnoreModifierConstraintAtom : public hkpModifierConstraintAtom {
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkpIgnoreModifierConstraintAtom);
     static const hkClass &staticClass();
-    hkpIgnoreModifierConstraintAtom(hkFinishLoadedObjectFlag);
+    hkpIgnoreModifierConstraintAtom(hkFinishLoadedObjectFlag flag) : hkpModifierConstraintAtom(flag) {}
     hkpIgnoreModifierConstraintAtom();
     int numSolverResults() const;
     int getConstraintInfo(hkpConstraintInfo &) const;

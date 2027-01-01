@@ -40,7 +40,7 @@ struct hknpExternMeshShapeBuildContext : public hkcdSimdTree::BuildContext {
 struct hknpExternMeshShapeData : public hkReferencedObject {
     HK_DECLARE_CLASS_ALLOCATOR(hknpExternMeshShapeData);
     static const hkClass &staticClass();
-    hknpExternMeshShapeData(hkFinishLoadedObjectFlag flag);
+    hknpExternMeshShapeData(hkFinishLoadedObjectFlag flag) : hkReferencedObject(flag), m_aabbTree(flag), m_simdTree(flag) {}
     hknpExternMeshShapeData();
     virtual ~hknpExternMeshShapeData() {}
     bool hasSimdTree() const;

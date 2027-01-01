@@ -24,6 +24,6 @@ public:
 protected:
     hknpVehicleSteering() {}
 public:
-    hknpVehicleSteering(hkFinishLoadedObjectFlag);
+    hknpVehicleSteering(hkFinishLoadedObjectFlag flag) : hkReferencedObject(flag) {}
     static const hkInternalClassMember Members[];
 };

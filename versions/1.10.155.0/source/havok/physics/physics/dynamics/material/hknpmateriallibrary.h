@@ -35,7 +35,7 @@ public:
     typedef hkFreeListArray<hknpMaterial, hknpMaterialId, 8, hknpMaterial::FreeListArrayOperations> FreeListArray;
     HK_DECLARE_CLASS_ALLOCATOR(hknpMaterialLibrary);
     static const hkClass &staticClass();
-    hknpMaterialLibrary(hkFinishLoadedObjectFlag);
+    hknpMaterialLibrary(hkFinishLoadedObjectFlag flag) : hkReferencedObject(flag), m_entries(flag) {}
     hknpMaterialLibrary(int);
     hknpMaterialId addEntry(const hknpMaterialDescriptor &);
     hknpMaterialId addEntry(const hknpMaterial &);

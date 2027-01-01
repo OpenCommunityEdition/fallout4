@@ -15,7 +15,7 @@ class hkxNodeSelectionSet : public hkxAttributeHolder {
 public:
     HK_DECLARE_CLASS_ALLOCATOR(hkxNodeSelectionSet);
     static const hkClass &staticClass();
-    hkxNodeSelectionSet(hkFinishLoadedObjectFlag);
+    hkxNodeSelectionSet(hkFinishLoadedObjectFlag flag) : hkxAttributeHolder(flag), m_selectedNodes(flag), m_name(flag) {}
     hkxNodeSelectionSet();
     static const hkInternalClassMember Members[];
     hkArray<hkRefPtr<hkxNode>, hkContainerHeapAllocator> m_selectedNodes;

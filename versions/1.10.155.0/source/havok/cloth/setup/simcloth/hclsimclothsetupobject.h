@@ -66,7 +66,22 @@ public:
     virtual hclSimClothData *_createSimClothData(hclClothSetupExecution &) const;
     HK_DECLARE_CLASS_ALLOCATOR(hclSimClothSetupObject);
     static const hkClass &staticClass();
-    hclSimClothSetupObject(hkFinishLoadedObjectFlag);
+    hclSimClothSetupObject(hkFinishLoadedObjectFlag flag) :
+        hkReferencedObject(flag),
+        m_name(flag),
+        m_simulationMesh(flag),
+        m_collidableTransformSet(flag),
+        m_vertexDensity(flag),
+        m_particleMass(flag),
+        m_particleRadius(flag),
+        m_particleFriction(flag),
+        m_fixedParticles(flag),
+        m_pinchDetectionEnabledParticles(flag),
+        m_landscapeCollisionParticleSelection(flag),
+        m_transferMotionSetupData(flag),
+        m_constraintSetSetups(flag),
+        m_perInstanceCollidables(flag) {
+    }
     hclSimClothSetupObject(const hclSimulationSetupMesh *);
     virtual ~hclSimClothSetupObject();
     void addConstraintSetSetupObject(const hclConstraintSetSetupObject *);

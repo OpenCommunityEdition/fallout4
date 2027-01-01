@@ -24,7 +24,15 @@ class hclStretchLinkSetupObject : public hclConstraintSetSetupObject {
 public:
     HK_DECLARE_CLASS_ALLOCATOR(hclStretchLinkSetupObject);
     static const hkClass &staticClass();
-    hclStretchLinkSetupObject(hkFinishLoadedObjectFlag);
+    hclStretchLinkSetupObject(hkFinishLoadedObjectFlag flag) :
+        hclConstraintSetSetupObject(flag),
+        m_name(flag),
+        m_simulationMesh(flag),
+        m_movableParticlesSelection(flag),
+        m_fixedParticlesSelection(flag),
+        m_rigidFactor(flag),
+        m_stiffness(flag) {
+    }
     hclStretchLinkSetupObject(const hclSimulationSetupMesh *);
     virtual ~hclStretchLinkSetupObject();
     virtual const char *getName() const;

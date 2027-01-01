@@ -77,7 +77,13 @@ public:
     virtual void handleFixedGroundAccum(hknpBodyId, hkpVelocityAccumulator &);
     HK_DECLARE_CLASS_ALLOCATOR(hknpVehicleInstance);
     static const hkClass &staticClass();
-    hknpVehicleInstance(hkFinishLoadedObjectFlag);
+    hknpVehicleInstance(hkFinishLoadedObjectFlag flag) :
+        hknpUnaryAction(flag),
+        m_wheelsInfo(flag),
+        m_frictionStatus(flag),
+        m_isFixed(flag),
+        m_wheelsSteeringAngle(flag) {
+    }
     hknpVehicleInstance(hknpBodyId, hknpWorld *);
     virtual ~hknpVehicleInstance();
     virtual hknpAction::Result applyAction(hknpWorld *, float);

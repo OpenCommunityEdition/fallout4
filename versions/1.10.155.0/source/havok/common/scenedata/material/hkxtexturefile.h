@@ -11,7 +11,7 @@ class hkxTextureFile : public hkReferencedObject {
 public:
     HK_DECLARE_CLASS_ALLOCATOR(hkxTextureFile);
     static const hkClass &staticClass();
-    hkxTextureFile(hkFinishLoadedObjectFlag);
+    hkxTextureFile(hkFinishLoadedObjectFlag flag) : hkReferencedObject(flag), m_filename(flag), m_name(flag), m_originalFilename(flag) {}
     hkxTextureFile();
     virtual const hkClass *getClassType() const;
     bool equals(const hkxTextureFile *) const;

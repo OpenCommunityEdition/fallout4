@@ -23,7 +23,7 @@ public:
     typedef void (*CalcMotorDataCallbackFunc)(const hkpCallbackConstraintMotor &, const hkpConstraintMotorInput *, hkpConstraintMotorOutput *);
     HK_DECLARE_CLASS_ALLOCATOR(hkpCallbackConstraintMotor);
     static const hkClass &staticClass();
-    hkpCallbackConstraintMotor(hkFinishLoadedObjectFlag);
+    hkpCallbackConstraintMotor(hkFinishLoadedObjectFlag flag) : hkpLimitedForceConstraintMotor(flag) {}
     hkpCallbackConstraintMotor(CallbackType, void (*)(const hkpCallbackConstraintMotor &, const hkpConstraintMotorInput *, hkpConstraintMotorOutput *));
     virtual hkpConstraintMotor *clone() const;
     static const hkInternalClassMember Members[];

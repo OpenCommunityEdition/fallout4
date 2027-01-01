@@ -25,7 +25,14 @@ public:
     };
     HK_DECLARE_CLASS_ALLOCATOR(hclVertexGatherSetupObject);
     static const hkClass &staticClass();
-    hclVertexGatherSetupObject(hkFinishLoadedObjectFlag);
+    hclVertexGatherSetupObject(hkFinishLoadedObjectFlag flag) :
+        hclOperatorSetupObject(flag),
+        m_name(flag),
+        m_simulationBuffer(flag),
+        m_simulationParticleSelection(flag),
+        m_displayBuffer(flag),
+        m_displayVertexSelection(flag) {
+    }
     hclVertexGatherSetupObject();
     virtual ~hclVertexGatherSetupObject();
     virtual const hkClass *getClassType() const;

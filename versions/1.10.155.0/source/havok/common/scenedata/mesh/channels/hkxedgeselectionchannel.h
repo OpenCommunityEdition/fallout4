@@ -12,7 +12,7 @@ class hkxEdgeSelectionChannel : public hkReferencedObject {
 public:
     HK_DECLARE_CLASS_ALLOCATOR(hkxEdgeSelectionChannel);
     static const hkClass &staticClass();
-    hkxEdgeSelectionChannel(hkFinishLoadedObjectFlag);
+    hkxEdgeSelectionChannel(hkFinishLoadedObjectFlag flag) : hkReferencedObject(flag), m_selectedEdges(flag) {}
     hkxEdgeSelectionChannel();
     static const hkInternalClassMember Members[];
     hkArray<int, hkContainerHeapAllocator> m_selectedEdges;

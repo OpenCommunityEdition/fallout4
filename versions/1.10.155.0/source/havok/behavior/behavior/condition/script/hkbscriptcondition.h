@@ -11,7 +11,7 @@ class hkbScriptCondition : public hkbCondition {
 public:
     HK_DECLARE_CLASS_ALLOCATOR(hkbScriptCondition);
     static const hkClass & staticClass();
-    hkbScriptCondition(hkFinishLoadedObjectFlag);
+    hkbScriptCondition(hkFinishLoadedObjectFlag flag) : hkbCondition(flag), m_conditionScript(flag) {}
     hkbScriptCondition();
     virtual bool isTrue(const hkbContext &) const;
     virtual bool requiresLua() const { return true; }

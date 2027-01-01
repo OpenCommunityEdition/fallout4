@@ -17,7 +17,7 @@ public:
     };
     HK_DECLARE_CLASS_ALLOCATOR(hknpLinearSurfaceVelocity);
     static const hkClass &staticClass();
-    hknpLinearSurfaceVelocity(hkFinishLoadedObjectFlag);
+    hknpLinearSurfaceVelocity(hkFinishLoadedObjectFlag flag) : hknpSurfaceVelocity(flag) {}
     hknpLinearSurfaceVelocity(const hkVector4f &, hknpSurfaceVelocity::Space, ProjectMethod);
     virtual void calcSurfaceVelocity(const hkVector4f &, const hkVector4f &, const hkTransformf &, hkVector4f *, hkVector4f *) const;
     static const hkInternalClassMember Members[];

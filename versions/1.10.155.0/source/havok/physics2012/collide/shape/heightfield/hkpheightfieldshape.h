@@ -30,7 +30,7 @@ public:
     virtual void castSphere(const hkpSphereCastInput &, const hkpCdBody &, hkpRayHitCollector &) const = 0;
     HK_DECLARE_CLASS_ALLOCATOR(hkpHeightFieldShape);
     static const hkClass &staticClass();
-    hkpHeightFieldShape(hkFinishLoadedObjectFlag);
+    hkpHeightFieldShape(hkFinishLoadedObjectFlag flag) : hkpShape(flag) {}
     hkpHeightFieldShape(hkcdShapeType::ShapeTypeEnum);
     static const hkInternalClassMember Members[];
 };

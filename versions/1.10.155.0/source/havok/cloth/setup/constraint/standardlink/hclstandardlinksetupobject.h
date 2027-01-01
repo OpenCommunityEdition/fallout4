@@ -26,7 +26,16 @@ class hclStandardLinkSetupObject : public hclConstraintSetSetupObject {
 public:
     HK_DECLARE_CLASS_ALLOCATOR(hclStandardLinkSetupObject);
     static const hkClass &staticClass();
-    hclStandardLinkSetupObject(hkFinishLoadedObjectFlag);
+    hclStandardLinkSetupObject(hkFinishLoadedObjectFlag flag) :
+        hclConstraintSetSetupObject(flag),
+        m_name(flag),
+        m_simulationMesh(flag),
+        m_vertexSelection(flag),
+        m_edgeSelection(flag),
+        m_stiffness(flag),
+        m_allowedCompression(flag),
+        m_allowedStretching(flag) {
+    }
     hclStandardLinkSetupObject(const hclSimulationSetupMesh *);
     virtual ~hclStandardLinkSetupObject();
     virtual const char *getName() const;

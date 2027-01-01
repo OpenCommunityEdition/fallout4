@@ -7,14 +7,16 @@ class IBSTextWidget;
 
 class HUDOverlayTextWidget : public BSScaleformTextWidget {
 public:
-    BSScaleformWidget &QScaleformWidget();
-    IBSTextWidget &GetInteface();
+    BSScaleformWidget &QScaleformWidget() { return ScaleformWidget; }
+    IBSTextWidget &GetInteface() { return *this; }
 };
 
 namespace {
 
 struct HUDOverlayModes {
-    HUDOverlayModes(const BSFixedString &arOverlayName, unsigned int aDisplayFlags);
+    HUDOverlayModes(const BSFixedString &arOverlayName, unsigned int aDisplayFlags)
+        : OverlayName(arOverlayName), DisplayFlags(aDisplayFlags) {
+    }
     BSFixedString OverlayName;
     unsigned int DisplayFlags;
 };

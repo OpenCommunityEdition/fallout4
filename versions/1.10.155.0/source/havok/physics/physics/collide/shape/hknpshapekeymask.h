@@ -13,7 +13,7 @@ struct hknpShapeKeyMask : public hkBaseObject {
     virtual int calcSize() const = 0;
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hknpShapeKeyMask);
     static const hkClass &staticClass();
-    hknpShapeKeyMask(hkFinishLoadedObjectFlag f);
+    hknpShapeKeyMask(hkFinishLoadedObjectFlag flag) : hkBaseObject(flag) {}
     hknpShapeKeyMask();
     virtual ~hknpShapeKeyMask() {}
     static const hkInternalClassMember Members[];

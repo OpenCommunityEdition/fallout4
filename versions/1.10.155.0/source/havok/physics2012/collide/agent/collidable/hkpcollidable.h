@@ -18,7 +18,7 @@ public:
     struct BoundingVolumeData {
         static const hkClass &staticClass();
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(BoundingVolumeData);
-        BoundingVolumeData(hkFinishLoadedObjectFlag);
+        BoundingVolumeData(hkFinishLoadedObjectFlag) {}
         BoundingVolumeData();
         bool hasAllocations() const;
         void deallocate();
@@ -45,7 +45,7 @@ public:
     };
     static const hkClass &staticClass();
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkpCollidable);
-    hkpCollidable(hkFinishLoadedObjectFlag);
+    hkpCollidable(hkFinishLoadedObjectFlag flag) : m_broadPhaseHandle(flag), m_boundingVolumeData(flag) {}
     hkpCollidable(const hkpShape *, const hkMotionState *, int);
     hkpCollidable(const hkpShape *, const hkTransformf *, int);
     ~hkpCollidable();

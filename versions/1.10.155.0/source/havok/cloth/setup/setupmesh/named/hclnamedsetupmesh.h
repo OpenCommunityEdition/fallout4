@@ -14,7 +14,7 @@ class hclNamedSetupMesh : public hclSetupMesh {
 public:
     HK_DECLARE_CLASS_ALLOCATOR(hclNamedSetupMesh);
     static const hkClass &staticClass();
-    hclNamedSetupMesh(hkFinishLoadedObjectFlag);
+    hclNamedSetupMesh(hkFinishLoadedObjectFlag flag) : hclSetupMesh(flag), m_name(flag), m_meshName(flag) {}
     hclNamedSetupMesh();
     virtual ~hclNamedSetupMesh();
     void setName(const char *);

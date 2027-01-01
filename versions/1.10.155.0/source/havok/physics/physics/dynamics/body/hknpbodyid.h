@@ -33,7 +33,7 @@ class hknpBodyReference : public hkReferencedObject {
 public:
     HK_DECLARE_CLASS_ALLOCATOR(hknpBodyReference);
     static const hkClass &staticClass();
-    hknpBodyReference(hkFinishLoadedObjectFlag);
+    hknpBodyReference(hkFinishLoadedObjectFlag flag) : hkReferencedObject(flag), m_id(flag) {}
     hknpBodyReference(hknpBodyId);
     static const hkInternalClassMember Members[];
     hknpBodyId m_id;

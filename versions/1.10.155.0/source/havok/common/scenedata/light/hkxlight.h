@@ -17,7 +17,7 @@ public:
     };
     HK_DECLARE_CLASS_ALLOCATOR(hkxLight);
     static const hkClass &staticClass();
-    hkxLight(hkFinishLoadedObjectFlag);
+    hkxLight(hkFinishLoadedObjectFlag flag) : hkReferencedObject(flag) {}
     hkxLight();
     static const hkInternalClassMember Members[];
     hkEnum<LightType, signed char> m_type;

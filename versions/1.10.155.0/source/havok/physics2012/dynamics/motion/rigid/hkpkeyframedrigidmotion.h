@@ -17,7 +17,7 @@ public:
     virtual void setStoredMotion(hkpMaxSizeMotion *);
     HK_DECLARE_CLASS_ALLOCATOR(hkpKeyframedRigidMotion);
     static const hkClass &staticClass();
-    hkpKeyframedRigidMotion(hkFinishLoadedObjectFlag);
+    hkpKeyframedRigidMotion(hkFinishLoadedObjectFlag flag) : hkpMotion(flag) {}
 protected:
     hkpKeyframedRigidMotion();
 public:
@@ -51,7 +51,7 @@ public:
 private:
     hkpMaxSizeMotion(const hkpMaxSizeMotion &);
 public:
-    hkpMaxSizeMotion(hkFinishLoadedObjectFlag);
+    hkpMaxSizeMotion(hkFinishLoadedObjectFlag flag) : hkpKeyframedRigidMotion(flag) {}
     hkpMaxSizeMotion();
 private:
     void operator=(const hkpMaxSizeMotion &);

@@ -13,7 +13,7 @@ class hkxBlobMeshShape : public hkMeshShape {
 public:
     HK_DECLARE_CLASS_ALLOCATOR(hkxBlobMeshShape);
     static const hkClass &staticClass();
-    hkxBlobMeshShape(hkFinishLoadedObjectFlag);
+    hkxBlobMeshShape(hkFinishLoadedObjectFlag flag) : hkMeshShape(flag), m_blob(flag), m_name(flag) {}
     hkxBlobMeshShape();
     virtual int getNumSections() const;
     virtual void lockSection(int, unsigned char, hkMeshSection &) const;

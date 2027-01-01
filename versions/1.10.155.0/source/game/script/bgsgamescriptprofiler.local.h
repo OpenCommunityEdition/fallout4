@@ -41,11 +41,11 @@ private:
     ProfileCallQueryTranslator &operator=(const ProfileCallQueryTranslator &);
     void CallQuery() const;
     BSTSmartPointer<BSScript::Internal::IFuncCallQuery> kQuery;
-    bool bQueryCalled;
-    BSScript::Variable kSelfVar;
-    BSFixedString sScriptName;
-    BSFixedString sStateName;
-    BSFixedString sFunctionName;
+    mutable bool bQueryCalled;
+    mutable BSScript::Variable kSelfVar;
+    mutable BSFixedString sScriptName;
+    mutable BSFixedString sStateName;
+    mutable BSFixedString sFunctionName;
 };
 
 }  // namespace

@@ -21,7 +21,7 @@ public:
     virtual hkpConstraintMotor *clone() const = 0;
     HK_DECLARE_CLASS_ALLOCATOR(hkpConstraintMotor);
     static const hkClass &staticClass();
-    hkpConstraintMotor(hkFinishLoadedObjectFlag);
+    hkpConstraintMotor(hkFinishLoadedObjectFlag flag) : hkReferencedObject(flag) {}
     hkpConstraintMotor();
     MotorType getType() const;
     static const hkInternalClassMember Members[];

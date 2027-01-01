@@ -15,7 +15,7 @@ struct hkInternalClassMember;
 struct hknpBridgeConstraintAtom : public hkpConstraintAtom {
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hknpBridgeConstraintAtom);
     static const hkClass &staticClass();
-    hknpBridgeConstraintAtom(hkFinishLoadedObjectFlag);
+    hknpBridgeConstraintAtom(hkFinishLoadedObjectFlag flag) : hkpConstraintAtom(flag) {}
     hknpBridgeConstraintAtom();
     hkpConstraintAtom *next();
     int numSolverResults() const { return m_numSolverResults; }

@@ -50,7 +50,7 @@ public:
     virtual const hclSetupMesh *getWrappedSetupMesh() const;
     HK_DECLARE_CLASS_ALLOCATOR(hclSetupMesh);
     static const hkClass &staticClass();
-    hclSetupMesh(hkFinishLoadedObjectFlag);
+    hclSetupMesh(hkFinishLoadedObjectFlag flag) : hkReferencedObject(flag) {}
     hclSetupMesh();
     hkBool allSectionsHaveNormals() const;
     hkBool allSectionsHaveTangents() const;

@@ -14,7 +14,7 @@ class hkpCharacterMotion : public hkpMotion {
 public:
     HK_DECLARE_CLASS_ALLOCATOR(hkpCharacterMotion);
     static const hkClass &staticClass();
-    hkpCharacterMotion(hkFinishLoadedObjectFlag);
+    hkpCharacterMotion(hkFinishLoadedObjectFlag flag) : hkpMotion(flag) {}
     hkpCharacterMotion(const hkVector4f &, const hkQuaternionf &);
     virtual void getInertiaLocal(hkMatrix3f &) const;
     virtual void getInertiaWorld(hkMatrix3f &) const;

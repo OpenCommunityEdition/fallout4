@@ -56,7 +56,7 @@ public:
     static const hkClass &staticClass();
     HK_DECLARE_CLASS_ALLOCATOR(hkpMotion);
     MotionType getType() const;
-    hkpMotion(hkFinishLoadedObjectFlag);
+    hkpMotion(hkFinishLoadedObjectFlag flag) : hkReferencedObject(flag) {}
     hkpMotion(const hkVector4f &, const hkQuaternionf &, bool);
     hkpMotion();
     float getMass() const;

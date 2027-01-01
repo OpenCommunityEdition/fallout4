@@ -22,7 +22,7 @@ public:
     struct Atoms {
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(Atoms);
         static const hkClass &staticClass();
-        Atoms(hkFinishLoadedObjectFlag);
+        Atoms(hkFinishLoadedObjectFlag flag) : m_pivots(flag), m_setupStabilization(flag), m_spring(flag) {}
         Atoms();
         const hkpConstraintAtom *getAtoms() const;
         int getSizeOfAllAtoms() const { return 76; }
@@ -33,7 +33,7 @@ public:
     };
     HK_DECLARE_CLASS_ALLOCATOR(hkpStiffSpringConstraintData);
     static const hkClass &staticClass();
-    hkpStiffSpringConstraintData(hkFinishLoadedObjectFlag);
+    hkpStiffSpringConstraintData(hkFinishLoadedObjectFlag flag) : hkpConstraintData(flag), m_atoms(flag) {}
     hkpStiffSpringConstraintData();
     void setInWorldSpace(const hkTransformf &bodyATransform, const hkTransformf &bodyBTransform, const hkVector4f &pivotAW, const hkVector4f &pivotBW);
     void setInBodySpace(const hkVector4f &, const hkVector4f &, float);

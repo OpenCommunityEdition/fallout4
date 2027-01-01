@@ -14,7 +14,7 @@ class hkQTransformf {
 public:
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkQTransformf);
     static const hkClass &staticClass();
-    hkQTransformf(hkFinishLoadedObjectFlag);
+    hkQTransformf(hkFinishLoadedObjectFlag) {}
     hkQTransformf(const hkQTransformf &);
     hkQTransformf(const hkQuaternionf &, const hkVector4f &);
     hkQTransformf();

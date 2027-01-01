@@ -24,7 +24,7 @@ public:
     virtual hkBool hasTriangles() const = 0;
     HK_DECLARE_CLASS_ALLOCATOR(hclBufferSetupObject);
     static const hkClass &staticClass();
-    hclBufferSetupObject(hkFinishLoadedObjectFlag);
+    hclBufferSetupObject(hkFinishLoadedObjectFlag flag) : hkReferencedObject(flag) {}
     hclBufferSetupObject();
     virtual const hkClass *getClassType() const;
     static const hkInternalClassMember Members[];

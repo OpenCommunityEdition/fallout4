@@ -34,7 +34,11 @@ public:
     virtual void getCollisionOutputWithoutHit(const hknpVehicleInstance *, unsigned char, hknpVehicleWheelCollide::CollisionDetectionWheelOutput &) const;
     HK_DECLARE_CLASS_ALLOCATOR(hknpVehicleLinearCastWheelCollide);
     static const hkClass &staticClass();
-    hknpVehicleLinearCastWheelCollide(hkFinishLoadedObjectFlag);
+    hknpVehicleLinearCastWheelCollide(hkFinishLoadedObjectFlag flag) :
+        hknpVehicleWheelCollide(flag),
+        m_wheelStates(flag),
+        m_chassisBody(flag) {
+    }
     hknpVehicleLinearCastWheelCollide();
     virtual ~hknpVehicleLinearCastWheelCollide();
     virtual void init(const hknpVehicleInstance *);

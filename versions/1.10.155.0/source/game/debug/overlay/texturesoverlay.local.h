@@ -39,20 +39,27 @@ public:
     ~TextureInfo();
     void Update(bool);
     void FillNameStrings(InfoStrings &);
-    unsigned int QCount(unsigned int auiLevel) const;
-    unsigned int QMemory(unsigned int auiLevel) const;
-    unsigned int QNumItems() const;
-    static TEXTURE_COLS QSortType();
-    static void SetSortType(TEXTURE_COLS aeType);
-    static bool QSortBack();
-    static void SetSortBack(bool abBack);
-    static bool ToggleSortBack();
+    unsigned int QCount(unsigned int auiLevel) const { return uiTextureCount[auiLevel]; }
+    unsigned int QMemory(unsigned int auiLevel) const { return uiMemoryUseA[auiLevel]; }
+    unsigned int QNumItems() const { return pTextureItemsA.QSize(); }
+    static TEXTURE_COLS QSortType() { return static_cast<TEXTURE_COLS>(iSortMethod.Int()); }
+    static void SetSortType(TEXTURE_COLS aeType) { iSortMethod.IntR() = aeType; }
+    static bool QSortBack() { return bSortBackwards.Bool(); }
+    static void SetSortBack(bool abBack) { bSortBackwards.BoolR() = abBack; }
+    static bool ToggleSortBack() {
+        bSortBackwards.BoolR() = !bSortBackwards.Bool();
+        return bSortBackwards.Bool();
+    }
     NiTexture *GetTextureAt(unsigned int auiPage, unsigned int auiIndex);
     BSContainer::ForEachResult operator()(void *, NiTexture *apTexture);
 protected:
-    void ClearCounts();
-    unsigned int IncCount(unsigned int auiLevel);
-    unsigned int AddMemory(unsigned int auiLevel, unsigned int auiMemory);
+    void ClearCounts() {
+        BSmemset(uiTextureCount, 0, sizeof(uiTextureCount));
+        BSmemset(uiMemoryUseA, 0, sizeof(uiMemoryUseA));
+        pTextureItemsA.Clear();
+    }
+    unsigned int IncCount(unsigned int auiLevel) { return ++uiTextureCount[auiLevel]; }
+    unsigned int AddMemory(unsigned int auiLevel, unsigned int auiMemory) { return uiMemoryUseA[auiLevel] += auiMemory; }
     void AddMemoryTotals(NiTexture *apTexture);
     void ProcessTexture(NiTexture *apTexture);
     static unsigned int uiSizeA[6];
@@ -87,7 +94,7 @@ public:
     static const BSFixedString NameS;
     TexturesOverlay();
     virtual ~TexturesOverlay();
-    static bool QExtraVisible();
+    static bool QExtraVisible() { return bExtraVisible.Bool(); }
     virtual void Update();
 protected:
     static BasicOverlay::CInfo CreateInfo;
@@ -116,7 +123,7 @@ private:
     void MakeString(IBSTextWidget *, unsigned int);
     void SetColor(IBSTextWidget *apDest, unsigned int auiLevel);
     void ChangeSelection(int aiDirection);
-    NiTexture *GetSelectedTexture();
+    NiTexture *GetSelectedTexture() { return MyTextureInfo.GetTextureAt(uiPage, uiSelectIndex); }
     static void NameButtonCallback(const IBSButtonBar::PressResult &arResult);
     static void FormatButtonCallback(const IBSButtonBar::PressResult &arResult);
     static void DimsButtonCallback(const IBSButtonBar::PressResult &arResult);
@@ -155,7 +162,7 @@ protected:
 
 class FindRefs : public BGSTextureSearch::ForEachRefVisitor {
 public:
-    FindRefs();
-    virtual ~FindRefs();
+    FindRefs() {}
+    virtual ~FindRefs() {}
     virtual BSContainer::ForEachResult operator()(const BSPointerHandle<TESObjectREFR> &, const BSPointerHandle<TESObjectREFR> &);
 };

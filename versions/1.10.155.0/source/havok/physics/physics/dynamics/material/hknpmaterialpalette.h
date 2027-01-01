@@ -17,7 +17,7 @@ class hknpMaterialPalette : public hkReferencedObject {
 public:
     HK_DECLARE_CLASS_ALLOCATOR(hknpMaterialPalette);
     static const hkClass &staticClass();
-    hknpMaterialPalette(hkFinishLoadedObjectFlag);
+    hknpMaterialPalette(hkFinishLoadedObjectFlag flag) : hkReferencedObject(flag), m_entries(flag) {}
     hknpMaterialPalette();
     hkHandle<unsigned short, 65535, hknpMaterialPaletteEntryIdDiscriminant> addEntry(hknpMaterialId);
     hkHandle<unsigned short, 65535, hknpMaterialPaletteEntryIdDiscriminant> addEntry(hknpRefMaterial *);

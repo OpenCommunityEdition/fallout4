@@ -12,7 +12,7 @@ class hkxCamera : public hkReferencedObject {
 public:
     HK_DECLARE_CLASS_ALLOCATOR(hkxCamera);
     static const hkClass &staticClass();
-    hkxCamera(hkFinishLoadedObjectFlag);
+    hkxCamera(hkFinishLoadedObjectFlag flag) : hkReferencedObject(flag) {}
     hkxCamera();
     static const hkInternalClassMember Members[];
     hkVector4f m_from;

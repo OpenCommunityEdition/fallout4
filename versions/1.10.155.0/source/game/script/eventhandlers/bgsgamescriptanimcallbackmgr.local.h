@@ -43,9 +43,15 @@ template <class T, class U>
 class SaveMapFunctor {
     SaveMapFunctor(const SaveMapFunctor<T, U> &);
 public:
-    SaveMapFunctor(const BSScript::IVMSaveLoadInterface &, BSStorage &);
-    bool QSuccess() const;
-    BSContainer::ForEachResult operator()(const T &, const U &);
+    SaveMapFunctor(const BSScript::IVMSaveLoadInterface &akSaveLoadInterface, BSStorage &arkStorage)
+        : bSuccess(true), rkStorage(arkStorage), kSaveLoadInterface(akSaveLoadInterface) {}
+
+    bool QSuccess() const { return bSuccess; }
+
+    BSContainer::ForEachResult operator()(const T &, const U &akValue) {
+        bSuccess = bSuccess && akValue && akValue->Save(kSaveLoadInterface, rkStorage);
+        return bSuccess ? BSContainer::Continue : BSContainer::Stop;
+    }
 private:
     SaveMapFunctor<T, U> &operator=(const SaveMapFunctor<T, U> &);
     bool bSuccess;
@@ -55,14 +61,19 @@ private:
 
 template <class T>
 class SaveArrayFunctor {
-    // TODO SaveArrayFunctor: DEPENDENT SaveArrayFunctor(const SaveArrayFunctor<T> &)
-    // TODO SaveArrayFunctor: DEPENDENT SaveArrayFunctor(BSStorage &)
-    // TODO QSuccess: DEPENDENT QSuccess()
+    SaveArrayFunctor(const SaveArrayFunctor<T> &);
 public:
-    BSContainer::ForEachResult operator()(const T &);
+    SaveArrayFunctor(BSStorage &arkStorage) : bSuccess(true), rkStorage(arkStorage) {}
+
+    bool QSuccess() const { return bSuccess; }
+
+    BSContainer::ForEachResult operator()(const T &akValue) {
+        bSuccess = bSuccess && akValue && akValue->Save(rkStorage);
+        return bSuccess ? BSContainer::Continue : BSContainer::Stop;
+    }
 private:
     SaveArrayFunctor<T> &operator=(const SaveArrayFunctor<T> &);
-    // TODO bSuccess: its type differs between instantiations, such as bool
+    bool bSuccess;
     BSStorage &rkStorage;
 };
 

@@ -15,7 +15,12 @@ template <class T> class hkRefPtr;
 struct hclClothSetupContainer : public hkReferencedObject {
     HK_DECLARE_CLASS_ALLOCATOR(hclClothSetupContainer);
     static const hkClass &staticClass();
-    hclClothSetupContainer(hkFinishLoadedObjectFlag);
+    hclClothSetupContainer(hkFinishLoadedObjectFlag flag) :
+        hkReferencedObject(flag),
+        m_clothSetupDatas(flag),
+        m_namedSetupMeshWrappers(flag),
+        m_namedTransformSetWrappers(flag) {
+    }
     hclClothSetupContainer();
     static const hkInternalClassMember Members[];
     hkArray<hkRefPtr<hclClothSetupObject>, hkContainerHeapAllocator> m_clothSetupDatas;

@@ -15,6 +15,6 @@ public:
 protected:
     hknpVehicleVelocityDamper() {}
 public:
-    hknpVehicleVelocityDamper(hkFinishLoadedObjectFlag);
+    hknpVehicleVelocityDamper(hkFinishLoadedObjectFlag flag) : hkReferencedObject(flag) {}
     static const hkInternalClassMember Members[];
 };

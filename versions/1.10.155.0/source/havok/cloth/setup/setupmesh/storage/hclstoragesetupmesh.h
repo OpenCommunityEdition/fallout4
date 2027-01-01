@@ -20,7 +20,7 @@ public:
     struct VertexChannel {
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(VertexChannel);
         static const hkClass &staticClass();
-        VertexChannel(hkFinishLoadedObjectFlag);
+        VertexChannel(hkFinishLoadedObjectFlag flag) : m_name(flag) {}
         VertexChannel(const char *, hclSetupMesh::VertexChannelType);
         VertexChannel();
         static const hkInternalClassMember Members[];
@@ -30,7 +30,7 @@ public:
     struct EdgeChannel {
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(EdgeChannel);
         static const hkClass &staticClass();
-        EdgeChannel(hkFinishLoadedObjectFlag);
+        EdgeChannel(hkFinishLoadedObjectFlag flag) : m_name(flag) {}
         EdgeChannel(const char *, hclSetupMesh::EdgeChannelType);
         EdgeChannel();
         static const hkInternalClassMember Members[];
@@ -40,7 +40,7 @@ public:
     struct TriangleChannel {
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(TriangleChannel);
         static const hkClass &staticClass();
-        TriangleChannel(hkFinishLoadedObjectFlag);
+        TriangleChannel(hkFinishLoadedObjectFlag flag) : m_name(flag) {}
         TriangleChannel(const char *, hclSetupMesh::TriangleChannelType);
         TriangleChannel();
         static const hkInternalClassMember Members[];
@@ -50,7 +50,7 @@ public:
     struct Bone {
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(Bone);
         static const hkClass &staticClass();
-        Bone(hkFinishLoadedObjectFlag);
+        Bone(hkFinishLoadedObjectFlag flag) : m_name(flag) {}
         Bone(const char *, const hkMatrix4f &);
         Bone();
         static const hkInternalClassMember Members[];
@@ -59,7 +59,15 @@ public:
     };
     HK_DECLARE_CLASS_ALLOCATOR(hclStorageSetupMesh);
     static const hkClass &staticClass();
-    hclStorageSetupMesh(hkFinishLoadedObjectFlag);
+    hclStorageSetupMesh(hkFinishLoadedObjectFlag flag) :
+        hclSetupMesh(flag),
+        m_name(flag),
+        m_sections(flag),
+        m_vertexChannels(flag),
+        m_edgeChannels(flag),
+        m_triangleChannels(flag),
+        m_bones(flag) {
+    }
     hclStorageSetupMesh();
     hclStorageSetupMesh(const hclSetupMesh *);
     static hclStorageSetupMesh *createSimpleGeometry(const hkArray<hkVector4f, hkContainerHeapAllocator> &, const hkArray<hkVector4f, hkContainerHeapAllocator> &, const hkArray<hclSetupMeshSection::Triangle, hkContainerHeapAllocator> &, const hkMatrix4f &, const hkArray<unsigned int, hkContainerHeapAllocator> &, const hkArray<unsigned int, hkContainerHeapAllocator> &);

@@ -1,6 +1,9 @@
 #pragma once
 #include "havok/script/vm/lua.h"
 
+#define LUA_NOREF (-2)
+#define LUA_REFNIL (-1)
+
 namespace hkbInternal {
 
 struct luaL_Reg {

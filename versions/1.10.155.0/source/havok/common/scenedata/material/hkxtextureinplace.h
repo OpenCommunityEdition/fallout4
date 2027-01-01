@@ -13,7 +13,7 @@ class hkxTextureInplace : public hkReferencedObject {
 public:
     HK_DECLARE_CLASS_ALLOCATOR(hkxTextureInplace);
     static const hkClass &staticClass();
-    hkxTextureInplace(hkFinishLoadedObjectFlag);
+    hkxTextureInplace(hkFinishLoadedObjectFlag flag) : hkReferencedObject(flag), m_data(flag), m_name(flag), m_originalFilename(flag) {}
     hkxTextureInplace();
     bool equals(const hkxTextureInplace *) const;
     static const hkInternalClassMember Members[];

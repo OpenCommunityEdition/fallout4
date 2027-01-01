@@ -14,7 +14,7 @@ public:
     virtual void getPositionAndVelocities(hkpMotion *);
     HK_DECLARE_CLASS_ALLOCATOR(hkpFixedRigidMotion);
     static const hkClass &staticClass();
-    hkpFixedRigidMotion(hkFinishLoadedObjectFlag);
+    hkpFixedRigidMotion(hkFinishLoadedObjectFlag flag) : hkpKeyframedRigidMotion(flag) {}
     hkpFixedRigidMotion(const hkVector4f &, const hkQuaternionf &);
     virtual void setStepPosition(float, float);
     virtual void setLinearVelocity(const hkVector4f &);

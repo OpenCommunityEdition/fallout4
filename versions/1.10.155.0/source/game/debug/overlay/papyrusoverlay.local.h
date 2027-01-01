@@ -18,6 +18,8 @@ class BSGUIOverlay;
 class IBSGraphWidget;
 class IBSTextWidget;
 
+static char sLineSeparators[] = "\n\r";
+
 namespace PapyrusOverlayInternal {
 
 class LogCache {
@@ -28,13 +30,36 @@ public:
     };
     static const unsigned int uiMaxLineCountC;
     static const unsigned int uiMaxLineWidthC;
-    LogCache(const BSFixedString &asLogName);
-    const BSFixedString &QName() const;
-    void AddMessage(const BSFixedString &, BSScript::ErrorLogger::Severity);
+    LogCache(const BSFixedString &asLogName) : sLogName(asLogName), uiCurrentLogTop(0), uiCurLogLineCount(0) {}
+    const BSFixedString &QName() const { return sLogName; }
+    template <class Functor>
+    void ForEach(const Functor &aFunctor) const;
+    void AddMessage(const BSFixedString &asMessage, BSScript::ErrorLogger::Severity aeSeverity) {
+        const unsigned int uibufferSizeC = asMessage.QLength() + 1;
+        MemoryManager::AutoScrapBuffer pbuffer(uibufferSizeC, 8);
+        char *stokenizedLine = static_cast<char *>(pbuffer.QPtr());
+        BSstrcpy(stokenizedLine, uibufferSizeC, asMessage.QString());
+
+        BSAutoLock<BSSpinLock> autoLock(LogLinesLock);
+        char *snextPos = nullptr;
+        char *scurToken = BSstrtok(stokenizedLine, sLineSeparators, &snextPos);
+        while (scurToken) {
+            AddSingleLine(scurToken, aeSeverity);
+            scurToken = BSstrtok(nullptr, sLineSeparators, &snextPos);
+        }
+    }
 private:
-    void AddSingleLine(const char *asLine, BSScript::ErrorLogger::Severity aeSeverity);
+    void AddSingleLine(const char *asLine, BSScript::ErrorLogger::Severity aeSeverity) {
+        uiCurrentLogTop = (uiCurrentLogTop + 1) % 20;
+        if (uiCurLogLineCount < 20)
+            ++uiCurLogLineCount;
+
+        BSstrncpy(LogLinesA[uiCurrentLogTop].sLine, asLine, 200 - 1);
+        LogLinesA[uiCurrentLogTop].sLine[200 - 1] = '\0';
+        LogLinesA[uiCurrentLogTop].eSeverity = aeSeverity;
+    }
     const BSFixedString sLogName;
-    BSSpinLock LogLinesLock;
+    mutable BSSpinLock LogLinesLock;
     PapyrusOverlayInternal::LogCache::LogLine LogLinesA[20];
     unsigned int uiCurrentLogTop;
     unsigned int uiCurLogLineCount;
@@ -77,9 +102,9 @@ public:
     class GraphData {
     public:
         GraphData(float afMin, float afMax, unsigned int auiSampleCount, unsigned int auiColor);
-        float QMaxDataValue() const;
-        void ResetMaxDataValue();
-        float QLastDataValue() const;
+        float QMaxDataValue() const { return fMaxDataValue; }
+        void ResetMaxDataValue() { fMaxDataValue = 0.0f; }
+        float QLastDataValue() const { return fLastDataValue; }
         void AddFrame(float afValue);
         void Draw(IBSGraphWidget &arGraph) const;
     private:
@@ -136,8 +161,8 @@ protected:
     virtual void SetCurrentTab(unsigned int);
 private:
     PapyrusStatsInternal::PapyrusStatsOverlay &operator=(const PapyrusStatsInternal::PapyrusStatsOverlay &);
-    WidgetTabGroup::Tab *QCurrentTab() const;
-    PapyrusStatsInternal::PapyrusStatsOverlay::TabID QCurrentTabIndex() const;
+    WidgetTabGroup::Tab *QCurrentTab() const { return pTabGroup->QCurrentTab(); }
+    PapyrusStatsOverlay::TabID QCurrentTabIndex() const { return static_cast<TabID>(pTabGroup->QCurrentTabIndex()); }
     void HandleStatUpdate(unsigned int, PapyrusStatsInternal::PapyrusStatsOverlay::TabID, unsigned int);
     void ResetMax();
     static void TitleBarButtonCallback(const IBSButtonBar::PressResult &arResult);

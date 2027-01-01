@@ -13,7 +13,7 @@ struct hknpMinMaxQuadTree {
     struct MinMaxLevel {
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(MinMaxLevel);
         static const hkClass &staticClass();
-        MinMaxLevel(hkFinishLoadedObjectFlag);
+        MinMaxLevel(hkFinishLoadedObjectFlag flag) : m_minMaxData(flag) {}
         MinMaxLevel(const MinMaxLevel &);
         MinMaxLevel();
         static const hkInternalClassMember Members[];
@@ -23,7 +23,7 @@ struct hknpMinMaxQuadTree {
     };
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hknpMinMaxQuadTree);
     static const hkClass &staticClass();
-    hknpMinMaxQuadTree(hkFinishLoadedObjectFlag);
+    hknpMinMaxQuadTree(hkFinishLoadedObjectFlag flag) : m_coarseTreeData(flag) {}
     hknpMinMaxQuadTree();
     void init(int, int, const hkSimdFloat32 &, const hkSimdFloat32 &);
     void setMinMax(int x, int z, const hkSimdFloat32 &min, const hkSimdFloat32 &max);

@@ -2,6 +2,7 @@
 #include "bsmain/bstexturedb.h"
 #include "bsresource/bsresourceentrydb.h"
 #include "bssystem/bstsmartpointer.h"
+#include "gamebryo/corelibs/nimain/bstrishape.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 
 class NiTexture;
@@ -33,5 +34,10 @@ enum PickFaceGeomType {
     PICKFACE_FACE,
     PICKFACE_EYES,
 };
+
+template <class T>
+T *GetFaceGenExtraData(BSTriShape *apGeom) {
+    return apGeom ? static_cast<T *>(apGeom->GetExtraData(T::Tag())) : nullptr;
+}
 
 }  // namespace BSFaceGenUtils

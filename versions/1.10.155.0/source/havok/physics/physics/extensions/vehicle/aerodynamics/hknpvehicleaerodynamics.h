@@ -21,6 +21,6 @@ public:
 protected:
     hknpVehicleAerodynamics() {}
 public:
-    hknpVehicleAerodynamics(hkFinishLoadedObjectFlag);
+    hknpVehicleAerodynamics(hkFinishLoadedObjectFlag flag) : hkReferencedObject(flag) {}
     static const hkInternalClassMember Members[];
 };

@@ -19,7 +19,7 @@ struct hclVertexFloatInput {
     };
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hclVertexFloatInput);
     static const hkClass &staticClass();
-    hclVertexFloatInput(hkFinishLoadedObjectFlag);
+    hclVertexFloatInput(hkFinishLoadedObjectFlag flag) : m_channelName(flag) {}
     hclVertexFloatInput();
     void setToConstant(float);
     void setToChannel(const char *);

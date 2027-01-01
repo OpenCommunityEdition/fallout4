@@ -11,7 +11,7 @@ public:
     virtual int getNumConstraintInfos() = 0;
     HK_DECLARE_CLASS_ALLOCATOR(hkpConstraintChainData);
     static const hkClass &staticClass();
-    hkpConstraintChainData(hkFinishLoadedObjectFlag);
+    hkpConstraintChainData(hkFinishLoadedObjectFlag flag) : hkpConstraintData(flag) {}
     hkpConstraintChainData();
     static const hkInternalClassMember Members[];
 };

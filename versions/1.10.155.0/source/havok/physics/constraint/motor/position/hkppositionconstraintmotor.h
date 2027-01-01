@@ -11,7 +11,7 @@ class hkpPositionConstraintMotor : public hkpLimitedForceConstraintMotor {
 public:
     HK_DECLARE_CLASS_ALLOCATOR(hkpPositionConstraintMotor);
     static const hkClass &staticClass();
-    hkpPositionConstraintMotor(hkFinishLoadedObjectFlag);
+    hkpPositionConstraintMotor(hkFinishLoadedObjectFlag flag) : hkpLimitedForceConstraintMotor(flag) {}
     hkpPositionConstraintMotor(float);
     virtual hkpConstraintMotor *clone() const;
     static const hkInternalClassMember Members[];

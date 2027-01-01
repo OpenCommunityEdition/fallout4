@@ -28,7 +28,7 @@ public:
 class hkpSingleShapeContainer : public hkpShapeContainer {
 public:
     static const hkClass &staticClass();
-    hkpSingleShapeContainer(hkFinishLoadedObjectFlag);
+    hkpSingleShapeContainer(hkFinishLoadedObjectFlag) {}
     hkpSingleShapeContainer(const hkpShape *, hkpShapeContainer::ReferencePolicy);
     hkpSingleShapeContainer();
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkpSingleShapeContainer);

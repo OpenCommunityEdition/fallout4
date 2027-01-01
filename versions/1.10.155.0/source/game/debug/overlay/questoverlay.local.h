@@ -17,12 +17,12 @@ class TESQuest;
 
 class iSelectedQuestData {
 public:
-    iSelectedQuestData(unsigned int auiWidgets);
-    virtual ~iSelectedQuestData();
+    iSelectedQuestData(unsigned int auiWidgets) : pWidgetA(auiWidgets) {}
+    virtual ~iSelectedQuestData() {}
     virtual void AddToTab(BSGUIOverlay &, WidgetTabGroup::Tab &, BSGUIWidget::Info &) = 0;
-    virtual void Update(const BGSStoryEvent *);
-    virtual void Update(const TESQuest *);
-    IBSTextWidget *QWidget(unsigned int auiIndex);
+    virtual void Update(const BGSStoryEvent *) {}
+    virtual void Update(const TESQuest *) {}
+    IBSTextWidget *QWidget(unsigned int auiIndex) { return pWidgetA[auiIndex]; }
 protected:
     unsigned int AddTextWidget(BSGUIOverlay &arOverlay, WidgetTabGroup::Tab &arTab, BSGUIWidget::Info &arInfo);
     BSTArray<IBSTextWidget *> pWidgetA;
@@ -82,7 +82,7 @@ public:
         QuestDataUpdater(const QuestDataUpdater &);
         QuestDataUpdater();
     public:
-        QuestDataUpdater(const TESQuest *apQuest);
+        QuestDataUpdater(const TESQuest *apQuest) : pQuest(apQuest) {}
         BSContainer::ForEachResult operator()(iSelectedQuestData *apData);
     protected:
         const TESQuest *pQuest;
@@ -91,7 +91,7 @@ public:
         StoryDataUpdater(const StoryDataUpdater &);
         StoryDataUpdater();
     public:
-        StoryDataUpdater(const BGSStoryEvent *apEvent);
+        StoryDataUpdater(const BGSStoryEvent *apEvent) : pEvent(apEvent) {}
         BSContainer::ForEachResult operator()(iSelectedQuestData *apData);
     protected:
         const BGSStoryEvent *pEvent;
@@ -102,7 +102,7 @@ public:
     static const int iMINFRAMEOFFSET;
     QuestTab(BSGUIOverlay &, BSGUIWidget::Info &, const char *);
     virtual ~QuestTab();
-    virtual void SendMessageA(const char *);
+    virtual void SendMessageA(const char *) {}
     virtual bool ProcessInput(BasicOverlay *apOverlay, const BSFixedString &arEvent);
 protected:
     void UpdateSelected(const BGSStoryEvent *apEvent);
@@ -168,7 +168,7 @@ public:
     CompletedQuestTab(BSGUIOverlay &, BSGUIWidget::Info &);
     virtual void Update(bool abCurrent);
     void Clear();
-    void SetDirty();
+    void SetDirty() { bDirty = true; }
     void SendMessageA(const char *apEvent);
 protected:
     static void BarButtonCallback(const IBSButtonBar::PressResult &arResult);
@@ -196,8 +196,8 @@ public:
     static SettingT<DPageSettingCollection> iStartPosX;
     static SettingT<DPageSettingCollection> iStartPosY;
     static SettingT<DPageSettingCollection> bMinimizedINI;
-    WidgetTabGroup::Tab *QCurrentTab() const;
-    TABID QCurrentTabIndex() const;
+    WidgetTabGroup::Tab *QCurrentTab() const { return pTabGroup->QCurrentTab(); }
+    QuestOverlay::TABID QCurrentTabIndex() const { return static_cast<TABID>(pTabGroup->QCurrentTabIndex()); }
     void SendMessageA(unsigned int auiTab, const char *apMessage);
 protected:
     static BasicOverlay::CInfo CreateInfo;
@@ -212,7 +212,7 @@ protected:
     virtual void ShowHide();
     virtual void SetCurrentTab(unsigned int auiIndex);
     void SetQuestCount();
-    void ForceUpdate();
+    void ForceUpdate() { fUpdateTimer = 0.0f; }
 private:
     static const char *pTabNameA[3];
     bool AdvanceTimer();

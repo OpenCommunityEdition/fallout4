@@ -44,7 +44,7 @@ public:
     };
     HK_DECLARE_CLASS_ALLOCATOR(hkpPrismaticConstraintData);
     static const hkClass &staticClass();
-    hkpPrismaticConstraintData(hkFinishLoadedObjectFlag);
+    hkpPrismaticConstraintData(hkFinishLoadedObjectFlag flag) : hkpConstraintData(flag), m_atoms(flag) {}
     hkpPrismaticConstraintData();
     virtual ~hkpPrismaticConstraintData();
     void setInWorldSpace(const hkTransformf &, const hkTransformf &, const hkVector4f &, const hkVector4f &);

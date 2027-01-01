@@ -32,6 +32,6 @@ private:
     const PapyrusOverlayInternal::LogCache *GetLogCache(const BSFixedString &asLogName) const;
     PapyrusOverlayInternal::LogCache *GetLogCache(const BSFixedString &asLogName);
     unsigned int FindLogCache(const BSFixedString &asLogName) const;
-    BSSpinLock DataLock;
+    mutable BSSpinLock DataLock;
     BSTArray<PapyrusOverlayInternal::LogCache *> LogCachesA;
 };

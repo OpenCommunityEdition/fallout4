@@ -40,7 +40,7 @@ public:
     virtual unsigned int getNumberOfBoneInfluences(unsigned int) const;
     virtual void getBoneInfluence(unsigned int, unsigned int, unsigned int &, float &) const;
     virtual hkResult getVertexNormalIDs(hkArray<unsigned short, hkContainerHeapAllocator> &) const;
-    hclSceneDataSetupMeshSection(hkFinishLoadedObjectFlag);
+    hclSceneDataSetupMeshSection(hkFinishLoadedObjectFlag flag) : hkReferencedObject(flag), hclSetupMeshSection(flag) {}
 protected:
     hclSceneDataSetupMeshSection(const hclSceneDataSetupMesh *, const hkxMeshSection *);
     hkResult _getVertexVector(hkxVertexDescription::DataUsage, unsigned int, hkVector4f &) const;

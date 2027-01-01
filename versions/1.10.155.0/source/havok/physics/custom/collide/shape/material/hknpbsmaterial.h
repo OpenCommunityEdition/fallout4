@@ -13,7 +13,7 @@ class hknpBSMaterial : public hkReferencedObject {
 public:
     HK_DECLARE_CLASS_ALLOCATOR(hknpBSMaterial);
     static const hkClass &staticClass();
-    hknpBSMaterial(hkFinishLoadedObjectFlag);
+    hknpBSMaterial(hkFinishLoadedObjectFlag flag) : hkReferencedObject(flag) {}
     hknpBSMaterial(unsigned int auiFilter, unsigned int auiMaterial);
     hknpBSMaterial();
     static const hkInternalClassMember Members[];
@@ -24,7 +24,7 @@ public:
 struct hknpBSMaterialProperties : public hkReferencedObject {
     HK_DECLARE_CLASS_ALLOCATOR(hknpBSMaterialProperties);
     static const hkClass &staticClass();
-    hknpBSMaterialProperties(hkFinishLoadedObjectFlag);
+    hknpBSMaterialProperties(hkFinishLoadedObjectFlag flag) : hkReferencedObject(flag), m_MaterialA(flag) {}
     hknpBSMaterialProperties();
     static void postFinish(void *);
     virtual ~hknpBSMaterialProperties() {}

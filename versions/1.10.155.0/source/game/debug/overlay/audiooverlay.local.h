@@ -21,15 +21,17 @@ class AudioOverlayColumnHeader {
 public:
     AudioOverlayColumnHeader(BSGUIOverlay &arParent, const BSGUIWidget::Info &arInfo, const char *apName,
                              WidgetTabGroup::Tab *apTabGroupTab);
-    void ShowHide(bool abShow);
+    void ShowHide(bool abShow) { pBar->SetVisible(abShow); }
 protected:
     IBSButtonBar *pBar;
     BSTArray<IBSButtonBar::ButtonDefinition> Buttons;
 };
 
 struct AudioOverlayColumnInfo {
-    AudioOverlayColumnInfo(unsigned int auiWidth, const char *apName, IBSTextWidget::TextAlignment aeAlign);
-    AudioOverlayColumnInfo();
+    AudioOverlayColumnInfo(unsigned int auiWidth, const char *apName, IBSTextWidget::TextAlignment aeAlign)
+        : uiWidth(auiWidth), pName(apName), eAlignment(aeAlign) {
+    }
+    AudioOverlayColumnInfo() : uiWidth(0), pName(nullptr), eAlignment(IBSTextWidget::ALIGNMENT_LEFT) {}
     unsigned int uiWidth;
     const char *pName;
     IBSTextWidget::TextAlignment eAlignment;
@@ -39,7 +41,10 @@ class AudioOverlayDataRow {
 public:
     AudioOverlayDataRow(const BSScrapArray<AudioOverlayColumnInfo> &, BSGUIOverlay &, BSGUIWidget::Info, unsigned int,
                         WidgetTabGroup::Tab *);
-    void Update(const std::function<void __cdecl(IBSTextWidget &, unsigned int)> &arUpdator);
+    void Update(const std::function<void(IBSTextWidget &, unsigned int)> &arUpdator) {
+        for (unsigned int ui = 0; ui < RowCells.QSize(); ++ui)
+            arUpdator(*RowCells[ui], ui);
+    }
     void ShowHide(bool abShow);
     void Clear();
 protected:
@@ -52,9 +57,19 @@ public:
     private:
         CInfo(const CInfo &);
     public:
-        CInfo(BSGUIOverlay &arParent, const BSTPoint2<unsigned int> &arTablePosition, unsigned int auiNumRows, unsigned int auiNumCols,
-              unsigned int auiHeaderHeight, unsigned int auiRowHeight, unsigned int auiRowFontSize,
-              const BSScrapArray<AudioOverlayColumnInfo> &arColumnInfosA, WidgetTabGroup::Tab *apTabGroupTab);
+        CInfo(BSGUIOverlay &arParent, const BSTPoint2<unsigned int> &arTablePosition, unsigned int auiNumRows,
+                                        unsigned int auiNumCols, unsigned int auiHeaderHeight, unsigned int auiRowHeight, unsigned int auiRowFontSize,
+                                        const BSScrapArray<AudioOverlayColumnInfo> &arColumnInfosA, WidgetTabGroup::Tab *apTabGroupTab)
+            : rParent(arParent),
+              rTablePosition(arTablePosition),
+              uiNumRows(auiNumRows),
+              uiNumCols(auiNumCols),
+              uiColumnHeaderHeight(auiHeaderHeight),
+              uiRowHeight(auiRowHeight),
+              uiRowFontSize(auiRowFontSize),
+              rColumnInfosA(arColumnInfosA),
+              pTabGroupTab(apTabGroupTab) {
+        }
     private:
         CInfo &operator=(const CInfo &);
     public:
@@ -71,13 +86,13 @@ public:
 private:
     AudioOverlayTable(const AudioOverlayTable &);
 public:
-    AudioOverlayTable();
+    AudioOverlayTable() {}
     void Create(const CInfo &);
     void UpdateRow(const unsigned int auiRowIndex, const std::function<void __cdecl(IBSTextWidget &, unsigned int)> &arUpdator);
-    void ClearRow(const unsigned int auiRowIndex);
+    void ClearRow(const unsigned int auiRowIndex) { TableRows[auiRowIndex].Clear(); }
     void ShowHide(bool abShow);
     void Clear();
-    unsigned int QRowCount() const;
+    unsigned int QRowCount() const { return TableRows.QSize(); }
 private:
     AudioOverlayTable &operator=(const AudioOverlayTable &);
 protected:
@@ -86,7 +101,7 @@ protected:
 };
 
 struct ActiveSoundRowMetadata {
-    ActiveSoundRowMetadata();
+    ActiveSoundRowMetadata() : uiSoundID(0xFFFFFFFF), uiTimestamp(0), bIsRed(false) {}
     unsigned int uiSoundID;
     unsigned __int64 uiTimestamp;
     bool bIsRed;
@@ -122,7 +137,7 @@ public:
         AST_NUM_COLS,
     };
     ActiveSoundTab(BSGUIOverlay &);
-    virtual ~ActiveSoundTab();
+    virtual ~ActiveSoundTab() {}
     virtual void Update(bool);
     void UpdateActiveSound(const BSAudioDebugDataEntry &arData, const BSFixedString &arsDisplayName, const unsigned __int64 auiUpdateTime);
     void SetFilter(const AST_FILTER_ID);
@@ -151,7 +166,7 @@ public:
         ACT_PAGEBTN_COUNT,
     };
     AudioCacheTab(BSGUIOverlay &);
-    virtual ~AudioCacheTab();
+    virtual ~AudioCacheTab() {}
     virtual void Update(bool);
     void ChangePage(bool abNext);
     void UpdatePageDisplay();
@@ -181,7 +196,7 @@ public:
         IHT_LOGBTN_COUNT,
     };
     ImpactHistoryTab(BSGUIOverlay &);
-    virtual ~ImpactHistoryTab();
+    virtual ~ImpactHistoryTab() {}
     virtual void Update(bool);
     void ChangeLogLevel(bool abIncrease);
 protected:
@@ -217,7 +232,7 @@ public:
 protected:
     virtual void ShowHide();
     virtual void CalcDimensions(BSTPoint2<unsigned int> &arSize);
-    virtual void SetCurrentTab(unsigned int auiIndex);
+    virtual void SetCurrentTab(unsigned int auiIndex) { pTabGroup->SetCurrentTabIndex(auiIndex); }
     void UpdateSystemData();
 private:
     AudioOverlay &operator=(const AudioOverlay &);

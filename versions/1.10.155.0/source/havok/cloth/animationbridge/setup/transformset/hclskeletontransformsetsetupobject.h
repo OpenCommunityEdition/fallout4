@@ -18,7 +18,7 @@ class hclSkeletonTransformSetSetupObject : public hclTransformSetSetupObject {
 public:
     HK_DECLARE_CLASS_ALLOCATOR(hclSkeletonTransformSetSetupObject);
     static const hkClass &staticClass();
-    hclSkeletonTransformSetSetupObject(hkFinishLoadedObjectFlag);
+    hclSkeletonTransformSetSetupObject(hkFinishLoadedObjectFlag flag) : hclTransformSetSetupObject(flag), m_name(flag), m_skeleton(flag) {}
     hclSkeletonTransformSetSetupObject(const hkaSkeleton *);
     virtual const char *getName() const;
     virtual const char *getSkeletonName() const;

@@ -26,7 +26,7 @@ struct hkcdSimdTree : public hkBaseObject {
         };
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(Node);
         static const hkClass &staticClass();
-        Node(hkFinishLoadedObjectFlag f);
+        Node(hkFinishLoadedObjectFlag flag) : hkcdFourAabb(flag) {}
         Node();
         void clear();
         bool isAllocated() const;

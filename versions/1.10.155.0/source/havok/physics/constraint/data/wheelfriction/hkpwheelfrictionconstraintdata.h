@@ -22,7 +22,7 @@ public:
     struct Atoms {
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(Atoms);
         static const hkClass &staticClass();
-        Atoms(hkFinishLoadedObjectFlag);
+        Atoms(hkFinishLoadedObjectFlag flag) : m_transforms(flag), m_friction(flag) {}
         Atoms();
         const hkpConstraintAtom *getAtoms() const { return &m_transforms; }
         int getSizeOfAllAtoms() const { return 192; }
@@ -32,7 +32,7 @@ public:
     };
     HK_DECLARE_CLASS_ALLOCATOR(hkpWheelFrictionConstraintData);
     static const hkClass &staticClass();
-    hkpWheelFrictionConstraintData(hkFinishLoadedObjectFlag);
+    hkpWheelFrictionConstraintData(hkFinishLoadedObjectFlag flag) : hkpConstraintData(flag), m_atoms(flag) {}
     hkpWheelFrictionConstraintData();
     void init(hkpWheelFrictionConstraintAtom::Axle *, float);
     virtual hkBool isValid() const;

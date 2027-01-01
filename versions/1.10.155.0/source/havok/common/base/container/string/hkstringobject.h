@@ -11,7 +11,7 @@ class hkStringObject : public hkReferencedObject {
 public:
     HK_DECLARE_CLASS_ALLOCATOR(hkStringObject);
     static const hkClass &staticClass();
-    hkStringObject(hkFinishLoadedObjectFlag);
+    hkStringObject(hkFinishLoadedObjectFlag flag) : hkReferencedObject(flag), m_string(flag) {}
     hkStringObject(const char *);
     static const hkInternalClassMember Members[];
     hkStringPtr m_string;

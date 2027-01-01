@@ -48,7 +48,7 @@ public:
     virtual void getCoarseMinMax(int level, int x, int z, hkVector4f *minOut, hkVector4f *maxOut) const;
     HK_DECLARE_CLASS_ALLOCATOR(hknpHeightFieldShape);
     static const hkClass &staticClass();
-    hknpHeightFieldShape(hkFinishLoadedObjectFlag cinfo);
+    hknpHeightFieldShape(hkFinishLoadedObjectFlag flag) : hknpCompositeShape(flag), m_minMaxTree(flag) {}
     hknpHeightFieldShape(const hknpHeightFieldShapeCinfo &cinfo);
     void buildMinMaxTree();
     virtual hknpShapeType::Enum getType() const { return hknpShapeType::HEIGHT_FIELD; }

@@ -20,7 +20,7 @@ public:
     struct AnnotationData {
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(AnnotationData);
         static const hkClass &staticClass();
-        AnnotationData(hkFinishLoadedObjectFlag);
+        AnnotationData(hkFinishLoadedObjectFlag flag) : m_description(flag) {}
         AnnotationData();
         static const hkInternalClassMember Members[];
         float m_time;
@@ -28,7 +28,16 @@ public:
     };
     HK_DECLARE_CLASS_ALLOCATOR(hkxNode);
     static const hkClass &staticClass();
-    hkxNode(hkFinishLoadedObjectFlag);
+    hkxNode(hkFinishLoadedObjectFlag flag) :
+        hkxAttributeHolder(flag),
+        m_name(flag),
+        m_object(flag),
+        m_keyFrames(flag),
+        m_children(flag),
+        m_annotations(flag),
+        m_linearKeyFrameHints(flag),
+        m_userProperties(flag) {
+    }
     hkxNode();
     virtual ~hkxNode();
     hkxNode *findChildByName(const char *) const;

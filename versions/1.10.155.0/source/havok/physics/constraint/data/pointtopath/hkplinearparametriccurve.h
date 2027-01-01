@@ -15,7 +15,7 @@ class hkpLinearParametricCurve : public hkpParametricCurve {
 public:
     HK_DECLARE_CLASS_ALLOCATOR(hkpLinearParametricCurve);
     static const hkClass &staticClass();
-    hkpLinearParametricCurve(hkFinishLoadedObjectFlag);
+    hkpLinearParametricCurve(hkFinishLoadedObjectFlag flag) : hkpParametricCurve(flag), m_points(flag), m_distance(flag) {}
     hkpLinearParametricCurve();
     virtual void getPoint(float, hkVector4f &) const;
     virtual float getNearestPoint(float, const hkVector4f &, hkVector4f &) const;

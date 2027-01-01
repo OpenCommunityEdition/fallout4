@@ -16,7 +16,7 @@ class hclNamedTransformSetSetupObject : public hclTransformSetSetupObject {
 public:
     HK_DECLARE_CLASS_ALLOCATOR(hclNamedTransformSetSetupObject);
     static const hkClass &staticClass();
-    hclNamedTransformSetSetupObject(hkFinishLoadedObjectFlag);
+    hclNamedTransformSetSetupObject(hkFinishLoadedObjectFlag flag) : hclTransformSetSetupObject(flag), m_name(flag), m_skelName(flag) {}
     hclNamedTransformSetSetupObject();
     virtual ~hclNamedTransformSetSetupObject();
     void setName(const char *);

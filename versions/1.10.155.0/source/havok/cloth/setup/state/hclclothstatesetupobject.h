@@ -16,7 +16,7 @@ class hclClothStateSetupObject : public hkReferencedObject {
 public:
     HK_DECLARE_CLASS_ALLOCATOR(hclClothStateSetupObject);
     static const hkClass &staticClass();
-    hclClothStateSetupObject(hkFinishLoadedObjectFlag);
+    hclClothStateSetupObject(hkFinishLoadedObjectFlag flag) : hkReferencedObject(flag), m_name(flag), m_operatorSetupObjects(flag) {}
     hclClothStateSetupObject();
     hclClothStateSetupObject(const char *);
     virtual ~hclClothStateSetupObject();

@@ -21,7 +21,7 @@ struct hclTriangleSelectionInput {
     };
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hclTriangleSelectionInput);
     static const hkClass &staticClass();
-    hclTriangleSelectionInput(hkFinishLoadedObjectFlag);
+    hclTriangleSelectionInput(hkFinishLoadedObjectFlag flag) : m_channelName(flag) {}
     hclTriangleSelectionInput();
     hkResult getTriangleSelectionArray(const hclSetupMeshSection *, hkArray<unsigned int, hkContainerHeapAllocator> &) const;
     hkResult getTriangleBoolArray(const hclSetupMeshSection *, hkArray<hkBool, hkContainerHeapAllocator> &) const;

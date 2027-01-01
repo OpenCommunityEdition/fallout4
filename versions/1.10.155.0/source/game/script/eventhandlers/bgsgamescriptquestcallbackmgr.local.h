@@ -84,9 +84,19 @@ template <class T>
 class WriteIntMapFunctor {
     WriteIntMapFunctor(const WriteIntMapFunctor<T> &);
 public:
-    WriteIntMapFunctor(BSStorage &, bool);
-    bool QSuccess() const;
-    BSContainer::ForEachResult operator()(unsigned int, const T &);
+    WriteIntMapFunctor(BSStorage &arkStorage, bool abKeyIsFormID)
+        : bSuccess(true), bKeyIsFormID(abKeyIsFormID), rkStorage(arkStorage) {}
+
+    bool QSuccess() const { return bSuccess; }
+
+    BSContainer::ForEachResult operator()(unsigned int auiKey, const T &akValue) {
+        if (bKeyIsFormID)
+            bSuccess = bSuccess && WriteFormIDToSave(rkStorage, auiKey);
+        else
+            bSuccess = bSuccess && rkStorage.Write(auiKey) == BSStorageDefs::NONE;
+        bSuccess = bSuccess && akValue && akValue->Save(rkStorage);
+        return bSuccess ? BSContainer::Continue : BSContainer::Stop;
+    }
 private:
     WriteIntMapFunctor<T> &operator=(const WriteIntMapFunctor<T> &);
     bool bSuccess;

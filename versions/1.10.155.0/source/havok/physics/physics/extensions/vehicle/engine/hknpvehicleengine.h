@@ -22,6 +22,6 @@ public:
 protected:
     hknpVehicleEngine() {}
 public:
-    hknpVehicleEngine(hkFinishLoadedObjectFlag);
+    hknpVehicleEngine(hkFinishLoadedObjectFlag flag) : hkReferencedObject(flag) {}
     static const hkInternalClassMember Members[];
 };

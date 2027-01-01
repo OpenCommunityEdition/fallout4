@@ -23,7 +23,14 @@ public:
     };
     HK_DECLARE_CLASS_ALLOCATOR(hkxMaterialShader);
     static const hkClass &staticClass();
-    hkxMaterialShader(hkFinishLoadedObjectFlag);
+    hkxMaterialShader(hkFinishLoadedObjectFlag flag) :
+        hkReferencedObject(flag),
+        m_name(flag),
+        m_vertexEntryName(flag),
+        m_geomEntryName(flag),
+        m_pixelEntryName(flag),
+        m_data(flag) {
+    }
     hkxMaterialShader();
     static const hkInternalClassMember Members[];
     hkStringPtr m_name;

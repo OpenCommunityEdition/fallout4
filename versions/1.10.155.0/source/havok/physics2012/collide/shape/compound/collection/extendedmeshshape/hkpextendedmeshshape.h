@@ -53,7 +53,7 @@ public:
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(Subpart);
         static const hkClass &staticClass();
         HK_DECLARE_POD_TYPE();
-        Subpart(hkFinishLoadedObjectFlag);
+        Subpart(hkFinishLoadedObjectFlag) {}
         Subpart(SubpartType);
         SubpartType getType() const;
         void setType(SubpartType);
@@ -76,7 +76,7 @@ public:
         static const hkClass &staticClass();
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(TrianglesSubpart);
         HK_DECLARE_POD_TYPE();
-        TrianglesSubpart(hkFinishLoadedObjectFlag);
+        TrianglesSubpart(hkFinishLoadedObjectFlag flag) : Subpart(flag) {}
         TrianglesSubpart();
         void setTranslation(const hkVector4f &);
         void setRotation(const hkQuaternionf &);

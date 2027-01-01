@@ -23,7 +23,15 @@ class hclMeshMeshDeformSetupObject : public hclOperatorSetupObject {
 public:
     HK_DECLARE_CLASS_ALLOCATOR(hclMeshMeshDeformSetupObject);
     static const hkClass &staticClass();
-    hclMeshMeshDeformSetupObject(hkFinishLoadedObjectFlag);
+    hclMeshMeshDeformSetupObject(hkFinishLoadedObjectFlag flag) :
+        hclOperatorSetupObject(flag),
+        m_name(flag),
+        m_inputBufferSetupObject(flag),
+        m_inputTriangleSelection(flag),
+        m_outputBufferSetupObject(flag),
+        m_outputVertexSelection(flag),
+        m_influenceRadiusPerVertex(flag) {
+    }
     hclMeshMeshDeformSetupObject();
     virtual ~hclMeshMeshDeformSetupObject();
     virtual const hkClass *getClassType() const;
