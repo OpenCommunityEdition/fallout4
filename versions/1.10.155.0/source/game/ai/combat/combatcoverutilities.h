@@ -627,7 +627,7 @@ public:
         CHECK_EDGE,
         CHECK_LOCATION,
     };
-    CombatPathingGoalPolicyFindCover(CombatCoverSearch * apCoverSearch);
+    CombatPathingGoalPolicyFindCover(CombatCoverSearch * apCoverSearch) : spCoverSearch(apCoverSearch) {}
     CombatPathingGoalPolicyFindCover() {}
     void SetCoverSearch(CombatCoverSearch *apCoverSearch) { spCoverSearch = apCoverSearch; }
 

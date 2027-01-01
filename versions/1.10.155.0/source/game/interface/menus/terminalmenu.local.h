@@ -24,6 +24,7 @@ public:
     bool CheckActivateOptionText();
     static unsigned int AddMenuItem(BGSTerminal &, const BGSTerminal::MenuItem &);
 private:
+    friend class TerminalMenu;
     BGSTerminal::MenuItem HolotapeMenuItem;
 };
 

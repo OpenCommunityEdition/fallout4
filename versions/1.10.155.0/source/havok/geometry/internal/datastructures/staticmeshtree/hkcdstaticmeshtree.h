@@ -29,25 +29,47 @@ namespace hkcdStaticTree { class DynamicStorage4; class DynamicStorage5; }
 
 struct hkcdStaticMeshTreeBase : public hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage5> {
     struct CodecParameters {
-        CodecParameters();
-        void load(const float *data);
-        void store(float *data) const;
+        CodecParameters() {
+            m_origin.setZero();
+            m_scale.setZero();
+        }
+        void load(const float *data) {
+            m_origin.load<4, HK_IO_NATIVE_ALIGNED>(data);
+            m_scale.load<3, HK_IO_NATIVE_ALIGNED>(data + 3);
+            m_scale.zeroComponent<3>();
+        }
+        void store(float *data) const {
+            m_origin.store<4, HK_IO_NATIVE_ALIGNED>(data);
+            m_scale.store<3, HK_IO_NATIVE_ALIGNED>(data + 3);
+        }
         hkVector4f m_origin;
         hkVector4f m_scale;
     };
     template <class T, class U>
     static int fetchIndex(int);
     template <class T, class U>
-    static void swapBlocks(U *, int);
+    static void swapBlocks(U *data, int numElements) {
+        const int numBlocks = sizeof(U) / sizeof(T);
+        for (int i = 0; i < numElements; ++i) {
+            const U value = data[i];
+            U swapped = 0;
+            for (int j = 0; j < numBlocks; ++j) {
+                reinterpret_cast<T *>(&swapped)[numBlocks - 1 - j] = reinterpret_cast<const T *>(&value)[j];
+            }
+            data[i] = swapped;
+        }
+    }
     template <class T>
-    static int arraySizeInBytes(const hkArrayBase<T> &);
+    static int arraySizeInBytes(const hkArrayBase<T> &array) {
+        return array.getSize() * sizeof(T);
+    }
     template <class T, int N, int M>
     struct VertexCODEC {
         typedef T Type;
         static void setupParameters(const hkAabb &aabb, CodecParameters &config);
         static void encode(const hkAabb &aabb, const hkVector4f &vertex, T &output);
         static void decode(const CodecParameters &config, const T &vertex, hkVector4f &output);
-        static void decode(const hkAabb &config, const T &vertex, hkVector4f &output);
+        static void decode(const hkAabb &aabb, const T &vertex, hkVector4f &output);
         static void roundTrip(const hkAabb &aabb, const hkVector4f &vertexIn, hkVector4f &vertexOut);
     };
     enum CompressionMode {
@@ -61,12 +83,12 @@ struct hkcdStaticMeshTreeBase : public hkcdStaticTree::Tree<hkcdStaticTree::Dyna
         typedef T TriangleData;
         char operator==(const hkTrait::TraitBool<1> &) const;
         static const hkClass &staticClass();
-        const T &getValue() const;
-        void setValue(const T &value);
-        int getIndex() const;
-        void setIndex(int index);
-        int getCount() const;
-        void setCount(int count);
+        const T &getValue() const { return m_value; }
+        void setValue(const T &value) { m_value = value; }
+        int getIndex() const { return m_index; }
+        void setIndex(int index) { m_index = static_cast<unsigned char>(index); }
+        int getCount() const { return m_count; }
+        void setCount(int count) { m_count = static_cast<unsigned char>(count); }
         static const hkInternalClassMember Members[];
     private:
         T m_value;
@@ -82,10 +104,9 @@ struct hkcdStaticMeshTreeBase : public hkcdStaticTree::Tree<hkcdStaticTree::Dyna
                 m_data &= ~0xFFFFFF00;
                 m_data |= value << 8;
             }
-            unsigned int getFirstLocal() const;
+            unsigned int getFirstLocal() const { return m_data & 0xFF; }
             void setFirstLocal(unsigned int value) {
-                m_data &= ~0xFF;
-                m_data |= value;
+                m_data = (m_data & ~0xFF) | value;
             }
             static const hkInternalClassMember Members[];
         private:
@@ -99,10 +120,9 @@ struct hkcdStaticMeshTreeBase : public hkcdStaticTree::Tree<hkcdStaticTree::Dyna
                 m_data &= ~0xFFFFFF00;
                 m_data |= value << 8;
             }
-            unsigned int getCount() const;
+            unsigned int getCount() const { return m_data & 0xFF; }
             void setCount(unsigned int value) {
-                m_data &= ~0xFF;
-                m_data |= value;
+                m_data = (m_data & ~0xFF) | value;
             }
             static const hkInternalClassMember Members[];
         private:
@@ -116,10 +136,9 @@ struct hkcdStaticMeshTreeBase : public hkcdStaticTree::Tree<hkcdStaticTree::Dyna
                 m_data &= ~0xFFFFFF00;
                 m_data |= value << 8;
             }
-            unsigned int getCount() const;
+            unsigned int getCount() const { return m_data & 0xFF; }
             void setCount(unsigned int value) {
-                m_data &= ~0xFF;
-                m_data |= value;
+                m_data = (m_data & ~0xFF) | value;
             }
             static const hkInternalClassMember Members[];
         private:
@@ -156,15 +175,24 @@ struct hkcdStaticMeshTreeBase : public hkcdStaticTree::Tree<hkcdStaticTree::Dyna
         };
         char operator==(const hkTrait::TraitBool<1> &) const;
         static const hkClass &staticClass();
-        static Primitive::Type getType(int a, int b, int c, int d);
-        Primitive::Type getType() const;
-        int getNumTriangles() const;
+        // A triangle repeats its last index. What has the marker for indices is no primitive.
+        static __forceinline Primitive::Type getType(int a, int b, int c, int d) {
+            if (d == c) {
+                return c == b ? CUSTOM : TRIANGLE;
+            }
+            return a == 0xDE && b == 0xAD && c == 0xDE && d == b ? INVALID : QUAD;
+        }
+        __forceinline Primitive::Type getType() const { return getType(m_indices[0], m_indices[1], m_indices[2], m_indices[3]); }
+        __forceinline int getNumTriangles() const { return g_typeToNumTriangles[getType()]; }
         static const hkInternalClassMember Members[];
         static const int g_typeToNumTriangles[4];
         unsigned char m_indices[4];
     };
     struct Edge {
-        Edge(unsigned int key, unsigned int idx);
+        Edge(unsigned int key, unsigned int idx) {
+            m_key = key;
+            m_idx = idx;
+        }
         Edge();
         bool isValid() const;
         unsigned int Uid() const;
@@ -199,14 +227,16 @@ struct hkcdStaticMeshTreeBase : public hkcdStaticTree::Tree<hkcdStaticTree::Dyna
         hkArray<unsigned int, hkContainerHeapAllocator> m_globalLinks;
     };
     struct ExpandedPrimitiveKey {
-        ExpandedPrimitiveKey(unsigned int primitiveKey);
+        ExpandedPrimitiveKey(unsigned int primitiveKey) { setPrimitiveKey(primitiveKey); }
         ExpandedPrimitiveKey();
         void setPrimitiveKey(unsigned int primitiveKey) {
             m_section = primitiveKey >> 8;
-            m_triangle = primitiveKey & 1;
             m_primitive = (primitiveKey >> 1) & 0x7F;
+            m_triangle = primitiveKey & 1;
         }
-        unsigned int getPrimitiveKey() const;
+        unsigned int getPrimitiveKey() const {
+            return m_section >= 0 ? (m_section << 7 | m_primitive) << 1 | m_triangle : 0xFFFFFFFF;
+        }
         bool isValid() const;
         int m_section;
         int m_primitive;
@@ -225,7 +255,9 @@ struct hkcdStaticMeshTreeBase : public hkcdStaticTree::Tree<hkcdStaticTree::Dyna
         hkArray<unsigned char, hkContainerHeapAllocator> m_triangleVertexRotations;
     };
     struct BuildCustomInfos {
-        BuildCustomInfos();
+        BuildCustomInfos() : m_numVertices(0), m_customType(0), m_layerData(0), m_maxError(3.40282e+38f), m_compression(CM_LOCAL_4) {
+            m_aabb.setEmpty();
+        }
         hkAabb m_aabb;
         int m_numVertices;
         int m_customType;
@@ -254,7 +286,11 @@ struct hkcdStaticMeshTreeBase : public hkcdStaticTree::Tree<hkcdStaticTree::Dyna
             VRB_STATS,
             VRB_ALL,
         };
-        BuildConfig();
+        BuildConfig() :
+            m_globalOptimizations(false), m_compactData(true), m_forceConvexQuads(false), m_preserveVertexOrder(false), m_vertexHasFlags(false), m_balanceThreshold(0),
+            m_vrp(VRP_EMBED_ADAPTIVE), m_pbd(PBD_IGNORE), m_verbosity(VRB_NONE), m_weldVertices(true), m_weldTolerance(0.0f), m_convexRadius(0.0f), m_degenerateTolerance(0.0f),
+            m_maxCompressionError(3.40282e+38f) {
+        }
         hkBool m_globalOptimizations;
         hkBool m_compactData;
         hkBool m_forceConvexQuads;
@@ -277,10 +313,12 @@ struct hkcdStaticMeshTreeBase : public hkcdStaticTree::Tree<hkcdStaticTree::Dyna
     static const hkClass &staticClass();
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkcdStaticMeshTreeBase);
 protected:
-    hkcdStaticMeshTreeBase();
+    hkcdStaticMeshTreeBase() : m_numPrimitiveKeys(0), m_bitsPerKey(0) {}
 public:
     hkcdStaticMeshTreeBase(hkFinishLoadedObjectFlag f);
-    const Section &getLeafTree(const hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage5>::NodeContext &context) const;
+    const Section &getLeafTree(const hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage5>::NodeContext &context) const {
+        return m_sections[context->getData()];
+    }
     void initializeFilter(hkArray<unsigned int, hkContainerHeapAllocator> &filter) const;
     void setKeyFilter(hkArray<unsigned int, hkContainerHeapAllocator> &filter, unsigned int key, bool enable) const;
     bool getKeyFilter(const hkArray<unsigned int, hkContainerHeapAllocator> &filter, unsigned int key) const;
@@ -466,7 +504,7 @@ struct hkcdStaticMeshTree : public hkcdStaticMeshTreeBase {
         hknpCompressedMeshShapeTreeDataRunData getPrimitiveData(int localIndex) const;
         void getPrimitiveAabb(int localIndex, hkAabb &aabbOut) const;
         unsigned int isPrimitiveValid(int) const;
-        void waitForCompletion() const;
+        void waitForCompletion() const {}
         hkcdStaticMeshTreeBase::CodecParameters m_sharedParms;
         hkcdStaticMeshTreeBase::CodecParameters m_packedParms;
         const hkcdStaticMeshTree<CONFIG, DATA_RUN> *m_mesh;
@@ -508,15 +546,33 @@ struct hkcdStaticMeshTree : public hkcdStaticMeshTreeBase {
         TM_SET_FROM_PRIMITIVE_KEY,
     };
     struct BaseUnaryQuery {
-        BaseUnaryQuery(const hkcdStaticMeshTree<CONFIG, DATA_RUN> *mesh);
-        unsigned int enterSubTree(const hkcdStaticMeshTree<CONFIG, DATA_RUN> &, const hkcdStaticMeshTreeBase::Section *&, const hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage5>::NodeContext &);
-        void leaveSubTree(const hkcdStaticMeshTreeBase::Section &section, const hkcdStaticMeshTree<CONFIG, DATA_RUN> &mesh) const;
+        BaseUnaryQuery(const hkcdStaticMeshTree<CONFIG, DATA_RUN> *mesh) {
+            if (mesh) {
+                m_decoder.initialize(mesh);
+            }
+        }
+        unsigned int enterSubTree(const hkcdStaticMeshTree<CONFIG, DATA_RUN> &mesh, const hkcdStaticMeshTreeBase::Section *&section, const hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage5>::NodeContext &context) {
+            m_decoder.setSection(section);
+            return 1;
+        }
+        void leaveSubTree(const hkcdStaticMeshTreeBase::Section &section, const hkcdStaticMeshTree<CONFIG, DATA_RUN> &mesh) const {}
         Decoder m_decoder;
     };
     struct BaseBinaryQuery {
-        BaseBinaryQuery(const hkcdStaticMeshTree<CONFIG, DATA_RUN> *meshA, const hkcdStaticMeshTree<CONFIG, DATA_RUN> *meshB);
-        unsigned int enterSubTrees(const hkcdStaticMeshTree<CONFIG, DATA_RUN> &, const hkcdStaticMeshTreeBase::Section *&, const hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage5>::NodeContext &, const hkcdStaticMeshTree<CONFIG, DATA_RUN> &, const hkcdStaticMeshTreeBase::Section *&, const hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage5>::NodeContext &);
-        void leaveSubTrees(const hkcdStaticMeshTreeBase::Section &sectionA, const hkcdStaticMeshTree<CONFIG, DATA_RUN> &meshA, const hkcdStaticMeshTreeBase::Section &sectionB, const hkcdStaticMeshTree<CONFIG, DATA_RUN> &meshB) const;
+        BaseBinaryQuery(const hkcdStaticMeshTree<CONFIG, DATA_RUN> *meshA, const hkcdStaticMeshTree<CONFIG, DATA_RUN> *meshB) {
+            if (meshA) {
+                m_decoders[0].initialize(meshA);
+            }
+            if (meshB) {
+                m_decoders[1].initialize(meshB);
+            }
+        }
+        unsigned int enterSubTrees(const hkcdStaticMeshTree<CONFIG, DATA_RUN> &meshA, const hkcdStaticMeshTreeBase::Section *&sectionA, const hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage5>::NodeContext &contextA, const hkcdStaticMeshTree<CONFIG, DATA_RUN> &meshB, const hkcdStaticMeshTreeBase::Section *&sectionB, const hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage5>::NodeContext &contextB) {
+            m_decoders[0].setSection(sectionA);
+            m_decoders[1].setSection(sectionB);
+            return 1;
+        }
+        void leaveSubTrees(const hkcdStaticMeshTreeBase::Section &sectionA, const hkcdStaticMeshTree<CONFIG, DATA_RUN> &meshA, const hkcdStaticMeshTreeBase::Section &sectionB, const hkcdStaticMeshTree<CONFIG, DATA_RUN> &meshB) const {}
         Decoder m_decoders[2];
     };
     typedef CONFIG CtConfig;
@@ -565,7 +621,7 @@ struct hkcdStaticMeshTree : public hkcdStaticMeshTreeBase {
     void computeNormal(unsigned int, const hkVector4f &, const hkVector4f &, hkVector4f *) const;
     unsigned int computeUnsignedProjectionDistanceToPrimitiveKey(unsigned int, const hkVector4f &, hkVector4f &) const;
     hkcdStaticMeshTree(hkFinishLoadedObjectFlag f);
-    hkcdStaticMeshTree();
+    hkcdStaticMeshTree() {}
     static const hkInternalClassMember Members[];
     hkArray<unsigned int, hkContainerHeapAllocator> m_packedVertices;
     hkArray<unsigned __int64, hkContainerHeapAllocator> m_sharedVertices;
@@ -577,3 +633,7 @@ struct hkcdStaticMeshTreeCommonConfig {
     typedef LOCAL_TYPE PACKED_TYPE;
     typedef SHARED_TYPE SHARED_TYPE;
 };
+
+#include "havok/geometry/internal/datastructures/staticmeshtree/hkcdstaticmeshtreecodec.inl"
+#include "havok/geometry/internal/datastructures/staticmeshtree/hkcdstaticmeshtree.inl"
+#include "havok/geometry/internal/datastructures/staticmeshtree/hkcdstaticmeshtreebuildtypes.inl"

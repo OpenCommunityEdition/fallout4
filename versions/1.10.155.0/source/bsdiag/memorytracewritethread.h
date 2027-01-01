@@ -2,6 +2,7 @@
 #include "bscore/bseventflags.h"
 #include "bscore/bsthread.h"
 #include "bscore/bstsingleton.h"
+#include "bsdiag/win32/pcpolicy.h"
 #include "bsdiag/win32/pcwritepolicy.h"
 #include "bssystem/bstmessagequeue.h"
 

@@ -771,8 +771,8 @@ public:
         static bool IsAudioSuppressed();
     private:
         PlayerCharacter::ScopedInventoryChangeMessageContext & operator=(const PlayerCharacter::ScopedInventoryChangeMessageContext &);
-        static unsigned int SuppressMessageCounter;
-        static unsigned int SuppressAudioCounter;
+        __declspec(thread) static unsigned int SuppressMessageCounter;
+        __declspec(thread) static unsigned int SuppressAudioCounter;
         const bool SuppressMessages;  // 0x0
         const bool SuppressAudio;  // 0x1
     };

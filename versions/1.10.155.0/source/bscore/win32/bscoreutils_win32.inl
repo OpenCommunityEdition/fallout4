@@ -18,6 +18,7 @@ inline unsigned __int64 BSGetTickCount() { return GetTickCount64(); }
 inline unsigned int BSGetCurrentThreadID() { return GetCurrentThreadId(); }
 inline void BSSleep(unsigned __int64 auiMilliseconds) { Sleep(static_cast<DWORD>(auiMilliseconds)); }
 inline void BSYield() { SwitchToThread(); }
+inline void BSOutputDebugString(const char *apString) { OutputDebugStringA(apString); }
 
 inline int BSsplitpath(const char *apPath, char *apDrive, size_t auiDriveSize, char *apDir, size_t auiDirSize, char *apName,
                        size_t auiNameSize, char *apExt, size_t auiExtSize) {

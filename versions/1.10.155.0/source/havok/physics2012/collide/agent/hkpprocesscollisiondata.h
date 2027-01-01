@@ -22,10 +22,10 @@ struct hkpProcessCollisionData {
         hkContactPointPropertiesWithExtendedUserData16 m_properties;
     };
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkpProcessCollisionData);
-    int getNumContactPoints() const;
+    int getNumContactPoints() const { return static_cast<int>(m_firstFreeContactPoint.val() - m_contactPoints); }
     hkpProcessCdPoint &getContactPoint(int);
-    hkpProcessCdPoint *getFirstContactPoint();
-    hkpProcessCdPoint *getEnd();
+    hkpProcessCdPoint *getFirstContactPoint() { return m_contactPoints; }
+    hkpProcessCdPoint *getEnd() { return m_firstFreeContactPoint; }
     hkBool isEmpty() const;
     hkBool hasToi() const;
     hkContactPoint &getToiContactPoint();

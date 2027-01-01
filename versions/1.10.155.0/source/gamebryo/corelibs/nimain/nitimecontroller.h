@@ -119,6 +119,11 @@ protected:
         FORCE_UPDATE_MASK = 0x80,
         MANDATORY_UPDATE_MASK = 0x100,
     };
+#ifdef BETAVERSION
+public:
+    static char *GetViewerString(const char *pcPrefix, NiTimeController::CycleType eType);
+    static char *GetViewerString(const char *pcPrefix, NiTimeController::AnimType eType);
+#endif
 };
 
 #include "gamebryo/corelibs/nimain/nitimecontroller.inl"

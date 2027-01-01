@@ -133,7 +133,12 @@ public:
     void SetStreamingInstallComplete(bool aDataAvailable) { StreamingInstallComplete = aDataAvailable; }
     bool GetStreamingInstallComplete() const;
     void WaitBinkOpen() { OpenBinkSema.Wait(); }
-    void SignalBinkOpen();
+    void SignalBinkOpen() {
+        if (!bBinkOpenSignaled) {
+            OpenBinkSema.Signal();
+            bBinkOpenSignaled = true;
+        }
+    }
 protected:
     void * hMovieLoadingThreadHandle;  // 0x8
     void * hSequenceThreadHandle;  // 0x10

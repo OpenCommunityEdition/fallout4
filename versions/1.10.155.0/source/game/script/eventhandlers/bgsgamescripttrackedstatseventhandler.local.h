@@ -1,5 +1,7 @@
 #pragma once
 #include "bscore/bstarray.h"
+#include "bscore/bsttuple.h"
+#include "bsscript/bsscriptobject.h"
 #include "bssystem/bstsmartpointer.h"
 
 class BSFixedString;

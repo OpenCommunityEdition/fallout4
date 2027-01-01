@@ -4,6 +4,8 @@ namespace NonMorphFaceManagement { struct InstanceData; }
 
 namespace NonMorphFaceManagement {
 
+struct InternalManagement;
+
 struct InstanceData {
     InstanceData(NonMorphFaceManagement::InstanceData & arData);
     InstanceData() : pInstanceData(0) {}
@@ -11,6 +13,7 @@ struct InstanceData {
     NonMorphFaceManagement::InstanceData & operator=(NonMorphFaceManagement::InstanceData & arData);
     bool IsValid() const { return pInstanceData != 0; }
 private:
+    friend struct InternalManagement;
     void * pInstanceData;  // 0x0
 };
 

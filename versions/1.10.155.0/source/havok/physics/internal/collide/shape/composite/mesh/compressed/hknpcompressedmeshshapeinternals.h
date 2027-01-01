@@ -95,7 +95,7 @@ struct hknpCompressedMeshShapeInternals : public hknpCompressedMeshShape {
     struct GeometryProvider {
         struct PrimitiveCache {
             HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(PrimitiveCache);
-            PrimitiveCache();
+            PrimitiveCache() { m_aabb.setEmpty(); }
             hkAabb m_aabb;
             hkArray<hkVector4f, hkContainerHeapAllocator> m_vertices;
         };
@@ -369,3 +369,6 @@ private:
 protected:
     static const hknpShapeType::Enum s_customPrimitiveToShapeType[3];
 };
+
+#include "havok/physics/internal/collide/shape/composite/mesh/compressed/hknpcompressedmeshshapeinternals.inl"
+#include "havok/physics/internal/collide/shape/composite/mesh/compressed/hknpcompressedmeshshapeinternalsqueries.inl"

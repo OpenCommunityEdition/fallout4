@@ -23,11 +23,11 @@ public:
     virtual BSStorageDefs::ErrorCode Seek(__int64 aiOffset, BSStorageDefs::SeekMode aeSeekMode) const;
     virtual BSStorageDefs::ErrorCode Read(unsigned __int64 auiNumBytes, unsigned char *const aucBytes) const;
 private:
-    unsigned __int64 ulCurPos;
+    mutable unsigned __int64 ulCurPos;
     BSTSmartPointer<BSResource::Stream> spStream;
     BSFixedString sResourceName;
     bool bOpen;
-    bool bGood;
+    mutable bool bGood;
 };
 
 }  // namespace GameScript

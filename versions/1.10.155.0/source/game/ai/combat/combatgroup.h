@@ -93,7 +93,7 @@ public:
     const BGSWorldLocation &QLastDetectedEventLocation() const { return LastDetectedEventLocation; }
     AITimeStamp QLastKnownTimeStamp() const { return fLastKnownTimeStamp; }
     AITimeStamp QLastDetectedTimeStamp() const { return fLastDetectedTimeStamp; }
-    AITimeStamp QLastSeenTimeStamp() const { return fLastSeenTimeStamp; }
+    const AITimeStamp &QLastSeenTimeStamp() const { return fLastSeenTimeStamp; }
     AITimeStamp QLastAttackTimeStamp() const { return fLastAttackTimeStamp; }
     AITimeStamp QLastDetectedEventTimeStamp() const { return fLastDetectedEventTimeStamp; }
     AITimeStamp QLastSuspectedTimeStamp() const {

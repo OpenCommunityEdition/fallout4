@@ -62,11 +62,12 @@ public:
         BSTPoint2<unsigned int> defaultDimensions;
         arOverlay.GetDefaultWidgetDimensions(defaultDimensions);
         pButtonBar = static_cast<IBSButtonBar *>(arOverlay.AddWidget(InterfaceStrings::QButtonBarWidget(),
-            defaultDimensions - BSTPoint2<unsigned int>(25, defaultDimensions.y), BSTPoint2<unsigned int>(25, defaultDimensions.y)));
+            defaultDimensions - BSTPoint2<unsigned int>(25, 10), BSTPoint2<unsigned int>(25, defaultDimensions.y)));
         BSTArray<IBSButtonBar::ButtonDefinition> buttons;
         buttons.Add(IBSButtonBar::ButtonDefinition(">>", 0));
         pButtonBar->SetDirection(IBSButtonBar::DIRECTION_HORIZONTAL);
         pButtonBar->SetupButtons(buttons);
+        pButtonBar->SetButtonWidth(25);
         pButtonBar->SetPressCallback(&GraphExpandCallback);
         ButtonBarOwners.SetAt(pButtonBar, this);
     }
@@ -81,8 +82,10 @@ public:
     virtual ~DebugVariableViewerExpandable() {
         this->rOverlay.RemoveWidget(pButtonBar);
         ButtonBarOwners.Remove(pButtonBar);
-        if (spCollection)
+        if (spCollection) {
             IDebugVariableCollectionManager::QInstance().RemoveCollection(spCollection);
+            spCollection = nullptr;
+        }
     }
 
     static BSTHashMap<IBSButtonBar *, DebugVariableViewerExpandable<T> *> ButtonBarOwners;

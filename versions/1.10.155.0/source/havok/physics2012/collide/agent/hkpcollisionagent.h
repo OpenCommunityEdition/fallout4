@@ -21,7 +21,7 @@ public:
     virtual void linearCast(const hkpCdBody &, const hkpCdBody &, const hkpLinearCastCollisionInput &, hkpCdPointCollector &, hkpCdPointCollector *) = 0;
     virtual void processCollision(const hkpCdBody &, const hkpCdBody &, const hkpProcessCollisionInput &, hkpProcessCollisionOutput &) = 0;
     virtual void cleanup(hkpConstraintOwner &) = 0;
-    virtual void updateShapeCollectionFilter(const hkpCdBody &, const hkpCdBody &, const hkpCollisionInput &, hkpConstraintOwner &);
+    virtual void updateShapeCollectionFilter(const hkpCdBody &, const hkpCdBody &, const hkpCollisionInput &, hkpConstraintOwner &) {}
     virtual void invalidateTim(const hkpCollisionInput &);
     virtual void warpTime(float, float, const hkpCollisionInput &);
     virtual void removePoint(unsigned short);

@@ -119,8 +119,11 @@ private:
     // The place in the ring buffer that comes auiCount objects after apCurrent.
     template <class T>
     const T *NextMemPoint(const T *apCurrent, unsigned int auiCount) {
-        apCurrent += auiCount;
-        return reinterpret_cast<const unsigned char *>(apCurrent) >= pBuffer + uiBufferSize ? reinterpret_cast<const T *>(pBuffer) : apCurrent;
+        const T *pnext = apCurrent;
+        pnext += auiCount;
+        if (reinterpret_cast<const unsigned char *>(pnext) >= pBuffer + uiBufferSize)
+            pnext = reinterpret_cast<const T *>(pBuffer);
+        return pnext;
     }
 
     BSPerfBudget::DataCollection::_FrameInfo *NextFrame();

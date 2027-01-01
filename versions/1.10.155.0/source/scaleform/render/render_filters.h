@@ -1,4 +1,6 @@
 #pragma once
+#include <math.h>
+#include "scaleform/render/render_twips.h"
 #include "scaleform/kernel/sf_array.h"
 #include "scaleform/kernel/sf_refcount.h"
 #include "scaleform/render/render_color.h"
@@ -29,8 +31,13 @@ protected:
 
 class BlurFilterImpl : public Scaleform::Render::Filter {
 public:
-    BlurFilterImpl(Scaleform::Render::FilterType, const Scaleform::Render::BlurFilterParams &);
-    BlurFilterImpl(Scaleform::Render::FilterType);
+    BlurFilterImpl(Scaleform::Render::FilterType type) : Filter(type) {
+        Params.Mode &= ~BlurFilterParams::Mode_FilterMask;
+        Params.Mode |= type;
+        Distance = Angle = 0.0f;
+    }
+
+    BlurFilterImpl(Scaleform::Render::FilterType type, const Scaleform::Render::BlurFilterParams &params) : Filter(type), Params(params), Distance(0.0f), Angle(0.0f) { }
     Scaleform::Render::BlurFilterParams & GetParams() { return Params; }
     const Scaleform::Render::BlurFilterParams & GetParams() const { return Params; }
     void SetParams(const Scaleform::Render::BlurFilterParams &);
@@ -39,7 +46,12 @@ public:
     float GetDistance() const { return Distance; }
     float GetAngle() const { return Angle; }
     Scaleform::Render::Point<float> GetOffset() const;
-    void SetAngleDistance(float, float);
+    void SetAngleDistance(float angle, float distance) {
+        Angle = angle;
+        Distance = distance;
+        Params.Offset = Point<float>(cosf(angle) * distance, sinf(angle) * distance);
+    }
+
     virtual bool CanCacheAcrossTransform(bool, bool, bool) const;
 protected:
     Scaleform::Render::BlurFilterParams Params;  // 0x18
@@ -49,8 +61,13 @@ protected:
 
 class BlurFilter : public Scaleform::Render::BlurFilterImpl {
 public:
-    BlurFilter(const Scaleform::Render::BlurFilterParams &);
-    BlurFilter(float, float, unsigned int);
+    BlurFilter(float blurX = 4.0f, float blurY = 4.0f, unsigned int passes = 1) : BlurFilterImpl(Filter_Blur) {
+        Params.BlurX = PixelsToTwips(blurX);
+        Params.BlurY = PixelsToTwips(blurY);
+        Params.Passes = passes;
+    }
+
+    BlurFilter(const Scaleform::Render::BlurFilterParams &params) : BlurFilterImpl(Filter_Blur, params) { }
     Scaleform::Render::BlurFilter & operator=(const Scaleform::Render::BlurFilter &);
     virtual Scaleform::Render::Filter * Clone(Scaleform::MemoryHeap *) const;
     virtual bool IsContributing() const;
@@ -58,8 +75,19 @@ public:
 
 class ShadowFilter : public Scaleform::Render::BlurFilterImpl {
 public:
-    ShadowFilter(const Scaleform::Render::BlurFilterParams &, float, float);
-    ShadowFilter(float, float, float, float, unsigned int);
+    ShadowFilter(float angle = 3.14159265f / 4, float distance = 4.0f, float blurX = 4.0f, float blurY = 4.0f, unsigned int passes = 1) :
+        BlurFilterImpl(Filter_Shadow) {
+        Params.BlurX = PixelsToTwips(blurX);
+        Params.BlurY = PixelsToTwips(blurY);
+        Params.Passes = passes;
+        SetAngleDistance(angle, PixelsToTwips(distance));
+        Params.Colors[0].SetColor(0, 0, 0, 255);
+    }
+
+    ShadowFilter(const Scaleform::Render::BlurFilterParams &params, float angle, float distance) : BlurFilterImpl(Filter_Shadow, params) {
+        SetAngleDistance(angle, PixelsToTwips(distance));
+    }
+
     Scaleform::Render::ShadowFilter & operator=(const Scaleform::Render::ShadowFilter &);
     virtual Scaleform::Render::Filter * Clone(Scaleform::MemoryHeap *) const;
     virtual bool IsContributing() const;
@@ -68,8 +96,16 @@ public:
 
 class GlowFilter : public Scaleform::Render::BlurFilterImpl {
 public:
-    GlowFilter(const Scaleform::Render::BlurFilterParams &);
-    GlowFilter(float, float, unsigned int);
+    GlowFilter(float blurX = 6.0f, float blurY = 6.0f, unsigned int passes = 1) : BlurFilterImpl(Filter_Glow) {
+        Params.BlurX = PixelsToTwips(blurX);
+        Params.BlurY = PixelsToTwips(blurY);
+        Params.Passes = passes;
+        Params.Offset = Point<float>(0.0f, 0.0f);
+        Params.Colors[0].SetColor(255, 0, 0, 255);
+        Params.Strength = 2.0f;
+    }
+
+    GlowFilter(const Scaleform::Render::BlurFilterParams &params) : BlurFilterImpl(Filter_Glow, params) { }
     Scaleform::Render::GlowFilter & operator=(const Scaleform::Render::GlowFilter &);
     virtual Scaleform::Render::Filter * Clone(Scaleform::MemoryHeap *) const;
     virtual bool IsContributing() const;
@@ -77,8 +113,20 @@ public:
 
 class BevelFilter : public Scaleform::Render::BlurFilterImpl {
 public:
-    BevelFilter(const Scaleform::Render::BlurFilterParams &, float, float);
-    BevelFilter(float, float, unsigned int);
+    BevelFilter(float blurX = 4.0f, float blurY = 4.0f, unsigned int passes = 1) : BlurFilterImpl(Filter_Bevel) {
+        Params.BlurX = PixelsToTwips(blurX);
+        Params.BlurY = PixelsToTwips(blurY);
+        Params.Passes = passes;
+        SetAngleDistance(3.14159265f / 4, PixelsToTwips(4.0f));
+        Params.Mode |= BlurFilterParams::Mode_Inner | BlurFilterParams::Mode_Highlight;
+        Params.Colors[0].SetColor(0, 0, 0, 255);
+        Params.Colors[1].SetColor(255, 255, 255, 255);
+    }
+
+    BevelFilter(const Scaleform::Render::BlurFilterParams &params, float angle, float distance) : BlurFilterImpl(Filter_Bevel, params) {
+        SetAngleDistance(angle, PixelsToTwips(distance));
+    }
+
     Scaleform::Render::BevelFilter & operator=(const Scaleform::Render::BevelFilter &);
     virtual Scaleform::Render::Filter * Clone(Scaleform::MemoryHeap *) const;
     virtual bool IsContributing() const;
@@ -122,7 +170,11 @@ public:
         DisplacementMode_Color,
         DisplacementMode_Count,
     };
-    DisplacementMapFilter(Scaleform::Render::Image *, Scaleform::Render::Point<float>, Scaleform::Render::DrawableImage::ChannelBits, Scaleform::Render::DrawableImage::ChannelBits, Scaleform::Render::DisplacementMapFilter::DisplacementMode, float, float, Scaleform::Render::Color);
+    DisplacementMapFilter(Scaleform::Render::Image *pimage = NULL, Scaleform::Render::Point<float> mapPoint = Scaleform::Render::Point<float>(0.0f),
+                          Scaleform::Render::DrawableImage::ChannelBits componentX = Scaleform::Render::DrawableImage::Channel_Red,
+                          Scaleform::Render::DrawableImage::ChannelBits componentY = Scaleform::Render::DrawableImage::Channel_Red,
+                          Scaleform::Render::DisplacementMapFilter::DisplacementMode mode = DisplacementMode_Wrap, float scaleX = 0.0f,
+                          float scaleY = 0.0f, Scaleform::Render::Color color = Scaleform::Render::Color(0));
     virtual bool IsContributing() const { return true; }
     virtual bool CanCacheAcrossTransform(bool abValue, bool abValue2, bool abValue3) const { return !abValue3; }
     virtual Scaleform::Render::Filter * Clone(Scaleform::MemoryHeap *) const;

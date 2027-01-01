@@ -102,6 +102,7 @@ protected:
 
 class CombatCoveredPathParameters {
 public:
+    CombatCoveredPathParameters() : fAdvanceDistance(0.0f), fActorHeading(0.0f) {}
     CombatCoveredPathParameters(float afAdvanceDistance, float afStopDistance, float afActorHeading, unsigned int auiCoverKey)
         : fAdvanceDistance(afAdvanceDistance), fStopDistance(afStopDistance), fActorHeading(afActorHeading), uiCoverKey(auiCoverKey) {}
     float QAdvanceDistance() const { return fAdvanceDistance; }

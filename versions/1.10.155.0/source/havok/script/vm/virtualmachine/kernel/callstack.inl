@@ -58,12 +58,12 @@ __forceinline HksObject * CallStack::adjustLuaParams(lua_State * state, HksClosu
 }
 
 template <int IS_LUA>
-inline HksObject * CallStack::functionCall(lua_State * state, int numExpectedReturns, HksObject * function, HksObject * top, const hksInstruction * returnAddress) {
+__forceinline HksObject * CallStack::functionCall_forceinlined(lua_State * state, int numExpectedReturns, HksObject * function, HksObject * top, const hksInstruction * returnAddress) {
     ActivationRecord & record = pushRecord(state);
     record.m_base = state->m_apistack.base;
-    record.m_numExpectedReturns = numExpectedReturns;
     record.m_tailCallDepth = 0;
     record.m_numVarargs = 0;
+    record.m_numExpectedReturns = numExpectedReturns;
     record.m_returnAddress = returnAddress;
     if (IS_LUA)
         return adjustLuaParams(state, function->v.closure, function, top);
@@ -77,7 +77,12 @@ inline HksObject * CallStack::functionCall(lua_State * state, int numExpectedRet
     return base;
 }
 
-inline HksObject * CallStack::functionReturn(lua_State * state, int numReturns, HksObject * results, bool isLua) {
+template <int IS_LUA>
+inline HksObject * CallStack::functionCall(lua_State * state, int numExpectedReturns, HksObject * function, HksObject * top, const hksInstruction * returnAddress) {
+    return functionCall_forceinlined<IS_LUA>(state, numExpectedReturns, function, top, returnAddress);
+}
+
+__forceinline HksObject * CallStack::functionReturn(lua_State * state, int numReturns, HksObject * results, bool isLua) {
     HksClosure * closure;
     const hksInstruction * returnAddress;
     return functionReturn(state, numReturns, results, isLua, closure, returnAddress);

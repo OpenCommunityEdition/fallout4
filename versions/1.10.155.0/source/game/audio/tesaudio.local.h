@@ -261,9 +261,21 @@ public:
     virtual void UpdateCachedVal(const Setting &);
 };
 
+extern unsigned short usDialogDuckingFadeDownMS;
+extern unsigned short usDialogDuckingFadeUpMS;
+
 class DuckingAttenManager {
 public:
     DuckingAttenManager();
+
+    template <class FadeFunc>
+    void Update(unsigned short aNewAtten, const FadeFunc &aFadeFunc) {
+        if (aNewAtten != CurrentAtten) {
+            aFadeFunc(aNewAtten, aNewAtten > CurrentAtten ? usDialogDuckingFadeDownMS : usDialogDuckingFadeUpMS);
+            CurrentAtten = aNewAtten;
+        }
+    }
+
 private:
     unsigned short CurrentAtten;
 };

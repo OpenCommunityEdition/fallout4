@@ -37,6 +37,8 @@ public:
     template <int IS_LUA>
     hkbInternal::HksObject * functionCall(hkbInternal::lua_State *, int, hkbInternal::HksObject *, hkbInternal::HksObject *, const hkbInternal::hksInstruction *);
     template <int IS_LUA>
+    hkbInternal::HksObject * functionCall_forceinlined(hkbInternal::lua_State *, int, hkbInternal::HksObject *, hkbInternal::HksObject *, const hkbInternal::hksInstruction *);
+    template <int IS_LUA>
     hkbInternal::HksObject * cFunctionReturn(hkbInternal::lua_State *, int);
     void functionTailCall(hkbInternal::lua_State *, hkbInternal::HksObject *, hkbInternal::HksObject *);
     void saveCurrentPC(const hkbInternal::hksInstruction *);

@@ -24,7 +24,7 @@ public:
         sVisualLevel = -1000;
         sSoundLevel = -1000;
     }
-    int QDetectionLevel() const { return sVisualLevel > sSoundLevel ? sVisualLevel : sSoundLevel; }
+    int QDetectionLevel() const { return BSMAX(sVisualLevel, sSoundLevel); }
     int QVisualDetectionLevel() const { return sVisualLevel; }
     int QSoundDetectionLevel() const { return sSoundLevel; }
     void SetDetectionLevels(int aiVisualLevel, int aiSoundLevel) {

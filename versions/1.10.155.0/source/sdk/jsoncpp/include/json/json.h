@@ -125,7 +125,7 @@ public:
     Value(__int64);
     Value(unsigned int);
     Value(int);
-    Value(Json::ValueType);
+    Value(Json::ValueType type = nullValue);
     ~Value();
     Json::Value & operator=(Json::Value);
     void swap(Json::Value &);

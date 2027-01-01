@@ -414,7 +414,7 @@ public:
     const BSTArray<BSFixedString> &GetPhonemeNames() const { return pPhonemeTargetsA; }
     bool QNoKnockedDowns() const { return (Data.iFlags & 0x400000) != 0; }
     bool QCantOpenDoors() const { return (Data.iFlags & 0x100000) != 0; }
-    bool QAllowPCDialogue() const { return (Data.iFlags & 0x200000) != 0; }
+    bool QAllowPCDialogue() const { return (Data.iFlags & 0x200000) ? true : false; }
     bool QAllowPickPocket() const { return (Data.iFlags & 0x800000) != 0; }
     void SetXPValue(short);
     short QXPValue() const { return Data.sXPValue; }

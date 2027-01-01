@@ -60,10 +60,11 @@ struct DebugVariableViewerTypedFactory : public DebugVariableViewerFactory {
     }
 
     virtual bool UpdateVariable(DebugVariableViewer &arViewer, const void *apRawValue, unsigned int aiRawValueSize) const {
+        bool bresult = false;
         BSASSERT(160, apRawValue, "nullptr value ptr");
         if (aiRawValueSize == sizeof(T))
-            return static_cast<DebugVariableViewerTyped<T> &>(arViewer).Update(*static_cast<const T *>(apRawValue));
-        return false;
+            bresult = static_cast<DebugVariableViewerTyped<T> &>(arViewer).Update(*static_cast<const T *>(apRawValue));
+        return bresult;
     }
 };
 

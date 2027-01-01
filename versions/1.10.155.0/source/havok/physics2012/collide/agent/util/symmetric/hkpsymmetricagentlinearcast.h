@@ -1,6 +1,7 @@
 #pragma once
 #include "havok/common/base/math/vector/hkvector4f.h"
 #include "havok/common/base/memory/router/hkmemoryrouter.h"
+#include "havok/physics2012/collide/agent/hkpprocesscollisionoutput.h"
 #include "havok/physics2012/collide/agent/query/hkpcdbodypaircollector.h"
 #include "havok/physics2012/collide/agent/query/hkpcdpointcollector.h"
 
@@ -13,13 +14,37 @@ struct hkpCdPoint;
 struct hkpCollisionInput;
 struct hkpLinearCastCollisionInput;
 struct hkpProcessCollisionInput;
-struct hkpProcessCollisionOutput;
+
+class hkpSymmetricAgentFlipCollector : public hkpCdPointCollector {
+public:
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkpSymmetricAgentFlipCollector);
+    hkpSymmetricAgentFlipCollector(hkpCdPointCollector &collector) : m_collector(collector) {}
+    virtual void addCdPoint(const hkpCdPoint &);
+    hkpCdPointCollector &m_collector;
+};
+
+class hkpSymmetricAgentFlipCastCollector : public hkpCdPointCollector {
+public:
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkpSymmetricAgentFlipCastCollector);
+    hkpSymmetricAgentFlipCastCollector(const hkVector4f &path, hkpCdPointCollector &collector) : m_path(path), m_collector(collector) {}
+    virtual void addCdPoint(const hkpCdPoint &);
+    hkVector4f m_path;
+    hkpCdPointCollector &m_collector;
+};
+
+class hkpSymmetricAgentFlipBodyCollector : public hkpCdBodyPairCollector {
+public:
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkpSymmetricAgentFlipBodyCollector);
+    hkpSymmetricAgentFlipBodyCollector(hkpCdBodyPairCollector &collector) : m_collector(collector) {}
+    virtual void addCdBodyPair(const hkpCdBody &, const hkpCdBody &);
+    hkpCdBodyPairCollector &m_collector;
+};
 
 template <class T>
 class hkpSymmetricAgentLinearCast : public T {
 public:
     hkpSymmetricAgentLinearCast(const hkpCdBody &, const hkpCdBody &, const hkpCollisionInput &, hkpContactMgr *);
-    hkpSymmetricAgentLinearCast(hkpContactMgr *);
+    hkpSymmetricAgentLinearCast(hkpContactMgr *mgr) : T(mgr) {}
     virtual void getPenetrations(const hkpCdBody &, const hkpCdBody &, const hkpCollisionInput &, hkpCdBodyPairCollector &);
     static void staticGetPenetrations(const hkpCdBody &, const hkpCdBody &, const hkpCollisionInput &, hkpCdBodyPairCollector &);
     virtual void getClosestPoints(const hkpCdBody &, const hkpCdBody &, const hkpCollisionInput &, hkpCdPointCollector &);
@@ -29,27 +54,5 @@ public:
     virtual void updateShapeCollectionFilter(const hkpCdBody &, const hkpCdBody &, const hkpCollisionInput &, hkpConstraintOwner &);
 };
 
-class hkpSymmetricAgentFlipCollector : public hkpCdPointCollector {
-public:
-    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkpSymmetricAgentFlipCollector);
-    hkpSymmetricAgentFlipCollector(hkpCdPointCollector &);
-    virtual void addCdPoint(const hkpCdPoint &);
-    hkpCdPointCollector &m_collector;
-};
-
-class hkpSymmetricAgentFlipCastCollector : public hkpCdPointCollector {
-public:
-    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkpSymmetricAgentFlipCastCollector);
-    hkpSymmetricAgentFlipCastCollector(const hkVector4f &, hkpCdPointCollector &);
-    virtual void addCdPoint(const hkpCdPoint &);
-    hkVector4f m_path;
-    hkpCdPointCollector &m_collector;
-};
-
-class hkpSymmetricAgentFlipBodyCollector : public hkpCdBodyPairCollector {
-public:
-    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkpSymmetricAgentFlipBodyCollector);
-    hkpSymmetricAgentFlipBodyCollector(hkpCdBodyPairCollector &);
-    virtual void addCdBodyPair(const hkpCdBody &, const hkpCdBody &);
-    hkpCdBodyPairCollector &m_collector;
-};
+#include "havok/physics2012/collide/agent/query/hkplinearcastcollisioninput.h"
+#include "havok/physics2012/collide/agent/util/symmetric/hkpsymmetricagentlinearcast.inl"

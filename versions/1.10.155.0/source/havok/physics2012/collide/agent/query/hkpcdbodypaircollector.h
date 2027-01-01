@@ -6,12 +6,12 @@ class hkpCdBody;
 
 class hkpCdBodyPairCollector {
 public:
-    virtual ~hkpCdBodyPairCollector();
+    virtual ~hkpCdBodyPairCollector() {}
     virtual void addCdBodyPair(const hkpCdBody &, const hkpCdBody &) = 0;
-    virtual void reset();
+    virtual void reset() { m_earlyOut = false; }
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkpCdBodyPairCollector);
-    hkpCdBodyPairCollector();
-    hkBool getEarlyOut() const;
+    hkpCdBodyPairCollector() : m_earlyOut(false) {}
+    hkBool getEarlyOut() const { return m_earlyOut; }
 protected:
     hkBool m_earlyOut;
 };

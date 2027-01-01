@@ -140,6 +140,10 @@ protected:
     unsigned char SavedDegradeLevel;
     bool m_bIsDDX : 1;
     bool m_bIsSRGB : 1;
+#ifdef BETAVERSION
+public:
+    static unsigned int QTextureCount();
+#endif
 };
 
 #include "gamebryo/corelibs/nimain/nitexture.inl"

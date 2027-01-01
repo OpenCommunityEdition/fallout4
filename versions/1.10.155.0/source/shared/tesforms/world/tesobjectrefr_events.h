@@ -1498,6 +1498,12 @@ void UnregisterForTerminalMenuItemRun(BSTEventSink<TerminalMenuItemRunEvent> *ap
 void UnregisterForTopicInfo(BSTEventSink<TESTopicInfoEvent> *apSink);
 void UnregisterForTrackedStatsEvent(BSTEventSink<TESTrackedStatsEvent> *apSink);
 void UnregisterForTranslationEvent(BSTEventSink<TESObjectREFRTranslationEvent> *apSink);
+void SendScene(unsigned int auiSceneFormID, TESSceneEvent::SceneEventType aeType, unsigned short ausQuestStageID,
+               const BSTSmartPointer<REFREventCallbacks::IEventCallback> &apCallback);
+void SendSceneAction(unsigned int auiSceneFormID, unsigned int auiActionID, unsigned int auiQuestFormID, unsigned int auiAliasID,
+                     unsigned short ausQuestStageID, const BSTSmartPointer<REFREventCallbacks::IEventCallback> &apCallback);
+void SendScenePhase(unsigned int auiSceneFormID, unsigned int auiPhaseIndex, TESScenePhaseEvent::ScenePhaseEventType aeType,
+                    unsigned short ausQuestStageID, const BSTSmartPointer<REFREventCallbacks::IEventCallback> &apCallback);
 void SendTranslationEvent(const NiPointer<TESObjectREFR> &aspRef, TESObjectREFRTranslationEvent::REFR_TRANSLATION_EVENT_TYPE aeType);
 void UnregisterForTrapHit(BSTEventSink<TESTrapHitEvent> *apSink);
 void UnregisterForTrigger(BSTEventSink<TESTriggerEvent> *apSink);

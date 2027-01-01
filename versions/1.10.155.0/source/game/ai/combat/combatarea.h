@@ -157,6 +157,7 @@ public:
     public:
         Area(const IAIWorldLocation * apWorldLocation);
         bool QValid() const { return pSpace != 0; }
+        BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > QRef() const { return hRef; }
     protected:
         CombatMathUtilities::GenericShape Shape;  // 0x0
         TESForm * pSpace;  // 0xa0

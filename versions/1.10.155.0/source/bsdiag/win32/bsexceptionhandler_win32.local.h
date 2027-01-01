@@ -9,6 +9,8 @@ namespace BSCoreMessage { struct Event; }
 
 namespace {
 
+class StackWalkerInternal;
+
 class StackWalker {
 public:
     enum StackWalkOptions {

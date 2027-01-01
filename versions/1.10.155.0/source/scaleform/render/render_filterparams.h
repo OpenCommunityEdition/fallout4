@@ -34,8 +34,8 @@ struct BlurFilterParams {
     BlurFilterParams(unsigned int, float, float, unsigned int, float);
     BlurFilterParams(unsigned int, float, float, unsigned int, Scaleform::Render::Point<float>, Scaleform::Render::Color, float);
     BlurFilterParams() : Mode(0), Passes(1), BlurX(100), BlurY(100), Offset(0), Strength(1.0f) {
-        Colors[0] = Color(0, 0, 0, 255);
-        Colors[1] = Color(0, 0, 0, 0);
+        Colors[0].SetColor(0, 0, 0, 255);
+        Colors[1].SetColor(0, 0, 0, 0);
     }
     bool operator==(const BlurFilterParams &other) const {
         return Mode == other.Mode && BlurX == other.BlurX && BlurY == other.BlurY && Passes == other.Passes;
