@@ -20,7 +20,7 @@ public:
         : hclBufferDefinition(flag), m_staticPositions(flag), m_staticNormals(flag), m_staticTangents(flag), m_staticBiTangents(flag),
           m_triangleIndices(flag) {}
 
-    hclStaticShadowBufferDefinition() {}
+    hclStaticShadowBufferDefinition();
     virtual hkBool checkBufferValidity(const hclBuffer *) const;
     void _initBufferLayout();
     static const hkInternalClassMember Members[0];

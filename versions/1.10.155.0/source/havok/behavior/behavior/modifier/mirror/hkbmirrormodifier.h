@@ -17,11 +17,11 @@ class hkbMirrorModifier : public hkbModifier {
 public:
     HK_DECLARE_CLASS_ALLOCATOR(hkbMirrorModifier);
     static const hkClass & staticClass();
-    hkbMirrorModifier(hkFinishLoadedObjectFlag flag) : hkbModifier(flag) {}
+    hkbMirrorModifier(hkFinishLoadedObjectFlag flag);
 protected:
     hkbMirrorModifier(const hkbMirrorModifier &);
 public:
-    hkbMirrorModifier() : hkbModifier(HKB_NODE_TYPE_MIRROR_MODIFIER), m_isAdditive(false) {}
+    hkbMirrorModifier();
     virtual hkbNode * cloneNode(hkbBehaviorGraph &) const;
     virtual void modify(const hkbContext &, hkbGeneratorOutput &);
     virtual void predictiveModify(const hkbContext &, hkbGeneratorOutput &, float);

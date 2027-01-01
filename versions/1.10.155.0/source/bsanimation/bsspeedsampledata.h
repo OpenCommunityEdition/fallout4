@@ -1,5 +1,7 @@
 #pragma once
+#include <float.h>
 #include "bscore/bstarray.h"
+#include "gamebryo/corelibs/nimain/nipoint2.h"
 
 class BSTArrayHeapAllocator;
 class NiBinaryStream;
@@ -13,7 +15,9 @@ struct BSSpeedSampleStateData {
         float fDirection;  // 0x18
     };
     BSSpeedSampleStateData(const BSSpeedSampleStateData & arCopyFrom);
+
     BSSpeedSampleStateData();
+
     BSSpeedSampleStateData & operator=(const BSSpeedSampleStateData & arCopyFrom);
     void LoadBinary(NiBinaryStream & arStream);
     BSTArray<BSSpeedSampleStateData::DirectionSampleData, BSTArrayHeapAllocator> DirSampleA;  // 0x0

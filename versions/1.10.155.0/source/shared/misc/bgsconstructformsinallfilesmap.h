@@ -26,8 +26,8 @@ enum CONSTRUCT_FLAGS {
 };
 
 struct ConstructFormData {
-    ConstructFormData(unsigned int);
-    ConstructFormData(TESForm * apForm, unsigned int aiFlags);
+    ConstructFormData(unsigned int) : pForm(0), iFlags(0) {}
+    ConstructFormData(TESForm *apForm, unsigned int aiFlags) : pForm(apForm), iFlags(aiFlags) {}
     ConstructFormData() : pForm(0), iFlags(0) {}
     void SetFlag(unsigned int);
     bool GetFlag(unsigned int aiFlags) const { return (iFlags & aiFlags) != 0; }

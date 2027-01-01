@@ -36,7 +36,7 @@ public:
     bool HasNameMap() const;
     void GetNameMap(BSTSmartPointer<BGSPackageDataNameMap, BSTSmartPointerIntrusiveRefCount> & arspNameMap) const;
     const BGSPackageDataList & QData() const { return Data; }
-    const TESPackage * QTemplateParent() const;
+    const TESPackage *QTemplateParent() const { return pTemplateParent; }
     const char * GetName(const IPackageData * apPackData) const;
     bool GetPublic(const IPackageData *) const;
     void SetName(const IPackageData * apPackData, const char * acName);

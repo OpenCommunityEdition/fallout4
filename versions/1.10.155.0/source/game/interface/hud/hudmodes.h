@@ -33,7 +33,8 @@ struct HUDModeEvent {
 };
 
 struct HUDModeInitParams {
-    HUDModeInitParams(const HUDModeType *apValidHUDModes, unsigned int aNumHUDModes, POWER_ARMOR_HUD_VISIBILITY_RULE aePowerArmorHUDVisibilityRule)
+    HUDModeInitParams(const HUDModeType *apValidHUDModes, unsigned int aNumHUDModes,
+                      POWER_ARMOR_HUD_VISIBILITY_RULE aePowerArmorHUDVisibilityRule)
         : pValidHUDModes(apValidHUDModes), NumHUDModes(aNumHUDModes), ePowerArmorHUDVisibilityRule(aePowerArmorHUDVisibilityRule) {}
 
     const HUDModeType *pValidHUDModes;

@@ -17,7 +17,7 @@ public:
     HK_DECLARE_CLASS_ALLOCATOR(hclBufferDefinition);
     static const hkClass & staticClass();
     hclBufferDefinition(hkFinishLoadedObjectFlag flag) : hkReferencedObject(flag), m_name(flag), m_bufferLayout(flag) {}
-    hclBufferDefinition() : m_type(0), m_subType(-1), m_numVertices(0), m_numTriangles(0) {}
+    hclBufferDefinition();
     static const hkInternalClassMember Members[0];
     hkStringPtr m_name;  // 0x10
     int m_type;  // 0x18

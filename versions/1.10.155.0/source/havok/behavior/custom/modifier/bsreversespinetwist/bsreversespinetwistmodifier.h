@@ -21,8 +21,8 @@ struct hkInternalClassMember;
 struct BSSpringState {
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(BSSpringState);
     static const hkClass & staticClass();
-    BSSpringState(hkFinishLoadedObjectFlag flag) {}
-    BSSpringState() : m_SpringConstant(1e+01f), m_IN_ValueToSmooth(0.0f), m_Current(0.0f), m_Equilibrium(0.0f), m_Velocity(0.0f) {}
+    BSSpringState(hkFinishLoadedObjectFlag flag);
+    BSSpringState();
     float Update(const float, const float, const float);
     static const hkInternalClassMember Members[0];
     float m_SpringConstant;  // 0x0
@@ -36,7 +36,7 @@ class BSReverseSpineTwistModifier : public hkbModifier {
 public:
     HK_DECLARE_CLASS_ALLOCATOR(BSReverseSpineTwistModifier);
     static const hkClass & staticClass();
-    BSReverseSpineTwistModifier(hkFinishLoadedObjectFlag flag) : hkbModifier(flag), m_SpringZ(flag), m_parentOfBone0ToCOMIndices(flag) {}
+    BSReverseSpineTwistModifier(hkFinishLoadedObjectFlag flag);
 protected:
     BSReverseSpineTwistModifier(const BSReverseSpineTwistModifier &);
 public:

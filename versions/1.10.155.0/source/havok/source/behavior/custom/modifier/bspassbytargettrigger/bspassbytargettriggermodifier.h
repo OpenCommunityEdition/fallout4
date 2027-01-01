@@ -21,7 +21,7 @@ public:
 protected:
     BSPassByTargetTriggerModifier(const BSPassByTargetTriggerModifier &);
 public:
-    BSPassByTargetTriggerModifier(hkFinishLoadedObjectFlag flag) : hkbModifier(flag), m_triggerEvent(flag) {}
+    BSPassByTargetTriggerModifier(hkFinishLoadedObjectFlag flag);
     BSPassByTargetTriggerModifier();
     virtual bool isValid(const hkbCharacter *, hkStringPtr &) const;
     virtual hkbNode * cloneNode(hkbBehaviorGraph &) const;

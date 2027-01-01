@@ -11,17 +11,17 @@ class ScriptLocals;
 
 class ScriptEffect : public ActiveEffect {
 public:
-    ScriptEffect(Actor * apCaster, MagicItem * apSpell, EffectItem * apEffect);
+    ScriptEffect(Actor *apCaster, MagicItem *apSpell, EffectItem *apEffect);
     virtual ~ScriptEffect();
     virtual void ClearTargetImpl();
-    static ActiveEffect * Instantiate(Actor * apCaster, MagicItem * apSpell, EffectItem * apEffect);
-    Script * GetScript();
+    static ActiveEffect *Instantiate(Actor *apCaster, MagicItem *apSpell, EffectItem *apEffect);
+    Script *GetScript();
     virtual void Start();
     virtual void Finish();
     virtual void Update(float afSecondsElapsed);
-    virtual void SaveGame(BGSSaveFormBuffer * apSaveGameBuffer) const;
-    virtual void LoadGame(BGSLoadFormBuffer * apLoadGameBuffer);
+    virtual void SaveGame(BGSSaveFormBuffer *apSaveGameBuffer) const;
+    virtual void LoadGame(BGSLoadFormBuffer *apLoadGameBuffer);
 private:
-    Script * pScript;  // 0x98
-    ScriptLocals * pEffectLocals;  // 0xa0
+    Script *pScript;
+    ScriptLocals *pEffectLocals;
 };

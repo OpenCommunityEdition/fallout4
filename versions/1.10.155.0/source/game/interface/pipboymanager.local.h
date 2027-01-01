@@ -17,9 +17,9 @@ public:
     BSContainer::ForEachResult operator()(const BSTSmartPointer<BShkbAnimationGraph, BSTSmartPointerIntrusiveRefCount> &);
 private:
     PipboyListeningFunctor & operator=(const PipboyListeningFunctor &);
-    BSTEventSink<BSAnimationGraphEvent> & rPipboySink;  // 0x0
-    bool bListen;  // 0x8
-    bool bThird;  // 0x9
+    BSTEventSink<BSAnimationGraphEvent> &rPipboySink;
+    bool bListen;
+    bool bThird;
 };
 
 }  // namespace

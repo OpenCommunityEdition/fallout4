@@ -21,26 +21,36 @@ namespace PlayerCharacterQuestEvent { struct Event; }
 namespace PlayerDifficultySettingChanged { struct Event; }
 namespace SPECIALMenuEvent { struct NameChangedEvent; }
 
-class PipboyPlayerInfoData : public PipboyDataGroup, public BSTEventSink<ActorValueEvents::ActorValueChangedEvent>, public BSTEventSink<BGSInventoryListEvent::Event>, public BSTEventSink<ActorEquipManagerEvent::Event>, public BSTEventSink<LevelIncrease::Event>, public BSTEventSink<PerkPointIncreaseEvent>, public BSTEventSink<PerkValueEvents::PerkEntryUpdatedEvent>, public BSTEventSink<HourPassed::Event>, public BSTEventSink<SPECIALMenuEvent::NameChangedEvent>, public BSTEventSink<PlayerUpdateEvent>, public BSTEventSink<BGSInventoryItemEvent::Event>, public BSTEventSink<PlayerActiveEffectChanged::Event>, public BSTEventSink<PlayerCharacterQuestEvent::Event>, public BSTEventSink<PlayerDifficultySettingChanged::Event> {
+class PipboyPlayerInfoData : public PipboyDataGroup, public BSTEventSink<ActorValueEvents::ActorValueChangedEvent>,
+        public BSTEventSink<BGSInventoryListEvent::Event>, public BSTEventSink<ActorEquipManagerEvent::Event>,
+        public BSTEventSink<LevelIncrease::Event>, public BSTEventSink<PerkPointIncreaseEvent>,
+        public BSTEventSink<PerkValueEvents::PerkEntryUpdatedEvent>, public BSTEventSink<HourPassed::Event>,
+        public BSTEventSink<SPECIALMenuEvent::NameChangedEvent>, public BSTEventSink<PlayerUpdateEvent>,
+        public BSTEventSink<BGSInventoryItemEvent::Event>, public BSTEventSink<PlayerActiveEffectChanged::Event>,
+        public BSTEventSink<PlayerCharacterQuestEvent::Event>, public BSTEventSink<PlayerDifficultySettingChanged::Event> {
     PipboyPlayerInfoData(const PipboyPlayerInfoData &);
 public:
-    PipboyPlayerInfoData(PipboyThrottleManager & arThrottleManager, PipboyObject & arPlayerInfoObject);
+    PipboyPlayerInfoData(PipboyThrottleManager &arThrottleManager, PipboyObject &arPlayerInfoObject);
     virtual void Populate(bool);
     virtual void DoClearData();
     virtual void DoClearSink();
-    const PipboyObject & QDataObject() const;
+    const PipboyObject &QDataObject() const;
 protected:
-    virtual BSEventNotifyControl ProcessEvent(const PlayerDifficultySettingChanged::Event &, BSTEventSource<PlayerDifficultySettingChanged::Event> *);
+    virtual BSEventNotifyControl ProcessEvent(const PlayerDifficultySettingChanged::Event &,
+                                              BSTEventSource<PlayerDifficultySettingChanged::Event> *);
     virtual BSEventNotifyControl ProcessEvent(const PlayerCharacterQuestEvent::Event &, BSTEventSource<PlayerCharacterQuestEvent::Event> *);
     virtual BSEventNotifyControl ProcessEvent(const PlayerActiveEffectChanged::Event &, BSTEventSource<PlayerActiveEffectChanged::Event> *);
     virtual BSEventNotifyControl ProcessEvent(const BGSInventoryItemEvent::Event &, BSTEventSource<BGSInventoryItemEvent::Event> *);
     virtual BSEventNotifyControl ProcessEvent(const PlayerUpdateEvent &, BSTEventSource<PlayerUpdateEvent> *);
-    virtual BSEventNotifyControl ProcessEvent(const SPECIALMenuEvent::NameChangedEvent &, BSTEventSource<SPECIALMenuEvent::NameChangedEvent> *);
+    virtual BSEventNotifyControl ProcessEvent(const SPECIALMenuEvent::NameChangedEvent &,
+                                              BSTEventSource<SPECIALMenuEvent::NameChangedEvent> *);
     virtual BSEventNotifyControl ProcessEvent(const HourPassed::Event &, BSTEventSource<HourPassed::Event> *);
-    virtual BSEventNotifyControl ProcessEvent(const PerkValueEvents::PerkEntryUpdatedEvent &, BSTEventSource<PerkValueEvents::PerkEntryUpdatedEvent> *);
+    virtual BSEventNotifyControl ProcessEvent(const PerkValueEvents::PerkEntryUpdatedEvent &,
+                                              BSTEventSource<PerkValueEvents::PerkEntryUpdatedEvent> *);
     virtual BSEventNotifyControl ProcessEvent(const ActorEquipManagerEvent::Event &, BSTEventSource<ActorEquipManagerEvent::Event> *);
     virtual BSEventNotifyControl ProcessEvent(const BGSInventoryListEvent::Event &, BSTEventSource<BGSInventoryListEvent::Event> *);
-    virtual BSEventNotifyControl ProcessEvent(const ActorValueEvents::ActorValueChangedEvent &, BSTEventSource<ActorValueEvents::ActorValueChangedEvent> *);
+    virtual BSEventNotifyControl ProcessEvent(const ActorValueEvents::ActorValueChangedEvent &,
+                                              BSTEventSource<ActorValueEvents::ActorValueChangedEvent> *);
     virtual BSEventNotifyControl ProcessEvent(const PerkPointIncreaseEvent &, BSTEventSource<PerkPointIncreaseEvent> *);
     virtual BSEventNotifyControl ProcessEvent(const LevelIncrease::Event &, BSTEventSource<LevelIncrease::Event> *);
 private:
@@ -76,5 +86,5 @@ public:
     static const BSFixedString CurrentHPGainKeySC;
 private:
     static const float UPDATE_THROTTLE_DELAY_MS;
-    PipboyObject & rPlayerInfoObject;  // 0x100
+    PipboyObject &rPlayerInfoObject;
 };

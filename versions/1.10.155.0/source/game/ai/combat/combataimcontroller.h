@@ -145,7 +145,10 @@ public:
     virtual void SaveGame(BGSSaveGameBuffer * apSaveGameBuffer) const;
     virtual void LoadGame(BGSLoadGameBuffer * apLoadGameBuffer);
     virtual unsigned int GetObjectType() const;
-    static unsigned int GetClassType();
+    static unsigned int GetClassType() {
+        static unsigned int uiclassType = CombatObjectBase::GenerateClassType("CombatAimController");
+        return uiclassType;
+    }
     static unsigned int CalculateOwnerID(TESForm * apForm, unsigned int auiID);
 protected:
     CombatController * pCombatController;  // 0x10
@@ -167,7 +170,10 @@ public:
     virtual void SaveGame(BGSSaveGameBuffer * apSaveGameBuffer) const;
     virtual void LoadGame(BGSLoadGameBuffer * apLoadGameBuffer);
     virtual unsigned int GetObjectType() const;
-    static unsigned int GetClassType();
+    static unsigned int GetClassType() {
+        static unsigned int uiclassType = CombatObjectBase::GenerateClassType("CombatTrackTargetAimController");
+        return uiclassType;
+    }
 protected:
     float fMaxDistance;  // 0x40
     bool bTrackLastSeen;  // 0x44
@@ -184,7 +190,10 @@ public:
     virtual void SaveGame(BGSSaveGameBuffer * apSaveGameBuffer) const;
     virtual void LoadGame(BGSLoadGameBuffer * apLoadGameBuffer);
     virtual unsigned int GetObjectType() const;
-    static unsigned int GetClassType();
+    static unsigned int GetClassType() {
+        static unsigned int uiclassType = CombatObjectBase::GenerateClassType("CombatMeleeAimController");
+        return uiclassType;
+    }
 protected:
     float fMinDistance;  // 0x48
 };
@@ -232,7 +241,10 @@ public:
     virtual void LoadGame(BGSLoadGameBuffer * apLoadGameBuffer);
     virtual void FinishLoadGame(BGSLoadGameBuffer * apLoadGameBuffer);
     virtual unsigned int GetObjectType() const;
-    static unsigned int GetClassType();
+    static unsigned int GetClassType() {
+        static unsigned int uiclassType = CombatObjectBase::GenerateClassType("CombatProjectileAimController");
+        return uiclassType;
+    }
 protected:
     void CalculateAimLocation(const NiPoint3 & arFireLocation, const NiPoint3 & arTargetAimLocation, NiPoint3 & arAimLocation);
     void CalculateAimLocation(const NiPoint3 & arFireLocation, TESObjectREFR & arTarget, const NiPoint3 & arTargetLocationOffset, bool abAnticipateTargetLocation, NiPoint3 & arTargetLocation, NiPoint3 & arAimLocation, float & arfImpactTime);
@@ -271,7 +283,10 @@ public:
     virtual void Update();
     void SetAttackingDisabled(bool abValue);
     virtual unsigned int GetObjectType() const;
-    static unsigned int GetClassType();
+    static unsigned int GetClassType() {
+        static unsigned int uiclassType = CombatObjectBase::GenerateClassType("CombatDisableAimController");
+        return uiclassType;
+    }
 };
 
 class CombatMatchTargetAimController : public CombatAimController {
@@ -280,7 +295,10 @@ public:
     CombatMatchTargetAimController();
     virtual void Update();
     virtual unsigned int GetObjectType() const;
-    static unsigned int GetClassType();
+    static unsigned int GetClassType() {
+        static unsigned int uiclassType = CombatObjectBase::GenerateClassType("CombatMatchTargetAimController");
+        return uiclassType;
+    }
 };
 
 class CombatProjectileDebugData : public CombatObject {

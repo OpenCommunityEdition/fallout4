@@ -19,7 +19,7 @@ public:
     hkbModifierWrapper(hkFinishLoadedObjectFlag flag) : hkbModifier(flag), m_modifier(flag) {}
 protected:
     hkbModifierWrapper(const hkbModifierWrapper &);
-    hkbModifierWrapper(hkbNodeType type) : hkbModifier(type) {}
+    hkbModifierWrapper(hkbNodeType type);
 public:
     virtual ~hkbModifierWrapper();
     virtual bool isValid(const hkbCharacter *, hkStringPtr &) const;

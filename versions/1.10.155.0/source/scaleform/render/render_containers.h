@@ -752,9 +752,7 @@ public:
     }
 
     UInt32 operator[](unsigned i) const {
-        if (i >= Size)
-            return 0;
-        return pData[i >> 5] & (1 << (i & 31));
+        return (i < Size) ? (pData[i >> 5] & (1 << (i & 31))) : 0;
     }
 
     // The index of the first bit from i on that is set, or the size.

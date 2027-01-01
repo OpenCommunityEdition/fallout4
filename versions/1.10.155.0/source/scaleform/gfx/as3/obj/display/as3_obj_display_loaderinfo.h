@@ -1,6 +1,8 @@
 #pragma once
 #include "scaleform/gfx/as3/abc/as3_abc_type.h"
 #include "scaleform/gfx/as3/as3_object.h"
+#include "scaleform/gfx/as3/obj/display/as3_obj_display_displayobject.h"
+#include "scaleform/gfx/as3/obj/display/as3_obj_display_loader.h"
 #include "scaleform/gfx/as3/obj/events/as3_obj_events_eventdispatcher.h"
 
 namespace Scaleform { template <class T> class Pickable; }

@@ -54,6 +54,8 @@ protected:
 struct hknpSpaceSplitterData {
     class Int64Vector4 {
     public:
+        template <int N>
+        __int64 getComponent() const;
         void setZero();
         void add(const hkIntVector &);
         void add(const Int64Vector4 &);

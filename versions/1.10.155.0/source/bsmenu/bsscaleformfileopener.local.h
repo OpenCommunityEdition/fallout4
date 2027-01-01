@@ -8,6 +8,15 @@ template <class T> struct BSTSmartPointerIntrusiveRefCount;
 namespace BSResource { class Stream; struct ID; template <class T, class U> class Entry; template <class T> class EntryDB; }
 namespace ScaleformFile { struct DBTraits; struct FileData; }
 
+namespace BSResource {
+template <> struct FactoryRequestQueueSize<ScaleformFile::DBTraits> {
+    enum { Value = 2 };
+};
+template <> struct FactoryReleaseSteps<ScaleformFile::DBTraits> {
+    enum { Value = 2 };
+};
+}
+
 namespace ScaleformFile {
 
 struct FileData {

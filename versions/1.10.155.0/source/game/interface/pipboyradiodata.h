@@ -12,10 +12,11 @@ class PipboyThrottleManager;
 template <class T> class BSTEventSource;
 namespace RadioManager { struct PipboyFrequencyDetectionEvent; struct PipboyRadioTuningEvent; }
 
-class PipboyRadioData : public PipboyDataGroup, public BSTEventSink<RadioManager::PipboyFrequencyDetectionEvent>, public BSTEventSink<RadioManager::PipboyRadioTuningEvent> {
+class PipboyRadioData : public PipboyDataGroup, public BSTEventSink<RadioManager::PipboyFrequencyDetectionEvent>,
+        public BSTEventSink<RadioManager::PipboyRadioTuningEvent> {
     PipboyRadioData(const PipboyRadioData &);
 public:
-    PipboyRadioData(PipboyThrottleManager & arThrottleManager, PipboyArray & arRadioStationArray);
+    PipboyRadioData(PipboyThrottleManager &arThrottleManager, PipboyArray &arRadioStationArray);
 
     template <class Functor>
     void ForEachRadioStation(const Functor &arFunc) const {
@@ -26,10 +27,12 @@ public:
     virtual void Populate(bool);
     virtual void DoClearData();
     virtual void DoClearSink();
-    const PipboyObject * GetRadioStation(unsigned int auiId) const;
+    const PipboyObject *GetRadioStation(unsigned int auiId) const;
 protected:
-    virtual BSEventNotifyControl ProcessEvent(const RadioManager::PipboyRadioTuningEvent &, BSTEventSource<RadioManager::PipboyRadioTuningEvent> *);
-    virtual BSEventNotifyControl ProcessEvent(const RadioManager::PipboyFrequencyDetectionEvent &, BSTEventSource<RadioManager::PipboyFrequencyDetectionEvent> *);
+    virtual BSEventNotifyControl ProcessEvent(const RadioManager::PipboyRadioTuningEvent &,
+                                              BSTEventSource<RadioManager::PipboyRadioTuningEvent> *);
+    virtual BSEventNotifyControl ProcessEvent(const RadioManager::PipboyFrequencyDetectionEvent &,
+                                              BSTEventSource<RadioManager::PipboyFrequencyDetectionEvent> *);
 private:
     void AddStation(float afFrequency);
     void operator=(const PipboyRadioData &);
@@ -39,5 +42,5 @@ public:
     static const BSFixedString StationActiveKeySC;
     static const BSFixedString StationInRangeKeySC;
 private:
-    PipboyArray & rRadioStations;  // 0xa8
+    PipboyArray &rRadioStations;
 };

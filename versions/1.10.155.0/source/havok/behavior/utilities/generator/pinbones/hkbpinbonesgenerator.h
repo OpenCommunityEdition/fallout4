@@ -24,13 +24,12 @@ public:
     HK_DECLARE_CLASS_ALLOCATOR(hkbPinBonesGenerator);
     static const hkClass & staticClass();
 
-    hkbPinBonesGenerator(hkFinishLoadedObjectFlag flag)
-        : hkbGenerator(flag), m_referenceFrameGenerator(flag), m_pinnedGenerator(flag), m_boneIndices(flag) {}
+    hkbPinBonesGenerator(hkFinishLoadedObjectFlag flag);
 
 protected:
     hkbPinBonesGenerator(const hkbPinBonesGenerator &);
 public:
-    hkbPinBonesGenerator() : hkbGenerator(HKB_NODE_TYPE_PIN_BONE_GENERATOR), m_fraction(1.0f) {}
+    hkbPinBonesGenerator();
     virtual ~hkbPinBonesGenerator();
     virtual void collectBindables(hkbBindableCollector &);
     virtual void getChildren(int, hkbNode::ChildrenInfo &);

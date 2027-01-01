@@ -38,17 +38,12 @@ public:
     };
     HK_DECLARE_CLASS_ALLOCATOR(hkbGeneratorTransitionEffect);
     static const hkClass & staticClass();
-    hkbGeneratorTransitionEffect(hkFinishLoadedObjectFlag flag) : hkbTransitionEffect(flag), m_transitionGenerator(flag) {}
+    hkbGeneratorTransitionEffect(hkFinishLoadedObjectFlag flag);
 protected:
     hkbGeneratorTransitionEffect(const hkbGeneratorTransitionEffect &);
 public:
 
-    hkbGeneratorTransitionEffect()
-        : hkbTransitionEffect(HKB_NODE_TYPE_GENERATOR_TRANSITION_EFFECT), m_blendInDuration(0.0f), m_blendOutDuration(0.0f),
-          m_syncToGeneratorStartTime(true), m_timeInTransition(0.0f), m_duration(0.0f), m_effectiveBlendInDuration(0.0f),
-          m_effectiveBlendOutDuration(0.0f), m_toGeneratorState(STATE_INACTIVE), m_echoTransitionGenerator(false),
-          m_toGeneratorSelfTransitionMode(static_cast<hkbTransitionEffect::SelfTransitionMode>(-1)), m_justActivated(false),
-          m_updateActiveNodes(false), m_stage(STAGE_BLENDING_IN) {}
+    hkbGeneratorTransitionEffect();
 
     virtual ~hkbGeneratorTransitionEffect();
     void setTransitionGenerator(hkbGenerator *);

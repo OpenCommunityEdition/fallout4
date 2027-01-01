@@ -1,4 +1,5 @@
 #pragma once
+#include "havok/physics/constraint/data/hkpconstraintinfo.h"
 #include "havok/common/base/math/matrix/hkmatrix3f.h"
 #include "havok/common/base/math/matrix/hkrotationf.h"
 #include "havok/common/base/math/matrix/hktransformf.h"
@@ -75,9 +76,9 @@ struct hkpConstraintAtom {
 private:
     hkpConstraintAtom();
 protected:
-    hkpConstraintAtom(AtomType);
+    hkpConstraintAtom(AtomType type) : m_type(type) {}
 public:
-    hkpConstraintAtom(hkFinishLoadedObjectFlag);
+    hkpConstraintAtom(hkFinishLoadedObjectFlag f) : m_type(f) {}
     AtomType getType() const;
     int isModifierType() const;
     static const hkInternalClassMember Members[];
@@ -87,10 +88,13 @@ public:
 struct hkpSetupStabilizationAtom : public hkpConstraintAtom {
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkpSetupStabilizationAtom);
     static const hkClass &staticClass();
-    hkpSetupStabilizationAtom(hkFinishLoadedObjectFlag);
-    hkpSetupStabilizationAtom();
-    hkpConstraintAtom *next() const;
-    int numSolverResults() const;
+    hkpSetupStabilizationAtom(hkFinishLoadedObjectFlag f) : hkpConstraintAtom(f) {}
+    hkpSetupStabilizationAtom() : hkpConstraintAtom(TYPE_SETUP_STABILIZATION), m_enabled(false), m_maxLinImpulse(3.40282e+38f),
+        m_maxAngImpulse(3.40282e+38f), m_maxAngle(1.8446726e19f) {
+
+    }
+    hkpConstraintAtom *next() const { return const_cast<hkpConstraintAtom *>(reinterpret_cast<const hkpConstraintAtom *>(this + 1)); }
+    int numSolverResults() const { return 0; }
     void setMaxAngle(const float);
     const float &getMaxAngle() const;
     void setMaximumLinearImpulse(float);
@@ -108,11 +112,11 @@ struct hkpSetupStabilizationAtom : public hkpConstraintAtom {
 struct hkp3dAngConstraintAtom : public hkpConstraintAtom {
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkp3dAngConstraintAtom);
     static const hkClass &staticClass();
-    hkp3dAngConstraintAtom(hkFinishLoadedObjectFlag);
-    hkp3dAngConstraintAtom();
-    hkpConstraintAtom *next() const;
-    int numSolverResults() const;
-    void addToConstraintInfo(hkpConstraintInfo &) const;
+    hkp3dAngConstraintAtom(hkFinishLoadedObjectFlag f) : hkpConstraintAtom(f) {}
+    hkp3dAngConstraintAtom() : hkpConstraintAtom(TYPE_3D_ANG) {}
+    hkpConstraintAtom *next() const { return const_cast<hkpConstraintAtom *>(reinterpret_cast<const hkpConstraintAtom *>(this + 1)); }
+    int numSolverResults() const { return 3; }
+    void addToConstraintInfo(hkpConstraintInfo &infoInOut) const { infoInOut.add(0x30, 3, 3); }
     static const hkInternalClassMember Members[];
     unsigned char m_padding[14];
 };
@@ -120,21 +124,27 @@ struct hkp3dAngConstraintAtom : public hkpConstraintAtom {
 struct hkpDeformableLinConstraintAtom : public hkpConstraintAtom {
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkpDeformableLinConstraintAtom);
     static const hkClass &staticClass();
-    hkpDeformableLinConstraintAtom(hkFinishLoadedObjectFlag);
-    hkpDeformableLinConstraintAtom();
-    hkpConstraintAtom *next() const;
-    int numSolverResults() const;
-    void addToConstraintInfo(hkpConstraintInfo &) const;
-    const hkSimdFloat32 getMaxDistance() const;
+    hkpDeformableLinConstraintAtom(hkFinishLoadedObjectFlag f) : hkpConstraintAtom(f) {}
+    hkpDeformableLinConstraintAtom() : hkpConstraintAtom(TYPE_DEFORMABLE_3D_LIN) { m_offset.setZero(); }
+    hkpConstraintAtom *next() const { return const_cast<hkpConstraintAtom *>(reinterpret_cast<const hkpConstraintAtom *>(this + 1)); }
+    int numSolverResults() const { return 3; }
+    void addToConstraintInfo(hkpConstraintInfo &infoInOut) const { infoInOut.add(0x80, 3, 3); }
+    const hkSimdFloat32 getMaxDistance() const { return m_offset.getW(); }
     const hkVector4f &getOffset() const { return m_offset; }
     const hkVector4f &getYieldStrengthDiag() const { return m_yieldStrengthDiag; }
     const hkVector4f &getYieldStrengthOffDiag() const { return m_yieldStrengthOffDiag; }
     const hkVector4f &getUltimateStrengthDiag() const { return m_ultimateStrengthDiag; }
     const hkVector4f &getUltimateStrengthOffDiag() const { return m_ultimateStrengthOffDiag; }
     void setMaxDistance(const hkSimdFloat32 &);
-    void setOffset(const hkVector4f &);
-    void setYieldStrength(const hkSymmetricMatrix3Impl<float> &);
-    void setUltimateStrength(const hkSymmetricMatrix3Impl<float> &);
+    void setOffset(const hkVector4f &offset) { m_offset.setXYZ_W(offset, m_offset); }
+    void setYieldStrength(const hkSymmetricMatrix3Impl<float> &strength) {
+        m_yieldStrengthDiag = strength.m_diag;
+        m_yieldStrengthOffDiag = strength.m_offDiag;
+    }
+    void setUltimateStrength(const hkSymmetricMatrix3Impl<float> &strength) {
+        m_ultimateStrengthDiag = strength.m_diag;
+        m_ultimateStrengthOffDiag = strength.m_offDiag;
+    }
     static const hkInternalClassMember Members[];
     hkVector4f m_offset;
     hkVector4f m_yieldStrengthDiag;
@@ -146,21 +156,29 @@ struct hkpDeformableLinConstraintAtom : public hkpConstraintAtom {
 struct hkpDeformableAngConstraintAtom : public hkpConstraintAtom {
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkpDeformableAngConstraintAtom);
     static const hkClass &staticClass();
-    hkpDeformableAngConstraintAtom(hkFinishLoadedObjectFlag);
-    hkpDeformableAngConstraintAtom();
-    hkpConstraintAtom *next() const;
-    int numSolverResults() const;
-    void addToConstraintInfo(hkpConstraintInfo &) const;
-    const hkSimdFloat32 getCosMaxAngle() const;
+    hkpDeformableAngConstraintAtom(hkFinishLoadedObjectFlag f) : hkpConstraintAtom(f) {}
+    hkpDeformableAngConstraintAtom() : hkpConstraintAtom(TYPE_DEFORMABLE_3D_ANG) { m_offset.setIdentity(); }
+    hkpConstraintAtom *next() const { return const_cast<hkpConstraintAtom *>(reinterpret_cast<const hkpConstraintAtom *>(this + 1)); }
+    int numSolverResults() const { return 3; }
+    void addToConstraintInfo(hkpConstraintInfo &infoInOut) const { infoInOut.add(0x80, 3, 3); }
+    const hkSimdFloat32 getCosMaxAngle() const { return m_yieldStrengthDiag.getW(); }
     const hkQuaternionf &getOffset() const { return m_offset; }
     const hkVector4f &getYieldStrengthDiag() const { return m_yieldStrengthDiag; }
     const hkVector4f &getYieldStrengthOffDiag() const { return m_yieldStrengthOffDiag; }
     const hkVector4f &getUltimateStrengthDiag() const { return m_ultimateStrengthDiag; }
     const hkVector4f &getUltimateStrengthOffDiag() const { return m_ultimateStrengthOffDiag; }
-    void setCosMaxAngle(const hkSimdFloat32 &);
-    void setOffset(const hkQuaternionf &);
-    void setYieldStrength(const hkSymmetricMatrix3Impl<float> &);
-    void setUltimateStrength(const hkSymmetricMatrix3Impl<float> &);
+    void setCosMaxAngle(const hkSimdFloat32 &cosMaxAngle) { m_yieldStrengthDiag.setW(cosMaxAngle); }
+    void setOffset(const hkQuaternionf &offset) { m_offset = offset; }
+    void setYieldStrength(const hkSymmetricMatrix3Impl<float> &strength) {
+        const hkSimdFloat32 cosMaxAngle = getCosMaxAngle();
+        m_yieldStrengthDiag = strength.m_diag;
+        m_yieldStrengthOffDiag = strength.m_offDiag;
+        setCosMaxAngle(cosMaxAngle);
+    }
+    void setUltimateStrength(const hkSymmetricMatrix3Impl<float> &strength) {
+        m_ultimateStrengthDiag = strength.m_diag;
+        m_ultimateStrengthOffDiag = strength.m_offDiag;
+    }
     static const hkInternalClassMember Members[];
     hkQuaternionf m_offset;
     hkVector4f m_yieldStrengthDiag;
@@ -172,15 +190,22 @@ struct hkpDeformableAngConstraintAtom : public hkpConstraintAtom {
 struct hkpBallSocketConstraintAtom : public hkpConstraintAtom {
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkpBallSocketConstraintAtom);
     static const hkClass &staticClass();
-    hkpBallSocketConstraintAtom(hkFinishLoadedObjectFlag);
-    hkpBallSocketConstraintAtom();
-    hkpConstraintAtom *next() const;
-    int numSolverResults() const;
-    void addToConstraintInfo(hkpConstraintInfo &) const;
+    hkpBallSocketConstraintAtom(hkFinishLoadedObjectFlag f) : hkpConstraintAtom(f) {}
+    hkpBallSocketConstraintAtom() : hkpConstraintAtom(TYPE_BALL_SOCKET), m_solvingMethod(METHOD_OLD), m_bodiesToNotify(0) {
+        m_velocityStabilizationFactor = 1.0f;
+        m_enableLinearImpulseLimit = false;
+        m_breachImpulse = 3.40282e+38f;
+        m_inertiaStabilizationFactor = 0.0f;
+    }
+    hkpConstraintAtom *next() const { return const_cast<hkpConstraintAtom *>(reinterpret_cast<const hkpConstraintAtom *>(this + 1)); }
+    int numSolverResults() const { return 3; }
+    void addToConstraintInfo(hkpConstraintInfo &infoInOut) const { infoInOut.add(0x90, 3, 3); }
     hkUFloat8 getVelocityStabilizationFactor() const;
     void setVelocityStabilizationFactor(const hkUFloat8);
     float getInertiaStabilizationFactor() const;
-    void setInertiaStabilizationFactor(const float);
+    void setInertiaStabilizationFactor(const float inertiaStabilizationFactor) {
+        m_inertiaStabilizationFactor = hkMath::clamp(inertiaStabilizationFactor, 0.0f, 1.0f);
+    }
     void setBreachImpulse(float);
     const float &getBreachImpulse() const { return m_breachImpulse; }
     static const hkInternalClassMember Members[];
@@ -198,11 +223,11 @@ protected:
 struct hkpStiffSpringConstraintAtom : public hkpConstraintAtom {
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkpStiffSpringConstraintAtom);
     static const hkClass &staticClass();
-    hkpStiffSpringConstraintAtom(hkFinishLoadedObjectFlag);
-    hkpStiffSpringConstraintAtom();
-    hkpConstraintAtom *next() const;
-    int numSolverResults() const;
-    void addToConstraintInfo(hkpConstraintInfo &) const;
+    hkpStiffSpringConstraintAtom(hkFinishLoadedObjectFlag f) : hkpConstraintAtom(f) {}
+    hkpStiffSpringConstraintAtom() : hkpConstraintAtom(TYPE_STIFF_SPRING) {}
+    hkpConstraintAtom *next() const { return const_cast<hkpConstraintAtom *>(reinterpret_cast<const hkpConstraintAtom *>(this + 1)); }
+    int numSolverResults() const { return 1; }
+    void addToConstraintInfo(hkpConstraintInfo &infoInOut) const { infoInOut.add(0x30, 1, 1); }
     static const hkInternalClassMember Members[];
     float m_length;
     float m_maxLength;
@@ -211,9 +236,9 @@ struct hkpStiffSpringConstraintAtom : public hkpConstraintAtom {
 struct hkpSetLocalTransformsConstraintAtom : public hkpConstraintAtom {
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkpSetLocalTransformsConstraintAtom);
     static const hkClass &staticClass();
-    hkpSetLocalTransformsConstraintAtom(hkFinishLoadedObjectFlag);
-    hkpSetLocalTransformsConstraintAtom();
-    hkpConstraintAtom *next() const;
+    hkpSetLocalTransformsConstraintAtom(hkFinishLoadedObjectFlag f) : hkpConstraintAtom(f) {}
+    hkpSetLocalTransformsConstraintAtom() : hkpConstraintAtom(TYPE_SET_LOCAL_TRANSFORMS) {}
+    hkpConstraintAtom *next() const { return const_cast<hkpConstraintAtom *>(reinterpret_cast<const hkpConstraintAtom *>(this + 1)); }
     int numSolverResults() const { return 0; }
     static const hkInternalClassMember Members[];
     hkTransformf m_transformA;
@@ -223,9 +248,9 @@ struct hkpSetLocalTransformsConstraintAtom : public hkpConstraintAtom {
 struct hkpSetLocalTranslationsConstraintAtom : public hkpConstraintAtom {
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkpSetLocalTranslationsConstraintAtom);
     static const hkClass &staticClass();
-    hkpSetLocalTranslationsConstraintAtom(hkFinishLoadedObjectFlag);
-    hkpSetLocalTranslationsConstraintAtom();
-    hkpConstraintAtom *next() const;
+    hkpSetLocalTranslationsConstraintAtom(hkFinishLoadedObjectFlag f) : hkpConstraintAtom(f) {}
+    hkpSetLocalTranslationsConstraintAtom() : hkpConstraintAtom(TYPE_SET_LOCAL_TRANSLATIONS) {}
+    hkpConstraintAtom *next() const { return const_cast<hkpConstraintAtom *>(reinterpret_cast<const hkpConstraintAtom *>(this + 1)); }
     int numSolverResults() const { return 0; }
     static const hkInternalClassMember Members[];
     hkVector4f m_translationA;
@@ -235,9 +260,9 @@ struct hkpSetLocalTranslationsConstraintAtom : public hkpConstraintAtom {
 struct hkpSetLocalRotationsConstraintAtom : public hkpConstraintAtom {
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkpSetLocalRotationsConstraintAtom);
     static const hkClass &staticClass();
-    hkpSetLocalRotationsConstraintAtom(hkFinishLoadedObjectFlag);
-    hkpSetLocalRotationsConstraintAtom();
-    hkpConstraintAtom *next() const;
+    hkpSetLocalRotationsConstraintAtom(hkFinishLoadedObjectFlag f) : hkpConstraintAtom(f) {}
+    hkpSetLocalRotationsConstraintAtom() : hkpConstraintAtom(TYPE_SET_LOCAL_ROTATIONS) {}
+    hkpConstraintAtom *next() const { return const_cast<hkpConstraintAtom *>(reinterpret_cast<const hkpConstraintAtom *>(this + 1)); }
     int numSolverResults() const { return 0; }
     static const hkInternalClassMember Members[];
     hkRotationf m_rotationA;
@@ -247,7 +272,7 @@ struct hkpSetLocalRotationsConstraintAtom : public hkpConstraintAtom {
 struct hkpOverwritePivotConstraintAtom : public hkpConstraintAtom {
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkpOverwritePivotConstraintAtom);
     static const hkClass &staticClass();
-    hkpOverwritePivotConstraintAtom(hkFinishLoadedObjectFlag);
+    hkpOverwritePivotConstraintAtom(hkFinishLoadedObjectFlag f) : hkpConstraintAtom(f) {}
     hkpOverwritePivotConstraintAtom();
     hkpConstraintAtom *next() const;
     int numSolverResults() const;
@@ -259,11 +284,11 @@ struct hkpOverwritePivotConstraintAtom : public hkpConstraintAtom {
 struct hkpLinConstraintAtom : public hkpConstraintAtom {
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkpLinConstraintAtom);
     static const hkClass &staticClass();
-    hkpLinConstraintAtom(hkFinishLoadedObjectFlag);
-    hkpLinConstraintAtom();
-    hkpConstraintAtom *next() const;
-    int numSolverResults() const;
-    void addToConstraintInfo(hkpConstraintInfo &) const;
+    hkpLinConstraintAtom(hkFinishLoadedObjectFlag f) : hkpConstraintAtom(f) {}
+    hkpLinConstraintAtom() : hkpConstraintAtom(TYPE_LIN) {}
+    hkpConstraintAtom *next() const { return const_cast<hkpConstraintAtom *>(reinterpret_cast<const hkpConstraintAtom *>(this + 1)); }
+    int numSolverResults() const { return 1; }
+    void addToConstraintInfo(hkpConstraintInfo &infoInOut) const { infoInOut.add(0x30, 1, 1); }
     static const hkInternalClassMember Members[];
     unsigned char m_axisIndex;
     unsigned char m_padding[12];
@@ -272,11 +297,11 @@ struct hkpLinConstraintAtom : public hkpConstraintAtom {
 struct hkpLinSoftConstraintAtom : public hkpConstraintAtom {
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkpLinSoftConstraintAtom);
     static const hkClass &staticClass();
-    hkpLinSoftConstraintAtom(hkFinishLoadedObjectFlag);
-    hkpLinSoftConstraintAtom();
-    hkpConstraintAtom *next() const;
-    int numSolverResults() const;
-    void addToConstraintInfo(hkpConstraintInfo &) const;
+    hkpLinSoftConstraintAtom(hkFinishLoadedObjectFlag f) : hkpConstraintAtom(f) {}
+    hkpLinSoftConstraintAtom() : hkpConstraintAtom(TYPE_LIN_SOFT) {}
+    hkpConstraintAtom *next() const { return const_cast<hkpConstraintAtom *>(reinterpret_cast<const hkpConstraintAtom *>(this + 1)); }
+    int numSolverResults() const { return 1; }
+    void addToConstraintInfo(hkpConstraintInfo &infoInOut) const { infoInOut.add(0x40, 1, 1); }
     static const hkInternalClassMember Members[];
     unsigned char m_axisIndex;
     float m_tau;
@@ -287,11 +312,11 @@ struct hkpLinSoftConstraintAtom : public hkpConstraintAtom {
 struct hkpLinLimitConstraintAtom : public hkpConstraintAtom {
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkpLinLimitConstraintAtom);
     static const hkClass &staticClass();
-    hkpLinLimitConstraintAtom(hkFinishLoadedObjectFlag);
-    hkpLinLimitConstraintAtom();
-    hkpConstraintAtom *next() const;
-    int numSolverResults() const;
-    void addToConstraintInfo(hkpConstraintInfo &) const;
+    hkpLinLimitConstraintAtom(hkFinishLoadedObjectFlag f) : hkpConstraintAtom(f) {}
+    hkpLinLimitConstraintAtom() : hkpConstraintAtom(TYPE_LIN_LIMIT) {}
+    hkpConstraintAtom *next() const { return const_cast<hkpConstraintAtom *>(reinterpret_cast<const hkpConstraintAtom *>(this + 1)); }
+    int numSolverResults() const { return 1; }
+    void addToConstraintInfo(hkpConstraintInfo &infoInOut) const { infoInOut.add(0x40, 1, 1); }
     static const hkInternalClassMember Members[];
     unsigned char m_axisIndex;
     float m_min;
@@ -302,11 +327,11 @@ struct hkpLinLimitConstraintAtom : public hkpConstraintAtom {
 struct hkp2dAngConstraintAtom : public hkpConstraintAtom {
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkp2dAngConstraintAtom);
     static const hkClass &staticClass();
-    hkp2dAngConstraintAtom(hkFinishLoadedObjectFlag);
-    hkp2dAngConstraintAtom();
-    hkpConstraintAtom *next() const;
-    int numSolverResults() const;
-    void addToConstraintInfo(hkpConstraintInfo &) const;
+    hkp2dAngConstraintAtom(hkFinishLoadedObjectFlag f) : hkpConstraintAtom(f) {}
+    hkp2dAngConstraintAtom() : hkpConstraintAtom(TYPE_2D_ANG) {}
+    hkpConstraintAtom *next() const { return const_cast<hkpConstraintAtom *>(reinterpret_cast<const hkpConstraintAtom *>(this + 1)); }
+    int numSolverResults() const { return 2; }
+    void addToConstraintInfo(hkpConstraintInfo &infoInOut) const { infoInOut.add(0x40, 2, 2); }
     static const hkInternalClassMember Members[];
     unsigned char m_freeRotationAxis;
     unsigned char m_padding[12];
@@ -315,11 +340,13 @@ struct hkp2dAngConstraintAtom : public hkpConstraintAtom {
 struct hkpAngConstraintAtom : public hkpConstraintAtom {
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkpAngConstraintAtom);
     static const hkClass &staticClass();
-    hkpAngConstraintAtom(hkFinishLoadedObjectFlag);
-    hkpAngConstraintAtom();
-    hkpConstraintAtom *next() const;
-    int numSolverResults() const;
-    void addToConstraintInfo(hkpConstraintInfo &) const;
+    hkpAngConstraintAtom(hkFinishLoadedObjectFlag f) : hkpConstraintAtom(f) {}
+    hkpAngConstraintAtom() : hkpConstraintAtom(TYPE_ANG) {}
+    hkpConstraintAtom *next() const { return const_cast<hkpConstraintAtom *>(reinterpret_cast<const hkpConstraintAtom *>(this + 1)); }
+    int numSolverResults() const { return 0; }
+    void addToConstraintInfo(hkpConstraintInfo &infoInOut) const {
+        infoInOut.add(m_numConstrainedAxes * 0x20, m_numConstrainedAxes, m_numConstrainedAxes);
+    }
     static const hkInternalClassMember Members[];
     unsigned char m_firstConstrainedAxis;
     unsigned char m_numConstrainedAxes;
@@ -329,11 +356,11 @@ struct hkpAngConstraintAtom : public hkpConstraintAtom {
 struct hkpAngLimitConstraintAtom : public hkpConstraintAtom {
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkpAngLimitConstraintAtom);
     static const hkClass &staticClass();
-    hkpAngLimitConstraintAtom(hkFinishLoadedObjectFlag);
-    hkpAngLimitConstraintAtom();
-    hkpConstraintAtom *next() const;
-    int numSolverResults() const;
-    void addToConstraintInfo(hkpConstraintInfo &) const;
+    hkpAngLimitConstraintAtom(hkFinishLoadedObjectFlag f) : hkpConstraintAtom(f) {}
+    hkpAngLimitConstraintAtom() : hkpConstraintAtom(TYPE_ANG_LIMIT), m_isEnabled(true) {}
+    hkpConstraintAtom *next() const { return const_cast<hkpConstraintAtom *>(reinterpret_cast<const hkpConstraintAtom *>(this + 1)); }
+    int numSolverResults() const { return 1; }
+    void addToConstraintInfo(hkpConstraintInfo &infoInOut) const { infoInOut.add(0x30, 1, 1); }
     static const hkInternalClassMember Members[];
     unsigned char m_isEnabled;
     unsigned char m_limitAxis;
@@ -345,11 +372,11 @@ struct hkpAngLimitConstraintAtom : public hkpConstraintAtom {
 struct hkpTwistLimitConstraintAtom : public hkpConstraintAtom {
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkpTwistLimitConstraintAtom);
     static const hkClass &staticClass();
-    hkpTwistLimitConstraintAtom(hkFinishLoadedObjectFlag);
-    hkpTwistLimitConstraintAtom();
-    hkpConstraintAtom *next() const;
-    int numSolverResults() const;
-    void addToConstraintInfo(hkpConstraintInfo &) const;
+    hkpTwistLimitConstraintAtom(hkFinishLoadedObjectFlag f) : hkpConstraintAtom(f) {}
+    hkpTwistLimitConstraintAtom() : hkpConstraintAtom(TYPE_TWIST_LIMIT), m_isEnabled(true) {}
+    hkpConstraintAtom *next() const { return const_cast<hkpConstraintAtom *>(reinterpret_cast<const hkpConstraintAtom *>(this + 1)); }
+    int numSolverResults() const { return 1; }
+    void addToConstraintInfo(hkpConstraintInfo &infoInOut) const { infoInOut.add(0x30, 1, 1); }
     static const hkInternalClassMember Members[];
     unsigned char m_isEnabled;
     unsigned char m_twistAxis;
@@ -367,11 +394,11 @@ struct hkpConeLimitConstraintAtom : public hkpConstraintAtom {
     };
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkpConeLimitConstraintAtom);
     static const hkClass &staticClass();
-    hkpConeLimitConstraintAtom(hkFinishLoadedObjectFlag);
-    hkpConeLimitConstraintAtom();
-    hkpConstraintAtom *next() const;
-    int numSolverResults() const;
-    void addToConstraintInfo(hkpConstraintInfo &) const;
+    hkpConeLimitConstraintAtom(hkFinishLoadedObjectFlag f) : hkpConstraintAtom(f) {}
+    hkpConeLimitConstraintAtom() : hkpConstraintAtom(TYPE_CONE_LIMIT), m_isEnabled(true), m_memOffsetToAngleOffset(0) {}
+    hkpConstraintAtom *next() const { return const_cast<hkpConstraintAtom *>(reinterpret_cast<const hkpConstraintAtom *>(this + 1)); }
+    int numSolverResults() const { return 1; }
+    void addToConstraintInfo(hkpConstraintInfo &infoInOut) const { infoInOut.add(0x30, 1, 1); }
     static const hkInternalClassMember Members[];
     unsigned char m_isEnabled;
     unsigned char m_twistAxisInA;
@@ -387,11 +414,13 @@ struct hkpConeLimitConstraintAtom : public hkpConstraintAtom {
 struct hkpAngFrictionConstraintAtom : public hkpConstraintAtom {
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkpAngFrictionConstraintAtom);
     static const hkClass &staticClass();
-    hkpAngFrictionConstraintAtom(hkFinishLoadedObjectFlag);
-    hkpAngFrictionConstraintAtom();
-    hkpConstraintAtom *next() const;
-    int numSolverResults() const;
-    void addToConstraintInfo(hkpConstraintInfo &) const;
+    hkpAngFrictionConstraintAtom(hkFinishLoadedObjectFlag f) : hkpConstraintAtom(f) {}
+    hkpAngFrictionConstraintAtom() : hkpConstraintAtom(TYPE_ANG_FRICTION), m_isEnabled(true), m_numFrictionAxes(1) {}
+    hkpConstraintAtom *next() const { return const_cast<hkpConstraintAtom *>(reinterpret_cast<const hkpConstraintAtom *>(this + 1)); }
+    int numSolverResults() const { return 0; }
+    void addToConstraintInfo(hkpConstraintInfo &infoInOut) const {
+        infoInOut.add(m_numFrictionAxes * 0x30, m_numFrictionAxes * 2, m_numFrictionAxes * 2);
+    }
     static const hkInternalClassMember Members[];
     unsigned char m_isEnabled;
     unsigned char m_firstFrictionAxis;
@@ -403,11 +432,14 @@ struct hkpAngFrictionConstraintAtom : public hkpConstraintAtom {
 struct hkpAngMotorConstraintAtom : public hkpConstraintAtom {
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkpAngMotorConstraintAtom);
     static const hkClass &staticClass();
-    hkpAngMotorConstraintAtom(hkFinishLoadedObjectFlag);
-    hkpAngMotorConstraintAtom();
-    hkpConstraintAtom *next() const;
-    int numSolverResults() const;
-    void addToConstraintInfo(hkpConstraintInfo &) const;
+    hkpAngMotorConstraintAtom(hkFinishLoadedObjectFlag f) : hkpConstraintAtom(f) {}
+    hkpAngMotorConstraintAtom() : hkpConstraintAtom(TYPE_ANG_MOTOR), m_isEnabled(true), m_initializedOffset(-1),
+        m_previousTargetAngleOffset(-1), m_correspondingAngLimitSolverResultOffset(-1) {
+
+    }
+    hkpConstraintAtom *next() const { return const_cast<hkpConstraintAtom *>(reinterpret_cast<const hkpConstraintAtom *>(this + 1)); }
+    int numSolverResults() const { return 2; }
+    void addToConstraintInfo(hkpConstraintInfo &infoInOut) const { infoInOut.add(0x40, 2, 2); }
     static const hkInternalClassMember Members[];
     hkBool m_isEnabled;
     unsigned char m_motorAxis;
@@ -422,11 +454,14 @@ struct hkpAngMotorConstraintAtom : public hkpConstraintAtom {
 struct hkpRagdollMotorConstraintAtom : public hkpConstraintAtom {
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkpRagdollMotorConstraintAtom);
     static const hkClass &staticClass();
-    hkpRagdollMotorConstraintAtom(hkFinishLoadedObjectFlag);
-    hkpRagdollMotorConstraintAtom();
-    hkpConstraintAtom *next() const;
-    int numSolverResults() const;
-    void addToConstraintInfo(hkpConstraintInfo &) const;
+    hkpRagdollMotorConstraintAtom(hkFinishLoadedObjectFlag f) : hkpConstraintAtom(f) {}
+    hkpRagdollMotorConstraintAtom() : hkpConstraintAtom(TYPE_RAGDOLL_MOTOR), m_isEnabled(true), m_initializedOffset(-1),
+        m_previousTargetAnglesOffset(-1) {
+
+    }
+    hkpConstraintAtom *next() const { return const_cast<hkpConstraintAtom *>(reinterpret_cast<const hkpConstraintAtom *>(this + 1)); }
+    int numSolverResults() const { return 6; }
+    void addToConstraintInfo(hkpConstraintInfo &infoInOut) const { infoInOut.add(0xc0, 6, 6); }
     static const hkInternalClassMember Members[];
     hkBool m_isEnabled;
     short m_initializedOffset;
@@ -438,11 +473,11 @@ struct hkpRagdollMotorConstraintAtom : public hkpConstraintAtom {
 struct hkpLinFrictionConstraintAtom : public hkpConstraintAtom {
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkpLinFrictionConstraintAtom);
     static const hkClass &staticClass();
-    hkpLinFrictionConstraintAtom(hkFinishLoadedObjectFlag);
-    hkpLinFrictionConstraintAtom();
-    hkpConstraintAtom *next() const;
-    int numSolverResults() const;
-    void addToConstraintInfo(hkpConstraintInfo &) const;
+    hkpLinFrictionConstraintAtom(hkFinishLoadedObjectFlag f) : hkpConstraintAtom(f) {}
+    hkpLinFrictionConstraintAtom() : hkpConstraintAtom(TYPE_LIN_FRICTION), m_isEnabled(true) {}
+    hkpConstraintAtom *next() const { return const_cast<hkpConstraintAtom *>(reinterpret_cast<const hkpConstraintAtom *>(this + 1)); }
+    int numSolverResults() const { return 2; }
+    void addToConstraintInfo(hkpConstraintInfo &infoInOut) const { infoInOut.add(0x40, 2, 2); }
     static const hkInternalClassMember Members[];
     unsigned char m_isEnabled;
     unsigned char m_frictionAxis;
@@ -454,10 +489,13 @@ struct hkpWheelFrictionConstraintAtom : public hkpConstraintAtom {
     struct Axle {
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(Axle);
         static const hkClass &staticClass();
-        Axle(hkFinishLoadedObjectFlag);
+        Axle(hkFinishLoadedObjectFlag f) {}
         Axle();
         void init(int, float);
-        void setInvInertia(float);
+        void setInvInertia(float invInertia) {
+            m_invInertia = invInertia;
+            m_inertia = invInertia != 0.0f ? 1.0f / invInertia : 0.0f;
+        }
         void setImpulseScaling(float, float);
         static const hkInternalClassMember Members[];
         float m_spinVelocity;
@@ -474,14 +512,19 @@ struct hkpWheelFrictionConstraintAtom : public hkpConstraintAtom {
     };
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkpWheelFrictionConstraintAtom);
     static const hkClass &staticClass();
-    hkpWheelFrictionConstraintAtom(hkFinishLoadedObjectFlag);
+    hkpWheelFrictionConstraintAtom(hkFinishLoadedObjectFlag f) : hkpConstraintAtom(f) {}
     hkpWheelFrictionConstraintAtom();
-    hkpConstraintAtom *next() const;
+    hkpConstraintAtom *next() const { return const_cast<hkpConstraintAtom *>(reinterpret_cast<const hkpConstraintAtom *>(this + 1)); }
     int numSolverResults() const;
-    void addToConstraintInfo(hkpConstraintInfo &) const;
+    void addToConstraintInfo(hkpConstraintInfo &infoInOut) const { infoInOut.add(0x70, 0, 2); }
     float getSpinVelocity();
     void setSpinVelocity(float);
-    void resetSolverData();
+    void resetSolverData() {
+        m_frictionImpulse[0] = 0.0f;
+        m_frictionImpulse[1] = 0.0f;
+        m_slipImpulse[0] = 0.0f;
+        m_slipImpulse[1] = 0.0f;
+    }
     static const hkInternalClassMember Members[];
     unsigned char m_isEnabled;
     unsigned char m_forwardAxis;
@@ -497,11 +540,14 @@ struct hkpWheelFrictionConstraintAtom : public hkpConstraintAtom {
 struct hkpLinMotorConstraintAtom : public hkpConstraintAtom {
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkpLinMotorConstraintAtom);
     static const hkClass &staticClass();
-    hkpLinMotorConstraintAtom(hkFinishLoadedObjectFlag);
-    hkpLinMotorConstraintAtom();
-    hkpConstraintAtom *next() const;
-    int numSolverResults() const;
-    void addToConstraintInfo(hkpConstraintInfo &) const;
+    hkpLinMotorConstraintAtom(hkFinishLoadedObjectFlag f) : hkpConstraintAtom(f) {}
+    hkpLinMotorConstraintAtom() : hkpConstraintAtom(TYPE_LIN_MOTOR), m_isEnabled(true), m_initializedOffset(-1),
+        m_previousTargetPositionOffset(-1) {
+
+    }
+    hkpConstraintAtom *next() const { return const_cast<hkpConstraintAtom *>(reinterpret_cast<const hkpConstraintAtom *>(this + 1)); }
+    int numSolverResults() const { return 2; }
+    void addToConstraintInfo(hkpConstraintInfo &infoInOut) const { infoInOut.add(0x50, 2, 2); }
     static const hkInternalClassMember Members[];
     hkBool m_isEnabled;
     unsigned char m_motorAxis;
@@ -514,11 +560,11 @@ struct hkpLinMotorConstraintAtom : public hkpConstraintAtom {
 struct hkpPulleyConstraintAtom : public hkpConstraintAtom {
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkpPulleyConstraintAtom);
     static const hkClass &staticClass();
-    hkpPulleyConstraintAtom(hkFinishLoadedObjectFlag);
-    hkpPulleyConstraintAtom();
-    hkpConstraintAtom *next() const;
-    int numSolverResults() const;
-    void addToConstraintInfo(hkpConstraintInfo &) const;
+    hkpPulleyConstraintAtom(hkFinishLoadedObjectFlag f) : hkpConstraintAtom(f) {}
+    hkpPulleyConstraintAtom() : hkpConstraintAtom(TYPE_PULLEY) {}
+    hkpConstraintAtom *next() const { return const_cast<hkpConstraintAtom *>(reinterpret_cast<const hkpConstraintAtom *>(this + 1)); }
+    int numSolverResults() const { return 1; }
+    void addToConstraintInfo(hkpConstraintInfo &infoInOut) const { infoInOut.add(0x40, 1, 1); }
     static const hkInternalClassMember Members[];
     hkVector4f m_fixedPivotAinWorld;
     hkVector4f m_fixedPivotBinWorld;
@@ -529,11 +575,11 @@ struct hkpPulleyConstraintAtom : public hkpConstraintAtom {
 struct hkpRackAndPinionConstraintAtom : public hkpConstraintAtom {
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkpRackAndPinionConstraintAtom);
     static const hkClass &staticClass();
-    hkpRackAndPinionConstraintAtom(hkFinishLoadedObjectFlag);
-    hkpRackAndPinionConstraintAtom();
-    hkpConstraintAtom *next() const;
-    int numSolverResults() const;
-    void addToConstraintInfo(hkpConstraintInfo &) const;
+    hkpRackAndPinionConstraintAtom(hkFinishLoadedObjectFlag f) : hkpConstraintAtom(f) {}
+    hkpRackAndPinionConstraintAtom() : hkpConstraintAtom(TYPE_RACK_AND_PINION) {}
+    hkpConstraintAtom *next() const { return const_cast<hkpConstraintAtom *>(reinterpret_cast<const hkpConstraintAtom *>(this + 1)); }
+    int numSolverResults() const { return 1; }
+    void addToConstraintInfo(hkpConstraintInfo &infoInOut) const { infoInOut.add(0x40, 1, 1); }
     static const hkInternalClassMember Members[];
     float m_pinionRadiusOrScrewPitch;
     hkBool m_isScrew;
@@ -546,11 +592,11 @@ struct hkpRackAndPinionConstraintAtom : public hkpConstraintAtom {
 struct hkpCogWheelConstraintAtom : public hkpConstraintAtom {
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkpCogWheelConstraintAtom);
     static const hkClass &staticClass();
-    hkpCogWheelConstraintAtom(hkFinishLoadedObjectFlag);
-    hkpCogWheelConstraintAtom();
-    hkpConstraintAtom *next() const;
-    int numSolverResults() const;
-    void addToConstraintInfo(hkpConstraintInfo &) const;
+    hkpCogWheelConstraintAtom(hkFinishLoadedObjectFlag f) : hkpConstraintAtom(f) {}
+    hkpCogWheelConstraintAtom() : hkpConstraintAtom(TYPE_COG_WHEEL) {}
+    hkpConstraintAtom *next() const { return const_cast<hkpConstraintAtom *>(reinterpret_cast<const hkpConstraintAtom *>(this + 1)); }
+    int numSolverResults() const { return 1; }
+    void addToConstraintInfo(hkpConstraintInfo &infoInOut) const { infoInOut.add(0x40, 1, 1); }
     static const hkInternalClassMember Members[];
     float m_cogWheelRadiusA;
     float m_cogWheelRadiusB;

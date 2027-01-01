@@ -1,4 +1,5 @@
 #pragma once
+#include "havok/common/base/types/hkbasetypes.h"
 #include "havok/source/behavior/custom/modifier/bsdirectat/bsdirectatmodifier.h"
 
 class BSIDirectAtModifierSingleton;
@@ -9,7 +10,7 @@ class hkbContext;
 
 class BSIDirectAtModifierSingleton {
 protected:
-    virtual ~BSIDirectAtModifierSingleton() {}
+    virtual ~BSIDirectAtModifierSingleton();
 private:
     virtual void GetTargetInfoImpl(const hkbContext &, BSDirectAtModifier::CONTEXT, hkBool &, hkVector4f &, hkQsTransformf &) = 0;
     virtual void TransformTargetLocationToCharacterWorldSpaceImpl(const hkbContext &, hkVector4f &) = 0;
@@ -29,7 +30,7 @@ public:
 private:
     BSIDirectAtModifierSingleton(const BSIDirectAtModifierSingleton &);
 protected:
-    BSIDirectAtModifierSingleton() {}
+    BSIDirectAtModifierSingleton();
     static void SetInstance(BSIDirectAtModifierSingleton * apInstance) { pInstanceS = apInstance; }
     static BSIDirectAtModifierSingleton * GetInstance();
 private:

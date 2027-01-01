@@ -22,21 +22,21 @@ public:
     class CheckRigidBodyFunctor {
     public:
         CheckRigidBodyFunctor();
-        BSContainer::ForEachResult operator()(const hkRefPtr<hknpBSMouseSpringAction> & arSpringAction);
+        BSContainer::ForEachResult operator()(const hkRefPtr<hknpBSMouseSpringAction> &arSpringAction);
         bool QFoundRigidBody() const;
     private:
-        bool bFoundRigidBody;  // 0x0
+        bool bFoundRigidBody;
     };
     class RemoveSpringFunctor {
     public:
-        RemoveSpringFunctor(TelekinesisEffect & arEffect);
-        BSContainer::ForEachResult operator()(const hkRefPtr<hknpBSMouseSpringAction> & arSpringAction) const;
+        RemoveSpringFunctor(TelekinesisEffect &arEffect);
+        BSContainer::ForEachResult operator()(const hkRefPtr<hknpBSMouseSpringAction> &arSpringAction) const;
     private:
         TelekinesisEffect::RemoveSpringFunctor & operator=(const TelekinesisEffect::RemoveSpringFunctor &);
-        TelekinesisEffect & rEffect;  // 0x0
+        TelekinesisEffect &rEffect;
     };
-    TelekinesisEffect(Actor * apCaster, MagicItem * apSpell, EffectItem * apEffect);
-    static ActiveEffect * Instantiate(Actor * apCaster, MagicItem * apSpell, EffectItem * apEffect);
+    TelekinesisEffect(Actor *apCaster, MagicItem *apSpell, EffectItem *apEffect);
+    static ActiveEffect *Instantiate(Actor *apCaster, MagicItem *apSpell, EffectItem *apEffect);
     static bool CheckCastFunction(MagicCaster *, MagicItem *, EffectItem *, unsigned int &);
 protected:
     virtual void Start();
@@ -45,12 +45,12 @@ protected:
     bool CreateSpring();
     void RemoveSpring();
     void AdjustMoveVelocity(float afSecondsElapsed);
-    static const char * GetNoRecastString();
+    static const char *GetNoRecastString();
 private:
-    float fMoveVelocity;  // 0x98
-    float fThrowVelocity;  // 0x9c
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hTargetRef;  // 0xa0
-    TelekinesisEffect::State eState;  // 0xa4
-    bool bThrow;  // 0xa8
-    bool bFirstUpdate;  // 0xa9
+    float fMoveVelocity;
+    float fThrowVelocity;
+    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hTargetRef;
+    TelekinesisEffect::State eState;
+    bool bThrow;
+    bool bFirstUpdate;
 };

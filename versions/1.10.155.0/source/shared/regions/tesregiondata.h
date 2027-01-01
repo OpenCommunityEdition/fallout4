@@ -24,7 +24,7 @@ public:
     TESRegionData(const TESRegionData & aData);
     TESRegionData();
     bool GetOverride() const { return bOverride; }
-    void SetOverride(const bool abNewOverride);
+    void SetOverride(const bool abNewOverride) { bOverride = abNewOverride; }
     bool GetIgnore() const { return bIgnore; }
     void SetIgnore(const bool);
     unsigned char GetPriority() const { return cPriority; }

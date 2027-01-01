@@ -7,6 +7,7 @@
 #include "game/ai/combat/combatdefs.h"
 #include "game/ai/combat/combatobject.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
+#include "shared/tesforms/objects/tesobjectweap.h"
 
 class Actor;
 class BGSAttackData;
@@ -22,7 +23,6 @@ class NiPoint3;
 class Projectile;
 class TESForm;
 class TESObjectREFR;
-class TESObjectWEAP;
 template <class T, class U> class BSPointerHandle;
 template <class T, class U> struct BSTDefaultScatterTable;
 template <class T> class BGSObjectInstanceT;
@@ -104,7 +104,10 @@ public:
     virtual bool CheckExpired();
     virtual bool CheckDetection(const NiPoint3 & arActorLocation, float afActorHeading) const;
     virtual unsigned int GetObjectType() const;
-    static unsigned int GetClassType();
+    static unsigned int GetClassType() {
+        static unsigned int uiclassType = CombatObjectBase::GenerateClassType("CombatThreatExplosion");
+        return uiclassType;
+    }
 };
 
 class CombatThreatProjectile : public CombatThreat {
@@ -112,7 +115,10 @@ public:
     virtual void Initialize(const CombatThreatData & arThreatData);
     virtual void CalculateCachedLinearVelocity(TESObjectREFR * apThreat) const;
     virtual unsigned int GetObjectType() const;
-    static unsigned int GetClassType();
+    static unsigned int GetClassType() {
+        static unsigned int uiclassType = CombatObjectBase::GenerateClassType("CombatThreatProjectile");
+        return uiclassType;
+    }
 };
 
 class CombatThreatLOF : public CombatThreat {
@@ -120,7 +126,10 @@ public:
     virtual void Initialize(const CombatThreatData & arThreatData);
     virtual void CalculateLocationData(const TESObjectREFR * apThreat);
     virtual unsigned int GetObjectType() const;
-    static unsigned int GetClassType();
+    static unsigned int GetClassType() {
+        static unsigned int uiclassType = CombatObjectBase::GenerateClassType("CombatThreatLOF");
+        return uiclassType;
+    }
 };
 
 class CombatThreatMelee : public CombatThreat {
@@ -128,7 +137,10 @@ public:
     virtual void Initialize(const CombatThreatData & arThreatData);
     virtual bool CheckValid(TESObjectREFR * apThreat) const;
     virtual unsigned int GetObjectType() const;
-    static unsigned int GetClassType();
+    static unsigned int GetClassType() {
+        static unsigned int uiclassType = CombatObjectBase::GenerateClassType("CombatThreatMelee");
+        return uiclassType;
+    }
 };
 
 class CombatThreatMap : public BSTSingletonSDM<CombatThreatMap, BSTSingletonSDMOpStaticBuffer> {

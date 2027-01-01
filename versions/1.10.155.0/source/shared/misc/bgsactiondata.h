@@ -31,19 +31,19 @@ public:
         };
     };
     virtual ~ActionInput();
-    virtual ActorState * GetActorState() const;
-    virtual ActionQueue * GetActionQueue() const;
-    virtual BGSAnimationSequencer * GetAnimationSequencer() const;
+    virtual ActorState *GetActorState() const { return 0; }
+    virtual ActionQueue *GetActionQueue() const { return 0; }
+    virtual BGSAnimationSequencer *GetAnimationSequencer() const { return 0; }
     void SetRef(TESObjectREFR * apRef);
-    const NiPointer<TESObjectREFR> & QRef() const;
+    const NiPointer<TESObjectREFR> &QRef() const { return spRef; }
     void SetTargetRef(TESObjectREFR * apRef);
-    const NiPointer<TESObjectREFR> & QTargetRef() const;
-    void SetAction(BGSAction * apAction);
-    BGSAction * QAction() const;
-    void SetPriority(ActionInput::ACTIONPRIORITY aePriority);
-    ActionInput::ACTIONPRIORITY QPriority() const;
-    void SetActionData(const ActionInput::Data & arActionData);
-    const ActionInput::Data & QActionData() const;
+    const NiPointer<TESObjectREFR> &QTargetRef() const { return spTargetRef; }
+    void SetAction(BGSAction *apAction) { pAction = apAction; }
+    BGSAction *QAction() const { return pAction; }
+    void SetPriority(ActionInput::ACTIONPRIORITY aePriority) { ePriority = aePriority; }
+    ActionInput::ACTIONPRIORITY QPriority() const { return ePriority; }
+    void SetActionData(const ActionInput::Data &arActionData) { ActionData.fData = arActionData.fData; }
+    const ActionInput::Data &QActionData() const { return ActionData; }
 protected:
     ActionInput(ActionInput::ACTIONPRIORITY aePriority, TESObjectREFR * apRef, BGSAction * apAction, TESObjectREFR * apTargetRef, ActionInput::Data aActionData);
     void CopyTo(ActionInput & arDest) const;
@@ -60,22 +60,25 @@ public:
     enum ACTION_RESULTS {
         AR_NOT_ALLOWED = -1,
     };
-    void SetAnimEvent(const BSFixedString & arAnimEvent);
-    const BSFixedString & QAnimEvent() const;
-    void SetTargetAnimEvent(const BSFixedString & arTargetAnimEvt);
-    const BSFixedString & QTargetAnimEvent() const;
+    void SetAnimEvent(const BSFixedString &arAnimEvent) { AnimEvent = arAnimEvent; }
+    const BSFixedString &QAnimEvent() const { return AnimEvent; }
+    void SetTargetAnimEvent(const BSFixedString &arTargetAnimEvt) { TargetAnimEvent = arTargetAnimEvt; }
+    const BSFixedString &QTargetAnimEvent() const { return TargetAnimEvent; }
     void ClearAnimEvent();
-    void SetResult(int aiInt);
-    int QResult() const;
-    bool IsSequence() const;
-    TESIdleForm * QSequence() const;
-    unsigned int QSequenceIndex() const;
-    unsigned int NextSequenceIndex();
-    void SetAnimObjIdle(const TESIdleForm * apIdle);
-    const TESIdleForm * QAnimObjIdle() const;
+    void SetResult(int aiInt) { iResult = aiInt; }
+    int QResult() const { return iResult; }
+    bool IsSequence() const { return pSequence && iResult >= 0; }
+    TESIdleForm *QSequence() const { return pSequence; }
+    unsigned int QSequenceIndex() const { return uiSequenceIndex; }
+    unsigned int NextSequenceIndex() { return ++uiSequenceIndex; }
+    void SetAnimObjIdle(const TESIdleForm *apIdle) { pAnimObjIdle = apIdle; }
+    const TESIdleForm *QAnimObjIdle() const { return pAnimObjIdle; }
 protected:
-    ActionOutput();
-    void SetSequence(TESIdleForm * apSeq, unsigned int auiIndex);
+    ActionOutput() : iResult(0), pSequence(0), pAnimObjIdle(0), uiSequenceIndex(0) {}
+    void SetSequence(TESIdleForm *apSeq, unsigned int auiIndex) {
+        pSequence = apSeq;
+        uiSequenceIndex = auiIndex;
+    }
     void CopyTo(ActionOutput & arDest) const;
 private:
     BSFixedString AnimEvent;  // 0x0
@@ -95,18 +98,18 @@ public:
         ADF_GETRUN_MASK,
     };
     virtual BGSActionData * CreateCopy() const;
-    virtual bool DoIt();
-    virtual ~BGSActionData();
+    virtual bool DoIt() { return false; }
+    virtual ~BGSActionData() {}
 protected:
     BGSActionData();
 public:
     BGSActionData(ActionInput::ACTIONPRIORITY aePriority, TESObjectREFR * apRef, BGSAction * apAction, TESObjectREFR * apTargetRef, ActionInput::Data aActionData);
     void CopyTo(BGSActionData & arDest) const;
-    bool QOnlyGet();
-    bool QOnlyRun();
-    void OnlyGet();
-    void OnlyRun();
-    void ClearGetRun();
+    bool QOnlyGet() { return uiFlags & 1; }
+    bool QOnlyRun() { return (uiFlags >> 1) & 1; }
+    void OnlyGet() { uiFlags = 1; }
+    void OnlyRun() { uiFlags = 2; }
+    void ClearGetRun() { uiFlags &= ~0x3; }
 protected:
     unsigned int uiFlags;  // 0x58
 };

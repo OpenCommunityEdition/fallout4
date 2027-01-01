@@ -32,7 +32,8 @@ private:
 
 class BarterMenuTentativeInventoryUIInterface : public InventoryUserUIInterface {
 public:
-    void AddEntry(const BGSInventoryItem &arItem, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahRealOwnerRef, TESBoundObject *apObj, unsigned int aStackID, ContainerMenuBase::ItemSorter &arSorter);
+    void AddEntry(const BGSInventoryItem &arItem, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahRealOwnerRef,
+                  TESBoundObject *apObj, unsigned int aStackID, ContainerMenuBase::ItemSorter &arSorter);
     bool RemoveEntry(const BGSInventoryItem &arItem, unsigned int aStackID);
 };
 
@@ -41,7 +42,14 @@ public:
     struct ItemBarterData {
         ItemBarterData(const BarterMenu::ItemBarterData &) : CapsOwedByPlayer(0) {}
         ItemBarterData();
-        int GetBarterQuantity() const;
+
+        int GetBarterQuantity() const {
+            int iQuantity = 0;
+            for (auto it = StackQuantityMap.begin(); it != StackQuantityMap.end(); ++it)
+                iQuantity += it->Value;
+            return iQuantity;
+        }
+
         BarterMenu::ItemBarterData &operator=(const BarterMenu::ItemBarterData &);
         BSTHashMap<unsigned int, int, BSTDefaultScatterTable> StackQuantityMap;
         unsigned int CapsOwedByPlayer;
@@ -62,7 +70,8 @@ private:
     virtual bool GetDisplayBarterValues() const;
     virtual const InventoryUserUIInterfaceEntry *GetInventoryItemByListIndex(bool aInContainer, unsigned int aIndex);
     virtual unsigned int GetItemValue(int auiItemIndex, bool abFromContainer);
-    virtual void PopulateMenuObj(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahInventoryRef, const InventoryUserUIInterfaceEntry &arEntry, Scaleform::GFx::Value &arMenuObj);
+    virtual void PopulateMenuObj(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahInventoryRef,
+                                 const InventoryUserUIInterfaceEntry &arEntry, Scaleform::GFx::Value &arMenuObj);
     virtual void SetMenuSuppressed(bool aSuppressed);
     virtual void UpdateEncumbranceAndCaps(bool abInContainer, int aCapsDifferential);
     virtual void UpdateList(bool abInContainer);

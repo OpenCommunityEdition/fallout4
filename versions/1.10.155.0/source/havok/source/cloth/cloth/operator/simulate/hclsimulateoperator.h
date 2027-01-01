@@ -28,9 +28,7 @@ public:
     static const hkClass & staticClass();
     hclSimulateOperator(hkFinishLoadedObjectFlag flag) : hclOperator(flag), m_constraintExecution(flag) {}
 
-    hclSimulateOperator()
-        : hclOperator(HCL_OPERATOR_SIMULATE), m_simClothIndex(0), m_subSteps(1), m_numberOfSolveIterations(2),
-          m_adaptConstraintStiffness(false) {}
+    hclSimulateOperator();
 
     virtual ~hclSimulateOperator();
     virtual void notifyPreExecution(const hclOperatorExecutionData &) const;

@@ -1,6 +1,8 @@
 #pragma once
 #include <memory>
 #include "bscore/bsscraparray.h"
+#include "bscore/bstobjectarena.h"
+#include "bscore/bstscraphashmap.h"
 #include "bsscript/bsscriptenums.h"
 #include "bsscript/bsscriptifunction.h"
 #include "bsscript/bsscriptinternalvdesctable.h"
@@ -10,9 +12,6 @@
 
 class BSFixedString;
 class BSStorage;
-struct BSTObjectArenaScrapAlloc;
-template <class T, class U, int V> class BSTObjectArena;
-template <class T, class U> class BSTScrapHashMap;
 template <class T, template <class> class U> class BSTSmartPointer;
 template <class T> class BSScrapArray;
 template <class T> struct BSTSmartPointerIntrusiveRefCount;
@@ -77,7 +76,7 @@ public:
     WritableStringTable(StringIndexSize aIndexSize);
     void AddToStringTable(const BSFixedString &aString);
     void Clear();
-    bool QEmpty() const;
+    bool QEmpty() const { return !spStringTable || spStringTable->QEmpty(); }
     bool Write(BSStorage &arOutput) const;
     bool WriteString(BSStorage &arOutput, const BSFixedString &aString) const;
 private:
@@ -142,10 +141,10 @@ public:
     ~WritableTypeTable();
     void AddToTypeTable(const BSTSmartPointer<StructTypeInfo, BSTSmartPointerIntrusiveRefCount> &apType, IVMSaveLoadInterface &aSaveLoadInterface);
     void AddToTypeTable(const BSTSmartPointer<ObjectTypeInfo, BSTSmartPointerIntrusiveRefCount> &apType, IVMSaveLoadInterface &aSaveLoadInterface);
-    void ReserveObjTypes(unsigned int auiReserveSize);
-    void ReserveStructTypes(unsigned int auiReserveSize);
+    void ReserveObjTypes(unsigned int auiReserveSize) { GetObjMap().Reserve(auiReserveSize); }
+    void ReserveStructTypes(unsigned int auiReserveSize) { GetStructMap().Reserve(auiReserveSize); }
     void Clear();
-    bool QEmpty() const;
+    bool QEmpty() const { return !pObjTypeMap || pObjTypeMap->QSize() == 0 || !pStructTypeMap || pStructTypeMap->QSize() == 0; }
     bool Write(BSStorage &arOutput, const IVMSaveLoadInterface &aSaveLoadInterface) const;
 private:
     WritableTypeTable &operator=(const WritableTypeTable &);
@@ -160,7 +159,7 @@ private:
 class NativeFunctionStub : public IFunction {
 public:
     struct CreationParameters {
-        CreationParameters();
+        CreationParameters() : bStatic(false), uiUserFlags(0), sDocString(BSFixedString::QEmptyString()) {}
         BSFixedString sName;
         BSFixedString sObjName;
         BSFixedString sStateName;
@@ -173,7 +172,11 @@ public:
 protected:
     NativeFunctionStub(const NativeFunctionStub &akParams);
 public:
-    NativeFunctionStub(CreationParameters &akParams);
+    NativeFunctionStub(CreationParameters &akParams)
+        : sName(akParams.sName), sObjName(akParams.sObjName), sStateName(akParams.sStateName), kRetType(akParams.kRetType), bStatic(akParams.bStatic),
+          bCallableFromTasklets(false), uiUserFlags(akParams.uiUserFlags), sDocString(akParams.sDocString) {
+        kDescTable.Adopt(akParams.kDescTable);
+    }
     virtual const BSFixedString &GetName() const;
     virtual const BSFixedString &GetObjectTypeName() const;
     virtual const BSFixedString &GetStateName() const;

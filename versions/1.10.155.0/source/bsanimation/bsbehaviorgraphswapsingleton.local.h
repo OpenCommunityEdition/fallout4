@@ -2,8 +2,10 @@
 #include "bsanimation/bssubgraphdatatypes.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstsmallarray.h"
+#include "bscore/bsttuple.h"
 #include "havok/source/behavior/behavior/behaviorgraph/hkbbehaviorgraph.h"
 #include "havok/source/behavior/behavior/linker/hkbsymbolidmap.h"
+#include "havok/source/behavior/behavior/statemachine/hkbstatemachine.h"
 #include "havok/source/common/base/types/hkrefptr.h"
 
 class BSFixedString;
@@ -29,7 +31,11 @@ struct GlobalTransitionDataQueuePolicy {
 class SubGraphEventSymbolMap : public hkbSymbolIdMap {
     SubGraphEventSymbolMap(const SubGraphEventSymbolMap &);
 public:
-    SubGraphEventSymbolMap(const BShkbAnimationGraph &, const hkbBehaviorGraph &, const BSTHashMap<BSFixedString, int, BSTDefaultScatterTable> &, const hkbBehaviorGraph &);
+
+    SubGraphEventSymbolMap(const BShkbAnimationGraph &arAnimationGraph, const hkbBehaviorGraph &arTemplateSubGraphRoot, const BSTHashMap<BSFixedString, int, BSTDefaultScatterTable> &armSubGraphNameToEventID, const hkbBehaviorGraph &arTemplateGraphToReinterpret)
+        : rAnimationGraph(arAnimationGraph), rTemplateSubGraphRoot(arTemplateSubGraphRoot),
+          rmSubGraphNameToEventID(armSubGraphNameToEventID), rTemplateGraphToReinterpret(arTemplateGraphToReinterpret) {}
+
     virtual int getExternal(int) const;
     virtual int getInternal(int) const;
 private:
@@ -43,7 +49,11 @@ private:
 class SubGraphVariableSymbolMap : public hkbSymbolIdMap {
     SubGraphVariableSymbolMap(const SubGraphVariableSymbolMap &);
 public:
-    SubGraphVariableSymbolMap(const BShkbAnimationGraph &, const hkbBehaviorGraph &, const BSTHashMap<BSFixedString, int, BSTDefaultScatterTable> &, const hkbBehaviorGraph &);
+
+    SubGraphVariableSymbolMap(const BShkbAnimationGraph &arAnimationGraph, const hkbBehaviorGraph &arTemplateSubGraphRoot, const BSTHashMap<BSFixedString, int, BSTDefaultScatterTable> &armSubGraphNameToVariableID, const hkbBehaviorGraph &arTemplateGraphToReinterpret)
+        : rAnimationGraph(arAnimationGraph), rTemplateSubGraphRoot(arTemplateSubGraphRoot),
+          rmSubGraphNameToVariableID(armSubGraphNameToVariableID), rTemplateGraphToReinterpret(arTemplateGraphToReinterpret) {}
+
     virtual int getExternal(int) const;
     virtual int getInternal(int) const;
 private:
@@ -57,7 +67,12 @@ private:
 class SubGraphCharacterPropertySymbolMap : public hkbSymbolIdMap {
     SubGraphCharacterPropertySymbolMap(const SubGraphCharacterPropertySymbolMap &);
 public:
-    SubGraphCharacterPropertySymbolMap(const BShkbAnimationGraph &, const hkbBehaviorGraph &, const BSTHashMap<BSFixedString, int, BSTDefaultScatterTable> &, const hkbBehaviorGraph &);
+
+    SubGraphCharacterPropertySymbolMap(const BShkbAnimationGraph &arAnimationGraph, const hkbBehaviorGraph &arTemplateSubGraphRoot, const BSTHashMap<BSFixedString, int, BSTDefaultScatterTable> &armSubGraphNameToCharacterPropertyID, const hkbBehaviorGraph &arTemplateGraphToReinterpret)
+        : rAnimationGraph(arAnimationGraph), rTemplateSubGraphRoot(arTemplateSubGraphRoot),
+          rmSubGraphNameToCharacterPropertyID(armSubGraphNameToCharacterPropertyID),
+          rTemplateGraphToReinterpret(arTemplateGraphToReinterpret) {}
+
     virtual int getExternal(int) const;
     virtual int getInternal(int) const;
 private:
@@ -96,7 +111,7 @@ enum RemoveReturnValueFlags {
 
 struct BShkbAnimationGraphSwapData {
     BShkbAnimationGraphSwapData(const BShkbAnimationGraphSwapData & arInstanceDataLock);
-    BShkbAnimationGraphSwapData(BSSpinLock & arInstanceDataLock);
+    BShkbAnimationGraphSwapData(BSSpinLock &arInstanceDataLock) : rInstanceDataLock(arInstanceDataLock) {}
     BShkbAnimationGraphSwapData & operator=(const BShkbAnimationGraphSwapData &);
     BSTArray<BehaviorGraphSwapData, BSTArrayHeapAllocator> SubBehaviorA;  // 0x0
     hkRefPtr<hkbStateMachine> spSwapStateMachineClone;  // 0x18

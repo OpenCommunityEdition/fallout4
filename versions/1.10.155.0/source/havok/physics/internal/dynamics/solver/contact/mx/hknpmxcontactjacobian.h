@@ -53,6 +53,10 @@ template <int SIZE>
 struct hknpMxContactJacobianBase {
     typedef hknpContactJacobianTypes::HeaderData ManifoldData;
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hknpMxContactJacobianBase);
+    template <int N>
+    void copyFrom(const hknpMxContactJacobianBase<1> &, int, int);
+    template <int N, int M>
+    void packManifoldAngular(int, int, const hkMxVector<1> &, const hkMxVector<1> &);
     void zeroManifold(int);
     void prefetch();
     int getSizeInBytes() const;

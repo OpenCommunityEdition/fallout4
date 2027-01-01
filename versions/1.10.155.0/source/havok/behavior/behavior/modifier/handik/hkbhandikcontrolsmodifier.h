@@ -31,7 +31,7 @@ public:
     };
     HK_DECLARE_CLASS_ALLOCATOR(hkbHandIkControlsModifier);
     static const hkClass & staticClass();
-    hkbHandIkControlsModifier(hkFinishLoadedObjectFlag flag) : hkbModifier(flag), m_hands(flag) {}
+    hkbHandIkControlsModifier(hkFinishLoadedObjectFlag flag);
 protected:
     hkbHandIkControlsModifier(const hkbHandIkControlsModifier &);
 public:

@@ -28,16 +28,13 @@ public:
     HK_DECLARE_CLASS_ALLOCATOR(hkbManualSelectorGenerator);
     static const hkClass & staticClass();
 
-    hkbManualSelectorGenerator(hkFinishLoadedObjectFlag flag)
-        : hkbGenerator(flag), m_generators(flag), m_indexSelector(flag), m_activeTransitions(flag) {}
+    hkbManualSelectorGenerator(hkFinishLoadedObjectFlag flag);
 
 protected:
     hkbManualSelectorGenerator(const hkbManualSelectorGenerator &);
 public:
 
-    hkbManualSelectorGenerator()
-        : hkbGenerator(HKB_NODE_TYPE_MANUAL_SELECTOR_GENERATOR), m_selectedGeneratorIndex(0), m_selectedIndexCanChangeAfterActivate(true),
-          m_generatorChangedTransitionEffect(0), m_currentGeneratorIndex(0), m_generatorIndexAtActivate(0) {}
+    hkbManualSelectorGenerator();
 
     virtual ~hkbManualSelectorGenerator();
     virtual void activate(const hkbContext &);

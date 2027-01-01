@@ -18,7 +18,7 @@ public:
 protected:
     BSInterpValueModifier(const BSInterpValueModifier &);
 public:
-    BSInterpValueModifier(hkFinishLoadedObjectFlag flag) : hkbModifier(flag) {}
+    BSInterpValueModifier(hkFinishLoadedObjectFlag flag);
     BSInterpValueModifier();
     virtual bool isValid(const hkbCharacter *, hkStringPtr &) const;
     virtual hkbNode * cloneNode(hkbBehaviorGraph &) const;

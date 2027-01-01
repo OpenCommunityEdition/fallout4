@@ -52,11 +52,11 @@ class hkbEventsFromRangeModifier : public hkbModifier {
 public:
     HK_DECLARE_CLASS_ALLOCATOR(hkbEventsFromRangeModifier);
     static const hkClass & staticClass();
-    hkbEventsFromRangeModifier(hkFinishLoadedObjectFlag flag) : hkbModifier(flag), m_eventRanges(flag), m_wasActiveInPreviousFrame(flag) {}
+    hkbEventsFromRangeModifier(hkFinishLoadedObjectFlag flag);
 private:
     hkbEventsFromRangeModifier(const hkbEventsFromRangeModifier &);
 public:
-    hkbEventsFromRangeModifier() : hkbModifier(HKB_NODE_TYPE_EVENTS_FROM_RANGE_MODIFIER), m_inputValue(0.0f), m_lowerBound(0.0f) {}
+    hkbEventsFromRangeModifier();
     virtual ~hkbEventsFromRangeModifier();
     virtual void activate(const hkbContext &);
     virtual void update(const hkbContext &, float);

@@ -40,11 +40,20 @@ namespace TRI {
 
 struct DBTraits {
     struct ArgsType {
-        ArgsType(const BSFaceGenDB::TRI::DBTraits::ArgsType & aRhs);
-        ArgsType(bool abHair, unsigned int auiBaseVertexCount, bool abOverrideBaseVertexCount, bool abHasWrinkleData, const char * apWrinkleMapPath);
-        ArgsType();
-        ~ArgsType();
-        const BSFaceGenDB::TRI::DBTraits::ArgsType & operator=(const BSFaceGenDB::TRI::DBTraits::ArgsType & aRhs);
+        ArgsType(const BSFaceGenDB::TRI::DBTraits::ArgsType &aRhs)
+            : WrinkleMapPath(aRhs.WrinkleMapPath), uiBaseVertexCount(aRhs.uiBaseVertexCount), bHair(aRhs.bHair), bOverrideBaseVertexCount(aRhs.bOverrideBaseVertexCount), bHasWrinkleData(aRhs.bHasWrinkleData) {}
+        ArgsType(bool abHair, unsigned int auiBaseVertexCount, bool abOverrideBaseVertexCount, bool abHasWrinkleData, const char *apWrinkleMapPath)
+            : WrinkleMapPath(apWrinkleMapPath), uiBaseVertexCount(auiBaseVertexCount), bHair(abHair), bOverrideBaseVertexCount(abOverrideBaseVertexCount), bHasWrinkleData(abHasWrinkleData) {}
+        ArgsType() : uiBaseVertexCount(0), bHair(false), bOverrideBaseVertexCount(false), bHasWrinkleData(false) {}
+        ~ArgsType() {}
+        const BSFaceGenDB::TRI::DBTraits::ArgsType &operator=(const BSFaceGenDB::TRI::DBTraits::ArgsType &aRhs) {
+            bHair = aRhs.bHair;
+            uiBaseVertexCount = aRhs.uiBaseVertexCount;
+            bOverrideBaseVertexCount = aRhs.bOverrideBaseVertexCount;
+            bHasWrinkleData = aRhs.bHasWrinkleData;
+            WrinkleMapPath = aRhs.WrinkleMapPath;
+            return *this;
+        }
         BSFixedString WrinkleMapPath;  // 0x0
         unsigned int uiBaseVertexCount;  // 0x8
         bool bHair;  // 0xc
@@ -62,8 +71,8 @@ class TriData : public BSFaceGenDB::BaseData {
 public:
     TriData(BSResourceFaceGenBinaryFile & arFile, const char * apNameText, const BSFaceGenDB::TRI::DBTraits::ArgsType & arArgs);
     ~TriData();
-    const FffTriFileDataS & QData() const;
-    BSFaceGenMorphData * QMorphData();
+    const FffTriFileDataS &QData() const { return Data; }
+    BSFaceGenMorphData *QMorphData() { return spMorphData; }
     const BSFaceGenMorphData * QMorphData() const;
 private:
     const BSFaceGenDB::TRI::TriData & operator=(const BSFaceGenDB::TRI::TriData &);
@@ -80,7 +89,7 @@ private:
     QueuedHandles();
 public:
     QueuedHandles(IO_TASK_PRIORITY aePriority, QueuedFile * apParent);
-    virtual ~QueuedHandles();
+    virtual ~QueuedHandles() {}
     void AddRequest(TESModelTri * apTESModelTri, const BSFaceGenDB::TRI::DBTraits::ArgsType & arArgs);
 private:
     const BSFaceGenDB::TRI::QueuedHandles & operator=(const BSFaceGenDB::TRI::QueuedHandles &);

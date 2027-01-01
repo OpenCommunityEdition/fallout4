@@ -22,22 +22,26 @@ public:
     static unsigned int GetClassType();
     virtual void Write(BSPathingStreamWrite & arStream) const;
     virtual void Read(BSPathingStreamRead & arStream);
-    void SetActionType(DEFAULT_OBJECT aeActionType);
-    DEFAULT_OBJECT QActionType() const;
+    void SetActionType(DEFAULT_OBJECT aeActionType) { eActionType = aeActionType; }
+    DEFAULT_OBJECT QActionType() const { return eActionType; }
     void SetTarget(const BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > & ahTarget);
-    const BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > & QTarget() const;
-    void SetTargetLocation(const NiPoint3 & arLocation);
-    const NiPoint3 & QTargetLocation() const;
-    void SetEntryIdle(const TESIdleForm * apIdle);
-    const TESIdleForm * QEntryIdle() const;
-    void SetActionIdle(const TESIdleForm * apIdle);
-    const TESIdleForm * QActionIdle() const;
-    void SetActionFailedIdle(const TESIdleForm * apIdle);
-    const TESIdleForm * QActionFailedIdle() const;
-    void SetDisableCollisionChecks(bool abDisableCollisionChecks);
-    bool QDisableCollisionChecks() const;
-    void SetTargetCollisionGroup(unsigned int auiTargetCollisionGroup);
-    unsigned int QTargetCollisionGroup() const;
+    const BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > &QTarget() const { return hTarget; }
+    void SetTargetLocation(const NiPoint3 &arLocation) {
+        TargetLocation.x = arLocation.x;
+        TargetLocation.y = arLocation.y;
+        TargetLocation.z = arLocation.z;
+    }
+    const NiPoint3 &QTargetLocation() const { return TargetLocation; }
+    void SetEntryIdle(const TESIdleForm *apIdle) { pFormEntry = apIdle; }
+    const TESIdleForm *QEntryIdle() const { return pFormEntry; }
+    void SetActionIdle(const TESIdleForm *apIdle) { pFormAction = apIdle; }
+    const TESIdleForm *QActionIdle() const { return pFormAction; }
+    void SetActionFailedIdle(const TESIdleForm *apIdle) { pFormActionFailed = apIdle; }
+    const TESIdleForm *QActionFailedIdle() const { return pFormActionFailed; }
+    void SetDisableCollisionChecks(bool abDisableCollisionChecks) { bDisableCollisionChecks = abDisableCollisionChecks; }
+    bool QDisableCollisionChecks() const { return bDisableCollisionChecks; }
+    void SetTargetCollisionGroup(unsigned int auiTargetCollisionGroup) { uiTargetCollisionGroup = auiTargetCollisionGroup; }
+    unsigned int QTargetCollisionGroup() const { return uiTargetCollisionGroup; }
 private:
     DEFAULT_OBJECT eActionType;  // 0x160
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hTarget;  // 0x164

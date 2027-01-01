@@ -26,10 +26,16 @@ class MessageMenuManager : public BSTSingletonSDM<MessageMenuManager, BSTSinglet
 public:
     MessageMenuManager();
     ~MessageMenuManager();
-    void Create(const char *apHeaderText, const char *apBodyText, IMessageBoxCallback *apCallback, WARNING_TYPES aWarningContext, const char *apBtn1, const char *apBtn2, const char *apBtn3, const char *apBtn4, bool aEnsureUnique);
-    void Create_VariableButtons(const char *apHeaderText, const char *apBodyText, IMessageBoxCallback *apCallback, WARNING_TYPES aWarningContext, const BSScrapArray<BSStringT<char, -1, DynamicMemoryManagementPol> > &arButtonNamesA, bool abModal, bool aEnsureUnique);
-    void CreateOKMessage(const char *apHeaderText, const char *apBodyText, IMessageBoxCallback *apCallback, WARNING_TYPES aWarningContext, bool aEnsureUnique);
-    void CreateYesNoMessage(const char *apHeaderText, const char *apBodyText, IMessageBoxCallback *apCallback, WARNING_TYPES aWarningContext, bool abReverse, bool aEnsureUnique);
+    void Create(const char *apHeaderText, const char *apBodyText, IMessageBoxCallback *apCallback, WARNING_TYPES aWarningContext,
+                const char *apBtn1, const char *apBtn2, const char *apBtn3, const char *apBtn4, bool aEnsureUnique);
+    void Create_VariableButtons(const char *apHeaderText, const char *apBodyText, IMessageBoxCallback *apCallback,
+                                WARNING_TYPES aWarningContext,
+                                const BSScrapArray<BSStringT<char, -1, DynamicMemoryManagementPol> > &arButtonNamesA, bool abModal,
+                                bool aEnsureUnique);
+    void CreateOKMessage(const char *apHeaderText, const char *apBodyText, IMessageBoxCallback *apCallback, WARNING_TYPES aWarningContext,
+                         bool aEnsureUnique);
+    void CreateYesNoMessage(const char *apHeaderText, const char *apBodyText, IMessageBoxCallback *apCallback,
+                            WARNING_TYPES aWarningContext, bool abReverse, bool aEnsureUnique);
     bool CanShowMessage(WARNING_TYPES aWarningContext);
     void EnableMessageContext(WARNING_TYPES aWarningContext);
     void DisableMessageContext(WARNING_TYPES aWarningContext);

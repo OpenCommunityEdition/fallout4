@@ -6,5 +6,5 @@ class PipboyCommandResult;
 class RemoveCustomMapMarkerCommand : public PipboyCommand {
 public:
     RemoveCustomMapMarkerCommand(unsigned int auiId);
-    virtual const PipboyCommandResult * DoExecute();
+    virtual const PipboyCommandResult *DoExecute();
 };

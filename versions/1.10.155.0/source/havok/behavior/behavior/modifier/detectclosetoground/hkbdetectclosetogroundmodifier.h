@@ -19,14 +19,12 @@ class hkbDetectCloseToGroundModifier : public hkbModifier {
 public:
     HK_DECLARE_CLASS_ALLOCATOR(hkbDetectCloseToGroundModifier);
     static const hkClass & staticClass();
-    hkbDetectCloseToGroundModifier(hkFinishLoadedObjectFlag flag) : hkbModifier(flag), m_closeToGroundEvent(flag) {}
+    hkbDetectCloseToGroundModifier(hkFinishLoadedObjectFlag flag);
 protected:
     hkbDetectCloseToGroundModifier(const hkbDetectCloseToGroundModifier &);
 public:
 
-    hkbDetectCloseToGroundModifier()
-        : hkbModifier(HKB_NODE_TYPE_END_OF_SPU_MODIFIERS), m_closeToGroundHeight(0.5f), m_raycastDistanceDown(0.8f),
-          m_collisionFilterInfo(3), m_boneIndex(-1), m_animBoneIndex(-1), m_isCloseToGround(false) {}
+    hkbDetectCloseToGroundModifier();
 
     virtual void activate(const hkbContext &);
     virtual void update(const hkbContext &, float);

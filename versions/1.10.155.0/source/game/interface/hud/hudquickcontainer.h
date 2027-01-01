@@ -16,22 +16,22 @@ namespace Scaleform { namespace GFx { class Value; }}
 class HUDQuickContainer : public HUDComponentBase {
 public:
     typedef BSTSmallArray<BSGFxObject, 5> ItemDataArray;
-    HUDQuickContainer(const Scaleform::GFx::Value & arFlashObject, const char * apMemberName);
+    HUDQuickContainer(const Scaleform::GFx::Value &arFlashObject, const char *apMemberName);
     virtual ~HUDQuickContainer();
 private:
     virtual void UpdateDisplayObject();
     virtual void SetColor();
-    void PopulateItemList(const QuickContainerStateData & arState);
+    void PopulateItemList(const QuickContainerStateData &arState);
     void RefreshRolloverIconsFromMappings();
-    BSGFxShaderFXTarget ListHeaderAndBracket_mc;  // 0xf8
-    BSGFxShaderFXTarget BracketPairHolder_mc;  // 0x1a8
-    BSGFxShaderFXTarget ListItems_mc;  // 0x258
-    ButtonHintBar ButtonHintbar_mc;  // 0x308
-    BSGFxObject ItemDataA;  // 0x3e0
-    ButtonHintData AButton;  // 0x418
-    ButtonHintData XButton;  // 0x4b0
-    ButtonHintData YButton;  // 0x548
-    BSTSmallArray<BSGFxObject, 5> ItemDataPoolA;  // 0x5e0
-    BSTValueEventSink<QuickContainerStateEvent> QuickContainerState;  // 0x708
-    BSTValueEventSink<ControlsRemappedEvent> ControllerRemappedEvent;  // 0x7e0
+    BSGFxShaderFXTarget ListHeaderAndBracket_mc;
+    BSGFxShaderFXTarget BracketPairHolder_mc;
+    BSGFxShaderFXTarget ListItems_mc;
+    ButtonHintBar ButtonHintbar_mc;
+    BSGFxObject ItemDataA;
+    ButtonHintData AButton;
+    ButtonHintData XButton;
+    ButtonHintData YButton;
+    BSTSmallArray<BSGFxObject, 5> ItemDataPoolA;
+    BSTValueEventSink<QuickContainerStateEvent> QuickContainerState;
+    BSTValueEventSink<ControlsRemappedEvent> ControllerRemappedEvent;
 };

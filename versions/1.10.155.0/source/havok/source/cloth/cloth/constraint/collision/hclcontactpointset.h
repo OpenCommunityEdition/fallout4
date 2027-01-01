@@ -14,7 +14,7 @@ public:
         hkVector4f m_contactVelocity;  // 0x20
     };
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hclContactPointSet);
-    hclContactPointSet() : m_contactPoints(0), m_particleIndices(0), m_numContactPoints(0) {}
+    hclContactPointSet();
     void apply(hclSimClothInstance *, float) const;
     hclContactPointSet::ContactPoint * m_contactPoints;  // 0x0
     unsigned short * m_particleIndices;  // 0x8

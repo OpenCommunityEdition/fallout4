@@ -22,7 +22,11 @@ struct RecursionParameters {
 };
 
 struct StateRecursionData {
-    StateRecursionData(hkbGenerator * apStateGenerator, hkbBehaviorGraph * apLocalBehavior, unsigned int auiStateIDToActivate, unsigned short ausUserData);
+
+    StateRecursionData(hkbGenerator *apStateGenerator, hkbBehaviorGraph *apLocalBehavior, unsigned int auiStateIDToActivate, unsigned short ausUserData)
+        : pStateGenerator(apStateGenerator), pLocalBehavior(apLocalBehavior), iStateIDToActivate(auiStateIDToActivate),
+          usUserData(ausUserData) {}
+
     StateRecursionData();
     hkbGenerator * pStateGenerator;  // 0x0
     hkbBehaviorGraph * pLocalBehavior;  // 0x8
@@ -40,7 +44,7 @@ public:
     virtual void ActivateBlenderGeneratorChild(const hkbContext &, hkbBlenderGenerator &, const BShkbUtils::RecursionParameters &, int, BShkbUtils::RecursionParameters &);
 protected:
     GraphInspectionFunctor(const BShkbUtils::GraphInspectionFunctor &);
-    GraphInspectionFunctor();
+    GraphInspectionFunctor() {}
     BShkbUtils::GraphInspectionFunctor & operator=(const BShkbUtils::GraphInspectionFunctor &);
 };
 
@@ -49,14 +53,19 @@ protected:
     virtual hkbGenerator * CheckStateInfo(hkbStateMachine & arStateMachine, const int aStateIndex);
     SearchAllStateMachineChildrenFunctor(const BShkbUtils::SearchAllStateMachineChildrenFunctor &);
 public:
-    SearchAllStateMachineChildrenFunctor();
+    SearchAllStateMachineChildrenFunctor() {}
     virtual bool operator()(const hkbContext & arContext, hkbStateMachine & arStateMachine, BShkbUtils::RecursionParameters & arRecursionParams, BSScrapArray<BShkbUtils::StateRecursionData> & arNodesToRecurse);
 protected:
     BShkbUtils::SearchAllStateMachineChildrenFunctor & operator=(const BShkbUtils::SearchAllStateMachineChildrenFunctor &);
 };
 
 struct GraphInspectionConfiguration {
-    GraphInspectionConfiguration(bool abCheckClips, bool abCheckStateMachines, bool abUpdateBehavior, float afOffsetTime);
+
+    GraphInspectionConfiguration(bool abCheckClips, bool abCheckStateMachines, bool abUpdateBehavior, float afOffsetTime)
+        : fOffsetTime(afOffsetTime), bCheckClips(abCheckClips), bCheckStateMachines(abCheckStateMachines),
+          bUpdateBehavior(abUpdateBehavior), bRecurseAllBlenderChildren(false), bCheckModifiers(false), bInitiallyInactive(false),
+          bCheckAllMSGChildren(false), bActivateWhileRecursing(false), bRestoring(false) {}
+
     float fOffsetTime;  // 0x0
     bool bCheckClips;  // 0x4
     bool bCheckStateMachines;  // 0x5

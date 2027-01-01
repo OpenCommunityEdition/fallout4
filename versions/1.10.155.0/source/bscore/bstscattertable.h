@@ -10,7 +10,7 @@
 #define BS_FILE "g:\\_F4\\Code\\GameSln\\BSCore/BSTScatterTable.h"
 
 // Beta counts the changes of a table, to find iterators that are used after one.
-#ifdef F4_BETA
+#ifdef BETAVERSION
 #define SCATTER_TABLE_DEBUG(...) __VA_ARGS__
 #else
 #define SCATTER_TABLE_DEBUG(...)
@@ -404,7 +404,7 @@ protected:
     unsigned int uiFree;
     unsigned int uiLastFree;
     EntryType *pTerminator;
-#ifdef F4_BETA
+#ifdef BETAVERSION
     unsigned int uiStamp;
 #endif
 };
@@ -449,7 +449,7 @@ public:
 
         EntryType *pCurr;
         const EntryType *pEnd;
-#ifdef F4_BETA
+#ifdef BETAVERSION
         unsigned int uiStamp;
 #endif
     };
@@ -585,9 +585,9 @@ protected:
 
     template <class Functor>
     void ConditionalRemoveImpl(const Functor &arFunctor) {
-        BSContainer::ForEachResult eResult = BSContainer::Continue;
         Iterator Curr = BeginImpl();
         Iterator End = EndImpl();
+        BSContainer::ForEachResult eResult = BSContainer::Continue;
         while (Curr != End && eResult == BSContainer::Continue) {
             bool bRemove = false;
             eResult = arFunctor(Curr.pCurr->QKey(), Curr.pCurr->QValue(), bRemove);
@@ -600,9 +600,9 @@ protected:
 
     template <class Functor>
     void ConditionalRemoveImpl(Functor &arFunctor) {
-        BSContainer::ForEachResult eResult = BSContainer::Continue;
         Iterator Curr = BeginImpl();
         Iterator End = EndImpl();
+        BSContainer::ForEachResult eResult = BSContainer::Continue;
         while (Curr != End && eResult == BSContainer::Continue) {
             bool bRemove = false;
             eResult = arFunctor(Curr.pCurr->QKey(), Curr.pCurr->QValue(), bRemove);
@@ -735,18 +735,24 @@ protected:
 
     template <class Functor>
     void ForEachImpl(const Functor &arFunctor) const {
-        BSContainer::ForEachResult eResult = BSContainer::Continue;
+        ConstIterator Curr = BeginImpl();
         ConstIterator End = EndImpl();
-        for (ConstIterator Curr = BeginImpl(); Curr != End && eResult == BSContainer::Continue; ++Curr)
+        BSContainer::ForEachResult eResult = BSContainer::Continue;
+        while (Curr != End && eResult == BSContainer::Continue) {
             eResult = arFunctor(Curr.pCurr->QKey(), Curr.pCurr->QValue());
+            ++Curr;
+        }
     }
 
     template <class Functor>
     void ForEachImpl(Functor &arFunctor) const {
-        BSContainer::ForEachResult eResult = BSContainer::Continue;
+        ConstIterator Curr = BeginImpl();
         ConstIterator End = EndImpl();
-        for (ConstIterator Curr = BeginImpl(); Curr != End && eResult == BSContainer::Continue; ++Curr)
+        BSContainer::ForEachResult eResult = BSContainer::Continue;
+        while (Curr != End && eResult == BSContainer::Continue) {
             eResult = arFunctor(Curr.pCurr->QKey(), Curr.pCurr->QValue());
+            ++Curr;
+        }
     }
 
     void SwapImpl(BSTScatterTableBase &arOther) {

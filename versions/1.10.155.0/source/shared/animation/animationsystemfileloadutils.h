@@ -26,7 +26,10 @@ private:
 class TESModelAndAnimationHandles : public TESModelDB::TESQueuedHandles {
 public:
     TESModelAndAnimationHandles(IO_TASK_PRIORITY aePriority, QueuedFile * apParent);
-    void SetCallback(void * apArg, void (*apCallback)(void *));
+    void SetCallback(void *apArg, void (*apCallback)(void *)) {
+        pArg = apArg;
+        pCallback = apCallback;
+    }
 protected:
     virtual void DoOnCollectionFinished();
 private:

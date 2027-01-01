@@ -29,7 +29,7 @@ public:
     hclBoneSpaceMeshMeshDeformOperator(hkFinishLoadedObjectFlag flag)
         : hclOperator(flag), m_inputTrianglesSubset(flag), m_boneSpaceDeformer(flag) {}
 
-    hclBoneSpaceMeshMeshDeformOperator(hclOperatorType type) : hclOperator(type) {}
+    hclBoneSpaceMeshMeshDeformOperator(hclOperatorType type);
     virtual ~hclBoneSpaceMeshMeshDeformOperator();
     virtual hkBool spuSupported(const hclClothInstance *) const;
     virtual void getTransformSetUsage(hclTransformSetUsageTracker &) const;

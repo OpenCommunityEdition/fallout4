@@ -18,7 +18,7 @@ public:
 protected:
     BSTimerModifier(const BSTimerModifier &);
 public:
-    BSTimerModifier(hkFinishLoadedObjectFlag flag) : hkbModifier(flag), m_alarmEvent(flag) {}
+    BSTimerModifier(hkFinishLoadedObjectFlag flag);
     BSTimerModifier();
     virtual hkbNode * cloneNode(hkbBehaviorGraph &) const;
     virtual void activate(const hkbContext &);

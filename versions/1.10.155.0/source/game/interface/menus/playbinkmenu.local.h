@@ -5,8 +5,8 @@
 namespace nsPlayBinkMenu {
 
 struct InitDataMessage : public IUIMessageData {
-    InitDataMessage(const nsPlayBinkMenu::InitData & arInitData);
-    nsPlayBinkMenu::InitData MenuInitData;  // 0x18
+    InitDataMessage(const nsPlayBinkMenu::InitData &arInitData);
+    nsPlayBinkMenu::InitData MenuInitData;
 };
 
 }  // namespace nsPlayBinkMenu

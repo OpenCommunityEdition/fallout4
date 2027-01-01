@@ -17,9 +17,9 @@ class TESCameraState : public BSIntrusiveRefCounted, public BSInputEventUser {
 public:
     virtual void Begin() {}
     virtual void End() {}
-    virtual void Update(BSTSmartPointer<TESCameraState, BSTSmartPointerIntrusiveRefCount> & aspNextState);
-    virtual void GetRotation(NiQuaternion & arRotation) const;
-    virtual void GetTranslation(NiPoint3 & arTranslation) const;
+    virtual void Update(BSTSmartPointer<TESCameraState, BSTSmartPointerIntrusiveRefCount> &aspNextState) { aspNextState = 0; }
+    virtual void GetRotation(NiQuaternion &arRotation) const { arRotation = NiQuaternion::ZERO; }
+    virtual void GetTranslation(NiPoint3 &arTranslation) const { arTranslation = NiPoint3::ZERO; }
     virtual void SaveGame(BGSSaveFormBuffer *) {}
     virtual void LoadGame(BGSLoadFormBuffer *) {}
     virtual void Revert(BGSLoadFormBuffer *) {}

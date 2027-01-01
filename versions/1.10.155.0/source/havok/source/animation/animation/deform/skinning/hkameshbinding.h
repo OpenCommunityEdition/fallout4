@@ -30,11 +30,9 @@ public:
     HK_DECLARE_CLASS_ALLOCATOR(hkaMeshBinding);
     static const hkClass & staticClass();
 
-    hkaMeshBinding(hkFinishLoadedObjectFlag flag)
-        : hkReferencedObject(flag), m_mesh(flag), m_originalSkeletonName(flag), m_name(flag), m_skeleton(flag), m_mappings(flag),
-          m_boneFromSkinMeshTransforms(flag) {}
+    hkaMeshBinding(hkFinishLoadedObjectFlag flag);
 
-    hkaMeshBinding() {}
+    hkaMeshBinding();
     virtual ~hkaMeshBinding();
     static const hkInternalClassMember Members[0];
     hkRefPtr<hkxMesh> m_mesh;  // 0x10

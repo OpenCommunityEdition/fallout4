@@ -13,7 +13,8 @@ namespace Json { class Value; }
 namespace LocalMapPostRendered { struct Event; }
 namespace LocalMapRendered { struct Event; }
 
-class PipboyCompanionService : public BSCompanionService<PipboyCompanionService>, private BSTEventSink<LocalMapRendered::Event>, private BSTEventSink<LocalMapPostRendered::Event> {
+class PipboyCompanionService : public BSCompanionService<PipboyCompanionService>, private BSTEventSink<LocalMapRendered::Event>,
+        private BSTEventSink<LocalMapPostRendered::Event> {
 public:
     enum PIPBOY_COMMAND_TYPE {
         USE_ITEM,

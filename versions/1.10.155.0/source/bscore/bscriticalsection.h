@@ -1,18 +1,25 @@
 #pragma once
+#include "bscore/bscoretypes.h"
 #include <windows.h>
 
 class BSCriticalSection {
 public:
-    BSCriticalSection(bool);
+    BSCriticalSection(bool abTrack = true);
     ~BSCriticalSection();
-    void Enter(const char * apName);
-    void Leave();
-    void Lock(const char *);
+
+    void Enter(const char *apName = nullptr) { Lock(apName); }
+    void Leave() { Unlock(); }
+
+    void Lock(const char *apName = nullptr);
     void Unlock();
     bool TryLock();
     void Wait();
+
     static void OutputTrackingInfo();
-    void InitWithSpinCount(unsigned long);
+    void InitWithSpinCount(unsigned long auiSpinCount);
+
 protected:
-    _RTL_CRITICAL_SECTION CriticalSection;  // 0x0
+    CRITICAL_SECTION CriticalSection;
 };
+
+#include "bscore/win32/bscriticalsection_win32.inl"

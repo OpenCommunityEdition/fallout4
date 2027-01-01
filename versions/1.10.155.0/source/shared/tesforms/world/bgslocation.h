@@ -39,7 +39,7 @@ namespace BSStreamer { class ScrapStreamer; }
 namespace LocationCleared {
 
 struct Event {
-    Event();
+    Event() {}
 };
 
 }  // namespace LocationCleared
@@ -47,7 +47,8 @@ struct Event {
 namespace LocationLinked {
 
 struct Event {
-    Event(const BGSLocation *apLocationA, const BGSLocation *apLocationB, const BGSKeyword *apKeyword, bool aLinked);
+    Event(const BGSLocation *apLocationA, const BGSLocation *apLocationB, const BGSKeyword *apKeyword, bool aLinked)
+        : pLocationA(apLocationA), pLocationB(apLocationB), pKeyword(apKeyword), Linked(aLinked) {}
     const BGSLocation *pLocationA;
     const BGSLocation *pLocationB;
     const BGSKeyword *pKeyword;
@@ -57,7 +58,7 @@ struct Event {
 }  // namespace LocationLinked
 
 struct UnloadedRefData {
-    UnloadedRefData();
+    UnloadedRefData() : uiCellKey(0x7FFF7FFF), iRefID(0), iParentSpaceID(0) {}
     static unsigned int GetSaveSize();
     const UnloadedRefData &operator=(const UnloadedRefData &aC) {
         iRefID = aC.iRefID;
@@ -96,8 +97,13 @@ struct SpecialRefMetaData {
         DESTROYED,
     };
     bool GetFlag(SpecialRefMetaData::FLAG aeVal) const;
-    void SetFlag(SpecialRefMetaData::FLAG aeVal, bool abVal);
-    SpecialRefMetaData();
+    void SetFlag(SpecialRefMetaData::FLAG aeVal, bool abVal) {
+        if (abVal)
+            uiFlags |= 1 << aeVal;
+        else
+            uiFlags &= ~(1 << aeVal);
+    }
+    SpecialRefMetaData() : uiFlags(0), uiLastSeenTime(0) {}
     const SpecialRefMetaData &operator=(const SpecialRefMetaData &aC) {
         uiFlags = aC.uiFlags;
         uiLastSeenTime = aC.uiLastSeenTime;
@@ -110,7 +116,7 @@ struct SpecialRefMetaData {
 class BGSLocation : public TESForm, public TESFullName, public BGSKeywordForm {
 public:
     struct KEYWORD_DATA {
-        KEYWORD_DATA();
+        KEYWORD_DATA() : pKeyword(0), fData(0.0f) {}
         const BGSLocation::KEYWORD_DATA &operator=(const BGSLocation::KEYWORD_DATA &);
         BGSKeyword *pKeyword;
         float fData;

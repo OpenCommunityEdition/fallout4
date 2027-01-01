@@ -44,12 +44,15 @@ public:
         bool HasCancelButton;
     };
     struct InitDataBuild : public ExamineConfirmMenu::InitData {
-        InitDataBuild(const char *apConfirmQuestion, const char *apButtonLabel, const BSTArray<BSTTuple<TESForm *, BGSTypedFormValuePair::SharedVal>, BSTArrayHeapAllocator> &arRequiredItemsA, const BSScrapArray<BSTTuple<TESBoundObject *, unsigned int> > &arConsumedItemsA);
+        InitDataBuild(const char *apConfirmQuestion, const char *apButtonLabel,
+                      const BSTArray<BSTTuple<TESForm *, BGSTypedFormValuePair::SharedVal>, BSTArrayHeapAllocator> &arRequiredItemsA,
+                      const BSScrapArray<BSTTuple<TESBoundObject *, unsigned int> > &arConsumedItemsA);
         const BSTArray<BSTTuple<TESForm *, BGSTypedFormValuePair::SharedVal>, BSTArrayHeapAllocator> &rRequiredItemsA;
         BSTArray<BSTTuple<TESBoundObject *, unsigned int>, BSTArrayHeapAllocator> ConsumedItemsA;
     };
     struct InitDataScrap : public ExamineConfirmMenu::InitData {
-        InitDataScrap(const char *apConfirmQuestion, const char *apButtonLabel, const char *apScrapSourceName, const BSTArray<BSTTuple<TESBoundObject *, unsigned int>, BSTArrayHeapAllocator> &arScrapResultsA);
+        InitDataScrap(const char *apConfirmQuestion, const char *apButtonLabel, const char *apScrapSourceName,
+                      const BSTArray<BSTTuple<TESBoundObject *, unsigned int>, BSTArrayHeapAllocator> &arScrapResultsA);
         BSFixedStringCS ScrapSourceName;
         BSTArray<BSTTuple<TESBoundObject *, unsigned int>, BSTArrayHeapAllocator> ScrapResultsA;
     };

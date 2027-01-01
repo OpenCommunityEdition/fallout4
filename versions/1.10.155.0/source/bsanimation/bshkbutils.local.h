@@ -1,7 +1,9 @@
 #pragma once
 #include "bsanimation/bshkbgraphinspection.h"
+#include "bsanimation/bshkbhkxdb.h"
 #include "bscore/bscoretypes.h"
 #include "bscore/bstobjectarena.h"
+#include "bscore/bsttuple.h"
 #include "bscore/memorymanager.h"
 #include "bsresource/bsresourceentrydb.h"
 #include "havok/source/behavior/utilities/utils/hkbassetloader.h"
@@ -46,7 +48,7 @@ public:
     virtual void * loadAsset(const char *, const char *, const hkClass &);
     virtual void unloadAsset(const char *, const char *);
     virtual void * loadAssetFromStream(const char *, const char *, hkStreamReader *, const hkClass &);
-    const bool QFoundLastFile() const;
+    const bool QFoundLastFile() const { return bFoundLastFile; }
     bool QProjectLoaded() const;
     bool ReplicateLastLoadedHandle(BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *, BSResource::EntryDBTraits<BShkbHkxDB::DBTraits, BSResource::EntryDB<BShkbHkxDB::DBTraits> >::CArgs>, BSResource::EntryDB<BShkbHkxDB::DBTraits> > &) const;
 protected:
@@ -79,7 +81,7 @@ class ClipAddingFunctor : public BShkbUtils::GraphInspectionFunctor {
 protected:
     ClipAddingFunctor(const ClipAddingFunctor &);
 public:
-    ClipAddingFunctor(BSTObjectArena<AnimationGraphData::WeightedClipData, BSTObjectArenaScrapAlloc, 32> &);
+    ClipAddingFunctor(BSTObjectArena<AnimationGraphData::WeightedClipData, BSTObjectArenaScrapAlloc, 32> &arClipA) : rClipA(arClipA) {}
     virtual bool operator()(const hkbContext &, float, hkbClipGenerator &, BShkbUtils::RecursionParameters &);
 protected:
     ClipAddingFunctor & operator=(const ClipAddingFunctor &);
@@ -94,10 +96,10 @@ struct CreateStateArrayFunctor {
 private:
     CreateStateArrayFunctor(const BShkbUtils::CreateStateArrayFunctor & apValueSet);
 public:
-    CreateStateArrayFunctor(const hkbVariableValueSet * apValueSet);
+    CreateStateArrayFunctor(const hkbVariableValueSet *apValueSet) : pValueSet(apValueSet), iMaxID(-1) {}
     ~CreateStateArrayFunctor();
     BSContainer::ForEachResult operator()(const BSFixedString & arVariableName, int aiVariableID);
-    int QMaxID() const;
+    int QMaxID() const { return iMaxID; }
     unsigned int QSize() const;
     BSTObjectArena<BSTTuple<BSFixedString, int>, BSTObjectArenaScrapAlloc, 32>::Iterator Begin() const;
     BSTObjectArena<BSTTuple<BSFixedString, int>, BSTObjectArenaScrapAlloc, 32>::Iterator End() const;
@@ -114,7 +116,7 @@ namespace {
 
 class CompileExpressionFunctor : public BShkbUtils::GraphInspectionFunctor {
 public:
-    CompileExpressionFunctor();
+    CompileExpressionFunctor() {}
     virtual bool operator()(const hkbContext &, hkbModifier &, BShkbUtils::RecursionParameters &);
     virtual bool operator()(const hkbContext &, hkbStateMachine &, BShkbUtils::RecursionParameters &, BSScrapArray<BShkbUtils::StateRecursionData> &);
 };

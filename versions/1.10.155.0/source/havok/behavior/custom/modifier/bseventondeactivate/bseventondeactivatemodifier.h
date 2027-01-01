@@ -19,7 +19,7 @@ public:
 protected:
     BSEventOnDeactivateModifier(const BSEventOnDeactivateModifier &);
 public:
-    BSEventOnDeactivateModifier(hkFinishLoadedObjectFlag flag) : hkbModifier(flag), m_event(flag) {}
+    BSEventOnDeactivateModifier(hkFinishLoadedObjectFlag flag);
     BSEventOnDeactivateModifier();
     virtual void deactivate(const hkbContext &);
     virtual hkbNode * cloneNode(hkbBehaviorGraph &) const;

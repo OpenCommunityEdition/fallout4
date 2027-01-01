@@ -239,8 +239,8 @@ public:
 protected:
     void SetField(unsigned int, unsigned int, unsigned int);
     unsigned int GetField(unsigned int, unsigned int) const;
-    void SetBit(bool bVal, unsigned int uMask);
-    bool GetBit(unsigned int uMask) const;
+    void SetBit(bool bVal, unsigned int uMask) { SceneStateFlags.SetBit(bVal, uMask); }
+    bool GetBit(unsigned int uMask) const { return SceneStateFlags.GetBit(uMask); }
 public:
     BGSScene();
     virtual ~BGSScene();
@@ -321,31 +321,31 @@ public:
     void EvaluateOutsideActorAction(const TESObjectREFR *apRef, ACTOR_ACTION_TYPE aeAction, bool abActionDone);
     void EvaluateProgressionFlag(SCENE_PROGRESSION_TYPE aeType, bool abActionDone, ACTOR_ACTION_TYPE aeAction);
     void SetSceneActive(bool abFlag);
-    bool QSceneActive() const;
-    void SetQueueSceneInactive(bool abFlag);
-    bool QQueueSceneInactive() const;
+    bool QSceneActive() const { return GetBit(0x1); }
+    void SetQueueSceneInactive(bool abFlag) { SetBit(abFlag, 0x100000); }
+    bool QQueueSceneInactive() const { return GetBit(0x100000); }
     void ForceSceneStart();
-    bool QCombatPause() const;
-    void SetCombatPause(bool abFlag);
-    bool QDialoguePause() const;
-    void SetDialoguePause(bool abFlag);
-    bool QGamePause() const;
-    void SetGamePause(bool abFlag);
-    bool QObserveCombatPause() const;
-    void SetObserveCombatPause(bool abFlag);
-    void SetScenePaused(bool abFlag);
-    bool QScenePaused() const;
+    bool QCombatPause() const { return GetBit(0x40); }
+    void SetCombatPause(bool abFlag) { SetBit(abFlag, 0x40); }
+    bool QDialoguePause() const { return GetBit(0x80); }
+    void SetDialoguePause(bool abFlag) { SetBit(abFlag, 0x80); }
+    bool QGamePause() const { return GetBit(0x400000); }
+    void SetGamePause(bool abFlag) { SetBit(abFlag, 0x400000); }
+    bool QObserveCombatPause() const { return GetBit(0x100); }
+    void SetObserveCombatPause(bool abFlag) { SetBit(abFlag, 0x100); }
+    void SetScenePaused(bool abFlag) { SetBit(abFlag, 0x4); }
+    bool QScenePaused() const { return GetBit(0x4); }
     void SetSceneRandomDialoguePack();
     void RestartActiveActionForAlias(unsigned int auiID);
     void SetCurrentActionComplete(TESObjectREFR *apRef, SCENE_ACTION_TYPE aeType);
     bool GetSceneActionComplete(unsigned int auiID) const;
     float GetSceneActionPercent(unsigned int auiID) const;
-    bool QNeedsToEnd() const;
-    void SetNeedsToEnd(bool abFlag);
-    bool QPhaseActionsDone() const;
-    void SetPhaseActionsDone(bool abFlag);
-    void SetSceneScriptFinished(bool abFlag);
-    bool QSceneScriptFinished() const;
+    bool QNeedsToEnd() const { return GetBit(0x10); }
+    void SetNeedsToEnd(bool abFlag) { SetBit(abFlag, 0x10); }
+    bool QPhaseActionsDone() const { return GetBit(0x2); }
+    void SetPhaseActionsDone(bool abFlag) { SetBit(abFlag, 0x2); }
+    void SetSceneScriptFinished(bool abFlag) { SetBit(abFlag, 0x8); }
+    bool QSceneScriptFinished() const { return GetBit(0x8); }
     void SetSceneJumpActive(bool);
     bool QSceneJumpActive() const;
     static void ScriptCallback(unsigned int auiSceneId);
@@ -359,12 +359,12 @@ public:
     virtual void LoadGame(BGSLoadFormBuffer *apLoadGameBuffer);
     virtual void Revert(BGSLoadFormBuffer *apLoadGameBuffer);
     virtual void InitLoadGame(BGSLoadFormBuffer *apLoadGameBuffer);
-    bool QSceneRandom() const;
-    void SetSceneRandom(bool abFlag);
-    bool QPlayerWalkedAway() const;
+    bool QSceneRandom() const { return GetBit(0x20); }
+    void SetSceneRandom(bool abFlag) { SetBit(abFlag, 0x20); }
+    bool QPlayerWalkedAway() const { return GetBit(0x200); }
     void SetPlayerWalkAway(bool abFlag);
-    bool QNoUpdate() const;
-    void SetNoUpdate(bool abFlag);
+    bool QNoUpdate() const { return GetBit(0x400); }
+    void SetNoUpdate(bool abFlag) { SetBit(abFlag, 0x400); }
     bool ShouldNotRotateToTrack();
     void SetNotShouldRotateToTrack(bool abRotate) { bShouldNotRotateToTrack = abRotate; }
     void StartWalkAway();

@@ -25,8 +25,7 @@ public:
     HK_DECLARE_CLASS_ALLOCATOR(hkbPoweredRagdollControlsModifier);
     static const hkClass & staticClass();
 
-    hkbPoweredRagdollControlsModifier(hkFinishLoadedObjectFlag flag)
-        : hkbModifier(flag), m_controlData(flag), m_bones(flag), m_boneWeights(flag) {}
+    hkbPoweredRagdollControlsModifier(hkFinishLoadedObjectFlag flag);
 
 protected:
     hkbPoweredRagdollControlsModifier(const hkbPoweredRagdollControlsModifier &);

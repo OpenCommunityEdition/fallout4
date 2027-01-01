@@ -49,7 +49,7 @@ public:
     BGSSynchronizedAnimationInstance(unsigned int auiNumCharactersInScene);
     virtual ~BGSSynchronizedAnimationInstance();
     bool AddCharacter(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahRefr, const BSFixedString & arEventName);
-    unsigned int QNumCharactersInScene() const;
+    unsigned int QNumCharactersInScene() const { return uiCurrentNumCharactersInScene; }
     bool AddCharactersToScene();
     bool ContainsCharacterRefr(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahRefr, bool abRemoveFromScene);
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > GetLeadCharacter() const;

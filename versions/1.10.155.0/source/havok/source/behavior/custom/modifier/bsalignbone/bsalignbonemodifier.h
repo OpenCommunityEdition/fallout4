@@ -27,7 +27,7 @@ public:
 protected:
     BSAlignBoneModifier(const BSAlignBoneModifier &);
 public:
-    BSAlignBoneModifier(hkFinishLoadedObjectFlag flag) : hkbModifier(flag), m_targetName(flag) {}
+    BSAlignBoneModifier(hkFinishLoadedObjectFlag flag);
     BSAlignBoneModifier();
     virtual hkbNode * cloneNode(hkbBehaviorGraph &) const;
     virtual void modify(const hkbContext &, hkbGeneratorOutput &);

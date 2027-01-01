@@ -21,7 +21,7 @@ public:
 protected:
     BSEventEveryNEventsModifier(const BSEventEveryNEventsModifier &);
 public:
-    BSEventEveryNEventsModifier(hkFinishLoadedObjectFlag flag) : hkbModifier(flag), m_eventToCheckFor(flag), m_eventToSend(flag) {}
+    BSEventEveryNEventsModifier(hkFinishLoadedObjectFlag flag);
     BSEventEveryNEventsModifier();
     virtual void activate(const hkbContext &);
     virtual void handleEvent(const hkbContext &, const hkbEvent);

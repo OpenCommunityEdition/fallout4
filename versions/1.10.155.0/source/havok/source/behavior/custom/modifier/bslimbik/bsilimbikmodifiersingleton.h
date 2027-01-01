@@ -10,12 +10,12 @@ class hkbContext;
 class BSLimbIKModifierCastInfo {
 public:
     virtual ~BSLimbIKModifierCastInfo();
-    BSLimbIKModifierCastInfo() {}
+    BSLimbIKModifierCastInfo();
 };
 
 class BSILimbIKModifierSingleton {
 protected:
-    virtual ~BSILimbIKModifierSingleton() {}
+    virtual ~BSILimbIKModifierSingleton();
 private:
     virtual float GetConversionScaleImpl() = 0;
     virtual hkBool ConstructPickCacheImpl(BSLimbIKModifierCastInfo *&, const hkbContext &, const hkVector4f &, const hkVector4f &) = 0;
@@ -38,7 +38,7 @@ public:
 private:
     BSILimbIKModifierSingleton(const BSILimbIKModifierSingleton &);
 protected:
-    BSILimbIKModifierSingleton() {}
+    BSILimbIKModifierSingleton();
     static void SetInstance(BSILimbIKModifierSingleton * apInstance) { pInstanceS = apInstance; }
 private:
     BSILimbIKModifierSingleton & operator=(const BSILimbIKModifierSingleton &);

@@ -1,5 +1,6 @@
 #pragma once
 #include "bscore/bscoremessage.h"
+#include "bscore/bsscraparray.h"
 #include "bscore/bsstring.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstsmallarray.h"
@@ -116,7 +117,13 @@ private:
 class MessageBoxData : public IUIMessageData {
     MessageBoxData(const MessageBoxData &);
 public:
-    MessageBoxData(BSStringT<char, -1, DynamicMemoryManagementPol> &arHeader, BSStringT<char, -1, DynamicMemoryManagementPol> &arBody, const BSScrapArray<BSStringT<char, -1, DynamicMemoryManagementPol> > &arButtonText, const BSTSmartPointer<IMessageBoxCallback, BSTSmartPointerIntrusiveRefCount> &arCallback, WARNING_TYPES aWarningContext, UI_DEPTH_PRIORITY aeDepth, bool abModal, bool abEnsureUnique);
+    MessageBoxData(BSStringT<char, -1, DynamicMemoryManagementPol> &arHeader, BSStringT<char, -1, DynamicMemoryManagementPol> &arBody,
+                   const BSScrapArray<BSStringT<char, -1, DynamicMemoryManagementPol> > &arButtonText,
+                   const BSTSmartPointer<IMessageBoxCallback, BSTSmartPointerIntrusiveRefCount> &arCallback, WARNING_TYPES aWarningContext,
+                   UI_DEPTH_PRIORITY aeDepth, bool abModal, bool abEnsureUnique)
+        : strHeaderText(arHeader), strBodyText(arBody), kButtonText(arButtonText), _WarningContext(aWarningContext), pCallback(arCallback),
+          eMenuDepth(aeDepth), bModal(abModal), bEnsureUnique(abEnsureUnique) {}
+
     MessageBoxData();
 private:
     MessageBoxData &operator=(const MessageBoxData &);

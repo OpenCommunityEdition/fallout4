@@ -61,7 +61,7 @@ struct Build {
         virtual void refitNode(const hkVector4f *, int, const hkcdSimdTree::Node *, hkcdSimdTree::Node *) const = 0;
     };
     template <class T>
-    struct RefitT : public hkcdSimdTreeUtils::Build::IRefit {
+    struct RefitT : public IRefit {
         RefitT(const T & getLeafAabb);
         virtual void refitBranch(const hkVector4f * points, int log2ClusterSize, hkcdSimdTree::Node * nodes, int firstNode, int numNodes) const;
         virtual void refitNode(const hkVector4f * points, int log2ClusterSize, const hkcdSimdTree::Node * nodes, hkcdSimdTree::Node * node) const;
@@ -69,34 +69,30 @@ struct Build {
     };
     struct Task : public hkcdSimdTree::IParallelBuild::IRunnable {
         virtual void run();
-        const hkcdSimdTreeUtils::Build::IRefit * m_refit;  // 0x8
+        const IRefit * m_refit;  // 0x8
         hkcdSimdTree::BuildContext * m_context;  // 0x10
         hkcdSimdTree::Node * m_treeNodes;  // 0x18
         hkcdSimdTree::Node * m_branchNodesBase;  // 0x20
-        const hkcdSimdTreeUtils::Build::Range * m_ranges;  // 0x28
+        const Range * m_ranges;  // 0x28
         int m_nodeCapacityPerBranch;  // 0x30
         unsigned int * m_nextBranchIndex;  // 0x38
     };
-    typedef hkcdSimdTreeUtils::Build::RefitT<hkcdSimdTreeUtils::Build::GetLeafAabbFromAabbs> ?$RefitT@UGetLeafAabbFromAabbs@Build@hkcdSimdTreeUtils@@;
-    typedef hkcdSimdTreeUtils::Build::RefitT<hkcdSimdTreeUtils::Build::GetLeafAabbFromAabbs> RefitWithAabbs;
-    typedef hkcdSimdTreeUtils::Build::RefitT<hkcdSimdTreeUtils::Build::GetLeafAabbFromAabbs16> ?$RefitT@UGetLeafAabbFromAabbs16@Build@hkcdSimdTreeUtils@@;
-    typedef hkcdSimdTreeUtils::Build::RefitT<hkcdSimdTreeUtils::Build::GetLeafAabbFromAabbs16> RefitWithAabbs16;
-    typedef hkcdSimdTreeUtils::Build::RefitT<hkcdSimdTreeUtils::Build::GetLeafAabbFromSpheres> ?$RefitT@UGetLeafAabbFromSpheres@Build@hkcdSimdTreeUtils@@;
-    typedef hkcdSimdTreeUtils::Build::RefitT<hkcdSimdTreeUtils::Build::GetLeafAabbFromSpheres> RefitWithSpheres;
-    typedef hkcdSimdTreeUtils::Build::RefitT<hkcdSimdTreeUtils::Build::GetLeafAabbFromICustomRefit> ?$RefitT@UGetLeafAabbFromICustomRefit@Build@hkcdSimdTreeUtils@@;
-    typedef hkcdSimdTreeUtils::Build::RefitT<hkcdSimdTreeUtils::Build::GetLeafAabbFromICustomRefit> RefitCustom;
-    static void computeMeansAndBounds(hkcdSimdTree::BuildContext & context, const hkcdSimdTreeUtils::Build::Range & range, hkVector4f * meansOut, hkAabb * boundsOut);
-    static void splitRange(hkcdSimdTree::BuildContext & context, const hkcdSimdTreeUtils::Build::Range & range, int axis, float axisValue, int minItems, hkcdSimdTreeUtils::Build::Range * lRange, hkcdSimdTreeUtils::Build::Range * rRange);
-    static void splitRangeInTwo(hkcdSimdTree::BuildContext & context, const hkcdSimdTreeUtils::Build::Range & range, hkcdSimdTreeUtils::Build::Range * lRange, hkcdSimdTreeUtils::Build::Range * rRange);
-    static void splitRangeInFourSinglePass(hkcdSimdTree::BuildContext & context, const hkcdSimdTreeUtils::Build::Range & range, hkcdSimdTreeUtils::Build::Range * ranges);
-    static int splitRangeInFour(hkcdSimdTree::BuildContext & context, const hkcdSimdTreeUtils::Build::Range & range, hkcdSimdTreeUtils::Build::Range * subRanges, int minRangeSize, bool singlePass);
-    static void createChildren(const hkcdSimdTree::BuildContext & context, const hkcdSimdTreeUtils::Build::Range * subRanges, int numSubRanges, const hkcdSimdTree::Node * nodeBase, hkcdSimdTree::Node * root, hkcdSimdTree::Node *& children, hkcdSimdTreeUtils::Build::Range * rangeStack, int & stackSize);
-    static void createInternals(const hkcdSimdTreeUtils::Build::Range * subRanges, int numSubRanges, const hkcdSimdTree::Node * nodeBase, hkcdSimdTree::Node * root, hkcdSimdTree::Node *& children, hkcdSimdTreeUtils::Build::Range * rangeStack, int & stackSize);
-    static void buildHierarchy(hkcdSimdTree::BuildContext & context, const hkcdSimdTreeUtils::Build::Range & rootRange, hkcdSimdTree::Node * treeNodes, hkcdSimdTree::Node *& freeNodes);
+    typedef RefitT<GetLeafAabbFromAabbs> RefitWithAabbs;
+    typedef RefitT<GetLeafAabbFromAabbs16> RefitWithAabbs16;
+    typedef RefitT<GetLeafAabbFromSpheres> RefitWithSpheres;
+    typedef RefitT<GetLeafAabbFromICustomRefit> RefitCustom;
+    static void computeMeansAndBounds(hkcdSimdTree::BuildContext & context, const Range & range, hkVector4f * meansOut, hkAabb * boundsOut);
+    static void splitRange(hkcdSimdTree::BuildContext & context, const Range & range, int axis, float axisValue, int minItems, Range * lRange, Range * rRange);
+    static void splitRangeInTwo(hkcdSimdTree::BuildContext & context, const Range & range, Range * lRange, Range * rRange);
+    static void splitRangeInFourSinglePass(hkcdSimdTree::BuildContext & context, const Range & range, Range * ranges);
+    static int splitRangeInFour(hkcdSimdTree::BuildContext & context, const Range & range, Range * subRanges, int minRangeSize, bool singlePass);
+    static void createChildren(const hkcdSimdTree::BuildContext & context, const Range * subRanges, int numSubRanges, const hkcdSimdTree::Node * nodeBase, hkcdSimdTree::Node * root, hkcdSimdTree::Node *& children, Range * rangeStack, int & stackSize);
+    static void createInternals(const Range * subRanges, int numSubRanges, const hkcdSimdTree::Node * nodeBase, hkcdSimdTree::Node * root, hkcdSimdTree::Node *& children, Range * rangeStack, int & stackSize);
+    static void buildHierarchy(hkcdSimdTree::BuildContext & context, const Range & rootRange, hkcdSimdTree::Node * treeNodes, hkcdSimdTree::Node *& freeNodes);
     static int computeBufferSize(int);
-    static void markRange(hkcdSimdTreeUtils::Build::Range &);
-    static void checkRangeMarked(const hkcdSimdTreeUtils::Build::Range &);
-    static void build(hkcdSimdTree::BuildContext & context, hkcdSimdTree & tree, const hkcdSimdTreeUtils::Build::IRefit * refit);
+    static void markRange(Range &);
+    static void checkRangeMarked(const Range &);
+    static void build(hkcdSimdTree::BuildContext & context, hkcdSimdTree & tree, const IRefit * refit);
 };
 
 }  // namespace hkcdSimdTreeUtils

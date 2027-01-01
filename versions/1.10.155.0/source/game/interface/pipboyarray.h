@@ -1,9 +1,13 @@
 #pragma once
 #include <limits.h>
+#include "bscore/bsassert.h"
+#include "bscore/bscoreutils.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstset.h"
-#include "bscore/bscoreutils.h"
 #include "game/interface/pipboyprimitivevalue.h"
+
+#undef BS_FILE
+#define BS_FILE "g:\\_f4\\code\\gamesln\\game\\interface\\PipboyArray.h"
 
 class BSBinarySerializer;
 class BSTArrayHeapAllocator;
@@ -45,11 +49,13 @@ private:
 
 template <class T>
 T *PipboyArray::GetElement(unsigned int auiIndex) {
+    BSASSERT(103, auiIndex < Elements.QSize(), "Invalid index");
     return BSBetaDyncast<T *>(Elements[auiIndex]);
 }
 
 template <class T>
 const T *PipboyArray::GetElement(unsigned int auiIndex) const {
+    BSASSERT(115, auiIndex < Elements.QSize(), "Invalid index");
     return BSBetaDyncast<const T *>(Elements[auiIndex]);
 }
 

@@ -22,7 +22,7 @@ enum BinkPlayFlags : unsigned int {
 
 struct InitData {
     InitData() : DataFlags(0) {}
-    bool CheckFlag(unsigned int aFlag) const { return (DataFlags &aFlag) != 0; }
+    bool CheckFlag(unsigned int aFlag) const { return (DataFlags & aFlag) != 0; }
 
     void SetFlag(unsigned int aFlag, bool aFlagOn) {
         if (aFlagOn)

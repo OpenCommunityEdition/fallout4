@@ -39,7 +39,10 @@ struct ConditionItemObjectDesc {
 
 struct FUNCTION_DATA {
     FUNCTION_DATA(const FUNCTION_DATA &);
-    FUNCTION_DATA();
+    FUNCTION_DATA() : iFunction(0) {
+        pParam[0] = 0;
+        pParam[1] = 0;
+    }
     FUNCTION_DATA & operator=(const FUNCTION_DATA &);
     ~FUNCTION_DATA();
     static const unsigned int uiFunctionDataParamsC;
@@ -73,7 +76,7 @@ public:
     TESConditionItem();
     ~TESConditionItem();
     TESConditionItem * QNext() { return pNext; }
-    const TESConditionItem * const QNext() const;
+    const TESConditionItem *const QNext() const { return pNext; }
     TESConditionItem ** QNextAddr() { return &pNext; }
     void SetNext(TESConditionItem * apNext) { pNext = apNext; }
     void Save();
@@ -81,12 +84,17 @@ public:
     void InitItem(TESForm * apOwner);
     void Copy(const TESConditionItem * apCopy, TESForm * apOwner);
     bool Compare(const TESConditionItem * apCompare) const;
-    bool GetOr() const;
-    void SetOr(bool abOr);
+    bool GetOr() const { return (Data.iFlags & 1) ? true : false; }
+    void SetOr(bool abOr) {
+        if (abOr)
+            Data.iFlags |= 1;
+        else
+            Data.iFlags &= ~1;
+    }
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > GetRunOnRef() const;
     void SetRunOnRef(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >);
     unsigned int GetRunOnAlias() const;
-    CONDITIONITEMOBJECT GetObjectA() const;
+    CONDITIONITEMOBJECT GetObjectA() const { return Data.QObject(); }
     void SetObject(CONDITIONITEMOBJECT aeCheck);
     SCRIPT_OUTPUT GetConditionFunction() const { return static_cast<SCRIPT_OUTPUT>(Data.FunctionData.iFunction); }
     void SetConditionFunction(SCRIPT_OUTPUT aiFunc);

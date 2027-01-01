@@ -24,8 +24,7 @@ public:
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(TrackCompressionParams);
         static const hkClass & staticClass();
 
-        TrackCompressionParams()
-            : m_rotationTolerance(0.0001f), m_translationTolerance(0.0001f), m_scaleTolerance(0.0001f), m_floatingTolerance(0.0001f) {}
+        TrackCompressionParams();
 
         static const hkInternalClassMember Members[0];
         float m_rotationTolerance;  // 0x0
@@ -80,7 +79,7 @@ public:
     virtual void sampleIndividualTransformTracks(float, const short *, unsigned int, hkQsTransformf *) const;
     virtual void sampleIndividualFloatTracks(float, const short *, unsigned int, float *) const;
     virtual int getNumOriginalFrames() const;
-    const unsigned char * getData() const;
+    const unsigned char * getData() const { return m_data.begin(); }
     static int getFrameOffset(const unsigned char *, int);
     static int getFrameSize(const unsigned char *);
     static void getFrameAndDelta(const unsigned char *, float, unsigned int &, float &);
@@ -102,7 +101,7 @@ private:
     static void sampleStaticScalars(float *, int, const unsigned short *, const float *, int);
     static void sampleDynamicScalars(float *, int, const unsigned short *, const float *, const float *, const unsigned short *, int);
     static void sampleRotations(hkQuaternionf *, int, const unsigned short *, const unsigned short *, int);
-    const hkaQuantizedAnimation::QuantizedAnimationHeader * getHeader() const;
+    const hkaQuantizedAnimation::QuantizedAnimationHeader * getHeader() const { return reinterpret_cast<const QuantizedAnimationHeader *>(m_data.begin()); }
 public:
     static const hkInternalClassMember Members[0];
 private:

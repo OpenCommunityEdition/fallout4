@@ -140,7 +140,7 @@ protected:
     BSTSingletonExplicit() {
         BSASSERT(317, !QinstancePtr(), "BSTSingletonExplicit is already initialized");
         QinstancePtr() = (T *)this;
-#ifdef F4_BETA
+#ifdef BETAVERSION
         spDebuggingInstance = QinstancePtr();
 #endif
     }
@@ -158,13 +158,13 @@ public:
 
     static bool QInitialized() { return QinstancePtr() != nullptr; }
 
-#ifdef F4_BETA
+#ifdef BETAVERSION
 private:
     static T *spDebuggingInstance;
 #endif
 };
 
-#ifdef F4_BETA
+#ifdef BETAVERSION
 template <class T>
 T *BSTSingletonExplicit<T>::spDebuggingInstance = nullptr;
 #endif
@@ -174,7 +174,7 @@ template <class T>
 class BSTSingletonImplicit {
 protected:
     BSTSingletonImplicit() {
-#ifdef F4_BETA
+#ifdef BETAVERSION
         spDebuggingInstance = (T *)this;
 #endif
     }
@@ -205,13 +205,13 @@ public:
         return instance;
     }
 
-#ifdef F4_BETA
+#ifdef BETAVERSION
 private:
     static T *spDebuggingInstance;
 #endif
 };
 
-#ifdef F4_BETA
+#ifdef BETAVERSION
 template <class T>
 T *BSTSingletonImplicit<T>::spDebuggingInstance = nullptr;
 #endif

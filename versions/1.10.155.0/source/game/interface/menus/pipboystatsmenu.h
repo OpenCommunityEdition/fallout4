@@ -6,7 +6,7 @@ namespace Scaleform { namespace GFx { class Value; }}
 
 class PipboyStatsMenu : public PipboySubMenu {
 public:
-    PipboyStatsMenu(Scaleform::GFx::Value & arDataObj, Scaleform::GFx::Value & arMenuObj);
+    PipboyStatsMenu(Scaleform::GFx::Value &arDataObj, Scaleform::GFx::Value &arMenuObj);
     virtual void UpdateData();
     void UpdateActiveEffects();
     void UseStimpak();
@@ -14,5 +14,5 @@ public:
     void PlayPerkSound(unsigned int aPerkID);
     void StopPerkSound();
 protected:
-    BSSoundHandle hPerkSound;  // 0x18
+    BSSoundHandle hPerkSound;
 };

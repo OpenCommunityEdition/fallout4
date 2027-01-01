@@ -42,7 +42,7 @@ public:
     void Build();
     void ClearGeometryData();
     bool Compare(BGSPrimitive * apCopy) const;
-    BSFadeNode * GetNode() const;
+    BSFadeNode *GetNode() const { return spNode; }
     NiPoint3 GetRadii() const;
     const NiPoint3 &QRadii() const { return Radii; }
     BGSPrimitive::PRIMITIVE_TYPE GetType() const { return eType; }

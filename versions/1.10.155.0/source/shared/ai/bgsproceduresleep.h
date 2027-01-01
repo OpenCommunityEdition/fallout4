@@ -20,8 +20,8 @@ extern const BGSProcedureParamInfo kProcedureSitParamTypes[];
 
 class BGSProcedureSit : public BGSProcedureTyped<BGSProcedureBase, kProcedureSitParamTypes> {
 public:
-    BGSProcedureSit();
-    virtual ~BGSProcedureSit();
+    BGSProcedureSit() {}
+    virtual ~BGSProcedureSit() {}
     virtual unsigned int GetNumParamsExpected() const;
     virtual bool GetCanSucceed() const;
     virtual IProcedureTreeExecState * CreateExecState() const;
@@ -38,8 +38,8 @@ extern const BGSProcedureParamInfo kProcedureSleepParamTypes[];
 
 class BGSProcedureSleep : public BGSProcedureTyped<BGSProcedureBase, kProcedureSleepParamTypes> {
 public:
-    BGSProcedureSleep();
-    virtual ~BGSProcedureSleep();
+    BGSProcedureSleep() {}
+    virtual ~BGSProcedureSleep() {}
     virtual unsigned int GetNumParamsExpected() const;
     virtual bool GetCanSucceed() const;
     virtual IProcedureTreeExecState * CreateExecState() const;

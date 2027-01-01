@@ -1,159 +1,161 @@
 #pragma once
 #include "bscore/bstarray.h"
+#include "bssystem/bsfixedstring.h"
 #include "game/ai/aitimer.h"
 #include "game/ai/combat/combatbehavior.h"
+#include "game/ai/combat/combatbehaviorthread.h"
+#include "game/ai/combat/combatbehaviortreenode.h"
 #include "game/ai/combat/combatdefs.h"
+#include "game/ai/combat/combatevent.h"
 
 class BGSLoadFormBuffer;
 class BGSSaveFormBuffer;
-class BSFixedString;
-class BSTArrayHeapAllocator;
-class CombatBehaviorDynamicConditionalNode;
-class CombatBehaviorIdle;
-class CombatBehaviorParallel;
-class CombatBehaviorRepeat;
-class CombatBehaviorSpawnParallel;
-class CombatBehaviorThread;
-class CombatBehaviorTreeNode;
 class CombatDebugText;
-class CombatPtr;
-template <class T, class U> class CombatBehaviorWaitForEventBase;
-template <class T> class CombatBehaviorWaitForEvent;
-template <class T> class CombatFlagsT;
 
 class CombatBehaviorSequence : public CombatBehaviorNode {
 public:
     CombatBehaviorSequence();
     void Enter();
     void Update();
-    void SaveGame(BGSSaveFormBuffer * apSaveGameBuffer) const;
-    void LoadGame(BGSLoadFormBuffer * apLoadGameBuffer);
-protected:
-    unsigned int uiCurrentChild;  // 0x0
-};
-
-template <class T>
-class CombatBehaviorChildSelector : public CombatBehaviorNode, private T {
-public:
-    void Enter();
-    void SaveGame(BGSSaveFormBuffer * apSaveGameBuffer) const;
-    void LoadGame(BGSLoadFormBuffer * apLoadGameBuffer);
-    static bool Validate(const CombatBehaviorTreeNode * apNode);
-};
-
-template <class T>
-class CombatBehaviorFallbackSelector : public CombatBehaviorNode, private T {
-public:
-    CombatBehaviorFallbackSelector();
-    void Enter();
-    void Update();
-    void SaveGame(BGSSaveFormBuffer * apSaveGameBuffer) const;
-    void LoadGame(BGSLoadFormBuffer * apLoadGameBuffer);
-    static bool Validate(const CombatBehaviorTreeNode * apNode);
+    void SaveGame(BGSSaveFormBuffer *apSaveGameBuffer) const;
+    void LoadGame(BGSLoadFormBuffer *apLoadGameBuffer);
 protected:
     unsigned int uiCurrentChild;
 };
 
+// Goes on to the child that T selects.
+template <class T>
+class CombatBehaviorChildSelector : public CombatBehaviorNode, private T {
+public:
+    void Enter();
+    void SaveGame(BGSSaveFormBuffer *apSaveGameBuffer) const;
+    void LoadGame(BGSLoadFormBuffer *apLoadGameBuffer);
+    static bool Validate(const CombatBehaviorTreeNode *apNode);
+};
+
+// Tries the next child when one fails.
+template <class T>
+class CombatBehaviorFallbackSelector : public CombatBehaviorNode, private T {
+public:
+    CombatBehaviorFallbackSelector() : uiCurrentChild(static_cast<unsigned int>(-1)) {}
+    void Enter();
+    void Update();
+    void SaveGame(BGSSaveFormBuffer *apSaveGameBuffer) const;
+    void LoadGame(BGSLoadFormBuffer *apLoadGameBuffer);
+    static bool Validate(const CombatBehaviorTreeNode *apNode);
+
+protected:
+    unsigned int uiCurrentChild;
+};
+
+// Only until some time has gone by.
 template <class T>
 class CombatBehaviorImmediateFallbackSelector : public CombatBehaviorFallbackSelector<T> {
-    // TODO CombatBehaviorImmediateFallbackSelector: DEPENDENT CombatBehaviorImmediateFallbackSelector(DEPENDENT)
-    // TODO Update: DEPENDENT Update()
-    // TODO SaveGame: DEPENDENT SaveGame(BGSSaveFormBuffer *)
-    // TODO LoadGame: DEPENDENT LoadGame(BGSLoadFormBuffer *)
+public:
+    CombatBehaviorImmediateFallbackSelector(float afTime = 0.0f) : Timer(afTime) {}
+    void Update();
+    void SaveGame(BGSSaveFormBuffer *apSaveGameBuffer) const;
+    void LoadGame(BGSLoadFormBuffer *apLoadGameBuffer);
+
 protected:
     AITimer Timer;
 };
 
+// Starts again when a child has succeeded.
 template <class T>
 class CombatBehaviorLoopFallbackSelector : public CombatBehaviorFallbackSelector<T> {
-    // TODO Update: DEPENDENT Update()
+public:
+    void Update();
 };
 
+// Looks again from time to time whether another child is the right one. The child runs in a thread of its own.
 template <class T>
 class CombatBehaviorDynamicSelector : public CombatBehaviorNode, private T {
-    // TODO CombatBehaviorDynamicSelector: DEPENDENT CombatBehaviorDynamicSelector(CombatBehaviorDynamicSelector<T> &)
-    // TODO CombatBehaviorDynamicSelector: DEPENDENT CombatBehaviorDynamicSelector(DEPENDENT, DEPENDENT)
-    // TODO CombatBehaviorDynamicSelector: DEPENDENT CombatBehaviorDynamicSelector(DEPENDENT)
-    // TODO ~CombatBehaviorDynamicSelector: DEPENDENT ~CombatBehaviorDynamicSelector()
-    // TODO Enter: DEPENDENT Enter()
-    // TODO Update: DEPENDENT Update()
-    // TODO Abort: DEPENDENT Abort()
-    // TODO SaveGame: DEPENDENT SaveGame(BGSSaveFormBuffer *)
-    // TODO LoadGame: DEPENDENT LoadGame(BGSLoadFormBuffer *)
-    // TODO DisplayDebugText: DEPENDENT DisplayDebugText(const CombatDebugText &)
-public:
-    static const CombatBehaviorTreeNode * GetSelectedNode();
-    // TODO Validate: DEPENDENT Validate(const CombatBehaviorTreeNode *)
-    // TODO uiCurrentChild: its type differs between instantiations, such as unsigned int
-    // TODO fInterval: its type differs between instantiations, such as float
 protected:
-    CombatBehaviorThread * pChildThread;
+    CombatBehaviorDynamicSelector(CombatBehaviorDynamicSelector<T> &);
+
+public:
+    CombatBehaviorDynamicSelector(float afInterval = 1.0f);
+    ~CombatBehaviorDynamicSelector();
+    void Enter();
+    void Update();
+    void Abort();
+    static const CombatBehaviorTreeNode *GetSelectedNode();
+    void SaveGame(BGSSaveFormBuffer *apSaveGameBuffer) const;
+    void LoadGame(BGSLoadFormBuffer *apLoadGameBuffer);
+    void DisplayDebugText(const CombatDebugText &arDebugText) const;
+    static bool Validate(const CombatBehaviorTreeNode *apNode);
+
+protected:
+    CombatBehaviorThread *pChildThread;
+    unsigned int uiCurrentChild;
+    float fInterval;
     AITimer UpdateTimer;
 };
 
 class ChildSelectorBase {
 public:
-    void SaveGame(BGSSaveFormBuffer *) const {}
-    void LoadGame(BGSLoadFormBuffer *) {}
-    static bool Validate(const CombatBehaviorTreeNode *) { return true; }
-    static bool ValidateChildren(const CombatBehaviorTreeNode * apNode, const BSFixedString & arChildType);
+    void SaveGame(BGSSaveFormBuffer *) const;
+    void LoadGame(BGSLoadFormBuffer *);
+    static bool Validate(const CombatBehaviorTreeNode *);
+    static bool ValidateChildren(const CombatBehaviorTreeNode *apNode, const BSFixedString &arChildType);
 };
 
 class NextChildSelector : public ChildSelectorBase {
 public:
-    unsigned int SelectChild(const CombatBehaviorTreeNode * apNode, unsigned int auiCurrentChild) const;
+    unsigned int SelectChild(const CombatBehaviorTreeNode *apNode, unsigned int auiCurrentChild) const;
 };
 
 class PriorityChildSelector : public ChildSelectorBase {
 public:
-    unsigned int SelectChild(const CombatBehaviorTreeNode * apNode, unsigned int auiCurrentChild) const;
-    static bool Validate(const CombatBehaviorTreeNode * apNode);
+    unsigned int SelectChild(const CombatBehaviorTreeNode *apNode, unsigned int auiCurrentChild) const;
+    static bool Validate(const CombatBehaviorTreeNode *apNode);
 };
 
 class RandomChanceChildSelector : public ChildSelectorBase {
 public:
     RandomChanceChildSelector();
-    unsigned int SelectChild(const CombatBehaviorTreeNode * apNode, unsigned int auiCurrentChild);
-    void SaveGame(BGSSaveFormBuffer * apSaveGameBuffer) const;
-    void LoadGame(BGSLoadFormBuffer * apLoadGameBuffer);
-    static bool Validate(const CombatBehaviorTreeNode * apNode);
+    unsigned int SelectChild(const CombatBehaviorTreeNode *apNode, unsigned int auiCurrentChild);
+    void SaveGame(BGSSaveFormBuffer *apSaveGameBuffer) const;
+    void LoadGame(BGSLoadFormBuffer *apLoadGameBuffer);
+    static bool Validate(const CombatBehaviorTreeNode *apNode);
 protected:
-    unsigned int uiSelectedChildren;  // 0x0
+    unsigned int uiSelectedChildren;
 };
 
 class WeightedRandomChildSelector : public ChildSelectorBase {
 public:
     WeightedRandomChildSelector();
-    unsigned int SelectChild(const CombatBehaviorTreeNode * apNode, unsigned int auiCurrentChild);
-    void SaveGame(BGSSaveFormBuffer * apSaveGameBuffer) const;
-    void LoadGame(BGSLoadFormBuffer * apLoadGameBuffer);
-    static bool Validate(const CombatBehaviorTreeNode * apNode);
+    unsigned int SelectChild(const CombatBehaviorTreeNode *apNode, unsigned int auiCurrentChild);
+    void SaveGame(BGSSaveFormBuffer *apSaveGameBuffer) const;
+    void LoadGame(BGSLoadFormBuffer *apLoadGameBuffer);
+    static bool Validate(const CombatBehaviorTreeNode *apNode);
 protected:
-    unsigned int uiSelectedChildren;  // 0x0
+    unsigned int uiSelectedChildren;
 };
 
 class ValueChildSelector : public ChildSelectorBase {
 public:
-    unsigned int SelectChild(const CombatBehaviorTreeNode * apNode, unsigned int auiCurrentChild) const;
-    static bool Validate(const CombatBehaviorTreeNode * apNode);
+    unsigned int SelectChild(const CombatBehaviorTreeNode *apNode, unsigned int auiCurrentChild) const;
+    static bool Validate(const CombatBehaviorTreeNode *apNode);
 };
 
 class ConditionalChildSelector : public ChildSelectorBase {
 public:
-    unsigned int SelectChild(const CombatBehaviorTreeNode * apNode, unsigned int auiCurrentChild) const;
-    static bool Validate(const CombatBehaviorTreeNode * apNode);
+    unsigned int SelectChild(const CombatBehaviorTreeNode *apNode, unsigned int auiCurrentChild) const;
+    static bool Validate(const CombatBehaviorTreeNode *apNode);
 };
 
 class IndexChildSelector : public ChildSelectorBase {
 public:
     unsigned int SelectChild(const CombatBehaviorTreeNode *, unsigned int) const;
-    static bool Validate(const CombatBehaviorTreeNode * apNode);
+    static bool Validate(const CombatBehaviorTreeNode *apNode);
 };
 
 class RandomChoiceChildSelector : public ChildSelectorBase {
 public:
     unsigned int SelectChild(const CombatBehaviorTreeNode *, unsigned int) const;
-    static bool Validate(const CombatBehaviorTreeNode * apNode);
+    static bool Validate(const CombatBehaviorTreeNode *apNode);
 };
 
 class CombatBehaviorLoop : public CombatBehaviorSequence {
@@ -168,7 +170,7 @@ public:
         ABORTING = -2147483648,
     };
 protected:
-    CombatBehaviorParallel(CombatBehaviorParallel & aFlags);
+    CombatBehaviorParallel(CombatBehaviorParallel &aFlags);
 public:
     CombatBehaviorParallel(CombatFlagsT<int> aFlags);
     ~CombatBehaviorParallel();
@@ -180,12 +182,12 @@ private:
     bool QFlags(int) const;
     void SetFlag(int aFlags, bool abValue);
 public:
-    void SaveGame(BGSSaveFormBuffer * apSaveGameBuffer) const;
-    void LoadGame(BGSLoadFormBuffer * apLoadGameBuffer);
-    void DisplayDebugText(const CombatDebugText & arDebugText) const;
+    void SaveGame(BGSSaveFormBuffer *apSaveGameBuffer) const;
+    void LoadGame(BGSLoadFormBuffer *apLoadGameBuffer);
+    void DisplayDebugText(const CombatDebugText &arDebugText) const;
 protected:
-    BSTArray<CombatBehaviorThread *, BSTArrayHeapAllocator> ChildThreadArray;  // 0x0
-    CombatFlagsT<int> Flags;  // 0x18
+    BSTArray<CombatBehaviorThread *, BSTArrayHeapAllocator> ChildThreadArray;
+    CombatFlagsT<int> Flags;
 };
 
 class CombatBehaviorSpawnParallel : public CombatBehaviorParallel {
@@ -194,28 +196,28 @@ protected:
 public:
     CombatBehaviorSpawnParallel(unsigned int auiCount, CombatFlagsT<int> aFlags);
     void Enter();
-    void SaveGame(BGSSaveFormBuffer * apSaveGameBuffer) const;
-    void LoadGame(BGSLoadFormBuffer * apLoadGameBuffer);
+    void SaveGame(BGSSaveFormBuffer *apSaveGameBuffer) const;
+    void LoadGame(BGSLoadFormBuffer *apLoadGameBuffer);
 protected:
-    unsigned int uiCount;  // 0x20
+    unsigned int uiCount;
 };
 
 class CombatBehaviorDynamicConditionalNode : public CombatBehaviorBranch {
 protected:
-    CombatBehaviorDynamicConditionalNode(CombatBehaviorDynamicConditionalNode & afInterval);
+    CombatBehaviorDynamicConditionalNode(CombatBehaviorDynamicConditionalNode &afInterval);
 public:
     CombatBehaviorDynamicConditionalNode(float afInterval);
     ~CombatBehaviorDynamicConditionalNode();
     void Enter();
     void Update();
     void Abort();
-    void SaveGame(BGSSaveFormBuffer * apSaveGameBuffer) const;
-    void LoadGame(BGSLoadFormBuffer * apLoadGameBuffer);
-    void DisplayDebugText(const CombatDebugText & arDebugText) const;
-    static bool Validate(const CombatBehaviorTreeNode * apNode);
+    void SaveGame(BGSSaveFormBuffer *apSaveGameBuffer) const;
+    void LoadGame(BGSLoadFormBuffer *apLoadGameBuffer);
+    void DisplayDebugText(const CombatDebugText &arDebugText) const;
+    static bool Validate(const CombatBehaviorTreeNode *apNode);
 protected:
-    CombatBehaviorThread * pChildThread;  // 0x0
-    AITimer UpdateTimer;  // 0x8
+    CombatBehaviorThread *pChildThread;
+    AITimer UpdateTimer;
 };
 
 class CombatBehaviorRepeat : public CombatBehaviorBranch {
@@ -229,7 +231,7 @@ private:
     bool QFlags(int) const;
     void SetFlag(int, bool);
 protected:
-    CombatBehaviorRepeat(CombatBehaviorRepeat & aeFlags);
+    CombatBehaviorRepeat(CombatBehaviorRepeat &aeFlags);
 public:
     CombatBehaviorRepeat(float, CombatBehaviorRepeat::FLAGS);
     CombatBehaviorRepeat(CombatBehaviorRepeat::FLAGS aeFlags);
@@ -237,45 +239,53 @@ public:
     CombatBehaviorRepeat();
     void Enter();
     void Update();
-    void SaveGame(BGSSaveFormBuffer * apSaveGameBuffer) const;
-    void LoadGame(BGSLoadFormBuffer * apLoadGameBuffer);
-    void DisplayDebugText(const CombatDebugText & arDebugText) const;
+    void SaveGame(BGSSaveFormBuffer *apSaveGameBuffer) const;
+    void LoadGame(BGSLoadFormBuffer *apLoadGameBuffer);
+    void DisplayDebugText(const CombatDebugText &arDebugText) const;
 protected:
-    CombatFlagsT<int> Flags;  // 0x0
-    float fRepeatTime;  // 0x4
-    AITimer RepeatTimer;  // 0x8
+    CombatFlagsT<int> Flags;
+    float fRepeatTime;
+    AITimer RepeatTimer;
 };
 
+// Registers a behavior of class T for an event for as long as it lives.
 template <class T, class U>
 class CombatBehaviorEventSink {
 public:
     typedef void (T::*FunctionType)(U &);
+
     CombatBehaviorEventSink();
     ~CombatBehaviorEventSink();
-    static void EvalBehaviorFunction(const CombatPtr & arObjectPtr, U & arEvent);
+
+    static void EvalBehaviorFunction(const CombatPtr &arObjectPtr, U &arEvent);
 };
 
+// Holds the thread until an event comes, then goes on to its child.
 template <class T, class U>
-class CombatBehaviorWaitForEventBase : public CombatBehaviorBranch, public CombatBehaviorEventSink<T, const DEPENDENT> {
+class CombatBehaviorWaitForEventBase : public CombatBehaviorBranch, public CombatBehaviorEventSink<T, const U> {
 public:
     enum FLAGS {
         SUCCESS = 1,
         FAILURE,
         WAITING = 4,
     };
+
 private:
-    bool QFlag(int aFlags) const;
-    bool QFlags(int) const;
-    void SetFlag(int aFlags, bool abValue);
+    bool QFlag(int aFlags) const { return Flags.Check(aFlags); }
+    bool QFlags(int aFlags) const { return Flags.CheckAll(aFlags); }
+    void SetFlag(int aFlags, bool abValue) { Flags.Set(aFlags, abValue); }
+
 protected:
-    CombatBehaviorWaitForEventBase(CombatBehaviorWaitForEventBase<T, U> & aFlags);
+    CombatBehaviorWaitForEventBase(CombatBehaviorWaitForEventBase<T, U> &);
+
 public:
-    CombatBehaviorWaitForEventBase(CombatFlagsT<int> aFlags);
+    CombatBehaviorWaitForEventBase(CombatFlagsT<int> aFlags) : Flags(aFlags) {}
     void Enter();
     void Update();
-    // TODO ProcessEvent: void ProcessEvent(const DEPENDENT &)
-    void SaveGame(BGSSaveFormBuffer * apSaveGameBuffer) const;
-    void LoadGame(BGSLoadFormBuffer * apLoadGameBuffer);
+    void ProcessEvent(const U &arEvent);
+    void SaveGame(BGSSaveFormBuffer *apSaveGameBuffer) const;
+    void LoadGame(BGSLoadFormBuffer *apLoadGameBuffer);
+
 protected:
     CombatFlagsT<int> Flags;
 };
@@ -284,27 +294,28 @@ template <class T>
 class CombatBehaviorWaitForEvent : public CombatBehaviorWaitForEventBase<CombatBehaviorWaitForEvent<T>, T> {
 public:
     typedef CombatBehaviorWaitForEventBase<CombatBehaviorWaitForEvent<T>, T> Base;
-    CombatBehaviorWaitForEvent(CombatFlagsT<int> aFlags);
+
+    CombatBehaviorWaitForEvent(CombatFlagsT<int> aFlags) : Base(aFlags) {}
 };
 
 class CombatBehaviorWaitForCondition : public CombatBehaviorAction {
 public:
     void Update();
-    static bool Validate(const CombatBehaviorTreeNode * apNode);
+    static bool Validate(const CombatBehaviorTreeNode *apNode);
 };
 
 class CombatBehaviorIdle : public CombatBehaviorAction {
 protected:
-    CombatBehaviorIdle(CombatBehaviorIdle & afTime);
+    CombatBehaviorIdle(CombatBehaviorIdle &afTime);
 public:
     CombatBehaviorIdle(float afTime);
-    void Enter() {}
+    void Enter();
     void Update();
-    void SaveGame(BGSSaveFormBuffer * apSaveGameBuffer) const;
-    void LoadGame(BGSLoadFormBuffer * apLoadGameBuffer);
-    void DisplayDebugText(const CombatDebugText & arDebugText) const;
+    void SaveGame(BGSSaveFormBuffer *apSaveGameBuffer) const;
+    void LoadGame(BGSLoadFormBuffer *apLoadGameBuffer);
+    void DisplayDebugText(const CombatDebugText &arDebugText) const;
 protected:
-    AITimer Timer;  // 0x0
+    AITimer Timer;
 };
 
 class CombatBehaviorPause : public CombatBehaviorAction {
@@ -327,3 +338,5 @@ public:
     void Enter();
     void Update();
 };
+
+#include "game/ai/combat/combatbehaviorflowcontrol.inl"

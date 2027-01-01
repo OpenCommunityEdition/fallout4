@@ -50,7 +50,7 @@ struct SkinnedDecalCSData {
 class BSTempEffectGeometryDecal : public BSTempEffect {
 public:
     virtual bool SkinningCS();
-    virtual const NiRTTI * GetRTTI() const;
+    virtual const NiRTTI *GetRTTI() const { return &ms_RTTI; }
     BSTempEffectGeometryDecal(const DECAL_CREATION_DATA & arDecalData, float afLifetime, BSTriShape * apGeometry);
     BSTempEffectGeometryDecal();
     virtual ~BSTempEffectGeometryDecal();
@@ -60,16 +60,16 @@ public:
     void FillConstantBuffer(const SkinnedDecalCSData & arDecalData, const unsigned int & aConstantBufferSizeMax, unsigned char * apConstantBuffer);
     virtual bool Update(float afTimeDelta);
     virtual NiAVObject * Get3D() const;
-    NiNode * QDecalParent() const;
-    BSGeometry * QDecalGeometry() const;
-    BSTriShape * QTargetGeometry() const;
-    virtual TEMP_EFFECT_TYPE GetType() const;
+    NiNode *QDecalParent() const { return spDecalParent; }
+    BSGeometry *QDecalGeometry() const { return spDecalGeometry; }
+    BSTriShape *QTargetGeometry() const { return spGeometry; }
+    virtual TEMP_EFFECT_TYPE GetType() const { return TEMP_EFFECT_GEOMETRY_DECAL; }
     void SetDecalParent(NiNode * apNode);
     void StartFading();
-    const bool IsFading() const;
+    const bool IsFading() const { return bFading; }
     static void SetParallelUpdateEnabled(bool);
     static bool GetParallelUpdateEnabled();
-    int GetNumVerts();
+    int GetNumVerts() { return iNumVerts; }
     virtual void Attach();
     void DetachFromWorld();
     void GetXMProjection(DirectX::XMMATRIX & aOutModelToProj, __m128 & aOutProjVec, __m128 & aOutProjVecNeg);

@@ -40,7 +40,7 @@ protected:
 public:
     ScriptFunction(CreationParameters &akParams);
     virtual ~ScriptFunction();
-    unsigned int QLocalCount() const;
+    unsigned int QLocalCount() const { return kDescTable.QLocalCount(); }
     void GetLocal(unsigned int auiLocal, BSFixedString &arsLocalName, TypeInfo &arkLocalType) const {
         kDescTable.GetLocal(auiLocal, arsLocalName, arkLocalType);
     }

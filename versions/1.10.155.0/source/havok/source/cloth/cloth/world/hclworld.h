@@ -14,7 +14,7 @@ struct hkContainerHeapAllocator;
 class hclWorld : public hkReferencedObject {
 public:
     struct Options {
-        Options() : m_onTheFlyNotifications(true) {}
+        Options();
         hkBool m_onTheFlyNotifications;  // 0x0
     };
     HK_DECLARE_CLASS_ALLOCATOR(hclWorld);
@@ -38,13 +38,13 @@ public:
     void removeWorldListener(hclWorldListener *);
     void addAction(const hclAction *);
     void removeAction(const hclAction *);
-    void setOnTheFlyNotificationsEnabled(hkBool);
+    void setOnTheFlyNotificationsEnabled(hkBool value);
     hkBool getOnTheFlyNotificationsEnabled() const;
     void triggerPreStepNotifications() const;
     void triggerPostStepNotifications() const;
     void reorderClothInstances();
     void firePostSimulateCallback(float);
-    void useLockedCache(bool);
+    void useLockedCache(bool value);
     void * _getNextAvailableBuffer();
     void _returnBuffer(void *);
     bool _reusingBuffers() const;

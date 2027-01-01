@@ -1,5 +1,7 @@
 #pragma once
+#include "bsanimation/bsanimationgraphchannel.h"
 #include "bsanimation/bsanimationgraphvariablecache.h"
+#include "bsanimation/bshkbanimationgraph.h"
 #include "bscore/bsassert.h"
 #include "bscore/bsautolock.h"
 #include "bscore/bsspinlock.h"

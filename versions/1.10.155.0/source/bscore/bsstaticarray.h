@@ -1,18 +1,20 @@
 #pragma once
+#include "bscore/bscoretypes.h"
 #include <new>
-#include "bscore/memorymanager.h"
 
-// An array whose size only changes all at once: the items are constructed again.
+// An array that keeps its size. Its memory comes from the MemoryManager.
 template <class T>
 class BSStaticArray {
-    BSStaticArray(const BSStaticArray<T> &);
+    BSStaticArray(const BSStaticArray<T> &aiNumElements);
 
 public:
     BSStaticArray() : pElements(nullptr), uiNumElements(0) {}
     BSStaticArray(unsigned int aiNumElements);
     ~BSStaticArray();
 
+    // The elements are new ones afterwards.
     void SetSize(unsigned int aiNumElements);
+
     const T &operator[](unsigned int aiIndex) const { return pElements[aiIndex]; }
     T &operator[](unsigned int aiIndex) { return pElements[aiIndex]; }
     unsigned int QNumElements() const { return uiNumElements; }
@@ -30,18 +32,18 @@ protected:
 
 template <class T>
 void BSStaticArray<T>::AllocateElements() {
-    if (uiNumElements > 0) {
-        size_t uisize = uiNumElements * sizeof(T);
-        pElements = static_cast<T *>(ourMalloc(uisize));
-    } else {
+    if (uiNumElements)
+        pElements = reinterpret_cast<T *>(new char[uiNumElements * sizeof(T)]);
+    else
         pElements = nullptr;
-    }
+    ConstructElements();
 }
 
 template <class T>
 void BSStaticArray<T>::DeallocateElements() {
     if (pElements) {
-        ourFree(pElements);
+        DestructElements();
+        delete[] reinterpret_cast<char *>(pElements);
         pElements = nullptr;
     }
 }
@@ -61,22 +63,18 @@ void BSStaticArray<T>::DestructElements() {
 template <class T>
 BSStaticArray<T>::BSStaticArray(unsigned int aiNumElements) : pElements(nullptr), uiNumElements(aiNumElements) {
     AllocateElements();
-    ConstructElements();
 }
 
 template <class T>
 BSStaticArray<T>::~BSStaticArray() {
-    DestructElements();
     DeallocateElements();
 }
 
 template <class T>
 void BSStaticArray<T>::SetSize(unsigned int aiNumElements) {
     if (aiNumElements != uiNumElements) {
-        DestructElements();
         DeallocateElements();
         uiNumElements = aiNumElements;
         AllocateElements();
-        ConstructElements();
     }
 }

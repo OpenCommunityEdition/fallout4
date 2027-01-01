@@ -19,7 +19,7 @@ public:
 private:
     DynamicAnimationTaggingGenerator(const DynamicAnimationTaggingGenerator &);
 public:
-    DynamicAnimationTaggingGenerator(hkFinishLoadedObjectFlag flag) : hkbGenerator(flag) {}
+    DynamicAnimationTaggingGenerator(hkFinishLoadedObjectFlag flag);
     DynamicAnimationTaggingGenerator();
     virtual hkbNode * cloneNode(hkbBehaviorGraph &) const;
     virtual int getMaxNumChildren(int);

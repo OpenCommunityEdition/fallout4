@@ -112,20 +112,20 @@ public:
     BSFaceGenManager();
     ~BSFaceGenManager();
     bool QUseFaceGenPreprocessedHeads() const;
-    bool QUseEmotions() const;
-    void SetUseEmotions(bool abUseEmotions);
-    float QLodDistance() const;
-    float QTalkingLodDistance() const;
+    bool QUseEmotions() const { return bEmotions; }
+    void SetUseEmotions(bool abUseEmotions) { bEmotions = abUseEmotions; }
+    float QLodDistance() const { return 5e+02f; }
+    float QTalkingLodDistance() const { return 2e+03f; }
     bool GetUseMultiThreading() const;
     bool GetUseEyeEnvMapping() const;
-    void SetUseProceduralEyeBlinking(bool abUse);
-    bool QUseProceduralEyeBlinking() const;
+    void SetUseProceduralEyeBlinking(bool abUse) { bUseProceduralEyeBlinking = abUse; }
+    bool QUseProceduralEyeBlinking() const { return bUseProceduralEyeBlinking; }
     bool QUseRaceMorphs() const;
     bool QUseCustomizationMorphs() const;
     bool QApplyWrinkles() const;
     void SetNumActorsToMorph(unsigned int);
     unsigned int QNumActorsToMorph() const;
-    bool QCustomFaceGenerationDisabled() const;
+    bool QCustomFaceGenerationDisabled() const { return bCustomFaceGenerationDisabled; }
     void SetCustomFaceGenerationDisabled(bool);
     void GetFaceGenModel(const char * apNIFFilename, const char * apTRIFilename, NiPointer<BSFaceGenModel> & aspModel, bool abAllowCreate, bool abHair, bool abHasWrinkleData, const char * apWrinkleMapPath);
     void ClearModelCache();
@@ -133,13 +133,13 @@ public:
     void UnloadAllCachedModelMeshData();
     void PreLoadPresetsTextures(const BSTSmartPointer<BSFaceGenUtils::FaceGenData, BSTSmartPointerIntrusiveRefCount> & aspFaceGenData, TESNPC * apNPC, const BSTArray<TESNPC *, BSTArrayHeapAllocator> * pCharacterPresetsA, unsigned int uiPivotIndex);
     void UnloadPresetsTextures();
-    void SetRequestedPreset(unsigned int uiPresetIndex);
+    void SetRequestedPreset(unsigned int uiPresetIndex) { uiPresetPreloadingPivot = uiPresetIndex; }
     void RefreshMeshFromBaseMorphExtraData(BSTriShape * apGeom);
     void ApplyHairMorph(BSTriShape * apGeom, float afModifierValue);
     void ApplyCharGenMorphToHead(const BSScrapArray<BGSHeadPart *> & arHeadPartA, BSFaceGenNiNode * apHeadNode, const TESNPC * apNPC, const BSFixedString & arsMorphName, float afModifierValue);
     void ApplyCharGenMorphToHead(BSFaceGenNiNode * apHeadNode, const TESNPC * apNPC, const BSFixedString & arsMorphName, float afModifierValue);
     void ApplyCharGenMorphToHeadPart(BSFaceGenNiNode * apHeadNode, BGSHeadPart * apHeadPart, const BSFixedString & arsMorphName, float afModifierValue);
-    void SetCamera(NiCamera * apCamera);
+    void SetCamera(NiCamera *apCamera) { pWorldCamera = apCamera; }
     const NiPoint3 & GetCameraPosition() const;
     void ReplaceFaceMeshLOD(BSFaceGenNiNode *, int);
     void OverrideHeadPartTextures(BGSTextureSet * apTexSet, BSLightingShaderProperty * apLightingShaderProp, unsigned int auiWhich, bool abForceDefault);
@@ -153,7 +153,7 @@ public:
     void QueueCustomizationTexturesForNPC(TESNPC * apNPC, NiAVObject * ap3D, bool abUpdateBodyTint, bool abInitialize, const BSTSmartPointer<BSFaceGenUtils::FaceGenData, BSTSmartPointerIntrusiveRefCount> & aspFaceGenData);
     void QueueCustomizationTexturesForNPC(TESNPC * apNPC, NiAVObject * ap3D, bool abUpdateBodyTint, bool abInitialize, BSFaceGenPendingHeadData * apPendingHeadData, const BSTSmartPointer<BSFaceGenUtils::FaceGenData, BSTSmartPointerIntrusiveRefCount> & aspFaceGenData);
     void UpdateCustomizationTexturesForNPC(TESNPC * apNPC, NiAVObject * ap3D, bool abUpdateBodyTint, bool abInitialize);
-    void LockPendingCustomizationTextureUpdate();
+    void LockPendingCustomizationTextureUpdate() { PendingCustomizationTextureUpdateLock.Lock(0); }
     void UnlockPendingCustomizationTextureUpdate();
     static bool SetQueuedCustomizationTextureUpdateIsBlocking(bool abBlocking);
     bool QPlayerIsGeneratingFaceTextures() const;
@@ -206,15 +206,15 @@ public:
     virtual bool GetDescription(char * apDescription, unsigned int auiBufferSize) const;
     void Attach(TESObjectREFR * apRef);
     void Attach();
-    void SetCustomizationPending(bool abPending);
+    void SetCustomizationPending(bool abPending) { bCustomizationPending = abPending; }
     virtual void PostProcess();
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > QActorHandle() const;
-    BSFaceGenNiNode * QFaceGenNode() const;
+    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > QActorHandle() const { return hActor; }
+    BSFaceGenNiNode *QFaceGenNode() const { return spFaceNode; }
 protected:
-    void SetForceBake();
+    void SetForceBake() { bForceBake = true; }
     bool UpdateLoadState();
-    TESNPC * QNPC() const;
-    bool QCustomizationPending() const;
+    TESNPC *QNPC() const { return pNPC; }
+    bool QCustomizationPending() const { return bCustomizationPending; }
 private:
     BSFaceGenPendingHeadData & operator=(const BSFaceGenPendingHeadData &);
     virtual bool TryCompleteTask();

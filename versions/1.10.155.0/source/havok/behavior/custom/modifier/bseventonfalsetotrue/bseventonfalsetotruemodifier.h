@@ -21,8 +21,7 @@ private:
     BSEventOnFalseToTrueModifier(const BSEventOnFalseToTrueModifier &);
 public:
 
-    BSEventOnFalseToTrueModifier(hkFinishLoadedObjectFlag flag)
-        : hkbModifier(flag), m_EventToSend1(flag), m_EventToSend2(flag), m_EventToSend3(flag) {}
+    BSEventOnFalseToTrueModifier(hkFinishLoadedObjectFlag flag);
 
     BSEventOnFalseToTrueModifier();
     virtual void update(const hkbContext &, float);

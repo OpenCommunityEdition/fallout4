@@ -27,6 +27,7 @@
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "shared/misc/bgsanimationsequencer.h"
+#include "shared/misc/handlemanager.h"
 #include "shared/tesforms/character/testopicdef.h"
 #include "shared/tesforms/gameplay/bgsdefaultobjectmanager.h"
 #include "shared/tesforms/gameplay/tesshout.h"
@@ -41,7 +42,6 @@ class BSNavmesh;
 class BSTArrayHeapAllocator;
 class Crime;
 class DialogueItem;
-class HandleManager;
 class IAIWorldLocation;
 class LipSynchAnim;
 class MagicItem;

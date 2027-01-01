@@ -14,7 +14,8 @@ struct IdleInputEvent {
     bool bStarting;
 };
 
-class BSIdleInputWatcher : public BSTSingletonSDM<BSIdleInputWatcher, BSTSingletonSDMOpStaticBuffer>, public BSInputEventReceiver, public BSTEventSink<MenuOpenCloseEvent>, public BSTEventSource<IdleInputEvent> {
+class BSIdleInputWatcher : public BSTSingletonSDM<BSIdleInputWatcher, BSTSingletonSDMOpStaticBuffer>, public BSInputEventReceiver,
+        public BSTEventSink<MenuOpenCloseEvent>, public BSTEventSource<IdleInputEvent> {
 public:
     BSIdleInputWatcher();
     virtual ~BSIdleInputWatcher() {}

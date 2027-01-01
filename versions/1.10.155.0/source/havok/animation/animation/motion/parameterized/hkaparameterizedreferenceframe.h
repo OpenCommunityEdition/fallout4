@@ -12,7 +12,7 @@ public:
     virtual float getDistanceCovered() const = 0;
     HK_DECLARE_CLASS_ALLOCATOR(hkaParameterizedReferenceFrame);
     static const hkClass & staticClass();
-    hkaParameterizedReferenceFrame(hkFinishLoadedObjectFlag flag) : hkaDefaultAnimatedReferenceFrame(flag) {}
+    hkaParameterizedReferenceFrame(hkFinishLoadedObjectFlag flag) : hkaDefaultAnimatedReferenceFrame(flag, REFERENCE_FRAME_PARAMETRIC) {}
     hkaParameterizedReferenceFrame(const hkaDefaultAnimatedReferenceFrame *);
     hkaParameterizedReferenceFrame(const hkaDefaultAnimatedReferenceFrame::MotionExtractionOptions &);
     hkaParameterizedReferenceFrame();

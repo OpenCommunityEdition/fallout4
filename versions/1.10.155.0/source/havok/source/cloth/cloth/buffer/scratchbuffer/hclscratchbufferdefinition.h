@@ -14,7 +14,7 @@ public:
     HK_DECLARE_CLASS_ALLOCATOR(hclScratchBufferDefinition);
     static const hkClass & staticClass();
     hclScratchBufferDefinition(hkFinishLoadedObjectFlag flag) : hclBufferDefinition(flag), m_triangleIndices(flag) {}
-    hclScratchBufferDefinition() : m_storeNormals(false), m_storeTangentsAndBiTangents(false) {}
+    hclScratchBufferDefinition();
     virtual hkBool checkBufferValidity(const hclBuffer *) const;
     void _initBufferLayout();
     static const hkInternalClassMember Members[0];

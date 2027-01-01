@@ -115,7 +115,7 @@ public:
     }
 
     float Determinant();
-#ifdef F4_BETA
+#ifdef BETAVERSION
     bool IsGood() const { return m_pEntry[0].IsGood() && m_pEntry[1].IsGood() && m_pEntry[2].IsGood(); }
 #endif
     void Verify() const { BSASSERT(256, !bVerify || IsGood(), "Bad NiMatrix3 data."); }
@@ -125,7 +125,7 @@ protected:
 public:
     static const NiMatrix3 ZERO;
     static const NiMatrix3 IDENTITY;
-#ifdef F4_BETA
+#ifdef BETAVERSION
     static bool bVerify;
 #endif
 protected:

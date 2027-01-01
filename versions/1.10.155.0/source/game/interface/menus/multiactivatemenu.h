@@ -27,7 +27,8 @@ template <class T> struct BSTSingletonSDMOpStaticBuffer;
 template <class T> struct BSTSmartPointerIntrusiveRefCount;
 namespace Scaleform { namespace GFx { class Value; }}
 
-class MultiActivateManager : public BSTSingletonSDM<MultiActivateManager, BSTSingletonSDMOpStaticBuffer>, public BSTEventSink<MenuOpenCloseEvent>, public BSTEventSink<PickRefUpdateEvent> {
+class MultiActivateManager : public BSTSingletonSDM<MultiActivateManager, BSTSingletonSDMOpStaticBuffer>,
+        public BSTEventSink<MenuOpenCloseEvent>, public BSTEventSink<PickRefUpdateEvent> {
 public:
     enum BUTTON_INDEX {
         BTN_A,

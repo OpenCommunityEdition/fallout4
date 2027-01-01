@@ -37,7 +37,7 @@ public:
     };
     HK_DECLARE_CLASS_ALLOCATOR(hkbKeyframeBonesModifier);
     static const hkClass & staticClass();
-    hkbKeyframeBonesModifier(hkFinishLoadedObjectFlag flag) : hkbModifier(flag), m_keyframeInfo(flag), m_keyframedBonesList(flag) {}
+    hkbKeyframeBonesModifier(hkFinishLoadedObjectFlag flag);
     hkbKeyframeBonesModifier(const hkbKeyframeBonesModifier &);
     hkbKeyframeBonesModifier();
     virtual ~hkbKeyframeBonesModifier();

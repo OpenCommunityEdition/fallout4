@@ -36,7 +36,10 @@ public:
     class Data {
     public:
         Data() : iCostOverride(-1), iFlags(0) {}
-        void Initialize();
+        void Initialize() {
+            iCostOverride = -1;
+            iFlags = 0;
+        }
         bool operator==(const MagicItem::Data &aCompare) const {
             return iCostOverride == aCompare.iCostOverride && iFlags == aCompare.iFlags;
         }
@@ -48,11 +51,11 @@ public:
         }
         bool IsFlagSet(unsigned int aiFlag) const { return aiFlag < 32 && (iFlags & (1 << aiFlag)); }
         void SetFlag(unsigned int, bool);
-        void SetFlags(unsigned int auiFlags);
-        unsigned __int64 NumFlagsAvailable() const;
-        int QCostOverride() const;
-        unsigned int QFlags() const;
-        void SetCostOverride(int aiCostOverride);
+        void SetFlags(unsigned int auiFlags) { iFlags = auiFlags; }
+        unsigned __int64 NumFlagsAvailable() const { return 32; }
+        int QCostOverride() const { return iCostOverride; }
+        unsigned int QFlags() const { return iFlags; }
+        void SetCostOverride(int aiCostOverride) { iCostOverride = aiCostOverride; }
     private:
         int iCostOverride;  // 0x0
         unsigned int iFlags;  // 0x4
@@ -84,16 +87,16 @@ public:
     virtual bool GetNoDualCastModifications() const;
     virtual bool GetSkillUsageData(MagicItem::SkillUsageData &) const;
     virtual bool IsPoison() const;
-    virtual bool IsMedicine() const;
+    virtual bool IsMedicine() const { return false; }
     virtual void AdjustCost(float &, Actor *) const;
-    virtual float GetChargeTime() const;
-    virtual unsigned int GetMaxEffectCount() const;
-    virtual const ActorValueInfo * GetAssociatedSkill() const;
+    virtual float GetChargeTime() const { return 0.0f; }
+    virtual unsigned int GetMaxEffectCount() const { return 0; }
+    virtual const ActorValueInfo *GetAssociatedSkill() const { return 0; }
     virtual bool IsTwoHanded() const;
 protected:
     virtual CHUNK_ID GetChunkID() = 0;
     virtual void CopyMagicItemData(MagicItem *) = 0;
-    virtual void LoadMagicItemChunk(TESFile *, CHUNK_ID);
+    virtual void LoadMagicItemChunk(TESFile *, CHUNK_ID) {}
     virtual void LoadChunkDataPostProcess(TESFile *);
     virtual MagicItem::Data * GetData() = 0;
     virtual const MagicItem::Data * GetData() const = 0;
@@ -106,7 +109,7 @@ public:
     bool IsFlagSet(unsigned int aiFlag) const { return GetData()->IsFlagSet(aiFlag); }
     void SetFlag(unsigned int, bool);
     void SetCostOverride(int);
-    int GetCostOverride() const { return GetData()->iCostOverride; }
+    int GetCostOverride() const { return GetData()->QCostOverride(); }
     virtual bool IsAutoCalc() const;
     bool UsesFixedCastDuration(float * apfCastDurationOut) const;
     bool CanBeTrap();
@@ -118,7 +121,7 @@ public:
     virtual void Copy(TESForm * apCopy);
     virtual void InitItemImpl();
     void LoadEffectItemList(TESFile * apFile, const char * apSpellName);
-    virtual bool IsMagicItem() const;
+    virtual bool IsMagicItem() const { return true; }
     unsigned int GetMagicItemFormID();
     static MagicItem * GetMagicItemByNumericID(unsigned int aiFormID);
     EffectSetting * GetAVEffect();
@@ -133,7 +136,7 @@ public:
     static void DecSummonedCreatureLoadedCount();
     void AddEffect(EffectItem * apEffect);
     void RemoveEffect(EffectItem * apEffect);
-    bool IsHostile() const;
+    bool IsHostile() const { return iHostileCount > 0; }
     bool IsDisabled() const;
     bool HasEffect(EffectArchetypes::ArchetypeID apEffect) const;
     bool HasEffect(EffectSetting::EffectFlag apEffect) const;

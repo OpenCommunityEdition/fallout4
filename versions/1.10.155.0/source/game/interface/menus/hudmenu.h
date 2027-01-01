@@ -130,7 +130,9 @@ struct Event {
 
 }  // namespace ExitPowerArmor
 
-class PowerArmorGeometry : public SimpleAnimationGraphManagerHolder, public BSIntrusiveRefCounted, public BSTSingletonSDM<PowerArmorGeometry, BSTSingletonSDMOpStaticBuffer>, public BSTEventSink<PreloadPowerArmor::Event>, public BSTEventSink<ExitPowerArmor::Event> {
+class PowerArmorGeometry : public SimpleAnimationGraphManagerHolder, public BSIntrusiveRefCounted,
+        public BSTSingletonSDM<PowerArmorGeometry, BSTSingletonSDMOpStaticBuffer>, public BSTEventSink<PreloadPowerArmor::Event>,
+        public BSTEventSink<ExitPowerArmor::Event> {
 public:
     PowerArmorGeometry();
     virtual ~PowerArmorGeometry();

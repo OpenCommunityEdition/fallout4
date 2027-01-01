@@ -13,19 +13,19 @@ namespace Scaleform { namespace GFx { class Value; }}
 class HUDRadiationMeter : public HUDComponentBase {
 public:
     typedef BSStaticStringT<16> RadsCountString;
-    HUDRadiationMeter(const Scaleform::GFx::Value & arFlashObject, const char * apMemberName);
+    HUDRadiationMeter(const Scaleform::GFx::Value &arFlashObject, const char *apMemberName);
 private:
     virtual void UpdateDisplayObject();
     void UpdateRadsCounter();
     void OnDamagedByRadiation(float aRadsMagnitude);
-    void SetRadsNumber(const BSStaticStringT<16> & nextRadsText);
+    void SetRadsNumber(const BSStaticStringT<16> &nextRadsText);
     void BeginRadiationWarning();
     void OnRadWarningExpired();
     static const unsigned __int64 uiMaxRADSTextLength;
-    BSGFxShaderFXTarget RadsNumber_tf;  // 0xf8
-    BSGFxShaderFXTarget RADS_tf;  // 0x1a8
-    BSGFxShaderFXTarget RadsIcon_mc;  // 0x258
-    BSStaticStringT<16> CurrentRadsText;  // 0x308
-    BSTValueEventSink<CurrentRadsDisplayMagnitude> RadsCount;  // 0x328
-    BSTValueEventSink<ShowingWideSubtitleEvent> ShowingWideSubtitle;  // 0x348
+    BSGFxShaderFXTarget RadsNumber_tf;
+    BSGFxShaderFXTarget RADS_tf;
+    BSGFxShaderFXTarget RadsIcon_mc;
+    BSStaticStringT<16> CurrentRadsText;
+    BSTValueEventSink<CurrentRadsDisplayMagnitude> RadsCount;
+    BSTValueEventSink<ShowingWideSubtitleEvent> ShowingWideSubtitle;
 };

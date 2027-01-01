@@ -14,7 +14,7 @@ enum SymbolSwapStatus {
 
 class IBehaviorGraphSymbolSwapSingleton {
 protected:
-    virtual ~IBehaviorGraphSymbolSwapSingleton() {}
+    virtual ~IBehaviorGraphSymbolSwapSingleton();
 private:
     virtual void OnCloneImpl(const hkbBehaviorGraph &, const hkbBehaviorGraph &, hkbBehaviorGraph &) = 0;
     virtual void OnSubBehaviorActivateImpl(const hkbContext &, hkbBehaviorGraph &) = 0;
@@ -37,9 +37,7 @@ public:
             pInstance->OnSubBehaviorDeactivateImpl(a0, a1);
     }
 
-    static int GetExternalEventID(hkbBehaviorGraph &a0, hkbBehaviorGraph &a1, int a2) {
-        return pInstance ? pInstance->GetExternalEventIDImpl(a0, a1, a2) : 0;
-    }
+    static int GetExternalEventID(hkbBehaviorGraph &a0, hkbBehaviorGraph &a1, int a2);
 
 protected:
     static void SetInstance(IBehaviorGraphSymbolSwapSingleton * apInstance) { pInstance = apInstance; }

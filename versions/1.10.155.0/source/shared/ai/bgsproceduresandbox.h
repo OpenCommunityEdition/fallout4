@@ -60,14 +60,14 @@ class SandBoxTarget {
 public:
     SandBoxTarget(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahtarget, BGSSandbox::PROCEDURE aeProcedure, int aiScore, unsigned int auiFurnitureIndex);
     SandBoxTarget();
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > GetTarget() const;
-    BGSSandbox::PROCEDURE GetSandboxProcedure() const;
-    int GetBaseScore() const;
-    int GetCachedScore() const;
-    int GetFurnitureIndex() const;
-    void SetCachedScore(int aScore) const;
-    void ResetCachedScore() const;
-    bool operator==(const SandBoxTarget & arThat) const;
+    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > GetTarget() const { return hTarget; }
+    BGSSandbox::PROCEDURE GetSandboxProcedure() const { return eProcedure; }
+    int GetBaseScore() const { return iBaseScore; }
+    int GetCachedScore() const { return iCachedScore; }
+    int GetFurnitureIndex() const { return iFurnitureIndex; }
+    void SetCachedScore(int aScore) const { iCachedScore = aScore; }
+    void ResetCachedScore() const { iCachedScore = iBaseScore; }
+    bool operator==(const SandBoxTarget &arThat) const { return hTarget == arThat.hTarget && eProcedure == arThat.eProcedure; }
     void SaveGame(BGSSaveFormBuffer * apSaveGameBuffer) const;
     void LoadGame(BGSLoadFormBuffer * apLoadGameBuffer);
 private:
@@ -75,7 +75,7 @@ private:
     BGSSandbox::PROCEDURE eProcedure;  // 0x4
     int iBaseScore;  // 0x8
     unsigned int iFurnitureIndex;  // 0xc
-    int iCachedScore;  // 0x10
+    mutable int iCachedScore;  // 0x10
 };
 
 class SandboxFurnitureInfo {
@@ -85,9 +85,15 @@ public:
     unsigned int GetCurrentEntryIndex() { return uiCurrentPathToEntryIndex; }
     unsigned int GetCurrentMarkerIndex() const { return uiCurrentPathToMarkerID; }
     unsigned int GetCurrentProcedureTargetIndex() { return uiCurrentProcedureTargetIndex; }
-    void GetPathToData(InteractionUtils::EntryPoint & arEntryPoint, unsigned int & auiMarkerID);
+    void GetPathToData(InteractionUtils::EntryPoint &arEntryPoint, unsigned int &auiMarkerID) {
+        arEntryPoint = CurrentPathToEntry;
+        auiMarkerID = uiCurrentPathToMarkerID;
+    }
     bool HasWalkingEnter() { return bHasWalkingEnter; }
-    void SetPathToData(InteractionUtils::EntryPoint & arEntryPoint, unsigned int & auiMarkerID);
+    void SetPathToData(InteractionUtils::EntryPoint &arEntryPoint, unsigned int &auiMarkerID) {
+        CurrentPathToEntry = arEntryPoint;
+        uiCurrentPathToMarkerID = auiMarkerID;
+    }
     void SetPathRequest(const BSTSmartPointer<BSPathingRequest, BSTSmartPointerIntrusiveRefCount> & aspNewPathRequest);
     void SetCurrentEntryIndex(unsigned int aiNewEntryIndex) { uiCurrentPathToEntryIndex = aiNewEntryIndex; }
     void SetCurrentProcedureTargetIndex(unsigned int auiNewTargetIndex) { uiCurrentProcedureTargetIndex = auiNewTargetIndex; }
@@ -136,13 +142,43 @@ protected:
     bool QAllowOtherFurniture() const { return (uiBitFlag >> 6) & 1; }
     bool QAllowWandering() const { return (uiBitFlag >> 5) & 1; }
     bool QAllowConversation() const;
-    void SetAllowEating(bool abVal);
-    void SetAllowSleeping(bool abVal);
+    void SetAllowEating(bool abVal) {
+        if (abVal)
+            uiBitFlag |= 1;
+        else
+            uiBitFlag &= ~1;
+    }
+    void SetAllowSleeping(bool abVal) {
+        if (abVal)
+            uiBitFlag |= 2;
+        else
+            uiBitFlag &= ~2;
+    }
     void SetAllowConversation(bool);
-    void SetAllowIdleMarkers(bool abVal);
-    void SetAllowSitting(bool abVal);
-    void SetAllowOtherFurniture(bool abVal);
-    void SetAllowWandering(bool abVal);
+    void SetAllowIdleMarkers(bool abVal) {
+        if (abVal)
+            uiBitFlag |= 8;
+        else
+            uiBitFlag &= ~8;
+    }
+    void SetAllowSitting(bool abVal) {
+        if (abVal)
+            uiBitFlag |= 0x10;
+        else
+            uiBitFlag &= ~0x10;
+    }
+    void SetAllowOtherFurniture(bool abVal) {
+        if (abVal)
+            uiBitFlag |= 0x40;
+        else
+            uiBitFlag &= ~0x40;
+    }
+    void SetAllowWandering(bool abVal) {
+        if (abVal)
+            uiBitFlag |= 0x20;
+        else
+            uiBitFlag &= ~0x20;
+    }
     void SetProcedureAndTarget(BGSProcessContext & arContext, BGSSandbox::PROCEDURE aeProcedure, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahTarget);
     bool MoveToNextLocation(Actor & arActor);
     bool IsActivityFinished(bool * abJustEndedTodayOut);

@@ -206,7 +206,7 @@ public:
     virtual void Copy(TESForm *apCopy);
     virtual bool BelongsInGroup(FORM *, bool, bool);
     virtual void CreateGroupData(FORM *apOutGroupFORM, FORM_GROUP *apParentGroup);
-#ifdef F4_BETA
+#ifdef BETAVERSION
     virtual unsigned int GetFormEditorIDLength() const { return cFormEditorID.QLength(); }
 #else
     // GetFormEditorID can ask for the length itself.
@@ -463,7 +463,7 @@ private:
     TESFileContainer SourceFiles;
     unsigned int iFormFlags;
     unsigned int iFormID;
-#ifdef F4_BETA
+#ifdef BETAVERSION
     BSFixedString cFormEditorID;
 #endif
     unsigned short sInGameFormFlags;

@@ -6,5 +6,5 @@ class PipboyCommandResult;
 class ClearIdleCommand : public PipboyCommand {
 public:
     ClearIdleCommand(unsigned int aId);
-    virtual const PipboyCommandResult * DoExecute();
+    virtual const PipboyCommandResult *DoExecute();
 };

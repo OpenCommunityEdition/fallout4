@@ -14,7 +14,7 @@ struct NiNodeSetHashPolicy {
 struct FilterBipedPartOnAdd : public bhkIAddToWorld {
     FilterBipedPartOnAdd(const BIPED_PART);
     virtual bool ShouldAddToWorld(bhkNPCollisionObject *) const;
-    BIPED_PART FilteredBipedPart;  // 0x8
+    BIPED_PART FilteredBipedPart;
 };
 
 }  // namespace

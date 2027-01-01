@@ -14,7 +14,7 @@ public:
         int m_value;
         const hkClassEnum *m_enum;
     };
-    union Storage {
+    union __declspec(align(16)) Storage {
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(Storage);
         union {
             bool m_bool;

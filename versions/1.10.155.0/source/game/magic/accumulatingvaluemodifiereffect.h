@@ -10,10 +10,10 @@ class MagicItem;
 
 class AccumulatingValueModifierEffect : public ValueModifierEffect {
 public:
-    AccumulatingValueModifierEffect(Actor * apCaster, MagicItem * apSpell, EffectItem * apEffect);
-    static ActiveEffect * Instantiate(Actor * apCaster, MagicItem * apSpell, EffectItem * apEffect);
-    virtual void SaveGame(BGSSaveFormBuffer * apSaveGameBuffer) const;
-    virtual void LoadGame(BGSLoadFormBuffer * apLoadGameBuffer);
+    AccumulatingValueModifierEffect(Actor *apCaster, MagicItem *apSpell, EffectItem *apEffect);
+    static ActiveEffect *Instantiate(Actor *apCaster, MagicItem *apSpell, EffectItem *apEffect);
+    virtual void SaveGame(BGSSaveFormBuffer *apSaveGameBuffer) const;
+    virtual void LoadGame(BGSLoadFormBuffer *apLoadGameBuffer);
     void SetMaximumMagnitude(float afMaximumMagnitude) { fMaximumMagnitude = afMaximumMagnitude; }
     float QMaximumMagnitude() const { return fMaximumMagnitude; }
     void BeginHold();
@@ -25,7 +25,7 @@ protected:
     virtual void ModifyOnUpdate(float afSecondsElapsed);
     virtual void ModifyOnFinish(Actor *, Actor *, float);
 private:
-    float fAccumulatedMagnitude;  // 0xa8
-    float fMaximumMagnitude;  // 0xac
-    float fHoldTimer;  // 0xb0
+    float fAccumulatedMagnitude;
+    float fMaximumMagnitude;
+    float fHoldTimer;
 };

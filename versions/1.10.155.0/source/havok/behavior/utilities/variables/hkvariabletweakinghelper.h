@@ -58,12 +58,10 @@ public:
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkVariableTweakingHelper);
     static const hkClass & staticClass();
 
-    hkVariableTweakingHelper(hkFinishLoadedObjectFlag flag)
-        : m_boolVariableInfo(flag), m_intVariableInfo(flag), m_realVariableInfo(flag), m_vector4VariableInfo(flag), m_boolIndices(flag),
-          m_intIndices(flag), m_realIndices(flag), m_vector4Indices(flag) {}
+    hkVariableTweakingHelper(hkFinishLoadedObjectFlag flag);
 
     hkVariableTweakingHelper(hkbBehaviorGraph *);
-    hkVariableTweakingHelper() {}
+    hkVariableTweakingHelper();
     ~hkVariableTweakingHelper();
     void updateVariables();
     int getBoolVariableIndex(const char *);

@@ -8,10 +8,9 @@ class hkLocalArray : public hkArray<T, hkContainerHeapAllocator> {
 public:
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkLocalArray);
     hkLocalArray(int capacity) : m_initialCapacity(capacity) {
-        if (capacity) {
-            this->m_data = hkAllocateStack<T>(capacity);
-        }
-        m_localMemory = this->m_data;
+        T *memory = capacity ? hkAllocateStack<T>(capacity) : 0;
+        this->m_data = memory;
+        m_localMemory = memory;
         this->m_capacityAndFlags = capacity | static_cast<int>(hkArrayBase<T>::DONT_DEALLOCATE_FLAG);
     }
 

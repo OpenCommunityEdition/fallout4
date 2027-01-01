@@ -19,7 +19,7 @@ struct BSLookAtModifierBoneData {
     };
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(BSLookAtModifierBoneData);
     static const hkClass & staticClass();
-    BSLookAtModifierBoneData(hkFinishLoadedObjectFlag flag) {}
+    BSLookAtModifierBoneData(hkFinishLoadedObjectFlag flag);
     BSLookAtModifierBoneData();
     void Init(const hkaSkeleton &);
     void Reset();

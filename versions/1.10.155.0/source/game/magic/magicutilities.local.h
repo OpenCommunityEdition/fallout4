@@ -11,8 +11,8 @@ namespace {
 struct CountActorValueEffects {
     CountActorValueEffects(const ActorValueInfo &);
     BSContainer::ForEachResult operator()(const BSTSmartPointer<ActiveEffect, BSTSmartPointerIntrusiveRefCount> &);
-    const ActorValueInfo * pActorValue;  // 0x0
-    bool bFound;  // 0x8
+    const ActorValueInfo *pActorValue;
+    bool bFound;
 };
 
 }  // namespace

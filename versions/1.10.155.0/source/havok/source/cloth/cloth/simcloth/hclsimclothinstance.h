@@ -35,7 +35,7 @@ public:
 
     hclSimClothInstance(const hclSimClothData *, const hkTransformf &);
     virtual ~hclSimClothInstance();
-    int getNumberOfParticles() const;
+    int getNumberOfParticles() const { return m_particlePositions.getSize(); }
     hclBuffer * createCurrentPositionsPlug();
     hclBuffer * createPreviousPositionsPlug();
     hkReferencedObject * getConstraintInstanceData(int) const;
@@ -49,7 +49,7 @@ public:
     const hclSimClothData::OverridableSimulationInfo & getSimulationInfo() const;
     void resetSimulationInfo();
     hkBool hasOverriddenSimulationInfo() const;
-    void enableCollisionAabbsUpdate(bool);
+    void enableCollisionAabbsUpdate(bool value);
     const hclCollidable * getRuntimeCollidable(int) const;
     const hclCollidable * getRuntimeCollidable(const char *) const;
     int getRuntimeCollidableIndex(const hclCollidable *) const;

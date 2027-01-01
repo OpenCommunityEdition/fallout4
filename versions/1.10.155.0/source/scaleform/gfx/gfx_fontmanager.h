@@ -76,7 +76,7 @@ public:
     virtual void CleanCache();
     void CleanCacheFor(Scaleform::GFx::MovieDefImpl *);
     void SetIMECandidateFont(Scaleform::GFx::FontHandle *);
-    Scaleform::GFx::MovieDefImpl * GetDefImpl() const;
+    Scaleform::GFx::MovieDefImpl * GetDefImpl() const { return pDefImpl; }
 protected:
     Scaleform::HashSetLH<Scaleform::GFx::FontManager::NodePtr, Scaleform::GFx::FontManager::NodePtrHashOp, Scaleform::GFx::FontManager::NodePtrHashOp, 2, Scaleform::HashsetCachedEntry<Scaleform::GFx::FontManager::NodePtr, Scaleform::GFx::FontManager::NodePtrHashOp> > CreatedFonts;  // 0x10
     Scaleform::Array<Scaleform::Ptr<Scaleform::GFx::MovieDataDef>, 2, Scaleform::ArrayDefaultPolicy> FontMovies;  // 0x18

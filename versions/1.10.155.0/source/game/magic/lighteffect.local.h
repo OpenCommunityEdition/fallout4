@@ -10,13 +10,13 @@ namespace {
 class AttachLightHitEffectVisitor : public ActiveEffect::ForEachHitEffectVisitor {
 public:
     AttachLightHitEffectVisitor(NiAVObject *);
-    NiAVObject * QNode();
+    NiAVObject *QNode();
     bool QAllAttached() const;
     virtual BSContainer::ForEachResult operator()(ReferenceEffect &);
 private:
-    NiAVObject * pRoot;  // 0x8
-    NiAVObject * pNode;  // 0x10
-    bool bAllAttached;  // 0x18
+    NiAVObject *pRoot;
+    NiAVObject *pNode;
+    bool bAllAttached;
 };
 
 }  // namespace

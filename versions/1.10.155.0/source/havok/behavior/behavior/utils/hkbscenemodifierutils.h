@@ -26,7 +26,7 @@ public:
 class hkbAttachmentSceneModifier : public hkbSceneModifier {
 public:
     HK_DECLARE_CLASS_ALLOCATOR(hkbAttachmentSceneModifier);
-    hkbAttachmentSceneModifier() : m_attachmentManager(0) {}
+    hkbAttachmentSceneModifier();
     virtual void modify(hkbSceneCharacters &, float);
     hkbAttachmentManager * m_attachmentManager;  // 0x10
 };
@@ -34,7 +34,7 @@ public:
 class hkbAttachmentFixupSceneModifier : public hkbSceneModifier {
 public:
     HK_DECLARE_CLASS_ALLOCATOR(hkbAttachmentFixupSceneModifier);
-    hkbAttachmentFixupSceneModifier() : m_attachmentManager(0) {}
+    hkbAttachmentFixupSceneModifier();
     virtual void modify(hkbSceneCharacters &, float);
     hkbAttachmentManager * m_attachmentManager;  // 0x10
 };
@@ -42,7 +42,7 @@ public:
 class hkbRagdollSceneModifier : public hkbSceneModifier {
 public:
     HK_DECLARE_CLASS_ALLOCATOR(hkbRagdollSceneModifier);
-    hkbRagdollSceneModifier() : m_physicsInterface(0) {}
+    hkbRagdollSceneModifier();
     virtual void modify(hkbSceneCharacters &, float);
     hkbPhysicsInterface * m_physicsInterface;  // 0x10
 };
@@ -50,7 +50,7 @@ public:
 class hkbCharacterControllerSceneModifier : public hkbSceneModifier {
 public:
     HK_DECLARE_CLASS_ALLOCATOR(hkbCharacterControllerSceneModifier);
-    hkbCharacterControllerSceneModifier() : m_physicsInterface(0), m_stepPhysicsOnlyIfNecessary(false) {}
+    hkbCharacterControllerSceneModifier();
     virtual void modify(hkbSceneCharacters &, float);
     hkbPhysicsInterface * m_physicsInterface;  // 0x10
     bool m_stepPhysicsOnlyIfNecessary;  // 0x18

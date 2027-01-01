@@ -15,32 +15,32 @@ inline void hkAlgorithm::insertionSort(T *pArr, int iSize, L cmpLess) {
 template <class T, class L>
 void hkAlgorithm::quickSortRecursive(T *pArr, int d, int h, L cmpLess) {
     for (;;) {
-        int i = h;
-        int j = d;
+        int i = d;
+        int j = h;
         T t = pArr[(d + h) >> 1];
         do {
-            while (cmpLess(pArr[j], t)) {
-                j++;
+            while (cmpLess(pArr[i], t)) {
+                i++;
             }
-            while (cmpLess(t, pArr[i])) {
-                i--;
+            while (cmpLess(t, pArr[j])) {
+                j--;
             }
-            if (i >= j) {
-                if (i != j) {
+            if (j >= i) {
+                if (j != i) {
                     swap(pArr[i], pArr[j]);
                 }
-                i--;
-                j++;
+                j--;
+                i++;
             }
-        } while (j <= i);
+        } while (i <= j);
 
-        if (d < i) {
-            quickSortRecursive(pArr, d, i, cmpLess);
+        if (d < j) {
+            quickSortRecursive(pArr, d, j, cmpLess);
         }
-        if (j >= h) {
+        if (i >= h) {
             break;
         }
-        d = j;
+        d = i;
     }
 }
 
@@ -53,7 +53,7 @@ inline void hkAlgorithm::quickSort(T *pArr, int iSize, L cmpLess) {
 
 // The larger part waits on a stack of our own, so that 64 places are enough for any number of elements.
 template <class T, class L>
-inline void hkAlgorithm::explicitStackQuickSort(T *pArr, int iSize, L cmpLess) {
+__forceinline void hkAlgorithm::_explicitStackQuickSort(T *pArr, int iSize, L cmpLess) {
     if (iSize > 1) {
         T *lows[64];
         T *highs[64];
@@ -107,6 +107,11 @@ inline void hkAlgorithm::explicitStackQuickSort(T *pArr, int iSize, L cmpLess) {
             }
         } while (--depth >= 0);
     }
+}
+
+template <class T, class L>
+inline void hkAlgorithm::explicitStackQuickSort(T *pArr, int iSize, L cmpLess) {
+    _explicitStackQuickSort(pArr, iSize, cmpLess);
 }
 
 template <class T, class L>

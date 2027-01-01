@@ -20,23 +20,24 @@ namespace {
 
 class LoadScreenSortFunc {
 public:
-    int operator()(TESLoadScreen * const &, TESLoadScreen * const &) const;
+    int operator()(TESLoadScreen *const &, TESLoadScreen *const &) const;
 };
 
 struct CollectGoodLoadingScreensFunctor {
 private:
     CollectGoodLoadingScreensFunctor(const CollectGoodLoadingScreensFunctor &);
 public:
-    CollectGoodLoadingScreensFunctor(LoadingMenu *, unsigned int &, BSScrapArray<TESLoadScreen *> &, BSTArray<TESLoadScreen *, BSTArrayHeapAllocator> &);
+    CollectGoodLoadingScreensFunctor(LoadingMenu *, unsigned int &, BSScrapArray<TESLoadScreen *> &,
+                                     BSTArray<TESLoadScreen *, BSTArrayHeapAllocator> &);
     BSContainer::ForEachResult operator()(TESForm *);
 private:
     CollectGoodLoadingScreensFunctor & operator=(const CollectGoodLoadingScreensFunctor &);
 public:
-    LoadingMenu * pLoad;  // 0x0
-    unsigned int & rNumNonDefaultScreens;  // 0x8
-    BSScrapArray<TESLoadScreen *> & rArtScreensA;  // 0x10
-    BSTArray<TESLoadScreen *, BSTArrayHeapAllocator> & rValidScreensA;  // 0x18
-    unsigned int uiArtNonDefault;  // 0x20
+    LoadingMenu *pLoad;
+    unsigned int &rNumNonDefaultScreens;
+    BSScrapArray<TESLoadScreen *> &rArtScreensA;
+    BSTArray<TESLoadScreen *, BSTArrayHeapAllocator> &rValidScreensA;
+    unsigned int uiArtNonDefault;
 };
 
 }  // namespace

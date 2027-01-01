@@ -14,7 +14,7 @@ public:
     HK_DECLARE_CLASS_ALLOCATOR(hclTransformSetDefinition);
     static const hkClass & staticClass();
     hclTransformSetDefinition(hkFinishLoadedObjectFlag flag) : hkReferencedObject(flag), m_name(flag) {}
-    hclTransformSetDefinition() : m_type(0), m_numTransforms(0) {}
+    hclTransformSetDefinition();
     static const hkInternalClassMember Members[0];
     hkStringPtr m_name;  // 0x10
     int m_type;  // 0x18

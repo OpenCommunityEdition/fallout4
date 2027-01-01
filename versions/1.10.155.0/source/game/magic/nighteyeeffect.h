@@ -8,8 +8,8 @@ class MagicItem;
 
 class NightEyeEffect : public ValueModifierEffect {
 public:
-    NightEyeEffect(Actor * apCaster, MagicItem * apSpell, EffectItem * apEffect);
-    static ActiveEffect * Instantiate(Actor * apCaster, MagicItem * apSpell, EffectItem * apEffect);
+    NightEyeEffect(Actor *apCaster, MagicItem *apSpell, EffectItem *apEffect);
+    static ActiveEffect *Instantiate(Actor *apCaster, MagicItem *apSpell, EffectItem *apEffect);
     static void ApplyVisualEffect();
 protected:
     virtual void Update(float afSecondsElapsed);

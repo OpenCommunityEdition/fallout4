@@ -15,7 +15,7 @@ public:
     HK_DECLARE_CLASS_ALLOCATOR(hkbExpressionCondition);
     static const hkClass & staticClass();
     hkbExpressionCondition(hkFinishLoadedObjectFlag flag) : hkbCondition(flag), m_expression(flag), m_compiledExpressionSet(flag) {}
-    hkbExpressionCondition() {}
+    hkbExpressionCondition();
     virtual ~hkbExpressionCondition();
     virtual bool isTrue(const hkbContext &) const;
     void compile(const hkbContext &);

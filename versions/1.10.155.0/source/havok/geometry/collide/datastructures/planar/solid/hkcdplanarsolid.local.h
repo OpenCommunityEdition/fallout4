@@ -39,6 +39,10 @@ enum PolyId {
 
 struct Job {
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(Job);
+    template <int N>
+    hkHandle<unsigned int, 4294967295, hkcdPlanarSolid::ArrayIdDiscriminant> &inputs();
+    template <int N>
+    hkHandle<unsigned int, 4294967295, hkcdPlanarSolid::ArrayIdDiscriminant> &outputs();
     void setClassify(hkHandle<unsigned int, 4294967295, hkcdPlanarSolid::NodeIdDiscriminant>, hkHandle<unsigned int, 4294967295, hkcdPlanarSolid::ArrayIdDiscriminant>, const hkHandle<unsigned int, 4294967295, hkcdPlanarSolid::ArrayIdDiscriminant> (&)[3]);
     void setMerge(hkHandle<unsigned int, 4294967295, hkcdPlanarSolid::ArrayIdDiscriminant>, hkHandle<unsigned int, 4294967295, hkcdPlanarSolid::ArrayIdDiscriminant>, hkHandle<unsigned int, 4294967295, hkcdPlanarSolid::ArrayIdDiscriminant>, hkHandle<unsigned int, 4294967295, hkcdPlanarSolid::ArrayIdDiscriminant>);
     hkHandle<unsigned int, 4294967295, hkcdPlanarSolid::ArrayIdDiscriminant> &input();

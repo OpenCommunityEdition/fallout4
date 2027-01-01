@@ -78,6 +78,9 @@ inline void quickSort(T *pArr, int iSize) {
 }
 
 template <class T, class L>
+void _explicitStackQuickSort(T *pArr, int iSize, L cmpLess);
+
+template <class T, class L>
 void explicitStackQuickSort(T *pArr, int iSize, L cmpLess);
 
 template <class T>

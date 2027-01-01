@@ -43,10 +43,7 @@ public:
     hkbContext(hkbCharacter *, hkbPhysicsInterface *, hkbAttachmentManager *);
     hkbContext(const hkbContext &);
 
-    hkbContext()
-        : m_character(0), m_rootBehavior(0), m_behavior(0), m_nodeToIndexMap(0), m_eventQueue(0), m_sharedEventQueue(0),
-          m_generatorOutputListener(0), m_syncVariableSetup(0), m_eventTriggeredTransition(false), m_nodeIdToInternalState(0),
-          m_attachmentManager(0) {}
+    hkbContext();
 
     ~hkbContext();
     hkbCharacter * getCharacter() const { return m_character; }
@@ -67,7 +64,7 @@ public:
     void setPhysicsInterface(hkbPhysicsInterface *);
     bool isActive(hkbNode *) const;
     void setAttachmentManager(hkbAttachmentManager *);
-    void setOutputListener(hkbGeneratorOutputListener *);
+    void setOutputListener(hkbGeneratorOutputListener *value);
     void sendEventToCharacter(hkbEvent, hkbCharacter *, hkbSymbolIdMap *) const;
     void markPhysicsForWrite() const;
     void unmarkPhysicsForWrite() const;

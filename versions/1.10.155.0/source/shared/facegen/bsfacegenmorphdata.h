@@ -45,32 +45,36 @@ public:
         BSFixedString pName;  // 0x0
         bool bBlendIn;  // 0x8
     };
-    virtual const NiRTTI * GetRTTI() const;
-    virtual NiNode * IsNode();
-    virtual const NiNode * IsNode() const;
-    virtual NiSwitchNode * IsSwitchNode();
-    virtual BSFadeNode * IsFadeNode();
-    virtual BSMultiBoundNode * IsMultiBoundNode();
-    virtual BSGeometry * IsGeometry();
-    virtual NiTriStrips * IsTriStrips();
-    virtual BSTriShape * IsTriShape();
-    virtual BSDynamicTriShape * IsDynamicTriShape();
-    virtual BSSegmentedTriShape * IsSegmentedTriShape();
-    virtual BSSubIndexTriShape * IsSubIndexTriShape();
-    virtual NiGeometry * IsNiGeometry();
-    virtual NiTriBasedGeom * IsNiTriBasedGeom();
-    virtual NiTriShape * IsNiTriShape();
-    virtual NiParticles * IsParticlesGeom();
-    virtual NiParticleSystem * IsParticleSystem();
-    virtual BSLines * IsLinesGeom();
-    virtual NiLight * IsLight();
-    virtual bhkNiCollisionObject * IsBhkNiCollisionObject();
-    virtual bhkBlendCollisionObject * IsBhkBlendCollisionObject();
-    virtual bhkRigidBody * IsBhkRigidBody() const;
-    virtual bhkLimitedHingeConstraint * IsBhkLimitedHingeConstraint();
-    virtual bhkNPCollisionObject * IsbhkNPCollisionObject();
-    bool IsExactKindOf(const NiRTTI * pkRTTI) const;
-    static bool IsExactKindOf(const NiRTTI * pkRTTI, const BSFaceGenMorphData * pkObject);
+    virtual const NiRTTI *GetRTTI() const { return &ms_RTTI; }
+    virtual NiNode *IsNode() { return 0; }
+    virtual const NiNode *IsNode() const { return 0; }
+    virtual NiSwitchNode *IsSwitchNode() { return 0; }
+    virtual BSFadeNode *IsFadeNode() { return 0; }
+    virtual BSMultiBoundNode *IsMultiBoundNode() { return 0; }
+    virtual BSGeometry *IsGeometry() { return 0; }
+    virtual NiTriStrips *IsTriStrips() { return 0; }
+    virtual BSTriShape *IsTriShape() { return 0; }
+    virtual BSDynamicTriShape *IsDynamicTriShape() { return 0; }
+    virtual BSSegmentedTriShape *IsSegmentedTriShape() { return 0; }
+    virtual BSSubIndexTriShape *IsSubIndexTriShape() { return 0; }
+    virtual NiGeometry *IsNiGeometry() { return 0; }
+    virtual NiTriBasedGeom *IsNiTriBasedGeom() { return 0; }
+    virtual NiTriShape *IsNiTriShape() { return 0; }
+    virtual NiParticles *IsParticlesGeom() { return 0; }
+    virtual NiParticleSystem *IsParticleSystem() { return 0; }
+    virtual BSLines *IsLinesGeom() { return 0; }
+    virtual NiLight *IsLight() { return 0; }
+    virtual bhkNiCollisionObject *IsBhkNiCollisionObject() { return 0; }
+    virtual bhkBlendCollisionObject *IsBhkBlendCollisionObject() { return 0; }
+    virtual bhkRigidBody *IsBhkRigidBody() const { return 0; }
+    virtual bhkLimitedHingeConstraint *IsBhkLimitedHingeConstraint() { return 0; }
+    virtual bhkNPCollisionObject *IsbhkNPCollisionObject() { return 0; }
+    bool IsExactKindOf(const NiRTTI *pkRTTI) const { return GetRTTI() == pkRTTI; }
+    static bool IsExactKindOf(const NiRTTI *pkRTTI, const BSFaceGenMorphData *pkObject) {
+        if (!pkObject)
+            return false;
+        return pkObject->IsExactKindOf(pkRTTI);
+    }
     bool IsKindOf(const NiRTTI *) const;
     static bool IsKindOf(const NiRTTI *, const BSFaceGenMorphData *);
     bool IsFinalKindOf(const NiRTTI *) const;
@@ -82,7 +86,7 @@ public:
 private:
     BSFaceGenMorphData(const BSFaceGenMorphData & arFaceGenTri);
 public:
-    BSFaceGenMorphData(const FffTriFileDataS & arFaceGenTri);
+    BSFaceGenMorphData(const FffTriFileDataS &arFaceGenTri) : rTri(arFaceGenTri) {}
     virtual ~BSFaceGenMorphData();
 protected:
     const FffTriMorphS * GetMorph(CompactingStore::Accessor & arAccessor, unsigned int auiValue) const;
@@ -96,7 +100,7 @@ protected:
 };
 
 struct WrinkleWeightData {
-    WrinkleWeightData();
+    WrinkleWeightData() : uiStartVertex(0), uiNumVerts(0), pfData(0) {}
     ~WrinkleWeightData();
     unsigned int uiStartVertex;  // 0x0
     unsigned int uiNumVerts;  // 0x4
@@ -105,7 +109,7 @@ struct WrinkleWeightData {
 
 class BSFaceGenMorphDataHead : public BSFaceGenMorphData {
 public:
-    virtual const NiRTTI * GetRTTI() const;
+    virtual const NiRTTI *GetRTTI() const { return &ms_RTTI; }
 private:
     BSFaceGenMorphDataHead(const BSFaceGenMorphDataHead & arFaceGenTri);
     BSFaceGenMorphDataHead();
@@ -131,7 +135,7 @@ private:
 
 class BSFaceGenMorphDataHair : public BSFaceGenMorphData {
 public:
-    virtual const NiRTTI * GetRTTI() const;
+    virtual const NiRTTI *GetRTTI() const { return &ms_RTTI; }
 private:
     BSFaceGenMorphDataHair(const BSFaceGenMorphDataHair & arFaceGenTri);
 public:
@@ -148,7 +152,7 @@ protected:
 
 class BSFaceGenBaseMorphExtraData : public NiExtraData {
 public:
-    virtual const NiRTTI * GetRTTI() const;
+    virtual const NiRTTI *GetRTTI() const { return &ms_RTTI; }
 protected:
     void AllocateBaseVerts();
     void FreeBaseVerts();
@@ -157,9 +161,9 @@ public:
     BSFaceGenBaseMorphExtraData(BSGeometry * apMesh, const FffTriFileDataS & arData);
     virtual ~BSFaceGenBaseMorphExtraData();
     NiPoint3 * AccessBaseVerts(CompactingStore::Accessor & arAccessor) const;
-    unsigned int GetVertexCount(bool abMeshOnly) const;
+    unsigned int GetVertexCount(bool abMeshOnly) const { return abMeshOnly ? iVertsModelCount : iVertsCount; }
     void ResetAllBaseVertices(BSTriShape * apGeom);
-    static const BSFixedString & Tag();
+    static const BSFixedString &Tag() { return sTag; }
     static void InitSDM();
     static void KillSDM();
     static const NiRTTI ms_RTTI;

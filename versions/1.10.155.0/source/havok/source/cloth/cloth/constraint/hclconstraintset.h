@@ -40,9 +40,9 @@ public:
     HK_DECLARE_CLASS_ALLOCATOR(hclConstraintSet);
     static const hkClass & staticClass();
     hclConstraintSet(hkFinishLoadedObjectFlag flag) : hkReferencedObject(flag), m_name(flag) {}
-    hclConstraintSet(hclConstraintSetType type) : m_type(type) {}
+    hclConstraintSet(hclConstraintSetType type);
     virtual ~hclConstraintSet();
-    hclConstraintSetType getType() const;
+    hclConstraintSetType getType() const { return m_type; }
     static const hkInternalClassMember Members[0];
     hkStringPtr m_name;  // 0x10
 protected:

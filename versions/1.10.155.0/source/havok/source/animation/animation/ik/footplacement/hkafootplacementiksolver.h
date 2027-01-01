@@ -47,11 +47,7 @@ public:
     struct Input {
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(Input);
 
-        Input()
-            : m_footPlacementOn(true), m_raycastInterface(0), m_onOffGain(0.2f), m_groundAscendingGain(1.0f),
-              m_groundDescendingGain(1.0f), m_footPlantedGain(1.0f), m_footRaisedGain(1.0f), m_footLockingGain(1.0f),
-              m_maxKneeAngleDifference(0.0f), m_collisionFilterInfo(0), m_useCollisionFilterInfo(false),
-              m_keepSourceFootEndAboveGround(true) {}
+        Input();
 
         hkQsTransformf m_originalAnkleTransformMS;  // 0x0
         hkQsTransformf m_worldFromModel;  // 0x30

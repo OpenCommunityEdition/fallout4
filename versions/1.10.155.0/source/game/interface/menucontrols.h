@@ -27,23 +27,23 @@ public:
     void ForcePauseGame();
     void ForceResumeGame();
 protected:
-    virtual void PerformInputProcessing(const InputEvent * apQueueHead);
-    void RegisterHandler(BSInputEventUser * apHandler);
-    void UnregisterHandler(BSInputEventUser * apHandler);
+    virtual void PerformInputProcessing(const InputEvent *apQueueHead);
+    void RegisterHandler(BSInputEventUser *apHandler);
+    void UnregisterHandler(BSInputEventUser *apHandler);
     void PerFrameReset();
     bool ShouldProcessMenuInput();
 private:
     void RegisterHandlers();
     void UnregisterHandlers();
 protected:
-    BSTArray<BSInputEventUser *, BSTArrayHeapAllocator> HandlersA;  // 0x18
+    BSTArray<BSInputEventUser *, BSTArrayHeapAllocator> HandlersA;
 private:
-    GFxConvertHandler * pConvertHandler;  // 0x30
-    DisconnectHandler * pDisconnectHandler;  // 0x38
-    ClickHandler * pClickHandler;  // 0x40
-    QuickSaveLoadHandler * pQuickSaveLoadHandler;  // 0x48
-    MenuOpenHandler * pMenuOpenHandler;  // 0x50
-    ScreenshotHandler * pScreenshotHandler;  // 0x58
-    CameraZoomHandler * pCameraZoomHandler;  // 0x60
-    PipboyHandler * pPipboyHandler;  // 0x68
+    GFxConvertHandler *pConvertHandler;
+    DisconnectHandler *pDisconnectHandler;
+    ClickHandler *pClickHandler;
+    QuickSaveLoadHandler *pQuickSaveLoadHandler;
+    MenuOpenHandler *pMenuOpenHandler;
+    ScreenshotHandler *pScreenshotHandler;
+    CameraZoomHandler *pCameraZoomHandler;
+    PipboyHandler *pPipboyHandler;
 };

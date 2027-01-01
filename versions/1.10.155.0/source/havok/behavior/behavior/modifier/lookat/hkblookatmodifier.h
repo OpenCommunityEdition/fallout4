@@ -19,7 +19,7 @@ class hkbLookAtModifier : public hkbModifier {
 public:
     HK_DECLARE_CLASS_ALLOCATOR(hkbLookAtModifier);
     static const hkClass & staticClass();
-    hkbLookAtModifier(hkFinishLoadedObjectFlag flag) : hkbModifier(flag) {}
+    hkbLookAtModifier(hkFinishLoadedObjectFlag flag);
 protected:
     hkbLookAtModifier(const hkbLookAtModifier &);
 public:

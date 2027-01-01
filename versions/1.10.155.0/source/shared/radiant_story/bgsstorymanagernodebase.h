@@ -10,23 +10,28 @@ class BGSStoryManagerNodeBase : public BGSStoryManagerTreeForm {
 public:
     virtual unsigned int GetQuestsStarted() const = 0;
     BGSStoryManagerNodeBase();
-    virtual ~BGSStoryManagerNodeBase();
+    virtual ~BGSStoryManagerNodeBase() { ClearData(); }
     virtual void InitializeData();
     virtual void ClearData();
     virtual bool Load(TESFile * apFile);
     virtual void InitItemImpl();
-    bool QIsRandom() const;
+    bool QIsRandom() const { return (iFlags & 1) ? true : false; }
     void SetIsRandom(bool);
-    bool QWarnIfNoChildQuestStarted() const;
+    bool QWarnIfNoChildQuestStarted() const { return (iFlags & 2) ? true : false; }
     void SetWarnIfNoChildQuestStarted(bool);
     bool QFlagSet(unsigned int aiFlag) const;
-    void SetFlag(unsigned int aiFlag, bool abVal);
-    unsigned int QMaxQuests() const;
-    void SetParent(BGSStoryManagerBranchNode * apParent);
-    void SetPrevSibling(BGSStoryManagerNodeBase * apSibling);
-    BGSStoryManagerBranchNode * QParent() const;
+    void SetFlag(unsigned int aiFlag, bool abVal) {
+        if (abVal)
+            iFlags |= 1 << aiFlag;
+        else
+            iFlags &= ~(1 << aiFlag);
+    }
+    unsigned int QMaxQuests() const { return iMaxQuests; }
+    void SetParent(BGSStoryManagerBranchNode *apParent) { pParent = apParent; }
+    void SetPrevSibling(BGSStoryManagerNodeBase *apSibling) { pPrevSibling = apSibling; }
+    BGSStoryManagerBranchNode *QParent() const { return pParent; }
     BGSStoryManagerNodeBase * QPrevSibling() const;
-    virtual TESCondition * QConditions();
+    virtual TESCondition *QConditions() { return &Conditions; }
 protected:
     BGSStoryManagerBranchNode * pParent;  // 0x28
     BGSStoryManagerNodeBase * pPrevSibling;  // 0x30

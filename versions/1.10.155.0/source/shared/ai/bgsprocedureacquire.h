@@ -23,8 +23,8 @@ extern const BGSProcedureParamInfo kProcedureAcquireParamTypes[];
 
 class BGSProcedureAcquire : public BGSProcedureTyped<BGSProcedureBase, kProcedureAcquireParamTypes> {
 public:
-    BGSProcedureAcquire();
-    virtual ~BGSProcedureAcquire();
+    BGSProcedureAcquire() {}
+    virtual ~BGSProcedureAcquire() {}
     virtual unsigned int GetNumParamsExpected() const;
     virtual void InitExecState(BGSProcessContext & arContext) const;
     void UpdateExecState(BGSProcessContext &) const;

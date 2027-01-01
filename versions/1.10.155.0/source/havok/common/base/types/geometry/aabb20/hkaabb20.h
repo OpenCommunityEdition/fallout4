@@ -5,7 +5,7 @@ class hkClass;
 struct hkAabb24_16_24;
 struct hkInternalClassMember;
 
-struct hkAabb24_16_24 {
+struct __declspec(align(16)) hkAabb24_16_24 {
     union Coords {
         union {
             unsigned __int64 m_u64;

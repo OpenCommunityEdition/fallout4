@@ -58,8 +58,8 @@ protected:
     void UpdateAvoidedRefList(Actor &);
     bool IsFleeListEmpty();
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > GetClosestAvoidedRef(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahRef);
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > QRefFleeTo() const;
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > QTeleportDoor() const;
+    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > QRefFleeTo() const { return hRefFleeTo; }
+    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > QTeleportDoor() const { return hTeleportDoor; }
     void AddAvoidedRef(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahRef);
     void RemoveAvoidedRef(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahRef);
     void SetRefFleeTo(TESObjectREFR * apRef);

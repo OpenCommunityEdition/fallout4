@@ -275,7 +275,7 @@ enum POWER_ARMOR_HUD_VISIBILITY_RULE {
     PAHVR_ONLY_WITH_PA_HUD_NOT_VISIBLE,
 };
 
-enum QuickContainerMode {
+enum class QuickContainerMode {
     LOOT,
     TEAMMATE,
     POWER_ARMOR,

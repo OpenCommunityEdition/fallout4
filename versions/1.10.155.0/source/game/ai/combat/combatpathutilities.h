@@ -123,7 +123,10 @@ public:
     virtual void SaveGame(BGSSaveGameBuffer * apSaveGameBuffer) const;
     virtual void LoadGame(BGSLoadGameBuffer * apLoadGameBuffer);
     virtual unsigned int GetObjectType() const;
-    static unsigned int GetClassType();
+    static unsigned int GetClassType() {
+        static unsigned int uiclassType = CombatObjectBase::GenerateClassType("CombatApproachTargetPathController");
+        return uiclassType;
+    }
 protected:
     BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > hTarget;  // 0x18
     float fInnerRadius;  // 0x1c
@@ -152,7 +155,10 @@ public:
     virtual void SaveGame(BGSSaveGameBuffer * apSaveGameBuffer) const;
     virtual void LoadGame(BGSLoadGameBuffer * apLoadGameBuffer);
     virtual unsigned int GetObjectType() const;
-    static unsigned int GetClassType();
+    static unsigned int GetClassType() {
+        static unsigned int uiclassType = CombatObjectBase::GenerateClassType("CombatFollowTargetPathController");
+        return uiclassType;
+    }
 protected:
     BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > hTarget;  // 0x18
     float fDistance;  // 0x1c
@@ -167,7 +173,10 @@ public:
     CombatPathingGoalPolicyRetreat();
     bool IsGoal(const CombatNavmeshSearchNode & arNode);
     float GetHeuristic(const CombatNavmeshSearchNode & arNode);
-    static unsigned int GetClassType();
+    static unsigned int GetClassType() {
+        static unsigned int uiclassType = GenerateClassType("CombatPathingGoalPolicyRetreat");
+        return uiclassType;
+    }
     void SaveGame(BGSSaveGameBuffer * apSaveGameBuffer) const;
     void LoadGame(BGSLoadGameBuffer * apLoadGameBuffer);
 protected:
@@ -186,7 +195,10 @@ public:
     void Setup(CombatNavmeshSearch * apSearch);
     CombatPathingGoalPolicy::RESULT IsGoal(const CombatNavmeshSearchNode & arNode);
     bool GetGoalLocation(NiPoint3 & arGoalLocation) const;
-    static unsigned int GetClassType();
+    static unsigned int GetClassType() {
+        static unsigned int uiclassType = GenerateClassType("CombatPathingGoalPolicyFollow");
+        return uiclassType;
+    }
     void SaveGame(BGSSaveGameBuffer * apSaveGameBuffer) const;
     void LoadGame(BGSLoadGameBuffer * apLoadGameBuffer);
 protected:
@@ -209,7 +221,10 @@ public:
     virtual void SaveGame(BGSSaveGameBuffer * apSaveGameBuffer) const;
     virtual void LoadGame(BGSLoadGameBuffer * apLoadGameBuffer);
     virtual unsigned int GetObjectType() const;
-    static unsigned int GetClassType();
+    static unsigned int GetClassType() {
+        static unsigned int uiclassType = CombatObjectBase::GenerateClassType("CombatPathingTweener");
+        return uiclassType;
+    }
 protected:
     BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > hActor;  // 0x10
     NiPoint3 TargetLocation;  // 0x14
@@ -226,7 +241,10 @@ public:
     virtual void Read(BSPathingStreamRead &);
     virtual unsigned int GetMessageType() const;
     virtual unsigned int GetType() const;
-    static unsigned int GetClassType();
+    static unsigned int GetClassType() {
+        static unsigned int uiclassType = CombatObjectBase::GenerateClassType("CombatPathMovementMessage");
+        return uiclassType;
+    }
 };
 
 template <class T>

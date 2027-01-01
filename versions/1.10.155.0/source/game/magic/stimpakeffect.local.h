@@ -12,17 +12,17 @@ namespace ActiveEffectFactory { class AutoAERegistrar; }
 
 class StimpakEffect : public DualValueModifierEffect {
 public:
-    static ActiveEffect * Instantiate(Actor * apCaster, MagicItem * apSpell, EffectItem * apEffect);
-    virtual const ActorValueInfo * GetAdditionalActorValue() const;
-    virtual void SaveGame(BGSSaveFormBuffer * apSaveGameBuffer) const;
-    virtual void LoadGame(BGSLoadFormBuffer * apLoadGameBuffer);
+    static ActiveEffect *Instantiate(Actor *apCaster, MagicItem *apSpell, EffectItem *apEffect);
+    virtual const ActorValueInfo *GetAdditionalActorValue() const;
+    virtual void SaveGame(BGSSaveFormBuffer *apSaveGameBuffer) const;
+    virtual void LoadGame(BGSLoadFormBuffer *apLoadGameBuffer);
 protected:
-    StimpakEffect(Actor * apCaster, MagicItem * apSpell, EffectItem * apEffect);
+    StimpakEffect(Actor *apCaster, MagicItem *apSpell, EffectItem *apEffect);
     virtual void Start();
     virtual void Finish();
-    virtual void ModifyActorValue(Actor * apActor, float afModifier, const ActorValueInfo * apOverrideActorValue);
+    virtual void ModifyActorValue(Actor *apActor, float afModifier, const ActorValueInfo *apOverrideActorValue);
 public:
     static ActiveEffectFactory::AutoAERegistrar stimpakRegistrar;
 protected:
-    bool EssentialTeammate;  // 0xb8
+    bool EssentialTeammate;
 };

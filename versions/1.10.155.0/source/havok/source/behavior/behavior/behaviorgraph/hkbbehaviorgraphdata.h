@@ -27,7 +27,7 @@ public:
 
     hkbBehaviorGraphData();
     virtual ~hkbBehaviorGraphData();
-    hkbBehaviorGraphStringData * getStringData();
+    hkbBehaviorGraphStringData * getStringData() { return m_stringData; }
     void setStringData(hkbBehaviorGraphStringData *);
     hkbEventInfo getEventInfo(int);
     void addVariableBool(const char *, hkbVariableInfo::VariableType, bool);

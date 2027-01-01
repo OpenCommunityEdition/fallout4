@@ -26,14 +26,14 @@ public:
         ActiveInterval(hkFinishLoadedObjectFlag flag) {}
         ActiveInterval();
         bool isValid() const;
-        void reset();
+        void reset() { m_fraction = -1.0f; }
         static const hkInternalClassMember Members[0];
         hkbGeneratorSyncInfo::SyncPoint m_syncPoints[2];  // 0x0
         float m_fraction;  // 0x10
     };
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkbGeneratorSyncInfo);
     static const hkClass & staticClass();
-    hkbGeneratorSyncInfo(hkFinishLoadedObjectFlag flag) : m_activeInterval(flag) {}
+    hkbGeneratorSyncInfo(hkFinishLoadedObjectFlag flag);
     hkbGeneratorSyncInfo(const hkbGeneratorSyncInfo &);
     hkbGeneratorSyncInfo();
     void operator=(const hkbGeneratorSyncInfo &);
@@ -69,7 +69,7 @@ class hkbReferencedGeneratorSyncInfo : public hkReferencedObject {
 public:
     HK_DECLARE_CLASS_ALLOCATOR(hkbReferencedGeneratorSyncInfo);
     static const hkClass & staticClass();
-    hkbReferencedGeneratorSyncInfo(hkFinishLoadedObjectFlag flag) : hkReferencedObject(flag), m_syncInfo(flag) {}
+    hkbReferencedGeneratorSyncInfo(hkFinishLoadedObjectFlag flag);
     hkbReferencedGeneratorSyncInfo(const hkbGeneratorSyncInfo &);
     static const hkInternalClassMember Members[0];
     hkbGeneratorSyncInfo m_syncInfo;  // 0x10

@@ -39,10 +39,7 @@ public:
         static float approximateQuantizationAccuracy(hkaSplineCompressedAnimation::TrackCompressionParams::ScalarQuantization);
         static float approximateQuantizationAccuracy(hkaSplineCompressedAnimation::TrackCompressionParams::RotationQuantization);
 
-        TrackCompressionParams()
-            : m_rotationTolerance(0.001f), m_translationTolerance(0.001f), m_scaleTolerance(0.001f), m_floatingTolerance(0.001f),
-              m_rotationDegree(3), m_translationDegree(3), m_scaleDegree(3), m_floatingDegree(3), m_rotationQuantizationType(THREECOMP40),
-              m_translationQuantizationType(BITS16), m_scaleQuantizationType(BITS16), m_floatQuantizationType(BITS16) {}
+        TrackCompressionParams();
 
         static const hkInternalClassMember Members[0];
         float m_rotationTolerance;  // 0x0
@@ -61,7 +58,7 @@ public:
     struct AnimationCompressionParams {
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(AnimationCompressionParams);
         static const hkClass & staticClass();
-        AnimationCompressionParams() : m_maxFramesPerBlock(256), m_enableSampleSingleTracks(false) {}
+        AnimationCompressionParams();
         static const hkInternalClassMember Members[0];
         unsigned short m_maxFramesPerBlock;  // 0x0
         hkBool m_enableSampleSingleTracks;  // 0x2

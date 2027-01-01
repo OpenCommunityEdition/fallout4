@@ -32,7 +32,7 @@ public:
     hclMeshBoneDeformOperator(hkFinishLoadedObjectFlag flag)
         : hclOperator(flag), m_triangleBonePairs(flag), m_triangleBoneStartForBone(flag) {}
 
-    hclMeshBoneDeformOperator() : hclOperator(HCL_OPERATOR_MESH_BONE_DEFORM) {}
+    hclMeshBoneDeformOperator();
     virtual ~hclMeshBoneDeformOperator();
     virtual unsigned int spuElfsSupported() const;
     virtual hkBool spuSupported(const hclClothInstance *) const;

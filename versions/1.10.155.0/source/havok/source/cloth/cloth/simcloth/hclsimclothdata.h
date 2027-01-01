@@ -27,9 +27,7 @@ public:
         static const hkClass & staticClass();
         LandscapeCollisionData(hkFinishLoadedObjectFlag flag) {}
 
-        LandscapeCollisionData()
-            : m_landscapeRadius(0.05f), m_enableStuckParticleDetection(false), m_stuckParticlesStretchFactorSq(9.0f),
-              m_pinchDetectionEnabled(false), m_pinchDetectionPriority(0), m_pinchDetectionRadius(0.0f) {}
+        LandscapeCollisionData();
 
         static const hkInternalClassMember Members[0];
         float m_landscapeRadius;  // 0x0
@@ -57,7 +55,7 @@ public:
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(ParticleData);
         static const hkClass & staticClass();
         ParticleData(hkFinishLoadedObjectFlag flag) {}
-        ParticleData() : m_mass(1.0f), m_invMass(1.0f), m_radius(0.0f), m_friction(0.5f) {}
+        ParticleData();
         void setMass(float);
         static const hkInternalClassMember Members[0];
         float m_mass;  // 0x0
@@ -69,7 +67,7 @@ public:
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(CollidableTransformMap);
         static const hkClass & staticClass();
         CollidableTransformMap(hkFinishLoadedObjectFlag flag) : m_transformIndices(flag), m_offsets(flag) {}
-        CollidableTransformMap() : m_transformSetIndex(-1) {}
+        CollidableTransformMap();
         static const hkInternalClassMember Members[0];
         int m_transformSetIndex;  // 0x0
         hkArray<unsigned int, hkContainerHeapAllocator> m_transformIndices;  // 0x8
@@ -88,10 +86,7 @@ public:
         static const hkClass & staticClass();
         TransferMotionData(hkFinishLoadedObjectFlag flag) {}
 
-        TransferMotionData()
-            : m_transformSetIndex(0), m_transformIndex(0), m_transferTranslationMotion(false), m_minTranslationSpeed(0.0f),
-              m_maxTranslationSpeed(0.0f), m_minTranslationBlend(0.0f), m_maxTranslationBlend(1.0f), m_transferRotationMotion(false),
-              m_minRotationSpeed(0.0f), m_maxRotationSpeed(0.0f), m_minRotationBlend(0.0f), m_maxRotationBlend(1.0f) {}
+        TransferMotionData();
 
         static const hkInternalClassMember Members[0];
         unsigned int m_transformSetIndex;  // 0x0
@@ -122,7 +117,7 @@ public:
     void addConstraintSet(const hclConstraintSet *);
     int getNumConstraintSets() const;
     const hclConstraintSet * getConstraintSet(int) const;
-    int getNumberOfParticles() const;
+    int getNumberOfParticles() const { return m_particleDatas.getSize(); }
     void addPose(const hclSimClothPose *);
     int getNumPoses() const;
     const hclSimClothPose * getPose(int) const;

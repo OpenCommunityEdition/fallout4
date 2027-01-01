@@ -13,14 +13,14 @@ struct PopulateHelpFunctor {
 private:
     PopulateHelpFunctor(const nsPauseMenu::PopulateHelpFunctor &);
 public:
-    PopulateHelpFunctor(Scaleform::GFx::Movie & arMovie, Scaleform::GFx::Value & arHelpTopicList);
-    BSContainer::ForEachResult operator()(TESForm * apForm);
+    PopulateHelpFunctor(Scaleform::GFx::Movie &arMovie, Scaleform::GFx::Value &arHelpTopicList);
+    BSContainer::ForEachResult operator()(TESForm *apForm);
 private:
     nsPauseMenu::PopulateHelpFunctor & operator=(const nsPauseMenu::PopulateHelpFunctor &);
 public:
-    Scaleform::GFx::Movie & rMovie;  // 0x0
-    Scaleform::GFx::Value & rHelpTopicList;  // 0x8
-    unsigned int uiHelpIndex;  // 0x10
+    Scaleform::GFx::Movie &rMovie;
+    Scaleform::GFx::Value &rHelpTopicList;
+    unsigned int uiHelpIndex;
 };
 
 class UserDisengagedCallback : public IMessageBoxCallback {
@@ -53,7 +53,7 @@ public:
     ExitSurvivalModeCallback(DifficultyLevel);
     virtual void operator()(char);
 private:
-    DifficultyLevel eNewDifficulty;  // 0x10
+    DifficultyLevel eNewDifficulty;
 };
 
 }  // namespace

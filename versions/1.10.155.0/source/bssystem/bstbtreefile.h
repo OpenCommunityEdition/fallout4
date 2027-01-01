@@ -62,10 +62,12 @@ struct PageBasics {
     static bool TryInsertAt(InteriorNode *apNode, const Key &arKey, unsigned __int64 auiPageIndex, unsigned int auiPos);
     static void InsertSplit(InteriorNode *__restrict apDest, InteriorNode *__restrict apSrc, Key &arKeySplit, unsigned __int64 auiPageIndex,
                             unsigned int auiPos);
-    static bool TryOverflowLeft(InteriorNode *__restrict apLeft, InteriorNode *__restrict apNode, const Key &arKey, unsigned __int64 auiPageIndex,
+    static bool TryOverflowLeft(InteriorNode *__restrict apLeft, InteriorNode *__restrict apNode, const Key &arKey,
+                                unsigned __int64 auiPageIndex,
                                 unsigned int auiPos, InteriorNode *__restrict apParent, unsigned int auiParentPos);
     static bool TryOverflowRight(InteriorNode *__restrict apRight, InteriorNode *__restrict apNode, const Key &arKey,
-                                 unsigned __int64 auiPageIndex, unsigned int auiPos, InteriorNode *__restrict apParent, unsigned int auiParentPos);
+                                 unsigned __int64 auiPageIndex, unsigned int auiPos, InteriorNode *__restrict apParent,
+                                 unsigned int auiParentPos);
     static void RemoveAt(InteriorNode *__restrict apNode, unsigned int auiPos);
     static InteriorNode *Underflow(InteriorNode *__restrict apLeft, InteriorNode *__restrict apRight, InteriorNode *__restrict apNode,
                                    unsigned int auiDelPos, InteriorNode *__restrict apParent, unsigned int auiParentPos,
@@ -209,6 +211,94 @@ void PageBasics<Key, PageSize>::InsertSplit(InteriorNode *__restrict apDest, Int
     SetActiveCount(apSrc, uiHalf);
 }
 
+// Inserts into a full node, after the left sibling has taken as many keys as make the two about equal. False if that one is full as well.
+template <class Key, int PageSize>
+bool PageBasics<Key, PageSize>::TryOverflowLeft(InteriorNode *__restrict apLeft, InteriorNode *__restrict apNode, const Key &arKey,
+                                                unsigned __int64 auiPageIndex, unsigned int auiPos, InteriorNode *__restrict apParent,
+                                                unsigned int auiParentPos) {
+    unsigned int uiLeftCount = QActiveCount(apLeft);
+    bool bRoom = uiLeftCount < MaxKeys;
+    if (bRoom) {
+        unsigned int uiKeep = (uiLeftCount + MaxKeys) / 2;
+        unsigned int uiMove = MaxKeys - uiKeep;
+        unsigned int uiLast = uiMove - 1;
+        Key *pParentKey = apParent->KeyA + auiParentPos - 1;
+
+        // The key in the parent goes down to the left node, and another one takes its place.
+        memcpy_s(apLeft->KeyA + uiLeftCount, sizeof(Key), pParentKey, sizeof(Key));
+        apLeft->uiPageIndexA[uiLeftCount + 1] = apNode->uiPageIndexA[0];
+        if (auiPos > uiLast) {
+            MoveToNode(apLeft, uiLeftCount + 1, apNode, 0, uiLast);
+            memcpy_s(pParentKey, sizeof(Key), apNode->KeyA + uiLast, sizeof(Key));
+            apNode->uiPageIndexA[0] = apNode->uiPageIndexA[uiLast + 1];
+            unsigned int uiNewPos = auiPos - uiMove;
+            MoveLeft(apNode, 0, uiMove, uiNewPos);
+            SetAt(apNode, arKey, auiPageIndex, uiNewPos);
+            MoveLeft(apNode, uiNewPos + 1, auiPos, MaxKeys - auiPos);
+            SetActiveCount(apNode, uiKeep + 1);
+            SetActiveCount(apLeft, uiLeftCount + uiMove);
+        } else if (auiPos == uiLast) {
+            new (pParentKey) Key(arKey);
+            apNode->uiPageIndexA[0] = auiPageIndex;
+            MoveToNode(apLeft, uiLeftCount + 1, apNode, 0, uiLast);
+            MoveLeft(apNode, 0, uiLast, MaxKeys - uiLast);
+            SetActiveCount(apNode, uiKeep + 1);
+            SetActiveCount(apLeft, uiLeftCount + uiMove);
+        } else {
+            memcpy_s(pParentKey, sizeof(Key), apNode->KeyA + uiLast, sizeof(Key));
+            apNode->uiPageIndexA[0] = apNode->uiPageIndexA[uiLast + 1];
+            unsigned int uiDest = uiLeftCount + 1;
+            MoveToNode(apLeft, uiDest, apNode, 0, auiPos);
+            uiDest += auiPos;
+            SetAt(apLeft, arKey, auiPageIndex, uiDest);
+            MoveToNode(apLeft, uiDest + 1, apNode, auiPos, uiLast - auiPos);
+            MoveLeft(apNode, 0, uiMove, uiKeep);
+            SetActiveCount(apNode, uiKeep);
+            SetActiveCount(apLeft, uiLeftCount + uiMove + 1);
+        }
+    }
+    return bRoom;
+}
+
+// The same with the right sibling.
+template <class Key, int PageSize>
+bool PageBasics<Key, PageSize>::TryOverflowRight(InteriorNode *__restrict apRight, InteriorNode *__restrict apNode, const Key &arKey,
+                                                 unsigned __int64 auiPageIndex, unsigned int auiPos, InteriorNode *__restrict apParent,
+                                                 unsigned int auiParentPos) {
+    unsigned int uiRightCount = QActiveCount(apRight);
+    bool bRoom = uiRightCount < MaxKeys;
+    if (bRoom) {
+        unsigned int uiKeep = (uiRightCount + MaxKeys) / 2;
+        unsigned int uiMove = MaxKeys - uiKeep;
+        unsigned int uiNext = uiKeep + 1;
+        MoveRight(apRight, 0, uiMove, uiRightCount);
+        apRight->uiPageIndexA[uiMove] = apRight->uiPageIndexA[0];
+        Key *pParentKey = apParent->KeyA + auiParentPos;
+        memcpy_s(apRight->KeyA + uiMove - 1, sizeof(Key), pParentKey, sizeof(Key));
+        if (auiPos < uiNext) {
+            MoveToNode(apRight, 0, apNode, uiNext, uiMove - 1);
+            apRight->uiPageIndexA[0] = apNode->uiPageIndexA[uiNext];
+            memcpy_s(pParentKey, sizeof(Key), apNode->KeyA + uiKeep, sizeof(Key));
+            ShiftRight(apNode, auiPos, uiKeep);
+            SetAt(apNode, arKey, auiPageIndex, auiPos);
+        } else if (auiPos == uiNext) {
+            new (pParentKey) Key(arKey);
+            MoveToNode(apRight, 0, apNode, uiNext, uiMove - 1);
+            apRight->uiPageIndexA[0] = auiPageIndex;
+        } else {
+            unsigned int uiDest = auiPos - uiNext - 1;
+            memcpy_s(pParentKey, sizeof(Key), apNode->KeyA + uiNext, sizeof(Key));
+            apRight->uiPageIndexA[0] = apNode->uiPageIndexA[uiNext + 1];
+            MoveToNode(apRight, 0, apNode, uiNext + 1, uiDest);
+            SetAt(apRight, arKey, auiPageIndex, uiDest);
+            MoveToNode(apRight, uiDest + 1, apNode, auiPos, MaxKeys - auiPos);
+        }
+        SetActiveCount(apNode, uiNext);
+        SetActiveCount(apRight, uiRightCount + uiMove);
+    }
+    return bRoom;
+}
+
 template <class Key, int PageSize>
 void PageBasics<Key, PageSize>::RemoveAt(InteriorNode *__restrict apNode, unsigned int auiPos) {
     unsigned int uiCount = QActiveCount(apNode) - 1;
@@ -216,8 +306,59 @@ void PageBasics<Key, PageSize>::RemoveAt(InteriorNode *__restrict apNode, unsign
     SetActiveCount(apNode, uiCount);
 }
 
+// Removes the page at auiDelPos from a node that is then less than half full: it gets a key from a sibling that can spare one, or is joined
+// with the sibling. Returns the page that is empty after that, which the parent still has to lose.
 template <class Key, int PageSize>
-void PageBasics<Key, PageSize>::InitializeRoot(InteriorNode *apNode, const Key &arKey, unsigned __int64 auiLeft, unsigned __int64 auiRight) {
+typename PageBasics<Key, PageSize>::InteriorNode *
+PageBasics<Key, PageSize>::Underflow(InteriorNode *__restrict apLeft, InteriorNode *__restrict apRight, InteriorNode *__restrict apNode,
+                                     unsigned int auiDelPos, InteriorNode *__restrict apParent, unsigned int auiParentPos,
+                                     unsigned int &aruiDirtyMask) {
+    unsigned int uiLeftCount = apLeft ? QActiveCount(apLeft) : 0;
+    unsigned int uiRightCount = apRight ? QActiveCount(apRight) : 0;
+    unsigned int uiCount = QActiveCount(apNode);
+    unsigned int uiDelKey = auiDelPos - 1;
+    InteriorNode *pEmpty = nullptr;
+    if (uiRightCount > MaxKeys / 2) {
+        --uiRightCount;
+        ShiftLeft(apNode, uiDelKey, uiCount - 1);
+        memcpy_s(apNode->KeyA + uiCount - 1, sizeof(Key), apParent->KeyA + auiParentPos, sizeof(Key));
+        apNode->uiPageIndexA[uiCount] = apRight->uiPageIndexA[0];
+        memcpy_s(apParent->KeyA + auiParentPos, sizeof(Key), apRight->KeyA, sizeof(Key));
+        apRight->uiPageIndexA[0] = apRight->uiPageIndexA[1];
+        ShiftLeft(apRight, 0, uiRightCount);
+        SetActiveCount(apRight, uiRightCount);
+        aruiDirtyMask = 2;
+    } else if (uiLeftCount > MaxKeys / 2) {
+        ShiftRight(apNode, 0, uiDelKey);
+        apNode->uiPageIndexA[1] = apNode->uiPageIndexA[0];
+        memcpy_s(apNode->KeyA, sizeof(Key), apParent->KeyA + (auiParentPos - 1), sizeof(Key));
+        apNode->uiPageIndexA[0] = apLeft->uiPageIndexA[uiLeftCount];
+        memcpy_s(apParent->KeyA + (auiParentPos - 1), sizeof(Key), apLeft->KeyA + (uiLeftCount - 1), sizeof(Key));
+        SetActiveCount(apLeft, uiLeftCount - 1);
+        aruiDirtyMask = 1;
+    } else if (uiRightCount) {
+        ShiftLeft(apNode, uiDelKey, uiCount - 1);
+        memcpy_s(apNode->KeyA + uiCount - 1, sizeof(Key), apParent->KeyA + auiParentPos, sizeof(Key));
+        apNode->uiPageIndexA[uiCount] = apRight->uiPageIndexA[0];
+        MoveToNode(apNode, uiCount, apRight, 0, uiRightCount);
+        SetActiveCount(apNode, uiCount + uiRightCount);
+        pEmpty = apRight;
+    } else if (uiLeftCount) {
+        memcpy_s(apLeft->KeyA + uiLeftCount, sizeof(Key), apParent->KeyA + auiParentPos - 1, sizeof(Key));
+        unsigned int uiDest = uiLeftCount + 1;
+        apLeft->uiPageIndexA[uiDest] = apNode->uiPageIndexA[0];
+        MoveToNode(apLeft, uiDest, apNode, 0, uiDelKey);
+        MoveToNode(apLeft, uiDest + uiDelKey, apNode, auiDelPos, uiCount - auiDelPos);
+        SetActiveCount(apLeft, uiCount + uiLeftCount);
+        aruiDirtyMask = 1;
+        pEmpty = apNode;
+    }
+    return pEmpty;
+}
+
+template <class Key, int PageSize>
+void PageBasics<Key, PageSize>::InitializeRoot(InteriorNode *apNode, const Key &arKey, unsigned __int64 auiLeft,
+                                               unsigned __int64 auiRight) {
     new (&apNode->KeyA[0]) Key(arKey);
     apNode->uiPageIndexA[0] = auiLeft;
     apNode->uiPageIndexA[1] = auiRight;
@@ -252,9 +393,11 @@ struct PGFSEDL : public PageBasics<Key, PageSize> {
     static bool TryReplaceAt(LeafNode *apNode, const Entry &arEntry, unsigned int auiPos, Entry &arPrevious);
     static bool TryReplaceAt(LeafNode *apNode, const Entry &arEntry, unsigned int auiPos);
     static bool TryInsertAt(LeafNode *apNode, const Entry &arEntry, unsigned int auiPos);
-    static void InsertSplit(LeafNode *__restrict apDest, LeafNode *__restrict apSrc, const Entry &arEntry, unsigned int auiPos, Key &arKeySplit);
+    static void InsertSplit(LeafNode *__restrict apDest, LeafNode *__restrict apSrc, const Entry &arEntry, unsigned int auiPos,
+                            Key &arKeySplit);
     static bool BalancedInsert(LeafNode *__restrict apLeft, LeafNode *__restrict apRight, LeafNode *__restrict apNode, const Entry &arEntry,
-                               unsigned int auiPos, InteriorNode *__restrict apParent, unsigned int auiParentPos, unsigned int &aruiDirtyFlags);
+                               unsigned int auiPos, InteriorNode *__restrict apParent, unsigned int auiParentPos,
+                               unsigned int &aruiDirtyFlags);
     static bool TryRemoveAt(LeafNode *__restrict apNode, Entry &arPrev, unsigned int auiPos, unsigned int &aruiUnderflow);
     static LeafNode *Underflow(LeafNode *__restrict apLeft, LeafNode *__restrict apRight, LeafNode *__restrict apNode,
                                InteriorNode *__restrict apParent, unsigned int auiParentPos, unsigned int &aruiDirtyMask);
@@ -283,10 +426,10 @@ bool PGFSEDL<Entry, Key, PageSize>::Search(const LeafNode *apNode, const Key &ar
     unsigned int uiHigh = uiCount;
     while (uiLow < uiHigh) {
         unsigned int uiMid = (uiHigh + uiLow) / 2;
-        if (!(apNode->EntryA[uiMid].QKey() < arKey))
-            uiHigh = uiMid;
-        else
+        if (arKey > apNode->EntryA[uiMid].QKey())
             uiLow = uiMid + 1;
+        else
+            uiHigh = uiMid;
     }
     aruiPos = uiHigh;
     return uiHigh < uiCount && apNode->EntryA[uiHigh].QKey() == arKey;
@@ -316,12 +459,13 @@ bool PGFSEDL<Entry, Key, PageSize>::TryReplaceAt(LeafNode *apNode, const Entry &
 template <class Entry, class Key, int PageSize>
 bool PGFSEDL<Entry, Key, PageSize>::TryInsertAt(LeafNode *apNode, const Entry &arEntry, unsigned int auiPos) {
     unsigned int uiCount = QActiveCount(apNode);
-    if (uiCount >= MaxEntries)
-        return false;
-    ShiftRight(apNode, auiPos, uiCount);
-    new (&apNode->EntryA[auiPos]) Entry(arEntry);
-    SetActiveCount(apNode, uiCount + 1);
-    return true;
+    if (uiCount < MaxEntries) {
+        ShiftRight(apNode, auiPos, uiCount);
+        new (&apNode->EntryA[auiPos]) Entry(arEntry);
+        SetActiveCount(apNode, uiCount + 1);
+        return true;
+    }
+    return false;
 }
 
 // Inserts into a full leaf, and moves its upper half to apDest. arKeySplit is the last key of the lower half.
@@ -347,8 +491,64 @@ void PGFSEDL<Entry, Key, PageSize>::InsertSplit(LeafNode *__restrict apDest, Lea
     }
 }
 
+// Inserts into a full leaf, after a sibling has taken as many entries as make the two about equal. False if there is no sibling with room.
 template <class Entry, class Key, int PageSize>
-bool PGFSEDL<Entry, Key, PageSize>::TryRemoveAt(LeafNode *__restrict apNode, Entry &arPrev, unsigned int auiPos, unsigned int &aruiUnderflow) {
+bool PGFSEDL<Entry, Key, PageSize>::BalancedInsert(LeafNode *__restrict apLeft, LeafNode *__restrict apRight, LeafNode *__restrict apNode,
+                                                   const Entry &arEntry, unsigned int auiPos, InteriorNode *__restrict apParent,
+                                                   unsigned int auiParentPos, unsigned int &aruiDirtyFlags) {
+    unsigned int uiLeftCount = apLeft ? QActiveCount(apLeft) : MaxEntries;
+    unsigned int uiRightCount = apRight ? QActiveCount(apRight) : MaxEntries;
+    if (uiRightCount < MaxEntries) {
+        unsigned int uiKeep = (uiRightCount + MaxEntries) / 2;
+        unsigned int uiMove = MaxEntries - uiKeep;
+        MoveRight(apRight, 0, uiMove, uiRightCount);
+        if (auiPos <= uiKeep) {
+            MoveToNode(apRight, 0, apNode, uiKeep, uiMove);
+            ShiftRight(apNode, auiPos, uiKeep);
+            new (apNode->EntryA + auiPos) Entry(arEntry);
+        } else {
+            unsigned int uiDest = auiPos - uiKeep;
+            MoveToNode(apRight, 0, apNode, uiKeep + 1, uiDest - 1);
+            new (apRight->EntryA + (uiDest - 1)) Entry(arEntry);
+            MoveToNode(apRight, uiDest, apNode, auiPos, MaxEntries - auiPos);
+        }
+        SetActiveCount(apNode, uiKeep + 1);
+        SetActiveCount(apRight, uiMove + uiRightCount);
+        apParent->KeyA[auiParentPos] = apNode->EntryA[uiKeep].QKey();
+        aruiDirtyFlags = 2;
+        return true;
+    }
+    if (uiLeftCount < uiRightCount) {
+        unsigned int uiKeep = (uiLeftCount + MaxEntries) / 2;
+        unsigned int uiMove = MaxEntries - uiKeep;
+        if (uiMove <= auiPos) {
+            MoveToNode(apLeft, uiLeftCount, apNode, 0, uiMove);
+            unsigned int uiDest = auiPos - uiMove;
+            MoveLeft(apNode, 0, uiMove, uiDest);
+            new (apNode->EntryA + auiPos - uiMove) Entry(arEntry);
+            MoveLeft(apNode, uiDest + 1, auiPos, MaxEntries - auiPos);
+        } else {
+            MoveToNode(apLeft, uiLeftCount, apNode, 0, auiPos);
+            unsigned int uiDest = uiLeftCount + auiPos;
+            unsigned int uiRest = uiMove - auiPos;
+            new (apLeft->EntryA + uiDest) Entry(arEntry);
+            --uiRest;
+            MoveToNode(apLeft, uiDest + 1, apNode, auiPos, uiRest);
+            MoveLeft(apNode, 0, uiRest + auiPos, uiKeep + 1);
+        }
+        SetActiveCount(apNode, uiKeep + 1);
+        SetActiveCount(apLeft, uiMove + uiLeftCount);
+        apParent->KeyA[auiParentPos - 1] = apLeft->EntryA[uiMove + uiLeftCount - 1].QKey();
+        aruiDirtyFlags = 1;
+        return true;
+    }
+    aruiDirtyFlags = 0;
+    return false;
+}
+
+template <class Entry, class Key, int PageSize>
+bool PGFSEDL<Entry, Key, PageSize>::TryRemoveAt(LeafNode *__restrict apNode, Entry &arPrev, unsigned int auiPos,
+                                                unsigned int &aruiUnderflow) {
     unsigned int uiCount = QActiveCount(apNode);
     if (auiPos >= uiCount)
         return false;
@@ -358,6 +558,45 @@ bool PGFSEDL<Entry, Key, PageSize>::TryRemoveAt(LeafNode *__restrict apNode, Ent
     SetActiveCount(apNode, uiCount);
     aruiUnderflow = uiCount < MaxEntries / 2;
     return true;
+}
+
+// For a leaf that is less than half full: it gets an entry from a sibling that can spare one, or is joined with the sibling. Returns the
+// page that is empty after that, which the parent still has to lose.
+template <class Entry, class Key, int PageSize>
+typename PGFSEDL<Entry, Key, PageSize>::LeafNode *
+PGFSEDL<Entry, Key, PageSize>::Underflow(LeafNode *__restrict apLeft, LeafNode *__restrict apRight, LeafNode *__restrict apNode,
+                                         InteriorNode *__restrict apParent, unsigned int auiParentPos, unsigned int &aruiDirtyMask) {
+    unsigned int uiLeftCount = apLeft ? QActiveCount(apLeft) : 0;
+    unsigned int uiRightCount = apRight ? QActiveCount(apRight) : 0;
+    unsigned int uiCount = QActiveCount(apNode);
+    LeafNode *pEmpty = nullptr;
+    if (uiRightCount > MaxEntries / 2) {
+        apParent->KeyA[auiParentPos] = apRight->EntryA[0].QKey();
+        memcpy_s(apNode->EntryA + uiCount, sizeof(Entry), apRight->EntryA, sizeof(Entry));
+        --uiRightCount;
+        ShiftLeft(apRight, 0, uiRightCount);
+        SetActiveCount(apRight, uiRightCount);
+        SetActiveCount(apNode, uiCount + 1);
+        aruiDirtyMask = 2;
+    } else if (uiLeftCount > MaxEntries / 2) {
+        --uiLeftCount;
+        ShiftRight(apNode, 0, uiCount);
+        memcpy_s(apNode->EntryA, sizeof(Entry), apLeft->EntryA + uiLeftCount, sizeof(Entry));
+        SetActiveCount(apLeft, uiLeftCount);
+        SetActiveCount(apNode, uiCount + 1);
+        apParent->KeyA[auiParentPos - 1] = apLeft->EntryA[uiLeftCount - 1].QKey();
+        aruiDirtyMask = 1;
+    } else if (uiRightCount) {
+        MoveToNode(apNode, uiCount, apRight, 0, uiRightCount);
+        SetActiveCount(apNode, uiCount + uiRightCount);
+        pEmpty = apRight;
+    } else if (uiLeftCount) {
+        MoveToNode(apLeft, uiLeftCount, apNode, 0, uiCount);
+        SetActiveCount(apLeft, uiCount + uiLeftCount);
+        aruiDirtyMask = 1;
+        pEmpty = apNode;
+    }
+    return pEmpty;
 }
 
 template <class Entry, class Key, int PageSize>
@@ -512,9 +751,11 @@ public:
     }
 
 private:
-    bool CursorBalancedInsert(Cursor &arCursor, LeafNode *apLeaf, const EntryType &arEntry, unsigned int auiLeafPos, unsigned int auiParentIndex,
+    bool CursorBalancedInsert(Cursor &arCursor, LeafNode *apLeaf, const EntryType &arEntry, unsigned int auiLeafPos,
+                              unsigned int auiParentIndex,
                               BSIntToType<0>);
-    bool CursorBalancedInsert(Cursor &arCursor, LeafNode *apLeaf, const EntryType &arEntry, unsigned int auiLeafPos, unsigned int auiParentIndex,
+    bool CursorBalancedInsert(Cursor &arCursor, LeafNode *apLeaf, const EntryType &arEntry, unsigned int auiLeafPos,
+                              unsigned int auiParentIndex,
                               BSIntToType<1>);
     bool CursorTrySiblingOverflow(const Cursor &arCursor, LeafNode *apLeaf, const EntryType &arEntry, unsigned int auiLeafPos,
                                   unsigned int auiParentIndex) const;
@@ -653,6 +894,96 @@ bool BPTree<Pager, LeafType, MaxDepth>::CursorInsertAt(Cursor &arCursor, const E
 }
 
 template <class Pager, class LeafType, int MaxDepth>
+bool BPTree<Pager, LeafType, MaxDepth>::CursorRemoveAt(Cursor &arCursor, EntryType &arPrev) {
+    if (arCursor.uiDepth != uiDepth)
+        return false;
+    unsigned int uiLevel = arCursor.uiDepth - 1;
+    unsigned int uiUnderflow = 0;
+    LeafNode *pLeaf = arCursor.PageA[uiLevel].pPage;
+    bool bRemoved = LeafType::TryRemoveAt(pLeaf, arPrev, arCursor.uiPosA[uiLevel], uiUnderflow);
+    if (bRemoved) {
+        --uiActive;
+        if (uiUnderflow) {
+            if (uiLevel > 0) {
+                bRemoved = CursorUnderflow(arCursor, pLeaf, uiLevel - 1);
+            } else if (LeafType::QActiveCount(pLeaf) == 0) {
+                PB::SetLeafNode(pRoot, 0);
+                uiDepth = 1;
+            }
+        }
+    }
+    return bRemoved;
+}
+
+template <class Pager, class LeafType, int MaxDepth>
+template <class Functor>
+void BPTree<Pager, LeafType, MaxDepth>::CursorClearEach(Cursor &arCursor, Functor &aFunctor) {
+    if (uiDepth > 1) {
+        unsigned int uiLevel = 0;
+        if (arCursor.PageA[0].pPage != pRoot) {
+            arCursor.PageA[0].pPage = pRoot;
+            arCursor.PageA[0].uiPageIndex = uiRootPageIndex;
+        }
+        do {
+            InteriorNode *pNode = PB::QInteriorNode(static_cast<void *>(arCursor.PageA[uiLevel].pPage));
+            arCursor.uiPosA[uiLevel] = 0;
+            ++uiLevel;
+            if (pNode && arCursor.PageA[uiLevel].uiPageIndex != pNode->uiPageIndexA[0]) {
+                GetPage(arCursor.PageA[uiLevel].pPage, pNode->uiPageIndexA[0]);
+                arCursor.PageA[uiLevel].uiPageIndex = pNode->uiPageIndexA[0];
+            }
+        } while (uiLevel < uiDepth);
+        --uiLevel;
+
+        // Each page is returned once all below it are. The root stays.
+        bool bMore = true;
+        do {
+            LeafType::ClearEach(arCursor.PageA[uiLevel].pPage, aFunctor);
+            InteriorNode *pNode;
+            unsigned int uiPos;
+            bool bUp;
+            do {
+                pFPol->DeallocatePage(arCursor.PageA[uiLevel].pPage);
+                arCursor.PageA[uiLevel].uiPageIndex = 0;
+                arCursor.PageA[uiLevel].pPage = static_cast<void *>(nullptr);
+                --uiLevel;
+                pNode = arCursor.PageA[uiLevel].pPage;
+                uiPos = arCursor.uiPosA[uiLevel] + 1;
+                bUp = uiPos > PB::QActiveCount(pNode);
+                if (bUp) {
+                    bMore = uiLevel > 0;
+                    if (bMore)
+                        PB::SetActiveCount(pNode, 0);
+                }
+            } while (bUp && bMore);
+
+            if (bMore) {
+                pNode = PB::QInteriorNode(static_cast<void *>(pNode));
+                do {
+                    arCursor.uiPosA[uiLevel] = uiPos;
+                    ++uiLevel;
+                    GetPage(arCursor.PageA[uiLevel].pPage, pNode->uiPageIndexA[uiPos]);
+                    arCursor.PageA[uiLevel].uiPageIndex = pNode->uiPageIndexA[uiPos];
+                    pNode = PB::QInteriorNode(static_cast<void *>(arCursor.PageA[uiLevel].pPage));
+                    uiPos = 0;
+                } while (pNode);
+            }
+        } while (bMore);
+
+        for (unsigned int i = 1; i < uiDepth; ++i) {
+            arCursor.PageA[i].uiPageIndex = 0;
+            arCursor.uiPosA[i] = 0;
+        }
+    } else {
+        LeafType::ClearEach(pRoot, aFunctor);
+    }
+    PB::SetLeafNode(pRoot, 0);
+    arCursor.uiDepth = 1;
+    uiActive = 0;
+    uiDepth = 1;
+}
+
+template <class Pager, class LeafType, int MaxDepth>
 void BPTree<Pager, LeafType, MaxDepth>::CursorRelease(Cursor &arCursor) const {
     if (arCursor.uiDepth) {
         unsigned int uiLevel = arCursor.uiDepth - 1;
@@ -665,13 +996,15 @@ void BPTree<Pager, LeafType, MaxDepth>::CursorRelease(Cursor &arCursor) const {
 }
 
 template <class Pager, class LeafType, int MaxDepth>
-bool BPTree<Pager, LeafType, MaxDepth>::CursorBalancedInsert(Cursor &arCursor, LeafNode *apLeaf, const EntryType &arEntry, unsigned int auiLeafPos,
+bool BPTree<Pager, LeafType, MaxDepth>::CursorBalancedInsert(Cursor &arCursor, LeafNode *apLeaf, const EntryType &arEntry,
+                                                             unsigned int auiLeafPos,
                                                             unsigned int auiParentIndex, BSIntToType<0>) {
     return CursorInsertSplitNonRoot(arCursor, apLeaf, arEntry, auiLeafPos, auiParentIndex);
 }
 
 template <class Pager, class LeafType, int MaxDepth>
-bool BPTree<Pager, LeafType, MaxDepth>::CursorBalancedInsert(Cursor &arCursor, LeafNode *apLeaf, const EntryType &arEntry, unsigned int auiLeafPos,
+bool BPTree<Pager, LeafType, MaxDepth>::CursorBalancedInsert(Cursor &arCursor, LeafNode *apLeaf, const EntryType &arEntry,
+                                                             unsigned int auiLeafPos,
                                                             unsigned int auiParentIndex, BSIntToType<1>) {
     return CursorTrySiblingOverflow(arCursor, apLeaf, arEntry, auiLeafPos, auiParentIndex) ||
            CursorInsertSplitNonRoot(arCursor, apLeaf, arEntry, auiLeafPos, auiParentIndex);
@@ -685,7 +1018,115 @@ bool BPTree<Pager, LeafType, MaxDepth>::CursorTrySiblingOverflow(const Cursor &a
     PagePtr pLeft;
     PagePtr pRight;
     unsigned int uiDirtyFlags;
-    return GetSiblings(pLeft, pRight, pParent, uiParentPos) != 0 && LeafType::BalancedInsert(pLeft, pRight, apLeaf, arEntry, auiLeafPos, pParent, uiParentPos, uiDirtyFlags);
+    return GetSiblings(pLeft, pRight, pParent, uiParentPos) != 0 &&
+           LeafType::BalancedInsert(pLeft, pRight, apLeaf, arEntry, auiLeafPos, pParent, uiParentPos, uiDirtyFlags);
+}
+
+// Splits the leaf, then adds the new page to the nodes above, which may have to be split as well.
+template <class Pager, class LeafType, int MaxDepth>
+bool BPTree<Pager, LeafType, MaxDepth>::CursorInsertSplitNonRoot(Cursor &arCursor, LeafNode *apLeaf, const EntryType &arEntry,
+                                                                unsigned int auiLeafPos, unsigned int auiParentIndex) {
+    PagePtr pNew;
+    unsigned __int64 uiNew = 0;
+    if (!NewPage(pNew, uiNew))
+        return false;
+
+    KeyType keySplit;
+    unsigned __int64 uiRight = uiNew;
+    bool bSplit = true;
+    LeafType::InsertSplit(pNew, apLeaf, arEntry, auiLeafPos, keySplit);
+    unsigned int uiLevel = auiParentIndex + 1;
+    while (uiLevel > 0 && bSplit) {
+        unsigned int uiPos = arCursor.uiPosA[uiLevel - 1];
+        InteriorNode *pNode = arCursor.PageA[uiLevel - 1].pPage;
+        if (PB::TryInsertAt(pNode, keySplit, uiRight, uiPos)) {
+            bSplit = false;
+        } else {
+            if (uiLevel > 1) {
+                unsigned int uiParentPos = arCursor.uiPosA[uiLevel - 2];
+                InteriorNode *pParent = arCursor.PageA[uiLevel - 2].pPage;
+                PagePtr pSibling;
+                if (GetRightSibling(pSibling, pParent, uiParentPos) &&
+                    PB::TryOverflowRight(pSibling, pNode, keySplit, uiRight, uiPos, pParent, uiParentPos))
+                    bSplit = false;
+                if (bSplit && GetLeftSibling(pSibling, pParent, uiParentPos) &&
+                    PB::TryOverflowLeft(pSibling, pNode, keySplit, uiRight, uiPos, pParent, uiParentPos))
+                    bSplit = false;
+            }
+            if (bSplit && NewPage(pNew, uiNew)) {
+                PB::InsertSplit(pNew, pNode, keySplit, uiRight, uiPos);
+                uiRight = uiNew;
+                --uiLevel;
+            }
+        }
+    }
+    if (bSplit)
+        NewRoot(keySplit, uiRight);
+    return true;
+}
+
+// For a leaf that is less than half full after a removal. Pages that get empty are returned, and the nodes above lose them.
+template <class Pager, class LeafType, int MaxDepth>
+bool BPTree<Pager, LeafType, MaxDepth>::CursorUnderflow(Cursor &arCursor, LeafNode *apLeaf, unsigned int auiParentIndex) {
+    unsigned int uiPos = arCursor.uiPosA[auiParentIndex];
+    InteriorNode *pParent = arCursor.PageA[auiParentIndex].pPage;
+    PagePtr pLeft;
+    PagePtr pRight;
+    if (GetSiblings(pLeft, pRight, pParent, uiPos) == 0)
+        return false;
+
+    unsigned int uiDirtyMask;
+    bool bNewRoot = false;
+    PagePtr pNode = apLeaf;
+    PagePtr pEmpty = LeafType::Underflow(pLeft, pRight, apLeaf, pParent, uiPos, uiDirtyMask);
+    unsigned int uiLevel = auiParentIndex + 1;
+    while (pEmpty && !bNewRoot) {
+        unsigned int uiDelPos = uiPos;
+        if (pEmpty == pNode) {
+            arCursor.PageA[uiLevel].pPage = static_cast<void *>(nullptr);
+            arCursor.PageA[uiLevel].uiPageIndex = 0;
+            arCursor.uiPosA[uiLevel] = ~0u;
+        } else if (pEmpty == pRight) {
+            uiDelPos = uiPos + 1;
+        }
+        pFPol->DeallocatePage(pEmpty);
+        pLeft = static_cast<void *>(nullptr);
+        pRight = static_cast<void *>(nullptr);
+        pNode = pParent;
+        if (auiParentIndex > 0) {
+            if (PB::QActiveCount(pParent) > PB::MaxKeys / 2) {
+                PB::RemoveAt(pParent, uiDelPos);
+                break;
+            }
+            --auiParentIndex;
+            uiPos = arCursor.uiPosA[auiParentIndex];
+            pParent = arCursor.PageA[auiParentIndex].pPage;
+            if (GetSiblings(pLeft, pRight, pParent, uiPos) != 0)
+                pEmpty = PB::Underflow(pLeft, pRight, pNode, uiDelPos, pParent, uiPos, uiDirtyMask);
+            --uiLevel;
+        } else {
+            if (PB::QActiveCount(pParent) > 1) {
+                PB::RemoveAt(pParent, uiDelPos);
+            } else {
+                // The root has only one page left, which becomes the root.
+                PagePtr pChild;
+                GetPage(pChild, pParent->uiPageIndexA[0]);
+                memcpy_s(static_cast<void *>(pRoot), PB::PageBytes, static_cast<const void *>(pChild), PB::PageBytes);
+                pFPol->DeallocatePage(pChild);
+                bNewRoot = true;
+                for (unsigned int i = uiDepth - 1; i > 1; --i) {
+                    arCursor.uiPosA[i - 1] = arCursor.uiPosA[i];
+                    arCursor.PageA[i - 1] = arCursor.PageA[i];
+                }
+                --uiDepth;
+                arCursor.PageA[uiDepth].pPage = static_cast<void *>(nullptr);
+                arCursor.PageA[uiDepth].uiPageIndex = 0;
+                arCursor.uiPosA[uiDepth] = ~0u;
+            }
+            pEmpty = static_cast<void *>(nullptr);
+        }
+    }
+    return true;
 }
 
 template <class Pager, class LeafType, int MaxDepth>
@@ -750,7 +1191,8 @@ public:
         unsigned int uiPageSize;
         unsigned int uiPageShift;
     };
-    PageFile(const char *apPath, unsigned int auiPageSize, unsigned int auiInitialSize, BSSystemFile::AccessMode aeAccessMode, BSSystemFile::OpenMode aeOpenMode);
+    PageFile(const char *apPath, unsigned int auiPageSize, unsigned int auiInitialSize, BSSystemFile::AccessMode aeAccessMode,
+             BSSystemFile::OpenMode aeOpenMode);
     ~PageFile();
     void Acquire();
     void Release();
@@ -778,7 +1220,8 @@ public:
     static void MarkInfoDirty(PageInfo *apInfo);
     static void IncInfoAcquireCount(PageInfo *apInfo);
     bool AcquireInfo(PageInfo *&arpPage, unsigned __int64 auiPageIndex, unsigned __int64 &aruiDirtyIndex);
-    bool AcquireInfo(PageInfo *&arpPage, unsigned __int64 auiPageIndex, unsigned __int64 &aruiDirtyIndex, unsigned __int64 &aruiCached, unsigned __int64 auiToAcquireIfCached);
+    bool AcquireInfo(PageInfo *&arpPage, unsigned __int64 auiPageIndex, unsigned __int64 &aruiDirtyIndex, unsigned __int64 &aruiCached,
+                     unsigned __int64 auiToAcquireIfCached);
     void ReleaseInfo(PageInfo *&arpPage);
     void RemoveUnusedDirtyPages(const PageInfo *&arpHead, bool abSort);
     void ReturnPageListToAvail(const PageInfo *&arpHead);

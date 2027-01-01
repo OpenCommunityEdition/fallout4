@@ -11,7 +11,7 @@ namespace hks {
 struct UserData : public hkbInternal::hks::ChunkHeader {
     unsigned __int64 getAllocatedSize() const;
     unsigned __int64 getPayloadSize() const;
-    void * getData();
+    void * getData() { return m_data; }
     static hkbInternal::hks::UserData * Create(hkbInternal::lua_State *, unsigned __int64);
     hkbInternal::hks::HashTable * m_env;  // 0x10
     hkbInternal::hks::Metatable * m_meta;  // 0x18

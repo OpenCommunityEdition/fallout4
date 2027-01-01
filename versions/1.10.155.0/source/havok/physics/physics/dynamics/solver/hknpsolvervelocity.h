@@ -10,6 +10,14 @@ class hknpSolverVelocity {
 public:
     typedef float AngularVelocityDataType;
     typedef hkHalf InvInertiasDataType;
+    template <class T>
+    static void setVelocities(const T &, const T &, hknpSolverVelocity **);
+    template <class T>
+    static void getAll(const hknpSolverVelocity **const, T &, T &, T &);
+    template <class T>
+    static void getAngularVelocities(const hknpSolverVelocity *, T &);
+    template <class T>
+    static void getLinearVelocities(const hknpSolverVelocity *, T &);
     void init();
     void getLinearVelocity(hkVector4f &velOut) const;
     void setLinearVelocity(const hkVector4f &);
@@ -37,6 +45,12 @@ private:
 class hknpSolverSumVelocity {
 public:
     typedef float AngularVelocityDataType;
+    template <class T>
+    static void getVelocities(const hknpSolverSumVelocity **const, T &, T &);
+    template <class T>
+    static void getAngularVelocities(const hknpSolverSumVelocity *, T &);
+    template <class T>
+    static void getLinearVelocities(const hknpSolverSumVelocity *, T &);
     void init();
     void getLinearVelocity(hkVector4f &velOut) const;
     void setLinearVelocity(const hkVector4f &);

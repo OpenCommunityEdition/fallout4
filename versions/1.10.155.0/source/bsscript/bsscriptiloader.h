@@ -8,7 +8,7 @@ namespace BSScript { namespace UnlinkedTypes { struct Object; }}
 namespace BSScript {
 
 struct ILoader {
-    virtual ~ILoader();
+    virtual ~ILoader() {}
     virtual ILoader *Clone() const = 0;
     virtual void SetScriptStore(const BSTSmartPointer<IStore, BSTSmartPointerIntrusiveRefCount> &) = 0;
     virtual bool GetClass(const char *, UnlinkedTypes::Object &) = 0;

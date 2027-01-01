@@ -1,4 +1,5 @@
 #pragma once
+#include "gamebryo/corelibs/nimain/nirefobject.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 
 class BShkNonTransformController;
@@ -11,7 +12,7 @@ class BShkNonTransformController {
 public:
     class ConstructionInfo {
     public:
-        ConstructionInfo(const hkStringPtr & arName);
+        ConstructionInfo(const hkStringPtr &arName) : rName(arName) {}
         void ClearStrings();
     protected:
         void ParseName();
@@ -30,9 +31,9 @@ public:
     virtual bool Init(BShkNonTransformController::ConstructionInfo & arCInfo);
     virtual void Sync(const hkbGeneratorOutput &) = 0;
     virtual bool FindTarget(const char * apName, NiAVObject * apRoot);
-    BShkNonTransformController();
-    const NiPointer<NiRefObject> & QTarget() const;
-    const unsigned int QSource() const;
+    BShkNonTransformController() : uiSource(0) {}
+    const NiPointer<NiRefObject> & QTarget() const { return spTarget; }
+    const unsigned int QSource() const { return uiSource; }
     static BShkNonTransformController * Create(BShkNonTransformController::ConstructionInfo & arInfo);
     static BShkNonTransformController * Create(const hkStringPtr & arName, unsigned int auiSource, NiAVObject * apRoot);
     static bool GetParamString(const hkStringPtr &, char *, unsigned int);

@@ -1,6 +1,23 @@
 #pragma once
 #include "bsaudio/bsexternalaudioio.h"
 #include "bsresource/bsresourceconstants.h"
+#include "bsresource/bsresourceentrydb.h"
+
+namespace LipSynchAnimDB { struct DBTraits; }
+
+namespace BSResource {
+
+template <>
+struct FactoryRequestQueueSize<LipSynchAnimDB::DBTraits> {
+    enum { Value = 64 };
+};
+
+template <>
+struct FactoryReleaseSteps<LipSynchAnimDB::DBTraits> {
+    enum { Value = 2 };
+};
+
+}  // namespace BSResource
 
 class LipSynchAnim;
 template <class T, template <class> class U> class BSTSmartPointer;

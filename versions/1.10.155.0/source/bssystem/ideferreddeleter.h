@@ -58,7 +58,12 @@ public:
         return bPopped;
     }
 
-    bool HasItems() const { return ItemQueue.GetNumQueuedElements() > 0 || !OverflowA.QEmpty(); }
+    bool HasItems() const {
+        bool bHasItems = ItemQueue.GetNumQueuedElements() > 0;
+        if (!bHasItems)
+            bHasItems = !OverflowA.QEmpty();
+        return bHasItems;
+    }
     unsigned int ItemCount() const { return ItemQueue.GetNumQueuedElements() + OverflowA.QSize(); }
 
 private:

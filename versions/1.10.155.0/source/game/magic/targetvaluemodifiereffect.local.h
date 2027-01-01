@@ -12,7 +12,7 @@ public:
     FinishFrenzyFunctor(Actor *);
     bool operator()(const BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > &);
 private:
-    NiPointer<Actor> spTargetActor;  // 0x0
+    NiPointer<Actor> spTargetActor;
 };
 
 }  // namespace

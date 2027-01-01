@@ -17,10 +17,12 @@
 #include "havok/source/physics/physics/dynamics/body/hknpbodyid.h"
 #include "shared/magic/magicitemtraversalfunctor.h"
 #include "shared/magic/magicsystemdefs.h"
+#include "shared/misc/handlemanager.h"
 #include "shared/tesforms/character/bgsbodypartdefs.h"
 #include "shared/tesforms/character/bgsequipindex.h"
 #include "shared/tesforms/gameplay/bgsimpactdatadefs.h"
 #include "shared/tesforms/objects/bgsobjectinstance.h"
+#include "shared/tesforms/objects/tesobjectweap.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
 
 class Actor;
@@ -42,7 +44,6 @@ class CombatController;
 class EffectItem;
 class EffectSetting;
 class Explosion;
-class HandleManager;
 class INISettingCollection;
 class MagicCaster;
 class MagicItem;
@@ -61,7 +62,6 @@ class TESFile;
 class TESModel;
 class TESObjectCELL;
 class TESObjectREFR;
-class TESObjectWEAP;
 class bhkNPCollisionObject;
 class bhkPickData;
 class bhkWorld;

@@ -16,22 +16,22 @@ namespace {
 
 struct SaveForm {
     SaveForm(unsigned int, const BGSFormChanges &);
-    unsigned int uiKey;  // 0x0
-    unsigned int iFormID;  // 0x4
+    unsigned int uiKey;
+    unsigned int iFormID;
 };
 
 struct GatherSaveFormsFunctor {
     GatherSaveFormsFunctor(unsigned int);
     BSContainer::ForEachResult operator()(unsigned int, const BGSFormChanges &);
-    BSScrapArray<SaveForm> SaveFormsArray;  // 0x0
+    BSScrapArray<SaveForm> SaveFormsArray;
 };
 
 struct LoadReconstructedFormFunctor {
     LoadReconstructedFormFunctor(TESObjectCELL *, BGSLoadFormBuffer &);
     BSContainer::ForEachResult operator()(const ConstructFormData &) const;
     LoadReconstructedFormFunctor & operator=(const LoadReconstructedFormFunctor &);
-    TESObjectCELL * pCell;  // 0x0
-    BGSLoadFormBuffer & rBuffer;  // 0x8
+    TESObjectCELL *pCell;
+    BGSLoadFormBuffer &rBuffer;
 };
 
 }  // namespace
@@ -67,15 +67,15 @@ struct ExpiredCellMapEntry {
     void Set(__int64, int);
     void SetKey(__int64);
     void SetValue(int);
-    __int64 iKey;  // 0x0
-    int iValue;  // 0x8
-    int pad;  // 0xc
+    __int64 iKey;
+    int iValue;
+    int pad;
 };
 
 }  // namespace
 
 struct GatherChangedFormsFunctor {
     GatherChangedFormsFunctor(unsigned int auiSize);
-    BSContainer::ForEachResult operator()(unsigned int auiFormID, const BGSFormChanges & arChanges);
-    BSScrapArray<BSTTuple<unsigned int, unsigned int> > FormArray;  // 0x0
+    BSContainer::ForEachResult operator()(unsigned int auiFormID, const BGSFormChanges &arChanges);
+    BSScrapArray<BSTTuple<unsigned int, unsigned int> > FormArray;
 };

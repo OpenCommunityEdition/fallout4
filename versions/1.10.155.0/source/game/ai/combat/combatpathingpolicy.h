@@ -1,4 +1,5 @@
 #pragma once
+#include <float.h>
 #include "bspathfinding/bsfastnavmeshlocation.h"
 
 class Actor;
@@ -27,7 +28,7 @@ public:
     };
     CombatPathingGoalPolicy();
     bool IsGoal(const CombatNavmeshSearchNode &) const;
-    float GetGoalHeuristic(const CombatNavmeshSearchNode &) const { return 3.4028235e38f; }
+    float GetGoalHeuristic(const CombatNavmeshSearchNode &) const { return FLT_MAX; }
     float GetHeuristic(const CombatNavmeshSearchNode &) const { return 0.0f; }
     bool GetGoalLocation(NiPoint3 &) const { return false; }
     void Update(CombatPathingRequest *) {}
@@ -66,7 +67,10 @@ public:
         Goal.Location.z = arGoal.Location.z;
     }
     void SetupGoal(CombatPathingRequest * apRequest);
-    static unsigned int GetClassType();
+    static unsigned int GetClassType() {
+        static unsigned int uiclassType = GenerateClassType("CombatPathingGoalPolicyLocation");
+        return uiclassType;
+    }
 protected:
     BSFastNavmeshTriLocation Goal;  // 0x8
 };
@@ -109,7 +113,10 @@ public:
     void Setup(Actor * apSearch);
     void Setup(CombatPathingRequest * apSearch);
     void Setup(CombatNavmeshSearch * apSearch);
-    static unsigned int GetClassType();
+    static unsigned int GetClassType() {
+        static unsigned int uiclassType = GenerateClassType("CombatPathingSearchPolicyStandard");
+        return uiclassType;
+    }
     void SaveGame(BGSSaveGameBuffer * apSaveGameBuffer) const;
     void LoadGame(BGSLoadGameBuffer * apLoadGameBuffer);
 protected:

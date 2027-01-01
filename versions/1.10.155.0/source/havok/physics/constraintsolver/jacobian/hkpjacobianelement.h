@@ -30,6 +30,8 @@ public:
 class hkp1Lin2AngJacobian {
 public:
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkp1Lin2AngJacobian);
+    template <class T>
+    static hkSimdFloat32 computeDiag(const hkVector4f &, const hkVector4f &, const hkVector4f &, const hkpVelocityAccumulator *const &, const hkpVelocityAccumulator *const &);
     hkp2AngJacobian &as2AngJacobian_internal();
     void setRHS(const hkSimdFloat32 &v);
     void setRHS(float v) { m_linear0.m_quad.m128_f32[3] = v; }

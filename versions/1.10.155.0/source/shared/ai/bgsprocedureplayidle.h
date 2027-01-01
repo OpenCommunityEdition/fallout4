@@ -23,8 +23,8 @@ extern const BGSProcedureParamInfo kProcedurePlayIdleParamTypes[];
 
 class BGSProcedurePlayIdle : public BGSProcedureTyped<BGSProcedureBase, kProcedurePlayIdleParamTypes> {
 public:
-    BGSProcedurePlayIdle();
-    virtual ~BGSProcedurePlayIdle();
+    BGSProcedurePlayIdle() {}
+    virtual ~BGSProcedurePlayIdle() {}
     virtual unsigned int GetNumParamsExpected() const;
     virtual void InitExecState(BGSProcessContext & arContext) const;
     virtual void InitActorLocation(BGSProcessContext & arContext, BGSVisitProceduresInitActorLocation & arVisitor) const;

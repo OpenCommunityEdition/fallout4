@@ -25,35 +25,35 @@ public:
         Collectible,
     };
 private:
-    virtual void Bind(Scaleform::GFx::DisplayObject *);
+    virtual void Bind(Scaleform::GFx::DisplayObject * pdispObj) { pDispObj = pdispObj; }
 public:
     virtual void OnRemoved(bool);
     virtual unsigned int CreateASInstance(bool);
-    virtual const char * GetDefaultASClassName() const;
+    virtual const char * GetDefaultASClassName() const { return "flash.display.DisplayObject"; }
     virtual Scaleform::String & GetASClassName(Scaleform::String *) const;
     virtual void ForceShutdown();
     virtual void PropagateEvent(const Scaleform::GFx::AS3::Instances::fl_events::Event &, bool);
     virtual void OnAdded(bool);
     virtual bool GetObjectsUnderPoint(Scaleform::ArrayDH<Scaleform::Ptr<Scaleform::GFx::DisplayObjectBase>, 2, Scaleform::ArrayDefaultPolicy> *, const Scaleform::Render::Point<float> &) const;
-    virtual bool DetachChild(Scaleform::GFx::DisplayObjectBase *);
+    virtual bool DetachChild(Scaleform::GFx::DisplayObjectBase *) { return false; }
 private:
     void SetAS3ObjRaw(Scaleform::GFx::AS3::Instances::fl_display::DisplayObject *);
     void SetAS3ObjCollectible(Scaleform::GFx::AS3::Instances::fl_display::DisplayObject *);
 public:
     AvmDisplayObj(Scaleform::GFx::DisplayObject *);
     virtual ~AvmDisplayObj();
-    virtual Scaleform::GFx::AvmInteractiveObjBase * ToAvmInteractiveObjBase();
-    virtual Scaleform::GFx::AvmSpriteBase * ToAvmSpriteBase();
-    virtual Scaleform::GFx::AvmButtonBase * ToAvmButttonBase();
-    virtual Scaleform::GFx::AvmTextFieldBase * ToAvmTextFieldBase();
-    virtual Scaleform::GFx::AvmDisplayObjContainerBase * ToAvmDispContainerBase();
+    virtual Scaleform::GFx::AvmInteractiveObjBase * ToAvmInteractiveObjBase() { return 0; }
+    virtual Scaleform::GFx::AvmSpriteBase * ToAvmSpriteBase() { return 0; }
+    virtual Scaleform::GFx::AvmButtonBase * ToAvmButttonBase() { return 0; }
+    virtual Scaleform::GFx::AvmTextFieldBase * ToAvmTextFieldBase() { return 0; }
+    virtual Scaleform::GFx::AvmDisplayObjContainerBase * ToAvmDispContainerBase() { return 0; }
     virtual const char * GetAbsolutePath(Scaleform::String *) const;
     virtual bool HasEventHandler(const Scaleform::GFx::EventId &) const;
     virtual bool OnEvent(const Scaleform::GFx::EventId &);
     virtual void OnEventLoad();
     virtual void OnEventUnload();
     virtual bool OnUnloading(bool);
-    Scaleform::GFx::DisplayObject * GetDispObj() const;
+    Scaleform::GFx::DisplayObject * GetDispObj() const { return pDispObj; }
     Scaleform::GFx::AS3::MovieRoot * GetAS3Root() const;
     Scaleform::MemoryHeap * GetHeap() const;
     Scaleform::GFx::InteractiveObject * GetParent() const;
@@ -64,7 +64,9 @@ public:
     unsigned int CallCtor(bool);
     Scaleform::GFx::AS3::Instances::fl_display::DisplayObject * GetAS3Obj() const;
     Scaleform::GFx::AS3::Instances::fl_display::DisplayObject * GetAS3ObjSafe() const;
-    Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_display::DisplayObject> * GetCollectibleAS3Ptr();
+    Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_display::DisplayObject> * GetCollectibleAS3Ptr() {
+        return &pAS3CollectiblePtr;
+    }
     void SetAS3Obj(Scaleform::GFx::AS3::Instances::fl_display::DisplayObject *);
     void SwitchAS3ObjPtrType(Scaleform::GFx::AS3::AvmDisplayObj::AS3ObjPtrType);
     bool HasAS3Obj() const;
@@ -77,15 +79,15 @@ public:
     bool IsStageAccessible() const;
     void FireEvent(const Scaleform::GFx::EventId &);
     void InitClassName(const char *);
-    bool HasClassName() const;
-    const char * GetClassNameA() const;
-    Scaleform::GFx::AS3::VMAppDomain & GetAppDomain() const;
+    bool HasClassName() const { return pClassName != 0; }
+    const char * GetClassNameA() const { return pClassName; }
+    Scaleform::GFx::AS3::VMAppDomain & GetAppDomain() const { return *AppDomain; }
     void SetAppDomain(Scaleform::GFx::AS3::VMAppDomain &);
     bool DoesAbcBelongTo(Scaleform::GFx::MovieDefImpl *);
     void SetFirstFrameCalledFlag(bool);
-    bool IsFirstFrameCalledFlagSet() const;
-    static void * operator new(unsigned __int64, void *);
-    static void operator delete(void *);
+    bool IsFirstFrameCalledFlagSet() const { return (Flags >> 1) & 1; }
+    static void * operator new(unsigned __int64 value, void * ptr) { return ptr; }
+    static void operator delete(void *) { }
     static void operator delete(void *, void *);
 private:
     Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_display::DisplayObject> pAS3CollectiblePtr;  // 0x8
@@ -98,7 +100,7 @@ protected:
 };
 
 class ShapeObject : public Scaleform::GFx::DisplayObject, public Scaleform::GFx::AS3::AvmDisplayObj {
-    Scaleform::GFx::AS3::ShapeObject * GetThis();
+    Scaleform::GFx::AS3::ShapeObject * GetThis() { return this; }
 public:
     ShapeObject(Scaleform::GFx::CharacterDef *, Scaleform::GFx::ASMovieRootBase *, Scaleform::GFx::InteractiveObject *, Scaleform::GFx::ResourceId);
     virtual ~ShapeObject();
@@ -109,8 +111,8 @@ public:
     virtual Scaleform::GFx::DisplayObjectBase::TopMostResult GetTopMostMouseEntity(const Scaleform::Render::Point<float> &, Scaleform::GFx::DisplayObjectBase::TopMostDescr *);
     virtual Scaleform::GFx::DrawingContext * GetDrawingContext();
     virtual Scaleform::Ptr<Scaleform::Render::TreeNode> CreateRenderNode(Scaleform::Render::ContextImpl::Context &) const;
-    virtual const char * GetDefaultASClassName() const;
-    Scaleform::GFx::InteractiveObject * GetParent() const;
+    virtual const char * GetDefaultASClassName() const { return "flash.display.Shape"; }
+    Scaleform::GFx::InteractiveObject * GetParent() const { return pParent; }
     virtual float GetRatio() const;
     virtual void SetRatio(float);
     static void * operator new(unsigned __int64, Scaleform::MemAddressStub *, int, const char *, int);

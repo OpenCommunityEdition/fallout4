@@ -20,7 +20,7 @@ public:
         HK_DECLARE_CLASS_ALLOCATOR(StoredPose);
         static const hkClass & staticClass();
         StoredPose(hkFinishLoadedObjectFlag flag) : hkReferencedObject(flag), m_pose(flag) {}
-        StoredPose() : m_node(0), m_isPoseValid(false) {}
+        StoredPose();
         static const hkInternalClassMember Members[0];
         hkbNode * m_node;  // 0x10
         hkArray<hkQsTransformf, hkContainerHeapAllocator> m_pose;  // 0x18

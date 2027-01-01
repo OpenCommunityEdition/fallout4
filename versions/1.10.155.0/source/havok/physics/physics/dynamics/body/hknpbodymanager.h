@@ -57,6 +57,10 @@ public:
     typedef hkFlags<ScheduledBodyFlagsEnum, unsigned short> ScheduledBodyFlags;
     typedef unsigned int BodyIndexType;
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hknpBodyManager);
+    template <class T>
+    T*getProperty(hknpBodyId, unsigned short) const;
+    template <class T>
+    void setProperty(hknpBodyId, unsigned short, hkLocalFrame *const &);
     hknpBodyManager(hknpWorld *, hknpBody *, unsigned int);
     ~hknpBodyManager();
     unsigned int getCapacity() const;

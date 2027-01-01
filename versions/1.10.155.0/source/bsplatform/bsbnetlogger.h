@@ -8,7 +8,7 @@ namespace bnet { class AccountAuthenticationStatus; class BNetErrorResult; class
 
 namespace BSPlatform {
 
-enum EventLogType : unsigned int {
+enum class EventLogType : unsigned int {
     Unknown,
     ClientSpecific = 99,
 };

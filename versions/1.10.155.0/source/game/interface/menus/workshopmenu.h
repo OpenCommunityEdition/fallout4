@@ -3,6 +3,7 @@
 #include "bscore/bsreadwritelock.h"
 #include "bscore/bstalignedheaparrayallocator.h"
 #include "bscore/bstarray.h"
+#include "bscore/bstimer.h"
 #include "bscore/bstevent.h"
 #include "bsmenu/bstinterpolator.h"
 #include "bsmenu/components/bsgfxshaderfxtarget.h"
@@ -11,9 +12,12 @@
 #include "game/gameenums.h"
 #include "game/interface/inventory3dmanager.h"
 #include "game/interface/menus/gamemenubase.h"
+#include "gamebryo/corelibs/nimain/ninode.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "shared/animation/simpleanimationgraphmanagerholder.h"
 #include "shared/tesforms/gameplay/bgslistform.h"
+
+extern BSTimer appTimer;
 
 class BSTArrayHeapAllocator;
 class ButtonEvent;
@@ -42,7 +46,8 @@ namespace Scaleform { namespace GFx { class Value; }}
 namespace Workshop { struct BuildableAreaEvent; struct PlacementStatusEvent; }
 namespace nsInventory3DManager { class NewInventoryMenuItemLoadTask; }
 
-class WorkshopMenu : public GameMenuBase, public BSTEventSink<UserEventEnabledEvent>, public BSTEventSink<Workshop::BuildableAreaEvent>, public BSTEventSink<PickRefUpdateEvent>, public BSTEventSink<Workshop::PlacementStatusEvent> {
+class WorkshopMenu : public GameMenuBase, public BSTEventSink<UserEventEnabledEvent>, public BSTEventSink<Workshop::BuildableAreaEvent>,
+        public BSTEventSink<PickRefUpdateEvent>, public BSTEventSink<Workshop::PlacementStatusEvent> {
 public:
     enum TAG_FOR_SEARCH_RESULT {
         TFSR_NONE,
@@ -120,19 +125,24 @@ public:
 protected:
     virtual void OnMenuStackChanged(const BSFixedString &arTopMenuName, bool abPassesTopMenuTest);
     void InitialLoadDisplay3D();
-    void AddLoadTask(BSTArray<BSTTuple<NiPointer<nsInventory3DManager::NewInventoryMenuItemLoadTask>, NiPoint3>, BSTArrayHeapAllocator> &arLoadTaskA, TESForm *apForm, unsigned short auiRow, unsigned int auiPos, unsigned int auiAvailableCount, unsigned int auiUnadjustedColumn, unsigned int auiUniqueIndex);
+    void AddLoadTask(
+                     BSTArray<BSTTuple<NiPointer<nsInventory3DManager::NewInventoryMenuItemLoadTask>, NiPoint3>, BSTArrayHeapAllocator> &arLoadTaskA,
+                     TESForm *apForm, unsigned short auiRow, unsigned int auiPos, unsigned int auiAvailableCount,
+                     unsigned int auiUnadjustedColumn, unsigned int auiUniqueIndex);
     void LoadDisplay3D(bool, bool);
     void UpdateValidDirectionArrows();
     void UpdateRequirements(bool abStringingWire);
     void FinishItemLoadTask(unsigned int uiIndex);
     void PlaceAndAttachItem(TESBoundObject *pboundObj, NiAVObject *pobj, unsigned int uirow, unsigned int uicolumn, float afItemRotation);
-    void SetPositionRotationAndStoredItemCount(TESBoundObject *pboundObj, NiAVObject *pobj, unsigned int uirow, unsigned int uicolumn, float afItemRotation);
+    void SetPositionRotationAndStoredItemCount(TESBoundObject *pboundObj, NiAVObject *pobj, unsigned int uirow, unsigned int uicolumn,
+                                               float afItemRotation);
     void SetItemCount(unsigned int auiCount);
     void SetItemIsNew(unsigned int aOriginFile);
     unsigned int ShouldShowTagForSearch();
     bool ShouldShowRow(unsigned int auiRow);
     bool ShouldShowColumn(unsigned int auiRow, unsigned int auiColumn);
-    void ConvertToPlacedRowColumn(unsigned short auiRow, unsigned short auiCurrentColum, unsigned short &auiPlacedRow, unsigned short &auiPlacedColumn);
+    void ConvertToPlacedRowColumn(unsigned short auiRow, unsigned short auiCurrentColum, unsigned short &auiPlacedRow,
+                                  unsigned short &auiPlacedColumn);
     TESObjectREFR *GetWorkshopPickRef() const;
     bool CanBuildCurrentItem(unsigned short uiCurrentRow, unsigned int uicolumn);
     void UpdateHappinessBar();
@@ -169,14 +179,20 @@ private:
 class WorkshopMenuGeometry : public SimpleAnimationGraphManagerHolder, public BSIntrusiveRefCounted {
 public:
     WorkshopMenuGeometry();
-    void Update(float afDeltaTime);
+
+    void Update(float afDeltaTime) {
+        UpdateAnimationGraphManager(afDeltaTime);
+        NiUpdateData updateData(appTimer.QTimeMS() * 0.001f, UF_UPDATE_CONTROLLERS);
+        spdbGlass->Update(updateData);
+    }
+
     bool IsFinishedLoading() const { return IsAnimationLoadingComplete(); }
     void ClearLineLoadingTask();
     void SetGeometryAlpha(const char *apName, float afAlpha);
 private:
     virtual void BackgroundTaskFinishedLoading() {
-        if (spDisplay3DRoot)
-            SetAnimationGraphTargets(*spDisplay3DRoot, true);
+        if (spdbGlass)
+            SetAnimationGraphTargets(*spdbGlass, true);
     }
 
 protected:
@@ -185,7 +201,8 @@ protected:
 };
 
 struct DisplayItemModel : public BaseLoadedInventoryModel {
-    DisplayItemModel(TESForm *apItemBase, TESBoundObject *apModelObj, NiPointer<NiAVObject> &aspModel, float afBoundRadius, unsigned int auiUniqueIndex, unsigned short uiColumn, unsigned short auiIndex, unsigned short auiRow);
+    DisplayItemModel(TESForm *apItemBase, TESBoundObject *apModelObj, NiPointer<NiAVObject> &aspModel, float afBoundRadius,
+                     unsigned int auiUniqueIndex, unsigned short uiColumn, unsigned short auiIndex, unsigned short auiRow);
     float fItemRotation;
     unsigned int uiUniqueIndex;
     unsigned short uiColumn;

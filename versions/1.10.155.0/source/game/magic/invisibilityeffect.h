@@ -9,11 +9,11 @@ class MagicItem;
 
 class InvisibilityEffect : public ValueModifierEffect {
 public:
-    InvisibilityEffect(Actor * apCaster, MagicItem * apSpell, EffectItem * apEffect);
-    ActiveEffect * Copy();
-    static ActiveEffect * Instantiate(Actor * apCaster, MagicItem * apSpell, EffectItem * apEffect);
-    virtual void FinishLoadGame(BGSLoadFormBuffer * apLoadGameBuffer);
-    virtual void Revert(BGSLoadFormBuffer * apLoadGameBuffer);
+    InvisibilityEffect(Actor *apCaster, MagicItem *apSpell, EffectItem *apEffect);
+    ActiveEffect *Copy();
+    static ActiveEffect *Instantiate(Actor *apCaster, MagicItem *apSpell, EffectItem *apEffect);
+    virtual void FinishLoadGame(BGSLoadFormBuffer *apLoadGameBuffer);
+    virtual void Revert(BGSLoadFormBuffer *apLoadGameBuffer);
 protected:
     void CopyData(ActiveEffect *);
     virtual void Update(float afSecondsElapsed);

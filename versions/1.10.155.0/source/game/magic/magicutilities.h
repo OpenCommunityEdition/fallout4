@@ -58,7 +58,7 @@ public:
             uiFlags &= ~aeFlag;
     }
 
-    bool IsFlagSet(MagicItemDataCollector::Flag aeFlag) const { return (uiFlags &aeFlag) != 0; }
+    bool IsFlagSet(MagicItemDataCollector::Flag aeFlag) const { return (uiFlags & aeFlag) != 0; }
 private:
     BSTArray<EffectItem *, BSTArrayHeapAllocator> ProjectileEffectList;
     EffectItem *pCostliestEffect;

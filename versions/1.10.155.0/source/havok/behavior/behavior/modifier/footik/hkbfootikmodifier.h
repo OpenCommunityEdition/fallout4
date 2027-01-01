@@ -66,17 +66,12 @@ public:
     };
     HK_DECLARE_CLASS_ALLOCATOR(hkbFootIkModifier);
     static const hkClass & staticClass();
-    hkbFootIkModifier(hkFinishLoadedObjectFlag flag) : hkbModifier(flag), m_gains(flag), m_legs(flag), m_internalLegData(flag) {}
+    hkbFootIkModifier(hkFinishLoadedObjectFlag flag);
 protected:
     hkbFootIkModifier(const hkbFootIkModifier &);
 public:
 
-    hkbFootIkModifier()
-        : hkbModifier(HKB_NODE_TYPE_OTHER_MODIFIER), m_raycastDistanceUp(0.5f), m_raycastDistanceDown(0.8f),
-          m_originalGroundHeightMS(0.0f), m_errorOut(0.0f), m_verticalOffset(0.0f), m_collisionFilterInfo(3),
-          m_forwardAlignFraction(1.0f), m_sidewaysAlignFraction(0.0f), m_sidewaysSampleWidth(0.2f), m_useTrackData(false),
-          m_lockFeetWhenPlanted(false), m_useCharacterUpVector(false), m_keepSourceFootEndAboveGround(true),
-          m_alignMode(ALIGN_MODE_FORWARD_RIGHT), m_prevIsFootIkEnabled(0.0f), m_isSetUp(false), m_isGroundPositionValid(false) {}
+    hkbFootIkModifier();
 
     virtual ~hkbFootIkModifier();
     virtual void activate(const hkbContext &);

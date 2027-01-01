@@ -25,8 +25,8 @@ extern const BGSProcedureParamInfo kProcedureStayAwayParamTypes[];
 
 class BGSProcedureStayAway : public BGSProcedureTyped<BGSProcedureBase, kProcedureStayAwayParamTypes> {
 public:
-    BGSProcedureStayAway();
-    virtual ~BGSProcedureStayAway();
+    BGSProcedureStayAway() {}
+    virtual ~BGSProcedureStayAway() {}
     virtual unsigned int GetNumParamsExpected() const;
     virtual bool GetCanSucceed() const;
     virtual bool GetMentalOnly() const;

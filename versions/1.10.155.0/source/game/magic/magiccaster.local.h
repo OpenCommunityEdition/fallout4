@@ -15,39 +15,39 @@ class StopSoundFunctor;
 
 class ReleaseSoundFunctor {
 public:
-    ReleaseSoundFunctor(MagicCaster & arCaster);
+    ReleaseSoundFunctor(MagicCaster &arCaster);
     BSContainer::ForEachResult operator()(MagicSystem::SoundID aeID) const;
 private:
     ReleaseSoundFunctor & operator=(ReleaseSoundFunctor &);
-    MagicCaster & rCaster;  // 0x0
+    MagicCaster &rCaster;
 };
 
 class ActorTargetCheck : public ProcessLists::GetActorsFilter {
 public:
-    ActorTargetCheck(const NiPoint3 & arExplosionLocation, Actor * apCaster, bool abIgnoreLOS);
-    virtual bool IsValid(Actor * apActor);
+    ActorTargetCheck(const NiPoint3 &arExplosionLocation, Actor *apCaster, bool abIgnoreLOS);
+    virtual bool IsValid(Actor *apActor);
 private:
     ActorTargetCheck & operator=(const ActorTargetCheck &);
-    const NiPoint3 & rExplosionLocation;  // 0x8
-    Actor * pCaster;  // 0x10
-    bool bIgnoreLOS;  // 0x18
+    const NiPoint3 &rExplosionLocation;
+    Actor *pCaster;
+    bool bIgnoreLOS;
 };
 
 class PrepareSoundFunctor {
 public:
-    PrepareSoundFunctor(MagicCaster & arCaster, MagicItem * apSpell);
+    PrepareSoundFunctor(MagicCaster &arCaster, MagicItem *apSpell);
     BSContainer::ForEachResult operator()(MagicSystem::SoundID aeID) const;
 private:
     PrepareSoundFunctor & operator=(PrepareSoundFunctor &);
-    MagicCaster & rCaster;  // 0x0
-    MagicItem * pSpell;  // 0x8
+    MagicCaster &rCaster;
+    MagicItem *pSpell;
 };
 
 class StopSoundFunctor {
 public:
-    StopSoundFunctor(MagicCaster & arCaster);
+    StopSoundFunctor(MagicCaster &arCaster);
     BSContainer::ForEachResult operator()(MagicSystem::SoundID aeID) const;
 private:
     StopSoundFunctor & operator=(StopSoundFunctor &);
-    MagicCaster & rCaster;  // 0x0
+    MagicCaster &rCaster;
 };

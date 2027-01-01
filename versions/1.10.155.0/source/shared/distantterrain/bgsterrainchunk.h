@@ -3,6 +3,22 @@
 #include "bsresource/bsresourceentrydb.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 
+namespace BGSBtrDB { struct DBTraits; }
+
+namespace BSResource {
+
+template <>
+struct FactoryRequestQueueSize<BGSBtrDB::DBTraits> {
+    enum { Value = 512 };
+};
+
+template <>
+struct FactoryReleaseSteps<BGSBtrDB::DBTraits> {
+    enum { Value = 128 };
+};
+
+}  // namespace BSResource
+
 class BGSTerrainChunk;
 class BGSTerrainManager;
 class BGSTerrainNode;
@@ -27,12 +43,12 @@ struct DBTraits {
         ArgsType(const BGSBtrDB::DBTraits::ArgsType & aRhs);
         ArgsType(BGSTerrainNode * apNode, int aiLevel, short asCellX, short asCellY);
         ArgsType();
-        ~ArgsType();
+        ~ArgsType() {}
         const BGSBtrDB::DBTraits::ArgsType & operator=(const BGSBtrDB::DBTraits::ArgsType & aRhs);
         void WaitForTextures() const;
-        BGSTerrainNode * QNode() const;
-        int QCellX() const;
-        int QCellY() const;
+        BGSTerrainNode *QNode() const { return pNode; }
+        int QCellX() const { return iCellX; }
+        int QCellY() const { return iCellY; }
     private:
         BGSTerrainNode * pNode;  // 0x0
         int iCellX;  // 0x8
@@ -57,14 +73,14 @@ public:
     BGSTerrainChunk(BGSTerrainNode * apNode, BSStream & arLoadedStream, int aiCellX, int aiCellY);
     ~BGSTerrainChunk();
     BSLightingShaderProperty * GetShadeProperty();
-    BGSTerrainNode * GetOwningNode();
+    BGSTerrainNode *GetOwningNode() { return pNode; }
     BSGeometry * GetMesh();
-    BSMultiBoundNode * GetNode();
-    BSMultiBoundNode * GetWaterNode();
+    BSMultiBoundNode *GetNode() { return spNode; }
+    BSMultiBoundNode *GetWaterNode() { return spWaterNode; }
     bool GetDoneLoading();
-    bool GetAttached();
+    bool GetAttached() { return bAttached; }
     void Attach();
-    bool QWaterAttached();
+    bool QWaterAttached() { return bWaterAttached; }
     void SetWaterAttached(const bool bAttached);
     void OnLoadFinished();
     void Detach();

@@ -51,7 +51,7 @@ public:
     HK_DECLARE_CLASS_ALLOCATOR(hclTransitionConstraintSet);
     static const hkClass & staticClass();
     hclTransitionConstraintSet(hkFinishLoadedObjectFlag flag) : hclConstraintSet(flag), m_perParticleData(flag) {}
-    hclTransitionConstraintSet() : hclConstraintSet(HCL_CONSTRAINTSET_TRANSITION) {}
+    hclTransitionConstraintSet();
     virtual ~hclTransitionConstraintSet();
     virtual hkReferencedObject * createInstanceData(const hclSimClothInstance *) const;
     virtual hkBool spuSupported(const hclSimClothInstance *) const;

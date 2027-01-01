@@ -172,9 +172,9 @@ public:
     BGSDecalEmitter(BSTempEffectParticle * apParticleData, BGSImpactData * apImpactData, int aiNumDecals);
     ~BGSDecalEmitter();
     void Update();
-    bool GetFinished();
+    bool GetFinished() { return bFinished; }
     void RemoveDecalEmitterFromParticleEffect();
-    const BSTempEffectParticle * QParticleData();
+    const BSTempEffectParticle *QParticleData() { return spParticleData; }
 private:
     int iDecalsToEmit;  // 0x0
     bool bFinished;  // 0x4
@@ -184,13 +184,13 @@ private:
 
 class BGSDecalGroup {
 public:
-    BGSDecalGroup(bool abPermanent, bool abManualSaveLoad);
+    BGSDecalGroup(bool abPermanent, bool abManualSaveLoad) : bPermanentGroup(abPermanent), bManualSaveLoad(abManualSaveLoad) {}
     BGSDecalGroup();
     ~BGSDecalGroup();
-    void AddDecalID(unsigned int auiDecalID);
+    void AddDecalID(unsigned int auiDecalID) { kDecalGroupA.Add(auiDecalID); }
     void RemoveDecalID(unsigned int);
     void RemoveAllDecals();
-    bool QManualSaveLoad();
+    bool QManualSaveLoad() { return bManualSaveLoad; }
     void SaveDecalGroup(BGSSaveGameBuffer * apSaveGameBuffer);
     void LoadDecalGroup(BGSLoadGameBuffer * apLoadGameBuffer);
 private:

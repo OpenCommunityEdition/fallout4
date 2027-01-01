@@ -33,10 +33,28 @@ struct FlexExtForceField {
 };
 
 struct FlexExtSmoothTimeStepper {
-    FlexExtSmoothTimeStepper(float maxDt);
-    void Push(float dt);
-    float Pull() const;
-    static const int mMaxSamples;
+    FlexExtSmoothTimeStepper(float maxDt) : mCount(0), mMaxDt(maxDt) {}
+
+    void Push(float dt) {
+        int index = mCount % mMaxSamples;
+        mData[index] = Min(dt, mMaxDt);
+        ++mCount;
+    }
+
+    // The average of the last frames.
+    float Pull() const {
+        int count = mCount < mMaxSamples ? mCount : mMaxSamples;
+        if (count == 0)
+            return 0.0f;
+        float sum = 0.0f;
+        for (int i = 0; i < count; ++i)
+            sum += mData[i];
+        return sum / count;
+    }
+
+    static float Min(float a, float b) { return a < b ? a : b; }
+
+    static const int mMaxSamples = 128;
     float mData[128];  // 0x0
     int mCount;  // 0x200
     float mMaxDt;  // 0x204

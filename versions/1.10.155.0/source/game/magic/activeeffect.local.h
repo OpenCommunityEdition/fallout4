@@ -22,15 +22,15 @@ public:
     BSContainer::ForEachResult operator()(const BSTSmartPointer<ActiveEffect, BSTSmartPointerIntrusiveRefCount> &);
 private:
     CollectUsedUniqueIDsFunctor & operator=(const CollectUsedUniqueIDsFunctor &);
-    BSScrapArray<unsigned short> kUsedIDs;  // 0x0
+    BSScrapArray<unsigned short> kUsedIDs;
 };
 
 struct FindAppropriateDisplaceEffect {
     FindAppropriateDisplaceEffect(const MagicItem *, const SpellItem *);
     BSContainer::ForEachResult operator()(const BSTSmartPointer<ActiveEffect, BSTSmartPointerIntrusiveRefCount> &);
-    const MagicItem * pDisplacementSpell;  // 0x0
-    const SpellItem * pSpell;  // 0x8
-    bool bFound;  // 0x10
+    const MagicItem *pDisplacementSpell;
+    const SpellItem *pSpell;
+    bool bFound;
 };
 
 class StopHitEffectsVisitor : public ActiveEffect::ForEachHitEffectVisitor {
@@ -42,11 +42,11 @@ public:
 
 class ActiveEffectReplaceTagsFunc {
 public:
-    ActiveEffectReplaceTagsFunc(ActiveEffect * apEffect, const char * apBeginTagFormat, const char * apEndTagFormat);
-    const char * operator()(const char *, const char *, const char *);
+    ActiveEffectReplaceTagsFunc(ActiveEffect *apEffect, const char *apBeginTagFormat, const char *apEndTagFormat);
+    const char *operator()(const char *, const char *, const char *);
 protected:
-    BSStringT<char, -1, DynamicMemoryManagementPol> cBuffer;  // 0x0
-    ActiveEffect * pEffect;  // 0x10
-    const char * pBeginTagFormat;  // 0x18
-    const char * pEndTagFormat;  // 0x20
+    BSStringT<char, -1, DynamicMemoryManagementPol> cBuffer;
+    ActiveEffect *pEffect;
+    const char *pBeginTagFormat;
+    const char *pEndTagFormat;
 };

@@ -8,9 +8,9 @@ class MagicItem;
 
 class ParalysisEffect : public ValueModifierEffect {
 public:
-    ParalysisEffect(Actor * apCaster, MagicItem * apSpell, EffectItem * apEffect);
-    ActiveEffect * Copy();
-    static ActiveEffect * Instantiate(Actor * apCaster, MagicItem * apSpell, EffectItem * apEffect);
+    ParalysisEffect(Actor *apCaster, MagicItem *apSpell, EffectItem *apEffect);
+    ActiveEffect *Copy();
+    static ActiveEffect *Instantiate(Actor *apCaster, MagicItem *apSpell, EffectItem *apEffect);
 protected:
     void CopyData(ActiveEffect *);
     virtual void Start();

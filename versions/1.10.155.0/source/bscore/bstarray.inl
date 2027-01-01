@@ -7,7 +7,7 @@
 
 // An error message, which only the beta has.
 #ifndef BSERROR
-#ifdef F4_BETA
+#ifdef BETAVERSION
 namespace BSCoreMessage {
 void Error(const char *pFormat, ...);
 }

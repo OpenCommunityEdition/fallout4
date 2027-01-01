@@ -13,10 +13,10 @@ class TutorialMenu : public GameMenuBase {
 public:
     TutorialMenu(const UIMessage &);
     virtual ~TutorialMenu();
-    virtual UI_MESSAGE_RESULTS ProcessMessage(UIMessage & arMessage);
+    virtual UI_MESSAGE_RESULTS ProcessMessage(UIMessage &arMessage);
     static void OpenTutorialMenu(DEFAULT_OBJECT);
-    static void SaveGame(BGSSaveGameBuffer * apSaveGameBuffer);
-    static void LoadGame(BGSLoadGameBuffer * apLoadGameBuffer);
+    static void SaveGame(BGSSaveGameBuffer *apSaveGameBuffer);
+    static void LoadGame(BGSLoadGameBuffer *apLoadGameBuffer);
     static void Revert(BGSLoadGameBuffer *);
 protected:
     static BSTArray<DEFAULT_OBJECT, BSTArrayHeapAllocator> TutorialsShownA;

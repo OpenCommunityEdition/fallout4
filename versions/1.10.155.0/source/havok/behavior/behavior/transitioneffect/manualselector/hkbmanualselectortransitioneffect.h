@@ -24,16 +24,13 @@ public:
     HK_DECLARE_CLASS_ALLOCATOR(hkbManualSelectorTransitionEffect);
     static const hkClass & staticClass();
 
-    hkbManualSelectorTransitionEffect(hkFinishLoadedObjectFlag flag)
-        : hkbTransitionEffect(flag), m_transitionEffects(flag), m_indexSelector(flag) {}
+    hkbManualSelectorTransitionEffect(hkFinishLoadedObjectFlag flag);
 
 protected:
     hkbManualSelectorTransitionEffect(const hkbManualSelectorTransitionEffect &);
 public:
 
-    hkbManualSelectorTransitionEffect()
-        : hkbTransitionEffect(HKB_NODE_TYPE_END_OF_SPU_TRANSITION_EFFECTS), m_selectedIndex(0), m_currentTransitionEffect(0),
-          m_parentStateMachine(0), m_referenceBehavior(0) {}
+    hkbManualSelectorTransitionEffect();
 
     virtual ~hkbManualSelectorTransitionEffect();
     const hkbStateMachine * getCurrentStateMachine() const;

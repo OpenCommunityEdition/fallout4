@@ -12,10 +12,10 @@ class ReferenceEffectController;
 namespace SourceActionMap {
 
 struct ActionCollection {
-    DEFAULT_OBJECT eCastAction;  // 0x0
-    DEFAULT_OBJECT eReadyAction;  // 0x4
-    DEFAULT_OBJECT eReleaseAction;  // 0x8
-    DEFAULT_OBJECT eInterruptAction;  // 0xc
+    DEFAULT_OBJECT eCastAction;
+    DEFAULT_OBJECT eReadyAction;
+    DEFAULT_OBJECT eReleaseAction;
+    DEFAULT_OBJECT eInterruptAction;
 };
 
 }  // namespace SourceActionMap
@@ -27,7 +27,7 @@ public:
     ClearControllerEnchantmentEffectsVisitor(ReferenceEffectController *);
     BSContainer::ForEachResult operator()(BSTempEffect *);
 private:
-    ReferenceEffectController * pController;  // 0x0
+    ReferenceEffectController *pController;
 };
 
 class ReticuleController {
@@ -39,8 +39,8 @@ public:
     void SaveGame(BGSSaveGameBuffer *);
     void LoadGame(BGSLoadGameBuffer *);
 private:
-    BSTSmallArray<MagicSystem::CastingSource, 1> DataA;  // 0x0
-    unsigned __int64 uiNextUpdate;  // 0x18
+    BSTSmallArray<MagicSystem::CastingSource, 1> DataA;
+    unsigned __int64 uiNextUpdate;
 };
 
 }  // namespace

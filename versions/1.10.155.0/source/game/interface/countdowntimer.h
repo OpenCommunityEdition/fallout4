@@ -36,8 +36,8 @@ public:
     ManualCountdownTimer() : TimeRemaining(0.0f), CountdownDuration(0.0f), IsActive(false) {}
 
     void StartCountdownMS(unsigned int arMilliSeconds) {
-        CountdownDuration = arMilliSeconds *0.001f;
-        TimeRemaining = CountdownDuration;
+        TimeRemaining = arMilliSeconds * 0.001f;
+        CountdownDuration = TimeRemaining;
         IsActive = true;
     }
 

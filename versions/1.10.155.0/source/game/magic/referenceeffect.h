@@ -1,6 +1,6 @@
 #pragma once
-#include "game/magic/referenceeffectcontrollers.h"
 #include "bsmain/bspointerhandle.h"
+#include "game/magic/referenceeffectcontrollers.h"
 #include "shared/tempeffects/bstempeffect.h"
 
 class Actor;

@@ -68,7 +68,10 @@ public:
     virtual void SaveGame(BGSSaveGameBuffer * apSaveGameBuffer) const;
     virtual void LoadGame(BGSLoadGameBuffer * apLoadGameBuffer);
     virtual unsigned int GetObjectType() const;
-    static unsigned int GetClassType();
+    static unsigned int GetClassType() {
+        static unsigned int uiclassType = CombatObjectBase::GenerateClassType("CombatTunnelPathController");
+        return uiclassType;
+    }
 protected:
     void EnterTunnel(Actor * apActor, CombatPath * apPath);
     void ExitTunnel(Actor * apActor, CombatPath * apPath);

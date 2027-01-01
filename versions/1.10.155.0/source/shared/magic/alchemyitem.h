@@ -29,20 +29,32 @@ public:
     };
     class Data : public MagicItem::Data {
     public:
-        Data();
-        void Initialize();
+        Data() { Initialize(); }
+        void Initialize() {
+            MagicItem::Data::Initialize();
+            pAddictionItem = 0;
+            fAddictionChance = 0.0f;
+            pConsumptionSound = 0;
+        }
         bool operator==(const AlchemyItem::Data &) const;
         bool operator!=(const AlchemyItem::Data &) const;
-        AlchemyItem::Data & operator=(const AlchemyItem::Data & aCopy);
-        SpellItem * QAddictionItem() const;
-        float QAddictionChance() const;
-        const BGSLocalizedString & QAddictionName() const;
-        BGSSoundDescriptorForm * QConsumptionSound() const;
-        void SetAddictionItem(SpellItem * apAddictionItem);
+        AlchemyItem::Data &operator=(const AlchemyItem::Data &aCopy) {
+            MagicItem::Data::operator=(aCopy);
+            pAddictionItem = aCopy.pAddictionItem;
+            fAddictionChance = aCopy.fAddictionChance;
+            pConsumptionSound = aCopy.pConsumptionSound;
+            strAddictionName = aCopy.strAddictionName;
+            return *this;
+        }
+        SpellItem *QAddictionItem() const { return pAddictionItem; }
+        float QAddictionChance() const { return fAddictionChance; }
+        const BGSLocalizedString &QAddictionName() const { return strAddictionName; }
+        BGSSoundDescriptorForm *QConsumptionSound() const { return pConsumptionSound; }
+        void SetAddictionItem(SpellItem *apAddictionItem) { pAddictionItem = apAddictionItem; }
         void SetAddictionChance(float);
         void SetAddictionName(const char *);
-        void SetConsumptionSound(BGSSoundDescriptorForm * apConsumptionSound);
-        void LoadAddictionName(TESFile & arFile);
+        void SetConsumptionSound(BGSSoundDescriptorForm *apConsumptionSound) { pConsumptionSound = apConsumptionSound; }
+        void LoadAddictionName(TESFile &arFile) { strAddictionName.LoadChunk(arFile); }
         void LoadFrom(const BSStreamer::ScrapStreamer & arStreamer);
     private:
         SpellItem * pAddictionItem;  // 0x8
@@ -56,27 +68,27 @@ public:
     virtual void ClearData();
     virtual void InitItemImpl();
     virtual BGSKeyword * GetDefaultKeyword() const;
-    virtual bool IsFood() const;
-    virtual bool IsMedicine() const;
-    virtual MagicSystem::SpellType GetSpellType() const;
-    virtual MagicSystem::CastingType GetCastingType() const;
-    virtual MagicSystem::Delivery GetDelivery() const;
-    virtual bool IsPoison() const;
+    virtual bool IsFood() const { return GetData()->IsFlagSet(1) && !IsPoison(); }
+    virtual bool IsMedicine() const { return GetData()->IsFlagSet(16); }
+    virtual MagicSystem::SpellType GetSpellType() const { return MagicSystem::POTION; }
+    virtual MagicSystem::CastingType GetCastingType() const { return MagicSystem::FIRE_AND_FORGET; }
+    virtual MagicSystem::Delivery GetDelivery() const { return MagicSystem::SELF; }
+    virtual bool IsPoison() const { return GetData()->IsFlagSet(17); }
     void SetPoison(bool);
-    void SetAddictionItem(SpellItem * apObject);
+    void SetAddictionItem(SpellItem *apObject) { data.SetAddictionItem(apObject); }
     SpellItem * QAddictionItem() const;
     void SetAddictionChance(float);
-    float QAddictionChance() const;
+    float QAddictionChance() const { return data.QAddictionChance(); }
     void SetAddictionName(const char *);
-    const char * QAddictionName() const;
+    const char *QAddictionName() const { return data.QAddictionName().QString(); }
     BGSSoundDescriptorForm * QConsumptionSound() const;
-    void SetConsumptionSound(BGSSoundDescriptorForm * apObject);
+    void SetConsumptionSound(BGSSoundDescriptorForm *apObject) { data.SetConsumptionSound(apObject); }
     virtual const ActorValueInfo * GetAssociatedSkill() const;
 protected:
-    virtual CHUNK_ID GetChunkID();
-    virtual const MagicItem::Data * GetData() const;
-    virtual MagicItem::Data * GetData();
-    virtual unsigned __int64 GetDataSize() const;
+    virtual CHUNK_ID GetChunkID() { return ENIT_ID; }
+    virtual const MagicItem::Data *GetData() const { return &data; }
+    virtual MagicItem::Data *GetData() { return &data; }
+    virtual unsigned __int64 GetDataSize() const { return 40; }
     virtual void InitFromChunk(TESFile * apFile);
     virtual void LoadMagicItemChunk(TESFile * apFile, CHUNK_ID apChunkID);
     virtual void CopyMagicItemData(MagicItem * apCopy);

@@ -31,6 +31,8 @@ public:
     struct LineIdDiscriminant {
     };
     struct Line {
+@@        template <int N>
+        hkHandle<unsigned int, 268435455, hkcdPlanarGeometryPrimitives::PlaneIdDiscriminant> getPlaneId() const;
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(Line);
         void set(hkHandle<unsigned int, 268435455, hkcdPlanarGeometryPrimitives::PlaneIdDiscriminant>, hkHandle<unsigned int, 268435455, hkcdPlanarGeometryPrimitives::PlaneIdDiscriminant>, hkHandle<unsigned int, 4294967295, LineIdDiscriminant>);
         const hkIntVector &getPlanes() const;
@@ -99,6 +101,8 @@ public:
     typedef hkHandle<unsigned int, 4294967295, EdgeIdDiscriminant> EdgeId;
     typedef hkHandle<unsigned int, 0, VPolygonCollectionBase::VPolygonIdDiscriminant> VPolygonId;
     HK_DECLARE_CLASS_ALLOCATOR(hkcdVertexGeometry);
+    template <int N>
+    int getEdgeVertex(hkHandle<unsigned int, 4294967295, EdgeIdDiscriminant>) const;
     hkcdVertexGeometry(hkcdPlanarGeometryPlanesCollection *, hkcdPlanarEntityDebugger *);
     virtual ~hkcdVertexGeometry();
     static hkcdVertexGeometry *createFromPlanarGeometry(const hkcdPlanarGeometry *);

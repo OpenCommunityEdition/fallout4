@@ -40,31 +40,66 @@ public:
         FNF_FEMALE = 0x2000,
     };
     virtual void FixSkinInstances(NiNode * apRoot, bool abWarnOnFail);
-    virtual const NiRTTI * GetRTTI() const;
+    virtual const NiRTTI *GetRTTI() const { return &ms_RTTI; }
     virtual NiObject * CreateClone(NiCloningProcess & arCloneData);
     void CopyMembers(BSFaceGenNiNode * apDest, NiCloningProcess & arCloneData);
     BSFaceGenNiNode();
     virtual ~BSFaceGenNiNode();
-    bool GetFlag(unsigned short ausFlag) const;
-    void SetFlag(BSFaceGenNiNode::eFaceNodeFlags aeFlag, bool abSetting);
-    const NiPointer<BSFaceGenAnimationData> & GetAnimationData() const;
+    bool GetFlag(unsigned short ausFlag) const { return (usFlags & ausFlag) != 0; }
+    void SetFlag(BSFaceGenNiNode::eFaceNodeFlags aeFlag, bool abSetting) {
+        if (abSetting)
+            usFlags |= aeFlag;
+        else
+            usFlags &= ~aeFlag;
+    }
+    const NiPointer<BSFaceGenAnimationData> &GetAnimationData() const { return spAnimationData; }
     void SetAnimationData(BSFaceGenAnimationData * apData);
-    const NiMatrix3 & GetBaseRotation() const;
+    const NiMatrix3 &GetBaseRotation() const { return BaseRotation; }
     void SetBaseRotation(const NiMatrix3 & aRot);
     bool GetAnimationUpdate() const;
-    void SetAnimationUpdate(bool abUpdate);
+    void SetAnimationUpdate(bool abUpdate) {
+        if (abUpdate)
+            usFlags |= 4;
+        else
+            usFlags &= ~4;
+    }
     bool GetApplyRotToParent() const;
-    void SetApplyRotToParent(bool abApply);
+    void SetApplyRotToParent(bool abApply) {
+        if (abApply)
+            usFlags |= 0x10;
+        else
+            usFlags &= ~0x10;
+    }
     bool GetIAmPlayerCharacter() const;
-    void SetIAmPlayerCharacter(bool abIAmPC);
+    void SetIAmPlayerCharacter(bool abIAmPC) {
+        if (abIAmPC)
+            usFlags |= 0x20;
+        else
+            usFlags &= ~0x20;
+    }
     bool GetIAmInDialogue() const;
     void SetIAmInDialogue(bool);
     bool GetForceBaseMorphs() const;
-    void SetForceBaseMorphs(bool abForceBaseMorph);
+    void SetForceBaseMorphs(bool abForceBaseMorph) {
+        if (abForceBaseMorph)
+            usFlags |= 1;
+        else
+            usFlags &= ~1;
+    }
     bool GetDisableMorphUpdates() const;
-    void SetDisableMorphUpdates(bool abDisable);
+    void SetDisableMorphUpdates(bool abDisable) {
+        if (abDisable)
+            usFlags |= 0x80;
+        else
+            usFlags &= ~0x80;
+    }
     bool GetForceMorphUpdates() const;
-    void SetForceMorphUpdates(bool abForce);
+    void SetForceMorphUpdates(bool abForce) {
+        if (abForce)
+            usFlags |= 0x100;
+        else
+            usFlags &= ~0x100;
+    }
     SEX GetSex() const;
     void SetSex(SEX aeSex);
     virtual void UpdateDownwardPass(NiUpdateData & UpdateData, unsigned int auiFlags);

@@ -29,8 +29,8 @@ extern const BGSProcedureParamInfo kProcedureActivateParamTypes[];
 
 class BGSProcedureActivate : public BGSProcedureTyped<BGSProcedureBase, kProcedureActivateParamTypes> {
 public:
-    BGSProcedureActivate();
-    virtual ~BGSProcedureActivate();
+    BGSProcedureActivate() {}
+    virtual ~BGSProcedureActivate() {}
     virtual unsigned int GetNumParamsExpected() const;
     virtual void InitExecState(BGSProcessContext & arContext) const;
     virtual void InitActorLocation(BGSProcessContext & arContext, BGSVisitProceduresInitActorLocation & arVisitor) const;
@@ -45,7 +45,8 @@ public:
             COMPLETION_ATTACH,
             COMPLETION_FURNITURE,
         };
-        ActivationCompletionInfo(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahActor, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahTarget, BGSProcedureActivateExecState::ActivationCompletionInfo::TYPE aeType);
+        ActivationCompletionInfo(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahActor, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahTarget, BGSProcedureActivateExecState::ActivationCompletionInfo::TYPE aeType)
+            : hActor(ahActor), hTarget(ahTarget), eType(aeType) {}
         ActivationCompletionInfo();
         void SaveGame(BGSSaveFormBuffer * apSaveGameBuffer);
         void LoadGame(BGSLoadFormBuffer * apLoadGameBuffer);

@@ -18,7 +18,7 @@ public:
     void operator()(TESForm *, BGSLoadGameSubBuffer) const;
 private:
     const QueuedSubBufferLoadFunctor & operator=(const QueuedSubBufferLoadFunctor &);
-    QUEUED_SUB_BUFFER_TYPE eType;  // 0x0
+    QUEUED_SUB_BUFFER_TYPE eType;
 };
 
 }  // namespace

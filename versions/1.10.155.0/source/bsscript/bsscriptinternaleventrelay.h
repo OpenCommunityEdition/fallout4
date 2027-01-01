@@ -25,7 +25,7 @@ public:
     class RemoveObjectFunctor {
         RemoveObjectFunctor(const RemoveObjectFunctor &apTargetObj);
     public:
-        RemoveObjectFunctor(const BSTSmartPointer<Object, BSTSmartPointerIntrusiveRefCount> &apTargetObj);
+        RemoveObjectFunctor(const BSTSmartPointer<Object, BSTSmartPointerIntrusiveRefCount> &apTargetObj) : pTargetObj(apTargetObj) {}
         BSContainer::ForEachResult operator()(const BSFixedString &, const BSTSmartPointer<TargetList, BSTSmartPointerIntrusiveRefCount> &, bool &);
     private:
         RemoveObjectFunctor &operator=(const RemoveObjectFunctor &);
@@ -34,7 +34,7 @@ public:
     class PreSaveRelayFunctor {
         PreSaveRelayFunctor(const PreSaveRelayFunctor &arkSaveLoadInterface);
     public:
-        PreSaveRelayFunctor(IVMSaveLoadInterface &arkSaveLoadInterface);
+        PreSaveRelayFunctor(IVMSaveLoadInterface &arkSaveLoadInterface) : rkSaveLoadInterface(arkSaveLoadInterface) {}
         BSContainer::ForEachResult operator()(const BSFixedString &, const BSTSmartPointer<TargetList, BSTSmartPointerIntrusiveRefCount> &);
     private:
         PreSaveRelayFunctor &operator=(const PreSaveRelayFunctor &);
@@ -43,8 +43,10 @@ public:
     class SaveRelayFunctor {
         SaveRelayFunctor(const SaveRelayFunctor &);
     public:
-        SaveRelayFunctor(BSStorage &arkStorage, const IVMSaveLoadInterface &akSaveLoadInterface);
-        bool QSuccess() const;
+        SaveRelayFunctor(BSStorage &arkStorage, const IVMSaveLoadInterface &akSaveLoadInterface) {
+                        : rkStorage(arkStorage), kSaveLoadInterface(akSaveLoadInterface), bSuccess(true) {}
+        }
+        bool QSuccess() const { return bSuccess; }
         BSContainer::ForEachResult operator()(const BSFixedString &asEventName, const BSTSmartPointer<TargetList, BSTSmartPointerIntrusiveRefCount> &apTargetList);
     private:
         SaveRelayFunctor &operator=(const SaveRelayFunctor &);
@@ -56,11 +58,11 @@ public:
 private:
     EventRelay(const EventRelay &);
 public:
-    EventRelay();
+    EventRelay() {  }
     void AddRelay(const BSFixedString &asEventName, const BSTSmartPointer<Object, BSTSmartPointerIntrusiveRefCount> &apDestObj);
     void RemoveRelay(const BSFixedString &asEventName, const BSTSmartPointer<Object, BSTSmartPointerIntrusiveRefCount> &apDestObj);
     void RemoveAllRelays(const BSTSmartPointer<Object, BSTSmartPointerIntrusiveRefCount> &apDestObj);
-    bool QHasRelays() const;
+    bool QHasRelays() const { return kEvents.QSize() > 0; }
     void RelayEvent(unsigned __int64 aEventSource, const BSFixedString &aEventName, const BSTThreadScrapFunction<bool __cdecl(BSScrapArray<Variable> &)> &aArguments, IVirtualMachine &arVM, const BSTThreadScrapFunction<bool __cdecl(BSTSmartPointer<Object,BSTSmartPointerIntrusiveRefCount> const &)> &apFilter, const BSTSmartPointer<IStackCallbackFunctor, BSTSmartPointerIntrusiveRefCount> &aspCallback) const;
     void PreSave(IVMSaveLoadInterface &arkSaveLoadInterface) const;
     bool Save(BSStorage &arkStorage, const IVMSaveLoadInterface &akSaveLoadInterface) const;

@@ -21,7 +21,7 @@ enum LoadStateBits {
 class StreamAdaptor : public hkStreamReader {
 public:
     virtual hkResult seek(int, hkSeekableStreamReader::SeekWhence);
-    virtual int tell() const;
+    virtual int tell() const { return uiStreamPos; }
     virtual hkBool seekTellSupported() const;
     virtual int sysGetFileSize();
 private:

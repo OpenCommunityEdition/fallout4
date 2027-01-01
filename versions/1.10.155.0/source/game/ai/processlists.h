@@ -10,6 +10,7 @@
 #include "bsmain/bspointerhandlesmartpointer.h"
 #include "shared/ai/packagedefs.h"
 #include "shared/misc/enums.h"
+#include "shared/misc/handlemanager.h"
 
 class AIProcess;
 class Actor;
@@ -19,7 +20,6 @@ class BGSSaveGameBuffer;
 class BSTArrayHeapAllocator;
 class BSTempEffect;
 class Crime;
-class HandleManager;
 class MobIterOperator;
 class MovementControllerNPC;
 class MuzzleFlash;

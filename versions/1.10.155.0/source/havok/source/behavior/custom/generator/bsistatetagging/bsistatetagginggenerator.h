@@ -22,7 +22,7 @@ public:
 private:
     BSiStateTaggingGenerator(const BSiStateTaggingGenerator &);
 public:
-    BSiStateTaggingGenerator(hkFinishLoadedObjectFlag flag) : hkbGenerator(flag) {}
+    BSiStateTaggingGenerator(hkFinishLoadedObjectFlag flag);
     BSiStateTaggingGenerator();
     virtual hkbNode * cloneNode(hkbBehaviorGraph &) const;
     virtual int getMaxNumChildren(int);
@@ -42,8 +42,8 @@ public:
     HK_DECLARE_CLASS_ALLOCATOR(BSiStateTaggingStateListener);
     static const hkClass & staticClass();
     BSiStateTaggingStateListener(const BSiStateTaggingStateListener &);
-    BSiStateTaggingStateListener(hkFinishLoadedObjectFlag flag) : hkbStateListener(flag) {}
-    BSiStateTaggingStateListener(int iStateToSetAs, int iPriority) : m_iStateToSetAs(iStateToSetAs), m_iPriority(iPriority) {}
+    BSiStateTaggingStateListener(hkFinishLoadedObjectFlag flag);
+    BSiStateTaggingStateListener(int iStateToSetAs, int iPriority);
     BSiStateTaggingStateListener & operator=(const BSiStateTaggingStateListener &);
     virtual const hkClass * getClassType() const;
     virtual hkbStateListener * clone();

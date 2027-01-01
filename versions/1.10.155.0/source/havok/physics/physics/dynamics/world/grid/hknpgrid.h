@@ -11,6 +11,8 @@ class hknpGrid {
 public:
     typedef TYPE Type;
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hknpGrid);
+    template <class T, class U>
+    void addRange(T &, int, const U &);
     hknpGrid();
     void setSize(int);
     int getSize();

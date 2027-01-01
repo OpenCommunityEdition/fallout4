@@ -37,6 +37,13 @@ private:
     BSTSet<BSFixedString, BSTScatterTableDefaultHashPolicy> kFoundScripts;
 };
 
+enum StackCallbackType {
+    NO_CALLBACK,
+    EVENT_CALLBACK,
+    LATENT_CALLBACK,
+    MAX_CALLBACK,
+};
+
 class BaseCallbackAdapter : public BSScript::IStackCallbackFunctor {
     virtual StackCallbackType GetCallbackType() const = 0;
     virtual bool HasCallback() const = 0;

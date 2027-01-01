@@ -38,12 +38,12 @@ public:
     virtual void InitItemImpl();
     virtual BGSKeyword * GetDefaultKeyword() const;
     virtual bool IsFood() const;
-    virtual MagicSystem::SpellType GetSpellType() const;
-    virtual MagicSystem::CastingType GetCastingType() const;
-    virtual MagicSystem::Delivery GetDelivery() const;
-    virtual unsigned int GetMaxEffectCount() const;
+    virtual MagicSystem::SpellType GetSpellType() const { return MagicSystem::WORTCRAFT; }
+    virtual MagicSystem::CastingType GetCastingType() const { return MagicSystem::FIRE_AND_FORGET; }
+    virtual MagicSystem::Delivery GetDelivery() const { return MagicSystem::SELF; }
+    virtual unsigned int GetMaxEffectCount() const { return 4; }
     bool GetIngredientEffectLearned(unsigned int aiEffectIndex) const;
-    unsigned short QKnownEffectFlags() const;
+    unsigned short QKnownEffectFlags() const { return gamedata.usKnownEffectFlags; }
     void SetIngredientEffectLearned(unsigned int aiEffectIndex);
     void LearnAllIngredientEffects();
     unsigned int LearnNextIngredientEffect();
@@ -60,13 +60,13 @@ public:
     virtual bool GetSkillUsageData(MagicItem::SkillUsageData & arData) const;
     virtual const ActorValueInfo * GetAssociatedSkill() const;
     static float GetSkillUseModifier();
-    static void SetSkillUseModifier(float afVal);
-    static const float GetSkillUseModifierUseDefaultValue();
+    static void SetSkillUseModifier(float afVal) { fSkillUseModifier = afVal; }
+    static const float GetSkillUseModifierUseDefaultValue() { return -1.0f; }
 protected:
-    virtual CHUNK_ID GetChunkID();
-    virtual const MagicItem::Data * GetData() const;
-    virtual MagicItem::Data * GetData();
-    virtual unsigned __int64 GetDataSize() const;
+    virtual CHUNK_ID GetChunkID() { return ENIT_ID; }
+    virtual const MagicItem::Data *GetData() const { return &data; }
+    virtual MagicItem::Data *GetData() { return &data; }
+    virtual unsigned __int64 GetDataSize() const { return 8; }
     virtual void InitFromChunk(TESFile * apFile);
     void SaveMagicItemComponents();
     void SaveMagicItemData();

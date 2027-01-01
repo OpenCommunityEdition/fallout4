@@ -166,7 +166,7 @@ public:
             Reverse(arReturnArray);
             Reverse(arReturnLinkArray);
         }
-#ifdef F4_BETA
+#ifdef BETAVERSION
         else
             BSCoreMessage::Warning("AstarSearch - Attempting to get path to goal when we don't have a goal node yet");
 #endif
@@ -215,7 +215,7 @@ public:
                 BSASSERT(563, false,
                          "AstarSearch - New cost for node is less than previous cost. This means the heuristic is not admissible, "
                          "Check Warnings file");
-#ifdef F4_BETA
+#ifdef BETAVERSION
                 BSCoreMessage::Warning("AstarSearch - New cost (%f) for node is less than previous cost (%f). "
                                        "This means the heuristic is not admissible",
                                        pConnectedNode->QCost(), pLastSearchedNode->QCost());

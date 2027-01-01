@@ -13,7 +13,7 @@
 
 class HandleManager;
 
-#ifdef F4_BETA
+#ifdef BETAVERSION
 namespace BSCoreMessage {
 void Warning(WARNING_TYPES aeType, const char *apFormat, ...);
 }
@@ -127,7 +127,7 @@ typename BSPointerHandleManagerInterface<T, Manager>::H BSPointerHandleManagerIn
             if (hHandle == GenericHandleType::hNull) {
                 if (Manager::iFreeListHead == Manager::BSPH_END_OF_LIST) {
                     hHandle.SetBitwiseNull();
-#ifdef F4_BETA
+#ifdef BETAVERSION
                     BSCoreMessage::Warning(WARN_DEFAULT, "OUT OF HANDLE ARRAY ENTRIES.  Null handle created for pointer %p.", apPtr);
 #endif
                 } else {

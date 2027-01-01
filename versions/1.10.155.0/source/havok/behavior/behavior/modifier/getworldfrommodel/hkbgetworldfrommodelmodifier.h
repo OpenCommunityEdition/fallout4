@@ -17,7 +17,7 @@ class hkbGetWorldFromModelModifier : public hkbModifier {
 public:
     HK_DECLARE_CLASS_ALLOCATOR(hkbGetWorldFromModelModifier);
     static const hkClass & staticClass();
-    hkbGetWorldFromModelModifier(hkFinishLoadedObjectFlag flag) : hkbModifier(flag) {}
+    hkbGetWorldFromModelModifier(hkFinishLoadedObjectFlag flag);
     hkbGetWorldFromModelModifier(const hkbGetWorldFromModelModifier &);
     hkbGetWorldFromModelModifier();
     virtual hkbNode * cloneNode(hkbBehaviorGraph &) const;

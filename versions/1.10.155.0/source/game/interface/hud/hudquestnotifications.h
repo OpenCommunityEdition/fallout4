@@ -18,39 +18,39 @@ namespace Scaleform { namespace GFx { class Value; }}
 
 class HUDQuestVaultBoy : public HUDComponentBase {
 public:
-    HUDQuestVaultBoy(const Scaleform::GFx::Value & arFlashObject, const char * apMemberName);
+    HUDQuestVaultBoy(const Scaleform::GFx::Value &arFlashObject, const char *apMemberName);
     virtual ~HUDQuestVaultBoy();
 private:
     virtual void UpdateDisplayObject();
-    BSTValueEventSink<HUDQuestVaultBoySwfName> QuestVaultBoySwfName;  // 0xf8
-    bool QueueUnloadSwfAfterFadeOut;  // 0x120
+    BSTValueEventSink<HUDQuestVaultBoySwfName> QuestVaultBoySwfName;
+    bool QueueUnloadSwfAfterFadeOut;
 };
 
 class HUDObjectiveUpdates : public HUDComponentBase {
 public:
     typedef BSTSmallArray<std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> >, 8> ObjectiveItemFXTargetsArray;
-    HUDObjectiveUpdates(const Scaleform::GFx::Value & arFlashObject, const char * apMemberName);
+    HUDObjectiveUpdates(const Scaleform::GFx::Value &arFlashObject, const char *apMemberName);
     virtual ~HUDObjectiveUpdates();
 private:
     virtual void UpdateDisplayObject();
-    BSGFxObject ObjectiveDataV;  // 0xf8
-    BSGFxObject ShownObjectivesV;  // 0x130
-    BSGFxObject ObjectiveItemPoolV;  // 0x168
-    BSTValueEventSource<CanDisplayNextHUDObjective> CanShowNextObjective;  // 0x1a0
-    BSTValueEventSource<ObjectivesInWayOfXP> BlockingXPArea;  // 0x1b8
-    BSTValueEventSink<HUDObjectiveDisplayEvent> CurrentObjective;  // 0x1d0
-    BSTValueEventSink<ShowingExperienceEvent> ShowingExperience;  // 0x200
-    BSTSmallArray<std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> >, 8> ObjectiveItemFXTargetsA;  // 0x218
-    bool QueueClearObjectivesAfterFadeOut;  // 0x268
+    BSGFxObject ObjectiveDataV;
+    BSGFxObject ShownObjectivesV;
+    BSGFxObject ObjectiveItemPoolV;
+    BSTValueEventSource<CanDisplayNextHUDObjective> CanShowNextObjective;
+    BSTValueEventSource<ObjectivesInWayOfXP> BlockingXPArea;
+    BSTValueEventSink<HUDObjectiveDisplayEvent> CurrentObjective;
+    BSTValueEventSink<ShowingExperienceEvent> ShowingExperience;
+    BSTSmallArray<std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> >, 8> ObjectiveItemFXTargetsA;
+    bool QueueClearObjectivesAfterFadeOut;
 };
 
 class HUDQuestUpdates : public HUDComponentBase {
 public:
-    HUDQuestUpdates(const Scaleform::GFx::Value & arFlashObject, const char * apMemberName);
+    HUDQuestUpdates(const Scaleform::GFx::Value &arFlashObject, const char *apMemberName);
     virtual ~HUDQuestUpdates();
 private:
     virtual void UpdateDisplayObject();
-    BSTValueEventSink<HUDNotificationDisplayEvent> QuestUpdateDisplayData;  // 0xf8
-    BSGFxShaderFXTarget UpdateType_tf;  // 0x128
-    BSGFxShaderFXTarget QuestName_tf;  // 0x1d8
+    BSTValueEventSink<HUDNotificationDisplayEvent> QuestUpdateDisplayData;
+    BSGFxShaderFXTarget UpdateType_tf;
+    BSGFxShaderFXTarget QuestName_tf;
 };

@@ -16,18 +16,18 @@ namespace ActiveEffectFactory { struct CheckTargetArgs; }
 
 class FindExplosionFunctor {
 public:
-    FindExplosionFunctor(BGSExplosion * apExplosionBase, TESObjectREFR * apOwner);
+    FindExplosionFunctor(BGSExplosion *apExplosionBase, TESObjectREFR *apOwner);
     BSContainer::ForEachResult operator()(BSPointerHandle<Explosion, BSUntypedPointerHandle<21, 5> > ahExplosion);
-    Explosion * QFoundExplosion() const;
+    Explosion *QFoundExplosion() const;
 private:
-    BGSExplosion * pExplosionBase;  // 0x0
-    NiPointer<TESObjectREFR> spOwner;  // 0x8
-    NiPointer<Explosion> spFoundExplosion;  // 0x10
+    BGSExplosion *pExplosionBase;
+    NiPointer<TESObjectREFR> spOwner;
+    NiPointer<Explosion> spFoundExplosion;
 };
 
 class ScriptedRefEffect : public ScriptEffect {
 public:
-    ScriptedRefEffect(Actor * apCaster, MagicItem * apSpell, EffectItem * apEffect);
-    static ActiveEffect * Instantiate(Actor * apCaster, MagicItem * apSpell, EffectItem * apEffect);
-    static bool CheckTarget(ActiveEffectFactory::CheckTargetArgs & arArgs);
+    ScriptedRefEffect(Actor *apCaster, MagicItem *apSpell, EffectItem *apEffect);
+    static ActiveEffect *Instantiate(Actor *apCaster, MagicItem *apSpell, EffectItem *apEffect);
+    static bool CheckTarget(ActiveEffectFactory::CheckTargetArgs &arArgs);
 };

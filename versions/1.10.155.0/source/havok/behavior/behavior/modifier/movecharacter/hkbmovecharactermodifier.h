@@ -16,9 +16,9 @@ class hkbMoveCharacterModifier : public hkbModifier {
 public:
     HK_DECLARE_CLASS_ALLOCATOR(hkbMoveCharacterModifier);
     static const hkClass & staticClass();
-    hkbMoveCharacterModifier(hkFinishLoadedObjectFlag flag) : hkbModifier(flag) {}
+    hkbMoveCharacterModifier(hkFinishLoadedObjectFlag flag);
     hkbMoveCharacterModifier(const hkbMoveCharacterModifier &);
-    hkbMoveCharacterModifier() : hkbModifier(HKB_NODE_TYPE_MOVE_CHARACTER_MODIFIER), m_timeSinceLastModify(0.0f) {}
+    hkbMoveCharacterModifier();
     virtual void activate(const hkbContext &);
     virtual void update(const hkbContext &, float);
     virtual hkbNode * cloneNode(hkbBehaviorGraph &) const;

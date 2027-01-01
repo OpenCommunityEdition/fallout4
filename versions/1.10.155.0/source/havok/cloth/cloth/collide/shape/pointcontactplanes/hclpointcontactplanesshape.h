@@ -11,7 +11,7 @@ class hclPointContactPlanesShape : public hclShape {
 public:
     HK_DECLARE_CLASS_ALLOCATOR(hclPointContactPlanesShape);
     hclPointContactPlanesShape(hkFinishLoadedObjectFlag flag) : hclShape(flag) {}
-    hclPointContactPlanesShape() : hclShape(HCL_SHAPE_TYPE_POINT_CONTACT_PLANES) {}
+    hclPointContactPlanesShape();
     hclPointContactPlanesShape * createTransformedShape(const hkTransformf &, hclShape::hclShapeBufferStorage &) const;
     void getClosestPoint(const hkVector4f &, const hkSimdFloat32 &, const unsigned short, hkVector4f &, hkVector4f &, hkSimdFloat32 &) const;
     void getClosestPoint4(const hkVector4f *, const hkVector4f &, const unsigned short *, hkVector4f *, hkVector4f *, hkVector4f &) const;

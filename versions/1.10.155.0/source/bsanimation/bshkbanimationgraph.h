@@ -1,4 +1,6 @@
 #pragma once
+#include "bsanimation/bsanimationgraphchannel.h"
+#include "bsanimation/bshkbglobaltransitiondata.h"
 #include "bsanimation/bshkbhkxdb.h"
 #include "bsanimation/bsiragdolldriver.h"
 #include "bsanimation/bssubgraphdatatypes.h"
@@ -13,6 +15,7 @@
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "havok/common/base/math/qstransform/hkqstransformf.h"
 #include "havok/source/behavior/behavior/character/hkbcharacter.h"
+#include "havok/source/behavior/behavior/event/hkbeventpayload.h"
 #include "havok/source/common/base/types/hkrefptr.h"
 #include "havok/source/physics/physics/dynamics/motion/hknpmotionpropertiesid.h"
 
@@ -258,7 +261,7 @@ private:
     virtual bool GetWroteTransformToCharacterImpl() const;
     virtual bool AddRagdollToPhysicsWorldImpl();
     virtual bool RemoveRagdollFromPhysicsWorldImpl();
-    virtual void SetPhysicsWorldImpl(bhkWorld * apPhysicsWorld);
+    virtual void SetPhysicsWorldImpl(bhkWorld *apPhysicsWorld);
     virtual void ResetRagdollImpl();
     virtual void InitRagdollImpl();
     virtual void UpdateRagdollConstraintsImpl();

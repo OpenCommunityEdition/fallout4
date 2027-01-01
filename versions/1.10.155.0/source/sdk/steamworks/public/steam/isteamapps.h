@@ -1,4 +1,5 @@
 #pragma once
+#include "sdk/steamworks/public/steam/isteamclient.h"
 
 class CSteamID;
 
@@ -31,5 +32,6 @@ public:
 };
 
 struct DlcInstalled_t {
+    enum { k_iCallback = k_iSteamAppsCallbacks + 5 };
     unsigned int m_nAppID;  // 0x0
 };

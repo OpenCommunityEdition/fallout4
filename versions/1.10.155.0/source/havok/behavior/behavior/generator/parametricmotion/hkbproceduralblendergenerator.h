@@ -27,8 +27,8 @@ public:
 protected:
     hkbProceduralBlenderGenerator(const hkbProceduralBlenderGenerator &);
 public:
-    hkbProceduralBlenderGenerator(hkFinishLoadedObjectFlag flag) : hkbGenerator(flag), m_blender(flag) {}
-    hkbProceduralBlenderGenerator(hkbNodeType type) : hkbGenerator(type) {}
+    hkbProceduralBlenderGenerator(hkFinishLoadedObjectFlag flag);
+    hkbProceduralBlenderGenerator(hkbNodeType type);
     virtual ~hkbProceduralBlenderGenerator();
     virtual void activate(const hkbContext &);
     virtual int getMaxNumChildren(int);

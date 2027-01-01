@@ -28,25 +28,22 @@ public:
     HK_DECLARE_CLASS_ALLOCATOR(hkbSequence);
     static const hkClass & staticClass();
 
-    hkbSequence(hkFinishLoadedObjectFlag flag)
-        : hkbModifier(flag), m_eventSequencedData(flag), m_realVariableSequencedData(flag), m_boolVariableSequencedData(flag),
-          m_intVariableSequencedData(flag), m_stringData(flag), m_variableIdMap(flag), m_eventIdMap(flag), m_nextSampleEvents(flag),
-          m_nextSampleReals(flag), m_nextSampleBools(flag), m_nextSampleInts(flag) {}
+    hkbSequence(hkFinishLoadedObjectFlag flag);
 
 protected:
     hkbSequence(const hkbSequence &);
 public:
-    hkbSequence() : hkbModifier(HKB_NODE_TYPE_SEQUENCE), m_enableEventId(-1), m_disableEventId(-1), m_time(0.0f), m_isEnabled(false) {}
+    hkbSequence();
     virtual ~hkbSequence();
     virtual void activate(const hkbContext &);
     virtual void handleEvent(const hkbContext &, const hkbEvent);
     virtual void update(const hkbContext &, float);
     virtual hkbNode * cloneNode(hkbBehaviorGraph &) const;
-    hkbSequenceStringData * getStringData();
+    hkbSequenceStringData * getStringData() { return m_stringData; }
     void setStringData(hkbSequenceStringData *);
-    hkbSymbolIdMap * getVariableIdMap() const;
+    hkbSymbolIdMap * getVariableIdMap() const { return m_variableIdMap; }
     void setVariableIdMap(hkbSymbolIdMap *);
-    hkbSymbolIdMap * getEventIdMap() const;
+    hkbSymbolIdMap * getEventIdMap() const { return m_eventIdMap; }
     void setEventIdMap(hkbSymbolIdMap *);
     virtual hkReferencedObject * createInternalState();
     virtual void getInternalState(hkReferencedObject &) const;

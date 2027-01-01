@@ -1,5 +1,6 @@
 #pragma once
 #include "havok/common/base/object/hkreferencedobject.h"
+#include "havok/common/base/types/hkrefptr.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 
 class hkBool;
@@ -16,9 +17,7 @@ public:
     static const hkClass & staticClass();
     HK_DECLARE_CLASS_ALLOCATOR(hkaFootstepAnalysisInfo);
 
-    hkaFootstepAnalysisInfo(hkFinishLoadedObjectFlag flag)
-        : hkReferencedObject(flag), m_name(flag), m_nameStrike(flag), m_nameLift(flag), m_nameLock(flag), m_nameUnlock(flag),
-          m_minPos(flag), m_maxPos(flag), m_minVel(flag), m_maxVel(flag), m_allBonesDown(flag), m_anyBonesDown(flag) {}
+    hkaFootstepAnalysisInfo(hkFinishLoadedObjectFlag flag);
 
     hkaFootstepAnalysisInfo(int, float, float, float, const char *, const char *, const char *, const char *, const char *);
     virtual ~hkaFootstepAnalysisInfo();
@@ -49,7 +48,7 @@ public:
     static const hkClass & staticClass();
     HK_DECLARE_CLASS_ALLOCATOR(hkaFootstepAnalysisInfoContainer);
     hkaFootstepAnalysisInfoContainer(hkFinishLoadedObjectFlag flag) : hkReferencedObject(flag), m_previewInfo(flag) {}
-    hkaFootstepAnalysisInfoContainer() {}
+    hkaFootstepAnalysisInfoContainer();
     virtual ~hkaFootstepAnalysisInfoContainer();
     hkaFootstepAnalysisInfo * newPreviewInfo(int, float, float, float, const char *, const char *, const char *, const char *, const char *);
     static const hkInternalClassMember Members[0];

@@ -29,11 +29,12 @@ namespace MainStatus { struct StageEvent; }
 
 namespace {
 
-class MainCullingCamera : public BSTreeManager::IQueryCullingCamera, public BSTSingletonSDM<MainCullingCamera, BSTSingletonSDMOpStaticBuffer> {
+class MainCullingCamera : public BSTreeManager::IQueryCullingCamera,
+        public BSTSingletonSDM<MainCullingCamera, BSTSingletonSDMOpStaticBuffer> {
     MainCullingCamera(const MainCullingCamera &);
 public:
     MainCullingCamera();
-    virtual NiCamera * GetCamera() const;
+    virtual NiCamera *GetCamera() const;
 private:
     const MainCullingCamera & operator=(const MainCullingCamera &);
 };
@@ -48,8 +49,8 @@ public:
     static bool WaitEnd();
     static void Start();
 private:
-    static VMInitThread * pInstance;
-    BSEventFlag WorkDoneEvent;  // 0x50
+    static VMInitThread *pInstance;
+    BSEventFlag WorkDoneEvent;
 };
 
 class InitGameDataThread : public BSThread {
@@ -60,8 +61,8 @@ public:
     static bool IsActive();
     static void Start();
 private:
-    static InitGameDataThread * pInstance;
-    BSEventFlag WorkDone;  // 0x50
+    static InitGameDataThread *pInstance;
+    BSEventFlag WorkDone;
 };
 
 }  // namespace
@@ -71,7 +72,8 @@ public:
     virtual BSEventNotifyControl ProcessEvent(const PositionPlayerEvent &, BSTEventSource<PositionPlayerEvent> *);
 };
 
-class PathManagerPositionPlayerAdapter : public BSTEventSink<PositionPlayerEvent>, public BSTEventSink<TESSleepStartEvent>, public BSTEventSink<TESSleepStopEvent>, public BSTEventSink<TESWaitStartEvent>, public BSTEventSink<TESWaitStopEvent> {
+class PathManagerPositionPlayerAdapter : public BSTEventSink<PositionPlayerEvent>, public BSTEventSink<TESSleepStartEvent>,
+        public BSTEventSink<TESSleepStopEvent>, public BSTEventSink<TESWaitStartEvent>, public BSTEventSink<TESWaitStopEvent> {
 public:
     virtual BSEventNotifyControl ProcessEvent(const TESWaitStopEvent &, BSTEventSource<TESWaitStopEvent> *);
     virtual BSEventNotifyControl ProcessEvent(const TESWaitStartEvent &, BSTEventSource<TESWaitStartEvent> *);
@@ -85,14 +87,15 @@ public:
     virtual BSEventNotifyControl ProcessEvent(const PositionPlayerEvent &, BSTEventSource<PositionPlayerEvent> *);
 };
 
-class PlayerSleepWaitMovementControllerAdapter : public BSTEventSink<TESSleepStartEvent>, public BSTEventSink<TESSleepStopEvent>, public BSTEventSink<TESWaitStartEvent>, public BSTEventSink<TESWaitStopEvent>, public BSTEventSink<PositionPlayerEvent> {
+class PlayerSleepWaitMovementControllerAdapter : public BSTEventSink<TESSleepStartEvent>, public BSTEventSink<TESSleepStopEvent>,
+        public BSTEventSink<TESWaitStartEvent>, public BSTEventSink<TESWaitStopEvent>, public BSTEventSink<PositionPlayerEvent> {
 public:
     struct SwitchToLoadedSetControllerFunctor {
         virtual bool operator()(BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ahActor);
     };
     struct SwitchToUnloadedSetControllerFunctor : public IMovementControllerNPCFunctor {
         virtual ~SwitchToUnloadedSetControllerFunctor();
-        virtual BSContainer::ForEachResult operator()(MovementControllerNPC & arController);
+        virtual BSContainer::ForEachResult operator()(MovementControllerNPC &arController);
     };
     virtual BSEventNotifyControl ProcessEvent(const PositionPlayerEvent &, BSTEventSource<PositionPlayerEvent> *);
     virtual BSEventNotifyControl ProcessEvent(const TESWaitStopEvent &, BSTEventSource<TESWaitStopEvent> *);
@@ -124,8 +127,8 @@ public:
 struct FindStartingWorld {
     FindStartingWorld(TESWorldSpace *, const char *);
     BSContainer::ForEachResult operator()(TESForm *);
-    TESWorldSpace * pFindWorld;  // 0x0
-    BSFixedString cSearchString;  // 0x8
+    TESWorldSpace *pFindWorld;
+    BSFixedString cSearchString;
 };
 
 }  // namespace

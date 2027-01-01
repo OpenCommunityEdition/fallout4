@@ -16,40 +16,55 @@ public:
     public:
         class FXCrosshairTicks : public BSGFxShaderFXTarget {
         public:
-            FXCrosshairTicks(const Scaleform::GFx::Value & arValue);
+            FXCrosshairTicks(const Scaleform::GFx::Value &arValue)
+                : BSGFxShaderFXTarget(arValue), Tick_Up_mc(GetMember("Up")), Tick_Down_mc(GetMember("Down")),
+                  Tick_Left_mc(GetMember("Left")), Tick_Right_mc(GetMember("Right")) {
+                ShaderFXObjectsA.Add(&Tick_Up_mc);
+                ShaderFXObjectsA.Add(&Tick_Down_mc);
+                ShaderFXObjectsA.Add(&Tick_Left_mc);
+                ShaderFXObjectsA.Add(&Tick_Right_mc);
+            }
+
         private:
-            BSGFxShaderFXTarget Tick_Up_mc;  // 0xb0
-            BSGFxShaderFXTarget Tick_Down_mc;  // 0x160
-            BSGFxShaderFXTarget Tick_Left_mc;  // 0x210
-            BSGFxShaderFXTarget Tick_Right_mc;  // 0x2c0
+            BSGFxShaderFXTarget Tick_Up_mc;
+            BSGFxShaderFXTarget Tick_Down_mc;
+            BSGFxShaderFXTarget Tick_Left_mc;
+            BSGFxShaderFXTarget Tick_Right_mc;
         };
-        FXCrosshairBase(const Scaleform::GFx::Value & arValue);
+
+        FXCrosshairBase(const Scaleform::GFx::Value &arValue)
+            : BSGFxShaderFXTarget(arValue), CrosshairTicks_mc(GetMember("CrosshairTicks_mc")),
+              CrosshairClips_mc(GetMember("CrosshairClips_mc")) {
+            ShaderFXObjectsA.Add(&CrosshairTicks_mc);
+            ShaderFXObjectsA.Add(&CrosshairClips_mc);
+        }
+
     private:
-        HUDCrosshair::FXCrosshairBase::FXCrosshairTicks CrosshairTicks_mc;  // 0xb0
-        BSGFxShaderFXTarget CrosshairClips_mc;  // 0x420
+        HUDCrosshair::FXCrosshairBase::FXCrosshairTicks CrosshairTicks_mc;
+        BSGFxShaderFXTarget CrosshairClips_mc;
     };
-    HUDCrosshair(const Scaleform::GFx::Value & arFlashObject, const char * apMemberName);
-    virtual ~HUDCrosshair();
+    HUDCrosshair(const Scaleform::GFx::Value &arFlashObject, const char *apMemberName);
+    virtual ~HUDCrosshair() {}
 private:
     virtual void UpdateDisplayObject();
     void UpdateCrosshairColor();
     void UpdateCrosshairAlpha();
     void UpdateReticleState();
     void UpdateSpreadReticleRadius();
-    void SetMenuVisibleRect(const NiPoint2 & arTopLeft, const NiPoint2 & arBottomRight);
+    void SetMenuVisibleRect(const NiPoint2 &arTopLeft, const NiPoint2 &arBottomRight);
     void SetExtents(float afMaxRadius, float afMinRadius);
     void SetRadius(float afConeRadius);
     float ConvertScreenToMenuPixels(float afScreenPixelCoord);
-    HUDCrosshair::FXCrosshairBase CrosshairBase_mc;  // 0xf8
-    BSTValueEventSink<PlayerCrosshairModeEvent> CrosshairModeEvent;  // 0x5c8
-    BSTValueEventSink<HUDRolloverIsCrime> RolloverIsCrime;  // 0x5e8
-    BSFixedStringCS CurrentReticleState;  // 0x600
-    NiPoint2 TopLeft;  // 0x608
-    NiPoint2 BottomRight;  // 0x610
-    float fScreenWidth;  // 0x618
-    float fMinRadius;  // 0x61c
-    float fMaxRadius;  // 0x620
-    float fOldRadius;  // 0x624
-    float CrosshairAlphaPercent;  // 0x628
-    bool CrosshairSettingEnabled;  // 0x62c
+    HUDCrosshair::FXCrosshairBase CrosshairBase_mc;
+    BSTValueEventSink<PlayerCrosshairModeEvent> CrosshairModeEvent;
+    BSTValueEventSink<HUDRolloverIsCrime> RolloverIsCrime;
+    BSFixedStringCS CurrentReticleState;
+    NiPoint2 TopLeft;
+    NiPoint2 BottomRight;
+    float fScreenWidth;
+    float fMinRadius;
+    float fMaxRadius;
+    float fOldRadius;
+    float CrosshairAlphaPercent;
+    bool CrosshairSettingEnabled;
 };

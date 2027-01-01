@@ -1,6 +1,6 @@
 #pragma once
 
-// The assertions of the game. Only Fallout4Beta.exe has them: it is compiled with F4_BETA. They name the original's file, which each
+// The assertions of the game. Only Fallout4Beta.exe has them: it is compiled with BETAVERSION. They name the original's file, which each
 // header gives in BS_FILE, and line:
 //
 //     #define BS_FILE "g:\\_F4\\Code\\GameSln\\BSCore\\BSTSingleton.h"
@@ -11,7 +11,7 @@ void Assert(const char *pFile, unsigned int uiLine, const char *pFormat, ...);
 void Warning(const char *pFormat, ...);
 }
 
-#ifdef F4_BETA
+#ifdef BETAVERSION
 #define BSASSERT(line, condition, ...) \
     do { \
         bool bCondition = (condition); \

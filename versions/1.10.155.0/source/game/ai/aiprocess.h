@@ -1,11 +1,16 @@
 #pragma once
 #include "bsaudio/bssoundhandle.h"
+#include "bscore/bsautolock.h"
+#include "bscore/bsreadwritelock.h"
 #include "bscore/bssimplelist.h"
+#include "bscore/bsspinlock.h"
 #include "bscore/bstarray.h"
+#include "bscore/bsttuple.h"
 #include "bsmain/bspointerhandle.h"
 #include "bsmain/iomanagerdef.h"
 #include "bsresource/bsresourceentrydb.h"
 #include "game/ai/actordef.h"
+#include "game/ai/detection/actorknowledge.h"
 #include "game/ai/actorpackage.h"
 #include "game/ai/aitimer.h"
 #include "game/ai/cachedvalues.h"
@@ -18,6 +23,7 @@
 #include "shared/facegen/bsfacegenmanager.h"
 #include "shared/misc/bipedanimdef.h"
 #include "shared/misc/enums.h"
+#include "shared/misc/handlemanager.h"
 #include "shared/sharedenums.h"
 #include "shared/tesforms/character/bgsbodypartdefs.h"
 #include "shared/tesforms/character/bgsequipindex.h"
@@ -25,12 +31,12 @@
 #include "shared/tesforms/gameplay/bgsdefaultobjectmanager.h"
 #include "shared/tesforms/gameplay/tesshout.h"
 #include "shared/tesforms/objects/bgsobjectinstance.h"
+#include "shared/tesforms/objects/tesobjectweap.h"
 
 class AITimeStamp;
 class ActiveEffect;
 class ActiveEffectList;
 class Actor;
-class ActorKnowledge;
 class ActorPackageData;
 class ActorStance;
 class ActorValueInfo;
@@ -60,9 +66,7 @@ class BSFixedString;
 class BSFixedStringCS;
 class BSLightingShaderProperty;
 class BSPathingLocation;
-class BSReadWriteLock;
 class BSSoundHandle;
-class BSSpinLock;
 class BSTArrayHeapAllocator;
 class BipedAnim;
 class Crime;
@@ -74,7 +78,6 @@ class EquippedWeapon;
 class EquippedWeaponData;
 class ExtraAnimGraphPreload;
 class GuardActorPackageData;
-class HandleManager;
 class HitData;
 class IAIWorldLocation;
 class IAnimationStanceData;
@@ -99,7 +102,6 @@ class TESIdleForm;
 class TESNPC;
 class TESObjectCELL;
 class TESObjectREFR;
-class TESObjectWEAP;
 class TESPackage;
 class TESTopic;
 class TESTopicInfo;
@@ -132,7 +134,6 @@ template <class T, class U, template <class, class> class V> class BSTHashMap;
 template <class T, class U> class BSPointerHandleManagerInterface;
 template <class T, class U> class BSTArray;
 template <class T, class U> struct BSTDefaultScatterTable;
-template <class T, class U> struct BSTTuple;
 template <class T, int U> class BSTSmallArray;
 template <class T, template <class> class U> class BSTSmartPointer;
 template <class T> class AnimationStanceFireLocationData;
@@ -181,14 +182,15 @@ public:
 
 class EquippedItem {
 public:
-    EquippedItem(const BGSObjectInstance & arObject, const BGSEquipSlot * apEquipSlot, BGSEquipIndex aEquipIndex, EquippedItemData * apData);
-    EquippedItem();
+    EquippedItem() : Item(0, 0), pEquipSlot(0) {}
+    EquippedItem(const BGSObjectInstance &arObject, const BGSEquipSlot *apEquipSlot, BGSEquipIndex aEquipIndex, EquippedItemData *apData)
+        : Item(arObject), pEquipSlot(apEquipSlot), EquipIndex(aEquipIndex), spData(apData) {}
     const BGSObjectInstance & QItem() const { return Item; }
     const BGSEquipSlot * QEquipSlot() const { return pEquipSlot; }
-    BGSEquipIndex QEquipIndex() const;
-    EquippedItemData * QData() const;
-    bool QValid() const;
-    bool operator>(const EquippedItem & arItem) const;
+    BGSEquipIndex QEquipIndex() const { return EquipIndex; }
+    EquippedItemData *QData() const { return spData; }
+    bool QValid() const { return Item.QObject() != 0; }
+    bool operator>(const EquippedItem &arItem) const { return EquipIndex > arItem.EquipIndex; }
     void SaveGame(BGSSaveFormBuffer * apSaveGameBuffer) const;
     void LoadGame(BGSLoadFormBuffer * apLoadGameBuffer);
 protected:
@@ -224,7 +226,10 @@ public:
     virtual void SaveGame(BGSSaveFormBuffer *, const EquippedItem &) const;
     virtual void LoadGame(BGSLoadFormBuffer * apLoadGameBuffer, const EquippedItem & arEquippedItem);
     virtual unsigned int GetObjectType() const;
-    static unsigned int GetClassType();
+    static unsigned int GetClassType() {
+        static unsigned int uitype = GenerateClassType("EquippedWeaponData");
+        return uitype;
+    }
 protected:
     void RefreshAttackHandle(const BGSSoundDescriptorForm & arDesc, float afDist, NiAVObject * apSoundNode, const BGSObjectInstanceT<TESObjectWEAP> & arWeapon);
     void RefreshReverbHandle(float afDist, NiAVObject * apSoundNode, const BGSObjectInstanceT<TESObjectWEAP> & arWeapon);
@@ -252,9 +257,9 @@ protected:
 
 class EquippedWeapon : public EquippedItem {
 public:
-    const BGSObjectInstanceT<TESObjectWEAP> & QWeapon() const;
-    const EquippedWeaponData & QWeaponData() const;
-    EquippedWeaponData * QData() const;
+    const BGSObjectInstanceT<TESObjectWEAP> &QWeapon() const { return static_cast<const BGSObjectInstanceT<TESObjectWEAP> &>(Item); }
+    const EquippedWeaponData &QWeaponData() const { return *QData(); }
+    EquippedWeaponData *QData() const { return static_cast<EquippedWeaponData *>(EquippedItem::QData()); }
 };
 
 namespace AIMHProcessDefs {
@@ -998,12 +1003,91 @@ public:
     void ClearEquippedItems(Actor * apActor);
     void NotifyItemEquipped(Actor * apActor, const EquippedItem & arEquippedItem);
     void NotifyItemUnequipped(Actor *, const EquippedItem &);
-    unsigned int GetEquippedItems(unsigned char aeFormType, BSScrapArray<EquippedItem> & arEquippedItemArray) const;
-    void GetEquippedItems(BSScrapArray<EquippedItem> & arEquippedItemArray) const;
-    bool GetEquippedWeapon(BGSEquipIndex aEquipIndex, EquippedWeapon & arWeapon) const;
-    unsigned int GetEquippedWeapons(BSScrapArray<EquippedWeapon> & arEquippedWeaponArray) const;
+    void GetEquippedItems(BSScrapArray<EquippedItem> &arEquippedItemArray) const {
+        BSAutoLock<BSSpinLock> equippedArrayLock(GetEquippedItemArrayLock());
+        const BSTArray<EquippedItem> *parray = GetEquippedItemArray();
+        if (parray)
+            parray->CopyTo(arEquippedItemArray);
+    }
+
+    unsigned int GetEquippedItems(unsigned char aeFormType, BSScrapArray<EquippedItem> &arEquippedItemArray) const {
+        ForEachEquippedItem(aeFormType, [&](const EquippedItem &arItem) -> BSContainer::ForEachResult {
+            arEquippedItemArray.Add(arItem);
+            return BSContainer::Continue;
+        });
+        return arEquippedItemArray.QSize();
+    }
+
+    bool GetEquippedWeapon(BGSEquipIndex aEquipIndex, EquippedWeapon &arWeapon) const {
+        if (GetEquippedItem(aEquipIndex, arWeapon) && arWeapon.QItem()->GetFormType() == WEAP_ID)
+            return true;
+        static_cast<EquippedItem &>(arWeapon) = EquippedItem();
+        return false;
+    }
+
+    unsigned int GetEquippedWeapons(BSScrapArray<EquippedWeapon> &arEquippedWeaponArray) const {
+        ForEachEquippedWeapon([&](const EquippedWeapon &arWeapon) -> BSContainer::ForEachResult {
+            arEquippedWeaponArray.Add(arWeapon);
+            return BSContainer::Continue;
+        });
+        return arEquippedWeaponArray.QSize();
+    }
+
     bool GetEquippedItemData(BGSEquipIndex, NiPointer<EquippedItemData> &) const;
-    bool GetEquippedWeaponData(BGSEquipIndex aEquipIndex, NiPointer<EquippedWeaponData> & aspData) const;
+    bool GetEquippedWeaponData(BGSEquipIndex aEquipIndex, NiPointer<EquippedWeaponData> &aspData) const {
+        EquippedItem item;
+        EquippedWeaponData *ptmp = 0;
+        if (GetEquippedItem(aEquipIndex, item) && item.QData() && item.QData()->GetObjectType() == EquippedWeaponData::GetClassType())
+            ptmp = static_cast<EquippedWeaponData *>(item.QData());
+        aspData = ptmp;
+        return aspData != 0;
+    }
+
+    template <class Functor>
+    BSContainer::ForEachResult ForEachEquippedItem(Functor &arFunctor) const {
+        BSAutoLock<BSSpinLock> equippedArrayLock(GetEquippedItemArrayLock());
+        const BSTArray<EquippedItem> *parray = GetEquippedItemArray();
+        return parray ? parray->ForEach(arFunctor) : BSContainer::Continue;
+    }
+
+    template <class Functor>
+    BSContainer::ForEachResult ForEachEquippedItem(const Functor &arFunctor) const {
+        BSAutoLock<BSSpinLock> equippedArrayLock(GetEquippedItemArrayLock());
+        const BSTArray<EquippedItem> *parray = GetEquippedItemArray();
+        return parray ? parray->ForEach(arFunctor) : BSContainer::Continue;
+    }
+
+    // Only the items whose form is of the given type
+    template <class Functor>
+    BSContainer::ForEachResult ForEachEquippedItem(unsigned char aeFormType, const Functor &arFunctor) const {
+        return ForEachEquippedItem([&](const EquippedItem &arItem) -> BSContainer::ForEachResult {
+            return arItem.QItem()->GetFormType() == aeFormType ? arFunctor(arItem) : BSContainer::Continue;
+        });
+    }
+
+    template <class Functor>
+    BSContainer::ForEachResult ForEachEquippedWeapon(const Functor &arFunctor) const {
+        return ForEachEquippedItem(WEAP_ID, [&](const EquippedItem &arItem) -> BSContainer::ForEachResult {
+            return arFunctor(static_cast<const EquippedWeapon &>(arItem));
+        });
+    }
+
+    template <class Functor>
+    BSContainer::ForEachResult ForEachAimModel(const Functor &arFunctor) const {
+        return ForEachEquippedWeapon([&](const EquippedWeapon &arWeapon) -> BSContainer::ForEachResult {
+            AimModel *paimModel = arWeapon.QWeaponData().QAimModel();
+            return paimModel ? arFunctor(paimModel) : BSContainer::Continue;
+        });
+    }
+
+    template <class Functor>
+    BSContainer::ForEachResult ForEachMuzzleFlash(const Functor &arFunctor) const {
+        return ForEachEquippedWeapon([&](const EquippedWeapon &arWeapon) -> BSContainer::ForEachResult {
+            MuzzleFlash *pmuzzleFlash = arWeapon.QWeaponData().QMuzzleFlash();
+            return pmuzzleFlash ? arFunctor(pmuzzleFlash) : BSContainer::Continue;
+        });
+    }
+
     void SetWeaponIdleSound(BGSEquipIndex aEquipIndex, const BSSoundHandle & ahSound);
     void GetWeaponIdleSound(BGSEquipIndex aEquipIndex, BSSoundHandle & arhResult) const;
     void SetupFireSounds(const Actor & arFiringActor, const BGSObjectInstanceT<TESObjectWEAP> & arWeapon, BGSEquipIndex aEquipIndex) const;
@@ -1179,6 +1263,26 @@ public:
     bool GetPathingRequestedQuickTurn() const;
     bool GetCachedPathingLocation(const Actor & arActor, BSPathingLocation & arPathingLocation);
     void ClearCachedPathingLocation();
+    template <class Functor>
+    void ForEachActorKnowledge(Functor &arFunctor) {
+        if (pHigh) {
+            BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> knowledgeLock(QKnowledgeLock());
+            QKnowledgeArray().ForEach([&](const BSTTuple<unsigned int, NiPointer<ActorKnowledge> > &arPair) -> BSContainer::ForEachResult {
+                return arFunctor(arPair.first, arPair.second);
+            });
+        }
+    }
+
+    template <class Functor>
+    void ForEachActorKnowledge(const Functor &arFunctor) {
+        if (pHigh) {
+            BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> knowledgeLock(QKnowledgeLock());
+            QKnowledgeArray().ForEach([&](const BSTTuple<unsigned int, NiPointer<ActorKnowledge> > &arPair) -> BSContainer::ForEachResult {
+                return arFunctor(arPair.first, arPair.second);
+            });
+        }
+    }
+
     PROCESS_TYPE GetProcessLevelType() const { return static_cast<PROCESS_TYPE>(ucProcessLevel); }
     void UpdateTimers(Actor & arActor, float afDelta);
     bool GetApproachingAutoTeleportDoor() const;

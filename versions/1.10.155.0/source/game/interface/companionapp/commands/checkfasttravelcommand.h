@@ -6,5 +6,5 @@ class PipboyCommandResult;
 class CheckFastTravelCommand : public PipboyCommand {
 public:
     CheckFastTravelCommand(unsigned int auiId);
-    virtual const PipboyCommandResult * DoExecute();
+    virtual const PipboyCommandResult *DoExecute();
 };

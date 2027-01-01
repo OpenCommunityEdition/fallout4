@@ -20,6 +20,31 @@ namespace BGSCombinedCellGeometryDB { class Data; class LoadTask; }
 namespace BGSCombinedCellGeometryDB { namespace ModelDB { class QueuedHandles; struct DBTraits; }}
 namespace BSResource { class Stream; struct ID; template <class T, class U> class Entry; template <class T, class U> class RHandleType; template <class T> class EntryDB; }
 
+namespace BGSCombinedCellGeometryDB { struct DBTraits; }
+
+// How much of each of the two databases is loaded and released at a time.
+namespace BSResource {
+template <> struct FactoryRequestQueueSize<BGSCombinedCellGeometryDB::DBTraits> {
+    enum { Value = 2 };
+};
+template <> struct FactoryReleaseSteps<BGSCombinedCellGeometryDB::DBTraits> {
+    enum { Value = 128 };
+};
+template <> struct FactoryRequestQueueSize<BGSCombinedCellGeometryDB::ModelDB::DBTraits> {
+    enum { Value = 4096 };
+};
+template <> struct FactoryReleaseSteps<BGSCombinedCellGeometryDB::ModelDB::DBTraits> {
+    enum { Value = 4 };
+};
+template <> struct FactorySkipDeadLoads<BGSCombinedCellGeometryDB::ModelDB::DBTraits> {
+    enum { Value = 1 };
+};
+}
+
+template <> struct BSResourceDBToIOFileIndex<BSResource::EntryDB<BGSCombinedCellGeometryDB::ModelDB::DBTraits> > {
+    static const IO_FILE_INDEX Result = IO_FILE_INDEX_MESHES;
+};
+
 namespace BGSCombinedCellGeometryDB {
 
 namespace ModelDB {

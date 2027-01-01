@@ -21,7 +21,8 @@ public:
         PopulateStatsVisitor(const PipboyLogData::PopulateStatsVisitor &arLogData);
     public:
         PopulateStatsVisitor(PipboyLogData &arLogData);
-        virtual BSContainer::ForEachResult Visit(const BSFixedString &arStatID, const BSFixedString &arDisplayName, MiscStatManager::MISC_STAT_TYPE aeType, int aiValue, bool aShowIfZero);
+        virtual BSContainer::ForEachResult Visit(const BSFixedString &arStatID, const BSFixedString &arDisplayName,
+                                                 MiscStatManager::MISC_STAT_TYPE aeType, int aiValue, bool aShowIfZero);
     private:
         PipboyLogData::PopulateStatsVisitor &operator=(const PipboyLogData::PopulateStatsVisitor &);
         PipboyLogData &rLogData;

@@ -77,7 +77,12 @@ enum PAPER_DOLL_ARMOR_SLOTS {
 
 }  // namespace PipboyInventoryUtils
 
-class PipboyInventoryData : public PipboyDataGroup, public BSTEventSink<BGSInventoryListEvent::Event>, public BSTEventSink<ActorEquipManagerEvent::Event>, public BSTEventSink<ActorValueEvents::ActorValueChangedEvent>, public BSTEventSink<PerkValueEvents::PerkEntryUpdatedEvent>, public BSTEventSink<PerkValueEvents::PerkValueChangedEvent>, public BSTEventSink<InventoryInterface::FavoriteChangedEvent>, public BSTEventSink<HolotapeStateChanged::Event>, public BSTEventSink<BGSInventoryItemEvent::Event>, public BSTEventSink<FavoriteMgr_Events::ComponentFavoriteEvent>, public BSTEventSink<PlayerDifficultySettingChanged::Event> {
+class PipboyInventoryData : public PipboyDataGroup, public BSTEventSink<BGSInventoryListEvent::Event>,
+        public BSTEventSink<ActorEquipManagerEvent::Event>, public BSTEventSink<ActorValueEvents::ActorValueChangedEvent>,
+        public BSTEventSink<PerkValueEvents::PerkEntryUpdatedEvent>, public BSTEventSink<PerkValueEvents::PerkValueChangedEvent>,
+        public BSTEventSink<InventoryInterface::FavoriteChangedEvent>, public BSTEventSink<HolotapeStateChanged::Event>,
+        public BSTEventSink<BGSInventoryItemEvent::Event>, public BSTEventSink<FavoriteMgr_Events::ComponentFavoriteEvent>,
+        public BSTEventSink<PlayerDifficultySettingChanged::Event> {
 public:
     enum SORT_ON_FIELD {
         SOF_ALPHABETICALLY,
@@ -204,14 +209,20 @@ public:
     static PipboyInventoryData::ITEM_ICON_ID GetItemIconID(TESForm *apForm, const BGSInventoryItem::Stack *apStack);
     static void GetAbbrev(const EffectItem *apEffect, BSStringT<char, -1, DynamicMemoryManagementPol> &arOutAbbrev);
 protected:
-    virtual BSEventNotifyControl ProcessEvent(const PlayerDifficultySettingChanged::Event &, BSTEventSource<PlayerDifficultySettingChanged::Event> *);
-    virtual BSEventNotifyControl ProcessEvent(const FavoriteMgr_Events::ComponentFavoriteEvent &, BSTEventSource<FavoriteMgr_Events::ComponentFavoriteEvent> *);
-    virtual BSEventNotifyControl ProcessEvent(const ActorValueEvents::ActorValueChangedEvent &, BSTEventSource<ActorValueEvents::ActorValueChangedEvent> *);
+    virtual BSEventNotifyControl ProcessEvent(const PlayerDifficultySettingChanged::Event &,
+                                              BSTEventSource<PlayerDifficultySettingChanged::Event> *);
+    virtual BSEventNotifyControl ProcessEvent(const FavoriteMgr_Events::ComponentFavoriteEvent &,
+                                              BSTEventSource<FavoriteMgr_Events::ComponentFavoriteEvent> *);
+    virtual BSEventNotifyControl ProcessEvent(const ActorValueEvents::ActorValueChangedEvent &,
+                                              BSTEventSource<ActorValueEvents::ActorValueChangedEvent> *);
     virtual BSEventNotifyControl ProcessEvent(const BGSInventoryItemEvent::Event &, BSTEventSource<BGSInventoryItemEvent::Event> *);
     virtual BSEventNotifyControl ProcessEvent(const HolotapeStateChanged::Event &, BSTEventSource<HolotapeStateChanged::Event> *);
-    virtual BSEventNotifyControl ProcessEvent(const InventoryInterface::FavoriteChangedEvent &, BSTEventSource<InventoryInterface::FavoriteChangedEvent> *);
-    virtual BSEventNotifyControl ProcessEvent(const PerkValueEvents::PerkValueChangedEvent &, BSTEventSource<PerkValueEvents::PerkValueChangedEvent> *);
-    virtual BSEventNotifyControl ProcessEvent(const PerkValueEvents::PerkEntryUpdatedEvent &, BSTEventSource<PerkValueEvents::PerkEntryUpdatedEvent> *);
+    virtual BSEventNotifyControl ProcessEvent(const InventoryInterface::FavoriteChangedEvent &,
+                                              BSTEventSource<InventoryInterface::FavoriteChangedEvent> *);
+    virtual BSEventNotifyControl ProcessEvent(const PerkValueEvents::PerkValueChangedEvent &,
+                                              BSTEventSource<PerkValueEvents::PerkValueChangedEvent> *);
+    virtual BSEventNotifyControl ProcessEvent(const PerkValueEvents::PerkEntryUpdatedEvent &,
+                                              BSTEventSource<PerkValueEvents::PerkEntryUpdatedEvent> *);
     virtual BSEventNotifyControl ProcessEvent(const ActorEquipManagerEvent::Event &, BSTEventSource<ActorEquipManagerEvent::Event> *);
     virtual BSEventNotifyControl ProcessEvent(const BGSInventoryListEvent::Event &, BSTEventSource<BGSInventoryListEvent::Event> *);
 private:
@@ -219,7 +230,8 @@ private:
     void CreateItemInData(const BGSInventoryItem *apInventoryItem, const BGSInventoryItem::Stack *apStack, unsigned int auiStackID);
     void AddComponents(const BGSInventoryItem *apInventoryItem);
     void RemoveComponents(const BGSInventoryItem *apInventoryItem);
-    void InitializeItem(const BGSInventoryItem *apInventoryItem, const BGSInventoryItem::Stack *apStack, PipboyObject *apData, const unsigned int &arHandleID, unsigned int auiStackID);
+    void InitializeItem(const BGSInventoryItem *apInventoryItem, const BGSInventoryItem::Stack *apStack, PipboyObject *apData,
+                        const unsigned int &arHandleID, unsigned int auiStackID);
     void UpdateMergeableData(const BGSInventoryItem::Stack *apStack, PipboyObject *apData);
     void PopulateItemCardInfo(const BGSInventoryItem *apInventoryItem, const BGSInventoryItem::Stack *apStack, PipboyObject *apData);
     PipboyObject &AddItemCardInfoEntry(const BSFixedStringCS &apString, int aValue, PipboyArray &arItemCardSection);
@@ -230,7 +242,8 @@ private:
     void PopulateComparisonInfoForSection(ENUM_FORM_ID aItemTypeID);
     void PopulateComparisonInfoForItem(ENUM_FORM_ID aItemTypeID, PipboyObject *apItemObj);
     void GetComparisonItems(ENUM_FORM_ID aItemTypeID, BSScrapArray<PipboyInventoryData::StackEntry *> &aComparisonItems);
-    void PopulateComparisonInfo(ENUM_FORM_ID aItemTypeID, PipboyObject *apItemObj, BSScrapArray<PipboyInventoryData::StackEntry *> &aComparisonItems);
+    void PopulateComparisonInfo(ENUM_FORM_ID aItemTypeID, PipboyObject *apItemObj,
+                                BSScrapArray<PipboyInventoryData::StackEntry *> &aComparisonItems);
     PipboyArray *RetrievePipboyArrayFromItem(const BGSInventoryItem *apInventoryItem);
     PipboyInventoryData::StackEntry *GetMergeableStackEntry(const BGSInventoryItem *apInventoryItem, const BGSInventoryItem::Stack *apStack);
     bool IsUIMergeableStack(const BGSInventoryItem::Stack *apStack1, const BGSInventoryItem::Stack *apStack2) const;

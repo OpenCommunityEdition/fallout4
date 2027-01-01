@@ -34,7 +34,7 @@ public:
     virtual void SetRadius(float afRadius);
     static BGSAIWorldLocationPointRadius * Allocate(const NiPoint3 & arPoint, TESObjectCELL * apParentCell, TESWorldSpace * apWorldSpace, float afRadius);
     static BGSAIWorldLocationPointRadius * Allocate(const NiPoint3 & arPoint, TESObjectCELL * apParentCell, TESWorldSpace * apWorldSpace, float afRadius, float afOrientation);
-    static void RegisterFactory(const IBSTCreator<IAIWorldLocation> * aFactory);
+    static void RegisterFactory(const IBSTCreator<IAIWorldLocation> *aFactory) { LocFactory = aFactory; }
     virtual void SaveGame(BGSSaveFormBuffer * apSaveGameBuffer) const;
     virtual void LoadGame(BGSLoadFormBuffer * apLoadGameBuffer);
     virtual void InitLoadGame(BGSLoadFormBuffer *);

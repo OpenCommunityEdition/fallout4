@@ -17,7 +17,11 @@ public:
     bool FindStraightLinePath(BSFastNavmeshTriLocation & arStartNode, BSFastNavmeshTriLocation & arGoalNode);
     bool BuildPathToSafeStraightLine(BSFastNavmeshTriLocation & arStartNode, BSFastNavmeshTriLocation & arGoalNode, BSScrapArray<BSFastNavmeshTriLocation> & arNodesA, BSScrapArray<BSFastNavmeshEdgeHandle> & arLinksA);
     bool CheckPointOnGoalCircle(const NiPoint3 & aCheck, const NiPoint3 & aTarget, BSNavmesh * apMesh, NiPoint3 & aOutValidPoint);
-    void GetGoalLocation(NiPoint3 & aOut) const;
+    void GetGoalLocation(NiPoint3 &aOut) const {
+        aOut.x = GoalLocation.x;
+        aOut.y = GoalLocation.y;
+        aOut.z = GoalLocation.z;
+    }
     virtual bool IsGoalNode(const AStarNode<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle> * apNode);
 private:
     NiPoint3 GoalLocation;  // 0x1b8

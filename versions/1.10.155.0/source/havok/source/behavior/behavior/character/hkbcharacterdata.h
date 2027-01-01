@@ -30,17 +30,14 @@ public:
     HK_DECLARE_CLASS_ALLOCATOR(hkbCharacterData);
     static const hkClass & staticClass();
 
-    hkbCharacterData(hkFinishLoadedObjectFlag flag)
-        : hkReferencedObject(flag), m_characterControllerSetup(flag), m_characterPropertyInfos(flag), m_numBonesPerLod(flag),
-          m_characterPropertyValues(flag), m_footIkDriverInfo(flag), m_handIkDriverInfo(flag), m_aiControlDriverInfo(flag),
-          m_stringData(flag), m_mirroredSkeletonInfo(flag), m_boneAttachmentBoneIndices(flag), m_boneAttachmentTransforms(flag) {}
+    hkbCharacterData(hkFinishLoadedObjectFlag flag);
 
     hkbCharacterData();
     virtual ~hkbCharacterData();
-    const hkbCharacterStringData * getStringData() const;
+    const hkbCharacterStringData * getStringData() const { return m_stringData; }
     hkbCharacterStringData * accessStringData();
     void setStringData(hkbCharacterStringData *);
-    const hkbMirroredSkeletonInfo * getMirroredSkeletonInfo() const;
+    const hkbMirroredSkeletonInfo * getMirroredSkeletonInfo() const { return m_mirroredSkeletonInfo; }
     void setMirroredSkeletonInfo(hkbMirroredSkeletonInfo *);
     int addCharacterPropertyObject(const char *, hkReferencedObject *);
     void getBoneAttachment(int, hkaBoneAttachment &) const;

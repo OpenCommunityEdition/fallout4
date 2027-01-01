@@ -4,6 +4,7 @@
 #include "bscore/bsstring.h"
 #include "bsplatform/bsplatformenums.h"
 #include "bssystem/bsfixedstring.h"
+#include "game/gameenums.h"
 #include "sdk/bethesdanet/bnet-sdk-cpp/include/asyncoperationproxy.h"
 
 class BSStorage;

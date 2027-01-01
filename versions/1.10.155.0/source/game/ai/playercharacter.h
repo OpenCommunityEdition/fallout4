@@ -22,12 +22,14 @@
 #include "shared/ai/packagedefs.h"
 #include "shared/magic/magicsystemdefs.h"
 #include "shared/misc/enums.h"
+#include "shared/misc/handlemanager.h"
 #include "shared/pathfinding/movement/imovementplayercontrols.h"
 #include "shared/sharedenums.h"
 #include "shared/tesforms/character/bgscharactertintdef.h"
 #include "shared/tesforms/character/bgsrelationship.h"
 #include "shared/tesforms/character/bgsscenedefs.h"
 #include "shared/tesforms/gameplay/bgsdefaultobjectmanager.h"
+#include "shared/tesforms/objects/tesobjectweap.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
 
 class ActiveEffect;
@@ -68,7 +70,6 @@ class EffectSetting;
 class EquippedItem;
 class ExtraDataList;
 class GrenadeProjectile;
-class HandleManager;
 class ImageSpaceModifierInstanceDOF;
 class ImageSpaceModifierInstanceForm;
 class InventoryUserUIInterfaceEntry;
@@ -103,7 +104,6 @@ class TESObject;
 class TESObjectCELL;
 class TESObjectDOOR;
 class TESObjectREFR;
-class TESObjectWEAP;
 class TESQuest;
 class TESQuestStageItem;
 class TESRace;

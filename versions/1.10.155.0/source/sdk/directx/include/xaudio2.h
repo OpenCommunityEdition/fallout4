@@ -1,6 +1,6 @@
 #pragma once
 #include <windows.h>
-#include <objidl.h>
+#include <objbase.h>
 #include "sdk/directx/include/audiodefs.h"
 #include "sdk/sdkenums.h"
 
@@ -160,7 +160,10 @@ struct XAUDIO2_DEBUG_CONFIGURATION {
     int LogTiming;  // 0x14
 };
 
-struct IXAudio2 : public IUnknown {
+class __declspec(uuid("5A508685-A254-4FBA-9B82-9A24B00306AF")) XAudio2;
+class __declspec(uuid("DB05EA35-0329-4D4B-A53A-6DEAD03D3852")) XAudio2_Debug;
+
+struct __declspec(uuid("8BCF1F58-9FE7-4583-8AC6-E2ADC465C8BB")) IXAudio2 : public IUnknown {
     virtual long GetDeviceCount(unsigned int *) = 0;
     virtual long GetDeviceDetails(unsigned int, XAUDIO2_DEVICE_DETAILS *) = 0;
     virtual long Initialize(unsigned int, XAUDIO2_WINDOWS_PROCESSOR_SPECIFIER) = 0;
@@ -292,3 +295,20 @@ struct IXAudio2VoiceCallback {
     virtual void OnLoopEnd(void *) = 0;
     virtual void OnVoiceError(void *, long) = 0;
 };
+
+#define XAUDIO2_DEBUG_ENGINE 0x0001
+
+// XAudio2 2.7 is a COM object, which the DirectX runtime of June 2010 installs.
+inline HRESULT XAudio2Create(IXAudio2 **ppXAudio2, unsigned int Flags = 0, XAUDIO2_WINDOWS_PROCESSOR_SPECIFIER XAudio2Processor = XAUDIO2_DEFAULT_PROCESSOR) {
+    IXAudio2 *pXAudio2;
+    HRESULT hr = CoCreateInstance((Flags & XAUDIO2_DEBUG_ENGINE) ? __uuidof(XAudio2_Debug) : __uuidof(XAudio2), NULL, CLSCTX_INPROC_SERVER,
+                                  __uuidof(IXAudio2), (void **)&pXAudio2);
+    if (SUCCEEDED(hr)) {
+        hr = pXAudio2->Initialize(Flags, XAudio2Processor);
+        if (SUCCEEDED(hr))
+            *ppXAudio2 = pXAudio2;
+        else
+            pXAudio2->Release();
+    }
+    return hr;
+}

@@ -3,6 +3,7 @@
 #include "bscore/bscoremath.h"
 #include "bscore/bstarray.h"
 #include "bscore/bsthashmap.h"
+#include "bscore/bsttuple.h"
 #include "bssystem/bsfixedstring.h"
 #include "bssystem/bstsmartpointer.h"
 
@@ -23,8 +24,8 @@ namespace AnimationSpeedInformationTypes { struct AnimationStateAdjustment; stru
 namespace AnimationSpeedInformationTypes {
 
 struct RequestedSpeed {
-    RequestedSpeed(const float afRequestedSpeedC) : fRequestedSpeed(afRequestedSpeedC) {}
-    RequestedSpeed() : fRequestedSpeed(0.0f) {}
+    RequestedSpeed(const float afRequestedSpeedC);
+    RequestedSpeed();
 
     RequestedSpeed &operator=(const RequestedSpeed &arRequestedSpeedC) {
         fRequestedSpeed = arRequestedSpeedC.fRequestedSpeed;
@@ -39,8 +40,8 @@ private:
 };
 
 struct GraphSpeedInput {
-    GraphSpeedInput(const float afGraphSpeedInputC) : fGraphSpeedInput(afGraphSpeedInputC) {}
-    GraphSpeedInput() : fGraphSpeedInput(0.0f) {}
+    GraphSpeedInput(const float afGraphSpeedInputC);
+    GraphSpeedInput();
 
     GraphSpeedInput &operator=(const GraphSpeedInput &arGraphSpeedInputC) {
         fGraphSpeedInput = arGraphSpeedInputC.fGraphSpeedInput;

@@ -96,6 +96,7 @@ private:
 
 }  // namespace LoadingStatusChanged
 
+class TES;
 extern TES *tes;
 extern float CELL_WIDTH_FLOAT;
 

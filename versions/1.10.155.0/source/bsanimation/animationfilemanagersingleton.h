@@ -1,4 +1,6 @@
 #pragma once
+#include "bsanimation/bsanimationgraphmanager.h"
+#include "bsanimation/bshkbanimationgraph.h"
 #include "bscore/bscoretypes.h"
 #include "bscore/bstsingleton.h"
 #include "bssystem/bsfixedstring.h"
@@ -48,7 +50,7 @@ private:
 public:
     RequestIdleFunctor(const BSFixedString & arEventName, const BSFixedString & arAnimFilePath, const BSTSmartPointer<BSAnimationGraphManager, BSTSmartPointerIntrusiveRefCount> & aspManager);
     BSContainer::ForEachResult operator()(const BSTSmartPointer<BShkbAnimationGraph, BSTSmartPointerIntrusiveRefCount> & aspGraph) const;
-    bool QSucceeded() const;
+    bool QSucceeded() const { return bSuccess; }
 private:
     RequestIdleFunctor & operator=(const RequestIdleFunctor &);
     BSFixedString EventName;  // 0x0

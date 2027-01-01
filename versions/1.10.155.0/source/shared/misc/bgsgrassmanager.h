@@ -48,10 +48,10 @@ public:
     void ShowCellGrass(TESObjectCELL & arCell, bool abShow);
     void Clear();
     void ProcessAttachQueue();
-    NiNode * QGrassNode() const;
+    NiNode *QGrassNode() const { return spGrassNode; }
     void SetEnabled(bool abEnabled);
     bool QEnabled() const;
-    int QGrassCellRadius() const;
+    int QGrassCellRadius() const { return iGrassCellRadius; }
     void UpdateGrassRadius();
     static void CreateCellGrassDirectory();
 private:

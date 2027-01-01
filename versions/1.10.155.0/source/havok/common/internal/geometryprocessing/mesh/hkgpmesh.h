@@ -1,4 +1,5 @@
 #pragma once
+#include "havok/common/base/math/vector/hkfourtransposedpointsf.h"
 #include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/math/vector/hksimdfloat32.h"
 #include "havok/common/base/math/vector/hkvector4f.h"

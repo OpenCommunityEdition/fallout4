@@ -93,7 +93,8 @@ public:
     virtual void Call(const Scaleform::GFx::FunctionHandler::Params &params);
     virtual void PreDisplay();
     static bool QQuittingToMainMenu();
-    static void InitialGetBlacklistCallback(BSPlatform::BNetResult aeResult, unsigned __int64 aRequestID, const BSTArray<BSStringT<char, -1, DynamicMemoryManagementPol>, BSTArrayHeapAllocator> &arBlacklist);
+    static void InitialGetBlacklistCallback(BSPlatform::BNetResult aeResult, unsigned __int64 aRequestID,
+                                            const BSTArray<BSStringT<char, -1, DynamicMemoryManagementPol>, BSTArrayHeapAllocator> &arBlacklist);
 protected:
     bool GetHasSavedGames() const;
     void OnSaveLoadPress(Scaleform::GFx::Value &arSaveList, unsigned char auiBatchSize, bool aSetContinueCharacter);

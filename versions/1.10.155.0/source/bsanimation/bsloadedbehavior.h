@@ -1,5 +1,6 @@
 #pragma once
 #include "bssystem/bstsmartpointer.h"
+#include "havok/source/behavior/behavior/behaviorgraph/hkbbehaviorgraph.h"
 
 class hkbBehaviorGraph;
 struct LoadedBehavior;

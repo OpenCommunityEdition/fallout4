@@ -1,4 +1,5 @@
 #pragma once
+#include "havok/common/base/types/hkbasetypes.h"
 
 class BSILookAtModifierSingleton;
 class hkBool;
@@ -7,7 +8,7 @@ class hkbContext;
 
 class BSILookAtModifierSingleton {
 protected:
-    virtual ~BSILookAtModifierSingleton() {}
+    virtual ~BSILookAtModifierSingleton();
 private:
     virtual void GetTargetInfoImpl(const hkbContext &, hkBool &, hkVector4f &) = 0;
     virtual void TransformTargetLocationToCharacterWorldSpaceImpl(const hkbContext &, hkVector4f &) = 0;
@@ -27,7 +28,7 @@ public:
 private:
     BSILookAtModifierSingleton(const BSILookAtModifierSingleton &);
 protected:
-    BSILookAtModifierSingleton() {}
+    BSILookAtModifierSingleton();
     static void SetInstance(BSILookAtModifierSingleton * apInstance) { pInstanceS = apInstance; }
 private:
     BSILookAtModifierSingleton & operator=(const BSILookAtModifierSingleton &);

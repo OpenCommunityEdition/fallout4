@@ -44,7 +44,7 @@ public:
     virtual void Visit(IProcedure * apProcedure, BGSProcessContext & arContext) const;
     const IAIWorldLocation * QInitialLocation() const { return pInitialLocation; }
     const IAITarget * QInitialTarget() const { return pInitialTarget; }
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > QInitialRef() const;
+    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > QInitialRef() const { return hInitialRef; }
     const bool QRandomizeLocation() const { return bRandomizeLocationInInterior; }
     const bool QRandomizeLocationAtPerimeter() const { return bRandomizeLocationAtPerimeter; }
     const bool QPreferredTrisOnly() const { return bPreferredTrisOnly; }

@@ -21,7 +21,7 @@ public:
 protected:
     BSLookAtCapturePoseModifier(const BSLookAtCapturePoseModifier &);
 public:
-    BSLookAtCapturePoseModifier(hkFinishLoadedObjectFlag flag) : hkbModifier(flag) {}
+    BSLookAtCapturePoseModifier(hkFinishLoadedObjectFlag flag);
     BSLookAtCapturePoseModifier();
     virtual hkbNode * cloneNode(hkbBehaviorGraph &) const;
     virtual void activate(const hkbContext &);

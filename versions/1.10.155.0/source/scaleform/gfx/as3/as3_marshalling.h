@@ -417,7 +417,7 @@ public:
 
     ~UnboxArgV0() {
         if (!Vm.IsException())
-            ConvertUnsafe(Result, r);
+            Impl::ConvertUnsafe<R, Value> tmp(Result, r);
     }
 
     VM &GetVM() const { return Vm; }
@@ -473,12 +473,12 @@ public:
 template <class R, class A0>
 class UnboxArgV1 : public UnboxArgV0<R> {
 public:
-    UnboxArgV1(VM &vm, Value &result, unsigned argc, const Value *argv)
+    __forceinline UnboxArgV1(VM &vm, Value &result, unsigned argc, const Value *argv)
         : UnboxArgV0<R>(vm, result), a0(DefaultValue<A0>(vm.GetStringManager())) {
         ReadArg(vm, 0, a0, argc, argv);
     }
 
-    UnboxArgV1(VM &vm, Value &result, unsigned argc, const Value *argv, const DefArgs1<A0> &da)
+    __forceinline UnboxArgV1(VM &vm, Value &result, unsigned argc, const Value *argv, const DefArgs1<A0> &da)
         : UnboxArgV0<R>(vm, result), a0(da._0) {
         ReadArg(vm, 0, a0, argc, argv);
     }
@@ -493,10 +493,10 @@ public:
 template <class R>
 class UnboxArgV1<R, const Value &> : public UnboxArgV0<R> {
 public:
-    UnboxArgV1(VM &vm, Value &result, unsigned argc, const Value *argv)
+    __forceinline UnboxArgV1(VM &vm, Value &result, unsigned argc, const Value *argv)
         : UnboxArgV0<R>(vm, result), a0(argc > 0 ? argv[0] : Value::GetUndefined()) { }
 
-    UnboxArgV1(VM &vm, Value &result, unsigned argc, const Value *argv, const DefArgs1<const Value &> &da)
+    __forceinline UnboxArgV1(VM &vm, Value &result, unsigned argc, const Value *argv, const DefArgs1<const Value &> &da)
         : UnboxArgV0<R>(vm, result), a0(argc > 0 ? argv[0] : da._0) { }
 
 private:

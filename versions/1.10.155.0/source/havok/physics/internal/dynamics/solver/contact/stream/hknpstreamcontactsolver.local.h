@@ -80,6 +80,10 @@ struct PairVelocities {
 };
 
 struct VelocityAccumulator : public StreamContactSolver::PairVelocities {
+    template <int N>
+    void write();
+    template <int N>
+    void read(const hknpStreamContactJacobian *, hknpSolverVelocity *__restrict *const);
     hkVector4f m_invMassA;
     hkVector4f m_invMassB;
     hknpSolverVelocity *m_velA;
@@ -88,6 +92,8 @@ struct VelocityAccumulator : public StreamContactSolver::PairVelocities {
 };
 
 struct SolveStateHdr {
+    template <int N>
+    void write(hknpManifoldCollisionCache *, int);
     float *getNormalImpulsesAddress();
     const float *getNormalImpulsesAddress() const;
     float *normalImpulse(int pi);
@@ -98,6 +104,10 @@ struct SolveStateHdr {
 };
 
 struct ImpulseClipper {
+    template <int N>
+    void clip(const hkSimdFloat32 &, hkSimdFloat32 &);
+    template <int N>
+    void init(const hknpStreamContactJacobian *);
     void clipBelow(const hkSimdFloat32 &prevImpulse, hkSimdFloat32 &impulse) const;
     void clipAbove(hkSimdFloat32 &impulse);
     hkSimdFloat32 maxImpulseThreshold;

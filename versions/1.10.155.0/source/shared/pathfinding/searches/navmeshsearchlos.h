@@ -24,10 +24,10 @@ public:
     virtual bool GetNodeConnections(const AStarNode<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle> * apNode, BSTSmallArray<AStarNode<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle> *, 3> & aRetNodes);
     virtual bool IsGoalNode(const AStarNode<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle> * apNode);
     void DrawSearch(int aiWhich, NiPointer<NiNode> & aspNode);
-    const AStarNode<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle> * GetFirstIgnoredGoal() const;
-    const AStarNode<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle> * GetLastValidNode() const;
-    const AStarNode<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle> * GetClosestNode() const;
-    BSPathingLOSMap * GetLOSMap() const;
+    const AStarNode<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle> *GetFirstIgnoredGoal() const { return pFirstIgnoredGoal; }
+    const AStarNode<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle> *GetLastValidNode() const { return pLastValidNode; }
+    const AStarNode<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle> *GetClosestNode() const { return pClosestNode; }
+    BSPathingLOSMap *GetLOSMap() const { return spLOSMap.GetPtr(); }
 private:
     BSTSmartPointer<PathingRequestLOS, BSTSmartPointerIntrusiveRefCount> spCurrentRequest;  // 0x168
     BSFastNavmeshTriLocation StartNode;  // 0x170

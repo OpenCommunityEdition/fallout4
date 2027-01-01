@@ -16,7 +16,7 @@ public:
 protected:
     BSAssignVariablesModifier(const BSAssignVariablesModifier &);
 public:
-    BSAssignVariablesModifier(hkFinishLoadedObjectFlag flag) : hkbModifier(flag) {}
+    BSAssignVariablesModifier(hkFinishLoadedObjectFlag flag);
     BSAssignVariablesModifier();
     virtual hkbNode * cloneNode(hkbBehaviorGraph &) const;
     virtual void activate(const hkbContext &);

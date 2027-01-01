@@ -31,7 +31,8 @@ public:
     NonActorMagicCaster(TESObjectREFR *apCasterObject) : pCasterObject(apCasterObject) {}
     NonActorMagicCaster() : pCasterObject(nullptr) {}
     virtual ~NonActorMagicCaster();
-    virtual void CastSpellImmediate(MagicItem *apSpell, bool abLoadCast, TESObjectREFR *apDesiredTarget, float afEffectivenessMult, bool abAdjustOnlyHostileEffectiveness, float afMagnitudeOverride, Actor *apBlameActor);
+    virtual void CastSpellImmediate(MagicItem *apSpell, bool abLoadCast, TESObjectREFR *apDesiredTarget, float afEffectivenessMult,
+                                    bool abAdjustOnlyHostileEffectiveness, float afMagnitudeOverride, Actor *apBlameActor);
     virtual Actor *GetCasterAsActor() const;
     virtual TESObjectREFR *GetCasterObjectReference(Actor **) const;
     virtual void SaveGame(BGSSaveFormBuffer *apSaveGameBuffer);

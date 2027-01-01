@@ -20,7 +20,7 @@ public:
     hclObjectSpaceSkinOperator(hkFinishLoadedObjectFlag flag)
         : hclOperator(flag), m_boneFromSkinMeshTransforms(flag), m_transformSubset(flag), m_objectSpaceDeformer(flag) {}
 
-    hclObjectSpaceSkinOperator(hclOperatorType type) : hclOperator(type), m_outputBufferIndex(0), m_transformSetIndex(0) {}
+    hclObjectSpaceSkinOperator(hclOperatorType type);
     virtual ~hclObjectSpaceSkinOperator();
     virtual void getTransformSetUsage(hclTransformSetUsageTracker &) const;
     static const hkInternalClassMember Members[0];

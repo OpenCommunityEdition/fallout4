@@ -17,7 +17,7 @@ class hkbDampingModifier : public hkbModifier {
 public:
     HK_DECLARE_CLASS_ALLOCATOR(hkbDampingModifier);
     static const hkClass & staticClass();
-    hkbDampingModifier(hkFinishLoadedObjectFlag flag) : hkbModifier(flag) {}
+    hkbDampingModifier(hkFinishLoadedObjectFlag flag);
     hkbDampingModifier(const hkbDampingModifier &);
     hkbDampingModifier();
     virtual void activate(const hkbContext &);

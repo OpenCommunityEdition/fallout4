@@ -33,7 +33,7 @@ public:
     };
 
 private:
-    static const char *PageEnd(const Page *apPage) { return apPage->cBuffer + BufferSizeC; }
+    static const char *PageEnd(const Page *apPage) { return apPage->cBuffer + sizeof(apPage->cBuffer); }
     static const T *PageEndT(const Page *apPage) { return reinterpret_cast<const T *>(PageEnd(apPage)); }
 
     // The place of a new object at the end, or nullptr.
@@ -132,8 +132,8 @@ public:
 
     template <class ArrayAllocator>
     bool CopyTo(BSTArray<T, ArrayAllocator> &arArray) const {
-        unsigned int uiIndex = 0;
         if (arArray.QSize() >= Size) {
+            unsigned int uiIndex = 0;
             for (Iterator i = Begin(), iEnd = End(); i != iEnd; ++i)
                 arArray[uiIndex++] = *i;
             arArray.SetSize(Size);
@@ -141,6 +141,7 @@ public:
             if (arArray.QAllocSize() < Size && !arArray.SetAllocSize(Size))
                 return false;
             unsigned int uiOldSize = arArray.QSize();
+            unsigned int uiIndex = 0;
             for (Iterator i = Begin(), iEnd = End(); i != iEnd; ++i) {
                 if (uiIndex < uiOldSize)
                     arArray[uiIndex] = *i;
@@ -308,7 +309,7 @@ public:
     void Swap(BSTObjectArena<T, Allocator, ObjectsPerPage> &arOther);
 
 protected:
-    static const unsigned __int64 BufferSizeC = sizeof(T) * ObjectsPerPage;
+    static const unsigned __int64 BufferSizeC;
 
 private:
     Page *pHead;
@@ -319,6 +320,9 @@ private:
     char *pCurrHeadPos;
     unsigned int Size;
 };
+
+template <class T, class Allocator, int ObjectsPerPage>
+const unsigned __int64 BSTObjectArena<T, Allocator, ObjectsPerPage>::BufferSizeC = sizeof(T) * ObjectsPerPage;
 
 struct BSTObjectArenaHeapAlloc {
     BSTObjectArenaHeapAlloc() {}

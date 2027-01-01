@@ -17,14 +17,12 @@ class hkbExtractRagdollPoseModifier : public hkbModifier {
 public:
     HK_DECLARE_CLASS_ALLOCATOR(hkbExtractRagdollPoseModifier);
     static const hkClass & staticClass();
-    hkbExtractRagdollPoseModifier(hkFinishLoadedObjectFlag flag) : hkbModifier(flag) {}
+    hkbExtractRagdollPoseModifier(hkFinishLoadedObjectFlag flag);
 protected:
     hkbExtractRagdollPoseModifier(const hkbExtractRagdollPoseModifier &);
 public:
 
-    hkbExtractRagdollPoseModifier()
-        : hkbModifier(HKB_NODE_TYPE_OTHER_MODIFIER), m_poseMatchingBone0(-1), m_poseMatchingBone1(-1), m_poseMatchingBone2(-1),
-          m_enableComputeWorldFromModel(false) {}
+    hkbExtractRagdollPoseModifier();
 
     virtual bool isValid(const hkbCharacter *, hkStringPtr &) const;
     virtual hkbNode * cloneNode(hkbBehaviorGraph &) const;

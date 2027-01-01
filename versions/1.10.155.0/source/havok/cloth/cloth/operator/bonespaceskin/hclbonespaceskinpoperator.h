@@ -18,7 +18,7 @@ public:
     HK_DECLARE_CLASS_ALLOCATOR(hclBoneSpaceSkinPOperator);
     static const hkClass & staticClass();
     hclBoneSpaceSkinPOperator(hkFinishLoadedObjectFlag flag) : hclBoneSpaceSkinOperator(flag), m_localPs(flag), m_localUnpackedPs(flag) {}
-    hclBoneSpaceSkinPOperator() : hclBoneSpaceSkinOperator(HCL_OPERATOR_BONESPACE_SKIN_P) {}
+    hclBoneSpaceSkinPOperator();
     virtual ~hclBoneSpaceSkinPOperator();
     virtual unsigned int spuElfsSupported() const;
     virtual hkBool spuSupported(const hclClothInstance *) const;

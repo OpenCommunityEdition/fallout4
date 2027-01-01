@@ -20,46 +20,47 @@ namespace nsContainerMenu {
 
 class ConfirmTakeAllTheThingsCallback : public IMessageBoxCallback {
 public:
-    ConfirmTakeAllTheThingsCallback(ContainerMenuBase * apThisMenu);
+    ConfirmTakeAllTheThingsCallback(ContainerMenuBase *apThisMenu);
     virtual void operator()(char acButtonPressed);
-    ContainerMenuBase * pThisMenu;  // 0x10
+    ContainerMenuBase *pThisMenu;
 };
 
 class BatteryCollector {
 public:
     struct Data {
-        Data(unsigned int auiCount, TESBoundObject * apObj, unsigned int auiStackID);
-        unsigned int uiCount;  // 0x0
-        TESBoundObject * pObj;  // 0x8
-        unsigned int uiStackID;  // 0x10
+        Data(unsigned int auiCount, TESBoundObject *apObj, unsigned int auiStackID);
+        unsigned int uiCount;
+        TESBoundObject *pObj;
+        unsigned int uiStackID;
     };
     BatteryCollector();
-    BSContainer::ForEachResult operator()(const BGSInventoryItem::Stack & arItem);
-    BSContainer::ForEachResult operator()(const BGSInventoryItem & arItem);
-    BSTArray<nsContainerMenu::BatteryCollector::Data, BSTArrayHeapAllocator> ItemDataA;  // 0x0
+    BSContainer::ForEachResult operator()(const BGSInventoryItem::Stack &arItem);
+    BSContainer::ForEachResult operator()(const BGSInventoryItem &arItem);
+    BSTArray<nsContainerMenu::BatteryCollector::Data, BSTArrayHeapAllocator> ItemDataA;
 private:
-    const BGSInventoryItem * pCurrItem;  // 0x18
-    unsigned int uiStackID;  // 0x20
+    const BGSInventoryItem *pCurrItem;
+    unsigned int uiStackID;
 };
 
 class CanPickPocketAliasChecker : public TESObjectREFRDef::IAliasFunctor {
 public:
     CanPickPocketAliasChecker();
     bool QCanPickpocket() const;
-    virtual BSContainer::ForEachResult operator()(const BGSRefAlias & arRefAlias);
+    virtual BSContainer::ForEachResult operator()(const BGSRefAlias &arRefAlias);
 private:
-    bool bCanPickPocket;  // 0x8
+    bool bCanPickPocket;
 };
 
 class ValidFunc : public ContainerMenuBase::IValidFunc {
     ValidFunc(const nsContainerMenu::ValidFunc &);
 public:
-    ValidFunc(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahInventoryRef, ContainerMenuBase & arMenu, ContainerMenuMode aeMode);
-    virtual bool operator()(const BGSInventoryItem & arItem, unsigned int auiStackID) const;
+    ValidFunc(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahInventoryRef, ContainerMenuBase &arMenu,
+              ContainerMenuMode aeMode);
+    virtual bool operator()(const BGSInventoryItem &arItem, unsigned int auiStackID) const;
 private:
     nsContainerMenu::ValidFunc & operator=(const nsContainerMenu::ValidFunc &);
-    ContainerMenuMode eMode;  // 0x18
-    int iDetectionLevel;  // 0x1c
+    ContainerMenuMode eMode;
+    int iDetectionLevel;
 };
 
 }  // namespace nsContainerMenu

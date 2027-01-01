@@ -18,16 +18,18 @@ public:
 
 class DisplayObjContainer : public Scaleform::GFx::InteractiveObject {
 public:
-    virtual Scaleform::GFx::DisplayObjectBase * AddDisplayObject(const Scaleform::GFx::CharPosInfo &, const Scaleform::GFx::ASString &, const Scaleform::ArrayLH<Scaleform::GFx::SwfEvent *, 260, Scaleform::ArrayDefaultPolicy> *, const void *, unsigned int, unsigned long, Scaleform::GFx::CharacterCreateInfo *, Scaleform::GFx::InteractiveObject *);
-    virtual void ExecuteImportedInitActions(Scaleform::GFx::MovieDef *);
-    virtual Scaleform::GFx::Sprite * GetHitArea() const;
-    virtual Scaleform::GFx::Sprite * GetHitAreaHolder() const;
+    virtual Scaleform::GFx::DisplayObjectBase * AddDisplayObject(const Scaleform::GFx::CharPosInfo &, const Scaleform::GFx::ASString &, const Scaleform::ArrayLH<Scaleform::GFx::SwfEvent *, 260, Scaleform::ArrayDefaultPolicy> *, const void *, unsigned int, unsigned long, Scaleform::GFx::CharacterCreateInfo *, Scaleform::GFx::InteractiveObject *) {
+        return 0;
+    }
+    virtual void ExecuteImportedInitActions(Scaleform::GFx::MovieDef *) { }
+    virtual Scaleform::GFx::Sprite * GetHitArea() const { return 0; }
+    virtual Scaleform::GFx::Sprite * GetHitAreaHolder() const { return 0; }
     virtual void OnInsertionAsLevel(int);
     virtual void CreateAndReplaceDisplayObject(const Scaleform::GFx::CharPosInfo &, const Scaleform::GFx::ASString &, Scaleform::GFx::DisplayObjectBase **);
     DisplayObjContainer(Scaleform::GFx::MovieDefImpl *, Scaleform::GFx::ASMovieRootBase *, Scaleform::GFx::InteractiveObject *, Scaleform::GFx::ResourceId);
     virtual ~DisplayObjContainer();
     virtual Scaleform::Render::Rect<float> GetBounds(const Scaleform::Render::Matrix2x4<float> &) const;
-    virtual Scaleform::GFx::CharacterDef * GetCharacterDef() const;
+    virtual Scaleform::GFx::CharacterDef * GetCharacterDef() const { return 0; }
     virtual void PropagateScale9GridExists();
     virtual void SetScale9Grid(const Scaleform::Render::Rect<float> &);
     virtual Scaleform::Render::Rect<float> GetRectBounds(const Scaleform::Render::Matrix2x4<float> &) const;
@@ -36,11 +38,17 @@ public:
     void ClearDisplayList();
     bool Contains(Scaleform::GFx::DisplayObjectBase *) const;
     virtual void ForceShutdown();
-    Scaleform::GFx::DisplayObjectBase * GetCharacterAtDepth(int, bool *);
+    Scaleform::GFx::DisplayObjectBase * GetCharacterAtDepth(int index, bool * pbool) {
+        return mDisplayList.GetDisplayObjectAtDepth(index, pbool);
+    }
     Scaleform::GFx::DisplayObjectBase * GetCharacterAtDepth(int);
     Scaleform::GFx::DisplayObjectBase * GetChildAt(unsigned int) const;
-    Scaleform::GFx::DisplayObjectBase * GetChildByName(const Scaleform::GFx::ASString &) const;
-    __int64 GetChildIndex(Scaleform::GFx::DisplayObjectBase *) const;
+    Scaleform::GFx::DisplayObjectBase * GetChildByName(const Scaleform::GFx::ASString & asString) const {
+        return mDisplayList.GetDisplayObjectByName(asString, true);
+    }
+    __int64 GetChildIndex(Scaleform::GFx::DisplayObjectBase * pdisplayObjectBase) const {
+        return mDisplayList.FindDisplayIndex(pdisplayObjectBase);
+    }
     Scaleform::GFx::ResourceId GetIdAtDepth(int);
     int GetLargestDepthInUse() const;
     unsigned int GetNumChildren() const;
@@ -55,8 +63,8 @@ public:
     void RemoveDisplayObject();
     void RemoveDisplayObject(int, Scaleform::GFx::ResourceId);
     void VisitChildren(Scaleform::GFx::DisplayList::MemberVisitor *) const;
-    const Scaleform::GFx::DisplayList & GetDisplayList() const;
-    Scaleform::GFx::DisplayList & GetDisplayList();
+    const Scaleform::GFx::DisplayList & GetDisplayList() const { return mDisplayList; }
+    Scaleform::GFx::DisplayList & GetDisplayList() { return mDisplayList; }
     void GetChildDescTree(Scaleform::AmpMovieObjectDesc *, Scaleform::MemoryHeap *) const;
     void FillTabableArray(Scaleform::GFx::InteractiveObject::FillTabableParams *);
     void DumpDisplayList(int, const char *);

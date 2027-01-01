@@ -1,11 +1,15 @@
 #pragma once
 #include <windows.h>
+#include "bscore/bsassert.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstevent.h"
 #include "bscore/scrapheap.h"
 #include "bssystem/bspackedtaskqueue.h"
 #include "bssystemutilities/bssavedatasystemutilityimage.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
+
+#undef BS_FILE
+#define BS_FILE "g:\\_F4\\Code\\GameSln\\Game/Misc/Main.h"
 
 class Actor;
 class BGSLoadGameBuffer;
@@ -170,10 +174,12 @@ public:
     static NiNode *WaterLODNode();
 
     static void SetSceneIsComplex(bool abComplex) {
-        if (abComplex)
+        if (abComplex) {
             BSAtomicIncrement(iSceneIsComplex);
-        else
+        } else {
+            BSASSERT(289, iSceneIsComplex > 0, "SetSceneIsComplex( false ) clearing non-complex scene");
             BSAtomicDecrement(iSceneIsComplex);
+        }
     }
 
     static bool GetSceneIsComplex() { return iSceneIsComplex != 0; }

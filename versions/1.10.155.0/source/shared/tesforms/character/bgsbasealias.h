@@ -46,9 +46,10 @@ public:
     virtual void ClearExternalQuest() = 0;
     virtual void UpdateFromExternalAlias() const = 0;
     virtual BGSBaseAlias *GetLinkedAlias() const = 0;
-    BGSBaseAlias(TESQuest *apQuest, unsigned int aiID, const BSFixedString &aName);
-    BGSBaseAlias(TESQuest *apQuest, unsigned int aiID);
-    BGSBaseAlias();
+    BGSBaseAlias(TESQuest *apQuest, unsigned int aiID, const BSFixedString &aName)
+        : AliasName(aName), pOwningQuest(apQuest), uiAliasID(aiID), uiFlags(0), eFillType(0) {}
+    BGSBaseAlias(TESQuest *apQuest, unsigned int aiID) : pOwningQuest(apQuest), uiAliasID(aiID), uiFlags(0), eFillType(0) {}
+    BGSBaseAlias() : pOwningQuest(0), uiAliasID(uiInvalidAliasIDC), uiFlags(0), eFillType(0) {}
     unsigned int QFillType() const { return eFillType; }
     unsigned int QID() const { return uiAliasID; }
     void SetID(TESQuest *, unsigned int);
@@ -57,7 +58,7 @@ public:
     void SetName(const BSFixedString &aName) { AliasName = aName; }
     bool QReservesForm() const { return uiFlags & 1; }
     bool QOptional() const { return (uiFlags >> 1) & 1; }
-    bool QSceneOptional() const;
+    bool QSceneOptional() const { return (uiFlags >> 24) & 1; }
     bool QQuestObject() const { return (uiFlags >> 2) & 1; }
     bool QAllowReuse() const { return (uiFlags >> 3) & 1; }
     bool QAllowDead() const { return (uiFlags >> 4) & 1; }
@@ -72,7 +73,7 @@ public:
     bool QFindClosestToPlayer() const { return (uiFlags >> 13) & 1; }
     bool QIsForcedFromAlias() const { return (uiFlags >> 11) & 1; }
     bool QInitiallyDisabled() const { return (uiFlags >> 15) & 1; }
-    bool QAllowCleared() const;
+    bool QAllowCleared() const { return (uiFlags >> 16) & 1; }
     bool QClearNameOnRemove() const { return (uiFlags >> 17) & 1; }
     bool QActorsOnly() const { return (uiFlags >> 18) & 1; }
     bool QTransient() const { return (uiFlags >> 19) & 1; }
@@ -85,11 +86,54 @@ public:
         else
             uiFlags &= ~0x800;
     }
-    unsigned int QForceToAlias() const;
-    void RemoveFromLinkedExternalMap();
-    void UpdateLinkedAliases() const;
-    void LinkToAlias(BGSBaseAlias *apAlias);
-    void DetachFromAlias(BGSBaseAlias *apAlias);
+    unsigned int QForceToAlias() const {
+        unsigned int uialias = uiInvalidAliasIDC;
+        AllForceIntoMap.GetAt(this, uialias);
+        return uialias;
+    }
+    void RemoveFromLinkedExternalMap() {
+        DetachFromAlias(GetLinkedAlias());
+        BSTArray<BGSBaseAlias *, BSTArrayHeapAllocator> *plinks;
+        if (AllLinkedExternalMap.GetAt(this, plinks) && plinks) {
+            AllLinkedExternalMap.Remove(this);
+            delete plinks;
+        }
+    }
+    void UpdateLinkedAliases() const {
+        BSTArray<BGSBaseAlias *, BSTArrayHeapAllocator> *plinks = 0;
+        AllLinkedExternalMap.GetAt(this, plinks);
+        if (plinks) {
+            plinks->ForEach([](BGSBaseAlias *apAlias) -> BSContainer::ForEachResult {
+                if (apAlias)
+                    apAlias->UpdateFromExternalAlias();
+                return BSContainer::Continue;
+            });
+        }
+    }
+    void LinkToAlias(BGSBaseAlias *apAlias) {
+        if (apAlias) {
+            BSTArray<BGSBaseAlias *, BSTArrayHeapAllocator> *plinks;
+            if (!AllLinkedExternalMap.GetAt(apAlias, plinks) || !plinks) {
+                plinks = new BSTArray<BGSBaseAlias *, BSTArrayHeapAllocator>;
+                AllLinkedExternalMap.SetAt(apAlias, plinks);
+            }
+            AddUnique(*plinks, this);
+            UpdateFromExternalAlias();
+        }
+    }
+    void DetachFromAlias(BGSBaseAlias *apAlias) {
+        if (apAlias) {
+            BSTArray<BGSBaseAlias *, BSTArrayHeapAllocator> *plinks = 0;
+            AllLinkedExternalMap.GetAt(apAlias, plinks);
+            if (plinks) {
+                RemoveFirstEqual(*plinks, this);
+                if (plinks->QEmpty()) {
+                    AllLinkedExternalMap.Remove(apAlias);
+                    delete plinks;
+                }
+            }
+        }
+    }
 protected:
     bool CheckFlags(unsigned int auiFlags) const { return (uiFlags & auiFlags) != 0; }
     void SetFlags(unsigned int auiFlags, bool abVal) {

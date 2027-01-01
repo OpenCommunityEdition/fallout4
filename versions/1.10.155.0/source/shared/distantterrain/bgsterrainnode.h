@@ -81,23 +81,23 @@ public:
     };
     BGSTerrainNode(BGSTerrainManager * apManager, BGSTerrainNode * apParent, const short asBaseCellX, const short asBaseCellY, const unsigned int aiLevel);
     ~BGSTerrainNode();
-    BGSTerrainManager * GetManager();
-    bool QState(const BGSTerrainNode::NodeState aeStateBit) const;
-    void SetDummyNode();
+    BGSTerrainManager *GetManager() { return pManager; }
+    bool QState(const BGSTerrainNode::NodeState aeStateBit) const { return (uiNodeState & aeStateBit) != 0; }
+    void SetDummyNode() { uiNodeState = 1; }
     void SetLandState(const BGSTerrainNode::NodeState aeStateBit);
     void SetObjectState(const BGSTerrainNode::NodeState aeStateBit);
     void SetTreeState(const BGSTerrainNode::NodeState aeStateBit);
     void SetCloudState(const BGSTerrainNode::NodeState);
     void SetFadeState(const BGSTerrainNode::NodeState aeStateBit);
     void ClearState(const BGSTerrainNode::NodeState aeStateBit);
-    bool QTerrainIsSplit() const;
-    bool QIsFading() const;
+    bool QTerrainIsSplit() const { return (uiNodeState >> 3) & 1; }
+    bool QIsFading() const { return (uiNodeState & 0x38000) != 0; }
     void SetNeedsUpdate(const bool abUpdate);
     void SetNeedsTreeVisUpdate(const bool abUpdate);
     bool QUseInvertedFadePattern() const;
-    BGSTerrainNode * QParent();
-    bool QHasChildren();
-    BGSTerrainNode * QChild(const unsigned int auiChild);
+    BGSTerrainNode *QParent() { return pParent; }
+    bool QHasChildren() { return pChildren != 0; }
+    BGSTerrainNode *QChild(const unsigned int auiChild) { return pChildren ? &pChildren[auiChild] : 0; }
     void Update(const NiPoint3 & aViewPos, TESObjectCELL * apCurrentCell, const unsigned int aeUpdateWhat);
     bool UpdateTerrain(const NiPoint3 & aViewPosition, const bool abNodeVisibleStrict, const bool abNodeVisibleLoose);
     bool UpdateBlocks(const NiPoint3 & aViewPosition, const bool abNodeVisibleStrict, const bool abNodeVisibleLoose, const bool abUpdateObjects, const bool abUpdateVisibility);
@@ -105,9 +105,9 @@ public:
     void StartFade(const BGSTerrainNode::NodeState aeFadeState);
     void StartFadeRecurse(const BGSTerrainNode::NodeState aeFadeState);
     void UpdateFade();
-    short GetX() const;
-    short GetY() const;
-    unsigned int GetLevel() const;
+    short GetX() const { return sBaseCellX; }
+    short GetY() const { return sBaseCellY; }
+    unsigned int GetLevel() const { return (uiNodeState >> 21) & 0x3FC; }
     void SetLevel(const unsigned int auiLevel);
     void UnloadData(BGSTerrainNode::CONTENT_TYPE aeDataToUnload);
     void UnloadDataRecurse(BGSTerrainNode::CONTENT_TYPE aeDataToUnload);
@@ -118,13 +118,21 @@ public:
     BGSTerrainNode * GetNodeForPoint(const NiPoint3 & aPoint, const unsigned int auiLevel);
     void UpdateWaterVisibility(NiNode * apWaterNode);
     void UpdateBlockVisibility();
-    void SetChunk(BSResource::RHandleType<BSResource::Entry<BGSTerrainChunk *, BSResource::EntryDBTraits<BGSBtrDB::DBTraits, BSResource::EntryDB<BGSBtrDB::DBTraits> >::CArgs>, BSResource::EntryDB<BGSBtrDB::DBTraits> > & arChunk);
-    void SetBlock(BSResource::RHandleType<BSResource::Entry<BGSDistantObjectBlock *, BSResource::EntryDBTraits<BGSBtoDB::DBTraits, BSResource::EntryDB<BGSBtoDB::DBTraits> >::CArgs>, BSResource::EntryDB<BGSBtoDB::DBTraits> > & arBlock);
-    BSResource::RHandleType<BSResource::Entry<BGSTerrainChunk *, BSResource::EntryDBTraits<BGSBtrDB::DBTraits, BSResource::EntryDB<BGSBtrDB::DBTraits> >::CArgs>, BSResource::EntryDB<BGSBtrDB::DBTraits> > & QChunk();
-    BSResource::RHandleType<BSResource::Entry<BGSDistantObjectBlock *, BSResource::EntryDBTraits<BGSBtoDB::DBTraits, BSResource::EntryDB<BGSBtoDB::DBTraits> >::CArgs>, BSResource::EntryDB<BGSBtoDB::DBTraits> > & QBlock();
+    void SetChunk(BSResource::RHandleType<BSResource::Entry<BGSTerrainChunk *, BSResource::EntryDBTraits<BGSBtrDB::DBTraits, BSResource::EntryDB<BGSBtrDB::DBTraits> >::CArgs>, BSResource::EntryDB<BGSBtrDB::DBTraits> > &arChunk) {
+        ChunkHandle = arChunk;
+    }
+    void SetBlock(BSResource::RHandleType<BSResource::Entry<BGSDistantObjectBlock *, BSResource::EntryDBTraits<BGSBtoDB::DBTraits, BSResource::EntryDB<BGSBtoDB::DBTraits> >::CArgs>, BSResource::EntryDB<BGSBtoDB::DBTraits> > &arBlock) {
+        BlockHandle = arBlock;
+    }
+    BSResource::RHandleType<BSResource::Entry<BGSTerrainChunk *, BSResource::EntryDBTraits<BGSBtrDB::DBTraits, BSResource::EntryDB<BGSBtrDB::DBTraits> >::CArgs>, BSResource::EntryDB<BGSBtrDB::DBTraits> > &QChunk() {
+        return ChunkHandle;
+    }
+    BSResource::RHandleType<BSResource::Entry<BGSDistantObjectBlock *, BSResource::EntryDBTraits<BGSBtoDB::DBTraits, BSResource::EntryDB<BGSBtoDB::DBTraits> >::CArgs>, BSResource::EntryDB<BGSBtoDB::DBTraits> > &QBlock() {
+        return BlockHandle;
+    }
     BSResource::RHandleType<BSResource::Entry<BGSDistantObjectBlock *, BSResource::EntryDBTraits<BGSBtoDB::DBTraits, BSResource::EntryDB<BGSBtoDB::DBTraits> >::CArgs>, BSResource::EntryDB<BGSBtoDB::DBTraits> > & QMapBlock();
-    BGSTerrainManager * QManager();
-    unsigned int QNodeNumber();
+    BGSTerrainManager *QManager() { return pManager; }
+    unsigned int QNodeNumber() { return uiNodeNumber; }
     static float DistToSquareSq(const NiPoint2 & aCenter, const float afWidth, const NiPoint2 & aPt);
     void SetMapMode();
     void LeaveMapMode();

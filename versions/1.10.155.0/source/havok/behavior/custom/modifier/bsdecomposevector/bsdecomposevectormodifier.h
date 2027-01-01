@@ -17,7 +17,7 @@ public:
 protected:
     BSDecomposeVectorModifier(const BSDecomposeVectorModifier &);
 public:
-    BSDecomposeVectorModifier(hkFinishLoadedObjectFlag flag) : hkbModifier(flag) {}
+    BSDecomposeVectorModifier(hkFinishLoadedObjectFlag flag);
     BSDecomposeVectorModifier();
     virtual hkbNode * cloneNode(hkbBehaviorGraph &) const;
     virtual void update(const hkbContext &, float);

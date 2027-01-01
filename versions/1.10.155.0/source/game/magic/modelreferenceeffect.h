@@ -48,7 +48,7 @@ public:
     virtual void LoadGame(BGSLoadGameBuffer *apLoadGameBuffer);
     virtual BSEventNotifyControl ProcessEvent(const BSAnimationGraphEvent &, BSTEventSource<BSAnimationGraphEvent> *);
     BGSArtObject *QArtObject() const { return pArtObject; }
-    bool IsFlagSet(ModelReferenceEffect::Flags aeFlag) const { return (uiFlags &aeFlag) != 0; }
+    bool IsFlagSet(ModelReferenceEffect::Flags aeFlag) const { return (uiFlags & aeFlag) != 0; }
 
     void SetFlag(ModelReferenceEffect::Flags aeFlag, bool abValue) {
         if (abValue)
@@ -65,7 +65,9 @@ protected:
     void SwitchFirstThirdPerson();
     bool CheckArtReady();
 private:
-    virtual void PostChangeAnimationManager(const BSTSmartPointer<BSAnimationGraphManager, BSTSmartPointerIntrusiveRefCount> &arspNewAnimGraphMgr, const BSTSmartPointer<BSAnimationGraphManager, BSTSmartPointerIntrusiveRefCount> &arspOldAnimGraphMgr);
+    virtual void PostChangeAnimationManager(
+                                            const BSTSmartPointer<BSAnimationGraphManager, BSTSmartPointerIntrusiveRefCount> &arspNewAnimGraphMgr,
+                                            const BSTSmartPointer<BSAnimationGraphManager, BSTSmartPointerIntrusiveRefCount> &arspOldAnimGraphMgr);
     virtual bool CreateAnimationChannels(BSScrapArray<BSTSmartPointer<BSAnimationGraphChannel, BSTSmartPointerIntrusiveRefCount> > &arChannelA);
     virtual bool SetupAnimEventSinks(const BSTSmartPointer<BShkbAnimationGraph, BSTSmartPointerIntrusiveRefCount> &arspAnimGraph);
     void RestoreLoadedAnimationData();

@@ -2,6 +2,7 @@
 #include "game/ai/combat/combatdefs.h"
 #include "game/ai/combat/combatobject.h"
 #include "shared/tesforms/objects/bgsobjectinstance.h"
+#include "shared/tesforms/objects/tesobjectweap.h"
 
 class ActorValueInfo;
 class BGSEquipSlot;
@@ -27,7 +28,6 @@ class TESAmmo;
 class TESForm;
 class TESObjectARMO;
 class TESObjectLIGH;
-class TESObjectWEAP;
 template <class T, class U> class CombatInventoryItemMagicT;
 template <class T> class BGSObjectInstanceT;
 
@@ -165,7 +165,10 @@ public:
     virtual void SaveGame(BGSSaveFormBuffer * apSaveGameBuffer) const;
     virtual void LoadGame(BGSLoadFormBuffer * apLoadGameBuffer);
     virtual unsigned int GetObjectType() const;
-    static unsigned int GetClassType();
+    static unsigned int GetClassType() {
+        static unsigned int uiclassType = CombatObjectBase::GenerateClassType("CombatInventoryItemMelee");
+        return uiclassType;
+    }
 protected:
     virtual CombatInventoryItem::TYPE GetType() const;
     virtual CombatInventoryItem::TYPE GetEquipType(unsigned int auiSlotIndex) const;
@@ -190,7 +193,10 @@ public:
     virtual void SaveGame(BGSSaveFormBuffer * apSaveGameBuffer) const;
     virtual void LoadGame(BGSLoadFormBuffer * apLoadGameBuffer);
     virtual unsigned int GetObjectType() const;
-    static unsigned int GetClassType();
+    static unsigned int GetClassType() {
+        static unsigned int uiclassType = CombatObjectBase::GenerateClassType("CombatInventoryItemRanged");
+        return uiclassType;
+    }
 protected:
     virtual CombatInventoryItem::TYPE GetType() const;
     virtual CombatInventoryItem::TYPE GetEquipType(unsigned int auiSlotIndex) const;
@@ -207,7 +213,10 @@ public:
     virtual CombatInventoryItemThrown * Clone() const;
     virtual bool CheckBusy(CombatController * apCombatController) const;
     virtual unsigned int GetObjectType() const;
-    static unsigned int GetClassType();
+    static unsigned int GetClassType() {
+        static unsigned int uiclassType = CombatObjectBase::GenerateClassType("CombatInventoryItemThrown");
+        return uiclassType;
+    }
 };
 
 class CombatInventoryItemGrenade : public CombatInventoryItemThrown {
@@ -217,7 +226,10 @@ public:
     virtual float GetEquipRange() const;
     virtual CombatInventoryItemGrenade * Clone() const;
     virtual unsigned int GetObjectType() const;
-    static unsigned int GetClassType();
+    static unsigned int GetClassType() {
+        static unsigned int uiclassType = CombatObjectBase::GenerateClassType("CombatInventoryItemGrenade");
+        return uiclassType;
+    }
 protected:
     virtual CombatInventoryItem::CATEGORY GetCategory() const;
 };
@@ -236,7 +248,10 @@ public:
     virtual void SaveGame(BGSSaveFormBuffer * apSaveGameBuffer) const;
     virtual void LoadGame(BGSLoadFormBuffer * apLoadGameBuffer);
     virtual unsigned int GetObjectType() const;
-    static unsigned int GetClassType();
+    static unsigned int GetClassType() {
+        static unsigned int uiclassType = CombatObjectBase::GenerateClassType("CombatInventoryItemShield");
+        return uiclassType;
+    }
 protected:
     virtual CombatInventoryItem::TYPE GetType() const;
     virtual CombatInventoryItem::CATEGORY GetCategory() const;
@@ -251,7 +266,10 @@ public:
     virtual CombatInventoryItemOneHandedBlock * Clone() const;
     virtual bool CheckShouldEquip(CombatController * apCombatController) const;
     virtual unsigned int GetObjectType() const;
-    static unsigned int GetClassType();
+    static unsigned int GetClassType() {
+        static unsigned int uiclassType = CombatObjectBase::GenerateClassType("CombatInventoryItemOneHandedBlock");
+        return uiclassType;
+    }
 protected:
     virtual CombatInventoryItem::CATEGORY GetCategory() const;
 };
@@ -271,7 +289,10 @@ public:
     virtual void SaveGame(BGSSaveFormBuffer * apSaveGameBuffer) const;
     virtual void LoadGame(BGSLoadFormBuffer * apLoadGameBuffer);
     virtual unsigned int GetObjectType() const;
-    static unsigned int GetClassType();
+    static unsigned int GetClassType() {
+        static unsigned int uiclassType = CombatObjectBase::GenerateClassType("CombatInventoryItemTorch");
+        return uiclassType;
+    }
 protected:
     virtual CombatInventoryItem::TYPE GetType() const;
     virtual CombatInventoryItem::TYPE GetEquipType(unsigned int) const;
@@ -308,7 +329,10 @@ public:
     virtual bool IsValid() const;
     virtual void SaveGame(BGSSaveFormBuffer * apSaveGameBuffer) const;
     virtual void LoadGame(BGSLoadFormBuffer * apLoadGameBuffer);
-    static unsigned int GetClassType();
+    static unsigned int GetClassType() {
+        static unsigned int uiclassType = CombatObjectBase::GenerateClassType("CombatInventoryItemMagic");
+        return uiclassType;
+    }
 protected:
     virtual CombatInventoryItem::TYPE GetType() const;
     virtual CombatInventoryItem::TYPE GetEquipType(unsigned int auiSlotIndex) const;
@@ -324,7 +348,10 @@ public:
     CombatInventoryItemStaff(TESForm * apItem, float afScore);
     CombatInventoryItemStaff();
     virtual MagicItem * GetMagic() const;
-    static unsigned int GetClassType();
+    static unsigned int GetClassType() {
+        static unsigned int uiclassType = CombatObjectBase::GenerateClassType("CombatInventoryItemStaff");
+        return uiclassType;
+    }
 protected:
     virtual CombatInventoryItem::TYPE GetType() const;
 };
@@ -334,7 +361,10 @@ public:
     CombatInventoryItemPotion(TESForm * apItem, float afScore);
     CombatInventoryItemPotion();
     virtual bool CheckBusy(CombatController *) const;
-    static unsigned int GetClassType();
+    static unsigned int GetClassType() {
+        static unsigned int uiclassType = CombatObjectBase::GenerateClassType("CombatInventoryItemPotion");
+        return uiclassType;
+    }
 protected:
     virtual CombatInventoryItem::TYPE GetType() const;
 };
@@ -343,7 +373,10 @@ class CombatInventoryItemScroll : public CombatInventoryItemMagic {
 public:
     CombatInventoryItemScroll(TESForm * apItem, float afScore);
     CombatInventoryItemScroll();
-    static unsigned int GetClassType();
+    static unsigned int GetClassType() {
+        static unsigned int uiclassType = CombatObjectBase::GenerateClassType("CombatInventoryItemScroll");
+        return uiclassType;
+    }
 protected:
     virtual CombatInventoryItem::TYPE GetType() const;
 };

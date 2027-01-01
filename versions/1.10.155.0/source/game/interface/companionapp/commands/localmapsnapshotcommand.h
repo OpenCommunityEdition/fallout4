@@ -6,5 +6,5 @@ class PipboyCommandResult;
 class LocalMapSnapshotCommand : public PipboyCommand {
 public:
     LocalMapSnapshotCommand(unsigned int auiId);
-    virtual const PipboyCommandResult * DoExecute();
+    virtual const PipboyCommandResult *DoExecute();
 };

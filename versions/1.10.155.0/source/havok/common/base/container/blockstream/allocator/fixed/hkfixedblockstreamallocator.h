@@ -9,7 +9,7 @@
 struct hkContainerHeapAllocator;
 namespace hkBlockStreamBase { struct Block; }
 
-class hkFixedBlockStreamAllocator : public hkBlockStreamAllocator {
+class __declspec(align(16)) hkFixedBlockStreamAllocator : public hkBlockStreamAllocator {
 public:
     HK_DECLARE_CLASS_ALLOCATOR(hkFixedBlockStreamAllocator);
     virtual void blockAllocBatch(hkBlockStreamBase::Block **, int);
@@ -28,7 +28,7 @@ private:
     void rebuildFreelist();
 public:
     hkCriticalSection m_criticalSection;
-    hkBlockStreamBase::Block *m_blocks;
+    __declspec(align(16)) hkBlockStreamBase::Block *m_blocks;
     hkArray<hkBlockStreamBase::Block *, hkContainerHeapAllocator> m_freeList;
     int m_capacity;
     int m_minFreeListSize;

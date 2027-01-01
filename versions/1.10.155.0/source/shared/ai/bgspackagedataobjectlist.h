@@ -81,8 +81,12 @@ public:
     BSTArrayIterator<ObjectListItem> Begin();
     BSTArrayConstIterator<ObjectListItem> End() const;
 private:
+    friend class BGSPackageDataObjectList;
+
     BGSPackageDataObjectList * ObjList;  // 0x0
 };
+
+extern const BSFixedString kPackageDataObjectListTypeName;
 
 class BGSPackageDataObjectList : public BGSNamedPackageData<IAITarget> {
 public:
@@ -91,12 +95,12 @@ public:
     };
     typedef BSTArray<ObjectListItem, BSTArrayHeapAllocator> ObjectListItemArray;
     BGSPackageDataObjectList();
-    virtual ~BGSPackageDataObjectList();
+    virtual ~BGSPackageDataObjectList() {}
     virtual void Copy(const IPackageData * apSource);
     virtual bool Compare(const IPackageData * apCompare) const;
     virtual void Load(TESFile * apFile);
-    virtual const BSFixedString & QType() const;
-    static const BSFixedString & QTypeS();
+    virtual const BSFixedString &QType() const { return kPackageDataObjectListTypeName; }
+    static const BSFixedString &QTypeS() { return kPackageDataObjectListTypeName; }
     virtual void InitItem(TESForm *);
     virtual void GetDescription(BSStringT<char, -1, DynamicMemoryManagementPol> &, TESForm *) const;
     virtual bool Validate(BGSPackageDataValidationContext & arContext) const;

@@ -8,8 +8,8 @@ namespace {
 
 struct InitParams {
     InitParams(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >, bool);
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hFurnitureRef;  // 0x0
-    bool Sleeping;  // 0x4
+    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hFurnitureRef;
+    bool Sleeping;
 };
 
 }  // namespace

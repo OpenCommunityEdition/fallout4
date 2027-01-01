@@ -18,26 +18,30 @@ struct AllocAddrNode : public Scaleform::ListNode<Scaleform::AllocAddrNode> {
 class AllocAddr {
 public:
     struct SizeAccessor {
-        static unsigned __int64 GetKey(const Scaleform::AllocAddrNode *);
-        static const Scaleform::AllocAddrNode * GetChild(const Scaleform::AllocAddrNode *, unsigned __int64);
-        static Scaleform::AllocAddrNode * GetChild(Scaleform::AllocAddrNode *, unsigned __int64);
-        static Scaleform::AllocAddrNode ** GetChildPtr(Scaleform::AllocAddrNode *, unsigned __int64);
-        static const Scaleform::AllocAddrNode * GetParent(const Scaleform::AllocAddrNode *);
-        static Scaleform::AllocAddrNode * GetParent(Scaleform::AllocAddrNode *);
-        static void SetParent(Scaleform::AllocAddrNode *, Scaleform::AllocAddrNode *);
-        static void SetChild(Scaleform::AllocAddrNode *, unsigned __int64, Scaleform::AllocAddrNode *);
-        static void ClearLinks(Scaleform::AllocAddrNode *);
+        static UPInt GetKey(const AllocAddrNode *node) { return node->Size; }
+        static AllocAddrNode *GetChild(AllocAddrNode *node, UPInt i) { return node->SizeChild[i]; }
+        static const AllocAddrNode *GetChild(const AllocAddrNode *node, UPInt i) { return node->SizeChild[i]; }
+        static AllocAddrNode **GetChildPtr(AllocAddrNode *node, UPInt i) { return &node->SizeChild[i]; }
+
+        static AllocAddrNode *GetParent(AllocAddrNode *node) { return node->SizeParent; }
+        static const AllocAddrNode *GetParent(const AllocAddrNode *node) { return node->SizeParent; }
+
+        static void SetParent(AllocAddrNode *node, AllocAddrNode *parent) { node->SizeParent = parent; }
+        static void SetChild(AllocAddrNode *node, UPInt i, AllocAddrNode *child) { node->SizeChild[i] = child; }
+        static void ClearLinks(AllocAddrNode *node) { node->SizeParent = node->SizeChild[0] = node->SizeChild[1] = 0; }
     };
     struct AddrAccessor {
-        static unsigned __int64 GetKey(const Scaleform::AllocAddrNode *);
-        static const Scaleform::AllocAddrNode * GetChild(const Scaleform::AllocAddrNode *, unsigned __int64);
-        static Scaleform::AllocAddrNode * GetChild(Scaleform::AllocAddrNode *, unsigned __int64);
-        static Scaleform::AllocAddrNode ** GetChildPtr(Scaleform::AllocAddrNode *, unsigned __int64);
-        static const Scaleform::AllocAddrNode * GetParent(const Scaleform::AllocAddrNode *);
-        static Scaleform::AllocAddrNode * GetParent(Scaleform::AllocAddrNode *);
-        static void SetParent(Scaleform::AllocAddrNode *, Scaleform::AllocAddrNode *);
-        static void SetChild(Scaleform::AllocAddrNode *, unsigned __int64, Scaleform::AllocAddrNode *);
-        static void ClearLinks(Scaleform::AllocAddrNode *);
+        static UPInt GetKey(const AllocAddrNode *node) { return node->Addr; }
+        static AllocAddrNode *GetChild(AllocAddrNode *node, UPInt i) { return node->AddrChild[i]; }
+        static const AllocAddrNode *GetChild(const AllocAddrNode *node, UPInt i) { return node->AddrChild[i]; }
+        static AllocAddrNode **GetChildPtr(AllocAddrNode *node, UPInt i) { return &node->AddrChild[i]; }
+
+        static AllocAddrNode *GetParent(AllocAddrNode *node) { return node->AddrParent; }
+        static const AllocAddrNode *GetParent(const AllocAddrNode *node) { return node->AddrParent; }
+
+        static void SetParent(AllocAddrNode *node, AllocAddrNode *parent) { node->AddrParent = parent; }
+        static void SetChild(AllocAddrNode *node, UPInt i, AllocAddrNode *child) { node->AddrChild[i] = child; }
+        static void ClearLinks(AllocAddrNode *node) { node->AddrParent = node->AddrChild[0] = node->AddrChild[1] = 0; }
     };
     typedef Scaleform::AllocAddrNode FreeNode;
     typedef Scaleform::RadixTreeMulti<Scaleform::AllocAddrNode, Scaleform::AllocAddr::SizeAccessor> SizeTreeType;

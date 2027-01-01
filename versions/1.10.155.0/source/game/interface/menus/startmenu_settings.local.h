@@ -40,11 +40,11 @@ enum SETTINGS_OPTION {
 
 struct MarkAsShownFunctor {
     MarkAsShownFunctor(const nsStartMenu_Settings::MarkAsShownFunctor &);
-    MarkAsShownFunctor(Scaleform::GFx::Movie & arUIMovie, Scaleform::GFx::Value & arEntryList);
-    BSContainer::ForEachResult operator()(TESForm * apForm);
+    MarkAsShownFunctor(Scaleform::GFx::Movie &arUIMovie, Scaleform::GFx::Value &arEntryList);
+    BSContainer::ForEachResult operator()(TESForm *apForm);
     nsStartMenu_Settings::MarkAsShownFunctor & operator=(const nsStartMenu_Settings::MarkAsShownFunctor &);
-    Scaleform::GFx::Movie & rUIMovie;  // 0x0
-    Scaleform::GFx::Value & rEntryList;  // 0x8
+    Scaleform::GFx::Movie &rUIMovie;
+    Scaleform::GFx::Value &rEntryList;
 };
 
 }  // namespace nsStartMenu_Settings

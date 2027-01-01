@@ -4,7 +4,9 @@
 #include "bscore/bscoremath.h"
 #include "bscore/bscoremath.h"
 #include "bscore/bscoremath.h"
+#include "bscore/bscoremath.h"
 #include "bsmain/bspointerhandle.h"
+#include "shared/misc/handlemanager.h"
 #include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bspointerhandlemanager.h"
@@ -41,6 +43,7 @@ enum CHECK_STRAIGHT_PATH {
 
 }  // namespace CheckStraightPath
 
+// A set of flags of type T.
 // A set of flags of type T.
 // A set of flags of type T.
 // A set of flags of type T.

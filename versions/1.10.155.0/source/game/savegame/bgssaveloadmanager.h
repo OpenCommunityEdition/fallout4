@@ -188,8 +188,9 @@ public:
     void ChangeDisplayPlayerID(unsigned __int64 aNewID);
     void CreateNewPlayerID();
     void RemovePlayerID(unsigned __int64 aID);
-    bool HasMultipleCharacters();
-    virtual BSEventNotifyControl ProcessEvent(const SPECIALMenuEvent::NameChangedEvent &, BSTEventSource<SPECIALMenuEvent::NameChangedEvent> *);
+    bool HasMultipleCharacters() { return PlayerIDNameMap.QSize() > 1; }
+    virtual BSEventNotifyControl ProcessEvent(const SPECIALMenuEvent::NameChangedEvent &,
+                                              BSTEventSource<SPECIALMenuEvent::NameChangedEvent> *);
     BGSSaveLoadThread &QSaveLoadTasksThread() { return SaveLoadTasksThread; }
     bool HasQueuedSaveLoadTask();
     void CleanUpSaveLoadFile();
@@ -203,8 +204,8 @@ protected:
     BGSSaveLoadFileEntry *AddSaveGame(const SavefileMetadata &arSaveMetaData, int aiDeviceID);
     NiPointer<NiTexture> GetScreenShot(UI_SCREENSHOT_TYPE type) const;
     void SendSaveLoadMessageEvent(SaveLoadMessageType aeSaveLoadMessageType);
-    static void SysUtilSaveCompleteCallback(BSSaveDataSystemUtility::RESULT aeResult, BSSaveDataSystemUtilityFile *& apSaveDataFile);
-    static void SysUtilLoadCompleteCallback(BSSaveDataSystemUtility::RESULT aeResult, BSSaveDataSystemUtilityFile *& apSaveDataFile);
+    static void SysUtilSaveCompleteCallback(BSSaveDataSystemUtility::RESULT aeResult, BSSaveDataSystemUtilityFile *&apSaveDataFile);
+    static void SysUtilLoadCompleteCallback(BSSaveDataSystemUtility::RESULT aeResult, BSSaveDataSystemUtilityFile *&apSaveDataFile);
     static void SysUtilDeleteCompleteCallback(BSSaveDataSystemUtility::RESULT);
     BSTArray<BGSSaveLoadFileEntry *, BSTArrayHeapAllocator> SaveGameListA;
     bool bIsSaveListBuilt;

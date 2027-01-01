@@ -19,7 +19,7 @@ class FavoriteMissingComponentsConfirmCallback : public ExamineConfirmMenu::ICal
 public:
     FavoriteMissingComponentsConfirmCallback(RobotModMenu *, BSTArray<BSTTuple<TESBoundObject *, unsigned int>, BSTArrayHeapAllocator> &);
     virtual void OnAccept();
-    BSTArray<BSTTuple<TESBoundObject *, unsigned int>, BSTArrayHeapAllocator> RequiredItems;  // 0x10
+    BSTArray<BSTTuple<TESBoundObject *, unsigned int>, BSTArrayHeapAllocator> RequiredItems;
 };
 
 }  // namespace

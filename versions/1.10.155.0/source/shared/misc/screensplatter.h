@@ -55,8 +55,8 @@ public:
     static void Shutdown();
     static NiNode * CreateGeometry(unsigned short auiCount);
     static bool IsActiveSplatter();
-    static NiNode * GetCurrentRoot();
-    static NiCamera * GetCamera();
+    static NiNode *GetCurrentRoot() { return spRoot; }
+    static NiCamera *GetCamera() { return spCamera; }
 private:
     ScreenSplatter();
 protected:

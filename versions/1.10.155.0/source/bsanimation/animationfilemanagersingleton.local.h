@@ -1,8 +1,12 @@
 #pragma once
+#include "bsanimation/bsanimationgraphmanager.h"
+#include "bsanimation/bshkbanimationgraph.h"
+#include "bsanimation/bshkbhkxdb.h"
 #include "bscore/bstarray.h"
 #include "bsresource/bsresourceentrydb.h"
 #include "bssystem/bsfixedstring.h"
 #include "bssystem/bstsmartpointer.h"
+#include "havok/source/behavior/behavior/character/hkbanimationbindingset.h"
 #include "havok/source/common/base/types/hkrefptr.h"
 
 class BSAnimationDBData;
@@ -50,7 +54,7 @@ namespace {
 
 class LoadingHandleQueue {
 public:
-    unsigned int QSize() const;
+    unsigned int QSize() const { return LoadingHandleAndBindingQueue.QSize(); }
     void Push(const BSFixedString &, const BSFixedString &, const BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *, BSResource::EntryDBTraits<BShkbHkxDB::DBTraits, BSResource::EntryDB<BShkbHkxDB::DBTraits> >::CArgs>, BSResource::EntryDB<BShkbHkxDB::DBTraits> > &, const BSTSmartPointer<BShkbAnimationGraph, BSTSmartPointerIntrusiveRefCount> &, const BSTSmartPointer<BSAnimationGraphManager, BSTSmartPointerIntrusiveRefCount> &);
     bool Pop(const BSTSmartPointer<BShkbAnimationGraph, BSTSmartPointerIntrusiveRefCount> &);
     bool IsLoading(const BSFixedString &, const BSTSmartPointer<BSAnimationGraphManager, BSTSmartPointerIntrusiveRefCount> &) const;

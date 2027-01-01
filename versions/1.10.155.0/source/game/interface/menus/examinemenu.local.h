@@ -34,20 +34,20 @@ public:
     virtual void HandleEvent(const ButtonEvent *);
     bool QProcessInputEvent() const;
     void SetProcessInputEvent(bool);
-    const BSFixedString * QLastButtonPressed() const;
+    const BSFixedString *QLastButtonPressed() const;
 protected:
     InspectModeRepeatHandler & operator=(const InspectModeRepeatHandler &);
-    float RepeatTimer;  // 0x10
-    const float fRepeatRate;  // 0x14
-    const BSFixedString * pLastEvent;  // 0x18
-    bool ProcessInput;  // 0x20
+    float RepeatTimer;
+    const float fRepeatRate;
+    const BSFixedString *pLastEvent;
+    bool ProcessInput;
 };
 
 class ScrapItemCallback : public ExamineConfirmMenu::ICallback {
 public:
     ScrapItemCallback(ExamineMenu *, unsigned int);
     virtual void OnAccept();
-    unsigned int ItemIndex;  // 0x10
+    unsigned int ItemIndex;
 };
 
 class ExitCallback : public ExamineConfirmMenu::ICallback {
@@ -70,48 +70,49 @@ public:
     bool QShouldSplitStacks() const;
 private:
     ApplyChangesFunctor & operator=(const ApplyChangesFunctor &);
-    BGSObjectInstanceExtra * pExtra;  // 0x10
-    TESBoundObject * pObject;  // 0x18
-    const BGSMod::Attachment::Mod * pMod;  // 0x20
-    unsigned char cRank;  // 0x28
-    bool bRemove;  // 0x29
-    bool ExcludeTemporary;  // 0x2a
-    char ucFavoriteIndex;  // 0x2b
+    BGSObjectInstanceExtra *pExtra;
+    TESBoundObject *pObject;
+    const BGSMod::Attachment::Mod *pMod;
+    unsigned char cRank;
+    bool bRemove;
+    bool ExcludeTemporary;
+    char ucFavoriteIndex;
 };
 
 class FindFormFunc : public Scaleform::GFx::Value::ObjectInterface::ArrVisitor {
 public:
     FindFormFunc(TESForm *);
     virtual void Visit(unsigned int, const Scaleform::GFx::Value &);
-    Scaleform::GFx::Value Item;  // 0x8
-    TESForm * pForm;  // 0x28
-    bool bfound;  // 0x30
+    Scaleform::GFx::Value Item;
+    TESForm *pForm;
+    bool bfound;
 };
 
 class MiscItemFinder {
     MiscItemFinder(const MiscItemFinder &);
 public:
-    MiscItemFinder(ExamineMenu &, TESBoundObject *, Scaleform::GFx::Value *, Scaleform::GFx::Movie &, unsigned int, BSTArray<BSTTuple<TESForm *, BGSTypedFormValuePair::SharedVal>, BSTArrayHeapAllocator> *, const BGSInventoryList &);
+    MiscItemFinder(ExamineMenu &, TESBoundObject *, Scaleform::GFx::Value *, Scaleform::GFx::Movie &, unsigned int,
+                   BSTArray<BSTTuple<TESForm *, BGSTypedFormValuePair::SharedVal>, BSTArrayHeapAllocator> *, const BGSInventoryList &);
     BSContainer::ForEachResult operator()(const BGSInventoryItem &);
     unsigned int QAccountedFor();
 private:
     MiscItemFinder & operator=(const MiscItemFinder &);
-    BSScrapArray<BSTTuple<TESBoundObject *, unsigned int> > RequiredItems;  // 0x0
-    TESBoundObject * pSearchIngredient;  // 0x20
-    Scaleform::GFx::Value * pOutItemsA;  // 0x28
-    Scaleform::Ptr<Scaleform::GFx::Movie> pUIMovie;  // 0x30
-    unsigned int uiCount;  // 0x38
-    unsigned int uiAccountedFor;  // 0x3c
+    BSScrapArray<BSTTuple<TESBoundObject *, unsigned int> > RequiredItems;
+    TESBoundObject *pSearchIngredient;
+    Scaleform::GFx::Value *pOutItemsA;
+    Scaleform::Ptr<Scaleform::GFx::Movie> pUIMovie;
+    unsigned int uiCount;
+    unsigned int uiAccountedFor;
 };
 
 class ComponentCountVerifyFunc : public Scaleform::GFx::Value::ObjectInterface::ArrVisitor {
 public:
     ComponentCountVerifyFunc(Scaleform::GFx::Value &, Scaleform::GFx::Value &);
     virtual void Visit(unsigned int, const Scaleform::GFx::Value &);
-    unsigned int uiComponentSatisfiedCount;  // 0x8
+    unsigned int uiComponentSatisfiedCount;
 protected:
-    Scaleform::GFx::Value CategoryList;  // 0x10
-    Scaleform::GFx::Value ComponentsEntryList;  // 0x30
+    Scaleform::GFx::Value CategoryList;
+    Scaleform::GFx::Value ComponentsEntryList;
 };
 
 class RemoveUsedCountFunc : public Scaleform::GFx::Value::ObjectInterface::ArrVisitor {
@@ -119,26 +120,26 @@ public:
     RemoveUsedCountFunc(Scaleform::GFx::Value &, Scaleform::GFx::Value &, unsigned int, unsigned int, int);
     virtual void Visit(unsigned int, const Scaleform::GFx::Value &);
 protected:
-    Scaleform::GFx::Value CategoryObj;  // 0x8
-    Scaleform::GFx::Value EntryList;  // 0x28
-    unsigned int uiFormID;  // 0x48
-    unsigned int uiCurrentlyProvided;  // 0x4c
-    int iFilter;  // 0x50
+    Scaleform::GFx::Value CategoryObj;
+    Scaleform::GFx::Value EntryList;
+    unsigned int uiFormID;
+    unsigned int uiCurrentlyProvided;
+    int iFilter;
 };
 
 class CheckItemSelectListFunc : public Scaleform::GFx::Value::ObjectInterface::ArrVisitor {
 public:
     CheckItemSelectListFunc();
     virtual void Visit(unsigned int, const Scaleform::GFx::Value &);
-    bool bCompleteSet;  // 0x8
+    bool bCompleteSet;
 };
 
 class FillConfirmListFunc : public Scaleform::GFx::Value::ObjectInterface::ArrVisitor {
 public:
     FillConfirmListFunc(const char *);
     virtual void Visit(unsigned int, const Scaleform::GFx::Value &);
-    const char * GetText();
-    char pText[2048];  // 0x8
+    const char *GetText();
+    char pText[2048];
 };
 
 }  // namespace

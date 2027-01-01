@@ -28,7 +28,7 @@ public:
     };
     HK_DECLARE_CLASS_ALLOCATOR(hkbAttributeModifier);
     static const hkClass & staticClass();
-    hkbAttributeModifier(hkFinishLoadedObjectFlag flag) : hkbModifier(flag), m_assignments(flag) {}
+    hkbAttributeModifier(hkFinishLoadedObjectFlag flag);
 protected:
     hkbAttributeModifier(const hkbAttributeModifier &);
 public:

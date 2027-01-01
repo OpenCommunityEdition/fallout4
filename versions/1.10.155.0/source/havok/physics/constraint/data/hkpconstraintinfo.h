@@ -120,6 +120,8 @@ struct NpDeformableAngular3D {
 
 struct hkpConstraintInfo {
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkpConstraintInfo);
+    template <class T>
+    void addMultiple(int);
     void clear();
     void addHeader();
     void add(const hkpConstraintInfo &);

@@ -20,13 +20,13 @@ template <class T> struct BSTSmartPointerIntrusiveRefCount;
 namespace PlayerActiveEffectChanged { struct Event; }
 
 struct PlayerRadiationDamageData {
-    PlayerRadiationDamageData(const BSTSmartPointer<ActiveEffect, BSTSmartPointerIntrusiveRefCount> & arspEffect);
+    PlayerRadiationDamageData(const BSTSmartPointer<ActiveEffect, BSTSmartPointerIntrusiveRefCount> &arspEffect);
     bool operator==(const PlayerRadiationDamageData & arRHS) const;
     bool IsActive() const;
     bool IsRadsEffect() const;
     bool IsIngestionDamage() const;
     float GetDamageAmount() const;
-    BSTSmartPointer<ActiveEffect, BSTSmartPointerIntrusiveRefCount> spEffect;  // 0x0
+    BSTSmartPointer<ActiveEffect, BSTSmartPointerIntrusiveRefCount> spEffect;
 };
 
 struct CurrentRadsPercentOfLethal : public BSTValueEvent<float> {
@@ -44,7 +44,8 @@ struct CurrentRadiationSourceCount : public BSTValueEvent<unsigned int> {
     CurrentRadiationSourceCount(BSTValueEventFlag) {}
 };
 
-class HUDRadiationModel : public BSTEventSink<PlayerActiveEffectChanged::Event>, public BSTEventSink<EndLoadGameEvent>, public nsUIDebug::UIDebugLogger_NoOp {
+class HUDRadiationModel : public BSTEventSink<PlayerActiveEffectChanged::Event>, public BSTEventSink<EndLoadGameEvent>,
+        public nsUIDebug::UIDebugLogger_NoOp {
 public:
     typedef BSStaticStringT<22> RadiationSoundString;
     typedef BSTSmallArray<PlayerRadiationDamageData, 16> PlayerRadiationDamageDataArray;
@@ -55,8 +56,8 @@ private:
     virtual BSEventNotifyControl ProcessEvent(const EndLoadGameEvent &, BSTEventSource<EndLoadGameEvent> *);
     virtual BSEventNotifyControl ProcessEvent(const PlayerActiveEffectChanged::Event &, BSTEventSource<PlayerActiveEffectChanged::Event> *);
     void AcquireActiveRadiationEffects();
-    void AddActiveEffect(const PlayerRadiationDamageData & arDamageData);
-    void RemoveActiveEffect(const PlayerRadiationDamageData & arDamageData);
+    void AddActiveEffect(const PlayerRadiationDamageData &arDamageData);
+    void RemoveActiveEffect(const PlayerRadiationDamageData &arDamageData);
     void InitializeRadSoundTierThreshholds();
     void UpdateRadsSound();
     unsigned int GetTierForRads() const;
@@ -65,17 +66,17 @@ private:
     void LogRadiationSources();
     void GenerateCurrentSoundString();
     static const unsigned int MaxNumSoundTiersSC;
-    BSStaticStringT<22> CurrentRadiationSoundString;  // 0x10
-    BSTSmallArray<float, 26> RadSoundTierThresholds;  // 0x38
-    BSTValueEventSource<CurrentRadsDisplayMagnitude> PerFrameRadsDosage;  // 0xb0
-    BSTValueEventSource<CurrentRadsPercentOfLethal> CurrentPlayerRadsPercent;  // 0xc8
-    BSTValueEventSource<CurrentRadiationSourceCount> EnvironmentalRadiationSourceCount;  // 0xe0
-    BSTSmallArray<PlayerRadiationDamageData, 16> EnvironmentalDamageA;  // 0xf8
-    BSTSmallArray<PlayerRadiationDamageData, 16> IngestionDamageA;  // 0x188
-    CountdownTimer RadsSoundTimer;  // 0x218
-    CountdownTimer RadWarningDisplayTimer;  // 0x230
-    CountdownTimer IngestionRadiationTimer;  // 0x248
-    BSSoundHandle RadsSoundHndl;  // 0x260
-    unsigned int CurrSoundTier;  // 0x268
-    BSSpinLock RadiationDamageArrayLock;  // 0x26c
+    BSStaticStringT<22> CurrentRadiationSoundString;
+    BSTSmallArray<float, 26> RadSoundTierThresholds;
+    BSTValueEventSource<CurrentRadsDisplayMagnitude> PerFrameRadsDosage;
+    BSTValueEventSource<CurrentRadsPercentOfLethal> CurrentPlayerRadsPercent;
+    BSTValueEventSource<CurrentRadiationSourceCount> EnvironmentalRadiationSourceCount;
+    BSTSmallArray<PlayerRadiationDamageData, 16> EnvironmentalDamageA;
+    BSTSmallArray<PlayerRadiationDamageData, 16> IngestionDamageA;
+    CountdownTimer RadsSoundTimer;
+    CountdownTimer RadWarningDisplayTimer;
+    CountdownTimer IngestionRadiationTimer;
+    BSSoundHandle RadsSoundHndl;
+    unsigned int CurrSoundTier;
+    BSSpinLock RadiationDamageArrayLock;
 };

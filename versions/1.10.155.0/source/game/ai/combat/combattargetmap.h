@@ -69,7 +69,10 @@ public:
     virtual void SaveGame(BGSSaveGameBuffer * apSaveGameBuffer) const;
     virtual void LoadGame(BGSLoadGameBuffer * apLoadGameBuffer);
     virtual unsigned int GetObjectType() const;
-    static unsigned int GetClassType();
+    static unsigned int GetClassType() {
+        static unsigned int uiclassType = CombatObjectBase::GenerateClassType("CombatTargetLocation");
+        return uiclassType;
+    }
 protected:
     BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > hOwner;  // 0x10
     unsigned int uiTargetID;  // 0x14
@@ -116,7 +119,10 @@ public:
     virtual void SaveGame(BGSSaveGameBuffer * apSaveGameBuffer) const;
     virtual void LoadGame(BGSLoadGameBuffer * apLoadGameBuffer);
     virtual unsigned int GetObjectType() const;
-    static unsigned int GetClassType();
+    static unsigned int GetClassType() {
+        static unsigned int uiclassType = CombatObjectBase::GenerateClassType("CombatTargetLocationSearch");
+        return uiclassType;
+    }
 protected:
     CombatTargetLocationSearchResult * pTargetLocationSearchResult;  // 0x10
     BSTArray<unsigned int, BSTArrayHeapAllocator> GoalTriangleKeyArray;  // 0x18
@@ -142,7 +148,10 @@ public:
     virtual void SaveGame(BGSSaveGameBuffer * apSaveGameBuffer) const;
     virtual void LoadGame(BGSLoadGameBuffer * apLoadGameBuffer);
     virtual unsigned int GetObjectType() const;
-    static unsigned int GetClassType();
+    static unsigned int GetClassType() {
+        static unsigned int uiclassType = CombatObjectBase::GenerateClassType("CombatTargetLocationSearchResult");
+        return uiclassType;
+    }
 protected:
     NiPointer<CombatTargetLocationSearch> spTargetLocationSearch;  // 0x10
     NiPointer<CombatTargetLocation> spTargetLocation;  // 0x18
@@ -209,7 +218,10 @@ public:
     void Setup(CombatNavmeshSearch * apSearch);
     bool IsGoal(const CombatNavmeshSearchNode & arNode);
     bool GetGoalLocation(NiPoint3 & arGoalLocation);
-    static unsigned int GetClassType();
+    static unsigned int GetClassType() {
+        static unsigned int uiclassType = GenerateClassType("CombatPathingGoalPolicyFindTargetLocation");
+        return uiclassType;
+    }
     void SaveGame(BGSSaveGameBuffer * apSaveGameBuffer) const;
     void LoadGame(BGSLoadGameBuffer * apLoadGameBuffer);
 protected:

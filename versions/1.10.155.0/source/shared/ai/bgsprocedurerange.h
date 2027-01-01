@@ -60,7 +60,7 @@ public:
     bool DoGuidedRanging(BGSProcessContext & arContext) const;
     void DoDynamicRanging(BGSProcessContext & arContext) const;
     virtual BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > GetFollowTarget(BGSProcessContext & arContext) const;
-    virtual bool GetAllowPreferredSpeed() const;
+    virtual bool GetAllowPreferredSpeed() const { return false; }
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > DetectLeadingTarget(BGSProcessContext &) const;
     virtual void InitExecState(BGSProcessContext & arContext) const;
     void UpdateSpeed(BGSProcessContext & arContext, const Actor & arLeader, float afdistToIdealLocSqr, bool aActorWasVisible) const;
@@ -105,10 +105,16 @@ public:
     void UpdateDebugRender();
     virtual BSEventNotifyControl ProcessEvent(const MovementMessageUpdateRequestImmediate &, BSTEventSource<MovementMessageUpdateRequestImmediate> *);
     bool SelectBestWaypointForActor(const Actor * const apActor, BSNavmeshWaypoint & arOutWaypoint);
-    const BSNavmeshWaypoint & QCurrentWaypoint() const;
-    void SetCurrentWaypoint(BSNavmeshWaypoint & arWaypoint);
-    bool IsCurrentWaypointValid() const;
-    void ClearCurrentWaypoint();
+    const BSNavmeshWaypoint &QCurrentWaypoint() const { return CurrentWaypoint; }
+    void SetCurrentWaypoint(BSNavmeshWaypoint &arWaypoint) {
+        CurrentWaypoint.Position.x = arWaypoint.Position.x;
+        CurrentWaypoint.Position.y = arWaypoint.Position.y;
+        CurrentWaypoint.Position.z = arWaypoint.Position.z;
+        CurrentWaypoint.usTriangleIndex = arWaypoint.usTriangleIndex;
+        CurrentWaypoint.uiFlags = arWaypoint.uiFlags;
+    }
+    bool IsCurrentWaypointValid() const { return CurrentWaypoint.usTriangleIndex != 0xFFFF; }
+    void ClearCurrentWaypoint() { CurrentWaypoint.usTriangleIndex = 0xFFFF; }
 protected:
     void EnumerateWaypointsWithinCylinderForActor(const Actor * const apActor, const NiPoint3 & arCylinderCenter, const float afCylinderRadius, const float afCylinderHeight);
     float EvalWaypointForActor(const Actor * const apActor, const BSNavmeshWaypoint & arWaypoint) const;

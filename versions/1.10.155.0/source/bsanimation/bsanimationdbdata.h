@@ -12,7 +12,7 @@ private:
     virtual const BSFixedString & GetDBDataTypeImpl() const = 0;
     virtual bool LoadImpl(const char *, BSTSmartPointer<BSResource::Stream, BSTSmartPointerIntrusiveRefCount> &) = 0;
 public:
-    BSAnimationDBData();
+    BSAnimationDBData() {}
     const BSFixedString & GetDBDataType() const;
     bool Load(const char * apAssetName, BSTSmartPointer<BSResource::Stream, BSTSmartPointerIntrusiveRefCount> & arpStream);
 };

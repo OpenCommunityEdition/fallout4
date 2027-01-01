@@ -12,7 +12,7 @@ public:
     bool operator()(const LoadedInventoryModel &, TESBoundObject *) const;
 private:
     ModelSearchFunctor & operator=(const ModelSearchFunctor &);
-    unsigned __int64 ItemHash;  // 0x0
+    unsigned __int64 ItemHash;
 };
 
 }  // namespace

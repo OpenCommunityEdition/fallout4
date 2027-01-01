@@ -8,7 +8,7 @@ public:
     BGSChangeFlags(int aiFlags) : iFlags(aiFlags) {}
     BGSChangeFlags() : iFlags(0) {}
 
-    bool CheckFlags(int aiFlags) const { return (iFlags &aiFlags) != 0; }
+    bool CheckFlags(int aiFlags) const { return (iFlags & aiFlags) != 0; }
     bool CheckFlagsExact(int) const;
     bool CheckFlagsExclusive(int aiFlags) const { return iFlags == aiFlags; }
     int QFlags() const;
@@ -21,7 +21,8 @@ public:
     static const char *GetShortFlagName(int aiFlag, unsigned int aiFormType);
     static bool IsForcedChange(int, unsigned int, unsigned int);
     bool ReduceToForcedChanges(TESForm *apForm);
-    static BGSChangeFlags GetUnrevertibleChanges(BGSChangeFlags aiOldChangeFlags, BGSChangeFlags aiNewChangeFlags, unsigned int aiFormType, bool abWillLoad);
+    static BGSChangeFlags GetUnrevertibleChanges(BGSChangeFlags aiOldChangeFlags, BGSChangeFlags aiNewChangeFlags, unsigned int aiFormType,
+                                                 bool abWillLoad);
 protected:
     int iFlags;
 };

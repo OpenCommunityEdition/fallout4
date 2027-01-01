@@ -23,7 +23,7 @@ public:
 private:
     virtual BSEventNotifyControl ProcessEvent(const TESHitEvent &, BSTEventSource<TESHitEvent> *);
     virtual BSEventNotifyControl ProcessEvent(const HUDModeEvent &, BSTEventSource<HUDModeEvent> *);
-    BSTValueEventSource<DirectionalHitIndicatorResultEvent> CurrentDirectionalHitIndicators;  // 0x10
-    BSTArray<BSTTuple<unsigned __int64, BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > >, BSTArrayHeapAllocator> QueuedHitSourcesA;  // 0x40
-    HUDModes ValidHUDModes;  // 0x58
+    BSTValueEventSource<DirectionalHitIndicatorResultEvent> CurrentDirectionalHitIndicators;
+    BSTArray<BSTTuple<unsigned __int64, BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > >, BSTArrayHeapAllocator> QueuedHitSourcesA;
+    HUDModes ValidHUDModes;
 };

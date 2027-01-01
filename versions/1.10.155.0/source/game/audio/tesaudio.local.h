@@ -51,7 +51,7 @@ public:
 private:
     KillEmAll & operator=(const KillEmAll &);
 public:
-    bool bFadeEmOut;  // 0x0
+    bool bFadeEmOut;
 };
 
 struct RegionSoundIDMatch {
@@ -68,8 +68,8 @@ public:
 private:
     NotInRegionFinder & operator=(const NotInRegionFinder &);
 public:
-    BSScrapArray<unsigned int> SoundIDArray;  // 0x0
-    const BSTArray<TESRegionSound *, BSTArrayHeapAllocator> * pRegionSoundsA;  // 0x20
+    BSScrapArray<unsigned int> SoundIDArray;
+    const BSTArray<TESRegionSound *, BSTArrayHeapAllocator> *pRegionSoundsA;
 };
 
 struct NonDialogSubCategory : public BSISoundCategory {
@@ -88,14 +88,14 @@ struct NonDialogSubCategory : public BSISoundCategory {
     virtual bool CategoryMute() const;
     virtual void SetCategoryAttenuation(BSISoundCategoryUtils::FadeType, unsigned short);
     virtual unsigned short GetCategoryAttenuation(BSISoundCategoryUtils::FadeType) const;
-    virtual const char * GetDebugID() const;
-    static BSISoundCategory * pNonDialogVoiceCategory;
-    const char * pDebugID;  // 0x8
-    unsigned short usAttenuation[6];  // 0x10
-    bool bExclusivePaused;  // 0x1c
-    bool bBranchPaused;  // 0x1d
-    bool bExclusiveMuted;  // 0x1e
-    bool bBranchMuted;  // 0x1f
+    virtual const char *GetDebugID() const;
+    static BSISoundCategory *pNonDialogVoiceCategory;
+    const char *pDebugID;
+    unsigned short usAttenuation[6];
+    bool bExclusivePaused;
+    bool bBranchPaused;
+    bool bExclusiveMuted;
+    bool bBranchMuted;
 };
 
 class CellAcousticSpaceListener : public BSTEventSink<BGSActorCellEvent> {
@@ -108,7 +108,7 @@ public:
     CellAcousticSpaceListener();
 private:
     virtual BSEventNotifyControl ProcessEvent(const BGSActorCellEvent &, BSTEventSource<BGSActorCellEvent> *);
-    CellAcousticSpaceListener::LAST_CELL_TYPE eLastCell;  // 0x8
+    CellAcousticSpaceListener::LAST_CELL_TYPE eLastCell;
 };
 
 namespace MenuModeHandler {
@@ -129,27 +129,28 @@ struct HotloadRefresher : public BSTEventSink<BGSHotloadCompletedEvent> {
 }  // namespace PlayerOPMMgr
 
 class AudioPrefSetting {
-    static const char * BuildSettingName(char *, unsigned int, const char *, unsigned int, const char *);
+    static const char *BuildSettingName(char *, unsigned int, const char *, unsigned int, const char *);
 public:
     AudioPrefSetting();
-    SettingT<INIPrefSettingCollection> & QIDSetting();
-    SettingT<INIPrefSettingCollection> & QValueSetting();
+    SettingT<INIPrefSettingCollection> &QIDSetting();
+    SettingT<INIPrefSettingCollection> &QValueSetting();
 private:
     static unsigned int uiCount;
-    static const char * pIDPrefixC;
-    static const char * pValPrefixC;
-    static const char * pCategoryNameC;
+    static const char *pIDPrefixC;
+    static const char *pValPrefixC;
+    static const char *pCategoryNameC;
     static const unsigned int uiIDKeyStringSize;
     static const unsigned int uiValKeyStringSize;
-    SettingT<INIPrefSettingCollection> uIDSetting;  // 0x0
-    SettingT<INIPrefSettingCollection> fValueSetting;  // 0x18
-    char pIDKey[15];  // 0x30
-    char pValKey[16];  // 0x3f
+    SettingT<INIPrefSettingCollection> uIDSetting;
+    SettingT<INIPrefSettingCollection> fValueSetting;
+    char pIDKey[15];
+    char pValKey[16];
 };
 
 class CategoryPrefSettingApplier : public BSTEventSink<BGSSoundCategoryUtils::MenuCategoryVolumeChangedEvent> {
 public:
-    virtual BSEventNotifyControl ProcessEvent(const BGSSoundCategoryUtils::MenuCategoryVolumeChangedEvent &, BSTEventSource<BGSSoundCategoryUtils::MenuCategoryVolumeChangedEvent> *);
+    virtual BSEventNotifyControl ProcessEvent(const BGSSoundCategoryUtils::MenuCategoryVolumeChangedEvent &,
+                                              BSTEventSource<BGSSoundCategoryUtils::MenuCategoryVolumeChangedEvent> *);
 };
 
 class TESAudioInitialLoadListener : public BSTEventSink<MainStatus::StageEvent> {
@@ -163,7 +164,7 @@ public:
 private:
     ChildMarkerSet & operator=(const ChildMarkerSet &);
 public:
-    BSTSet<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >, BSTScatterTableDefaultHashPolicy> Data;  // 0x8
+    BSTSet<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >, BSTScatterTableDefaultHashPolicy> Data;
 };
 
 }  // namespace
@@ -173,8 +174,8 @@ namespace TESAudio {
 namespace {
 
 struct SnapshotEntry {
-    const BGSSoundCategorySnapshot * pSnapForm;  // 0x0
-    float fTransitionSecs;  // 0x8
+    const BGSSoundCategorySnapshot *pSnapForm;
+    float fTransitionSecs;
 };
 
 struct SnapshotCompareFunctor {
@@ -182,8 +183,8 @@ struct SnapshotCompareFunctor {
 };
 
 struct SnapTransitionData {
-    float fTransitionQuantum;  // 0x0
-    float fDesiredMult;  // 0x4
+    float fTransitionQuantum;
+    float fDesiredMult;
 };
 
 }  // namespace
@@ -192,36 +193,37 @@ namespace VoiceCategoryMgmt {
 
 class SpeechEntry : public BSIntrusiveRefCounted {
 public:
-    SpeechEntry(TESObjectREFR & arSpeakerRef, BSSoundHandle aVoiceSound, BGSScene * apVoiceScene, TESTopic * apTopic, const BGSSoundOutput * apOutputModel);
+    SpeechEntry(TESObjectREFR &arSpeakerRef, BSSoundHandle aVoiceSound, BGSScene *apVoiceScene, TESTopic *apTopic,
+                const BGSSoundOutput *apOutputModel);
     bool CheckExpired();
 private:
     static const unsigned __int64 SoundInitGracePeriodMS;
 public:
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > SpeakerRef;  // 0x4
-    BSSoundHandle VoiceSound;  // 0x8
-    unsigned __int64 GraceEndTime;  // 0x10
-    bool TreatAsDialogue;  // 0x18
-    bool SceneInteresting;  // 0x19
-    bool DoNotHighlight;  // 0x1a
-    bool AvoidsDucking;  // 0x1b
-    bool AtListener;  // 0x1c
+    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > SpeakerRef;
+    BSSoundHandle VoiceSound;
+    unsigned __int64 GraceEndTime;
+    bool TreatAsDialogue;
+    bool SceneInteresting;
+    bool DoNotHighlight;
+    bool AvoidsDucking;
+    bool AtListener;
 };
 
 class DuckingModeManager {
 public:
     DuckingModeManager(TESAudio::CategoryDuckingType aType);
 private:
-    DuckingModeManager(const TESAudio::VoiceCategoryMgmt::DuckingModeManager & aType);
+    DuckingModeManager(const TESAudio::VoiceCategoryMgmt::DuckingModeManager &aType);
     TESAudio::VoiceCategoryMgmt::DuckingModeManager & operator=(const TESAudio::VoiceCategoryMgmt::DuckingModeManager &);
 public:
     void SetCooldownMS(unsigned int aMillisecs);
     void Update(unsigned int aVoiceCount);
 private:
     static const unsigned int DefaultCooldownMSC;
-    unsigned __int64 CooldownStartTick;  // 0x0
-    unsigned int CooldownMS;  // 0x8
-    TESAudio::CategoryDuckingType DuckingType;  // 0xc
-    bool CurrentlyDucking;  // 0x10
+    unsigned __int64 CooldownStartTick;
+    unsigned int CooldownMS;
+    TESAudio::CategoryDuckingType DuckingType;
+    bool CurrentlyDucking;
 };
 
 }  // namespace VoiceCategoryMgmt
@@ -232,26 +234,26 @@ class InstancedIni {
 public:
     virtual void UpdateCachedVal(const Setting &) = 0;
 protected:
-    static const char * BuildSettingName(char * apDest, const char * apPrefix, const char * apSuffix, const char * apSection);
-    static void RegisterII(const Setting * apINI, TESAudio::DuckingMgmt::InstancedIni * apInstance);
-    static void HandleINIChange(const Setting & arSetting);
+    static const char *BuildSettingName(char *apDest, const char *apPrefix, const char *apSuffix, const char *apSection);
+    static void RegisterII(const Setting *apINI, TESAudio::DuckingMgmt::InstancedIni *apInstance);
+    static void HandleINIChange(const Setting &arSetting);
 public:
-    InstancedIni(const char * apPrefix, const char * apSuffix, const char * apSection, float aDefault);
+    InstancedIni(const char *apPrefix, const char *apSuffix, const char *apSection, float aDefault);
     unsigned short QCachedVal() const;
     void InitSettingHandler();
 protected:
     static const unsigned int SettingNameSizeC;
     static BSSpinLock IILookupLock;
     static BSTHashMap<const Setting *, TESAudio::DuckingMgmt::InstancedIni *, BSTDefaultScatterTable> IILookupMap;
-    SettingT<INISettingCollection> TheINI;  // 0x8
-    unsigned short CachedVal;  // 0x20
-    char SettingNameBuf[64];  // 0x22
+    SettingT<INISettingCollection> TheINI;
+    unsigned short CachedVal;
+    char SettingNameBuf[64];
 };
 
 class AttenInstancedIni : public TESAudio::DuckingMgmt::InstancedIni {
 public:
-    AttenInstancedIni(const char * apPrefix, const char * apSuffix, const char * apSection, float aDefault);
-    virtual void UpdateCachedVal(const Setting & arSetting);
+    AttenInstancedIni(const char *apPrefix, const char *apSuffix, const char *apSection, float aDefault);
+    virtual void UpdateCachedVal(const Setting &arSetting);
 };
 
 class FadeTimeInstancedIni : public TESAudio::DuckingMgmt::InstancedIni {
@@ -264,22 +266,22 @@ class DuckingAttenManager {
 public:
     DuckingAttenManager();
 private:
-    unsigned short CurrentAtten;  // 0x0
+    unsigned short CurrentAtten;
 };
 
 class DuckingAttenSettings {
 public:
-    DuckingAttenSettings(const char * apPrefix, float aBGFXDefault, float aHoloDefault, float aNHLVDefault, float aHLVDefault);
+    DuckingAttenSettings(const char *apPrefix, float aBGFXDefault, float aHoloDefault, float aNHLVDefault, float aHLVDefault);
     unsigned short QBGFXAtten() const;
     unsigned short QHoloAtten() const;
     unsigned short QNHLVAtten() const;
     unsigned short QHLVAtten() const;
     void InstallSettingHandlers();
 private:
-    TESAudio::DuckingMgmt::AttenInstancedIni BGFXAttenII;  // 0x0
-    TESAudio::DuckingMgmt::AttenInstancedIni HoloAttenII;  // 0x68
-    TESAudio::DuckingMgmt::AttenInstancedIni NHLVAttenII;  // 0xd0
-    TESAudio::DuckingMgmt::AttenInstancedIni HLVAttenII;  // 0x138
+    TESAudio::DuckingMgmt::AttenInstancedIni BGFXAttenII;
+    TESAudio::DuckingMgmt::AttenInstancedIni HoloAttenII;
+    TESAudio::DuckingMgmt::AttenInstancedIni NHLVAttenII;
+    TESAudio::DuckingMgmt::AttenInstancedIni HLVAttenII;
 };
 
 }  // namespace DuckingMgmt
@@ -294,9 +296,9 @@ public:
 private:
     TESAudio::RepeaterData & operator=(const TESAudio::RepeaterData &);
 public:
-    BSSoundHandle CurrSound;  // 0x4
-    const TESSound & rSoundBase;  // 0x10
-    float Countdown;  // 0x18
+    BSSoundHandle CurrSound;
+    const TESSound &rSoundBase;
+    float Countdown;
 };
 
 }  // namespace

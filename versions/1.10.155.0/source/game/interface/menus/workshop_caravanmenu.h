@@ -3,6 +3,7 @@
 #include "bsmain/bspointerhandle.h"
 #include "bsmenu/components/bsgfxshaderfxtarget.h"
 #include "bsmenu/iuimessagedata.h"
+#include "bsscript/bsscriptivirtualmachine.h"
 #include "bssystem/bstsmartpointer.h"
 #include "game/gameenums.h"
 #include "game/interface/menus/gamemenubase.h"

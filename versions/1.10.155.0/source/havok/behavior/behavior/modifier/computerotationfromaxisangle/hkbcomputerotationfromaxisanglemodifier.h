@@ -17,7 +17,7 @@ class hkbComputeRotationFromAxisAngleModifier : public hkbModifier {
 public:
     HK_DECLARE_CLASS_ALLOCATOR(hkbComputeRotationFromAxisAngleModifier);
     static const hkClass & staticClass();
-    hkbComputeRotationFromAxisAngleModifier(hkFinishLoadedObjectFlag flag) : hkbModifier(flag) {}
+    hkbComputeRotationFromAxisAngleModifier(hkFinishLoadedObjectFlag flag);
 protected:
     hkbComputeRotationFromAxisAngleModifier(const hkbComputeRotationFromAxisAngleModifier &);
 public:

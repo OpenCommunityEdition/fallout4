@@ -21,7 +21,7 @@ public:
     hclObjectSpaceSkinPNOperator(hkFinishLoadedObjectFlag flag)
         : hclObjectSpaceSkinOperator(flag), m_localPNs(flag), m_localUnpackedPNs(flag) {}
 
-    hclObjectSpaceSkinPNOperator() : hclObjectSpaceSkinOperator(HCL_OPERATOR_OBJECTSPACE_SKIN_PN) {}
+    hclObjectSpaceSkinPNOperator();
     virtual ~hclObjectSpaceSkinPNOperator();
     virtual unsigned int spuElfsSupported() const;
     virtual hkBool spuSupported(const hclClothInstance *) const;

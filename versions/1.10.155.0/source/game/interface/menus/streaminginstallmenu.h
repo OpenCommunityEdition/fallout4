@@ -25,10 +25,10 @@ class StreamingInstallMenu : public GameMenuBase {
 public:
     StreamingInstallMenu(const UIMessage &);
     virtual ~StreamingInstallMenu();
-    virtual UI_MESSAGE_RESULTS ProcessMessage(UIMessage & arMessage);
+    virtual UI_MESSAGE_RESULTS ProcessMessage(UIMessage &arMessage);
     virtual void AdvanceMovie(float afTimeDelta, unsigned __int64 auiTime);
     virtual void MapCodeObjectFunctions();
-    virtual void Call(const Scaleform::GFx::FunctionHandler::Params & params);
+    virtual void Call(const Scaleform::GFx::FunctionHandler::Params &params);
     static void Render();
     static void OpenStreamingInstallMenu();
     static void OnThreadVideoLoaded();
@@ -47,17 +47,17 @@ private:
     static BSStringT<char, -1, DynamicMemoryManagementPol> VideoToPlay;
     static BSStringT<char, -1, DynamicMemoryManagementPol> VideoToPlaySuffixToTry;
     static Movie::PlaybackSettings VideoToPlaySettings;
-    bool isLoopingBinkShown;  // 0xe0
-    std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > pProgressTextTextbox;  // 0xe8
-    std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > pProgressNumberTextbox;  // 0xf0
-    std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > pProgressPercentCharTextbox;  // 0xf8
-    std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > pFilterHolder;  // 0x100
-    std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > pLoadingIcon;  // 0x108
-    std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > pBackgroundScreen;  // 0x110
-    unsigned short MoviePlayIndex;  // 0x118
-    float MovieDelayTimer;  // 0x11c
-    bool PostIntallationInitialized;  // 0x120
-    bool ReadyToStartGame;  // 0x121
-    float MovieDelayTimerConfig;  // 0x124
-    BSTArray<BSStringT<char, -1, DynamicMemoryManagementPol>, BSTArrayHeapAllocator> RandomMoviePlaylistA;  // 0x128
+    bool isLoopingBinkShown;
+    std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > pProgressTextTextbox;
+    std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > pProgressNumberTextbox;
+    std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > pProgressPercentCharTextbox;
+    std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > pFilterHolder;
+    std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > pLoadingIcon;
+    std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > pBackgroundScreen;
+    unsigned short MoviePlayIndex;
+    float MovieDelayTimer;
+    bool PostIntallationInitialized;
+    bool ReadyToStartGame;
+    float MovieDelayTimerConfig;
+    BSTArray<BSStringT<char, -1, DynamicMemoryManagementPol>, BSTArrayHeapAllocator> RandomMoviePlaylistA;
 };

@@ -45,6 +45,12 @@ protected:
     bool bWarnOnError;  // 0x80
 };
 
+// Which files the tasks for a database read: part of the keys by which the tasks are sorted.
+template <class DB>
+struct BSResourceDBToIOFileIndex {
+    static const IO_FILE_INDEX Result = IO_FILE_INDEX_MISC;
+};
+
 // The resources of one database. Those that are still loading are linked through their NextBusy.
 template <class DB, int SMALL_SIZE>
 class BSQueuedResourceCollection : public BSQueuedResourceCollectionBase {
@@ -91,7 +97,9 @@ public:
     }
     void Add(HandleType &&amHandle) { Add(std::move(amHandle), BSResource::QBusy(amHandle), BSFixedString()); }
 
-    virtual void GenerateKey() { SetKey(GetPriority(), GetNextOffset(), GetNextCounter()); }
+    virtual void GenerateKey() {
+        SetKey(BSResourceDBToIOFileIndex<DB>::Result, GetNextOffset(), GetPriority(), GetNextCounter());
+    }
 
 private:
     // Calls the functor with each resource that is still loading. Those that it returns true for do not count as busy any more.

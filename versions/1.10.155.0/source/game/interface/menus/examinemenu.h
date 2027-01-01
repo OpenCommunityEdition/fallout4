@@ -3,6 +3,7 @@
 #include "bscore/bsstring.h"
 #include "bscore/bstarray.h"
 #include "bscore/bsthashmap.h"
+#include "bscore/bsttuple.h"
 #include "bscore/bstvalueevent.h"
 #include "bsmain/bspointerhandle.h"
 #include "bsmenu/components/bsgfxshaderfxtarget.h"
@@ -10,12 +11,15 @@
 #include "bssystem/bstsmartpointer.h"
 #include "game/gameenums.h"
 #include "game/interface/countdowntimer.h"
+#include "game/interface/hud/hudevents.h"
 #include "game/interface/inventoryuseruiinterface.h"
 #include "game/interface/menus/examineconfirmmenu.h"
 #include "game/interface/menus/workbenchmenubase.h"
 #include "scaleform/gfx/gfx_player.h"
 #include "shared/misc/bgsinventoryinterface.h"
 #include "shared/misc/bgsinventoryitem.h"
+#include "shared/tesforms/gameplay/bgscomponent.h"
+#include "shared/tesforms/objects/tesobjectmisc.h"
 
 class BGSComponent;
 class BGSConstructibleObject;
@@ -104,7 +108,16 @@ public:
     };
     struct ComponentBuilderFunctor {
         ComponentBuilderFunctor() : uiIndex(0) {}
-        BSContainer::ForEachResult operator()(TESForm *, unsigned int) const;
+
+        BSContainer::ForEachResult operator()(TESForm *apForm, unsigned int) const {
+            if (apForm->GetFormType() == CMPO_ID) {
+                BGSComponent *pComponent = static_cast<BGSComponent *>(apForm);
+                Components.Add(pComponent, pObject->GetDisplayIndex(pComponent));
+                if (uiIndex == 0)
+                    uiIndex = 1;
+            }
+            return BSContainer::Continue;
+        }
 
         void ResetItems(TESObjectMISC *apObject) {
             pObject = apObject;
@@ -112,9 +125,9 @@ public:
             Components.Clear(true);
         }
 
-        BSTArray<BSTTuple<BGSComponent *, unsigned char>, BSTArrayHeapAllocator> Components;
+        mutable BSTArray<BSTTuple<BGSComponent *, unsigned char>, BSTArrayHeapAllocator> Components;
         TESObjectMISC *pObject;
-        unsigned int uiIndex;
+        mutable unsigned int uiIndex;
     };
     struct PropertyModInfo {
         PropertyModInfo() : Label(""), Value(""), iValue(INT_MAX), fValue(FLT_MAX), fMultBy(FLT_MAX), bMult(false) {}
@@ -182,7 +195,8 @@ protected:
     virtual bool GetIsValidInventoryItem(const BGSInventoryItem &arItem, unsigned int auiStackID) const;
     virtual const char *GetMenuName() const;
     virtual void OnSwitchBaseItem();
-    virtual void PopulateInventoryItemObj(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahOwner, const InventoryUserUIInterfaceEntry &arEntry, Scaleform::GFx::Value &arItemObj);
+    virtual void PopulateInventoryItemObj(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahOwner,
+                                          const InventoryUserUIInterfaceEntry &arEntry, Scaleform::GFx::Value &arItemObj);
     virtual void RegisterMenuComponents(const Scaleform::GFx::FunctionHandler::Params &arParams);
     virtual void RepairSelectedItem();
     virtual void SetFilter();
@@ -209,7 +223,9 @@ public:
     void SetItemName(const char *apName);
     static void VirtualKeyboardDone(void *apData, const char *apEnteredText);
     static void VirtualKeyboardUserCancelled(void *apData, const char *apEnteredText);
-    static void ShowInspectMenu(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahOwner, const InventoryInterface::Handle &ahItem, unsigned int aStackID, bool aSingleItemOnly, bool aForFeaturedItem, bool aShowFeaturedItemMessage);
+    static void ShowInspectMenu(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahOwner,
+                                const InventoryInterface::Handle &ahItem, unsigned int aStackID, bool aSingleItemOnly,
+                                bool aForFeaturedItem, bool aShowFeaturedItemMessage);
     static bool ModdedItemHasKeyword(BGSKeyword *apKeyword);
     virtual void BuildConfirmed(bool aOwnerIsWorkbench);
     void RewardExperienceForBuildingConstructibleObject(const BGSConstructibleObject *apObject, float afBase, float afMult, float afMax);
@@ -225,7 +241,9 @@ protected:
     int GetSelectedIndex() const;
     void FindMiscItemComponents(TESBoundObject *apObj);
     void SortModChoiceArray();
-    void CreatePropertyModList(BGSObjectInstanceExtra *pmodextra, const BGSMod::Property::BridgeI *pbridge, BSScrapArray<BSTTuple<BSStringT<char, -1, DynamicMemoryManagementPol>, ExamineMenu::PropertyModInfo> > &tmpArray, TESBoundObject *apObject, bool abModOnly);
+    void CreatePropertyModList(BGSObjectInstanceExtra *pmodextra, const BGSMod::Property::BridgeI *pbridge,
+                               BSScrapArray<BSTTuple<BSStringT<char, -1, DynamicMemoryManagementPol>, ExamineMenu::PropertyModInfo> > &tmpArray,
+                               TESBoundObject *apObject, bool abModOnly);
     BGSInventoryItem *GetModdedInventoryItem();
     void RecursiveWeaponTree(NiNode *apNode);
     void RecursiveWeaponTreeReparentedOnly(NiNode *apNode, NiNode *apDesiredParent, bool aFoundOrigin);

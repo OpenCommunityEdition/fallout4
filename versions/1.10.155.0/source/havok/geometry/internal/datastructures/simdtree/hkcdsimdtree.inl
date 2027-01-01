@@ -42,9 +42,13 @@ struct CompactAndCount_SSE42 : public hkcdSimdTreeUtils::CompactAndCount_SSE_Bas
 
 template <class T>
 struct processA_leaves {
+    template <class T>
+    static void process(const hkcdSimdTree::TransposedAabb &, const hkcdSimdTree::Node *, const hkcdSimdTree::Node *, T &, unsigned int *__restrict &);
 };
 
 struct queryHasNoFlush {
+    template <class T>
+    static void flushIfNeeded(T &);
 };
 
 }  // namespace hkcdSimdTreeUtils

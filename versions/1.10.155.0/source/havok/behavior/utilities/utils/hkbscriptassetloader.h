@@ -19,7 +19,7 @@ public:
     virtual void loadScript(const char *, bool);
     virtual void clearEntries();
     HK_DECLARE_CLASS_ALLOCATOR(hkbScriptAssetLoader);
-    hkbScriptAssetLoader() : m_precompileScripts(true) {}
+    hkbScriptAssetLoader();
     virtual ~hkbScriptAssetLoader();
     hkStorageStringMap<hkbScriptAssetLoader::ScriptEntry *, hkContainerHeapAllocator> & accessScriptEntries();
     bool m_precompileScripts;  // 0x10

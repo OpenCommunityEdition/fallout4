@@ -1,4 +1,5 @@
 #pragma once
+#include <intrin.h>
 #include "bscore/bscoremath.h"
 #include "bscore/bscriticalsection.h"
 #include "bscore/bseventflags.h"
@@ -260,19 +261,31 @@ public:
     void SetTaskFinished() { eState = BS_TASK_STATE_COMPLETED; }
     void SetTaskCanceled() { eState = BS_TASK_STATE_CANCELED; }
     BS_TASK_STATE GetState() const { return eState; }
-    bool SwitchState(BS_TASK_STATE aCurrentState, BS_TASK_STATE aNewState);
-    void IncRefCount();
-    void DecRefCount();
-    unsigned int GetRefCount() const;
+    bool SwitchState(BS_TASK_STATE aCurrentState, BS_TASK_STATE aNewState) {
+        return _InterlockedCompareExchange(reinterpret_cast<volatile long *>(&eState), aNewState, aCurrentState) == aCurrentState;
+    }
+    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<volatile long *>(&iRefCount)); }
+    void DecRefCount() {
+        if (_InterlockedDecrement(reinterpret_cast<volatile long *>(&iRefCount)) == 0)
+            delete this;
+    }
+    unsigned int GetRefCount() const { return iRefCount; }
     static unsigned int GetTotalIOTaskCount();
-    unsigned char GetPriority() const;
-    void SetPriority(unsigned char acPriority);
-    IO_TASK_PRIORITY GetIOTaskPriority() const;
-    void SetIOTaskPriority(IO_TASK_PRIORITY aePriority);
-    void SetKey(IO_FILE_INDEX acFileIndex, unsigned int aiOffset, unsigned char acPriority, unsigned short asCounter);
-    void IncrementCounter();
-    unsigned short GetNextCounter();
-    unsigned int GetNextOffset();
+    unsigned char GetPriority() const { return GetPriorityFromKey(iKey); }
+    void SetPriority(unsigned char acPriority) {
+        iKey = (iKey & 0x00ffffffffffffffull) + (static_cast<unsigned __int64>(acPriority) << 56);
+    }
+    IO_TASK_PRIORITY GetIOTaskPriority() const { return static_cast<IO_TASK_PRIORITY>(GetPriority()); }
+    void SetIOTaskPriority(IO_TASK_PRIORITY aePriority) { SetPriority(static_cast<unsigned char>(aePriority)); }
+    void SetKey(IO_FILE_INDEX acFileIndex, unsigned int aiOffset, unsigned char acPriority, unsigned short asCounter) {
+        iKey = (static_cast<unsigned __int64>(acPriority) << 56) + (static_cast<unsigned __int64>(acFileIndex) << 48) +
+               (static_cast<unsigned __int64>(aiOffset) << 16) + asCounter;
+    }
+    void IncrementCounter() { iKey = (iKey & ~0xffffull) + GetNextCounter(); }
+    unsigned short GetNextCounter() {
+        return static_cast<unsigned short>(_InterlockedIncrement(reinterpret_cast<volatile long *>(&iStaticCounter)));
+    }
+    unsigned int GetNextOffset() { return _InterlockedIncrement(reinterpret_cast<volatile long *>(&iStaticOffset)); }
     void AddToPostProcessQueue();
     static unsigned char GetFileIndexFromKey(unsigned __int64 aiKey) { return aiKey >> 48; }
     static unsigned int GetOffsetFromKey(unsigned __int64);

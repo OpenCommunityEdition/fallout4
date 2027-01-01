@@ -207,7 +207,7 @@ protected:
 
 class BSInputEventUser {
 public:
-    virtual ~BSInputEventUser();
+    virtual ~BSInputEventUser() {}
     virtual bool ShouldHandleEvent(const InputEvent *) { return false; }
     virtual void HandleEvent(const ButtonEvent *) {}
     virtual void HandleEvent(const CharacterEvent *) {}
@@ -216,7 +216,7 @@ public:
     virtual void HandleEvent(const ThumbstickEvent *) {}
     virtual void HandleEvent(const DeviceConnectEvent *) {}
     virtual void HandleEvent(const KinectEvent *) {}
-    BSInputEventUser();
+    BSInputEventUser() : InputEventHandlingEnabled(true) {}
     void HandleInputEvent(const InputEvent * apEvent);
     bool QInputEventHandlingEnabled() const { return InputEventHandlingEnabled; }
     void SetInputEventHandlingEnabled(bool abEnabled) { InputEventHandlingEnabled = abEnabled; }

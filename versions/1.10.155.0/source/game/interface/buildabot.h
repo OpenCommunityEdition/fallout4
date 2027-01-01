@@ -1,8 +1,12 @@
 #pragma once
+#include "bscore/bsassert.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
 #include "bsdevices/bsinputevent.h"
 #include "bssystem/bsfixedstring.h"
+
+#undef BS_FILE
+#define BS_FILE "g:\\_f4\\code\\gamesln\\game\\interface\\menus\\..\\BuildABot.h"
 
 class BGSKeyword;
 class BSTArrayHeapAllocator;
@@ -71,6 +75,7 @@ BSContainer::ForEachResult ForEachModSlot(ModTreeNode *apNode, Functor &arFuncto
         if (apNode->GetModsAvailable())
             eResult = arFunctor(apNode);
         apNode->QChildrenA().ForEach([&eResult, &arFunctor](ModTreeNode *apChild) -> BSContainer::ForEachResult {
+            BSASSERT(155, apChild, "null child found in mod tree node.");
             if (apChild)
                 eResult = ForEachModSlot(apChild, arFunctor);
             return eResult;

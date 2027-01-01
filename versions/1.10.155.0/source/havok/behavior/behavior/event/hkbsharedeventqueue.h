@@ -22,7 +22,7 @@ public:
     void enqueue(hkbEvent, hkbCharacter *);
     void transferEvents(const hkPointerMap<const hkbCharacter *, hkbEventQueue *, hkContainerHeapAllocator> &);
     void sortDeterministically(const hkPointerMap<const hkbCharacter *, int, hkContainerHeapAllocator> &);
-    int getSize() const;
+    int getSize() const { return m_queue.getSize(); }
 private:
     static hkBool compareQueueEntries(const hkbSharedEventQueue::QueueEntry &, const hkbSharedEventQueue::QueueEntry &);
     hkArray<hkbSharedEventQueue::QueueEntry, hkContainerHeapAllocator> m_queue;  // 0x0

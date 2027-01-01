@@ -17,7 +17,7 @@ class hkbComputeDirectionModifier : public hkbModifier {
 public:
     HK_DECLARE_CLASS_ALLOCATOR(hkbComputeDirectionModifier);
     static const hkClass & staticClass();
-    hkbComputeDirectionModifier(hkFinishLoadedObjectFlag flag) : hkbModifier(flag) {}
+    hkbComputeDirectionModifier(hkFinishLoadedObjectFlag flag);
     hkbComputeDirectionModifier(const hkbComputeDirectionModifier &);
     hkbComputeDirectionModifier();
     virtual void activate(const hkbContext &);

@@ -35,6 +35,12 @@ struct hkcdStaticMeshTreeBase : public hkcdStaticTree::Tree<hkcdStaticTree::Dyna
         hkVector4f m_origin;
         hkVector4f m_scale;
     };
+    template <class T, class U>
+    static int fetchIndex(int);
+    template <class T, class U>
+    static void swapBlocks(U *, int);
+    template <class T>
+    static int arraySizeInBytes(const hkArrayBase<T> &);
     template <class T, int N, int M>
     struct VertexCODEC {
         typedef T Type;
@@ -159,6 +165,8 @@ struct hkcdStaticMeshTreeBase : public hkcdStaticTree::Tree<hkcdStaticTree::Dyna
             unsigned int m_baseGlobal;
         };
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(Connectivity);
+        template <class T>
+        void build(const T &);
         void reset();
         int getMemoryFootPrint() const;
         Edge next(const Edge &) const;
@@ -273,8 +281,14 @@ public:
 
 template <class CONFIG, class DATA_RUN>
 struct hkcdStaticMeshTree : public hkcdStaticMeshTreeBase {
+    template <class T>
+    bool build(const hkcdStaticMeshTreeBase::BuildConfig &, const T &, hkcdStaticMeshTreeBase::BuildMapping &);
     template <class P2>
     struct BuildGeometryProvider : public hkGeometryUtils::IVertices {
+        template <class T>
+        void getCustomPrimitiveData(int, T &) const;
+        template <class T>
+        void getTriangleData(int, T &) const;
         BuildGeometryProvider(const P2 &provider);
         void overrideDomain(hkAabb &domain) const;
         virtual int getNumVertices() const;
@@ -316,6 +330,8 @@ struct hkcdStaticMeshTree : public hkcdStaticMeshTreeBase {
         EdgeBase m_e;
     };
     struct Quad {
+        template <class T>
+        int index(const T &, int) const;
         Quad();
         unsigned int operator<(const Quad &other) const;
         EdgeBase m_edges[2];
@@ -331,8 +347,12 @@ struct hkcdStaticMeshTree : public hkcdStaticMeshTreeBase {
         const hknpCompressedMeshShapeTreeDataRunData *m_data;
     };
     struct SubTree {
+        template <class T>
+        int countVertices(const hkcdStaticMeshTree<hkcdStaticMeshTreeCommonConfig<unsigned int, unsigned __int64, 11, 21>, hknpCompressedMeshShapeTreeDataRun>::DynamicTree &, const T &, const hkArray<hkcdStaticMeshTree<hkcdStaticMeshTreeCommonConfig<unsigned int, unsigned __int64, 11, 21>, hknpCompressedMeshShapeTreeDataRun>::Quad, hkContainerHeapAllocator> &) const;
         template <class P2>
         struct VertexCounter {
+            template <class T, class U>
+            void append(const T *, U);
             VertexCounter(const P2 &provider, const hkArray<Quad, hkContainerHeapAllocator> &quads);
             const P2 &m_provider;
             const hkArray<Quad, hkContainerHeapAllocator> &m_quads;
@@ -346,6 +366,8 @@ struct hkcdStaticMeshTree : public hkcdStaticMeshTreeBase {
         int m_numVertices;
     };
     struct BranchLeavesRemapCollector {
+        template <class T, class U>
+        void append(const T *, U);
         BranchLeavesRemapCollector();
         int m_index;
     };
@@ -364,6 +386,8 @@ struct hkcdStaticMeshTree : public hkcdStaticMeshTreeBase {
         hkFixedInplaceArray<unsigned __int64, 128> m_leaves;
     };
     struct LeavesDataCollector {
+        template <class T, class U>
+        void append(const T *, U);
         LeavesDataCollector(RootToSectionData &rts);
         RootToSectionData &m_rts;
     };
@@ -380,11 +404,19 @@ struct hkcdStaticMeshTree : public hkcdStaticMeshTreeBase {
             int m_count[3];
             int m_numTags;
         };
+        template <class T>
+        static bool buildStep3(const hkcdStaticMeshTreeBase::BuildConfig &, hkcdStaticMeshTree<hkcdStaticMeshTreeCommonConfig<unsigned int, unsigned __int64, 11, 21>, hknpCompressedMeshShapeTreeDataRun>::QuantizersInfos &, T &, hkcdStaticMeshTreeBase::BuildMapping &, hkArray<hkcdStaticMeshTree<hkcdStaticMeshTreeCommonConfig<unsigned int, unsigned __int64, 11, 21>, hknpCompressedMeshShapeTreeDataRun>::Quad, hkContainerHeapAllocator> &, hkArray<hkcdStaticMeshTree<hkcdStaticMeshTreeCommonConfig<unsigned int, unsigned __int64, 11, 21>, hknpCompressedMeshShapeTreeDataRun>::SubTree, hkContainerHeapAllocator> &, hkcdStaticMeshTree<hkcdStaticMeshTreeCommonConfig<unsigned int, unsigned __int64, 11, 21>, hknpCompressedMeshShapeTreeDataRun>::DynamicTree &, hkcdStaticMeshTree<hkcdStaticMeshTreeCommonConfig<unsigned int, unsigned __int64, 11, 21>, hknpCompressedMeshShapeTreeDataRun> &);
+        template <class T>
+        static bool buildStep12(const hkcdStaticMeshTreeBase::BuildConfig &, T &, hkcdStaticMeshTreeBase::BuildMapping &, hkArray<hkcdStaticMeshTree<hkcdStaticMeshTreeCommonConfig<unsigned int, unsigned __int64, 11, 21>, hknpCompressedMeshShapeTreeDataRun>::Quad, hkContainerHeapAllocator> &, hkArray<hkcdStaticMeshTree<hkcdStaticMeshTreeCommonConfig<unsigned int, unsigned __int64, 11, 21>, hknpCompressedMeshShapeTreeDataRun>::SubTree, hkContainerHeapAllocator> &, hkcdStaticMeshTree<hkcdStaticMeshTreeCommonConfig<unsigned int, unsigned __int64, 11, 21>, hknpCompressedMeshShapeTreeDataRun>::DynamicTree &);
         static hkSimdFloat32 volume(const hkAabb &);
         static hkSimdFloat32 surface(const hkAabb &);
         static hkSimdFloat32 intersectionSurface(const hkAabb &, const hkAabb &);
     };
     struct Decoder {
+        template <class T, class U>
+        void decompressCustomPrimitiveVertices(const hkcdStaticMeshTreeBase::CodecParameters &, int, const U *, hkVector4f *__restrict) const;
+        template <class T>
+        const T &getCustomPrimitiveTag(int, int) const;
         void initialize(const hkcdStaticMeshTree<CONFIG, DATA_RUN> *mesh);
         void setSection(const hkcdStaticMeshTreeBase::Section *&section);
         void setSection(int section, bool requireSectionTree);

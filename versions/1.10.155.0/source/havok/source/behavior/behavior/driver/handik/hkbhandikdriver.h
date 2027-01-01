@@ -36,7 +36,7 @@ public:
         hkBool m_smoothlyChangingHandles;  // 0xe4
     };
     HK_DECLARE_CLASS_ALLOCATOR(hkbHandIkDriver);
-    hkbHandIkDriver() : m_isSetUp(false) {}
+    hkbHandIkDriver();
     void doHandIk(const hkbContext &, hkbGeneratorOutput &, const hkPointerMap<hkbCharacter *, hkbGeneratorOutput *, hkContainerHeapAllocator> &, float, bool);
     void reset();
 private:

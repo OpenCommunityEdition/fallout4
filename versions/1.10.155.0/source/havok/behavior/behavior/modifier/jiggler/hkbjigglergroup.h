@@ -18,9 +18,7 @@ public:
     hkbJigglerGroup(hkFinishLoadedObjectFlag flag) : hkbBindable(flag), m_boneIndices(flag) {}
     hkbJigglerGroup(const hkbJigglerGroup &);
 
-    hkbJigglerGroup()
-        : m_mass(1.0f), m_stiffness(1e+02f), m_damping(1.0f), m_maxElongation(1.0f), m_maxCompression(0.5f), m_propagateToChildren(true),
-          m_affectSiblings(false), m_rotateBonesForSkinning(false) {}
+    hkbJigglerGroup();
 
     virtual ~hkbJigglerGroup();
     virtual void collectBindables(hkbBindableCollector &);

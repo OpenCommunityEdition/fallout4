@@ -26,8 +26,8 @@ class RobotSelectionCallback : public IMessageBoxCallback {
 public:
     virtual void operator()(char);
     void BuildBotList(BSScrapArray<BSStringT<char, -1, DynamicMemoryManagementPol> > &);
-    BSTArray<NiPointer<Actor>, BSTArrayHeapAllocator> NearbyRobots;  // 0x10
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > FurnitureHandle;  // 0x28
+    BSTArray<NiPointer<Actor>, BSTArrayHeapAllocator> NearbyRobots;
+    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > FurnitureHandle;
 };
 
 class MainStatusHandler : public BSTEventSink<MainStatus::StageEvent> {
@@ -40,9 +40,9 @@ class UpdateHPGainFunctor {
     UpdateHPGainFunctor(const UpdateHPGainFunctor &);
 public:
     UpdateHPGainFunctor();
-    BSContainer::ForEachResult operator()(const BSTSmartPointer<ActiveEffect, BSTSmartPointerIntrusiveRefCount> & arspEffect);
+    BSContainer::ForEachResult operator()(const BSTSmartPointer<ActiveEffect, BSTSmartPointerIntrusiveRefCount> &arspEffect);
     float QHPGain() const;
 private:
     UpdateHPGainFunctor & operator=(const UpdateHPGainFunctor &);
-    float fHPGain;  // 0x0
+    float fHPGain;
 };

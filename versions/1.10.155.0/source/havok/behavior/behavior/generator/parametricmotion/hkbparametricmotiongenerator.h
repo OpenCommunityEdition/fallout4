@@ -34,12 +34,9 @@ protected:
     hkbParametricMotionGenerator(const hkbParametricMotionGenerator &);
 public:
 
-    hkbParametricMotionGenerator(hkFinishLoadedObjectFlag flag)
-        : hkbProceduralBlenderGenerator(flag), m_generators(flag), m_clipDurations(flag) {}
+    hkbParametricMotionGenerator(hkFinishLoadedObjectFlag flag);
 
-    hkbParametricMotionGenerator()
-        : hkbProceduralBlenderGenerator(HKB_NODE_TYPE_PARAMETRIC_MOTION_GENERATOR), m_motionSpace(MST_UNKNOWN),
-          m_xAxisParameterValue(0.0f), m_yAxisParameterValue(0.0f), m_animationSpace(0) {}
+    hkbParametricMotionGenerator();
 
     virtual ~hkbParametricMotionGenerator();
 protected:

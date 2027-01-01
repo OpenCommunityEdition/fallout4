@@ -6,6 +6,8 @@ struct hknpDynamicCompoundShapeTree;
 
 struct hknpDynamicCompoundShapeInternals : public hknpDynamicCompoundShape {
     struct UpdateNodeToLeafMapping {
+        template <class T>
+        void append(const T *, unsigned short);
         hknpCompoundShape *m_shape;
     };
     typedef hknpDynamicCompoundShape ShapeType;

@@ -20,7 +20,7 @@ class hkbEventDrivenModifier : public hkbModifierWrapper {
 public:
     HK_DECLARE_CLASS_ALLOCATOR(hkbEventDrivenModifier);
     static const hkClass & staticClass();
-    hkbEventDrivenModifier(hkFinishLoadedObjectFlag flag) : hkbModifierWrapper(flag) {}
+    hkbEventDrivenModifier(hkFinishLoadedObjectFlag flag);
 protected:
     hkbEventDrivenModifier(const hkbEventDrivenModifier &);
 public:
@@ -34,7 +34,7 @@ public:
     virtual void predictiveModify(const hkbContext &, hkbGeneratorOutput &, float);
     virtual void modifySyncInfo(const hkbContext &, hkbGeneratorSyncInfo &);
     hkBool QIsActive() const;
-    void SetIsActive(hkBool abIsActive);
+    void SetIsActive(hkBool abIsActive) { m_isActive = abIsActive; }
     virtual hkReferencedObject * createInternalState();
     virtual void getInternalState(hkReferencedObject &) const;
     virtual void setInternalState(const hkReferencedObject &);

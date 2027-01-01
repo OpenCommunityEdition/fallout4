@@ -16,8 +16,8 @@ namespace CreationClub { class DownloadedTextureData; }
 namespace CreationClub {
 
 struct DownloadCreationData {
-    DownloadCreationData(Scaleform::GFx::Value & creation);
-    Scaleform::GFx::Value Creation;  // 0x0
+    DownloadCreationData(Scaleform::GFx::Value &creation);
+    Scaleform::GFx::Value Creation;
 };
 
 enum INIT_STATE : unsigned int {
@@ -55,57 +55,58 @@ public:
     void FreeTexture();
     CreationClub::DownloadedTextureData::USAGE GetUsage() const;
     unsigned int GetAge();
-    void SetTexture(NiTexture * apNewTexture);
-    static CreationClub::DownloadedTextureData * GetBestDataToUse(CreationClub::DownloadedTextureData * apData1, CreationClub::DownloadedTextureData * apData2);
-    bool IsTextureNameMatch(const char * astrTextureName);
+    void SetTexture(NiTexture *apNewTexture);
+    static CreationClub::DownloadedTextureData *GetBestDataToUse(CreationClub::DownloadedTextureData *apData1,
+            CreationClub::DownloadedTextureData *apData2);
+    bool IsTextureNameMatch(const char *astrTextureName);
     static void ClearAgeCounter();
 private:
     static unsigned int _AgeCounter_S;
-    BSScaleformExternalTexture _SFTexture;  // 0x0
-    CreationClub::DownloadedTextureData::USAGE _Usage;  // 0x18
-    unsigned int _UserCount;  // 0x1c
-    unsigned int _CurrAge;  // 0x20
+    BSScaleformExternalTexture _SFTexture;
+    CreationClub::DownloadedTextureData::USAGE _Usage;
+    unsigned int _UserCount;
+    unsigned int _CurrAge;
 };
 
 struct AsyncModRequest {
     virtual ~AsyncModRequest();
-    AsyncModRequest(CreationClub::ASYNC_REQUEST_TYPE aType, unsigned __int64 aID, const char * aAffectedContent);
-    unsigned __int64 _ID;  // 0x8
-    CreationClub::ASYNC_REQUEST_TYPE _Type;  // 0x10
-    BSPlatform::BNetResult _Result;  // 0x14
-    const char * _AffectedContentID;  // 0x18
+    AsyncModRequest(CreationClub::ASYNC_REQUEST_TYPE aType, unsigned __int64 aID, const char *aAffectedContent);
+    unsigned __int64 _ID;
+    CreationClub::ASYNC_REQUEST_TYPE _Type;
+    BSPlatform::BNetResult _Result;
+    const char *_AffectedContentID;
 };
 
 struct CreationListRequest : public CreationClub::AsyncModRequest {
-    CreationListRequest(CreationClub::ASYNC_REQUEST_TYPE aType, unsigned __int64 aID, const char * aAffectedContent);
+    CreationListRequest(CreationClub::ASYNC_REQUEST_TYPE aType, unsigned __int64 aID, const char *aAffectedContent);
     virtual ~CreationListRequest();
-    BSTArray<BSPlatform::BSCreation, BSTArrayHeapAllocator> _ReturnedContentList;  // 0x20
+    BSTArray<BSPlatform::BSCreation, BSTArrayHeapAllocator> _ReturnedContentList;
 };
 
 struct BundleChildrenRequest : public CreationClub::CreationListRequest {
-    BundleChildrenRequest(CreationClub::ASYNC_REQUEST_TYPE aType, unsigned __int64 aID, const char * aAffectedContent);
+    BundleChildrenRequest(CreationClub::ASYNC_REQUEST_TYPE aType, unsigned __int64 aID, const char *aAffectedContent);
     virtual ~BundleChildrenRequest();
-    BSPlatform::BSCreation _Owner;  // 0x38
+    BSPlatform::BSCreation _Owner;
 };
 
 struct CategorySearchRequest : public CreationClub::CreationListRequest {
-    CategorySearchRequest(CreationClub::ASYNC_REQUEST_TYPE aType, unsigned __int64 aID, const char * aAffectedContent);
+    CategorySearchRequest(CreationClub::ASYNC_REQUEST_TYPE aType, unsigned __int64 aID, const char *aAffectedContent);
     virtual ~CategorySearchRequest();
-    unsigned int _QueriedCategory;  // 0x38
+    unsigned int _QueriedCategory;
 };
 
 struct GetCreationRequest : public CreationClub::AsyncModRequest {
-    GetCreationRequest(CreationClub::ASYNC_REQUEST_TYPE aType, unsigned __int64 aID, const char * aAffectedContent);
+    GetCreationRequest(CreationClub::ASYNC_REQUEST_TYPE aType, unsigned __int64 aID, const char *aAffectedContent);
     virtual ~GetCreationRequest();
-    BSStringT<char, -1, DynamicMemoryManagementPol> _CreationID;  // 0x20
-    BSPlatform::BSCreation _Creation;  // 0x30
-    int _CurrentVersion;  // 0x138
+    BSStringT<char, -1, DynamicMemoryManagementPol> _CreationID;
+    BSPlatform::BSCreation _Creation;
+    int _CurrentVersion;
 };
 
 struct GetIntRequest : public CreationClub::AsyncModRequest {
-    GetIntRequest(CreationClub::ASYNC_REQUEST_TYPE aType, unsigned __int64 aID, const char * aAffectedContent);
+    GetIntRequest(CreationClub::ASYNC_REQUEST_TYPE aType, unsigned __int64 aID, const char *aAffectedContent);
     virtual ~GetIntRequest();
-    int _Value;  // 0x20
+    int _Value;
 };
 
 struct DownloadImageRequest : public CreationClub::AsyncModRequest {
@@ -116,31 +117,32 @@ struct DownloadImageRequest : public CreationClub::AsyncModRequest {
         TLS_LOAD_FAIL,
         TLS_CANCELLED,
     };
-    DownloadImageRequest(CreationClub::ASYNC_REQUEST_TYPE aType, unsigned __int64 aID, const char * aAffectedContent);
+    DownloadImageRequest(CreationClub::ASYNC_REQUEST_TYPE aType, unsigned __int64 aID, const char *aAffectedContent);
     virtual ~DownloadImageRequest();
-    BSStringT<char, -1, DynamicMemoryManagementPol> _ImageURL;  // 0x20
-    unsigned char * _ImageBuffer;  // 0x30
-    unsigned int _ImageSize;  // 0x38
-    CreationClub::DownloadImageRequest::TEXTURE_LOAD_STATE _LoadState;  // 0x3c
+    BSStringT<char, -1, DynamicMemoryManagementPol> _ImageURL;
+    unsigned char *_ImageBuffer;
+    unsigned int _ImageSize;
+    CreationClub::DownloadImageRequest::TEXTURE_LOAD_STATE _LoadState;
 };
 
 struct StringStringRequest : public CreationClub::AsyncModRequest {
-    StringStringRequest(CreationClub::ASYNC_REQUEST_TYPE aType, unsigned __int64 aID, const char * aAffectedContent);
+    StringStringRequest(CreationClub::ASYNC_REQUEST_TYPE aType, unsigned __int64 aID, const char *aAffectedContent);
     virtual ~StringStringRequest();
-    BSStringT<char, -1, DynamicMemoryManagementPol> _Value1;  // 0x20
-    BSStringT<char, -1, DynamicMemoryManagementPol> _Value2;  // 0x30
+    BSStringT<char, -1, DynamicMemoryManagementPol> _Value1;
+    BSStringT<char, -1, DynamicMemoryManagementPol> _Value2;
 };
 
 struct SavedGFxValueRequest : public CreationClub::AsyncModRequest {
-    SavedGFxValueRequest(CreationClub::ASYNC_REQUEST_TYPE aType, unsigned __int64 aID, Scaleform::GFx::Value value, const char * aAffectedContent);
+    SavedGFxValueRequest(CreationClub::ASYNC_REQUEST_TYPE aType, unsigned __int64 aID, Scaleform::GFx::Value value,
+                         const char *aAffectedContent);
     virtual ~SavedGFxValueRequest();
-    Scaleform::GFx::Value _Value;  // 0x20
+    Scaleform::GFx::Value _Value;
 };
 
 struct DownloadCreationRequest : public CreationClub::AsyncModRequest {
-    DownloadCreationRequest(CreationClub::ASYNC_REQUEST_TYPE aType, unsigned __int64 aID, const char * aAffectedContent);
+    DownloadCreationRequest(CreationClub::ASYNC_REQUEST_TYPE aType, unsigned __int64 aID, const char *aAffectedContent);
     virtual ~DownloadCreationRequest();
-    BSStringT<char, -1, DynamicMemoryManagementPol> _DownloadedFilepath;  // 0x20
+    BSStringT<char, -1, DynamicMemoryManagementPol> _DownloadedFilepath;
 };
 
 struct CreationChanged_ConfirmResetCallback : public IMessageBoxCallback {

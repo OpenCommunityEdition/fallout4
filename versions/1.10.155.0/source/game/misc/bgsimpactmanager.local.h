@@ -10,8 +10,8 @@ namespace {
 struct FindImpactEffectFunctor {
     FindImpactEffectFunctor(const char *);
     BSContainer::ForEachResult operator()(TESForm *);
-    BSFixedString EffectName;  // 0x0
-    BGSImpactDataSet * pFoundImpact;  // 0x8
+    BSFixedString EffectName;
+    BGSImpactDataSet *pFoundImpact;
 };
 
 }  // namespace

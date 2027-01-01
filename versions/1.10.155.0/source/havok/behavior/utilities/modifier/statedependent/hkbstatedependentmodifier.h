@@ -19,13 +19,12 @@ class hkbStateDependentModifier : public hkbModifier {
 public:
     HK_DECLARE_CLASS_ALLOCATOR(hkbStateDependentModifier);
     static const hkClass & staticClass();
-    hkbStateDependentModifier(hkFinishLoadedObjectFlag flag) : hkbModifier(flag), m_stateIds(flag), m_modifier(flag) {}
+    hkbStateDependentModifier(hkFinishLoadedObjectFlag flag);
 protected:
     hkbStateDependentModifier(const hkbStateDependentModifier &);
 public:
 
-    hkbStateDependentModifier()
-        : hkbModifier(HKB_NODE_TYPE_OTHER_MODIFIER), m_applyModifierDuringTransition(true), m_isActive(false), m_stateMachine(0) {}
+    hkbStateDependentModifier();
 
     virtual int getMaxNumChildren(int);
     virtual void getChildren(int, hkbNode::ChildrenInfo &);
@@ -33,7 +32,7 @@ public:
     virtual void modify(const hkbContext &, hkbGeneratorOutput &);
     virtual void predictiveModify(const hkbContext &, hkbGeneratorOutput &, float);
     void setModifier(hkbModifier *);
-    void setStateMachine(hkbStateMachine *);
+    void setStateMachine(hkbStateMachine *value);
     void addStateId(int);
     static const hkInternalClassMember Members[0];
     hkBool m_applyModifierDuringTransition;  // 0x58

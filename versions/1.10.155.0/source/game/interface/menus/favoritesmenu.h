@@ -45,7 +45,9 @@ struct ComponentFavoriteEvent {
 
 }  // namespace FavoriteMgr_Events
 
-class FavoritesManager : public BSTSingletonSDM<FavoritesManager, BSTSingletonSDMOpStaticBuffer>, public BSInputEventSingleUser, public BSTEventSink<BGSInventoryListEvent::Event>, public BSTEventSink<InventoryInterface::FavoriteChangedEvent>, public BSTEventSource<FavoriteMgr_Events::ComponentFavoriteEvent> {
+class FavoritesManager : public BSTSingletonSDM<FavoritesManager, BSTSingletonSDMOpStaticBuffer>, public BSInputEventSingleUser,
+        public BSTEventSink<BGSInventoryListEvent::Event>, public BSTEventSink<InventoryInterface::FavoriteChangedEvent>,
+        public BSTEventSource<FavoriteMgr_Events::ComponentFavoriteEvent> {
 public:
     enum FAVORITE_SLOT {
         FS_LEFT_3,
@@ -70,12 +72,14 @@ public:
     void SetAllowStimpak(bool aFlag) { AllowStimpakUse = aFlag; }
     virtual bool ShouldHandleEvent(const InputEvent *apEvent);
     virtual void HandleEvent(const ButtonEvent *apEvent);
-    virtual BSEventNotifyControl ProcessEvent(const InventoryInterface::FavoriteChangedEvent &, BSTEventSource<InventoryInterface::FavoriteChangedEvent> *);
+    virtual BSEventNotifyControl ProcessEvent(const InventoryInterface::FavoriteChangedEvent &,
+                                              BSTEventSource<InventoryInterface::FavoriteChangedEvent> *);
     virtual BSEventNotifyControl ProcessEvent(const BGSInventoryListEvent::Event &, BSTEventSource<BGSInventoryListEvent::Event> *);
     bool CanFavorite(const TESBoundObject *apObj);
     bool UseQuickkeyItem(int aQuickkeyIndex);
     void ClearCurrentAmmoCount();
-    void SetQuickkeyItem(const InventoryInterface::Handle &arHandleID, const BSTArray<unsigned int, BSTArrayHeapAllocator> &auiStackID, int aQuickkeyIdx);
+    void SetQuickkeyItem(const InventoryInterface::Handle &arHandleID, const BSTArray<unsigned int, BSTArrayHeapAllocator> &auiStackID,
+                         int aQuickkeyIdx);
     void SetQuickkeyItem(const InventoryInterface::Handle &arHandleID, unsigned int auiStackID, int aQuickkeyIdx);
     void QueueBufferedGeometry(int aStoredSlot);
     void ToggleModFavorite(const BGSConstructibleObject *apRecipe);
@@ -83,7 +87,7 @@ public:
     bool IsModFavorite(const BGSConstructibleObject *apRecipe) const;
     bool IsComponentFavorite(const TESBoundObject *apComponent) const;
     bool DoesItemProvideComponentForFavoritedItem(const TESBoundObject *apItem) const;
-    unsigned int GetFavoritedComponentCount() const;
+    unsigned int GetFavoritedComponentCount() const { return FavoritedComponents.QSize(); }
     void SaveGame(BGSSaveGameBuffer *apSaveGameBuffer);
     void LoadGame(BGSLoadGameBuffer *apLoadGameBuffer);
     void Revert(BGSLoadGameBuffer *);

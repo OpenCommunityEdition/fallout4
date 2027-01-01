@@ -26,6 +26,8 @@ struct hknpSolverInfo;
 namespace hkBlockStreamBase { struct Block; }
 
 struct hknpGskCollisionCache : public hknpCollisionCache {
+    template <class T>
+    T *promoteTo(int);
     static void construct(const hknpWorld &, const hknpBody &, const hknpBody &, hknpCollisionCacheWriter *);
     void init();
     void _destructCollisionCacheImpl(const hknpSimulationThreadContext &, const hknpModifierSharedData &, hknpJacobianConsumer *, const hknpCdBodyBase &, const hknpCdBodyBase &, hknpCollisionCacheDestructReason::Enum) const;
@@ -78,6 +80,8 @@ struct hknpManifoldCollisionCache : public hknpGskCollisionCache {
         USER_PROPERTY_3,
         NUM_PROPERTY_KEYS,
     };
+    template <class T>
+    T *accessProperty(PropertyKey) const;
     bool isNew() const;
     int getNumContactPoints() const;
     void setNumContactPoints(int, bool);

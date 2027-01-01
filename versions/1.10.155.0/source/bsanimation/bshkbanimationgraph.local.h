@@ -43,7 +43,7 @@ class BShkbAutoScrapTracks {
 public:
     BShkbAutoScrapTracks(const hkbCharacter &, const hkbBehaviorGraph &, void *);
     ~BShkbAutoScrapTracks();
-    hkbGeneratorOutput::Tracks * QTracks() const;
+    hkbGeneratorOutput::Tracks * QTracks() const { return pScrapTracks; }
 private:
     BShkbAutoScrapTracks & operator=(const BShkbAutoScrapTracks &);
     hkbGeneratorOutput::Tracks * pScrapTracks;  // 0x0
@@ -52,7 +52,10 @@ private:
 
 class hkBSFinishGraphPhysicsUpdateTask : public hkTask {
 public:
-    hkBSFinishGraphPhysicsUpdateTask(BShkbAnimationGraph &, BShkbAnimationGraph::DeferredMove &);
+
+    hkBSFinishGraphPhysicsUpdateTask(BShkbAnimationGraph &apAnimGraph, BShkbAnimationGraph::DeferredMove &apDeferredMoveOut)
+        : pAnimGraph(&apAnimGraph), pDeferredMoveOut(&apDeferredMoveOut) {}
+
     virtual void process();
     virtual void getName(hkStringBuf &, hkStringBuf *) const;
 private:
@@ -91,7 +94,7 @@ struct PublishChannelsFunctor {
 private:
     PublishChannelsFunctor(const BShkbAnimationGraphInternal::PublishChannelsFunctor & arChannelsA);
 public:
-    PublishChannelsFunctor(BSTObjectArena<BSFixedString, BSTObjectArenaScrapAlloc, 32> & arChannelsA);
+    PublishChannelsFunctor(BSTObjectArena<BSFixedString, BSTObjectArenaScrapAlloc, 32> &arChannelsA) : rChannelsA(arChannelsA) {}
     ~PublishChannelsFunctor();
     BSContainer::ForEachResult operator()(const BSFixedString &, int) const;
 private:
@@ -115,7 +118,10 @@ struct SaveVariablesFunctor {
 private:
     SaveVariablesFunctor(const SaveVariablesFunctor &);
 public:
-    SaveVariablesFunctor(hkbBehaviorGraph &, IAnimationStreamWrite &);
+
+    SaveVariablesFunctor(hkbBehaviorGraph &arhkbBehaviorGraph, IAnimationStreamWrite &arWriteTo)
+        : rhkbBehaviorGraph(arhkbBehaviorGraph), rWriteTo(arWriteTo) {}
+
     ~SaveVariablesFunctor();
     BSContainer::ForEachResult operator()(const BSFixedString &, int) const;
 private:
@@ -128,7 +134,7 @@ private:
 
 class NonTransControllerSyncFunctor {
 public:
-    NonTransControllerSyncFunctor(hkbGeneratorOutput & arOutput);
+    NonTransControllerSyncFunctor(hkbGeneratorOutput &arOutput) : rOutput(arOutput) {}
     BSContainer::ForEachResult operator()(BShkNonTransformController * apController);
 protected:
     NonTransControllerSyncFunctor & operator=(const NonTransControllerSyncFunctor &);

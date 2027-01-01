@@ -57,7 +57,8 @@ public:
     virtual void ClearMagicNode();
     virtual void Update(float afDelta);
     virtual void SpellCast(bool abSuccess, unsigned int auiTargetCount, MagicItem *apSpell);
-    virtual bool CheckCast(MagicItem *apSpell, bool abDualCast, float *afEffectStrength, MagicSystem::CannotCastReason *apReason, bool abUseBaseMagicka);
+    virtual bool CheckCast(MagicItem *apSpell, bool abDualCast, float *afEffectStrength, MagicSystem::CannotCastReason *apReason,
+                           bool abUseBaseMagicka);
     void FailCast(MagicSystem::CannotCastReason);
     virtual MagicSystem::CastingSource GetCastingSource() const;
     virtual bool GetIsDualCasting() const;
@@ -83,7 +84,7 @@ public:
     void SetInterruptHandler(void (*)(Actor *));
     void ReAddLight(ShadowSceneNode &arShadowSceneNode);
     virtual void PrepareSound(MagicSystem::SoundID aeID, MagicItem *apSpell);
-    bool IsFlagSet(unsigned int auiFlag) const { return (uiFlags &auiFlag) != 0; }
+    bool IsFlagSet(unsigned int auiFlag) const { return (uiFlags & auiFlag) != 0; }
 
     void SetFlag(ActorMagicCaster::Flags aiFlag, bool abOn) {
         if (abOn)
@@ -102,7 +103,9 @@ protected:
     virtual TESObjectREFR *GetCasterStatsObject() const;
 private:
     NiNode *GetThirdPersonMagicNode();
-    virtual void PostChangeAnimationManager(const BSTSmartPointer<BSAnimationGraphManager, BSTSmartPointerIntrusiveRefCount> &arspNewAnimGraphMgr, const BSTSmartPointer<BSAnimationGraphManager, BSTSmartPointerIntrusiveRefCount> &arspOldAnimGraphMgr);
+    virtual void PostChangeAnimationManager(
+                                            const BSTSmartPointer<BSAnimationGraphManager, BSTSmartPointerIntrusiveRefCount> &arspNewAnimGraphMgr,
+                                            const BSTSmartPointer<BSAnimationGraphManager, BSTSmartPointerIntrusiveRefCount> &arspOldAnimGraphMgr);
     virtual bool InitializeAnimationGraphVariables(const BSTSmartPointer<BShkbAnimationGraph, BSTSmartPointerIntrusiveRefCount> &aspNewGraph) const;
     virtual bool CreateAnimationChannels(BSScrapArray<BSTSmartPointer<BSAnimationGraphChannel, BSTSmartPointerIntrusiveRefCount> > &arChannelA);
     virtual bool SetupAnimEventSinks(const BSTSmartPointer<BShkbAnimationGraph, BSTSmartPointerIntrusiveRefCount> &aspNewGraph);

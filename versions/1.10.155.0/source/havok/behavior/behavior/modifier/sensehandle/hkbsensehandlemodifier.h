@@ -52,9 +52,7 @@ public:
     HK_DECLARE_CLASS_ALLOCATOR(hkbSenseHandleModifier);
     static const hkClass & staticClass();
 
-    hkbSenseHandleModifier(hkFinishLoadedObjectFlag flag)
-        : hkbModifier(flag), m_handle(flag), m_ranges(flag), m_handleOut(flag), m_handleIn(flag), m_localFrameName(flag),
-          m_sensorLocalFrameName(flag) {}
+    hkbSenseHandleModifier(hkFinishLoadedObjectFlag flag);
 
 protected:
     hkbSenseHandleModifier(const hkbSenseHandleModifier &);

@@ -30,7 +30,7 @@ private:
 
 class AnimationSpeedInformationDBData : public AnimationSpeedInformation, public BSAnimationDBData {
 public:
-    AnimationSpeedInformationDBData();
+    AnimationSpeedInformationDBData() {}
     virtual ~AnimationSpeedInformationDBData();
 private:
     virtual const BSFixedString & GetDBDataTypeImpl() const;

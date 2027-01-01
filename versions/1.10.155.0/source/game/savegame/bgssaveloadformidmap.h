@@ -15,13 +15,13 @@ public:
     unsigned int AddFormID(unsigned int aiFormID);
     unsigned int GetFormID(unsigned int aiFormIDIndex);
     unsigned int ConvertFormID(unsigned int aiFormID);
-    void Save(BGSSaveLoadFile * apFile);
-    void Load(BGSSaveLoadFile * apFile);
-    void Swap(BGSSaveLoadFormIDMap & arRhs);
+    void Save(BGSSaveLoadFile *apFile);
+    void Load(BGSSaveLoadFile *apFile);
+    void Swap(BGSSaveLoadFormIDMap &arRhs);
 private:
     const BGSSaveLoadFormIDMap & operator=(const BGSSaveLoadFormIDMap &);
 protected:
-    BSTHashMap<unsigned int, unsigned int, BSTDefaultScatterTable> FormIDToIndexMap;  // 0x0
-    BSTHashMap<unsigned int, unsigned int, BSTDefaultScatterTable> IndexToFormIDMap;  // 0x30
-    unsigned int iCurrentIndex;  // 0x60
+    BSTHashMap<unsigned int, unsigned int, BSTDefaultScatterTable> FormIDToIndexMap;
+    BSTHashMap<unsigned int, unsigned int, BSTDefaultScatterTable> IndexToFormIDMap;
+    unsigned int iCurrentIndex;
 };

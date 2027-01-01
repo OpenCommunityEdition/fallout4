@@ -69,19 +69,19 @@ enum SWF_LOOKS_CODE_FUNCS {
 
 class ExitConfirmCallback : public IMessageBoxCallback {
 public:
-    ExitConfirmCallback(bool * apChangesCanceled);
+    ExitConfirmCallback(bool *apChangesCanceled);
     virtual void operator()(char acButtonPressed);
 private:
-    bool * pChangesCanceled;  // 0x10
+    bool *pChangesCanceled;
 };
 
 class ChangePresetConfirmCallback : public IMessageBoxCallback {
 public:
-    ChangePresetConfirmCallback(LooksMenu & arThisMenu, unsigned int aNewPresetIndex);
+    ChangePresetConfirmCallback(LooksMenu &arThisMenu, unsigned int aNewPresetIndex);
     virtual void operator()(char acButtonPressed);
 private:
-    LooksMenu & rThisMenu;  // 0x10
-    unsigned int NewPresetIndex;  // 0x18
+    LooksMenu &rThisMenu;
+    unsigned int NewPresetIndex;
 };
 
 }  // namespace LooksMenuUtils

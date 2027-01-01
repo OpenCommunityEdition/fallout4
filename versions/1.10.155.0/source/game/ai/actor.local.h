@@ -7,6 +7,7 @@
 #include "shared/ai/packagelist.h"
 #include "shared/animation/animationsystemutils.h"
 #include "shared/magic/magicsystemdefs.h"
+#include "shared/misc/handlemanager.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
 #include "shared/tesforms/world/tesobjectrefrdef.h"
 
@@ -26,7 +27,6 @@ class BShkbAnimationGraph;
 class Crime;
 class ExtraDataList;
 class FindObjRefIDFunctor;
-class HandleManager;
 class MagicCaster;
 class MovementMessageWarpToLocation;
 class NiTransform;

@@ -35,7 +35,7 @@ public:
     HK_DECLARE_CLASS_ALLOCATOR(hclStandardLinkConstraintSetMx);
     static const hkClass & staticClass();
     hclStandardLinkConstraintSetMx(hkFinishLoadedObjectFlag flag) : hclConstraintSet(flag), m_batches(flag), m_singles(flag) {}
-    hclStandardLinkConstraintSetMx() : hclConstraintSet(HCL_CONSTRAINTSET_STANDARD_LINK_MX) {}
+    hclStandardLinkConstraintSetMx();
     virtual hkBool spuSupported(const hclSimClothInstance *) const;
     virtual unsigned int spuElfsSupported() const;
     virtual void apply(hclSimClothInstance *, const hclClothInstance *, int, float, bool) const;

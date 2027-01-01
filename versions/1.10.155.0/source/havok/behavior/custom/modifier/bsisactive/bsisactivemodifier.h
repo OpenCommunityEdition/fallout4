@@ -19,7 +19,7 @@ public:
 protected:
     BSIsActiveModifier(const BSIsActiveModifier &);
 public:
-    BSIsActiveModifier(hkFinishLoadedObjectFlag flag) : hkbModifier(flag) {}
+    BSIsActiveModifier(hkFinishLoadedObjectFlag flag);
     BSIsActiveModifier();
     virtual void activate(const hkbContext &);
     virtual void update(const hkbContext &, float);

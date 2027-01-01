@@ -21,7 +21,10 @@ public:
     void SetActorHandle(BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ahActor);
     void SetParameters(const float, const float, const float, const NiPoint3 &, const float);
     virtual unsigned int GetType() const;
-    static unsigned int GetClassType();
+    static unsigned int GetClassType() {
+        static unsigned int icrc = GenerateClassType("MovementParametersFixed");
+        return icrc;
+    }
     virtual void Write(BSPathingStreamWrite & arStream) const;
     virtual void Read(BSPathingStreamRead & arStream);
     NiPoint3 MaxRotationSpeedMult;  // 0x10

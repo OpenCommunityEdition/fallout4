@@ -53,7 +53,7 @@ public:
     HK_DECLARE_CLASS_ALLOCATOR(hclBendStiffnessConstraintSetMx);
     static const hkClass & staticClass();
     hclBendStiffnessConstraintSetMx(hkFinishLoadedObjectFlag flag) : hclConstraintSet(flag), m_batches(flag), m_singles(flag) {}
-    hclBendStiffnessConstraintSetMx() : hclConstraintSet(HCL_CONSTRAINTSET_BEND_STIFFNESS_MX) {}
+    hclBendStiffnessConstraintSetMx();
     virtual hkBool spuSupported(const hclSimClothInstance *) const;
     virtual unsigned int spuElfsSupported() const;
     virtual void apply(hclSimClothInstance *, const hclClothInstance *, int, float, bool) const;

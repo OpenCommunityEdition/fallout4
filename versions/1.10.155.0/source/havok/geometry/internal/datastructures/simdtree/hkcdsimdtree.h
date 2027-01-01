@@ -98,6 +98,18 @@ struct hkcdSimdTree : public hkBaseObject {
         virtual void getLeafAabb(unsigned int, hkAabb *) const = 0;
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(ICustomRefit);
     };
+    template <class T>
+    void closestFromAabb(const hkAabb &, const hkSimdFloat32 &, T &, unsigned int) const;
+    template <class T>
+    void aabbOverlapsNearMiss(const hkAabb &, T &, hkAabb &, unsigned int) const;
+    template <class T>
+    void aabbOverlaps(const hkAabb &, T &, unsigned int) const;
+    template <class T>
+    void aabbCast(const hkcdRay &, const hkVector4f &, T &, bool, unsigned int) const;
+    template <class T>
+    void rayCast(const hkcdRay &, T &, bool, unsigned int) const;
+    template <class T>
+    void buildFromGenericTree(const T &);
     virtual void checkIntegrity() const;
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkcdSimdTree);
     static const hkClass &staticClass();

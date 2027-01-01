@@ -9,8 +9,8 @@ class TitleSequenceMenu : public GameMenuBase {
 public:
     TitleSequenceMenu(const UIMessage &);
     virtual ~TitleSequenceMenu();
-    virtual UI_MESSAGE_RESULTS ProcessMessage(UIMessage & arMessage);
+    virtual UI_MESSAGE_RESULTS ProcessMessage(UIMessage &arMessage);
     static void ShowTitleSequenceMenu();
     static void HideTitleSequenceMenu();
-    static void StartSequence(const BSFixedString & arSequenceName);
+    static void StartSequence(const BSFixedString &arSequenceName);
 };

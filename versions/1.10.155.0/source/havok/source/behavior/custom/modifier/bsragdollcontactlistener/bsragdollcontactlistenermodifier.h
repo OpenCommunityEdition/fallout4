@@ -24,7 +24,7 @@ public:
 protected:
     BSRagdollContactListenerModifier(const BSRagdollContactListenerModifier &);
 public:
-    BSRagdollContactListenerModifier(hkFinishLoadedObjectFlag flag) : hkbModifier(flag), m_contactEvent(flag), m_bones(flag) {}
+    BSRagdollContactListenerModifier(hkFinishLoadedObjectFlag flag);
     BSRagdollContactListenerModifier();
     virtual ~BSRagdollContactListenerModifier();
     virtual void collectBindables(hkbBindableCollector &);

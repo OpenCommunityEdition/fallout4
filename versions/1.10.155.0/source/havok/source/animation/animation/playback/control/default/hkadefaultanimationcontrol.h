@@ -29,8 +29,8 @@ public:
     virtual void getFutureTime(float, float &, int &) const;
     float getMasterWeight() const;
     void setMasterWeight(float);
-    float getPlaybackSpeed() const;
-    void setPlaybackSpeed(float);
+    float getPlaybackSpeed() const { return m_playbackSpeed; }
+    void setPlaybackSpeed(float value) { m_playbackSpeed = value; }
     unsigned int getOverflowCount() const;
     void setOverflowCount(unsigned int);
     unsigned int getUnderflowCount() const;

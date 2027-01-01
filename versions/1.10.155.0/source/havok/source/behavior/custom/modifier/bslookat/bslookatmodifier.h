@@ -36,8 +36,7 @@ public:
     static const hkClass & staticClass();
     BSLookAtModifier(const BSLookAtModifier &);
 
-    BSLookAtModifier(hkFinishLoadedObjectFlag flag)
-        : hkbModifier(flag), m_rootBone(flag), m_bones(flag), m_eyeBones(flag), m_targetOutOfLimitEvent(flag) {}
+    BSLookAtModifier(hkFinishLoadedObjectFlag flag);
 
     BSLookAtModifier();
     virtual void activate(const hkbContext &);

@@ -21,8 +21,8 @@ extern const BGSProcedureParamInfo kProcedureWanderParamTypes[];
 
 class BGSProcedureWander : public BGSProcedureTyped<BGSProcedureBase, kProcedureWanderParamTypes> {
 public:
-    BGSProcedureWander();
-    virtual ~BGSProcedureWander();
+    BGSProcedureWander() {}
+    virtual ~BGSProcedureWander() {}
     virtual unsigned int GetNumParamsExpected() const;
     virtual void Process(BGSProcessContext & arContext) const;
     virtual void InitActorLocation(BGSProcessContext & arContext, BGSVisitProceduresInitActorLocation & arVisitor) const;

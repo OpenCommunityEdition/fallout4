@@ -151,16 +151,22 @@ public:
         unsigned int starVer;  // 0x4
     };
     struct CmpScanbeams {
-        CmpScanbeams(const Scaleform::Render::ArrayPaged<Scaleform::Render::Tessellator::SrcVertexType, 4, 16> &);
-        bool operator()(unsigned int, unsigned int) const;
+        CmpScanbeams(const Scaleform::Render::ArrayPaged<Scaleform::Render::Tessellator::SrcVertexType, 4, 16> &ver) : Ver(ver) { }
+        bool operator()(unsigned int a, unsigned int b) const { return Ver[a].y < Ver[b].y; }
     private:
         void operator=(Scaleform::Render::Tessellator::CmpScanbeams &);
     public:
         const Scaleform::Render::ArrayPaged<Scaleform::Render::Tessellator::SrcVertexType, 4, 16> & Ver;  // 0x0
     };
     struct CmpVer1 {
-        CmpVer1(const Scaleform::Render::ArrayPaged<Scaleform::Render::TessVertex, 4, 16> &);
-        bool operator()(const Scaleform::Render::Tessellator::TriangleType &, const Scaleform::Render::Tessellator::TriangleType &) const;
+        CmpVer1(const Scaleform::Render::ArrayPaged<Scaleform::Render::TessVertex, 4, 16> &ver) : Ver(ver) { }
+        bool operator()(const TriangleType &a, const TriangleType &b) const {
+            const TessVertex &va = Ver[a.d.t.v1];
+            const TessVertex &vb = Ver[b.d.t.v1];
+            if (va.y != vb.y)
+                return va.y < vb.y;
+            return va.x < vb.x;
+        }
     private:
         void operator=(Scaleform::Render::Tessellator::CmpVer1 &);
     public:

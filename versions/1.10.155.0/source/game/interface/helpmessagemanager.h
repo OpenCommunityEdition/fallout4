@@ -1,8 +1,8 @@
 #pragma once
 #include <float.h>
 #include <limits.h>
-#include "bscore/bsspinlock.h"
 #include "bscore/bsautolock.h"
+#include "bscore/bsspinlock.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
 #include "bscore/bstevent.h"
@@ -21,7 +21,8 @@ template <class T> class BSTEventSource;
 template <class T> class BSTOptional;
 template <class T> struct BSTSingletonSDMOpStaticBuffer;
 
-class HelpMessageManager : public BSTSingletonSDM<HelpMessageManager, BSTSingletonSDMOpStaticBuffer>, public BSInputEventReceiver, public BSTEventSink<ControlsRemappedEvent> {
+class HelpMessageManager : public BSTSingletonSDM<HelpMessageManager, BSTSingletonSDMOpStaticBuffer>, public BSInputEventReceiver,
+        public BSTEventSink<ControlsRemappedEvent> {
 public:
     class Data {
         friend class HelpMessageManager;
@@ -31,7 +32,8 @@ public:
             : pMessageForm(nullptr), fDuration(FLT_MAX), fInterval(FLT_MAX), uiShowingsLeft(UINT_MAX), iGroup(NO_GROUP), bActive(true),
               bGenerateCompletionEvent(true) {}
 
-        Data(const BGSMessage *apMsg, const BSFixedString &arEvent, float afDuration, float afInterval, int aiMaxTimes, const BSFixedString &arContext, int aiGroup);
+        Data(const BGSMessage *apMsg, const BSFixedString &arEvent, float afDuration, float afInterval, int aiMaxTimes,
+             const BSFixedString &arContext, int aiGroup);
         void GetConvertedDescriptionFromMessageForm();
         bool operator==(const BGSMessage *arString) const { return pMessageForm == arString; }
         bool operator==(const BSFixedString &arString) const { return strEvent == arString; }
@@ -56,7 +58,8 @@ public:
         bool bGenerateCompletionEvent;
     };
     HelpMessageManager() : uiCurrentMessageIndex(UINT_MAX), iCurrentMessageGroup(NO_GROUP), QueueRefreshDescriptions(false) {}
-    void AddHelpMessage(const BGSMessage *apMessage, const BSFixedString &arEvent, float afDuration, float afInterval, int aiMaxTimes, const BSFixedString &arContext, int aiGroup);
+    void AddHelpMessage(const BGSMessage *apMessage, const BSFixedString &arEvent, float afDuration, float afInterval, int aiMaxTimes,
+                        const BSFixedString &arContext, int aiGroup);
     void ResetHelpMessage(const BSFixedString &arEvent);
     void DeactivateHelpMessage(const BGSMessage *apMessage);
     void ClearHelpMessages();

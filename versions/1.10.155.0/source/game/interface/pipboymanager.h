@@ -7,6 +7,7 @@
 #include "bsdevices/bsinputevent.h"
 #include "bsmain/bspointerhandle.h"
 #include "bssystem/bsfixedstring.h"
+#include "game/interface/hud/hudevents.h"
 #include "game/interface/inventory3dmanager.h"
 #include "game/interface/pipboyradiocontroller.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
@@ -32,7 +33,8 @@ template <class T> class NiRect;
 template <class T> struct BSTSingletonSDMOpStaticBuffer;
 template <int T, int U> class BSUntypedPointerHandle;
 
-class PipboyManager : public BSTSingletonSDM<PipboyManager, BSTSingletonSDMOpStaticBuffer>, public BSTEventSink<BSAnimationGraphEvent>, public BSInputEventUser {
+class PipboyManager : public BSTSingletonSDM<PipboyManager, BSTSingletonSDMOpStaticBuffer>, public BSTEventSink<BSAnimationGraphEvent>,
+        public BSInputEventUser {
 public:
     enum PipboyScreenEffectTriggerType {
         PSETT_PIPBOY_OPEN,

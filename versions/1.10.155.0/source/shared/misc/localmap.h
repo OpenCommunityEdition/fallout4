@@ -37,7 +37,7 @@ public:
     typedef BSTSmartPointer<LocalMapCamera::DefaultState, BSTSmartPointerIntrusiveRefCount> DefaultStateSmartPtr;
     LocalMapCamera();
     virtual ~LocalMapCamera();
-    NiCamera * QRenderCamera() const;
+    NiCamera *QRenderCamera() const { return spCamera; }
     void Reset();
     void SetInitialPosition(const NiPoint3 & arInitialPos);
     void FocusOnPosition(const NiPoint3 arFocusPos);

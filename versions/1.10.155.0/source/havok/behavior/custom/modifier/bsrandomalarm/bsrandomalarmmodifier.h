@@ -20,7 +20,7 @@ public:
 protected:
     BSRandomAlarmModifier(const BSRandomAlarmModifier &);
 public:
-    BSRandomAlarmModifier(hkFinishLoadedObjectFlag flag) : hkbModifier(flag), m_alarmEvent(flag) {}
+    BSRandomAlarmModifier(hkFinishLoadedObjectFlag flag);
     BSRandomAlarmModifier();
     virtual hkbNode * cloneNode(hkbBehaviorGraph &) const;
     virtual void activate(const hkbContext &);

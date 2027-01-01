@@ -45,7 +45,7 @@ public:
     };
     HK_DECLARE_CLASS_ALLOCATOR(hkbCharacterControllerModifier);
     static const hkClass & staticClass();
-    hkbCharacterControllerModifier(hkFinishLoadedObjectFlag flag) : hkbModifier(flag), m_controlData(flag) {}
+    hkbCharacterControllerModifier(hkFinishLoadedObjectFlag flag);
 protected:
     hkbCharacterControllerModifier(const hkbCharacterControllerModifier &);
 public:

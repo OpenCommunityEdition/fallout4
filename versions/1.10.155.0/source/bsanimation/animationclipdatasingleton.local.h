@@ -1,4 +1,5 @@
 #pragma once
+#include "bsanimation/animationclipdatasingleton.h"
 #include "bsanimation/bsanimationdbdata.h"
 #include "bsanimation/bssubgraphdatatypes.h"
 #include "bscore/bsscraparray.h"
@@ -35,7 +36,7 @@ struct SlerpCalculationPolicy {
 private:
     SlerpCalculationPolicy(const SlerpCalculationPolicy &);
 public:
-    SlerpCalculationPolicy();
+    SlerpCalculationPolicy() {}
     ~SlerpCalculationPolicy();
     void operator()(const NiQuaternion &, const NiQuaternion &, float, NiQuaternion &) const;
 private:
@@ -48,7 +49,7 @@ struct LoadedGraphData {
 private:
     LoadedGraphData(const LoadedGraphData &);
 public:
-    LoadedGraphData();
+    LoadedGraphData() {}
     ~LoadedGraphData();
 private:
     LoadedGraphData & operator=(const LoadedGraphData &);
@@ -73,7 +74,7 @@ public:
 
 class SubgraphAndOffsetDBData : public BSAnimationDBData {
 public:
-    SubgraphAndOffsetDBData();
+    SubgraphAndOffsetDBData() {}
     virtual ~SubgraphAndOffsetDBData();
 private:
     virtual const BSFixedString & GetDBDataTypeImpl() const;

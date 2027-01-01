@@ -15,9 +15,9 @@ class hkbProjectData : public hkReferencedObject {
 public:
     HK_DECLARE_CLASS_ALLOCATOR(hkbProjectData);
     static const hkClass & staticClass();
-    hkbProjectData(hkFinishLoadedObjectFlag flag) : hkReferencedObject(flag), m_stringData(flag) {}
+    hkbProjectData(hkFinishLoadedObjectFlag flag);
     hkbProjectData();
-    const hkbProjectStringData * getStringData() const;
+    const hkbProjectStringData * getStringData() const { return m_stringData; }
     void setStringData(hkbProjectStringData *);
     static const hkInternalClassMember Members[0];
     hkVector4f m_worldUpWS;  // 0x10

@@ -1,7 +1,9 @@
 #pragma once
+#include "bsanimation/bssubgraphdatatypes.h"
 #include "bscore/bstevent.h"
 #include "bscore/bstobjectarena.h"
 #include "bscore/bstsingleton.h"
+#include "bscore/bsttuple.h"
 
 struct BSTObjectArenaHeapAlloc;
 struct SubgraphIdentifier;

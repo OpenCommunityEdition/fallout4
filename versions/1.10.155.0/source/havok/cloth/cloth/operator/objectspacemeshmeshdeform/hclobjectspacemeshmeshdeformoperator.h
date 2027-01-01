@@ -30,7 +30,7 @@ public:
     hclObjectSpaceMeshMeshDeformOperator(hkFinishLoadedObjectFlag flag)
         : hclOperator(flag), m_inputTrianglesSubset(flag), m_triangleFromMeshTransforms(flag), m_objectSpaceDeformer(flag) {}
 
-    hclObjectSpaceMeshMeshDeformOperator(hclOperatorType type) : hclOperator(type) {}
+    hclObjectSpaceMeshMeshDeformOperator(hclOperatorType type);
     virtual ~hclObjectSpaceMeshMeshDeformOperator();
     virtual hkBool spuSupported(const hclClothInstance *) const;
     virtual void getTransformSetUsage(hclTransformSetUsageTracker &) const;

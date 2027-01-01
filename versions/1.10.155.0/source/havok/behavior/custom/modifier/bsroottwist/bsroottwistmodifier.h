@@ -23,7 +23,7 @@ public:
 protected:
     BSRootTwistModifier(const BSRootTwistModifier &);
 public:
-    BSRootTwistModifier(hkFinishLoadedObjectFlag flag) : hkbModifier(flag) {}
+    BSRootTwistModifier(hkFinishLoadedObjectFlag flag);
     BSRootTwistModifier();
     virtual hkbNode * cloneNode(hkbBehaviorGraph &) const;
     virtual void update(const hkbContext &, float);

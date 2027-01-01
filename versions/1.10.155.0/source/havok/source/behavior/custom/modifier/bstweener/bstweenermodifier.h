@@ -24,7 +24,7 @@ public:
 protected:
     BSTweenerModifier(const BSTweenerModifier &);
 public:
-    BSTweenerModifier(hkFinishLoadedObjectFlag flag) : hkbModifier(flag) {}
+    BSTweenerModifier(hkFinishLoadedObjectFlag flag);
     BSTweenerModifier();
     virtual bool isValid(const hkbCharacter *, hkStringPtr &) const;
     virtual hkbNode * cloneNode(hkbBehaviorGraph &) const;

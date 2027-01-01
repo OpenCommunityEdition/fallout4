@@ -10,7 +10,7 @@ public:
     void UpdateHUDModel();
 private:
     void UpdateAmmoCount();
-    BSTValueEventSource<PlayerAmmoCountEvent> NextAmmoCount;  // 0x0
-    unsigned int ExplosiveCount;  // 0x20
-    ExplosiveAmmoType ExplosiveType;  // 0x24
+    BSTValueEventSource<PlayerAmmoCountEvent> NextAmmoCount;
+    unsigned int ExplosiveCount;
+    ExplosiveAmmoType ExplosiveType;
 };

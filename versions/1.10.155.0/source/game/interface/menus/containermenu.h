@@ -57,7 +57,8 @@ public:
     ContainerMenu::TRANSFER_RESULT TransferItem(const InventoryUserUIInterfaceEntry &arEntry, unsigned int auiAmount, bool abFromContainer);
     static void OpenContainerMenu(TESObjectREFR &arContainer, ContainerMenuMode aeMode, bool aContainerAnimatingOpen);
 protected:
-    virtual void PopulateMenuObj(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahInventoryRef, const InventoryUserUIInterfaceEntry &arEntry, Scaleform::GFx::Value &arMenuObj);
+    virtual void PopulateMenuObj(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahInventoryRef,
+                                 const InventoryUserUIInterfaceEntry &arEntry, Scaleform::GFx::Value &arMenuObj);
     virtual void UpdateItemPickpocketInfo(int aSelectedIndex, bool aInContainer, int aQuantity);
     virtual void UpdateList(bool abInContainer);
     virtual void DoItemTransfer(unsigned int auiItemIndex, unsigned int auiAmount, bool abFromContainer);

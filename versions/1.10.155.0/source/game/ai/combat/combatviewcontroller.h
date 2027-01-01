@@ -50,7 +50,10 @@ public:
     virtual void SaveGame(BGSSaveGameBuffer * apSaveGameBuffer) const;
     virtual void LoadGame(BGSLoadGameBuffer * apLoadGameBuffer);
     virtual unsigned int GetObjectType() const;
-    static unsigned int GetClassType();
+    static unsigned int GetClassType() {
+        static unsigned int uiclassType = CombatObjectBase::GenerateClassType("CombatViewController");
+        return uiclassType;
+    }
 protected:
     NiPoint3 ViewLocation;  // 0x10
     CombatController * pCombatController;  // 0x20
@@ -64,7 +67,10 @@ public:
     CombatViewControllerStandard();
     virtual void Update();
     virtual unsigned int GetObjectType() const;
-    static unsigned int GetClassType();
+    static unsigned int GetClassType() {
+        static unsigned int uiclassType = CombatObjectBase::GenerateClassType("CombatViewControllerStandard");
+        return uiclassType;
+    }
 };
 
 class CombatViewControllerGlance : public CombatViewController {
@@ -76,7 +82,10 @@ public:
     virtual void SaveGame(BGSSaveGameBuffer * apSaveGameBuffer) const;
     virtual void LoadGame(BGSLoadGameBuffer * apLoadGameBuffer);
     virtual unsigned int GetObjectType() const;
-    static unsigned int GetClassType();
+    static unsigned int GetClassType() {
+        static unsigned int uiclassType = CombatObjectBase::GenerateClassType("CombatViewControllerGlance");
+        return uiclassType;
+    }
 protected:
     void UpdateViewLocation();
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hRef;  // 0x30
@@ -95,7 +104,10 @@ public:
     virtual void LoadGame(BGSLoadGameBuffer * apLoadGameBuffer);
     virtual void FinishLoadGame(BGSLoadGameBuffer * apLoadGameBuffer);
     virtual unsigned int GetObjectType() const;
-    static unsigned int GetClassType();
+    static unsigned int GetClassType() {
+        static unsigned int uiclassType = CombatObjectBase::GenerateClassType("CombatViewControllerPath");
+        return uiclassType;
+    }
 protected:
     AITimer Timer;  // 0x30
 };

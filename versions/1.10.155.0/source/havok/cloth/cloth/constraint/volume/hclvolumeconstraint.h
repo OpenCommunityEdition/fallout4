@@ -47,7 +47,7 @@ public:
     HK_DECLARE_CLASS_ALLOCATOR(hclVolumeConstraint);
     static const hkClass & staticClass();
     hclVolumeConstraint(hkFinishLoadedObjectFlag flag) : hclConstraintSet(flag), m_frameDatas(flag), m_applyDatas(flag) {}
-    hclVolumeConstraint() : hclConstraintSet(HCL_CONSTRAINTSET_VOLUME) {}
+    hclVolumeConstraint();
     virtual hkReferencedObject * createInstanceData(const hclSimClothInstance *) const;
     virtual hkBool spuSupported(const hclSimClothInstance *) const;
     virtual unsigned int spuElfsSupported() const;

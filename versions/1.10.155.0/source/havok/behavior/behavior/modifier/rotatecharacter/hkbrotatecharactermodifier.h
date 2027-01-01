@@ -16,7 +16,7 @@ class hkbRotateCharacterModifier : public hkbModifier {
 public:
     HK_DECLARE_CLASS_ALLOCATOR(hkbRotateCharacterModifier);
     static const hkClass & staticClass();
-    hkbRotateCharacterModifier(hkFinishLoadedObjectFlag flag) : hkbModifier(flag) {}
+    hkbRotateCharacterModifier(hkFinishLoadedObjectFlag flag);
     hkbRotateCharacterModifier(const hkbRotateCharacterModifier &);
     hkbRotateCharacterModifier();
     virtual void activate(const hkbContext &);

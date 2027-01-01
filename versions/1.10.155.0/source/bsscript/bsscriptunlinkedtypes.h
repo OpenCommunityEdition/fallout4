@@ -32,13 +32,13 @@ class InstructionStream {
 public:
     class InstructionFunctor {
     public:
-        virtual ~InstructionFunctor();
+        virtual ~InstructionFunctor() {}
         virtual BSContainer::ForEachResult operator()(ByteCode::Opcode, unsigned int) = 0;
         virtual BSContainer::ForEachResult operator()(const ByteCode::Argument &) = 0;
     private:
         InstructionFunctor(const InstructionFunctor &);
     public:
-        InstructionFunctor();
+        InstructionFunctor() {}
     private:
         InstructionFunctor &operator=(const InstructionFunctor &);
     };
@@ -103,19 +103,50 @@ private:
 class Function {
 public:
     static void *operator new(unsigned __int64, void *);
-    static void *operator new(unsigned __int64 auiBytes);
+
+    // in the scrap heap of the thread, which is kept in front of the object
+    static void *operator new(unsigned __int64 auiBytes) {
+        ScrapHeap *pHeap = MemoryManager::Instance().GetThreadScrapHeap();
+        ScrapHeap **ppMem = static_cast<ScrapHeap **>(pHeap->Allocate(auiBytes + sizeof(ScrapHeap *), sizeof(ScrapHeap *)));
+        if (!ppMem)
+            return 0;
+        *ppMem = pHeap;
+        return ppMem + 1;
+    }
+
     static void operator delete(void *, void *);
-    static void operator delete(void *apMem);
+
+    static void operator delete(void *apMem) {
+        if (apMem) {
+            ScrapHeap **ppMem = static_cast<ScrapHeap **>(apMem) - 1;
+            (*ppMem)->Deallocate(ppMem);
+        }
+    }
+
 private:
     Function(const Function &);
 public:
-    Function();
-    void Swap(Function &arOther);
+    Function() : bNative(false), bStatic(false), eFunctionType(IFunction::NORMAL), uiUserFlags(0) {}
+
+    void Swap(Function &arOther) {
+        BSSwap(sReturnType, arOther.sReturnType);
+        BSSwap(sDocString, arOther.sDocString);
+        BSSwap(bNative, arOther.bNative);
+        BSSwap(bStatic, arOther.bStatic);
+        BSSwap(eFunctionType, arOther.eFunctionType);
+        BSSwap(uiUserFlags, arOther.uiUserFlags);
+        ArgumentNamesA.Swap(arOther.ArgumentNamesA);
+        ArgumentTypesA.Swap(arOther.ArgumentTypesA);
+        LocalNamesA.Swap(arOther.LocalNamesA);
+        LocalTypesA.Swap(arOther.LocalTypesA);
+        FunctionCode.Swap(arOther.FunctionCode);
+    }
+
     void Clear();
     const BSFixedString &QReturnType() const { return sReturnType; }
-    void SetReturnType(const BSFixedString &arRetType);
+    void SetReturnType(const BSFixedString &arRetType) { sReturnType = arRetType; }
     const BSFixedString &QDocString() const { return sDocString; }
-    void SetDocString(const BSFixedString &asNewStr);
+    void SetDocString(const BSFixedString &asNewStr) { sDocString = asNewStr; }
     bool QNative() const { return bNative; }
     void SetNative(bool abNative) { bNative = abNative; }
     bool QStatic() const { return bStatic; }
@@ -124,18 +155,35 @@ public:
     void SetFunctionType(IFunction::FunctionType aeFunctionType) { eFunctionType = aeFunctionType; }
     unsigned int QUserFlags() const { return uiUserFlags; }
     void SetUserFlags(unsigned int auiFlags) { uiUserFlags = auiFlags; }
-    unsigned int QArgumentCount() const;
-    void SetArgumentCount(unsigned int auiCount);
+    unsigned int QArgumentCount() const { return ArgumentNamesA.QSize(); }
+
+    void SetArgumentCount(unsigned int auiCount) {
+        AutoMemContext tempMemContext(MC_VM_TYPES, true, BS_FILE, 241);
+        ArgumentNamesA.SetSize(auiCount);
+        ArgumentTypesA.SetSize(auiCount);
+    }
+
     void GetArgument(unsigned int auiIndex, BSFixedString &arsName, BSFixedString &arsType) const;
     void SetArgument(unsigned int auiIndex, const BSFixedString &arsName, const BSFixedString &arsType);
     void SwapArguments(BSScrapArray<BSFixedString> &, BSScrapArray<BSFixedString> &);
-    unsigned int QLocalCount() const;
-    void SetLocalCount(unsigned int auiCount);
+    unsigned int QLocalCount() const { return LocalNamesA.QSize(); }
+
+    void SetLocalCount(unsigned int auiCount) {
+        AutoMemContext tempMemContext(MC_VM_TYPES, true, BS_FILE, 265);
+        LocalNamesA.SetSize(auiCount);
+        LocalTypesA.SetSize(auiCount);
+    }
+
     void GetLocal(unsigned int auiIndex, BSFixedString &arsName, BSFixedString &arsType) const;
     void SetLocal(unsigned int auiIndex, const BSFixedString &arsName, const BSFixedString &arsType);
     void SwapLocals(BSScrapArray<BSFixedString> &, BSScrapArray<BSFixedString> &);
-    unsigned int QInstructionCount() const;
-    void SwapInstructions(InstructionStream &arInstructionsA);
+    unsigned int QInstructionCount() const { return FunctionCode.QInstructionCount(); }
+
+    void SwapInstructions(InstructionStream &arInstructionsA) {
+        BSASSERT(289, !bNative, "Native functions cannot have instructions");
+        FunctionCode.Swap(arInstructionsA);
+    }
+
     const InstructionStream &QInstructions() const { return FunctionCode; }
     InstructionStream &QInstructions() { return FunctionCode; }
     bool SignatureMatches(const Function &arOther) const;
@@ -161,14 +209,31 @@ private:
 
 struct Property {
     static void *operator new(unsigned __int64, void *);
-    static void *operator new(unsigned __int64 auiBytes);
+
+    // in the scrap heap of the thread, which is kept in front of the object
+    static void *operator new(unsigned __int64 auiBytes) {
+        ScrapHeap *pHeap = MemoryManager::Instance().GetThreadScrapHeap();
+        ScrapHeap **ppMem = static_cast<ScrapHeap **>(pHeap->Allocate(auiBytes + sizeof(ScrapHeap *), sizeof(ScrapHeap *)));
+        if (!ppMem)
+            return 0;
+        *ppMem = pHeap;
+        return ppMem + 1;
+    }
+
     static void operator delete(void *, void *);
-    static void operator delete(void *apMem);
+
+    static void operator delete(void *apMem) {
+        if (apMem) {
+            ScrapHeap **ppMem = static_cast<ScrapHeap **>(apMem) - 1;
+            (*ppMem)->Deallocate(ppMem);
+        }
+    }
+
 private:
     Property(const Property &);
 public:
-    Property();
-    ~Property();
+    Property() : ePermissions(PropertyTypeInfo::READ_WRITE), pGetFunction(0), pSetFunction(0), sDocString(BSFixedString::QEmptyString()), uiUserFlags(0) {}
+    ~Property() { Clear(); }
     void Clear();
     void Swap(Property &arOther);
 private:
@@ -185,7 +250,7 @@ public:
 
 struct ObjVariable {
     ObjVariable(const BSFixedString &, unsigned int, bool);
-    ObjVariable();
+    ObjVariable() : uiUserFlags(0), bIsConst(false) {}
     BSFixedString sType;
     unsigned int uiUserFlags;
     bool bIsConst;
@@ -203,9 +268,17 @@ struct FunctionDebugInfo {
 private:
     FunctionDebugInfo(const FunctionDebugInfo &);
 public:
-    FunctionDebugInfo();
+    FunctionDebugInfo() : eFunctionType(IFunction::NORMAL) {}
     void Clear(bool);
-    void Swap(FunctionDebugInfo &arOther);
+
+    void Swap(FunctionDebugInfo &arOther) {
+        BSSwap(eFunctionType, arOther.eFunctionType);
+        BSSwap(sObjectName, arOther.sObjectName);
+        BSSwap(sStateName, arOther.sStateName);
+        BSSwap(sFunctionName, arOther.sFunctionName);
+        InstructionLineNumberA.Swap(arOther.InstructionLineNumberA);
+    }
+
 private:
     FunctionDebugInfo &operator=(const FunctionDebugInfo &);
 public:
@@ -220,9 +293,17 @@ struct PropertyGroupInfo {
 private:
     PropertyGroupInfo(const PropertyGroupInfo &);
 public:
-    PropertyGroupInfo();
+    PropertyGroupInfo() : uiUserFlags(0) {}
     void Clear(bool);
-    void Swap(PropertyGroupInfo &arOther);
+
+    void Swap(PropertyGroupInfo &arOther) {
+        BSSwap(sObjName, arOther.sObjName);
+        BSSwap(sGroupName, arOther.sGroupName);
+        BSSwap(sDocString, arOther.sDocString);
+        BSSwap(uiUserFlags, arOther.uiUserFlags);
+        PropertyNamesA.Swap(arOther.PropertyNamesA);
+    }
+
 private:
     PropertyGroupInfo &operator=(const PropertyGroupInfo &);
 public:
@@ -237,9 +318,15 @@ struct StructOrderInfo {
 private:
     StructOrderInfo(const StructOrderInfo &);
 public:
-    StructOrderInfo();
+    StructOrderInfo() {}
     void Clear(bool);
-    void Swap(StructOrderInfo &arOther);
+
+    void Swap(StructOrderInfo &arOther) {
+        BSSwap(sObjName, arOther.sObjName);
+        BSSwap(sStructName, arOther.sStructName);
+        VarNamesA.Swap(arOther.VarNamesA);
+    }
+
 private:
     StructOrderInfo &operator=(const StructOrderInfo &);
 public:
@@ -252,8 +339,14 @@ struct DebugInfo {
 private:
     DebugInfo(const DebugInfo &);
 public:
-    DebugInfo();
-    ~DebugInfo();
+    DebugInfo() : SourceModificationTime(0) {}
+
+    ~DebugInfo() {
+        ClearArray(FunctionDebugInfoA, true);
+        ClearArray(PropertyGroupInfoA, true);
+        ClearArray(StructOrderInfoA, true);
+    }
+
 private:
     DebugInfo &operator=(const DebugInfo &);
 public:
@@ -268,7 +361,7 @@ struct Object {
 private:
     Object(const Object &);
 public:
-    Object();
+    Object() : CompilationTime(0), bHasDebugInfo(false), sDocString(BSFixedString::QEmptyString()), bConst(false), uiUserFlags(0), uiTotalStateFunctions(0) {}
     ~Object();
     void ClearClassInfo();
 private:

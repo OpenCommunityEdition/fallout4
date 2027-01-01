@@ -18,7 +18,7 @@ public:
     Range() : Index(0), Length(0) { }
     Range(UPInt length) : Index(0), Length(length) { }
     Range(SPInt index, UPInt length) : Index(index), Length(length) { }
-    Range(const Range &r) : Index(r.Index), Length(r.Length) { }
+    Range(const Range &r) { SetRange(r.Index, r.Length); }
     Range(BoundsType t) { SetRange(t); }
 
     void SetRange(UPInt length) {
@@ -29,7 +29,7 @@ public:
         Index = index;
         Length = length;
     }
-    void SetRange(const Range &r) { *this = r; }
+    void SetRange(const Range &r) { SetRange(r.Index, r.Length); }
     void SetRange(BoundsType t) {
         Index = 0;
         Length = (t == Max) ? ~(UPInt)0 : 0;
@@ -44,7 +44,10 @@ public:
         return Index;
     }
 
-    SPInt MoveRange(SPInt offset) { return Index += offset; }
+    SPInt MoveRange(SPInt offset) {
+        Index += offset;
+        return Index;
+    }
 
     UPInt ShrinkRange(UPInt delta) {
         if (delta > Length)

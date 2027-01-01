@@ -1,4 +1,5 @@
 #pragma once
+#include "havok/common/base/types/hkbasetypes.h"
 
 class BSIPassByTargetTriggerModifierSingleton;
 class hkBool;
@@ -7,7 +8,7 @@ class hkbContext;
 
 class BSIPassByTargetTriggerModifierSingleton {
 protected:
-    virtual ~BSIPassByTargetTriggerModifierSingleton() {}
+    virtual ~BSIPassByTargetTriggerModifierSingleton();
 private:
     virtual bool GetEnabledImpl(const hkbContext &) = 0;
     virtual void GetInfoImpl(const hkbContext &, hkVector4f &, hkVector4f &) = 0;
@@ -32,7 +33,7 @@ public:
 private:
     BSIPassByTargetTriggerModifierSingleton(const BSIPassByTargetTriggerModifierSingleton &);
 protected:
-    BSIPassByTargetTriggerModifierSingleton() {}
+    BSIPassByTargetTriggerModifierSingleton();
     static void SetInstance(BSIPassByTargetTriggerModifierSingleton * apInstance) { pInstanceS = apInstance; }
 private:
     BSIPassByTargetTriggerModifierSingleton & operator=(const BSIPassByTargetTriggerModifierSingleton &);

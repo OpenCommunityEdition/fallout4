@@ -73,8 +73,7 @@ public:
     HK_DECLARE_CLASS_ALLOCATOR(hkbEvaluateExpressionModifier);
     static const hkClass & staticClass();
 
-    hkbEvaluateExpressionModifier(hkFinishLoadedObjectFlag flag)
-        : hkbModifier(flag), m_expressions(flag), m_compiledExpressionSet(flag), m_internalExpressionsData(flag) {}
+    hkbEvaluateExpressionModifier(hkFinishLoadedObjectFlag flag);
 
 private:
     hkbEvaluateExpressionModifier(const hkbEvaluateExpressionModifier &);

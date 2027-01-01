@@ -86,53 +86,53 @@ public:
     };
     void SetDirtyFlag();
     void SetAutoSize(bool);
-    void ClearAutoSize();
-    bool IsAutoSize() const;
+    void ClearAutoSize() { Flags &= ~0x1; }
+    bool IsAutoSize() const { return Flags & 1; }
     void SetHtml(bool);
     void ClearHtml();
-    bool IsHtml() const;
+    bool IsHtml() const { return (Flags >> 1) & 1; }
     void SetOriginalHtml(bool);
     void ClearOriginalHtml();
-    bool IsOriginalHtml() const;
+    bool IsOriginalHtml() const { return (Flags >> 12) & 1; }
     void SetPassword(bool);
     void ClearPassword();
-    bool IsPassword() const;
+    bool IsPassword() const { return (Flags >> 2) & 1; }
     void SetCondenseWhite(bool);
     void ClearCondenseWhite();
-    bool IsCondenseWhite() const;
+    bool IsCondenseWhite() const { return (Flags >> 4) & 1; }
     void SetHandCursor(bool);
-    void ClearHandCursor();
-    bool IsHandCursor() const;
+    void ClearHandCursor() { Flags &= ~0x20; }
+    bool IsHandCursor() const { return (Flags >> 5) & 1; }
     void SetMouseWheelEnabled(bool);
     void ClearMouseWheelEnabled();
-    bool IsMouseWheelEnabled() const;
+    bool IsMouseWheelEnabled() const { return (Flags >> 7) & 1; }
     void SetSelectable(bool);
     void ClearSelectable();
     bool IsSelectable() const;
     void SetNoTranslate(bool);
     void ClearNoTranslate();
-    bool IsNoTranslate() const;
+    bool IsNoTranslate() const { return (Flags >> 3) & 1; }
     bool IsReadOnly() const;
     void SetUseRichClipboard(bool);
     void ClearUseRichClipboard();
-    bool DoesUseRichClipboard() const;
+    bool DoesUseRichClipboard() const { return (Flags >> 8) & 1; }
     void SetAlwaysShowSelection(bool);
     void ClearAlwaysShowSelection();
-    bool DoesAlwaysShowSelection() const;
+    bool DoesAlwaysShowSelection() const { return (Flags >> 9) & 1; }
     void SetNoAutoSelection(bool);
     void ClearNoAutoSelection();
-    bool IsNoAutoSelection() const;
+    bool IsNoAutoSelection() const { return (Flags >> 10) & 1; }
     void SetIMEDisabledFlag(bool);
     void ClearIMEDisabledFlag();
-    bool IsIMEDisabledFlag() const;
+    bool IsIMEDisabledFlag() const { return (Flags >> 11) & 1; }
     void SetForceOneTimeAdvance(bool);
-    void ClearForceOneTimeAdvance();
-    bool IsForceOneTimeAdvance() const;
+    void ClearForceOneTimeAdvance() { Flags &= ~0x4000; }
+    bool IsForceOneTimeAdvance() const { return (Flags >> 14) & 1; }
     void SetForceAdvance(bool);
     void ClearForceAdvance();
-    bool IsForceAdvance() const;
+    bool IsForceAdvance() const { return (Flags >> 15) & 1; }
     void SetNeedUpdateLayoutFlag(bool);
-    void ClearNeedUpdateLayoutFlag();
+    void ClearNeedUpdateLayoutFlag() { Flags &= ~0x10000; }
     bool IsNeedUpdateLayoutFlag() const;
     Scaleform::Ptr<Scaleform::GFx::Text::EditorKit> CreateEditorKit();
     Scaleform::GFx::AvmTextFieldBase * GetAvmTextField();
@@ -147,7 +147,7 @@ public:
     virtual Scaleform::Render::Rect<float> GetRectBounds(const Scaleform::Render::Matrix2x4<float> &) const;
     virtual Scaleform::GFx::CharacterDef * GetCharacterDef() const;
     virtual unsigned int GetCursorType() const;
-    virtual Scaleform::GFx::CharacterDef::CharacterDefType GetType() const;
+    virtual Scaleform::GFx::CharacterDef::CharacterDefType GetType() const { return Scaleform::GFx::CharacterDef::TextField; }
     virtual double GetX() const;
     virtual double GetY() const;
     virtual Scaleform::Ptr<Scaleform::Render::TreeNode> CreateRenderNode(Scaleform::Render::ContextImpl::Context &) const;
@@ -167,7 +167,7 @@ public:
     virtual int CheckAdvanceStatus(bool);
     virtual Scaleform::GFx::DisplayObjectBase::TopMostResult GetTopMostMouseEntity(const Scaleform::Render::Point<float> &, Scaleform::GFx::DisplayObjectBase::TopMostDescr *);
     virtual bool IsFocusEnabled(Scaleform::GFx::FocusMovedType) const;
-    virtual bool IsFocusRectEnabled() const;
+    virtual bool IsFocusRectEnabled() const { return false; }
     virtual bool IsTabable() const;
     virtual bool OnMouseEvent(const Scaleform::GFx::EventId &);
     virtual bool OnKeyEvent(const Scaleform::GFx::EventId &, int *);
@@ -230,7 +230,9 @@ public:
     unsigned __int64 GetFirstCharInParagraph(unsigned __int64);
     unsigned int GetFocusedControllerIdx() const;
     float GetFontScaleFactor() const;
-    Scaleform::StringHashLH<Scaleform::Ptr<Scaleform::Render::Text::ImageDesc>, 2, Scaleform::String::NoCaseHashFunctor, Scaleform::StringLH_HashNode<Scaleform::Ptr<Scaleform::Render::Text::ImageDesc>, Scaleform::String::NoCaseHashFunctor>, Scaleform::HashsetCachedNodeEntry<Scaleform::StringLH_HashNode<Scaleform::Ptr<Scaleform::Render::Text::ImageDesc>, Scaleform::String::NoCaseHashFunctor>, Scaleform::StringLH_HashNode<Scaleform::Ptr<Scaleform::Render::Text::ImageDesc>, Scaleform::String::NoCaseHashFunctor>::NodeHashF> > * GetImageDescAssoc() const;
+    Scaleform::StringHashLH<Scaleform::Ptr<Scaleform::Render::Text::ImageDesc>, 2, Scaleform::String::NoCaseHashFunctor, Scaleform::StringLH_HashNode<Scaleform::Ptr<Scaleform::Render::Text::ImageDesc>, Scaleform::String::NoCaseHashFunctor>, Scaleform::HashsetCachedNodeEntry<Scaleform::StringLH_HashNode<Scaleform::Ptr<Scaleform::Render::Text::ImageDesc>, Scaleform::String::NoCaseHashFunctor>, Scaleform::StringLH_HashNode<Scaleform::Ptr<Scaleform::Render::Text::ImageDesc>, Scaleform::String::NoCaseHashFunctor>::NodeHashF> > * GetImageDescAssoc() const {
+        return pImageDescAssoc;
+    }
     double GetHScrollOffset() const;
     double GetMaxHScroll() const;
     unsigned int GetLineIndexAtPoint(float, float);
@@ -322,7 +324,10 @@ public:
     void SetInitialFormatsAsDefault();
     void SetMaxLength(unsigned __int64);
     void SetMultiline();
-    void SetNeedUpdateGeomData();
+    void SetNeedUpdateGeomData() {
+        Flags |= 0x2000;
+        SetDirtyFlag();
+    }
     void SetOverwriteMode(bool);
     void SetParagraphFormat(const Scaleform::Render::Text::ParagraphFormat &, unsigned __int64, unsigned __int64);
     void SetPasswordMode();
@@ -390,7 +395,7 @@ public:
     virtual const Scaleform::GFx::Text::StyleManager * GetStyleSheet() const = 0;
     virtual bool HasStyleSheet() const = 0;
     virtual void NotifyChanged() = 0;
-    virtual void OnLinkEventEx(Scaleform::GFx::TextField::LinkEvent, unsigned int, unsigned int);
+    virtual void OnLinkEventEx(Scaleform::GFx::TextField::LinkEvent, unsigned int, unsigned int) { }
     virtual bool OnMouseEvent(const Scaleform::GFx::EventId &) = 0;
     virtual bool OnCharEvent(wchar_t, unsigned int) = 0;
     virtual void OnScroll() = 0;

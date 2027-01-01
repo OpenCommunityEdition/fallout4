@@ -51,14 +51,12 @@ public:
     typedef hkFlags<hkbLayerGenerator::LayerFlagBits, unsigned short> LayerFlags;
     HK_DECLARE_CLASS_ALLOCATOR(hkbLayerGenerator);
     static const hkClass & staticClass();
-    hkbLayerGenerator(hkFinishLoadedObjectFlag flag) : hkbGenerator(flag), m_layers(flag), m_layerInternalStates(flag) {}
+    hkbLayerGenerator(hkFinishLoadedObjectFlag flag);
 protected:
     hkbLayerGenerator(const hkbLayerGenerator &);
 public:
 
-    hkbLayerGenerator()
-        : hkbGenerator(HKB_NODE_TYPE_LAYER_GENERATOR), m_indexOfSyncMasterChild(-1),
-          m_flags(static_cast<hkbLayerGenerator::LayerFlagBits>(0)), m_numActiveLayers(0) {}
+    hkbLayerGenerator();
 
     virtual ~hkbLayerGenerator();
     virtual void collectBindables(hkbBindableCollector &);

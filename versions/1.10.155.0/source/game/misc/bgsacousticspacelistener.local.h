@@ -18,8 +18,8 @@ public:
 private:
     static const unsigned char NotCountingC;
     static const unsigned char iRemovalBufferFramesC;
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hRef;  // 0x0
-    unsigned char CountdownFrames;  // 0x4
+    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hRef;
+    unsigned char CountdownFrames;
 };
 
 }  // namespace

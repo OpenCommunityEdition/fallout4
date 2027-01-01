@@ -1,4 +1,5 @@
 #pragma once
+#include "sdk/steamworks/public/steam/isteamclient.h"
 #include "sdk/sdkenums.h"
 
 class CGameID;
@@ -34,5 +35,6 @@ public:
 };
 
 struct EncryptedAppTicketResponse_t {
+    enum { k_iCallback = k_iSteamUserCallbacks + 54 };
     EResult m_eResult;  // 0x0
 };

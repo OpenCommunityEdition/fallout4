@@ -2,8 +2,6 @@
 #include "scaleform/kernel/sf_refcount.h"
 #include "scaleform/kernel/sf_string.h"
 
-namespace Scaleform { class BufferedFile; class DelegatedFile; class File; }
-
 namespace Scaleform {
 
 class FileConstants {
@@ -36,9 +34,9 @@ public:
     };
 };
 
-class File : public Scaleform::RefCountBase<Scaleform::File, 2>, public Scaleform::FileConstants {
+class File : public RefCountBase<File, 2>, public FileConstants {
 public:
-    virtual const char * GetFilePath() = 0;
+    virtual const char *GetFilePath() = 0;
     virtual bool IsValid() = 0;
     virtual bool IsWritable() = 0;
     virtual int Tell() = 0;
@@ -51,106 +49,150 @@ public:
     virtual int SkipBytes(int) = 0;
     virtual int BytesAvailable() = 0;
     virtual bool Flush() = 0;
-    virtual int Seek(int, int) = 0;
-    virtual __int64 LSeek(__int64, int) = 0;
-    virtual int SeekToBegin();
+    virtual int Seek(int offset, int origin = Seek_Set) = 0;
+    virtual __int64 LSeek(__int64 offset, int origin = Seek_Set) = 0;
+    virtual int SeekToBegin() { return Seek(0); }
     virtual bool ChangeSize(int) = 0;
-    virtual int CopyFromStream(Scaleform::File *, int) = 0;
+    virtual int CopyFromStream(File *, int) = 0;
     virtual bool Close() = 0;
-    File();
-    bool IsEOF();
-    int SeekToEnd();
-    int Skip(int);
+    File() { }
+    bool IsEOF() { return !BytesAvailable(); }
+    int SeekToEnd() { return Seek(0, Seek_End); }
+    int Skip(int numBytes) { return Seek(numBytes, Seek_Cur); }
 private:
-    unsigned __int64 PRead64();
-    unsigned long PRead32();
-    unsigned short PRead16();
-    unsigned char PRead8();
-    void PWrite64(unsigned __int64);
-    void PWrite32(unsigned long);
-    void PWrite16(unsigned short);
-    void PWrite8(unsigned char);
+    UPInt PRead64() {
+        UInt64 v = 0;
+        Read((UByte *)&v, 8);
+        return v;
+    }
+    unsigned long PRead32() {
+        UInt32 v = 0;
+        Read((UByte *)&v, 4);
+        return v;
+    }
+    unsigned short PRead16() {
+        UInt16 v = 0;
+        Read((UByte *)&v, 2);
+        return v;
+    }
+    unsigned char PRead8() {
+        UByte v = 0;
+        Read((UByte *)&v, 1);
+        return v;
+    }
+    void PWrite64(UPInt v) { Write((UByte *)&v, 8); }
+    void PWrite32(unsigned long v) { Write((UByte *)&v, 4); }
+    void PWrite16(unsigned short v) { Write((UByte *)&v, 2); }
+    void PWrite8(unsigned char v) { Write((UByte *)&v, 1); }
 public:
-    void WriteUByte(unsigned char);
-    void WriteSByte(char);
-    void WriteUInt8(unsigned char);
-    void WriteSInt8(char);
-    void WriteUInt16(unsigned short);
-    void WriteSInt16(short);
-    void WriteUInt32(unsigned long);
-    void WriteSInt32(long);
-    void WriteUInt64(unsigned __int64);
-    void WriteSInt64(__int64);
-    void WriteFloat(float);
-    void WriteDouble(double);
-    void WriteUByteBE(unsigned char);
-    void WriteSByteBE(char);
-    void WriteUInt8BE(unsigned short);
-    void WriteSInt8BE(short);
-    void WriteUInt16BE(unsigned short);
-    void WriteSInt16BE(unsigned short);
-    void WriteUInt32BE(unsigned long);
-    void WriteSInt32BE(unsigned long);
-    void WriteUInt64BE(unsigned __int64);
-    void WriteSInt64BE(unsigned __int64);
-    void WriteFloatBE(float);
-    void WriteDoubleBE(double);
-    unsigned char ReadUByte();
-    char ReadSByte();
-    unsigned char ReadUInt8();
-    char ReadSInt8();
-    unsigned short ReadUInt16();
-    short ReadSInt16();
-    unsigned long ReadUInt32();
-    long ReadSInt32();
-    unsigned __int64 ReadUInt64();
-    __int64 ReadSInt64();
-    float ReadFloat();
-    double ReadDouble();
-    unsigned char ReadUByteBE();
-    char ReadSByteBE();
-    unsigned char ReadUInt8BE();
-    char ReadSInt8BE();
-    unsigned short ReadUInt16BE();
-    short ReadSInt16BE();
-    unsigned long ReadUInt32BE();
-    long ReadSInt32BE();
-    unsigned __int64 ReadUInt64BE();
-    __int64 ReadSInt64BE();
-    float ReadFloatBE();
-    double ReadDoubleBE();
+    void WriteUByte(unsigned char v) { PWrite8((UByte)v); }
+    void WriteSByte(char v) { PWrite8((UByte)v); }
+    void WriteUInt8(unsigned char v) { PWrite8((UByte)v); }
+    void WriteSInt8(char v) { PWrite8((UByte)v); }
+    void WriteUInt16(unsigned short v) { PWrite16(Alg::ByteUtil::SystemToLE(v)); }
+    void WriteSInt16(short v) { PWrite16(Alg::ByteUtil::SystemToLE(v)); }
+    void WriteUInt32(unsigned long v) { PWrite32(Alg::ByteUtil::SystemToLE(v)); }
+    void WriteSInt32(long v) { PWrite32(Alg::ByteUtil::SystemToLE(v)); }
+    void WriteUInt64(UPInt v) { PWrite64(Alg::ByteUtil::SystemToLE(v)); }
+    void WriteSInt64(__int64 v) { PWrite64(Alg::ByteUtil::SystemToLE(v)); }
+    void WriteFloat(float v) {
+        v = Alg::ByteUtil::SystemToLE(v);
+        Write((UByte *)&v, sizeof(v));
+    }
+    void WriteDouble(double v) {
+        v = Alg::ByteUtil::SystemToLE(v);
+        Write((UByte *)&v, sizeof(v));
+    }
+    void WriteUByteBE(unsigned char v) { PWrite8((UByte)v); }
+    void WriteSByteBE(char v) { PWrite8((UByte)v); }
+    void WriteUInt8BE(unsigned short v) { PWrite8((UByte)v); }
+    void WriteSInt8BE(short v) { PWrite8((UByte)v); }
+    void WriteUInt16BE(unsigned short v) { PWrite16(Alg::ByteUtil::SystemToBE(v)); }
+    void WriteSInt16BE(unsigned short v) { PWrite16(Alg::ByteUtil::SystemToBE(v)); }
+    void WriteUInt32BE(unsigned long v) { PWrite32(Alg::ByteUtil::SystemToBE(v)); }
+    void WriteSInt32BE(unsigned long v) { PWrite32(Alg::ByteUtil::SystemToBE(v)); }
+    void WriteUInt64BE(UPInt v) { PWrite64(Alg::ByteUtil::SystemToBE(v)); }
+    void WriteSInt64BE(UPInt v) { PWrite64(Alg::ByteUtil::SystemToBE(v)); }
+    void WriteFloatBE(float v) {
+        v = Alg::ByteUtil::SystemToBE(v);
+        Write((UByte *)&v, sizeof(v));
+    }
+    void WriteDoubleBE(double v) {
+        v = Alg::ByteUtil::SystemToBE(v);
+        Write((UByte *)&v, sizeof(v));
+    }
+    unsigned char ReadUByte() { return Alg::ByteUtil::LEToSystem(PRead8()); }
+    char ReadSByte() { return (char)Alg::ByteUtil::LEToSystem(PRead8()); }
+    unsigned char ReadUInt8() { return Alg::ByteUtil::LEToSystem(PRead8()); }
+    char ReadSInt8() { return (char)Alg::ByteUtil::LEToSystem(PRead8()); }
+    unsigned short ReadUInt16() { return Alg::ByteUtil::LEToSystem(PRead16()); }
+    short ReadSInt16() { return (short)Alg::ByteUtil::LEToSystem(PRead16()); }
+    unsigned long ReadUInt32() { return Alg::ByteUtil::LEToSystem(PRead32()); }
+    long ReadSInt32() { return (long)Alg::ByteUtil::LEToSystem(PRead32()); }
+    UPInt ReadUInt64() { return Alg::ByteUtil::LEToSystem(PRead64()); }
+    __int64 ReadSInt64() { return (__int64)Alg::ByteUtil::LEToSystem(PRead64()); }
+    float ReadFloat() {
+        float v = 0;
+        Read((UByte *)&v, sizeof(v));
+        return Alg::ByteUtil::LEToSystem(v);
+    }
+    double ReadDouble() {
+        double v = 0;
+        Read((UByte *)&v, sizeof(v));
+        return Alg::ByteUtil::LEToSystem(v);
+    }
+    unsigned char ReadUByteBE() { return Alg::ByteUtil::BEToSystem(PRead8()); }
+    char ReadSByteBE() { return (char)Alg::ByteUtil::BEToSystem(PRead8()); }
+    unsigned char ReadUInt8BE() { return Alg::ByteUtil::BEToSystem(PRead8()); }
+    char ReadSInt8BE() { return (char)Alg::ByteUtil::BEToSystem(PRead8()); }
+    unsigned short ReadUInt16BE() { return Alg::ByteUtil::BEToSystem(PRead16()); }
+    short ReadSInt16BE() { return (short)Alg::ByteUtil::BEToSystem(PRead16()); }
+    unsigned long ReadUInt32BE() { return Alg::ByteUtil::BEToSystem(PRead32()); }
+    long ReadSInt32BE() { return (long)Alg::ByteUtil::BEToSystem(PRead32()); }
+    UPInt ReadUInt64BE() { return Alg::ByteUtil::BEToSystem(PRead64()); }
+    __int64 ReadSInt64BE() { return (__int64)Alg::ByteUtil::BEToSystem(PRead64()); }
+    float ReadFloatBE() {
+        float v = 0;
+        Read((UByte *)&v, sizeof(v));
+        return Alg::ByteUtil::BEToSystem(v);
+    }
+    double ReadDoubleBE() {
+        double v = 0;
+        Read((UByte *)&v, sizeof(v));
+        return Alg::ByteUtil::BEToSystem(v);
+    }
 };
 
-class DelegatedFile : public Scaleform::File {
+class DelegatedFile : public File {
 public:
-    DelegatedFile(Scaleform::File *);
+    DelegatedFile(File *pfile) : pFile(pfile) { }
 protected:
-    DelegatedFile(const Scaleform::DelegatedFile &);
-    DelegatedFile();
+    DelegatedFile(const DelegatedFile &) : File() { }
+    DelegatedFile() : pFile(0) { }
 public:
-    virtual const char * GetFilePath();
-    virtual bool IsValid();
-    virtual bool IsWritable();
-    virtual int Tell();
-    virtual __int64 LTell();
-    virtual int GetLength();
-    virtual __int64 LGetLength();
-    virtual int GetErrorCode();
-    virtual int Write(const unsigned char *, int);
-    virtual int Read(unsigned char *, int);
-    virtual int SkipBytes(int);
-    virtual int BytesAvailable();
-    virtual bool Flush();
-    virtual int Seek(int, int);
-    virtual __int64 LSeek(__int64, int);
-    virtual bool ChangeSize(int);
-    virtual int CopyFromStream(Scaleform::File *, int);
-    virtual bool Close();
+    virtual const char *GetFilePath() { return pFile->GetFilePath(); }
+    virtual bool IsValid() { return pFile && pFile->IsValid(); }
+    virtual bool IsWritable() { return pFile->IsWritable(); }
+    virtual int Tell() { return pFile->Tell(); }
+    virtual __int64 LTell() { return pFile->LTell(); }
+    virtual int GetLength() { return pFile->GetLength(); }
+    virtual __int64 LGetLength() { return pFile->LGetLength(); }
+    virtual int GetErrorCode() { return pFile->GetErrorCode(); }
+    virtual int Write(const unsigned char *pbuffer, int numBytes) { return pFile->Write(pbuffer, numBytes); }
+    virtual int Read(unsigned char *pbuffer, int numBytes) { return pFile->Read(pbuffer, numBytes); }
+    virtual int SkipBytes(int numBytes) { return pFile->SkipBytes(numBytes); }
+    virtual int BytesAvailable() { return pFile->BytesAvailable(); }
+    virtual bool Flush() { return pFile->Flush(); }
+    virtual int Seek(int offset, int origin = Seek_Set) { return pFile->Seek(offset, origin); }
+    virtual __int64 LSeek(__int64 offset, int origin = Seek_Set) { return pFile->LSeek(offset, origin); }
+    virtual bool ChangeSize(int newSize) { return pFile->ChangeSize(newSize); }
+    virtual int CopyFromStream(File *pstream, int byteSize) { return pFile->CopyFromStream(pstream, byteSize); }
+    virtual bool Close() { return pFile->Close(); }
 protected:
-    Scaleform::Ptr<Scaleform::File> pFile;  // 0x10
+    Ptr<File> pFile;
 };
 
-class BufferedFile : public Scaleform::DelegatedFile {
+class BufferedFile : public DelegatedFile {
 public:
     enum BufferModeType {
         NoBuffer,
@@ -158,13 +200,13 @@ public:
         WriteBuffer,
     };
 protected:
-    bool SetBufferMode(Scaleform::BufferedFile::BufferModeType);
+    bool SetBufferMode(BufferedFile::BufferModeType);
     void FlushBuffer();
     void LoadBuffer();
 public:
-    BufferedFile(Scaleform::File *);
+    BufferedFile(File *);
 protected:
-    BufferedFile(const Scaleform::BufferedFile &);
+    BufferedFile(const BufferedFile &);
     BufferedFile();
 public:
     virtual ~BufferedFile();
@@ -180,19 +222,19 @@ public:
     virtual int Seek(int, int);
     virtual __int64 LSeek(__int64, int);
     virtual bool ChangeSize(int);
-    virtual int CopyFromStream(Scaleform::File *, int);
+    virtual int CopyFromStream(File *, int);
     virtual bool Close();
 protected:
-    unsigned char * pBuffer;  // 0x18
-    Scaleform::BufferedFile::BufferModeType BufferMode;  // 0x20
-    unsigned int Pos;  // 0x24
-    unsigned int DataSize;  // 0x28
-    unsigned __int64 FilePos;  // 0x30
+    unsigned char *pBuffer;
+    BufferedFile::BufferModeType BufferMode;
+    unsigned int Pos;
+    unsigned int DataSize;
+    UPInt FilePos;
 };
 
-class MemoryFile : public Scaleform::File {
+class MemoryFile : public File {
 public:
-    virtual const char * GetFilePath();
+    virtual const char *GetFilePath() { return FilePath.ToCStr(); }
     virtual bool IsValid() { return Valid; }
     virtual bool IsWritable() { return false; }
     virtual bool Flush() { return true; }
@@ -205,25 +247,63 @@ public:
         Valid = false;
         return false;
     }
-    virtual int CopyFromStream(Scaleform::File * pstream, int byteSize) { return 0; }
-    virtual int Write(const unsigned char * pbuffer, int numBytes) { return 0; }
-    virtual int Read(unsigned char * pbufer, int numBytes);
-    virtual int SkipBytes(int numBytes);
-    virtual int BytesAvailable();
-    virtual int Seek(int offset, int origin);
-    virtual __int64 LSeek(__int64 offset, int origin);
+    virtual int CopyFromStream(File *pstream, int byteSize) { return 0; }
+    virtual int Write(const unsigned char *pbuffer, int numBytes) { return 0; }
+    virtual int Read(unsigned char *pbufer, int numBytes) {
+        if (FileIndex + numBytes > FileSize)
+            numBytes = FileSize - FileIndex;
+
+        if (numBytes > 0) {
+            ::memcpy(pbufer, &FileData[FileIndex], numBytes);
+            FileIndex += numBytes;
+        }
+        return numBytes;
+    }
+
+    virtual int SkipBytes(int numBytes) {
+        if (FileIndex + numBytes > FileSize)
+            numBytes = FileSize - FileIndex;
+        FileIndex += numBytes;
+        return numBytes;
+    }
+
+    virtual int BytesAvailable() { return FileSize - FileIndex; }
+
+    virtual int Seek(int offset, int origin = Seek_Set) {
+        switch (origin) {
+        case Seek_Set: FileIndex = offset; break;
+        case Seek_Cur: FileIndex += offset; break;
+        case Seek_End: FileIndex = FileSize - offset; break;
+        }
+        return FileIndex;
+    }
+
+    virtual __int64 LSeek(__int64 offset, int origin = Seek_Set) { return (SInt64)Seek((int)offset, origin); }
+
     virtual bool ChangeSize(int newSize) {
         FileSize = newSize;
         return true;
     }
-    MemoryFile(const char * pfileName, const unsigned char * pBuffer, int buffSize);
-    MemoryFile(const Scaleform::String & pfileName, const unsigned char * pBuffer, int buffSize);
+    // The data stays with the caller.
+    MemoryFile(const char *pfileName, const unsigned char *pBuffer, int buffSize) : FilePath(pfileName) {
+        FileData = pBuffer;
+        FileSize = buffSize;
+        FileIndex = 0;
+        Valid = (pfileName && pBuffer && buffSize > 0) ? true : false;
+    }
+
+    MemoryFile(const String &pfileName, const unsigned char *pBuffer, int buffSize) : FilePath(pfileName) {
+        FileData = pBuffer;
+        FileSize = buffSize;
+        FileIndex = 0;
+        Valid = (!pfileName.IsEmpty() && pBuffer && buffSize > 0) ? true : false;
+    }
 private:
-    Scaleform::String FilePath;  // 0x10
-    const unsigned char * FileData;  // 0x18
-    int FileSize;  // 0x20
-    int FileIndex;  // 0x24
-    bool Valid;  // 0x28
+    String FilePath;
+    const unsigned char *FileData;
+    int FileSize;
+    int FileIndex;
+    bool Valid;
 };
 
 }  // namespace Scaleform

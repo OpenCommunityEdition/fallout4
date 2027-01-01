@@ -95,7 +95,10 @@ public:
     virtual void SaveGame(BGSSaveGameBuffer * apSaveGameBuffer) const;
     virtual void LoadGame(BGSLoadGameBuffer * apLoadGameBuffer);
     virtual unsigned int GetObjectType() const;
-    static unsigned int GetClassType();
+    static unsigned int GetClassType() {
+        static unsigned int uiclassType = CombatObjectBase::GenerateClassType("CombatMovementRequestFollowActor");
+        return uiclassType;
+    }
 protected:
     NiPointer<CombatPath> spPath;  // 0x18
     BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > hActor;  // 0x20

@@ -70,55 +70,251 @@ struct PathDataTypes {
     };
 };
 
-template <class T>
-class PathDataEncoder : public Scaleform::GFx::PathDataTypes {
-    // TODO PathDataEncoder: DEPENDENT PathDataEncoder(T &)
-    // TODO Clear: DEPENDENT Clear()
-    // TODO WriteChar: DEPENDENT WriteChar(DEPENDENT)
-    // TODO WriteUInt16fixlen: DEPENDENT WriteUInt16fixlen(DEPENDENT)
-    // TODO WriteUInt32fixlen: DEPENDENT WriteUInt32fixlen(DEPENDENT)
-    // TODO WriteSInt16fixlen: DEPENDENT WriteSInt16fixlen(DEPENDENT)
-    // TODO WriteSInt32fixlen: DEPENDENT WriteSInt32fixlen(DEPENDENT)
-    // TODO UpdateUInt16fixlen: DEPENDENT UpdateUInt16fixlen(DEPENDENT, DEPENDENT)
-    // TODO UpdateUInt32fixlen: DEPENDENT UpdateUInt32fixlen(DEPENDENT, DEPENDENT)
-    // TODO UpdateSInt16fixlen: DEPENDENT UpdateSInt16fixlen(DEPENDENT, DEPENDENT)
-    // TODO UpdateSInt32fixlen: DEPENDENT UpdateSInt32fixlen(DEPENDENT, DEPENDENT)
-    // TODO WriteUInt15: DEPENDENT WriteUInt15(DEPENDENT)
-    // TODO WriteUInt30: DEPENDENT WriteUInt30(DEPENDENT)
-    // TODO WriteSInt15: DEPENDENT WriteSInt15(DEPENDENT)
-    // TODO WriteSInt30: DEPENDENT WriteSInt30(DEPENDENT)
-    // TODO WriteHLine: DEPENDENT WriteHLine(DEPENDENT)
-    // TODO WriteVLine: DEPENDENT WriteVLine(DEPENDENT)
-    // TODO WriteLine: DEPENDENT WriteLine(DEPENDENT, DEPENDENT)
-    // TODO WriteQuad: DEPENDENT WriteQuad(DEPENDENT, DEPENDENT, DEPENDENT, DEPENDENT)
-    // TODO CutAt: DEPENDENT CutAt(DEPENDENT)
-    // TODO GetSize: DEPENDENT GetSize()
-    // TODO Serialize: DEPENDENT Serialize(DEPENDENT *, DEPENDENT, DEPENDENT)
-    // TODO Deserialize: DEPENDENT Deserialize(const DEPENDENT *, DEPENDENT)
-    T * Data;
+// Outlines of glyphs in as few bytes as their numbers need: how many is in the lowest bits of the first byte.
+template <class ContainerType>
+class PathDataEncoder : public PathDataTypes {
+public:
+    PathDataEncoder(ContainerType &data) : Data(&data) { }
+
+    void Clear() { Data->Clear(); }
+    void WriteChar(char v) { Data->PushBack(static_cast<unsigned char>(v)); }
+
+    void WriteUInt16fixlen(unsigned v) {
+        WriteChar(char(v));
+        WriteChar(char(v >> 8));
+    }
+
+    void WriteUInt32fixlen(unsigned v) {
+        WriteChar(char(v));
+        WriteChar(char(v >> 8));
+        WriteChar(char(v >> 16));
+        WriteChar(char(v >> 24));
+    }
+
+    void WriteSInt16fixlen(int v) {
+        WriteChar(char(v));
+        WriteChar(char(v >> 8));
+    }
+
+    void WriteSInt32fixlen(int v) { WriteUInt32fixlen(unsigned(v)); }
+
+    void UpdateUInt16fixlen(unsigned pos, unsigned v) {
+        (*Data)[pos] = static_cast<unsigned char>(v);
+        (*Data)[pos + 1] = static_cast<unsigned char>(v >> 8);
+    }
+
+    void UpdateUInt32fixlen(unsigned pos, unsigned v) {
+        (*Data)[pos] = static_cast<unsigned char>(v);
+        (*Data)[pos + 1] = static_cast<unsigned char>(v >> 8);
+        (*Data)[pos + 2] = static_cast<unsigned char>(v >> 16);
+        (*Data)[pos + 3] = static_cast<unsigned char>(v >> 24);
+    }
+
+    void UpdateSInt16fixlen(unsigned pos, int v) {
+        (*Data)[pos] = static_cast<unsigned char>(v);
+        (*Data)[pos + 1] = static_cast<unsigned char>(v >> 8);
+    }
+
+    void UpdateSInt32fixlen(unsigned pos, int v) { UpdateUInt32fixlen(pos, unsigned(v)); }
+
+    unsigned WriteUInt15(unsigned v);
+    unsigned WriteUInt30(unsigned v);
+    unsigned WriteSInt15(int v);
+    unsigned WriteSInt30(int v);
+    unsigned WriteHLine(int x);
+    unsigned WriteVLine(int y);
+    unsigned WriteLine(int x, int y);
+    unsigned WriteQuad(int cx, int cy, int ax, int ay);
+
+    void CutAt(unsigned pos) { Data->CutAt(pos); }
+    UPInt GetSize() const { return Data->GetSize(); }
+
+    void Serialize(void *ptr, UPInt start, UPInt size) const;
+    void Deserialize(const void *ptr, UPInt size);
+
+private:
+    ContainerType *Data;
 };
 
-template <class T>
-class PathDataDecoder : public Scaleform::GFx::PathDataTypes {
+template <class ContainerType>
+unsigned PathDataEncoder<ContainerType>::WriteUInt15(unsigned v) {
+    if (v <= MaxUInt7) {
+        WriteChar(char(v << 1));
+        return 1;
+    }
+    WriteChar(char((v << 1) | 1));
+    WriteChar(char(v >> 7));
+    return 2;
+}
+
+template <class ContainerType>
+unsigned PathDataEncoder<ContainerType>::WriteSInt15(int v) {
+    if (v >= MinSInt7 && v <= MaxSInt7) {
+        WriteChar(char(v << 1));
+        return 1;
+    }
+    WriteChar(char((v << 1) | 1));
+    WriteChar(char(v >> 7));
+    return 2;
+}
+
+template <class ContainerType>
+unsigned PathDataEncoder<ContainerType>::WriteUInt30(unsigned v) {
+    if (v <= MaxUInt6) {
+        WriteChar(char(v << 2));
+        return 1;
+    }
+    if (v <= MaxUInt14) {
+        WriteChar(char((v << 2) | 1));
+        WriteChar(char(v >> 6));
+        return 2;
+    }
+    if (v <= MaxUInt22) {
+        WriteChar(char((v << 2) | 2));
+        WriteChar(char(v >> 6));
+        WriteChar(char(v >> 14));
+        return 3;
+    }
+    WriteChar(char((v << 2) | 3));
+    WriteChar(char(v >> 6));
+    WriteChar(char(v >> 14));
+    WriteChar(char(v >> 22));
+    return 4;
+}
+
+template <class ContainerType>
+unsigned PathDataEncoder<ContainerType>::WriteHLine(int x) {
+    if (x >= MinSInt12 && x <= MaxSInt12) {
+        WriteChar(char((x << 4) | Edge_H12));
+        WriteChar(char(x >> 4));
+        return 2;
+    }
+    WriteChar(char((x << 4) | Edge_H20));
+    WriteChar(char(x >> 4));
+    WriteChar(char(x >> 12));
+    return 3;
+}
+
+template <class ContainerType>
+unsigned PathDataEncoder<ContainerType>::WriteVLine(int y) {
+    if (y >= MinSInt12 && y <= MaxSInt12) {
+        WriteChar(char((y << 4) | Edge_V12));
+        WriteChar(char(y >> 4));
+        return 2;
+    }
+    WriteChar(char((y << 4) | Edge_V20));
+    WriteChar(char(y >> 4));
+    WriteChar(char(y >> 12));
+    return 3;
+}
+
+template <class ContainerType>
+unsigned PathDataEncoder<ContainerType>::WriteLine(int x, int y) {
+    if (x >= MinSInt6 && x <= MaxSInt6 && y >= MinSInt6 && y <= MaxSInt6) {
+        WriteChar(char((x << 4) | Edge_L6));
+        WriteChar(char(((x >> 4) & 0x03) | (y << 2)));
+        return 2;
+    }
+    if (x >= MinSInt10 && x <= MaxSInt10 && y >= MinSInt10 && y <= MaxSInt10) {
+        WriteChar(char((x << 4) | Edge_L10));
+        WriteChar(char(((x >> 4) & 0x3F) | (y << 6)));
+        WriteChar(char(y >> 2));
+        return 3;
+    }
+    if (x >= MinSInt14 && x <= MaxSInt14 && y >= MinSInt14 && y <= MaxSInt14) {
+        WriteChar(char((x << 4) | Edge_L14));
+        WriteChar(char(x >> 4));
+        WriteChar(char(((x >> 12) & 0x03) | (y << 2)));
+        WriteChar(char(y >> 6));
+        return 4;
+    }
+    WriteChar(char((x << 4) | Edge_L18));
+    WriteChar(char(x >> 4));
+    WriteChar(char(((x >> 12) & 0x3F) | (y << 6)));
+    WriteChar(char(y >> 2));
+    WriteChar(char(y >> 10));
+    return 5;
+}
+
+template <class ContainerType>
+class PathDataDecoder : public PathDataTypes {
 public:
-    PathDataDecoder(const T &);
-    unsigned int GetSize() const;
-    const T & GetData() const;
-    char ReadChar(unsigned int) const;
-    unsigned int ReadUInt16fixlen(unsigned int) const;
-    unsigned int ReadUInt32fixlen(unsigned int) const;
-    int ReadSInt16fixlen(unsigned int) const;
-    int ReadSInt32fixlen(unsigned int) const;
-    unsigned int ReadSInt15(unsigned int, int *) const;
-    unsigned int ReadSInt30(unsigned int, int *) const;
-    unsigned int ReadUInt15(unsigned int, unsigned int *) const;
-    unsigned int ReadUInt30(unsigned int, unsigned int *) const;
-    unsigned int ReadRawEdge(unsigned int, unsigned char *) const;
-    unsigned int ReadEdge(unsigned int, int *) const;
+    PathDataDecoder(const ContainerType &data) : Data(&data) { }
+
+    unsigned GetSize() const { return static_cast<unsigned>(Data->GetSize()); }
+    const ContainerType &GetData() const { return *Data; }
+
+    char ReadChar(unsigned pos) const { return static_cast<char>((*Data)[pos]); }
+    unsigned ReadUInt16fixlen(unsigned pos) const { return unsigned((*Data)[pos]) | (unsigned((*Data)[pos + 1]) << 8); }
+
+    unsigned ReadUInt32fixlen(unsigned pos) const {
+        return unsigned((*Data)[pos]) | (unsigned((*Data)[pos + 1]) << 8) | (unsigned((*Data)[pos + 2]) << 16) | (unsigned((*Data)[pos + 3]) << 24);
+    }
+
+    int ReadSInt16fixlen(unsigned pos) const { return short(unsigned((*Data)[pos]) | (unsigned((*Data)[pos + 1]) << 8)); }
+    int ReadSInt32fixlen(unsigned pos) const { return int(ReadUInt32fixlen(pos)); }
+
+    unsigned ReadSInt15(unsigned pos, int *v) const;
+    unsigned ReadSInt30(unsigned pos, int *v) const;
+    unsigned ReadUInt15(unsigned pos, unsigned *v) const;
+    unsigned ReadUInt30(unsigned pos, unsigned *v) const;
+    unsigned ReadRawEdge(unsigned pos, unsigned char *data) const;
+    unsigned ReadEdge(unsigned pos, int *data) const;
+
 private:
     static const unsigned char Sizes[16];
-    const T * Data;
+
+    const ContainerType *Data;
 };
+
+template <class ContainerType>
+unsigned PathDataDecoder<ContainerType>::ReadUInt15(unsigned pos, unsigned *v) const {
+    unsigned t = (*Data)[pos];
+    if (t & 1) {
+        *v = (t >> 1) | (unsigned((*Data)[pos + 1]) << 7);
+        return 2;
+    }
+    *v = t >> 1;
+    return 1;
+}
+
+template <class ContainerType>
+unsigned PathDataDecoder<ContainerType>::ReadSInt15(unsigned pos, int *v) const {
+    int t = static_cast<signed char>((*Data)[pos]);
+    if (t & 1) {
+        *v = ((t >> 1) & 0x7F) | (int(static_cast<signed char>((*Data)[pos + 1])) << 7);
+        return 2;
+    }
+    *v = t >> 1;
+    return 1;
+}
+
+template <class ContainerType>
+unsigned PathDataDecoder<ContainerType>::ReadUInt30(unsigned pos, unsigned *v) const {
+    unsigned t = (*Data)[pos];
+    switch (t & 3) {
+    case 0:
+        *v = t >> 2;
+        return 1;
+    case 1:
+        *v = (t >> 2) | (unsigned((*Data)[pos + 1]) << 6);
+        return 2;
+    case 2:
+        *v = (t >> 2) | (unsigned((*Data)[pos + 1]) << 6) | (unsigned((*Data)[pos + 2]) << 14);
+        return 3;
+    }
+    *v = (t >> 2) | (unsigned((*Data)[pos + 1]) << 6) | (unsigned((*Data)[pos + 2]) << 14) | (unsigned((*Data)[pos + 3]) << 22);
+    return 4;
+}
+
+template <class ContainerType>
+unsigned PathDataDecoder<ContainerType>::ReadRawEdge(unsigned pos, unsigned char *data) const {
+    *data = (*Data)[pos++];
+    const unsigned numBytes = Sizes[*data++ & 0xF];
+    for (unsigned i = 0; i < numBytes; ++i)
+        *data++ = (*Data)[pos++];
+    return numBytes + 1;
+}
 
 }  // namespace GFx
 

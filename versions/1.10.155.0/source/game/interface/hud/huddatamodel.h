@@ -35,7 +35,9 @@ struct RevertPlayerCharacterEvent;
 template <class T> class BSTEventSource;
 template <class T> struct BSTSingletonSDMOpStaticBuffer;
 
-class GameUIModel : public BSTSingletonSDM<GameUIModel, BSTSingletonSDMOpStaticBuffer>, public BSTEventSink<ColorUpdateEvent>, public BSTEventSink<RevertPlayerCharacterEvent>, public BSTEventSink<DoBeforeNewOrLoadCompletedEvent>, public BSTEventSink<SaveLoadMessageTypeEvent>, public BSTEventSink<QueueSurvivalBumpDownMessage> {
+class GameUIModel : public BSTSingletonSDM<GameUIModel, BSTSingletonSDMOpStaticBuffer>, public BSTEventSink<ColorUpdateEvent>,
+        public BSTEventSink<RevertPlayerCharacterEvent>, public BSTEventSink<DoBeforeNewOrLoadCompletedEvent>,
+        public BSTEventSink<SaveLoadMessageTypeEvent>, public BSTEventSink<QueueSurvivalBumpDownMessage> {
 public:
     class UICountdownTimer {
     public:
@@ -51,14 +53,14 @@ public:
         unsigned __int64 GetTimeLeft() const;
         bool operator==(const GameUIModel::UICountdownTimer & arRHS) const;
     private:
-        const BSTimer & GetTimer() const;
-        unsigned __int64 StartTime;  // 0x0
-        unsigned __int64 EndTime;  // 0x8
-        bool IsActive;  // 0x10
+        const BSTimer &GetTimer() const;
+        unsigned __int64 StartTime;
+        unsigned __int64 EndTime;
+        bool IsActive;
     };
     GameUIModel();
     virtual ~GameUIModel();
-    bool GetFaderColor(NiColorA & arFaderColor) const;
+    bool GetFaderColor(NiColorA &arFaderColor) const;
     void OnIdle_PollControls();
     void UpdateSaveLoadMessage();
     void UpdateDataModels();
@@ -70,11 +72,11 @@ private:
     virtual BSEventNotifyControl ProcessEvent(const SaveLoadMessageTypeEvent &, BSTEventSource<SaveLoadMessageTypeEvent> *);
     void SetGameColors() const;
     void ResetHUDDataModel() const;
-    BSTValueEventSource<SaveLoadMessageStringEvent> SaveLoadMessage;  // 0x30
-    BSTValueEventSink<FaderMenuDisplayState> FaderDisplayState;  // 0x58
-    BSTOptional<SaveLoadMessageType> eSaveLoadMessageType;  // 0x80
-    GameUIModel::UICountdownTimer SaveLoadMessageDisplayTimer;  // 0x88
-    int SurvivalBumpDownMessageDelayCount;  // 0xa0
+    BSTValueEventSource<SaveLoadMessageStringEvent> SaveLoadMessage;
+    BSTValueEventSink<FaderMenuDisplayState> FaderDisplayState;
+    BSTOptional<SaveLoadMessageType> eSaveLoadMessageType;
+    GameUIModel::UICountdownTimer SaveLoadMessageDisplayTimer;
+    int SurvivalBumpDownMessageDelayCount;
 };
 
 class HUDDataModel : public BSTSingletonSDM<HUDDataModel, BSTSingletonSDMOpStaticBuffer>, public BSInputEventReceiver {
@@ -90,20 +92,20 @@ public:
 
     void UpdateHUDModels();
 private:
-    virtual void PerformInputProcessing(const InputEvent * apQueueHead);
+    virtual void PerformInputProcessing(const InputEvent *apQueueHead);
     void UpdateAmmoCount();
     void UpdateCompassModel();
-    HUDRolloverModel RolloverModel;  // 0x18
-    HUDTargetHealthModel TargetHealthModel;  // 0x5c0
-    HUDRadiationModel RadiationModel;  // 0x698
-    HUDExplosivesDataModel ExplosivesDataModel;  // 0x910
-    HUDDirectionalHitIndicatorDataModel DirectionalHitIndicatorDataModel;  // 0x968
-    HUDAmmoCountModel AmmoCountModel;  // 0x9e0
-    HUDMessagesModel MessagesModel;  // 0xa08
-    HUDPerkVaultBoyModel PerkVaultBoyModel;  // 0xb68
-    HUDNotificationsModel NotificationsModel;  // 0xc40
-    HUDActiveEffectsModel ActiveEffectsModel;  // 0xec0
-    BSTValueEventSource<ConditionBoyEvent> ConditionBoy;  // 0x1320
-    CalculateCompassMarkersFunctor CompassMarkerFunctor;  // 0x1340
-    mutable BSSpinLock CompassMarkerArrayLock;  // 0x1398
+    HUDRolloverModel RolloverModel;
+    HUDTargetHealthModel TargetHealthModel;
+    HUDRadiationModel RadiationModel;
+    HUDExplosivesDataModel ExplosivesDataModel;
+    HUDDirectionalHitIndicatorDataModel DirectionalHitIndicatorDataModel;
+    HUDAmmoCountModel AmmoCountModel;
+    HUDMessagesModel MessagesModel;
+    HUDPerkVaultBoyModel PerkVaultBoyModel;
+    HUDNotificationsModel NotificationsModel;
+    HUDActiveEffectsModel ActiveEffectsModel;
+    BSTValueEventSource<ConditionBoyEvent> ConditionBoy;
+    CalculateCompassMarkersFunctor CompassMarkerFunctor;
+    mutable BSSpinLock CompassMarkerArrayLock;
 };

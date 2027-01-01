@@ -4,6 +4,7 @@
 #include "bsshader/bsshaderproperty.h"
 #include "bssystem/bsfixedstring.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
+#include "gamebryo/corelibs/nimain/nitexture.h"
 
 class BSFixedString;
 class BSShaderTextureSet;
@@ -11,7 +12,6 @@ class BSTextureSet;
 class NiObject;
 class NiRTTI;
 class NiStream;
-class NiTexture;
 template <class T> class NiPointer;
 namespace BSResource { struct ID; template <class T, class U> class Entry; template <class T, class U> class RHandleType; template <class T> class EntryDB; }
 

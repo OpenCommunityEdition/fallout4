@@ -1,5 +1,6 @@
 #pragma once
 #include <limits.h>
+#include "bscore/bsassert.h"
 #include "bscore/bscoretypes.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
@@ -15,6 +16,9 @@
 #include "shared/misc/bgsinventorylist.h"
 #include "shared/misc/handlemanager.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
+
+#undef BS_FILE
+#define BS_FILE "g:\\_f4\\code\\gamesln\\game\\ai\\../Interface/InventoryUserUIInterface.h"
 
 class ActorValueInfo;
 class BGSDefaultObject;
@@ -58,13 +62,15 @@ public:
         arData.usStackIndexA.CopyTo(usStackIndexA);
     }
 
-    InventoryUserUIInterfaceEntry(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahRef, TESBoundObject *apObj, unsigned int auiStackID)
+    InventoryUserUIInterfaceEntry(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahRef, TESBoundObject *apObj,
+                                  unsigned int auiStackID)
         : hInvHandle(ahRef, apObj) { AddStackID(auiStackID); }
 
     InventoryUserUIInterfaceEntry &operator=(const InventoryUserUIInterfaceEntry &);
     bool operator==(const InventoryUserUIInterfaceEntry &) const;
 
     void AddStackID(unsigned int auiStackID) {
+        BSASSERT(75, auiStackID <= USHRT_MAX, "auiStackID<=USHRT_MAX");
         if (!IsInSortedArray(usStackIndexA, static_cast<unsigned short>(auiStackID)))
             SortedInsert(usStackIndexA, static_cast<unsigned short>(auiStackID));
     }
@@ -75,12 +81,17 @@ public:
             usStackIndexA.Remove(uiIndex, 1);
     }
 
-    unsigned int QStackID(unsigned int auiIndex) const { return usStackIndexA[auiIndex]; }
+    unsigned int QStackID(unsigned int auiIndex) const {
+        BSASSERT(90, auiIndex < usStackIndexA.QSize(), "auiIndex<usStackIndexA.QSize()");
+        return usStackIndexA[auiIndex];
+    }
+
     unsigned int GetEntryCount() const;
 
     // Calls aFunctor(stack, its ID) for the stacks of this entry.
     template <class Functor>
     void ForEachEntryStack(const Functor &arForEachFunc) const {
+        BSASSERT(96, IsSorted(usStackIndexA), "IsSorted( usStackIndexA )");
         const BGSInventoryItem *pItem = BGSInventoryInterface::QInstance().RequestInventoryItem(hInvHandle);
         if (pItem) {
             unsigned int uiCurrIndex = 0;
@@ -100,8 +111,10 @@ public:
         }
     }
 
-    bool GetIsStolen(const BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > &aspContainerRef, int aiItemValue) const;
-    EQUIP_TYPE GetEquipState(const BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > &ahInventoryRef, bool aCheckTempUnequippedItems) const;
+    bool GetIsStolen(const BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > &aspContainerRef,
+                     int aiItemValue) const;
+    EQUIP_TYPE GetEquipState(const BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > &ahInventoryRef,
+                             bool aCheckTempUnequippedItems) const;
     int GetFilterFlag() const;
     bool GetIsFavorite() const;
     bool GetIsFeaturedItem() const;
@@ -116,7 +129,8 @@ protected:
 
 class InventoryItemDisplayData {
 public:
-    InventoryItemDisplayData(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahInventoryRef, const InventoryUserUIInterfaceEntry &arEntry);
+    InventoryItemDisplayData(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahInventoryRef,
+                             const InventoryUserUIInterfaceEntry &arEntry);
     InventoryItemDisplayData(const char *arRHS);
     InventoryItemDisplayData(const InventoryItemDisplayData &arRHS);
     InventoryItemDisplayData();
@@ -299,7 +313,8 @@ void ForEachResistance(const Functor &arFunctor) {
 
 struct ItemChangeComparator {
     ItemChangeComparator();
-    void CompareItem(const BGSInventoryItem &arItem, unsigned int auiStackID, float &arfStatDelta, int &ariValueDelta, const bool abReturnDelta, const bool abInContainer) const;
+    void CompareItem(const BGSInventoryItem &arItem, unsigned int auiStackID, float &arfStatDelta, int &ariValueDelta,
+                     const bool abReturnDelta, const bool abInContainer) const;
     static void SetLeftHandItemInfo(const BGSInventoryItem &, unsigned int);
     static void SetRightHandItemInfo(const BGSInventoryItem &, unsigned int);
     static void SetAmmoItemInfo(const BGSInventoryItem &arItem) { SetItemInfoHelper(arItem, 0, fAmmoDamage, iAmmoValue); }
@@ -333,7 +348,8 @@ protected:
 public:
     ItemSorter(bool aSortByCategory) : SortByCategory(aSortByCategory) {}
     int operator()(const InventoryUserUIInterfaceEntry &arEntry1, const InventoryUserUIInterfaceEntry &arEntry2) const;
-    static int Sort(const unsigned int aEntry1HandleID, const unsigned int aEntry2HandleID, unsigned int auiEntry1StackID, unsigned int auiEntry2StackID, bool aSortByCategory, InventoryUserUIUtils::ItemChangeComparator aItemChangeComparator);
+    static int Sort(const unsigned int aEntry1HandleID, const unsigned int aEntry2HandleID, unsigned int auiEntry1StackID,
+                    unsigned int auiEntry2StackID, bool aSortByCategory, InventoryUserUIUtils::ItemChangeComparator aItemChangeComparator);
 protected:
     InventoryUserUIUtils::ItemSorter &operator=(const InventoryUserUIUtils::ItemSorter &);
     InventoryUserUIUtils::ItemChangeComparator itemChangeComparator;
@@ -348,7 +364,7 @@ public:
     BSContainer::ForEachResult operator()(InventoryUserUIInterfaceEntry &arEntry);
     void UpdateItems(InventoryUserUIInterface &arInvInterface, Scaleform::GFx::Value &arListArray);
 protected:
-    void StoreBest(const InventoryUserUIInterfaceEntry *& arStoredInfo, const InventoryUserUIInterfaceEntry &arNewEntry);
+    void StoreBest(const InventoryUserUIInterfaceEntry *&arStoredInfo, const InventoryUserUIInterfaceEntry &arNewEntry);
     InventoryUserUIUtils::TheBestFunctor &operator=(const InventoryUserUIUtils::TheBestFunctor &);
     InventoryUserUIUtils::ItemChangeComparator ICCompare;
     const InventoryUserUIInterfaceEntry *pBestOneHanded;

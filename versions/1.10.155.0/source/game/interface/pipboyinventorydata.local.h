@@ -13,7 +13,7 @@ struct ItemEntrySorter {
     int BaseObjSorter(const BGSInventoryItem *, const BGSInventoryItem *) const;
     int HealthSorter(const BGSInventoryItem *, unsigned int, const BGSInventoryItem *, unsigned int) const;
     int operator()(PipboyObject *, PipboyObject *) const;
-    PipboyInventoryData::SORT_ON_FIELD CurrentSort;  // 0x0
+    PipboyInventoryData::SORT_ON_FIELD CurrentSort;
 };
 
 }  // namespace

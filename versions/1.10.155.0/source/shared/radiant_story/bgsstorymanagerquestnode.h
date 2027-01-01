@@ -21,12 +21,12 @@ public:
     void SetQuestFlag(TESQuest * apQuest, unsigned int aiFlag, bool abVal);
     unsigned int GetQuestFlags(TESQuest * apQuest) const;
     float GetQuestHoursUntilReset(TESQuest * apQuest) const;
-    float GetQuestDaysUntilReset(TESQuest * apQuest) const;
+    float GetQuestDaysUntilReset(TESQuest *apQuest) const { return GetQuestHoursUntilReset(apQuest) / 24.0f; }
     void SetQuestHoursUntilReset(TESQuest * apQuest, float afTime);
-    unsigned int QNumQuestsToStart() const;
-    bool QSharesEvent() const;
-    const BSTArray<TESQuest *, BSTArrayHeapAllocator> & QChildren() const;
-    virtual unsigned int QChildCount() const;
+    unsigned int QNumQuestsToStart() const { return uiNumQuestsToStart; }
+    bool QSharesEvent() const { return (iFlags & 0x20000) ? true : false; }
+    const BSTArray<TESQuest *, BSTArrayHeapAllocator> &QChildren() const { return Children; }
+    virtual unsigned int QChildCount() const { return Children.QSize(); }
     virtual BGSStoryManagerTreeForm * GetChild(unsigned int uiIndex) const;
     virtual void ClearData();
     virtual bool Load(TESFile * apFile);
@@ -35,8 +35,11 @@ public:
     virtual unsigned int GetQuestsStarted() const;
     unsigned int ResetRunStateForAllChildren(unsigned int aiQueryID);
     bool ShouldRunQuest(unsigned int auiQueryID, unsigned int auiIndex, bool abWarn) const;
-    void SetChildHasBeenRun(unsigned int aiIndex, float afTimeStamp);
-    float QChildLastRun(unsigned int aiIndex) const;
+    void SetChildHasBeenRun(unsigned int aiIndex, float afTimeStamp) {
+        ChildrenLastRunA[aiIndex] = afTimeStamp;
+        AddChange(0x80000000);
+    }
+    float QChildLastRun(unsigned int aiIndex) const { return ChildrenLastRunA[aiIndex]; }
     virtual void Revert(BGSLoadFormBuffer *);
     virtual void SaveGame(BGSSaveFormBuffer * apSaveGameBuffer);
     virtual void LoadGame(BGSLoadFormBuffer * apLoadGameBuffer);

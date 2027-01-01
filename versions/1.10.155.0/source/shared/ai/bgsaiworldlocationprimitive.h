@@ -46,7 +46,7 @@ public:
     virtual void LoadGame(BGSLoadFormBuffer * apLoadGameBuffer);
     virtual void InitLoadGame(BGSLoadFormBuffer *);
     static BGSAIWorldLocationPrimitive * Allocate(const NiPointer<TESObjectREFR> & aspRef);
-    static void RegisterFactory(const IBSTCreator<IAIWorldLocation> * aFactory);
+    static void RegisterFactory(const IBSTCreator<IAIWorldLocation> *aFactory) { LocFactory = aFactory; }
 protected:
     void Setup();
     bool Resolve() const;

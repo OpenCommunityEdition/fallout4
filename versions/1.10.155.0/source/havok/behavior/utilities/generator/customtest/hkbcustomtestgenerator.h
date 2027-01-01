@@ -39,7 +39,7 @@ struct hkbCustomTestGeneratorSimpleTypes;
 struct hkbCustomTestGeneratorHiddenTypes : public hkbReferencePoseGenerator {
     HK_DECLARE_CLASS_ALLOCATOR(hkbCustomTestGeneratorHiddenTypes);
     static const hkClass & staticClass();
-    hkbCustomTestGeneratorHiddenTypes(hkFinishLoadedObjectFlag flag) : hkbReferencePoseGenerator(flag) {}
+    hkbCustomTestGeneratorHiddenTypes(hkFinishLoadedObjectFlag flag);
     hkbCustomTestGeneratorHiddenTypes(const hkbCustomTestGeneratorHiddenTypes &);
     hkbCustomTestGeneratorHiddenTypes() {}
     static const hkInternalClassMember Members[0];
@@ -54,8 +54,7 @@ struct hkbCustomTestGeneratorSimpleTypes : public hkbCustomTestGeneratorHiddenTy
     HK_DECLARE_CLASS_ALLOCATOR(hkbCustomTestGeneratorSimpleTypes);
     static const hkClass & staticClass();
 
-    hkbCustomTestGeneratorSimpleTypes(hkFinishLoadedObjectFlag flag)
-        : hkbCustomTestGeneratorHiddenTypes(flag), m_simpleTypeHkStringPtr(flag) {}
+    hkbCustomTestGeneratorSimpleTypes(hkFinishLoadedObjectFlag flag);
 
     hkbCustomTestGeneratorSimpleTypes(const hkbCustomTestGeneratorSimpleTypes &);
 
@@ -114,8 +113,7 @@ struct hkbCustomTestGeneratorComplexTypes : public hkbCustomTestGeneratorSimpleT
     HK_DECLARE_CLASS_ALLOCATOR(hkbCustomTestGeneratorComplexTypes);
     static const hkClass & staticClass();
 
-    hkbCustomTestGeneratorComplexTypes(hkFinishLoadedObjectFlag flag)
-        : hkbCustomTestGeneratorSimpleTypes(flag), m_complexTypeHkObjectPtr(flag) {}
+    hkbCustomTestGeneratorComplexTypes(hkFinishLoadedObjectFlag flag);
 
     hkbCustomTestGeneratorComplexTypes(const hkbCustomTestGeneratorComplexTypes &);
     hkbCustomTestGeneratorComplexTypes();
@@ -155,14 +153,7 @@ struct hkbCustomTestGeneratorNestedTypesBase : public hkbCustomTestGeneratorComp
     HK_DECLARE_CLASS_ALLOCATOR(hkbCustomTestGeneratorNestedTypesBase);
     static const hkClass & staticClass();
 
-    hkbCustomTestGeneratorNestedTypesBase(hkFinishLoadedObjectFlag flag)
-        : hkbCustomTestGeneratorComplexTypes(flag), m_nestedTypeHkbGeneratorRefPtr(flag), m_nestedTypeHkbModifierRefPtr(flag),
-          m_nestedTypeHkbCustomIdSelectorRefPtr(flag), m_nestedTypeArrayBool(flag), m_nestedTypeArrayHkBool(flag),
-          m_nestedTypeArrayCString(flag), m_nestedTypeArrayHkStringPtr(flag), m_nestedTypeArrayHkInt8(flag),
-          m_nestedTypeArrayHkInt16(flag), m_nestedTypeArrayHkInt32(flag), m_nestedTypeArrayHkUint8(flag), m_nestedTypeArrayHkUint16(flag),
-          m_nestedTypeArrayHkUint32(flag), m_nestedTypeArrayHkReal(flag), m_nestedTypeArrayHkbGeneratorPtr(flag),
-          m_nestedTypeArrayHkbGeneratorRefPtr(flag), m_nestedTypeArrayHkbModifierPtr(flag), m_nestedTypeArrayHkbModifierRefPtr(flag),
-          m_nestedTypeArrayHkbCustomIdSelectorPtr(flag), m_nestedTypeArrayHkbCustomIdSelectorRefPtr(flag) {}
+    hkbCustomTestGeneratorNestedTypesBase(hkFinishLoadedObjectFlag flag);
 
     hkbCustomTestGeneratorNestedTypesBase(const hkbCustomTestGeneratorNestedTypesBase &);
 
@@ -199,8 +190,7 @@ struct hkbCustomTestGeneratorNestedTypes : public hkbCustomTestGeneratorNestedTy
     HK_DECLARE_CLASS_ALLOCATOR(hkbCustomTestGeneratorNestedTypes);
     static const hkClass & staticClass();
 
-    hkbCustomTestGeneratorNestedTypes(hkFinishLoadedObjectFlag flag)
-        : hkbCustomTestGeneratorNestedTypesBase(flag), m_nestedTypeStruct(flag), m_nestedTypeArrayStruct(flag) {}
+    hkbCustomTestGeneratorNestedTypes(hkFinishLoadedObjectFlag flag);
 
     hkbCustomTestGeneratorNestedTypes(const hkbCustomTestGeneratorNestedTypes &);
     hkbCustomTestGeneratorNestedTypes();
@@ -213,8 +203,7 @@ struct hkbCustomTestGeneratorBoneTypes : public hkbCustomTestGeneratorNestedType
     HK_DECLARE_CLASS_ALLOCATOR(hkbCustomTestGeneratorBoneTypes);
     static const hkClass & staticClass();
 
-    hkbCustomTestGeneratorBoneTypes(hkFinishLoadedObjectFlag flag)
-        : hkbCustomTestGeneratorNestedTypes(flag), m_boneWeightArray(flag), m_boneIndexArray(flag) {}
+    hkbCustomTestGeneratorBoneTypes(hkFinishLoadedObjectFlag flag);
 
     hkbCustomTestGeneratorBoneTypes(const hkbCustomTestGeneratorBoneTypes &);
     hkbCustomTestGeneratorBoneTypes();
@@ -239,10 +228,7 @@ struct hkbCustomTestGeneratorAnnotatedTypes : public hkbCustomTestGeneratorBoneT
     HK_DECLARE_CLASS_ALLOCATOR(hkbCustomTestGeneratorAnnotatedTypes);
     static const hkClass & staticClass();
 
-    hkbCustomTestGeneratorAnnotatedTypes(hkFinishLoadedObjectFlag flag)
-        : hkbCustomTestGeneratorBoneTypes(flag), m_annotatedTypeHkStringPtrFilename(flag), m_annotatedTypeHkStringPtrScript(flag),
-          m_annotatedTypeHkStringPtrBoneAttachment(flag), m_annotatedTypeHkStringPtrLocalFrame(flag),
-          m_annotatedHiddenTypeHkStringPtr1(flag), m_annotatedHiddenTypeHkStringPtr2(flag) {}
+    hkbCustomTestGeneratorAnnotatedTypes(hkFinishLoadedObjectFlag flag);
 
     hkbCustomTestGeneratorAnnotatedTypes(const hkbCustomTestGeneratorAnnotatedTypes &);
     hkbCustomTestGeneratorAnnotatedTypes();
@@ -297,7 +283,7 @@ class hkbCustomTestGenerator : public hkbCustomTestGeneratorAnnotatedTypes {
 public:
     HK_DECLARE_CLASS_ALLOCATOR(hkbCustomTestGenerator);
     static const hkClass & staticClass();
-    hkbCustomTestGenerator(hkFinishLoadedObjectFlag flag) : hkbCustomTestGeneratorAnnotatedTypes(flag) {}
+    hkbCustomTestGenerator(hkFinishLoadedObjectFlag flag);
 protected:
     hkbCustomTestGenerator(const hkbCustomTestGenerator &);
 public:

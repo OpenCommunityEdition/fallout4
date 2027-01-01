@@ -1,8 +1,8 @@
 #pragma once
 #include "bscore/bstarray.h"
 #include "bscore/bstset.h"
-#include "bsdevices/bsinputevent.h"
 #include "bscore/bsttuple.h"
+#include "bsdevices/bsinputevent.h"
 #include "bsmain/bsmaterialdb.h"
 #include "bsmain/bsmodeldb.h"
 #include "bsmain/bsqueuedresourcecollection.h"
@@ -68,7 +68,8 @@ struct BaseLoadedInventoryModel {
 };
 
 struct LoadedInventoryModel : public BaseLoadedInventoryModel {
-    LoadedInventoryModel(TESForm *apItemBase, TESBoundObject *apModelObj, NiPointer<NiAVObject> &aspModel, float afBoundRadius, unsigned __int64 hash, NiCamera *apRenderCamera);
+    LoadedInventoryModel(TESForm *apItemBase, TESBoundObject *apModelObj, NiPointer<NiAVObject> &aspModel, float afBoundRadius,
+                         unsigned __int64 hash, NiCamera *apRenderCamera);
     void Update();
     void SetModelTranslate(NiPoint3 aLocation);
     BSTInterpolator<RotationPositionInfo, EaseInEaseOutInterpolator, GetCurrentRotationPositionFunctor> LocationRotationInterp;
@@ -191,7 +192,11 @@ namespace nsInventory3DManager {
 
 class NewInventoryMenuItemLoadTask : public BSQueuedResourceCollection<BSResource::EntryDB<BSModelDB::DBTraits>, 1> {
 public:
-    NewInventoryMenuItemLoadTask(TESForm *apFormToLoad, TESBoundObject *apBound, TESObjectREFR *apTempRef, unsigned int auiUniqueIndex, float afAlpha, unsigned int aCount);
+    NewInventoryMenuItemLoadTask(TESForm *apFormToLoad, TESBoundObject *apBound, TESObjectREFR *apTempRef, unsigned int auiUniqueIndex,
+                                 float afAlpha, unsigned int aCount)
+        : BSQueuedResourceCollection(IO_TASK_PRIORITY_MID, nullptr, true), ItemHash(0), pFormToLoad(apFormToLoad), pBound(apBound),
+          pTempRef(apTempRef), fAlpha(afAlpha), uiUniqueIndex(auiUniqueIndex), Count(aCount) {}
+
     TESForm *QFormToLoad() const { return pFormToLoad; }
     TESBoundObject *QBound() const { return pBound; }
     TESObjectREFR *QTempREFR() const { return pTempRef; }
@@ -217,7 +222,8 @@ protected:
 
 class WorkshopMenuItemLoadTask : public nsInventory3DManager::NewInventoryMenuItemLoadTask {
 public:
-    WorkshopMenuItemLoadTask(TESForm *apFormToLoad, TESBoundObject *apBound, TESObjectREFR *apTempRef, unsigned int auiUniqueIndex, float afAlpha, unsigned int aCount)
+    WorkshopMenuItemLoadTask(TESForm *apFormToLoad, TESBoundObject *apBound, TESObjectREFR *apTempRef, unsigned int auiUniqueIndex,
+                             float afAlpha, unsigned int aCount)
         : NewInventoryMenuItemLoadTask(apFormToLoad, apBound, apTempRef, auiUniqueIndex, afAlpha, aCount) {}
 
     virtual ~WorkshopMenuItemLoadTask();
@@ -225,7 +231,9 @@ public:
 
 class NewInventoryMenuItemMaterialSwapTextureLoadTask : public BSQueuedResourceCollection<BSResource::EntryDB<BSTextureDB::DBTraits>, 1> {
 public:
-    NewInventoryMenuItemMaterialSwapTextureLoadTask(nsInventory3DManager::NewInventoryMenuItemLoadTask *apParent);
+    NewInventoryMenuItemMaterialSwapTextureLoadTask(nsInventory3DManager::NewInventoryMenuItemLoadTask *apParent)
+        : BSQueuedResourceCollection(IO_TASK_PRIORITY_MID, apParent, true) {}
+
     void AddTexture(const char *apTextureName, bool asRGB) { TexturesToLoadA.Add(BSTTuple<BSFixedString, bool>(apTextureName, asRGB)); }
 protected:
     virtual void DoRequestHandles();
@@ -236,7 +244,9 @@ private:
 
 class NewInventoryMenuItemMaterialSwapMaterialLoadTask : public BSQueuedResourceCollection<BSResource::EntryDB<BSMaterialDB::DBTraits>, 1> {
 public:
-    NewInventoryMenuItemMaterialSwapMaterialLoadTask(nsInventory3DManager::NewInventoryMenuItemMaterialSwapTextureLoadTask *apParent);
+    NewInventoryMenuItemMaterialSwapMaterialLoadTask(nsInventory3DManager::NewInventoryMenuItemMaterialSwapTextureLoadTask *apParent)
+        : BSQueuedResourceCollection(IO_TASK_PRIORITY_MID, apParent, true) {}
+
     void QueueMaterialSwap(const BGSMaterialSwap *apSwap);
 protected:
     virtual void DoRequestHandles();

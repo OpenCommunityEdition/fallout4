@@ -46,25 +46,15 @@ protected:
 public:
     HK_DECLARE_CLASS_ALLOCATOR(hkbBlendingTransitionEffect);
     static const hkClass & staticClass();
-    hkbBlendingTransitionEffect(hkFinishLoadedObjectFlag flag) : hkbTransitionEffect(flag), m_characterPoseAtBeginningOfTransition(flag) {}
+    hkbBlendingTransitionEffect(hkFinishLoadedObjectFlag flag);
 
-    hkbBlendingTransitionEffect(float duration, unsigned short flags, hkbBlendingTransitionEffect::EndMode endMode)
-        : hkbTransitionEffect(HKB_NODE_TYPE_FIRST_TRANSITION_EFFECT), m_duration(duration), m_toGeneratorStartTimeFraction(0.0f),
-          m_flags(flags), m_endMode(endMode), m_blendCurve(hkbBlendCurveUtils::BLEND_CURVE_SMOOTH), m_alignmentBone(-1),
-          m_timeRemaining(0.0f), m_timeInTransition(0.0f),
-          m_toGeneratorSelfTranstitionMode(static_cast<hkbTransitionEffect::SelfTransitionMode>(-1)), m_initializeCharacterPose(false),
-          m_alignThisFrame(false) {}
+    hkbBlendingTransitionEffect(float duration, unsigned short flags, hkbBlendingTransitionEffect::EndMode endMode);
 
 protected:
     hkbBlendingTransitionEffect(const hkbBlendingTransitionEffect &);
 public:
 
-    hkbBlendingTransitionEffect()
-        : hkbTransitionEffect(HKB_NODE_TYPE_FIRST_TRANSITION_EFFECT), m_duration(0.0f), m_toGeneratorStartTimeFraction(0.0f),
-          m_flags(FLAG_NONE), m_endMode(END_MODE_NONE), m_blendCurve(hkbBlendCurveUtils::BLEND_CURVE_SMOOTH), m_alignmentBone(-1),
-          m_timeRemaining(0.0f), m_timeInTransition(0.0f),
-          m_toGeneratorSelfTranstitionMode(static_cast<hkbTransitionEffect::SelfTransitionMode>(-1)), m_initializeCharacterPose(false),
-          m_alignThisFrame(false) {}
+    hkbBlendingTransitionEffect();
 
     virtual void activate(const hkbContext &);
     void update(const hkbContext &, float, const hkbGenerator *);

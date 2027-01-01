@@ -4,13 +4,13 @@
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "shared/tesforms/character/bgsequipindex.h"
 #include "shared/tesforms/objects/bgsobjectinstance.h"
+#include "shared/tesforms/objects/tesobjectweap.h"
 
 class BGSLoadFormBuffer;
 class BGSSaveFormBuffer;
 class CombatBehaviorContextThrow;
 class CombatInventoryItem;
 class CombatProjectileAimController;
-class TESObjectWEAP;
 
 class CombatBehaviorContextThrow : public CombatBehaviorContext<CombatBehaviorContextThrow> {
 protected:

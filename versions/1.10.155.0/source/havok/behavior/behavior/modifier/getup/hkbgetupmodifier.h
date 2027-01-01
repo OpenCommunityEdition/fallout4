@@ -19,14 +19,12 @@ class hkbGetUpModifier : public hkbModifier {
 public:
     HK_DECLARE_CLASS_ALLOCATOR(hkbGetUpModifier);
     static const hkClass & staticClass();
-    hkbGetUpModifier(hkFinishLoadedObjectFlag flag) : hkbModifier(flag) {}
+    hkbGetUpModifier(hkFinishLoadedObjectFlag flag);
 protected:
     hkbGetUpModifier(const hkbGetUpModifier &);
 public:
 
-    hkbGetUpModifier()
-        : hkbModifier(HKB_NODE_TYPE_GET_UP_MODIFIER), m_duration(1.0f), m_alignWithGroundDuration(0.0f), m_rootBoneIndex(-1),
-          m_otherBoneIndex(-1), m_anotherBoneIndex(-1), m_timeSinceBegin(0.0f), m_timeStep(0.0f), m_initNextModify(false) {}
+    hkbGetUpModifier();
 
     virtual void activate(const hkbContext &);
     virtual void update(const hkbContext &, float);

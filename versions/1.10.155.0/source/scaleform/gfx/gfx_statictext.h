@@ -38,7 +38,7 @@ public:
     StaticTextCharacter(Scaleform::GFx::StaticTextDef *, Scaleform::GFx::MovieDefImpl *, Scaleform::GFx::ASMovieRootBase *, Scaleform::GFx::InteractiveObject *, Scaleform::GFx::ResourceId);
     virtual ~StaticTextCharacter();
     virtual void AdvanceFrame(bool, float);
-    virtual Scaleform::GFx::CharacterDef::CharacterDefType GetType() const;
+    virtual Scaleform::GFx::CharacterDef::CharacterDefType GetType() const { return Scaleform::GFx::CharacterDef::StaticText; }
     virtual const Scaleform::Render::Matrix2x4<float> & GetMatrix() const;
     virtual void SetMatrix(const Scaleform::Render::Matrix2x4<float> &);
     virtual void SetFilters(const Scaleform::Render::FilterSet *);

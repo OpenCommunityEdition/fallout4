@@ -8,6 +8,17 @@
 #include "bsresource/bsresourceid.h"
 #include "bssystem/bstsmartpointer.h"
 
+namespace BSStaticTriShapeDB { struct DBTraits; }
+
+namespace BSResource {
+template <> struct FactoryRequestQueueSize<BSStaticTriShapeDB::DBTraits> {
+    enum { Value = 16384 };
+};
+template <> struct FactoryReleaseSteps<BSStaticTriShapeDB::DBTraits> {
+    enum { Value = 512 };
+};
+}
+
 class BSSystemFile;
 class QueuedFile;
 struct BSTObjectArenaHeapAlloc;

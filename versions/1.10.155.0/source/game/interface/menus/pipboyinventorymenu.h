@@ -11,9 +11,10 @@ namespace Scaleform { namespace GFx { class Value; }}
 
 class PipboyInventoryMenu : public PipboySubMenu {
 public:
-    PipboyInventoryMenu(Scaleform::GFx::Value & arDataObj, Scaleform::GFx::Value & arMenuObj);
+    PipboyInventoryMenu(Scaleform::GFx::Value &arDataObj, Scaleform::GFx::Value &arMenuObj);
     virtual void UpdateData();
-    void UpdateSelectionData(int aSelectedIndex, Scaleform::GFx::Value & arItemInfoObj, Scaleform::GFx::Value & arPaperDollInfoObj, Scaleform::GFx::Value & arInventoryPage);
+    void UpdateSelectionData(int aSelectedIndex, Scaleform::GFx::Value &arItemInfoObj, Scaleform::GFx::Value &arPaperDollInfoObj,
+                             Scaleform::GFx::Value &arInventoryPage);
     void UpdateItem3D(int aSelectedIndex);
     void OnSelectItem(int aiSelectedIndex);
     bool ExamineCurrentItem(int aiSelectedIndex);
@@ -30,18 +31,20 @@ public:
     void HandleInventoryUpdate();
     void SetQuickkey(int aSelectedIndex, int aQuickkeyIndex);
     static void ToggleComponentFavorite(unsigned int aComponentID);
-    static void UpdateConditionalDataEntry(const PipboyObject * apDataSource, const BSFixedString & aKeyOfType, const BSFixedString & aKeyToUse, const BSFixedStringCS & aScaleformKeyToUse, Scaleform::GFx::Value & rValueToModify);
-    static void UseItem(const unsigned int handleID, const unsigned int uistackID, bool & bsuccess, bool & bupdate);
-    static void DropItem(const unsigned int handleID, BSTArray<unsigned int, BSTArrayHeapAllocator> & stackIDs, unsigned int auiCount);
+    static void UpdateConditionalDataEntry(const PipboyObject *apDataSource, const BSFixedString &aKeyOfType,
+                                           const BSFixedString &aKeyToUse, const BSFixedStringCS &aScaleformKeyToUse,
+                                           Scaleform::GFx::Value &rValueToModify);
+    static void UseItem(const unsigned int handleID, const unsigned int uistackID, bool &bsuccess, bool &bupdate);
+    static void DropItem(const unsigned int handleID, BSTArray<unsigned int, BSTArrayHeapAllocator> &stackIDs, unsigned int auiCount);
     static void SortItems(unsigned int aFilterIndex);
 private:
-    void PopulateItemcard(const PipboyObject * pitemDataEntry, Scaleform::GFx::Value & arItemInfoObj);
-    void PopulatePaperdollInfo(const PipboyObject * pitemDataEntry, Scaleform::GFx::Value & arPaperDollInfoObj);
+    void PopulateItemcard(const PipboyObject *pitemDataEntry, Scaleform::GFx::Value &arItemInfoObj);
+    void PopulatePaperdollInfo(const PipboyObject *pitemDataEntry, Scaleform::GFx::Value &arPaperDollInfoObj);
     int DoSelectItem(int aiSelectedIndex);
-    static bool ReadItem(TESBoundObject * apObj, const unsigned int aHandleID, const unsigned int auiStackID, bool & arItemWasConsumed);
-    static void PlayHolotape(TESBoundObject * pobj);
-    bool ShouldLoadItem3D(const PipboyObject * apItemDataEntry);
-    void LoadCurrentItem3D(const PipboyObject * apItemDataEntry);
+    static bool ReadItem(TESBoundObject *apObj, const unsigned int aHandleID, const unsigned int auiStackID, bool &arItemWasConsumed);
+    static void PlayHolotape(TESBoundObject *pobj);
+    bool ShouldLoadItem3D(const PipboyObject *apItemDataEntry);
+    void LoadCurrentItem3D(const PipboyObject *apItemDataEntry);
 public:
     static const BSFixedStringCS ScaleformInventoryRootObjectNameSC;
     static const BSFixedStringCS ScaleformInvFilterNameSC;

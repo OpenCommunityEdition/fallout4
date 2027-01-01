@@ -18,7 +18,7 @@ public:
     struct BonePlane {
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(BonePlane);
         static const hkClass & staticClass();
-        BonePlane() : m_particleIndex(0), m_transformIndex(0), m_stiffness(0.0f) {}
+        BonePlane();
         static const hkInternalClassMember Members[0];
         hkVector4f m_planeEquationBone;  // 0x0
         unsigned short m_particleIndex;  // 0x10
@@ -28,7 +28,7 @@ public:
     HK_DECLARE_CLASS_ALLOCATOR(hclBonePlanesConstraintSet);
     static const hkClass & staticClass();
     hclBonePlanesConstraintSet(hkFinishLoadedObjectFlag flag) : hclConstraintSet(flag), m_bonePlanes(flag) {}
-    hclBonePlanesConstraintSet() : hclConstraintSet(HCL_CONSTRAINTSET_BONE_PLANES) {}
+    hclBonePlanesConstraintSet();
     virtual ~hclBonePlanesConstraintSet();
     virtual hkBool spuSupported(const hclSimClothInstance *) const;
     virtual unsigned int spuElfsSupported() const;

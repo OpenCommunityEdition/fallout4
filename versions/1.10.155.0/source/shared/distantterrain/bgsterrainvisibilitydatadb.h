@@ -1,4 +1,21 @@
 #pragma once
+#include "bsresource/bsresourceentrydb.h"
+
+namespace BGSTerrainVisibilityDataDB { struct DBTraits; }
+
+namespace BSResource {
+
+template <>
+struct FactoryRequestQueueSize<BGSTerrainVisibilityDataDB::DBTraits> {
+    enum { Value = 64 };
+};
+
+template <>
+struct FactoryReleaseSteps<BGSTerrainVisibilityDataDB::DBTraits> {
+    enum { Value = 128 };
+};
+
+}  // namespace BSResource
 
 class BGSTerrainVisibilityData;
 template <class T, template <class> class U> class BSTSmartPointer;

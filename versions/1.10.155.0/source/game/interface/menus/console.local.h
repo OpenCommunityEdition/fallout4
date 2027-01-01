@@ -21,19 +21,19 @@ class ConsoleMacro {
 public:
     ConsoleMacro(const char *, const char *, bool);
     ConsoleMacro();
-    const char * QMacro() const;
-    const char * QText() const;
+    const char *QMacro() const;
+    const char *QText() const;
     int QArgumentCount() const;
     int QLineCount() const;
     bool QCommand() const;
     bool QDefault() const;
 protected:
-    BSStringT<char, -1, DynamicMemoryManagementPol> Macro;  // 0x0
-    BSStringT<char, -1, DynamicMemoryManagementPol> Text;  // 0x10
-    int iArgumentCount;  // 0x20
-    int iLineCount;  // 0x24
-    bool bCommand;  // 0x28
-    bool bDefault;  // 0x29
+    BSStringT<char, -1, DynamicMemoryManagementPol> Macro;
+    BSStringT<char, -1, DynamicMemoryManagementPol> Text;
+    int iArgumentCount;
+    int iLineCount;
+    bool bCommand;
+    bool bDefault;
 };
 
 class ConsoleHotkey {
@@ -45,20 +45,20 @@ public:
     };
     ConsoleHotkey(const char *, const char *, bool);
     ConsoleHotkey();
-    const char * QHotkey() const;
-    const char * QCommand() const;
+    const char *QHotkey() const;
+    const char *QCommand() const;
     INPUT_DEVICE QDevice() const;
     unsigned int QKey() const;
     unsigned int QFlags() const;
     bool QValid() const;
     bool QDefault() const;
 protected:
-    BSStringT<char, -1, DynamicMemoryManagementPol> Hotkey;  // 0x0
-    BSStringT<char, -1, DynamicMemoryManagementPol> Command;  // 0x10
-    INPUT_DEVICE eDevice;  // 0x20
-    unsigned int uiKey;  // 0x24
-    unsigned int uiFlags;  // 0x28
-    bool bDefault;  // 0x2c
+    BSStringT<char, -1, DynamicMemoryManagementPol> Hotkey;
+    BSStringT<char, -1, DynamicMemoryManagementPol> Command;
+    INPUT_DEVICE eDevice;
+    unsigned int uiKey;
+    unsigned int uiFlags;
+    bool bDefault;
 };
 
 class ConsoleHotkeyManager : public BSTSingletonSDM<ConsoleHotkeyManager, BSTSingletonSDMOpStaticBuffer>, public BSInputEventReceiver {
@@ -82,6 +82,6 @@ enum SWF_CODE_FUNCS {
 
 struct ConsoleCommand {
     ConsoleCommand();
-    Script Command;  // 0x0
-    Script ForEachCommand;  // 0x80
+    Script Command;
+    Script ForEachCommand;
 };

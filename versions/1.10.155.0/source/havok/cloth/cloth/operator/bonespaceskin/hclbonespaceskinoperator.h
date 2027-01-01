@@ -15,7 +15,7 @@ public:
     HK_DECLARE_CLASS_ALLOCATOR(hclBoneSpaceSkinOperator);
     static const hkClass & staticClass();
     hclBoneSpaceSkinOperator(hkFinishLoadedObjectFlag flag) : hclOperator(flag), m_transformSubset(flag), m_boneSpaceDeformer(flag) {}
-    hclBoneSpaceSkinOperator(hclOperatorType type) : hclOperator(type), m_outputBufferIndex(0), m_transformSetIndex(0) {}
+    hclBoneSpaceSkinOperator(hclOperatorType type);
     virtual ~hclBoneSpaceSkinOperator();
     virtual void getTransformSetUsage(hclTransformSetUsageTracker &) const;
     static const hkInternalClassMember Members[0];

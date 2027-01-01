@@ -33,8 +33,8 @@ extern const BGSProcedureParamInfo kProcedureEscortParamTypes[];
 
 class BGSProcedureEscort : public BGSProcedureTyped<BGSProcedureBase, kProcedureEscortParamTypes> {
 public:
-    BGSProcedureEscort();
-    virtual ~BGSProcedureEscort();
+    BGSProcedureEscort() {}
+    virtual ~BGSProcedureEscort() {}
     virtual unsigned int GetNumParamsExpected() const;
     virtual void InitExecState(BGSProcessContext & arContext) const;
     virtual void InitActorLocation(BGSProcessContext & arContext, BGSVisitProceduresInitActorLocation & arVisitor) const;

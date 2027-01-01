@@ -1,4 +1,5 @@
 #pragma once
+#include "shared/formcomponents/tesformdef.h"
 
 namespace EffectArchetypes {
 
@@ -69,5 +70,8 @@ enum ArchetypeFlag {
     GETS_SKILL_USE_WITHOUT_TARGET = 256,
     APPLY_TO_CASTER = 512,
 };
+
+ENUM_FORM_ID GetAssociatedFormType(ArchetypeID aeID);
+bool IsFlagSet(ArchetypeID aeID, unsigned int auiFlag);
 
 }  // namespace EffectArchetypes

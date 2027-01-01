@@ -126,35 +126,40 @@ public:
             arFunctor(static_cast<MagicSystem::SoundID>(i));
     }
 
-    bool IsFlagSet(EffectSetting::EffectFlag aiFlag) const;
+    bool IsFlagSet(EffectSetting::EffectFlag aiFlag) const { return (data.iFlags & aiFlag) != 0; }
     bool IsFlagSetAll(unsigned int aiFlags) const { return (data.iFlags & aiFlags) == aiFlags; }
-    bool IsFlagSetAny(unsigned int aiFlags) const;
-    void SetFlag(EffectSetting::EffectFlag aiFlag, bool abValue);
-    void Disable();
-    void Enable();
-    bool IsDisabled() const;
+    bool IsFlagSetAny(unsigned int aiFlags) const { return (data.iFlags & aiFlags) != 0; }
+    void SetFlag(EffectSetting::EffectFlag aiFlag, bool abValue) {
+        if (abValue)
+            data.iFlags |= aiFlag;
+        else
+            data.iFlags &= ~aiFlag;
+    }
+    void Disable() { data.iFlags |= 0x1000000; }
+    void Enable() { data.iFlags &= ~0x1000000; }
+    bool IsDisabled() const { return (data.iFlags & 0x1000000) != 0; }
     bool ShouldNegateMagnitude(const ActorValueInfo & arActorValue);
     bool IsAssociatedFormUsed() { return EffectArchetypes::GetAssociatedFormType(data.eArchetype) != 0; }
-    bool IsAssociatedActorValueUsed() const;
-    bool IsSecondaryActorValueUsed() const;
+    bool IsAssociatedActorValueUsed() const { return EffectArchetypes::IsFlagSet(data.eArchetype, 2); }
+    bool IsSecondaryActorValueUsed() const { return data.eArchetype == EffectArchetypes::DUAL_VALUE_MODIFIER; }
     bool IsKeywordUsed() const { return EffectArchetypes::GetAssociatedFormType(data.eArchetype) == KYWD_ID; }
     bool IsScriptEffect() const;
-    bool IsBarrierEffect() const;
+    bool IsBarrierEffect() const { return (data.iFlags >> 25) & 1; }
     bool CreatesProjectileOnLocation() const { return data.eDelivery == MagicSystem::TARGET_LOCATION && data.pProjectileBase; }
     bool IsSummonCreatureEffect() const { return EffectArchetypes::GetAssociatedFormType(data.eArchetype) == NPC__ID; }
     const BGSLocalizedString & GetEffectName() const;
     void SetEffectName(const char * apEffectName);
-    float QBaseCost() const;
-    void SetBaseCost(float afBaseCost);
-    TESForm * QAssociatedForm() const;
+    float QBaseCost() const { return data.fBaseCost; }
+    void SetBaseCost(float afBaseCost) { data.fBaseCost = afBaseCost; }
+    TESForm *QAssociatedForm() const { return data.pAssociatedForm; }
     void SetAssociatedForm(TESForm *);
-    const ActorValueInfo * QPrimaryAV() const;
-    void SetPrimaryAV(ActorValueInfo * apInfo);
-    const ActorValueInfo * QSecondaryAV() const;
-    void SetSecondaryAV(ActorValueInfo * apInfo);
+    const ActorValueInfo *QPrimaryAV() const { return data.pPrimaryAV; }
+    void SetPrimaryAV(ActorValueInfo *apInfo) { data.pPrimaryAV = apInfo; }
+    const ActorValueInfo *QSecondaryAV() const { return data.pSecondaryAV; }
+    void SetSecondaryAV(ActorValueInfo *apInfo) { data.pSecondaryAV = apInfo; }
     float GetSecondaryAVWeight() const { return data.pSecondaryAV ? data.fSecondaryAVWeight : 0.0f; }
     void SetSecondaryAVWeight(float afWeight) { data.fSecondaryAVWeight = data.pSecondaryAV ? afWeight : 0.0f; }
-    bool QTaperEligible() const;
+    bool QTaperEligible() const { return (data.iFlags & 0x600) == 0; }
     float GetTaperDuration() const { return QTaperEligible() ? data.fTaperDuration : 0.0f; }
     void SetTaperDuration(float afDuration) {
         if (QTaperEligible() && afDuration >= 0.0f)
@@ -170,17 +175,17 @@ public:
         if (QTaperEligible())
             data.fTaperCurve = afCurve;
     }
-    const ActorValueInfo * QAssociatedSkill() const;
-    void SetAssociatedSkill(ActorValueInfo * apSkill);
-    const BSSimpleList<EffectSetting *> & QCounterEffects() const;
+    const ActorValueInfo *QAssociatedSkill() const { return data.pAssociatedSkill; }
+    void SetAssociatedSkill(ActorValueInfo *apSkill) { data.pAssociatedSkill = apSkill; }
+    const BSSimpleList<EffectSetting *> &QCounterEffects() const { return counterEffects; }
     int QNumCounterEffects() const;
     void SetCounterEffects(const BSSimpleList<EffectSetting *> & arCounterEffects);
     const ActorValueInfo * GetResistanceVariable() const;
     static EffectSetting * CreateFilter();
     bool FilterCompare(EffectSetting * apFilter, bool abAnyFlags, unsigned int aiFlagsNotSet);
-    TESObjectLIGH * QLight() const;
+    TESObjectLIGH *QLight() const { return data.pLight; }
     void SetLight(TESObjectLIGH *);
-    TESImageSpaceModifier * QImageSpaceMod() const;
+    TESImageSpaceModifier *QImageSpaceMod() const { return data.pImageSpaceMod; }
     void SetImageSpaceMod(TESImageSpaceModifier *);
     TESEffectShader * QEffectShader() const;
     void SetEffectShader(TESEffectShader *);
@@ -189,65 +194,65 @@ public:
     BGSArtObject * QEnchantEffectArt() const;
     void SetEnchantEffectArt(BGSArtObject *);
     void SetProjectile(BGSProjectile * apProjectile);
-    BGSProjectile * QProjectile() const;
+    BGSProjectile *QProjectile() const { return data.pProjectileBase; }
     void SetExplosion(BGSExplosion *);
-    BGSExplosion * QExplosion() const;
-    EffectArchetypes::ArchetypeID QEffectArchetype() const;
+    BGSExplosion *QExplosion() const { return data.pExplosion; }
+    EffectArchetypes::ArchetypeID QEffectArchetype() const { return data.eArchetype; }
     void SetEffectArchetype(EffectArchetypes::ArchetypeID aeID);
-    void SetCastingType(MagicSystem::CastingType aeCastingType);
-    MagicSystem::CastingType QCastingType() const;
-    void SetDelivery(MagicSystem::Delivery aeDelivery);
-    MagicSystem::Delivery QDelivery() const;
+    void SetCastingType(MagicSystem::CastingType aeCastingType) { data.eCastingType = aeCastingType; }
+    MagicSystem::CastingType QCastingType() const { return data.eCastingType; }
+    void SetDelivery(MagicSystem::Delivery aeDelivery) { data.eDelivery = aeDelivery; }
+    MagicSystem::Delivery QDelivery() const { return data.eDelivery; }
     virtual const char * GetObjectTypeName() const;
-    BGSArtObject * QCastingArt() const;
+    BGSArtObject *QCastingArt() const { return data.pCastingArt; }
     void SetCastingArt(BGSArtObject *);
     BGSArtObject * QHitEffectArt() const;
     void SetHitEffectArt(BGSArtObject *);
-    BGSReferenceEffect * QHitVisuals() const;
+    BGSReferenceEffect *QHitVisuals() const { return data.pHitVisuals; }
     BGSReferenceEffect * QEnchantVisuals() const;
-    BGSImpactDataSet * QImpactDataSet() const;
+    BGSImpactDataSet *QImpactDataSet() const { return data.pImpactDataSet; }
     void SetImpactDataSet(BGSImpactDataSet *);
     BGSImpactData * GetImpactData(bool abDualCasting, unsigned int aehkMatType);
-    float QSkillUsageMult() const;
-    void SetSkillUsageMult(float afVal);
+    float QSkillUsageMult() const { return data.fSkillUsageMult; }
+    void SetSkillUsageMult(float afVal) { data.fSkillUsageMult = afVal; }
     BGSKeyword * GetAssociatedKeyword() const;
     virtual bool HasKeyword(const BGSKeyword * apKeyword, const TBO_InstanceData * apData) const;
     BGSSoundDescriptorForm * GetSound(MagicSystem::SoundID aeID) const;
     void SetSound(MagicSystem::SoundID aeID, BGSSoundDescriptorForm * apSound);
-    int QMinimumSkill() const;
-    void SetMinimumSkill(int aiValue);
-    int QSpellmakingArea() const;
-    void SetSpellmakingArea(int aiValue);
-    float QSpellmakingChargeTime() const;
-    void SetSpellmakingChargeTime(float afValue);
-    BGSDualCastData * QDualCastData() const;
+    int QMinimumSkill() const { return data.iMinimumSkill; }
+    void SetMinimumSkill(int aiValue) { data.iMinimumSkill = aiValue; }
+    int QSpellmakingArea() const { return data.iSpellmakingArea; }
+    void SetSpellmakingArea(int aiValue) { data.iSpellmakingArea = aiValue; }
+    float QSpellmakingChargeTime() const { return data.fSpellmakingChargeTime; }
+    void SetSpellmakingChargeTime(float afValue) { data.fSpellmakingChargeTime = afValue; }
+    BGSDualCastData *QDualCastData() const { return data.pDualCastData; }
     void SetDualCastData(BGSDualCastData *);
-    float QDualCastScale() const;
-    void SetDualCastScale(float afValue);
-    SpellItem * QEquipAbility() const;
+    float QDualCastScale() const { return data.fDualCastScale; }
+    void SetDualCastScale(float afValue) { data.fDualCastScale = afValue; }
+    SpellItem *QEquipAbility() const { return data.pEquipAbility; }
     void SetEquipAbility(SpellItem *);
     BGSProjectile * GetProjectile(bool abDualCasting);
     BGSExplosion * GetExplosion(bool abDualCasting);
     TESEffectShader * GetEffectShader(bool abDualCasting);
     BGSArtObject * GetHitEffectArt(bool abDualCasting);
     BGSImpactDataSet * GetImpactDataSet(bool abDualCasting);
-    BGSPerk * QPerk() const;
+    BGSPerk *QPerk() const { return data.pPerk; }
     void SetPerk(BGSPerk *);
     bool DoesExplosionHandleMagicFindTargets() const;
     bool IsHitEffectArtScaleOverridden() const;
     bool IsProjectileScaleOverridden() const;
     bool IsExplosionScaleOverridden() const;
     bool RewardsSkillUseWithoutTarget() const;
-    const char * QMagicItemDescription() const;
+    const char *QMagicItemDescription() const { return strMagicItemDescription.QString(); }
     void SetMagicItemDescription(const char *);
     bool CheckConditions(TESObjectREFR * apEffectTarget, TESObjectREFR * apSpellCaster);
     bool HasConditions() const;
-    void SetCastingSoundLevel(SOUND_LEVEL aeLevel);
-    SOUND_LEVEL QCastingSoundLevel() const;
-    void SetAIScore(float afValue);
-    void SetAIDelayTime(float afValue);
-    float QAIScore() const;
-    float QAIDelayTime() const;
+    void SetCastingSoundLevel(SOUND_LEVEL aeLevel) { data.eCastingSoundLevel = aeLevel; }
+    SOUND_LEVEL QCastingSoundLevel() const { return data.eCastingSoundLevel; }
+    void SetAIScore(float afValue) { data.fAIScore = afValue; }
+    void SetAIDelayTime(float afValue) { data.fAIDelayTime = afValue; }
+    float QAIScore() const { return data.fAIScore; }
+    float QAIDelayTime() const { return data.fAIDelayTime; }
     bool IsAssociatedItemLoaded();
     bool IsAssociatedItemQueued();
     int IncAssociatedItemLoadedCount();
@@ -261,10 +266,10 @@ public:
     int QueueEffect();
     int QueueEffectFinished();
 private:
-    const ActorValueInfo * QResistanceVariable() const;
-    void SetResistanceVariable(ActorValueInfo * apInfo);
-    unsigned int QFlags();
-    void SetFlags(unsigned int aiFlags);
+    const ActorValueInfo *QResistanceVariable() const { return data.pResistVariable; }
+    void SetResistanceVariable(ActorValueInfo *apInfo) { data.pResistVariable = apInfo; }
+    unsigned int QFlags() { return data.iFlags; }
+    void SetFlags(unsigned int aiFlags) { data.iFlags = aiFlags; }
     void SetNumCounterEffects(short);
 public:
     static const unsigned int uiTypeID;

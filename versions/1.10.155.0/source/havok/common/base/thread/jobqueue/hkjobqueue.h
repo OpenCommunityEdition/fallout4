@@ -40,7 +40,7 @@ enum hkJobSpuType {
     HK_JOB_SPU_TYPE_DISABLED,
 };
 
-struct hkJob {
+struct __declspec(align(16)) hkJob {
     hkJob();
     hkJob(hkJobType, unsigned int, unsigned short, hkJobSpuType);
     unsigned char m_jobSubType;
@@ -83,7 +83,7 @@ struct hkJobQueueCinfo {
     int m_maxNumJobTypes;
 };
 
-class hkJobQueue {
+class __declspec(align(16)) hkJobQueue {
 public:
     enum WaitPolicy {
         WAIT_UNTIL_ALL_WORK_COMPLETE,
@@ -121,7 +121,7 @@ public:
         hkPadSpu<int> m_waitingTasks;
         hkPadSpu<int> m_timeSinceLastTask;
     };
-    struct DynamicData {
+    struct __declspec(align(16)) DynamicData {
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(DynamicData);
         short m_numActiveJobs[15];
         int m_masterThreadFinishingFlags;

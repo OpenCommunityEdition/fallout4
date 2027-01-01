@@ -9,12 +9,12 @@ namespace Scaleform { namespace GFx { class Value; }}
 
 class HUDEnemyHealthMeter : public HUDMeter {
 public:
-    HUDEnemyHealthMeter(const Scaleform::GFx::Value & arFlashObject, const char * apMemberName);
+    HUDEnemyHealthMeter(const Scaleform::GFx::Value &arFlashObject, const char *apMemberName);
 private:
     virtual void UpdateDisplayObject();
-    BSTValueEventSink<HUDEnemyHealthDisplayEvent> CurrentEnemyHealthData;  // 0x330
-    BSGFxShaderFXTarget LegendaryIcon_mc;  // 0x368
-    BSGFxShaderFXTarget SkullIcon_mc;  // 0x418
-    float LegendaryWidth;  // 0x4c8
-    float SkullWidth;  // 0x4cc
+    BSTValueEventSink<HUDEnemyHealthDisplayEvent> CurrentEnemyHealthData;
+    BSGFxShaderFXTarget LegendaryIcon_mc;
+    BSGFxShaderFXTarget SkullIcon_mc;
+    float LegendaryWidth;
+    float SkullWidth;
 };

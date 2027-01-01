@@ -29,29 +29,29 @@ public:
     UI3DSceneManager();
     ~UI3DSceneManager();
     void CreateUICamera();
-    void AttachChild(NiAVObject * apNewChild, INTERFACE_LIGHT_SCHEME aeLightScheme);
-    void AttachChild(NiAVObject * apNewChild);
-    void Update(NiUpdateData & arUpdateData);
-    void DetachChild(NiAVObject * apDetachChild, INTERFACE_LIGHT_SCHEME aeLightScheme);
-    void DetachChild(NiAVObject * apDetachChild);
+    void AttachChild(NiAVObject *apNewChild, INTERFACE_LIGHT_SCHEME aeLightScheme);
+    void AttachChild(NiAVObject *apNewChild);
+    void Update(NiUpdateData &arUpdateData);
+    void DetachChild(NiAVObject *apDetachChild, INTERFACE_LIGHT_SCHEME aeLightScheme);
+    void DetachChild(NiAVObject *apDetachChild);
     void PushLightScheme(INTERFACE_LIGHT_SCHEME aeScheme);
     void PopLightScheme(INTERFACE_LIGHT_SCHEME aeScheme);
-    NiNode * QLightSchemeParentNode(INTERFACE_LIGHT_SCHEME) const;
+    NiNode *QLightSchemeParentNode(INTERFACE_LIGHT_SCHEME) const;
     void CacheCamera();
     void RestoreCamera();
-    void SetCameraPosition(const NiPoint3 & akPos);
-    void SetCameraLookAt(const NiPoint3 & akPos);
-    void SetCameraRotate(const NiMatrix3 & akRot);
+    void SetCameraPosition(const NiPoint3 &akPos);
+    void SetCameraLookAt(const NiPoint3 &akPos);
+    void SetCameraRotate(const NiMatrix3 &akRot);
     void SetCameraFOV(float afFOV);
-    void QCameraPosition(NiPoint3 & akPos) const;
-    void QCameraRotate(NiMatrix3 & akRot) const;
+    void QCameraPosition(NiPoint3 &akPos) const;
+    void QCameraRotate(NiMatrix3 &akRot) const;
     void SetCameraFrustumForPipboy();
     void SetVatsEffectCamera(bool abReset);
-    void GetRayFromScreenPoint(NiPoint3 & arDir, NiPoint3 & arOrig, NiPoint2 & arPoint);
-    void GetScreenPointFromWorldPoint(NiPoint3 & arOutPoint, NiPoint3 & arWorldLocation);
-    void AddImageSpaceMod(NiPointer<ImageSpaceModifierInstance> & aspMod);
-    void RemoveImageSpaceMod(NiPointer<ImageSpaceModifierInstance> & aspMod);
-    void AttachLightingToNode(NiNode * apNode);
+    void GetRayFromScreenPoint(NiPoint3 &arDir, NiPoint3 &arOrig, NiPoint2 &arPoint);
+    void GetScreenPointFromWorldPoint(NiPoint3 &arOutPoint, NiPoint3 &arWorldLocation);
+    void AddImageSpaceMod(NiPointer<ImageSpaceModifierInstance> &aspMod);
+    void RemoveImageSpaceMod(NiPointer<ImageSpaceModifierInstance> &aspMod);
+    void AttachLightingToNode(NiNode *apNode);
     void RefreshSchemeLights(INTERFACE_LIGHT_SCHEME aeScheme);
 protected:
     void InitLightingSchemes();
@@ -71,17 +71,17 @@ protected:
     static SettingT<INISettingCollection> fBookLight2DiffuseColorB;
     static SettingT<INISettingCollection> fBookLight2Radius;
     static SettingT<INISettingCollection> fBookLight2DimmerValue;
-    BSCullingProcess * p3dInterfaceCullingProcess;  // 0x8
-    NiPointer<BSShaderAccumulator> sp3dInterfaceAccum;  // 0x10
-    NiPointer<NiCamera> spUICamera;  // 0x18
-    BSSpinLock ScenegraphLock;  // 0x20
-    ShadowSceneNode * pShadowNode;  // 0x28
-    NiNode * pSchemeParentNodesA[8];  // 0x30
-    BSTArray<MenuLight *, BSTArrayHeapAllocator> LightingSchemes;  // 0x70
-    INTERFACE_LIGHT_SCHEME eLightScheme;  // 0x88
-    BSTArray<INTERFACE_LIGHT_SCHEME, BSTArrayHeapAllocator> LightSchemeStackA;  // 0x90
-    BSTArray<NiPointer<ImageSpaceModifierInstance>, BSTArrayHeapAllocator> ImageSpaceMods;  // 0xa8
-    NiPoint3 kLastCameraTranslate;  // 0xc0
-    NiMatrix3 kLastCameraRotate;  // 0xd0
-    NiFrustum kLastCameraFrustum;  // 0x100
+    BSCullingProcess *p3dInterfaceCullingProcess;
+    NiPointer<BSShaderAccumulator> sp3dInterfaceAccum;
+    NiPointer<NiCamera> spUICamera;
+    BSSpinLock ScenegraphLock;
+    ShadowSceneNode *pShadowNode;
+    NiNode *pSchemeParentNodesA[8];
+    BSTArray<MenuLight *, BSTArrayHeapAllocator> LightingSchemes;
+    INTERFACE_LIGHT_SCHEME eLightScheme;
+    BSTArray<INTERFACE_LIGHT_SCHEME, BSTArrayHeapAllocator> LightSchemeStackA;
+    BSTArray<NiPointer<ImageSpaceModifierInstance>, BSTArrayHeapAllocator> ImageSpaceMods;
+    NiPoint3 kLastCameraTranslate;
+    NiMatrix3 kLastCameraRotate;
+    NiFrustum kLastCameraFrustum;
 };

@@ -62,7 +62,7 @@ enum ClientModule : unsigned int {
 
 namespace bnet {
 
-enum BNetError : unsigned __int64 {
+enum class BNetError : unsigned __int64 {
     Success,
     Unknown = 0x1000000000000,
     SystemInactive,
@@ -942,7 +942,7 @@ enum BNetError : unsigned __int64 {
     GenericLoggingZeroMessages,
 };
 
-enum LoggerSeverity {
+enum class LoggerSeverity {
     None,
     Trace,
     Debug,
@@ -952,7 +952,7 @@ enum LoggerSeverity {
     Critical,
 };
 
-enum LoggerChannel {
+enum class LoggerChannel {
     Assert,
     Network,
     Memory,

@@ -12,7 +12,7 @@ public:
     virtual ~BGSStoryManagerBranchNode();
     void AddChild(BGSStoryManagerNodeBase * apChild, int aiAtIndex, bool abUpdatePointers);
     bool RemoveChild(BGSStoryManagerNodeBase * apChild, bool abUpdatePointers);
-    const BSTArray<BGSStoryManagerNodeBase *, BSTArrayHeapAllocator> & QChildren() const;
+    const BSTArray<BGSStoryManagerNodeBase *, BSTArrayHeapAllocator> &QChildren() const { return Children; }
     virtual unsigned int QChildCount() const;
     virtual BGSStoryManagerTreeForm * GetChild(unsigned int uiIndex) const;
     virtual void ClearData();

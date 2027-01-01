@@ -26,7 +26,7 @@ public:
 class hkbnpSerializedRagdollInterface : public hkbRagdollInterface {
 public:
     virtual const hkClass * getClassType() const;
-    hkbnpSerializedRagdollInterface(hknpRagdollData * apRagdollData);
+    hkbnpSerializedRagdollInterface(hknpRagdollData *apRagdollData);
     virtual bool isInWorld() const;
     virtual hkbRagdollInterface * clone() const;
     virtual void scaleBy(float);
@@ -60,7 +60,7 @@ class hkbnpRagdollSkeletonRemapData : public hkReferencedObject {
 public:
     hkbnpRagdollSkeletonRemapData(const BSTScrapHashMap<short, short> & arRagdollBoneMap);
     virtual const hkClass * getClassType() const;
-    const BSTHashMap<short, short, BSTDefaultScatterTable> & QMap() const;
+    const BSTHashMap<short, short, BSTDefaultScatterTable> & QMap() const { return RagdollSkeletonRemapper; }
 private:
     BSTHashMap<short, short, BSTDefaultScatterTable> RagdollSkeletonRemapper;  // 0x10
 };

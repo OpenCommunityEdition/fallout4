@@ -28,7 +28,8 @@ public:
     };
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkbBehaviorJob);
 protected:
-    hkbBehaviorJob(hkbBehaviorJob::JobSubType, unsigned short, hkJobSpuType);
+    hkbBehaviorJob(hkbBehaviorJob::JobSubType subType, unsigned short size, hkJobSpuType spuType)
+        : hkJob(HK_JOB_TYPE_BEHAVIOR, subType, size, spuType), m_behaviorGenerateData(0) {}
 public:
     hkbBehaviorGraph::GenerateWorkingData * m_behaviorGenerateData;  // 0x10
 };
@@ -36,7 +37,8 @@ public:
 class hkbGenerateBehaviorGraphJob : public hkbBehaviorJob {
 public:
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkbGenerateBehaviorGraphJob);
-    hkbGenerateBehaviorGraphJob() {}
+    hkbGenerateBehaviorGraphJob()
+        : hkbBehaviorJob(BEHAVIOR_JOB_GENERATE_BEHAVIOR_GRAPH, sizeof(hkbGenerateBehaviorGraphJob), HK_JOB_SPU_TYPE_DISABLED) {}
 };
 
 struct hkbModifierInfo {
@@ -84,7 +86,7 @@ public:
         int m_numAttributeIds;  // 0x58
     };
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkbGenerateNodesJob);
-    hkbGenerateNodesJob() {}
+    hkbGenerateNodesJob() : hkbBehaviorJob(BEHAVIOR_JOB_GENERATE_NODES, sizeof(hkbGenerateNodesJob), HK_JOB_SPU_TYPE_ENABLED) {}
     hkbGenerateNodesJob::CharacterInfo * m_characterInfo;  // 0x20
     hkbGenerateNodesJobNodeSetup * m_nodeSetups;  // 0x28
     hkbGeneratorOutput::Tracks * m_tracksTemplate;  // 0x30
@@ -109,7 +111,8 @@ class hkbUpdateCharacterJob : public hkbBehaviorJob {
 public:
 
     hkbUpdateCharacterJob(hkbCharacter &character, hkbContext &context, float deltaTime)
-        : m_character(character), m_context(context), m_deltaTime(deltaTime) {}
+        : hkbBehaviorJob(BEHAVIOR_JOB_UPDATE_CHARACTER, sizeof(hkbUpdateCharacterJob), HK_JOB_SPU_TYPE_DISABLED), m_character(character),
+          m_context(context), m_deltaTime(deltaTime) {}
 
     hkbCharacter & m_character;  // 0x20
     hkbContext & m_context;  // 0x28

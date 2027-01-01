@@ -27,7 +27,7 @@ public:
     HK_DECLARE_CLASS_ALLOCATOR(hkaAnimatedSkeleton);
     hkaAnimatedSkeleton(const hkaSkeleton *);
     virtual ~hkaAnimatedSkeleton();
-    const hkaSkeleton * getSkeleton() const;
+    const hkaSkeleton * getSkeleton() const { return m_skeleton; }
     float getReferencePoseWeightThreshold() const;
     void setReferencePoseWeightThreshold(float);
     void getDeltaReferenceFrame(float, hkQsTransformf &) const;

@@ -141,7 +141,10 @@ public:
     CombatPathBuilderStandard(const BSTSmartPointer<CombatPathingRequest, BSTSmartPointerIntrusiveRefCount> & arspRequest, const BSTSmartPointer<BSPathingSolution, BSTSmartPointerIntrusiveRefCount> & arspSolution);
     const BSPathingLocation & QGoalLocation() { return GoalLocation; }
     virtual float GetGoalRadius() const;
-    static unsigned int GetClassType();
+    static unsigned int GetClassType() {
+        static unsigned int uiclassType = GenerateClassType("CombatPathBuilderStandard");
+        return uiclassType;
+    }
 protected:
     virtual void BuildPathStep();
     virtual void FinishPath();
@@ -167,7 +170,10 @@ public:
         STAGE_COUNT,
     };
     CombatPathBuilderOpen(const BSTSmartPointer<CombatPathingRequest, BSTSmartPointerIntrusiveRefCount> & arspRequest, const BSTSmartPointer<BSPathingSolution, BSTSmartPointerIntrusiveRefCount> & arspSolution);
-    static unsigned int GetClassType();
+    static unsigned int GetClassType() {
+        static unsigned int uiclassType = GenerateClassType("CombatPathBuilderOpen");
+        return uiclassType;
+    }
 protected:
     virtual void BuildPathStep();
     void ValidateStart();

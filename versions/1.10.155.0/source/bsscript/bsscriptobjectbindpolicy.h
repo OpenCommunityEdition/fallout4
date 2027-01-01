@@ -16,7 +16,7 @@ namespace BSScript { class BoundScript; class IVirtualMachine; class MergedBound
 namespace BSScript {
 
 struct IFindBoundObjectFunctor {
-    virtual ~IFindBoundObjectFunctor();
+    virtual ~IFindBoundObjectFunctor() {}
     virtual bool operator()(const BSTSmartPointer<BoundScript, BSTSmartPointerIntrusiveRefCount> &) const = 0;
 private:
     IFindBoundObjectFunctor(const IFindBoundObjectFunctor &);
@@ -27,7 +27,7 @@ private:
 };
 
 struct IVMObjectBindInterface {
-    virtual ~IVMObjectBindInterface();
+    virtual ~IVMObjectBindInterface() {}
     virtual unsigned __int64 GetBoundHandle(const BSTSmartPointer<Object, BSTSmartPointerIntrusiveRefCount> &) const = 0;
     virtual bool TypeCanBeBound(const BSFixedString &, unsigned __int64) = 0;
     virtual void BindObject(const BSTSmartPointer<Object, BSTSmartPointerIntrusiveRefCount> &, unsigned __int64, bool) = 0;

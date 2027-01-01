@@ -16,7 +16,7 @@ namespace ActorValueEvents { struct ActorValueChangedEvent; }
 class PipboySpecialData : public PipboyDataGroup, private BSTEventSink<ActorValueEvents::ActorValueChangedEvent> {
     PipboySpecialData(const PipboySpecialData &);
 public:
-    PipboySpecialData(PipboyThrottleManager & arThrottleManager, PipboyArray & arSpecialsArray);
+    PipboySpecialData(PipboyThrottleManager &arThrottleManager, PipboyArray &arSpecialsArray);
 
     template <class Functor>
     void ForEachSpecial(const Functor &arFunc) const {
@@ -28,9 +28,10 @@ public:
     virtual void DoClearData();
     virtual void DoClearSink();
 protected:
-    virtual BSEventNotifyControl ProcessEvent(const ActorValueEvents::ActorValueChangedEvent &, BSTEventSource<ActorValueEvents::ActorValueChangedEvent> *);
+    virtual BSEventNotifyControl ProcessEvent(const ActorValueEvents::ActorValueChangedEvent &,
+                                              BSTEventSource<ActorValueEvents::ActorValueChangedEvent> *);
 private:
-    void UpdateSpecial(PipboyObject & arSpecial, const ActorValueInfo & arValueinfo);
+    void UpdateSpecial(PipboyObject &arSpecial, const ActorValueInfo &arValueinfo);
     PipboySpecialData & operator=(const PipboySpecialData &);
 public:
     static const BSFixedString SpecialNameKeySC;
@@ -38,7 +39,7 @@ public:
     static const BSFixedString SpecialModifierKeySC;
     static const BSFixedString SpecialDescriptionKeySC;
     static const unsigned int SpecialStatCountSC;
-    static const ActorValueInfo * SpecialStatTypesSC[7];
+    static const ActorValueInfo *SpecialStatTypesSC[7];
 private:
-    PipboyArray & rSpecialsArray;  // 0xa0
+    PipboyArray &rSpecialsArray;
 };

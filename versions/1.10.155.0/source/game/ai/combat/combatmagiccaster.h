@@ -128,7 +128,10 @@ public:
     virtual void SaveGame(BGSSaveFormBuffer * apSaveGameBuffer) const;
     virtual void LoadGame(BGSLoadFormBuffer * apLoadGameBuffer);
     virtual unsigned int GetObjectType() const;
-    static unsigned int GetClassType();
+    static unsigned int GetClassType() {
+        static unsigned int uiclassType = CombatObjectBase::GenerateClassType("CombatMagicCasterOffensive");
+        return uiclassType;
+    }
 protected:
     AITimer CastTimer;  // 0x20
     AITimer WaitTimer;  // 0x28
@@ -146,7 +149,10 @@ public:
     virtual void SaveGame(BGSSaveFormBuffer * apSaveGameBuffer) const;
     virtual void LoadGame(BGSLoadFormBuffer * apLoadGameBuffer);
     virtual unsigned int GetObjectType() const;
-    static unsigned int GetClassType();
+    static unsigned int GetClassType() {
+        static unsigned int uiclassType = CombatObjectBase::GenerateClassType("CombatMagicCasterWard");
+        return uiclassType;
+    }
 protected:
     bool CheckForHostileTarget(const CombatController * apCombatController, bool abAlreadyCast) const;
     bool CheckForIncomingProjectile(const CombatController * apCombatController) const;
@@ -169,7 +175,10 @@ public:
     virtual void SaveGame(BGSSaveFormBuffer * apSaveGameBuffer) const;
     virtual void LoadGame(BGSLoadFormBuffer * apLoadGameBuffer);
     virtual unsigned int GetObjectType() const;
-    static unsigned int GetClassType();
+    static unsigned int GetClassType() {
+        static unsigned int uiclassType = CombatObjectBase::GenerateClassType("CombatMagicCasterRestore");
+        return uiclassType;
+    }
 protected:
     void CheckTotalMagnitude(const CombatController * apCombatController, float afAdditionalMagnitude);
     AITimeStamp fCastStartTimeStamp;  // 0x20
@@ -187,7 +196,10 @@ public:
     virtual bool CheckStartCast(const CombatController * apCombatController);
     virtual void NotifyStopCast(const CombatController * apCombatController);
     virtual unsigned int GetObjectType() const;
-    static unsigned int GetClassType();
+    static unsigned int GetClassType() {
+        static unsigned int uiclassType = CombatObjectBase::GenerateClassType("CombatMagicCasterSummon");
+        return uiclassType;
+    }
 };
 
 class CombatMagicCasterStagger : public CombatMagicCaster {
@@ -201,7 +213,10 @@ public:
     virtual bool CheckStopCast(const CombatController * apCombatController);
     virtual void NotifyStopCast(const CombatController * apCombatController);
     virtual unsigned int GetObjectType() const;
-    static unsigned int GetClassType();
+    static unsigned int GetClassType() {
+        static unsigned int uiclassType = CombatObjectBase::GenerateClassType("CombatMagicCasterStagger");
+        return uiclassType;
+    }
 };
 
 class CombatMagicCasterDisarm : public CombatMagicCaster {
@@ -214,7 +229,10 @@ public:
     virtual bool CheckStartCast(const CombatController * apCombatController);
     virtual void NotifyStopCast(const CombatController * apCombatController);
     virtual unsigned int GetObjectType() const;
-    static unsigned int GetClassType();
+    static unsigned int GetClassType() {
+        static unsigned int uiclassType = CombatObjectBase::GenerateClassType("CombatMagicCasterDisarm");
+        return uiclassType;
+    }
 };
 
 class CombatMagicCasterCloak : public CombatMagicCaster {
@@ -227,7 +245,10 @@ public:
     virtual bool CheckStartCast(const CombatController * apCombatController);
     virtual bool CheckStopCast(const CombatController * apCombatController);
     virtual unsigned int GetObjectType() const;
-    static unsigned int GetClassType();
+    static unsigned int GetClassType() {
+        static unsigned int uiclassType = CombatObjectBase::GenerateClassType("CombatMagicCasterCloak");
+        return uiclassType;
+    }
 };
 
 class CombatMagicCasterLight : public CombatMagicCaster {
@@ -240,7 +261,10 @@ public:
     virtual bool CheckStartCast(const CombatController * apCombatController);
     virtual bool CheckStopCast(const CombatController * apCombatController);
     virtual unsigned int GetObjectType() const;
-    static unsigned int GetClassType();
+    static unsigned int GetClassType() {
+        static unsigned int uiclassType = CombatObjectBase::GenerateClassType("CombatMagicCasterLight");
+        return uiclassType;
+    }
 };
 
 class CombatMagicCasterInvisibility : public CombatMagicCaster {
@@ -252,7 +276,10 @@ public:
     static bool CheckShouldEquip(const CombatController * apCombatController, const CombatInventoryItemMagic * apMagicItem);
     virtual bool CheckStartCast(const CombatController * apCombatController);
     virtual unsigned int GetObjectType() const;
-    static unsigned int GetClassType();
+    static unsigned int GetClassType() {
+        static unsigned int uiclassType = CombatObjectBase::GenerateClassType("CombatMagicCasterInvisibility");
+        return uiclassType;
+    }
 };
 
 class CombatMagicCasterChameleon : public CombatMagicCaster {
@@ -264,7 +291,10 @@ public:
     static bool CheckShouldEquip(const CombatController * apCombatController, const CombatInventoryItemMagic * apMagicItem);
     virtual bool CheckStartCast(const CombatController * apCombatController);
     virtual unsigned int GetObjectType() const;
-    static unsigned int GetClassType();
+    static unsigned int GetClassType() {
+        static unsigned int uiclassType = CombatObjectBase::GenerateClassType("CombatMagicCasterChameleon");
+        return uiclassType;
+    }
 };
 
 class CombatMagicCasterBoundItem : public CombatMagicCaster {
@@ -276,7 +306,10 @@ public:
     static bool CheckShouldEquip(const CombatController * apCombatController, const CombatInventoryItemMagic * apMagicItem);
     virtual bool CheckStartCast(const CombatController * apCombatController);
     virtual unsigned int GetObjectType() const;
-    static unsigned int GetClassType();
+    static unsigned int GetClassType() {
+        static unsigned int uiclassType = CombatObjectBase::GenerateClassType("CombatMagicCasterBoundItem");
+        return uiclassType;
+    }
 };
 
 class CombatMagicCasterArmor : public CombatMagicCaster {
@@ -289,7 +322,10 @@ public:
     virtual bool CheckStartCast(const CombatController * apCombatController);
     virtual bool CheckStopCast(const CombatController * apCombatController);
     virtual unsigned int GetObjectType() const;
-    static unsigned int GetClassType();
+    static unsigned int GetClassType() {
+        static unsigned int uiclassType = CombatObjectBase::GenerateClassType("CombatMagicCasterArmor");
+        return uiclassType;
+    }
 };
 
 class CombatMagicCasterTargetEffect : public CombatMagicCaster {
@@ -301,7 +337,10 @@ public:
     static bool CheckShouldEquip(const CombatController * apCombatController, const CombatInventoryItemMagic * apMagicItem);
     virtual bool CheckStartCast(const CombatController * apCombatController);
     virtual unsigned int GetObjectType() const;
-    static unsigned int GetClassType();
+    static unsigned int GetClassType() {
+        static unsigned int uiclassType = CombatObjectBase::GenerateClassType("CombatMagicCasterTargetEffect");
+        return uiclassType;
+    }
 protected:
     static float CalculatePhysicalAttackRange(Actor *, Actor *);
 };
@@ -321,7 +360,10 @@ public:
     virtual void SaveGame(BGSSaveFormBuffer * apSaveGameBuffer) const;
     virtual void LoadGame(BGSLoadFormBuffer * apLoadGameBuffer);
     virtual unsigned int GetObjectType() const;
-    static unsigned int GetClassType();
+    static unsigned int GetClassType() {
+        static unsigned int uiclassType = CombatObjectBase::GenerateClassType("CombatMagicCasterReanimate");
+        return uiclassType;
+    }
 protected:
     static BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > FindTarget(const CombatController * apCombatController, const CombatInventoryItemMagic * apMagicItem);
     static bool IsTargetValid(const CombatController * apCombatController, const CombatInventoryItemMagic * apMagicItem, Actor * apTarget);
@@ -339,7 +381,10 @@ public:
     virtual bool CheckStartCast(const CombatController * apCombatController);
     virtual void NotifyStopCast(const CombatController * apCombatController);
     virtual unsigned int GetObjectType() const;
-    static unsigned int GetClassType();
+    static unsigned int GetClassType() {
+        static unsigned int uiclassType = CombatObjectBase::GenerateClassType("CombatMagicCasterParalyze");
+        return uiclassType;
+    }
 };
 
 class CombatMagicCasterScript : public CombatMagicCaster {
@@ -352,5 +397,8 @@ public:
     virtual bool CheckStartCast(const CombatController * apCombatController);
     virtual void NotifyStopCast(const CombatController * apCombatController);
     virtual unsigned int GetObjectType() const;
-    static unsigned int GetClassType();
+    static unsigned int GetClassType() {
+        static unsigned int uiclassType = CombatObjectBase::GenerateClassType("CombatMagicCasterScript");
+        return uiclassType;
+    }
 };

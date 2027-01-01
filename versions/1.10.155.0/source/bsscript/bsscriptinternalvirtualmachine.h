@@ -6,7 +6,9 @@
 #include "bscore/bstfreelist.h"
 #include "bscore/bsthashmap.h"
 #include "bscore/bstset.h"
+#include "bsscript/bsscriptarray.h"
 #include "bsscript/bsscripterrorlogger.h"
+#include "bsscript/bsscriptinternalifunccallquery.h"
 #include "bsscript/bsscriptivirtualmachine.h"
 #include "bsscript/bsscriptlinkerprocessor.h"
 #include "bsscript/bsscriptobjectbindpolicy.h"
@@ -46,9 +48,9 @@ struct FunctionMessage {
         MSG_RETURN,
         MSG_MAX,
     };
-    FunctionMessage(Type aeType, Stack *apStack, const BSTSmartPointer<IFuncCallQuery, BSTSmartPointerIntrusiveRefCount> &apQuery);
-    FunctionMessage(Type aeType, Stack *apStack);
-    FunctionMessage();
+    FunctionMessage(Type aeType, Stack *apStack, const BSTSmartPointer<IFuncCallQuery, BSTSmartPointerIntrusiveRefCount> &apQuery) : eType(aeType), pStack(apStack), pFuncQuery(apQuery) {}
+    FunctionMessage(Type aeType, Stack *apStack) : eType(aeType), pStack(apStack) {}
+    FunctionMessage() : eType(MSG_INVALID) {}
     void PreSave(IVMSaveLoadInterface &arkSaveLoadInterface) const;
     bool WriteMessage(BSStorage &arkStorage, const IVMSaveLoadInterface &akSaveLoadInterface) const;
     bool ReadMessage(const BSStorage &akStorage, const IVMSaveLoadInterface &akSaveLoadInterface, IVirtualMachine &arkVM, bool &arbDataValid);
@@ -60,19 +62,27 @@ struct FunctionMessage {
 class AttachedScript : public BSTPointerAndFlags<BSTSmartPointer<Object, BSTSmartPointerIntrusiveRefCount>, 1> {
 public:
     typedef BSTPointerAndFlags<BSTSmartPointer<Object, BSTSmartPointerIntrusiveRefCount>, 1> BaseClass;
-    AttachedScript(const AttachedScript &arOther);
-    AttachedScript(const BSTSmartPointer<Object, BSTSmartPointerIntrusiveRefCount> &arspObj, bool abLoaded);
-    AttachedScript(Object *arspObj, bool abLoaded);
-    AttachedScript();
-    void SetLoadedFromDisk(bool abLoaded);
-    bool QLoadedFromDisk() const;
+    AttachedScript(const AttachedScript &arOther) : BaseClass(arOther) {}
+    AttachedScript(const BSTSmartPointer<Object, BSTSmartPointerIntrusiveRefCount> &arspObj, bool abLoaded) : BaseClass(arspObj) {
+        SetLoadedFromDisk(abLoaded);
+    }
+    AttachedScript(Object *arspObj, bool abLoaded) : BaseClass(arspObj) {
+        SetLoadedFromDisk(abLoaded);
+    }
+    AttachedScript() {  }
+    void SetLoadedFromDisk(bool abLoaded) { SetFlag(0, abLoaded); }
+    bool QLoadedFromDisk() const { return QFlag(0); }
 };
 
 struct SuspendedStack {
-    SuspendedStack(const SuspendedStack &arOther);
-    SuspendedStack(Stack *apStack, const BSTSmartPointer<IFuncCallQuery, BSTSmartPointerIntrusiveRefCount> &apQuery);
-    SuspendedStack();
-    SuspendedStack &operator=(const SuspendedStack &arOther);
+    SuspendedStack(const SuspendedStack &arOther) : pStack(arOther.pStack), pFuncCallQuery(arOther.pFuncCallQuery) {}
+    SuspendedStack(Stack *apStack, const BSTSmartPointer<IFuncCallQuery, BSTSmartPointerIntrusiveRefCount> &apQuery) : pStack(apStack), pFuncCallQuery(apQuery) {}
+    SuspendedStack() {  }
+    SuspendedStack &operator=(const SuspendedStack &arOther) {
+        pStack = arOther.pStack;
+        pFuncCallQuery = arOther.pFuncCallQuery;
+        return *this;
+    }
     void PreSave(IVMSaveLoadInterface &arkSaveLoadInterface) const;
     bool WriteStack(BSStorage &arkStorage, const IVMSaveLoadInterface &akSaveLoadInterface) const;
     bool ReadStack(const BSStorage &akStorage, const IVMSaveLoadInterface &akSaveLoadInterface, IVirtualMachine &arkVM, bool &arbDataValid);
@@ -93,20 +103,20 @@ public:
         FCS_QUEUED,
     };
     struct PendingLatentReturn {
-        PendingLatentReturn(unsigned int aStackID, const Variable &aRetVal);
+        PendingLatentReturn(unsigned int aStackID, const Variable &aRetVal) : StackID(aStackID), ReturnValue(aRetVal) {}
         unsigned int StackID;
         Variable ReturnValue;
     };
     struct LoadedArrayEntry {
-        LoadedArrayEntry(unsigned int apNewArray);
-        LoadedArrayEntry(const BSTSmartPointer<Array, BSTSmartPointerIntrusiveRefCount> &apNewArray);
-        LoadedArrayEntry();
+        LoadedArrayEntry(unsigned int apNewArray) : uiArraySize(apNewArray) {}
+        LoadedArrayEntry(const BSTSmartPointer<Array, BSTSmartPointerIntrusiveRefCount> &apNewArray) : pArray(apNewArray), uiArraySize(pArray != 0 ? pArray->QElementCount() : 0) {}
+        LoadedArrayEntry() : uiArraySize(0) {}
         BSTSmartPointer<Array, BSTSmartPointerIntrusiveRefCount> pArray;
         unsigned int uiArraySize;
     };
     struct QueuedUnbindRefs {
-        QueuedUnbindRefs(const BSTSmartPointer<Object, BSTSmartPointerIntrusiveRefCount> &apNewObj, unsigned int auiRefCount);
-        QueuedUnbindRefs(const BSTSmartPointer<Object, BSTSmartPointerIntrusiveRefCount> &apNewObj);
+        QueuedUnbindRefs(const BSTSmartPointer<Object, BSTSmartPointerIntrusiveRefCount> &apNewObj, unsigned int auiRefCount) : pObj(apNewObj), uiRefCount(auiRefCount) {}
+        QueuedUnbindRefs(const BSTSmartPointer<Object, BSTSmartPointerIntrusiveRefCount> &apNewObj) : pObj(apNewObj), uiRefCount(1) {}
         BSTSmartPointer<Object, BSTSmartPointerIntrusiveRefCount> pObj;
         unsigned int uiRefCount;
     };

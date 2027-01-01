@@ -6,7 +6,7 @@ namespace hkBlockStreamBase { class LinkedRange; class Range; class Stream; clas
 
 namespace hkBlockStreamBase {
 
-class Range {
+class __declspec(align(16)) Range {
 public:
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(Range);
     Range();

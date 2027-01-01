@@ -1,5 +1,6 @@
 #pragma once
 #include "havok/common/base/memory/router/hkmemoryrouter.h"
+#include "havok/source/behavior/behavior/event/hkbevent.h"
 #include "havok/source/common/base/container/queue/hkqueue.h"
 
 class hkbEvent;

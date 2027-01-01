@@ -39,7 +39,7 @@ public:
     virtual void Demand(const char *, NiPointer<NiTexture> &, bool, bool, NITEXTURE_READ_LEVEL, bool, bool, bool) = 0;
     static void Install(ITextureDB *apHandler);
     static void Uninstall(ITextureDB *apHandler);
-    static ITextureDB &QInstance() { return pHandler; }
+    static ITextureDB &QInstance() { return *pHandler; }
     static ITextureDB *QInstancePtr() { return pHandler; }
 private:
     static ITextureDB *pHandler;

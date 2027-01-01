@@ -5,6 +5,18 @@
 #include "bsresource/bsresourceentrydb.h"
 #include "bsresource/bsresourceutil.h"
 
+namespace BSMaterialDB { struct DBTraits; }
+
+namespace BSResource {
+template <> struct FactoryRequestQueueSize<BSMaterialDB::DBTraits> {
+    enum { Value = 8192 };
+};
+}
+
+template <> struct BSResourceDBToIOFileIndex<BSResource::EntryDB<BSMaterialDB::DBTraits> > {
+    static const IO_FILE_INDEX Result = IO_FILE_INDEX_TEXTURES;
+};
+
 class BSFixedString;
 class BSShaderData;
 class QueuedFile;

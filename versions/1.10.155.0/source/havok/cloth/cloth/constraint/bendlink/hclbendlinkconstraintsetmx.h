@@ -41,7 +41,7 @@ public:
     HK_DECLARE_CLASS_ALLOCATOR(hclBendLinkConstraintSetMx);
     static const hkClass & staticClass();
     hclBendLinkConstraintSetMx(hkFinishLoadedObjectFlag flag) : hclConstraintSet(flag), m_batches(flag), m_singles(flag) {}
-    hclBendLinkConstraintSetMx() : hclConstraintSet(HCL_CONSTRAINTSET_BEND_LINK_MX) {}
+    hclBendLinkConstraintSetMx();
     virtual hkBool spuSupported(const hclSimClothInstance *) const;
     virtual unsigned int spuElfsSupported() const;
     virtual void apply(hclSimClothInstance *, const hclClothInstance *, int, float, bool) const;

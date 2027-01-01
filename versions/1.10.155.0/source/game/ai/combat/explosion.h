@@ -14,6 +14,7 @@
 #include "shared/magic/magicsystemdefs.h"
 #include "shared/tesforms/character/bgsbodypartdefs.h"
 #include "shared/tesforms/objects/bgsobjectinstance.h"
+#include "shared/tesforms/objects/tesobjectweap.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
 
 class Actor;
@@ -38,7 +39,6 @@ class NiNode;
 class NonActorMagicCaster;
 class TESObjectCELL;
 class TESObjectREFR;
-class TESObjectWEAP;
 class bhkNPCollisionObject;
 struct SpawnExplosionData;
 template <class T, int U> class ConcreteExplosionFactory;

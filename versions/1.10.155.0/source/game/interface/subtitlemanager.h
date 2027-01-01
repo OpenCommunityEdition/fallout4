@@ -37,7 +37,8 @@ public:
 };
 
 struct SubtitleInfo {
-    SubtitleInfo(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahSpeaker, const BSFixedStringCS &arSubtitleText, TESTopicInfo *apTopicInfo, SUBTITLE_PRIORITY aePriority, float afDistFromPlayer)
+    SubtitleInfo(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahSpeaker, const BSFixedStringCS &arSubtitleText,
+                 TESTopicInfo *apTopicInfo, SUBTITLE_PRIORITY aePriority, float afDistFromPlayer)
         : hSpeaker(ahSpeaker), strSubtitleText(arSubtitleText), pTopicInfo(apTopicInfo), ePriority(aePriority), fDistFromPlayer(afDistFromPlayer) {}
 
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hSpeaker;

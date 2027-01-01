@@ -36,7 +36,7 @@ struct XAPO_PROCESS_BUFFER_PARAMETERS {
     unsigned int ValidFrameCount;  // 0xc
 };
 
-struct IXAPO : public IUnknown {
+struct __declspec(uuid("A90BC001-E897-E897-55E4-9E4700000000")) IXAPO : public IUnknown {
     virtual long GetRegistrationProperties(XAPO_REGISTRATION_PROPERTIES **) = 0;
     virtual long IsInputFormatSupported(const tWAVEFORMATEX *, const tWAVEFORMATEX *, tWAVEFORMATEX **) = 0;
     virtual long IsOutputFormatSupported(const tWAVEFORMATEX *, const tWAVEFORMATEX *, tWAVEFORMATEX **) = 0;
@@ -49,7 +49,7 @@ struct IXAPO : public IUnknown {
     virtual unsigned int CalcOutputFrames(unsigned int) = 0;
 };
 
-struct IXAPOParameters : public IUnknown {
+struct __declspec(uuid("A90BC001-E897-E897-55E4-9E4700000001")) IXAPOParameters : public IUnknown {
     virtual void SetParameters(const void *, unsigned int) = 0;
     virtual void GetParameters(void *, unsigned int) = 0;
 };

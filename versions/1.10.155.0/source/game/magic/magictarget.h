@@ -65,7 +65,10 @@ namespace ActiveEffectFactory {
 
 class AutoAERegistrar {
 public:
-    AutoAERegistrar(EffectArchetypes::ArchetypeID aeArchetypeID, ActiveEffect * (*apInstantiateFunction)(Actor *, MagicItem *, EffectItem *), bool (*apCheckCastFunction)(MagicCaster *, MagicItem *, EffectItem *, unsigned int &), bool (*apCheckTargetFunction)(ActiveEffectFactory::CheckTargetArgs &));
+    AutoAERegistrar(EffectArchetypes::ArchetypeID aeArchetypeID,
+                    ActiveEffect *(*apInstantiateFunction)(Actor *, MagicItem *, EffectItem *),
+                    bool (*apCheckCastFunction)(MagicCaster *, MagicItem *, EffectItem *, unsigned int &),
+                    bool (*apCheckTargetFunction)(ActiveEffectFactory::CheckTargetArgs &));
 };
 
 }  // namespace ActiveEffectFactory
@@ -119,7 +122,9 @@ public:
         MTF_INVISIBLE,
     };
     struct DispelFromBoundObject {
-        DispelFromBoundObject(const MagicItem *apSpell, BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ahCaster, const TESBoundObject *apSource, const EffectItem *apSourceEffect, MagicTarget *apTarget, MagicSystem::CastingSource aeSource);
+        DispelFromBoundObject(const MagicItem *apSpell, BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ahCaster,
+                              const TESBoundObject *apSource, const EffectItem *apSourceEffect, MagicTarget *apTarget,
+                              MagicSystem::CastingSource aeSource);
         BSContainer::ForEachResult operator()(const BSTSmartPointer<ActiveEffect, BSTSmartPointerIntrusiveRefCount> &arspEffect);
         const MagicItem *pSpell;
         BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > hCaster;
@@ -167,7 +172,8 @@ public:
     void Dispel(MagicSystem::SpellType aeSpellType);
     void Dispel(EffectItem *apEffect, MagicItem *apSpell, Actor *apCaster, bool abFirstOnly);
     bool Dispel(const MagicItem *apSpell, BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ahCaster, ActiveEffect *apActiveEffect);
-    void Dispel(const MagicItem *apSpell, BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ahCaster, const TESBoundObject *apSourceObject, const EffectItem *apSourceEffect, MagicSystem::CastingSource aeSource);
+    void Dispel(const MagicItem *apSpell, BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ahCaster,
+                const TESBoundObject *apSourceObject, const EffectItem *apSourceEffect, MagicSystem::CastingSource aeSource);
     void Dispel(TESBoundObject *apEnchantmentSource, bool abNow);
     void DispelAllSpells(bool abNow);
     bool IsSpellTarget(MagicItem *apSpell);
@@ -180,7 +186,7 @@ public:
 
     bool IsEnchantmentTarget(TESBoundObject *apEnchantmentSource, ExtraDataList *apExtra);
     bool HasEffect(const EffectSetting *apSetting);
-    bool HasEffectWithKeyword(const BGSKeyword *apKeyword, MagicItem ** apSpellOUT);
+    bool HasEffectWithKeyword(const BGSKeyword *apKeyword, MagicItem **apSpellOUT);
     bool HasHostileEffect(Actor *apCaster);
     bool IsTakingHealthDamageFromActiveEffect();
     bool IsTakingRadDamageFromActiveEffect();
@@ -210,7 +216,7 @@ public:
             ucFlags &= ~aeFlag;
     }
 
-    bool QFlag(MagicTarget::Flag aeFlag) const { return (ucFlags &aeFlag) != 0; }
+    bool QFlag(MagicTarget::Flag aeFlag) const { return (ucFlags & aeFlag) != 0; }
     void SetUpdating(bool abUpdating) { SetFlag(MTF_UPDATING, abUpdating); }
     bool QUpdating() const { return ucFlags &1; }
     void SetInvisible(bool abInvisible) { SetFlag(MTF_INVISIBLE, abInvisible); }
@@ -223,7 +229,8 @@ private:
     void QueueRemoveEffect(ActiveEffect &arEffect);
     void QueueTransferEffect(ActiveEffect &arEffect, MagicTarget &arNewTarget);
     void RemoveEffect(ActiveEffect *apEffect, bool abImmediate);
-    void QueueSpellDispel(const MagicItem *apSpell, BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ahCaster, const BSTSmartPointer<ActiveEffect, BSTSmartPointerIntrusiveRefCount> &arspEffect);
+    void QueueSpellDispel(const MagicItem *apSpell, BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ahCaster,
+                          const BSTSmartPointer<ActiveEffect, BSTSmartPointerIntrusiveRefCount> &arspEffect);
     void DispelQueuedSpells();
     MagicTarget::SpellDispelData *pPostUpdateDispelList;
     unsigned char ucFlags;

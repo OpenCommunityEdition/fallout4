@@ -126,7 +126,7 @@ public:
     virtual bool IsForceGreet() const { return false; }
     virtual bool GetAllowPreferredSpeed() const { return true; }
     IPackageDataAIWorldLocationHandle * AllocateLocation(BGSProcessContext & arContext, unsigned int aiParamIndex, const IAIWorldLocation *& arpLocation) const;
-    virtual const BGSPackageFlagOverrides * GetFlagOverrides() const;
+    virtual const BGSPackageFlagOverrides *GetFlagOverrides() const { return pFlagOverrides; }
     virtual void SetFlagOverrides(BGSPackageFlagOverrides * apOverrides);
     BGSProcedureBase::ParameterArray &QParameters() { return Parameters; }
     unsigned int QNumParamsProvided() const;

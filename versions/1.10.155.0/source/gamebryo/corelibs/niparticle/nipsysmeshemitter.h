@@ -1,5 +1,6 @@
 #pragma once
 #include "gamebryo/corelibs/nimain/bstrishape.h"
+#include "gamebryo/corelibs/nimain/nigeometry.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "gamebryo/corelibs/nisystem/nimemorydefines.h"
 #include "bscore/bstarray.h"

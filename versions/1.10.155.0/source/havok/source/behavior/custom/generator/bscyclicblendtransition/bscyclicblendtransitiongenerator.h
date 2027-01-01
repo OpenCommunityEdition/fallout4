@@ -37,9 +37,7 @@ private:
     BSCyclicBlendTransitionGenerator(const BSCyclicBlendTransitionGenerator &);
 public:
 
-    BSCyclicBlendTransitionGenerator(hkFinishLoadedObjectFlag flag)
-        : hkbGenerator(flag), m_EventToFreezeBlendValue(flag), m_EventToCrossBlend(flag), m_TransitionOutEvent(flag),
-          m_TransitionInEvent(flag), m_pTransitionBlenderGeneratorsA(flag), m_sortedChildren(flag) {}
+    BSCyclicBlendTransitionGenerator(hkFinishLoadedObjectFlag flag);
 
     BSCyclicBlendTransitionGenerator();
     virtual void activate(const hkbContext &);

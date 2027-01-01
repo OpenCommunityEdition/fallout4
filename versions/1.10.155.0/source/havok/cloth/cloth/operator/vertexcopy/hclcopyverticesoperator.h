@@ -33,8 +33,7 @@ public:
     static const hkClass & staticClass();
     hclCopyVerticesOperator(hkFinishLoadedObjectFlag flag) : hclOperator(flag) {}
 
-    hclCopyVerticesOperator()
-        : hclOperator(HCL_OPERATOR_COPY_VERTICES), m_numberOfVertices(0), m_startVertexIn(0), m_startVertexOut(0), m_copyNormals(false) {}
+    hclCopyVerticesOperator();
 
     virtual ~hclCopyVerticesOperator();
     virtual unsigned int spuElfsSupported() const;

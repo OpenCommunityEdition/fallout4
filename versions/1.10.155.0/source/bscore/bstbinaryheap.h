@@ -1,39 +1,69 @@
 #pragma once
 #include "bscore/bstarray.h"
-
-class BSTArrayHeapAllocator;
-template <class T, class U, class V> class BSTBinaryHeap;
+#include "bscore/bstarrayalg.h"
 
 template <class T>
 class GreaterThanOperator {
-    // TODO operator(): DEPENDENT operator()(const T &, const T &)
+public:
+    bool operator()(const T &arLeft, const T &arRight) const { return arLeft > arRight; }
 };
 
-template <class T, class U, class V>
-class BSTBinaryHeap : private DEPENDENT {
+// The heap behind a BSTPriorityQueue. The first element is the one for which Compare(element, other) is never true.
+template <class T, class Compare, class Allocator>
+class BSTBinaryHeap : private Compare {
 protected:
-    BSTBinaryHeap(const BSTBinaryHeap<T, U, BSTArrayHeapAllocator> & aiReserveSize);
+    BSTBinaryHeap(const BSTBinaryHeap<T, Compare, Allocator> &arOther);
     BSTBinaryHeap(unsigned int aiReserveSize);
     ~BSTBinaryHeap();
-    const BSTBinaryHeap<T, U, BSTArrayHeapAllocator> & operator=(const BSTBinaryHeap<T, U, BSTArrayHeapAllocator> &);
+    const BSTBinaryHeap<T, Compare, Allocator> &operator=(const BSTBinaryHeap<T, Compare, Allocator> &);
+
+    bool PopImpl(T &arElement);
     bool PopImpl();
-    // TODO PopImpl: bool PopImpl(DEPENDENT &)
-    // TODO PeekImpl: bool PeekImpl(DEPENDENT &)
-    // TODO PushImpl: bool PushImpl(const DEPENDENT &)
-    // TODO RemoveImpl: void RemoveImpl(const DEPENDENT &)
-    // TODO AdjustPriorityImpl: bool AdjustPriorityImpl(const DEPENDENT &)
+    bool PeekImpl(T &arElement) const;
+    bool PushImpl(const T &arElement);
+    void RemoveImpl(const T &arElement);
+
+    template <class Functor>
+    bool RemoveAtImpl(const Functor &arFunctor);
+
+    template <class Functor>
+    unsigned int ConditionalRemoveImpl(const Functor &arFunctor);
+
+    template <class Functor>
+    bool FindImpl(const Functor &arFunctor) const;
+
+    template <class Functor>
+    bool FindImpl(const Functor &arFunctor, T &arElement) const;
+
+    template <class Functor>
+    void ForEachImpl(const Functor &arFunctor) const;
+
+    template <class Functor>
+    void ForEachImpl(Functor &arFunctor) const;
+
+    bool AdjustPriorityImpl(const T &arElement);
     unsigned int QSizeImpl() const;
     void ClearImpl(bool abFreeMemory);
-    unsigned int MoveDown(unsigned int aiIndex);
+
+    // Both return the index where the element is afterwards.
     unsigned int MoveUp(unsigned int aiIndex);
+    unsigned int MoveDown(unsigned int aiIndex);
+
 private:
+    void RemoveIndex(unsigned int aiIndex);
+
+    template <class Functor>
+    unsigned int FindInHeap(const Functor &arFunctor) const;
+
     bool AdjustPriorityHelper(unsigned int auiHeapPosition);
-    BSTArray<T, BSTArrayHeapAllocator> HeapArray;
+
+    BSTArray<T, Allocator> HeapArray;
 };
 
-template <class T, class U>
-class BSTDefaultBinaryHeap : public BSTBinaryHeap<T, U, BSTArrayHeapAllocator> {
-    // TODO BSTDefaultBinaryHeap: void BSTDefaultBinaryHeap(const DEPENDENT &, unsigned int)
+template <class T, class Compare>
+class BSTDefaultBinaryHeap : public BSTBinaryHeap<T, Compare, BSTArrayHeapAllocator> {
 protected:
-    BSTDefaultBinaryHeap(unsigned int aiReserveSize);
+    BSTDefaultBinaryHeap(unsigned int aiReserveSize) : BSTBinaryHeap<T, Compare, BSTArrayHeapAllocator>(aiReserveSize) {}
 };
+
+#include "bscore/bstbinaryheap.inl"

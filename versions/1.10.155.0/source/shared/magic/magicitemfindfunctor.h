@@ -8,9 +8,16 @@ class MagicItemFindFunctor : public MagicItemTraversalFunctor {
 public:
     virtual bool MatchCondition(EffectItem *) = 0;
     MagicItemFindFunctor();
-    unsigned int QFoundIndex() const;
-    bool QFound() const;
-    virtual BSContainer::ForEachResult operator()(EffectItem * apItem);
+    unsigned int QFoundIndex() const { return QUIntResult(); }
+    bool QFound() const { return QUIntResult() < 0xffffffff; }
+    virtual BSContainer::ForEachResult operator()(EffectItem *apItem) {
+        if (MatchCondition(apItem)) {;
+            SetResult(uiIndexCount);
+            return BSContainer::Stop;
+        };
+        ++uiIndexCount;
+        return BSContainer::Continue;
+    }
 private:
     unsigned int uiIndexCount;  // 0x10
 };

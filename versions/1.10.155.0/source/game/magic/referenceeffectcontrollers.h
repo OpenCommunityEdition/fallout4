@@ -1,8 +1,12 @@
 #pragma once
+#include "bscore/bsassert.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "shared/misc/handlemanager.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
+
+#undef BS_FILE
+#define BS_FILE "g:\\_f4\\code\\gamesln\\game\\magic\\ReferenceEffectControllers.h"
 
 class ActiveEffect;
 class Actor;
@@ -101,9 +105,12 @@ private:
 
 class OwnedCameraEffectController : public OwnedController {
 public:
-    OwnedCameraEffectController(TESEffectShader *apArt, bool abInheritRotation) : bInheritRotation(false) {}
-    OwnedCameraEffectController(BGSArtObject *apArt, bool abInheritRotation) : bInheritRotation(false) {}
-    OwnedCameraEffectController();
+    OwnedCameraEffectController(TESEffectShader *apArt, bool abInheritRotation) : bInheritRotation(false) {
+        BSASSERT(261, false, "Cannot create ShaderReferenceEffect that attaches to the camera.");
+    }
+
+    OwnedCameraEffectController(BGSArtObject *apArt, bool abInheritRotation);
+    OwnedCameraEffectController() : bInheritRotation(false) {}
     virtual bool EffectAttachesToCamera() const;
     virtual bool EffectRotatesWithCamera() const;
     virtual bool GetClearWhenCellIsUnloaded() const;

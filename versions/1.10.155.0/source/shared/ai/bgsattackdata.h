@@ -72,7 +72,7 @@ public:
     static bool GetAttackClipData(const char * apProjectName, const BSFixedString & arClipName, float & arfHitFrameTime, NiPoint3 & arHitFrameTranslation, NiPoint3 & arClipTranslation);
     static const NiPointer<BGSAttackData> &QNull() { return spNull; }
 protected:
-    void SetEvent(const BSFixedString & arEvent);
+    void SetEvent(const BSFixedString &arEvent) { Event = arEvent; }
     void SetDamageMult(float);
     void SetAttackChance(float);
     void SetAttackSpell(SpellItem *apSpell) { Data.pAttackSpell = apSpell; }
@@ -115,7 +115,7 @@ public:
     bool GetBestAttackData(NiPointer<BGSAttackData> & arspAttackData) const;
     void SetDefaultDataRace(TESRace *);
     TESRace * QDefaultDataRace() const;
-    unsigned int QAttackDataCount() const;
+    unsigned int QAttackDataCount() const { return AttackDataMap.QSize(); }
     static BGSAttackDataMap * GetAttackDataMap(TESForm * apForm);
     BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, NiPointer<BGSAttackData>, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, NiPointer<BGSAttackData>, BSTScatterTableDefaultKVStorage> >, 8> >::ConstIterator Begin() const;
     BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, NiPointer<BGSAttackData>, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, NiPointer<BGSAttackData>, BSTScatterTableDefaultKVStorage> >, 8> >::ConstIterator End() const;

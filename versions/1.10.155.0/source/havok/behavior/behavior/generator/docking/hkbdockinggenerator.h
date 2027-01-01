@@ -31,7 +31,7 @@ public:
     };
     HK_DECLARE_CLASS_ALLOCATOR(hkbDockingGenerator);
     static const hkClass & staticClass();
-    hkbDockingGenerator(hkFinishLoadedObjectFlag flag) : hkbGenerator(flag), m_child(flag) {}
+    hkbDockingGenerator(hkFinishLoadedObjectFlag flag);
 protected:
     hkbDockingGenerator(const hkbDockingGenerator &);
 public:

@@ -21,7 +21,7 @@ public:
 protected:
     BSComputeAddBoneAnimModifier(const BSComputeAddBoneAnimModifier &);
 public:
-    BSComputeAddBoneAnimModifier(hkFinishLoadedObjectFlag flag) : hkbModifier(flag) {}
+    BSComputeAddBoneAnimModifier(hkFinishLoadedObjectFlag flag);
     BSComputeAddBoneAnimModifier();
     virtual bool isValid(const hkbCharacter *, hkStringPtr &) const;
     virtual hkbNode * cloneNode(hkbBehaviorGraph &) const;

@@ -25,7 +25,7 @@ public:
     BGSGamebryoSequenceTrigger(const BGSGamebryoSequenceTrigger &);
     BGSGamebryoSequenceTrigger(float, int, const char *);
     BGSGamebryoSequenceTrigger(float, int);
-    BGSGamebryoSequenceTrigger() : m_fTime(0.0f) {}
+    BGSGamebryoSequenceTrigger();
     float QTriggerTime() const { return m_fTime; }
     const hkbEventProperty & QEvent() const { return m_Event; }
 protected:
@@ -49,7 +49,7 @@ public:
 protected:
     BGSGamebryoSequenceGenerator(const BGSGamebryoSequenceGenerator &);
 public:
-    BGSGamebryoSequenceGenerator(hkFinishLoadedObjectFlag flag) : hkbGenerator(flag), m_events(flag) {}
+    BGSGamebryoSequenceGenerator(hkFinishLoadedObjectFlag flag);
     BGSGamebryoSequenceGenerator();
     virtual ~BGSGamebryoSequenceGenerator();
     virtual void generate(const hkbContext &, const hkbGeneratorOutput **, hkbGeneratorOutput &, float) const;
@@ -62,8 +62,8 @@ public:
     virtual hkbNode * cloneNode(hkbBehaviorGraph &) const;
     float QCurrentTime() const { return m_fTime; }
     float GetBlendPercentage() const;
-    void SetLooping(bool abLooping);
-    bool QLooping() const;
+    void SetLooping(bool abLooping) { m_bLooping = abLooping; }
+    bool QLooping() const { return m_bLooping; }
     static const hkInternalClassMember Members[0];
     char * m_pSequence;  // 0x88
     hkEnum<BGSGamebryoSequenceGenerator::BlendModeFunction, signed char> m_eBlendModeFunction;  // 0x90

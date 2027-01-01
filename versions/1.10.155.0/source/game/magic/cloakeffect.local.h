@@ -9,8 +9,8 @@ namespace {
 struct CloakEffectCallbackFunctor : public MagicTarget::IPostCreationModification {
     CloakEffectCallbackFunctor(EffectItem *, EffectItem *);
     virtual void ModifyActiveEffect(ActiveEffect *);
-    EffectItem * pCurr;  // 0x8
-    EffectItem * pCostliest;  // 0x10
+    EffectItem *pCurr;
+    EffectItem *pCostliest;
 };
 
 }  // namespace

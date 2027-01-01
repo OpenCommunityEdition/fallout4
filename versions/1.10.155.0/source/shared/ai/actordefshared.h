@@ -27,12 +27,17 @@ enum ACTOR_STANCE {
     STANCE_COUNT,
 };
 
+unsigned int GetStanceKey(ACTOR_STANCE aeStance, ACTOR_STANCE_MODIFIER aeModifier);
+
 class ActorStance {
 public:
-    ActorStance(const ActorStance & arStance, ACTOR_STANCE_MODIFIER aeStanceModifier);
-    ActorStance(const ActorStance & arStance, ACTOR_STANCE aeStanceModifier);
-    ActorStance(unsigned int auiStanceKey);
-    ActorStance(ACTOR_STANCE aeStance, ACTOR_STANCE_MODIFIER aeStanceModifier, bool abMirrored);
+    ActorStance(const ActorStance &arStance, ACTOR_STANCE_MODIFIER aeStanceModifier)
+        : ucStance(arStance.ucStance), ucStanceModifier(aeStanceModifier), bMirrored(arStance.bMirrored) {}
+    ActorStance(const ActorStance &arStance, ACTOR_STANCE aeStanceModifier)
+        : ucStance(aeStanceModifier), ucStanceModifier(arStance.ucStanceModifier), bMirrored(arStance.bMirrored) {}
+    ActorStance(unsigned int auiStanceKey) : ucStance(auiStanceKey), ucStanceModifier(auiStanceKey >> 8), bMirrored(false) {}
+    ActorStance(ACTOR_STANCE aeStance, ACTOR_STANCE_MODIFIER aeStanceModifier, bool abMirrored)
+        : ucStance(aeStance), ucStanceModifier(aeStanceModifier), bMirrored(abMirrored) {}
     unsigned int QStanceKey() const;
     ACTOR_STANCE QStance() const { return static_cast<ACTOR_STANCE>(ucStance); }
     ACTOR_STANCE_MODIFIER QStanceModifier() const { return static_cast<ACTOR_STANCE_MODIFIER>(ucStanceModifier); }

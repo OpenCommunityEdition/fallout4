@@ -49,9 +49,12 @@ public:
         Protector(const BSFaceGenModel::Protector & aLock);
         Protector();
     public:
-        Protector(BSNonReentrantSpinLock & aLock);
-        ~Protector();
-        operator bool() const;
+        Protector(BSNonReentrantSpinLock &aLock) : Lock(aLock), bLocked(aLock.TryLock()) {}
+        ~Protector() {
+            if (bLocked)
+                Lock.Unlock();
+        }
+        operator bool() const { return bLocked; }
     private:
         const BSFaceGenModel::Protector & operator=(const BSFaceGenModel::Protector &);
         BSNonReentrantSpinLock & Lock;  // 0x0
@@ -68,8 +71,8 @@ public:
     bool ApplyMorphToNewMesh(const BSFixedString & arMorphName, TESModelTri * apMorphs, NiPointer<BSTriShape> & aspReturnMesh, float afAmount);
     bool ApplyMorphToExistingMesh(const BSFixedString & arMorphName, TESModelTri * apMorphs, NiPointer<BSTriShape> & aspReturnMesh, float afAmount, bool abApplyToBase);
     void UnloadMeshData();
-    const BSTSmartPointer<BSFaceGenModelMeshData, BSTSmartPointerIntrusiveRefCount> & GetModelMeshData();
-    void SetModelMeshData(BSFaceGenModelMeshData * apMeshData);
+    const BSTSmartPointer<BSFaceGenModelMeshData, BSTSmartPointerIntrusiveRefCount> &GetModelMeshData() { return spMeshData; }
+    void SetModelMeshData(BSFaceGenModelMeshData *apMeshData) { spMeshData = apMeshData; }
 private:
     bool LoadModelMesh(const char * apNIFFilename, const char * apTRIFilename, bool abHair, bool abHasWrinkleData, const char * apWrinkleMapPath);
 protected:
@@ -79,12 +82,12 @@ protected:
 
 class BSFaceGenModelExtraData : public NiExtraData {
 public:
-    virtual const NiRTTI * GetRTTI() const;
+    virtual const NiRTTI *GetRTTI() const { return &ms_RTTI; }
     BSFaceGenModelExtraData(BSFaceGenModel * apModel);
-    const NiPointer<BSFaceGenModel> & GetModel();
+    const NiPointer<BSFaceGenModel> &GetModel() { return spModel; }
     void SetBoneName(unsigned int auiBone, const BSFixedString & arBoneName);
     const BSFixedString & GetBoneName(unsigned int auiBone);
-    static const BSFixedString & Tag();
+    static const BSFixedString &Tag() { return sTag; }
     static void InitSDM();
     static void KillSDM();
     static const NiRTTI ms_RTTI;

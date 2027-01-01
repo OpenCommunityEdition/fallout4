@@ -1,4 +1,5 @@
 #pragma once
+#include "shared/tesforms/objects/tesobjectweap.h"
 
 class Actor;
 class ActorValueInfo;
@@ -8,7 +9,6 @@ class CombatRange;
 class MagicItem;
 class NiPoint3;
 class TESObjectREFR;
-class TESObjectWEAP;
 template <class T> class BGSObjectInstanceT;
 
 class CombatAIFormulas {

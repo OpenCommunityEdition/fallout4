@@ -16,7 +16,7 @@ public:
 protected:
     BSSpeedSamplerModifier(const BSSpeedSamplerModifier &);
 public:
-    BSSpeedSamplerModifier(hkFinishLoadedObjectFlag flag) : hkbModifier(flag) {}
+    BSSpeedSamplerModifier(hkFinishLoadedObjectFlag flag);
     BSSpeedSamplerModifier();
     virtual hkbNode * cloneNode(hkbBehaviorGraph &) const;
     virtual void update(const hkbContext &, float);

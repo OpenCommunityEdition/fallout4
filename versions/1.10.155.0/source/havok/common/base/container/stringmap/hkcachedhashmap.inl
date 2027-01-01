@@ -142,8 +142,9 @@ unsigned __int64 hkCachedHashMap<OPS, Allocator>::getOrInsert(unsigned __int64 k
 
 template <class OPS, class Allocator>
 unsigned __int64 hkCachedHashMap<OPS, Allocator>::getWithDefault(unsigned __int64 key, unsigned __int64 def) const {
-    get(key, &def);
-    return def;
+    unsigned __int64 val = def;
+    get(key, &val);
+    return val;
 }
 
 template <class OPS, class Allocator>
@@ -198,27 +199,31 @@ void hkCachedHashMap<OPS, Allocator>::resizeTable(int newcap) {
 
 template <class OPS, class Allocator>
 void hkCachedHashMap<OPS, Allocator>::clear() {
-    hkString::memSet(m_elem, 0xff, (m_hashMod + 1) * sizeof(Elem));
+    for (int i = 0; i < m_hashMod + 1; ++i) {
+        m_elem[i].hash = static_cast<unsigned __int64>(HASH_EMPTY);
+    }
     m_numElems = 0;
 }
 
 template <class OPS, class Allocator>
 void hkCachedHashMap<OPS, Allocator>::swap(hkCachedHashMap<OPS, Allocator> &other) {
     Elem *elem = m_elem;
-    int numElems = m_numElems;
-    int hashMod = m_hashMod;
+    const __int64 numElems = m_numElems;
+    const __int64 hashMod = m_hashMod;
     m_elem = other.m_elem;
     m_numElems = other.m_numElems;
     m_hashMod = other.m_hashMod;
     other.m_elem = elem;
-    other.m_numElems = numElems;
-    other.m_hashMod = hashMod;
+    other.m_numElems = static_cast<int>(numElems);
+    other.m_hashMod = static_cast<int>(hashMod);
 }
 
 template <class OPS, class Allocator>
 void hkCachedHashMap<OPS, Allocator>::merge(const hkCachedHashMap<OPS, Allocator> &other) {
-    for (Dummy *it = other.getIterator(); other.isValid(it); it = other.getNext(it)) {
-        insert(other.getKey(it), other.getValue(it));
+    for (int i = 0; i <= other.m_hashMod; ++i) {
+        if (other.m_elem[i].hash != HASH_EMPTY) {
+            insert(other.m_elem[i].key, other.m_elem[i].value);
+        }
     }
 }
 
@@ -229,10 +234,7 @@ int hkCachedHashMap<OPS, Allocator>::getCapacity() const {
 
 template <class OPS, class Allocator>
 void hkCachedHashMap<OPS, Allocator>::reserve(int numElements) {
-    const int minCapacity = numElements * 2;
-    int capacity = 8;
-    while (capacity < minCapacity) {
-        capacity *= 2;
+    if (numElements > m_hashMod + 1) {
+        resizeTable(numElements);
     }
-    resizeTable(capacity);
 }

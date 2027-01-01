@@ -75,11 +75,7 @@ public:
     static const hkClass & staticClass();
     HK_DECLARE_CLASS_ALLOCATOR(hkbClientCharacterState);
 
-    hkbClientCharacterState(hkFinishLoadedObjectFlag flag)
-        : hkReferencedObject(flag), m_deformableSkinIds(flag), m_rigidSkinIds(flag), m_externalEventIds(flag), m_auxiliaryInfo(flag),
-          m_activeEventIds(flag), m_activeVariableIds(flag), m_instanceName(flag), m_templateName(flag), m_fullPathToProject(flag),
-          m_localScriptsPath(flag), m_remoteScriptsPath(flag), m_behaviorData(flag), m_behaviorInternalState(flag), m_skeleton(flag),
-          m_poseModelSpace(flag), m_rigidAttachmentTransforms(flag) {}
+    hkbClientCharacterState(hkFinishLoadedObjectFlag flag);
 
     hkbClientCharacterState(unsigned __int64);
     virtual ~hkbClientCharacterState();

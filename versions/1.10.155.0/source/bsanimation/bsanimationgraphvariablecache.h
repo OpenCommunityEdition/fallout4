@@ -1,4 +1,5 @@
 #pragma once
+#include "bsanimation/bshkbanimationgraph.h"
 #include "bscore/bstarray.h"
 #include "bssystem/bstsmartpointer.h"
 

@@ -15,6 +15,6 @@ public:
     void UpdateHUDModel();
 private:
     virtual BSEventNotifyControl ProcessEvent(const HUDModeEvent &, BSTEventSource<HUDModeEvent> *);
-    BSTValueEventSource<ExplosiveIndicatorResultEvent> CurrentExplosiveIndicators;  // 0x8
-    HUDModes ValidHUDModes;  // 0x38
+    BSTValueEventSource<ExplosiveIndicatorResultEvent> CurrentExplosiveIndicators;
+    HUDModes ValidHUDModes;
 };

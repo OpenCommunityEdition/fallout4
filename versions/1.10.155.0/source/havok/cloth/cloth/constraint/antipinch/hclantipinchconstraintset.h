@@ -46,7 +46,7 @@ public:
     HK_DECLARE_CLASS_ALLOCATOR(hclAntiPinchConstraintSet);
     static const hkClass & staticClass();
     hclAntiPinchConstraintSet(hkFinishLoadedObjectFlag flag) : hclConstraintSet(flag), m_perParticleData(flag) {}
-    hclAntiPinchConstraintSet() : hclConstraintSet(HCL_CONSTRAINTSET_ANTI_PINCH) {}
+    hclAntiPinchConstraintSet();
     virtual ~hclAntiPinchConstraintSet();
     virtual hkReferencedObject * createInstanceData(const hclSimClothInstance *) const;
     virtual hkBool spuSupported(const hclSimClothInstance *) const;

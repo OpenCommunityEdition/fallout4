@@ -18,10 +18,13 @@ namespace PlayerInDialogueChanged { struct Event; }
 namespace PlayerLifeStateChanged { struct Event; }
 namespace VATSEvents { struct ModeChange; }
 
-class PipboyStatusData : public PipboyDataGroup, public BSTEventSink<PlayerLifeStateChanged::Event>, public BSTEventSink<PlayerInDialogueChanged::Event>, public BSTEventSink<MenuOpenCloseEvent>, public BSTEventSink<BGSInventoryListEvent::Event>, public BSTEventSink<LoadingStatusChanged::Event>, public BSTEventSink<VATSEvents::ModeChange>, public BSTEventSink<UserEventEnabledEvent> {
+class PipboyStatusData : public PipboyDataGroup, public BSTEventSink<PlayerLifeStateChanged::Event>,
+        public BSTEventSink<PlayerInDialogueChanged::Event>, public BSTEventSink<MenuOpenCloseEvent>,
+        public BSTEventSink<BGSInventoryListEvent::Event>, public BSTEventSink<LoadingStatusChanged::Event>,
+        public BSTEventSink<VATSEvents::ModeChange>, public BSTEventSink<UserEventEnabledEvent> {
     PipboyStatusData(const PipboyStatusData &);
 public:
-    PipboyStatusData(PipboyThrottleManager & arThrottleManager, PipboyObject & arStatusObject);
+    PipboyStatusData(PipboyThrottleManager &arThrottleManager, PipboyObject &arStatusObject);
     virtual void Populate(bool abNewGame);
     virtual void DoClearData();
     virtual void DoClearSink();
@@ -29,21 +32,25 @@ public:
     bool IsDataAvailable() const;
     bool IsReadOnly() const;
 protected:
-    virtual BSEventNotifyControl ProcessEvent(const UserEventEnabledEvent & arEvent, BSTEventSource<UserEventEnabledEvent> * apSrc);
-    virtual BSEventNotifyControl ProcessEvent(const VATSEvents::ModeChange & arEvent, BSTEventSource<VATSEvents::ModeChange> * apSrc);
-    virtual BSEventNotifyControl ProcessEvent(const LoadingStatusChanged::Event & arEvent, BSTEventSource<LoadingStatusChanged::Event> * apSrc);
-    virtual BSEventNotifyControl ProcessEvent(const BGSInventoryListEvent::Event & arEvent, BSTEventSource<BGSInventoryListEvent::Event> * apSrc);
-    virtual BSEventNotifyControl ProcessEvent(const MenuOpenCloseEvent & arEvent, BSTEventSource<MenuOpenCloseEvent> * apSrc);
-    virtual BSEventNotifyControl ProcessEvent(const PlayerInDialogueChanged::Event & arEvent, BSTEventSource<PlayerInDialogueChanged::Event> * apSrc);
-    virtual BSEventNotifyControl ProcessEvent(const PlayerLifeStateChanged::Event & arEvent, BSTEventSource<PlayerLifeStateChanged::Event> * apSrc);
+    virtual BSEventNotifyControl ProcessEvent(const UserEventEnabledEvent &arEvent, BSTEventSource<UserEventEnabledEvent> *apSrc);
+    virtual BSEventNotifyControl ProcessEvent(const VATSEvents::ModeChange &arEvent, BSTEventSource<VATSEvents::ModeChange> *apSrc);
+    virtual BSEventNotifyControl ProcessEvent(const LoadingStatusChanged::Event &arEvent,
+                                              BSTEventSource<LoadingStatusChanged::Event> *apSrc);
+    virtual BSEventNotifyControl ProcessEvent(const BGSInventoryListEvent::Event &arEvent,
+                                              BSTEventSource<BGSInventoryListEvent::Event> *apSrc);
+    virtual BSEventNotifyControl ProcessEvent(const MenuOpenCloseEvent &arEvent, BSTEventSource<MenuOpenCloseEvent> *apSrc);
+    virtual BSEventNotifyControl ProcessEvent(const PlayerInDialogueChanged::Event &arEvent,
+                                              BSTEventSource<PlayerInDialogueChanged::Event> *apSrc);
+    virtual BSEventNotifyControl ProcessEvent(const PlayerLifeStateChanged::Event &arEvent,
+                                              BSTEventSource<PlayerLifeStateChanged::Event> *apSrc);
 private:
     void UpdateMenuOpened();
     void UpdatePipboyNotEquipped();
     void UpdateInVatsPlayback();
-    bool IsObjectPipboy(const TESBoundObject * arObject, BIPED_OBJECT pipboyObject) const;
-    bool IsObjectPipboy(const TESBoundObject * arObject) const;
+    bool IsObjectPipboy(const TESBoundObject *arObject, BIPED_OBJECT pipboyObject) const;
+    bool IsObjectPipboy(const TESBoundObject *arObject) const;
     bool IsInAnimation() const;
-    void AddMinigameFormId(PipboyArray & arFormIdArray, unsigned int aMinigameFormId);
+    void AddMinigameFormId(PipboyArray &arFormIdArray, unsigned int aMinigameFormId);
     PipboyStatusData & operator=(const PipboyStatusData &);
     static const BSFixedString IsDataUnavailableKeySC;
     static const BSFixedString IsPlayerDeadKeySC;
@@ -59,6 +66,6 @@ private:
     static const BSFixedString IsPlayerPipboyLockedSC;
     static const BSFixedString PipboyEffectColorKeySC;
     static const BSFixedString MinigameFormIdArrayKeySC;
-    PipboyObject & rStatusObject;  // 0xd0
-    PipboyArray * pPipboyEffectColorArray;  // 0xd8
+    PipboyObject &rStatusObject;
+    PipboyArray *pPipboyEffectColorArray;
 };

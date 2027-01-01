@@ -1,6 +1,9 @@
 #pragma once
+#include "havok/behavior/behavior/variables/hkbvariablebindingsetutils.inl"
+#include "havok/common/base/math/functions/hkmathfuncs.h"
 #include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/source/behavior/behavior/variables/hkbvariablebindingset.h"
+#include "havok/source/behavior/behavior/variables/hkbvariablevalue.h"
 
 class hkBool;
 class hkbBehaviorGraph;
@@ -31,17 +34,39 @@ struct hkbSyncVariableSetup {
 
 class hkbVariableBindingSetUtils {
 public:
-    template <class T, class U>
+    template <class VariableType, class MemberType>
     class VariableToMemberCopier {
-        // TODO copy: its parameters differ between instantiations
+    public:
+        static void copy(hkbSyncVariableSetup & setup, hkbVariableValue & variable, int variableIndex, MemberType * member, bool isOutput);
     };
-    template <class T, class U>
+
+    template <class VariableType>
+    class VariableToMemberCopier<VariableType, hkBool> {
+    public:
+        static bool copy(hkbVariableValue & variable, int variableIndex, hkBool * member, bool isOutput);
+    };
+
+    template <class VariableType, class MemberType>
     class MemberTypeToVariableTypeConverter {
     public:
-        static T convert(U *);
+        static VariableType convert(MemberType * member) { return static_cast<VariableType>(*member); }
     };
+
+    template <class MemberType>
+    class MemberTypeToVariableTypeConverter<bool, MemberType> {
+    public:
+        static bool convert(MemberType * member) { return *member != 0; }
+    };
+
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkbVariableBindingSetUtils);
     static void copyVariablesToMembersInternal(hkbSyncVariableSetup &, const hkbVariableBindingSet::Binding &, const bool, hkbBindable *, bool);
 private:
     static void * computeMemberDataPtr(const hkbVariableBindingSet::Binding &, hkbBindable *);
+
+    template <class T>
+    static bool checkIsFinite(T) { return true; }
+
+    template <>
+    static bool checkIsFinite<float>(float value) { return hkMath::isFinite(value); }
 };
+

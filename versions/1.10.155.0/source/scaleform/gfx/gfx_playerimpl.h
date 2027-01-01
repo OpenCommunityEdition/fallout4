@@ -63,11 +63,11 @@ struct FocusGroupDescr {
     FocusGroupDescr(Scaleform::MemoryHeap *);
     bool IsFocused(const Scaleform::GFx::InteractiveObject *) const;
     void ResetFocus();
-    void ResetFocusDirection();
+    void ResetFocusDirection() { LastFocusKeyCode = 0; }
     void ResetTabableArray();
     Scaleform::GFx::Sprite * GetModalClip(Scaleform::GFx::MovieImpl *);
 private:
-    Scaleform::GFx::FocusGroupDescr * GetThis();
+    Scaleform::GFx::FocusGroupDescr * GetThis() { return this; }
 public:
     Scaleform::Ptr<Scaleform::Render::TreeShape> FocusRectNode;  // 0x0
     Scaleform::ArrayDH<Scaleform::Ptr<Scaleform::GFx::InteractiveObject>, 327, Scaleform::ArrayDefaultPolicy> TabableArray;  // 0x8
@@ -228,15 +228,15 @@ public:
     void SetASMovieRoot(Scaleform::GFx::ASMovieRootBase *);
     bool Init(Scaleform::GFx::MovieDefImpl *);
     Scaleform::GFx::ASStringManager * GetStringManager();
-    Scaleform::GFx::InteractiveObject * GetMainContainer() const;
-    void SetMainContainer(Scaleform::GFx::InteractiveObject *);
+    Scaleform::GFx::InteractiveObject * GetMainContainer() const { return pMainMovie; }
+    void SetMainContainer(Scaleform::GFx::InteractiveObject * pmainMovie) { pMainMovie = pmainMovie; }
     Scaleform::GFx::DisplayObjContainer * GetRootMovie(Scaleform::GFx::DisplayObject *) const;
     void RegisterAuxASClasses();
     bool SetLevelMovie(int, Scaleform::GFx::DisplayObjContainer *);
     bool ReleaseLevelMovie(int);
     void ClearDisplayList();
     void ClearPlayList();
-    Scaleform::MemoryHeap * GetMovieHeap() const;
+    Scaleform::MemoryHeap * GetMovieHeap() const { return pHeap; }
     Scaleform::GFx::InteractiveObject * FindTarget(const Scaleform::GFx::ASString &) const;
     void SetDragState(const Scaleform::GFx::MovieImpl::DragState &);
     void GetDragState(unsigned int, Scaleform::GFx::MovieImpl::DragState *);
@@ -253,14 +253,14 @@ public:
     const Scaleform::GFx::MouseState * GetMouseState(unsigned int) const;
     virtual void GetMouseState(unsigned int, float *, float *, unsigned int *);
     virtual void SetMouseCursorCount(unsigned int);
-    virtual unsigned int GetMouseCursorCount() const;
+    virtual unsigned int GetMouseCursorCount() const { return MouseCursorCount; }
     virtual void SetControllerCount(unsigned int);
-    virtual unsigned int GetControllerCount() const;
-    bool IsMouseSupportEnabled() const;
+    virtual unsigned int GetControllerCount() const { return ControllerCount; }
+    bool IsMouseSupportEnabled() const { return MouseCursorCount > 0; }
     float GetPixelScale() const;
     double GetTimeElapsed() const;
     double GetTimeElapsedMs() const;
-    unsigned __int64 GetTimeElapsedMks() const;
+    unsigned __int64 GetTimeElapsedMks() const { return TimeElapsed; }
     float GetFrameTime() const;
     unsigned __int64 GetStartTickMs() const;
     virtual unsigned __int64 GetASTimerMs() const;
@@ -275,11 +275,11 @@ public:
     virtual void SetViewport(const Scaleform::GFx::Viewport &);
     virtual void GetViewport(Scaleform::GFx::Viewport *) const;
     virtual void SetViewScaleMode(Scaleform::GFx::Movie::ScaleModeType);
-    virtual Scaleform::GFx::Movie::ScaleModeType GetViewScaleMode() const;
+    virtual Scaleform::GFx::Movie::ScaleModeType GetViewScaleMode() const { return ViewScaleMode; }
     virtual void SetViewAlignment(Scaleform::GFx::Movie::AlignType);
-    virtual Scaleform::GFx::Movie::AlignType GetViewAlignment() const;
+    virtual Scaleform::GFx::Movie::AlignType GetViewAlignment() const { return ViewAlignment; }
     virtual Scaleform::Render::Rect<float> GetVisibleFrameRect() const;
-    const Scaleform::Render::Rect<float> & GetVisibleFrameRectInTwips() const;
+    const Scaleform::Render::Rect<float> & GetVisibleFrameRectInTwips() const { return VisibleFrameRect; }
     virtual Scaleform::Render::Rect<float> GetSafeRect() const;
     virtual void SetSafeRect(const Scaleform::Render::Rect<float> &);
     virtual void SetEdgeAAMode(Scaleform::Render::EdgeAAMode);
@@ -292,7 +292,9 @@ public:
     void SetBackgroundColorByTag(const Scaleform::Render::Color);
     virtual float Advance(float, unsigned int, bool);
     virtual void Capture(bool);
-    virtual const Scaleform::Render::ContextImpl::DisplayHandle<Scaleform::Render::TreeRoot> & GetDisplayHandle() const;
+    virtual const Scaleform::Render::ContextImpl::DisplayHandle<Scaleform::Render::TreeRoot> & GetDisplayHandle() const {
+        return hDisplayRoot;
+    }
     virtual void SetCaptureThread(void *);
     virtual void ShutdownRendering(bool);
     virtual bool IsShutdownRenderingComplete() const;
@@ -300,15 +302,15 @@ public:
     void InvalidateOptAdvanceList();
     bool IsOptAdvanceListInvalid() const;
     bool GetOptAdvListMarker() const;
-    void CheckOptPlaylistConsistency(Scaleform::GFx::InteractiveObject *, Scaleform::GFx::InteractiveObject *, bool);
-    void CheckPlaylistConsistency(bool);
+    void CheckOptPlaylistConsistency(Scaleform::GFx::InteractiveObject *, Scaleform::GFx::InteractiveObject *, bool) { }
+    void CheckPlaylistConsistency(bool) { }
     void ProcessUnloadQueue();
     void ReleaseUnloadList();
     virtual unsigned int HandleEvent(const Scaleform::GFx::Event &);
     virtual void NotifyMouseState(float, float, unsigned int, unsigned int);
     virtual bool HitTest(float, float, Scaleform::GFx::Movie::HitTestType, unsigned int);
-    virtual void * GetUserData() const;
-    virtual void SetUserData(void *);
+    virtual void * GetUserData() const { return UserData; }
+    virtual void SetUserData(void * userData) { UserData = userData; }
     int AddIntervalTimer(Scaleform::GFx::ASIntervalTimerIntf *);
     void ClearIntervalTimer(int);
     void ShutdownTimers();
@@ -333,7 +335,7 @@ public:
     void ClearStickyVariables();
     Scaleform::GFx::InteractiveObject * GetTopMostEntity(const Scaleform::Render::Point<float> &, unsigned int, bool, const Scaleform::GFx::InteractiveObject *);
     virtual void GetStats(Scaleform::StatBag *, bool);
-    virtual Scaleform::MemoryHeap * GetHeap() const;
+    virtual Scaleform::MemoryHeap * GetHeap() const { return pHeap; }
     virtual void ForceCollectGarbage(unsigned int);
     virtual void SuspendGC(bool);
     virtual void ScheduleGC(unsigned int);

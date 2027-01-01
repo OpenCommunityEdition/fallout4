@@ -14,7 +14,7 @@ public:
     virtual void addFrame(const hkLocalFrame *, float);
     void setRigidBody(hkReferencedObject *);
     void setCharacterAndBone(hkbCharacter *, short);
-    void setMinimumDistance(float);
+    void setMinimumDistance(float value);
     void setGroup(const hkLocalFrameGroup *);
     hkbHandle m_handle;  // 0x10
     float m_closestDist;  // 0x40

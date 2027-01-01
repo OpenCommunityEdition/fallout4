@@ -25,7 +25,8 @@ template <class T> struct BSTSingletonSDMOpStaticBuffer;
 template <class T> struct BSTSmartPointerIntrusiveRefCount;
 template <int T, int U> class BSUntypedPointerHandle;
 
-class MenuTopicManager : public BSTSingletonSDM<MenuTopicManager, BSTSingletonSDMOpStaticBuffer>, public BSTEventSink<MenuOpenCloseEvent>, public BSTEventSink<PositionPlayerEvent> {
+class MenuTopicManager : public BSTSingletonSDM<MenuTopicManager, BSTSingletonSDMOpStaticBuffer>, public BSTEventSink<MenuOpenCloseEvent>,
+        public BSTEventSink<PositionPlayerEvent> {
 public:
     MenuTopicManager();
     virtual ~MenuTopicManager();
@@ -72,7 +73,7 @@ public:
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > QSpeaker() const;
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > QLastSpeaker() const;
     void SetLastSpeaker(Actor *apActor);
-    bool GetSpeakerAsActor(Actor *& arpActor);
+    bool GetSpeakerAsActor(Actor *&arpActor);
     void SpeakerShutMenu(TESObjectREFR *apRef, BGSScene *apCurrentScene, bool abShutMenu);
     void ComputeCenterPoint();
     NiPoint3 QCenterPoint() { return CenterPoint; }

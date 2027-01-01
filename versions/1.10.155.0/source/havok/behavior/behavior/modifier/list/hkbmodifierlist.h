@@ -19,7 +19,7 @@ class hkbModifierList : public hkbModifier {
 public:
     HK_DECLARE_CLASS_ALLOCATOR(hkbModifierList);
     static const hkClass & staticClass();
-    hkbModifierList(hkFinishLoadedObjectFlag flag) : hkbModifier(flag), m_modifiers(flag) {}
+    hkbModifierList(hkFinishLoadedObjectFlag flag);
 private:
     hkbModifierList(const hkbModifierList &);
 public:

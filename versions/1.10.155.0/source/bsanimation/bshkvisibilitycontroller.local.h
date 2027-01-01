@@ -6,7 +6,7 @@ class hkbGeneratorOutput;
 
 class BShkVisibilityController : public BShkFloatController {
 public:
-    BShkVisibilityController();
+    BShkVisibilityController() {}
     virtual void Sync(const hkbGeneratorOutput & arOutput);
     NiAVObject * QAVObjectTarget() const;
 };

@@ -17,9 +17,7 @@ public:
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(Link);
         static const hkClass & staticClass();
 
-        Link()
-            : m_weightA(0.0f), m_weightB(0.0f), m_weightC(0.0f), m_weightD(0.0f), m_bendStiffness(1.0f), m_restCurvature(0.0f),
-              m_particleA(0), m_particleB(0), m_particleC(0), m_particleD(0) {}
+        Link();
 
         static const hkInternalClassMember Members[0];
         float m_weightA;  // 0x0
@@ -36,7 +34,7 @@ public:
     HK_DECLARE_CLASS_ALLOCATOR(hclBendStiffnessConstraintSet);
     static const hkClass & staticClass();
     hclBendStiffnessConstraintSet(hkFinishLoadedObjectFlag flag) : hclConstraintSet(flag), m_links(flag) {}
-    hclBendStiffnessConstraintSet() : hclConstraintSet(HCL_CONSTRAINTSET_BEND_STIFFNESS), m_useRestPoseConfig(false) {}
+    hclBendStiffnessConstraintSet();
     virtual hkBool spuSupported(const hclSimClothInstance *) const;
     virtual unsigned int spuElfsSupported() const;
     virtual void apply(hclSimClothInstance *, const hclClothInstance *, int, float, bool) const;

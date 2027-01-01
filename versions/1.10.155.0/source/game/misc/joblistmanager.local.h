@@ -26,16 +26,16 @@ private:
     void RunJobLists();
     virtual unsigned int ThreadProc();
     void DisplayLoadingScreen();
-    BSEventFlag NewWork;  // 0x58
-    BSEventFlag WorkDone;  // 0x60
-    JobListManager::RUNNING_STATE eState;  // 0x68
-    volatile bool bShutDown;  // 0x6c
-    volatile bool bProcessing;  // 0x6d
-    volatile bool bRunning;  // 0x6e
+    BSEventFlag NewWork;
+    BSEventFlag WorkDone;
+    JobListManager::RUNNING_STATE eState;
+    volatile bool bShutDown;
+    volatile bool bProcessing;
+    volatile bool bRunning;
 };
 
 struct JOBFUNC {
-    void operator()(void * apValue) const;
+    void operator()(void *apValue) const;
     bool IsPostRunFunc();
     bool IsSignal();
     bool IsSync();
@@ -44,19 +44,20 @@ struct JOBFUNC {
     static void Sync(void *);
     static void SigSync(void *);
     static const char JobListEnd[0];
-    void (*pFunc)(void *);  // 0x0
-    const char * pName;  // 0x8
+    void (*pFunc)(void *);
+    const char *pName;
 };
 
 class ManagerJL : public BSJobs::JobList {
 public:
-    ManagerJL(const BSFixedString & arName, unsigned char aPrioritiy, unsigned int aNumThreads, unsigned int auiMaxJobs, unsigned int auiMaxSyncs, bool abStatic);
+    ManagerJL(const BSFixedString &arName, unsigned char aPrioritiy, unsigned int aNumThreads, unsigned int auiMaxJobs,
+              unsigned int auiMaxSyncs, bool abStatic);
     void Run();
-    void SetEndFunc(const JobListManager::JOBFUNC * apEnd);
+    void SetEndFunc(const JobListManager::JOBFUNC *apEnd);
     void WaitOnEvent();
 private:
-    BSEventFlag JobsDone;  // 0x8
-    const JobListManager::JOBFUNC * pEndFunc;  // 0x10
+    BSEventFlag JobsDone;
+    const JobListManager::JOBFUNC *pEndFunc;
 };
 
 }  // namespace JobListManager

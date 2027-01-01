@@ -21,7 +21,7 @@ public:
     hclBoneSpaceSkinPNTOperator(hkFinishLoadedObjectFlag flag)
         : hclBoneSpaceSkinOperator(flag), m_localPNTs(flag), m_localUnpackedPNTs(flag) {}
 
-    hclBoneSpaceSkinPNTOperator() : hclBoneSpaceSkinOperator(HCL_OPERATOR_BONESPACE_SKIN_PNT) {}
+    hclBoneSpaceSkinPNTOperator();
     virtual ~hclBoneSpaceSkinPNTOperator();
     virtual unsigned int spuElfsSupported() const;
     virtual hkBool spuSupported(const hclClothInstance *) const;

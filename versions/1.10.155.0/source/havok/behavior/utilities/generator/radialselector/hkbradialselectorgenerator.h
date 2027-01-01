@@ -38,14 +38,12 @@ public:
     };
     HK_DECLARE_CLASS_ALLOCATOR(hkbRadialSelectorGenerator);
     static const hkClass & staticClass();
-    hkbRadialSelectorGenerator(hkFinishLoadedObjectFlag flag) : hkbGenerator(flag), m_generatorPairs(flag) {}
+    hkbRadialSelectorGenerator(hkFinishLoadedObjectFlag flag);
 protected:
     hkbRadialSelectorGenerator(const hkbRadialSelectorGenerator &);
 public:
 
-    hkbRadialSelectorGenerator()
-        : hkbGenerator(HKB_NODE_TYPE_OTHER_GENERATOR), m_angle(0.0f), m_radius(0.0f), m_currentGeneratorPairIndex(-1),
-          m_currentEndpointIndex(-1), m_currentFraction(0.0f), m_hasSetLocalTime(false) {}
+    hkbRadialSelectorGenerator();
 
     virtual ~hkbRadialSelectorGenerator();
     virtual void activate(const hkbContext &);

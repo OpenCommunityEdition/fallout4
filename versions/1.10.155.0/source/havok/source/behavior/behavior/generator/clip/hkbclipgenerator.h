@@ -40,7 +40,7 @@ class hkbClipTrigger {
 public:
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkbClipTrigger);
     static const hkClass & staticClass();
-    hkbClipTrigger(hkFinishLoadedObjectFlag flag) : m_event(flag) {}
+    hkbClipTrigger(hkFinishLoadedObjectFlag flag);
     hkbClipTrigger(const hkbClipTrigger &);
     hkbClipTrigger(float, const hkbEventBase &, bool, bool, bool);
     hkbClipTrigger() : m_localTime(0.0f), m_relativeToEndOfClip(false), m_acyclic(false), m_isAnnotation(false) {}
@@ -95,9 +95,7 @@ public:
     HK_DECLARE_CLASS_ALLOCATOR(hkbClipGenerator);
     static const hkClass & staticClass();
 
-    hkbClipGenerator(hkFinishLoadedObjectFlag flag)
-        : hkbGenerator(flag), m_animationBundleName(flag), m_animationName(flag), m_triggers(flag), m_animDatas(flag),
-          m_animationControl(flag), m_originalTriggers(flag), m_echos(flag) {}
+    hkbClipGenerator(hkFinishLoadedObjectFlag flag);
 
 protected:
     hkbClipGenerator(const hkbClipGenerator &);
@@ -115,10 +113,10 @@ public:
     virtual void startEcho(float);
     virtual void computePartitionInfo(const hkArray<hkbNodeChildInfo, hkContainerHeapAllocator> &, const hkbContext &);
     void setAnimationControl(hkaDefaultAnimationControl *);
-    hkaDefaultAnimationControl * getAnimationControl() const;
+    hkaDefaultAnimationControl * getAnimationControl() const { return m_animationControl; }
     float getDurationLocalTime() const;
     void addTrigger(float, const hkbEventBase &, bool, bool, bool);
-    bool isPingPongBackwards() const;
+    bool isPingPongBackwards() const { return m_pingPongBackward; }
     const hkArray<hkbClipGenerator::Echo, hkContainerHeapAllocator> & getEchos() const;
     const hkQsTransformf & getExtractedMotion() const { return m_extractedMotion; }
     float offsetLocalTime(float) const;
@@ -128,7 +126,7 @@ public:
     void computeAnimationData(const hkbContext &, int);
     void resetBindingPointers(const hkbContext &);
     void resetInternalStateAfterLoad();
-    void setLocalLocalTime(float);
+    void setLocalLocalTime(float value);
     float getLocalLocalTime() const;
     hkBool isActive() const;
     void setAnimationBindingIndex(short bindingIndex) { m_animationBindingIndex = bindingIndex; }

@@ -102,8 +102,7 @@ inline void hkQueue<T>::enqueue(const T &e) {
     if (m_tail == m_capacity) {
         m_tail = 0;
     }
-    m_data[m_tail] = e;
-    m_tail++;
+    m_data[m_tail++] = e;
     m_elementsInUse++;
 }
 
@@ -122,8 +121,7 @@ inline void hkQueue<T>::enqueueInFront(const T &e) {
 
 template <class T>
 inline void hkQueue<T>::dequeue(T &data) {
-    data = m_data[m_head];
-    m_head++;
+    data = m_data[m_head++];
     m_head = m_head == m_capacity ? 0 : m_head;
     m_elementsInUse--;
 }

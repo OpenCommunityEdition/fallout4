@@ -10,19 +10,19 @@ struct HappinessBarData {
     HappinessBarData();
     void Set(const HappinessBarData &);
     void Reset();
-    unsigned int generatedPower;  // 0x0
-    unsigned int food;  // 0x4
-    unsigned int water;  // 0x8
-    unsigned int beds;  // 0xc
-    unsigned int safety;  // 0x10
-    unsigned int population;  // 0x14
-    unsigned int happiness;  // 0x18
-    int foodRating;  // 0x1c
-    int waterRating;  // 0x20
-    int safetyRating;  // 0x24
-    int happinessTarget;  // 0x28
-    int bedsRating;  // 0x2c
-    bool firstTime;  // 0x30
+    unsigned int generatedPower;
+    unsigned int food;
+    unsigned int water;
+    unsigned int beds;
+    unsigned int safety;
+    unsigned int population;
+    unsigned int happiness;
+    int foodRating;
+    int waterRating;
+    int safetyRating;
+    int happinessTarget;
+    int bedsRating;
+    bool firstTime;
 };
 
 }  // namespace

@@ -45,7 +45,7 @@ public:
     virtual void InitLoadGame(BGSLoadFormBuffer *);
     static BGSAIWorldLocationRefRadius * Allocate(const NiPointer<TESObjectREFR> & aspRef, float afRadius, float afHeight);
     static BGSAIWorldLocationRefRadius * Allocate(const NiPointer<TESObjectREFR> & aspRef, float afRadius);
-    static void RegisterFactory(const IBSTCreator<IAIWorldLocation> * aFactory);
+    static void RegisterFactory(const IBSTCreator<IAIWorldLocation> *aFactory) { LocFactory = aFactory; }
 private:
     BGSAIWorldLocationRefRadius & operator=(const BGSAIWorldLocationRefRadius &);
 protected:

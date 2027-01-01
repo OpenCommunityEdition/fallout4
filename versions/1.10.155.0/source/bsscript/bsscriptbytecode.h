@@ -110,18 +110,51 @@ public:
         TYPE_BITS = 4,
     };
 private:
-    LiteralNumber &QLitNum();
-    const LiteralNumber &QLitNum() const;
-    BSFixedString &QStr();
-    const BSFixedString &QStr() const;
-    void ConstructSVal(const BSFixedString &arString);
-    void DestructSVal();
+    LiteralNumber &QLitNum() { return *reinterpret_cast<LiteralNumber *>(cValBuffer); }
+    const LiteralNumber &QLitNum() const { return *reinterpret_cast<const LiteralNumber *>(cValBuffer); }
+    BSFixedString &QStr() { return *reinterpret_cast<BSFixedString *>(cValBuffer); }
+    const BSFixedString &QStr() const { return *reinterpret_cast<const BSFixedString *>(cValBuffer); }
+    void ConstructSVal(const BSFixedString &arString) { new (cValBuffer) BSFixedString(arString); }
+    void DestructSVal() { QStr().~BSFixedString(); }
 public:
-    Argument(Argument &&arOther);
-    Argument(const Argument &arOther);
-    Argument();
-    ~Argument();
-    Argument &operator=(Argument &&arOther);
+    Argument(Argument &&arOther) : kType(None) {
+        memset(cValBuffer, 0, sizeof(cValBuffer));
+        Swap(arOther);
+    }
+    Argument(const Argument &arOther) : kType(arOther.kType) {
+        memset(cValBuffer, 0, sizeof(cValBuffer));
+        switch (kType) {
+        case Var:
+        case StringLit:
+        case TypeName:
+            ConstructSVal(arOther.QStr());
+            break;
+        case IntLit:
+        case FloatLit:
+        case BoolLit:
+        case LocalVar:
+        case MemberVar:
+            QLitNum() = arOther.QLitNum();
+            break;
+        }
+    }
+    Argument() : kType(None) {
+        memset(cValBuffer, 0, sizeof(cValBuffer));
+        QLitNum().iVal = 0;
+    }
+    ~Argument() {
+        switch (kType) {
+        case Var:
+        case StringLit:
+        case TypeName:
+            DestructSVal();
+            break;
+        }
+    }
+    Argument &operator=(Argument &&arOther) {
+        Swap(arOther);
+        return *this;
+    }
     Argument &operator=(const Argument &arOther);
     void Swap(Argument &arOther);
     Type QType() const { return kType; }
@@ -163,7 +196,12 @@ public:
         InstructionInfo(const InstructionInfo &);
         InstructionInfo();
         ~InstructionInfo();
-        const InstructionInfo &operator=(const InstructionInfo &aRhs);
+        const InstructionInfo &operator=(const InstructionInfo &aRhs) {
+            eOpcode = aRhs.eOpcode;
+            uiNumArguments = aRhs.uiNumArguments;
+            uiBitStart = aRhs.uiBitStart;
+            return *this;
+        }
         void MakeNoop();
         Opcode eOpcode;
         unsigned short uiNumArguments;
@@ -171,13 +209,13 @@ public:
     };
     class InstructionFunctor {
     public:
-        virtual ~InstructionFunctor();
+        virtual ~InstructionFunctor() {}
         virtual BSContainer::ForEachResult operator()(Opcode, unsigned int, unsigned int) = 0;
         virtual BSContainer::ForEachResult operator()(const Argument &) = 0;
     private:
         InstructionFunctor(const InstructionFunctor &);
     public:
-        InstructionFunctor();
+        InstructionFunctor() {  }
     private:
         InstructionFunctor &operator=(const InstructionFunctor &);
     };
@@ -197,7 +235,7 @@ public:
     unsigned int QJumpTargetBitCount() const { return usJumpTargetBitCount; }
     unsigned int QLocalVariableBitCount() const { return ubLocalVariableBitCount; }
     unsigned int QMemberVariableBitCount() const { return ubMemberVariableBitCount; }
-    const void *QInstructionData() const;
+    const void *QInstructionData() const { return pkInstructions; }
     void ForEachInstruction(InstructionFunctor &apFunctor) const;
     unsigned int GetChecksum() const;
 private:

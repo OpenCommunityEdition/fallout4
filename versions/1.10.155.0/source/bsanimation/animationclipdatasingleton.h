@@ -114,17 +114,10 @@ public:
             arFunctor(QEvents()[i]);
     }
 
-
-    template <class Functor>
-    void ForEachEvent(const Functor &arFunctor) const {
-        for (unsigned int i = 0; i < EventCount; ++i)
-            arFunctor(QEvents()[i]);
-    }
-
     bool GetClipGeneratorEvent(const BSFixedString & arEventNameC, const float aDurationC, float & arOutTime) const;
 private:
     ClipGeneratorData(const ClipGeneratorData &);
-    ClipGeneratorData();
+    ClipGeneratorData() {}
 
     // The events are in the same block of memory, behind the object.
     const AnimationClipDataTypes::Event * QEvents() const { return reinterpret_cast<const AnimationClipDataTypes::Event *>(this + 1); }
@@ -151,13 +144,6 @@ public:
     void GetRotationAtTime(float afDelta, NiQuaternion & arOut) const;
     const BSTInterpolatorData<NiPoint3> & QTranslation() const { return Translation; }
     const BSTInterpolatorData<NiQuaternion> & QRotation() const { return Rotation; }
-
-    template <class Functor>
-    void ForEachEvent(const Functor &arFunctor) const {
-        for (unsigned int i = 0; i < EventCount; ++i)
-            arFunctor(QEvents()[i]);
-    }
-
 
     template <class Functor>
     void ForEachEvent(const Functor &arFunctor) const {

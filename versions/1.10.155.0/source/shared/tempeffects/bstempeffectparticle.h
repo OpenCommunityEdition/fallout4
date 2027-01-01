@@ -28,19 +28,19 @@ enum TEMPEFFECTPARTICLE_FLAGS {
 
 class BSTempEffectParticle : public BSTempEffect {
 public:
-    virtual const NiRTTI * GetRTTI() const;
+    virtual const NiRTTI *GetRTTI() const { return &ms_RTTI; }
     virtual ~BSTempEffectParticle();
     static BSTempEffectParticle * Spawn(TESObjectCELL * apCell, float afLifetime, const char * apParticleFilename, const NiMatrix3 & aVector, const NiPoint3 & aPosition, float afScale, unsigned int aiFlags, NiAVObject * apFollowObject);
     static BSTempEffectParticle * Spawn(TESObjectCELL * apCell, float afLifetime, const char * apParticleFilename, const NiPoint3 & aVector, const NiPoint3 & aPosition, float afScale, unsigned int aiFlags, NiAVObject * apFollowObject);
     void PlaySequence(const char * apcSequenceName);
     float GetControllerLifetime(NiAVObject * apAVObject);
-    NiAVObject * GetParticleObject();
-    NiAVObject * GetFollowObject();
+    NiAVObject *GetParticleObject() { return spParticleObject; }
+    NiAVObject *GetFollowObject() { return spFollowObject; }
     void SetDecalImpactData(BGSImpactData * apObject);
     BGSImpactData * GetDecalImpactData();
-    void SetDecalEmitter(BGSDecalEmitter * apObject);
+    void SetDecalEmitter(BGSDecalEmitter *apObject) { pDecalEmitter = apObject; }
     BGSDecalEmitter * QDecalEmitter();
-    virtual TEMP_EFFECT_TYPE GetType() const;
+    virtual TEMP_EFFECT_TYPE GetType() const { return TEMP_EFFECT_PARTICLE; }
     const NiPointer<NiNode> & QParentNode() const;
     void SetParentNode(NiNode *);
     const NiMatrix3 & QRotation() const;

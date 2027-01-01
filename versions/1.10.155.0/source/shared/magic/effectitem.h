@@ -16,7 +16,7 @@ template <class T, int U, template <class, int> class V> class BSStringT;
 template <class T, int U> class DynamicMemoryManagementPol;
 
 struct EffectItemData {
-    EffectItemData();
+    EffectItemData() : fMagnitude(0.0f), iArea(0), iDuration(0) {}
     void SaveGame(BGSSaveGameBuffer * apSaveGameBuffer);
     void LoadGame(BGSLoadGameBuffer * apLoadGameBuffer);
     float fMagnitude;  // 0x0
@@ -43,20 +43,20 @@ public:
     bool SetArea(int aiArea);
     int GetDuration() const;
     bool SetDuration(int aiDuration);
-    float GetFullDuration() const;
-    MagicSystem::CastingType QCastingType() const;
-    MagicSystem::Delivery QDelivery() const;
+    float GetFullDuration() const { return GetDuration() + pEffectSetting->GetTaperDuration(); }
+    MagicSystem::CastingType QCastingType() const { return pEffectSetting ? pEffectSetting->QCastingType() : MagicSystem::CASTING_COUNT; }
+    MagicSystem::Delivery QDelivery() const { return pEffectSetting ? pEffectSetting->QDelivery() : MagicSystem::DELIVERY_COUNT; }
     int IsAssociatedItemUsed();
     bool IsActorValueUsed();
     bool IsScriptEffect();
-    bool CreatesProjectileOnLocation() const;
-    bool UsesAreaForExplosion() const;
-    bool IsDisabled() const;
+    bool CreatesProjectileOnLocation() const { return pEffectSetting->CreatesProjectileOnLocation(); }
+    bool UsesAreaForExplosion() const { return !pEffectSetting->IsBarrierEffect(); }
+    bool IsDisabled() const { return pEffectSetting->IsDisabled(); }
     bool IsHostile();
     void SetHostile(bool);
     bool IsUsageMonitorEffect();
     const BGSLocalizedString & GetEffectName() const;
-    const ActorValueInfo * QAssociatedSkill() const;
+    const ActorValueInfo *QAssociatedSkill() const { return pEffectSetting->QAssociatedSkill(); }
     Script * GetScript();
     float GetCost(Actor * apActor) const;
     float QRawCost() const { return fRawCost; }

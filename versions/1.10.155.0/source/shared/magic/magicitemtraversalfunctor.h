@@ -11,8 +11,8 @@ public:
     MagicItemTraversalFunctor();
     int QIntResult() const { return result.i; }
     unsigned int QUIntResult() const { return result.i; }
-    float QFloatResult() const;
-    void SetResult(float afResult);
+    float QFloatResult() const { return result.f; }
+    void SetResult(float afResult) { result.f = afResult; }
     void SetResult(unsigned int afResult) { result.i = afResult; }
     void SetResult(int afResult) { result.i = afResult; }
 private:

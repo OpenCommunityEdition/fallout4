@@ -1,4 +1,5 @@
 #pragma once
+#include "sdk/steamworks/public/steam/isteamclient.h"
 #include "sdk/sdkenums.h"
 #include "sdk/steamworks/public/steam/steamclientpublic.h"
 
@@ -88,5 +89,6 @@ public:
 };
 
 struct GameOverlayActivated_t {
+    enum { k_iCallback = k_iSteamFriendsCallbacks + 31 };
     unsigned char m_bActive;  // 0x0
 };

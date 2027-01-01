@@ -1,4 +1,5 @@
 #pragma once
+#include "shared/tesforms/objects/tesobject.h"
 #include "bssystem/bstsmartpointer.h"
 
 class BGSLoadFormBuffer;

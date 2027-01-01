@@ -55,7 +55,8 @@ public:
     void MainScreen_SetWorldAttached3D(NiAVObject *apRoot3D);
     void MainScreen_RegisterGeometryRequiringFullViewport(NiAVObject *apGeometry);
     void MainScreen_AddPointLight(NiPoint3 aTranslation, NiColor aDiffuse, float aRadius, float afDimmerVal);
-    void MainScreen_AddSpotLight(NiPoint3 aTranslation, NiPoint3 aLookAtPosition, NiAVObject *apLookAtObject, float aFOV, NiColor aDiffuse, float aRadius, float afDimmerVal, bool abCastShadows);
+    void MainScreen_AddSpotLight(NiPoint3 aTranslation, NiPoint3 aLookAtPosition, NiAVObject *apLookAtObject, float aFOV, NiColor aDiffuse,
+                                 float aRadius, float afDimmerVal, bool abCastShadows);
     void MainScreen_ClearLights();
     void Mainscreen_SetHideScreenWhenDisabled(bool abValue) { bHideScreenWhenDisabled = abValue; }
 
@@ -111,7 +112,9 @@ public:
     void Debug_HighlightFirstObjectInOffscreen3D();
     void GetWorldPointFromScreenPoint(NiPoint3 &arWorldPoint, NiPoint2 &arScreenPoint, float afDistance, bool abAdjustForAspectRatio);
     bool GetUVFromScreenPoint(NiPoint2 &arOutUV, NiPoint2 &arScreenPoint, NiAVObject *apHitOnly);
-    void TransferCachedShaderFXQuadsForRenderer(const BSTArray<UIShaderFXInfo, BSTAlignedHeapArrayAllocator<16>::Allocator> &arColorFXInfosA, const BSTArray<UIShaderFXInfo, BSTAlignedHeapArrayAllocator<16>::Allocator> &arBackgroundFXInfosA);
+    void TransferCachedShaderFXQuadsForRenderer(
+                                                const BSTArray<UIShaderFXInfo, BSTAlignedHeapArrayAllocator<16>::Allocator> &arColorFXInfosA,
+                                                const BSTArray<UIShaderFXInfo, BSTAlignedHeapArrayAllocator<16>::Allocator> &arBackgroundFXInfosA);
     NiCamera *QNativeAspectCamera() const { return spCamera_NativeAspect; }
     void SetUpDisplayAndMask(BSGeometry *apGeometry);
     static void Debug_EnablePreAA(bool abValue);
@@ -131,7 +134,8 @@ private:
     static void RenderDebugMode(unsigned int auiDestTarget);
     static void PresortRenderers();
     void DrawPostFX();
-    void DrawModel(NiAVObject *apRoot, ShadowSceneNode *apSSN, NiCamera *apCamera, unsigned int auiTarget, bool abUseForwardRenderer, bool bClearDepthStencil, bool aCameraJitter);
+    void DrawModel(NiAVObject *apRoot, ShadowSceneNode *apSSN, NiCamera *apCamera, unsigned int auiTarget, bool abUseForwardRenderer,
+                   bool bClearDepthStencil, bool aCameraJitter);
     void DrawModelForward(NiAVObject *apRoot, ShadowSceneNode *apSSN, NiCamera *apCamera, unsigned int auiTarget);
     void SetupDisplay(BSGeometry *apDisplay);
     void SetupMask(BSGeometry *apMaskGeom, bool abEnable);
@@ -145,7 +149,8 @@ private:
     bool QRequiresDeferredOffscreen();
     void ClearFXInfoArrays();
     static void CloseOffScreenDebugMode();
-    void UpdateLights(BSTArray<Interface3D::Renderer::LightParams, BSTArrayHeapAllocator> &LightList, ShadowSceneNode *apSSN, bool &arNeedsSetup);
+    void UpdateLights(BSTArray<Interface3D::Renderer::LightParams, BSTArrayHeapAllocator> &LightList, ShadowSceneNode *apSSN,
+                      bool &arNeedsSetup);
     BSTArray<UIShaderFXInfo, BSTAlignedHeapArrayAllocator<16>::Allocator> ColorFXInfosA;
     BSTArray<UIShaderFXInfo, BSTAlignedHeapArrayAllocator<16>::Allocator> BackgroundFXInfosA;
     BSReadWriteLock CachedQuadsLock;

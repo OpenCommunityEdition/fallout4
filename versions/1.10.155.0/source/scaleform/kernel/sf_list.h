@@ -206,8 +206,8 @@ public:
     bool IsNull(const T *p) const { return p == &Root; }
 
     void PushFront(T *p) {
-        SetPrev(p, &Root);
         SetNext(p, GetNext(&Root));
+        SetPrev(p, &Root);
         SetPrev(GetNext(&Root), p);
         SetNext(&Root, p);
     }
@@ -227,8 +227,8 @@ public:
     }
 
     static void InsertAfter(T *what, T *p) {
-        SetPrev(p, what);
         SetNext(p, GetNext(what));
+        SetPrev(p, what);
         SetPrev(GetNext(what), p);
         SetNext(what, p);
     }

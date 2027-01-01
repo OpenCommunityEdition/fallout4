@@ -29,7 +29,7 @@ public:
     HK_DECLARE_CLASS_ALLOCATOR(hclMoveParticlesOperator);
     static const hkClass & staticClass();
     hclMoveParticlesOperator(hkFinishLoadedObjectFlag flag) : hclOperator(flag), m_vertexParticlePairs(flag) {}
-    hclMoveParticlesOperator() : hclOperator(HCL_OPERATOR_MOVE_SOME_PARTICLES) {}
+    hclMoveParticlesOperator();
     virtual ~hclMoveParticlesOperator();
     virtual unsigned int spuElfsSupported() const;
     virtual hkBool spuSupported(const hclClothInstance *) const;

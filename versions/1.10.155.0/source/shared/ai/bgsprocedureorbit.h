@@ -20,8 +20,8 @@ extern const BGSProcedureParamInfo kProcedureOrbitParamTypes[];
 
 class BGSProcedureOrbit : public BGSProcedureTyped<BGSProcedureBase, kProcedureOrbitParamTypes> {
 public:
-    BGSProcedureOrbit();
-    virtual ~BGSProcedureOrbit();
+    BGSProcedureOrbit() {}
+    virtual ~BGSProcedureOrbit() {}
     virtual unsigned int GetNumParamsExpected() const;
     virtual void InitExecState(BGSProcessContext & arContext) const;
     virtual void InitActorLocation(BGSProcessContext & arContext, BGSVisitProceduresInitActorLocation & arVisitor) const;

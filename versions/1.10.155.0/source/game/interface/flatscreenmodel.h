@@ -15,13 +15,15 @@ namespace BSModelDB { struct DBTraits; }
 namespace BSResource { template <class T, class U> class Entry; template <class T> class EntryDB; }
 namespace Interface3D { class Renderer; }
 
-class FlatScreenModel : public BSTSingletonSDM<FlatScreenModel, BSTSingletonSDMOpStaticBuffer>, private BSTEventSink<UIAdvanceMenusFunctionCompleteEvent> {
+class FlatScreenModel : public BSTSingletonSDM<FlatScreenModel, BSTSingletonSDMOpStaticBuffer>,
+        private BSTEventSink<UIAdvanceMenusFunctionCompleteEvent> {
 public:
     FlatScreenModel();
     virtual ~FlatScreenModel();
     const BSFixedString &Get3DRendererName() const { return CustomRendererName; }
 private:
-    virtual BSEventNotifyControl ProcessEvent(const UIAdvanceMenusFunctionCompleteEvent &, BSTEventSource<UIAdvanceMenusFunctionCompleteEvent> *);
+    virtual BSEventNotifyControl ProcessEvent(const UIAdvanceMenusFunctionCompleteEvent &,
+                                              BSTEventSource<UIAdvanceMenusFunctionCompleteEvent> *);
     Interface3D::Renderer *GetRenderer();
     void InitModel();
     BSFixedString CustomRendererName;

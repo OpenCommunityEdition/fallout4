@@ -11,9 +11,9 @@ class CursorMenu : public GameMenuBase {
 public:
     CursorMenu(const UIMessage &);
     virtual ~CursorMenu();
-    virtual UI_MESSAGE_RESULTS ProcessMessage(UIMessage & arMessage);
+    virtual UI_MESSAGE_RESULTS ProcessMessage(UIMessage &arMessage);
 protected:
     void RefreshInputContext();
-    void UpdateCustomRenderer(IUIMessageData * apMessageData);
-    std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > pCursor_mc;  // 0xe0
+    void UpdateCustomRenderer(IUIMessageData *apMessageData);
+    std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > pCursor_mc;
 };

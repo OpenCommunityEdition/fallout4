@@ -9,7 +9,7 @@ namespace BSPlatform {
 
 class BSTerminatedCallback : public bnet::Callback<bnet::BNetError, bnet::HttpResponseInfo> {
 public:
-    BSTerminatedCallback(BSPlatform::BSBethesdaPlatform * apBethesdaPlatform);
+    BSTerminatedCallback(BSPlatform::BSBethesdaPlatform * apBethesdaPlatform) : pBethesdaPlatform(apBethesdaPlatform) {}
     virtual bnet::UniquePtr<bnet::Callback<bnet::BNetError, bnet::HttpResponseInfo> > Clone() const;
     virtual void Call();
 protected:

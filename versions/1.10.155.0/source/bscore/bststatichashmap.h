@@ -3,7 +3,7 @@
 #include "bscore/bsthashmap.h"
 #include "bscore/bstscattertable.h"
 
-#ifdef F4_BETA
+#ifdef BETAVERSION
 namespace BSCoreMessage {
 void Error(const char *pFormat, ...);
 }
@@ -13,7 +13,7 @@ void Error(const char *pFormat, ...);
 template <class T, int uiSize>
 struct StaticAllocator {
     T *Allocate(unsigned int auiCount) const {
-#ifdef F4_BETA
+#ifdef BETAVERSION
         if (auiCount > uiSize)
             BSCoreMessage::Error("FixedSizeScatterTableAllocator: Not enough static memory for map");
 #endif

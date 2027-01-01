@@ -4,9 +4,12 @@
 #include "bsgraphics/win32/bsd3dresourcecreator.h"
 
 class BSNonReentrantSpinLock;
+template <class T, class U, class V> class BSTIntrusiveRBTree;
 namespace BSGraphics { struct ResourceCacheAllocator; }
 
 namespace {
+
+struct StoreBlock;
 
 class DeviceProxy {
 public:
@@ -98,4 +101,60 @@ private:
 struct DeferredRequestQueue {
     BSD3DResourceCreator::Request * pdeferredRequestHead;  // 0x0
     BSD3DResourceCreator::Request ** ppdeferredRequestTail;  // 0x8
+};
+
+class BSD3DResourceCreator::BufferAllocator {
+public:
+    class D3DBufferHeap {
+    public:
+        typedef BSTIntrusiveRBTree<StoreBlock, unsigned int, AddrAccess> AddrTree;
+        typedef BSTIntrusiveRBTree<StoreBlock, unsigned int, FreeAccess> FreeTree;
+    private:
+        StoreBlock * NewStoreBlock() const;
+        void DeleteStoreBlock(StoreBlock * apBlock);
+        void InsertActiveStoreBlock(StoreBlock * apBlock);
+        void DeleteActiveStoreBlock(StoreBlock * apBlock);
+        void InsertFreeBlock(StoreBlock * apBlock);
+        void RemoveFreeBlock(StoreBlock * apFreeBlock);
+        StoreBlock * FindAllocatedBlock(unsigned int aAddress) const;
+        StoreBlock * FindBestBlock(unsigned int aAlignMask, unsigned int aAlignPadMask, unsigned int aSize);
+        StoreBlock * AllocateBlock(unsigned __int64 aSize, unsigned int aAlignment);
+        StoreBlock * DeallocateBlock(StoreBlock * apStoreBlock);
+        D3DBufferHeap(const BSD3DResourceCreator::BufferAllocator::D3DBufferHeap &);
+    public:
+        D3DBufferHeap();
+        ~D3DBufferHeap();
+        void Init(StoreBlockAlloc * apAllocator);
+        void AllocateD3DBuffer();
+        bool TryAlloc(BSGraphics::Buffer * apBuffer);
+        bool TryFree(BSGraphics::Buffer * apBuffer);
+    private:
+        BSD3DResourceCreator::BufferAllocator::D3DBufferHeap & operator=(const BSD3DResourceCreator::BufferAllocator::D3DBufferHeap &);
+        static const unsigned int SmallBlockMinSizeC;
+        static const unsigned int SmallBlockMaxSizeC;
+        static const unsigned int SmallBlockMinAlignShiftC;
+        static const unsigned int SmallBlockMinAlignC;
+        static const unsigned int SmallBlockListTotalC;
+        static const unsigned int SmallBlockPageSizeC;
+        StoreBlock * pSmallBlockA[16];  // 0x0
+        unsigned int SmallBlockFreeeCountA[16];  // 0x80
+        unsigned int SmallBlockMaxFreeCountA[16];  // 0xc0
+        StoreBlockAlloc * pStoreBlockAllocator;  // 0x100
+        StoreBlock * pFreeList;  // 0x108
+        StoreBlock * pActiveList;  // 0x110
+        StoreBlock * pLastBlock;  // 0x118
+        ID3D11Buffer * pBuffer;  // 0x120
+        unsigned int TotalFree;  // 0x128
+        unsigned int TotalAllocated;  // 0x12c
+    };
+    BufferAllocator();
+    ~BufferAllocator();
+    bool AllocateFor(BSGraphics::Buffer * apBuffer);
+    void DeallocateFor(BSGraphics::Buffer * apBuffer);
+private:
+    static const unsigned int MaxHeapC;
+    BSD3DResourceCreator::BufferAllocator::D3DBufferHeap HeapA[8];  // 0x0
+    StoreBlockAlloc StoreBlockAllocator;  // 0x980
+    unsigned int CurrAllocHeap;  // 0x9c0
+    unsigned int HeapsInUse;  // 0x9c4
 };

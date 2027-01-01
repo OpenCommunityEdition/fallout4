@@ -16,7 +16,7 @@ public:
     HK_DECLARE_CLASS_ALLOCATOR(hclOutputConvertOperator);
     static const hkClass & staticClass();
     hclOutputConvertOperator(hkFinishLoadedObjectFlag flag) : hclOperator(flag) {}
-    hclOutputConvertOperator() : hclOperator(HCL_OPERATOR_CONVERT_OUTPUT), m_userBufferIndex(0), m_shadowBufferIndex(0) {}
+    hclOutputConvertOperator();
     virtual ~hclOutputConvertOperator();
     virtual unsigned int spuElfsSupported() const;
     virtual hkBool spuSupported(const hclClothInstance *) const;

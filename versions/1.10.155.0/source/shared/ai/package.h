@@ -51,62 +51,197 @@ public:
     virtual bool IsActorAtSecondLocation(Actor * apMobileObject, Actor * apPackageowner, bool bignoredistance, float afOtherRadius, bool bInfurniture);
     virtual bool IsActorAtRefTarget(Actor * apMobileObject, int aiExtraRadius);
     virtual bool IsTargetAtLocation(Actor * apActor, int aiExtraRadius);
-    virtual bool IsPackageOwner(Actor *);
+    virtual bool IsPackageOwner(Actor *) { return true; }
     static TESPackage * CreatePackage(PTYPE aPackageType);
 protected:
     TESPackage();
 public:
     virtual ~TESPackage();
-    unsigned int GetPackageFlags();
+    unsigned int GetPackageFlags() { return PackData.iPackFlags; }
     void SetPackageFlags(unsigned int);
     void SetPCContinue(bool);
     void SetAlwaysRun(bool);
-    void SetUseMaxSpeed(bool abVal);
-    void SetAlwaysSneak(bool abVal);
-    void SetAllowsSwim(bool abVal);
-    void SetCombatAlert(bool abVal);
-    void SetDrawWeaponFlag(bool abVal);
-    void SetForceUnequipWeapon(bool abVal);
-    void SetWearSleepOutfit(bool abVal);
+    void SetUseMaxSpeed(bool abVal) {
+        if (abVal)
+            PackData.iPackFlags |= 0x2000;
+        else
+            PackData.iPackFlags &= ~0x2000;
+    }
+    void SetAlwaysSneak(bool abVal) {
+        if (abVal)
+            PackData.iPackFlags |= 0x20000;
+        else
+            PackData.iPackFlags &= ~0x20000;
+    }
+    void SetAllowsSwim(bool abVal) {
+        if (abVal)
+            PackData.iPackFlags |= 0x40000;
+        else
+            PackData.iPackFlags &= ~0x40000;
+    }
+    void SetCombatAlert(bool abVal) {
+        if (!abVal)
+            PackData.iPackFlags |= 0x8000000;
+        else
+            PackData.iPackFlags &= ~0x8000000;
+    }
+    void SetDrawWeaponFlag(bool abVal) {
+        if (abVal)
+            PackData.iPackFlags |= 0x800000;
+        else
+            PackData.iPackFlags &= ~0x800000;
+    }
+    void SetForceUnequipWeapon(bool abVal) {
+        if (abVal)
+            PackData.iPackFlags |= 0x200000;
+        else
+            PackData.iPackFlags &= ~0x200000;
+    }
+    void SetWearSleepOutfit(bool abVal) {
+        if (abVal)
+            PackData.iPackFlags |= 0x20000000;
+        else
+            PackData.iPackFlags &= ~0x20000000;
+    }
     void SetMaintainSpeedThroughGoal(bool);
     void SetTreatAsPlayerFollower(bool);
     void SetRequestBlockIdles(bool);
-    bool GetMustReachLocation() const;
-    void SetMustReachLocation(bool abVal);
-    bool GetMustComplete() const;
-    void SetMustComplete(bool abVal);
+    bool GetMustReachLocation() const { return (PackData.iPackFlags & 2) ? true : false; }
+    void SetMustReachLocation(bool abVal) {
+        if (abVal)
+            PackData.iPackFlags |= 2;
+        else
+            PackData.iPackFlags &= ~2;
+    }
+    bool GetMustComplete() const { return (PackData.iPackFlags & 4) ? true : false; }
+    void SetMustComplete(bool abVal) {
+        if (abVal)
+            PackData.iPackFlags |= 4;
+        else
+            PackData.iPackFlags &= ~4;
+    }
     bool GetNoIdlesFlag() const;
     void SetNoIdlesFlag(bool);
-    bool GetDefensive() const;
-    void SetDefensive(bool abVal);
-    bool GetWaiting() const;
+    bool GetDefensive() const { return (PackData.iPackFlags & 0x400000) ? true : false; }
+    void SetDefensive(bool abVal) {
+        if (abVal)
+            PackData.iPackFlags |= 0x400000;
+        else
+            PackData.iPackFlags &= ~0x400000;
+    }
+    bool GetWaiting() const { return (PackData.iPackFlags & 0x10000) ? true : false; }
     void SetWaiting(bool abVal);
-    bool GetAllowFalls() const;
-    void SetAllowFalls(bool abVal);
+    bool GetAllowFalls() const { return (PackData.iPackFlags & 0x80000) ? true : false; }
+    void SetAllowFalls(bool abVal) {
+        if (abVal)
+            PackData.iPackFlags |= 0x80000;
+        else
+            PackData.iPackFlags &= ~0x80000;
+    }
     bool GetPretendInCombat() const;
-    void SetPretendInCombat(bool abVal);
-    bool GetContinueDuringCombat() const;
-    void SetContinueDuringCombat(bool abVal);
-    bool GetGuardWarnBehavior() const;
-    void SetGuardWarnBehavior(bool abVal);
-    bool GetDialogueWait() const;
-    void SetDialogueWait(bool abVal);
-    bool QIgnoreCombat() const;
-    void SetIgnoreCombat(bool abVal);
-    bool GetNonOverriddenDrawWeaponFlag() const;
-    bool GetNonOverriddenForceUnequipWeapon() const;
-    unsigned short GetFOFlags() const;
-    void SetFOEnableHellosToPlayer(bool abVal);
-    void SetFOEnableRandomConversations(bool abVal);
-    void SetFOEnableObserveCombatBehavior(bool abVal);
-    void SetFOEnableGreetCorpseBehavior(bool abVal);
-    void SetFOEnableReactionToPlayerActions(bool abVal);
-    void SetFOEnableFriendlyFireComments(bool abVal);
-    void SetFOEnableAggroRadiusBehavior(bool abVal);
-    void SetFOEnableIdleChatterBehavior(bool abVal);
-    void SetFOEnableAvoidRadiationBehavior(bool abVal);
-    void SetFOEnableWorldInteractions(bool abVal);
-    void SetFOEnableIdleChatterOffforScene(bool abVal);
+    void SetPretendInCombat(bool abVal) {
+        if (abVal)
+            PackData.iPackFlags |= 0x2000000;
+        else
+            PackData.iPackFlags &= ~0x2000000;
+    }
+    bool GetContinueDuringCombat() const { return (PackData.iPackFlags & 0x4000000) ? true : false; }
+    void SetContinueDuringCombat(bool abVal) {
+        if (abVal)
+            PackData.iPackFlags |= 0x4000000;
+        else
+            PackData.iPackFlags &= ~0x4000000;
+    }
+    bool GetGuardWarnBehavior() const { return (PackData.iPackFlags & 0x10000000) ? false : true; }
+    void SetGuardWarnBehavior(bool abVal) {
+        if (!abVal)
+            PackData.iPackFlags |= 0x10000000;
+        else
+            PackData.iPackFlags &= ~0x10000000;
+    }
+    bool GetDialogueWait() const { return (PackData.iPackFlags & 0x20) ? true : false; }
+    void SetDialogueWait(bool abVal) {
+        if (abVal)
+            PackData.iPackFlags |= 0x20;
+        else
+            PackData.iPackFlags &= ~0x20;
+    }
+    bool QIgnoreCombat() const { return (PackData.iPackFlags & 0x100000) ? true : false; }
+    void SetIgnoreCombat(bool abVal) {
+        if (abVal)
+            PackData.iPackFlags |= 0x100000;
+        else
+            PackData.iPackFlags &= ~0x100000;
+    }
+    bool GetNonOverriddenDrawWeaponFlag() const { return (PackData.iPackFlags & 0x800000) ? true : false; }
+    bool GetNonOverriddenForceUnequipWeapon() const { return (PackData.iPackFlags & 0x200000) ? true : false; }
+    unsigned short GetFOFlags() const { return PackData.iFOBehaviorFlags; }
+    void SetFOEnableHellosToPlayer(bool abVal) {
+        if (abVal)
+            PackData.iFOBehaviorFlags |= 1;
+        else
+            PackData.iFOBehaviorFlags &= ~1;
+    }
+    void SetFOEnableRandomConversations(bool abVal) {
+        if (abVal)
+            PackData.iFOBehaviorFlags |= 2;
+        else
+            PackData.iFOBehaviorFlags &= ~2;
+    }
+    void SetFOEnableObserveCombatBehavior(bool abVal) {
+        if (abVal)
+            PackData.iFOBehaviorFlags |= 4;
+        else
+            PackData.iFOBehaviorFlags &= ~4;
+    }
+    void SetFOEnableGreetCorpseBehavior(bool abVal) {
+        if (abVal)
+            PackData.iFOBehaviorFlags |= 8;
+        else
+            PackData.iFOBehaviorFlags &= ~8;
+    }
+    void SetFOEnableReactionToPlayerActions(bool abVal) {
+        if (abVal)
+            PackData.iFOBehaviorFlags |= 0x10;
+        else
+            PackData.iFOBehaviorFlags &= ~0x10;
+    }
+    void SetFOEnableFriendlyFireComments(bool abVal) {
+        if (abVal)
+            PackData.iFOBehaviorFlags |= 0x20;
+        else
+            PackData.iFOBehaviorFlags &= ~0x20;
+    }
+    void SetFOEnableAggroRadiusBehavior(bool abVal) {
+        if (abVal)
+            PackData.iFOBehaviorFlags |= 0x40;
+        else
+            PackData.iFOBehaviorFlags &= ~0x40;
+    }
+    void SetFOEnableIdleChatterBehavior(bool abVal) {
+        if (abVal)
+            PackData.iFOBehaviorFlags |= 0x80;
+        else
+            PackData.iFOBehaviorFlags &= ~0x80;
+    }
+    void SetFOEnableAvoidRadiationBehavior(bool abVal) {
+        if (abVal)
+            PackData.iFOBehaviorFlags |= 0x100;
+        else
+            PackData.iFOBehaviorFlags &= ~0x100;
+    }
+    void SetFOEnableWorldInteractions(bool abVal) {
+        if (abVal)
+            PackData.iFOBehaviorFlags |= 0x200;
+        else
+            PackData.iFOBehaviorFlags &= ~0x200;
+    }
+    void SetFOEnableIdleChatterOffforScene(bool abVal) {
+        if (abVal)
+            PackData.iFOBehaviorFlags |= 0x400;
+        else
+            PackData.iFOBehaviorFlags &= ~0x400;
+    }
     void CopyAllFlags(TESPackage * apCopy);
     bool GetUnlockDoorsAtStart();
     void SetUnlockDoorsAtStart(bool abVal);
@@ -120,64 +255,124 @@ public:
     void SetLoadIntoFurniture(bool abVal);
     bool GuardGetWarn();
     void GuardSetWarn(bool);
-    bool GuardGetTargetIsLinkedRef();
+    bool GuardGetTargetIsLinkedRef() { return (PackData.iPackageSpecificFlags & 2) ? true : false; }
     void GuardSetTargetIsLinkedRef(bool);
     bool GuardGetContinueInCombatAtTarget();
-    bool GuardGetContinueInCombatAtLocation();
+    bool GuardGetContinueInCombatAtLocation() { return (PackData.iPackageSpecificFlags & 4) ? false : true; }
     void GuardSetContinueInCombatAtTarget(bool);
     bool FleeNonCombatGetFleeFrom();
     void FleeNonCombatSetFleeFrom(bool);
-    bool SandboxGetLocationIsLinkedRef() const;
+    bool SandboxGetLocationIsLinkedRef() const { return (PackData.iPackageSpecificFlags & 0x40) ? true : false; }
     bool SandboxGetAllowEating() const;
     bool SandboxGetAllowSleeping() const;
     bool SandboxGetAllowConversation() const;
     bool SandboxGetAllowIdleMarkers() const;
     bool SandboxGetAllowFurniture() const;
     bool SandboxGetAllowWandering() const;
-    void SandboxSetLocationIsLinkedRef(bool abVal);
-    void SandboxSetAllowEating(bool abVal);
-    void SandboxSetAllowSleeping(bool abVal);
-    void SandboxSetAllowConversation(bool abVal);
-    void SandboxSetAllowIdleMarkers(bool abVal);
-    void SandboxSetAllowFurniture(bool abVal);
-    void SandboxSetAllowWandering(bool abVal);
+    void SandboxSetLocationIsLinkedRef(bool abVal) {
+        if (abVal)
+            PackData.iPackageSpecificFlags |= 0x40;
+        else
+            PackData.iPackageSpecificFlags &= ~0x40;
+    }
+    void SandboxSetAllowEating(bool abVal) {
+        if (abVal)
+            PackData.iPackageSpecificFlags &= ~1;
+        else
+            PackData.iPackageSpecificFlags |= 1;
+    }
+    void SandboxSetAllowSleeping(bool abVal) {
+        if (abVal)
+            PackData.iPackageSpecificFlags &= ~2;
+        else
+            PackData.iPackageSpecificFlags |= 2;
+    }
+    void SandboxSetAllowConversation(bool abVal) {
+        if (abVal)
+            PackData.iPackageSpecificFlags &= ~4;
+        else
+            PackData.iPackageSpecificFlags |= 4;
+    }
+    void SandboxSetAllowIdleMarkers(bool abVal) {
+        if (abVal)
+            PackData.iPackageSpecificFlags &= ~8;
+        else
+            PackData.iPackageSpecificFlags |= 8;
+    }
+    void SandboxSetAllowFurniture(bool abVal) {
+        if (abVal)
+            PackData.iPackageSpecificFlags &= ~0x10;
+        else
+            PackData.iPackageSpecificFlags |= 0x10;
+    }
+    void SandboxSetAllowWandering(bool abVal) {
+        if (abVal)
+            PackData.iPackageSpecificFlags &= ~0x20;
+        else
+            PackData.iPackageSpecificFlags |= 0x20;
+    }
     bool UseItemGetReplaceAfterUse();
     void UseItemSetReplaceAfterUse(bool);
-    bool UseItemGetSitDown();
+    bool UseItemGetSitDown() { return (PackData.iPackageSpecificFlags & 2) ? true : false; }
     void UseItemSetSitDown(bool);
-    bool AmbushGetHideWhileAmbushing();
+    bool AmbushGetHideWhileAmbushing() { return (PackData.iPackageSpecificFlags & 1) ? true : false; }
     void AmbushSetHideWhileAmbushing(bool);
-    bool AmbushGetLocationAtLinkedRef();
+    bool AmbushGetLocationAtLinkedRef() { return (PackData.iPackageSpecificFlags & 2) ? true : false; }
     void AmbushSetLocationAtLinkedRef(bool);
-    bool SearchGetAllowBuying();
+    bool SearchGetAllowBuying() { return (PackData.iPackageSpecificFlags & 0x100) ? true : false; }
     void SearchSetAllowBuying(bool);
-    bool SearchGetAllowKilling();
+    bool SearchGetAllowKilling() { return (PackData.iPackageSpecificFlags & 0x200) ? true : false; }
     void SearchSetAllowKilling(bool);
-    bool SearchGetAllowStealing();
+    bool SearchGetAllowStealing() { return (PackData.iPackageSpecificFlags & 0x400) ? true : false; }
     void SearchSetAllowStealing(bool);
-    bool LandGetAllowSearch();
-    void LandSetAllowSearch(bool abVal);
-    bool LandGetAllowSearchNearDest();
-    void LandSetAllowSearchNearDest(bool aVal);
-    bool FlyGetUseHeightOffset();
-    void FlySetUseHeightOffset(bool abVal);
-    bool QFlyProceduralCrashLand();
-    void SetFlyProceduralCrashLand(bool abVal);
+    bool LandGetAllowSearch() { return (PackData.iPackageSpecificFlags & 0x800) ? true : false; }
+    void LandSetAllowSearch(bool abVal) {
+        if (abVal)
+            PackData.iPackageSpecificFlags |= 0x800;
+        else
+            PackData.iPackageSpecificFlags &= ~0x800;
+    }
+    bool LandGetAllowSearchNearDest() { return (PackData.iPackageSpecificFlags & 0x8000) ? true : false; }
+    void LandSetAllowSearchNearDest(bool aVal) {
+        if (aVal)
+            PackData.iPackageSpecificFlags |= 0x8000;
+        else
+            PackData.iPackageSpecificFlags &= ~0x8000;
+    }
+    bool FlyGetUseHeightOffset() { return (PackData.iPackageSpecificFlags & 0x1000) ? true : false; }
+    void FlySetUseHeightOffset(bool abVal) {
+        if (abVal)
+            PackData.iPackageSpecificFlags |= 0x1000;
+        else
+            PackData.iPackageSpecificFlags &= ~0x1000;
+    }
+    bool QFlyProceduralCrashLand() { return (PackData.iPackageSpecificFlags & 0x2000) ? true : false; }
+    void SetFlyProceduralCrashLand(bool abVal) {
+        if (abVal)
+            PackData.iPackageSpecificFlags |= 0x2000;
+        else
+            PackData.iPackageSpecificFlags &= ~0x2000;
+    }
     bool QFlyProceduralFastTravelLand();
-    void SetFlyProceduralFastTravelLand(bool abVal);
+    void SetFlyProceduralFastTravelLand(bool abVal) {
+        if (abVal)
+            PackData.iPackageSpecificFlags |= 0x4000;
+        else
+            PackData.iPackageSpecificFlags &= ~0x4000;
+    }
     bool IsScriptPackage();
     void SetScriptPackage(bool abVal);
     bool IsNeverToRun();
     void SetNeverRun(TESObjectREFR * pref, bool abVal);
-    PTYPE GetPackType() const;
-    PackageLocation * GetPackageLocation() const;
+    PTYPE GetPackType() const { return static_cast<PTYPE>(PackData.cPackType); }
+    PackageLocation *GetPackageLocation() const { return pPackLoc; }
     PackageLocation * GetPackageSecondLocation();
     PackageLocation * GetPackageSearchLocation();
-    PackageTarget * GetPackageTarget();
-    PackageSchedule * GetPackageSchedule();
-    TESCondition * GetPackageConditions();
-    const TESCondition & QPackageConditionsConst() const;
-    BGSIdleCollection * GetPackageIdles();
+    PackageTarget *GetPackageTarget() { return pPackTarg; }
+    PackageSchedule *GetPackageSchedule() { return &packSched; }
+    TESCondition *GetPackageConditions() { return &packConditions; }
+    const TESCondition &QPackageConditionsConst() const { return packConditions; }
+    BGSIdleCollection *GetPackageIdles() { return pIdleCollection; }
     const TESTopic * GetDialogueTopic() const;
     bool GetDialogueNoHeadtrack();
     float GetDialogueFOV();
@@ -206,9 +401,9 @@ public:
     TESTopicInfo * GetOnBeginTopicInfo(TESObjectREFR * apSpeaker) const;
     TESTopicInfo * GetOnEndTopicInfo(TESObjectREFR * apSpeaker) const;
     TESTopicInfo * GetOnChangeTopicInfo(TESObjectREFR * apSpeaker) const;
-    TESCombatStyle * GetCombatStyle();
-    void SetCombatStyle(TESCombatStyle * apStyle);
-    TESQuest * QOwnerQuest() const;
+    TESCombatStyle *GetCombatStyle() { return pCombatStyle; }
+    void SetCombatStyle(TESCombatStyle *apStyle) { pCombatStyle = apStyle; }
+    TESQuest *QOwnerQuest() const { return pOwnerQuest; }
     void SetOwnerQuest(TESQuest * apQuest);
     PACK_INTERRUPT_OVERRIDES QInterruptOverrideType() const;
     void SetInterruptOverrideType(PACK_INTERRUPT_OVERRIDES aeOverride);
@@ -248,8 +443,8 @@ public:
     bool IsTargetAtSecondLocation(Actor * apActor, float afRadius);
     int GetInitialTargetCount();
     bool IsInterruptPackage();
-    PACKAGE_PROCEDURE_TYPE GetProcedureType() const;
-    void SetProcedureType(PACKAGE_PROCEDURE_TYPE aetype);
+    PACKAGE_PROCEDURE_TYPE GetProcedureType() const { return ePROCEDURE_TYPE; }
+    void SetProcedureType(PACKAGE_PROCEDURE_TYPE aetype) { ePROCEDURE_TYPE = aetype; }
     void CalculateProcedureType(TESObjectREFR * apLinkedRef);
     TESObjectREFR * GetEscortTargetForPackage(Actor * apActor, bool abSkipExistingFollowers);
     int GetEscortFollowDistance();
@@ -264,8 +459,8 @@ public:
     virtual void Revert(BGSLoadFormBuffer * apLoadGameBuffer);
     unsigned int IncRefCount();
     unsigned int DecRefCount();
-    virtual unsigned int GetRefCount() const;
-    PACKAGE_PROCEDURE_TYPE GetPackProcedure();
+    virtual unsigned int GetRefCount() const { return uiRefCount; }
+    PACKAGE_PROCEDURE_TYPE GetPackProcedure() { return ePROCEDURE_TYPE; }
     bool QualifyAsCurrentPackage(Actor * apActor);
     void InitializeChosenPackage(Actor * apActor);
     static bool FormMatchesPackageObjectType(TESForm * apForm, PACKAGE_OBJECT_TYPE aeType);
@@ -274,30 +469,30 @@ public:
     float GetPackageRadiusActorToLocation(Actor * apMobileObject, bool abSecondLoc);
     float GetPackageRadiusActorToRefTarget(Actor *, bool);
     float GetPackageRadiusTargetToLocation(Actor * apMobileObject, bool abSecondLoc);
-    bool GetDrawWeaponFlag();
+    bool GetDrawWeaponFlag() { return (PackData.iPackFlags & 0x800000) ? true : false; }
     void RebuildProcedureTypeIfNecessary(TESObjectREFR * apLinkedRef);
 protected:
     bool GetPCContinue() const;
-    bool GetUsePrefSpeed() const;
-    bool GetAlwaysSneak() const;
-    bool GetAllowsSwim() const;
-    bool GetCombatAlert() const;
-    bool GetForceUnequipWeapon() const;
-    bool GetWearSleepOutfit() const;
+    bool GetUsePrefSpeed() const { return (PackData.iPackFlags & 0x2000) ? true : false; }
+    bool GetAlwaysSneak() const { return (PackData.iPackFlags & 0x20000) ? true : false; }
+    bool GetAllowsSwim() const { return (PackData.iPackFlags & 0x40000) ? true : false; }
+    bool GetCombatAlert() const { return (PackData.iPackFlags & 0x8000000) ? false : true; }
+    bool GetForceUnequipWeapon() const { return (PackData.iPackFlags & 0x200000) ? true : false; }
+    bool GetWearSleepOutfit() const { return (PackData.iPackFlags & 0x20000000) ? true : false; }
     bool GetMaintainSpeedThroughGoal() const;
     bool GetTreatAsPlayerFollower() const;
     bool GetRequestBlockIdles() const;
-    bool GetFOEnableHellosToPlayer() const;
-    bool GetFOEnableRandomConversations() const;
-    bool GetFOEnableObserveCombatBehavior() const;
-    bool GetFOEnableGreetCorpseBehavior() const;
-    bool GetFOEnableReactionToPlayerActions() const;
-    bool GetFOEnableFriendlyFireComments() const;
-    bool GetFOEnableAggroRadiusBehavior() const;
-    bool GetFOEnableIdleChatterBehavior() const;
-    bool GetFOEnableAvoidRadiationBehavior() const;
-    bool GetFOEnableWorldInteractions() const;
-    bool GetFOEnableIdleChatterOffforScene() const;
+    bool GetFOEnableHellosToPlayer() const { return (PackData.iFOBehaviorFlags & 1) ? true : false; }
+    bool GetFOEnableRandomConversations() const { return (PackData.iFOBehaviorFlags & 2) ? true : false; }
+    bool GetFOEnableObserveCombatBehavior() const { return (PackData.iFOBehaviorFlags & 4) ? true : false; }
+    bool GetFOEnableGreetCorpseBehavior() const { return (PackData.iFOBehaviorFlags & 8) ? true : false; }
+    bool GetFOEnableReactionToPlayerActions() const { return (PackData.iFOBehaviorFlags & 0x10) ? true : false; }
+    bool GetFOEnableFriendlyFireComments() const { return (PackData.iFOBehaviorFlags & 0x20) ? true : false; }
+    bool GetFOEnableAggroRadiusBehavior() const { return (PackData.iFOBehaviorFlags & 0x40) ? true : false; }
+    bool GetFOEnableIdleChatterBehavior() const { return (PackData.iFOBehaviorFlags & 0x80) ? true : false; }
+    bool GetFOEnableAvoidRadiationBehavior() const { return (PackData.iFOBehaviorFlags & 0x100) ? true : false; }
+    bool GetFOEnableWorldInteractions() const { return (PackData.iFOBehaviorFlags & 0x200) ? true : false; }
+    bool GetFOEnableIdleChatterOffforScene() const { return (PackData.iFOBehaviorFlags & 0x400) ? true : false; }
     unsigned int GetSecondLocationRadius();
 public:
     static const unsigned int uiTypeID;
@@ -321,9 +516,9 @@ protected:
 
 class GetObjectbyPackObjTypeFunctor {
 public:
-    GetObjectbyPackObjTypeFunctor(PACKAGE_OBJECT_TYPE aePackObjType);
+    GetObjectbyPackObjTypeFunctor(PACKAGE_OBJECT_TYPE aePackObjType) : ePackObjType(aePackObjType), pFoundObj(0), uiCount(0) {}
     BSContainer::ForEachResult operator()(const BGSInventoryItem & arItem);
-    TESBoundObject * QFoundObj() const;
+    TESBoundObject *QFoundObj() const { return pFoundObj; }
     unsigned int QCount() const;
 private:
     PACKAGE_OBJECT_TYPE ePackObjType;  // 0x0

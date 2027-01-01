@@ -16,7 +16,7 @@ namespace BShkbUtils {
 
 struct StateMachineActivated {
     StateMachineActivated(hkbStateMachine *, hkbBehaviorGraph *, hkbGenerator *, int, int);
-    StateMachineActivated();
+    StateMachineActivated() : pStateMachine(0), pLocalRoot(0), pGeneratorActivated(0), iStateIDActivated(-1), iNestedStateIDActivated(-1) {}
     hkbStateMachine * pStateMachine;  // 0x0
     hkbBehaviorGraph * pLocalRoot;  // 0x8
     hkbGenerator * pGeneratorActivated;  // 0x10
@@ -26,7 +26,7 @@ struct StateMachineActivated {
 
 class RemoveControllersFunctor {
 public:
-    RemoveControllersFunctor();
+    RemoveControllersFunctor() {}
     BSVisit::BSVisitControl operator()(NiAVObject * pkNode);
 };
 
@@ -46,7 +46,10 @@ private:
 }  // namespace BShkbUtils
 
 struct BSBoneLODSetting {
-    BSBoneLODSetting(float afDistanceSquared, unsigned short ausBoneCount, bool abFootIKEnabled);
+
+    BSBoneLODSetting(float afDistanceSquared, unsigned short ausBoneCount, bool abFootIKEnabled)
+        : fDistanceSquared(afDistanceSquared), usBoneCount(ausBoneCount), bFootIKEnabled(abFootIKEnabled) {}
+
     bool operator<(const BSBoneLODSetting &) const;
     bool operator>(const BSBoneLODSetting & arOther) const;
     float fDistanceSquared;  // 0x0

@@ -64,7 +64,7 @@ struct AnimationQueuePolicy {
 };
 
 struct BaseObjectQueuePolicy {
-    typedef TESBoundObject * ItemType;
+    typedef TESBoundObject *ItemType;
     static const int iQueueSize = 64;
 
     static const char *QName();
@@ -113,7 +113,7 @@ struct CloneReserverQueuePolicy {
 };
 
 struct MuzzleFlashQueuePolicy {
-    typedef const MuzzleFlash * ItemType;
+    typedef const MuzzleFlash *ItemType;
     static const int iQueueSize = 32;
 
     static const char *QName();
@@ -190,7 +190,8 @@ private:
     QueueWithOverflow<typename QueuePolicy::ItemType, QueuePolicy::iQueueSize> ItemQueue;
 };
 
-class DDQueueCollection : public BSTSingletonSDM<DDQueueCollection, BSTSingletonSDMOpStaticBuffer>, public BSTEventSink<PositionPlayerEvent>, public BSTEventSource<DeferredDeleter::QueueStatusEvent>, private IDDQueueCollection {
+class DDQueueCollection : public BSTSingletonSDM<DDQueueCollection, BSTSingletonSDMOpStaticBuffer>,
+        public BSTEventSink<PositionPlayerEvent>, public BSTEventSource<DeferredDeleter::QueueStatusEvent>, private IDDQueueCollection {
 public:
     DDQueueCollection();
     void Add(const MovieResource &);

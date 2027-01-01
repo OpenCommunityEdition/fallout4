@@ -24,7 +24,7 @@ public:
     static const hkClass & staticClass();
     hkaAnnotationTrack(hkFinishLoadedObjectFlag flag) : m_trackName(flag), m_annotations(flag) {}
     hkaAnnotationTrack(const hkaAnnotationTrack &);
-    hkaAnnotationTrack() {}
+    hkaAnnotationTrack();
     static const hkInternalClassMember Members[0];
     hkStringPtr m_trackName;  // 0x0
     hkArray<hkaAnnotationTrack::Annotation, hkContainerHeapAllocator> m_annotations;  // 0x8

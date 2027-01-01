@@ -48,7 +48,7 @@ enum CommentPlacement {
 
 class StaticString {
 public:
-    StaticString(const char * czstring);
+    explicit StaticString(const char *czstring) : c_str_(czstring) {}
     operator const char *() const;
     const char * c_str() const { return c_str_; }
 private:
@@ -485,7 +485,7 @@ public:
 class FastWriter : public Json::Writer {
 public:
     FastWriter();
-    virtual ~FastWriter();
+    virtual ~FastWriter() {}
     void enableYAMLCompatibility();
     void dropNullPlaceholders();
     void omitEndingLineFeed();

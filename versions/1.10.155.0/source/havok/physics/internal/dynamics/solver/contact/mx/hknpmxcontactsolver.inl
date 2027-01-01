@@ -14,6 +14,8 @@ template <int SIZE> struct hknpMxContactJacobianBase;
 
 template <int N>
 struct SolverVelocityPointers {
+    template <int N>
+    void step();
     SolverVelocityPointers();
     const hknpMxContactJacobianBase<N> *m_jac;
     hkPadSpu<hknpSolverVelocity *> m_solverVel[2];
@@ -32,6 +34,8 @@ struct PackedScalarTypeDiscrimiator {
 template <int N, int M>
 struct VelocitiesForContactPoints {
     typedef hkSimdFloat32 PackedScalarType;
+    template <int N, int M>
+    void calculateAndApplyNormalForces(int, const hkVector4fComparison *__restrict, hkVector4f *__restrict);
     VelocitiesForContactPoints(const hknpMxContactJacobianBase<1> *jac, hknpContactSolverTemp *temps);
     VelocitiesForContactPoints();
     void zeroIfFalse(const hkVector4fComparison &comp, hkSimdFloat32 &v);
@@ -56,6 +60,8 @@ struct VelocitiesForContactPoints {
 
 template <int N>
 struct ExportRhs {
+    template <int N>
+    void step() const;
     const hknpMxContactJacobianBase<N> *m_jac;
     hknpContactSolverTemp *m_temps;
     hkVector4f m_frictionMultiplier;

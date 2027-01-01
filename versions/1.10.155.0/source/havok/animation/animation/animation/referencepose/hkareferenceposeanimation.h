@@ -22,7 +22,7 @@ public:
     virtual int getNumOriginalFrames() const { return 1; }
     virtual int getSizeInBytes() const { return 64; }
     virtual bool requiresSkeleton() const { return true; }
-    virtual const hkaSkeleton * getSkeleton() const;
+    virtual const hkaSkeleton * getSkeleton() const { return m_skeleton; }
     virtual void setSkeleton(const hkaSkeleton *);
     int getNumBones() const;
     int getNumFloatSlots() const;

@@ -20,8 +20,8 @@ extern const BGSProcedureParamInfo kProcedureHoverParamTypes[];
 
 class BGSProcedureHover : public BGSProcedureTyped<BGSProcedureBase, kProcedureHoverParamTypes> {
 public:
-    BGSProcedureHover();
-    virtual ~BGSProcedureHover();
+    BGSProcedureHover() {}
+    virtual ~BGSProcedureHover() {}
     virtual unsigned int GetNumParamsExpected() const;
     virtual void InitExecState(BGSProcessContext & arContext) const;
     virtual void InitActorLocation(BGSProcessContext & arContext, BGSVisitProceduresInitActorLocation & arVisitor) const;

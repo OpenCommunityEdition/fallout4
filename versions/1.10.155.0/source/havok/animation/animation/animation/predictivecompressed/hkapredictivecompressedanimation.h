@@ -18,10 +18,7 @@ public:
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(TrackCompressionParams);
         static const hkClass & staticClass();
 
-        TrackCompressionParams()
-            : m_staticTranslationTolerance(0.0001f), m_staticRotationTolerance(0.0001f), m_staticScaleTolerance(0.0001f),
-              m_staticFloatTolerance(0.0001f), m_dynamicTranslationTolerance(0.0001f), m_dynamicRotationTolerance(0.0f),
-              m_dynamicScaleTolerance(0.0001f), m_dynamicFloatTolerance(0.0001f) {}
+        TrackCompressionParams();
 
         static const hkInternalClassMember Members[0];
         float m_staticTranslationTolerance;  // 0x0
@@ -83,8 +80,7 @@ public:
     HK_DECLARE_CLASS_ALLOCATOR(hkaPredictiveCompressedAnimation);
     static const hkClass & staticClass();
 
-    hkaPredictiveCompressedAnimation(hkFinishLoadedObjectFlag flag)
-        : hkaAnimation(flag), m_compressedData(flag), m_intData(flag), m_floatData(flag) {}
+    hkaPredictiveCompressedAnimation(hkFinishLoadedObjectFlag flag);
 
     hkaPredictiveCompressedAnimation(const hkaAnimationBinding &, const hkaSkeleton &, const hkaPredictiveCompressedAnimation::CompressionParams &);
     hkaPredictiveCompressedAnimation(const hkaAnimationBinding &, const hkaSkeleton &);

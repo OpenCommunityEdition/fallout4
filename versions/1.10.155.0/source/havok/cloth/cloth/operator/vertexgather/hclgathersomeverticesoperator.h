@@ -25,7 +25,7 @@ public:
     HK_DECLARE_CLASS_ALLOCATOR(hclGatherSomeVerticesOperator);
     static const hkClass & staticClass();
     hclGatherSomeVerticesOperator(hkFinishLoadedObjectFlag flag) : hclOperator(flag), m_vertexPairs(flag) {}
-    hclGatherSomeVerticesOperator() : hclOperator(HCL_OPERATOR_GATHER_SOME_VERTICES), m_gatherNormals(false) {}
+    hclGatherSomeVerticesOperator();
     virtual ~hclGatherSomeVerticesOperator();
     virtual unsigned int spuElfsSupported() const;
     virtual hkBool spuSupported(const hclClothInstance *) const;

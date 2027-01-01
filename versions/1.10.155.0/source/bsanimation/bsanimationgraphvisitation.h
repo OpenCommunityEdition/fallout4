@@ -16,7 +16,7 @@ private:
     virtual BSAnimGraphVisit::BSVisitControl Visit(hkbNode *) = 0;
     BShkbVisitor(const BSAnimGraphVisit::BShkbVisitor & aFlags);
 public:
-    BShkbVisitor(int aFlags);
+    BShkbVisitor(int aFlags) : pCharacter(0), ChildFlags(aFlags) {}
     BSAnimGraphVisit::BSVisitControl operator()(hkbNode * apNode);
     int QChildFlags() const { return ChildFlags; }
     const hkbBehaviorGraph * GetRootBehaviorGraph() const;

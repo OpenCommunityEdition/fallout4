@@ -32,43 +32,45 @@ class BookMenu : public GameMenuBase, public SimpleAnimationGraphManagerHolder, 
 public:
     BookMenu(const UIMessage &);
     virtual ~BookMenu();
-    virtual UI_MESSAGE_RESULTS ProcessMessage(UIMessage & arMessage);
-    virtual bool ShouldHandleEvent(const InputEvent * apEvent);
-    virtual bool OnButtonEventRelease(const BSFixedString & arEventName);
+    virtual UI_MESSAGE_RESULTS ProcessMessage(UIMessage &arMessage);
+    virtual bool ShouldHandleEvent(const InputEvent *apEvent);
+    virtual bool OnButtonEventRelease(const BSFixedString &arEventName);
     virtual void MapCodeObjectFunctions();
-    virtual void Call(const Scaleform::GFx::FunctionHandler::Params & arParams);
+    virtual void Call(const Scaleform::GFx::FunctionHandler::Params &arParams);
     void SetButtonVisibility(int aiPrev, int aiTake, int aiNext);
-    static void OpenBookMenu(const BSStringT<char, -1, DynamicMemoryManagementPol> & astrBookText, const ExtraDataList * apExtraDataList, TESObjectREFR * apBookREFR, TESObjectBOOK * apBookObject, NiPoint3 aLocation, const NiMatrix3 & aRotation, float afScale, bool abInWorld);
+    static void OpenBookMenu(const BSStringT<char, -1, DynamicMemoryManagementPol> &astrBookText, const ExtraDataList *apExtraDataList,
+                             TESObjectREFR *apBookREFR, TESObjectBOOK *apBookObject, NiPoint3 aLocation, const NiMatrix3 &aRotation,
+                             float afScale, bool abInWorld);
     static void SetBookVisibility(bool aVisible);
 protected:
     void SetBookText();
     void AnimatePageFlip(bool abNextPage);
-    void PrepareBookText(char * astrBookText, unsigned __int64 auiStrLength);
-    void GetIMGTagFilename(char * astrBookText, unsigned int auiStrLength, unsigned int auiTagOffset, char * astrFilename);
+    void PrepareBookText(char *astrBookText, unsigned __int64 auiStrLength);
+    void GetIMGTagFilename(char *astrBookText, unsigned int auiStrLength, unsigned int auiTagOffset, char *astrFilename);
     void InitBook();
     void LoadBook();
 private:
     virtual BSEventNotifyControl ProcessEvent(const BSAnimationGraphEvent &, BSTEventSource<BSAnimationGraphEvent> *);
-    virtual bool SetupAnimEventSinks(const BSTSmartPointer<BShkbAnimationGraph, BSTSmartPointerIntrusiveRefCount> & aspNewGraph);
+    virtual bool SetupAnimEventSinks(const BSTSmartPointer<BShkbAnimationGraph, BSTSmartPointerIntrusiveRefCount> &aspNewGraph);
     virtual void ModifyInitialAnimationStateImpl(const bool);
     virtual void BackgroundTaskFinishedLoading();
     static BSStringT<char, -1, DynamicMemoryManagementPol> strBookText;
-    static const ExtraTextDisplayData * pTextExtra;
-    static const ExtraDataList * pBookExtraDataList;
-    static TESObjectBOOK * pBookObject;
+    static const ExtraTextDisplayData *pTextExtra;
+    static const ExtraDataList *pBookExtraDataList;
+    static TESObjectBOOK *pBookObject;
     static NiPointer<TESObjectREFR> spBookREFR;
     static NiPoint3 BookLoc;
     static NiMatrix3 BookRot;
     static float fScale;
     static bool bFromInventory;
     static const unsigned int uiNumPagesC;
-    BSTArray<BSScaleformExternalTexture, BSTArrayHeapAllocator> BookTextures;  // 0x100
-    NiPointer<NiNode> spBookModel;  // 0x118
-    NiPointer<BSGeometry> spTextSpecifierGeom;  // 0x120
-    unsigned short uiStartAnimating;  // 0x128
-    bool bCloseMenu;  // 0x12a
-    bool bNote;  // 0x12b
-    bool bBookInitialized;  // 0x12c
-    unsigned int uiOffsetX;  // 0x130
-    unsigned int uiOffsetY;  // 0x134
+    BSTArray<BSScaleformExternalTexture, BSTArrayHeapAllocator> BookTextures;
+    NiPointer<NiNode> spBookModel;
+    NiPointer<BSGeometry> spTextSpecifierGeom;
+    unsigned short uiStartAnimating;
+    bool bCloseMenu;
+    bool bNote;
+    bool bBookInitialized;
+    unsigned int uiOffsetX;
+    unsigned int uiOffsetY;
 };

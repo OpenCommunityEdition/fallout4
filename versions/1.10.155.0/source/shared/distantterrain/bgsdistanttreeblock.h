@@ -1,8 +1,25 @@
 #pragma once
 #include "bscore/bstarray.h"
 #include "bscore/bsthashmap.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
+
+namespace BGSBttDB { struct DBTraits; }
+
+namespace BSResource {
+
+template <>
+struct FactoryRequestQueueSize<BGSBttDB::DBTraits> {
+    enum { Value = 1024 };
+};
+
+template <>
+struct FactoryReleaseSteps<BGSBttDB::DBTraits> {
+    enum { Value = 128 };
+};
+
+}  // namespace BSResource
 
 class BGSDistantTreeBlock;
 class BGSTerrainNode;

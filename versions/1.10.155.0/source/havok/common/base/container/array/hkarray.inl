@@ -224,6 +224,8 @@ __forceinline hkResult hkArrayBase<T>::_trySetSize(hkMemoryAllocator &alloc, int
 
 template <class T>
 inline void hkArrayBase<T>::setSizeUnchecked(int n) {
+    hkArrayUtil::destruct(m_data + n, m_size - n, typename hkTrait::IsPodType<T>::type());
+    hkArrayUtil::construct(m_data + m_size, n - m_size, typename hkTrait::IsPodType<T>::type());
     m_size = n;
 }
 
@@ -406,9 +408,15 @@ inline hkArray<T, Allocator> &hkArray<T, Allocator>::operator=(const hkArray<T, 
 
 template <class T, class Allocator>
 inline void hkArray<T, Allocator>::swap(hkArray<T, Allocator> &a) {
-    hkAlgorithm::swap(this->m_data, a.m_data);
-    hkAlgorithm::swap(this->m_size, a.m_size);
-    hkAlgorithm::swap(this->m_capacityAndFlags, a.m_capacityAndFlags);
+    T *data = this->m_data;
+    this->m_data = a.m_data;
+    a.m_data = data;
+    int size = this->m_size;
+    this->m_size = a.m_size;
+    a.m_size = size;
+    int capacityAndFlags = this->m_capacityAndFlags;
+    this->m_capacityAndFlags = a.m_capacityAndFlags;
+    a.m_capacityAndFlags = capacityAndFlags;
 }
 
 template <class T, int N, class Allocator>

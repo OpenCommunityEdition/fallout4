@@ -66,12 +66,12 @@ protected:
     hkaAnimation(const hkaAnimation &);
 public:
     hkaAnimation();
-    hkaAnimation::AnimationType getType() const;
+    hkaAnimation::AnimationType getType() const { return m_type; }
     void sampleSingleTransformTrack(float, short, hkQsTransformf *) const;
     void sampleSingleFloatTrack(float, short, float *) const;
     hkBool hasExtractedMotion() const;
     void setExtractedMotion(const hkaAnimatedReferenceFrame *);
-    const hkaAnimatedReferenceFrame * getExtractedMotion() const;
+    const hkaAnimatedReferenceFrame * getExtractedMotion() const { return m_extractedMotion; }
     void getFrameAndDelta(float, unsigned int &, float &) const;
     static const hkInternalClassMember Members[0];
 protected:

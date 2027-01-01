@@ -66,46 +66,43 @@ public:
     static const hkClass & staticClass();
     HK_DECLARE_CLASS_ALLOCATOR(hkbCharacter);
 
-    hkbCharacter(hkFinishLoadedObjectFlag flag)
-        : hkReferencedObject(flag), m_nearbyCharacters(flag), m_name(flag), m_ragdollDriver(flag), m_ragdollInterface(flag),
-          m_characterControllerDriver(flag), m_footIkDriver(flag), m_handIkDriver(flag), m_dockingDriver(flag), m_aiControlDriver(flag),
-          m_setup(flag), m_behaviorGraph(flag), m_projectData(flag), m_animationBindingSet(flag), m_boneAttachments(flag) {}
+    hkbCharacter(hkFinishLoadedObjectFlag flag);
 
     hkbCharacter(int);
     hkbCharacter();
     virtual ~hkbCharacter();
     hkStringPtr getName() const;
     void setName(const char *);
-    void setSpatialQueryInterface(hkbSpatialQueryInterface *);
+    void setSpatialQueryInterface(hkbSpatialQueryInterface *value);
     hkbSpatialQueryInterface * getSpatialQueryInterface() const;
-    void setWorld(hkbWorld *);
-    hkbWorld * getWorld() const;
+    void setWorld(hkbWorld *value);
+    hkbWorld * getWorld() const { return m_world; }
     void getNearbyRigidBodies(const hkVector4f &, float, hkpWorld *, hkArray<hkReferencedObject *, hkContainerHeapAllocator> &, unsigned int, bool, bool);
     void setBehavior(hkbBehaviorGraph *);
-    hkbBehaviorGraph * getBehavior() const;
+    hkbBehaviorGraph * getBehavior() const { return m_behaviorGraph; }
     void activate();
     void activateWithInternalState(const hkbBehaviorGraphInternalState &);
     void deactivate(bool);
     bool isActive() const;
     void handleEvent(const hkbEvent);
-    hkbEventQueue * getEventQueue() const;
+    hkbEventQueue * getEventQueue() const { return m_eventQueue; }
     void setSetup(hkbCharacterSetup * setup);
-    const hkbCharacterSetup * getSetup() const;
-    hkbCharacterSetup * accessSetup() const;
+    const hkbCharacterSetup * getSetup() const { return m_setup; }
+    hkbCharacterSetup * accessSetup() const { return m_setup; }
     void getOutputSetup(hkbGeneratorOutput::OutputSetup & setup) const;
     void allocateOutput();
-    hkbGeneratorOutput * getGeneratorOutput() const;
+    hkbGeneratorOutput * getGeneratorOutput() const { return m_generatorOutput; }
     void setWorldFromModel(const hkQsTransformf &);
     const hkQsTransformf & getWorldFromModel() const;
     hkQsTransformf & accessWorldFromModel() const;
     const hkQsTransformf * getPoseLocal() const;
     hkQsTransformf * accessPoseLocal() const;
     int getNumPoseLocal() const;
-    hkbRagdollDriver * getRagdollDriver() const;
-    hkbCharacterControllerDriver * getCharacterControllerDriver() const;
-    hkbFootIkDriver * getFootIkDriver() const;
-    hkbHandIkDriver * getHandIkDriver() const;
-    hkbDockingDriver * getDockingDriver() const;
+    hkbRagdollDriver * getRagdollDriver() const { return m_ragdollDriver; }
+    hkbCharacterControllerDriver * getCharacterControllerDriver() const { return m_characterControllerDriver; }
+    hkbFootIkDriver * getFootIkDriver() const { return m_footIkDriver; }
+    hkbHandIkDriver * getHandIkDriver() const { return m_handIkDriver; }
+    hkbDockingDriver * getDockingDriver() const { return m_dockingDriver; }
     hkbAiControlDriver * getAiControlDriver() const;
     void setAiControlDriver(hkbAiControlDriver *);
     float getWorldFromModelFeedback() const;
@@ -115,15 +112,15 @@ public:
     bool isCapableOf(int) const;
     void setLod(short, short);
     void setAssetManager(hkbProjectAssetManager *);
-    hkbProjectAssetManager * getAssetManager() const;
+    hkbProjectAssetManager * getAssetManager() const { return m_assetManager; }
     void setProjectData(hkbProjectData * projectData);
-    const hkbProjectData * getProjectData() const;
+    const hkbProjectData * getProjectData() const { return m_projectData; }
     const hkbAnimationBindingSet * getAnimationBindingSet() const;
     hkbAnimationBindingSet * accessAnimationBindingSet();
     void setAnimationBindingSet(hkbAnimationBindingSet *);
     void setRagdollInterface(hkbRagdollInterface *);
-    hkbRagdollInterface * getRagdollInterface() const;
-    const hkArray<hkaBoneAttachment *, hkContainerHeapAllocator> & getBoneAttachments() const;
+    hkbRagdollInterface * getRagdollInterface() const { return m_ragdollInterface; }
+    const hkArray<hkaBoneAttachment *, hkContainerHeapAllocator> & getBoneAttachments() const { return m_boneAttachments; }
     void * getLuaState() const;
     void setLuaState(void *);
     void clearLuaState();

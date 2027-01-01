@@ -30,7 +30,8 @@ template <class T> class BSTEventSource;
 template <class T> class BSTListHeapAllocator;
 template <class T> struct BSTSingletonSDMOpStaticBuffer;
 
-class BGSImpactManager : public BSTEventSink<BGSFootstepEvent>, public BSTEventSink<BGSCombatImpactEvent>, public BSTEventSink<BGSCollisionSoundEvent>, public BSTSingletonSDM<BGSImpactManager, BSTSingletonSDMOpStaticBuffer> {
+class BGSImpactManager : public BSTEventSink<BGSFootstepEvent>, public BSTEventSink<BGSCombatImpactEvent>,
+        public BSTEventSink<BGSCollisionSoundEvent>, public BSTSingletonSDM<BGSImpactManager, BSTSingletonSDMOpStaticBuffer> {
 public:
     class SoundHandlePool {
     public:
@@ -49,7 +50,9 @@ public:
     private:
         ImpactSoundData(const BGSImpactManager::ImpactSoundData &);
     public:
-        ImpactSoundData(const BGSImpactData &arImpData, const NiPoint3 &arLoc, NiAVObject *apObjToFollow, bool abPlaySound1, bool abPlaySound2, bool abLowPriority, BSSoundHandle *apSndHndl1, BSSoundHandle *apSndHndl2, BGSImpactManager::SoundHandlePool *apPool)
+        ImpactSoundData(const BGSImpactData &arImpData, const NiPoint3 &arLoc, NiAVObject *apObjToFollow, bool abPlaySound1,
+                        bool abPlaySound2, bool abLowPriority, BSSoundHandle *apSndHndl1, BSSoundHandle *apSndHndl2,
+                        BGSImpactManager::SoundHandlePool *apPool)
             : rImpactData(arImpData), rLocation(arLoc), pObjectToFollow(apObjToFollow), pSoundHandle1(apSndHndl1),
               pSoundHandle2(apSndHndl2), bPlaySound1(abPlaySound1), bPlaySound2(abPlaySound2), bLowPriority(abLowPriority),
               pPool(apPool) {}
@@ -74,7 +77,8 @@ public:
         ISDD_LOG_LEVEL_COUNT,
     };
     struct ImpactSoundDebugData {
-        ImpactSoundDebugData(const TESForm *apInitiatingForm, const BGSMaterialType *apImpactedMat, const BGSImpactDataSet *apImpactDataSet, BGSImpactManager::ISDD_LOG_LEVEL aeLogLevel) {}
+        ImpactSoundDebugData(const TESForm *apInitiatingForm, const BGSMaterialType *apImpactedMat, const BGSImpactDataSet *apImpactDataSet,
+                             BGSImpactManager::ISDD_LOG_LEVEL aeLogLevel) {}
     };
     class IBGSImpactHarvester {
     public:
@@ -104,7 +108,8 @@ public:
         void Disable();
         void ChangeDebugLogLevel(bool abIncrease);
         BGSImpactManager::ISDD_LOG_LEVEL GetDebugLogLevel();
-        void TrackImpact(const TESForm *apInitiatingForm, const BGSMaterialType *apImpactedMat, const BGSImpactDataSet *apImpactDataSet, const BGSImpactData *apImpactData, BGSImpactManager::ISDD_LOG_LEVEL aeItemLogLevel);
+        void TrackImpact(const TESForm *apInitiatingForm, const BGSMaterialType *apImpactedMat, const BGSImpactDataSet *apImpactDataSet,
+                         const BGSImpactData *apImpactData, BGSImpactManager::ISDD_LOG_LEVEL aeItemLogLevel);
         void Harvest(BGSImpactManager::IBGSImpactHarvester &arHarvester);
     private:
         BSTArray<BGSImpactManagerDebugDatum, BSTArrayHeapAllocator> DebugData;
@@ -119,8 +124,10 @@ public:
     virtual BSEventNotifyControl ProcessEvent(const BGSFootstepEvent &, BSTEventSource<BGSFootstepEvent> *);
     bool PlayImpactDataSounds(BGSImpactManager::ImpactSoundData &arSD, const BGSImpactManager::ImpactSoundDebugData &arDD);
     void CleanCollisionSoundHistory(unsigned __int64 auiCurrentTime);
-    bool PlayImpactEffect(TESObjectREFR *apRefObject, BGSImpactDataSet *apString, const BSFixedString &apNodeString, const NiPoint3A &aPickDir, float afPickLength, bool abApplyNodeRotation, bool abUseNodeLocalRotation);
-    bool PlayImpactEffect(TESObjectREFR *apRefObject, const char *apString, const char *apNodeString, const NiPoint3A &aPickDir, float afPickLength, bool abApplyNodeRotation, bool abUseNodeLocalRotation);
+    bool PlayImpactEffect(TESObjectREFR *apRefObject, BGSImpactDataSet *apString, const BSFixedString &apNodeString,
+                          const NiPoint3A &aPickDir, float afPickLength, bool abApplyNodeRotation, bool abUseNodeLocalRotation);
+    bool PlayImpactEffect(TESObjectREFR *apRefObject, const char *apString, const char *apNodeString, const NiPoint3A &aPickDir,
+                          float afPickLength, bool abApplyNodeRotation, bool abUseNodeLocalRotation);
     void KnockAreaEffect(TESObjectREFR *apRefObject, float afMagnitude, float afRadius);
     void EnableDebugDataCollection(unsigned int auiLogSize);
     void DisableDebugDataCollection();

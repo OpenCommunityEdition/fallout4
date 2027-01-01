@@ -17,7 +17,7 @@ namespace Scaleform { namespace GFx { class Value; }}
 
 class HUDCompassBase : public HUDComponentBase {
 public:
-    HUDCompassBase(const Scaleform::GFx::Value & arFlashObject, const char * apMemberName, const HUDModeInitParams & arInitParams);
+    HUDCompassBase(const Scaleform::GFx::Value &arFlashObject, const char *apMemberName, const HUDModeInitParams &arInitParams);
 protected:
     virtual void UpdateDisplayObject();
     virtual void SetColor();
@@ -28,32 +28,32 @@ private:
     static const float CompassViewAngle_SC;
     static const float CompassBarLineWidth_SC;
 protected:
-    BSGFxShaderFXTarget CompassBar_mc;  // 0xf8
-    BSGFxShaderFXTarget CompassBGHolder_mc;  // 0x1a8
+    BSGFxShaderFXTarget CompassBar_mc;
+    BSGFxShaderFXTarget CompassBGHolder_mc;
 private:
-    BSGFxShaderFXTarget QuestMask_mc;  // 0x258
-    BSGFxShaderFXTarget QuestMarkerHolder_mc;  // 0x308
-    BSTArray<std::unique_ptr<HUDCompassMarker, std::default_delete<HUDCompassMarker> >, BSTArrayHeapAllocator> QuestMarkersA;  // 0x3b8
-    BSGFxShaderFXTarget OtherMask_mc;  // 0x3d0
-    BSGFxShaderFXTarget OtherMarkerHolder_mc;  // 0x480
-    BSTArray<std::unique_ptr<HUDCompassMarker, std::default_delete<HUDCompassMarker> >, BSTArrayHeapAllocator> OtherMarkersA;  // 0x530
-    BSTArray<std::unique_ptr<HUDCompassDirectionMarker, std::default_delete<HUDCompassDirectionMarker> >, BSTArrayHeapAllocator> DirectionMarkersA;  // 0x548
-    float fCompassRadius;  // 0x560
-    float fCompassDirection;  // 0x564
+    BSGFxShaderFXTarget QuestMask_mc;
+    BSGFxShaderFXTarget QuestMarkerHolder_mc;
+    BSTArray<std::unique_ptr<HUDCompassMarker, std::default_delete<HUDCompassMarker> >, BSTArrayHeapAllocator> QuestMarkersA;
+    BSGFxShaderFXTarget OtherMask_mc;
+    BSGFxShaderFXTarget OtherMarkerHolder_mc;
+    BSTArray<std::unique_ptr<HUDCompassMarker, std::default_delete<HUDCompassMarker> >, BSTArrayHeapAllocator> OtherMarkersA;
+    BSTArray<std::unique_ptr<HUDCompassDirectionMarker, std::default_delete<HUDCompassDirectionMarker> >, BSTArrayHeapAllocator> DirectionMarkersA;
+    float fCompassRadius;
+    float fCompassDirection;
 };
 
 class HUDCompass : public HUDCompassBase {
 public:
-    HUDCompass(const Scaleform::GFx::Value & arFlashObject, const char * apMemberName);
+    HUDCompass(const Scaleform::GFx::Value &arFlashObject, const char *apMemberName);
 private:
     virtual bool CanBeVisible() const;
     virtual void SetColor();
-    virtual void UpdateHUDMode(const BSTArray<HUDModeType, BSTArrayHeapAllocator> & arModesA);
-    BSTValueEventSink<ShowingLongSubtitleEvent> ShowingLongSubtitle;  // 0x568
-    bool TestWhetherSitWaitIsVisible;  // 0x580
+    virtual void UpdateHUDMode(const BSTArray<HUDModeType, BSTArrayHeapAllocator> &arModesA);
+    BSTValueEventSink<ShowingLongSubtitleEvent> ShowingLongSubtitle;
+    bool TestWhetherSitWaitIsVisible;
 };
 
 class PowerArmorHUDCompass : public HUDCompassBase {
 public:
-    PowerArmorHUDCompass(const Scaleform::GFx::Value & arFlashObject, const char * apMemberName);
+    PowerArmorHUDCompass(const Scaleform::GFx::Value &arFlashObject, const char *apMemberName);
 };

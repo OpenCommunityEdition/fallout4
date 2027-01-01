@@ -6,106 +6,214 @@
 #include "bsresource/bsresourceconstants.h"
 #include "bsresource/bsresourceentrydb.h"
 #include "bsresource/bsresourceutil.h"
+#include "gamebryo/corelibs/nimain/ninode.h"
+#include "gamebryo/corelibs/nimain/nismartpointer.h"
+#include "bssystem/bsfixedstring.h"
+#include "bssystem/bstsmartpointer.h"
 
-class BSFixedString;
-class NiNode;
-class QueuedFile;
-template <class T, template <class> class U> class BSTSmartPointer;
+namespace BSModelDB { struct DBTraits; }
+
+namespace BSResource {
+template <> struct FactorySkipDeadLoads<BSModelDB::DBTraits> {
+    enum { Value = 1 };
+};
+template <> struct FactoryRequestQueueSize<BSModelDB::DBTraits> {
+    enum { Value = 4096 };
+};
+template <> struct FactoryReleaseSteps<BSModelDB::DBTraits> {
+    enum { Value = 512 };
+};
+}
+
+template <> struct BSResourceDBToIOFileIndex<BSResource::EntryDB<BSModelDB::DBTraits> > {
+    static const IO_FILE_INDEX Result = IO_FILE_INDEX_MESHES;
+};
+
 template <class T> class BSSimpleList;
-template <class T> class NiPointer;
-template <class T> struct BSTSmartPointerIntrusiveRefCount;
-namespace BSModelDB { class BSModelProcessor; class HandleListHead; class NameContext; class QueuedHandles; struct DBTraits; }
-namespace BSResource { class Stream; struct ID; template <class T, class U> class Entry; template <class T, class U> class RHandleType; template <class T> class EntryDB; }
 
 namespace BSModelDB {
 
 class NameContext : public BSResource::NameContext {
-    NameContext(const BSModelDB::NameContext & apNameText);
-    NameContext();
 public:
-    NameContext(const char * apNameText);
+    NameContext(const char *apNameText);
     ~NameContext();
+
 private:
-    BSModelDB::NameContext & operator=(const BSModelDB::NameContext &);
+    NameContext();
+    NameContext(const NameContext &);
+    NameContext &operator=(const NameContext &);
 };
 
+// How far a model is prepared for rendering: in the user flags of its entry.
 enum PrepareState {
     PS_UNPREPARED,
     PS_PREPARING,
-    PS_PREPARED,
+    PS_PREPARED
 };
 
 struct DBTraits {
+public:
     struct ArgsType {
-        ArgsType(const BSModelDB::DBTraits::ArgsType & aRhs);
-        ArgsType(ENUM_LOD_MULT aeLODFadeMult, bool abPrepareAfterLoad, bool abFaceGenModel, unsigned int auiTextureLoadLevel, bool abUseErrorMarker, bool abPerformProcess, bool abCreateFadeNode, bool abLoadTextures);
-        ArgsType();
-        ~ArgsType();
-        const BSModelDB::DBTraits::ArgsType & operator=(const BSModelDB::DBTraits::ArgsType & aRhs);
-        ENUM_LOD_MULT eLODFadeMult;  // 0x0
-        unsigned int uiLoadLevel;  // 0x4
-        bool bPrepareAfterLoad : 1;  // 0x8
-        bool bFaceGenModel : 1;  // 0x8
-        bool bUseErrorMarker : 1;  // 0x8
-        bool bPerformProcess : 1;  // 0x8
-        bool bCreateFadeNode : 1;  // 0x8
-        bool bLoadTextures : 1;  // 0x8
+    public:
+        ArgsType() :
+            eLODFadeMult(static_cast<ENUM_LOD_MULT>(0)),
+            uiLoadLevel(0),
+            bPrepareAfterLoad(true),
+            bFaceGenModel(false),
+            bUseErrorMarker(true),
+            bPerformProcess(true),
+            bCreateFadeNode(false),
+            bLoadTextures(true) {}
+        ArgsType(ENUM_LOD_MULT aeLODFadeMult, bool abPrepareAfterLoad, bool abFaceGenModel, unsigned int auiTextureLoadLevel,
+                 bool abUseErrorMarker, bool abPerformProcess, bool abCreateFadeNode, bool abLoadTextures) :
+            eLODFadeMult(aeLODFadeMult),
+            uiLoadLevel(auiTextureLoadLevel),
+            bPrepareAfterLoad(abPrepareAfterLoad),
+            bFaceGenModel(abFaceGenModel),
+            bUseErrorMarker(abUseErrorMarker),
+            bPerformProcess(abPerformProcess),
+            bCreateFadeNode(abCreateFadeNode),
+            bLoadTextures(abLoadTextures) {}
+        ArgsType(const ArgsType &aRhs) :
+            eLODFadeMult(aRhs.eLODFadeMult),
+            uiLoadLevel(aRhs.uiLoadLevel),
+            bPrepareAfterLoad(aRhs.bPrepareAfterLoad),
+            bFaceGenModel(aRhs.bFaceGenModel),
+            bUseErrorMarker(aRhs.bUseErrorMarker),
+            bPerformProcess(aRhs.bPerformProcess),
+            bCreateFadeNode(aRhs.bCreateFadeNode),
+            bLoadTextures(aRhs.bLoadTextures) {}
+        ~ArgsType() {}
+
+        const ArgsType &operator=(const ArgsType &aRhs) {
+            eLODFadeMult = aRhs.eLODFadeMult;
+            uiLoadLevel = aRhs.uiLoadLevel;
+            bPrepareAfterLoad = aRhs.bPrepareAfterLoad;
+            bFaceGenModel = aRhs.bFaceGenModel;
+            bUseErrorMarker = aRhs.bUseErrorMarker;
+            bPerformProcess = aRhs.bPerformProcess;
+            bCreateFadeNode = aRhs.bCreateFadeNode;
+            bLoadTextures = aRhs.bLoadTextures;
+            return *this;
+        }
+
+        ENUM_LOD_MULT eLODFadeMult;
+        unsigned int uiLoadLevel;
+        bool bPrepareAfterLoad : 1;
+        bool bFaceGenModel : 1;
+        bool bUseErrorMarker : 1;
+        bool bPerformProcess : 1;
+        bool bCreateFadeNode : 1;
+        bool bLoadTextures : 1;
     };
     typedef NiPointer<NiNode> StorageType;
-    static void Create(BSTSmartPointer<BSResource::Stream, BSTSmartPointerIntrusiveRefCount> & arpStream, const char * apNameText, const BSModelDB::DBTraits::ArgsType & aArgs, NiPointer<NiNode> & arpNode, unsigned int & aruiFlags);
-    static void Destroy(NiPointer<NiNode> & arpNode);
+
+    static void Create(BSTSmartPointer<BSResource::Stream> &arpStream, const char *apNameText, const ArgsType &aArgs,
+                       NiPointer<NiNode> &arpNode, unsigned int &aruiFlags);
+    static void Destroy(NiPointer<NiNode> &arpNode);
     static bool IsReleasable(const BSResource::ID &, const NiPointer<NiNode> &);
 };
 
-class BSModelProcessor : public BSTSingletonExplicit<BSModelDB::BSModelProcessor> {
+// The game can change each model after it was loaded.
+class BSModelProcessor : public BSTSingletonExplicit<BSModelProcessor> {
 public:
     virtual ~BSModelProcessor();
+
 protected:
-    virtual void PostCreate(const BSModelDB::DBTraits::ArgsType & arArgs, const char * apNameText, NiPointer<NiNode> & arNode, unsigned int & aruiFlags);
+    virtual void PostCreate(const DBTraits::ArgsType &arArgs, const char *apNameText, NiPointer<NiNode> &arNode, unsigned int &aruiFlags);
 };
 
-class QueuedHandles : public BSQueuedResourceCollection<BSResource::EntryDB<BSModelDB::DBTraits>, 2> {
+class QueuedHandles : public BSQueuedResourceCollection<BSResource::EntryDB<DBTraits>, 2> {
 public:
-    typedef BSQueuedResourceCollection<BSResource::EntryDB<BSModelDB::DBTraits>, 2> BaseType;
-    typedef BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>, BSResource::EntryDBTraits<BSModelDB::DBTraits, BSResource::EntryDB<BSModelDB::DBTraits> >::CArgs>, BSResource::EntryDB<BSModelDB::DBTraits> > HandleType;
-private:
-    QueuedHandles(const BSModelDB::QueuedHandles &);
-public:
-    QueuedHandles(IO_TASK_PRIORITY aePriority, QueuedFile * apParent, bool abPausable);
+    typedef BSQueuedResourceCollection<BSResource::EntryDB<DBTraits>, 2> BaseType;
+    typedef BaseType::HandleType HandleType;
+
+    QueuedHandles(IO_TASK_PRIORITY aePriority, QueuedFile *apParent, bool abPausable) : BaseType(aePriority, apParent, abPausable) {}
     virtual ~QueuedHandles();
-    BSResource::ErrorCode AddRequest(const char * apNameText, const BSModelDB::DBTraits::ArgsType & arArgs);
-    void AddRequestList(const BSSimpleList<const char *> & arModelList, const char * apBasePath, const BSModelDB::DBTraits::ArgsType & arArgs);
+
+    BSResource::ErrorCode AddRequest(const char *apNameText, const DBTraits::ArgsType &arArgs);
+    void AddRequestList(const BSSimpleList<const char *> &arModelList, const char *apBasePath, const DBTraits::ArgsType &arArgs);
+
 private:
-    BSModelDB::QueuedHandles & operator=(const BSModelDB::QueuedHandles &);
-    virtual void OnErrorImpl(const BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>, BSResource::EntryDBTraits<BSModelDB::DBTraits, BSResource::EntryDB<BSModelDB::DBTraits> >::CArgs>, BSResource::EntryDB<BSModelDB::DBTraits> > &, const BSFixedString &, BSResource::ErrorCode);
+    QueuedHandles(const QueuedHandles &);
+    QueuedHandles &operator=(const QueuedHandles &);
+
+    virtual void OnErrorImpl(const HandleType &, const BSFixedString &, BSResource::ErrorCode);
     virtual bool TryCompleteTask();
 };
 
+// A list of models that are kept in memory.
 class HandleListHead {
 public:
+    typedef BSResource::EntryDB<DBTraits>::HandleType HandleType;
+
     class HandleList {
     public:
-        HandleList(const BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>, BSResource::EntryDBTraits<BSModelDB::DBTraits, BSResource::EntryDB<BSModelDB::DBTraits> >::CArgs>, BSResource::EntryDB<BSModelDB::DBTraits> > && aHandle);
-        void Add(BSModelDB::HandleListHead::HandleList *);
-        void Insert(BSModelDB::HandleListHead::HandleList *);
-        static BSModelDB::HandleListHead::HandleList * AddTo(BSModelDB::HandleListHead::HandleList * apHead, const BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>, BSResource::EntryDBTraits<BSModelDB::DBTraits, BSResource::EntryDB<BSModelDB::DBTraits> >::CArgs>, BSResource::EntryDB<BSModelDB::DBTraits> > && aHandle);
-        BSModelDB::HandleListHead::HandleList * Remove(BSModelDB::HandleListHead::HandleList *, bool &);
-        const BSModelDB::HandleListHead::HandleList * QNext() const;
-        const BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>, BSResource::EntryDBTraits<BSModelDB::DBTraits, BSResource::EntryDB<BSModelDB::DBTraits> >::CArgs>, BSResource::EntryDB<BSModelDB::DBTraits> > & QHandle() const;
-        const BSModelDB::HandleListHead::HandleList * Find(const BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>, BSResource::EntryDBTraits<BSModelDB::DBTraits, BSResource::EntryDB<BSModelDB::DBTraits> >::CArgs>, BSResource::EntryDB<BSModelDB::DBTraits> > &);
-        BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>, BSResource::EntryDBTraits<BSModelDB::DBTraits, BSResource::EntryDB<BSModelDB::DBTraits> >::CArgs>, BSResource::EntryDB<BSModelDB::DBTraits> > hHandle;  // 0x0
-        BSModelDB::HandleListHead::HandleList * pNext;  // 0x8
+        HandleList(const HandleType &&aHandle) : hHandle(aHandle), pNext(0) {}
+
+        static HandleList *AddTo(HandleList *apHead, const HandleType &&aHandle) {
+            HandleList *pentry = new HandleList(std::move(aHandle));
+            if (apHead) {
+                HandleList *pold = apHead->pNext;
+                apHead->pNext = pentry;
+                pentry->pNext = pold;
+            } else {
+                apHead = pentry;
+            }
+            return apHead;
+        }
+
+        void Add(HandleList *apEntry);
+        void Insert(HandleList *apEntry);
+        HandleList *Remove(HandleList *apEntry, bool &arbRemoved);
+
+        const HandleList *QNext() const { return pNext; }
+        const HandleType &QHandle() const { return hHandle; }
+
+        const HandleList *Find(const HandleType &arHandle) {
+            const HandleList *pres = 0;
+            auto compare = [&arHandle, &pres](const HandleList &arEntry) -> bool {
+                if (arEntry.hHandle == arHandle)
+                    pres = &arEntry;
+                return !pres;
+            };
+            const HandleList *pcurr = this;
+            while (pcurr && compare(*pcurr))
+                pcurr = pcurr->pNext;
+            return pres;
+        }
+
+        HandleType hHandle;
+        HandleList *pNext;
     };
-    HandleListHead();
-    ~HandleListHead();
-    void Add(const BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>, BSResource::EntryDBTraits<BSModelDB::DBTraits, BSResource::EntryDB<BSModelDB::DBTraits> >::CArgs>, BSResource::EntryDB<BSModelDB::DBTraits> > && aHandle);
-    void Clear();
-    void Remove(BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>, BSResource::EntryDBTraits<BSModelDB::DBTraits, BSResource::EntryDB<BSModelDB::DBTraits> >::CArgs>, BSResource::EntryDB<BSModelDB::DBTraits> > &);
-    bool IsSet() const;
-    void Swap(BSModelDB::HandleListHead & arWith);
-    const BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>, BSResource::EntryDBTraits<BSModelDB::DBTraits, BSResource::EntryDB<BSModelDB::DBTraits> >::CArgs>, BSResource::EntryDB<BSModelDB::DBTraits> > & GetHandle() const;
+
+    HandleListHead() : pHead(0) {}
+    ~HandleListHead() { Clear(); }
+
+    void Add(const HandleType &&aHandle) { pHead = HandleList::AddTo(pHead, std::move(aHandle)); }
+
+    void Clear() {
+        while (pHead) {
+            HandleList *pdel = pHead;
+            pHead = pdel->pNext;
+            delete pdel;
+        }
+    }
+
+    void Remove(HandleType &arHandle);
+
+    bool IsSet() const { return pHead != 0; }
+
+    void Swap(HandleListHead &arWith) {
+        HandleList *ptemp = pHead;
+        pHead = arWith.pHead;
+        arWith.pHead = ptemp;
+    }
+
+    const HandleType &GetHandle() const { return pHead->hHandle; }
+
 private:
-    BSModelDB::HandleListHead::HandleList * pHead;  // 0x0
+    HandleList *pHead;
 };
 
 }  // namespace BSModelDB

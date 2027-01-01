@@ -38,9 +38,7 @@ public:
         : hclOperator(flag), m_boneInfluences(flag), m_boneInfluenceStartPerVertex(flag), m_boneFromSkinMeshTransforms(flag),
           m_usedBoneGroupIds(flag) {}
 
-    hclSkinOperator()
-        : hclOperator(HCL_OPERATOR_SKIN), m_skinPositions(true), m_skinNormals(true), m_skinTangents(true), m_skinBiTangents(true),
-          m_inputBufferIndex(0), m_outputBufferIndex(0), m_transformSetIndex(0) {}
+    hclSkinOperator();
 
     virtual ~hclSkinOperator();
     virtual unsigned int spuElfsSupported() const;

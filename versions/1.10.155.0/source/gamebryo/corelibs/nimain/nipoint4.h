@@ -37,7 +37,7 @@ public:
     float Y() const;
     float Z() const;
     float W() const;
-#ifdef F4_BETA
+#ifdef BETAVERSION
     bool IsGood() const;
 #endif
     __m128 QXMVector() const { return _mm_load_ps(m_pt); }

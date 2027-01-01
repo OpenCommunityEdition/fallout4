@@ -16,7 +16,7 @@ public:
 protected:
     BSGetTimeStepModifier(const BSGetTimeStepModifier &);
 public:
-    BSGetTimeStepModifier(hkFinishLoadedObjectFlag flag) : hkbModifier(flag) {}
+    BSGetTimeStepModifier(hkFinishLoadedObjectFlag flag);
     BSGetTimeStepModifier();
     virtual hkbNode * cloneNode(hkbBehaviorGraph &) const;
     virtual void update(const hkbContext &, float);

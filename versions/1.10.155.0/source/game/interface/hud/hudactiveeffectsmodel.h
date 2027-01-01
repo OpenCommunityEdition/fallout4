@@ -69,7 +69,8 @@ struct PlayerActiveEffectIconsEvent : public BSTValueEvent<PlayerActiveEffectIco
     PlayerActiveEffectIconsEvent(BSTValueEventFlag) {}
 };
 
-class HUDActiveEffectsModel : public BSTEventSink<PlayerActiveEffectChanged::Event>, public BSTEventSink<EndLoadGameEvent>, public nsUIDebug::UIDebugLogger_NoOp {
+class HUDActiveEffectsModel : public BSTEventSink<PlayerActiveEffectChanged::Event>, public BSTEventSink<EndLoadGameEvent>,
+        public nsUIDebug::UIDebugLogger_NoOp {
 public:
     typedef BSTSmallArray<PlayerActiveEffectData, 64> PlayerActiveEffects;
     HUDActiveEffectsModel();

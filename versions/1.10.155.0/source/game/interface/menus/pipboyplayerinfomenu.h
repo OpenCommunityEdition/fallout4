@@ -6,7 +6,7 @@ namespace Scaleform { namespace GFx { class Value; }}
 
 class PipboyPlayerInfoMenu : public PipboySubMenu {
 public:
-    PipboyPlayerInfoMenu(Scaleform::GFx::Value & arDataObj, Scaleform::GFx::Value & arMenuObj);
+    PipboyPlayerInfoMenu(Scaleform::GFx::Value &arDataObj, Scaleform::GFx::Value &arMenuObj);
     virtual void UpdateData();
 private:
     static const BSFixedStringCS ScaleformCurrentHealthKeySC;

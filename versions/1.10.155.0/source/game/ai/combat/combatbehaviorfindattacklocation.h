@@ -62,7 +62,10 @@ public:
     void SaveGame(BGSSaveGameBuffer * apSaveGameBuffer) const;
     void LoadGame(BGSLoadGameBuffer * apLoadGameBuffer);
     void operator=(const CombatPathingGoalPolicyFindAttackLocation & arPolicy);
-    static unsigned int GetClassType();
+    static unsigned int GetClassType() {
+        static unsigned int uiclassType = GenerateClassType("CombatPathingGoalPolicyFindAttackLocation");
+        return uiclassType;
+    }
 protected:
     unsigned int CalculateKey(const NiPoint3 & arLocation);
     NiPointer<CombatAimController> spAimController;  // 0x28

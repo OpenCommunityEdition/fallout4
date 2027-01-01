@@ -90,7 +90,9 @@ public:
     QuickContainerStateRequiresUpdate() : BSTValueEvent(true) {}
 };
 
-class HUDQuickContainerDataModel : public BSInputEventUser, public BSTEventSink<MenuOpenCloseEvent>, public BSTEventSink<HUDModeEvent>, public BSTEventSink<OpenContainerMenuEventData>, public BSTEventSink<TESContainerChangedEvent>, public BSTEventSink<ClearQuickContainerEvent>, public BSTEventSink<MenuModeChangeEvent>, public nsUIDebug::UIDebugLogger_NoOp {
+class HUDQuickContainerDataModel : public BSInputEventUser, public BSTEventSink<MenuOpenCloseEvent>, public BSTEventSink<HUDModeEvent>,
+        public BSTEventSink<OpenContainerMenuEventData>, public BSTEventSink<TESContainerChangedEvent>,
+        public BSTEventSink<ClearQuickContainerEvent>, public BSTEventSink<MenuModeChangeEvent>, public nsUIDebug::UIDebugLogger_NoOp {
 public:
     HUDQuickContainerDataModel();
     virtual ~HUDQuickContainerDataModel();

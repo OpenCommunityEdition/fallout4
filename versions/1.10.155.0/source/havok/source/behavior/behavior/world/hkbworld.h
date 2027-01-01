@@ -85,9 +85,9 @@ public:
     void stepMultithreaded(float, hkJobQueue &, hkThreadPool &);
     void beginStepMultithreaded(float);
     bool getMoreJobsMultithreaded(hkJobQueue &);
-    hkbPhysicsInterface * getPhysicsInterface() const;
+    hkbPhysicsInterface * getPhysicsInterface() const { return m_physicsInterface; }
     void setPhysicsInterface(hkbPhysicsInterface *);
-    hkbAttachmentManager * getAttachmentManager() const;
+    hkbAttachmentManager * getAttachmentManager() const { return m_attachmentManager; }
     void link(hkbCharacter *);
     void link(hkbCharacter *, hkbBehaviorGraph *);
     void unlink(hkbCharacter *);
@@ -96,16 +96,16 @@ public:
     int getVariableId(const char *) const;
     const char * getVariableName(int) const;
     const hkbSymbolLinker & getEventLinker() const;
-    hkbSymbolLinker & accessEventLinker();
-    hkbSymbolLinker & accessVariableLinker();
-    hkbSymbolLinker & accessAttributeLinker();
-    hkbSymbolLinker & accessCharacterPropertyLinker();
+    hkbSymbolLinker & accessEventLinker() { return m_eventLinker; }
+    hkbSymbolLinker & accessVariableLinker() { return m_variableLinker; }
+    hkbSymbolLinker & accessAttributeLinker() { return m_attributeLinker; }
+    hkbSymbolLinker & accessCharacterPropertyLinker() { return m_characterPropertyLinker; }
     unsigned int isMultithreading() const;
     hkbSharedEventQueue * getSharedEventQueue() const;
-    int getScriptDebuggerPort() const;
+    int getScriptDebuggerPort() const { return m_scriptDebuggerPort; }
     void setUnloadedAnimationListener(hkbUnloadedAnimationListener *);
-    hkbUnloadedAnimationListener * getUnloadedAnimationListener() const;
-    float getBaseTimestep() const;
+    hkbUnloadedAnimationListener * getUnloadedAnimationListener() const { return m_unloadedAnimationListener; }
+    float getBaseTimestep() const { return m_baseTimestep; }
     void setBaseTimestep(float);
     hkpWorld * getPhysicsWorld() const;
     void setPhysicsWorld(hkpWorld *);

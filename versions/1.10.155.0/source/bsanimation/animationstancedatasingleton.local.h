@@ -1,4 +1,5 @@
 #pragma once
+#include "bsanimation/animationstancedata.h"
 #include "bsanimation/bsanimationdbdata.h"
 #include "bsanimation/bssubgraphdatatypes.h"
 #include "bscore/bsreadwritelock.h"
@@ -29,7 +30,7 @@ private:
 
 class AnimationStanceDataSingletonDBData : public BSAnimationDBData {
 public:
-    AnimationStanceDataSingletonDBData();
+    AnimationStanceDataSingletonDBData() {}
     virtual ~AnimationStanceDataSingletonDBData();
 private:
     virtual const BSFixedString & GetDBDataTypeImpl() const;

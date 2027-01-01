@@ -23,7 +23,7 @@ public:
 protected:
     hkbHoldFromBlendingTransitionEffect(const hkbHoldFromBlendingTransitionEffect &);
 public:
-    hkbHoldFromBlendingTransitionEffect() : m_heldFromPose(0), m_heldFromPoseSize(0), m_heldFromSkeleton(0) {}
+    hkbHoldFromBlendingTransitionEffect();
     virtual void activate(const hkbContext &);
     virtual void update(const hkbContext &, float);
     virtual void deactivate(const hkbContext &);

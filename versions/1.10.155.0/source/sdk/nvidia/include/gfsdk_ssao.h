@@ -1,5 +1,6 @@
 #pragma once
 #include <d3d11.h>
+#include <string.h>
 
 struct D3D12_BLEND_DESC;
 struct GFSDK_SSAO_InputData_D3D11;
@@ -15,7 +16,7 @@ struct ID3D12GraphicsCommandList;
 struct ID3D12Resource;
 
 struct GFSDK_SSAO_Version {
-    GFSDK_SSAO_Version();
+    GFSDK_SSAO_Version() : Major(3), Minor(0), Branch(1), Revision(20004593) {}
     unsigned int Major;  // 0x0
     unsigned int Minor;  // 0x4
     unsigned int Branch;  // 0x8
@@ -120,18 +121,20 @@ struct GFSDK_SSAO_Texture_GL {
 
 struct GFSDK_SSAO_Float4x4 {
     GFSDK_SSAO_Float4x4(const float *);
-    GFSDK_SSAO_Float4x4();
+    GFSDK_SSAO_Float4x4() {
+        memset(Array, 0, sizeof(Array));
+    }
     float Array[16];  // 0x0
 };
 
 struct GFSDK_SSAO_Matrix {
-    GFSDK_SSAO_Matrix();
+    GFSDK_SSAO_Matrix() : Layout(GFSDK_SSAO_ROW_MAJOR_ORDER) {}
     GFSDK_SSAO_Float4x4 Data;  // 0x0
     GFSDK_SSAO_MatrixLayout Layout;  // 0x40
 };
 
 struct GFSDK_SSAO_InputViewport {
-    GFSDK_SSAO_InputViewport();
+    GFSDK_SSAO_InputViewport() : Enable(false), TopLeftX(0), TopLeftY(0), Width(0), Height(0), MinDepth(0.f), MaxDepth(1.f) {}
     unsigned int Enable;  // 0x0
     unsigned int TopLeftX;  // 0x4
     unsigned int TopLeftY;  // 0x8
@@ -142,7 +145,7 @@ struct GFSDK_SSAO_InputViewport {
 };
 
 struct GFSDK_SSAO_InputDepthData {
-    GFSDK_SSAO_InputDepthData();
+    GFSDK_SSAO_InputDepthData() : DepthTextureType(GFSDK_SSAO_HARDWARE_DEPTHS), MetersToViewSpaceUnits(1.f) {}
     GFSDK_SSAO_DepthTextureType DepthTextureType;  // 0x0
     GFSDK_SSAO_Matrix ProjectionMatrix;  // 0x4
     float MetersToViewSpaceUnits;  // 0x48
@@ -154,7 +157,7 @@ struct GFSDK_SSAO_InputDepthData_D3D12 : public GFSDK_SSAO_InputDepthData {
 };
 
 struct GFSDK_SSAO_InputDepthData_D3D11 : public GFSDK_SSAO_InputDepthData {
-    GFSDK_SSAO_InputDepthData_D3D11();
+    GFSDK_SSAO_InputDepthData_D3D11() : pFullResDepthTextureSRV(NULL) {}
     ID3D11ShaderResourceView * pFullResDepthTextureSRV;  // 0x68
 };
 
@@ -163,7 +166,7 @@ struct GFSDK_SSAO_InputDepthData_GL : public GFSDK_SSAO_InputDepthData {
 };
 
 struct GFSDK_SSAO_InputNormalData {
-    GFSDK_SSAO_InputNormalData();
+    GFSDK_SSAO_InputNormalData() : Enable(false), DecodeScale(1.f), DecodeBias(0.f) {}
     unsigned int Enable;  // 0x0
     GFSDK_SSAO_Matrix WorldToViewMatrix;  // 0x4
     float DecodeScale;  // 0x48
@@ -175,7 +178,7 @@ struct GFSDK_SSAO_InputNormalData_D3D12 : public GFSDK_SSAO_InputNormalData {
 };
 
 struct GFSDK_SSAO_InputNormalData_D3D11 : public GFSDK_SSAO_InputNormalData {
-    GFSDK_SSAO_InputNormalData_D3D11();
+    GFSDK_SSAO_InputNormalData_D3D11() : pFullResNormalTextureSRV(NULL) {}
     ID3D11ShaderResourceView * pFullResNormalTextureSRV;  // 0x50
 };
 
@@ -199,20 +202,20 @@ struct GFSDK_SSAO_InputData_GL {
 };
 
 struct GFSDK_SSAO_BackgroundAO {
-    GFSDK_SSAO_BackgroundAO();
+    GFSDK_SSAO_BackgroundAO() : Enable(false), BackgroundViewDepth(0.f) {}
     unsigned int Enable;  // 0x0
     float BackgroundViewDepth;  // 0x4
 };
 
 struct GFSDK_SSAO_DepthThreshold {
-    GFSDK_SSAO_DepthThreshold();
+    GFSDK_SSAO_DepthThreshold() : Enable(false), MaxViewDepth(0.f), Sharpness(100.f) {}
     unsigned int Enable;  // 0x0
     float MaxViewDepth;  // 0x4
     float Sharpness;  // 0x8
 };
 
 struct GFSDK_SSAO_BlurSharpnessProfile {
-    GFSDK_SSAO_BlurSharpnessProfile();
+    GFSDK_SSAO_BlurSharpnessProfile() : Enable(false), ForegroundSharpnessScale(4.f), ForegroundViewDepth(0.f), BackgroundViewDepth(1.f) {}
     unsigned int Enable;  // 0x0
     float ForegroundSharpnessScale;  // 0x4
     float ForegroundViewDepth;  // 0x8
@@ -220,7 +223,7 @@ struct GFSDK_SSAO_BlurSharpnessProfile {
 };
 
 struct GFSDK_SSAO_BlurParameters {
-    GFSDK_SSAO_BlurParameters();
+    GFSDK_SSAO_BlurParameters() : Enable(true), Radius(GFSDK_SSAO_BLUR_RADIUS_4), Sharpness(4.f) {}
     unsigned int Enable;  // 0x0
     GFSDK_SSAO_BlurRadius Radius;  // 0x4
     float Sharpness;  // 0x8
@@ -228,7 +231,7 @@ struct GFSDK_SSAO_BlurParameters {
 };
 
 struct GFSDK_SSAO_OutputParameters {
-    GFSDK_SSAO_OutputParameters();
+    GFSDK_SSAO_OutputParameters() : BlendMode(GFSDK_SSAO_OVERWRITE_RGB) {}
     GFSDK_SSAO_BlendMode BlendMode;  // 0x0
 };
 
@@ -239,7 +242,7 @@ struct GFSDK_SSAO_CustomBlendState_D3D12 {
 };
 
 struct GFSDK_SSAO_CustomBlendState_D3D11 {
-    GFSDK_SSAO_CustomBlendState_D3D11();
+    GFSDK_SSAO_CustomBlendState_D3D11() : pBlendState(NULL), pBlendFactor(NULL) {}
     ID3D11BlendState * pBlendState;  // 0x0
     const float * pBlendFactor;  // 0x8
 };
@@ -276,7 +279,7 @@ struct GFSDK_SSAO_OutputParameters_D3D12 : public GFSDK_SSAO_OutputParameters {
 };
 
 struct GFSDK_SSAO_OutputParameters_D3D11 : public GFSDK_SSAO_OutputParameters {
-    GFSDK_SSAO_OutputParameters_D3D11();
+    GFSDK_SSAO_OutputParameters_D3D11() : MSAAMode(GFSDK_SSAO_PER_PIXEL_AO) {}
     GFSDK_SSAO_CustomBlendState_D3D11 CustomBlendState;  // 0x8
     GFSDK_SSAO_MSAAMode MSAAMode;  // 0x18
 };
@@ -286,7 +289,9 @@ struct GFSDK_SSAO_OutputParameters_GL : public GFSDK_SSAO_OutputParameters {
 };
 
 struct GFSDK_SSAO_Parameters {
-    GFSDK_SSAO_Parameters();
+    GFSDK_SSAO_Parameters()
+        : Radius(1.f), Bias(0.1f), DetailAO(0.f), CoarseAO(1.f), PowerExponent(2.f), DepthStorage(GFSDK_SSAO_FP16_VIEW_DEPTHS),
+          DepthClampMode(GFSDK_SSAO_CLAMP_TO_EDGE) {}
     float Radius;  // 0x0
     float Bias;  // 0x4
     float DetailAO;  // 0x8

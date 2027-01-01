@@ -5,12 +5,12 @@
 #include "bsmain/bspointerhandle.h"
 #include "game/ai/combat/combatbehaviortree.h"
 #include "game/ai/combat/combatpath.h"
+#include "shared/misc/handlemanager.h"
 
 class Actor;
 class BGSLoadGameBuffer;
 class BGSSaveGameBuffer;
 class CombatPath;
-class HandleManager;
 class TESObjectREFR;
 template <class T, class U> class BSPointerHandle;
 template <class T, class U> class BSPointerHandleManagerInterface;

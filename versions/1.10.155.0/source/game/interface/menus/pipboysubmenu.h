@@ -1,8 +1,12 @@
 #pragma once
+#include "bscore/bsassert.h"
 #include "bscore/bstevent.h"
 #include "bssystem/bsfixedstring.h"
 #include "game/interface/pipboyobject.h"
 #include "scaleform/gfx/gfx_player.h"
+
+#undef BS_FILE
+#define BS_FILE "g:\\_f4\\code\\gamesln\\game\\interface\\menus\\PipboySubMenu.h"
 
 class BSFixedString;
 class BSFixedStringCS;
@@ -21,7 +25,8 @@ public:
     PipboySubMenu(Scaleform::GFx::Value &arDataObj, Scaleform::GFx::Value &arMenuObj);
     static void UpdateStringDataEntryIfPresent(const PipboyObject *, const BSFixedString &, const BSFixedStringCS &, Scaleform::GFx::Value &);
 
-    static void UpdateCSStringDataEntryIfPresent(const PipboyObject *apDataSource, const BSFixedString &aKeyToUse, const BSFixedStringCS &aScaleformKeyToUse, Scaleform::GFx::Value &rValueToModify) {
+    static void UpdateCSStringDataEntryIfPresent(const PipboyObject *apDataSource, const BSFixedString &aKeyToUse,
+                                                 const BSFixedStringCS &aScaleformKeyToUse, Scaleform::GFx::Value &rValueToModify) {
         const PipboyPrimitiveValue<BSFixedStringCS> *pEntry = apDataSource->GetPrimitiveMember<BSFixedStringCS>(aKeyToUse);
         if (pEntry)
             rValueToModify.SetMember(aScaleformKeyToUse.QString(), Scaleform::GFx::Value(static_cast<BSFixedStringCS>(*pEntry).QString()));
@@ -29,8 +34,10 @@ public:
 
     static void UpdateStringDataEntry(const PipboyObject *, const BSFixedString &, const BSFixedStringCS &, Scaleform::GFx::Value &);
 
-    static void UpdateCSStringDataEntry(const PipboyObject *apDataSource, const BSFixedString &aKeyToUse, const BSFixedStringCS &aScaleformKeyToUse, Scaleform::GFx::Value &rValueToModify) {
+    static void UpdateCSStringDataEntry(const PipboyObject *apDataSource, const BSFixedString &aKeyToUse,
+                                        const BSFixedStringCS &aScaleformKeyToUse, Scaleform::GFx::Value &rValueToModify) {
         const PipboyPrimitiveValue<BSFixedStringCS> *pEntry = apDataSource->GetPrimitiveMember<BSFixedStringCS>(aKeyToUse);
+        BSASSERT(116, pEntry, "Missing BSFixedStringCS field in the data structure");
         rValueToModify.SetMember(aScaleformKeyToUse.QString(), Scaleform::GFx::Value(static_cast<BSFixedStringCS>(*pEntry).QString()));
     }
 
@@ -46,6 +53,7 @@ public:
     static void UpdateSimpleDataEntry(const PipboyObject *apDataSource, const BSFixedString &aKeyToUse,
                                       const BSFixedStringCS &aScaleformKeyToUse, Scaleform::GFx::Value &arDestObject) {
         const PipboyPrimitiveValue<PipboyType> *pEntry = apDataSource->GetPrimitiveMember<PipboyType>(aKeyToUse);
+        BSASSERT(129, pEntry, "Missing field in the data structure");
         arDestObject.SetMember(aScaleformKeyToUse.QString(), Scaleform::GFx::Value(static_cast<FlashType>(*pEntry)));
     }
 

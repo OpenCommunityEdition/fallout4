@@ -26,7 +26,9 @@ public:
     virtual void Call(const Scaleform::GFx::FunctionHandler::Params &params);
     virtual void PreDisplay();
     static void ShowGenericMenu(const char *apFileName, const char *apAnimName);
-    static void ShowGenericMenu(const char *apFileName, const char *apAnimName, const char *apAnimCloseName, unsigned int auiOnPipboyFlag, unsigned int auiScaleMode, TESObjectREFR *apObjectREFR, const char *apMenuName, bool abSkipPipboyDefaultOpen, bool abSkipPipboyDefaultClose);
+    static void ShowGenericMenu(const char *apFileName, const char *apAnimName, const char *apAnimCloseName, unsigned int auiOnPipboyFlag,
+                                unsigned int auiScaleMode, TESObjectREFR *apObjectREFR, const char *apMenuName,
+                                bool abSkipPipboyDefaultOpen, bool abSkipPipboyDefaultClose);
     static void ShowPipboyPlugin();
     static void ShowPipboyBootSequence(const BSFixedString &astrAnimName);
     static void ProcessConsoleLog();

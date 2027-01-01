@@ -15,11 +15,15 @@ class hknpMaterialLibrary : public hkReferencedObject {
 public:
     struct MaterialAddedSignal : public hkSignal1<hknpMaterialId> {
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(MaterialAddedSignal);
+        template <class T>
+        hkSlot *implicitSubscribe(T *, const char *);
         MaterialAddedSignal(const MaterialAddedSignal &);
         MaterialAddedSignal();
     };
     struct MaterialModifiedSignal : public hkSignal1<hknpMaterialId> {
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(MaterialModifiedSignal);
+        template <class T>
+        hkSlot *implicitSubscribe(T *, const char *);
         MaterialModifiedSignal(const MaterialModifiedSignal &);
         MaterialModifiedSignal();
     };

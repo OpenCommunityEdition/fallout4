@@ -122,6 +122,10 @@ public:
     };
     typedef hkFlags<AdditionFlagsEnum, unsigned char> AdditionFlags;
     HK_DECLARE_CLASS_ALLOCATOR(hknpWorld);
+    template <class T>
+    T*getBodyProperty(hknpBodyId, unsigned short) const;
+    template <class T>
+    void setBodyProperty(hknpBodyId, unsigned short, const T &);
     hknpWorld(const hknpWorldCinfo &);
     virtual ~hknpWorld();
     void setGravity(const hkVector4f &);

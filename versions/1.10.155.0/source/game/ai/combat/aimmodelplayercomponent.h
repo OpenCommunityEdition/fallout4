@@ -6,9 +6,9 @@
 #include "gamebryo/corelibs/nimain/nipoint2.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
+#include "shared/misc/handlemanager.h"
 
 class Actor;
-class HandleManager;
 template <class T, class U> class BSPointerHandle;
 template <class T, class U> class BSPointerHandleManagerInterface;
 template <int T, int U> class BSUntypedPointerHandle;

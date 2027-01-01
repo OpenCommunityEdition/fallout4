@@ -131,8 +131,8 @@ public:
     virtual ~IAnimationGraphManagerLoadingTask();
     virtual bool Process();
     bool AttemptForceProcess();
-    bool QCompleted() const;
-    bool QAborted() const;
+    bool QCompleted() const { return uiState == 3; }
+    bool QAborted() const { return uiState == 4; }
     void CancelLoadingTask();
 private:
     IAnimationGraphManagerLoadingTask(const IAnimationGraphManagerLoadingTask &);

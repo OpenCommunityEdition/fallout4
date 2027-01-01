@@ -12,7 +12,7 @@ class hkbGravityModifier : public hkbModifier {
 public:
     HK_DECLARE_CLASS_ALLOCATOR(hkbGravityModifier);
     static const hkClass & staticClass();
-    hkbGravityModifier(hkFinishLoadedObjectFlag flag) : hkbModifier(flag) {}
+    hkbGravityModifier(hkFinishLoadedObjectFlag flag);
     hkbGravityModifier();
     virtual void activate(const hkbContext &);
     virtual void update(const hkbContext &, float);

@@ -120,12 +120,14 @@ public:
     BGSSaveLoadStatsMap(unsigned int auiOutputStats);
     virtual ~BGSSaveLoadStatsMap();
     static void OutputSaveLoadStats(const char *apSaveFileName, unsigned int auiOutputStats);
-    bool CheckOutputStats(SAVE_GAME_DEBUG_FLAGS aeOutputStatFlag) { return (uiOutputStats &aeOutputStatFlag) != 0; }
+    bool CheckOutputStats(SAVE_GAME_DEBUG_FLAGS aeOutputStatFlag) { return (uiOutputStats & aeOutputStatFlag) != 0; }
 
 protected:
     void SetFile(BSFile *apFile) { pFile = apFile; }
     void CloseFile();
-    void AddForm(unsigned int aiFormID, TESForm *apForm, ENUM_FORM_ID aeFormType, BGSChangeFlags aiChangeFlags, unsigned int aiSize, unsigned int auiCompressedSize, unsigned int aiOverhead, unsigned int aiDebugOverhead, unsigned char acVersion, bool abUnloaded);
+    void AddForm(unsigned int aiFormID, TESForm *apForm, ENUM_FORM_ID aeFormType, BGSChangeFlags aiChangeFlags, unsigned int aiSize,
+                 unsigned int auiCompressedSize, unsigned int aiOverhead, unsigned int aiDebugOverhead, unsigned char acVersion,
+                 bool abUnloaded);
     void AddUnloadedForm(TESForm *apForm, const BGSFormChanges &arChanges);
     void BuildStatsMap();
     void OutputStats();

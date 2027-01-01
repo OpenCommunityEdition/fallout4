@@ -43,11 +43,11 @@ public:
     hkbBindable() : m_areBindablesCached(false), m_hasEnableChanged(false) {}
     virtual ~hkbBindable();
     void setVariableBindings(hkbVariableBindingSet *);
-    hkbVariableBindingSet * getVariableBindings() const;
+    hkbVariableBindingSet * getVariableBindings() const { return m_variableBindingSet; }
     bool hasBindings() const;
-    bool hasEnableChanged() const;
+    bool hasEnableChanged() const { return m_hasEnableChanged; }
     void orHasEnableChanged(bool);
-    void clearHasEnableChanged();
+    void clearHasEnableChanged() { m_hasEnableChanged = false; }
 protected:
     static unsigned int copyVariablesToMembersInternal(hkbBindable *, hkbSyncVariableSetup &, hkbVariableBindingSet &, hkbBehaviorGraph &, bool);
     static void copyVariableToEnableInternal(hkbBindable *, hkbSyncVariableSetup &, hkbVariableBindingSet &, hkbBehaviorGraph &);

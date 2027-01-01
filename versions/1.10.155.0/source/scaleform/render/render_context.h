@@ -96,8 +96,11 @@ public:
     void AddToPropagate();
     Scaleform::Render::ContextImpl::Entry * GetParent() const;
     void SetParent(Scaleform::Render::ContextImpl::Entry *);
-    void AddRef();
-    void Release();
+    void AddRef() { ++RefCount; }
+    void Release() {
+        if (--RefCount == 0)
+            destroyHelper();
+    }
     Scaleform::Render::ContextImpl::Context * GetContext() const;
 protected:
     union {

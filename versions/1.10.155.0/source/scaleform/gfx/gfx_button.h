@@ -55,7 +55,7 @@ public:
     virtual ~Button();
     virtual void AdvanceFrame(bool, float);
     virtual void OnEventLoad();
-    virtual Scaleform::GFx::CharacterDef::CharacterDefType GetType() const;
+    virtual Scaleform::GFx::CharacterDef::CharacterDefType GetType() const { return Scaleform::GFx::CharacterDef::Button; }
     virtual Scaleform::Render::Rect<float> GetBounds(const Scaleform::Render::Matrix2x4<float> &) const;
     virtual Scaleform::GFx::CharacterDef * GetCharacterDef() const;
     Scaleform::Render::Rect<float> GetRectBounds(const Scaleform::Render::Matrix2x4<float> &, Scaleform::GFx::DisplayObjectBase *) const;
@@ -80,7 +80,7 @@ public:
     void CreateCharacters();
     const Scaleform::GFx::AvmButtonBase * GetAvmButton() const;
     Scaleform::GFx::AvmButtonBase * GetAvmButton();
-    Scaleform::GFx::ButtonDef * GetButtonDef() const;
+    Scaleform::GFx::ButtonDef * GetButtonDef() const { return pDef; }
     Scaleform::Render::Rect<float> GetBoundsOfRecord(const Scaleform::Render::Matrix2x4<float> &, Scaleform::GFx::DisplayObjectBase *) const;
     Scaleform::Render::Rect<float> GetBoundsOfState(const Scaleform::Render::Matrix2x4<float> &, Scaleform::GFx::Button::ButtonState) const;
     Scaleform::GFx::Button::StateCharacters & GetCharacters(Scaleform::GFx::Button::ButtonState);
@@ -93,7 +93,7 @@ public:
     void SwitchState();
     void UnloadCharactersForState(Scaleform::GFx::Button::ButtonState);
     void ClearRenderTreeForState(Scaleform::GFx::Button::ButtonState);
-    Scaleform::GFx::Button::ButtonState GetCurrentState() const;
+    Scaleform::GFx::Button::ButtonState GetCurrentState() const { return GetButtonState(MouseState); }
     static Scaleform::GFx::Button::ButtonState GetButtonState(Scaleform::GFx::ButtonRecord::MouseState);
 protected:
     Scaleform::GFx::ButtonDef * pDef;  // 0xd8

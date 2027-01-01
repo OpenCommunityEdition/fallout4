@@ -40,13 +40,21 @@ public:
     bool CalculateFloatingMarkerPositionAndVisiblity(const Scaleform::Render::Rect<float> &visibleRect);
     bool FloatingMarkerCanBeVisible(float fdist) const;
     float CalculateFloatingQuestMarkerAlpha() const;
-    bool IsQuestMarker() const;
+
+    bool IsQuestMarker() const {
+        return eMarkerIconType == MIT_MARKER_QUEST || eMarkerIconType == MIT_MARKER_QUEST_DOOR;
+    }
+
     bool IsEnemyMarker() const;
     bool QIsHostile() const { return bHostile; }
     bool IsLocationMarker() const { return eMarkerIconType == MIT_MARKER_LOCATIONS; }
     bool IsTargetTypeValid() const { return eMarkerIconType != MIT_MARKER_INVALID; }
     void SetMarkerDataInvalid() { eMarkerIconType = MIT_MARKER_INVALID; }
-    bool DisplaysMarkerDistance() const;
+
+    bool DisplaysMarkerDistance() const {
+        return eMarkerIconType == MIT_MARKER_QUEST || eMarkerIconType == MIT_MARKER_QUEST_DOOR || eMarkerIconType == MIT_MARKER_PLAYERSET;
+    }
+
     bool IgnoreHeightDifference() const { return eMarkerIconType == MIT_MARKER_PLAYERSET; }
     static float fMarkerRevealDistSqr;
     static float fMarkerFullAlphaDistanceSqr;

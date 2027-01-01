@@ -20,13 +20,14 @@ template <class T> class BSTEventSource;
 namespace PlayerCharacterQuestEvent { struct Event; }
 namespace TESQuestEvent { struct Event; }
 
-class PipboyQuestData : public PipboyDataGroup, public BSTEventSink<PlayerCharacterQuestEvent::Event>, public BSTEventSink<TESQuestEvent::Event> {
+class PipboyQuestData : public PipboyDataGroup, public BSTEventSink<PlayerCharacterQuestEvent::Event>,
+        public BSTEventSink<TESQuestEvent::Event> {
 public:
     typedef BSTTuple<TESQuest *, unsigned __int64> QuestKey;
 private:
     PipboyQuestData(const PipboyQuestData &);
 public:
-    PipboyQuestData(PipboyThrottleManager & arThrottleManager, PipboyArray & arQuestArray);
+    PipboyQuestData(PipboyThrottleManager &arThrottleManager, PipboyArray &arQuestArray);
 
     template <class Functor>
     void ForEachQuest(const Functor &arFunc) const {
@@ -55,22 +56,23 @@ protected:
     virtual BSEventNotifyControl ProcessEvent(const TESQuestEvent::Event &, BSTEventSource<TESQuestEvent::Event> *);
     virtual BSEventNotifyControl ProcessEvent(const PlayerCharacterQuestEvent::Event &, BSTEventSource<PlayerCharacterQuestEvent::Event> *);
 private:
-    PipboyObject * GenerateMiscQuest();
-    PipboyObject * GenerateStandardQuest(const BGSInstancedQuestObjective * apQuestObjective);
-    PipboyObject * CreateQuest(const BGSInstancedQuestObjective * apQuestObjective);
-    void PopulateObjectivesData(const int aiQuestId, const unsigned int aiInstanceId, PipboyArray * apObjectiveArray);
-    PipboyObject * GetQuest(const BSTTuple<TESQuest *, unsigned __int64> & arQuestKey);
-    PipboyObject * GetObjective(const BGSInstancedQuestObjective * apQuestObjective, PipboyObject * apQuestStructure);
-    static bool GetQuestTargetInfo(const BGSInstancedQuestObjective & apQuestObjective, int & ariFormId);
-    void UpdateQuestTarget(const BGSInstancedQuestObjective * apQuestObjective);
-    void RemoveQuestObjective(const BGSInstancedQuestObjective * apQuestObjective, PipboyObject * apQuestData);
-    void RemoveQuest(const BGSInstancedQuestObjective * apQuestObjective);
-    void AddObjectiveToQuest(const BGSInstancedQuestObjective & arQuestObjective, PipboyArray * apObjectiveDataArray);
-    void SetObjectiveToPipboyData(const BGSInstancedQuestObjective & arQuestObjective, PipboyObject & arObjectiveStructure, bool abIsOrObjective);
-    void UpdateObjective(const BGSInstancedQuestObjective & arQuestObjective, PipboyObject & arObjectiveStructure);
-    static bool IsMiscQuest(const TESQuest * apQuest);
-    static bool IsMiscObjective(const BGSInstancedQuestObjective * apObjective);
-    static BSTTuple<TESQuest *, unsigned __int64> GetQuestKey(const BGSInstancedQuestObjective * apQuestObjective);
+    PipboyObject *GenerateMiscQuest();
+    PipboyObject *GenerateStandardQuest(const BGSInstancedQuestObjective *apQuestObjective);
+    PipboyObject *CreateQuest(const BGSInstancedQuestObjective *apQuestObjective);
+    void PopulateObjectivesData(const int aiQuestId, const unsigned int aiInstanceId, PipboyArray *apObjectiveArray);
+    PipboyObject *GetQuest(const BSTTuple<TESQuest *, unsigned __int64> &arQuestKey);
+    PipboyObject *GetObjective(const BGSInstancedQuestObjective *apQuestObjective, PipboyObject *apQuestStructure);
+    static bool GetQuestTargetInfo(const BGSInstancedQuestObjective &apQuestObjective, int &ariFormId);
+    void UpdateQuestTarget(const BGSInstancedQuestObjective *apQuestObjective);
+    void RemoveQuestObjective(const BGSInstancedQuestObjective *apQuestObjective, PipboyObject *apQuestData);
+    void RemoveQuest(const BGSInstancedQuestObjective *apQuestObjective);
+    void AddObjectiveToQuest(const BGSInstancedQuestObjective &arQuestObjective, PipboyArray *apObjectiveDataArray);
+    void SetObjectiveToPipboyData(const BGSInstancedQuestObjective &arQuestObjective, PipboyObject &arObjectiveStructure,
+                                  bool abIsOrObjective);
+    void UpdateObjective(const BGSInstancedQuestObjective &arQuestObjective, PipboyObject &arObjectiveStructure);
+    static bool IsMiscQuest(const TESQuest *apQuest);
+    static bool IsMiscObjective(const BGSInstancedQuestObjective *apObjective);
+    static BSTTuple<TESQuest *, unsigned __int64> GetQuestKey(const BGSInstancedQuestObjective *apQuestObjective);
     void operator=(const PipboyQuestData &);
 public:
     static const BSFixedString TextKeySC;
@@ -89,7 +91,7 @@ public:
     static const BSFixedString ObjectiveOrKeySC;
 private:
     static const BSTTuple<TESQuest *, unsigned __int64> MiscQuestKeySC;
-    unsigned int uiSortIndex;  // 0xa8
-    PipboyArray & rQuestArray;  // 0xb0
-    BSTHashMap<BSTTuple<TESQuest *, unsigned __int64>, BSTArray<BGSInstancedQuestObjective, BSTArrayHeapAllocator> *, BSTDefaultScatterTable> ObjectivesByQuest;  // 0xb8
+    unsigned int uiSortIndex;
+    PipboyArray &rQuestArray;
+    BSTHashMap<BSTTuple<TESQuest *, unsigned __int64>, BSTArray<BGSInstancedQuestObjective, BSTArrayHeapAllocator> *, BSTDefaultScatterTable> ObjectivesByQuest;
 };

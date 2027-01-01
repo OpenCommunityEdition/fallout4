@@ -22,9 +22,11 @@ public:
     virtual bool GetClass(const char *asName, UnlinkedTypes::Object &arUnlinkedClass);
 protected:
     CompiledScriptLoader &operator=(const CompiledScriptLoader &);
-    bool VersionOlderThan(unsigned char ucTargetMajor, unsigned char ucTargetMinor);
-    bool QLoadDebugInfo() const;
-    bool QLoadDocStrings() const;
+    bool VersionOlderThan(unsigned char ucTargetMajor, unsigned char ucTargetMinor) {
+        return ucFileMajorVersion < ucTargetMajor || (ucFileMajorVersion == ucTargetMajor && ucFileMinorVersion < ucTargetMinor);
+    }
+    bool QLoadDebugInfo() const { return (ucLoadFlags & ucLoadDebugInfoFlagC) != 0; }
+    bool QLoadDocStrings() const { return QLoadDebugInfo() && (ucLoadFlags & ucLoadDocStringsFlagC) != 0; }
     bool ReadDocString(BSFixedString &arsString);
     bool ReadHeader(UnlinkedTypes::Object &arUnlinkedClass);
     bool ReadStringTable();
@@ -39,8 +41,8 @@ protected:
     bool ReadFunction(BSFixedString &arsName, UnlinkedTypes::Function *& arpResult);
     bool ReadFunctionData(const BSFixedString &asName, UnlinkedTypes::Function *& arpResult);
     void VerifyFunctionSignatures(UnlinkedTypes::Object &arUnlinkedClass);
-    static const unsigned char ucLoadDebugInfoFlagC;
-    static const unsigned char ucLoadDocStringsFlagC;
+    static const unsigned char ucLoadDebugInfoFlagC = 1;
+    static const unsigned char ucLoadDocStringsFlagC = 2;
     ErrorLogger &rErrorHandler;
     BSTSmartPointer<IStore, BSTSmartPointerIntrusiveRefCount> pScriptStore;
     Internal::ReadableStringTable StringTable;

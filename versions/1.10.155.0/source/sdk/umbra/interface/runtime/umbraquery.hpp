@@ -11,7 +11,7 @@ struct Frustum {
         ORTHOGRAPHIC,
     };
     Frustum(float, float, float, float);
-    Frustum();
+    Frustum() : left(0.f), right(0.f), top(0.f), bottom(0.f), zNear(0.f), zFar(0.f), type(PERSPECTIVE) {}
     float left;  // 0x0
     float right;  // 0x4
     float top;  // 0x8
@@ -117,7 +117,9 @@ public:
     OcclusionBuffer(const Umbra::OcclusionBuffer &);
     OcclusionBuffer();
     Umbra::OcclusionBuffer & operator=(const Umbra::OcclusionBuffer &);
-    bool isAABBVisible(const Umbra::Vector3 & mn, const Umbra::Vector3 & mx) const;
+    bool isAABBVisible(const Vector3 &mn, const Vector3 &mx) const {
+        return testAABBVisibility(mn, mx, 0, 0) != OCCLUDED;
+    }
     Umbra::OcclusionBuffer::VisibilityTestResult testAABBVisibility(const Umbra::Vector3 &, const Umbra::Vector3 &, unsigned int, float *) const;
     bool isAARectVisible(const Umbra::Vector2 &, const Umbra::Vector2 &, float) const;
     Umbra::OcclusionBuffer::VisibilityTestResult testAARectVisibility(const Umbra::Vector2 &, const Umbra::Vector2 &, float, unsigned int) const;

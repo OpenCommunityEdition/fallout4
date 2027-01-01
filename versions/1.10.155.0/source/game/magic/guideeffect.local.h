@@ -24,9 +24,9 @@ struct ClosestQuestTarget {
     ClosestQuestTarget();
     ClosestQuestTarget & operator=(const ClosestQuestTarget &);
     bool operator==(const ClosestQuestTarget &) const;
-    TESQuest * pQuest;  // 0x0
-    TESQuestTarget * pTarget;  // 0x8
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hTrackingRef;  // 0x10
+    TESQuest *pQuest;
+    TESQuestTarget *pTarget;
+    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hTrackingRef;
 };
 
 namespace {
@@ -34,32 +34,32 @@ namespace {
 class FindNearestObjectiveFunctor {
 public:
     FindNearestObjectiveFunctor();
-    TESQuestTarget * QClosestQuestTarget() const;
-    TESQuest * QClosestQuest() const;
+    TESQuestTarget *QClosestQuestTarget() const;
+    TESQuest *QClosestQuest() const;
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > QClosestTrackingRef() const;
-    BSContainer::ForEachResult operator()(TESQuest * const &, QuestTargetArray *);
+    BSContainer::ForEachResult operator()(TESQuest *const &, QuestTargetArray *);
 private:
-    TESQuest * pClosestQuest;  // 0x0
-    TESQuestTarget * pClosestQuestTarget;  // 0x8
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hClosestTrackingRef;  // 0x10
-    float fClosestDistance;  // 0x14
+    TESQuest *pClosestQuest;
+    TESQuestTarget *pClosestQuestTarget;
+    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hClosestTrackingRef;
+    float fClosestDistance;
 };
 
 }  // namespace
 
 class GuideEffect : public ActiveEffect {
 public:
-    GuideEffect(Actor * apCaster, MagicItem * apSpell, EffectItem * apEffect);
-    static bool CheckTarget(ActiveEffectFactory::CheckTargetArgs & arArgs);
-    static ActiveEffect * Instantiate(Actor * apCaster, MagicItem * apSpell, EffectItem * apEffect);
-    virtual void SaveGame(BGSSaveFormBuffer * apSaveGameBuffer) const;
-    virtual void LoadGame(BGSLoadFormBuffer * apLoadGameBuffer);
+    GuideEffect(Actor *apCaster, MagicItem *apSpell, EffectItem *apEffect);
+    static bool CheckTarget(ActiveEffectFactory::CheckTargetArgs &arArgs);
+    static ActiveEffect *Instantiate(Actor *apCaster, MagicItem *apSpell, EffectItem *apEffect);
+    virtual void SaveGame(BGSSaveFormBuffer *apSaveGameBuffer) const;
+    virtual void LoadGame(BGSLoadFormBuffer *apLoadGameBuffer);
 protected:
     virtual void Start();
     virtual void Update(float);
     virtual void Finish();
 private:
-    bool CreateGuide(TESObjectREFR * apTarget);
-    ClosestQuestTarget closestTarget;  // 0x98
-    BSTArray<BSPointerHandle<Hazard, BSUntypedPointerHandle<21, 5> >, BSTArrayHeapAllocator> hazardsA;  // 0xb0
+    bool CreateGuide(TESObjectREFR *apTarget);
+    ClosestQuestTarget closestTarget;
+    BSTArray<BSPointerHandle<Hazard, BSUntypedPointerHandle<21, 5> >, BSTArrayHeapAllocator> hazardsA;
 };

@@ -29,7 +29,7 @@ public:
     };
     struct BonePenetration {
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(BonePenetration);
-        BonePenetration() : m_boneBeginIndex(0), m_boneEndIndex(1) {}
+        BonePenetration();
         ~BonePenetration();
         short m_boneBeginIndex;  // 0x0
         short m_boneEndIndex;  // 0x2

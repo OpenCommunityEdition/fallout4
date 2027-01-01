@@ -16,9 +16,9 @@ class hkbBehaviorReferenceGenerator : public hkbGenerator {
 public:
     HK_DECLARE_CLASS_ALLOCATOR(hkbBehaviorReferenceGenerator);
     static const hkClass & staticClass();
-    hkbBehaviorReferenceGenerator(hkFinishLoadedObjectFlag flag) : hkbGenerator(flag), m_behaviorName(flag) {}
+    hkbBehaviorReferenceGenerator(hkFinishLoadedObjectFlag flag);
     hkbBehaviorReferenceGenerator(const hkbBehaviorReferenceGenerator &);
-    hkbBehaviorReferenceGenerator() : hkbGenerator(HKB_NODE_TYPE_BEHAVIOR_REFERENCE_GENERATOR) {}
+    hkbBehaviorReferenceGenerator();
     virtual ~hkbBehaviorReferenceGenerator();
     virtual void getChildren(int, hkbNode::ChildrenInfo &);
     virtual bool isValid(const hkbCharacter *, hkStringPtr &) const;

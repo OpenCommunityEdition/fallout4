@@ -69,8 +69,8 @@ public:
         float slope;  // 0x8
     };
     struct CmpScanbeams {
-        CmpScanbeams(const Scaleform::Render::ArrayPaged<Scaleform::Render::Hairliner::SrcVertexType, 4, 16> &);
-        bool operator()(unsigned int, unsigned int) const;
+        CmpScanbeams(const Scaleform::Render::ArrayPaged<Scaleform::Render::Hairliner::SrcVertexType, 4, 16> &ver) : Ver(ver) { }
+        bool operator()(unsigned int a, unsigned int b) const { return Ver[a].y < Ver[b].y; }
     private:
         void operator=(Scaleform::Render::Hairliner::CmpScanbeams &);
     public:

@@ -75,7 +75,7 @@ public:
     AnimationStanceNodeLocationData();
     ~AnimationStanceNodeLocationData();
     void Init(const AnimationBoneTransformData * aTransformDataArray);
-    const T & QStanceLocation(unsigned int auiIndex) const;
+    const T & QStanceLocation(unsigned int auiIndex) const { return NodeLocationArray[auiIndex]; }
     void GenerateData(const NiAVObject * apSkeleton, AnimationStanceNodeLocationData<NiPoint3> & arNodeLocationData) const;
     void LoadBinary(NiBinaryStream & arStream);
 protected:
@@ -90,15 +90,15 @@ public:
     void Init(const AnimationBoneTransformData & arFireLocationTransformData, const BSTPoint2<char, BSTPointDefaultOps<char> > & arGridExtents, const BSTPoint2<float, BSTPointDefaultOps<float> > & arGridStart, const BSTPoint2<float, BSTPointDefaultOps<float> > & arGridSize);
     void AddFireLocationData(const BSTPoint2<char, BSTPointDefaultOps<char> > & arGridLocation, const AnimationBoneTransformData & arFireLocationTransformData);
     void GenerateData(const NiAVObject * apSkeleton, const NiPoint3 & arFireLocationOffset, AnimationStanceFireLocationData<NiPoint3> & arFireLocationData) const;
-    const T & QFireLocation(const BSTPoint2<char, BSTPointDefaultOps<char> > & arGridLocation) const;
-    const T & QFireLocation() const;
-    bool QHasGrid() const;
-    const BSTPoint2<char, BSTPointDefaultOps<char> > & QGridExtents() const;
-    const BSTPoint2<float, BSTPointDefaultOps<float> > & QGridStart() const;
-    const BSTPoint2<float, BSTPointDefaultOps<float> > & QGridSize() const;
+    const T & QFireLocation(const BSTPoint2<char, BSTPointDefaultOps<char> > & arGridLocation) const { return pFireLocationGridArray[QGridOffset(arGridLocation)]; }
+    const T & QFireLocation() const { return FireLocation; }
+    bool QHasGrid() const { return GridExtents.x > 0 && GridExtents.y > 0; }
+    const BSTPoint2<char, BSTPointDefaultOps<char> > & QGridExtents() const { return GridExtents; }
+    const BSTPoint2<float, BSTPointDefaultOps<float> > & QGridStart() const { return GridStart; }
+    const BSTPoint2<float, BSTPointDefaultOps<float> > & QGridSize() const { return GridSize; }
     void LoadBinary(NiBinaryStream & arStream);
 protected:
-    unsigned int QGridOffset(const BSTPoint2<char, BSTPointDefaultOps<char> > & arGridLocation) const;
+    unsigned int QGridOffset(const BSTPoint2<char, BSTPointDefaultOps<char> > & arGridLocation) const { return GridExtents.y * arGridLocation.x + arGridLocation.y; }
     T FireLocation;
     BSTPoint2<char, BSTPointDefaultOps<char> > GridExtents;
     BSTPoint2<float, BSTPointDefaultOps<float> > GridStart;

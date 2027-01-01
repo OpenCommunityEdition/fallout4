@@ -26,15 +26,12 @@ public:
     static const hkClass & staticClass();
     HK_DECLARE_CLASS_ALLOCATOR(hkbCharacterSetup);
 
-    hkbCharacterSetup(hkFinishLoadedObjectFlag flag)
-        : hkReferencedObject(flag), m_retargetingSkeletonMappers(flag), m_animationSkeleton(flag),
-          m_ragdollToAnimationSkeletonMapper(flag), m_animationToRagdollSkeletonMapper(flag), m_animationBindingSet(flag), m_data(flag),
-          m_unscaledAnimationSkeleton(flag), m_mirroredSkeleton(flag), m_characterPropertyIdMap(flag) {}
+    hkbCharacterSetup(hkFinishLoadedObjectFlag flag);
 
     hkbCharacterSetup();
     virtual ~hkbCharacterSetup();
-    const hkbCharacterData * getData() const;
-    hkbCharacterData * accessData();
+    const hkbCharacterData * getData() const { return m_data; }
+    hkbCharacterData * accessData() { return m_data; }
     void setData(hkbCharacterData *);
     const hkaSkeleton * getUnscaledSkeleton() const;
     void setUnscaledSkeleton(const hkaSkeleton *);

@@ -204,7 +204,7 @@ protected:
     void SavePluginList(BGSSaveLoadFile *apFile);
     bool LoadPluginList(BGSSaveLoadFile *apFile, BSScrapArray<BSFixedString> &arMissingFilesA);
     unsigned int CheckInitialData(BGSSaveLoadFile *apFile, BGSLoadFormData *apLoadFormData, BGSSaveLoadFormIDMap *apOldFormIDMap);
-    bool HandleUnrevertibleChanges(TESForm *& arpForm, BGSChangeFlags aiUnrevertibleChanges, bool abRevertOnly);
+    bool HandleUnrevertibleChanges(TESForm *&arpForm, BGSChangeFlags aiUnrevertibleChanges, bool abRevertOnly);
     void QueueInitPackageLocations(Actor *apActor);
     void CancelInitPackageLocations(Actor *apActor);
     void PerformQueuedInitPackageLocations();

@@ -6,8 +6,8 @@ class MemoryLevelManager;
 class MemoryLevelManager : public BSTSingletonImplicit<MemoryLevelManager> {
 public:
     struct MEM_FREE_DATA {
-        bool bLockedRenderer;  // 0x0
-        bool bPausedIOManager;  // 0x1
+        bool bLockedRenderer;
+        bool bPausedIOManager;
     };
 protected:
     MemoryLevelManager(const MemoryLevelManager &);
@@ -30,13 +30,13 @@ public:
 protected:
     MemoryLevelManager & operator=(const MemoryLevelManager &);
     bool HasMemoryToFree(bool abInIdle) const;
-    void BeginMemoryFree(MemoryLevelManager::MEM_FREE_DATA & aFreeData, bool abLockRenderer, bool abPauseIOManager) const;
-    void EndMemoryFree(const MemoryLevelManager::MEM_FREE_DATA & aFreeData) const;
-    const unsigned int uiLowMemoryLevelLoading;  // 0x0
-    const unsigned int uiLowMemoryLevelIdle;  // 0x4
-    const unsigned int uiLowMemoryLevelIdleCritical;  // 0x8
-    const unsigned int uiLowMemoryBufferSize;  // 0xc
-    bool SubOptimal;  // 0x10
-    bool CloseToLow;  // 0x11
-    bool bBackgroundThreadOOM;  // 0x12
+    void BeginMemoryFree(MemoryLevelManager::MEM_FREE_DATA &aFreeData, bool abLockRenderer, bool abPauseIOManager) const;
+    void EndMemoryFree(const MemoryLevelManager::MEM_FREE_DATA &aFreeData) const;
+    const unsigned int uiLowMemoryLevelLoading;
+    const unsigned int uiLowMemoryLevelIdle;
+    const unsigned int uiLowMemoryLevelIdleCritical;
+    const unsigned int uiLowMemoryBufferSize;
+    bool SubOptimal;
+    bool CloseToLow;
+    bool bBackgroundThreadOOM;
 };

@@ -33,7 +33,8 @@ protected:
     virtual void HighlightWeaponPart();
     virtual void ResetHighlight();
     virtual void OnSwitchBaseItem();
-    virtual void PopulateInventoryItemObj(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahOwner, const InventoryUserUIInterfaceEntry &arEntry, Scaleform::GFx::Value &arItemObj);
+    virtual void PopulateInventoryItemObj(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahOwner,
+                                          const InventoryUserUIInterfaceEntry &arEntry, Scaleform::GFx::Value &arItemObj);
     virtual void PreDisplay();
     virtual const WorkbenchMenuBase::ModChoiceData *QCurrentModChoiceData() const;
     virtual void RegisterMenuComponents(const Scaleform::GFx::FunctionHandler::Params &arParams);

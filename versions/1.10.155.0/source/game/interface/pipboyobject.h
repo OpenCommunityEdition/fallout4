@@ -1,8 +1,8 @@
 #pragma once
+#include "bscore/bscoreutils.h"
 #include "bscore/bstarray.h"
 #include "bscore/bsthashmap.h"
 #include "bscore/bstset.h"
-#include "bscore/bscoreutils.h"
 #include "bssystem/bsfixedstring.h"
 #include "game/interface/pipboyprimitivevalue.h"
 

@@ -18,21 +18,21 @@ public:
         STATE_EXITING_COMPLETE,
         STATE_DISABLED,
     };
-    FadeCallback(ScopeMenu & arMenu);
+    FadeCallback(ScopeMenu &arMenu);
     ScopeMenuUtil::FadeCallback::State QState() const;
     void Disable();
     void Transition(ScopeMenuUtil::FadeCallback::State aeTargetState);
 protected:
     virtual void OnFadeComplete();
-    ScopeMenuUtil::FadeCallback::State eState;  // 0x10
-    Scaleform::Ptr<ScopeMenu> spMenu;  // 0x18
-    bool bFadeInterrupted;  // 0x20
+    ScopeMenuUtil::FadeCallback::State eState;
+    Scaleform::Ptr<ScopeMenu> spMenu;
+    bool bFadeInterrupted;
 };
 
 struct KeywordSoundData {
-    BGSDefaultObject * pKeyword;  // 0x0
-    BGSDefaultObject * pSoundIn;  // 0x8
-    BGSDefaultObject * pSoundOut;  // 0x10
+    BGSDefaultObject *pKeyword;
+    BGSDefaultObject *pSoundIn;
+    BGSDefaultObject *pSoundOut;
 };
 
 }  // namespace ScopeMenuUtil

@@ -19,9 +19,9 @@ enum SWF_CODE_FUNCS {
 
 class ConfirmResetPointsCallback : public IMessageBoxCallback {
 public:
-    ConfirmResetPointsCallback(Scaleform::GFx::Value & arMenuObj);
+    ConfirmResetPointsCallback(Scaleform::GFx::Value &arMenuObj);
     virtual void operator()(char acButtonPressed);
-    Scaleform::GFx::Value & rMenuObj;  // 0x10
+    Scaleform::GFx::Value &rMenuObj;
 };
 
 }  // namespace nsSPECIALMenu

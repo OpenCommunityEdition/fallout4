@@ -45,9 +45,9 @@ struct BSSubGraphActivationUpdate {
 };
 
 struct BSMovementDataChangedEvent {
-    BSMovementDataChangedEvent();
+    BSMovementDataChangedEvent() {}
 };
 
 struct BSActiveGraphIfInactiveEvent {
-    BSActiveGraphIfInactiveEvent();
+    BSActiveGraphIfInactiveEvent() {}
 };

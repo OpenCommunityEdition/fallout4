@@ -27,17 +27,15 @@ public:
     static const hkClass & staticClass();
     HK_DECLARE_CLASS_ALLOCATOR(hkbnpRagdollInterface);
 
-    hkbnpRagdollInterface(hkFinishLoadedObjectFlag flag)
-        : hkbRagdollInterface(flag), m_physicsInterface(flag), m_ragdoll(flag), m_scaledObjects(flag), m_rigidBodyHandles(flag),
-          m_disabledRigidBodies(flag) {}
+    hkbnpRagdollInterface(hkFinishLoadedObjectFlag flag);
 
 protected:
-    hkbnpRagdollInterface() : m_addedToWorld(false) {}
+    hkbnpRagdollInterface();
 public:
     hkbnpRagdollInterface(hkbnpPhysicsInterface *, hknpRagdoll *);
     hkbnpRagdollInterface(hkbnpPhysicsInterface *, hknpRagdollData *);
     virtual ~hkbnpRagdollInterface();
-    hknpRagdoll * getRagdoll() const;
+    hknpRagdoll * getRagdoll() const { return m_ragdoll; }
     virtual bool isInWorld() const;
     virtual hkbRagdollInterface * clone() const;
     virtual void scaleBy(float);
@@ -62,7 +60,7 @@ public:
     virtual void setDisabledRigidBodiesSize(short);
     virtual int getDisabledRigidBodySize() const;
     float getOriginalMassOfBody(hknpBodyId) const;
-    void setAddedToWorld(bool);
+    void setAddedToWorld(bool value);
 protected:
     void scalePhysicsData(hknpPhysicsSystemData *, float);
     void cacheRigidBodyHandles();

@@ -16,9 +16,9 @@ class hkbMoveBoneAttachmentModifier : public hkbModifier {
 public:
     HK_DECLARE_CLASS_ALLOCATOR(hkbMoveBoneAttachmentModifier);
     static const hkClass & staticClass();
-    hkbMoveBoneAttachmentModifier(hkFinishLoadedObjectFlag flag) : hkbModifier(flag), m_attachment(flag), m_localFrame(flag) {}
+    hkbMoveBoneAttachmentModifier(hkFinishLoadedObjectFlag flag);
     hkbMoveBoneAttachmentModifier(const hkbMoveBoneAttachmentModifier &);
-    hkbMoveBoneAttachmentModifier() : hkbModifier(HKB_NODE_TYPE_MOVE_BONE_ATTACHMENT_MODIFIER), m_activateEventId(-1) {}
+    hkbMoveBoneAttachmentModifier();
     virtual hkbNode * cloneNode(hkbBehaviorGraph &) const;
     virtual void handleEvent(const hkbContext &, const hkbEvent);
     virtual bool isValid(const hkbCharacter *, hkStringPtr &) const;

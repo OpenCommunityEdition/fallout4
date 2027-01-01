@@ -13,11 +13,9 @@ class hkbComputeWorldFromModelModifier : public hkbModifier {
 public:
     HK_DECLARE_CLASS_ALLOCATOR(hkbComputeWorldFromModelModifier);
     static const hkClass & staticClass();
-    hkbComputeWorldFromModelModifier(hkFinishLoadedObjectFlag flag) : hkbModifier(flag) {}
+    hkbComputeWorldFromModelModifier(hkFinishLoadedObjectFlag flag);
 
-    hkbComputeWorldFromModelModifier()
-        : hkbModifier(HKB_NODE_TYPE_OTHER_MODIFIER), m_poseMatchingRootBoneIndex(-1), m_poseMatchingOtherBoneIndex(-1),
-          m_poseMatchingAnotherBoneIndex(-1) {}
+    hkbComputeWorldFromModelModifier();
 
     virtual hkbNode * cloneNode(hkbBehaviorGraph &) const;
     virtual void modify(const hkbContext &, hkbGeneratorOutput &);

@@ -26,7 +26,7 @@ struct LinkedType {
         unsigned int uiFlags;
         TypeInfo Type;
     };
-    LinkedType();
+    LinkedType() : uiUserFlags(0), bValid(false), bConst(false) {}
     ~LinkedType();
     BSFixedString sName;
     BSTSmartPointer<ObjectTypeInfo, BSTSmartPointerIntrusiveRefCount> pParentTypeInfo;

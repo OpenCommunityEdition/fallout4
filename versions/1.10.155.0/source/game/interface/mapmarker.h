@@ -21,8 +21,10 @@ public:
         MC_CURRENT_LOCATION,
         MC_LINKED,
     };
-    static BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > GetTrackingRef(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahTarget, const TeleportPath * apPathToRef, MapMarker::MARKER_SCOPE aeScope, bool abValidatePath);
-    static bool GetPlayerMapPosition(NiPoint3 & arPlayerPos, TESWorldSpace * apWorldSpace, NiAVObject * apCameraRoot);
+    static BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > GetTrackingRef(
+            BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahTarget, const TeleportPath *apPathToRef,
+            MapMarker::MARKER_SCOPE aeScope, bool abValidatePath);
+    static bool GetPlayerMapPosition(NiPoint3 &arPlayerPos, TESWorldSpace *apWorldSpace, NiAVObject *apCameraRoot);
     static void CreatePlayerMarker();
     static void DeletePlayerMarker();
 private:

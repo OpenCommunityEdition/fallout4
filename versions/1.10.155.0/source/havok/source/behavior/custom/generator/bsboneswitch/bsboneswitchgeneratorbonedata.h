@@ -18,8 +18,8 @@ public:
 private:
     BSBoneSwitchGeneratorBoneData(const BSBoneSwitchGeneratorBoneData &);
 public:
-    BSBoneSwitchGeneratorBoneData(hkFinishLoadedObjectFlag flag) : hkbBindable(flag), m_spBoneWeight(flag) {}
-    BSBoneSwitchGeneratorBoneData() : m_pGenerator(0) {}
+    BSBoneSwitchGeneratorBoneData(hkFinishLoadedObjectFlag flag);
+    BSBoneSwitchGeneratorBoneData();
     virtual void collectBindables(hkbBindableCollector &);
     static const hkInternalClassMember Members[0];
     hkbGenerator * m_pGenerator;  // 0x30

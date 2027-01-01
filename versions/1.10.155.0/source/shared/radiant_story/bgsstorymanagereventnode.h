@@ -13,8 +13,8 @@ public:
     virtual bool Load(TESFile * apFile);
     virtual void InitItemImpl();
     virtual const char * GetFormEditorID() const;
-    const BGSRegisteredStoryEvent * QEvent() const;
-    void SetEvent(const BGSRegisteredStoryEvent * apEvent);
+    const BGSRegisteredStoryEvent *QEvent() const { return pEvent; }
+    void SetEvent(const BGSRegisteredStoryEvent *apEvent) { pEvent = apEvent; }
 protected:
     const BGSRegisteredStoryEvent * pEvent;  // 0x60
 };

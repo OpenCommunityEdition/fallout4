@@ -75,7 +75,7 @@ public:
     BipedAnim(TESObjectREFR * apRef, bool abFirst);
     ~BipedAnim();
     void InitRoot(const TESObjectREFR & arRefr, NiAVObject & arRoot);
-    NiNode * GetRoot();
+    NiNode *GetRoot() { return pRoot; }
     void RemoveClothingAndArmor();
     void RemoveAllParts();
     static void RunBiped3DDetach(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahOwner, NiAVObject * ap3D, bool abShouldRetarget3D);
@@ -83,18 +83,18 @@ public:
     void RemovePart(BIPED_OBJECT apObj, bool abQueue3DTasks);
     void RemovePart(BIPOBJECT * apObj, bool abQueue3DTasks);
     void Revert();
-    const BGSObjectInstance & GetParent(BIPED_OBJECT aeBipedObject);
+    const BGSObjectInstance &GetParent(BIPED_OBJECT aeBipedObject) { return object[aeBipedObject].Parent; }
     TESForm * FindPart(NiAVObject * apNode);
     bool FindObject(TESForm * apObj);
     BIPOBJECT * FindBipObject(const TESForm * apObj);
-    BIPOBJECT * GetBipObject(BIPED_OBJECT aeBipedObject);
+    BIPOBJECT *GetBipObject(BIPED_OBJECT aeBipedObject) { return &object[aeBipedObject]; }
     void InitNaked(TESRace * apRace, TESObjectARMO * apSkin, SEX aeSex);
     void SetBipedPart(const BGSObjectInstanceT<TESObjectARMO> & arArmor, TESObjectARMA * apArma, TESModel * apModel, BGSTextureSet * apSkinTexture);
     void LoadBipedParts();
     void QueueBipedParts(IO_TASK_PRIORITY aePriority, QueuedReference * apParent);
     void LoadBipedAnimationGraphs();
     static bool FadeNodeOrParentCulled(NiAVObject * apObj);
-    BIPOBJECT * QBufferedObjects();
+    BIPOBJECT *QBufferedObjects() { return bufferedObjects; }
     void SetBipedWeapon(const BGSObjectInstanceT<TESObjectWEAP> & arWeapon, BGSEquipIndex aEquipIndex);
     void AttachBipedWeapon(const BGSObjectInstanceT<TESObjectWEAP> & arWeapon, BGSEquipIndex aEquipIndex);
     void RemoveBipedWeapon(BIPED_OBJECT aeBipedObject, bool abQueue3DTasks);
@@ -117,7 +117,7 @@ public:
     static void AddMissingBones(NiNode * apSkeleton, NiAVObject * apSkin, NiNode * apParentNode);
     static NiAVObject * LoadAndAttachAddOn(TESModel * apModel, BIPED_OBJECT aeAttachmentType, TESObjectREFR * apRequester, BSTSmartPointer<BipedAnim, BSTSmartPointerIntrusiveRefCount> & apBiped, NiAVObject * apObj3D);
     static void AddAddonNodes(NiNode * apClonedFrom, NiNode * apNode, BIPED_OBJECT aeAttachmentType, TESObjectREFR * apRequester, BSTSmartPointer<BipedAnim, BSTSmartPointerIntrusiveRefCount> & apBiped);
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > GetRequester();
+    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > GetRequester() { return hActorRef; }
     static BSLightingShaderProperty * GetLightingProperty(NiAVObject * apObj);
     static BSLightingShaderProperty * GetSkinBipedObject(NiAVObject * apObj);
     static unsigned int GetSkinModelFlags(NiAVObject * apObj);

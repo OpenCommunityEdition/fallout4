@@ -118,6 +118,10 @@ class hknpCsAtomJacGrid : public hknpGrid<hknpCsAtomJacRange> {
 
 class hknpConstraintSolver : public hkReferencedObject {
 public:
+    template <class T, class U>
+    static const T *iterateSolveJacobians(const void (*)(hknpSimulationThreadContext &, hknpSolverStepInfo const &, hknpSolverStep const &, T const *, hknpSolverVelocity *__restrict, hknpSolverVelocity *__restrict, hknpIdxRange const &, hknpIdxRange const &), const hknpSimulationThreadContext &, const hknpSolverStepInfo &, const hknpSolverStep &, const T *, hknpSolverVelocity *__restrict, hknpSolverVelocity *__restrict, const hknpIdxRange &, const hknpIdxRange &);
+    template <class T, class U>
+    static hknpCsJacRange *iterateAllocateTemps(void (*)(T *, hknpCsUint8Writer *), hknpCsJacRange *, hknpCsUint8Writer *);
     virtual hknpCsJacRange *allocateTemps(hknpCsJacRange *, hknpCsUint8Writer **);
     virtual const hknpCsJacRange *solveJacobians(const hknpSimulationThreadContext &, const hknpSolverStepInfo &, const hknpSolverStep &, const hknpCsJacRange *, hknpSolverVelocity *, hknpSolverVelocity *, const hknpIdxRange &, const hknpIdxRange &);
     HK_DECLARE_CLASS_ALLOCATOR(hknpConstraintSolver);

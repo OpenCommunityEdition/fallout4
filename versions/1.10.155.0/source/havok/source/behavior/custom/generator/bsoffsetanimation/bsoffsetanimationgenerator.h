@@ -26,7 +26,7 @@ public:
 private:
     BSOffsetAnimationGenerator(const BSOffsetAnimationGenerator &);
 public:
-    BSOffsetAnimationGenerator(hkFinishLoadedObjectFlag flag) : hkbGenerator(flag), m_BoneOffsetA(flag), m_BoneIndexA(flag) {}
+    BSOffsetAnimationGenerator(hkFinishLoadedObjectFlag flag);
     BSOffsetAnimationGenerator();
     virtual void activate(const hkbContext &);
     virtual void deactivate(const hkbContext &);

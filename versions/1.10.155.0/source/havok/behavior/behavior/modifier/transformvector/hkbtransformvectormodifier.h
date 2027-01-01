@@ -18,7 +18,7 @@ class hkbTransformVectorModifier : public hkbModifier {
 public:
     HK_DECLARE_CLASS_ALLOCATOR(hkbTransformVectorModifier);
     static const hkClass & staticClass();
-    hkbTransformVectorModifier(hkFinishLoadedObjectFlag flag) : hkbModifier(flag) {}
+    hkbTransformVectorModifier(hkFinishLoadedObjectFlag flag);
     hkbTransformVectorModifier(const hkbTransformVectorModifier &);
     hkbTransformVectorModifier();
     virtual void activate(const hkbContext &);

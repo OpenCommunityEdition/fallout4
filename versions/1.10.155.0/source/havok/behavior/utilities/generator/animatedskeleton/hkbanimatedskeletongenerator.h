@@ -17,11 +17,11 @@ class hkbAnimatedSkeletonGenerator : public hkbGenerator {
 public:
     HK_DECLARE_CLASS_ALLOCATOR(hkbAnimatedSkeletonGenerator);
     static const hkClass & staticClass();
-    hkbAnimatedSkeletonGenerator(hkFinishLoadedObjectFlag flag) : hkbGenerator(flag), m_animatedSkeleton(flag) {}
+    hkbAnimatedSkeletonGenerator(hkFinishLoadedObjectFlag flag);
 protected:
     hkbAnimatedSkeletonGenerator(const hkbAnimatedSkeletonGenerator &);
 public:
-    hkbAnimatedSkeletonGenerator() : hkbGenerator(HKB_NODE_TYPE_OTHER_GENERATOR) {}
+    hkbAnimatedSkeletonGenerator();
     virtual void update(const hkbContext &, float);
     virtual hkbNode * cloneNode(hkbBehaviorGraph &) const;
     virtual void generate(const hkbContext &, const hkbGeneratorOutput **, hkbGeneratorOutput &, float) const;

@@ -16,7 +16,7 @@ private:
     hkbGeneratorPartitionInfo(const hkbGeneratorPartitionInfo &);
 public:
     hkbGeneratorPartitionInfo(hkFinishLoadedObjectFlag flag) {}
-    hkbGeneratorPartitionInfo() : m_numBones(0), m_numMaxPartitions(0) {}
+    hkbGeneratorPartitionInfo();
     ~hkbGeneratorPartitionInfo();
     void initWithPartitionIndices(const hkaSkeleton &, const short *, int);
     void initWithAllPartitions(const hkaSkeleton &);
@@ -31,9 +31,9 @@ public:
     bool isAllPartitions() const;
     short getBoneIndexFromTrackIdx(const hkaSkeleton &, const short) const;
     short getTrackIndexFromBoneIndex(short) const;
-    short getNumBones() const;
-    short getMaxNumPartitions() const;
-    const unsigned int * getUsedPartitionMask() const;
+    short getNumBones() const { return m_numBones; }
+    short getMaxNumPartitions() const { return m_numMaxPartitions; }
+    const unsigned int * getUsedPartitionMask() const { return m_partitionMask; }
     const unsigned int * getUsedBoneMask() const;
     void setNumBones(const hkaSkeleton &, short);
 private:

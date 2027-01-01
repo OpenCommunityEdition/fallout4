@@ -1,7 +1,11 @@
 #pragma once
+#include "bscore/bsassert.h"
 #include "bscore/bstevent.h"
 #include "bscore/bstsingleton.h"
 #include "bscore/bstsmallarray.h"
+
+#undef BS_FILE
+#define BS_FILE "g:\\_f4\\code\\gamesln\\game\\audio\\TESAudio.h"
 
 class BGSLoadGameBuffer;
 class BGSMusicType;
@@ -19,8 +23,17 @@ private:
 public:
     RegionSoundUpdateDisabler();
     ~RegionSoundUpdateDisabler();
-    static void LockRegionUpdates() { BSAtomicIncrement(iDisablerCount); }
-    static void ReleaseRegionUpdates() { BSAtomicDecrement(iDisablerCount); }
+
+    static void LockRegionUpdates() {
+        BSAtomicIncrement(iDisablerCount);
+        BSASSERT(60, iDisablerCount > 0, "Bad instance count.");
+    }
+
+    static void ReleaseRegionUpdates() {
+        int iCount = BSAtomicDecrement(iDisablerCount);
+        BSASSERT(61, iCount >= 0, "Bad instance count.");
+    }
+
     static bool QRegionUpdatesDisabled() { return iDisablerCount > 0; }
 private:
     const TESAudio::RegionSoundUpdateDisabler &operator=(const TESAudio::RegionSoundUpdateDisabler &);
@@ -38,7 +51,8 @@ enum CategoryDuckingType {
     HIGHLIGHT_NEARBY,
 };
 
-class ScriptedMusicState : public BSTSingletonSDM<TESAudio::ScriptedMusicState, BSTSingletonSDMOpStaticBuffer>, public BSTEventSink<TESLoadGameEvent> {
+class ScriptedMusicState : public BSTSingletonSDM<TESAudio::ScriptedMusicState, BSTSingletonSDMOpStaticBuffer>,
+        public BSTEventSink<TESLoadGameEvent> {
 public:
     ScriptedMusicState();
     virtual ~ScriptedMusicState();

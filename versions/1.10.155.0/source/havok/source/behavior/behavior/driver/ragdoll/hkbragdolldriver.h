@@ -29,10 +29,10 @@ public:
     HK_DECLARE_CLASS_ALLOCATOR(hkbRagdollDriver);
     hkbRagdollDriver(hkbCharacter *, bool);
     virtual ~hkbRagdollDriver();
-    bool isEnabled() const;
+    bool isEnabled() const { return m_isEnabled; }
     void setEnabled(bool);
-    bool isPoweredControllerEnabled();
-    bool isRigidBodyControllerEnabled();
+    bool isPoweredControllerEnabled() { return m_isPoweredControllerEnabled; }
+    bool isRigidBodyControllerEnabled() { return m_isRigidBodyControllerEnabled; }
     bool isRagdollActive();
     void setRagdollInterface(hkbRagdollInterface *);
     hkbRagdollInterface * getRagdollInterface() const { return m_ragdollInterface; }
@@ -91,7 +91,7 @@ protected:
 
 class BSIRagdollDriverSingleton {
 protected:
-    virtual ~BSIRagdollDriverSingleton() {}
+    virtual ~BSIRagdollDriverSingleton();
 private:
     virtual void TransformWorldSpacePoseToCharacterWorldSpaceImpl(const hkbContext &, hkQsTransformf *, const unsigned int) = 0;
     virtual void TransformCharacterWorldSpacePoseToWorldSpaceImpl(const hkbContext &, hkQsTransformf *, const unsigned int) = 0;
@@ -113,7 +113,7 @@ public:
 private:
     BSIRagdollDriverSingleton(const BSIRagdollDriverSingleton &);
 protected:
-    BSIRagdollDriverSingleton() {}
+    BSIRagdollDriverSingleton();
     static void SetInstance(BSIRagdollDriverSingleton * apInstance) { pInstanceS = apInstance; }
 private:
     BSIRagdollDriverSingleton & operator=(const BSIRagdollDriverSingleton &);

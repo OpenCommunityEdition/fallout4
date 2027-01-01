@@ -19,7 +19,7 @@ public:
 protected:
     BSLimbIKModifier(const BSLimbIKModifier &);
 public:
-    BSLimbIKModifier(hkFinishLoadedObjectFlag flag) : hkbModifier(flag) {}
+    BSLimbIKModifier(hkFinishLoadedObjectFlag flag);
     BSLimbIKModifier();
     virtual void activate(const hkbContext &);
     virtual void deactivate(const hkbContext &);

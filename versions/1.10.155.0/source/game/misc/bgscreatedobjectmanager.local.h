@@ -21,7 +21,7 @@ public:
     bool operator()(const BGSCreatedObjectManager::CreatedMagicItemData &);
 private:
     void operator=(MatchCreatedItemFunctor &);
-    const BSTArray<EffectItem, BSTArrayHeapAllocator> & rEffectDataA;  // 0x0
+    const BSTArray<EffectItem, BSTArrayHeapAllocator> &rEffectDataA;
 };
 
 }  // namespace

@@ -54,9 +54,7 @@ public:
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkaSkeletonMapperData);
     static const hkClass & staticClass();
 
-    hkaSkeletonMapperData(hkFinishLoadedObjectFlag flag)
-        : m_skeletonA(flag), m_skeletonB(flag), m_partitionMap(flag), m_simpleMappingPartitionRanges(flag),
-          m_chainMappingPartitionRanges(flag), m_simpleMappings(flag), m_chainMappings(flag), m_unmappedBones(flag) {}
+    hkaSkeletonMapperData(hkFinishLoadedObjectFlag flag);
 
     hkaSkeletonMapperData();
     ~hkaSkeletonMapperData();

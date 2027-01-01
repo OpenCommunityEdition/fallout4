@@ -60,7 +60,8 @@ public:
     static void GetDateFromDaysPassed(Date &arOutDate, float afDaysPassed);
     static float GetHourFromDaysPassed(float afDaysPassed);
     static float GetMinutesFromDaysPassed(float afDaysPassed);
-    static void GetTimeDateStringForValue(const BSFixedString &arStringType, float afValue, BSStringT<char, -1, DynamicMemoryManagementPol> &arOutText);
+    static void GetTimeDateStringForValue(const BSFixedString &arStringType, float afValue,
+                                          BSStringT<char, -1, DynamicMemoryManagementPol> &arOutText);
     int ComputeDaysbetween(int aiday, int aimonth, int aiyear) const;
     void SetRawDaysPassed();
 private:

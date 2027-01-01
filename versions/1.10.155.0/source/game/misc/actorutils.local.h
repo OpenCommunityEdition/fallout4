@@ -19,7 +19,7 @@ public:
     BSContainer::ForEachResult operator()(const BGSInventoryItem &);
 private:
     ResistanceCollection & operator=(const ResistanceCollection &);
-    BSTScrapHashMap<const BGSDamageType *, int> ResistancesM;  // 0x0
+    BSTScrapHashMap<const BGSDamageType *, int> ResistancesM;
 };
 
 struct DamageResistanceCollector {
@@ -32,8 +32,8 @@ public:
     BSContainer::ForEachResult operator()(const BGSInventoryItem &);
 private:
     DamageResistanceCollector & operator=(const DamageResistanceCollector &);
-    const ActorValueInfo * pCondition;  // 0x0
-    float fTotalResistance;  // 0x8
+    const ActorValueInfo *pCondition;
+    float fTotalResistance;
 };
 
 }  // namespace

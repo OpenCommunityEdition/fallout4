@@ -51,7 +51,10 @@ public:
     virtual void SaveGame(BGSSaveGameBuffer * apSaveGameBuffer) const;
     virtual void LoadGame(BGSLoadGameBuffer * apLoadGameBuffer);
     virtual unsigned int GetObjectType() const;
-    static unsigned int GetClassType();
+    static unsigned int GetClassType() {
+        static unsigned int uiclassType = CombatObjectBase::GenerateClassType("CombatPathingSearchArea");
+        return uiclassType;
+    }
 };
 
 class CombatPathingRequest : public BSPathingRequest {
@@ -144,7 +147,10 @@ public:
     virtual unsigned int GetBuilderType() const;
     virtual CombatPathBuilder * CreateBuilder(const BSTSmartPointer<BSPathingSolution, BSTSmartPointerIntrusiveRefCount> & arspSolution);
     virtual unsigned int GetType() const;
-    static unsigned int GetClassType();
+    static unsigned int GetClassType() {
+        static unsigned int uiclassType = GenerateClassType("CombatPathingRequestStandard");
+        return uiclassType;
+    }
 };
 
 class CombatPathingRequestAdapter : public CombatPathingRequest {
@@ -154,7 +160,10 @@ public:
     BSPathingRequest * GetAdaptedRequest();
     virtual void CopyTo(BSPathingRequest * apRequest) const;
     virtual unsigned int GetType() const;
-    static unsigned int GetClassType();
+    static unsigned int GetClassType() {
+        static unsigned int uiclassType = GenerateClassType("CombatPathingRequestAdapter");
+        return uiclassType;
+    }
     virtual void SaveGame(BGSSaveGameBuffer * apSaveGameBuffer) const;
     virtual void LoadGame(BGSLoadGameBuffer * apLoadGameBuffer);
 protected:
@@ -191,7 +200,10 @@ public:
     virtual CombatPathBuilder * CreateBuilder(const BSTSmartPointer<BSPathingSolution, BSTSmartPointerIntrusiveRefCount> & arspSolution);
     virtual void CopyTo(BSPathingRequest * apRequest) const;
     virtual unsigned int GetType() const;
-    static unsigned int GetClassType();
+    static unsigned int GetClassType() {
+        static unsigned int uiclassType = GenerateClassType("CombatPathingRequestMultiGoal");
+        return uiclassType;
+    }
     virtual void SaveGame(BGSSaveGameBuffer * apSaveGameBuffer) const;
     virtual void LoadGame(BGSLoadGameBuffer * apLoadGameBuffer);
 protected:

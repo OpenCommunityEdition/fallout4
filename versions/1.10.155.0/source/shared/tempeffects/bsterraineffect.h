@@ -39,7 +39,7 @@ public:
     BSTerrainEffect();
     virtual ~BSTerrainEffect();
     void BeginEffect();
-    NiNode * QModel();
+    NiNode *QModel() { return spModel; }
     void SetFollowNode(NiAVObject * apFollowNode);
     virtual TEMP_EFFECT_TYPE GetType() const { return TEMP_EFFECT_TERRAIN; }
     virtual bool Update(float afTimeDelta);

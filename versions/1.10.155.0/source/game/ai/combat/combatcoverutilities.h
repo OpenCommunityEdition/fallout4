@@ -369,7 +369,10 @@ public:
     virtual void SaveGame(BGSSaveGameBuffer * apSaveGameBuffer) const;
     virtual void LoadGame(BGSLoadGameBuffer * apLoadGameBuffer);
     virtual unsigned int GetObjectType() const;
-    static unsigned int GetClassType();
+    static unsigned int GetClassType() {
+        static unsigned int uiclassType = CombatObjectBase::GenerateClassType("CombatCoverSearch");
+        return uiclassType;
+    }
 protected:
     CombatCoverSearchData SearchData;  // 0x10
     BSTArray<CombatCoverEdge, BSTArrayHeapAllocator> CoverEdgeArray;  // 0x88
@@ -399,7 +402,10 @@ public:
     virtual void SaveGame(BGSSaveGameBuffer * apSaveGameBuffer) const;
     virtual void LoadGame(BGSLoadGameBuffer * apLoadGameBuffer);
     virtual unsigned int GetObjectType() const;
-    static unsigned int GetClassType();
+    static unsigned int GetClassType() {
+        static unsigned int uiclassType = CombatObjectBase::GenerateClassType("CombatCoverSearchResult");
+        return uiclassType;
+    }
 protected:
     NiPointer<CombatCoverSearch> spCoverSearch;  // 0x10
     NiPointer<CombatCoverLocation> spCoverLocation;  // 0x18
@@ -477,7 +483,10 @@ public:
     virtual void SaveGame(BGSSaveGameBuffer * apSaveGameBuffer) const;
     virtual void LoadGame(BGSLoadGameBuffer * apLoadGameBuffer);
     virtual unsigned int GetObjectType() const;
-    static unsigned int GetClassType();
+    static unsigned int GetClassType() {
+        static unsigned int uiclassType = CombatObjectBase::GenerateClassType("CombatCoverLocation");
+        return uiclassType;
+    }
 protected:
     CombatCoverEdge CoverEdge;  // 0x10
     CombatCoverEdgeSegment CoverEdgeSegment;  // 0x68
@@ -559,7 +568,10 @@ public:
     void StartSearch(CombatNavmeshSearch *);
     void FinishSearch(CombatNavmeshSearch *) {}
     void FinishPath(CombatPathBuilder *);
-    static unsigned int GetClassType();
+    static unsigned int GetClassType() {
+        static unsigned int uiclassType = GenerateClassType("CombatPathingGoalPolicyFindCover");
+        return uiclassType;
+    }
     void SaveGame(BGSSaveGameBuffer * apSaveGameBuffer) const;
     void LoadGame(BGSLoadGameBuffer * apLoadGameBuffer);
 protected:
@@ -578,7 +590,10 @@ public:
     virtual void SaveGame(BGSSaveGameBuffer * apSaveGameBuffer) const;
     virtual void LoadGame(BGSLoadGameBuffer * apLoadGameBuffer);
     virtual unsigned int GetObjectType() const;
-    static unsigned int GetClassType();
+    static unsigned int GetClassType() {
+        static unsigned int uiclassType = CombatObjectBase::GenerateClassType("CombatEnterCoverPathController");
+        return uiclassType;
+    }
 protected:
     bool EnterCoverLocation(Actor * apActor, CombatPath * apPath);
     bool HasEnteredCover() const;
@@ -598,7 +613,10 @@ public:
     virtual void Start(CombatPath * apPath);
     virtual void Update(CombatPath * apPath);
     virtual unsigned int GetObjectType() const;
-    static unsigned int GetClassType();
+    static unsigned int GetClassType() {
+        static unsigned int uiclassType = CombatObjectBase::GenerateClassType("CombatMantlePathController");
+        return uiclassType;
+    }
 protected:
     BSTArray<BSTTuple<bhkCollisionQueryResultHandle, float>, BSTArrayHeapAllocator> CollisionQueryArray;  // 0x18
     NiPointer<CombatCoverLocation> spCoverLocation;  // 0x30

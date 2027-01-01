@@ -20,7 +20,7 @@ struct hkbSceneCharacters {
         hkbContext * m_context;  // 0x10
     };
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkbSceneCharacters);
-    hkbSceneCharacters() : m_isPhysicsUpdated(false) {}
+    hkbSceneCharacters();
     hkPointerMap<hkbCharacter *, hkbGeneratorOutput *, hkContainerHeapAllocator> m_characterOutputs;  // 0x0
     hkArray<hkbSceneCharacters::SceneCharacterInfo *, hkContainerHeapAllocator> m_characterInfos;  // 0x10
     bool m_isPhysicsUpdated;  // 0x20

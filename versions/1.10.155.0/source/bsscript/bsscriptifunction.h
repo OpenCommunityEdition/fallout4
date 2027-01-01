@@ -24,7 +24,7 @@ public:
         FT_PROPERTY_SETTER,
         FT_COUNT,
     };
-    virtual ~IFunction();
+    virtual ~IFunction() {}
     virtual const BSFixedString &GetName() const = 0;
     virtual const BSFixedString &GetObjectTypeName() const = 0;
     virtual const BSFixedString &GetStateName() const = 0;

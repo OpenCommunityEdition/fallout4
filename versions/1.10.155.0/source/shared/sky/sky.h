@@ -51,9 +51,9 @@ class SkySound {
 public:
     SkySound(const BSSoundHandle & arSndHandle, const TESWeather * apWeather, TESWeather::SoundType aeSoundType, const BGSSoundDescriptorForm * apSoundForm);
     bool HandleCheckTime(unsigned int aiInterval);
-    bool IsFlaggedToBeKilled() const;
+    bool IsFlaggedToBeKilled() const { return (uiData & 0x80000000) > 0; }
     unsigned int GetNextCheck() const { return uiData & 0x7fffffff; }
-    void FlagToKill();
+    void FlagToKill() { uiData |= 0x80000000; }
     void SetNextCheck(unsigned int uiWhen) { uiData = (uiData & 0x80000000) | (uiWhen & 0x7fffffff); }
     void Play(float afVol);
 private:
@@ -105,8 +105,8 @@ public:
         }
         bool operator==(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahRef) const { return Data.First == ahRef; }
         BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > QRefrHandle() const;
-        bool IsValidForCurrentWeather() const;
-        bool IsValidForLastWeather() const;
+        bool IsValidForCurrentWeather() const { return Data.Second & 1; }
+        bool IsValidForLastWeather() const { return (Data.Second >> 1) & 1; }
         void SetValidForCurrentWeather(bool abSetting) {
             if (abSetting)
                 Data.Second |= 1;
@@ -138,36 +138,36 @@ public:
     }
     void SetWetnessEnvMap(const BSFixedString & arName) const;
     NiNode * GetRoot() const;
-    NiNode * GetMoonsRoot() const;
-    Atmosphere * GetAtmosphere() const;
-    Stars * GetStars() const;
-    Sun * GetSun() const;
-    Clouds * GetClouds() const;
+    NiNode *GetMoonsRoot() const { return spMoonsRoot; }
+    Atmosphere *GetAtmosphere() const { return pAtmosphere; }
+    Stars *GetStars() const { return pStars; }
+    Sun *GetSun() const { return pSun; }
+    Clouds *GetClouds() const { return pClouds; }
     Moon * GetMasser() const;
     Moon * GetSecunda() const;
-    Precipitation * GetPrecip() const;
-    float GetCurrentGameHour() const;
-    Sky::SKY_MODE GetMode() const;
+    Precipitation *GetPrecip() const { return pPrecip; }
+    float GetCurrentGameHour() const { return fCurrentGameHour; }
+    Sky::SKY_MODE GetMode() const { return eMode; }
     NiFogProperty * GetFog() const;
-    TESClimate * GetCurrentClimate() const;
-    TESWeather * GetCurrentWeather() const;
-    TESWeather * GetLastWeather() const;
+    TESClimate *GetCurrentClimate() const { return pCurrentClimate; }
+    TESWeather *GetCurrentWeather() const { return pCurrentWeather; }
+    TESWeather *GetLastWeather() const { return pLastWeather; }
     TESWeather * QOverrideWeather() const;
-    bool GetWeatherUpdateFlag() const;
-    float GetCurrentWeatherPct() const;
-    bool GetIsUnderwater() const;
-    bool GetWindUpdateFlag() const;
+    bool GetWeatherUpdateFlag() const { return (uiFlags & 3) > 0; }
+    float GetCurrentWeatherPct() const { return fCurrentWeatherPct; }
+    bool GetIsUnderwater() const { return (uiFlags & 4) > 0; }
+    bool GetWindUpdateFlag() const { return (uiFlags & 0x100000) > 0; }
     const NiColor &GetUpperSkyColor() const { return SkyColor[TESWeather::SKY_UPPER]; }
     const NiColor &GetLowerSkyColor() const { return SkyColor[TESWeather::SKY_LOWER]; }
     const NiColor &GetFogColorNear() const { return SkyColor[TESWeather::FOG_NEAR]; }
     const NiColor &GetFogColorFar() const { return SkyColor[TESWeather::FOG_FAR]; }
     const NiColor &GetFogColorHighNear() const { return SkyColor[TESWeather::FOG_HIGH_NEAR]; }
     const NiColor &GetFogColorHighFar() const { return SkyColor[TESWeather::FOG_HIGH_FAR]; }
-    const NiColor & GetWaterFogColor() const;
+    const NiColor &GetWaterFogColor() const { return WaterFogColor; }
     const NiColor &GetAmbientLightColor() const { return SkyColor[TESWeather::AMBIENT]; }
     const NiColor &GetSunLightColor() const { return SkyColor[TESWeather::SUNLIGHT]; }
     const NiColor &GetEffectLightColor() const { return SkyColor[TESWeather::EFFECT_LIGHTING]; }
-    const NiColor & GetSunLightSpecularColor() const;
+    const NiColor &GetSunLightSpecularColor() const { return SunSpecularColor; }
     const NiColor &GetSunColor() const { return SkyColor[TESWeather::SUN]; }
     const NiColor &GetStarsColor() const { return SkyColor[TESWeather::STARS]; }
     const NiColor &GetHorizonColor() const { return SkyColor[TESWeather::HORIZON]; }
@@ -177,14 +177,14 @@ public:
     const NiColor &GetSunglareColor() const { return SkyColor[TESWeather::SUN_GLARE]; }
     const NiColor &GetMoonglareColor() const { return SkyColor[TESWeather::MOON_GLARE]; }
     const NiColor &GetSkyStaticColor() const { return SkyColor[TESWeather::SKY_STATICS]; }
-    float GetWindSpeed() const;
-    float GetWindAngle() const;
-    float GetWindTurbulence() const;
-    const float * GetFogDistances() const;
-    const float GetFogPower() const;
-    const float GetFogClamp() const;
-    const float GetFogHeight() const;
-    const float GetFogHighDensityScale() const;
+    float GetWindSpeed() const { return fWindSpeed; }
+    float GetWindAngle() const { return fWindAngle; }
+    float GetWindTurbulence() const { return fWindTurbulence; }
+    const float *GetFogDistances() const { return fFogDistances; }
+    const float GetFogPower() const { return fFogPower; }
+    const float GetFogClamp() const { return fFogClamp; }
+    const float GetFogHeight() const { return fFogHeight; }
+    const float GetFogHighDensityScale() const { return fFogHighDensityScale; }
     void GetWindUpdateData(WindUpdateData & arUpdateData) const;
     float GetVisibilityMult() const;
     void GetGodraysSettings(NVGodrays::MediumSettings * apMedium, NVGodrays::PostprocessSettings * apPost);
@@ -194,18 +194,23 @@ public:
     float GetSunriseEnd();
     float GetBeginSunriseColors();
     float GetEndSunsetColors();
-    bool GetHideSky() const;
-    void SetHideSky(bool abVal);
-    void ForceNextRoom();
+    bool GetHideSky() const { return (uiFlags >> 7) & 1; }
+    void SetHideSky(bool abVal) {
+        if (abVal)
+            uiFlags |= 0x80;
+        else
+            uiFlags &= ~0x80;
+    }
+    void ForceNextRoom() { uiFlags |= 0x100; }
     void StartSkyBlend();
-    bool QIsSkyBlending() const;
-    BGSLightingTemplate * QExtLightingTemplate() const;
-    void SetExtLightingTemplate(BGSLightingTemplate * apVal);
-    void SkipWeatherTransition();
-    float GetFlash() const;
+    bool QIsSkyBlending() const { return (uiFlags & 0x800000) ? true : false; }
+    BGSLightingTemplate *QExtLightingTemplate() const { return pExtLightingOverride; }
+    void SetExtLightingTemplate(BGSLightingTemplate *apVal) { pExtLightingOverride = apVal; }
+    void SkipWeatherTransition() { uiFlags |= 0x1000000; }
+    float GetFlash() const { return fFlash; }
     void SetCurrentGameHour(float);
     void SetMode(Sky::SKY_MODE aeNewMode);
-    void InvalidateCachedValues();
+    void InvalidateCachedValues() { uiFlags |= 0x7E00; }
     void SetAcceleration(bool abOn);
     void SetFastTravel(bool abOn);
     void Initialize(BSMultiBoundNode * apRoot, BSFogProperty * apFog);
@@ -246,7 +251,12 @@ public:
     void UnloadAllTextures();
     void ReloadAllTextures();
     void Preload(TESObjectCELL * apCell, const NiPoint3 & arLoc);
-    void UpdateMoonPhase(bool abUpdate);
+    void UpdateMoonPhase(bool abUpdate) {
+        if (abUpdate)
+            uiFlags |= 0x20;
+        else
+            uiFlags &= ~0x20;
+    }
     void ActivateWeatherSounds(const TESWeather * apWeather);
     void StopPlayingAllWeatherSounds();
     bool FindSkySound(const BGSSoundDescriptorForm * apSoundForm, const TESWeather * apWeather) const;
@@ -260,9 +270,9 @@ public:
     static bool ReferenceEffectRotatesWithCamera();
     void ClearReferenceEffects();
     static void ClearReferenceEffect(NiPointer<ReferenceEffect> & arspRefEffect);
-    static void SetEffectsEnabled(bool aEnabled);
-    void SaveWeatherState();
-    void RestoreSavedWeatherState();
+    static void SetEffectsEnabled(bool aEnabled) { EffectsEnabled = aEnabled; }
+    void SaveWeatherState() { PerformWeatherStateOp(WSO_SAVE); }
+    void RestoreSavedWeatherState() { PerformWeatherStateOp(WSO_RESTORE); }
     void ClearSavedWeatherState();
     void StoreCloudTextures();
     void ClearStoredCloudTextures();
@@ -273,8 +283,13 @@ public:
     void RemoveSkyStaticReference(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahRef);
     void UpdateSkyStaticReferences();
     bool UpdateSkyStaticReference(Sky::SkyStaticRefData & arData);
-    bool GetUseCachedSkyStaticData() const;
-    void SetUseCachedSkyStaticData(bool abSetting);
+    bool GetUseCachedSkyStaticData() const { return (uiFlags >> 22) & 1; }
+    void SetUseCachedSkyStaticData(bool abSetting) {
+        if (abSetting)
+            uiFlags |= 0x400000;
+        else
+            uiFlags &= ~0x400000;
+    }
     float GetCurrentWeatherDuration() const;
     float GetCurrentWeatherTimeElapsed() const;
     static float QDaytimeColorExtension();

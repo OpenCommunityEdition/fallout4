@@ -23,6 +23,8 @@ class hknpBodyQualityLibrary : public hkReferencedObject {
 public:
     struct QualityModifiedSignal : public hkSignal1<hknpBodyQualityId> {
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(QualityModifiedSignal);
+        template <class T>
+        hkSlot *implicitSubscribe(T *, const char *);
         QualityModifiedSignal(const QualityModifiedSignal &);
         QualityModifiedSignal();
     };

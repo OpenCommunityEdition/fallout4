@@ -65,51 +65,53 @@ public:
     void FreeTexture();
     ModManager::DownloadedTextureData::USAGE GetUsage() const;
     unsigned int GetAge();
-    void SetTexture(NiTexture * apNewTexture);
-    static ModManager::DownloadedTextureData * GetBestDataToUse(ModManager::DownloadedTextureData * apData1, ModManager::DownloadedTextureData * apData2);
-    bool IsTextureNameMatch(const char * astrTextureName);
+    void SetTexture(NiTexture *apNewTexture);
+    static ModManager::DownloadedTextureData *GetBestDataToUse(ModManager::DownloadedTextureData *apData1,
+            ModManager::DownloadedTextureData *apData2);
+    bool IsTextureNameMatch(const char *astrTextureName);
     static void ClearAgeCounter();
 private:
     static unsigned int _AgeCounter_S;
-    BSScaleformExternalTexture _SFTexture;  // 0x0
-    ModManager::DownloadedTextureData::USAGE _Usage;  // 0x18
-    unsigned int _UserCount;  // 0x1c
-    unsigned int _CurrAge;  // 0x20
+    BSScaleformExternalTexture _SFTexture;
+    ModManager::DownloadedTextureData::USAGE _Usage;
+    unsigned int _UserCount;
+    unsigned int _CurrAge;
 };
 
 struct AsyncModRequest {
     virtual ~AsyncModRequest();
-    AsyncModRequest(ModManager::ASYNC_REQUEST_TYPE aType, unsigned __int64 aID, const char * aAffectedContent);
-    unsigned __int64 _ID;  // 0x8
-    ModManager::ASYNC_REQUEST_TYPE _Type;  // 0x10
-    BSPlatform::BNetResult _Result;  // 0x14
-    const char * _AffectedContentID;  // 0x18
+    AsyncModRequest(ModManager::ASYNC_REQUEST_TYPE aType, unsigned __int64 aID, const char *aAffectedContent);
+    unsigned __int64 _ID;
+    ModManager::ASYNC_REQUEST_TYPE _Type;
+    BSPlatform::BNetResult _Result;
+    const char *_AffectedContentID;
 };
 
 struct DownloadModRequest : public ModManager::AsyncModRequest {
-    DownloadModRequest(ModManager::ASYNC_REQUEST_TYPE aType, unsigned __int64 aID, const char * aAffectedContent);
+    DownloadModRequest(ModManager::ASYNC_REQUEST_TYPE aType, unsigned __int64 aID, const char *aAffectedContent);
     virtual ~DownloadModRequest();
-    BSStringT<char, -1, DynamicMemoryManagementPol> _DownloadedFilepath;  // 0x20
+    BSStringT<char, -1, DynamicMemoryManagementPol> _DownloadedFilepath;
 };
 
 struct CategorySearchRequest : public ModManager::AsyncModRequest {
-    CategorySearchRequest(ModManager::ASYNC_REQUEST_TYPE aType, unsigned __int64 aID, const char * aAffectedContent);
+    CategorySearchRequest(ModManager::ASYNC_REQUEST_TYPE aType, unsigned __int64 aID, const char *aAffectedContent);
     virtual ~CategorySearchRequest();
-    unsigned int _QueriedCategory;  // 0x20
-    BSTArray<BSPlatform::BSUserContent, BSTArrayHeapAllocator> _ReturnedContentList;  // 0x28
+    unsigned int _QueriedCategory;
+    BSTArray<BSPlatform::BSUserContent, BSTArrayHeapAllocator> _ReturnedContentList;
 };
 
 struct GetDetailsRequest : public ModManager::AsyncModRequest {
-    GetDetailsRequest(ModManager::ASYNC_REQUEST_TYPE aType, unsigned __int64 aID, const char * aAffectedContent);
+    GetDetailsRequest(ModManager::ASYNC_REQUEST_TYPE aType, unsigned __int64 aID, const char *aAffectedContent);
     virtual ~GetDetailsRequest();
-    BSPlatform::BSUserContent _ContentUGC;  // 0x20
-    int _CurrentVersion;  // 0x178
+    BSPlatform::BSUserContent _ContentUGC;
+    int _CurrentVersion;
 };
 
 struct GetDependencyRequest : public ModManager::GetDetailsRequest {
-    GetDependencyRequest(ModManager::ASYNC_REQUEST_TYPE aType, unsigned __int64 aID, BSPlatform::BSUserContent dependentMod, const char * aAffectedContent);
+    GetDependencyRequest(ModManager::ASYNC_REQUEST_TYPE aType, unsigned __int64 aID, BSPlatform::BSUserContent dependentMod,
+                         const char *aAffectedContent);
     virtual ~GetDependencyRequest();
-    BSPlatform::BSUserContent _DependentMod;  // 0x180
+    BSPlatform::BSUserContent _DependentMod;
 };
 
 struct DownloadImageRequest : public ModManager::AsyncModRequest {
@@ -120,31 +122,32 @@ struct DownloadImageRequest : public ModManager::AsyncModRequest {
         TLS_LOAD_FAIL,
         TLS_CANCELLED,
     };
-    DownloadImageRequest(ModManager::ASYNC_REQUEST_TYPE aType, unsigned __int64 aID, const char * aAffectedContent);
+    DownloadImageRequest(ModManager::ASYNC_REQUEST_TYPE aType, unsigned __int64 aID, const char *aAffectedContent);
     virtual ~DownloadImageRequest();
-    BSStringT<char, -1, DynamicMemoryManagementPol> _ImageURL;  // 0x20
-    unsigned char * _ImageBuffer;  // 0x30
-    unsigned int _ImageSize;  // 0x38
-    ModManager::DownloadImageRequest::TEXTURE_LOAD_STATE _LoadState;  // 0x3c
+    BSStringT<char, -1, DynamicMemoryManagementPol> _ImageURL;
+    unsigned char *_ImageBuffer;
+    unsigned int _ImageSize;
+    ModManager::DownloadImageRequest::TEXTURE_LOAD_STATE _LoadState;
 };
 
 struct SavedGFxValueRequest : public ModManager::AsyncModRequest {
-    SavedGFxValueRequest(ModManager::ASYNC_REQUEST_TYPE aType, unsigned __int64 aID, Scaleform::GFx::Value value, const char * aAffectedContent);
+    SavedGFxValueRequest(ModManager::ASYNC_REQUEST_TYPE aType, unsigned __int64 aID, Scaleform::GFx::Value value,
+                         const char *aAffectedContent);
     virtual ~SavedGFxValueRequest();
-    Scaleform::GFx::Value _Value;  // 0x20
+    Scaleform::GFx::Value _Value;
 };
 
 struct GetIntRequest : public ModManager::AsyncModRequest {
-    GetIntRequest(ModManager::ASYNC_REQUEST_TYPE aType, unsigned __int64 aID, const char * aAffectedContent);
+    GetIntRequest(ModManager::ASYNC_REQUEST_TYPE aType, unsigned __int64 aID, const char *aAffectedContent);
     virtual ~GetIntRequest();
-    int _Value;  // 0x20
+    int _Value;
 };
 
 struct StringStringRequest : public ModManager::AsyncModRequest {
-    StringStringRequest(ModManager::ASYNC_REQUEST_TYPE aType, unsigned __int64 aID, const char * aAffectedContent);
+    StringStringRequest(ModManager::ASYNC_REQUEST_TYPE aType, unsigned __int64 aID, const char *aAffectedContent);
     virtual ~StringStringRequest();
-    BSStringT<char, -1, DynamicMemoryManagementPol> _Value1;  // 0x20
-    BSStringT<char, -1, DynamicMemoryManagementPol> _Value2;  // 0x30
+    BSStringT<char, -1, DynamicMemoryManagementPol> _Value1;
+    BSStringT<char, -1, DynamicMemoryManagementPol> _Value2;
 };
 
 struct ModsChanged_ConfirmResetCallback : public IMessageBoxCallback {
@@ -153,27 +156,27 @@ struct ModsChanged_ConfirmResetCallback : public IMessageBoxCallback {
 };
 
 struct ReportMod_CategoryCallback : public IMessageBoxCallback {
-    ReportMod_CategoryCallback(Scaleform::GFx::Value & aReportMod);
+    ReportMod_CategoryCallback(Scaleform::GFx::Value &aReportMod);
     virtual void operator()(char acButtonPressed);
-    Scaleform::GFx::Value reportMod;  // 0x10
+    Scaleform::GFx::Value reportMod;
 };
 
 struct ReportMod_ConfirmCallback : public IMessageBoxCallback {
-    ReportMod_ConfirmCallback(Scaleform::GFx::Value & aReportMod);
+    ReportMod_ConfirmCallback(Scaleform::GFx::Value &aReportMod);
     virtual void operator()(char acButtonPressed);
-    Scaleform::GFx::Value reportMod;  // 0x10
+    Scaleform::GFx::Value reportMod;
 };
 
 struct DeleteMod_ConfirmCallback : public IMessageBoxCallback {
-    DeleteMod_ConfirmCallback(Scaleform::GFx::Value & aDeleteMod);
+    DeleteMod_ConfirmCallback(Scaleform::GFx::Value &aDeleteMod);
     virtual void operator()(char acButtonPressed);
-    Scaleform::GFx::Value deleteMod;  // 0x10
+    Scaleform::GFx::Value deleteMod;
 };
 
 struct DeleteLibraryMod_ConfirmCallback : public IMessageBoxCallback {
-    DeleteLibraryMod_ConfirmCallback(Scaleform::GFx::Value & aDeleteMod);
+    DeleteLibraryMod_ConfirmCallback(Scaleform::GFx::Value &aDeleteMod);
     virtual void operator()(char acButtonPressed);
-    Scaleform::GFx::Value deleteMod;  // 0x10
+    Scaleform::GFx::Value deleteMod;
 };
 
 struct DeleteAllMods_ConfirmCallback : public IMessageBoxCallback {

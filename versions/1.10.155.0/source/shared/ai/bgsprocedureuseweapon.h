@@ -25,8 +25,8 @@ extern const BGSProcedureParamInfo kProcedureUseWeaponParamTypes[];
 
 class BGSProcedureUseWeapon : public BGSProcedureTyped<BGSProcedureBase, kProcedureUseWeaponParamTypes> {
 public:
-    BGSProcedureUseWeapon();
-    virtual ~BGSProcedureUseWeapon();
+    BGSProcedureUseWeapon() {}
+    virtual ~BGSProcedureUseWeapon() {}
     virtual unsigned int GetNumParamsExpected() const;
     virtual void InitExecState(BGSProcessContext & arContext) const;
     virtual void InitActorLocation(BGSProcessContext & arContext, BGSVisitProceduresInitActorLocation & arVisitor) const;

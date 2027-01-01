@@ -48,7 +48,10 @@ public:
     virtual void SaveGame(BGSSaveGameBuffer * apSaveGameBuffer) const;
     virtual void LoadGame(BGSLoadGameBuffer * apLoadGameBuffer);
     virtual unsigned int GetObjectType() const;
-    static unsigned int GetClassType();
+    static unsigned int GetClassType() {
+        static unsigned int uiclassType = CombatObjectBase::GenerateClassType("CombatTargetSelector");
+        return uiclassType;
+    }
 protected:
     CombatController * pCombatController;  // 0x10
     BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > hTarget;  // 0x18
@@ -69,7 +72,10 @@ public:
     virtual void LoadGame(BGSLoadGameBuffer * apLoadGameBuffer);
     virtual void FinishLoadGame(BGSLoadGameBuffer * apLoadGameBuffer);
     virtual unsigned int GetObjectType() const;
-    static unsigned int GetClassType();
+    static unsigned int GetClassType() {
+        static unsigned int uiclassType = CombatObjectBase::GenerateClassType("CombatTargetSelectorStandard");
+        return uiclassType;
+    }
 protected:
     BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > FindBestTarget() const;
     bool CheckAcquiringTargetDetection(Actor & arAttacker) const;
@@ -84,7 +90,10 @@ public:
     virtual void SaveGame(BGSSaveGameBuffer * apSaveGameBuffer) const;
     virtual void LoadGame(BGSLoadGameBuffer * apLoadGameBuffer);
     virtual unsigned int GetObjectType() const;
-    static unsigned int GetClassType();
+    static unsigned int GetClassType() {
+        static unsigned int uiclassType = CombatObjectBase::GenerateClassType("CombatTargetSelectorPreferred");
+        return uiclassType;
+    }
 protected:
     virtual float CalculateTargetScore(Actor * apAttacker, const CombatTarget * apCombatTarget, const CombatTargetSelectorData & arData) const;
     BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > hPreferredTarget;  // 0x30
@@ -97,7 +106,10 @@ public:
     virtual void Update();
     virtual BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > SelectTarget();
     virtual unsigned int GetObjectType() const;
-    static unsigned int GetClassType();
+    static unsigned int GetClassType() {
+        static unsigned int uiclassType = CombatObjectBase::GenerateClassType("CombatTargetSelectorFixed");
+        return uiclassType;
+    }
 };
 
 class CombatTargetSelectorRandom : public CombatTargetSelector {
@@ -108,7 +120,10 @@ public:
     virtual void SaveGame(BGSSaveGameBuffer * apSaveGameBuffer) const;
     virtual void LoadGame(BGSLoadGameBuffer * apLoadGameBuffer);
     virtual unsigned int GetObjectType() const;
-    static unsigned int GetClassType();
+    static unsigned int GetClassType() {
+        static unsigned int uiclassType = CombatObjectBase::GenerateClassType("CombatTargetSelectorRandom");
+        return uiclassType;
+    }
 private:
     BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > PickRandomTarget() const;
     AITimer UpdateTimer;  // 0x28

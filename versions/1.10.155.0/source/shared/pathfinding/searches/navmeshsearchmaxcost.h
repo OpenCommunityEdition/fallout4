@@ -18,7 +18,7 @@ public:
     bool BuildNodePath(const BSFastNavmeshTriLocation & arStartNode, BSPathingLocation & arOptimalLocation, BSScrapArray<BSFastNavmeshTriLocation> & arReturnNodeArray, BSScrapArray<BSFastNavmeshEdgeHandle> & arReturnLinkArray);
     NiPoint3 FindClosestPoint(const NiPoint3 &, const BSFastNavmeshTriLocation &, const NiPoint3 &, const BSFastNavmeshTriLocation &, float);
     virtual bool IsGoalNode(const AStarNode<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle> * apNode);
-    void SetMaxDistance(float afMaxDist);
+    void SetMaxDistance(float afMaxDist) { fMaxDist = afMaxDist; }
 private:
     BSPathingRequest & rCurrentRequest;  // 0x1b8
     const BSScrapArray<BSFastNavmeshEdgeHandle> & rBadNodes;  // 0x1c0

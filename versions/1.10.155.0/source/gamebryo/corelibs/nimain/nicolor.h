@@ -1,43 +1,101 @@
 #pragma once
+#include <math.h>
 
-class NiColor;
-class NiColorA;
 class NiStream;
 
 class NiColor {
 public:
-    NiColor(float fR, float fG, float fB);
-    bool operator==(const NiColor &c) const;
-    bool operator!=(const NiColor &c) const;
-    NiColor operator+(const NiColor &c) const;
-    NiColor operator-() const;
-    NiColor operator-(const NiColor &c) const;
-    NiColor operator*(const NiColor &fScalar) const;
-    NiColor operator*(float fScalar) const;
-    NiColor operator/(const NiColor &fScalar) const;
-    NiColor operator/(float fScalar) const;
+    NiColor() : r(0.0f), g(0.0f), b(0.0f) {}
+    NiColor(float fR, float fG, float fB) : r(fR), g(fG), b(fB) {}
+
+    bool operator==(const NiColor &c) const { return r == c.r && g == c.g && b == c.b; }
+    bool operator!=(const NiColor &c) const { return !(*this == c); }
+
+    NiColor operator+(const NiColor &c) const { return NiColor(r + c.r, g + c.g, b + c.b); }
+    NiColor operator-() const { return NiColor(-r, -g, -b); }
+    NiColor operator-(const NiColor &c) const { return NiColor(r - c.r, g - c.g, b - c.b); }
+    NiColor operator*(const NiColor &fScalar) const { return NiColor(r * fScalar.r, g * fScalar.g, b * fScalar.b); }
+    NiColor operator*(float fScalar) const { return NiColor(r * fScalar, g * fScalar, b * fScalar); }
+    NiColor operator/(const NiColor &fScalar) const { return NiColor(r / fScalar.r, g / fScalar.g, b / fScalar.b); }
+    NiColor operator/(float fScalar) const { return *this * (1.0f / fScalar); }
+
     NiColor Linearize() const;
     NiColor ApplyGamma() const;
-    bool CloseEnough(const NiColor &aOther, float afDelta) const;
-    void ExtractRGB(unsigned char auiR, unsigned char auiG, unsigned char auiB);
-    void ExtractRGB(unsigned int auiValue);
-    void GetRGB(unsigned int *auiOut) const;
+
+    bool CloseEnough(const NiColor &aOther, float afDelta) const {
+        return fabs(r - aOther.r) < afDelta && fabs(g - aOther.g) < afDelta && fabs(b - aOther.b) < afDelta;
+    }
+
+    void ExtractRGB(unsigned char auiR, unsigned char auiG, unsigned char auiB) {
+        r = auiR / 255.0f;
+        g = auiG / 255.0f;
+        b = auiB / 255.0f;
+    }
+
+    // From 0xBBGGRR.
+    void ExtractRGB(unsigned int auiValue) {
+        r = (auiValue & 0xff) / 255.0f;
+        g = ((auiValue >> 8) & 0xff) / 255.0f;
+        b = ((auiValue >> 16) & 0xff) / 255.0f;
+    }
+
+    void GetRGB(unsigned int *auiOut) const {
+        *auiOut = ((((unsigned char)(b * 255.0f) << 8) | (unsigned char)(g * 255.0f)) << 8) | (unsigned char)(r * 255.0f);
+    }
+
     void ExtractFlashRGB(unsigned int);
     unsigned int GetFlashRGB() const;
-    NiColor &operator+=(const NiColor &c);
-    NiColor &operator-=(const NiColor &);
-    NiColor &operator*=(const NiColor &fScalar);
-    NiColor &operator*=(float fScalar);
-    NiColor &operator/=(const NiColor &fScalar);
-    NiColor &operator/=(float fScalar);
+
+    NiColor &operator+=(const NiColor &c) {
+        r += c.r;
+        g += c.g;
+        b += c.b;
+        return *this;
+    }
+
+    NiColor &operator-=(const NiColor &c) {
+        r -= c.r;
+        g -= c.g;
+        b -= c.b;
+        return *this;
+    }
+
+    NiColor &operator*=(const NiColor &fScalar) {
+        r *= fScalar.r;
+        g *= fScalar.g;
+        b *= fScalar.b;
+        return *this;
+    }
+
+    NiColor &operator*=(float fScalar) {
+        r *= fScalar;
+        g *= fScalar;
+        b *= fScalar;
+        return *this;
+    }
+
+    NiColor &operator/=(const NiColor &fScalar) {
+        r /= fScalar.r;
+        g /= fScalar.g;
+        b /= fScalar.b;
+        return *this;
+    }
+
+    NiColor &operator/=(float fScalar) { return *this *= 1.0f / fScalar; }
+
+    // Limits each channel to 1.
     void Clamp();
+    // Divides the color by its largest channel when that is more than 1.
     void Scale();
+
     static void LoadBinary(NiStream &stream, NiColor *pkValues, unsigned int uiNumValues);
     void LoadBinary(NiStream &stream);
     static void SaveBinary(NiStream &stream, NiColor *pkValues, unsigned int uiNumValues);
     void SaveBinary(NiStream &stream);
+
     float Luminance();
     const float *QFloatPtr() const { return &r; }
+
     static const NiColor WHITE;
     static const NiColor BLACK;
     static const NiColor GREY;
@@ -47,6 +105,7 @@ public:
     static const NiColor YELLOW;
     static const NiColor PURPLE;
     static const NiColor CYAN;
+
     float r;
     float g;
     float b;
@@ -54,41 +113,127 @@ public:
 
 class NiColorA {
 public:
-    NiColorA(const NiColorA &arColor, float afAlpha);
-    NiColorA(const NiColor &arColor, float afAlpha);
-    NiColorA(const NiColor &arColor);
-    NiColorA(float fR, float fG, float fB, float fA);
-    void Set(float ar, float ag, float ab, float aa);
-    bool operator==(const NiColorA &c) const;
-    bool operator!=(const NiColorA &c) const;
-    NiColorA operator+(const NiColorA &c) const;
-    NiColorA operator-() const;
-    NiColorA operator-(const NiColorA &c) const;
-    NiColorA operator*(const NiColorA &fScalar) const;
-    NiColorA operator*(float fScalar) const;
-    NiColorA operator/(const NiColorA &fScalar) const;
-    NiColorA operator/(float fScalar) const;
+    NiColorA() : r(0.0f), g(0.0f), b(0.0f), a(0.0f) {}
+    NiColorA(const NiColorA &arColor, float afAlpha) : r(arColor.r), g(arColor.g), b(arColor.b), a(afAlpha) {}
+    NiColorA(const NiColor &arColor, float afAlpha) : r(arColor.r), g(arColor.g), b(arColor.b), a(afAlpha) {}
+    NiColorA(const NiColor &arColor) : r(arColor.r), g(arColor.g), b(arColor.b), a(1.0f) {}
+    NiColorA(float fR, float fG, float fB, float fA) : r(fR), g(fG), b(fB), a(fA) {}
+
+    void Set(float ar, float ag, float ab, float aa) {
+        r = ar;
+        g = ag;
+        b = ab;
+        a = aa;
+    }
+
+    // The color gets no alpha here, unlike in the constructor.
+    NiColorA &operator=(const NiColor &arColor) {
+        r = arColor.r;
+        g = arColor.g;
+        b = arColor.b;
+        a = 0.0f;
+        return *this;
+    }
+
+    bool operator==(const NiColorA &c) const { return r == c.r && g == c.g && b == c.b && a == c.a; }
+    bool operator!=(const NiColorA &c) const { return !(*this == c); }
+
+    NiColorA operator+(const NiColorA &c) const { return NiColorA(r + c.r, g + c.g, b + c.b, a + c.a); }
+    NiColorA operator-() const { return NiColorA(-r, -g, -b, -a); }
+    NiColorA operator-(const NiColorA &c) const { return NiColorA(r - c.r, g - c.g, b - c.b, a - c.a); }
+    NiColorA operator*(const NiColorA &fScalar) const { return NiColorA(r * fScalar.r, g * fScalar.g, b * fScalar.b, a * fScalar.a); }
+    NiColorA operator*(float fScalar) const { return NiColorA(r * fScalar, g * fScalar, b * fScalar, a * fScalar); }
+    NiColorA operator/(const NiColorA &fScalar) const { return NiColorA(r / fScalar.r, g / fScalar.g, b / fScalar.b, a / fScalar.a); }
+    NiColorA operator/(float fScalar) const { return *this * (1.0f / fScalar); }
+
     NiColorA Linearize() const;
     NiColorA ApplyGamma() const;
-    bool CloseEnough(const NiColorA &aOther, float afDelta) const;
-    void ExtractRGB(unsigned char auiR, unsigned char auiG, unsigned char auiB, unsigned char auiA);
-    void ExtractRGB(unsigned int auiValue);
-    void GetRGBA(unsigned int *auiOut, float afAlpha) const;
-    void GetRGBA(unsigned int *auiOut) const;
-    NiColorA &operator+=(const NiColorA &c);
-    NiColorA &operator-=(const NiColorA &);
-    NiColorA &operator*=(const NiColorA &c);
-    NiColorA &operator*=(float c);
-    NiColorA &operator/=(const NiColorA &fScalar);
-    NiColorA &operator/=(float fScalar);
+
+    bool CloseEnough(const NiColorA &aOther, float afDelta) const {
+        return fabs(r - aOther.r) < afDelta && fabs(g - aOther.g) < afDelta && fabs(b - aOther.b) < afDelta &&
+               fabs(a - aOther.a) < afDelta;
+    }
+
+    void ExtractRGB(unsigned char auiR, unsigned char auiG, unsigned char auiB, unsigned char auiA) {
+        r = auiR / 255.0f;
+        g = auiG / 255.0f;
+        b = auiB / 255.0f;
+        a = auiA / 255.0f;
+    }
+
+    // From 0xAABBGGRR.
+    void ExtractRGB(unsigned int auiValue) {
+        r = (auiValue & 0xff) / 255.0f;
+        g = ((auiValue >> 8) & 0xff) / 255.0f;
+        b = ((auiValue >> 16) & 0xff) / 255.0f;
+        a = ((auiValue >> 24) & 0xff) / 255.0f;
+    }
+
+    void GetRGBA(unsigned int *auiOut, float afAlpha) const {
+        *auiOut = ((((((unsigned int)(afAlpha * 255.0f) << 8) | (unsigned char)(b * 255.0f)) << 8) | (unsigned char)(g * 255.0f)) << 8) |
+                  (unsigned char)(r * 255.0f);
+    }
+
+    void GetRGBA(unsigned int *auiOut) const {
+        *auiOut = ((((((unsigned int)(a * 255.0f) << 8) | (unsigned char)(b * 255.0f)) << 8) | (unsigned char)(g * 255.0f)) << 8) |
+                  (unsigned char)(r * 255.0f);
+    }
+
+    NiColorA &operator+=(const NiColorA &c) {
+        r += c.r;
+        g += c.g;
+        b += c.b;
+        a += c.a;
+        return *this;
+    }
+
+    NiColorA &operator-=(const NiColorA &c) {
+        r -= c.r;
+        g -= c.g;
+        b -= c.b;
+        a -= c.a;
+        return *this;
+    }
+
+    NiColorA &operator*=(const NiColorA &c) {
+        r *= c.r;
+        g *= c.g;
+        b *= c.b;
+        a *= c.a;
+        return *this;
+    }
+
+    NiColorA &operator*=(float c) {
+        r *= c;
+        g *= c;
+        b *= c;
+        a *= c;
+        return *this;
+    }
+
+    NiColorA &operator/=(const NiColorA &fScalar) {
+        r /= fScalar.r;
+        g /= fScalar.g;
+        b /= fScalar.b;
+        a /= fScalar.a;
+        return *this;
+    }
+
+    NiColorA &operator/=(float fScalar) { return *this *= 1.0f / fScalar; }
+
+    // Limits each channel to 1.
     void Clamp();
+    // Divides the color by its largest channel when that is more than 1.
     void Scale();
+
     static void LoadBinary(NiStream &stream, NiColorA *pkValues, unsigned int uiNumValues);
     void LoadBinary(NiStream &stream);
     static void SaveBinary(NiStream &stream, NiColorA *pkValues, unsigned int uiNumValues);
     void SaveBinary(NiStream &stream);
+
     float Luminance();
     const float *QFloatPtr() const { return &r; }
+
     static const NiColorA WHITE;
     static const NiColorA BLACK;
     static const NiColorA GREY;
@@ -98,6 +243,7 @@ public:
     static const NiColorA YELLOW;
     static const NiColorA PURPLE;
     static const NiColorA CYAN;
+
     float r;
     float g;
     float b;

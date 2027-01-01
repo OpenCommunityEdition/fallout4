@@ -25,9 +25,7 @@ public:
     static const hkClass & staticClass();
     BSLimbCycleModifier(const BSLimbCycleModifier &);
 
-    BSLimbCycleModifier(hkFinishLoadedObjectFlag flag)
-        : hkbModifier(flag), m_limbBoneIndexA(flag), m_EventCycleLeft(flag), m_EventCycleRight(flag), m_EventCycleReset(flag),
-          m_boneChainIndexA(flag) {}
+    BSLimbCycleModifier(hkFinishLoadedObjectFlag flag);
 
     BSLimbCycleModifier();
     virtual bool isValid(const hkbCharacter *, hkStringPtr &) const;

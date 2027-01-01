@@ -145,15 +145,15 @@ protected:
 public:
     HK_DECLARE_CLASS_ALLOCATOR(hkbNode);
     static const hkClass & staticClass();
-    hkbNode(hkFinishLoadedObjectFlag flag) : hkbBindable(flag), m_name(flag) {}
+    hkbNode(hkFinishLoadedObjectFlag flag);
 protected:
     hkbNode(const hkbNode &);
 public:
-    hkbNode(hkbNodeType type) : m_userData(0), m_id(0), m_cloneState(CLONE_STATE_DEFAULT), m_type(type), m_nodeInfo(0) {}
+    hkbNode(hkbNodeType type);
     void getActiveVariables(hkPointerMap<int, bool, hkContainerHeapAllocator> &) const;
     bool canBeTemplate() const;
     bool canBeClone() const;
-    hkbNodeType getType() const;
+    hkbNodeType getType() const { return m_type; }
     bool isGenerator() const;
     bool isModifier() const;
     bool isTransitionEffect() const;
@@ -165,8 +165,8 @@ public:
 protected:
     static void insertSymbolId(int, hkPointerMap<int, bool, hkContainerHeapAllocator> &);
 public:
-    hkbNode::CloneState getCloneState() const;
-    void setCloneState(hkbNode::CloneState);
+    hkbNode::CloneState getCloneState() const { return m_cloneState; }
+    void setCloneState(hkbNode::CloneState value) { m_cloneState = value; }
     static const hkInternalClassMember Members[0];
     unsigned __int64 m_userData;  // 0x30
     hkStringPtr m_name;  // 0x38

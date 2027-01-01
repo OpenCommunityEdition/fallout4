@@ -17,6 +17,6 @@ public:
     HK_DECLARE_CLASS_ALLOCATOR(hclAction);
     static const hkClass & staticClass();
     hclAction(hkFinishLoadedObjectFlag &flag) : hkReferencedObject(flag) {}
-    hclAction() {}
+    hclAction();
     static const hkInternalClassMember Members[0];
 };

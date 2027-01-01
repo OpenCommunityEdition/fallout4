@@ -45,18 +45,13 @@ public:
     HK_DECLARE_CLASS_ALLOCATOR(hkbBlenderGenerator);
     static const hkClass & staticClass();
 
-    hkbBlenderGenerator(hkFinishLoadedObjectFlag flag)
-        : hkbGenerator(flag), m_children(flag), m_childrenInternalStates(flag), m_sortedChildren(flag) {}
+    hkbBlenderGenerator(hkFinishLoadedObjectFlag flag);
 
 protected:
     hkbBlenderGenerator(const hkbBlenderGenerator &);
 public:
 
-    hkbBlenderGenerator()
-        : hkbGenerator(HKB_NODE_TYPE_BLENDER_GENERATOR), m_referencePoseWeightThreshold(0.0f), m_blendParameter(0.0f),
-          m_minCyclicBlendParameter(0.0f), m_maxCyclicBlendParameter(1.0f), m_indexOfSyncMasterChild(-1), m_flags(0),
-          m_subtractLastChild(false), m_endIntervalWeight(0.0f), m_numActiveChildren(0), m_beginIntervalIndex(0), m_endIntervalIndex(0),
-          m_initSync(false), m_doSubtractiveBlend(false) {}
+    hkbBlenderGenerator();
 
     virtual ~hkbBlenderGenerator();
     virtual void collectBindables(hkbBindableCollector &);
@@ -72,7 +67,7 @@ public:
     virtual void updateSync(const hkbContext &);
     virtual void setLocalTime(const hkbContext &, float);
     virtual void startEcho(float);
-    int getNumGenerators() const;
+    int getNumGenerators() const { return m_children.getSize(); }
     hkbGenerator * getGenerator(int generatorIndex) const;
     void setGenerator(int, hkbGenerator *);
     void setGeneratorWeight(int, float);
@@ -80,7 +75,7 @@ public:
     void setWorldFromModelWeight(int, float);
     void setBoneWeight(int, int, float);
     float getBoneWeight(int, int) const;
-    void resetSyncInit();
+    void resetSyncInit() { m_initSync = true; }
     virtual hkReferencedObject * createInternalState();
     virtual void getInternalState(hkReferencedObject &) const;
     virtual void setInternalState(const hkReferencedObject &);

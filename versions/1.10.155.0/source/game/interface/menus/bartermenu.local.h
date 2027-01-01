@@ -15,46 +15,46 @@ namespace nsBarterMenu {
 class ValidFunc : public ContainerMenuBase::IValidFunc {
 public:
     ValidFunc(const nsBarterMenu::ValidFunc &);
-    ValidFunc(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahInventoryRef, Actor * apVendor, ContainerMenuBase & arMenu);
-    virtual bool operator()(const BGSInventoryItem & arItem, unsigned int aStackID) const;
+    ValidFunc(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahInventoryRef, Actor *apVendor, ContainerMenuBase &arMenu);
+    virtual bool operator()(const BGSInventoryItem &arItem, unsigned int aStackID) const;
     nsBarterMenu::ValidFunc & operator=(const nsBarterMenu::ValidFunc &);
-    Actor * pVendor;  // 0x18
+    Actor *pVendor;
 };
 
 class VendorCapsTooLowCallback : public IMessageBoxCallback {
 public:
-    VendorCapsTooLowCallback(BarterMenu * apThisMenu);
+    VendorCapsTooLowCallback(BarterMenu *apThisMenu);
     virtual void operator()(char acButtonPressed);
-    BarterMenu * pThisMenu;  // 0x10
+    BarterMenu *pThisMenu;
 };
 
 class CancelTradeInProgressCallback : public IMessageBoxCallback {
 public:
-    CancelTradeInProgressCallback(BarterMenu * apThisMenu);
+    CancelTradeInProgressCallback(BarterMenu *apThisMenu);
     virtual void operator()(char acButtonPressed);
-    BarterMenu * pThisMenu;  // 0x10
+    BarterMenu *pThisMenu;
 };
 
 class ConfirmTradeCallback : public IMessageBoxCallback {
 public:
-    ConfirmTradeCallback(BarterMenu * apThisMenu);
+    ConfirmTradeCallback(BarterMenu *apThisMenu);
     virtual void operator()(char acButtonPressed);
-    BarterMenu * pThisMenu;  // 0x10
+    BarterMenu *pThisMenu;
 };
 
 class HideMenuCallback : public IMessageBoxCallback {
 public:
-    HideMenuCallback(BarterMenu * apThisMenu);
+    HideMenuCallback(BarterMenu *apThisMenu);
     virtual void operator()(char acButtonPressed);
-    BarterMenu * pThisMenu;  // 0x10
+    BarterMenu *pThisMenu;
 };
 
 class ConfirmInvestmentCallback : public IMessageBoxCallback {
 public:
-    ConfirmInvestmentCallback(BarterMenu * apThisMenu, unsigned int aNumCaps);
+    ConfirmInvestmentCallback(BarterMenu *apThisMenu, unsigned int aNumCaps);
     virtual void operator()(char acButtonPressed);
-    BarterMenu * pThisMenu;  // 0x10
-    unsigned int NumCaps;  // 0x18
+    BarterMenu *pThisMenu;
+    unsigned int NumCaps;
 };
 
 }  // namespace nsBarterMenu

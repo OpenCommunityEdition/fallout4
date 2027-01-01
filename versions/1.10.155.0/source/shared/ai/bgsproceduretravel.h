@@ -20,8 +20,8 @@ extern const BGSProcedureParamInfo kProcedureTravelParamTypes[];
 
 class BGSProcedureTravel : public BGSProcedureTyped<BGSProcedureBase, kProcedureTravelParamTypes> {
 public:
-    BGSProcedureTravel();
-    virtual ~BGSProcedureTravel();
+    BGSProcedureTravel() {}
+    virtual ~BGSProcedureTravel() {}
     virtual unsigned int GetNumParamsExpected() const;
     virtual void Process(BGSProcessContext & arContext) const;
     virtual void InitExecState(BGSProcessContext & arContext) const;

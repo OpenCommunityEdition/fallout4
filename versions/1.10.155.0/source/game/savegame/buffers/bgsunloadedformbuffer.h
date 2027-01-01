@@ -30,9 +30,16 @@ public:
     void Initialize(char *apBuffer, unsigned int auiBufferSize, ENUM_FORM_ID aeFormType, unsigned char aucVersion);
     void Initialize(BGSSaveFormBuffer *apSaveGameBuffer);
     bool CheckBuffer() const;
-    ENUM_FORM_ID GetFormType() const;
-    SIZE_TYPE GetSizeType() const;
-    unsigned char GetVersion() const;
+
+    ENUM_FORM_ID GetFormType() const {
+        return reinterpret_cast<BGSSaveLoadFormInfo *>(BufferPointer(Buffer).QBuffer())->GetFormType();
+    }
+
+    SIZE_TYPE GetSizeType() const {
+        return reinterpret_cast<BGSSaveLoadFormInfo *>(BufferPointer(Buffer).QBuffer())->GetSizeType();
+    }
+
+    unsigned char GetVersion() const { return BufferPointer(Buffer).QBuffer()[sizeof(BGSSaveLoadFormInfo)]; }
     unsigned int GetDataSize() const;
     unsigned int GetUncompressedSize() const;
     unsigned int GetOverhead() const;

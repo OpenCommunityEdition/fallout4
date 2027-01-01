@@ -41,11 +41,11 @@ public:
         NiPoint2 FrustNearRight;  // 0x10
         NiPoint2 FrustFarRight;  // 0x18
     };
-    static BGSTerrainManager * GetActiveManager();
+    static BGSTerrainManager *GetActiveManager() { return pActiveManager; }
     BGSTerrainManager(TESWorldSpace * apWorld);
     ~BGSTerrainManager();
-    static void SetTreeNode(NiNode * apTreeNode);
-    static void SetWaterNode(NiNode * apWaterNode);
+    static void SetTreeNode(NiNode *apTreeNode) { spTreeNode = apTreeNode; }
+    static void SetWaterNode(NiNode *apWaterNode) { spWaterNode = apWaterNode; }
     static void DeallocateStaticNodes();
     static bool QEnabled() { return bEnabled; }
     void Update(const NiPoint3 & aViewPos, const BGSTerrainManager::UPDATE_TYPE & aeUpdateType, bool abExteriorPreload);
@@ -82,11 +82,11 @@ public:
     static void Hide();
     static void DisableBlockVisibility();
     static void EnableBlockVisibility();
-    bool QHasLOD();
+    bool QHasLOD() { return bHasLOD; }
     bool QPendingLoads() const;
     static bool GetCurrentWorldHasLOD();
     static void KillSDM();
-    static BGSTerrainUpdateManager * QUpdateManager();
+    static BGSTerrainUpdateManager *QUpdateManager() { return pUpdateManager; }
     void SetMapMode(bool abValue);
     bool QMapMode() { return bMapMode; }
     void LoadMap();
@@ -101,15 +101,15 @@ public:
     bool QLockedLOD() { return bLockedLOD; }
     unsigned int QLockedTerrainLOD() { return uiLockedTerrainLOD; }
     unsigned int QLockedObjectLOD();
-    static void LockUpdates(const bool abLock);
+    static void LockUpdates(const bool abLock) { bLockedUpdates = abLock; }
     static bool QLockedUpdates();
-    static void EnablePrecomputedVis(const bool abEnable);
+    static void EnablePrecomputedVis(const bool abEnable) { bEnablePrecompVis = abEnable; }
     static bool QPrecomputedVisEnabled() { return bEnablePrecompVis; }
     static bool QCameraAboveMaxHeight() { return bCameraAboveMaxHeight; }
     const BGSTerrainManager::QuickCullData & QQuickCullData() { return CullData; }
     void RecomputeQuickCullData(const NiCamera * apCamera);
     void SetCullState(const BGSTerrainManager::CullState & arCullState);
-    BGSTerrainManager::CullState * QActiveCullState();
+    BGSTerrainManager::CullState *QActiveCullState() { return bCullActive ? &ActiveCullState : 0; }
     void RestoreCullState();
     unsigned char * AllotChildNodes();
     bool QNodeIsFromBuffer(const BGSTerrainNode * apNode);
@@ -173,7 +173,7 @@ private:
     unsigned char * pChildNodeBufferStart;  // 0xb8
     unsigned char * pChildNodeBufferCurr;  // 0xc0
     unsigned char * pChildNodeBufferEnd;  // 0xc8
-    unsigned int uiNodeCount;  // 0xd0
+    mutable unsigned int uiNodeCount;  // 0xd0
     unsigned int LoadedRectUpdateDelay;  // 0xd4
     NiPoint3 InteriorAdjustedOffset;  // 0xd8
     BSTArray<BGSTerrainNode *, BSTArrayHeapAllocator> FadeNodeA;  // 0xe8

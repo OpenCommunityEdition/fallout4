@@ -36,7 +36,7 @@ public:
         BSIStateManagerStateListener() : m_pStateManager(0) {}
         virtual hkbStateListener * clone();
         virtual void onEnterImplementation(const hkbContext &, hkbStateMachine &);
-        void SetStateManager(BSIStateManagerModifier &);
+        void SetStateManager(BSIStateManagerModifier &manager) { m_pStateManager = &manager; }
         static const hkInternalClassMember Members[0];
     protected:
         BSIStateManagerModifier * m_pStateManager;  // 0x10
@@ -46,7 +46,7 @@ public:
 protected:
     BSIStateManagerModifier(const BSIStateManagerModifier &);
 public:
-    BSIStateManagerModifier(hkFinishLoadedObjectFlag flag) : hkbModifier(flag), m_stateData(flag), m_myStateListener(flag) {}
+    BSIStateManagerModifier(hkFinishLoadedObjectFlag flag);
     BSIStateManagerModifier();
     virtual ~BSIStateManagerModifier();
     virtual hkbNode * cloneNode(hkbBehaviorGraph &) const;

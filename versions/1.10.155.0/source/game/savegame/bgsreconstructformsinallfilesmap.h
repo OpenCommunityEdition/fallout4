@@ -13,5 +13,5 @@ public:
     BGSReconstructFormsInAllFilesMap();
     ~BGSReconstructFormsInAllFilesMap();
     void ReconstructForms(bool abStillLoading);
-    static BSContainer::ForEachResult InitReconstructedForm(const ConstructFormData & arFormData);
+    static BSContainer::ForEachResult InitReconstructedForm(const ConstructFormData &arFormData);
 };

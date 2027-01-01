@@ -88,7 +88,7 @@ struct NavMeshWarningData {
     NavMesh * GetNavMesh();
     NavMeshWarningData(NAV_WARNING_LEVEL aeLevel, NAV_WARNING_TYPE aeType, unsigned int aNavmeshID, unsigned short aiTriangle0, unsigned short aiTriangle1);
     NavMeshWarningData();
-    ~NavMeshWarningData();
+    ~NavMeshWarningData() {}
     static int SortByNavMeshAndTriangle(const NavMeshWarningData & apLeft, const NavMeshWarningData & apRight);
     unsigned int NavmeshID;  // 0x0
     unsigned short iTriangle0;  // 0x4

@@ -89,8 +89,8 @@ struct ReferenceInitialData {
     void Initialize(MovedReferenceInitialData *apReferenceLocationInitialData);
     void Initialize(CreatedReferenceInitialData *apReferenceLocationInitialData);
     void Initialize(ReferenceLocationInitialData *apReferenceLocationInitialData);
-    bool GetLocationCellAndWorld(TESObjectCELL *& arpCell, TESWorldSpace *& arpWorld);
-    bool GetOriginalLocationCellAndWorld(TESObjectCELL *& arpCell, TESWorldSpace *& arpWorld);
+    bool GetLocationCellAndWorld(TESObjectCELL *&arpCell, TESWorldSpace *&arpWorld);
+    bool GetOriginalLocationCellAndWorld(TESObjectCELL *&arpCell, TESWorldSpace *&arpWorld);
     unsigned int iLocationID;
     unsigned int iBoundID;
     unsigned int iOriginalLocationID;
@@ -116,9 +116,11 @@ public:
     static bool IsInitialDataRefType(INITIAL_DATA_TYPE aeType) { return iInitialDataTypeData[aeType].bRefType; }
     static bool IsInitialDataCellType(INITIAL_DATA_TYPE aeType) { return iInitialDataTypeData[aeType].bCellType; }
     static unsigned int LoadInitialDataStruct(char *apLoadGameBuffer, INITIAL_DATA_TYPE aeType, void *apInitialDataBuffer);
-    static unsigned int LoadInitialDataStruct(const BGSUnloadedFormBuffer &apLoadGameBuffer, INITIAL_DATA_TYPE aeType, void *apInitialDataBuffer);
+    static unsigned int LoadInitialDataStruct(const BGSUnloadedFormBuffer &apLoadGameBuffer, INITIAL_DATA_TYPE aeType,
+                                              void *apInitialDataBuffer);
     static unsigned int LoadInitialDataStruct(BGSLoadFormBuffer *apLoadGameBuffer, INITIAL_DATA_TYPE aeType, void *apInitialDataBuffer);
-    static unsigned int LoadInitialDataStruct(BGSSaveLoadFile *apFile, unsigned int auiCompressedSize, INITIAL_DATA_TYPE aeType, void *apInitialDataBuffer);
+    static unsigned int LoadInitialDataStruct(BGSSaveLoadFile *apFile, unsigned int auiCompressedSize, INITIAL_DATA_TYPE aeType,
+                                              void *apInitialDataBuffer);
     static INITIAL_DATA_TYPE SaveInitialData(BGSSaveFormBuffer *apSaveGameBuffer, TESForm *apForm, BGSChangeFlags aiChangeFlags);
     static INITIAL_DATA_TYPE LoadInitialData(BGSLoadFormBuffer *apLoadGameBuffer, TESForm *apForm, BGSChangeFlags aiChangeFlags);
     static TESForm *CreateReference(unsigned int aiFormID, ReferenceInitialData *apReferenceInitialData, TESForm *apPreExistingForm);

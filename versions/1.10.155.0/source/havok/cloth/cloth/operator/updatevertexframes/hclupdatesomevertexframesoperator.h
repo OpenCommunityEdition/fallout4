@@ -29,9 +29,7 @@ public:
           m_involvedVertexToNormalID(flag), m_triangleFlips(flag), m_referenceVertices(flag), m_tangentEdgeCosAngle(flag),
           m_tangentEdgeSinAngle(flag), m_biTangentFlip(flag) {}
 
-    hclUpdateSomeVertexFramesOperator()
-        : hclOperator(HCL_OPERATOR_UPDATE_SOME_VERTEX_FRAMES), m_bufferIdx(0), m_updateNormals(true), m_updateTangents(true),
-          m_updateBiTangents(true) {}
+    hclUpdateSomeVertexFramesOperator();
 
     virtual ~hclUpdateSomeVertexFramesOperator();
     virtual unsigned int spuElfsSupported() const;

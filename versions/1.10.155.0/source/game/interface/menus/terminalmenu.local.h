@@ -18,13 +18,13 @@ class HolotapeMenuItemHandler {
 public:
     HolotapeMenuItemHandler();
     ~HolotapeMenuItemHandler();
-    void SetActiveHolotape(BGSNote * apHolotape);
+    void SetActiveHolotape(BGSNote *apHolotape);
     bool IsItemActive() const;
-    void SetItemText(const char * apText);
+    void SetItemText(const char *apText);
     bool CheckActivateOptionText();
     static unsigned int AddMenuItem(BGSTerminal &, const BGSTerminal::MenuItem &);
 private:
-    BGSTerminal::MenuItem HolotapeMenuItem;  // 0x0
+    BGSTerminal::MenuItem HolotapeMenuItem;
 };
 
 class TerminalRunResultsCallback : public REFREventCallbacks::IEventCallback {
@@ -35,20 +35,20 @@ public:
     void Deactivate();
     bool QActive() const;
     bool QExpired() const;
-    virtual bool Save(BSStorage & arkStorage) const;
+    virtual bool Save(BSStorage &arkStorage) const;
     void Run();
     virtual void operator()();
 protected:
-    virtual const BSFixedString & GetType() const;
-    virtual bool Load(const BSStorage & akStorage);
+    virtual const BSFixedString &GetType() const;
+    virtual bool Load(const BSStorage &akStorage);
 private:
     TerminalRunResultsCallback & operator=(const TerminalRunResultsCallback &);
 public:
     static const BSFixedString sCallbackTypeC;
 private:
     static BSCriticalSection RunCallbackCS;
-    unsigned int uiMode;  // 0x10
-    unsigned __int64 uiTimeout;  // 0x18
+    unsigned int uiMode;
+    unsigned __int64 uiTimeout;
 };
 
 namespace TerminalMenuUtils {
@@ -73,7 +73,7 @@ enum SWF_CODE_FUNCS {
 class HolotapeSelectionCallback : public IMessageBoxCallback {
 public:
     virtual void operator()(char acButtonPressed);
-    BSTArray<unsigned int, BSTArrayHeapAllocator> HolotapeObjectsA;  // 0x10
+    BSTArray<unsigned int, BSTArrayHeapAllocator> HolotapeObjectsA;
 };
 
 }  // namespace TerminalMenuUtils
@@ -81,25 +81,25 @@ public:
 namespace HackingGame {
 
 struct WordMapping {
-    WordMapping(const BSFixedStringCS & arWord, unsigned int auiPosition);
-    BSFixedStringCS strWord;  // 0x0
-    unsigned int uiPosition;  // 0x8
-    bool bRemoved;  // 0xc
+    WordMapping(const BSFixedStringCS &arWord, unsigned int auiPosition);
+    BSFixedStringCS strWord;
+    unsigned int uiPosition;
+    bool bRemoved;
 };
 
 class WordBucket {
 public:
     WordBucket(unsigned __int64 auiID);
-    void AddWord(const BSFixedStringCS & arWord);
+    void AddWord(const BSFixedStringCS &arWord);
     unsigned __int64 QGroupID() const;
     unsigned int QWordCount() const;
-    const BSFixedStringCS & QWord(unsigned int auiIndex) const;
+    const BSFixedStringCS &QWord(unsigned int auiIndex) const;
     void Flush();
     bool operator==(unsigned __int64 auiCompVal) const;
     void Shuffle();
 private:
-    unsigned __int64 uiID;  // 0x0
-    BSTArray<BSFixedStringCS, BSTArrayHeapAllocator> DataA;  // 0x8
+    unsigned __int64 uiID;
+    BSTArray<BSFixedStringCS, BSTArrayHeapAllocator> DataA;
 };
 
 }  // namespace HackingGame

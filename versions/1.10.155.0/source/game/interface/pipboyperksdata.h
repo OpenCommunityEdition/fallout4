@@ -17,11 +17,12 @@ namespace PerkValueEvents { struct PerkValueChangedEvent; }
 
 class PipboyPerksData : public PipboyDataGroup, private BSTEventSink<PerkValueEvents::PerkValueChangedEvent> {
 public:
-    static void GetPerkRankInfo(const BGSPerk * apPerk, const BGSPerk *& arLowestPerkInChain, unsigned int & aruiHighestEquippedRank, unsigned int & aruiRankCount);
+    static void GetPerkRankInfo(const BGSPerk *apPerk, const BGSPerk *&arLowestPerkInChain, unsigned int &aruiHighestEquippedRank,
+                                unsigned int &aruiRankCount);
 private:
     PipboyPerksData(const PipboyPerksData &);
 public:
-    PipboyPerksData(PipboyThrottleManager & arThrottleManager, PipboyArray & arPerkChains);
+    PipboyPerksData(PipboyThrottleManager &arThrottleManager, PipboyArray &arPerkChains);
 
     template <class Functor>
     void ForEachPerkChain(const Functor &arFunc) const {
@@ -33,10 +34,11 @@ public:
     virtual void DoClearData();
     virtual void DoClearSink();
 protected:
-    virtual BSEventNotifyControl ProcessEvent(const PerkValueEvents::PerkValueChangedEvent &, BSTEventSource<PerkValueEvents::PerkValueChangedEvent> *);
+    virtual BSEventNotifyControl ProcessEvent(const PerkValueEvents::PerkValueChangedEvent &,
+                                              BSTEventSource<PerkValueEvents::PerkValueChangedEvent> *);
 private:
-    void UpdatePerkChainRank(PipboyObject & arPerkChain, unsigned int auiNewRank);
-    static const char * GetPerkChainName(const BGSPerk * apRootPerk);
+    void UpdatePerkChainRank(PipboyObject &arPerkChain, unsigned int auiNewRank);
+    static const char *GetPerkChainName(const BGSPerk *apRootPerk);
     PipboyPerksData & operator=(const PipboyPerksData &);
 public:
     static const BSFixedString PerkChainNameKeySC;
@@ -49,7 +51,7 @@ public:
     static const BSFixedString PerkDescriptionKeySC;
 private:
     static const bool bShowMagPerksInPerkListSC;
-    PipboyArray & rPerkChains;  // 0xa0
-    BSTArray<const BGSPerk *, BSTArrayHeapAllocator> PerkChainRoots;  // 0xa8
-    BSTArray<PipboyObject *, BSTArrayHeapAllocator> PerksArray;  // 0xc0
+    PipboyArray &rPerkChains;
+    BSTArray<const BGSPerk *, BSTArrayHeapAllocator> PerkChainRoots;
+    BSTArray<PipboyObject *, BSTArrayHeapAllocator> PerksArray;
 };

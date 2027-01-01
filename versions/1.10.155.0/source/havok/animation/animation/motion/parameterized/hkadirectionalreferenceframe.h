@@ -11,7 +11,7 @@ class hkaDirectionalReferenceFrame : public hkaParameterizedReferenceFrame {
 public:
     HK_DECLARE_CLASS_ALLOCATOR(hkaDirectionalReferenceFrame);
     static const hkClass & staticClass();
-    hkaDirectionalReferenceFrame(hkFinishLoadedObjectFlag flag) : hkaParameterizedReferenceFrame(flag) {}
+    hkaDirectionalReferenceFrame(hkFinishLoadedObjectFlag flag);
     hkaDirectionalReferenceFrame(const hkaDefaultAnimatedReferenceFrame *);
     hkaDirectionalReferenceFrame(const hkaDefaultAnimatedReferenceFrame::MotionExtractionOptions &);
     virtual void getParameters(hkVector4f &) const;

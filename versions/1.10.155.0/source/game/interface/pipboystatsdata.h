@@ -24,7 +24,10 @@ namespace BGSInventoryItemEvent { struct Event; }
 namespace BGSInventoryListEvent { struct Event; }
 namespace PlayerActiveEffectChanged { struct Event; }
 
-class PipboyStatsData : public PipboyDataGroup, public BSTEventSink<ActorValueEvents::ActorValueChangedEvent>, public BSTEventSink<BGSInventoryListEvent::Event>, public BSTEventSink<PlayerActiveEffectChanged::Event>, public BSTEventSink<ConditionBoyEvent>, public BSTEventSink<ActorItemEquipped::Event>, public BSTEventSink<BGSInventoryItemEvent::Event> {
+class PipboyStatsData : public PipboyDataGroup, public BSTEventSink<ActorValueEvents::ActorValueChangedEvent>,
+        public BSTEventSink<BGSInventoryListEvent::Event>, public BSTEventSink<PlayerActiveEffectChanged::Event>,
+        public BSTEventSink<ConditionBoyEvent>, public BSTEventSink<ActorItemEquipped::Event>,
+        public BSTEventSink<BGSInventoryItemEvent::Event> {
 public:
     class PopulateActiveEffectsFunctor {
         PopulateActiveEffectsFunctor(const PipboyStatsData::PopulateActiveEffectsFunctor &arStatsData);
@@ -50,7 +53,8 @@ protected:
     virtual BSEventNotifyControl ProcessEvent(const ConditionBoyEvent &, BSTEventSource<ConditionBoyEvent> *);
     virtual BSEventNotifyControl ProcessEvent(const PlayerActiveEffectChanged::Event &, BSTEventSource<PlayerActiveEffectChanged::Event> *);
     virtual BSEventNotifyControl ProcessEvent(const BGSInventoryListEvent::Event &, BSTEventSource<BGSInventoryListEvent::Event> *);
-    virtual BSEventNotifyControl ProcessEvent(const ActorValueEvents::ActorValueChangedEvent &, BSTEventSource<ActorValueEvents::ActorValueChangedEvent> *);
+    virtual BSEventNotifyControl ProcessEvent(const ActorValueEvents::ActorValueChangedEvent &,
+                                              BSTEventSource<ActorValueEvents::ActorValueChangedEvent> *);
 private:
     void CreateEntry(const ActorValueInfo &arActorValue, PipboyThrottleSettings<float> &arThrottleSettings);
     void UpdateEntry(const ActorValueInfo &arActorValue);

@@ -1,4 +1,5 @@
 #pragma once
+#include "havok/common/base/types/hkbasetypes.h"
 #include "havok/source/behavior/custom/modifier/bsalignbone/bsalignbonemodifier.h"
 
 class BSIAlignBoneModifierSingleton;
@@ -8,7 +9,7 @@ class hkbContext;
 
 class BSIAlignBoneModifierSingleton {
 protected:
-    virtual ~BSIAlignBoneModifierSingleton() {}
+    virtual ~BSIAlignBoneModifierSingleton();
 private:
     virtual void GetTargetInfoImpl(const hkbContext &, BSAlignBoneModifier::CONTEXT, const char *, hkBool, const hkQsTransformf &, hkQsTransformf &, const hkQsTransformf &, hkBool &, hkQsTransformf &) = 0;
 public:
@@ -22,7 +23,7 @@ public:
 private:
     BSIAlignBoneModifierSingleton(const BSIAlignBoneModifierSingleton &);
 protected:
-    BSIAlignBoneModifierSingleton() {}
+    BSIAlignBoneModifierSingleton();
     static void SetInstance(BSIAlignBoneModifierSingleton * apInstance) { pInstanceS = apInstance; }
 private:
     BSIAlignBoneModifierSingleton & operator=(const BSIAlignBoneModifierSingleton &);

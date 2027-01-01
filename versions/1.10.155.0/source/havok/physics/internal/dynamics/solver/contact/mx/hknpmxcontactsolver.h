@@ -29,6 +29,8 @@ struct hknpContactSolverTemp {
 
 class hknpMxContactSolver : public hknpContactConstraintSolver {
 public:
+    template <int N>
+    static void _stepJacobianBatch(const hknpSimulationThreadContext &, const hknpSolverInfo *__restrict, const hknpSolverStep &, hknpSolverVelocity *__restrict, hknpSolverVelocity *__restrict, const hknpCsContactJacRange *__restrict, const hkBlockStreamBase::Range *__restrict);
     static void stepJacobianBatch(const hknpSimulationThreadContext &, const hknpSolverInfo *, const hknpSolverStep &, hknpSolverVelocity *, hknpSolverVelocity *, const hknpCsContactJacRange *, const hkBlockStreamBase::Range *);
     virtual hknpContactSolverType::Enum getContactSolverType() { return hknpContactSolverType::MX; }
     virtual void createInjectors(int numInjectors, hknpCsContactJacInjector **injectors);

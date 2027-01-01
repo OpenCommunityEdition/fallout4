@@ -11,7 +11,7 @@ namespace {
 class iStateTaggingFunctor : public BShkbUtils::SearchAllStateMachineChildrenFunctor {
     iStateTaggingFunctor(const iStateTaggingFunctor &);
 public:
-    iStateTaggingFunctor();
+    iStateTaggingFunctor() {}
 protected:
     virtual hkbGenerator * CheckStateInfo(hkbStateMachine &, const int);
     virtual void operator()(const hkbContext &, hkbGenerator &, BShkbUtils::RecursionParameters &);

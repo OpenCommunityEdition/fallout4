@@ -31,7 +31,7 @@ public:
         PreDead,
         BLINK_STATE_COUNT,
     };
-    virtual const NiRTTI * GetRTTI() const;
+    virtual const NiRTTI *GetRTTI() const { return &ms_RTTI; }
 protected:
     bool UpdateMorphsFromLip(float afDeltaTime);
     void ReleaseLipHandleIfFinished();
@@ -51,14 +51,14 @@ public:
     void SetMorphValues(const float * afSourceValues);
     void ResetCurrentMorphs(float afTime);
     void ResetCurrentMorphsForDeath(float afTime);
-    bool GetChangedLastUpdate() const;
-    bool GetMustUpdate() const;
-    void SetMustUpdate(bool abMustUpdate);
-    bool GetDead() const;
+    bool GetChangedLastUpdate() const { return bChangedLastUpdate; }
+    bool GetMustUpdate() const { return bMustUpdate; }
+    void SetMustUpdate(bool abMustUpdate) { bMustUpdate = abMustUpdate; }
+    bool GetDead() const { return bDead; }
     void SetDead(bool abDead, bool abInstant);
     SEX GetSex() const;
-    void SetSex(SEX aeSex);
-    BSFaceGenAnimationData::LIP_SYNC_STATE QLipSyncState() const;
+    void SetSex(SEX aeSex) { eSex = aeSex; }
+    BSFaceGenAnimationData::LIP_SYNC_STATE QLipSyncState() const { return ucLipSynchState; }
     bool TransitionToExpression(const BSFixedString & arExpression);
     const BSFixedString & GetEmotionalExpression() const;
     unsigned int GetNumMorphs() const;
@@ -68,9 +68,9 @@ public:
     void SetLipSynchAnimResource(BSResource::RHandleType<BSResource::Entry<LipSynchAnim *, BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits, BSResource::EntryDB<LipSynchAnimDB::DBTraits> >::CArgs>, BSResource::EntryDB<LipSynchAnimDB::DBTraits> > & hanim);
     void SetSoundHandle(const BSSoundHandle aSoundHandle);
     const char * GetBlinkStateString();
-    bool GetBlinkStatePreBlink() const;
-    float QBlinkTime() const;
-    void ForceBlink();
+    bool GetBlinkStatePreBlink() const { return eBlinkState == PreBlink; }
+    float QBlinkTime() const { return fBlinkTime; }
+    void ForceBlink() { fBlinkTime = 0; }
     float QLidsFollowingEyes();
     float GetSpeechMorphValue(unsigned int auiMorph) const;
     float GetEmotionalMorphValue(unsigned int auiMorph) const;

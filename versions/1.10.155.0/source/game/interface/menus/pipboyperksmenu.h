@@ -5,6 +5,6 @@ namespace Scaleform { namespace GFx { class Value; }}
 
 class PipboyPerksMenu : public PipboySubMenu {
 public:
-    PipboyPerksMenu(Scaleform::GFx::Value & arDataObj, Scaleform::GFx::Value & arMenuObj);
+    PipboyPerksMenu(Scaleform::GFx::Value &arDataObj, Scaleform::GFx::Value &arMenuObj);
     virtual void UpdateData();
 };

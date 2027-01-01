@@ -13,7 +13,7 @@ struct hclClothRunTimeSequence {
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(Entry);
         Entry(const hclOperator *, const hclClothInstance *);
         Entry() : m_operator(0), m_operatorTypeAndFlags(0) {}
-        const hclOperator * getOperator() const;
+        const hclOperator * getOperator() const { return m_operator; }
         hclOperatorType getOperatorType() const;
         unsigned int spuElfsSupported() const;
     private:

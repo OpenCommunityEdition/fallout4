@@ -33,7 +33,7 @@ private:
 public:
     HPol();
     ~HPol();
-    static unsigned int Hash(const T & aKey);
+    static unsigned int Hash(const T &aKey);
 private:
     const AppResourceCaching::Internal::HPol<T> & operator=(const AppResourceCaching::Internal::HPol<T> &);
 };
@@ -45,7 +45,8 @@ namespace {
 namespace NameSet {
 
 template <class T, class U>
-class MPol : public BSTScatterTable<T, unsigned int, BSTScatterTableDefaultKVStorage, AppResourceCaching::Internal::HPol, BSTScatterTableHeapAllocator, 8> {
+class MPol :
+        public BSTScatterTable<T, unsigned int, BSTScatterTableDefaultKVStorage, AppResourceCaching::Internal::HPol, BSTScatterTableHeapAllocator, 8> {
 };
 
 }  // namespace NameSet
@@ -60,8 +61,9 @@ private:
     virtual void OnComplete(BSResource::CacheDrive &);
 };
 
-class Manager : public BSTEventSink<BSResource::NameFoundEvent>, public BSTEventSink<BSResource::ArchiveRegisteredEvent>, public BSTEventSink<TESDataHandlerPostBuildFileListEvent>, public BSTSingletonSDM<Manager, BSTSingletonSDMOpStaticBuffer> {
-    const char * UpcasePath(char *, const char *);
+class Manager : public BSTEventSink<BSResource::NameFoundEvent>, public BSTEventSink<BSResource::ArchiveRegisteredEvent>,
+        public BSTEventSink<TESDataHandlerPostBuildFileListEvent>, public BSTSingletonSDM<Manager, BSTSingletonSDMOpStaticBuffer> {
+    const char *UpcasePath(char *, const char *);
     void AddOp(const char *, BSResource::Location &, unsigned int);
     void AddESMOp(const char *, BSResource::Location &, unsigned int);
     void RegisterForEvents();
@@ -73,26 +75,28 @@ public:
     void Enable(bool);
     void RegisterName(const char *);
     void FlushTask(unsigned int);
-    virtual BSEventNotifyControl ProcessEvent(const TESDataHandlerPostBuildFileListEvent &, BSTEventSource<TESDataHandlerPostBuildFileListEvent> *);
-    virtual BSEventNotifyControl ProcessEvent(const BSResource::ArchiveRegisteredEvent &, BSTEventSource<BSResource::ArchiveRegisteredEvent> *);
+    virtual BSEventNotifyControl ProcessEvent(const TESDataHandlerPostBuildFileListEvent &,
+                                              BSTEventSource<TESDataHandlerPostBuildFileListEvent> *);
+    virtual BSEventNotifyControl ProcessEvent(const BSResource::ArchiveRegisteredEvent &,
+                                              BSTEventSource<BSResource::ArchiveRegisteredEvent> *);
     virtual BSEventNotifyControl ProcessEvent(const BSResource::NameFoundEvent &, BSTEventSource<BSResource::NameFoundEvent> *);
     void AddPendingESM(const BSFixedString &, BSResource::LooseFileLocation *);
 private:
     const AppResourceCaching::Manager & operator=(const AppResourceCaching::Manager &);
-    BSTHashMap<unsigned int, unsigned int, NameSet::MPol> WildCardSet;  // 0x20
-    BSTHashMap<BSResource::ID, unsigned int, NameSet::MPol> ArchiveSet;  // 0x50
-    BSTSet<BSResource::ID, BSTScatterTableDefaultHashPolicy> RegisteredArchives;  // 0x80
-    BSTSmallArray<BSTTuple<BSFixedString, BSResource::LooseFileLocation *>, 4> PendingESM;  // 0xb0
-    BSResource::ID ESMId;  // 0x100
-    BSTSmartPointer<BSResource::CacheDrive::Task, BSTSmartPointerIntrusiveRefCount> spTask;  // 0x110
-    BSNonReentrantSpinLock PendingESMLock;  // 0x118
-    unsigned int uiLastDir;  // 0x11c
-    unsigned int uiLastDirPriority;  // 0x120
-    unsigned int uiCurrentPriority;  // 0x124
-    unsigned int uiESMPriority;  // 0x128
-    bool bIsElement;  // 0x12c
-    bool bEnabled;  // 0x12d
-    bool bESMFound;  // 0x12e
+    BSTHashMap<unsigned int, unsigned int, NameSet::MPol> WildCardSet;
+    BSTHashMap<BSResource::ID, unsigned int, NameSet::MPol> ArchiveSet;
+    BSTSet<BSResource::ID, BSTScatterTableDefaultHashPolicy> RegisteredArchives;
+    BSTSmallArray<BSTTuple<BSFixedString, BSResource::LooseFileLocation *>, 4> PendingESM;
+    BSResource::ID ESMId;
+    BSTSmartPointer<BSResource::CacheDrive::Task, BSTSmartPointerIntrusiveRefCount> spTask;
+    BSNonReentrantSpinLock PendingESMLock;
+    unsigned int uiLastDir;
+    unsigned int uiLastDirPriority;
+    unsigned int uiCurrentPriority;
+    unsigned int uiESMPriority;
+    bool bIsElement;
+    bool bEnabled;
+    bool bESMFound;
 };
 
 }  // namespace

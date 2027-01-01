@@ -14,14 +14,15 @@ namespace PlayerDifficultySettingChanged { struct Event; }
 namespace {
 
 struct PlayerIDUpdater : public BSTEventSink<PlayerDifficultySettingChanged::Event> {
-    virtual BSEventNotifyControl ProcessEvent(const PlayerDifficultySettingChanged::Event &, BSTEventSource<PlayerDifficultySettingChanged::Event> *);
+    virtual BSEventNotifyControl ProcessEvent(const PlayerDifficultySettingChanged::Event &,
+                                              BSTEventSource<PlayerDifficultySettingChanged::Event> *);
 };
 
 }  // namespace
 
 struct SavefileMetadata {
     SavefileMetadata();
-    void FillDataFromFileName(const char * apSaveName);
+    void FillDataFromFileName(const char *apSaveName);
     void FillDataFromDisplayName(const BSStaticStringT<260> &);
     void GetSaveCreationFileTime(_FILETIME &) const;
     unsigned int GetSaveNumber() const;
@@ -30,22 +31,22 @@ struct SavefileMetadata {
     bool QSurvival() const;
     static const unsigned int SavefileNameMaxLengthC;
     static const unsigned int CurrentFileNameVersionC;
-    char FileNameA[260];  // 0x0
-    _FILETIME CreationTimestamp;  // 0x104
-    unsigned __int64 PlayerLevel;  // 0x110
-    unsigned int FilenameVersion;  // 0x118
+    char FileNameA[260];
+    _FILETIME CreationTimestamp;
+    unsigned __int64 PlayerLevel;
+    unsigned int FilenameVersion;
 private:
-    unsigned int SaveGameNumber;  // 0x11c
-    unsigned __int64 PlayerID;  // 0x120
+    unsigned int SaveGameNumber;
+    unsigned __int64 PlayerID;
 public:
-    BSStringT<char, -1, DynamicMemoryManagementPol> PlayerName;  // 0x128
-    BSStringT<char, -1, DynamicMemoryManagementPol> PlayerLocID;  // 0x138
-    BSStringT<char, -1, DynamicMemoryManagementPol> PlayTime;  // 0x148
-    bool IsValid;  // 0x158
-    bool HasSaveNumber;  // 0x159
-    bool NeedsSync;  // 0x15a
-    bool Modded;  // 0x15b
-    bool Survival;  // 0x15c
+    BSStringT<char, -1, DynamicMemoryManagementPol> PlayerName;
+    BSStringT<char, -1, DynamicMemoryManagementPol> PlayerLocID;
+    BSStringT<char, -1, DynamicMemoryManagementPol> PlayTime;
+    bool IsValid;
+    bool HasSaveNumber;
+    bool NeedsSync;
+    bool Modded;
+    bool Survival;
 };
 
 namespace {
@@ -68,18 +69,19 @@ struct Data {
 private:
     Data(const LoadGameJob::Data &);
 public:
-    Data(BGSSaveLoadManager & arManager, const char * apFileName, int aDeviceID, unsigned int aOutputStats, bool aCheckForMods, bool abIgnoreMissingContent);
+    Data(BGSSaveLoadManager &arManager, const char *apFileName, int aDeviceID, unsigned int aOutputStats, bool aCheckForMods,
+         bool abIgnoreMissingContent);
     void LoadGame();
 private:
     LoadGameJob::Data & operator=(const LoadGameJob::Data &);
 public:
-    BGSSaveLoadManager & rManager;  // 0x0
-    const char * pFileName;  // 0x8
-    int DeviceID;  // 0x10
-    unsigned int OutputStats;  // 0x14
-    bool _CheckForMods;  // 0x18
-    bool bIgnoreMissingContent;  // 0x19
-    bool bResult;  // 0x1a
+    BGSSaveLoadManager &rManager;
+    const char *pFileName;
+    int DeviceID;
+    unsigned int OutputStats;
+    bool _CheckForMods;
+    bool bIgnoreMissingContent;
+    bool bResult;
 };
 
 }  // namespace LoadGameJob

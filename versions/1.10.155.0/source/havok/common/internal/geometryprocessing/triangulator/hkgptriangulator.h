@@ -121,6 +121,9 @@ public:
         Edge flip() const;
         int rank() const;
     };
+    struct Removal;
+    struct IDrawing;
+    struct Boundary;
     struct Location {
         enum eType {
             IN_TRIANGLE,

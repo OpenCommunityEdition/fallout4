@@ -45,7 +45,7 @@ public:
     virtual BSEventNotifyControl ProcessEvent(const T &, BSTEventSource<T> *);
 private:
     MiscStatIncrementer<T> & operator=(const MiscStatIncrementer<T> &);
-    const BSFixedString & rStatID;
+    const BSFixedString &rStatID;
     bool bShouldSendUpdateEvent;
 };
 
@@ -57,7 +57,7 @@ struct ActorKillToMiscStatHandler : public BSTEventSink<ActorKill::Event> {
     ActorKillToMiscStatHandler();
     virtual BSEventNotifyControl ProcessEvent(const ActorKill::Event &, BSTEventSource<ActorKill::Event> *);
     BSContainer::ForEachResult operator()(const BGSKeyword *);
-    bool bSpecialKeywordMatch;  // 0x8
+    bool bSpecialKeywordMatch;
 };
 
 struct ActorItemEquippedToMiscStatHandler : public BSTEventSink<ActorItemEquipped::Event> {
@@ -85,7 +85,8 @@ struct ChestLootedToMiscStatHandler : public BSTEventSink<ChestLooted::Event> {
 };
 
 struct InventoryToMiscStatHandler : public BSTEventSink<InventoryInterface::CountChangedEvent> {
-    virtual BSEventNotifyControl ProcessEvent(const InventoryInterface::CountChangedEvent &, BSTEventSource<InventoryInterface::CountChangedEvent> *);
+    virtual BSEventNotifyControl ProcessEvent(const InventoryInterface::CountChangedEvent &,
+                                              BSTEventSource<InventoryInterface::CountChangedEvent> *);
     void UpdateMaxGold();
 };
 

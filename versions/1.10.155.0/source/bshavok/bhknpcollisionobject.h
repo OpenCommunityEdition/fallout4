@@ -81,6 +81,12 @@ public:
         USER_BODY_FLAG_START_AS_KEYFRAMED = 0x10000,
         USER_BODY_FLAG_KEYFRAMED_COLLIDE_WITH_STATIC_AND_KEYFRAMED = 0x4000000,
     };
+    template <class T>
+    bool SetProperty(unsigned short, const T &) const;
+    template <class T>
+    T HasProperty(unsigned short) const;
+    template <class T>
+    bool GetProperty(unsigned short, T &) const;
     virtual void CreateInstance(bhkWorld &arWorld);
     virtual void AddToWorld(bhkWorld &arWorld);
     virtual void RemoveFromWorld();

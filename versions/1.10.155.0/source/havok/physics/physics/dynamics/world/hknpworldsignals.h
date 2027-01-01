@@ -43,21 +43,29 @@ struct hknpWorldSignals {
     };
     struct BodyCreatedSignal : public hkSignal3<hknpWorld *, const hknpBodyCinfo *, hknpBodyId> {
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(BodyCreatedSignal);
+        template <class T>
+        hkSlot *implicitSubscribe(T *, const char *);
         BodyCreatedSignal(const BodyCreatedSignal &);
         BodyCreatedSignal();
     };
     struct BodyAddedSignal : public hkSignal2<hknpWorld *, hknpBodyId> {
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(BodyAddedSignal);
+        template <class T>
+        hkSlot *implicitSubscribe(T *, const char *);
         BodyAddedSignal(const BodyAddedSignal &);
         BodyAddedSignal();
     };
     struct BodyRemovedSignal : public hkSignal2<hknpWorld *, hknpBodyId> {
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(BodyRemovedSignal);
+        template <class T>
+        hkSlot *implicitSubscribe(T *, const char *);
         BodyRemovedSignal(const BodyRemovedSignal &);
         BodyRemovedSignal();
     };
     struct BodyDestroyedSignal : public hkSignal2<hknpWorld *, hknpBodyId> {
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(BodyDestroyedSignal);
+        template <class T>
+        hkSlot *implicitSubscribe(T *, const char *);
         BodyDestroyedSignal(const BodyDestroyedSignal &);
         BodyDestroyedSignal();
     };
@@ -128,6 +136,8 @@ struct hknpWorldSignals {
     };
     struct ConstraintDestroyedSignal : public hkSignal2<hknpWorld *, hkHandle<unsigned int, 2147483647, hknpConstraintIdDiscriminant> > {
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(ConstraintDestroyedSignal);
+        template <class T>
+        hkSlot *implicitSubscribe(T *, const char *);
         ConstraintDestroyedSignal(const ConstraintDestroyedSignal &);
         ConstraintDestroyedSignal();
     };
@@ -148,11 +158,15 @@ struct hknpWorldSignals {
     };
     struct PreCollideSignal : public hkSignal2<hknpWorld *, const hknpStepInput &> {
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(PreCollideSignal);
+        template <class T>
+        hkSlot *implicitSubscribe(T *, const char *);
         PreCollideSignal(const PreCollideSignal &);
         PreCollideSignal();
     };
     struct PostCollideSignal : public hkSignal2<hknpWorld *, hknpSolverData *> {
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(PostCollideSignal);
+        template <class T>
+        hkSlot *implicitSubscribe(T *, const char *);
         PostCollideSignal(const PostCollideSignal &);
         PostCollideSignal();
     };
@@ -163,6 +177,8 @@ struct hknpWorldSignals {
     };
     struct PostSolveSignal : public hkSignal1<hknpWorld *> {
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(PostSolveSignal);
+        template <class T>
+        hkSlot *implicitSubscribe(T *, const char *);
         PostSolveSignal(const PostSolveSignal &);
         PostSolveSignal();
     };

@@ -31,6 +31,7 @@
 #include "shared/misc/bgsinventoryitem.h"
 #include "shared/misc/bipedanimdef.h"
 #include "shared/misc/enums.h"
+#include "shared/misc/handlemanager.h"
 #include "shared/sharedenums.h"
 #include "shared/tesforms/character/bgsbodypartdefs.h"
 #include "shared/tesforms/character/bgsequipindex.h"
@@ -39,6 +40,7 @@
 #include "shared/tesforms/character/tesnpcdef.h"
 #include "shared/tesforms/character/testopicdef.h"
 #include "shared/tesforms/objects/bgsobjectinstance.h"
+#include "shared/tesforms/objects/tesobjectweap.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
 
 class AIProcess;
@@ -101,7 +103,6 @@ class DialogueResponse;
 class EffectItem;
 class EnchantmentItem;
 class ExtraDataList;
-class HandleManager;
 class HitData;
 class IAIWorldLocation;
 class IKeywordFormBase;
@@ -160,7 +161,6 @@ class TESObjectARMO;
 class TESObjectCELL;
 class TESObjectLIGH;
 class TESObjectREFR;
-class TESObjectWEAP;
 class TESPackage;
 class TESRace;
 class TESTopic;

@@ -22,8 +22,8 @@ extern const BGSProcedureParamInfo kProcedureFlightGrabParamTypes[];
 
 class BGSProcedureFlightGrab : public BGSProcedureTyped<BGSProcedureBase, kProcedureFlightGrabParamTypes> {
 public:
-    BGSProcedureFlightGrab();
-    virtual ~BGSProcedureFlightGrab();
+    BGSProcedureFlightGrab() {}
+    virtual ~BGSProcedureFlightGrab() {}
     virtual unsigned int GetNumParamsExpected() const;
     virtual void InitActorLocation(BGSProcessContext & arContext, BGSVisitProceduresInitActorLocation & arVisitor) const;
     virtual void InitActorAnimPose(BGSProcessContext & arContext) const;

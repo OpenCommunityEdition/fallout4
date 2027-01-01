@@ -1,5 +1,7 @@
 #pragma once
+#include "bsmenu/uimessage.h"
 #include <memory>
+#include "bscore/bsautolock.h"
 #include "bscore/bsspinlock.h"
 #include "bscore/bstsingleton.h"
 #include "bscore/bstsmallarray.h"
@@ -17,6 +19,15 @@ public:
     UIMessageQueue();
     ~UIMessageQueue();
     void AddMessage(const BSFixedString & arMenu, UI_MESSAGE_TYPE aeType);
+
+    // The queue takes the message over.
+    template <class T>
+    void AddMessage(const BSFixedString &arMenu, UI_MESSAGE_TYPE aeType, std::unique_ptr<T, std::default_delete<T> > &aspMessage) {
+        BSAutoLock<BSSpinLock, BSAutoLockDefaultPolicy> UIMessagesLockGuard(UIMessagesLock);
+        aspMessage->SetMenuAndType(arMenu, aeType);
+        MessagesA.Add(std::unique_ptr<UIMessage>(aspMessage.release()));
+    }
+
     bool HasMessage(const BSTArray<BSFixedString, BSTArrayHeapAllocator> & arMenusNamesA, UI_MESSAGE_TYPE aeType) const;
     bool HasMessage(const BSFixedString & arMenusNamesA, UI_MESSAGE_TYPE aeType) const;
     void CopyOutCurrentMessages(BSTSmallArray<std::unique_ptr<UIMessage, std::default_delete<UIMessage> >, 64> & arOutArray);

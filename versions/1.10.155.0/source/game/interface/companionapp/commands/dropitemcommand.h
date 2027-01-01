@@ -9,12 +9,12 @@ namespace Json { class Value; }
 class DropItemCommand : public PipboyCommand {
 public:
     DropItemCommand(unsigned int auiId);
-    virtual void Init(Json::Value & arParams);
-    virtual const PipboyCommandResult * DoValidate() const;
-    virtual const PipboyCommandResult * DoExecute();
+    virtual void Init(Json::Value &arParams);
+    virtual const PipboyCommandResult *DoValidate() const;
+    virtual const PipboyCommandResult *DoExecute();
 private:
-    unsigned int uiItemHandleId;  // 0x28
-    unsigned int uiInventoryVersion;  // 0x2c
-    unsigned int uiCount;  // 0x30
-    BSTArray<unsigned int, BSTArrayHeapAllocator> StackIds;  // 0x38
+    unsigned int uiItemHandleId;
+    unsigned int uiInventoryVersion;
+    unsigned int uiCount;
+    BSTArray<unsigned int, BSTArrayHeapAllocator> StackIds;
 };

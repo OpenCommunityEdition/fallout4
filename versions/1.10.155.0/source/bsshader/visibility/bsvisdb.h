@@ -1,11 +1,18 @@
 #pragma once
+#include "bsresource/bsresourceentrydb.h"
 #include "bsresource/bsresourceutil.h"
 
 template <class T, template <class> class U> class BSTSmartPointer;
 template <class T> struct BSTSmartPointerIntrusiveRefCount;
 namespace BSPrecomputedVisibility { class CellVisibilityData; }
-namespace BSPrecomputedVisibility { namespace BSVisDB { class NameContext; }}
+namespace BSPrecomputedVisibility { namespace BSVisDB { class NameContext; struct DBTraits; }}
 namespace BSResource { class Stream; struct ID; }
+
+namespace BSResource {
+template <> struct FactoryRequestQueueSize<BSPrecomputedVisibility::BSVisDB::DBTraits> {
+    enum { Value = 64 };
+};
+}
 
 namespace BSPrecomputedVisibility {
 

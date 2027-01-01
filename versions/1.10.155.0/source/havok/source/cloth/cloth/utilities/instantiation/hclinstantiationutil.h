@@ -31,7 +31,7 @@ public:
     virtual void handleBufferVerificationError(unsigned int);
     virtual void handleBufferInstantiationError(unsigned int);
     HK_DECLARE_CLASS_ALLOCATOR(hclInstantiationUtil);
-    hclInstantiationUtil(hclInstantiationInput &input, hclInstantiationOutput &output) : m_input(input), m_output(output) {}
+    hclInstantiationUtil(hclInstantiationInput &input, hclInstantiationOutput &output) : m_input(&input), m_output(&output) {}
     void instantiateBuffers();
     hclInstantiationOutput * getOutput() const;
 protected:

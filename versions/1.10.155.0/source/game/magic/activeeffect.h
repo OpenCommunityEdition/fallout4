@@ -1,7 +1,7 @@
 #pragma once
-#include "bscore/bssimplelist.h"
 #include "bsaudio/bssoundhandle.h"
 #include "bscore/bscoretypes.h"
+#include "bscore/bssimplelist.h"
 #include "bsmain/bspointerhandle.h"
 #include "bssystem/bstsmartpointer.h"
 #include "game/magic/referenceeffectcontrollers.h"
@@ -157,8 +157,8 @@ public:
 
     void InstantiateHitEffects();
     void ForceNoHitEffect();
-    bool IsFlagSet(unsigned int aiFlag) const { return (uiFlags &aiFlag) != 0; }
-    bool IsFlagSet(ActiveEffect::ActiveEffectFlags aiFlag) const { return (uiFlags &aiFlag) != 0; }
+    bool IsFlagSet(unsigned int aiFlag) const { return (uiFlags & aiFlag) != 0; }
+    bool IsFlagSet(ActiveEffect::ActiveEffectFlags aiFlag) const { return (uiFlags & aiFlag) != 0; }
     bool IsDead() const { return (uiFlags & EFFECT_DEAD) != 0; }
     bool IsDone() const { return (uiFlags >> 18) & 1; }
     bool IsFinished() const { return (uiFlags >> 17) & 1; }

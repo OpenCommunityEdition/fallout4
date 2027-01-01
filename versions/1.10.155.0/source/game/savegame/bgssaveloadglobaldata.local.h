@@ -12,8 +12,8 @@ namespace {
 struct SaveGlobalsFunctor {
     SaveGlobalsFunctor(BGSSaveGameBuffer *);
     BSContainer::ForEachResult operator()(TESForm *);
-    BGSSaveGameBuffer * apSaveGameBuffer;  // 0x0
-    unsigned int uiSaveGameCount;  // 0x8
+    BGSSaveGameBuffer *apSaveGameBuffer;
+    unsigned int uiSaveGameCount;
 };
 
 struct AddToGlobalsMapFunctor {
@@ -25,7 +25,7 @@ public:
 private:
     AddToGlobalsMapFunctor & operator=(const AddToGlobalsMapFunctor &);
 public:
-    BSTScrapHashMap<TESGlobal *, bool> & rGlobalsMap;  // 0x0
+    BSTScrapHashMap<TESGlobal *, bool> &rGlobalsMap;
 };
 
 struct RevertGlobalsFunctor {
@@ -37,7 +37,7 @@ public:
 private:
     RevertGlobalsFunctor & operator=(const RevertGlobalsFunctor &);
 public:
-    BGSReconstructFormsInAllFilesMap & rReconstructForms;  // 0x0
+    BGSReconstructFormsInAllFilesMap &rReconstructForms;
 };
 
 }  // namespace

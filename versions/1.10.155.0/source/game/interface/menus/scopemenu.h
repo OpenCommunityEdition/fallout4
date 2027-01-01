@@ -22,15 +22,15 @@ public:
     };
     ScopeMenu(const UIMessage &);
     virtual ~ScopeMenu();
-    virtual UI_MESSAGE_RESULTS ProcessMessage(UIMessage & arMessage);
+    virtual UI_MESSAGE_RESULTS ProcessMessage(UIMessage &arMessage);
     virtual void AdvanceMovie(float afTimeDelta, unsigned __int64 auiTime);
-    virtual void HandleEvent(const ButtonEvent * apEvent);
+    virtual void HandleEvent(const ButtonEvent *apEvent);
     void OnEnteringFade();
     void OnExitingFade();
-    static void PlayIronSightsSound(const TESObjectWEAP & arWeapon, ScopeMenu::ScopeReason aeReason);
+    static void PlayIronSightsSound(const TESObjectWEAP &arWeapon, ScopeMenu::ScopeReason aeReason);
 protected:
-    BSTSmartPointer<ScopeMenuUtil::FadeCallback, BSTSmartPointerIntrusiveRefCount> spFadeCallback;  // 0xe0
-    BSTSmartPointer<BSInputEnableLayer, BSTSmartPointerIntrusiveRefCount> spInputLayer;  // 0xe8
-    NiPointer<ImageSpaceModifierInstance> spImageSpaceMod;  // 0xf0
-    bool bWasIn3rdPerson;  // 0xf8
+    BSTSmartPointer<ScopeMenuUtil::FadeCallback, BSTSmartPointerIntrusiveRefCount> spFadeCallback;
+    BSTSmartPointer<BSInputEnableLayer, BSTSmartPointerIntrusiveRefCount> spInputLayer;
+    NiPointer<ImageSpaceModifierInstance> spImageSpaceMod;
+    bool bWasIn3rdPerson;
 };

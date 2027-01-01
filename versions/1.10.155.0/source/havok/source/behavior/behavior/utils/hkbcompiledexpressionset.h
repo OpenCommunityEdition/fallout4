@@ -89,7 +89,7 @@ public:
     HK_DECLARE_CLASS_ALLOCATOR(hkbCompiledExpressionSet);
     static const hkClass & staticClass();
     hkbCompiledExpressionSet(hkFinishLoadedObjectFlag flag) : hkReferencedObject(flag), m_rpn(flag), m_expressionToRpnIndex(flag) {}
-    hkbCompiledExpressionSet() : m_numExpressions(0) {}
+    hkbCompiledExpressionSet();
     bool addExpression(const char *, hkStringMap<int, hkContainerHeapAllocator> *, hkStringMap<int, hkContainerHeapAllocator> *, hkStringBuf &);
     void clear();
     int getNumExpressions() const;

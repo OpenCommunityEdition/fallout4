@@ -19,7 +19,7 @@ public:
 private:
     BSRetargetBodyBlend(const BSRetargetBodyBlend &);
 public:
-    BSRetargetBodyBlend(hkFinishLoadedObjectFlag flag) : hkbGenerator(flag) {}
+    BSRetargetBodyBlend(hkFinishLoadedObjectFlag flag);
     BSRetargetBodyBlend();
     virtual ~BSRetargetBodyBlend();
     virtual void getChildren(int, hkbNode::ChildrenInfo &);

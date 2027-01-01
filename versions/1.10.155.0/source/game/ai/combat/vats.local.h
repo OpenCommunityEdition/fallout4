@@ -5,6 +5,7 @@
 #include "bssystem/bstsmartpointer.h"
 #include "game/ai/actordef.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
+#include "shared/misc/handlemanager.h"
 #include "shared/pathfinding/searches/pathingrequestclosepoint.h"
 #include "shared/tesforms/gameplay/bgscamerashot.h"
 
@@ -12,7 +13,6 @@ class Actor;
 class BGSCameraPath;
 class BSPathingLocation;
 class CombatGroup;
-class HandleManager;
 class ImageSpaceModifierInstanceForm;
 class ImageSpaceModifierInstanceRB;
 class MagicItem;

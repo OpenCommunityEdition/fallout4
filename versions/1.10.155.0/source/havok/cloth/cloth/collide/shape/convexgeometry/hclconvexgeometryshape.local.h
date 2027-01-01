@@ -6,7 +6,7 @@ class hkVector4f;
 
 struct ConvexGridSizeN {
     ConvexGridSizeN(const hclConvexGeometryShape *, const hkVector4f &);
-    unsigned short getNumTetrahedras();
+    unsigned short getNumTetrahedras() { return m_numTetrahedra; }
     void getNextTetrahedraEquation(hkMatrix4f &);
 private:
     const hclConvexGeometryShape * m_shape;  // 0x0
@@ -16,7 +16,7 @@ private:
 
 struct ConvexGridSizeOne {
     ConvexGridSizeOne(const hclConvexGeometryShape *, const hkVector4f &);
-    unsigned short getNumTetrahedras();
+    unsigned short getNumTetrahedras() { return m_numTetrahedra; }
     void getNextTetrahedraEquation(hkMatrix4f &);
 private:
     const hclConvexGeometryShape * m_shape;  // 0x0

@@ -17,9 +17,7 @@ public:
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(Link);
         static const hkClass & staticClass();
 
-        Link()
-            : m_particleA(0), m_particleB(0), m_bendMinLength(0.0f), m_stretchMaxLength(0.0f), m_bendStiffness(1.0f),
-              m_stretchStiffness(1.0f) {}
+        Link();
 
         static const hkInternalClassMember Members[0];
         unsigned short m_particleA;  // 0x0
@@ -32,7 +30,7 @@ public:
     HK_DECLARE_CLASS_ALLOCATOR(hclBendLinkConstraintSet);
     static const hkClass & staticClass();
     hclBendLinkConstraintSet(hkFinishLoadedObjectFlag flag) : hclConstraintSet(flag), m_links(flag) {}
-    hclBendLinkConstraintSet() : hclConstraintSet(HCL_CONSTRAINTSET_BEND_LINK) {}
+    hclBendLinkConstraintSet();
     virtual hkBool spuSupported(const hclSimClothInstance *) const;
     virtual unsigned int spuElfsSupported() const;
     virtual void apply(hclSimClothInstance *, const hclClothInstance *, int, float, bool) const;

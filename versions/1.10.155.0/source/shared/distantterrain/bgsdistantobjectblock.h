@@ -4,6 +4,22 @@
 #include "bsresource/bsresourceentrydb.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 
+namespace BGSBtoDB { struct DBTraits; }
+
+namespace BSResource {
+
+template <>
+struct FactoryRequestQueueSize<BGSBtoDB::DBTraits> {
+    enum { Value = 512 };
+};
+
+template <>
+struct FactoryReleaseSteps<BGSBtoDB::DBTraits> {
+    enum { Value = 128 };
+};
+
+}  // namespace BSResource
+
 class BGSDistantObjectBlock;
 class BGSTerrainNode;
 class BSCullingProcess;
@@ -28,10 +44,10 @@ struct DBTraits {
         ArgsType(const BGSBtoDB::DBTraits::ArgsType & aRhs);
         ArgsType(BGSTerrainNode * apNode, short asCellX, short asCellY);
         ArgsType();
-        ~ArgsType();
+        ~ArgsType() {}
         const BGSBtoDB::DBTraits::ArgsType & operator=(const BGSBtoDB::DBTraits::ArgsType & aRhs);
         void WaitForTextures() const;
-        BGSTerrainNode * QNode() const;
+        BGSTerrainNode *QNode() const { return pNode; }
         int QCellX() const;
         int QCellY() const;
         NiTexture * QDiffuse() const;
@@ -58,14 +74,14 @@ public:
     BGSDistantObjectBlock(BGSTerrainNode * apNode, BSStream & arLoadedStream);
     ~BGSDistantObjectBlock();
     void Detach();
-    BGSTerrainNode * GetOwningNode() const;
+    BGSTerrainNode *GetOwningNode() const { return pNode; }
     BSSubIndexTriShape * GetMesh(const unsigned int & auiMesh) const;
     unsigned int GetMeshCount() const;
-    NiNode * GetNode() const;
+    NiNode *GetNode() const { return spNode; }
     BSMultiBoundNode * GetMBNode(const unsigned int & auiMesh) const;
     void Attach();
     bool GetDoneLoading() const;
-    bool GetAttached() const;
+    bool GetAttached() const { return bAttached; }
     void OnLoadFinished();
     static void UpdateMultiBoundVisibility(const NiCamera * apCamera, BSCullingProcess & aCullProc);
     void UpdateInstanceVisibility(bool abShowAll);

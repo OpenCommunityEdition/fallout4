@@ -25,7 +25,7 @@ protected:
 #define NiDynamicCast(classname, pkObject) ((classname *)classname::DynamicCast(&classname::ms_RTTI, pkObject))
 
 // A cast that the caller is sure of. The beta looks.
-#ifdef F4_BETA
+#ifdef BETAVERSION
 template <class To, class From>
 inline To *NiAssertCastHelper(From *pkObject) {
     if (!pkObject)

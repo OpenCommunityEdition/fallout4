@@ -18,18 +18,42 @@ protected:
     int IsLocked();
 public:
     CXAPOBase(const XAPO_REGISTRATION_PROPERTIES *);
-    virtual long QueryInterface(const _GUID & riid, void ** ppInterface);
-    virtual unsigned long AddRef();
-    virtual unsigned long Release();
+
+    virtual long QueryInterface(const _GUID &riid, void **ppInterface) {
+        HRESULT hr = S_OK;
+        if (riid == __uuidof(IXAPO)) {
+            *ppInterface = static_cast<IXAPO *>(this);
+            AddRef();
+        } else if (riid == __uuidof(IUnknown)) {
+            *ppInterface = static_cast<IUnknown *>(this);
+            AddRef();
+        } else {
+            *ppInterface = NULL;
+            hr = E_NOINTERFACE;
+        }
+        return hr;
+    }
+
+    virtual unsigned long AddRef() {
+        return (unsigned long)InterlockedIncrement(&m_lReferenceCount);
+    }
+
+    virtual unsigned long Release() {
+        unsigned long uTmpReferenceCount = (unsigned long)InterlockedDecrement(&m_lReferenceCount);
+        if (uTmpReferenceCount == 0)
+            delete this;
+        return uTmpReferenceCount;
+    }
+
     virtual long GetRegistrationProperties(XAPO_REGISTRATION_PROPERTIES **);
     virtual long IsInputFormatSupported(const tWAVEFORMATEX *, const tWAVEFORMATEX *, tWAVEFORMATEX **);
     virtual long IsOutputFormatSupported(const tWAVEFORMATEX *, const tWAVEFORMATEX *, tWAVEFORMATEX **);
-    virtual long Initialize(const void *, unsigned int);
-    virtual void Reset();
+    virtual long Initialize(const void *, unsigned int DataByteSize) { return S_OK; }
+    virtual void Reset() {}
     virtual long LockForProcess(unsigned int, const XAPO_LOCKFORPROCESS_BUFFER_PARAMETERS *, unsigned int, const XAPO_LOCKFORPROCESS_BUFFER_PARAMETERS *);
     virtual void UnlockForProcess();
-    virtual unsigned int CalcInputFrames(unsigned int OutputFrameCount);
-    virtual unsigned int CalcOutputFrames(unsigned int InputFrameCount);
+    virtual unsigned int CalcInputFrames(unsigned int OutputFrameCount) { return OutputFrameCount; }
+    virtual unsigned int CalcOutputFrames(unsigned int InputFrameCount) { return InputFrameCount; }
 private:
     const XAPO_REGISTRATION_PROPERTIES * m_pRegistrationProperties;  // 0x8
     void * m_pfnMatrixMixFunction;  // 0x10

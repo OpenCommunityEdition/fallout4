@@ -11,6 +11,7 @@
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "shared/formcomponents/tesformdef.h"
 #include "shared/tesforms/objects/bgsobjectinstance.h"
+#include "shared/tesforms/objects/tesobjectweap.h"
 #include "shared/tesforms/world/bgsworldlocation.h"
 
 class Actor;
@@ -28,7 +29,6 @@ class CombatController;
 class CombatDebugText;
 class CombatPath;
 class TESObjectREFR;
-class TESObjectWEAP;
 template <class T> class BGSObjectInstanceT;
 template <int T, int U> class BSUntypedPointerHandle;
 

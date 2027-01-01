@@ -1,5 +1,7 @@
 #pragma once
+#include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
+#include "bsscript/bsscriptobjecttypeinfo.h"
 #include "bsscript/bsscriptvariable.h"
 #include "bssystem/bsfixedstring.h"
 #include "bssystem/bstsmartpointer.h"
@@ -26,7 +28,7 @@ public:
         PROP_SET,
         TYPE_MAX,
     };
-    virtual ~IFuncCallQuery();
+    virtual ~IFuncCallQuery() {  }
     virtual bool GetFunctionCallInfo(CallType &, BSTSmartPointer<ObjectTypeInfo, BSTSmartPointerIntrusiveRefCount> &, BSFixedString &, Variable &, BSScrapArray<Variable> &) const = 0;
     void PreSave(IVMSaveLoadInterface &arkSaveLoadInterface) const;
     bool WriteQuery(BSStorage &arkStorage, const IVMSaveLoadInterface &akSaveLoadInterface) const;
@@ -35,8 +37,16 @@ public:
 
 class RawFuncCallQuery : public IFuncCallQuery {
 public:
-    RawFuncCallQuery(IFuncCallQuery::CallType aeCallType, const BSTSmartPointer<ObjectTypeInfo, BSTSmartPointerIntrusiveRefCount> &akObjType, const BSFixedString &asName, const Variable &akSelf, const BSScrapArray<Variable> &akArgs);
-    virtual bool GetFunctionCallInfo(IFuncCallQuery::CallType &areCallType, BSTSmartPointer<ObjectTypeInfo, BSTSmartPointerIntrusiveRefCount> &arkObjectType, BSFixedString &arsName, Variable &arkSelf, BSScrapArray<Variable> &arkArguments) const;
+    RawFuncCallQuery(IFuncCallQuery::CallType aeCallType, const BSTSmartPointer<ObjectTypeInfo, BSTSmartPointerIntrusiveRefCount> &akObjType, const BSFixedString &asName, const Variable &akSelf, const BSScrapArray<Variable> &akArgs)
+        : eCallType(aeCallType), pObjType(akObjType), sName(asName), kSelf(akSelf), kArgs(akArgs) {}
+    virtual bool GetFunctionCallInfo(IFuncCallQuery::CallType &areCallType, BSTSmartPointer<ObjectTypeInfo, BSTSmartPointerIntrusiveRefCount> &arkObjectType, BSFixedString &arsName, Variable &arkSelf, BSScrapArray<Variable> &arkArguments) const {
+        areCallType = eCallType;
+        arkObjectType = pObjType;
+        arsName = sName;
+        arkSelf = kSelf;
+        kArgs.CopyTo(arkArguments);
+        return true;
+    }
 private:
     IFuncCallQuery::CallType eCallType;
     BSTSmartPointer<ObjectTypeInfo, BSTSmartPointerIntrusiveRefCount> pObjType;

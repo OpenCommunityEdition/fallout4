@@ -67,7 +67,8 @@ protected:
     bool BumpersRepeat;
 };
 
-class LooksMenuEventHelper : public BSTSingletonSDM<LooksMenuEventHelper, BSTSingletonSDMOpStaticBuffer>, public BSTEventSource<LooksMenuEvent> {
+class LooksMenuEventHelper : public BSTSingletonSDM<LooksMenuEventHelper, BSTSingletonSDMOpStaticBuffer>,
+        public BSTEventSource<LooksMenuEvent> {
 public:
     void SendEvent(LooksMenuEvent::EventType aeType) { Notify(LooksMenuEvent(aeType)); }
 };

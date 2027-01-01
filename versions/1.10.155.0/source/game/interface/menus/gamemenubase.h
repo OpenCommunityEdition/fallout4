@@ -24,16 +24,17 @@ public:
 };
 
 class GameMenuBase : public IMenu {
-    virtual void AppendShaderFXInfos(BSTArray<UIShaderFXInfo, BSTAlignedHeapArrayAllocator<16>::Allocator> & arColorFXInfosA, BSTArray<UIShaderFXInfo, BSTAlignedHeapArrayAllocator<16>::Allocator> & arBackgroundFXInfosA) const;
+    virtual void AppendShaderFXInfos(BSTArray<UIShaderFXInfo, BSTAlignedHeapArrayAllocator<16>::Allocator> &arColorFXInfosA,
+                                     BSTArray<UIShaderFXInfo, BSTAlignedHeapArrayAllocator<16>::Allocator> &arBackgroundFXInfosA) const;
 protected:
     GameMenuBase();
     virtual ~GameMenuBase();
-    void SetUpButtonBar(BSGFxShaderFXTarget & arParentObject, const char * apButtonBarPath, HUDColorTypes aeColorType);
-    void SetMenuHUDMode(const HUDModeType & arHUDModeType);
+    void SetUpButtonBar(BSGFxShaderFXTarget &arParentObject, const char *apButtonBarPath, HUDColorTypes aeColorType);
+    void SetMenuHUDMode(const HUDModeType &arHUDModeType);
     void ClearMenuHUDMode();
     virtual bool CacheShaderFXQuadsForRenderer_Impl();
     virtual void TransferCachedShaderFXQuadsForRenderer(const BSFixedString &);
-    virtual void SetViewportRect(const NiRect<float> & arViewportRect);
+    virtual void SetViewportRect(const NiRect<float> &arViewportRect);
 private:
     virtual void SetIsTopButtonBar(bool abIsTopButtonBar);
     virtual void OnMenuDisplayStateChanged();
@@ -41,12 +42,12 @@ private:
     virtual void OnAddedToMenuStack();
     virtual void OnRemovedFromMenuStack();
 protected:
-    BSTArray<BSGFxShaderFXTarget *, BSTArrayHeapAllocator> ShaderFXObjectsA;  // 0x70
-    std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > pFilterHolder;  // 0x88
-    std::unique_ptr<ButtonHintBar, std::default_delete<ButtonHintBar> > pButtonHintBar_mc;  // 0x90
+    BSTArray<BSGFxShaderFXTarget *, BSTArrayHeapAllocator> ShaderFXObjectsA;
+    std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > pFilterHolder;
+    std::unique_ptr<ButtonHintBar, std::default_delete<ButtonHintBar> > pButtonHintBar_mc;
 private:
-    BSTArray<UIShaderFXInfo, BSTAlignedHeapArrayAllocator<16>::Allocator> CachedColorFXInfosA;  // 0x98
-    BSTArray<UIShaderFXInfo, BSTAlignedHeapArrayAllocator<16>::Allocator> CachedBackgroundFXInfosA;  // 0xb0
-    BSReadWriteLock CachedQuadsLock;  // 0xc8
-    BSTOptional<HUDModeType> MenuHUDMode;  // 0xd0
+    BSTArray<UIShaderFXInfo, BSTAlignedHeapArrayAllocator<16>::Allocator> CachedColorFXInfosA;
+    BSTArray<UIShaderFXInfo, BSTAlignedHeapArrayAllocator<16>::Allocator> CachedBackgroundFXInfosA;
+    BSReadWriteLock CachedQuadsLock;
+    BSTOptional<HUDModeType> MenuHUDMode;
 };

@@ -20,7 +20,7 @@ public:
     hclBoneSpaceMeshMeshDeformPOperator(hkFinishLoadedObjectFlag flag)
         : hclBoneSpaceMeshMeshDeformOperator(flag), m_localPs(flag), m_localUnpackedPs(flag) {}
 
-    hclBoneSpaceMeshMeshDeformPOperator() : hclBoneSpaceMeshMeshDeformOperator(HCL_OPERATOR_BONESPACE_MESH_MESH_DEFORM_P) {}
+    hclBoneSpaceMeshMeshDeformPOperator();
     virtual ~hclBoneSpaceMeshMeshDeformPOperator();
     virtual unsigned int spuElfsSupported() const;
     virtual hkBool spuSupported(const hclClothInstance *) const;

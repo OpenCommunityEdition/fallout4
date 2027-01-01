@@ -13,7 +13,7 @@ public:
     ActorCause(Actor * apActor);
     ActorCause();
     ~ActorCause();
-    BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > QActor();
+    BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > QActor() { return hActor; }
     bool IsValid();
     void Invalidate();
     const NiPoint3 & GetOrigin();

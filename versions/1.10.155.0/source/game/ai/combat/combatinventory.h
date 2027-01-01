@@ -7,6 +7,7 @@
 #include "game/ai/combat/combatdefs.h"
 #include "game/ai/combat/combatinventoryitem.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
+#include "shared/tesforms/objects/tesobjectweap.h"
 
 class Actor;
 class ActorValueInfo;
@@ -33,7 +34,6 @@ class TESAmmo;
 class TESForm;
 class TESObjectARMO;
 class TESObjectLIGH;
-class TESObjectWEAP;
 class TESShout;
 struct EquipSlotData;
 template <class T, class U> struct BSTDefaultScatterTable;

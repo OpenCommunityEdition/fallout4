@@ -23,7 +23,7 @@ public:
 private:
     BSBoneSwitchGenerator(const BSBoneSwitchGenerator &);
 public:
-    BSBoneSwitchGenerator(hkFinishLoadedObjectFlag flag) : hkbGenerator(flag), m_ChildrenA(flag) {}
+    BSBoneSwitchGenerator(hkFinishLoadedObjectFlag flag);
     BSBoneSwitchGenerator();
     virtual ~BSBoneSwitchGenerator();
     virtual void collectBindables(hkbBindableCollector &);

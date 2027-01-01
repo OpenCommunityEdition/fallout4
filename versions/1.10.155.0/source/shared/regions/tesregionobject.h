@@ -115,7 +115,7 @@ public:
     float GetSink() const { return Data.fSinkBase; }
     void SetSink(float afSink);
     unsigned char GetFlags() const { return Data.cObjectFlags; }
-    void SetFlags(const unsigned char acFlags);
+    void SetFlags(const unsigned char acFlags) { Data.cObjectFlags = acFlags; }
     void SetAngleVariances(short asX, short asY, short asZ);
     void GetAngleVariances(short & asX, short & asY, short & asZ) const;
     bool GetSizeUnsigned() const;

@@ -17,6 +17,12 @@ struct hkcdMathErrorBoundsCalculator {
     };
     struct Vector {
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(Vector);
+        template <int N>
+        static void dot(const hkcdMathErrorBoundsCalculator::Vector &, const hkcdMathErrorBoundsCalculator::Vector &, hkcdMathErrorBoundsCalculator::Scalar &);
+        template <int N>
+        void getComponent(hkcdMathErrorBoundsCalculator::Scalar &) const;
+        template <int N>
+        void setPermutation(const hkcdMathErrorBoundsCalculator::Vector &);
         void set(const Scalar &, const Scalar &, const Scalar &, const Scalar &);
         void set(const hkVector4d &);
         void setAdd(const Vector &, const Vector &);

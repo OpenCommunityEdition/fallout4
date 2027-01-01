@@ -14,7 +14,7 @@ public:
     HK_DECLARE_CLASS_ALLOCATOR(hclShadowBufferDefinition);
     static const hkClass & staticClass();
     hclShadowBufferDefinition(hkFinishLoadedObjectFlag flag) : hclBufferDefinition(flag), m_triangleIndices(flag) {}
-    hclShadowBufferDefinition() : m_shadowPositions(false), m_shadowNormals(false), m_shadowTangents(false), m_shadowBiTangents(false) {}
+    hclShadowBufferDefinition();
     virtual hkBool checkBufferValidity(const hclBuffer *) const;
     void _initBufferLayout();
     static const hkInternalClassMember Members[0];

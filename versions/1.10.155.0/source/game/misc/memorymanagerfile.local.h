@@ -15,8 +15,8 @@ public:
 private:
     static const unsigned int uiBufferSize;
 public:
-    char cSingletonBuffer[24];  // 0x8
-    unsigned int uiLock;  // 0x20
+    char cSingletonBuffer[24];
+    unsigned int uiLock;
 };
 
 }  // namespace

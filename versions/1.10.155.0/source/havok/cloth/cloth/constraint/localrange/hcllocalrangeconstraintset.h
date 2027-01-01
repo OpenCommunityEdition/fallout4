@@ -22,9 +22,7 @@ public:
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(LocalConstraint);
         static const hkClass & staticClass();
 
-        LocalConstraint()
-            : m_particleIndex(0), m_referenceVertex(0), m_maximumDistance(3.40282e+38f), m_maxNormalDistance(3.40282e+38f),
-              m_minNormalDistance(-3.40282e+38f) {}
+        LocalConstraint();
 
         static const hkInternalClassMember Members[0];
         unsigned short m_particleIndex;  // 0x0
@@ -40,7 +38,7 @@ public:
     HK_DECLARE_CLASS_ALLOCATOR(hclLocalRangeConstraintSet);
     static const hkClass & staticClass();
     hclLocalRangeConstraintSet(hkFinishLoadedObjectFlag flag) : hclConstraintSet(flag), m_localConstraints(flag) {}
-    hclLocalRangeConstraintSet() : hclConstraintSet(HCL_CONSTRAINTSET_LOCAL_RANGE), m_stiffness(1.0f), m_shapeType(SHAPE_SPHERE) {}
+    hclLocalRangeConstraintSet();
     virtual ~hclLocalRangeConstraintSet();
     virtual hkBool spuSupported(const hclSimClothInstance *) const;
     virtual void getBufferUsage(hclBufferUsageTracker &) const;

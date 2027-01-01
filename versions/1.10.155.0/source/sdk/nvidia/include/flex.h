@@ -167,3 +167,11 @@ struct FlexCallback {
     void * mHostAnswer;  // 0x20
     void * mDeviceAnswer;  // 0x28
 };
+
+inline int flexMakePhase(int group, int flags) {
+    return (group & eFlexPhaseGroupMask) | flags;
+}
+
+inline int flexMakeShapeFlags(FlexCollisionShapeType type, bool dynamic) {
+    return type | (dynamic ? eFlexShapeFlagDynamic : 0);
+}

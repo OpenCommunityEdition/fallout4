@@ -1,5 +1,6 @@
 #pragma once
 #include "bsanimation/bsanimationdbdata.h"
+#include "bsanimation/bshkbglobaltransitiondata.h"
 #include "bsanimation/bsloadedbehavior.h"
 #include "bsanimation/bssubgraphdatatypes.h"
 #include "bscore/bstarray.h"
@@ -14,8 +15,23 @@
 #include "bsresource/bsresourceutil.h"
 #include "bssystem/bsfixedstring.h"
 #include "bssystem/bstsmartpointer.h"
+#include "havok/source/behavior/behavior/character/hkbanimationbindingset.h"
+#include "havok/source/behavior/behavior/character/hkbcharactersetup.h"
 #include "havok/source/common/base/types/hkrefptr.h"
 #include "havok/source/common/serialize/util/hkloader.h"
+
+namespace BShkbHkxDB { struct DBTraits; }
+
+namespace BSResource {
+
+template <>
+struct FactoryRequestQueueSize<BShkbHkxDB::DBTraits> {
+    enum {
+        Value = 1024,
+    };
+};
+
+}  // namespace BSResource
 
 class BSAnimationDBData;
 class BSFixedString;
@@ -50,7 +66,7 @@ private:
 public:
     hkxDBData();
     virtual ~hkxDBData();
-    hkRootLevelContainer * QContainer() const;
+    hkRootLevelContainer * QContainer() const { return pContainer; }
 protected:
     void Load(const void * apPackfileData, int aiDataSize);
     void Load(hkStreamReader & arReader);
@@ -66,12 +82,12 @@ struct DBTraits {
     class ArgsType {
     public:
         ArgsType(bool * apLoadedToken, const BSFixedString & arDBDataType);
-        ArgsType();
+        ArgsType() : pLoadedToken(0) {}
         ~ArgsType();
         const BShkbHkxDB::DBTraits::ArgsType & operator=(const BShkbHkxDB::DBTraits::ArgsType & aRhs);
         void SetLoaded() const;
         const bool * QToken() const;
-        const BSFixedString & QDBDataType() const;
+        const BSFixedString & QDBDataType() const { return DBDataType; }
     private:
         bool * pLoadedToken;  // 0x0
         BSFixedString DBDataType;  // 0x8
@@ -120,7 +136,7 @@ public:
     ProjectDBData();
     virtual ~ProjectDBData();
     virtual BShkbHkxDB::ProjectDBData * QProjectData();
-    hkbProjectData * QhkbProjectData();
+    hkbProjectData * QhkbProjectData() { return phkbProjectData; }
     const hkbProjectData * QhkbProjectData() const;
     bool BeginPopulateHandles(BSTArray<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *, BSResource::EntryDBTraits<BShkbHkxDB::DBTraits, BSResource::EntryDB<BShkbHkxDB::DBTraits> >::CArgs>, BSResource::EntryDB<BShkbHkxDB::DBTraits> >, BSTArrayHeapAllocator> *& arpHandleA);
     void EndPopulateHandles();

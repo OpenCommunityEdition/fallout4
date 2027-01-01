@@ -18,7 +18,7 @@ class hkbCombineTransformsModifier : public hkbModifier {
 public:
     HK_DECLARE_CLASS_ALLOCATOR(hkbCombineTransformsModifier);
     static const hkClass & staticClass();
-    hkbCombineTransformsModifier(hkFinishLoadedObjectFlag flag) : hkbModifier(flag) {}
+    hkbCombineTransformsModifier(hkFinishLoadedObjectFlag flag);
 protected:
     hkbCombineTransformsModifier(const hkbCombineTransformsModifier &);
 public:

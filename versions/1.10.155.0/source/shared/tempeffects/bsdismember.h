@@ -60,7 +60,7 @@ enum FilterCutType {
 struct MeatCapData {
     struct EdgeIntersect {
         EdgeIntersect();
-        ~EdgeIntersect();
+        ~EdgeIntersect() {}
         unsigned __int64 uiTriID[64];  // 0x0
         unsigned short uiEdgeVert0;  // 0x200
         unsigned short uiEdgeVert1;  // 0x202
@@ -68,7 +68,7 @@ struct MeatCapData {
         unsigned short uiNumIntersections;  // 0x206
     };
     MeatCapData();
-    ~MeatCapData();
+    ~MeatCapData() {}
     BSSubIndexTriShape * CreateTriShapeFromData();
     void Init();
     NiPoint3 VertexA[2048];  // 0x0
@@ -185,16 +185,19 @@ private:
 public:
     DismembermentData(const BSDismember::DismembermentData::InitParams & arInitParams);
     ~DismembermentData();
-    BSSubIndexTriShape * QOriginalTri() const;
-    BSDismember::MeatCapData * QMeatCapData();
+    BSSubIndexTriShape *QOriginalTri() const { return pOriginalTri; }
+    BSDismember::MeatCapData *QMeatCapData() { return &MCData; }
     const BSDismember::MeatCapData * QMeatCapData() const;
-    const unsigned char * QVertices() const;
-    unsigned short QIndex(unsigned int auiIndex) const;
+    const unsigned char *QVertices() const { return pVerts; }
+    unsigned short QIndex(unsigned int auiIndex) const { return pIndices[auiIndex]; }
     const unsigned char * QBones() const;
-    void SetFlag(unsigned int auiIndex, unsigned char ucFlag);
+    void SetFlag(unsigned int auiIndex, unsigned char ucFlag) {
+        if (auiIndex < uiNumTris)
+            pFlags[auiIndex] = ucFlag;
+    }
     unsigned char QFlag(unsigned int) const;
-    const unsigned __int64 QVertexDesc() const;
-    const unsigned int QStride() const;
+    const unsigned __int64 QVertexDesc() const { return uiVertDesc; }
+    const unsigned int QStride() const { return uiStride; }
 private:
     BSDismember::DismembermentData & operator=(const BSDismember::DismembermentData &);
     BSDismember::MeatCapData MCData;  // 0x0
@@ -238,14 +241,14 @@ public:
         GEOMETRY_TYPE_LIMB_MEAT_CUFF,
         GEOMETRY_TYPE_COUNT,
     };
-    virtual const NiRTTI * GetRTTI() const;
+    virtual const NiRTTI *GetRTTI() const { return &ms_RTTI; }
     BSDismembermentLimbExtraData(const int aiValue, BSDismembermentLimbExtraData::GEOMETRY_TYPE aeGeometryType);
     virtual ~BSDismembermentLimbExtraData();
     static const BSFixedString & Tag();
     static BSDismembermentLimbExtraData * Find(const NiAVObject * apObject);
     void SetGeometryType(BSDismembermentLimbExtraData::GEOMETRY_TYPE);
-    int GetValue() const;
-    BSDismembermentLimbExtraData::GEOMETRY_TYPE QGeometryType() const;
+    int GetValue() const { return iValue; }
+    BSDismembermentLimbExtraData::GEOMETRY_TYPE QGeometryType() const { return eGeometryType; }
     static const NiRTTI ms_RTTI;
 private:
     static const BSFixedString sTag;
@@ -256,9 +259,9 @@ private:
 class BSDismembermentExtraData : public NiExtraData {
 public:
     typedef BSTArray<NiPointer<NiAVObject>, BSTArrayHeapAllocator> BodyPartSeveredLimbObjects;
-    virtual const NiRTTI * GetRTTI() const;
+    virtual const NiRTTI *GetRTTI() const { return &ms_RTTI; }
     BSDismembermentExtraData();
-    virtual ~BSDismembermentExtraData();
+    virtual ~BSDismembermentExtraData() {}
     static const BSFixedString & Tag();
     static BSDismembermentExtraData * Find(const NiAVObject * apObject);
     void AddObjectForBodyPart(BGSBodyPartDefs::LIMB_ENUM aeBodyPart, NiAVObject * apObject);

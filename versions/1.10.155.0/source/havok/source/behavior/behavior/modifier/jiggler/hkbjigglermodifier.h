@@ -33,16 +33,13 @@ public:
     HK_DECLARE_CLASS_ALLOCATOR(hkbJigglerModifier);
     static const hkClass & staticClass();
 
-    hkbJigglerModifier(hkFinishLoadedObjectFlag flag)
-        : hkbModifier(flag), m_jigglerGroups(flag), m_currentVelocitiesWS(flag), m_currentPositions(flag) {}
+    hkbJigglerModifier(hkFinishLoadedObjectFlag flag);
 
 protected:
     hkbJigglerModifier(const hkbJigglerModifier &);
 public:
 
-    hkbJigglerModifier()
-        : hkbModifier(HKB_NODE_TYPE_JIGGLER_MODIFIER), m_jiggleCoordinates(JIGGLE_IN_WORLD_COORDINATES), m_timeStep(0.0f),
-          m_initNextModify(false) {}
+    hkbJigglerModifier();
 
     virtual ~hkbJigglerModifier();
     virtual void collectBindables(hkbBindableCollector &);

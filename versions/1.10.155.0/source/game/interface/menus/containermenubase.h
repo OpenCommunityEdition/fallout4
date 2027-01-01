@@ -26,7 +26,7 @@ template <class T> class BSTEventSource;
 template <int T, int U> class BSUntypedPointerHandle;
 namespace Scaleform { namespace GFx { class Value; }}
 
-enum ContainerMenuMode {
+enum class ContainerMenuMode {
     LOOT,
     STEALING_FROM_CONTAINER,
     PICKPOCKET,
@@ -42,7 +42,8 @@ class DisableHeavyItemsFunc {
 public:
     DisableHeavyItemsFunc();
     void SetContainerRef(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > arContainerRef);
-    bool IsItemTooHeavy(const BGSInventoryItem &arItem, unsigned int auiStackID, unsigned int auiAmount, unsigned int &auiValidAmount, bool abIsDestPlayer) const;
+    bool IsItemTooHeavy(const BGSInventoryItem &arItem, unsigned int auiStackID, unsigned int auiAmount, unsigned int &auiValidAmount,
+                        bool abIsDestPlayer) const;
 private:
     void FindEncumbrance(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > arContainerRef);
     float fPlayerCurrEncumbrance;
@@ -89,7 +90,8 @@ public:
         void IncrementSort();
         int operator()(const InventoryUserUIInterfaceEntry &arEntry1, const InventoryUserUIInterfaceEntry &arEntry2) const;
     private:
-        static int Sort(const unsigned int aEntry1HandleID, const unsigned int aEntry2HandleID, unsigned int auiEntry1StackID, unsigned int auiEntry2StackID, ContainerMenuBase::ItemSorter::SORT_ON_FIELD aSortField);
+        static int Sort(const unsigned int aEntry1HandleID, const unsigned int aEntry2HandleID, unsigned int auiEntry1StackID,
+                        unsigned int auiEntry2StackID, ContainerMenuBase::ItemSorter::SORT_ON_FIELD aSortField);
         static bool GetIsSortFieldValidForFilter(ContainerMenuBase::ItemSorter::SORT_ON_FIELD aField, unsigned int aFilter);
         ContainerMenuBase::ItemSorter &operator=(const ContainerMenuBase::ItemSorter &);
         ContainerMenuBase::ItemSorter::SORT_ON_FIELD CurrentSortA[14];
@@ -112,7 +114,8 @@ protected:
     virtual void ToggleItemEquipped(int, bool);
     virtual unsigned int GetItemValue(int aItemIndex, bool aInContainer);
     virtual const InventoryUserUIInterfaceEntry *GetInventoryItemByListIndex(bool abInContainer, unsigned int auiIndex);
-    virtual void PopulateMenuObj(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahInventoryRef, const InventoryUserUIInterfaceEntry &arEntry, Scaleform::GFx::Value &arMenuObj) = 0;
+    virtual void PopulateMenuObj(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahInventoryRef,
+                                 const InventoryUserUIInterfaceEntry &arEntry, Scaleform::GFx::Value &arMenuObj) = 0;
     virtual void SetMenuSuppressed(bool aSuppressed);
     virtual void UpdateEncumbranceAndCaps(bool abInContainer, int aCapsDifferential);
     virtual void UpdateItemPickpocketInfo(int, bool, int);
@@ -129,7 +132,8 @@ public:
 protected:
     virtual BSEventNotifyControl ProcessEvent(const MenuOpenCloseEvent &arEvent, BSTEventSource<MenuOpenCloseEvent> *apSource);
 public:
-    virtual BSEventNotifyControl ProcessEvent(const InvInterfaceStateChangeEvent &arEvent, BSTEventSource<InvInterfaceStateChangeEvent> *apSource);
+    virtual BSEventNotifyControl ProcessEvent(const InvInterfaceStateChangeEvent &arEvent,
+                                              BSTEventSource<InvInterfaceStateChangeEvent> *apSource);
     void SetMessageBoxMode(bool aMessageBoxMode);
 protected:
     void SetContainerRef(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahContainerRef);
@@ -140,8 +144,11 @@ protected:
     void InspectItem();
     static bool GetPlayerOwnsItem(const BGSInventoryItem &arTestItem);
     void UpdatePlayerHasJunk();
-    bool ClampItemAmountByWeight(const BGSInventoryItem &arItem, unsigned int auiStackID, unsigned int auiAmount, unsigned int &auiValidAmount, bool abIsDestPlayer) const;
-    void UpdateList_Helper(InventoryUserUIInterface &arInvInterface, BSTArray<const TESBoundObject *, BSTArrayHeapAllocator> &arPartialUpdateArray, Scaleform::GFx::Value &arListArray, ContainerMenuBase::IValidFunc &arValidFunc, bool aContainer);
+    bool ClampItemAmountByWeight(const BGSInventoryItem &arItem, unsigned int auiStackID, unsigned int auiAmount,
+                                 unsigned int &auiValidAmount, bool abIsDestPlayer) const;
+    void UpdateList_Helper(InventoryUserUIInterface &arInvInterface,
+                           BSTArray<const TESBoundObject *, BSTArrayHeapAllocator> &arPartialUpdateArray,
+                           Scaleform::GFx::Value &arListArray, ContainerMenuBase::IValidFunc &arValidFunc, bool aContainer);
     void ShowCurrent3D(int aiSelectedIndex, bool abInContainer);
 public:
     ContainerMenuBase::ItemSorter ContainerItemSorter;

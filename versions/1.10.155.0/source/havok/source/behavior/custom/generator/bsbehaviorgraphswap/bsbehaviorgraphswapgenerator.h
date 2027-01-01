@@ -17,7 +17,7 @@ public:
 private:
     BSBehaviorGraphSwapGenerator(const BSBehaviorGraphSwapGenerator &);
 public:
-    BSBehaviorGraphSwapGenerator(hkFinishLoadedObjectFlag flag) : hkbGenerator(flag) {}
+    BSBehaviorGraphSwapGenerator(hkFinishLoadedObjectFlag flag);
     BSBehaviorGraphSwapGenerator();
     virtual void activate(const hkbContext &);
     virtual void deactivate(const hkbContext &);

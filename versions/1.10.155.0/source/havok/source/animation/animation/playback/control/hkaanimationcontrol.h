@@ -39,7 +39,7 @@ public:
     void setMotionTrackWeight(float);
     const hkArray<unsigned char, hkContainerHeapAllocator> & getTransformTracksWeights() const;
     const hkArray<unsigned char, hkContainerHeapAllocator> & getFloatTracksWeights() const;
-    const hkaAnimationBinding * getAnimationBinding() const;
+    const hkaAnimationBinding * getAnimationBinding() const { return m_binding; }
     hkaAnimationBinding::BlendHint getBlendHint() const;
     void setAnimationBinding(const hkaAnimationBinding *);
     void addAnimationControlListener(hkaAnimationControlListener *);

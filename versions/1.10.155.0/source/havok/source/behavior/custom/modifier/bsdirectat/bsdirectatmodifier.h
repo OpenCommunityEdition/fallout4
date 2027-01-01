@@ -36,7 +36,7 @@ public:
 protected:
     BSDirectAtModifier(const BSDirectAtModifier &);
 public:
-    BSDirectAtModifier(hkFinishLoadedObjectFlag flag) : hkbModifier(flag), m_boneChainIndices(flag) {}
+    BSDirectAtModifier(hkFinishLoadedObjectFlag flag);
     BSDirectAtModifier();
     virtual void activate(const hkbContext &);
     virtual void deactivate(const hkbContext &);

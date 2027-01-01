@@ -22,30 +22,30 @@ template <class T> struct BSTSmartPointerIntrusiveRefCount;
 
 class SummonPlacementEffect : public ReferenceEffect, public SimpleAnimationGraphManagerHolder, public BSTEventSink<BSAnimationGraphEvent> {
 public:
-    virtual const NiRTTI * GetRTTI() const;
-    SummonPlacementEffect(NiPoint3 & arLocation, ActiveEffectReferenceEffectController & arController);
+    virtual const NiRTTI *GetRTTI() const;
+    SummonPlacementEffect(NiPoint3 &arLocation, ActiveEffectReferenceEffectController &arController);
     SummonPlacementEffect();
     virtual ~SummonPlacementEffect();
     virtual bool Init();
     virtual bool Update(float afTimeDelta);
     virtual TEMP_EFFECT_TYPE GetType() const;
-    virtual void SaveGame(BGSSaveGameBuffer * apSaveGameBuffer);
-    virtual void LoadGame(BGSLoadGameBuffer * apLoadGameBuffer);
-    virtual void FinishLoadGame(BGSLoadGameBuffer * apLoadGameBuffer);
-    NiAVObject * QObject();
+    virtual void SaveGame(BGSSaveGameBuffer *apSaveGameBuffer);
+    virtual void LoadGame(BGSLoadGameBuffer *apLoadGameBuffer);
+    virtual void FinishLoadGame(BGSLoadGameBuffer *apLoadGameBuffer);
+    NiAVObject *QObject();
     bool QAnimationComplete() const;
     virtual BSEventNotifyControl ProcessEvent(const BSAnimationGraphEvent &, BSTEventSource<BSAnimationGraphEvent> *);
 protected:
     bool CheckArtReady();
 private:
-    virtual bool SetupAnimEventSinks(const BSTSmartPointer<BShkbAnimationGraph, BSTSmartPointerIntrusiveRefCount> & arspAnimGraph);
+    virtual bool SetupAnimEventSinks(const BSTSmartPointer<BShkbAnimationGraph, BSTSmartPointerIntrusiveRefCount> &arspAnimGraph);
 public:
     static const NiRTTI ms_RTTI;
 private:
-    BGSArtObject * pArtObject;  // 0x68
-    NiPoint3 FixedLocation;  // 0x70
-    NiPointer<NiAVObject> spArtObject3D;  // 0x80
-    BGSLoadGameSubBuffer LoadedDataSubBuffer;  // 0x88
-    NiPointer<BGSArtObjectCloneTask> spCloneTask;  // 0x90
-    bool bAnimationComplete;  // 0x98
+    BGSArtObject *pArtObject;
+    NiPoint3 FixedLocation;
+    NiPointer<NiAVObject> spArtObject3D;
+    BGSLoadGameSubBuffer LoadedDataSubBuffer;
+    NiPointer<BGSArtObjectCloneTask> spCloneTask;
+    bool bAnimationComplete;
 };

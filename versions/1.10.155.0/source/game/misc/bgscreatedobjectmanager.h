@@ -44,12 +44,15 @@ public:
     void PerformQueuedDeletes();
     EnchantmentItem *AddWeaponEnchantment(const BSTArray<EffectItem, BSTArrayHeapAllocator> &arEffectDataA);
     EnchantmentItem *AddArmorEnchantment(const BSTArray<EffectItem, BSTArrayHeapAllocator> &arEffectDataA);
-    void AddPotion(BSTSmartPointer<AlchemyItem, BGSCreatedObjectManager::BSTCreatedObjectSmartPointerPolicy> &aspCreatedItem, const BSTArray<EffectItem, BSTArrayHeapAllocator> &arEffectDataA);
-    void AddPoison(BSTSmartPointer<AlchemyItem, BGSCreatedObjectManager::BSTCreatedObjectSmartPointerPolicy> &aspCreatedItem, const BSTArray<EffectItem, BSTArrayHeapAllocator> &arEffectDataA);
+    void AddPotion(BSTSmartPointer<AlchemyItem, BGSCreatedObjectManager::BSTCreatedObjectSmartPointerPolicy> &aspCreatedItem,
+                   const BSTArray<EffectItem, BSTArrayHeapAllocator> &arEffectDataA);
+    void AddPoison(BSTSmartPointer<AlchemyItem, BGSCreatedObjectManager::BSTCreatedObjectSmartPointerPolicy> &aspCreatedItem,
+                   const BSTArray<EffectItem, BSTArrayHeapAllocator> &arEffectDataA);
     void DestroyEnchantment(EnchantmentItem *apEnchantment, bool abWeapon);
     void IncrementRef(AlchemyItem *apAlchItem);
     void DecrementRef(AlchemyItem *apAlchItem);
-    static void InitEnchantment(EnchantmentItem &arEnchantment, const BSTArray<EffectItem, BSTArrayHeapAllocator> &arEffectDataA, bool abWeapon);
+    static void InitEnchantment(EnchantmentItem &arEnchantment, const BSTArray<EffectItem, BSTArrayHeapAllocator> &arEffectDataA,
+                                bool abWeapon);
     static void SetEffectItemData(const BSTArray<EffectItem, BSTArrayHeapAllocator> &arEffectDataA, MagicItem &arCreatedItem);
 protected:
     void LoadEnchantment(BGSLoadGameBuffer *apLoadGameBuffer, bool abWeapon);

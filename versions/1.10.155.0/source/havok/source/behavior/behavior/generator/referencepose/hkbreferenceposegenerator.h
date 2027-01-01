@@ -15,10 +15,10 @@ class hkbReferencePoseGenerator : public hkbGenerator {
 public:
     HK_DECLARE_CLASS_ALLOCATOR(hkbReferencePoseGenerator);
     static const hkClass & staticClass();
-    hkbReferencePoseGenerator(hkFinishLoadedObjectFlag flag) : hkbGenerator(flag) {}
+    hkbReferencePoseGenerator(hkFinishLoadedObjectFlag flag);
     hkbReferencePoseGenerator(const hkbReferencePoseGenerator &);
-    hkbReferencePoseGenerator(const hkaSkeleton *skeleton) : hkbGenerator(HKB_NODE_TYPE_REFERENCE_POSE_GENERATOR), m_skeleton(skeleton) {}
-    hkbReferencePoseGenerator() : hkbGenerator(HKB_NODE_TYPE_REFERENCE_POSE_GENERATOR), m_skeleton(0) {}
+    hkbReferencePoseGenerator(const hkaSkeleton *skeleton);
+    hkbReferencePoseGenerator();
     virtual hkbNode * cloneNode(hkbBehaviorGraph &) const;
     virtual void generate(const hkbContext &, const hkbGeneratorOutput **, hkbGeneratorOutput &, float) const;
     static const hkInternalClassMember Members[0];

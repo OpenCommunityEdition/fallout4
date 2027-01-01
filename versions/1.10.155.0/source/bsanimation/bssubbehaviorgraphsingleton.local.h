@@ -47,8 +47,8 @@ public:
     void CancelSingletonDataTask();
     virtual void Cancel(BS_TASK_STATE, void *);
     void OnLoadFinished();
-    bool QFinishedLoading() const;
-    bool QSearchLoadedBehaviors() const;
+    bool QFinishedLoading() const { return bFinishedLoading; }
+    bool QSearchLoadedBehaviors() const { return !bFoundSubgraphFilenames; }
 private:
     virtual void Run();
     virtual void Finish();
@@ -93,7 +93,7 @@ private:
 public:
     LoadAppropriateDataFunctor(BSSubBehaviorGraphSingletonData &, BSAutoQueuedResourceCollection<QueuedSubBehaviorHandles> &);
     BSContainer::ForEachResult operator()(const BSFixedString &, const BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *, BSResource::EntryDBTraits<BShkbHkxDB::DBTraits, BSResource::EntryDB<BShkbHkxDB::DBTraits> >::CArgs>, BSResource::EntryDB<BShkbHkxDB::DBTraits> > &);
-    bool QQueuedSomething() const;
+    bool QQueuedSomething() const { return bQueuedSomething; }
 private:
     LoadAppropriateDataFunctor & operator=(const LoadAppropriateDataFunctor &);
     BSSubBehaviorGraphSingletonData & rData;  // 0x0

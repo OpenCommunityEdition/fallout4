@@ -12,7 +12,7 @@ public:
     HK_DECLARE_CLASS_ALLOCATOR(hkaAnimationPreviewColorContainer);
     static const hkClass & staticClass();
     hkaAnimationPreviewColorContainer(hkFinishLoadedObjectFlag flag) : hkReferencedObject(flag), m_previewColor(flag) {}
-    hkaAnimationPreviewColorContainer() {}
+    hkaAnimationPreviewColorContainer();
     virtual ~hkaAnimationPreviewColorContainer();
     void newPreviewColor(unsigned int);
     static const hkInternalClassMember Members[0];

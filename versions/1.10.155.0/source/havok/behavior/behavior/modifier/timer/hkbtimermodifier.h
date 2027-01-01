@@ -15,9 +15,9 @@ class hkbTimerModifier : public hkbModifier {
 public:
     HK_DECLARE_CLASS_ALLOCATOR(hkbTimerModifier);
     static const hkClass & staticClass();
-    hkbTimerModifier(hkFinishLoadedObjectFlag flag) : hkbModifier(flag), m_alarmEvent(flag) {}
+    hkbTimerModifier(hkFinishLoadedObjectFlag flag);
     hkbTimerModifier(const hkbTimerModifier &);
-    hkbTimerModifier() : hkbModifier(HKB_NODE_TYPE_TIMER_MODIFIER), m_alarmTimeSeconds(0.0f), m_secondsElapsed(0.0f) {}
+    hkbTimerModifier();
     virtual void activate(const hkbContext &);
     virtual void update(const hkbContext &, float);
     virtual hkbNode * cloneNode(hkbBehaviorGraph &) const;

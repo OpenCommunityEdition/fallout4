@@ -42,9 +42,9 @@ public:
     Scaleform::GFx::ResourceId operator=(const Scaleform::GFx::ResourceId &);
     bool operator==(unsigned long value) const { return Id == value; }
     bool operator==(const Scaleform::GFx::ResourceId &) const;
-    bool operator!=(unsigned long) const;
+    bool operator!=(unsigned long value) const { return Id != value; }
     bool operator!=(const Scaleform::GFx::ResourceId &) const;
-    unsigned long GetIdValue() const;
+    unsigned long GetIdValue() const { return Id; }
     unsigned int GetIdIndex() const;
     Scaleform::GFx::ResourceId::IdType GetIdType() const { return Scaleform::GFx::ResourceId::IdType(Id & 0xFFF0000); }
     unsigned int GenerateIdString(char *, unsigned __int64, char) const;

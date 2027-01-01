@@ -22,12 +22,12 @@ public:
     virtual float GetRefDistanceSqFrom(TESObjectREFR * apThatRef) const;
     virtual bool IsRefAt(TESObjectREFR * apThatRef) const;
     virtual float GetOrientation() const { return 1.0f; }
-    virtual const NiPoint3 & GetLocationCoord() const;
-    virtual TESObjectCELL * GetParentCell() const;
-    virtual TESWorldSpace * GetWorldSpace() const;
-    virtual float GetRadius() const;
-    virtual bool IsMobile() const;
-    virtual bool GetPathingShouldOrientAtEnd() const;
+    virtual const NiPoint3 &GetLocationCoord() const { return Point; }
+    virtual TESObjectCELL *GetParentCell() const { return pCell; }
+    virtual TESWorldSpace *GetWorldSpace() const { return 0; }
+    virtual float GetRadius() const { return 2.2e+09f; }
+    virtual bool IsMobile() const { return false; }
+    virtual bool GetPathingShouldOrientAtEnd() const { return false; }
     virtual float GetPathingOrientAtEndTolerance() const;
     virtual bool GetWorldLocation(BGSWorldLocation & arWorldLocation) const;
     virtual bool IsSpherical() const;
@@ -36,7 +36,7 @@ public:
     virtual void LoadGame(BGSLoadFormBuffer * apLoadGameBuffer);
     virtual void InitLoadGame(BGSLoadFormBuffer *);
     static BGSAIWorldLocationInteriorCell * Allocate(TESObjectCELL * apCell);
-    static void RegisterFactory(const IBSTCreator<IAIWorldLocation> * aFactory);
+    static void RegisterFactory(const IBSTCreator<IAIWorldLocation> *aFactory) { LocFactory = aFactory; }
 private:
     BGSAIWorldLocationInteriorCell & operator=(const BGSAIWorldLocationInteriorCell &);
 protected:

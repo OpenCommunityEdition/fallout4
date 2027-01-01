@@ -15,9 +15,9 @@ public:
     ~BSMagicShaderParticles();
     void Load(const char * apSourceNIF, bool abForce);
     bool QReady() const;
-    bool QHasData() const;
+    bool QHasData() const { return bHasData; }
     void SetFilter(bool (*)(NiAVObject *));
-    void SetUseSizeAdjustments(bool abUseAdjustments);
+    void SetUseSizeAdjustments(bool abUseAdjustments) { bUseSizeAdjustments = abUseAdjustments; }
     void Apply(NiNode * apTarget, unsigned int auiBoneDepth);
     void Apply(TESObjectREFR * apTarget, unsigned int auiBoneDepth);
     void Update3D(NiNode & arNode);

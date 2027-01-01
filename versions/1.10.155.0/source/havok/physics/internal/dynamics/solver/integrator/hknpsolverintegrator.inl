@@ -8,6 +8,8 @@ class hknpSolverSumVelocity;
 
 template <int N>
 struct MaxAccelerationCalculator {
+    template <int N>
+    void step();
     const hknpSolverSumVelocity *m_sumVels;
     const hknpMotion **m_motions;
     hkSimdFloat32 m_frameInvDeltaTime;
@@ -17,6 +19,8 @@ struct MaxAccelerationCalculator {
 
 template <int N>
 struct GatherMotionIdsAndProperties {
+    template <int N>
+    void step();
     int m_motionIds[4];
     hknpMotion *m_motions[4];
     const hknpMotionProperties *m_motionProperties[4];

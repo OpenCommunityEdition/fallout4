@@ -19,14 +19,15 @@ template <class T> class BSTEventSource;
 namespace ActorValueEvents { struct ActorValueChangedEvent; }
 namespace Workshop { struct WorkshopModeEvent; }
 
-class PipboyWorkshopData : public PipboyDataGroup, public BSTEventSink<ActorValueEvents::ActorValueChangedEvent>, public BSTEventSink<Workshop::WorkshopModeEvent> {
+class PipboyWorkshopData : public PipboyDataGroup, public BSTEventSink<ActorValueEvents::ActorValueChangedEvent>,
+        public BSTEventSink<Workshop::WorkshopModeEvent> {
 public:
     typedef int (*RatingFunctionType)(const TESObjectREFR &);
     typedef unsigned int (*GetValueFunctionType)(const TESObjectREFR &);
 private:
     PipboyWorkshopData(const PipboyWorkshopData &);
 public:
-    PipboyWorkshopData(PipboyThrottleManager & arThrottleManager, PipboyArray & arWorkshopArray);
+    PipboyWorkshopData(PipboyThrottleManager &arThrottleManager, PipboyArray &arWorkshopArray);
 
     template <class Functor>
     void ForEachWorkshopEntry(const Functor &arFunc) const {
@@ -40,12 +41,17 @@ public:
 private:
     void operator=(const PipboyWorkshopData &);
     virtual BSEventNotifyControl ProcessEvent(const Workshop::WorkshopModeEvent &, BSTEventSource<Workshop::WorkshopModeEvent> *);
-    virtual BSEventNotifyControl ProcessEvent(const ActorValueEvents::ActorValueChangedEvent &, BSTEventSource<ActorValueEvents::ActorValueChangedEvent> *);
-    void UpdateWorkshopRatings(PipboyObject & arWorkshopEntry, TESObjectREFR & arWorkshop);
-    static void PopulateEntry(const TESObjectREFR & arWorkshop, const BSFixedStringCS & arTextKey, unsigned int aValue, int aRating, PipboyArray & arWorkshopDataSection);
-    void PopulateEntry(const TESObjectREFR & arWorkshop, const ActorValueInfo & arObject, unsigned int (*const & arGetValue)(const TESObjectREFR &), PipboyArray & arData);
-    void PopulateEntry(const TESObjectREFR & arWorkshop, const BGSDefaultObject & arObject, unsigned int (*const & arGetValue)(const TESObjectREFR &), PipboyArray & arData);
-    void SetRatingAndGetFunctions(const ActorValueInfo & arInfo, int (*const & arRating)(const TESObjectREFR &), unsigned int (*const & arGet)(const TESObjectREFR &));
+    virtual BSEventNotifyControl ProcessEvent(const ActorValueEvents::ActorValueChangedEvent &,
+                                              BSTEventSource<ActorValueEvents::ActorValueChangedEvent> *);
+    void UpdateWorkshopRatings(PipboyObject &arWorkshopEntry, TESObjectREFR &arWorkshop);
+    static void PopulateEntry(const TESObjectREFR &arWorkshop, const BSFixedStringCS &arTextKey, unsigned int aValue, int aRating,
+                              PipboyArray &arWorkshopDataSection);
+    void PopulateEntry(const TESObjectREFR &arWorkshop, const ActorValueInfo &arObject,
+                       unsigned int (*const &arGetValue)(const TESObjectREFR &), PipboyArray &arData);
+    void PopulateEntry(const TESObjectREFR &arWorkshop, const BGSDefaultObject &arObject,
+                       unsigned int (*const &arGetValue)(const TESObjectREFR &), PipboyArray &arData);
+    void SetRatingAndGetFunctions(const ActorValueInfo &arInfo, int (*const &arRating)(const TESObjectREFR &),
+                                  unsigned int (*const &arGet)(const TESObjectREFR &));
 public:
     static const BSFixedString TextKeySC;
     static const BSFixedString ValueKeySC;
@@ -55,8 +61,8 @@ public:
     static const BSFixedString MapMarkerIDKeySC;
     static const BSFixedString OwnedKeySC;
 private:
-    PipboyArray & rWorkshopArray;  // 0xa8
-    BSTHashMap<unsigned int, PipboyObject *, BSTDefaultScatterTable> WorkshopMap;  // 0xb0
-    BSTHashMap<BSFixedStringCS, int (*)(const TESObjectREFR &), BSTDefaultScatterTable> RatingUpdateFunctions;  // 0xe0
-    BSTHashMap<BSFixedStringCS, unsigned int (*)(const TESObjectREFR &), BSTDefaultScatterTable> GetValueFunctions;  // 0x110
+    PipboyArray &rWorkshopArray;
+    BSTHashMap<unsigned int, PipboyObject *, BSTDefaultScatterTable> WorkshopMap;
+    BSTHashMap<BSFixedStringCS, int (*)(const TESObjectREFR &), BSTDefaultScatterTable> RatingUpdateFunctions;
+    BSTHashMap<BSFixedStringCS, unsigned int (*)(const TESObjectREFR &), BSTDefaultScatterTable> GetValueFunctions;
 };

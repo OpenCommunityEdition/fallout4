@@ -30,7 +30,7 @@ public:
     hclOperator(hkFinishLoadedObjectFlag flag) : hkReferencedObject(flag), m_name(flag) {}
     hclOperator(hclOperatorType type) : m_type(type) {}
     virtual ~hclOperator();
-    hclOperatorType getType() const;
+    hclOperatorType getType() const { return m_type; }
     static const hkInternalClassMember Members[0];
     hkStringPtr m_name;  // 0x10
     hkEnum<hclOperatorType, unsigned int> m_type;  // 0x18

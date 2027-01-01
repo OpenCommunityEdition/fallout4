@@ -18,14 +18,14 @@ public:
     ZLibAllocator(unsigned int auiSize);
     ~ZLibAllocator();
 protected:
-    void * Allocate(unsigned int auiSize);
+    void *Allocate(unsigned int auiSize);
 public:
-    static void * Allocate(void * apAllocator, unsigned int auiNumItems, unsigned int aSize);
+    static void *Allocate(void *apAllocator, unsigned int auiNumItems, unsigned int aSize);
     static void Free(void *, void *);
 protected:
-    char * pBuffer;  // 0x0
-    unsigned int uiSize;  // 0x8
-    unsigned int uiPosition;  // 0xc
+    char *pBuffer;
+    unsigned int uiSize;
+    unsigned int uiPosition;
 };
 
 class ZLibDeflateAllocator : public BGSSaveLoadUtilities::ZLibAllocator {
@@ -48,13 +48,13 @@ public:
     float GetAverageSize();
     unsigned int GetTotalCompressedSize();
     float GetAverageCompressedSize();
-    unsigned int iCount;  // 0x0
-    unsigned int iTotalDataSize;  // 0x4
-    unsigned int iTotalCompressedSize;  // 0x8
-    unsigned int iTotalOverhead;  // 0xc
-    unsigned int iTotalDebugOverhead;  // 0x10
-    unsigned int iMinSize;  // 0x14
-    unsigned int iMaxSize;  // 0x18
+    unsigned int iCount;
+    unsigned int iTotalDataSize;
+    unsigned int iTotalCompressedSize;
+    unsigned int iTotalOverhead;
+    unsigned int iTotalDebugOverhead;
+    unsigned int iMinSize;
+    unsigned int iMaxSize;
 };
 
 namespace BGSSaveLoadGameUtil {
@@ -63,35 +63,35 @@ struct BuildStatsFunctor {
 private:
     BuildStatsFunctor(const BGSSaveLoadGameUtil::BuildStatsFunctor &);
 public:
-    BuildStatsFunctor(BGSSaveLoadStatsMap * apMap, BGSSaveFormBuffer * apBuffer);
+    BuildStatsFunctor(BGSSaveLoadStatsMap *apMap, BGSSaveFormBuffer *apBuffer);
     ~BuildStatsFunctor();
-    BSContainer::ForEachResult operator()(unsigned int aiFormID, const BGSFormChanges & arChanges) const;
+    BSContainer::ForEachResult operator()(unsigned int aiFormID, const BGSFormChanges &arChanges) const;
 private:
     const BGSSaveLoadGameUtil::BuildStatsFunctor & operator=(const BGSSaveLoadGameUtil::BuildStatsFunctor &);
-    BGSSaveLoadStatsMap * pMap;  // 0x0
-    BGSSaveFormBuffer * pBuffer;  // 0x8
+    BGSSaveLoadStatsMap *pMap;
+    BGSSaveFormBuffer *pBuffer;
 };
 
 struct GatherUnloadedFormsFunctor {
-    BSContainer::ForEachResult operator()(unsigned int aiFormID, const BGSFormChanges & arChanges);
-    BSTScrapHashMap<unsigned int, BGSFormChanges> UnloadedFormMap;  // 0x0
+    BSContainer::ForEachResult operator()(unsigned int aiFormID, const BGSFormChanges &arChanges);
+    BSTScrapHashMap<unsigned int, BGSFormChanges> UnloadedFormMap;
 };
 
 }  // namespace BGSSaveLoadGameUtil
 
 struct BGSChangeFlagStats {
     BGSChangeFlagStats(unsigned int auiFlag);
-    bool operator>(const BGSChangeFlagStats & arStats) const;
-    unsigned int uiFlag;  // 0x0
-    unsigned int uiCount;  // 0x4
-    unsigned int uiSize;  // 0x8
+    bool operator>(const BGSChangeFlagStats &arStats) const;
+    unsigned int uiFlag;
+    unsigned int uiCount;
+    unsigned int uiSize;
 };
 
 struct BGSSaveLoadBaseObjectStats {
-    BGSSaveLoadBaseObjectStats(TESForm * apBaseObject);
-    bool operator>(const BGSSaveLoadBaseObjectStats & arStats) const;
-    TESForm * pBaseObject;  // 0x0
-    unsigned int uiCount;  // 0x8
-    unsigned int uiSize;  // 0xc
-    BGSChangeFlags iChangeFlags;  // 0x10
+    BGSSaveLoadBaseObjectStats(TESForm *apBaseObject);
+    bool operator>(const BGSSaveLoadBaseObjectStats &arStats) const;
+    TESForm *pBaseObject;
+    unsigned int uiCount;
+    unsigned int uiSize;
+    BGSChangeFlags iChangeFlags;
 };

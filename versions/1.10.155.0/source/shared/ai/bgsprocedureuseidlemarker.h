@@ -27,8 +27,8 @@ extern const BGSProcedureParamInfo kProcedureUseIdleMarkerParamTypes[];
 
 class BGSProcedureUseIdleMarker : public BGSProcedureTyped<BGSProcedureBase, kProcedureUseIdleMarkerParamTypes> {
 public:
-    BGSProcedureUseIdleMarker();
-    virtual ~BGSProcedureUseIdleMarker();
+    BGSProcedureUseIdleMarker() {}
+    virtual ~BGSProcedureUseIdleMarker() {}
     virtual unsigned int GetNumParamsExpected() const;
     virtual void InitExecState(BGSProcessContext & arContext) const;
     virtual void InitActorLocation(BGSProcessContext & arContext, BGSVisitProceduresInitActorLocation & arVisitor) const;

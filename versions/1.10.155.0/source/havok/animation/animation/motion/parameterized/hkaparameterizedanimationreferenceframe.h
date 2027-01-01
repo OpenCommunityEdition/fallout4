@@ -20,7 +20,7 @@ public:
     static const hkClass & staticClass();
 
     hkaParameterizedAnimationReferenceFrame(hkFinishLoadedObjectFlag flag)
-        : hkaDefaultAnimatedReferenceFrame(flag), m_parameterValues(flag), m_parameterTypes(flag) {}
+        : hkaDefaultAnimatedReferenceFrame(flag, REFERENCE_FRAME_DEFAULT), m_parameterValues(flag), m_parameterTypes(flag) {}
 
     hkaParameterizedAnimationReferenceFrame(const hkaDefaultAnimatedReferenceFrame &);
     void addParameter(hkaParameterizedAnimationReferenceFrame::ParameterType, float);

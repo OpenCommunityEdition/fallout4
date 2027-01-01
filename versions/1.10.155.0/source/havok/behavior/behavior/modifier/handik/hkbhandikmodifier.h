@@ -62,11 +62,11 @@ public:
     };
     HK_DECLARE_CLASS_ALLOCATOR(hkbHandIkModifier);
     static const hkClass & staticClass();
-    hkbHandIkModifier(hkFinishLoadedObjectFlag flag) : hkbModifier(flag), m_hands(flag), m_internalHandData(flag) {}
+    hkbHandIkModifier(hkFinishLoadedObjectFlag flag);
 protected:
     hkbHandIkModifier(const hkbHandIkModifier &);
 public:
-    hkbHandIkModifier() : hkbModifier(HKB_NODE_TYPE_OTHER_MODIFIER), m_fadeInOutCurve(hkbBlendCurveUtils::BLEND_CURVE_SMOOTH) {}
+    hkbHandIkModifier();
     virtual void activate(const hkbContext &);
     virtual void update(const hkbContext &, float);
     virtual bool isValid(const hkbCharacter *, hkStringPtr &) const;

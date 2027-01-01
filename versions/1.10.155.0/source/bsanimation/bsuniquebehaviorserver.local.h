@@ -2,6 +2,7 @@
 #include "bscore/bsspinlock.h"
 #include "bscore/bsthashmap.h"
 #include "bscore/bstsingleton.h"
+#include "havok/source/behavior/behavior/behaviorgraph/hkbbehaviorgraph.h"
 
 class UniqueBehaviorServerHelper;
 class hkbBehaviorGraph;
@@ -28,7 +29,7 @@ public:
         unsigned int uiUseCount : 31;  // 0x0
         unsigned int bOriginalAvailable : 1;  // 0x0
     };
-    UniqueBehaviorServerHelper();
+    UniqueBehaviorServerHelper() {}
     ~UniqueBehaviorServerHelper();
     void GetUniqueBehaviors(BSTSmallArray<LoadedBehavior, 1> & arBehaviorToMakeUniqueA);
     void ReturnBehaviors(const BSTSmallArray<LoadedBehavior, 1> & arBehaviorToReturnA);

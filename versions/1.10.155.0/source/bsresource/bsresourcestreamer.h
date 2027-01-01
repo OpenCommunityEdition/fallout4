@@ -84,7 +84,7 @@ public:
     struct RBTNodeAccess {
     public:
         static bool IsBlack(const StreamRequest *apReq) { return (apReq->ParentAndBlack & BlackBitMaskC) != 0; }
-        static bool IsRed(const StreamRequest *apReq) { return !IsBlack(apReq); }
+        static bool IsRed(const StreamRequest *apReq) { return (apReq->ParentAndBlack & BlackBitMaskC) == 0; }
         static void SetBlack(StreamRequest *apReq, bool abBlack) {
             if (abBlack)
                 apReq->ParentAndBlack |= BlackBitMaskC;
@@ -206,10 +206,10 @@ template <class Handle, int QUEUE_SIZE>
 void Streamer<Handle, QUEUE_SIZE>::TableInsert(StreamRequest *apReq) {
     unsigned int insertPos = TableSizeC;
     unsigned int index = EntryToTableIndex(apReq->pEntry);
-    for (unsigned int count = TableSizeC; count && insertPos == TableSizeC; --count) {
+    for (unsigned int count = TableSizeC; insertPos == TableSizeC && count; --count) {
         if (!pTableA[index] || pTableA[index] == pTombstone)
             insertPos = index;
-        index = (index + 1) & TableMaskC;
+        index = (index * 5 + 1) & TableMaskC;
     }
     BSASSERT(203, insertPos != TableSizeC, "insertPos != TableSizeC");
     apReq->ppTableSlot = pTableA + insertPos;
@@ -256,11 +256,12 @@ typename Streamer<Handle, QUEUE_SIZE>::StreamRequestKey Streamer<Handle, QUEUE_S
 // Whether the request has nothing to do any more.
 template <class Handle, int QUEUE_SIZE>
 bool Streamer<Handle, QUEUE_SIZE>::QProcessed(const EntryType *apEntry) {
+    bool bresult = true;
     if (apEntry) {
         unsigned int currState = apEntry->QCtrl() & RS_MASK;
-        return currState == RS_AVAILABLE || currState == RS_RELEASING || currState == RS_FAILED;
+        bresult = currState == RS_AVAILABLE || currState == RS_RELEASING || currState == RS_FAILED;
     }
-    return true;
+    return bresult;
 }
 
 // Removes the first requests as long as they are processed, and returns the first one that is not.
@@ -373,6 +374,7 @@ Streamer<Handle, QUEUE_SIZE>::Streamer() : IDGen(0), pRoot(0), pLowest(0), pTomb
 
 template <class Handle, int QUEUE_SIZE>
 bool Streamer<Handle, QUEUE_SIZE>::Request(EntryType *apEntry, unsigned int aPriority, const ArgsType &arArgs) {
+    bool bresult = false;
     StreamRequest *preq = Queue.AllocObject();
     if (preq) {
         new (&CArgsA[Queue.QObjectIndex(preq)]) ArgsType(arArgs);
@@ -380,8 +382,9 @@ bool Streamer<Handle, QUEUE_SIZE>::Request(EntryType *apEntry, unsigned int aPri
         preq->pEntry = apEntry;
         preq->ppTableSlot = 0;
         Queue.Produce(preq);
+        bresult = true;
     }
-    return preq != 0;
+    return bresult;
 }
 
 template <class Handle, int QUEUE_SIZE>
@@ -407,7 +410,11 @@ void Streamer<Handle, QUEUE_SIZE>::Reschedule(unsigned int aOld, unsigned int aN
             }
             preq = pnext;
         }
-        ScheduleRequestList(plive);
+        while (plive) {
+            StreamRequest *pnext = plive->pRight;
+            ScheduleRequest(plive);
+            plive = pnext;
+        }
 
         for (StreamRequest *preq = Queue.Consume(); preq; preq = Queue.Consume()) {
             _mm_mfence();

@@ -18,7 +18,7 @@ public:
 protected:
     BSModifyOnceModifier(const BSModifyOnceModifier &, hkbBehaviorGraph &);
 public:
-    BSModifyOnceModifier(hkFinishLoadedObjectFlag flag) : hkbModifier(flag) {}
+    BSModifyOnceModifier(hkFinishLoadedObjectFlag flag);
     BSModifyOnceModifier();
     virtual ~BSModifyOnceModifier();
     virtual void activate(const hkbContext &);

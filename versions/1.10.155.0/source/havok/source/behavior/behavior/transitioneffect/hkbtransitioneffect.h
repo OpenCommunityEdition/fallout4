@@ -40,12 +40,10 @@ protected:
     hkbTransitionEffect(const hkbTransitionEffect &);
 public:
 
-    hkbTransitionEffect(hkbNodeType type)
-        : hkbGenerator(type), m_selfTransitionMode(SELF_TRANSITION_MODE_BLEND), m_eventMode(EVENT_MODE_DEFAULT),
-          m_defaultEventMode(EVENT_MODE_IGNORE_FROM_GENERATOR), m_fromGenerator(0), m_toGenerator(0) {}
+    hkbTransitionEffect(hkbNodeType type);
 
-    void setFromGenerator(hkbGenerator *);
-    void setToGenerator(hkbGenerator *);
+    void setFromGenerator(hkbGenerator *value) { m_fromGenerator = value; }
+    void setToGenerator(hkbGenerator *value) { m_toGenerator = value; }
     const hkbGenerator * getFromGenerator() const;
     const hkbGenerator * getToGenerator() const;
     virtual unsigned int copyVariablesToMembers(hkbSyncVariableSetup &, hkbBehaviorGraph &, bool);

@@ -63,7 +63,10 @@ public:
     virtual void SaveGame(BGSSaveGameBuffer * apSaveGameBuffer) const;
     virtual void LoadGame(BGSLoadGameBuffer * apLoadGameBuffer);
     virtual unsigned int GetObjectType() const;
-    static unsigned int GetClassType();
+    static unsigned int GetClassType() {
+        static unsigned int uiclassType = CombatObjectBase::GenerateClassType("CombatSuppressiveFireBehavior");
+        return uiclassType;
+    }
 protected:
     NiPoint3 ThreatLocation;  // 0x10
     BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > hSuppressor;  // 0x1c

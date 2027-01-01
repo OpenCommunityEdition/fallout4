@@ -19,24 +19,27 @@ struct HdrPage : public Scaleform::ListNode<Scaleform::HeapPT::HdrPage> {
 
 class Granulator {
 public:
+    // Segments that are not in the tree use its links for a list.
     struct SegListAccessor {
-        static void SetPrev(Scaleform::HeapPT::TreeSeg *, Scaleform::HeapPT::TreeSeg *);
-        static void SetNext(Scaleform::HeapPT::TreeSeg *, Scaleform::HeapPT::TreeSeg *);
-        static Scaleform::HeapPT::TreeSeg * GetPrev(Scaleform::HeapPT::TreeSeg *);
-        static const Scaleform::HeapPT::TreeSeg * GetPrev(const Scaleform::HeapPT::TreeSeg *);
-        static Scaleform::HeapPT::TreeSeg * GetNext(Scaleform::HeapPT::TreeSeg *);
-        static const Scaleform::HeapPT::TreeSeg * GetNext(const Scaleform::HeapPT::TreeSeg *);
+        static void SetPrev(TreeSeg *self, TreeSeg *what) { self->AddrChild[0] = what; }
+        static void SetNext(TreeSeg *self, TreeSeg *what) { self->AddrChild[1] = what; }
+        static const TreeSeg *GetPrev(const TreeSeg *self) { return self->AddrChild[0]; }
+        static const TreeSeg *GetNext(const TreeSeg *self) { return self->AddrChild[1]; }
+        static TreeSeg *GetPrev(TreeSeg *self) { return self->AddrChild[0]; }
+        static TreeSeg *GetNext(TreeSeg *self) { return self->AddrChild[1]; }
     };
     struct SegTreeAccessor {
-        static unsigned __int64 GetKey(const Scaleform::HeapPT::TreeSeg *);
-        static const Scaleform::HeapPT::TreeSeg * GetChild(const Scaleform::HeapPT::TreeSeg *, unsigned __int64);
-        static Scaleform::HeapPT::TreeSeg * GetChild(Scaleform::HeapPT::TreeSeg *, unsigned __int64);
-        static Scaleform::HeapPT::TreeSeg ** GetChildPtr(Scaleform::HeapPT::TreeSeg *, unsigned __int64);
-        static const Scaleform::HeapPT::TreeSeg * GetParent(const Scaleform::HeapPT::TreeSeg *);
-        static Scaleform::HeapPT::TreeSeg * GetParent(Scaleform::HeapPT::TreeSeg *);
-        static void SetParent(Scaleform::HeapPT::TreeSeg *, Scaleform::HeapPT::TreeSeg *);
-        static void SetChild(Scaleform::HeapPT::TreeSeg *, unsigned __int64, Scaleform::HeapPT::TreeSeg *);
-        static void ClearLinks(Scaleform::HeapPT::TreeSeg *);
+        static UPInt GetKey(const TreeSeg *node) { return (UPInt)node->Buffer; }
+        static TreeSeg *GetChild(TreeSeg *node, UPInt i) { return node->AddrChild[i]; }
+        static const TreeSeg *GetChild(const TreeSeg *node, UPInt i) { return node->AddrChild[i]; }
+        static TreeSeg **GetChildPtr(TreeSeg *node, UPInt i) { return &node->AddrChild[i]; }
+
+        static TreeSeg *GetParent(TreeSeg *node) { return node->AddrParent; }
+        static const TreeSeg *GetParent(const TreeSeg *node) { return node->AddrParent; }
+
+        static void SetParent(TreeSeg *node, TreeSeg *parent) { node->AddrParent = parent; }
+        static void SetChild(TreeSeg *node, UPInt i, TreeSeg *child) { node->AddrChild[i] = child; }
+        static void ClearLinks(TreeSeg *node) { node->AddrParent = node->AddrChild[0] = node->AddrChild[1] = 0; }
     };
     typedef Scaleform::HeapPT::TreeSeg Segment;
     typedef Scaleform::List<Scaleform::HeapPT::HdrPage, Scaleform::HeapPT::HdrPage> HdrListType;

@@ -6,7 +6,7 @@ class hkbStateMachine;
 
 class IiStateTaggingListenerSingleton {
 protected:
-    virtual ~IiStateTaggingListenerSingleton() {}
+    virtual ~IiStateTaggingListenerSingleton();
 private:
     virtual void OnStateListenerEnterImpl(const hkbContext &, const hkbStateMachine &, int, int) = 0;
     virtual void OnStateListenerExitImpl(const hkbContext &, const hkbStateMachine &, int, int) = 0;

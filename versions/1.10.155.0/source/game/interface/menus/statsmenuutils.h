@@ -28,8 +28,8 @@ public:
     unsigned int QHeadFlags() const { return HeadFlags; }
     bool operator==(const nsStatsMenuUtils::ConditionBoyFunctor & arRHS) const;
 private:
-    unsigned int BodyFlags;  // 0x0
-    unsigned int HeadFlags;  // 0x4
+    unsigned int BodyFlags;
+    unsigned int HeadFlags;
 };
 
 }  // namespace nsStatsMenuUtils

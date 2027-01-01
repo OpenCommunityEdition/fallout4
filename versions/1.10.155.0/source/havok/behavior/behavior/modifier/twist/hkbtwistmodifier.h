@@ -30,7 +30,7 @@ public:
     };
     HK_DECLARE_CLASS_ALLOCATOR(hkbTwistModifier);
     static const hkClass & staticClass();
-    hkbTwistModifier(hkFinishLoadedObjectFlag flag) : hkbModifier(flag), m_boneChainIndices(flag), m_parentBoneIndices(flag) {}
+    hkbTwistModifier(hkFinishLoadedObjectFlag flag);
 protected:
     hkbTwistModifier(const hkbTwistModifier &);
 public:

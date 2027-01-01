@@ -87,7 +87,8 @@ enum LINEAR_WEIGHT_VALUE {
 namespace HeadPart {
 
 struct HideHeadPartFunctor {
-    HideHeadPartFunctor(NiNode *apNode, unsigned int auiObjectNumber, bool abHide);
+    HideHeadPartFunctor(NiNode *apNode, unsigned int auiObjectNumber, bool abHide)
+        : pNode(apNode), uiObjectNumber(auiObjectNumber), bHide(abHide) {}
     BSContainer::ForEachResult operator()(BGSHeadPart *apPart) const;
     NiNode *pNode;
     unsigned int uiObjectNumber;
@@ -97,7 +98,7 @@ struct HideHeadPartFunctor {
 }  // namespace HeadPart
 
 struct NPC_DATA {
-    NPC_DATA();
+    NPC_DATA() : sAutoCalcHealth(0), sAutoCalcActionPoints(0), usFarDistance(0), cGearedUpWeapons(1) {}
     short sAutoCalcHealth;
     short sAutoCalcActionPoints;
     unsigned short usFarDistance;
@@ -180,7 +181,7 @@ public:
     TESNPC *QFaceNPC() const { return pFaceNPC; }
     const TESNPC *GetRootFaceNPC() const;
     TESNPC *GetRootFaceNPC();
-    TESPackage *ComputeDefaultPackage(Actor *apActor);
+    TESPackage *ComputeDefaultPackage(Actor *apActor) { return ComputePackage(apActor, GetDefaultPackList()); }
     TESPackage *ComputeSpectatorOverrideInteruptPackage(Actor *apActor);
     TESPackage *ComputeCorpseOverrideInteruptPackage(Actor *apActor);
     TESPackage *ComputeGuardWarnOverrideInteruptPackage(Actor *apActor);
@@ -218,7 +219,7 @@ public:
     void SetDefaultOutfit(BGSOutfit *apOutfit);
     BGSOutfit *QSleepOutfit() const { return pSleepOutfit; }
     void SetSleepOutfit(BGSOutfit *apOutfit);
-    float QFarDistance() const;
+    float QFarDistance() const { return static_cast<float>(data.usFarDistance); }
     void SetFarDistance(float);
     unsigned char QGearedUpWeapons() const { return data.cGearedUpWeapons; }
     void SetGearedUpWeapons(unsigned char);
@@ -228,23 +229,23 @@ public:
     TESObjectARMO *GetSkin() const;
     TESObjectARMO *GetFarSkin() const { return pFarSkin; }
     NPC_DATA *GetData() { return &data; }
-    bool QDoesntBleed() const;
+    bool QDoesntBleed() const { return actorData.iActorBaseFlags & 0x10000; }
     void SetDoesntBleed(bool);
     bool QUseOppositeGenderAnimations() const { return (actorData.iActorBaseFlags >> 19) & 1; }
     void SetUseOppositeGenderAnimations(bool abVal);
-    bool QDiffuseAlphaTest() const;
+    bool QDiffuseAlphaTest() const { return actorData.iActorBaseFlags & 0x1000000; }
     void SetDiffuseAlphaTest(bool);
     static float GetSexFaceOffset(SEX);
     float GetSexFaceOffset();
     BGSHeadPart *GetHeadPart(BGSHeadPart::HeadPartType aeType);
     BGSHeadPart *GetHeadPart(BGSHeadPart::HeadPartType aeType) const;
-    BGSColorForm *QHairColor() const;
+    BGSColorForm *QHairColor() const { return pHeadRelatedData ? pHeadRelatedData->pHairColor : 0; }
     const BGSColorForm *GetHairColor() const;
     void SetHairColor(BGSColorForm *apCol);
-    BGSColorForm *QFacialHairColor() const;
+    BGSColorForm *QFacialHairColor() const { return pHeadRelatedData ? pHeadRelatedData->pFacialHairColor : 0; }
     const BGSColorForm *GetFacialHairColor() const;
     void SetFacialHairColor(BGSColorForm *apCol);
-    BGSTextureSet *QFaceDetails() const;
+    BGSTextureSet *QFaceDetails() const { return pHeadRelatedData ? pHeadRelatedData->pFaceDetails : 0; }
     void SetFaceDetails(BGSTextureSet *apFaceDetails);
     bool AddHeadPart(BGSHeadPart *apPart, bool abEnsureUnique, bool abIgnoreIfRaceDefault, bool abAddExtraParts);
     void RemoveHeadPart(BGSHeadPart *apHeadPart, bool abRemoveExtraParts);

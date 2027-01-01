@@ -286,11 +286,6 @@ public:
 
     void PushBack(const ValueType &val) { Data.PushBack(val); }
 
-    template <class S>
-    void PushBackAlt(const S &val) {
-        Data.PushBackAlt(val);
-    }
-
     void PopBack(UPInt count = 1) { Data.Resize(Data.Size - count); }
 
     ValueType &PushDefault() {

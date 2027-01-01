@@ -6,6 +6,22 @@
 #include "bsresource/bsresourceentrydb.h"
 #include "bsresource/bsresourceid.h"
 #include "bsresource/bsresourceutil.h"
+#include "gamebryo/corelibs/nimain/nitexture.h"
+
+namespace BSTextureDB { struct DBTraits; }
+
+namespace BSResource {
+template <> struct FactoryRequestQueueSize<BSTextureDB::DBTraits> {
+    enum { Value = 1024 };
+};
+template <> struct FactoryReleaseSteps<BSTextureDB::DBTraits> {
+    enum { Value = 64 };
+};
+}
+
+template <> struct BSResourceDBToIOFileIndex<BSResource::EntryDB<BSTextureDB::DBTraits> > {
+    static const IO_FILE_INDEX Result = IO_FILE_INDEX_TEXTURES;
+};
 
 class BSFixedString;
 class NiTexture;
@@ -76,11 +92,6 @@ private:
 };
 
 }  // namespace BSTextureDB
-
-template <class T>
-struct BSResourceDBToIOFileIndex {
-    static const IO_FILE_INDEX Result;
-};
 
 namespace BSTextureDB {
 

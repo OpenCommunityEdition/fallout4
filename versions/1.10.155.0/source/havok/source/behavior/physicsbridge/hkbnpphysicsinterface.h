@@ -51,15 +51,12 @@ public:
     static const hkClass & staticClass();
     HK_DECLARE_CLASS_ALLOCATOR(hkbnpPhysicsInterface);
 
-    hkbnpPhysicsInterface(hkFinishLoadedObjectFlag flag)
-        : hkbPhysicsInterface(flag), m_world(flag), m_taskQueue(flag), m_threadPool(flag), m_stepLocalAllocator(flag),
-          m_newRbHandles(flag), m_newConstraintHandles(flag), m_referencedRbHandles(flag), m_referencedConstraintHandles(flag),
-          m_referencedBodiesLocalFrames(flag) {}
+    hkbnpPhysicsInterface(hkFinishLoadedObjectFlag flag);
 
     hkbnpPhysicsInterface(hknpWorldCinfo &, hkTaskQueue *, hkThreadPool *, hkBlockStreamAllocator *);
     hkbnpPhysicsInterface(hknpWorld *, hkTaskQueue *, hkThreadPool *, hkBlockStreamAllocator *);
     virtual ~hkbnpPhysicsInterface();
-    hknpWorld * getWorld() const;
+    hknpWorld * getWorld() const { return m_world; }
     static void addDefaultViewers(hkVisualDebugger *);
     hkbnpRefCountedId<hkHandle<unsigned int, 2147483647, hknpConstraintIdDiscriminant> > * createHandle(hkHandle<unsigned int, 2147483647, hknpConstraintIdDiscriminant>) const;
     hkbnpRefCountedId<hknpBodyId> * createHandle(hknpBodyId) const;

@@ -17,7 +17,7 @@ public:
     virtual BSContainer::ForEachResult Visit(const BSFixedString &, const BSFixedString &, MiscStatManager::MISC_STAT_TYPE, int, bool);
 private:
     SaveStatVisitor & operator=(const SaveStatVisitor &);
-    BGSSaveGameBuffer & rBuffer;  // 0x8
+    BGSSaveGameBuffer &rBuffer;
 };
 
 struct RevertStatVisitor : public MiscStatManager::IMiscStatVisitor {

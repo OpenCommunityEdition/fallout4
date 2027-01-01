@@ -135,7 +135,7 @@ struct HUDPerkVaultBoyData {
         : pSoundForm(nullptr), VATSCritAppliedAnim(false), VATSCritFilledAnim(false), DialogueSpeechChallengeAnim(false) {}
 
     BSFixedString SwfName;
-    const BGSSoundDescriptorForm * pSoundForm;
+    const BGSSoundDescriptorForm *pSoundForm;
     bool VATSCritAppliedAnim;
     bool VATSCritFilledAnim;
     bool DialogueSpeechChallengeAnim;

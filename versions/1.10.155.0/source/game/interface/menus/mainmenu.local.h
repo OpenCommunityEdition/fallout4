@@ -17,9 +17,9 @@ public:
 };
 
 struct DLCChanged_ConfirmResetCallback : public IMessageBoxCallback {
-    DLCChanged_ConfirmResetCallback(MainMenu * apThisMenu);
+    DLCChanged_ConfirmResetCallback(MainMenu *apThisMenu);
     virtual void operator()(char acButtonPressed);
-    MainMenu * pThisMenu;  // 0x10
+    MainMenu *pThisMenu;
 };
 
 }  // namespace nsMainMenu

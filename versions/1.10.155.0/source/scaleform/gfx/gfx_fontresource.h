@@ -33,7 +33,12 @@ public:
     TextureGlyphData(const Scaleform::GFx::TextureGlyphData &);
     TextureGlyphData(unsigned int, bool);
     void GetTextureConfig(Scaleform::GFx::FontPackParams::TextureConfig *) const;
-    void SetTextureConfig(const Scaleform::GFx::FontPackParams::TextureConfig &);
+    void SetTextureConfig(const Scaleform::GFx::FontPackParams::TextureConfig & textureConfig) {
+        PackTextureConfig.NominalSize = textureConfig.NominalSize;
+        PackTextureConfig.PadPixels = textureConfig.PadPixels;
+        PackTextureConfig.TextureWidth = textureConfig.TextureWidth;
+        PackTextureConfig.TextureHeight = textureConfig.TextureHeight;
+    }
     float GetTextureGlyphScale() const;
     bool IsLoadedFromFile() const;
     unsigned int GetTextureGlyphCount() const;
@@ -44,7 +49,7 @@ public:
     void AddTexture(Scaleform::GFx::ResourceId, Scaleform::GFx::ImageResource *);
     unsigned int GetConfigTextureWidth() const;
     unsigned int GetConfigTextureHeight() const;
-    int GetNominalSize() const;
+    int GetNominalSize() const { return PackTextureConfig.NominalSize; }
     void VisitTextureGlyphs(Scaleform::GFx::TextureGlyphData::TextureGlyphVisitor *);
     void VisitTextures(Scaleform::GFx::TextureGlyphData::TexturesVisitor *, Scaleform::GFx::ResourceBinding *);
 private:
@@ -114,14 +119,16 @@ public:
     virtual float GetGlyphWidth(unsigned int) const;
     virtual float GetGlyphHeight(unsigned int) const;
     virtual Scaleform::Render::Rect<float> & GetGlyphBounds(unsigned int, Scaleform::Render::Rect<float> *) const;
-    virtual const Scaleform::Render::ShapeDataInterface * GetPermanentGlyphShape(unsigned int) const;
+    virtual const Scaleform::Render::ShapeDataInterface * GetPermanentGlyphShape(unsigned int) const { return 0; }
     virtual bool GetTemporaryGlyphShape(unsigned int, unsigned int, Scaleform::Render::GlyphShape *);
     virtual int GetCharValue(unsigned int) const;
     virtual unsigned int GetGlyphShapeCount() const;
     virtual Scaleform::String GetCharRanges() const;
     virtual bool HasVectorOrRasterGlyphs() const;
-    const Scaleform::ArrayPagedLH_POD<unsigned char, 12, 256, 261> & GetContainer() const;
-    const Scaleform::GFx::CompactedFont<Scaleform::ArrayPagedLH_POD<unsigned char, 12, 256, 261> > & GetCompactedFont() const;
+    const Scaleform::ArrayPagedLH_POD<unsigned char, 12, 256, 261> & GetContainer() const { return Container; }
+    const Scaleform::GFx::CompactedFont<Scaleform::ArrayPagedLH_POD<unsigned char, 12, 256, 261> > & GetCompactedFont() const {
+        return CompactedFontValue;
+    }
 private:
     Scaleform::ArrayPagedLH_POD<unsigned char, 12, 256, 261> Container;  // 0x38
     Scaleform::GFx::CompactedFont<Scaleform::ArrayPagedLH_POD<unsigned char, 12, 256, 261> > CompactedFontValue;  // 0x60
@@ -142,14 +149,16 @@ public:
     virtual float GetGlyphWidth(unsigned int) const;
     virtual float GetGlyphHeight(unsigned int) const;
     virtual Scaleform::Render::Rect<float> & GetGlyphBounds(unsigned int, Scaleform::Render::Rect<float> *) const;
-    virtual const Scaleform::Render::ShapeDataInterface * GetPermanentGlyphShape(unsigned int) const;
+    virtual const Scaleform::Render::ShapeDataInterface * GetPermanentGlyphShape(unsigned int) const { return 0; }
     virtual bool GetTemporaryGlyphShape(unsigned int, unsigned int, Scaleform::Render::GlyphShape *);
     virtual int GetCharValue(unsigned int) const;
     virtual unsigned int GetGlyphShapeCount() const;
     virtual Scaleform::String GetCharRanges() const;
     virtual bool HasVectorOrRasterGlyphs() const;
-    const Scaleform::ArrayUnsafeLH_POD<unsigned char, 261> & GetContainer() const;
-    const Scaleform::GFx::CompactedFont<Scaleform::ArrayUnsafeLH_POD<unsigned char, 261> > & GetCompactedFont() const;
+    const Scaleform::ArrayUnsafeLH_POD<unsigned char, 261> & GetContainer() const { return Container; }
+    const Scaleform::GFx::CompactedFont<Scaleform::ArrayUnsafeLH_POD<unsigned char, 261> > & GetCompactedFont() const {
+        return CompactedFontValue;
+    }
 private:
     Scaleform::ArrayUnsafeLH_POD<unsigned char, 261> Container;  // 0x38
     Scaleform::GFx::CompactedFont<Scaleform::ArrayUnsafeLH_POD<unsigned char, 261> > CompactedFontValue;  // 0x50
@@ -190,7 +199,7 @@ public:
     FontResource(Scaleform::Render::Font *, Scaleform::GFx::ResourceBinding *);
     virtual ~FontResource();
     Scaleform::Render::Font * GetFont() const;
-    Scaleform::GFx::ResourceBinding * GetBinding() const;
+    Scaleform::GFx::ResourceBinding * GetBinding() const { return pBinding; }
     bool MatchFont(const char *, unsigned int) const;
     bool MatchFontFlags(unsigned int) const;
     const char * GetName() const;
@@ -221,7 +230,7 @@ public:
     bool IsPixelAligned() const;
     unsigned short GetLowerCaseTop(Scaleform::Log *);
     unsigned short GetUpperCaseTop(Scaleform::Log *);
-    virtual unsigned int GetResourceTypeCode() const;
+    virtual unsigned int GetResourceTypeCode() const { return 512; }
     virtual Scaleform::GFx::ResourceKey GetKey();
     static Scaleform::GFx::FontResource * CreateFontResource(const char *, unsigned int, Scaleform::GFx::FontProvider *, Scaleform::GFx::ResourceWeakLib *);
     static Scaleform::GFx::ResourceKey CreateFontResourceKey(const char *, unsigned int, Scaleform::GFx::FontProvider *);

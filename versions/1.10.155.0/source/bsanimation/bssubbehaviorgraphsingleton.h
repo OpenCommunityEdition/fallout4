@@ -1,11 +1,15 @@
 #pragma once
+#include "bsanimation/bshkbglobaltransitiondata.h"
+#include "bsanimation/bsloadedbehavior.h"
 #include "bscore/bsspinlock.h"
 #include "bscore/bstarray.h"
 #include "bscore/bsthashmap.h"
 #include "bscore/bstsingleton.h"
 #include "bscore/bstsmallarray.h"
+#include "bscore/bsttuple.h"
 #include "bsmain/iomanagerdef.h"
 #include "bssystem/bstsmartpointer.h"
+#include "havok/source/behavior/behavior/character/hkbanimationbindingset.h"
 
 class BSFixedString;
 class BSSubBehaviorGraphSingleton;

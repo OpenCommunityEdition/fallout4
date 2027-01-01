@@ -21,7 +21,7 @@ public:
 protected:
     BSDistTriggerModifier(const BSDistTriggerModifier &);
 public:
-    BSDistTriggerModifier(hkFinishLoadedObjectFlag flag) : hkbModifier(flag), m_triggerEvent(flag) {}
+    BSDistTriggerModifier(hkFinishLoadedObjectFlag flag);
     BSDistTriggerModifier();
     virtual bool isValid(const hkbCharacter *, hkStringPtr &) const;
     virtual hkbNode * cloneNode(hkbBehaviorGraph &) const;

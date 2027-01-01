@@ -95,11 +95,7 @@ public:
     HK_DECLARE_CLASS_ALLOCATOR(hkbBehaviorGraph);
     static const hkClass & staticClass();
 
-    hkbBehaviorGraph(hkFinishLoadedObjectFlag flag)
-        : hkbGenerator(flag), m_uniqueIdPool(flag), m_mirroredExternalIdMap(flag), m_rootGenerator(flag), m_data(flag), m_template(flag),
-          m_globalTransitionData(flag), m_eventIdMap(flag), m_attributeIdMap(flag), m_variableIdMap(flag), m_characterPropertyIdMap(flag),
-          m_recentlyCreatedClones(flag), m_intermediateOutputSizes(flag), m_jobs(flag), m_allPartitionMemory(flag),
-          m_internalToRootVariableIdMap(flag), m_internalToCharacterCharacterPropertyIdMap(flag), m_internalToRootAttributeIdMap(flag) {}
+    hkbBehaviorGraph(hkFinishLoadedObjectFlag flag);
 
 private:
     hkbBehaviorGraph(hkbGenerator *, hkbBehaviorGraphData *, bool);
@@ -124,30 +120,30 @@ public:
     void setToCloneStateDefault();
     hkbBehaviorGraph * cloneShallow(hkbGenerator *);
     hkbBehaviorGraph * cloneDeep(bool, bool, bool, hkVtableClassRegistry *, hkTypeInfoRegistry *, hkbGenerator *, hkPointerMap<hkbBehaviorGraph *, hkbBehaviorGraph *, hkContainerHeapAllocator> *);
-    hkbGenerator * getRootGenerator() const;
+    hkbGenerator * getRootGenerator() const { return m_rootGenerator; }
     bool isActive(const hkbNode * nodeTemplate) const;
-    bool isActive() const;
+    bool isActive() const { return m_isActive; }
     void setRootGenerator(hkbGenerator *);
     void handleEvents(const hkbContext &, hkbEventQueue &);
-    hkbBehaviorGraphData * getData() const;
+    hkbBehaviorGraphData * getData() const { return m_data; }
     void setData(hkbBehaviorGraphData *);
     void initVariablesBeforeActivate();
     hkbVariableValueSet * accessVariableValues() { return m_variableValueSet; }
     int getNumAttributes() const;
     int getNumVariables() const;
     int getNumCharacterProperties() const;
-    hkbSymbolIdMap * getEventIdMap() const;
+    hkbSymbolIdMap * getEventIdMap() const { return m_eventIdMap; }
     void setEventIdMap(hkbSymbolIdMap *);
-    hkbSymbolIdMap * getAttributeIdMap() const;
+    hkbSymbolIdMap * getAttributeIdMap() const { return m_attributeIdMap; }
     void setAttributeIdMap(hkbSymbolIdMap *);
-    hkbSymbolIdMap * getVariableIdMap() const;
+    hkbSymbolIdMap * getVariableIdMap() const { return m_variableIdMap; }
     void setVariableIdMap(hkbSymbolIdMap *);
-    hkbSymbolIdMap * getCharacterPropertyIdMap() const;
+    hkbSymbolIdMap * getCharacterPropertyIdMap() const { return m_characterPropertyIdMap; }
     void setCharacterPropertyIdMap(hkbSymbolIdMap *);
     int getInternalEventId(int) const;
     int getExternalEventId(int internalEventId) const;
     int getMirroredExternalEventId(int) const;
-    bool isLinked() const;
+    bool isLinked() const { return m_isLinked; }
     void setIsLinked(bool linked);
     hkArray<hkbNodeInfo *, hkContainerHeapAllocator> & getActiveNodes() { return *m_activeNodes; }
     const hkArray<hkbNodeInfo *, hkContainerHeapAllocator> & getActiveNodes() const { return *m_activeNodes; }
@@ -180,9 +176,9 @@ public:
     void requestUpdateActiveNodes(const hkbContext &, hkbNode *, bool);
     void requestUpdateActiveNodesForEnable(bool);
     int computeCheckSumOfActiveNodeIds() const;
-    const int * getInternalToRootVariableIdMap() const;
-    const int * getInternalToCharacterCharacterPropertyIdMap() const;
-    const int * getInternalToRootAttributeIdMap() const;
+    const int * getInternalToRootVariableIdMap() const { return m_internalToRootVariableIdMap.begin(); }
+    const int * getInternalToCharacterCharacterPropertyIdMap() const { return m_internalToCharacterCharacterPropertyIdMap.begin(); }
+    const int * getInternalToRootAttributeIdMap() const { return m_internalToRootAttributeIdMap.begin(); }
     hkbBehaviorGraph * getTemplate();
     void initializeMirroredEventMapping(const hkStringMap<int, hkContainerHeapAllocator> &, const hkArray<hkStringPtr, hkContainerHeapAllocator> &, const hkArray<hkStringPtr, hkContainerHeapAllocator> &);
     void generateInternal(hkbBehaviorGraph::GenerateWorkingData &);

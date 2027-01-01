@@ -41,7 +41,7 @@ public:
     };
     struct CharacterInfo {
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(CharacterInfo);
-        CharacterInfo() {}
+        CharacterInfo();
         hkRefPtr<hkbCharacterSetup> m_characterSetup;  // 0x0
         hkRefPtr<hkbRagdollInterface> m_ragdollInterface;  // 0x8
         hkStringPtr m_projectName;  // 0x10

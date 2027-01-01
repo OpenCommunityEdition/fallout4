@@ -224,23 +224,23 @@ int hkMapBase<KEY, VAL, OPS>::getSizeInBytesFor(int numOfKeys) {
     while (capacity < minCapacity) {
         capacity *= 2;
     }
-    return capacity * sizeof(Pair);
+    return capacity * static_cast<int>(sizeof(Pair));
 }
 
 template <class KEY, class VAL, class OPS>
 int hkMapBase<KEY, VAL, OPS>::getMemSize() const {
-    return (m_hashMod + 1) * sizeof(Pair);
+    return (m_hashMod + 1) * static_cast<int>(sizeof(Pair));
 }
 
 template <class KEY, class VAL, class OPS, class Allocator>
 void hkMap<KEY, VAL, OPS, Allocator>::swap(hkMap<KEY, VAL, OPS, Allocator> &other) {
     typename hkMapBase<KEY, VAL, OPS>::Pair *elem = this->m_elem;
-    int numElems = this->m_numElems;
-    int hashMod = this->m_hashMod;
+    const __int64 numElems = this->m_numElems;
+    const __int64 hashMod = this->m_hashMod;
     this->m_elem = other.m_elem;
     this->m_numElems = other.m_numElems;
     this->m_hashMod = other.m_hashMod;
     other.m_elem = elem;
-    other.m_numElems = numElems;
-    other.m_hashMod = hashMod;
+    other.m_numElems = static_cast<int>(numElems);
+    other.m_hashMod = static_cast<int>(hashMod);
 }

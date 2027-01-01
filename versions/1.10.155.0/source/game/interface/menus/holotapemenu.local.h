@@ -31,24 +31,24 @@ enum SWF_CODE_FUNCS {
 class MinigameQuitCallback : public IMessageBoxCallback {
 public:
     virtual void operator()(char);
-    HolotapeMenu * pCallingMenu;  // 0x10
+    HolotapeMenu *pCallingMenu;
 };
 
 }  // namespace nsHolotapeMenu
 
 class PipboyHolotapeMenu : public HolotapeMenu {
 public:
-    PipboyHolotapeMenu(const UIMessage & arMessage);
+    PipboyHolotapeMenu(const UIMessage &arMessage);
     virtual ~PipboyHolotapeMenu();
     virtual void ProcessCancel();
 private:
-    bool bWasPipboyActive;  // 0x108
+    bool bWasPipboyActive;
 };
 
 class TerminalHolotapeMenu : public HolotapeMenu {
 public:
-    TerminalHolotapeMenu(const UIMessage & arMessage);
+    TerminalHolotapeMenu(const UIMessage &arMessage);
     virtual ~TerminalHolotapeMenu();
     virtual void ProcessCancel();
-    virtual void ProcessChatterImpl(const Scaleform::GFx::FunctionHandler::Params & arParams) const;
+    virtual void ProcessChatterImpl(const Scaleform::GFx::FunctionHandler::Params &arParams) const;
 };

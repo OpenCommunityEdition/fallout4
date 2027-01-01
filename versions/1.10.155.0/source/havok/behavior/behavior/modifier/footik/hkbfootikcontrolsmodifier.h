@@ -35,7 +35,7 @@ public:
     };
     HK_DECLARE_CLASS_ALLOCATOR(hkbFootIkControlsModifier);
     static const hkClass & staticClass();
-    hkbFootIkControlsModifier(hkFinishLoadedObjectFlag flag) : hkbModifier(flag), m_controlData(flag), m_legs(flag) {}
+    hkbFootIkControlsModifier(hkFinishLoadedObjectFlag flag);
 protected:
     hkbFootIkControlsModifier(const hkbFootIkControlsModifier &);
 public:

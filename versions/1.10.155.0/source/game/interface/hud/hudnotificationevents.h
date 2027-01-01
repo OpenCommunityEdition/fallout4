@@ -27,7 +27,7 @@ struct ExperienceMeterDisplayData {
 };
 
 struct ExperienceModelData {
-    ExperienceModelData(const XPChangeData & arData);
+    ExperienceModelData(const XPChangeData &arData);
     bool operator==(const ExperienceModelData & arRHS) const;
     float ConvertProgressToExperience(float aProgress) const;
     XPChangeData ChangeData;
@@ -46,15 +46,15 @@ public:
 };
 
 struct HUDNotificationEvent {
-    HUDNotificationEvent(const MapMarkerData & arMessageType, const XPChangeData & arQuest);
-    HUDNotificationEvent(const BSFixedString & arMessageType, BGSQuestObjective & arQuest);
-    HUDNotificationEvent(TESQuest & arMessageType, const XPChangeData & arQuest);
-    HUDNotificationEvent(const BSFixedString & arMessageType, TESQuest & arQuest);
+    HUDNotificationEvent(const MapMarkerData &arMessageType, const XPChangeData &arQuest);
+    HUDNotificationEvent(const BSFixedString &arMessageType, BGSQuestObjective &arQuest);
+    HUDNotificationEvent(TESQuest &arMessageType, const XPChangeData &arQuest);
+    HUDNotificationEvent(const BSFixedString &arMessageType, TESQuest &arQuest);
     BSFixedString MessageType;
     BSFixedStringCS MessageTitle;
-    TESQuest * pQuest;
-    BGSQuestObjective * pObjective;
-    const MapMarkerData * pMarkerData;
+    TESQuest *pQuest;
+    BGSQuestObjective *pObjective;
+    const MapMarkerData *pMarkerData;
     BSTOptional<XPChangeData> XPChange;
     bool SuppressNotification;
 };

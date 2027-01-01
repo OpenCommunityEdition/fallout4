@@ -15,14 +15,12 @@ class hkbLayer : public hkbBindable {
 public:
     HK_DECLARE_CLASS_ALLOCATOR(hkbLayer);
     static const hkClass & staticClass();
-    hkbLayer(hkFinishLoadedObjectFlag flag) : hkbBindable(flag), m_boneWeights(flag) {}
+    hkbLayer(hkFinishLoadedObjectFlag flag);
 private:
     hkbLayer(const hkbLayer &);
 public:
 
-    hkbLayer()
-        : m_generator(0), m_weight(1.0f), m_fadeInDuration(0.0f), m_fadeOutDuration(0.0f), m_onEventId(-1), m_offEventId(-1),
-          m_onByDefault(false), m_useMotion(true), m_forceFullFadeDurations(false) {}
+    hkbLayer();
 
     virtual ~hkbLayer();
     float getBoneWeight(int) const;

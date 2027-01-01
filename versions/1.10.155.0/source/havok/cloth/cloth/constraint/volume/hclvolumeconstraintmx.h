@@ -66,7 +66,7 @@ public:
     hclVolumeConstraintMx(hkFinishLoadedObjectFlag flag)
         : hclConstraintSet(flag), m_frameBatchDatas(flag), m_frameSingleDatas(flag), m_applyBatchDatas(flag), m_applySingleDatas(flag) {}
 
-    hclVolumeConstraintMx() : hclConstraintSet(HCL_CONSTRAINTSET_VOLUME_MX) {}
+    hclVolumeConstraintMx();
     virtual hkReferencedObject * createInstanceData(const hclSimClothInstance *) const;
     virtual hkBool spuSupported(const hclSimClothInstance *) const;
     virtual unsigned int spuElfsSupported() const;

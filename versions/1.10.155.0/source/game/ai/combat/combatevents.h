@@ -114,7 +114,10 @@ class CombatPathTeleportEvent : public CombatEventT<CombatPathTeleportEvent> {
 public:
     CombatPathTeleportEvent(Actor * apActor);
     Actor * QActor() const;
-    static unsigned int GetClassType();
+    static unsigned int GetClassType() {
+        static unsigned int uiType = GenerateClassType("CombatPathTeleportEvent");
+        return uiType;
+    }
 protected:
     Actor * pActor;  // 0x0
 };

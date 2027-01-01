@@ -95,7 +95,7 @@ public:
 protected:
     String(const NoConstructor &) { }
 public:
-    ~String();
+    ~String() { GetData()->Release(); }
     MemoryHeap *GetHeap() const;
     void Clear();
     operator const char *() const { return GetData()->Data; }

@@ -21,11 +21,11 @@ public:
     void UpdateHUDModel();
 private:
     virtual BSEventNotifyControl ProcessEvent(const HUDPerkVaultBoyData &, BSTEventSource<HUDPerkVaultBoyData> *);
-    BSTObjectArena<HUDPerkVaultBoyData, BSTObjectArenaHeapAlloc, 32> DisplayDataA;  // 0x8
-    BSTValueEventSource<HUDPerkVaultBoySwfDisplayEvent> CurrentPerkVB;  // 0x40
-    BSTValueEventSink<ShowingPerkVaultBoyState> HUDShowingVaultBoy;  // 0x70
-    BSTValueEventSink<ShowingVATSCritAnim> VATSShowingAnim;  // 0x88
-    BSTValueEventSink<ShowingDialogueSpeechChallengeAnim> ShowingSpeechChallenge;  // 0xa0
-    CountdownTimer CooldownTimer;  // 0xb8
-    BSSpinLock DataLock;  // 0xd0
+    BSTObjectArena<HUDPerkVaultBoyData, BSTObjectArenaHeapAlloc, 32> DisplayDataA;
+    BSTValueEventSource<HUDPerkVaultBoySwfDisplayEvent> CurrentPerkVB;
+    BSTValueEventSink<ShowingPerkVaultBoyState> HUDShowingVaultBoy;
+    BSTValueEventSink<ShowingVATSCritAnim> VATSShowingAnim;
+    BSTValueEventSink<ShowingDialogueSpeechChallengeAnim> ShowingSpeechChallenge;
+    CountdownTimer CooldownTimer;
+    BSSpinLock DataLock;
 };

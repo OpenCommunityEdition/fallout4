@@ -52,7 +52,10 @@ public:
     private:
         FindTargetsInAreaFunctor(const MagicCaster::FindTargetsInAreaFunctor &);
     public:
-        FindTargetsInAreaFunctor(MagicCaster &arCaster, MagicTarget *apTarget, bool abLoadCast, EffectItem *apEffectItem, EffectItem *apDominantEffect, MagicItem *apSpell, TESBoundObject *apSource, float afEffectivenessMult, bool abAdjustOnlyHostileEffectiveness, bool abTargetLocationEffectAppliedToCaster, const NiPoint3 &arExplosionLocation, bool abSkipAreaCheck, Projectile *apProjectile);
+        FindTargetsInAreaFunctor(MagicCaster &arCaster, MagicTarget *apTarget, bool abLoadCast, EffectItem *apEffectItem,
+                                 EffectItem *apDominantEffect, MagicItem *apSpell, TESBoundObject *apSource, float afEffectivenessMult,
+                                 bool abAdjustOnlyHostileEffectiveness, bool abTargetLocationEffectAppliedToCaster,
+                                 const NiPoint3 &arExplosionLocation, bool abSkipAreaCheck, Projectile *apProjectile);
         BSContainer::ForEachResult operator()(TESObjectREFR *apObject);
     private:
         MagicCaster::FindTargetsInAreaFunctor &operator=(const MagicCaster::FindTargetsInAreaFunctor &);
@@ -79,7 +82,9 @@ public:
     private:
         PostCreationCallback(const MagicCaster::PostCreationCallback &);
     public:
-        PostCreationCallback(MagicCaster &arCaster, bool abLoadCast, EffectItem *apEffectItem, EffectItem *apDominantEffect, float afEffectivenessMult, bool abAdjustOnlyHostileEffectiveness, bool abTargetLocationEffectAppliedToCaster, const NiPoint3 &arExplosionLocation, Projectile *apProjectile);
+        PostCreationCallback(MagicCaster &arCaster, bool abLoadCast, EffectItem *apEffectItem, EffectItem *apDominantEffect,
+                             float afEffectivenessMult, bool abAdjustOnlyHostileEffectiveness, bool abTargetLocationEffectAppliedToCaster,
+                             const NiPoint3 &arExplosionLocation, Projectile *apProjectile);
         virtual void ModifyActiveEffect(ActiveEffect *apActiveEffect);
     private:
         MagicCaster::PostCreationCallback &operator=(const MagicCaster::PostCreationCallback &);
@@ -116,7 +121,7 @@ public:
     virtual bool CheckCast(MagicItem *, bool, float *, MagicSystem::CannotCastReason *, bool);
     virtual TESObjectREFR *GetCasterStatsObject() const { return nullptr; }
     virtual Actor *GetCasterAsActor() const;
-    virtual TESObjectREFR *GetCasterObjectReference(Actor ** appCasterActor) const;
+    virtual TESObjectREFR *GetCasterObjectReference(Actor **appCasterActor) const;
     virtual NiNode *GetMagicNode() { return nullptr; }
     virtual void ClearMagicNode() {}
     virtual void SetCurrentSpellImpl(MagicItem *);
@@ -142,12 +147,16 @@ public:
     bool ReleaseCast(TESBoundObject *apSource, bool abPlayReleaseSound);
     void InterruptCast(bool abRefund);
     void ProcessQuickRelease(const MagicUtilities::QuickReleaseParameters &arParams);
-    void FindTargets(const NiPoint3 &arLocation, Projectile *apProjectile, TESObjectREFR *apCollidee, float afPowerScale, float afAreaOverride, bool abAreaOverrideInWorldUnits, bool abApplyAll);
+    void FindTargets(const NiPoint3 &arLocation, Projectile *apProjectile, TESObjectREFR *apCollidee, float afPowerScale,
+                     float afAreaOverride, bool abAreaOverrideInWorldUnits, bool abApplyAll);
     void FindTargets(Explosion *apExplosion, Projectile *apProjectile);
-    bool FindTargets(float afEffectivenessMult, unsigned int &aruiTargetCount, TESBoundObject *apSource, bool abLoadCast, bool abAdjustOnlyHostileEffectiveness);
-    void DoExplosion(const NiPoint3 &arSourceLoc, TESObjectCELL *apCell, MagicItem *apSpell, EffectItem *apDominantEffect, BSScrapArray<NiPointer<TESObjectREFR> > &arTargetList);
+    bool FindTargets(float afEffectivenessMult, unsigned int &aruiTargetCount, TESBoundObject *apSource, bool abLoadCast,
+                     bool abAdjustOnlyHostileEffectiveness);
+    void DoExplosion(const NiPoint3 &arSourceLoc, TESObjectCELL *apCell, MagicItem *apSpell, EffectItem *apDominantEffect,
+                     BSScrapArray<NiPointer<TESObjectREFR> > &arTargetList);
     void ExplodeActor(Actor *apTargetActor, NiPoint3 aSourceLoc, EffectItem *apDominantEffect);
-    void ExplodeHitBody(const hknpCollisionResult *apHit, bhkWorld *apWorld, NiPoint3 aSourceLoc, EffectItem *apDominantEffect, float afSpellCost);
+    void ExplodeHitBody(const hknpCollisionResult *apHit, bhkWorld *apWorld, NiPoint3 aSourceLoc, EffectItem *apDominantEffect,
+                        float afSpellCost);
     bool CheckWillKill(TESObjectREFR *apTarget, MagicItem *apSpell);
     MagicCaster::State QMagicCasterState() const { return eState; }
     unsigned int GetMagicCasterFormID();
@@ -192,14 +201,16 @@ public:
     float QMagnitudeOverride() const { return fMagnitudeOverride; }
 protected:
     BGSProjectile *FireProjectileFromSource();
-    bool FireProjectile(BGSProjectile *apProjectileBase, TESObjectREFR *apShooter, CombatController *apCombatController, const NiPoint3 &arOrigin, float afZAngle, float afXAngle, int aiArea, const bhkPickData *apPickData);
+    bool FireProjectile(BGSProjectile *apProjectileBase, TESObjectREFR *apShooter, CombatController *apCombatController,
+                        const NiPoint3 &arOrigin, float afZAngle, float afXAngle, int aiArea, const bhkPickData *apPickData);
     bool FireProjectile(EffectItem *apEffect, const NiPoint3 &arOrigin, const bhkPickData *apPickData);
     static bool TestProjectilePlacement(const EffectItem &arEffect, const bhkPickData &arPickData);
     void PlayReleaseSound(MagicItem *apSpell);
-    MagicTarget *FindPickTarget(NiPoint3 &atargetLocation, TESObjectCELL ** apTargetCell, bhkPickData &arPickData);
+    MagicTarget *FindPickTarget(NiPoint3 &atargetLocation, TESObjectCELL **apTargetCell, bhkPickData &arPickData);
 private:
-    void CheckPotentialTouchTarget(Actor *apTarget, Actor ** apClosestActor, float *afClosestDelta);
-    void FindExplosionTargets(BSScrapArray<NiPointer<TESObjectREFR> > &arActorList, const NiPoint3 &arExplosionLocation, float afRadius, bool abConvertToWorldUnits, bool abIgnoreLOS);
+    void CheckPotentialTouchTarget(Actor *apTarget, Actor **apClosestActor, float *afClosestDelta);
+    void FindExplosionTargets(BSScrapArray<NiPointer<TESObjectREFR> > &arActorList, const NiPoint3 &arExplosionLocation, float afRadius,
+                              bool abConvertToWorldUnits, bool abIgnoreLOS);
     void SetMagicCasterState(MagicCaster::State aeState) { eState = aeState; }
     BSTArray<BSSoundHandle, BSTArrayHeapAllocator> hSounds;
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hDesiredTarget;
@@ -214,7 +225,8 @@ private:
 
 class CastPermanentMagicFunctor {
 public:
-    CastPermanentMagicFunctor(MagicCaster &arCaster, TESObjectREFR *apDesiredTarget, bool abLoadCast, void (*apSuccessCallback)(MagicItem &, TESObjectREFR *, unsigned int))
+    CastPermanentMagicFunctor(MagicCaster &arCaster, TESObjectREFR *apDesiredTarget, bool abLoadCast,
+                              void (*apSuccessCallback)(MagicItem &, TESObjectREFR *, unsigned int))
         : rCaster(arCaster), pDesiredTarget(apDesiredTarget), pSuccessCallback(apSuccessCallback), ucSingleInclusion(UCHAR_MAX),
           ucSingleExclusion(UCHAR_MAX), bLoadCast(abLoadCast), bPerformed(false), bSuccess(false) {}
 

@@ -46,7 +46,7 @@ public:
     static const hkClass & staticClass();
     hkbEventSequencedData(hkFinishLoadedObjectFlag flag) : hkbSequencedData(flag), m_events(flag) {}
     hkbEventSequencedData(const hkbEventSequencedData &);
-    hkbEventSequencedData() {}
+    hkbEventSequencedData();
     virtual void update(hkbSequence *, const hkbContext &, float, hkbEventQueue &, hkbSymbolIdMap *, hkbSymbolIdMap *, int &);
     static const hkInternalClassMember Members[0];
     hkArray<hkbEventSequencedData::SequencedEvent, hkContainerHeapAllocator> m_events;  // 0x10
@@ -68,7 +68,7 @@ public:
     static const hkClass & staticClass();
     hkbRealVariableSequencedData(hkFinishLoadedObjectFlag flag) : hkbSequencedData(flag), m_samples(flag) {}
     hkbRealVariableSequencedData(const hkbRealVariableSequencedData &);
-    hkbRealVariableSequencedData() {}
+    hkbRealVariableSequencedData();
     virtual void update(hkbSequence *, const hkbContext &, float, hkbEventQueue &, hkbSymbolIdMap *, hkbSymbolIdMap *, int &);
     static const hkInternalClassMember Members[0];
     hkArray<hkbRealVariableSequencedData::Sample, hkContainerHeapAllocator> m_samples;  // 0x10
@@ -90,7 +90,7 @@ public:
     static const hkClass & staticClass();
     hkbBoolVariableSequencedData(hkFinishLoadedObjectFlag flag) : hkbSequencedData(flag), m_samples(flag) {}
     hkbBoolVariableSequencedData(const hkbBoolVariableSequencedData &);
-    hkbBoolVariableSequencedData() {}
+    hkbBoolVariableSequencedData();
     virtual void update(hkbSequence *, const hkbContext &, float, hkbEventQueue &, hkbSymbolIdMap *, hkbSymbolIdMap *, int &);
     static const hkInternalClassMember Members[0];
     hkArray<hkbBoolVariableSequencedData::Sample, hkContainerHeapAllocator> m_samples;  // 0x10
@@ -112,7 +112,7 @@ public:
     static const hkClass & staticClass();
     hkbIntVariableSequencedData(hkFinishLoadedObjectFlag flag) : hkbSequencedData(flag), m_samples(flag) {}
     hkbIntVariableSequencedData(const hkbIntVariableSequencedData &);
-    hkbIntVariableSequencedData() {}
+    hkbIntVariableSequencedData();
     virtual void update(hkbSequence *, const hkbContext &, float, hkbEventQueue &, hkbSymbolIdMap *, hkbSymbolIdMap *, int &);
     static const hkInternalClassMember Members[0];
     hkArray<hkbIntVariableSequencedData::Sample, hkContainerHeapAllocator> m_samples;  // 0x10

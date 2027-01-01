@@ -72,19 +72,21 @@ bool BSTCommonMessageQueue<T>::Pop(T &aMessage) {
 
 template <class T>
 bool BSTCommonMessageQueue<T>::TryPush(const T &aMessage) {
-    if (!TryLock())
-        return false;
-    bool bPushed = DoTryPush(aMessage);
-    Unlock();
+    bool bPushed = TryLock();
+    if (bPushed) {
+        bPushed = DoTryPush(aMessage);
+        Unlock();
+    }
     return bPushed;
 }
 
 template <class T>
 bool BSTCommonMessageQueue<T>::TryPop(T &aMessage) {
-    if (!TryLock())
-        return false;
-    bool bPopped = DoTryPop(aMessage);
-    Unlock();
+    bool bPopped = TryLock();
+    if (bPopped) {
+        bPopped = DoTryPop(aMessage);
+        Unlock();
+    }
     return bPopped;
 }
 
@@ -243,25 +245,27 @@ void BSTCommonLLMessageQueue<T>::ForEach(Functor &aFunctor) const {
 template <class T>
 bool BSTCommonLLMessageQueue<T>::DoTryPush(const T &aMessage) {
     ElemType *pElem = nullptr;
-    if (!pFreeList || !pFreeList->Allocate(pElem, aMessage))
-        return false;
-    if (!pHead)
-        ppTail = &pHead;
-    *ppTail = pElem;
-    pElem->pNext = nullptr;
-    ppTail = &pElem->pNext;
-    return true;
+    bool bPushed = pFreeList && pFreeList->Allocate(pElem, aMessage);
+    if (bPushed) {
+        if (!pHead)
+            ppTail = &pHead;
+        *ppTail = pElem;
+        pElem->pNext = nullptr;
+        ppTail = &pElem->pNext;
+    }
+    return bPushed;
 }
 
 template <class T>
 bool BSTCommonLLMessageQueue<T>::DoTryPop(T &aMessage) {
     ElemType *pElem = pHead;
-    if (!pElem)
-        return false;
-    aMessage = pElem->Elem();
-    pHead = pElem->pNext;
-    pFreeList->Free(pElem);
-    return true;
+    bool bPopped = pElem != nullptr;
+    if (bPopped) {
+        aMessage = pElem->Elem();
+        pHead = pElem->pNext;
+        pFreeList->Deallocate(pElem);
+    }
+    return bPopped;
 }
 
 template <class T>
@@ -315,7 +319,8 @@ BSTCommonScrapHeapMessageQueue<T>::~BSTCommonScrapHeapMessageQueue() {
 
 template <class T>
 bool BSTCommonScrapHeapMessageQueue<T>::DoTryPush(const T &aMessage) {
-    ElemType *pElem = new (pScrapHeap->Allocate(sizeof(ElemType), 8)) ElemType;
+    ElemType *pElem = static_cast<ElemType *>(pScrapHeap->Allocate(sizeof(ElemType), 8));
+    new (pElem) ElemType;
     pElem->Elem = aMessage;
     if (!pHead)
         ppTail = &pHead;
@@ -328,11 +333,12 @@ bool BSTCommonScrapHeapMessageQueue<T>::DoTryPush(const T &aMessage) {
 template <class T>
 bool BSTCommonScrapHeapMessageQueue<T>::DoTryPop(T &aMessage) {
     ElemType *pElem = pHead;
-    if (!pElem)
-        return false;
-    aMessage = pElem->Elem;
-    pHead = pElem->pNext;
-    pElem->~ElemType();
-    pScrapHeap->Deallocate(pElem);
-    return true;
+    bool bPopped = pElem != nullptr;
+    if (bPopped) {
+        aMessage = pElem->Elem;
+        pHead = pElem->pNext;
+        pElem->~ElemType();
+        pScrapHeap->Deallocate(pElem);
+    }
+    return bPopped;
 }

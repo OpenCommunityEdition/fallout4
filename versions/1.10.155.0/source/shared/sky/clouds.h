@@ -15,7 +15,10 @@ namespace BSTextureDB { struct DBTraits; }
 
 class Clouds : public SkyObject {
 protected:
-    void ZeroGeo();
+    void ZeroGeo() {
+        for (int i = 0; i < 32; ++i)
+            spClouds[i] = 0;
+    }
 public:
     Clouds();
     virtual ~Clouds();
@@ -23,18 +26,18 @@ public:
     virtual void Update(Sky * apSky, float afSecondsPassed);
     void RemoveTextures();
     void ClearTransTextures();
-    void ForceTransTextureUpdate();
+    void ForceTransTextureUpdate() { bForceUpdate = true; }
     void SetTransTexture(int, NiTexture *);
-    BSGeometry * GetCloudsGeo(int aiLayer) const;
-    int GetNumLayers() const;
+    BSGeometry *GetCloudsGeo(int aiLayer) const { return spClouds[aiLayer]; }
+    int GetNumLayers() const { return usNumLayers; }
     void SetNumLayers(int aiNumLayers);
-    void SetColor(int aiLayer, NiColor & aColor);
-    const NiColor & GetColor(int aiLayer) const;
-    void SetAlpha(int aiLayer, float afAlpha);
-    float GetAlpha(int aiLayer) const;
+    void SetColor(int aiLayer, NiColor &aColor) { pColors[aiLayer] = aColor; }
+    const NiColor &GetColor(int aiLayer) const { return pColors[aiLayer]; }
+    void SetAlpha(int aiLayer, float afAlpha) { fAlpha[aiLayer] = afAlpha; }
+    float GetAlpha(int aiLayer) const { return fAlpha[aiLayer]; }
     void SetBaseTexturesFromWeather(const TESWeather & arWeather);
 protected:
-    static const int MAX_LAYERS;
+    static const int MAX_LAYERS = 32;
     NiPointer<BSGeometry> spClouds[32];  // 0x10
     BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>, BSResource::EntryDBTraits<BSTextureDB::DBTraits, BSResource::EntryDB<BSTextureDB::DBTraits> >::CArgs>, BSResource::EntryDB<BSTextureDB::DBTraits> > hTransTexture[32];  // 0x110
     NiPointer<NiTexture> spTransTexture[32];  // 0x210

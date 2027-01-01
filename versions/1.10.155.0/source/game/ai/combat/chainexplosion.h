@@ -6,6 +6,7 @@
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "shared/magic/magicsystemdefs.h"
 #include "shared/tesforms/objects/bgsobjectinstance.h"
+#include "shared/tesforms/objects/tesobjectweap.h"
 
 class Actor;
 class BGSLoadFormBuffer;
@@ -14,7 +15,6 @@ class BGSSaveFormBuffer;
 class BSTArrayHeapAllocator;
 class MagicItem;
 class Projectile;
-class TESObjectWEAP;
 struct BeamProjectileImpactEvent;
 struct SpawnExplosionData;
 template <class T> class BSTEventSource;

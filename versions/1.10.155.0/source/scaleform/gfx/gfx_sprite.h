@@ -21,11 +21,11 @@ public:
     virtual void ExecuteFrameTags(unsigned int) = 0;
     virtual void ExecuteInitActionFrameTags(unsigned int) = 0;
     virtual void ForceShutdown() = 0;
-    virtual int GetLevel() const;
+    virtual int GetLevel() const { return -1; }
     virtual bool IsLevelMovie() const = 0;
-    virtual bool MustBeInPlaylist() const;
-    virtual void SetHitAreaNotify(Scaleform::GFx::Sprite *);
-    virtual bool CheckCandidateListLevel(int) const;
+    virtual bool MustBeInPlaylist() const { return false; }
+    virtual void SetHitAreaNotify(Scaleform::GFx::Sprite *) { }
+    virtual bool CheckCandidateListLevel(int) const { return false; }
     virtual void CloneInternalData(const Scaleform::GFx::InteractiveObject *) = 0;
 };
 
@@ -53,9 +53,9 @@ public:
     void SetLoadedSeparately(bool);
     void SetOnLoadReqd(bool);
     bool IsUpdateFrame() const;
-    bool IsOnEventLoadCalled() const;
-    bool IsLockRoot() const;
-    bool IsLoadedSeparately() const;
+    bool IsOnEventLoadCalled() const { return (Flags >> 3) & 1; }
+    bool IsLockRoot() const { return (Flags >> 5) & 1; }
+    bool IsLoadedSeparately() const { return (Flags >> 4) & 1; }
     bool IsOnLoadReqd() const;
     virtual void CloneInternalData(const Scaleform::GFx::InteractiveObject *);
     void SetDirtyFlag();
@@ -73,12 +73,12 @@ public:
     virtual Scaleform::GFx::DisplayObjectBase::TopMostResult GetTopMostMouseEntity(const Scaleform::Render::Point<float> &, Scaleform::GFx::DisplayObjectBase::TopMostDescr *);
     virtual Scaleform::GFx::InteractiveObject * GetTopParent(bool) const;
     virtual Scaleform::Render::TreeContainer * GetRenderContainer();
-    virtual Scaleform::GFx::CharacterDef::CharacterDefType GetType() const;
+    virtual Scaleform::GFx::CharacterDef::CharacterDefType GetType() const { return Scaleform::GFx::CharacterDef::Sprite; }
     virtual bool PointTestLocal(const Scaleform::Render::Point<float> &, unsigned char) const;
     virtual Scaleform::Render::Rect<float> GetFocusRect() const;
     virtual void ExecuteFrame0Events();
     virtual void ForceShutdown();
-    virtual bool HasLooped() const;
+    virtual bool HasLooped() const { return (Flags >> 1) & 1; }
     virtual bool IsFocusEnabled(Scaleform::GFx::FocusMovedType) const;
     virtual bool OnMouseEvent(const Scaleform::GFx::EventId &);
     virtual bool OnEvent(const Scaleform::GFx::EventId &);
@@ -94,11 +94,11 @@ public:
     void ExecuteFrameTags(unsigned int);
     void ExecuteInitActionFrameTags(unsigned int);
     virtual void ExecuteImportedInitActions(Scaleform::GFx::MovieDef *);
-    virtual unsigned int GetCurrentFrame() const;
+    virtual unsigned int GetCurrentFrame() const { return CurrentFrame; }
     unsigned int GetFrameCount() const;
     unsigned long GetBytesLoaded() const;
     virtual Scaleform::GFx::Sprite * GetHitArea() const;
-    virtual Scaleform::GFx::Sprite * GetHitAreaHolder() const;
+    virtual Scaleform::GFx::Sprite * GetHitAreaHolder() const { return pHitAreaHolder; }
     Scaleform::GFx::CharacterHandle * GetHitAreaHandle() const;
     int GetHitAreaIndex();
     virtual unsigned int GetLoadingFrame() const;
@@ -116,7 +116,7 @@ public:
     virtual void PropagateNoAdvanceGlobalFlag();
     virtual void PropagateNoAdvanceLocalFlag();
     virtual void Restart();
-    void SetHitAreaHolder(Scaleform::GFx::Sprite *);
+    void SetHitAreaHolder(Scaleform::GFx::Sprite * phitAreaHolder) { pHitAreaHolder = phitAreaHolder; }
     void SetHitArea(Scaleform::GFx::Sprite *);
     virtual void SetPause(bool);
     virtual void SetPlayState(Scaleform::GFx::PlayState);

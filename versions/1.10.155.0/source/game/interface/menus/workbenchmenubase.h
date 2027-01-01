@@ -119,7 +119,8 @@ public:
     void PlayCraftingUseSound(TESForm *apComponent, bool abIsFinalSound);
     void QueueCraftingComponent(TESForm *apComponent);
     void StartCraftingSoundLoop(const BGSSoundDescriptorForm *apLoop);
-    bool GenerateBestRecipe(BSTArray<BSTTuple<TESForm *, BGSTypedFormValuePair::SharedVal>, BSTArrayHeapAllocator> *apRequiredItemA, const BGSInventoryList &arList, BSScrapArray<BSTTuple<TESBoundObject *, unsigned int> > &arOutItemA);
+    bool GenerateBestRecipe(BSTArray<BSTTuple<TESForm *, BGSTypedFormValuePair::SharedVal>, BSTArrayHeapAllocator> *apRequiredItemA,
+                            const BGSInventoryList &arList, BSScrapArray<BSTTuple<TESBoundObject *, unsigned int> > &arOutItemA);
     void QueueHide() { bQueueHide = true; }
     void SetHiding();
 protected:

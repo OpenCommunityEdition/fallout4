@@ -18,13 +18,12 @@ class hkbGetHandleOnBoneModifier : public hkbModifier {
 public:
     HK_DECLARE_CLASS_ALLOCATOR(hkbGetHandleOnBoneModifier);
     static const hkClass & staticClass();
-    hkbGetHandleOnBoneModifier(hkFinishLoadedObjectFlag flag) : hkbModifier(flag), m_handleOut(flag), m_localFrameName(flag) {}
+    hkbGetHandleOnBoneModifier(hkFinishLoadedObjectFlag flag);
 protected:
     hkbGetHandleOnBoneModifier(const hkbGetHandleOnBoneModifier &);
 public:
 
-    hkbGetHandleOnBoneModifier()
-        : hkbModifier(HKB_NODE_TYPE_GET_HANDLE_ON_BONE_MODIFIER), m_ragdollBoneIndex(-1), m_animationBoneIndex(-1) {}
+    hkbGetHandleOnBoneModifier();
 
     virtual ~hkbGetHandleOnBoneModifier();
     virtual void activate(const hkbContext &);

@@ -28,8 +28,8 @@ extern const BGSProcedureParamInfo kProcedurePatrolParamTypes[];
 
 class BGSProcedurePatrol : public BGSProcedureTyped<BGSProcedureBase, kProcedurePatrolParamTypes> {
 public:
-    BGSProcedurePatrol();
-    virtual ~BGSProcedurePatrol();
+    BGSProcedurePatrol() {}
+    virtual ~BGSProcedurePatrol() {}
     virtual unsigned int GetNumParamsExpected() const;
     virtual void InitExecState(BGSProcessContext & arContext) const;
     virtual void InitActorLocation(BGSProcessContext & arContext, BGSVisitProceduresInitActorLocation & arVisitor) const;

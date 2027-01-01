@@ -88,7 +88,8 @@ private:
     bool CheckTextures();
     void StartParticleShaders();
     bool QIsPushed() const { return uiPushCount != 0; }
-    static void ClearEffectShaderData(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahTarget, BSEffectShaderData *apData, TESEffectShader *apShader, NiAVObject *apAttachRoot);
+    static void ClearEffectShaderData(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahTarget, BSEffectShaderData *apData,
+                                      TESEffectShader *apShader, NiAVObject *apAttachRoot);
 public:
     static const NiRTTI ms_RTTI;
 private:

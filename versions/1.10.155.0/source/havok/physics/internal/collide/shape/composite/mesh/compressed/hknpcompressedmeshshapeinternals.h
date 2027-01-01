@@ -97,6 +97,10 @@ struct hknpCompressedMeshShapeInternals : public hknpCompressedMeshShape {
             hkArray<hkVector4f, hkContainerHeapAllocator> m_vertices;
         };
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(GeometryProvider);
+        template <class T>
+        void getCustomPrimitiveData(int, T &) const;
+        template <class T>
+        void getTriangleData(int, T &) const;
         GeometryProvider(const hknpCompressedMeshShapeCinfo &cinfo);
         ~GeometryProvider();
         void overrideDomain(hkAabb &domain) const;
@@ -201,6 +205,12 @@ struct hknpCompressedMeshShapeInternals : public hknpCompressedMeshShape {
     };
     struct ShapeCastQueryScaled : public ShapeCastQueryBase {
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(ShapeCastQueryScaled);
+        template <class NODE>
+        int select(const NODE *) const;
+        template <class TREE, class NODE>
+        unsigned int processNode(const NODE &) const;
+        template <class TREE, class NODE>
+        int processChildren(const NODE *);
         hkcdRay m_ray;
         hkVector4f m_halfExtent;
         hkTransformf m_targetToWorldWithScale;
@@ -216,6 +226,8 @@ struct hknpCompressedMeshShapeInternals : public hknpCompressedMeshShape {
     };
     struct GetClosestPointsToMeshQueryBase : public BaseBinaryQuery {
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(GetClosestPointsToMeshQueryBase);
+        template <class NODE>
+        void processLeaves(const NODE &, const NODE &);
         hknpCollisionQueryContext *m_queryContext;
         const hknpClosestPointsQuery *m_query;
         const hknpCompressedMeshShape *m_queryShape;
@@ -232,10 +244,14 @@ struct hknpCompressedMeshShapeInternals : public hknpCompressedMeshShape {
     };
     struct GetClosestPointsToMeshQueryUnscaled : public GetClosestPointsToMeshQueryBase {
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(GetClosestPointsToMeshQueryUnscaled);
+        template <class NODE>
+        unsigned int processNodes(const NODE &, const NODE &) const;
         hkSimdFloat32 distanceSquared(const hkAabb &aabbA, const hkAabb &aabbB) const;
     };
     struct GetClosestPointsToMeshQueryScaled : public GetClosestPointsToMeshQueryBase {
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(GetClosestPointsToMeshQueryScaled);
+        template <class NODE>
+        unsigned int processNodes(const NODE &, const NODE &) const;
         hkSimdFloat32 distanceSquared(const hkAabb &aabbA, const hkAabb &aabbB) const;
     };
     struct GetClosestPointsToConvexQueryBase : public BaseUnaryQuery {
@@ -256,16 +272,26 @@ struct hknpCompressedMeshShapeInternals : public hknpCompressedMeshShape {
     };
     struct GetClosestPointsToConvexQueryUnscaled : public GetClosestPointsToConvexQueryBase {
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(GetClosestPointsToConvexQueryUnscaled);
+        template <class NODE>
+        unsigned int processLeaf(const NODE &, const hkAabb &, hkSimdFloat32 &);
         unsigned int processSimdTreeLeaf(unsigned int, const hkAabb &, hkSimdFloat32 &);
     };
     struct GetClosestPointsToConvexQueryScaled : public GetClosestPointsToConvexQueryBase {
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(GetClosestPointsToConvexQueryScaled);
+        template <class TREE, class NODE>
+        unsigned int processNode(const NODE &) const;
+        template <class T, class U>
+        hkSimdFloat32 aabbAabbDistanceSquared(const hkAabb &, const hkAabb &) const;
         hkTransformf m_targetToWorldWithScale;
         hkAabb m_queryAabb;
         int m_selectResult;
     };
     struct GetClosestPointsToHeightFieldQueryBase : public BaseUnaryQuery {
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(GetClosestPointsToHeightFieldQueryBase);
+        template <class NODE>
+        unsigned int processLeaf(const NODE &);
+        template <class NODE>
+        int select(const NODE *) const;
         hknpCollisionQueryContext *m_queryContext;
         const hknpClosestPointsQuery *m_query;
         const hknpHeightFieldShape *m_queryShape;
@@ -283,18 +309,34 @@ struct hknpCompressedMeshShapeInternals : public hknpCompressedMeshShape {
     };
     struct GetClosestPointsToHeightFieldQueryUnscaled : public GetClosestPointsToHeightFieldQueryBase {
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(GetClosestPointsToHeightFieldQueryUnscaled);
+        template <class TREE, class NODE>
+        unsigned int processNode(const NODE &) const;
+        template <class TREE, class NODE>
+        int processChildren(const NODE *);
     };
     struct GetClosestPointsToHeightFieldQueryScaled0 : public GetClosestPointsToHeightFieldQueryBase {
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(GetClosestPointsToHeightFieldQueryScaled0);
+        template <class TREE, class NODE>
+        unsigned int processNode(const NODE &) const;
+        template <class TREE, class NODE>
+        int processChildren(const NODE *);
         hkTransformf m_heightfieldToWorld;
         hkTransformf m_worldToHeightfield;
     };
     struct GetClosestPointsToHeightFieldQueryScaled1 : public GetClosestPointsToHeightFieldQueryBase {
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(GetClosestPointsToHeightFieldQueryScaled1);
+        template <class TREE, class NODE>
+        unsigned int processNode(const NODE &) const;
+        template <class TREE, class NODE>
+        int processChildren(const NODE *);
         hkTransformf m_targetToQueryWithScale;
     };
     struct GetClosestPointsToHeightFieldQueryScaled2 : public GetClosestPointsToHeightFieldQueryBase {
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(GetClosestPointsToHeightFieldQueryScaled2);
+        template <class TREE, class NODE>
+        unsigned int processNode(const NODE &) const;
+        template <class TREE, class NODE>
+        int processChildren(const NODE *);
         hkTransformf m_heightfieldToWorld;
         hkTransformf m_worldToHeightfield;
         hkTransformf m_targetToWorldWithScale;

@@ -9,7 +9,7 @@ class MagicTarget;
 
 class DamageEffect : public ValueModifierEffect {
 public:
-    DamageEffect(Actor * apCaster, MagicItem * apSpell, EffectItem * apEffect);
-    virtual void AdjustForPerks(Actor * apCaster, MagicTarget * apTarget);
-    static ActiveEffect * Instantiate(Actor * apCaster, MagicItem * apSpell, EffectItem * apEffect);
+    DamageEffect(Actor *apCaster, MagicItem *apSpell, EffectItem *apEffect);
+    virtual void AdjustForPerks(Actor *apCaster, MagicTarget *apTarget);
+    static ActiveEffect *Instantiate(Actor *apCaster, MagicItem *apSpell, EffectItem *apEffect);
 };

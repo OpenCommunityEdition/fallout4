@@ -26,8 +26,8 @@ public:
     static const hkClass & staticClass();
     hknpRagdollData(const hknpPhysicsSystemData *, const hkaSkeleton *, const hkArrayBase<int> &);
     hknpRagdollData(const hknpPhysicsSystemData *, const hkaSkeleton *);
-    hknpRagdollData(hkFinishLoadedObjectFlag flag) : hknpPhysicsSystemData(flag), m_skeleton(flag), m_boneToBodyMap(flag) {}
-    hknpRagdollData() {}
+    hknpRagdollData(hkFinishLoadedObjectFlag flag);
+    hknpRagdollData();
     void getReferencePose(hkQsTransformf *) const;
     void copyPhysicsSystemData(const hknpPhysicsSystemData *);
     virtual void checkConsistency() const;
@@ -46,7 +46,7 @@ public:
     hknpBodyId getBodyOfBone(int boneIdx) const;
     int getBoneIndexOfBody(hknpBodyId) const;
     hkHandle<unsigned int, 2147483647, hknpConstraintIdDiscriminant> getConstraintOfBone(int) const;
-    const hkaSkeleton * getSkeleton() const;
+    const hkaSkeleton * getSkeleton() const { return m_skeleton; }
     int getParentOfBone(int) const;
     const hkArray<hknpBodyId, hkContainerHeapAllocator> & getBodyArray() const;
     const hkArray<hkHandle<unsigned int, 2147483647, hknpConstraintIdDiscriminant>, hkContainerHeapAllocator> & getConstraintArray() const;

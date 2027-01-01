@@ -12,7 +12,10 @@ namespace {
 class StateMachineSpeedInformationInitializationFunctor : public BShkbUtils::SearchAllStateMachineChildrenFunctor {
     StateMachineSpeedInformationInitializationFunctor(const StateMachineSpeedInformationInitializationFunctor &);
 public:
-    StateMachineSpeedInformationInitializationFunctor(const AnimationSpeedInformation &);
+
+    StateMachineSpeedInformationInitializationFunctor(const AnimationSpeedInformation &arAnimationSpeedInfo)
+        : rAnimationSpeedInfo(arAnimationSpeedInfo) {}
+
     virtual bool operator()(const hkbContext &, hkbStateMachine &, BShkbUtils::RecursionParameters &, BSScrapArray<BShkbUtils::StateRecursionData> &);
 private:
     StateMachineSpeedInformationInitializationFunctor & operator=(const StateMachineSpeedInformationInitializationFunctor &);

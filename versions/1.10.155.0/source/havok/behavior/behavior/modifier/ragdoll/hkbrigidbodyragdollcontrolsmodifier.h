@@ -19,7 +19,7 @@ class hkbRigidBodyRagdollControlsModifier : public hkbModifier {
 public:
     HK_DECLARE_CLASS_ALLOCATOR(hkbRigidBodyRagdollControlsModifier);
     static const hkClass & staticClass();
-    hkbRigidBodyRagdollControlsModifier(hkFinishLoadedObjectFlag flag) : hkbModifier(flag), m_controlData(flag), m_bones(flag) {}
+    hkbRigidBodyRagdollControlsModifier(hkFinishLoadedObjectFlag flag);
 protected:
     hkbRigidBodyRagdollControlsModifier(const hkbRigidBodyRagdollControlsModifier &);
 public:

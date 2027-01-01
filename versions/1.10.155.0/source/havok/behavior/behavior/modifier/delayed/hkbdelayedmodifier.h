@@ -17,14 +17,12 @@ class hkbDelayedModifier : public hkbModifierWrapper {
 public:
     HK_DECLARE_CLASS_ALLOCATOR(hkbDelayedModifier);
     static const hkClass & staticClass();
-    hkbDelayedModifier(hkFinishLoadedObjectFlag flag) : hkbModifierWrapper(flag) {}
+    hkbDelayedModifier(hkFinishLoadedObjectFlag flag);
 protected:
     hkbDelayedModifier(const hkbDelayedModifier &);
 public:
 
-    hkbDelayedModifier()
-        : hkbModifierWrapper(HKB_NODE_TYPE_DELAYED_MODIFIER), m_delaySeconds(0.0f), m_durationSeconds(0.0f), m_secondsElapsed(0.0f),
-          m_isActive(false) {}
+    hkbDelayedModifier();
 
     virtual void activate(const hkbContext &);
     virtual void update(const hkbContext &, float);

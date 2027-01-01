@@ -84,6 +84,8 @@ struct hknpCompoundShapeAabbOverlapsProcessInstanceData {
 struct hknpCompoundShapeInternalsKeyMask : public hknpCompoundShapeKeyMask {
     typedef hknpShapeInstance Instance;
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hknpCompoundShapeInternalsKeyMask);
+    template <class NODE>
+    unsigned int getNode(const NODE &) const;
     static const hkClass &staticClass();
     hknpCompoundShapeInternalsKeyMask(hkFinishLoadedObjectFlag f);
     hknpCompoundShapeInternalsKeyMask(const hknpCompoundShape *f);
@@ -119,6 +121,16 @@ struct hknpCompoundShapeInternals : public IMPL {
         const hkTransformf *m_transform;
         hknpCollisionQueryCollector *m_childCollector;
     };
+    template <int N, class U>
+    static void queryAabbImpl(hknpCollisionQueryContext *, const hknpAabbQuery &, const hknpShapeQueryInfo &, const hknpDynamicCompoundShape &, const hknpShapeQueryInfo &, const hknpQueryFilterData &, U *, hkAabb *);
+    template <int N>
+    static void getClosestPointsImpl(hknpCollisionQueryContext *, const hknpClosestPointsQuery &, const hknpShapeQueryInfo &, const hknpDynamicCompoundShape &, const hknpQueryFilterData &, const hknpShapeQueryInfo &, const hkTransformf &, bool, hknpCollisionQueryCollector *);
+    template <int N>
+    static void castShapeImpl(hknpCollisionQueryContext *, const hknpShapeCastQuery &, const hknpShapeQueryInfo &, const hknpDynamicCompoundShape &, const hknpQueryFilterData &, const hknpShapeQueryInfo &, bool, hknpCollisionQueryCollector *, hknpCollisionQueryCollector *);
+    template <int N>
+    static void castRayImpl(hknpCollisionQueryContext *, const hknpRayCastQuery &, const hknpDynamicCompoundShape &, const hknpShapeQueryInfo &, const hknpQueryFilterData &, hknpCollisionQueryCollector *);
+    template <class T>
+    static void calcAabbImpl(const hknpDynamicCompoundShape *, hkAabb &);
     template <int P1>
     struct Accessor {
         const hknpShapeInstance &getInstance(int index, signed char *buffer) const;
@@ -131,6 +143,10 @@ struct hknpCompoundShapeInternals : public IMPL {
     };
     template <int P1, class P2>
     struct AabbOverlaps : public Accessor<P1> {
+        template <class NODE>
+        void processLeaf(const NODE &);
+        template <class NODE>
+        void processLeafNmp(const NODE &, hkAabb *__restrict);
         void initialize(hknpCollisionQueryContext *queryContext, const hknpAabbQuery &query, const hknpShapeQueryInfo &queryShapeInfo, const typename IMPL::ShapeType &targetShape, const hknpShapeQueryInfo &targetShapeInfo, const hknpQueryFilterData &targetShapeFilterData, P2 *collector);
         void processInstance(const hknpShape *model, int instanceIndex, const hknpShapeInstance &instanceValue, hkAabb *nmpAabb);
         void finalize();
@@ -139,6 +155,8 @@ struct hknpCompoundShapeInternals : public IMPL {
     };
     template <int P1>
     struct RayCast : public Accessor<P1> {
+        template <class NODE>
+        bool processLeaf(const NODE &, const hkcdRay &);
         void initialize(hknpCollisionQueryContext *queryContext, const hknpRayCastQuery &query, const typename IMPL::ShapeType &targetShape, const hknpShapeQueryInfo &targetShapeInfo, const hknpQueryFilterData &targetShapeFilterData, hknpCollisionQueryCollector *collector);
         hkSimdFloat32 getFraction() const;
         hknpCollisionQueryContext *m_queryContext;
@@ -151,6 +169,8 @@ struct hknpCompoundShapeInternals : public IMPL {
     };
     template <int P1>
     struct ShapeCast : public Accessor<P1> {
+        template <class NODE>
+        void processLeaf(const NODE &, const hkcdRay &);
         void initialize(hknpCollisionQueryContext *queryContext, const hknpShapeCastQuery &query, const hknpShapeQueryInfo &queryShapeInfo, const typename IMPL::ShapeType &targetShape, const hknpQueryFilterData &targetShapeFilterData, const hknpShapeQueryInfo &targetShapeInfo, bool queryAndTargetSwapped, hknpCollisionQueryCollector *collector, hknpCollisionQueryCollector *startCollector);
         hkSimdFloat32 getFraction() const;
         hknpCollisionQueryContext *m_queryContext;
@@ -165,6 +185,8 @@ struct hknpCompoundShapeInternals : public IMPL {
     };
     template <int P1>
     struct ClosestPointsToConvexQuery : public Accessor<P1> {
+        template <class NODE>
+        void processLeaf(const NODE &, const hkAabb &, hkSimdFloat32 &);
         void initialize(hknpCollisionQueryContext *queryContext, const hknpClosestPointsQuery &query, const hknpShapeQueryInfo &queryShapeInfo, const typename IMPL::ShapeType &targetShape, const hknpQueryFilterData &targetShapeFilterData, const hknpShapeQueryInfo &targetShapeInfo, const hkTransformf &queryToTarget, bool queryAndTargetSwapped, hknpCollisionQueryCollector *collector);
         hknpCollisionQueryContext *m_queryContext;
         const hknpClosestPointsQuery *m_query;

@@ -16,15 +16,15 @@ class BackgroundScreenModel : public BSTSingletonSDM<BackgroundScreenModel, BSTS
 public:
     BackgroundScreenModel();
     ~BackgroundScreenModel();
-    Interface3D::Renderer * GetRenderer();
+    Interface3D::Renderer *GetRenderer();
     void Show(bool Translucent, bool ForceReset);
     void Hide();
     bool QShown() const;
-    void SetAttachedArtObject(NiAVObject * apObj);
+    void SetAttachedArtObject(NiAVObject *apObj);
 protected:
     void InitModels();
-    BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>, BSResource::EntryDBTraits<BSModelDB::DBTraits, BSResource::EntryDB<BSModelDB::DBTraits> >::CArgs>, BSResource::EntryDB<BSModelDB::DBTraits> > hModel;  // 0x8
-    BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>, BSResource::EntryDBTraits<BSModelDB::DBTraits, BSResource::EntryDB<BSModelDB::DBTraits> >::CArgs>, BSResource::EntryDB<BSModelDB::DBTraits> > hModelTranslucent;  // 0x10
-    NiPointer<NiNode> spNode;  // 0x18
-    bool bShowing;  // 0x20
+    BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>, BSResource::EntryDBTraits<BSModelDB::DBTraits, BSResource::EntryDB<BSModelDB::DBTraits> >::CArgs>, BSResource::EntryDB<BSModelDB::DBTraits> > hModel;
+    BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>, BSResource::EntryDBTraits<BSModelDB::DBTraits, BSResource::EntryDB<BSModelDB::DBTraits> >::CArgs>, BSResource::EntryDB<BSModelDB::DBTraits> > hModelTranslucent;
+    NiPointer<NiNode> spNode;
+    bool bShowing;
 };

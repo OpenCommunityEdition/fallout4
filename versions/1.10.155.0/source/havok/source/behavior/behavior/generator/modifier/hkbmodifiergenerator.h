@@ -22,7 +22,7 @@ class hkbModifierGenerator : public hkbGenerator {
 public:
     HK_DECLARE_CLASS_ALLOCATOR(hkbModifierGenerator);
     static const hkClass & staticClass();
-    hkbModifierGenerator(hkFinishLoadedObjectFlag flag) : hkbGenerator(flag), m_modifier(flag), m_generator(flag) {}
+    hkbModifierGenerator(hkFinishLoadedObjectFlag flag);
 private:
     hkbModifierGenerator(const hkbModifierGenerator &);
 public:
@@ -36,9 +36,9 @@ public:
     virtual void updateSync(const hkbContext &);
     virtual void computePartitionInfo(const hkArray<hkbNodeChildInfo, hkContainerHeapAllocator> &, const hkbContext &);
     virtual bool canRecycleOutput() const;
-    hkbModifier * getModifier();
+    hkbModifier * getModifier() { return m_modifier; }
     void setModifier(hkbModifier *);
-    hkbGenerator * getGenerator();
+    hkbGenerator * getGenerator() { return m_generator; }
     void setGenerator(hkbGenerator *);
     static const hkInternalClassMember Members[0];
     hkRefPtr<hkbModifier> m_modifier;  // 0x88

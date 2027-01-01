@@ -25,7 +25,7 @@ public:
     };
     HK_DECLARE_CLASS_ALLOCATOR(hkbAlignBoneModifier);
     static const hkClass & staticClass();
-    hkbAlignBoneModifier(hkFinishLoadedObjectFlag flag) : hkbModifier(flag) {}
+    hkbAlignBoneModifier(hkFinishLoadedObjectFlag flag);
     hkbAlignBoneModifier();
     virtual void activate(const hkbContext &);
     virtual void update(const hkbContext &, float);

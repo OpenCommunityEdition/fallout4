@@ -20,7 +20,8 @@ struct ShowHUDMessageEvent;
 struct ThrottleMessageData;
 template <class T> class BSTEventSource;
 
-class HUDMessagesModel : public BSTEventSink<HUDInventoryChangeMessageEvent>, public BSTEventSink<ShowHUDMessageEvent>, public BSTEventSink<ClearHUDMessagesEvent>, public BSTEventSink<HUDModeEvent> {
+class HUDMessagesModel : public BSTEventSink<HUDInventoryChangeMessageEvent>, public BSTEventSink<ShowHUDMessageEvent>,
+        public BSTEventSink<ClearHUDMessagesEvent>, public BSTEventSink<HUDModeEvent> {
 public:
     typedef BSTObjectArena<ThrottleMessageData, BSTObjectArenaHeapAlloc, 8> MessageThrottleArena;
     typedef BSTObjectArena<ShowHUDMessageEvent, BSTObjectArenaHeapAlloc, 8> MessageQueueArena;
@@ -32,17 +33,17 @@ private:
     virtual BSEventNotifyControl ProcessEvent(const ClearHUDMessagesEvent &, BSTEventSource<ClearHUDMessagesEvent> *);
     virtual BSEventNotifyControl ProcessEvent(const ShowHUDMessageEvent &, BSTEventSource<ShowHUDMessageEvent> *);
     virtual BSEventNotifyControl ProcessEvent(const HUDInventoryChangeMessageEvent &, BSTEventSource<HUDInventoryChangeMessageEvent> *);
-    bool IsThrottled(const BSFixedString & arMessageText) const;
+    bool IsThrottled(const BSFixedString &arMessageText) const;
     static const unsigned int ThrottleArrayBaseSizeSC;
     static const unsigned int ExpectedNumQueuedMessagesSC;
-    BSTValueEventSource<HUDMessageDisplayDataEvent> NextMessageData;  // 0x20
-    BSTValueEventSink<CanDisplayNextHUDMessage> CanShowNextMessage;  // 0x50
-    BSTValueEventSink<HUDQuestVaultBoySwfName> QuestVaultBoySwfName;  // 0x68
-    BSTValueEventSink<HasHUDMessagesEvent> HasHUDMessages;  // 0x90
-    BSTValueEventSink<ShowingFeaturedItemVaultBoyEvent> ShowingFeaturedItemVaultBoy;  // 0xa8
-    BSTObjectArena<ThrottleMessageData, BSTObjectArenaHeapAlloc, 8> ThrottleA;  // 0xc0
-    BSSpinLock ThrottleArenaLock;  // 0xf8
-    BSTObjectArena<ShowHUDMessageEvent, BSTObjectArenaHeapAlloc, 8> QueuedMessagesA;  // 0x100
-    BSSpinLock QueuedMessagesLock;  // 0x138
-    HUDModes MessagesHUDModes;  // 0x140
+    BSTValueEventSource<HUDMessageDisplayDataEvent> NextMessageData;
+    BSTValueEventSink<CanDisplayNextHUDMessage> CanShowNextMessage;
+    BSTValueEventSink<HUDQuestVaultBoySwfName> QuestVaultBoySwfName;
+    BSTValueEventSink<HasHUDMessagesEvent> HasHUDMessages;
+    BSTValueEventSink<ShowingFeaturedItemVaultBoyEvent> ShowingFeaturedItemVaultBoy;
+    BSTObjectArena<ThrottleMessageData, BSTObjectArenaHeapAlloc, 8> ThrottleA;
+    BSSpinLock ThrottleArenaLock;
+    BSTObjectArena<ShowHUDMessageEvent, BSTObjectArenaHeapAlloc, 8> QueuedMessagesA;
+    BSSpinLock QueuedMessagesLock;
+    HUDModes MessagesHUDModes;
 };

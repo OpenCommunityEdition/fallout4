@@ -108,6 +108,10 @@ struct hknpExternMeshShapeInternals : public hknpExternMeshShape {
     };
     struct GetClosestPointsToConvexQueryScaled : public GetClosestPointsToConvexQueryBase {
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(GetClosestPointsToConvexQueryScaled);
+        template <class TREE, class NODE>
+        unsigned int processNode(const NODE &) const;
+        template <class T, class U>
+        hkSimdFloat32 aabbAabbDistanceSquared(const hkAabb &, const hkAabb &) const;
         hkTransformf m_targetToWorldWithScale;
         hkAabb m_queryAabb;
         int m_selectResult;
@@ -136,6 +140,12 @@ struct hknpExternMeshShapeInternals : public hknpExternMeshShape {
     };
     struct ShapeCastQueryScaled : public ShapeCastQueryBase {
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(ShapeCastQueryScaled);
+        template <class NODE>
+        int select(const NODE *) const;
+        template <class TREE, class NODE>
+        unsigned int processNode(const NODE &) const;
+        template <class TREE, class NODE>
+        int processChildren(const NODE *);
         void initialize(hknpCollisionQueryContext *queryContext, const hkcdRay &ray, const hkVector4f &halfExtent, const hknpShapeCastQuery &query, const hknpShapeQueryInfo &queryShapeInfo, const hknpExternMeshShape &targetShape, const hknpQueryFilterData &targetShapeFilterData, const hknpShapeQueryInfo &targetShapeInfo, const hkTransformf &queryToMesh, const hkTransformf &targetToWorldWithScale, bool queryAndTargetSwapped, hknpCollisionQueryCollector *collector, hknpCollisionQueryCollector *startCollector);
         hkcdRay m_ray;
         hkVector4f m_halfExtent;

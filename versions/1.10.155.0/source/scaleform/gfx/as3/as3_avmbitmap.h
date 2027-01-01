@@ -17,15 +17,15 @@ namespace GFx {
 namespace AS3 {
 
 class AvmBitmap : public Scaleform::GFx::DisplayObject, public Scaleform::GFx::AS3::AvmDisplayObj {
-    Scaleform::GFx::AS3::AvmBitmap * GetThis();
+    Scaleform::GFx::AS3::AvmBitmap * GetThis() { return this; }
 public:
     AvmBitmap(Scaleform::GFx::ASMovieRootBase *, const Scaleform::GFx::CharacterCreateInfo &, Scaleform::GFx::InteractiveObject *, Scaleform::GFx::ResourceId);
     virtual ~AvmBitmap();
     virtual unsigned int CreateASInstance(bool);
-    virtual const char * GetDefaultASClassName() const;
+    virtual const char * GetDefaultASClassName() const { return "flash.display.Bitmap"; }
     virtual Scaleform::String & GetASClassName(Scaleform::String *) const;
     virtual Scaleform::GFx::MovieDefImpl * GetResourceMovieDef() const;
-    virtual Scaleform::GFx::CharacterDef * GetCharacterDef() const;
+    virtual Scaleform::GFx::CharacterDef * GetCharacterDef() const { return 0; }
     virtual Scaleform::Render::Rect<float> GetBounds(const Scaleform::Render::Matrix2x4<float> &) const;
     virtual Scaleform::Render::Rect<float> GetRectBounds(const Scaleform::Render::Matrix2x4<float> &) const;
     virtual bool PointTestLocal(const Scaleform::Render::Point<float> &, unsigned char) const;

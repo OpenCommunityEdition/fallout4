@@ -6,7 +6,7 @@ class hkbContext;
 
 class IBehaviorGraphSwapSingleton {
 protected:
-    virtual ~IBehaviorGraphSwapSingleton() {}
+    virtual ~IBehaviorGraphSwapSingleton();
 private:
     virtual void OnActivateImpl(const hkbContext &, BSBehaviorGraphSwapGenerator &) = 0;
     virtual void OnDeactivateImpl(const hkbContext &, BSBehaviorGraphSwapGenerator &) = 0;

@@ -10,8 +10,8 @@ public:
     VignetteMenu(const UIMessage &);
     virtual ~VignetteMenu();
 protected:
-    virtual UI_MESSAGE_RESULTS ProcessMessage(UIMessage & arMessage);
+    virtual UI_MESSAGE_RESULTS ProcessMessage(UIMessage &arMessage);
     virtual void MapCodeObjectFunctions();
-    virtual void Call(const Scaleform::GFx::FunctionHandler::Params & arParams);
-    bool bClosing;  // 0xe0
+    virtual void Call(const Scaleform::GFx::FunctionHandler::Params &arParams);
+    bool bClosing;
 };

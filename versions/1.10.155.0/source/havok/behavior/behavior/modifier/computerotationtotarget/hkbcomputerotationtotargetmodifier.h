@@ -18,7 +18,7 @@ class hkbComputeRotationToTargetModifier : public hkbModifier {
 public:
     HK_DECLARE_CLASS_ALLOCATOR(hkbComputeRotationToTargetModifier);
     static const hkClass & staticClass();
-    hkbComputeRotationToTargetModifier(hkFinishLoadedObjectFlag flag) : hkbModifier(flag) {}
+    hkbComputeRotationToTargetModifier(hkFinishLoadedObjectFlag flag);
 protected:
     hkbComputeRotationToTargetModifier(const hkbComputeRotationToTargetModifier &);
 public:

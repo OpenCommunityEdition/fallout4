@@ -1,4 +1,8 @@
 #pragma once
+#include "bscore/bsassert.h"
+
+#undef BS_FILE
+#define BS_FILE "g:\\_f4\\code\\gamesln\\game\\savegame\\BGSSaveLoadGlobalData.h"
 
 class BGSLoadGameBuffer;
 class BGSSaveGameBuffer;
@@ -95,6 +99,7 @@ public:
     static void RevertGlobalDataRange(unsigned int auiStart, unsigned int auiEnd, bool abFullRevert);
 
     static const char *GetGlobalDataName(unsigned int auiType) {
+        BSASSERT(114, auiType < GLOBAL_DATA_FINAL_COUNT, "auiType < GLOBAL_DATA_FINAL_COUNT");
         if (auiType >= GLOBAL_DATA_FINAL_START)
             return pGlobalDataFinalNames[auiType - GLOBAL_DATA_FINAL_START];
         if (auiType >= GLOBAL_DATA_STANDARD_START)

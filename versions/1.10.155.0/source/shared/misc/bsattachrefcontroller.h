@@ -12,7 +12,7 @@ class TESObjectREFR;
 
 class BSAttachRefController : public NiTimeController {
 public:
-    virtual const NiRTTI * GetRTTI() const;
+    virtual const NiRTTI *GetRTTI() const { return &ms_RTTI; }
 protected:
     void SetField(unsigned short, unsigned short, unsigned short);
     unsigned short GetField(unsigned short, unsigned short) const;
@@ -23,8 +23,8 @@ public:
     virtual void Update(NiUpdateData & UpdateData);
     void SetParent(TESObjectREFR & arParentRef, NiAVObject * apParentNode);
     void SetOffset(const NiTransform & arOffset);
-    NiAVObject * QParentNode() const;
-    const TESObjectREFR * QParentRef() const;
+    NiAVObject *QParentNode() const { return spParentNode; }
+    const TESObjectREFR *QParentRef() const { return spParentRef; }
     const NiTransform & QOffset() const;
 protected:
     virtual bool TargetIsRequiredType() const;

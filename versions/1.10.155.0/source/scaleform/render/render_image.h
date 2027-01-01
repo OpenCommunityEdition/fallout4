@@ -165,7 +165,10 @@ public:
     const Scaleform::Render::Color & operator[](unsigned int) const;
     Scaleform::Render::Color & operator[](unsigned int);
     void AddRef() { RefCount++; }
-    void Release();
+    void Release() {
+        if (RefCount.ExchangeAdd_NoSync(-1) == 1)
+            Memory::Free(this);
+    }
     bool operator==(const Palette &other) const {
         return ColorCount == other.ColorCount && HasAlphaFlag == other.HasAlphaFlag &&
                memcmp(Colors, other.Colors, sizeof(Color) * ColorCount) == 0;

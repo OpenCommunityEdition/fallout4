@@ -116,7 +116,7 @@ public:
             pChildState->CleanUp(arContext);
     }
     virtual void RecycleChildren();
-    const IProcedureTreeExecState * QChildState() const;
+    const IProcedureTreeExecState *QChildState() const { return pChildState; }
     IProcedureTreeExecState *QChildState() { return pChildState; }
     void SetChildState(IProcedureTreeExecState * apChildState, BGSProcessContext & arContext);
     virtual const BGSTopicSubtypeUnion *GetDialogueTopicSelection() const {
@@ -166,7 +166,7 @@ class BGSProcedureTreeSimultaneous : public BGSTypedItem<BGSProcedureTreeSimulta
 public:
     BGSProcedureTreeSimultaneous();
     virtual void Process(BGSProcessContext & arContext) const;
-    virtual const BGSPackageFlagOverrides * GetFlagOverrides() const;
+    virtual const BGSPackageFlagOverrides *GetFlagOverrides() const { return pFlagOverrides; }
     virtual void SetFlagOverrides(BGSPackageFlagOverrides * apOverrides);
     virtual bool CanHaveFlagOverrides() const { return true; }
     virtual void Load(TESFile * apFile);
@@ -223,8 +223,8 @@ class BGSProcedureTreeRandomExecState : public BGSTypedItem<BGSProcedureTreeRand
 public:
     BGSProcedureTreeRandomExecState();
     void CreateNewPermutation();
-    virtual unsigned int QNodeIndex() const;
-    unsigned int QIsDone() const;
+    virtual unsigned int QNodeIndex() const { return iPermutationA[iPermutationArrayIndex]; }
+    unsigned int QIsDone() const { return iPermutationArrayIndex >= iPermutationA.QSize(); }
     void NextNode() { ++iPermutationArrayIndex; }
     virtual void SaveGame(BGSSaveFormBuffer * apSaveGameBuffer, CustomActorPackageData * apCustomData);
     virtual void LoadGame(BGSLoadFormBuffer * apLoadGameBuffer, CustomActorPackageData * apCustomData);

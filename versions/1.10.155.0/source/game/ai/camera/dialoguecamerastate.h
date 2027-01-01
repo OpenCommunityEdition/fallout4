@@ -2,6 +2,7 @@
 #include "game/ai/camera/thirdpersonstate.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
+#include "shared/misc/handlemanager.h"
 
 class Actor;
 class BGSCameraPath;
@@ -10,7 +11,6 @@ class BGSLoadFormBuffer;
 class BGSSaveFormBuffer;
 class BGSScene;
 class ButtonEvent;
-class HandleManager;
 class ImageSpaceModifierInstanceForm;
 class InputEvent;
 class MouseMoveEvent;

@@ -2,50 +2,53 @@
 #include "bscore/bsthashmap.h"
 #include "bscore/bstscattertable.h"
 
-namespace BSShaderTechniqueIDMap { template <class T, class U> struct MapPolicy; template <class T, class U> struct StoragePolicy; template <class T, class U> struct Traits; template <class T> struct HashPolicy; }
-
+// Maps the IDs of shader techniques to shaders. A shader knows its ID, so that the table has no keys.
 namespace BSShaderTechniqueIDMap {
 
 template <class T>
 struct HashPolicy {
-    static T Hash(const T aKey);
+    static T Hash(const T aKey) { return aKey; }
 };
 
 template <class T, class U>
 struct StoragePolicy {
-    typedef const unsigned int KeyArgType;
-    typedef const unsigned int KeyRetType;
+    typedef const T KeyArgType;
+    typedef const T KeyRetType;
     typedef const U ValueArgType;
     typedef const U ValueRetType;
-    StoragePolicy(const BSShaderTechniqueIDMap::StoragePolicy<unsigned int, U> & aValue);
-    StoragePolicy(unsigned int, U);
-    unsigned int QKey() const;
-    U QValue() const;
-    void SetValue(U aValue);
-    void Set(const BSShaderTechniqueIDMap::StoragePolicy<unsigned int, U> &);
-    void Set(unsigned int, U);
+
+    StoragePolicy(T, U aValue) : Value(aValue) {}
+    StoragePolicy(const StoragePolicy<T, U> &aValue) : Value(aValue.Value) {}
+
+    T QKey() const { return Value->uiID; }
+    U QValue() const { return Value; }
+    void SetValue(U aValue) { Value = aValue; }
+    void Set(const StoragePolicy<T, U> &aValue) { Value = aValue.Value; }
+    void Set(T, U aValue) { Value = aValue; }
+
     U Value;
 };
 
 template <class T, class U>
 struct Traits {
-    typedef unsigned int KeyType;
+    typedef T KeyType;
     typedef U ValueType;
-    // TODO typedef BSTScatterTableEntry<unsigned int, U, DEPENDENT> EntryType
-    typedef BSShaderTechniqueIDMap::HashPolicy<unsigned int> HashType;
-    // TODO typedef BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, U, DEPENDENT> > AllocType
-    static const bool bFreeMemoryOnClearC;
+    typedef BSTScatterTableEntry<T, U, StoragePolicy> EntryType;
+    typedef HashPolicy<T> HashType;
+    typedef BSTScatterTableHeapAllocator<EntryType> AllocType;
+    enum { DefaultSize = 8 };
+    static const bool bFreeMemoryOnClearC = AllocType::bAllocatorFreeMemoryOnClearC;
 };
 
 template <class T, class U>
-struct MapPolicy : public BSTScatterTableBase<BSShaderTechniqueIDMap::Traits<unsigned int, U> > {
-    typedef BSTScatterTableBase<BSShaderTechniqueIDMap::Traits<unsigned int, U> > BaseType;
-    MapPolicy(unsigned int);
-    MapPolicy();
+struct MapPolicy : public BSTScatterTableBase<Traits<T, U> > {
+    typedef BSTScatterTableBase<Traits<T, U> > BaseType;
+
+    MapPolicy() {}
+    MapPolicy(unsigned int auiSize) : BaseType(auiSize) {}
 };
 
 template <class T>
-struct MapType : public BSTHashMap<unsigned int, T, BSShaderTechniqueIDMap::MapPolicy> {
-};
+struct MapType : public BSTHashMap<unsigned int, T, MapPolicy> {};
 
 }  // namespace BSShaderTechniqueIDMap

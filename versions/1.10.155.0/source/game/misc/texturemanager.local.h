@@ -29,13 +29,13 @@ struct CellDetachWatcher : public BSTEventSink<CellAttachDetachEvent> {
 class TextureUpdateStage {
 public:
     virtual bool Update() = 0;
-    TextureUpdateStage(const char * apName);
+    TextureUpdateStage(const char *apName);
     static void Update(float afTime);
     static unsigned int QFrameTotal();
     static bool QToggle();
     static bool QNoUpgrade();
     static void ForceAllowUpgrade();
-    static const NiPoint3 & QWorldCenter();
+    static const NiPoint3 &QWorldCenter();
     static void Reset();
     static void SetEnabled(bool abTF);
     static bool QEnabled();
@@ -48,12 +48,12 @@ public:
     static void SetRoundToggle(bool abToggle);
     static void CreateTextureModifyBatchForce();
     static void DestroyTextureModifyBatchForce();
-    static void SetCurrentTextureModifyBatch(BSTextureStreamer::TextureModifyBatch & arTextureBatch);
-    static BSTextureStreamer::TextureModifyBatch & QCurrentTextureModifyBatch();
-    static BSTextureStreamer::TextureModifyBatch & QTextureModifyBatch();
-    static BSTextureStreamer::TextureModifyBatch & QTextureModifyBatchForce();
+    static void SetCurrentTextureModifyBatch(BSTextureStreamer::TextureModifyBatch &arTextureBatch);
+    static BSTextureStreamer::TextureModifyBatch &QCurrentTextureModifyBatch();
+    static BSTextureStreamer::TextureModifyBatch &QTextureModifyBatch();
+    static BSTextureStreamer::TextureModifyBatch &QTextureModifyBatchForce();
 protected:
-    static bool TryAddToBatch(NiTexture * apTexture, unsigned int aDegradeLevel);
+    static bool TryAddToBatch(NiTexture *apTexture, unsigned int aDegradeLevel);
     static void ResetBatch();
     static void AddFrame();
     static bool CheckStop(unsigned int auiCount);
@@ -63,8 +63,8 @@ protected:
     void FinishStage();
     static void DetermineDegradeParameters();
     static BSTextureStreamer::TextureModifyBatch TextureBatch;
-    static BSTextureStreamer::TextureModifyBatch * pTextureBatchForce;
-    static BSTextureStreamer::TextureModifyBatch * pCurTextureBatch;
+    static BSTextureStreamer::TextureModifyBatch *pTextureBatchForce;
+    static BSTextureStreamer::TextureModifyBatch *pCurTextureBatch;
     static volatile unsigned int uiTextureBatchTag;
     static unsigned int uiTextureBatchTagValue;
     static bool bBatchSubmitted;
@@ -76,7 +76,7 @@ protected:
     static bool bEnabledS;
     static bool bRestrictedS;
     static bool bNoUpgradeS;
-    static TextureUpdateStage * StageA[0];
+    static TextureUpdateStage *StageA[0];
     static unsigned int uiFuncCountS;
     static SettingT<INISettingCollection> bUseTextureUpgrade;
 };
@@ -85,26 +85,26 @@ class ProcessObjects : public TextureUpdateStage, public BSShaderProperty::ForEa
 protected:
     virtual BSVisit::BSVisitControl Run() = 0;
 public:
-    ProcessObjects(const char * apName, bool abDegradeAll);
+    ProcessObjects(const char *apName, bool abDegradeAll);
     virtual ~ProcessObjects();
     virtual bool Update();
-    virtual int operator()(NiTexture * apTexture);
+    virtual int operator()(NiTexture *apTexture);
 protected:
-    BSVisit::BSVisitControl UpdateRec(NiAVObject * apObject);
+    BSVisit::BSVisitControl UpdateRec(NiAVObject *apObject);
     void ResetFrame();
     void FinishStage();
 public:
     static const unsigned int NO_ADDITIONAL_DEGRADE;
 protected:
     static const unsigned int TIMER_CHECK;
-    NiAVObject * pPlayer3d;  // 0x10
-    NiAVObject * pPlayer3d1stPerson;  // 0x18
-    unsigned int uiWantState;  // 0x20
-    bool bDegradeAll;  // 0x24
-    bool bForceUpgrade;  // 0x25
-    bool bNoUpgrade;  // 0x26
-    bool bCalculateWantState;  // 0x27
-    unsigned int AdditionalDegrade;  // 0x28
+    NiAVObject *pPlayer3d;
+    NiAVObject *pPlayer3d1stPerson;
+    unsigned int uiWantState;
+    bool bDegradeAll;
+    bool bForceUpgrade;
+    bool bNoUpgrade;
+    bool bCalculateWantState;
+    unsigned int AdditionalDegrade;
 };
 
 class ProcessObjectsDetached : public ProcessObjects {
@@ -183,7 +183,8 @@ public:
 
 namespace {
 
-class ArchiveCacheEvent : public BSTEventSink<BSResource::CacheEvent>, public BSTSingletonSDM<ArchiveCacheEvent, BSTSingletonSDMOpStaticBuffer> {
+class ArchiveCacheEvent : public BSTEventSink<BSResource::CacheEvent>,
+        public BSTSingletonSDM<ArchiveCacheEvent, BSTSingletonSDMOpStaticBuffer> {
 public:
     ArchiveCacheEvent();
     virtual ~ArchiveCacheEvent();
@@ -194,15 +195,15 @@ public:
 
 class ProcessObjectsLocal : public ProcessObjects {
 public:
-    ProcessObjectsLocal(NiAVObject * apRoot, bool aUndo, bool aWait);
-    virtual int operator()(NiTexture * apTexture);
-    BSVisit::BSVisitControl UpdateRec(NiAVObject * apObject);
+    ProcessObjectsLocal(NiAVObject *apRoot, bool aUndo, bool aWait);
+    virtual int operator()(NiTexture *apTexture);
+    BSVisit::BSVisitControl UpdateRec(NiAVObject *apObject);
     virtual BSVisit::BSVisitControl Run();
     bool QDone() const;
-    void SetRoot(NiAVObject * apRoot);
-    NiAVObject * QRoot() const;
-    NiAVObject * pRoot;  // 0x30
-    BSTextureStreamer::TextureModifyBatch Batch;  // 0x38
-    bool Undo;  // 0x50
-    bool Wait;  // 0x51
+    void SetRoot(NiAVObject *apRoot);
+    NiAVObject *QRoot() const;
+    NiAVObject *pRoot;
+    BSTextureStreamer::TextureModifyBatch Batch;
+    bool Undo;
+    bool Wait;
 };

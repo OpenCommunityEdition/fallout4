@@ -26,8 +26,8 @@ extern const BGSProcedureParamInfo kProcedureUseMagicParamTypes[];
 
 class BGSProcedureUseMagic : public BGSProcedureTyped<BGSProcedureBase, kProcedureUseMagicParamTypes> {
 public:
-    BGSProcedureUseMagic();
-    virtual ~BGSProcedureUseMagic();
+    BGSProcedureUseMagic() {}
+    virtual ~BGSProcedureUseMagic() {}
     virtual unsigned int GetNumParamsExpected() const;
     virtual void InitExecState(BGSProcessContext & arContext) const;
     virtual void InitActorLocation(BGSProcessContext & arContext, BGSVisitProceduresInitActorLocation & arVisitor) const;

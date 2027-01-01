@@ -29,7 +29,7 @@ public:
     HK_DECLARE_CLASS_ALLOCATOR(hclBlendSomeVerticesOperator);
     static const hkClass & staticClass();
     hclBlendSomeVerticesOperator(hkFinishLoadedObjectFlag flag) : hclOperator(flag), m_blendEntries(flag) {}
-    hclBlendSomeVerticesOperator() : hclOperator(HCL_OPERATOR_BLEND_SOME_VERTICES) {}
+    hclBlendSomeVerticesOperator();
     virtual ~hclBlendSomeVerticesOperator();
     virtual unsigned int spuElfsSupported() const;
     virtual hkBool spuSupported(const hclClothInstance *) const;

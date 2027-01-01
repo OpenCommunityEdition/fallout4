@@ -38,7 +38,7 @@ public:
     hclMeshMeshDeformOperator(hkFinishLoadedObjectFlag flag)
         : hclOperator(flag), m_inputTrianglesSubset(flag), m_triangleVertexPairs(flag), m_triangleVertexStartForVertex(flag) {}
 
-    hclMeshMeshDeformOperator() : hclOperator(HCL_OPERATOR_MESH_MESH_DEFORM), m_deformNormals(false) {}
+    hclMeshMeshDeformOperator();
     virtual ~hclMeshMeshDeformOperator();
     virtual unsigned int spuElfsSupported() const;
     virtual hkBool spuSupported(const hclClothInstance *) const;

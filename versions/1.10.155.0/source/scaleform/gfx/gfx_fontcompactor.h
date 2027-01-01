@@ -13,177 +13,316 @@ namespace Scaleform {
 
 namespace GFx {
 
-template <class T>
+// Reads the outline of a glyph: its bounds, then contours of edges. A contour that an earlier glyph has too is only a reference to that.
+template <class ContainerType>
 class GlyphPathIterator {
 public:
-    typedef Scaleform::GFx::PathDataDecoder<T> PathDataDecoderType;
-    GlyphPathIterator(const T &);
-    void ReadBounds(unsigned int);
-    bool ValidBounds() const;
-    void SetSpaceBounds(unsigned int);
-    void StartGlyph(unsigned int);
-    Scaleform::Render::Rect<float> & GetBounds(Scaleform::Render::Rect<float> *) const;
-    int GetWidth() const;
-    int GetHeight() const;
-    bool IsFinished() const;
-    void AdvancePath();
-    int GetMoveX() const;
-    int GetMoveY() const;
-    bool IsPathFinished() const;
-    void ReadEdge(int *);
+    typedef PathDataDecoder<ContainerType> PathDataDecoderType;
+    GlyphPathIterator(const ContainerType &data) : Data(data) { }
+    void ReadBounds(unsigned pos) {
+        int v;
+        Pos = pos;
+        Pos += Data.ReadSInt15(Pos, &v);
+        XMin = short(v);
+        Pos += Data.ReadSInt15(Pos, &v);
+        YMin = short(v);
+        Pos += Data.ReadSInt15(Pos, &v);
+        XMax = short(v);
+        Pos += Data.ReadSInt15(Pos, &v);
+        YMax = short(v);
+    }
+    bool ValidBounds() const { return XMin < XMax && YMin < YMax; }
+    void SetSpaceBounds(unsigned advance) {
+        XMin = YMin = 0;
+        XMax = short(advance);
+        YMax = 0;
+    }
+    void StartGlyph(unsigned pos) {
+        ReadBounds(pos);
+        Pos += Data.ReadUInt15(Pos, &NumContours);
+        readPathHeader();
+    }
+    Render::Rect<float> &GetBounds(Render::Rect<float> *bounds) const {
+        bounds->x1 = XMin;
+        bounds->y1 = YMin;
+        bounds->x2 = XMax;
+        bounds->y2 = YMax;
+        return *bounds;
+    }
+    int GetWidth() const { return XMax - XMin; }
+    int GetHeight() const { return YMax - YMin; }
+    bool IsFinished() const { return NumContours == 0; }
+    void AdvancePath() {
+        --NumContours;
+        readPathHeader();
+    }
+    int GetMoveX() const { return MoveX; }
+    int GetMoveY() const { return MoveY; }
+    bool IsPathFinished() const { return NumEdges == 0; }
+    void ReadEdge(int *data) {
+        EdgePos += Data.ReadEdge(EdgePos, data);
+        switch (data[0]) {
+        case PathDataTypes::Edge_HLine:
+            MoveX += data[1];
+            data[0] = PathDataTypes::Edge_Line;
+            data[1] = MoveX;
+            data[2] = MoveY;
+            break;
+        case PathDataTypes::Edge_VLine:
+            MoveY += data[1];
+            data[0] = PathDataTypes::Edge_Line;
+            data[1] = MoveX;
+            data[2] = MoveY;
+            break;
+        case PathDataTypes::Edge_Line:
+            MoveX += data[1];
+            MoveY += data[2];
+            data[1] = MoveX;
+            data[2] = MoveY;
+            break;
+        case PathDataTypes::Edge_Quad:
+            MoveX += data[1];
+            MoveY += data[2];
+            data[1] = MoveX;
+            data[2] = MoveY;
+            MoveX += data[3];
+            MoveY += data[4];
+            data[3] = MoveX;
+            data[4] = MoveY;
+            break;
+        }
+        if (NumEdges)
+            --NumEdges;
+        if (NumEdges == 0 && JumpToPos)
+            Pos = EdgePos;
+    }
 private:
-    void readPathHeader();
-    Scaleform::GFx::PathDataDecoder<T> Data;
-    unsigned int Pos;
+    void readPathHeader() {
+        if (NumContours) {
+            Pos += Data.ReadSInt15(Pos, &MoveX);
+            Pos += Data.ReadSInt15(Pos, &MoveY);
+            Pos += Data.ReadUInt30(Pos, &NumEdges);
+            EdgePos = Pos;
+            JumpToPos = true;
+            if (NumEdges & 1) {
+                EdgePos = NumEdges >> 1;
+                EdgePos += Data.ReadUInt30(EdgePos, &NumEdges);
+                JumpToPos = false;
+            }
+            NumEdges >>= 1;
+        }
+    }
+    PathDataDecoder<ContainerType> Data;
+    unsigned Pos;
     short XMin;
     short YMin;
     short XMax;
     short YMax;
     int MoveX;
     int MoveY;
-    unsigned int NumContours;
-    unsigned int NumEdges;
-    unsigned int EdgePos;
+    unsigned NumContours;
+    unsigned NumEdges;
+    unsigned EdgePos;
     bool JumpToPos;
 };
 
-template <class T>
-class CompactedFont : public Scaleform::RefCountBaseNTS<Scaleform::GFx::CompactedFont<T>, 261> {
+template <class ContainerType>
+class CompactedFont : public RefCountBaseNTS<CompactedFont<ContainerType>, 261> {
 public:
-    typedef Scaleform::GFx::PathDataDecoder<T> PathDataDecoderType;
-    typedef Scaleform::GFx::GlyphPathIterator<T> GlyphPathIteratorType;
+    typedef PathDataDecoder<ContainerType> PathDataDecoderType;
+    typedef GlyphPathIterator<ContainerType> GlyphPathIteratorType;
 private:
-    CompactedFont(const Scaleform::GFx::CompactedFont<T> &);
+    CompactedFont(const CompactedFont<ContainerType> &);
 public:
-    CompactedFont(const T &);
-    unsigned int AcquireFont(unsigned int);
-    unsigned int GetNumGlyphs() const;
-    int GetGlyphIndex(unsigned short) const;
-    unsigned int GetGlyphCode(unsigned int) const;
-    unsigned int GetAdvanceInt(unsigned int) const;
-    float GetAdvance(unsigned int) const;
-    float GetKerningAdjustment(unsigned int, unsigned int) const;
-    float GetGlyphWidth(unsigned int) const;
-    float GetGlyphHeight(unsigned int) const;
-    Scaleform::Render::Rect<float> & GetGlyphBounds(unsigned int, Scaleform::Render::Rect<float> *) const;
-    void GetGlyphShape(unsigned int, Scaleform::GFx::GlyphPathIterator<T> *) const;
-    float GetAscent() const;
-    float GetDescent() const;
-    float GetLeading() const;
-    const char * GetName() const;
-    unsigned int GetFontFlags() const;
-    unsigned int GetNominalSize() const;
-    bool MatchFont(const char *, unsigned int) const;
+    CompactedFont(const ContainerType &data) : Decoder(data) { }
+    unsigned AcquireFont(unsigned);
+    unsigned GetNumGlyphs() const { return NumGlyphs; }
+    int GetGlyphIndex(unsigned short code) const {
+        int beg = 0;
+        int end = int(NumGlyphs) - 1;
+        while (beg <= end) {
+            const int mid = (beg + end) / 2;
+            const unsigned glyphCode = GetGlyphCode(mid);
+            if (glyphCode == code)
+                return mid;
+            if (code < glyphCode)
+                end = mid - 1;
+            else
+                beg = mid + 1;
+        }
+        return -1;
+    }
+    unsigned GetGlyphCode(unsigned glyphIndex) const { return Decoder.ReadUInt16fixlen(GlyphInfoTablePos + glyphIndex * 8); }
+    unsigned GetAdvanceInt(unsigned glyphIndex) const { return Decoder.ReadSInt16fixlen(GlyphInfoTablePos + glyphIndex * 8 + 2); }
+    float GetAdvance(unsigned glyphIndex) const { return float(GetAdvanceInt(glyphIndex)); }
+    float GetKerningAdjustment(unsigned char1, unsigned char2) const {
+        int beg = 0;
+        int end = int(KerningTableSize) - 1;
+        while (beg <= end) {
+            const int mid = (beg + end) / 2;
+            const unsigned pos = KerningTablePos + mid * 6;
+            const unsigned c1 = Decoder.ReadUInt16fixlen(pos);
+            const unsigned c2 = Decoder.ReadUInt16fixlen(pos + 2);
+            if (char1 == c1 && char2 == c2)
+                return float(Decoder.ReadSInt16fixlen(pos + 4));
+            if (char1 != c1 ? char1 < c1 : char2 < c2)
+                end = mid - 1;
+            else
+                beg = mid + 1;
+        }
+        return 0.0f;
+    }
+    float GetGlyphWidth(unsigned glyphIndex) const {
+        GlyphPathIteratorType path(Decoder.GetData());
+        const unsigned pos = GlyphInfoTablePos + glyphIndex * 8;
+        path.ReadBounds(Decoder.ReadUInt32fixlen(pos + 4));
+        if (!path.ValidBounds())
+            path.SetSpaceBounds(Decoder.ReadSInt16fixlen(pos + 2));
+        return float(path.GetWidth());
+    }
+    float GetGlyphHeight(unsigned glyphIndex) const {
+        GlyphPathIteratorType path(Decoder.GetData());
+        const unsigned pos = GlyphInfoTablePos + glyphIndex * 8;
+        path.ReadBounds(Decoder.ReadUInt32fixlen(pos + 4));
+        if (!path.ValidBounds())
+            path.SetSpaceBounds(Decoder.ReadSInt16fixlen(pos + 2));
+        return float(path.GetHeight());
+    }
+    Render::Rect<float> &GetGlyphBounds(unsigned glyphIndex, Render::Rect<float> *bounds) const {
+        GlyphPathIteratorType path(Decoder.GetData());
+        const unsigned pos = GlyphInfoTablePos + glyphIndex * 8;
+        path.ReadBounds(Decoder.ReadUInt32fixlen(pos + 4));
+        if (!path.ValidBounds())
+            path.SetSpaceBounds(Decoder.ReadSInt16fixlen(pos + 2));
+        return path.GetBounds(bounds);
+    }
+    void GetGlyphShape(unsigned glyphIndex, GlyphPathIterator<ContainerType> *path) const {
+        path->StartGlyph(getGlyphPos(glyphIndex));
+    }
+    float GetAscent() const { return Ascent; }
+    float GetDescent() const { return Descent; }
+    float GetLeading() const { return Leading; }
+    const char *GetName() const { return &Name[0]; }
+    unsigned GetFontFlags() const { return Flags; }
+    unsigned GetNominalSize() const { return NominalSize; }
+    bool MatchFont(const char *, unsigned) const;
 private:
-    const Scaleform::GFx::CompactedFont<T> & operator=(const Scaleform::GFx::CompactedFont<T> &);
-    unsigned int getGlyphPos(unsigned int) const;
-    const Scaleform::GFx::PathDataDecoder<T> Decoder;
-    unsigned int NumGlyphs;
-    unsigned int GlyphInfoTablePos;
-    unsigned int KerningTableSize;
-    unsigned int KerningTablePos;
-    Scaleform::ArrayUnsafePOD<char, 2> Name;
-    unsigned int Flags;
-    unsigned int NominalSize;
+    const CompactedFont<ContainerType> &operator=(const CompactedFont<ContainerType> &);
+    unsigned getGlyphPos(unsigned glyphIndex) const { return Decoder.ReadUInt32fixlen(GlyphInfoTablePos + glyphIndex * 8 + 4); }
+    const PathDataDecoder<ContainerType> Decoder;
+    unsigned NumGlyphs;
+    unsigned GlyphInfoTablePos;
+    unsigned KerningTableSize;
+    unsigned KerningTablePos;
+    ArrayUnsafePOD<char, 2> Name;
+    unsigned Flags;
+    unsigned NominalSize;
     float Ascent;
     float Descent;
     float Leading;
 };
 
-class FontCompactor : public Scaleform::RefCountBaseNTS<Scaleform::GFx::FontCompactor, 261> {
+class FontCompactor : public RefCountBaseNTS<FontCompactor, 261> {
 public:
     struct VertexType {
-        short x;  // 0x0
-        short y;  // 0x2
+        short x;
+        short y;
     };
     struct ContourType {
-        unsigned int DataStart;  // 0x0
-        unsigned int DataSize;  // 0x4
+        unsigned DataStart;
+        unsigned DataSize;
     };
     struct GlyphInfoType {
-        unsigned short GlyphCode;  // 0x0
-        short AdvanceX;  // 0x2
-        unsigned int GlobalOffset;  // 0x4
+        unsigned short GlyphCode;
+        short AdvanceX;
+        unsigned GlobalOffset;
     };
     struct ContourKeyType {
-        ContourKeyType(const Scaleform::GFx::FontCompactor *, unsigned long, unsigned int);
-        ContourKeyType();
-        unsigned __int64 operator()(const Scaleform::GFx::FontCompactor::ContourKeyType &) const;
-        bool operator==(const Scaleform::GFx::FontCompactor::ContourKeyType &) const;
-        const Scaleform::GFx::FontCompactor * pCoord;  // 0x0
-        unsigned long HashValue;  // 0x8
-        unsigned int DataStart;  // 0xc
+        const FontCompactor *pCoord;
+        unsigned long HashValue;
+        unsigned DataStart;
+
+        ContourKeyType() : pCoord(0), HashValue(0), DataStart(0) { }
+        ContourKeyType(const FontCompactor *font, unsigned long hash, unsigned start) : pCoord(font), HashValue(hash), DataStart(start) { }
+
+        UPInt operator()(const ContourKeyType &key) const { return key.HashValue; }
+        bool operator==(const ContourKeyType &key) const { return pCoord->PathsEqual(DataStart, *key.pCoord, key.DataStart); }
     };
     struct GlyphKeyType {
-        GlyphKeyType(const Scaleform::GFx::FontCompactor *, unsigned long, unsigned int);
-        GlyphKeyType();
-        unsigned __int64 operator()(const Scaleform::GFx::FontCompactor::GlyphKeyType &) const;
-        bool operator==(const Scaleform::GFx::FontCompactor::GlyphKeyType &) const;
-        const Scaleform::GFx::FontCompactor * pFont;  // 0x0
-        unsigned long HashValue;  // 0x8
-        unsigned int DataStart;  // 0xc
+        const FontCompactor *pFont;
+        unsigned long HashValue;
+        unsigned DataStart;
+
+        GlyphKeyType() : pFont(0), HashValue(0), DataStart(0) { }
+        GlyphKeyType(const FontCompactor *font, unsigned long hash, unsigned start) : pFont(font), HashValue(hash), DataStart(start) { }
+
+        UPInt operator()(const GlyphKeyType &key) const { return key.HashValue; }
+        bool operator==(const GlyphKeyType &key) const { return pFont->GlyphsEqual(DataStart, *key.pFont, key.DataStart); }
     };
     struct KerningPairType {
-        unsigned short Char1;  // 0x0
-        unsigned short Char2;  // 0x2
-        int Adjustment;  // 0x4
+        unsigned short Char1;
+        unsigned short Char2;
+        int Adjustment;
     };
-    typedef Scaleform::ArrayPagedLH_POD<unsigned char, 12, 256, 261> ContainerType;
-    typedef Scaleform::GFx::PathDataEncoder<Scaleform::ArrayPagedLH_POD<unsigned char, 12, 256, 261> > PathDataEncoderType;
-    typedef Scaleform::GFx::PathDataDecoder<Scaleform::ArrayPagedLH_POD<unsigned char, 12, 256, 261> > PathDataDecoderType;
-    typedef Scaleform::GFx::GlyphPathIterator<Scaleform::ArrayPagedLH_POD<unsigned char, 12, 256, 261> > GlyphPathIteratorType;
-    typedef Scaleform::GFx::CompactedFont<Scaleform::ArrayPagedLH_POD<unsigned char, 12, 256, 261> > CompactedFontType;
-    typedef Scaleform::AllocatorGH<Scaleform::GFx::FontCompactor::ContourKeyType, 261> ContainerGlobalAllocator;
-    typedef Scaleform::HashSet<Scaleform::GFx::FontCompactor::ContourKeyType, Scaleform::GFx::FontCompactor::ContourKeyType, Scaleform::GFx::FontCompactor::ContourKeyType, Scaleform::AllocatorGH<Scaleform::GFx::FontCompactor::ContourKeyType, 261>, Scaleform::HashsetCachedEntry<Scaleform::GFx::FontCompactor::ContourKeyType, Scaleform::GFx::FontCompactor::ContourKeyType> > ContourHashType;
-    typedef Scaleform::HashSet<Scaleform::GFx::FontCompactor::GlyphKeyType, Scaleform::GFx::FontCompactor::GlyphKeyType, Scaleform::GFx::FontCompactor::GlyphKeyType, Scaleform::AllocatorGH<Scaleform::GFx::FontCompactor::ContourKeyType, 261>, Scaleform::HashsetCachedEntry<Scaleform::GFx::FontCompactor::GlyphKeyType, Scaleform::GFx::FontCompactor::GlyphKeyType> > GlyphHashType;
+    typedef ArrayPagedLH_POD<unsigned char, 12, 256, 261> ContainerType;
+    typedef PathDataEncoder<ArrayPagedLH_POD<unsigned char, 12, 256, 261> > PathDataEncoderType;
+    typedef PathDataDecoder<ArrayPagedLH_POD<unsigned char, 12, 256, 261> > PathDataDecoderType;
+    typedef GlyphPathIterator<ArrayPagedLH_POD<unsigned char, 12, 256, 261> > GlyphPathIteratorType;
+    typedef CompactedFont<ArrayPagedLH_POD<unsigned char, 12, 256, 261> > CompactedFontType;
+    typedef AllocatorGH<FontCompactor::ContourKeyType, 261> ContainerGlobalAllocator;
+    typedef HashSet<FontCompactor::ContourKeyType, FontCompactor::ContourKeyType, FontCompactor::ContourKeyType, AllocatorGH<FontCompactor::ContourKeyType, 261>, HashsetCachedEntry<FontCompactor::ContourKeyType, FontCompactor::ContourKeyType> > ContourHashType;
+    typedef HashSet<FontCompactor::GlyphKeyType, FontCompactor::GlyphKeyType, FontCompactor::GlyphKeyType, AllocatorGH<FontCompactor::ContourKeyType, 261>, HashsetCachedEntry<FontCompactor::GlyphKeyType, FontCompactor::GlyphKeyType> > GlyphHashType;
+    friend struct ContourKeyType;
+    friend struct GlyphKeyType;
+
 private:
-    FontCompactor(const Scaleform::GFx::FontCompactor &);
+    FontCompactor(const FontCompactor &);
 public:
-    FontCompactor(Scaleform::ArrayPagedLH_POD<unsigned char, 12, 256, 261> &);
+    FontCompactor(ArrayPagedLH_POD<unsigned char, 12, 256, 261> &);
     virtual ~FontCompactor();
     void Clear();
-    void StartFont(const char *, unsigned int, unsigned int, int, int, int);
+    void StartFont(const char *, unsigned, unsigned, int, int, int);
     void StartGlyph();
     void MoveTo(short, short);
     void LineTo(short, short);
     void QuadTo(short, short, short, short);
-    void EndGlyph(unsigned int, int, bool);
+    void EndGlyph(unsigned, int, bool);
     void EndGlyph(bool);
-    void AssignGlyphInfo(unsigned int, unsigned int, int);
-    void AssignGlyphCode(unsigned int, unsigned int);
-    void AssignGlyphAdvance(unsigned int, int);
-    void AddKerningPair(unsigned int, unsigned int, int);
-    void UpdateFlags(unsigned int);
+    void AssignGlyphInfo(unsigned, unsigned, int);
+    void AssignGlyphCode(unsigned, unsigned);
+    void AssignGlyphAdvance(unsigned, int);
+    void AddKerningPair(unsigned, unsigned, int);
+    void UpdateFlags(unsigned);
     void UpdateMetrics(int, int, int);
     void EndFont();
-    unsigned __int64 GetDataSize() const;
-    void Serialize(void *, unsigned int, unsigned int) const;
-    unsigned long ComputePathHash(unsigned int) const;
-    bool PathsEqual(unsigned int, const Scaleform::GFx::FontCompactor &, unsigned int) const;
-    unsigned long ComputeGlyphHash(unsigned int) const;
-    bool GlyphsEqual(unsigned int, const Scaleform::GFx::FontCompactor &, unsigned int) const;
+    UPInt GetDataSize() const;
+    void Serialize(void *, unsigned, unsigned) const;
+    unsigned long ComputePathHash(unsigned) const;
+    bool PathsEqual(unsigned, const FontCompactor &, unsigned) const;
+    unsigned long ComputeGlyphHash(unsigned) const;
+    bool GlyphsEqual(unsigned, const FontCompactor &, unsigned) const;
 private:
-    const Scaleform::GFx::FontCompactor & operator=(Scaleform::GFx::FontCompactor &);
-    static bool cmpGlyphCodes(const Scaleform::GFx::FontCompactor::GlyphInfoType &, const Scaleform::GFx::FontCompactor::GlyphInfoType &);
-    static bool cmpKerningPairs(const Scaleform::GFx::FontCompactor::KerningPairType &, const Scaleform::GFx::FontCompactor::KerningPairType &);
+    const FontCompactor &operator=(FontCompactor &);
+    static bool cmpGlyphCodes(const FontCompactor::GlyphInfoType &, const FontCompactor::GlyphInfoType &);
+    static bool cmpKerningPairs(const FontCompactor::KerningPairType &, const FontCompactor::KerningPairType &);
     void normalizeLastContour();
     static void extendBounds(int *, int *, int *, int *, int, int);
     void computeBounds(int *, int *, int *, int *) const;
-    unsigned int navigateToEndGlyph(unsigned int) const;
-    Scaleform::GFx::PathDataEncoder<Scaleform::ArrayPagedLH_POD<unsigned char, 12, 256, 261> > Encoder;  // 0x10
-    Scaleform::GFx::PathDataDecoder<Scaleform::ArrayPagedLH_POD<unsigned char, 12, 256, 261> > Decoder;  // 0x18
-    Scaleform::HashSet<Scaleform::GFx::FontCompactor::ContourKeyType, Scaleform::GFx::FontCompactor::ContourKeyType, Scaleform::GFx::FontCompactor::ContourKeyType, Scaleform::AllocatorGH<Scaleform::GFx::FontCompactor::ContourKeyType, 261>, Scaleform::HashsetCachedEntry<Scaleform::GFx::FontCompactor::ContourKeyType, Scaleform::GFx::FontCompactor::ContourKeyType> > ContourHash;  // 0x20
-    Scaleform::HashSet<Scaleform::GFx::FontCompactor::GlyphKeyType, Scaleform::GFx::FontCompactor::GlyphKeyType, Scaleform::GFx::FontCompactor::GlyphKeyType, Scaleform::AllocatorGH<Scaleform::GFx::FontCompactor::ContourKeyType, 261>, Scaleform::HashsetCachedEntry<Scaleform::GFx::FontCompactor::GlyphKeyType, Scaleform::GFx::FontCompactor::GlyphKeyType> > GlyphHash;  // 0x28
-    Scaleform::ArrayPagedPOD<Scaleform::GFx::FontCompactor::VertexType, 6, 64, 261> TmpVertices;  // 0x30
-    Scaleform::ArrayPagedPOD<Scaleform::GFx::FontCompactor::ContourType, 6, 64, 261> TmpContours;  // 0x58
-    Scaleform::ArrayPagedPOD<Scaleform::GFx::FontCompactor::VertexType, 6, 64, 261> TmpContour;  // 0x80
-    Scaleform::HashSet<unsigned short, Scaleform::FixedSizeHash<unsigned short>, Scaleform::FixedSizeHash<unsigned short>, Scaleform::AllocatorGH<unsigned short, 2>, Scaleform::HashsetCachedEntry<unsigned short, Scaleform::FixedSizeHash<unsigned short> > > GlyphCodes;  // 0xa8
-    Scaleform::ArrayPagedPOD<Scaleform::GFx::FontCompactor::GlyphInfoType, 6, 64, 261> GlyphInfoTable;  // 0xb0
-    Scaleform::ArrayPagedPOD<Scaleform::GFx::FontCompactor::KerningPairType, 6, 64, 261> KerningTable;  // 0xd8
-    unsigned int FontMetricsPos;  // 0x100
-    unsigned int FontNumGlyphs;  // 0x104
-    unsigned int FontTotalGlyphBytes;  // 0x108
-    unsigned int FontStartGlyphs;  // 0x10c
+    unsigned navigateToEndGlyph(unsigned) const;
+    PathDataEncoder<ArrayPagedLH_POD<unsigned char, 12, 256, 261> > Encoder;
+    PathDataDecoder<ArrayPagedLH_POD<unsigned char, 12, 256, 261> > Decoder;
+    HashSet<FontCompactor::ContourKeyType, FontCompactor::ContourKeyType, FontCompactor::ContourKeyType, AllocatorGH<FontCompactor::ContourKeyType, 261>, HashsetCachedEntry<FontCompactor::ContourKeyType, FontCompactor::ContourKeyType> > ContourHash;
+    HashSet<FontCompactor::GlyphKeyType, FontCompactor::GlyphKeyType, FontCompactor::GlyphKeyType, AllocatorGH<FontCompactor::ContourKeyType, 261>, HashsetCachedEntry<FontCompactor::GlyphKeyType, FontCompactor::GlyphKeyType> > GlyphHash;
+    ArrayPagedPOD<FontCompactor::VertexType, 6, 64, 261> TmpVertices;
+    ArrayPagedPOD<FontCompactor::ContourType, 6, 64, 261> TmpContours;
+    ArrayPagedPOD<FontCompactor::VertexType, 6, 64, 261> TmpContour;
+    HashSet<unsigned short, FixedSizeHash<unsigned short>, FixedSizeHash<unsigned short>, AllocatorGH<unsigned short, 2>, HashsetCachedEntry<unsigned short, FixedSizeHash<unsigned short> > > GlyphCodes;
+    ArrayPagedPOD<FontCompactor::GlyphInfoType, 6, 64, 261> GlyphInfoTable;
+    ArrayPagedPOD<FontCompactor::KerningPairType, 6, 64, 261> KerningTable;
+    unsigned FontMetricsPos;
+    unsigned FontNumGlyphs;
+    unsigned FontTotalGlyphBytes;
+    unsigned FontStartGlyphs;
 };
 
 }  // namespace GFx

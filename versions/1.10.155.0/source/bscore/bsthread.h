@@ -1,5 +1,6 @@
 #pragma once
 #include "bscore/bscriticalsection.h"
+#include "bscore/bstevent.h"
 
 class BSThread;
 namespace BSThreadEvent { struct ThreadEvent; }
@@ -27,28 +28,28 @@ private:
     BSThread(const BSThread &);
 public:
     BSThread();
-    bool Initialize(BSThread::StackSize aeStackSize, const char * apName);
+    bool Initialize(BSThread::StackSize aeStackSize, const char *apName);
     void Close();
     void Exit(unsigned __int64 auiReturnCode);
     void SetThreadProcessor(unsigned int);
     void SetThreadPriority(int aiPriority);
-    bool QIsThreadActive() const;
+    bool QIsThreadActive() const volatile { return bThreadIsActive; }
     unsigned int GetThreadID() const { return m_ThreadID; }
-    void SetName(const char * apName);
+    void SetName(const char *apName);
     unsigned int CallThreadProc();
     static bool QAllowAffinity() { return bAllowAffinityS; }
-    void * QHandle() { return m_ThreadHandle; }
+    void *QHandle() { return m_ThreadHandle; }
 private:
-    BSThread & operator=(const BSThread &);
+    BSThread &operator=(const BSThread &);
     static bool bAllowAffinityS;
 public:
-    BSCriticalSection CriticalSection;  // 0x8
+    BSCriticalSection CriticalSection;
 protected:
-    void * m_ThreadHandle;  // 0x30
-    void * m_ParentHandle;  // 0x38
-    unsigned int m_ThreadID;  // 0x40
-    unsigned int m_ParentID;  // 0x44
-    volatile bool bThreadIsActive;  // 0x48
+    void *m_ThreadHandle;
+    void *m_ParentHandle;
+    unsigned int m_ThreadID;
+    unsigned int m_ParentID;
+    volatile bool bThreadIsActive;
 };
 
 namespace BSThreadEvent {
@@ -62,12 +63,12 @@ struct ThreadEvent {
 protected:
     ThreadEvent(const BSThreadEvent::ThreadEvent &);
 public:
-    ThreadEvent(BSThread * apThread, BSThreadEvent::Event aeEventType);
+    ThreadEvent(BSThread *apThread, BSThreadEvent::Event aeEventType) : pThread(apThread), eInstance(aeEventType) {}
 protected:
-    BSThreadEvent::ThreadEvent & operator=(const BSThreadEvent::ThreadEvent &);
+    BSThreadEvent::ThreadEvent &operator=(const BSThreadEvent::ThreadEvent &);
 public:
-    const BSThread * pThread;  // 0x0
-    const BSThreadEvent::Event eInstance;  // 0x8
+    const BSThread *pThread;
+    const BSThreadEvent::Event eInstance;
 };
 
 }  // namespace BSThreadEvent

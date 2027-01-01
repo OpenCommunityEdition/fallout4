@@ -1,5 +1,6 @@
 #pragma once
 #include "game/gameenums.h"
+#include "shared/tesforms/objects/tesobjectweap.h"
 
 class Actor;
 class BGSAttackData;
@@ -17,7 +18,6 @@ class NiPoint3;
 class Projectile;
 class TESForm;
 class TESObjectREFR;
-class TESObjectWEAP;
 class bhkPickData;
 struct BSFastNavmeshEdgeHandle;
 template <class T> class BGSObjectInstanceT;

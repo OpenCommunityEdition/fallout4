@@ -35,20 +35,23 @@ public:
     void HighlightPart(const unsigned int auiPart, const unsigned int auiSubSegmentIndex);
     void HighlightPart(unsigned int auiPart);
     void HighlightAll();
-    void UnhighlightAll();
+    void UnhighlightAll() {
+        Parts.SetAllSegmentBoneNames(BSGeometrySegmentFlagData::SegmentBoneDisabledC);
+        bPartiallyLit = false;
+    }
     bool QPartLit(unsigned int auiPart) const;
     bool QPartiallyLit() const { return bPartiallyLit; }
     const BSGeometrySegmentFlagData &QEnabledParts() const { return Parts; }
     BSTSmallArray<NiPointer<NiAVObject>, 4> &QObjects() { return Objects; }
     void AddTargetObject(const NiPointer<NiAVObject> & aspObj);
-    void SetEnabledParts(const BSGeometrySegmentFlagData & arVisData);
-    void SetPartiallyLit(const bool abPartiallyLit);
+    void SetEnabledParts(const BSGeometrySegmentFlagData &arVisData) { Parts = arVisData; }
+    void SetPartiallyLit(const bool abPartiallyLit) { bPartiallyLit = abPartiallyLit; }
     BSTArray<VatsEffectTarget::GeometrySegmentState, BSTArrayHeapAllocator> &QSavedSegmentStates() { return SavedSegmentStates; }
     void CreateOcclusionQueries();
-    bool QHasOcclusionQueries() const;
-    BSGraphics::OcclusionQuery * QOcclusionQuery(VatsEffectTarget::QueryIndex aeIndex) const;
+    bool QHasOcclusionQueries() const { return OcclusionQueries[0] || OcclusionQueries[1]; }
+    BSGraphics::OcclusionQuery *QOcclusionQuery(VatsEffectTarget::QueryIndex aeIndex) const { return OcclusionQueries[aeIndex]; }
     void RetrieveOcclusionResults();
-    unsigned int QOcclusionResult(VatsEffectTarget::QueryIndex aeIndex);
+    unsigned int QOcclusionResult(VatsEffectTarget::QueryIndex aeIndex) { return QueryResults[aeIndex]; }
 private:
     BSTSmallArray<NiPointer<NiAVObject>, 4> Objects;  // 0x8
     BSGeometrySegmentFlagData Parts;  // 0x38
@@ -71,7 +74,7 @@ public:
     static void RemoveTarget(const BSTSmartPointer<VatsEffectTarget, BSTSmartPointerIntrusiveRefCount> & arspTarget);
     static void ClearTargets();
     static void AddEffectOccluder(const NiPointer<NiAVObject> & aspOccluder);
-    static bool QHasTargets();
+    static bool QHasTargets() { return Targets.QSize() > 0; }
     static bool QDepthTestMask() { return bDepthTestMask; }
     static void FindAvailableParts(BSTArray<unsigned int, BSTArrayHeapAllocator> & auiParts_out, NiAVObject * apObject);
     static void SetCustomCamera(NiCamera * apCamera);
